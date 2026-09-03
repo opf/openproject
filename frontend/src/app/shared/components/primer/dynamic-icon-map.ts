@@ -26,6 +26,8 @@
 //++
 
 import {
+  commentDiscussionIconData,
+  bookIconData,
   checkIconData,
   chevronDownIconData,
   chevronRightIconData,
@@ -88,6 +90,8 @@ import {
 } from '@openproject/octicons-angular';
 
 export const ICON_MAP = {
+  'comment-discussion': commentDiscussionIconData,
+  'book': bookIconData,
   'check': checkIconData,
   'chevron-down': chevronDownIconData,
   'chevron-right': chevronRightIconData,
