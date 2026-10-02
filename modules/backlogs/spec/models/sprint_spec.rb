@@ -31,20 +31,21 @@ require "spec_helper"
 
 RSpec.describe Sprint do
   let(:project) { create(:project) }
-  let(:sprint_status) { "in_planning" }
+  let(:started_at) { nil }
+  let(:completed_at) { nil }
 
   subject(:sprint) do
     described_class.new(name: "Sprint 1",
                         project:,
                         start_date: Time.zone.today,
                         finish_date: Time.zone.today + 14.days,
-                        status: sprint_status)
+                        started_at:,
+                        completed_at:)
   end
 
   describe "validations" do
     it { is_expected.to validate_presence_of(:name) }
     it { is_expected.to validate_presence_of(:project) }
-    it { is_expected.to validate_inclusion_of(:status).in_array(described_class.statuses.keys) }
 
     it "allows nil start and finish dates" do
       sprint.start_date = nil
@@ -59,7 +60,7 @@ RSpec.describe Sprint do
     end
 
     context "with active sprint validation" do
-      let(:sprint_status) { "active" }
+      let(:started_at) { Time.zone.now }
 
       it { is_expected.to validate_presence_of(:start_date) }
       it { is_expected.to validate_presence_of(:finish_date) }
@@ -120,19 +121,69 @@ RSpec.describe Sprint do
       it "allows multiple non-active sprints in the same project" do
         create(:sprint, :completed, project:)
         create(:sprint, :in_planning, project:)
-        sprint.status = "in_planning"
+        sprint.started_at = nil
         expect(sprint).to be_valid
       end
     end
   end
 
-  describe "enums" do
-    it "has status enum with correct values" do
+  describe "statuses" do
+    it "has the correct values" do
       expect(described_class.statuses.keys).to contain_exactly("in_planning", "active", "completed")
     end
 
     it "status defaults to in_planning" do
       expect(sprint).to be_in_planning
+    end
+  end
+
+  describe "status derived from started_at and completed_at" do
+    it "derives the status and the predicates from timestamps" do
+      expect(described_class.new)
+        .to have_attributes(status: "in_planning", in_planning?: true, active?: false, completed?: false)
+      expect(described_class.new(started_at: 1.day.ago))
+        .to have_attributes(status: "active", in_planning?: false, active?: true, completed?: false)
+      expect(described_class.new(started_at: 2.days.ago, completed_at: 1.day.ago))
+        .to have_attributes(status: "completed", in_planning?: false, active?: false, completed?: true)
+    end
+
+    it "follows setting start timestamp" do
+      sprint = create(:sprint, :in_planning)
+
+      expect { sprint.update!(started_at: Time.zone.now) }.to change(sprint, :status).from("in_planning").to("active")
+    end
+
+    it "follows setting completed timestamp" do
+      sprint = create(:sprint, :active)
+
+      expect { sprint.update!(completed_at: Time.zone.now) }.to change(sprint, :status).from("active").to("completed")
+    end
+
+    it "follows clearing start timestamp" do
+      sprint = create(:sprint, :active)
+
+      expect { sprint.update!(started_at: nil) }.to change(sprint, :status).from("active").to("in_planning")
+    end
+
+    it "follows clearing completed timestamp" do
+      sprint = create(:sprint, :completed)
+
+      expect { sprint.update!(completed_at: nil) }.to change(sprint, :status).from("completed").to("active")
+    end
+
+    it "cannot have its status assigned" do
+      expect(described_class.new).not_to respond_to(:status=)
+    end
+
+    it "scopes by the derived status" do
+      in_planning = create(:sprint)
+      active = create(:sprint, :active)
+      completed = create(:sprint, :completed)
+
+      expect(described_class.in_planning).to contain_exactly(in_planning)
+      expect(described_class.active).to contain_exactly(active)
+      expect(described_class.completed).to contain_exactly(completed)
+      expect(described_class.not_completed).to contain_exactly(in_planning, active)
     end
   end
 

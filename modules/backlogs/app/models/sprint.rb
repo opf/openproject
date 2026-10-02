@@ -53,24 +53,16 @@ class Sprint < ApplicationRecord
 
   delegate :allow_multiple_active_sprints?, to: :project, allow_nil: true
 
+  STATUSES = %w[in_planning active completed].index_with(&:itself).with_indifferent_access.freeze
+
   scopes :assignable,
          :for_project,
-         :not_completed,
          :order_by_activity,
          :order_by_date,
          :preceding,
          :receiving_projects,
          :visible,
          :native_to_sprint_source
-
-  enum :status,
-       {
-         in_planning: "in_planning",
-         active: "active",
-         completed: "completed"
-       },
-       default: "in_planning",
-       validate: true
 
   validates :name, :project, presence: true
   validates :start_date, :finish_date, presence: true, if: :active?
@@ -79,6 +71,24 @@ class Sprint < ApplicationRecord
             if: :date_range_set?
 
   validate :validate_only_one_active_sprint, if: -> { active? && !allow_multiple_active_sprints? }
+
+  def self.statuses = STATUSES
+
+  scope :in_planning, -> { where(started_at: nil) }
+  scope :active, -> { where.not(started_at: nil).where(completed_at: nil) }
+  scope :completed, -> { where.not(completed_at: nil) }
+  scope :not_completed, -> { where(completed_at: nil) }
+
+  def in_planning? = !started_at?
+  def active? = started_at? && !completed_at?
+  def completed? = completed_at?
+
+  def status
+    return "completed" if completed?
+    return "active" if active?
+
+    "in_planning"
+  end
 
   def date_range_set?
     start_date? && finish_date?
