@@ -257,7 +257,7 @@ RSpec.describe "Backlogs batch destination menus",
 
       backlogs_page.select_cards(first_story, second_story)
       backlogs_page.invoke_destination_action_after_menu_load(first_story, "Move to sprint") do
-        sprint.update_columns(status: "completed")
+        sprint.update_columns(completed_at: Time.zone.now)
       end
 
       backlogs_page.expect_move_error("There are no available sprints for these work packages.")

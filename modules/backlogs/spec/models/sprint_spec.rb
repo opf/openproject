@@ -167,6 +167,12 @@ RSpec.describe Sprint do
       expect(completed_sprint.status).to eq("active")
     end
 
+    it "ignores a status written without the matching timestamp" do
+      in_planning_sprint.update!(status: "completed")
+
+      expect(in_planning_sprint.reload.status).to eq("in_planning")
+    end
+
     it "scopes by the derived status" do
       expect(described_class.in_planning).to contain_exactly(in_planning_sprint)
       expect(described_class.active).to contain_exactly(active_sprint)
