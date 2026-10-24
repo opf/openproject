@@ -26,6 +26,8 @@
 //++
 
 import {
+  searchIconData,
+  opViewListIconData,
   commentDiscussionIconData,
   bookIconData,
   checkIconData,
@@ -90,6 +92,8 @@ import {
 } from '@openproject/octicons-angular';
 
 export const ICON_MAP = {
+  'search': searchIconData,
+  'op-view-list': opViewListIconData,
   'comment-discussion': commentDiscussionIconData,
   'book': bookIconData,
   'check': checkIconData,
