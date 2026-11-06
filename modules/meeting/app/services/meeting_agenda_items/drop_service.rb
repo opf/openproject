@@ -122,8 +122,10 @@ module MeetingAgendaItems
     end
 
     def move_to_target_section
-      @meeting_agenda_item.remove_from_list
-      @meeting_agenda_item.update!(meeting_section: target_section)
+      @meeting_agenda_item.meeting_section = target_section
+      raise ActiveRecord::RecordInvalid, @meeting_agenda_item unless UpdateContract.new(@meeting_agenda_item, user).validate
+
+      @meeting_agenda_item.save!
     end
 
     def move_after_anchor
