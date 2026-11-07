@@ -25,7 +25,9 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, Input, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, Input, OnChanges, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Subscription } from 'rxjs';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { randomString } from 'core-app/shared/helpers/random-string';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
@@ -40,12 +42,8 @@ import { EditableAttributeFieldComponent } from 'core-app/shared/components/fiel
   selector: 'wp-subject',
   templateUrl: './wp-subject.html',
   standalone: false,
-  // TODO: This component has been partially migrated to be zoneless-compatible.
-  // After testing, this should be updated to ChangeDetectionStrategy.OnPush.
-  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
-  changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class WorkPackageSubjectComponent extends UntilDestroyedMixin {
+export class WorkPackageSubjectComponent extends UntilDestroyedMixin implements OnChanges {
   protected apiV3Service = inject(ApiV3Service);
 
   private readonly I18n = inject(I18nService);
@@ -53,6 +51,10 @@ export class WorkPackageSubjectComponent extends UntilDestroyedMixin {
   private readonly editForm = inject(EditFormComponent, { optional: true });
 
   protected readonly accessKeys = accessKeys;
+
+  private readonly cdRef = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
+  private workPackageSubscription?:Subscription;
 
   @Input() workPackage:WorkPackageResource;
 
@@ -68,5 +70,12 @@ export class WorkPackageSubjectComponent extends UntilDestroyedMixin {
     } else {
       field.handleUserActivate(null);
     }
+  }
+
+  ngOnChanges():void {
+    this.workPackageSubscription?.unsubscribe();
+    this.workPackageSubscription = this.workPackage?.state.values$()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.cdRef.markForCheck());
   }
 }
