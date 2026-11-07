@@ -26,7 +26,7 @@
 //++
 
 import { lastValueFrom } from 'rxjs';
-import { ApplicationRef, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, InjectionToken, Injector, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { ApplicationRef, Component, ElementRef, EventEmitter, InjectionToken, Injector, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { WorkPackageViewColumnsService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-columns.service';
 import { WpTableConfigurationService } from 'core-app/features/work-packages/components/wp-table/configuration-modal/wp-table-configuration.service';
@@ -53,10 +53,6 @@ export const WpTableConfigurationModalPrependToken = new InjectionToken<Componen
 @Component({
   templateUrl: './wp-table-configuration.modal.html',
   standalone: false,
-  // TODO: This component has been partially migrated to be zoneless-compatible.
-  // After testing, this should be updated to ChangeDetectionStrategy.OnPush.
-  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
-  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class WpTableConfigurationModalComponent extends OpModalComponent implements OnInit, OnDestroy {
   prependModalComponent = inject<ComponentType<unknown> | null>(WpTableConfigurationModalPrependToken, { optional: true });
@@ -110,8 +106,7 @@ export class WpTableConfigurationModalComponent extends OpModalComponent impleme
       .then(() => {
         const initialTabName = this.locals.initialTab as string|undefined;
         const initialTab = this.availableTabs.find((el) => el.id === initialTabName);
-        this.switchTo(initialTab || this.availableTabs[0]);
-        this.cdRef.detectChanges();
+        this.switchTo(initialTab ?? this.availableTabs[0]);
       });
   }
 
@@ -132,6 +127,7 @@ export class WpTableConfigurationModalComponent extends OpModalComponent impleme
     const definition = this.availableTabs.find((available) => available.id === tab.id);
     if (definition) {
       this.tabPortalHost.switchTo(definition);
+      this.cdRef.markForCheck();
     }
   }
 
