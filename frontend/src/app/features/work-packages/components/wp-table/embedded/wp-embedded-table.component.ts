@@ -133,6 +133,7 @@ export class WorkPackageEmbeddedTableComponent extends WorkPackageEmbeddedBaseCo
 
   public async openConfigurationModal(onUpdated:() => void):Promise<void> {
     await this.querySpace.query.valuesPromise();
+    if (this.componentDestroyed) return;
 
     const target = document.querySelector('opce-custom-modal-overlay') ? PortalOutletTarget.Custom : PortalOutletTarget.Default;
     this.opModalService
