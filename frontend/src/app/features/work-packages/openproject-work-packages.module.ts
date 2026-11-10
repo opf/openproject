@@ -182,7 +182,7 @@ import {
 import {
   WorkPackagesListInvalidQueryService,
 } from 'core-app/features/work-packages/components/wp-list/wp-list-invalid-query.service';
-import { SelectionErrorComponent } from 'core-app/shared/components/autocompleter/selection/selection-error.component';
+import { SelectionErrorComponent, SelectionInputAttrsPipe } from 'core-app/shared/components/autocompleter/selection/selection-error.component';
 import { SchemaCacheService } from 'core-app/core/schemas/schema-cache.service';
 import {
   WorkPackageWatchersService,
@@ -427,7 +427,7 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
     NgSelectModule,
     // Display + Edit field functionality
     OpenprojectFieldsModule,
-    SelectionErrorComponent,
+    SelectionErrorComponent, SelectionInputAttrsPipe,
     // CKEditor
     OpenprojectEditorModule,
 
