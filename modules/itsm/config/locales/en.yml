@@ -146,6 +146,9 @@ en:
         description: Configure an SMTP mailbox for outgoing emails.
         edit: Edit outgoing mail configuration
         title: Outgoing email
+    reply_channel:
+      delivered_label: Sent to the recipients by email
+      label: Reply to recipients
   label_email_without_subject: "(no subject)"
   label_helpdesk: Help desk
   label_helpdesk_role: Help desk
