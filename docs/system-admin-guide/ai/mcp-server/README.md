@@ -151,14 +151,14 @@ The `search_work_packages` tool returns a compact representation of matching wor
 
 The compact response includes:
 
--   ID
--   Subject
--   Type
--   Author
--   Status
--   Start date
--   Finish date
--   Assignee
+- ID
+- Subject
+- Type
+- Author
+- Status
+- Start date
+- Finish date
+- Assignee
 
 The work package description and other additional attributes are not included in the compact response.
 
@@ -170,9 +170,9 @@ Before creating or updating a work package, an MCP client can call `get_work_pac
 
 The response includes:
 
--   The fields shown in the [form](../../manage-work-packages/work-package-forms/) of the type, and which of them are required
--   The allowed values, for example the statuses the authenticated user can select
--   The default values of a new work package, such as the description template of the type, or the current values of an existing work package
+- The fields shown in the [form](../../manage-work-packages/work-package-forms/) of the type, and which of them are required
+- The allowed values, for example the statuses the authenticated user can select
+- The default values of a new work package, such as the description template of the type, or the current values of an existing work package
 
 ### Time tracking
 
@@ -181,7 +181,7 @@ user's permissions, create, update and delete time entries.
 
 The relevant tools are:
 
--   `search_time_entries`
--   `create_time_entry`
--   `update_time_entry`
--   `delete_time_entry`
+- `search_time_entries`
+- `create_time_entry`
+- `update_time_entry`
+- `delete_time_entry`
