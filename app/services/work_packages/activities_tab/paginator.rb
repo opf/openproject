@@ -180,7 +180,7 @@ class WorkPackages::ActivitiesTab::Paginator
     page_relation
       .includes(:user, :customizable_journals, :attachable_journals, :storable_journals, :target_version_journals,
                 :label_journals, :work_package_category_journals, :observed_in_version_journals, :notifications,
-                :attachments, *WorkPackages::CommentChannels.journal_preloads)
+                :attachments)
       .to_a
   end
 
