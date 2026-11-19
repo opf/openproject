@@ -61,6 +61,8 @@ module ITSM
     validates :status, inclusion: { in: ->(message) { STATUSES.fetch(message.direction, []) } }
     validates :from_address, presence: true
 
+    scope :confirmations, -> { outbound.where(journal_id: nil) }
+    scope :replies_to, ->(journal) { outbound.where(journal:) }
     scope :sent_to, ->(address) { outbound.sent.where("? = ANY(to_addresses)", address) }
     scope :created_since, ->(time) { where(created_at: time..) }
     scope :referring_to, ->(message_id) do
