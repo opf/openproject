@@ -29,30 +29,18 @@
 
 module ITSM
   module OutboundEmails
-    # Mock: records the reply for the requester and all recipients without sending an email.
-    # The delivery replaces it in ITSM-55: https://community.openproject.org/wp/ITSM-55
-    class SendReplyService < BaseService
-      protected
-
-      def perform
-        mailbox = OutgoingMailbox.first_of(thread.work_package.project)
-        return service_failure(:no_outgoing_mailbox, result: thread) if mailbox.nil?
-
-        record_reply(mailbox)
-      end
-
+    class SendReplyService < SendEmailService
       private
 
       def journal = params[:journal]
 
-      def record_reply(mailbox)
-        message = thread.messages.create(journal:, **MessageAttributes.from_thread(thread, mailbox).to_h)
-        ServiceResult.new(success: message.persisted?, result: message, errors: message.errors)
-      end
+      def thread = @thread ||= EmailThread.find_by!(work_package_id: journal.journable_id)
 
-      def thread
-        @thread ||= EmailThread.find_by!(work_package: journal.journable)
-      end
+      def sent_message = thread.sent_reply(journal)
+
+      def unsent_message = thread.unsent_reply(journal)
+
+      def build_email(message, mailbox, addresses) = HelpdeskMailer.reply(message, mailbox, addresses)
     end
   end
 end
