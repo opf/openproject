@@ -69,16 +69,80 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
   end
 
   describe "#deliver" do
-    let(:send_service) { instance_double(ITSM::OutboundEmails::SendReplyService, call: ServiceResult.success) }
+    let(:availability) { instance_double(ITSM::OutboundEmails::ReplyAvailability, available?: available) }
+    let(:available) { true }
 
     before do
-      allow(ITSM::OutboundEmails::SendReplyService).to receive(:new).and_return(send_service)
+      allow(ITSM::OutboundEmails::ReplyAvailability)
+        .to receive(:new).with(work_package:, user: journal.user).and_return(availability)
     end
 
-    it "sends the comment as a reply" do
+    it "queues the comment to be sent as a reply" do
       audience.deliver(journal)
 
-      expect(send_service).to have_received(:call).with(journal:)
+      expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
+    end
+
+    context "when replying is not available for the work package and the author" do
+      let(:available) { false }
+
+      it "queues nothing" do
+        audience.deliver(journal)
+
+        expect(ITSM::OutboundEmails::SendReplyJob).not_to have_been_enqueued
+      end
+    end
+  end
+
+  describe "#delivered?", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+    subject { audience.delivered?(journal) }
+
+    it { is_expected.to be(false) }
+
+    context "with a sent email for the comment" do
+      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "sent") }
+
+      it { is_expected.to be(true) }
+
+      context "when the help desk is turned off in the administration", with_settings: { helpdesk_enabled: false } do
+        it { is_expected.to be(false) }
+
+        it "looks nothing up" do
+          expect { audience.delivered?(journal) }.to have_a_query_limit(0)
+        end
+      end
+    end
+
+    context "with an email for the comment that was not sent yet" do
+      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued") }
+
+      it { is_expected.to be(false) }
+    end
+
+    context "with an email for the comment that could not be sent" do
+      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "failed") }
+
+      it { is_expected.to be(false) }
+    end
+
+    context "with an inbound email for the comment" do
+      before { create(:itsm_email_message, thread:, journal:) }
+
+      it { is_expected.to be(false) }
+    end
+
+    context "with an outbound email for another comment of the work package" do
+      let(:other_journal) { work_package.journals.first }
+
+      before { create(:itsm_email_message, thread:, journal: other_journal, direction: "outbound", status: "sent") }
+
+      it { is_expected.to be(false) }
+
+      it "looks up the sent comments of the work package once per request" do
+        journals = [journal, other_journal]
+
+        expect { journals.each { audience.delivered?(it) } }.to have_a_query_limit(1)
+      end
     end
   end
 end

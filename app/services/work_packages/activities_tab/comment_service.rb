@@ -41,6 +41,8 @@ module WorkPackages
       end
 
       def add
+        return audience_unavailable unless audience.available?(work_package:, user:)
+
         AddWorkPackageNoteService
           .new(user:, work_package:)
           .call(note_body(internal:), send_notifications:, audience: journal_params[:audience])
@@ -73,6 +75,12 @@ module WorkPackages
         audience.deliver(journal)
       rescue StandardError => e
         OpenProject.logger.error("Delivering comment #{journal.id} to #{audience.key} failed", exception: e)
+      end
+
+      def audience_unavailable
+        message = I18n.t("activities.work_packages.activity_tab.comment_audience_unavailable", audience: audience.label)
+
+        ServiceResult.failure.tap { it.errors.add(:base, message) }
       end
 
       def audience

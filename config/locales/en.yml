@@ -1504,6 +1504,7 @@ en:
       activity_tab:
         changed: "changed"
         changed_on: "changed on"
+        comment_audience_unavailable: "%{audience} is not available for this work package."
         commented: "commented"
         created: "created"
         created_on: "created this on"
