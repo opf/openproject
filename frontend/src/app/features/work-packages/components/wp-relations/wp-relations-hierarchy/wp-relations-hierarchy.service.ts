@@ -38,6 +38,8 @@ export interface ChangeParentOptions {
   notify?:boolean;
   /** Passed on with the association event, so that the sender can recognize its own change. */
   origin?:unknown;
+  // request a minimal response from the API
+  response?:'minimal';
 }
 
 @Injectable()
@@ -69,7 +71,7 @@ export class WorkPackageRelationsHierarchyService {
     }
 
     return workPackage
-      .changeParent(payload)
+      .changeParent(payload, ...(options.response == 'minimal' ? [{ Prefer: 'return=minimal' }] : []))
       .then((wp:WorkPackageResource) => {
         this
           .apiV3Service
