@@ -259,8 +259,8 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
       let(:source_project) { create(:project, sprint_sharing: "share_all_projects", types: [type_feature, type_task]) }
       let(:project) { create(:project, sprint_sharing: "receive_shared", types: [type_feature, type_task]) }
       let(:sprint) do
-        create(:sprint, project: source_project, name: "Shared Sprint",
-                        start_date: Date.yesterday, finish_date: Date.tomorrow)
+        create(:sprint, :in_planning, project: source_project, name: "Shared Sprint",
+                                      start_date: Date.yesterday, finish_date: Date.tomorrow)
       end
 
       context "when user has create_sprints only in the defining project" do
