@@ -29,10 +29,14 @@ See COPYRIGHT and LICENSE files for more details.
 <div id="repository--checkout-instructions"
      class="op-toast -info persistent-toggle--toaster"
      hidden>
-  <button type="button"
-          aria-label="{{ ::I18n.t('js.close_popup_title') }}"
-          class="op-toast--close icon-context icon-close button--link">
-  </button>
+  <%= render(
+        Primer::Beta::IconButton.new(
+          icon: :x,
+          scheme: :invisible,
+          aria: { label: t(:button_close) },
+          classes: "op-toast--close"
+        )
+      ) %>
   <div class="op-toast--content">
     <p>
     <%= simple_format instructions.instructions %>

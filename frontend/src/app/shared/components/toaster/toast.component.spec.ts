@@ -26,7 +26,7 @@
 //++
 
 import { CommonModule } from '@angular/common';
-import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
+import { PrimerIconButtonComponent } from 'core-app/shared/components/primer/icon-button.component';
 import { TestBed } from '@angular/core/testing';
 import { HttpEvent, HttpResponse } from '@angular/common/http';
 import { Subject } from 'rxjs';
@@ -43,7 +43,7 @@ describe('ToastComponent branch data', () => {
 
   function setup(toast:IToast) {
     TestBed.configureTestingModule({
-      imports: [CommonModule, IconModule, OpTooltipDirective],
+      imports: [CommonModule, IconModule, PrimerIconButtonComponent],
       declarations: [ToastComponent, UploadProgressComponent, OpIconComponent],
       providers: [
         { provide: ToastService, useValue: { remove } },
@@ -66,7 +66,7 @@ describe('ToastComponent branch data', () => {
     expect(view.getAllByRole('listitem').map((li) => li.textContent)).toEqual(['first', 'second']);
     expect(component.data).toBe(toast.data);
 
-    fireEvent.click(view.getByRole('button', { name: 'js.close_popup_title' }));
+    fireEvent.click(view.getByRole('button', { name: 'js.button_close' }));
 
     expect(remove).toHaveBeenCalledWith(toast);
   });

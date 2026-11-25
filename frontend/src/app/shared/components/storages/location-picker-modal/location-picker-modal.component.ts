@@ -70,6 +70,7 @@ export class LocationPickerModalComponent extends FilePickerBaseModalComponent {
     buttons: {
       submit: this.i18n.t('js.storages.choose_location'),
       cancel: this.i18n.t('js.button_cancel'),
+      close: this.i18n.t('js.button_close'),
       selectAll: this.i18n.t('js.storages.file_links.select_all'),
       newFolder: this.i18n.t('js.storages.new_folder'),
     },
