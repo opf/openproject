@@ -31,14 +31,7 @@ require "spec_helper"
 
 RSpec.describe OpenProject::TextFormatting::Filters::TaskItemTransformer do
   def sanitize(html, plain_text: false)
-    base = OpenProject::TextFormatting::Filters::SanitizationFilter::BASE_ALLOWLIST
-    config = Sanitize::Config.merge(
-      base,
-      elements: base[:elements] + %w[macro],
-      transformers: base[:transformers] + [described_class.new(plain_text:)],
-      attributes: { "li" => %w[data-task], "span" => %w[data-task], "ul" => %w[data-task-list], "ol" => %w[data-task-list] }
-    )
-    Nokogiri::HTML.fragment(Sanitize.fragment(html, config))
+    OpenProject::TextFormatting::Filters::SanitizationFilter.call(html, { plain_text: })
   end
 
   it "maps a Markdown task item" do
