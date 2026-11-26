@@ -77,16 +77,6 @@ module OpenProject::TextFormatting
           UNMODIFIED[tag_name] &&
           element["class"].include?(UNMODIFIED[tag_name])
       end
-
-      def add_css_class(element, css_class)
-        if element["class"].present?
-          # Avoid using element['class'].include?(css_class) as css_class can be a substring
-          # of an existing class
-          element["class"] += " #{css_class}" unless element["class"].split.any?(css_class)
-        else
-          element["class"] = css_class
-        end
-      end
     end
   end
 end

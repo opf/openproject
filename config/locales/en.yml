@@ -7576,6 +7576,8 @@ en:
     image_link: "Image: %{name}"
     markdown: "Markdown"
     plain: "Plain text"
+    task_completed: "Completed task"
+    task_incomplete: "Incomplete task"
   text_git_repo_example: "a bare and local repository (e.g. /gitrepo, c:\\gitrepo)"
   text_hint_date_format: "Enter a date in the form of YYYY-MM-DD. Other formats may be changed to an unwanted date."
   text_hint_disable_with_0: "Note: Disable with 0"
