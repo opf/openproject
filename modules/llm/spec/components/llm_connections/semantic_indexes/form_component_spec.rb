@@ -125,7 +125,7 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
   end
 
   context "when it is being indexed" do
-    let(:semantic_index) { create(:semantic_index, state: :indexing) }
+    let(:semantic_index) { create(:semantic_index, :indexing) }
 
     it "says that the model can't be changed either" do
       rendered_component

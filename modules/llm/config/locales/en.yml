@@ -46,7 +46,7 @@ en:
         llm_feature_bindings: "Feature configuration"
         # ActiveRecord::Base.human_attribute_name strips the _id suffix.
         llm_model: "Model"
-        state: "Status"
+        status: "Status"
         title: "Display name"
     errors:
       messages:
