@@ -9,6 +9,7 @@ include:
   - services/stepca/docker-compose.yaml
   - services/traefik/docker-compose.yaml
   - services/squashtm/docker-compose.yaml
+  - services/s3/docker-compose.yaml
 
 services:
   openproject:
@@ -16,12 +17,6 @@ services:
       postgresql:
         condition: service_healthy
       ca-bundle:
-        condition: service_completed_successfully
-      keycloak_client_setup:
-        required: false
-        condition: service_completed_successfully
-      squashtm-seed:
-        required: false
         condition: service_completed_successfully
     labels:
       - "traefik.enable=true"
