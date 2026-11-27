@@ -84,7 +84,7 @@ import { OpUploadService } from 'core-app/core/upload/upload.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { FogUploadService } from 'core-app/core/upload/fog-upload.service';
 import { LocalUploadService } from 'core-app/core/upload/local-upload.service';
-import { registerCustomElement } from 'core-app/shared/helpers/angular/custom-elements.helper';
+import { registerCustomElementsOnDemand } from 'core-app/shared/helpers/angular/custom-elements.helper';
 import {
   EmbeddedTablesMacroComponent,
 } from 'core-app/features/work-packages/components/wp-table/embedded/embedded-tables-macro.component';
@@ -372,70 +372,73 @@ export class OpenProjectModule implements DoBootstrap {
   }
 
   private registerCustomElements(injector:Injector) {
-    registerCustomElement('opce-macro-embedded-table', EmbeddedTablesMacroComponent, { injector });
-    registerCustomElement('opce-embedded-work-package-table', WorkPackageEmbeddedTableEntryComponent, { injector });
-    registerCustomElement('opce-principal', OpPrincipalComponent, { injector });
-    registerCustomElement('opce-basic-single-date-picker', OpBasicSingleDatePickerComponent, { injector });
-    registerCustomElement('opce-basic-single-datetime-picker', OpBasicSingleDatetimePickerComponent, { injector });
-    registerCustomElement('opce-range-date-picker', OpBasicRangeDatePickerComponent, { injector });
-    registerCustomElement('opce-global-search', GlobalSearchInputComponent, { injector });
-    registerCustomElement('opce-autocompleter', OpAutocompleterComponent, { injector });
-    registerCustomElement('opce-project-autocompleter', ProjectAutocompleterComponent, { injector });
-    registerCustomElement('opce-members-autocompleter', MembersAutocompleterComponent, { injector });
-    registerCustomElement('opce-user-autocompleter', UserAutocompleterComponent, { injector });
-    registerCustomElement('opce-resource-allocation-autocompleter', ResourceAllocationAutocompleterComponent, { injector });
-    registerCustomElement('opce-meeting-autocompleter', MeetingAutocompleterComponent, { injector });
-    registerCustomElement('opce-time-entries-work-package-autocompleter', TimeEntriesWorkPackageAutocompleterComponent, { injector });
-    registerCustomElement('opce-macro-attribute-value', AttributeValueMacroComponent, { injector });
-    registerCustomElement('opce-macro-attribute-label', AttributeLabelMacroComponent, { injector });
-    registerCustomElement('opce-macro-wp-quickinfo', WorkPackageQuickinfoMacroComponent, { injector });
-    registerCustomElement('opce-ckeditor-augmented-textarea', CkeditorAugmentedTextareaComponent, { injector });
-    registerCustomElement('opce-draggable-autocompleter', DraggableAutocompleteComponent, { injector });
-    registerCustomElement('opce-static-attribute-help-text', StaticAttributeHelpTextComponent, { injector });
-    registerCustomElement('opce-exclusion-info', OpExclusionInfoComponent, { injector });
-    registerCustomElement('opce-attachments', OpAttachmentsComponent, { injector });
-    registerCustomElement('opce-storage-login-button', StorageLoginButtonComponent, { injector });
-    registerCustomElement('opce-custom-modal-overlay', OpCustomModalOverlayComponent, { injector });
-
-    registerCustomElement('opce-notification-center', InAppNotificationCenterComponent, { injector });
-    registerCustomElement('opce-wp-split-view', WorkPackageSplitViewEntryComponent, { injector });
-    registerCustomElement('opce-wp-split-create', WorkPackageSplitCreateEntryComponent, { injector });
-    registerCustomElement('opce-board-view', BoardEntryComponent, { injector });
-    registerCustomElement('opce-ifc-viewer-view', IfcViewerEntryComponent, { injector });
-    registerCustomElement('opce-bcf-content-right', BcfContentRightEntryComponent, { injector });
-    registerCustomElement('opce-calendar-view', CalendarEntryComponent, { injector });
-    registerCustomElement('opce-team-planner-view', TeamPlannerEntryComponent, { injector });
-    registerCustomElement('opce-wp-full-view', WorkPackageFullViewEntryComponent, { injector });
-    registerCustomElement('opce-work-packages-view', WorkPackageViewPageEntryComponent, { injector });
-    registerCustomElement('opce-wp-full-create', WorkPackageFullCreateEntryComponent, { injector });
-    registerCustomElement('opce-wp-full-copy', WorkPackageFullCopyEntryComponent, { injector });
-    registerCustomElement('opce-remote-field-updater', RemoteFieldUpdaterComponent, { injector });
-    registerCustomElement('opce-wp-date-picker-instance', OpWpDatePickerInstanceComponent, { injector });
-    registerCustomElement('opce-spot-drop-modal-portal', SpotDropModalPortalComponent, { injector });
-    registerCustomElement('opce-spot-switch', SpotSwitchComponent, { injector });
-    registerCustomElement('opce-modal-overlay', OpModalOverlayComponent, { injector });
-    registerCustomElement('opce-in-app-notification-bell', InAppNotificationBellComponent, { injector });
-    registerCustomElement('opce-editable-query-props', EditableQueryPropsComponent, { injector });
-    registerCustomElement('opce-time-entry-trigger-actions', TriggerActionsEntryComponent, { injector });
-    registerCustomElement('opce-wp-overview-graph', WorkPackageOverviewGraphComponent, { injector });
-    registerCustomElement('opce-non-working-days-list', OpNonWorkingDaysListComponent, { injector });
-    registerCustomElement('opce-main-menu-resizer', MainMenuResizerComponent, { injector });
-    registerCustomElement('opce-persistent-toggle', PersistentToggleComponent, { injector });
-    registerCustomElement('opce-toasts-container', ToastsContainerComponent, { injector });
-    registerCustomElement('opce-global-search-work-packages', GlobalSearchWorkPackagesComponent, { injector });
-    registerCustomElement('opce-custom-date-action-admin', CustomDateActionAdminComponent, { injector });
-    registerCustomElement('opce-zen-mode-toggle-button', ZenModeButtonComponent, { injector });
-    registerCustomElement('opce-colors-autocompleter', ColorsAutocompleterComponent, { injector });
-
-    registerCustomElement('opce-my-page', MyPageComponent, { injector });
-    registerCustomElement('opce-dashboard', DashboardComponent, { injector });
-    registerCustomElement('opce-burndown-chart', BurndownChartComponent, { injector });
-    registerCustomElement('opce-burnup-chart', BurnupChartComponent, { injector });
-    registerCustomElement('opce-created-resolved-chart', CreatedResolvedComponent, { injector });
-    registerCustomElement('opce-velocity-chart', VelocityChartComponent, { injector });
-    registerCustomElement('opce-sprint-work-package-graph', SprintWorkPackageGraphComponent, { injector });
-    registerCustomElement('opce-budget-by-cost-type', BudgetByCostTypeComponent, { injector });
-    registerCustomElement('opce-actual-costs', ActualCostsComponent, { injector });
-    registerCustomElement('opce-project-timeline-graph', ProjectTimelineGraphComponent, { injector });
+    registerCustomElementsOnDemand(
+      [
+      { name: 'opce-macro-embedded-table', component: EmbeddedTablesMacroComponent },
+      { name: 'opce-embedded-work-package-table', component: WorkPackageEmbeddedTableEntryComponent },
+      { name: 'opce-principal', component: OpPrincipalComponent },
+      { name: 'opce-basic-single-date-picker', component: OpBasicSingleDatePickerComponent },
+      { name: 'opce-basic-single-datetime-picker', component: OpBasicSingleDatetimePickerComponent },
+      { name: 'opce-range-date-picker', component: OpBasicRangeDatePickerComponent },
+      { name: 'opce-global-search', component: GlobalSearchInputComponent },
+      { name: 'opce-autocompleter', component: OpAutocompleterComponent },
+      { name: 'opce-project-autocompleter', component: ProjectAutocompleterComponent },
+      { name: 'opce-members-autocompleter', component: MembersAutocompleterComponent },
+      { name: 'opce-user-autocompleter', component: UserAutocompleterComponent },
+      { name: 'opce-resource-allocation-autocompleter', component: ResourceAllocationAutocompleterComponent },
+      { name: 'opce-meeting-autocompleter', component: MeetingAutocompleterComponent },
+      { name: 'opce-time-entries-work-package-autocompleter', component: TimeEntriesWorkPackageAutocompleterComponent },
+      { name: 'opce-macro-attribute-value', component: AttributeValueMacroComponent },
+      { name: 'opce-macro-attribute-label', component: AttributeLabelMacroComponent },
+      { name: 'opce-macro-wp-quickinfo', component: WorkPackageQuickinfoMacroComponent },
+      { name: 'opce-ckeditor-augmented-textarea', component: CkeditorAugmentedTextareaComponent },
+      { name: 'opce-draggable-autocompleter', component: DraggableAutocompleteComponent },
+      { name: 'opce-static-attribute-help-text', component: StaticAttributeHelpTextComponent },
+      { name: 'opce-exclusion-info', component: OpExclusionInfoComponent },
+      { name: 'opce-attachments', component: OpAttachmentsComponent },
+      { name: 'opce-storage-login-button', component: StorageLoginButtonComponent },
+      { name: 'opce-custom-modal-overlay', component: OpCustomModalOverlayComponent },
+      { name: 'opce-notification-center', component: InAppNotificationCenterComponent },
+      { name: 'opce-wp-split-view', component: WorkPackageSplitViewEntryComponent },
+      { name: 'opce-wp-split-create', component: WorkPackageSplitCreateEntryComponent },
+      { name: 'opce-board-view', component: BoardEntryComponent },
+      { name: 'opce-ifc-viewer-view', component: IfcViewerEntryComponent },
+      { name: 'opce-bcf-content-right', component: BcfContentRightEntryComponent },
+      { name: 'opce-calendar-view', component: CalendarEntryComponent },
+      { name: 'opce-team-planner-view', component: TeamPlannerEntryComponent },
+      { name: 'opce-wp-full-view', component: WorkPackageFullViewEntryComponent },
+      { name: 'opce-work-packages-view', component: WorkPackageViewPageEntryComponent },
+      { name: 'opce-wp-full-create', component: WorkPackageFullCreateEntryComponent },
+      { name: 'opce-wp-full-copy', component: WorkPackageFullCopyEntryComponent },
+      { name: 'opce-remote-field-updater', component: RemoteFieldUpdaterComponent },
+      { name: 'opce-wp-date-picker-instance', component: OpWpDatePickerInstanceComponent },
+      { name: 'opce-spot-drop-modal-portal', component: SpotDropModalPortalComponent },
+      { name: 'opce-spot-switch', component: SpotSwitchComponent },
+      { name: 'opce-modal-overlay', component: OpModalOverlayComponent },
+      { name: 'opce-in-app-notification-bell', component: InAppNotificationBellComponent },
+      { name: 'opce-editable-query-props', component: EditableQueryPropsComponent },
+      { name: 'opce-time-entry-trigger-actions', component: TriggerActionsEntryComponent },
+      { name: 'opce-wp-overview-graph', component: WorkPackageOverviewGraphComponent },
+      { name: 'opce-non-working-days-list', component: OpNonWorkingDaysListComponent },
+      { name: 'opce-main-menu-resizer', component: MainMenuResizerComponent },
+      { name: 'opce-persistent-toggle', component: PersistentToggleComponent },
+      { name: 'opce-toasts-container', component: ToastsContainerComponent },
+      { name: 'opce-global-search-work-packages', component: GlobalSearchWorkPackagesComponent },
+      { name: 'opce-custom-date-action-admin', component: CustomDateActionAdminComponent },
+      { name: 'opce-zen-mode-toggle-button', component: ZenModeButtonComponent },
+      { name: 'opce-colors-autocompleter', component: ColorsAutocompleterComponent },
+      { name: 'opce-my-page', component: MyPageComponent },
+      { name: 'opce-dashboard', component: DashboardComponent },
+      { name: 'opce-burndown-chart', component: BurndownChartComponent },
+      { name: 'opce-burnup-chart', component: BurnupChartComponent },
+      { name: 'opce-created-resolved-chart', component: CreatedResolvedComponent },
+      { name: 'opce-velocity-chart', component: VelocityChartComponent },
+      { name: 'opce-sprint-work-package-graph', component: SprintWorkPackageGraphComponent },
+      { name: 'opce-budget-by-cost-type', component: BudgetByCostTypeComponent },
+      { name: 'opce-actual-costs', component: ActualCostsComponent },
+      { name: 'opce-project-timeline-graph', component: ProjectTimelineGraphComponent },
+      ],
+      injector,
+    );
   }
 }
