@@ -45,36 +45,38 @@ export interface CustomElementRegistration {
   component:Type<unknown>;
 }
 
-/**
- * Registers only the custom elements actually present in the DOM right now, and
- * defers the rest until they first appear. Most pages only ever render a handful
- * of the given tags, so eagerly wrapping every component in an Angular element
- * (an expensive operation) is unnecessary work on every page load.
- *
- * Angular bootstrap (and thus this function) runs exactly once per browser tab -
- * later Turbo navigations swap `document.body` without re-running it (see
- * `turbo-angular-wrapper.ts`) - so a `MutationObserver` is kept as a correctness
- * requirement, not just an optimization, to catch a tag seen for the first time
- * on a later page.
- */
-export function registerCustomElementsOnDemand(registrations:readonly CustomElementRegistration[], injector:Injector) {
-  const pending = new Map(registrations.map((registration) => [registration.name, registration.component]));
-  const selector = registrations.map((registration) => registration.name).join(',');
+export interface LazyCustomElementRegistration {
+  name:string;
+  loadComponent:() => Promise<Type<unknown>>;
+}
 
-  const registerIfPending = (name:string) => {
-    const component = pending.get(name);
-    if (!component) {
+/**
+ * Calls `onSeen` once for each of the given tag names, the moment it's first found
+ * in the DOM - either already present right now, or inserted later.
+ *
+ * Angular bootstrap (and thus any caller of this function) runs exactly once per
+ * browser tab - later Turbo navigations swap `document.body` without re-running it
+ * (see `turbo-angular-wrapper.ts`) - so the `MutationObserver` here is a correctness
+ * requirement, not just an optimization, to catch a tag seen for the first time on
+ * a later page.
+ */
+function watchForTags(names:readonly string[], onSeen:(name:string) => void) {
+  const pending = new Set(names);
+  const selector = names.join(',');
+
+  const notifyIfPending = (name:string) => {
+    if (!pending.has(name)) {
       return;
     }
 
-    registerCustomElement(name, component, { injector });
     pending.delete(name);
+    onSeen(name);
   };
 
   document
     .body
     .querySelectorAll<HTMLElement>(selector)
-    .forEach((el) => registerIfPending(el.tagName.toLowerCase()));
+    .forEach((el) => notifyIfPending(el.tagName.toLowerCase()));
 
   if (pending.size === 0) {
     return;
@@ -87,10 +89,10 @@ export function registerCustomElementsOnDemand(registrations:readonly CustomElem
           return;
         }
 
-        registerIfPending(node.tagName.toLowerCase());
+        notifyIfPending(node.tagName.toLowerCase());
         node
           .querySelectorAll<HTMLElement>(selector)
-          .forEach((el) => registerIfPending(el.tagName.toLowerCase()));
+          .forEach((el) => notifyIfPending(el.tagName.toLowerCase()));
       });
     });
 
@@ -100,4 +102,28 @@ export function registerCustomElementsOnDemand(registrations:readonly CustomElem
   });
 
   observer.observe(document.body, { childList: true, subtree: true });
+}
+
+/**
+ * Registers only the custom elements actually present in the DOM right now, and
+ * defers the rest until they first appear. Most pages only ever render a handful
+ * of the given tags, so eagerly wrapping every component in an Angular element
+ * (an expensive operation) is unnecessary work on every page load.
+ */
+export function registerCustomElementsOnDemand(registrations:readonly CustomElementRegistration[], injector:Injector) {
+  const byName = new Map(registrations.map((registration) => [registration.name, registration.component]));
+  watchForTags([...byName.keys()], (name) => registerCustomElement(name, byName.get(name)!, { injector }));
+}
+
+/**
+ * Same as {@link registerCustomElementsOnDemand}, but for components whose code
+ * isn't loaded yet - `loadComponent` is only called once its tag is actually seen,
+ * so the component's own module (and whatever it imports) is fetched and parsed
+ * only on pages that use it, instead of being bundled into every page eagerly.
+ */
+export function registerLazyCustomElementsOnDemand(registrations:readonly LazyCustomElementRegistration[], injector:Injector) {
+  const byName = new Map(registrations.map((registration) => [registration.name, registration.loadComponent]));
+  watchForTags([...byName.keys()], (name) => {
+    void byName.get(name)!().then((component) => registerCustomElement(name, component, { injector }));
+  });
 }
