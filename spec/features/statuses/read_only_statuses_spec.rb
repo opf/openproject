@@ -82,7 +82,7 @@ RSpec.describe "Read-only statuses affect work package editing", :js, with_ee: %
 
     status_field = wp_page.edit_field :status
     status_field.expect_state_text "Unlocked"
-    status_field.update "Locked"
+    status_field.update "Locked Work package is locked in this status. No attribute other than status can be altered."
 
     wp_page.expect_and_dismiss_toaster(message: "Successful update.")
 

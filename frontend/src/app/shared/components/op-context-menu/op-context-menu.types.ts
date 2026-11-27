@@ -62,7 +62,7 @@ export interface OpContextMenuItem {
   dotClass?:string;
   ariaLabel?:string;
   linkText?:string;
-  title?:string;
+  description?:string;
   divider?:boolean;
   isHeader?:boolean;
   onClick?:(event:MouseEvent) => boolean;
