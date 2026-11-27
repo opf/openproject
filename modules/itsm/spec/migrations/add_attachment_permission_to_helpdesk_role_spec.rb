@@ -31,30 +31,38 @@ require "spec_helper"
 require Rails.root.join("modules/itsm/db/migrate/20261124100000_add_attachment_permission_to_helpdesk_role")
 
 RSpec.describe AddAttachmentPermissionToHelpdeskRole, type: :model do
+  subject(:migrate) { ActiveRecord::Migration.suppress_messages { described_class.migrate(direction) } }
+
+  let(:direction) { :up }
   let!(:helpdesk_role) do
     ITSM::HelpdeskRole.create!(name: "Help desk", permissions: %i[view_work_packages add_work_packages add_work_package_comments])
   end
   let!(:other_role) { create(:project_role, permissions: %i[add_work_package_comments]) }
 
-  def migrate(direction) = ActiveRecord::Migration.suppress_messages { described_class.migrate(direction) }
-
   it "lets the help desk role add attachments" do
-    migrate(:up)
+    migrate
 
     expect(helpdesk_role.reload.permissions).to include(:add_work_package_attachments)
     expect(other_role.reload.permissions).not_to include(:add_work_package_attachments)
   end
 
-  it "adds the permission once when run again" do
-    2.times { migrate(:up) }
+  context "when it ran before" do
+    before { ActiveRecord::Migration.suppress_messages { described_class.migrate(:up) } }
 
-    expect(RolePermission.where(role: helpdesk_role, permission: "add_work_package_attachments").count).to eq(1)
-  end
+    it "adds the permission only once" do
+      migrate
 
-  it "removes the permission again when rolled back" do
-    migrate(:up)
-    migrate(:down)
+      expect(RolePermission.where(role: helpdesk_role, permission: "add_work_package_attachments").count).to eq(1)
+    end
 
-    expect(helpdesk_role.reload.permissions).not_to include(:add_work_package_attachments)
+    context "when rolled back" do
+      let(:direction) { :down }
+
+      it "removes the permission again" do
+        migrate
+
+        expect(helpdesk_role.reload.permissions).not_to include(:add_work_package_attachments)
+      end
+    end
   end
 end

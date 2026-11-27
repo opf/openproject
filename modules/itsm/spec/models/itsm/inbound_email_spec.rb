@@ -487,7 +487,6 @@ RSpec.describe ITSM::InboundEmail do
 
     it "lists the attached files and the images embedded in the text" do
       expect(attachments.map(&:filename)).to eq(%w[Drücker.pdf logo.png])
-      expect(attachments.map(&:content_type)).to eq(%w[application/pdf image/png])
       expect(attachments.first.content).to eq("%PDF-1.4 report")
     end
 
@@ -497,6 +496,21 @@ RSpec.describe ITSM::InboundEmail do
 
     it "keeps the content out of inspect" do
       expect(attachments.first.inspect).not_to include("PDF")
+    end
+
+    context "with an S/MIME or PGP signature" do
+      let(:raw) do
+        Mail.new(from: "jane@customer.example", body: "The printer is broken.").tap do |mail|
+          mail.add_file(filename: "report.pdf", content: "%PDF-1.4 report")
+          mail.add_file(filename: "smime.p7s", content: "signature".b)
+          mail.add_file(filename: "signature.asc", content: "-----BEGIN PGP SIGNATURE-----",
+                        mime_type: "application/pgp-signature")
+        end.to_s
+      end
+
+      it "leaves them out" do
+        expect(attachments.map(&:filename)).to eq(%w[report.pdf])
+      end
     end
 
     context "with line breaks in a file name" do

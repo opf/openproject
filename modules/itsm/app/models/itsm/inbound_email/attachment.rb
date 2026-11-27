@@ -36,8 +36,6 @@ module ITSM
 
       def filename = File.basename(Utf8Text.call(part.filename).to_s).gsub(/[[:cntrl:]]/, " ").strip.presence || "attachment"
 
-      def content_type = part.mime_type
-
       def content = part.decoded
 
       private

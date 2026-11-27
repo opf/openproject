@@ -53,6 +53,15 @@ RSpec.describe ITSM::InboundEmails::UploadAttachmentsService do
     expect(uploads.with_note("The text")).to eq("The text")
   end
 
+  context "with a file name on the ignore list", with_settings: { mail_handler_ignore_filenames: "logo\nbanner" } do
+    let(:files) { { "report.txt" => "The report.", "company_logo.png" => "A logo." } }
+
+    it "skips it without a note" do
+      expect(uploads.attachments.map(&:filename)).to eq(["report.txt"])
+      expect(uploads.with_note("The text")).to eq("The text")
+    end
+  end
+
   context "with a file larger than allowed", with_settings: { attachment_max_size: 1 } do
     let(:files) { { "report.txt" => "The report.", "video.mp4" => "x" * 2.kilobytes } }
 

@@ -60,12 +60,18 @@ module ITSM
       def perform
         email, work_package = params.values_at(:email, :work_package)
 
-        ServiceResult.success(result: uploads_of(outcomes(email.attachments, work_package)))
+        ServiceResult.success(result: uploads_of(outcomes(email.attachments.reject { ignored?(it) }, work_package)))
       end
 
       private
 
       attr_reader :user
+
+      def ignored?(file) = ignored_filenames.any? { file.filename.include?(it) }
+
+      def ignored_filenames
+        @ignored_filenames ||= Setting.mail_handler_ignore_filenames.to_s.split(/[\r\n]+/).compact_blank
+      end
 
       def outcomes(files, work_package)
         return files.map { [it, :not_allowed] } if work_package && !work_package.attachments_addable?(user)
@@ -93,7 +99,7 @@ module ITSM
 
       def uploaded_file(file)
         OpenProject::Files.create_temp_file(name: "itsm_attachment", content: file.content, binary: true) do |tempfile|
-          OpenProject::Files.build_uploaded_file(tempfile, file.content_type, file_name: file.filename)
+          OpenProject::Files.build_uploaded_file(tempfile, nil, file_name: file.filename)
         end
       end
 

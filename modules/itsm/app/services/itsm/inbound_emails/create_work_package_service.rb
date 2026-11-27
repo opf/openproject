@@ -72,11 +72,9 @@ module ITSM
 
       def create_work_package
         attributes = WorkPackageAttributes.from_email(email)
+        attributes = attributes.with(description: uploads.with_note(attributes.description))
 
-        WorkPackages::CreateService.new(user:).call(project:,
-                                                    **attributes.to_h,
-                                                    description: uploads.with_note(attributes.description),
-                                                    attachment_ids: uploads.ids)
+        WorkPackages::CreateService.new(user:).call(project:, **attributes.to_h, attachment_ids: uploads.ids)
       end
 
       def create_email_thread(work_package)
