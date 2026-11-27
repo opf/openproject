@@ -157,7 +157,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::VelocityChart, type: :component
   context "when the completed sprint has no dates" do
     let(:sprint) do
       build_stubbed(:sprint, :completed, project:, start_date: nil, finish_date: nil,
-                                         started_at: nil, completed_at: nil)
+                                         started_at: 2.weeks.ago, completed_at: 1.day.ago)
     end
 
     it "renders nothing" do

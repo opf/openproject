@@ -81,9 +81,7 @@ RSpec.describe "Sprint report page", :js, with_flag: :sprint_reports do
              project:,
              name: "Sprint 41",
              start_date: 20.days.ago,
-             finish_date: 10.days.ago,
-             started_at: 20.days.ago,
-             completed_at: 10.days.ago)
+             finish_date: 10.days.ago)
     end
 
     before { visit_sprint_report }
@@ -206,8 +204,7 @@ RSpec.describe "Sprint report page", :js, with_flag: :sprint_reports do
       context "when the sprint was executed over those dates" do
         shared_let(:sprint) do
           create(:sprint, :completed, project:, name: "Sprint 42",
-                                      start_date: 10.days.ago.to_date, finish_date: 3.days.ago.to_date,
-                                      started_at: 10.days.ago, completed_at: 3.days.ago)
+                                      start_date: 10.days.ago.to_date, finish_date: 3.days.ago.to_date)
         end
         shared_let(:sprint_goal) { create(:sprint_goal, sprint:, project:, text: "Add sprint goal widget") }
 
