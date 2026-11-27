@@ -35,7 +35,7 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint has been started but not completed, before the planned finish" do
     let(:sprint) do
-      build_stubbed(:sprint,
+      build_stubbed(:sprint, :active,
                     start_date: 10.days.ago.to_date,
                     finish_date: 4.days.from_now.to_date,
                     started_at: 7.days.ago)
@@ -56,10 +56,9 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint has been started but not completed, after the planned finish has passed" do
     let(:sprint) do
-      build_stubbed(:sprint,
+      build_stubbed(:sprint, :active,
                     start_date: 20.days.ago.to_date,
-                    finish_date: 5.days.ago.to_date,
-                    started_at: 20.days.ago)
+                    finish_date: 5.days.ago.to_date)
     end
 
     it "runs up to now rather than the stale planned finish date" do
@@ -77,10 +76,9 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint was completed before its finish date" do
     let(:sprint) do
-      build_stubbed(:sprint,
+      build_stubbed(:sprint, :completed,
                     start_date: 20.days.ago.to_date,
                     finish_date: 5.days.from_now.to_date,
-                    started_at: 20.days.ago,
                     completed_at: 1.day.ago)
     end
 
@@ -91,10 +89,9 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint was completed after its finish date" do
     let(:sprint) do
-      build_stubbed(:sprint,
+      build_stubbed(:sprint, :completed,
                     start_date: 20.days.ago.to_date,
                     finish_date: 5.days.ago.to_date,
-                    started_at: 20.days.ago,
                     completed_at: 1.day.ago)
     end
 
@@ -108,7 +105,7 @@ RSpec.describe Sprints::Timeframe do
     subject(:timeframe) { described_class.new(sprint, zone: ActiveSupport::TimeZone["Asia/Kolkata"]) }
 
     let(:sprint) do
-      build_stubbed(:sprint,
+      build_stubbed(:sprint, :active,
                     start_date: Date.new(2026, 10, 12),
                     finish_date: Date.new(2026, 10, 23),
                     started_at: Time.utc(2026, 10, 12, 20))
@@ -133,7 +130,7 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint has not started yet" do
     let(:sprint) do
-      build_stubbed(:sprint, start_date: 3.days.from_now.to_date, finish_date: 10.days.from_now.to_date)
+      build_stubbed(:sprint, :in_planning, start_date: 3.days.from_now.to_date, finish_date: 10.days.from_now.to_date)
     end
 
     it "falls back to the beginning of the planned start date" do
@@ -159,7 +156,7 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint has not been started although its planned start has passed" do
     let(:sprint) do
-      build_stubbed(:sprint, start_date: 3.days.ago.to_date, finish_date: 10.days.from_now.to_date)
+      build_stubbed(:sprint, :in_planning, start_date: 3.days.ago.to_date, finish_date: 10.days.from_now.to_date)
     end
 
     it "starts now, since it cannot have started any earlier" do
@@ -179,7 +176,7 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint has not been started although its planned start is today" do
     let(:sprint) do
-      build_stubbed(:sprint, start_date: Time.zone.today, finish_date: 10.days.from_now.to_date)
+      build_stubbed(:sprint, :in_planning, start_date: Time.zone.today, finish_date: 10.days.from_now.to_date)
     end
 
     it "starts now rather than at the beginning of the day" do
@@ -191,7 +188,7 @@ RSpec.describe Sprints::Timeframe do
 
   context "when the sprint was never started and its planned finish has passed" do
     let(:sprint) do
-      build_stubbed(:sprint, start_date: 20.days.ago.to_date, finish_date: 10.days.ago.to_date)
+      build_stubbed(:sprint, :in_planning, start_date: 20.days.ago.to_date, finish_date: 10.days.ago.to_date)
     end
 
     it "falls back to the beginning of the planned start date" do
@@ -216,7 +213,7 @@ RSpec.describe Sprints::Timeframe do
   end
 
   context "when the sprint has no dates planned" do
-    let(:sprint) { build_stubbed(:sprint, start_date: nil, finish_date: nil) }
+    let(:sprint) { build_stubbed(:sprint, :in_planning, start_date: nil, finish_date: nil) }
 
     it "is not reportable" do
       expect(timeframe).not_to be_reportable

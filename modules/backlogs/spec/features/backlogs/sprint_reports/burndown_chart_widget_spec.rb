@@ -52,7 +52,6 @@ RSpec.describe "Burndown chart widget", :js, with_flag: :sprint_reports do
              project:,
              name: "Sprint 42",
              start_date: Date.yesterday,
-             started_at: 1.day.ago,
              finish_date: Date.tomorrow)
     end
     shared_let(:work_package) { create(:work_package, project:, sprint:, story_points: 3) }
@@ -77,7 +76,6 @@ RSpec.describe "Burndown chart widget", :js, with_flag: :sprint_reports do
              project:,
              name: "Sprint 42",
              start_date: Date.yesterday,
-             started_at: 1.day.ago,
              finish_date: Date.tomorrow)
     end
 

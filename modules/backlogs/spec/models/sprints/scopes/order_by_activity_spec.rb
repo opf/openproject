@@ -97,8 +97,7 @@ RSpec.describe Sprints::Scopes::OrderByActivity do
                                                start_date: Date.new(2025, 10, 1), finish_date: Date.new(2025, 10, 31),
                                                started_at: Time.zone.local(2025, 10, 20, 9))
     started_between = create(:sprint, :completed, project:, name: "Started between",
-                                                  start_date: Date.new(2025, 10, 10), finish_date: Date.new(2025, 10, 31),
-                                                  started_at: Time.zone.local(2025, 10, 10, 9))
+                                                  start_date: Date.new(2025, 10, 10), finish_date: Date.new(2025, 10, 31))
 
     expect(Sprint.order_by_activity.where(id: [started_late, started_between])).to eq([started_between, started_late])
   end

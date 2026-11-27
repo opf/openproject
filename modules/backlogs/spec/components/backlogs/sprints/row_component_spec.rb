@@ -264,15 +264,6 @@ RSpec.describe Backlogs::Sprints::RowComponent, type: :component do
         expect(rendered_component).to have_element(:time, datetime: "2025-01-29")
         expect(rendered_component).to have_css(".finish_date", text: "(planned)")
       end
-
-      context "without a start timestamp" do
-        let(:started_at) { nil }
-
-        it "falls back to the planned start" do
-          expect(rendered_component).to have_element(:time, datetime: "2025-01-15")
-          expect(rendered_component).to have_css(".start_date", text: "(planned)")
-        end
-      end
     end
 
     context "when the sprint is completed" do

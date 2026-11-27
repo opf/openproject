@@ -53,7 +53,6 @@ RSpec.describe "Created vs resolved chart widget", :js, with_ee: %i[sprint_repor
              project:,
              name: "Sprint 42",
              start_date: Date.yesterday,
-             started_at: 1.day.ago,
              finish_date: Date.tomorrow)
     end
     shared_let(:work_package) { create(:work_package, project:, sprint:) }
