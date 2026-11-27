@@ -11,3 +11,11 @@ We have the following environments for your convenience:
 
 This setup pulls up an OpenProject with a PostgreSQL backend. The setup starts the backend and the frontend as separate
 processes in a `screen` each, which you can reconnect using `screen -x frontend|backend`.
+
+## All external features (`/.devcontainer/all/devcontainer.json`)
+
+On top of the minimal setup, this pulls up Traefik, Keycloak, SquashTM and a RustFS S3 storage, and runs OpenProject
+in the BIM edition with the IFC conversion tools installed. A background worker runs in `screen -x worker`.
+
+Attachments are stored in the `openproject` bucket on RustFS and uploaded directly from the browser via
+`https://s3.localhost`. The RustFS console is available at `https://s3console.localhost` (`admin` / `openproject`).

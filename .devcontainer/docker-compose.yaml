@@ -76,9 +76,14 @@ services:
       POSTGRES_USER: openproject
       POSTGRES_PASSWORD: openproject
       POSTGRES_DB: openproject
+    volumes:
+      - postgresql-data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 30s
+
+volumes:
+  postgresql-data:

@@ -4,6 +4,7 @@ set -euo pipefail
 
 screen -dmS backend bundle exec rails server -u puma -b 0.0.0.0
 screen -dmS frontend npm run serve
+screen -dmS worker bundle exec good_job start
 
 cat <<EOF
 
@@ -31,10 +32,11 @@ You can then open OpenProject in your browser:
 
 You will get a certificate warning on this host, that is normal.
 
-If you need to see the backend or frontend logs, enter:
+If you need to see the backend, frontend or worker logs, enter:
 
   screen -x backend
   screen -x frontend
+  screen -x worker
 
 You can exit the screen with Ctrl+A+D.
 
