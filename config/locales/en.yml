@@ -1702,7 +1702,6 @@ en:
       connection_check:
         authorization:
           administrator: "Jira administrator"
-          credentials_accepted: "Credentials accepted"
           header: "Authorization"
         configuration:
           credentials_present: "Credentials"
@@ -1722,9 +1721,11 @@ en:
           basic_auth_password_missing: "No password is entered for basic auth."
           basic_auth_required: "The Jira Migrator needs basic auth for Jira %{version}. Select basic auth and enter the username and password of a Jira administrator."
           basic_auth_username_missing: "No username is entered for basic auth."
-          credentials_rejected: "Jira rejected the credentials. Check that they are correct and have not expired."
+          captcha_challenge: "Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again."
+          forbidden: "Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead."
           invalid_response: "The server at this URL did not answer with JSON. Check the URL."
           invalid_url: "Enter a valid URL that starts with http:// or https://."
+          no_application_access: "The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access."
           not_administrator: "The Jira user behind these credentials is not a Jira administrator. Use the credentials of a Jira administrator."
           not_found: "The server at this URL has no Jira API. Check the URL."
           not_jira: "The server at this URL did not answer like Jira. Check the URL."
@@ -1735,6 +1736,7 @@ en:
             network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable
             and restart OpenProject.
           timeout: "Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server."
+          unauthorized: "Jira rejected the credentials. Check that they are correct and have not expired."
           unexpected_error: "Jira answered in a way OpenProject did not expect. Check that the URL points to Jira."
           unknown_version: "OpenProject could not determine the Jira version. The import might not work as expected. Proceed at your own risk."
           unreachable: "Jira could not be reached. Check the URL and that OpenProject can reach the Jira server."
@@ -1744,6 +1746,7 @@ en:
         not_checked: "Not checked yet."
         server:
           auth_method_supported: "Authentication method"
+          credentials_accepted: "Credentials accepted"
           header: "Jira server"
           reachable: "Server reachable"
           responds_as_jira: "Responds as Jira"

@@ -39,8 +39,8 @@ RSpec.describe Import::Jiras::Validators::AuthorizationValidator, :webmock do
   def stub_permissions = stub_request(:get, "#{url}/rest/api/2/mypermissions")
 
   context "when the Jira user is an administrator" do
-    it "passes every check" do
-      expect(results).to eq([%i[credentials_accepted success], %i[administrator success]])
+    it "passes the administrator check" do
+      expect(results).to eq([%i[administrator success]])
     end
   end
 
@@ -48,33 +48,31 @@ RSpec.describe Import::Jiras::Validators::AuthorizationValidator, :webmock do
     let(:administrator) { false }
 
     it "fails the administrator check" do
-      expect(results).to eq([%i[credentials_accepted success], %i[administrator failure not_administrator]])
+      expect(results).to eq([%i[administrator failure not_administrator]])
     end
   end
 
-  [401, 403].each do |status|
-    context "when Jira rejects the credentials with #{status}" do
-      before { stub_permissions.to_return(status:) }
+  context "when Jira rejects the credentials" do
+    before { stub_permissions.to_return(status: 401) }
 
-      it "fails the credentials check and skips the administrator check" do
-        expect(results).to eq([%i[credentials_accepted failure credentials_rejected], %i[administrator skipped]])
-      end
+    it "fails the administrator check" do
+      expect(results).to eq([%i[administrator failure unauthorized]])
     end
   end
 
   context "when Jira answers with something other than JSON" do
     before { stub_permissions.to_return(status: 200, body: "<html></html>") }
 
-    it "fails the credentials check" do
-      expect(results).to eq([%i[credentials_accepted failure invalid_response], %i[administrator skipped]])
+    it "fails the administrator check" do
+      expect(results).to eq([%i[administrator failure invalid_response]])
     end
   end
 
   context "when Jira answers with a server error" do
     before { stub_permissions.to_return(status: 500) }
 
-    it "fails the credentials check" do
-      expect(described_class.call(jira)[:credentials_accepted])
+    it "fails the administrator check" do
+      expect(described_class.call(jira)[:administrator])
         .to have_attributes(state: :failure, code: :api_error, context: { status: "500" })
     end
   end
@@ -82,8 +80,8 @@ RSpec.describe Import::Jiras::Validators::AuthorizationValidator, :webmock do
   context "when Jira cannot be reached" do
     before { stub_permissions.to_raise(Errno::ECONNREFUSED) }
 
-    it "fails the credentials check" do
-      expect(results).to eq([%i[credentials_accepted failure unreachable], %i[administrator skipped]])
+    it "fails the administrator check" do
+      expect(results).to eq([%i[administrator failure unreachable]])
     end
   end
 end

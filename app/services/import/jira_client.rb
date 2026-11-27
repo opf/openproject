@@ -85,9 +85,10 @@ module Import
         x-ratelimit-reset
       ].freeze
 
-      def initialize(message, status:, response_body:, response_headers:)
+      def initialize(message, status:, response_body:, response_headers:, reason: nil)
         super(message)
         @status = status
+        @reason = reason
         # Net::HTTP returns bodies as BINARY, whatever charset the response declares.
         @response_body = response_body.to_s.dup.force_encoding(Encoding::UTF_8).scrub
         @response_headers = response_headers.slice(*SAFE_RESPONSE_HEADERS)
@@ -102,8 +103,11 @@ module Import
       end
 
       def reason
+        return @reason if @reason
+
         case status
-        when 401, 403 then :credentials_rejected
+        when 401 then :unauthorized
+        when 403 then :forbidden
         when 404 then :not_found
         else :api_error
         end
@@ -111,6 +115,10 @@ module Import
 
       def context = { status: status.to_s }
     end
+
+    class UnauthorizedError < ApiError; end
+
+    class ForbiddenError < ApiError; end
 
     # Raised when this Jira version does not provide the requested REST path at all, so we
     # can fall back to another route instead of failing the import.
@@ -165,6 +173,10 @@ module Import
         "Accept" => "application/json",
         "Authorization" => auth_header
       }
+    end
+
+    def myself
+      get("/rest/api/2/myself")
     end
 
     def mypermissions
@@ -542,12 +554,40 @@ module Import
       if response.is_a?(Net::HTTPSuccess)
         parse_json(response)
       else
-        raise ApiError.new(
+        raise api_error_class(response).new(
           I18n.t("admin.jira.client.#{status}_error", status:, default: :"admin.jira.client.api_error"),
           status:,
           response_body: response.body,
-          response_headers: response.to_hash
+          response_headers: response.to_hash,
+          reason: detected_reason(response)
         )
+      end
+    end
+
+    def api_error_class(response)
+      case response
+      when Net::HTTPUnauthorized then UnauthorizedError
+      when Net::HTTPForbidden then ForbiddenError
+      else ApiError
+      end
+    end
+
+    def detected_reason(response)
+      if captcha_challenge?(response)
+        :captcha_challenge
+      elsif no_application_access?(response)
+        :no_application_access
+      end
+    end
+
+    def captcha_challenge?(response)
+      response["X-Authentication-Denied-Reason"].to_s.start_with?("CAPTCHA_CHALLENGE")
+    end
+
+    def no_application_access?(response)
+      case response
+      when Net::HTTPUnauthorized then response["X-Seraph-LoginReason"] == "AUTHORISATION_FAILED"
+      when Net::HTTPForbidden then response["X-AUSERNAME"].present?
       end
     end
 

@@ -121,13 +121,13 @@ The panel shows the result as a report with three groups of checks:
 | Configuration | Jira URL              | The URL starts with `http://` or `https://`.                              |
 | Configuration | Credentials           | The credentials of the chosen authentication method are filled in.        |
 | Jira server   | Server reachable      | OpenProject can reach a server at the URL.                                |
+| Jira server   | Credentials accepted  | Jira accepts the credentials.                                             |
 | Jira server   | Responds as Jira      | The server answers with Jira's server information.                        |
 | Jira server   | Supported version     | The Jira version is one of the supported versions.                        |
 | Jira server   | Authentication method | The authentication method works with this Jira version.                   |
-| Authorization | Credentials accepted  | Jira accepts the credentials.                                             |
 | Authorization | Jira administrator    | The Jira user behind the credentials is a Jira administrator.             |
 
-The checks after a failed check are skipped, and the groups after a failed group do not run. When Jira only answers to accepted credentials, the remaining checks of the _Jira server_ group are skipped and the _Authorization_ group reports the credentials.
+The checks after a failed check are skipped, and the groups after a failed group do not run.
 
 A check can also end with a warning. A warning does not stop the other checks, and you can continue at your own risk. _Supported version_ warns when the Jira version is not supported or cannot be determined.
 
@@ -152,7 +152,10 @@ A failed check shows one of these error codes:
 | `ERR_NOT_JIRA`                      | The server at the URL did not answer like Jira. Check the URL.                                 |
 | `ERR_API_ERROR`                     | Jira answered with an unexpected HTTP status. Check the URL and that Jira is running.          |
 | `ERR_BASIC_AUTH_REQUIRED`           | Jira 8 does not work with a personal access token. Use basic auth instead.                     |
-| `ERR_CREDENTIALS_REJECTED`          | Check that the credentials are correct and have not expired.                                   |
+| `ERR_UNAUTHORIZED`                  | Check that the credentials are correct and have not expired.                                   |
+| `ERR_FORBIDDEN`                     | If basic auth is disabled in Jira, use a personal access token instead.                        |
+| `ERR_NO_APPLICATION_ACCESS`         | Use the credentials of a Jira administrator who has application access.                        |
+| `ERR_CAPTCHA_CHALLENGE`             | Log in to Jira in a browser as this user to solve the CAPTCHA, then run the check again.       |
 | `ERR_NOT_ADMINISTRATOR`             | Use the credentials of a Jira administrator.                                                   |
 | `ERR_UNEXPECTED_ERROR`              | Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.          |
 
