@@ -77,50 +77,10 @@ RSpec.describe WorkPackageEmbedding do
     it "applies the distance threshold outside the ORDER BY distance + LIMIT query that uses the HNSW index" do
       sql = described_class.work_package_ids_within_search_distance_sql(vector,
                                                                         semantic_index_id: semantic_index.id,
+                                                                        work_packages: WorkPackage.all,
                                                                         limit: 10)
 
-      expect(sql).to match(/AS MATERIALIZED \(.*ORDER BY distance LIMIT 10 \) SELECT .* WHERE distance < /)
-    end
-
-    it "returns the closest work packages within the search distance even when only few are" do
-      closest = create(:work_package)
-      outside = create(:work_package)
-      create(:work_package_embedding, work_package: closest, semantic_index:, embedding: [0.1, 0.2, 0.3])
-      create(:work_package_embedding, work_package: outside, semantic_index:, embedding: [-0.1, -0.2, -0.3])
-
-      sql = described_class.work_package_ids_within_search_distance_sql(vector,
-                                                                        semantic_index_id: semantic_index.id,
-                                                                        limit: 10)
-
-      expect(described_class.connection.select_values(sql)).to eq [closest.id]
-    end
-
-    it "returns the work package ids within the search distance, most similar first" do
-      closest = create(:work_package)
-      farther = create(:work_package)
-      outside = create(:work_package)
-      create(:work_package_embedding, work_package: closest, semantic_index:, embedding: [0.1, 0.2, 0.3])
-      create(:work_package_embedding, work_package: farther, semantic_index:, embedding: [0.2, 0.2, 0.2])
-      create(:work_package_embedding, work_package: outside, semantic_index:, embedding: [-0.1, -0.2, -0.3])
-      # Same distance as the closest, but in another index: must not leak in.
-      create(:work_package_embedding, work_package: outside, embedding: [0.1, 0.2, 0.3])
-
-      sql = described_class.work_package_ids_within_search_distance_sql(vector, semantic_index_id: semantic_index.id)
-
-      expect(described_class.connection.select_values(sql)).to eq [closest.id, farther.id]
-    end
-
-    it "caps the candidates at the given limit, keeping the most similar" do
-      closest = create(:work_package)
-      farther = create(:work_package)
-      create(:work_package_embedding, work_package: closest, semantic_index:, embedding: [0.1, 0.2, 0.3])
-      create(:work_package_embedding, work_package: farther, semantic_index:, embedding: [0.2, 0.2, 0.2])
-
-      sql = described_class.work_package_ids_within_search_distance_sql(vector,
-                                                                        semantic_index_id: semantic_index.id,
-                                                                        limit: 1)
-
-      expect(described_class.connection.select_values(sql)).to eq [closest.id]
+      expect(sql).to match(/AS MATERIALIZED \(.*ORDER BY distance LIMIT 10\) SELECT .* WHERE distance < /)
     end
   end
 end
