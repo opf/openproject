@@ -26,7 +26,7 @@
 //++
 
 import 'reflect-metadata';
-import { Type } from '@angular/core';
+import { Injector, Type } from '@angular/core';
 import { debugLog } from 'core-app/shared/helpers/debug_output';
 import { createCustomElement, NgElementConfig } from '@angular/elements';
 
@@ -38,4 +38,66 @@ export function registerCustomElement(name:string, component:Type<unknown>, conf
   }
 
   customElements.define(name, wrappedElement);
+}
+
+export interface CustomElementRegistration {
+  name:string;
+  component:Type<unknown>;
+}
+
+/**
+ * Registers only the custom elements actually present in the DOM right now, and
+ * defers the rest until they first appear. Most pages only ever render a handful
+ * of the given tags, so eagerly wrapping every component in an Angular element
+ * (an expensive operation) is unnecessary work on every page load.
+ *
+ * Angular bootstrap (and thus this function) runs exactly once per browser tab -
+ * later Turbo navigations swap `document.body` without re-running it (see
+ * `turbo-angular-wrapper.ts`) - so a `MutationObserver` is kept as a correctness
+ * requirement, not just an optimization, to catch a tag seen for the first time
+ * on a later page.
+ */
+export function registerCustomElementsOnDemand(registrations:readonly CustomElementRegistration[], injector:Injector) {
+  const pending = new Map(registrations.map((registration) => [registration.name, registration.component]));
+  const selector = registrations.map((registration) => registration.name).join(',');
+
+  const registerIfPending = (name:string) => {
+    const component = pending.get(name);
+    if (!component) {
+      return;
+    }
+
+    registerCustomElement(name, component, { injector });
+    pending.delete(name);
+  };
+
+  document
+    .body
+    .querySelectorAll<HTMLElement>(selector)
+    .forEach((el) => registerIfPending(el.tagName.toLowerCase()));
+
+  if (pending.size === 0) {
+    return;
+  }
+
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      mutation.addedNodes.forEach((node) => {
+        if (!(node instanceof HTMLElement)) {
+          return;
+        }
+
+        registerIfPending(node.tagName.toLowerCase());
+        node
+          .querySelectorAll<HTMLElement>(selector)
+          .forEach((el) => registerIfPending(el.tagName.toLowerCase()));
+      });
+    });
+
+    if (pending.size === 0) {
+      observer.disconnect();
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
 }
