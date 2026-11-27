@@ -54,9 +54,7 @@ module WorkPackageTypes
       scope = scope.with_own_or_variant_name_like(params[:query]) if params[:query].present?
       scope = scope.with_migrated_variants if admin_types_migration_filter?
 
-      scope
-        .page(page_param)
-        .per_page(per_page_param)
+      paginate_within_bounds(scope)
     end
 
     def admin_types_page_args
