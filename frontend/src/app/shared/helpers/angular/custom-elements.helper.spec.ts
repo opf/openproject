@@ -27,7 +27,7 @@
 
 import { Component, Injector } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { registerCustomElementsOnDemand } from './custom-elements.helper';
+import { registerCustomElementsOnDemand, registerLazyCustomElementsOnDemand } from './custom-elements.helper';
 
 // A trivial standalone component just to give createCustomElement() valid
 // component metadata to reflect on - its selector and template are irrelevant,
@@ -115,5 +115,50 @@ describe('registerCustomElementsOnDemand', () => {
     expect(() => {
       container.innerHTML += '<div></div>';
     }).not.toThrow();
+  });
+});
+
+describe('registerLazyCustomElementsOnDemand', () => {
+  let injector:Injector;
+  let container:HTMLElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({}).compileComponents();
+    injector = TestBed.inject(Injector);
+    container = document.createElement('div');
+    document.body.appendChild(container);
+  });
+
+  afterEach(() => {
+    container.remove();
+  });
+
+  it('loads and registers a tag already present in the DOM', async () => {
+    container.innerHTML = '<op-test-lazy-present-a></op-test-lazy-present-a>';
+
+    registerLazyCustomElementsOnDemand(
+      [{ name: 'op-test-lazy-present-a', loadComponent: () => Promise.resolve(StubComponent) }],
+      injector,
+    );
+    expect(customElements.get('op-test-lazy-present-a')).toBeUndefined();
+
+    await settle();
+    expect(customElements.get('op-test-lazy-present-a')).toBeDefined();
+  });
+
+  it('loads and registers a tag added to the DOM later', async () => {
+    registerLazyCustomElementsOnDemand(
+      [{ name: 'op-test-lazy-later-a', loadComponent: () => Promise.resolve(StubComponent) }],
+      injector,
+    );
+
+    container.innerHTML = '<op-test-lazy-later-a></op-test-lazy-later-a>';
+    // One extra hop beyond settle()'s own two: the MutationObserver callback
+    // itself consumes a microtask checkpoint before loadComponent()'s promise
+    // can resolve and run its own .then().
+    await settle();
+    await settle();
+
+    expect(customElements.get('op-test-lazy-later-a')).toBeDefined();
   });
 });

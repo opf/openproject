@@ -84,7 +84,7 @@ import { OpUploadService } from 'core-app/core/upload/upload.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { FogUploadService } from 'core-app/core/upload/fog-upload.service';
 import { LocalUploadService } from 'core-app/core/upload/local-upload.service';
-import { registerCustomElementsOnDemand } from 'core-app/shared/helpers/angular/custom-elements.helper';
+import { registerCustomElementsOnDemand, registerLazyCustomElementsOnDemand } from 'core-app/shared/helpers/angular/custom-elements.helper';
 import {
   EmbeddedTablesMacroComponent,
 } from 'core-app/features/work-packages/components/wp-table/embedded/embedded-tables-macro.component';
@@ -208,15 +208,6 @@ import { WorkPackageFullCreateEntryComponent } from 'core-app/features/work-pack
 import { WorkPackageFullViewEntryComponent } from 'core-app/features/work-packages/routing/wp-full-view/wp-full-view-entry.component';
 import { WorkPackageViewPageEntryComponent } from 'core-app/features/work-packages/routing/wp-view-page/wp-view-page-entry.component';
 import { MyPageComponent } from './features/my-page/my-page.component';
-import { DashboardComponent } from './features/overview/dashboard.component';
-import { BurndownChartComponent } from './features/backlogs/burndown-chart.component';
-import { BurnupChartComponent } from './features/backlogs/burnup-chart.component';
-import { CreatedResolvedComponent } from './features/backlogs/created-resolved-chart.component';
-import { VelocityChartComponent } from './features/backlogs/velocity-chart.component';
-import { SprintWorkPackageGraphComponent } from './features/backlogs/sprint-work-package-graph.component';
-import { BudgetByCostTypeComponent } from './shared/components/budget-graphs/overview/budget-by-cost-type.component';
-import { ActualCostsComponent } from './shared/components/budget-graphs/overview/actual-costs.component';
-import { ProjectTimelineGraphComponent } from './shared/components/project-timeline-graph/project-timeline-graph.component';
 
 export function initializeServices(injector:Injector) {
   return () => {
@@ -428,15 +419,21 @@ export class OpenProjectModule implements DoBootstrap {
       { name: 'opce-zen-mode-toggle-button', component: ZenModeButtonComponent },
       { name: 'opce-colors-autocompleter', component: ColorsAutocompleterComponent },
       { name: 'opce-my-page', component: MyPageComponent },
-      { name: 'opce-dashboard', component: DashboardComponent },
-      { name: 'opce-burndown-chart', component: BurndownChartComponent },
-      { name: 'opce-burnup-chart', component: BurnupChartComponent },
-      { name: 'opce-created-resolved-chart', component: CreatedResolvedComponent },
-      { name: 'opce-velocity-chart', component: VelocityChartComponent },
-      { name: 'opce-sprint-work-package-graph', component: SprintWorkPackageGraphComponent },
-      { name: 'opce-budget-by-cost-type', component: BudgetByCostTypeComponent },
-      { name: 'opce-actual-costs', component: ActualCostsComponent },
-      { name: 'opce-project-timeline-graph', component: ProjectTimelineGraphComponent },
+      ],
+      injector,
+    );
+
+    registerLazyCustomElementsOnDemand(
+      [
+        { name: 'opce-dashboard', loadComponent: () => import('core-app/features/overview/dashboard.component').then((m) => m.DashboardComponent) },
+        { name: 'opce-burndown-chart', loadComponent: () => import('core-app/features/backlogs/burndown-chart.component').then((m) => m.BurndownChartComponent) },
+        { name: 'opce-burnup-chart', loadComponent: () => import('core-app/features/backlogs/burnup-chart.component').then((m) => m.BurnupChartComponent) },
+        { name: 'opce-created-resolved-chart', loadComponent: () => import('core-app/features/backlogs/created-resolved-chart.component').then((m) => m.CreatedResolvedComponent) },
+        { name: 'opce-velocity-chart', loadComponent: () => import('core-app/features/backlogs/velocity-chart.component').then((m) => m.VelocityChartComponent) },
+        { name: 'opce-sprint-work-package-graph', loadComponent: () => import('core-app/features/backlogs/sprint-work-package-graph.component').then((m) => m.SprintWorkPackageGraphComponent) },
+        { name: 'opce-budget-by-cost-type', loadComponent: () => import('core-app/shared/components/budget-graphs/overview/budget-by-cost-type.component').then((m) => m.BudgetByCostTypeComponent) },
+        { name: 'opce-actual-costs', loadComponent: () => import('core-app/shared/components/budget-graphs/overview/actual-costs.component').then((m) => m.ActualCostsComponent) },
+        { name: 'opce-project-timeline-graph', loadComponent: () => import('core-app/shared/components/project-timeline-graph/project-timeline-graph.component').then((m) => m.ProjectTimelineGraphComponent) },
       ],
       injector,
     );
