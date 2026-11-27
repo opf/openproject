@@ -103,8 +103,7 @@ RSpec.describe "Work package graph widget", :js, with_flag: :sprint_reports do
   context "when the sprint has been completed" do
     shared_let(:completed_sprint) do
       create(:sprint, :completed, project:, name: "Sprint 40",
-                                  start_date: 10.days.ago.to_date, finish_date: 3.days.ago.to_date,
-                                  started_at: 10.days.ago, completed_at: 3.days.ago)
+                                  start_date: 10.days.ago.to_date, finish_date: 3.days.ago.to_date)
     end
 
     shared_let(:reopened_work_package) do

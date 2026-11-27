@@ -38,6 +38,8 @@ RSpec.describe Backlogs::Sprints::UpdateContract do
                   name: sprint_name,
                   project: sprint_project,
                   start_date: sprint_start_date,
-                  finish_date: sprint_finish_date)
+                  finish_date: sprint_finish_date,
+                  started_at: sprint_started_at,
+                  completed_at: sprint_completed_at)
   end
 end

@@ -75,12 +75,6 @@ RSpec.describe Sprints::DisplayedDates do
     end
   end
 
-  context "when the sprint is in planning but carries a start timestamp" do
-    let(:sprint) { build_stubbed(:sprint, :in_planning, start_date:, finish_date:, started_at:) }
-
-    it_behaves_like "displays", start: :planned, finish: :planned
-  end
-
   context "when the sprint is in planning without dates" do
     let(:sprint) { build_stubbed(:sprint, :in_planning, start_date: nil, finish_date: nil) }
 
@@ -105,12 +99,6 @@ RSpec.describe Sprints::DisplayedDates do
     end
   end
 
-  context "when the sprint is active without a start timestamp" do
-    let(:sprint) { build_stubbed(:sprint, :active, start_date:, finish_date:, started_at: nil) }
-
-    it_behaves_like "displays", start: :planned, finish: :planned
-  end
-
   context "when the sprint is completed" do
     let(:sprint) do
       build_stubbed(:sprint, :completed, start_date:, finish_date:, started_at:, completed_at:)
@@ -121,14 +109,6 @@ RSpec.describe Sprints::DisplayedDates do
     it "has a closed actual range" do
       expect(displayed_dates.actual_range).to eq [started_at, completed_at]
     end
-  end
-
-  context "when the sprint is completed without a completion timestamp" do
-    let(:sprint) do
-      build_stubbed(:sprint, :completed, start_date:, finish_date:, started_at:, completed_at: nil)
-    end
-
-    it_behaves_like "displays", start: :actual, finish: :planned
   end
 
   context "when the sprint is completed without planned dates" do

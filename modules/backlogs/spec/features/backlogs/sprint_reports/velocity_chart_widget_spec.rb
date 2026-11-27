@@ -44,17 +44,14 @@ RSpec.describe "Velocity chart widget", :js, with_flag: :sprint_reports do
            project:,
            name: "Sprint 1",
            start_date: 4.weeks.ago.to_date,
-           finish_date: 2.weeks.ago.to_date,
-           started_at: 4.weeks.ago,
-           completed_at: 2.weeks.ago)
+           finish_date: 2.weeks.ago.to_date)
   end
   shared_let(:sprint) do
     create(:sprint, :active,
            project:,
            name: "Sprint 2",
            start_date: 1.week.ago.to_date,
-           finish_date: 1.week.from_now.to_date,
-           started_at: 1.week.ago)
+           finish_date: 1.week.from_now.to_date)
   end
 
   current_user { user }
