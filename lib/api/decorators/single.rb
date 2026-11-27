@@ -111,13 +111,25 @@ module API
         true
       end
 
-      def to_json(*)
-        # In case of dynamically created classes like custom field injected subclasses.
+      def to_json(options = {})
         class_name = self.class.name.presence || self.class.superclass.name
 
         TRACER.in_span("#{class_name} to_json") do
-          super
+          super(options.merge(to_json_option_extras))
         end
+      end
+
+      # Meant to be overloaded by a subclass. MUST be a hash. Will be passed
+      # to #to_json.
+      def to_json_option_extras
+        {}
+      end
+
+      # Only used by CachedRepresenter to construct a cache key. Currently
+      # only overloaded by ExcludableProperty. This is here to make the load
+      # order of concerns irrelevant.
+      def expanded_exclusions
+        []
       end
     end
   end
