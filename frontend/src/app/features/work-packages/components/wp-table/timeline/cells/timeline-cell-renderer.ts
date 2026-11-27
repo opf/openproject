@@ -103,9 +103,7 @@ export class TimelineCellRenderer {
     this.ganttChartRowHeight = +getCSSVariable('--table-timeline--row-height').replace('px', '');
   }
 
-  public get type():string {
-    return 'bar';
-  }
+  public readonly type:string = 'bar';
 
   public canMoveDates(wp:WorkPackageResource):boolean {
     const schema = this.schemaCache().of(wp);
