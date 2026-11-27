@@ -27,16 +27,10 @@
       </div>
     }
     @if (showHiddenListWarning) {
-      <span class="boards-list--tooltip">
-        <i id="boards-list--warning" class="icon icon-attention"></i>
-        <tool-tip
-          class="sr-only position-absolute"
-          popover="manual"
-          for="boards-list--warning"
-          id="boards-list--warning-tooltip"
-          data-direction="s"
-        >{{ text.hiddenListWarning }}</tool-tip>
-      </span>
+      <p class="boards-list--hidden-warning">
+        <svg alert-icon size="small" class="boards-list--hidden-warning-icon"></svg>
+        <span [textContent]="text.hiddenListWarning"></span>
+      </p>
     }
     @if (board.editable) {
       <div class="boards-list--add-item -no-text-select"
