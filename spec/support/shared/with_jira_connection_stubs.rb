@@ -34,6 +34,10 @@ RSpec.shared_context "with Jira connection stubs" do
   let(:administrator) { true }
   let(:server_info) { { "version" => "10.3.0" } }
   let(:json_headers) { { "Content-Type" => "application/json" } }
+  let!(:myself_request) do
+    stub_request(:get, "#{url}/rest/api/2/myself")
+      .to_return(status: 200, body: { "name" => "jira_user" }.to_json, headers: json_headers)
+  end
   let!(:server_info_request) do
     stub_request(:get, "#{url}/rest/api/2/serverInfo")
       .to_return(status: 200, body: server_info.to_json, headers: json_headers)

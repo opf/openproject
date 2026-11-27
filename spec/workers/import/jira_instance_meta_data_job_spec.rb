@@ -43,6 +43,7 @@ RSpec.describe Import::JiraInstanceMetaDataJob do
     allow(Import::JiraImportStateMachine).to receive(:enqueued_job_id).and_return("stubbed-job-id")
     allow(Import::JiraClient).to receive(:new).and_return(jira_client)
     allow(jira_client).to receive_messages(
+      myself: { "name" => "jira_user" },
       administrator?: administrator,
       issue_types_count: 3,
       statuses_count: 4,

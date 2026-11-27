@@ -170,11 +170,11 @@ RSpec.describe "Jira instance configuration", :js do
       click_on "Save configuration"
 
       expect(page).to have_text(I18n.t(:notice_successful_update))
-      expect(server_info_request).not_to have_been_requested
+      expect(myself_request).not_to have_been_requested
     end
 
     context "when Jira rejects the credentials" do
-      before { stub_request(:get, "#{url}/rest/api/2/mypermissions").to_return(status: 401) }
+      before { stub_request(:get, "#{url}/rest/api/2/myself").to_return(status: 401) }
 
       it "checks the form values in the side panel without saving them" do
         visit new_admin_import_jira_path
@@ -186,7 +186,7 @@ RSpec.describe "Jira instance configuration", :js do
         click_on "Test Connection"
 
         expect(page).to have_text("Checked the values in the form. They are not saved yet.")
-        expect(page).to have_text("ERR_CREDENTIALS_REJECTED")
+        expect(page).to have_text("ERR_UNAUTHORIZED")
         expect(page).to have_button("Test Connection", disabled: false)
         expect(Import::Jira.count).to eq(0)
       end
@@ -198,7 +198,7 @@ RSpec.describe "Jira instance configuration", :js do
         visit edit_admin_import_jira_path(jira)
 
         expect(page).to have_text("Last check:")
-        expect(page).to have_text("ERR_CREDENTIALS_REJECTED")
+        expect(page).to have_text("ERR_UNAUTHORIZED")
       end
 
       it "checks the stored configuration from the edit form" do
@@ -208,7 +208,7 @@ RSpec.describe "Jira instance configuration", :js do
         click_on "Test Connection"
 
         expect(page).to have_text("Checked the values in the form. They are not saved yet.")
-        expect(page).to have_text("ERR_CREDENTIALS_REJECTED")
+        expect(page).to have_text("ERR_UNAUTHORIZED")
       end
 
       it "saves a new configuration and shows the failed check on its edit form" do
@@ -224,7 +224,7 @@ RSpec.describe "Jira instance configuration", :js do
         end
         expect(page).to have_current_path(edit_admin_import_jira_path(Import::Jira.sole))
         expect(page).to have_text("Last check:")
-        expect(page).to have_text("ERR_CREDENTIALS_REJECTED")
+        expect(page).to have_text("ERR_UNAUTHORIZED")
       end
 
       context "when saving a changed URL" do
@@ -241,7 +241,7 @@ RSpec.describe "Jira instance configuration", :js do
 
           expect(page).to have_no_modal "Connection check failed"
           expect(page).to have_current_path(edit_admin_import_jira_path(jira))
-          expect(page).to have_text("ERR_CREDENTIALS_REJECTED")
+          expect(page).to have_text("ERR_UNAUTHORIZED")
         end
 
         it "goes to the configuration page when continuing anyway" do

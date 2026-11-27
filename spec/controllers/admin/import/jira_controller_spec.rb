@@ -606,7 +606,7 @@ RSpec.describe Admin::Import::JiraController do
         test_connection(form_values.merge(url: "ftp://jira.example.com"))
 
         expect(response.body).to include("ERR_INVALID_URL")
-        expect(server_info_request).not_to have_been_requested
+        expect(myself_request).not_to have_been_requested
       end
     end
 

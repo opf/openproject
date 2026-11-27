@@ -95,6 +95,7 @@ extend-ignore-identifiers-re = [
   "^readonly_default_exlusive$", # i18n key
   "^start_colum$", # spec slices a non-existent attribute; follow-up
   "^sur_name$", # SAML attribute name
+  "^AUTHORISATION_FAILED$", # Jira's X-Seraph-LoginReason header value
   "^text_notificiation_invited$", # i18n key
   "^scim_jwt_authetication_method$", # static link key
   "^selectInputOnInitalFocus$", # public component method; follow-up
