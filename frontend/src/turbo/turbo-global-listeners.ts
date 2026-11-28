@@ -39,11 +39,7 @@ import {
 } from 'core-app/core/setup/globals/global-listeners/setup-server-response';
 import { canonicalizeWorkPackageIdInUrl } from 'core-app/core/setup/globals/canonicalize-work-package-id-in-url';
 import { hideElement } from 'core-app/shared/helpers/dom-helpers';
-import {
-  isOpenProjectCustomElement,
-  refreshAttributeInputs,
-  refreshOpenProjectCustomElement,
-} from './openproject-custom-element';
+import { isOpenProjectCustomElement, refreshAttributeInputs } from './openproject-custom-element';
 
 export function addTurboGlobalListeners(target:Document = document, signal?:AbortSignal) {
   const runOnRenderAndLoad = () => {
@@ -110,7 +106,6 @@ export function addTurboGlobalListeners(target:Document = document, signal?:Abor
 
     // Angular renders the children into light DOM, which a morph would replace with the server's empty element.
     event.preventDefault();
-    refreshOpenProjectCustomElement(element, newElement);
     refreshAttributeInputs(element, newElement);
   }, { signal });
 }
