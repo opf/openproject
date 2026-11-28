@@ -94,6 +94,11 @@ describe('attribute input transforms', () => {
       expect(transform(null)).toBeNull();
     });
 
+    it('falls back on an empty or blank attribute', () => {
+      expect(transform('')).toBeNull();
+      expect(transform('  ')).toBeNull();
+    });
+
     it('logs a malformed value and falls back', () => {
       const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
       onTestFinished(() => consoleError.mockRestore());
