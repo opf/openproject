@@ -66,6 +66,20 @@ module API
             super
           end
         end
+
+        private
+
+        def group_element_label(element)
+          return super unless weighted_item_list_group?
+
+          element.try(:label) || super
+        end
+
+        def weighted_item_list_group?
+          return @weighted_item_list_group if defined?(@weighted_item_list_group)
+
+          @weighted_item_list_group = query.group_by_column.try(:custom_field)&.field_format_weighted_item_list?
+        end
       end
     end
   end
