@@ -78,7 +78,7 @@ module API
         when TrueClass, FalseClass
           represented
         when Array
-          represented.empty? ? nil : represented.map { |element| group_element_label(element) }.sort.join(", ")
+          represented.empty? ? nil : represented.map { group_element_label(it) }.sort.join(", ")
         else
           represented&.to_s
         end
