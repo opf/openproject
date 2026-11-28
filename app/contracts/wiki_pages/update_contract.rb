@@ -29,6 +29,10 @@
 
 module WikiPages
   class UpdateContract < BaseContract
+    # Moving a page into another project's wiki is not supported (the UI offers no such
+    # action) and would only be checked against the target project's permissions.
+    attribute :wiki, writable: false
+
     attribute :lock_version do
       if model.lock_version.nil? || model.lock_version_changed?
         errors.add :base, :error_conflict
