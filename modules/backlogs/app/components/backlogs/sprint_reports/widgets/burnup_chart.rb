@@ -31,6 +31,7 @@ module Backlogs
   module SprintReports
     module Widgets
       class BurnupChart < Grids::WidgetComponent
+        include CustomElementHelper
         include BurnChartBlankslate
 
         param :sprint
@@ -45,7 +46,7 @@ module Backlogs
             range: charted_range,
             series: series,
             nonWorkingIntervals: non_working_intervals
-          }.to_json
+          }
         end
 
         def wrapper_arguments
