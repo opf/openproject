@@ -122,10 +122,7 @@ module Redmine::MenuManager::TopMenuHelper
                                       test_selector: "op-ian-bell",
                                       aria: { label: I18n.t(:label_notification_center_plural) })) do |button|
         button.with_leading_visual_icon(icon: :inbox)
-        angular_component_tag("opce-in-app-notification-bell",
-                              inputs: {
-                                interval: Setting.notifications_polling_interval
-                              })
+        custom_element_tag.opce_in_app_notification_bell(interval: Setting.notifications_polling_interval)
       end
     end
   end
