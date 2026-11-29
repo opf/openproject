@@ -1993,7 +1993,7 @@ da:
           other: Mærkaten <strong>%{name}</strong> fjernes fra de %{count} arbejdspakker, der bruger den nu. Er du sikker på, at du vil slette den?
       dialog_component:
         create_title: Opret mærkat
-        rename_label_title: Rename label
+        rename_label_title: Omdøb mærkat
       index:
         description: Alle brugere, der kan redigere arbejdspakker, kan frit sætte eksisterende mærkater på arbejdspakker eller oprette nye med det samme. Det omfatter alle mærkater, som brugerne har oprettet i alle projekter.
       row_component:
@@ -3282,8 +3282,8 @@ da:
       capture_external_links:
         description: Forebyg social engineering-angreb ved at opfange eksterne links og advare om dem, før brugerne åbner dem.
       custom_actions:
-        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
-        title: Automations
+        description: Automatiseringer er genveje, der med ét klik udfører en række foruddefinerede handlinger. Du kan gøre dem tilgængelige på bestemte arbejdspakker ud fra status, rolle, type eller projekt.
+        title: Automatiseringer
       custom_field_hierarchies:
         description: Brugerdefinerede felter af typen hierarki gør det muligt at ordne hierarkiske strukturer i arbejdspakker og projekter med valglister i flere niveauer.
       customize_life_cycle:
@@ -7239,7 +7239,7 @@ da:
       placeholder_description: Dette trin bliver snart tilgængeligt.
       progress_label: Trin %{number} af %{total}
       start:
-        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
+        more_information: Se [videovejledningen](video), eller læs [dokumentationen](docs) for at få flere oplysninger.
         next_heading: Hvad sker der nu?
         submit: Start
         type:

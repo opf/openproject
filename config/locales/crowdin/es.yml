@@ -2538,7 +2538,7 @@ es:
     login_and_registration: Inicio de sesión y registro
   automations:
     actions:
-      add: Añadir Acción
+      add: Añadir acción
       assigned_to:
         executing_user_value: "(Asignar al usuario que ejecuta)"
       name: Acciones
@@ -4256,7 +4256,7 @@ es:
   label_in: en
   label_in_less_than: en menos de
   label_in_more_than: en más de
-  label_in_progress_work_packages: en progreso
+  label_in_progress_work_packages: en curso
   label_inactive: Inactivo
   label_include_sub_projects: Incluir subproyectos
   label_includes: incluye
