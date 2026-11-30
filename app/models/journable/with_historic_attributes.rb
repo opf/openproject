@@ -319,6 +319,7 @@ class Journable::WithHistoricAttributes < SimpleDelegator
   def merge_categories_changes!(changes, historic_journable)
     return unless __getobj__.respond_to?(:work_package_categories)
 
+    changes.delete("category_id")
     changes.merge!(categories_changes(historic_journable))
   end
 
@@ -326,7 +327,11 @@ class Journable::WithHistoricAttributes < SimpleDelegator
     old_ids = sorted_association_ids(historic_journable, :categories)
     new_ids = sorted_association_ids(__getobj__, :categories)
 
+    old_primary_id = __getobj__.first_category_id_of(old_ids)
+    new_primary_id = __getobj__.first_category_id_of(new_ids)
+
     {}.tap do |changes|
+      changes["category_id"] = [new_primary_id, old_primary_id] if old_primary_id != new_primary_id
       changes["categories"] = [old_ids, new_ids].map { joined_ids(it) } if old_ids != new_ids
     end
   end

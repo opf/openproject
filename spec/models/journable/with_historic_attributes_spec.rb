@@ -1013,6 +1013,38 @@ RSpec.describe Journable::WithHistoricAttributes,
         end
       end
 
+      context "when the stored category is not derived from the journaled categories" do
+        let(:work_package) do
+          create(:work_package,
+                 project:,
+                 category: category_a,
+                 journals: {
+                   created_at => { category_id: stored_category.id, category_ids: journaled_category_ids },
+                   1.day.ago => {}
+                 })
+        end
+
+        context "and the journaled set equals the current set" do
+          let(:stored_category) { category_b }
+          let(:journaled_category_ids) { [category_a.id] }
+
+          it "reports no category change" do
+            expect(subject.changed_at_timestamp(baseline)).to be_empty
+          end
+        end
+
+        context "and the journaled set has another primary category than the current set" do
+          let(:stored_category) { category_a }
+          let(:journaled_category_ids) { [category_b.id] }
+
+          it "reports the primary category change derived from the sets" do
+            expect(subject.send(:changes_at_timestamp, baseline))
+              .to include("category_id" => [category_a.id, category_b.id],
+                          "categories" => [category_b.id.to_s, category_a.id.to_s])
+          end
+        end
+      end
+
       context "when the categories are unchanged" do
         it "reports no category change" do
           expect(subject.changed_at_timestamp(baseline)).to be_empty
