@@ -30,43 +30,75 @@
 require "spec_helper"
 
 RSpec.describe Import::JiraCreateWorkflowTransitionsJob do
-  let(:jira_import) { create(:jira_import, jira: create(:jira), author: create(:user)) }
-  let!(:role) { create(:project_role, name: "JiraMember") }
-  let(:imported_type) { create(:type) }
-  let!(:other_type) { create(:type) }
+  shared_let(:role) { create(:project_role, name: "JiraMember") }
+  shared_let(:jira_import) { create(:jira_import, jira: create(:jira), author: create(:user)) }
+
+  let(:type) { create(:type) }
+  let(:other_type) { create(:type) }
+  let(:project) { create(:project) }
+  let(:workflow) { create(:named_workflow) }
+  let(:type_variant) { create(:project_owned_type_variant, type:, project:, workflow:) }
 
   before do
     create_list(:status, 3)
-    create(:jira_open_project_reference, jira_import:, op_entity_class: "Type", op_entity_id: imported_type.id,
+    create(:project_type, project:, type: type, variant: type_variant)
+    create(:project_type, project:, type: other_type)
+    create(:jira_open_project_reference, jira_import:, op_entity_class: "Type", op_entity_id: type.id,
                                          jira_entity_class: "Import::JiraIssueType")
+    create(:jira_open_project_reference, jira_import:, op_entity_class: "Project", op_entity_id: project.id,
+                                         jira_entity_class: "Import::JiraProject")
   end
 
-  def transitions_of(type)
-    type.default_variant.workflow.status_transitions.where(role:).pluck(:old_status_id, :new_status_id)
+  def transitions_of(workflow)
+    workflow.status_transitions.where(role:).pluck(:old_status_id, :new_status_id)
   end
 
-  it "allows the JiraMember role every transition between all statuses on the import's types" do
-    allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_call_original
+  describe "#perform" do
+    it "allows the JiraMember role every transition between all statuses on the import's types" do
+      allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_call_original
 
-    described_class.perform_now(jira_import.id)
+      described_class.perform_now(jira_import.id)
 
-    status_ids = Status.pluck(:id)
-    expect(transitions_of(imported_type)).to match_array(status_ids.product(status_ids))
-    expect(OpenProject::Mutex).to have_received(:with_advisory_lock_transaction)
-      .with(imported_type.default_variant.workflow).once
-  end
+      status_ids = Status.pluck(:id)
+      expect(transitions_of(workflow)).to match_array(status_ids.product(status_ids))
+      expect(OpenProject::Mutex).to have_received(:with_advisory_lock_transaction)
+        .with(workflow).once
+    end
 
-  it "leaves the workflows of other types alone" do
-    described_class.perform_now(jira_import.id)
+    it "leaves the base variant's workflow alone" do
+      described_class.perform_now(jira_import.id)
 
-    expect(transitions_of(other_type)).to be_empty
-  end
+      expect(transitions_of(type.default_variant.workflow)).to be_empty
+    end
 
-  context "when it runs again" do
-    before { described_class.perform_now(jira_import.id) }
+    it "leaves the workflows of other used types alone" do
+      described_class.perform_now(jira_import.id)
 
-    it "doesn't duplicate the transitions" do
-      expect { described_class.perform_now(jira_import.id) }.not_to change { transitions_of(imported_type).size }
+      expect(transitions_of(other_type.default_variant.workflow)).to be_empty
+    end
+
+    context "when it runs again" do
+      before { described_class.perform_now(jira_import.id) }
+
+      it "doesn't duplicate the transitions" do
+        expect { described_class.perform_now(jira_import.id) }
+          .not_to change { transitions_of(workflow).size }
+      end
+    end
+
+    context "with another project using the type" do
+      let(:other_project) { create(:project) }
+      let(:other_workflow) { create(:named_workflow) }
+
+      before do
+        variant = create(:project_owned_type_variant, project: other_project, type: type, workflow: other_workflow)
+        create(:project_type, project: other_project, type: type, variant:)
+      end
+
+      it "leaves the other project's workflow alone" do
+        described_class.perform_now(jira_import.id)
+        expect(transitions_of(other_workflow)).to be_empty
+      end
     end
   end
 end
