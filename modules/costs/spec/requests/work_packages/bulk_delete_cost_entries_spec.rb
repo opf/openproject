@@ -30,6 +30,8 @@
 require "spec_helper"
 
 RSpec.describe "Bulk deleting work packages with cost entries", :skip_csrf, type: :rails_request do
+  subject(:request) { delete "/work_packages/bulk", params: }
+
   shared_let(:project) { create(:project) }
   shared_let(:user) do
     create(:user, member_with_permissions: { project => %i[view_work_packages delete_work_packages
@@ -39,39 +41,48 @@ RSpec.describe "Bulk deleting work packages with cost entries", :skip_csrf, type
   shared_let(:child) { create(:work_package, project:, parent:) }
   shared_let(:other) { create(:work_package, project:) }
 
+  let(:params) { { ids: [parent.id] } }
+  let(:reassign_path) { reassign_work_packages_bulk_path(ids: [parent.id], delete_descendants: true) }
   let!(:cost_entry) { create(:cost_entry, user:, entity: child) }
 
   before { login_as user }
 
   it "asks what to do with a child's cost entries" do
-    delete "/work_packages/bulk", params: { ids: [parent.id] }
+    request
 
-    expect(response).to redirect_to(reassign_work_packages_bulk_path(ids: [parent.id], delete_descendants: true))
+    expect(response).to redirect_to(reassign_path)
     expect(WorkPackage.where(id: [parent.id, child.id]).count).to eq(2)
     expect(CostEntry).to exist(cost_entry.id)
   end
 
-  it "moves a child's cost entries to the chosen work package" do
-    delete "/work_packages/bulk",
-           params: { ids: [parent.id], to_do: { action: "reassign", reassign_to_id: other.id } }
+  context "when moving the cost entries to another work package" do
+    let(:params) { super().merge(to_do: { action: "reassign", reassign_to_id: other.id }) }
 
-    expect(WorkPackage.where(id: [parent.id, child.id])).to be_empty
-    expect(cost_entry.reload.entity).to eq(other)
+    it "moves them there" do
+      request
+
+      expect(WorkPackage.where(id: [parent.id, child.id])).to be_empty
+      expect(cost_entry.reload.entity).to eq(other)
+    end
   end
 
-  it "refuses to move a child's cost entries to that child" do
-    delete "/work_packages/bulk",
-           params: { ids: [parent.id], to_do: { action: "reassign", reassign_to_id: child.id } }
+  context "when moving the cost entries to that child" do
+    let(:params) { super().merge(to_do: { action: "reassign", reassign_to_id: child.id }) }
 
-    expect(response).to redirect_to(reassign_work_packages_bulk_path(ids: [parent.id], delete_descendants: true))
-    expect(WorkPackage.where(id: [parent.id, child.id]).count).to eq(2)
-    expect(cost_entry.reload.entity).to eq(child)
+    it "refuses" do
+      request
+
+      expect(response).to redirect_to(reassign_path)
+      expect(WorkPackage.where(id: [parent.id, child.id]).count).to eq(2)
+      expect(cost_entry.reload.entity).to eq(child)
+    end
   end
 
   context "when the target accepts the time entries but not the cost entries" do
     shared_let(:time_only_project) { create(:project) }
     shared_let(:time_only_target) { create(:work_package, project: time_only_project) }
 
+    let(:params) { super().merge(to_do: { action: "reassign", reassign_to_id: time_only_target.id }) }
     let!(:time_entry) { create(:time_entry, user:, entity: child) }
 
     before do
@@ -80,8 +91,7 @@ RSpec.describe "Bulk deleting work packages with cost entries", :skip_csrf, type
     end
 
     it "moves neither" do
-      delete "/work_packages/bulk",
-             params: { ids: [parent.id], to_do: { action: "reassign", reassign_to_id: time_only_target.id } }
+      request
 
       expect(WorkPackage.where(id: [parent.id, child.id]).count).to eq(2)
       expect(time_entry.reload.entity).to eq(child)
