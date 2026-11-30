@@ -702,7 +702,7 @@ describe('Insert work package attribute', () => {
       expect(selectionMarks()).toEqual({ ring: true, other: 0 });
     });
 
-    it('selects no text when clicked', async () => {
+    it('selects no text when clicked', { tags: ['webkit'] }, async () => {
       await openWorkPackageAttributeDialog();
       await pickWorkPackage('Redesign', 'Redesign onboarding flow');
       await pickAttribute('Description');
@@ -713,7 +713,7 @@ describe('Insert work package attribute', () => {
       await expect.element(page.getByTestId('popover-content')).toBeVisible();
       const selected = document.getSelection()?.toString() ?? '';
       expect(selected).not.toContain('Kick-off');
-      expect(getComputedStyle(page.getByText('Kick-off').element()).userSelect).toBe('none');
+      expect(getComputedStyle(page.getByText('Kick-off').element()).webkitUserSelect).toBe('none');
     });
 
     it('keeps the blocks nested in an empty line', async () => {

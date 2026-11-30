@@ -176,7 +176,7 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     vi.restoreAllMocks();
   });
 
-  it('collapses the phantom selection when an inline chip is clicked', async () => {
+  it('collapses the phantom selection when an inline chip is clicked', { tags: ['webkit'] }, async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     pretendToBeSafari();
@@ -186,7 +186,7 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     await expect.poll(nativeSelectionIsCollapsed).toBe(true);
   });
 
-  it('collapses the phantom selection when the card is clicked', async () => {
+  it('collapses the phantom selection when the card is clicked', { tags: ['webkit'] }, async () => {
     renderEditor();
     await insertBlockWorkPackageViaSlashMenu();
     await expect.element(page.getByTestId('block-wp-wrapper')).toBeVisible();
@@ -198,7 +198,7 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     await expect.poll(nativeSelectionIsCollapsed).toBe(true);
   });
 
-  it('collapses the phantom selection when a selection already spanned the card', async () => {
+  it('collapses the phantom selection when a selection already spanned the card', { tags: ['webkit'] }, async () => {
     renderEditor();
     const editorEl = page.getByRole('textbox');
     await userEvent.click(editorEl);
@@ -220,7 +220,7 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     await expect.poll(nativeSelectionIsCollapsed).toBe(true);
   });
 
-  it('leaves a text selection spanning the card alone', async () => {
+  it('leaves a text selection spanning the card alone', { tags: ['webkit'] }, async () => {
     renderEditor();
     const editorEl = page.getByRole('textbox');
     await userEvent.click(editorEl);
@@ -261,7 +261,7 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     expect(nativeSelectionIsCollapsed()).toBe(false);
   });
 
-  it('does nothing outside Safari', async () => {
+  it('does nothing outside Safari', { tags: ['webkit'] }, async () => {
     renderEditor();
     await insertBlockWorkPackageViaSlashMenu();
     await expect.element(page.getByTestId('block-wp-wrapper')).toBeVisible();
