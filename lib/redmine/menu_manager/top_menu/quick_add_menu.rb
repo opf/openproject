@@ -66,11 +66,12 @@ module Redmine::MenuManager::TopMenu::QuickAddMenu
   end
 
   def add_named_item(menu, name)
-    item = quick_add_menu_items[name]
-    return unless item
+    entry = quick_add_menu_items[name]
+    return unless entry
 
+    item = entry.node
     menu.with_item(
-      href: named_item_href(item),
+      href: named_item_href(entry),
       content_arguments: named_item_content_arguments(item),
       label_arguments: { id: id_for_name(item.caption) },
       label: item.caption,
@@ -80,10 +81,8 @@ module Redmine::MenuManager::TopMenu::QuickAddMenu
     end
   end
 
-  def named_item_href(item)
-    return "#" if item.url.blank?
-
-    allowed_node_url(item, @project)
+  def named_item_href(entry)
+    entry.href.presence || "#"
   end
 
   def named_item_content_arguments(item)
@@ -98,11 +97,11 @@ module Redmine::MenuManager::TopMenu::QuickAddMenu
   end
 
   def quick_add_menu_items
-    @quick_add_menu_items ||= first_level_menu_items_for(:quick_add_menu, @project).index_by(&:name)
+    @quick_add_menu_items ||= menu_entries(:quick_add_menu, @project).index_by(&:name)
   end
 
   def add_meeting_item(menu)
-    item = quick_add_menu_items[:new_meeting]
+    item = quick_add_menu_items[:new_meeting]&.node
     return unless item
 
     menu.with_sub_menu_item(
