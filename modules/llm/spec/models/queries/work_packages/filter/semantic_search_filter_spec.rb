@@ -99,7 +99,7 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticSearchFilter do
     end
 
     it "scans the HNSW index iteratively when there are many candidates" do
-      stub_const("#{described_class}::EXACT_SEARCH_CANDIDATE_FLOOR", 3)
+      stub_const("Queries::WorkPackages::Filter::SemanticSearchMixin::EXACT_SEARCH_CANDIDATE_FLOOR", 3)
       allow(WorkPackageEmbedding).to receive(:work_package_ids_within_search_distance_sql).and_call_original
       allow(WorkPackageEmbedding).to receive(:with_iterative_index_scan).and_call_original
 
@@ -111,7 +111,7 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticSearchFilter do
     end
 
     it "searches exactly when the candidates are a small share of many embeddings" do
-      stub_const("#{described_class}::EXACT_SEARCH_CANDIDATE_FLOOR", 3)
+      stub_const("Queries::WorkPackages::Filter::SemanticSearchMixin::EXACT_SEARCH_CANDIDATE_FLOOR", 3)
       allow(WorkPackageEmbedding).to receive(:estimated_count).and_return(1_000_000)
       allow(WorkPackageEmbedding).to receive(:with_iterative_index_scan).and_call_original
 
