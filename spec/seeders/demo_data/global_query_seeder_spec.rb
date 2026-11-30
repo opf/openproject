@@ -70,4 +70,48 @@ RSpec.describe DemoData::GlobalQuerySeeder do
       expect(seed_data.find_reference(:global_query__children)).to eq(created_query)
     end
   end
+
+  context "with a global query referencing types" do
+    let(:data_hash) do
+      YAML.load <<~SEEDING_DATA_YAML
+        global_queries:
+        - name: "Epic children"
+          reference: :default_type_epic__children_query
+          parent: '{id}'
+          hidden: true
+          public: false
+          type:
+            - :default_type_user_story
+            - :default_type_bug
+      SEEDING_DATA_YAML
+    end
+
+    context "when the referenced types are registered" do
+      let!(:user_story) { create(:type, name: "User story") }
+      let!(:bug) { create(:type, name: "Bug") }
+
+      before do
+        seed_data.store_reference(:default_type_user_story, user_story)
+        seed_data.store_reference(:default_type_bug, bug)
+      end
+
+      it "creates the global query filtering on the types" do
+        expect { seeder.seed! }.to change { Query.global.count }.by(1)
+        expect(Query.global.last.filters.find { it.name == :type_id }.values)
+          .to contain_exactly(user_story.id.to_s, bug.id.to_s)
+      end
+    end
+
+    context "when a referenced type is not registered (e.g. renamed on an existing instance)" do
+      let!(:bug) { create(:type, name: "Bug") }
+
+      before do
+        seed_data.store_reference(:default_type_bug, bug)
+      end
+
+      it "skips seeding the global queries without failing" do
+        expect { seeder.seed! }.not_to change { Query.global.count }
+      end
+    end
+  end
 end
