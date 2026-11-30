@@ -88,9 +88,7 @@ module Storages
                 data: {
                   "storages--project-folder-mode-form-target": "loginButton"
                 },
-                inputs: {
-                  input: storage_login_input(@project_storage.storage)
-                }
+                input: storage_login_input(@project_storage.storage)
               },
               select_folder_button_options: {
                 data: {
