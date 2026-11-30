@@ -39,8 +39,9 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter do
   let(:embed_links) { true }
   let(:timestamps) { nil }
   let(:query) { nil }
+  let(:excludes) { nil }
   let(:representer) do
-    described_class.create(work_package, current_user:, embed_links:, timestamps:, query:)
+    described_class.create(work_package, current_user:, embed_links:, timestamps:, query:, excludes:)
   end
   let(:parent) { nil }
   let(:priority) { build_stubbed(:priority, updated_at: Time.zone.now) }
@@ -2221,6 +2222,44 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter do
           expect(work_package)
             .to have_received(:cache_checksum)
         end
+      end
+    end
+  end
+
+  describe "property exclusion" do
+    describe "sanity check" do
+      let(:excludes) { nil }
+
+      it "has description nor hasProjectAttributes property" do
+        expect(subject).to have_json_path("description")
+        expect(subject).to have_json_path("hasProjectAttributes")
+      end
+    end
+
+    context "with exclusion defined" do
+      let(:excludes) { { "description" => {}, "spent_time" => {} } }
+
+      it "has no description nor hasProjectAttributes property" do
+        expect(subject).not_to have_json_path("description")
+        expect(subject).not_to have_json_path("spentTime")
+      end
+    end
+
+    context "with @formattable exclusion" do
+      let(:excludes) { { "@formattable" => {} } }
+
+      it "has no formattable properties" do
+        expect(subject).not_to have_json_path("description")
+      end
+    end
+
+    describe "caching" do
+      it "changes cache key with excludes" do
+        without_excludes = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:)
+        with_excludes = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:,
+                                                             excludes: { "description" => {} })
+
+        expect(without_excludes.json_cache_key).not_to eq(with_excludes.json_cache_key)
       end
     end
   end
