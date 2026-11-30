@@ -26,4 +26,14 @@
 #++
 
 module Pagination
+  DEFAULT_PAGE_SIZE = 30
+
+  class InvalidOffset < RangeError; end
+
+  def self.row_offset(page, page_size)
+    offset = (page - 1) * page_size
+    raise InvalidOffset, "invalid offset: #{offset}" unless offset.between?(0, Pagy::Offset::MAX_OFFSET)
+
+    offset
+  end
 end

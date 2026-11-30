@@ -69,6 +69,26 @@ RSpec.describe WorkPackages::ExportJob, "Integration" do
     travel_to(test_time)
   end
 
+  describe "paged CSV exports", with_settings: { work_packages_projects_export_limit: 2 } do
+    let(:mime_type) { :csv }
+    let(:query) do
+      create(:global_query, user:, column_names: %i[id status], sort_criteria: [["id", "asc"]], group_by: "status")
+    end
+
+    [[0, 1], [2, 3], [4], []].each_with_index do |record_indices, index|
+      it "writes the visible records for page #{index + 1} in query order" do
+        records = create_list(:work_package, 5, project:)
+        create(:work_package, project: create(:project, public: false))
+
+        described_class.perform_now(**jobs_args, options: { page: index + 1 })
+
+        file = export.attachments.sole.diskfile.path
+        rows = CSV.read(file, headers: true, encoding: "bom|utf-8", col_sep: I18n.t(:general_csv_separator))
+        expect(rows.by_col[0]).to eq(records.values_at(*record_indices).map { it.id.to_s })
+      end
+    end
+  end
+
   describe "with special characters in the project title" do
     let(:project) { create(:project, name: "Foo Bla. Report No. 4/2021 with/for Case 42") }
 

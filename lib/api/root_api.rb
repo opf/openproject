@@ -301,6 +301,7 @@ module API
     end
 
     error_response ActiveRecord::RecordNotFound, ::API::Errors::NotFound, log: false
+    error_response ::Pagination::InvalidOffset, ::API::Errors::NotFound, log: false
     error_response ActiveRecord::StaleObjectError, ::API::Errors::Conflict, log: false
 
     # TODO: Where do we expect this to be raised and **not** be a programming error?

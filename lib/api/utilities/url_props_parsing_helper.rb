@@ -39,19 +39,9 @@ module API
         resolved_value
       end
 
-      ##
-      # Determine the page size from the minimum of
-      # * the provided value
-      # * the page size specified for the relation (per_page)
-      # * the minimum of the per page options specified in the settings
-      # * the maximum page size
       def resulting_page_size(value, relation = nil)
-        [
-          resolve_page_size(value) || relation&.base_class&.per_page || Setting.per_page_options_array.min,
-          maximum_page_size
-        ]
-           .map(&:to_i)
-           .min
+        size = resolve_page_size(value) || (relation ? ::Pagination::DEFAULT_PAGE_SIZE : Setting.per_page_options_array.min)
+        [size.to_i, maximum_page_size].min
       end
 
       ##

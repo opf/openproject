@@ -34,7 +34,7 @@ module API
       def initialize(_message = nil, exception: nil, model: nil)
         # Try to find a localizable error message for
         # the not found error by checking the "model" property set by rails.
-        model ||= exception&.model&.underscore
+        model ||= exception.try(:model)&.underscore
         super(not_found_message(model))
       end
 

@@ -32,7 +32,7 @@ require "will_paginate"
 module PaginationHelper
   include Pagy::Method
 
-  DEFAULT_PER_PAGE = 30
+  DEFAULT_PER_PAGE = Pagination::DEFAULT_PAGE_SIZE
   SHOW_MORE_DEFAULT_LIMIT = 5
   SHOW_MORE_PAST_DEFAULT_LIMIT = 15
   SHOW_MORE_DEFAULT_INCREMENT = 20
@@ -89,7 +89,8 @@ module PaginationHelper
            elsif options[:offset] && options[:limit]
              begin
                # + 1 as page is not 0 but 1 based
-               (options[:offset].to_i / per_page_param(options)) + 1
+               limit = per_page_param(options) || DEFAULT_PER_PAGE
+               (options[:offset].to_i / limit) + 1
              rescue ZeroDivisionError
                1
              end
@@ -97,11 +98,7 @@ module PaginationHelper
              1
            end
 
-    if page > 0
-      page
-    else
-      1
-    end
+    [page, 1].max
   end
 
   # Returns per_page option used for pagination
@@ -148,10 +145,9 @@ module PaginationHelper
   private
 
   def checked_page_offset(page, limit)
-    offset = (page - 1) * limit
-    raise ActiveRecord::RecordNotFound if offset > Pagy::Offset::MAX_OFFSET
-
-    offset
+    Pagination.row_offset(page, limit)
+  rescue Pagination::InvalidOffset
+    raise ActiveRecord::RecordNotFound
   end
 
   def pagination_controls(page, pages, limit, params: {}, allowed_params: nil, per_page_links: true, **)

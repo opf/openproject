@@ -54,12 +54,7 @@ module WorkPackage::Exports
     end
 
     def get_work_packages
-      query
-        .results
-        .work_packages
-        .includes(column_associations)
-        .page(page)
-        .per_page(Setting.work_packages_projects_export_limit.to_i)
+      export_page(query.results.work_packages.includes(column_associations), page)
     end
 
     # Preload only names that are real associations so that a column whose

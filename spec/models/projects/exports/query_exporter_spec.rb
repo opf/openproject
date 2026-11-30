@@ -48,6 +48,19 @@ RSpec.describe Projects::Exports::QueryExporter do
   let(:query) { ProjectQuery.new(user: current_user).select(:name) }
   let(:instance) { described_class.new(query) }
 
+  describe "#projects", with_settings: { work_packages_projects_export_limit: 2 } do
+    it "exports each permitted project in query order and preloads its custom values" do
+      extra = %w[Alpha Middle Zulu].map { |name| create(:project, name:, members: { current_user => role }) }
+      create(:project, name: "Beta", public: false)
+      query.order(name: :asc)
+
+      pages = (1..4).map { |page| described_class.new(query, page: page.to_s).projects.to_a }
+      expected = [extra.first, favorited_project, extra.second, other_project, extra.last]
+      expect(pages).to eq([expected.first(2), expected[2, 2], expected.last(1), []])
+      expect(pages.flatten.map { it.association(:custom_values) }).to all(be_loaded)
+    end
+  end
+
   describe "#all_projects" do
     subject { instance.all_projects.to_a }
 

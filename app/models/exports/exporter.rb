@@ -68,6 +68,14 @@ module Exports
 
     protected
 
+    def export_page(scope, page)
+      limit = Setting.work_packages_projects_export_limit.to_i
+      number = Integer(page)
+      raise Pagination::InvalidOffset, "invalid page: #{number}" if number < 1
+
+      scope.offset(Pagination.row_offset(number, limit)).limit(limit)
+    end
+
     def formatter_for(attribute, export_format)
       formatter_cache[[attribute, export_format]] ||=
         ::Exports::Register.formatter_for(model, attribute, export_format)

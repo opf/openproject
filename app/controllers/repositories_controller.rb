@@ -161,7 +161,7 @@ class RepositoriesController < ApplicationController
         render layout: false if request.xhr?
       end
       format.atom do
-        render_feed(scope.page(page_param).per_page(per_page_param), title: "#{@project.name}: #{I18n.t(:label_revision_plural)}")
+        render_feed(page_scope_without_count(scope), title: "#{@project.name}: #{I18n.t(:label_revision_plural)}")
       end
     end
   end

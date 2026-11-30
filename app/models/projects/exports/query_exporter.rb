@@ -42,9 +42,7 @@ module Projects::Exports
     end
 
     def projects
-      @projects ||= all_projects
-        .page(page)
-        .per_page(Setting.work_packages_projects_export_limit.to_i)
+      @projects ||= export_page(all_projects, page)
     end
 
     def all_projects

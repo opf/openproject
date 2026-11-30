@@ -45,7 +45,7 @@ class NewsController < ApplicationController
     respond_to do |format|
       format.html { render_news_index(scope) }
       format.atom do
-        render_feed(scope.page(page_param).per_page(per_page_param),
+        render_feed(page_scope_without_count(scope),
                     title: (@project ? @project.name : Setting.app_title) + ": #{I18n.t(:label_news_plural)}")
       end
     end

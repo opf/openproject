@@ -111,7 +111,6 @@ RSpec.describe WorkPackagesController do
 
   describe "index" do
     let(:query) { build_stubbed(:query).tap(&:add_default_filter) }
-    let(:work_packages) { double("work packages").as_null_object }
     let(:results) { double("results").as_null_object }
 
     describe "with valid query" do
@@ -195,26 +194,44 @@ RSpec.describe WorkPackagesController do
         it_behaves_like "export of mime_type"
       end
 
-      describe "atom" do
-        let(:params) { {} }
-        let(:call_action) { get("index", params: params.merge(format: "atom")) }
+      describe "atom", with_settings: { feeds_limit: 2 } do
+        render_views
+
+        let(:params) { { page: 2 } }
+        let(:call_action) { get :index, params: params.merge(format: "atom") }
 
         requires_export_permission do
-          before do
-            # Note: Stubs for methods used to build up the json query results.
-            # TODO RS:  Clearly this isn't testing anything, but it all needs to be moved to an API controller anyway.
-            allow(query).to receive(:results).and_return(results)
-            allow(results).to receive_message_chain(:work_packages, :page, :per_page).and_return(work_packages)
+          let(:records) do
+            (1..5).map { |day| create(:work_package, project: project || other_project, created_at: day.days.ago) }
+          end
+          let(:other_project) { create(:project) }
 
-            expect(controller).to receive(:render_feed).with(work_packages, anything) do |*_args|
-              # We need to render something because otherwise
-              # the controller will and it will not find a suitable template
-              controller.render plain: "success"
-            end
+          before do
+            allow(query).to receive(:results).and_return(results)
+            allow(results).to receive(:work_packages).and_return(WorkPackage.where(id: records).order(:id))
           end
 
-          it "fulfills the defined should_receives" do
+          it "renders the second feed page" do
             call_action
+
+            expect(response).to have_http_status(:ok)
+            expect(response.media_type).to eq("application/atom+xml")
+            ids = Nokogiri::XML(response.body).css("entry > id").map { File.basename(it.text) }
+            expect(ids).to eq(records[2, 2].map { it.display_id.to_s })
+          end
+
+          it "uses the feed size to convert a row offset to a page" do
+            params.except!(:page)
+            get :index, params: params.merge(format: "atom", offset: 2, limit: 1)
+
+            expect(assigns(:work_packages)).to eq(records[2, 2])
+          end
+
+          it "rejects an unrepresentable offset" do
+            params[:page] = 10**20
+            call_action
+
+            expect(response).to have_http_status(:not_found)
           end
         end
       end

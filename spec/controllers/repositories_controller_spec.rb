@@ -61,6 +61,34 @@ RSpec.describe RepositoriesController, with_config: { scm: { subversion: { allow
     allow(project).to receive(:repository).and_return(repository)
   end
 
+  describe "revisions Atom feed", with_settings: { per_page_options: "2" } do
+    render_views
+
+    let(:permissions) { [:view_changesets] }
+    let(:repository) { create(:repository_subversion, project:) }
+
+    before do
+      allow(repository.scm).to receive(:check_availability!)
+    end
+
+    it "renders the second page in commit order" do
+      revisions = (1..5).map { |days| create(:changeset, repository:, committed_on: days.days.ago) }
+
+      get :revisions, format: :atom, params: { project_id: project.id, page: 2 }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("application/atom+xml")
+      urls = revisions[2, 2].map { show_revision_project_repository_url(project_id: project.id, rev: it.identifier) }
+      expect(Nokogiri::XML(response.body).css("entry > id").map(&:text)).to eq(urls)
+    end
+
+    it "rejects an unrepresentable offset" do
+      get :revisions, format: :atom, params: { project_id: project.id, page: 10**20 }
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   describe "manages the repository" do
     let(:permissions) { [:manage_repository] }
 
