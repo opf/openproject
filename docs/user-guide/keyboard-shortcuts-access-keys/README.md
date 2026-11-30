@@ -93,8 +93,7 @@ The work package table can be used with the keyboard. It has a single position i
 | <kbd>Page Up</kbd> / <kbd>Page Down</kbd> | <kbd>Page Up</kbd> / <kbd>Page Down</kbd> | **Move** up or down one page of rows. |
 | <kbd>Ctrl</kbd> + <kbd>Home</kbd> / <kbd>End</kbd> | <kbd>Cmd</kbd> + <kbd>Home</kbd> / <kbd>End</kbd> | **Move** to the first or last cell of the table. |
 | <kbd>Shift</kbd> + <kbd>Space</kbd> | <kbd>Shift</kbd> + <kbd>Space</kbd> | **Select or deselect** the focused work package. |
-| <kbd>Enter</kbd> | <kbd>Enter</kbd> | **Edit** the cell, follow its only link or button, or move into its controls (<kbd>Tab</kbd> between them, <kbd>Esc</kbd> to
-return to the cell). |
+| <kbd>Enter</kbd> | <kbd>Enter</kbd> | **Edit** the cell, follow its only link or button, or move into its controls (<kbd>Tab</kbd> between them, <kbd>Esc</kbd> to return to the cell). |
 | <kbd>F2</kbd> | <kbd>F2</kbd> | **Edit** the cell. |
 
 To change the sort order without drag and drop, use **Move up**, **Move down**, **Move to top** or **Move to bottom** in the context menu (manually sorted tables only).
