@@ -6,14 +6,14 @@
     }"
     [attachments]="attachments"
     [collectionKey]="collectionKey"
-    [showTimestamp]="showTimestamp"
-    [showDelete]="allowRemoval"
+    [showTimestamp]="showTimestamp()"
+    [showDelete]="allowRemoval()"
     (attachmentRemoved)="attachmentRemoved.emit()"
    />
 }
 
 
-@if (allowUploading && resource.canAddAttachments) {
+@if (allowUploading() && halResource()?.canAddAttachments) {
   <input
     #hiddenFileInput
     type="file"
@@ -49,7 +49,7 @@
   </button>
 
   <div class="op-file-section--actions hide-when-print">
-    @if (!externalUploadButton) {
+    @if (!externalUploadButton()) {
       <button
         type="button"
         class="spot-link"
