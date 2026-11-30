@@ -36,7 +36,7 @@ export function wpFullViewOnboardingTourSteps():OnboardingStep[] {
       nextButton: { text: I18n.t('js.onboarding.buttons.next') },
       containerClass: '-dark -hidden-arrow',
       onNext() {
-        document.querySelector<HTMLElement>('.main-menu--arrow-left-to-project')?.click();
+        document.querySelector<HTMLElement>('[data-menus--main-target="panel"]:not([hidden]) [data-action~="menus--main#ascend"]')?.click();
       },
     },
     {

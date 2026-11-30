@@ -60,7 +60,7 @@ RSpec.describe "Create", :js do
     planning_page.visit!
 
     within "#main-menu" do
-      expect(page).to have_css(".selected", text: "Backlog and sprints")
+      expect(page).to have_link("Backlog and sprints", current: "page")
     end
   end
 

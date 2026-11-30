@@ -56,7 +56,7 @@ RSpec.describe "Meetings global menu item",
 
     specify '"My meetings" is the default filter set' do
       within "#main-menu" do
-        expect(page).to have_css(".selected", text: "My meetings")
+        expect(page).to have_link("My meetings", current: "page")
       end
     end
   end
