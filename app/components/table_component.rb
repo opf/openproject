@@ -110,12 +110,7 @@ class TableComponent < ApplicationComponent
     helpers.sort_update sortable_columns_correlation
     return if @pagination
 
-    sorted = apply_sort(model)
-    if sorted.respond_to?(:total_entries)
-      @model = sorted
-    else
-      @pagination, @model = helpers.paginate_scope(sorted)
-    end
+    @pagination, @model = helpers.paginate_scope(apply_sort(model))
   end
 
   ##
@@ -200,15 +195,11 @@ class TableComponent < ApplicationComponent
   end
 
   def paginated?
-    @pagination.present? || rows.respond_to?(:total_entries)
+    @pagination.present?
   end
 
   def pagination_links(**)
-    if @pagination
-      helpers.pagy_pagination_links(@pagination, rows, **)
-    else
-      helpers.pagination_links_full(rows, **)
-    end
+    helpers.pagy_pagination_links(@pagination, rows, **)
   end
 
   def inline_create_link

@@ -78,7 +78,7 @@ RSpec.describe WorkPackageTypes::Types::TypeActionsComponent, type: :component d
   describe "paginated moves" do
     let!(:types) { %w[A B C D E].map { |name| create(:type, name:) } }
     let(:ordered) { Type.order(:position) }
-    let(:page_two) { ordered.page(2).per_page(2).to_a }
+    let(:page_two) { ordered.offset(2).limit(2).to_a }
     let(:page_args) { { page: 2, per_page: 2 } }
 
     def render_for(type, **args)

@@ -55,7 +55,7 @@ RSpec.describe WorkPackageTypes::ProjectsTab::TableComponent, type: :component d
   subject(:rendered_component) do
     with_request_url "/types/#{type.id}/projects/edit" do
       render_inline(
-        described_class.new(rows: projects.paginate(page: 1, per_page: 10), variant: type.default_variant, filtered:)
+        described_class.new(rows: projects, variant: type.default_variant, filtered:)
       )
     end
   end

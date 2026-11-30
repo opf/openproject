@@ -39,12 +39,11 @@ RSpec.describe Statuses::TableComponent, type: :component do
 
   let(:page_args) { { page: 1, per_page: 20 } }
   let(:query) { Queries::Statuses::StatusQuery.new(user: User.current) }
-  let(:statuses) { relation.page(page_args[:page]).per_page(page_args[:per_page]) }
 
   context "with statuses" do
     let!(:new_status) { create(:status, name: "New", is_default: true, default_done_ratio: 0) }
     let!(:closed_status) { create(:status, name: "Closed", category: "closed", default_done_ratio: 100) }
-    let(:relation) { Status.where(id: [new_status.id, closed_status.id]) }
+    let(:statuses) { Status.where(id: [new_status.id, closed_status.id]) }
 
     it_behaves_like "rendering Box", row_count: 2
 
@@ -140,12 +139,13 @@ RSpec.describe Statuses::TableComponent, type: :component do
     let!(:first) { create(:status, name: "First") }
     let!(:second) { create(:status, name: "Second") }
     let!(:third) { create(:status, name: "Third") }
-    let(:relation) { Status.all }
+    let(:statuses) { Status.order(:position).limit(page_args[:per_page]) }
     let(:page_args) { { page: 1, per_page: 2 } }
 
     it "keeps the downward moves on the last row of a page, which is not the last of the list" do
       row = "[data-test-selector='status-row-#{second.id}']"
 
+      expect(rendered_component).to have_no_css("[data-test-selector='status-row-#{third.id}']")
       expect(rendered_component).to have_css("#{row} button", text: "Move down")
       expect(rendered_component).to have_css("#{row} button", text: "Move to bottom")
     end
@@ -154,7 +154,7 @@ RSpec.describe Statuses::TableComponent, type: :component do
   context "when filtered" do
     let!(:new_status) { create(:status, name: "New") }
     let!(:task) { create(:type, name: "Task") }
-    let(:relation) { Status.where(id: new_status.id) }
+    let(:statuses) { Status.where(id: new_status.id) }
     let(:query) do
       Queries::Statuses::StatusQuery.new(user: User.current).tap { it.where("type", "=", [task.id.to_s]) }
     end
@@ -166,7 +166,7 @@ RSpec.describe Statuses::TableComponent, type: :component do
     end
 
     context "when the filter matches nothing" do
-      let(:relation) { Status.none }
+      let(:statuses) { Status.none }
 
       it "says the filter came up empty rather than that no status exists" do
         expect(rendered_component).to have_text("No status matches the current filter.")
@@ -176,7 +176,7 @@ RSpec.describe Statuses::TableComponent, type: :component do
   end
 
   context "without statuses" do
-    let(:relation) { Status.where(id: nil) }
+    let(:statuses) { Status.where(id: nil) }
 
     it "says no status exists yet" do
       expect(rendered_component).to have_text("There are currently no work package statuses.")

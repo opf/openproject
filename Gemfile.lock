@@ -1500,7 +1500,6 @@ GEM
       base64
       websocket-extensions (>= 0.2.0)
     websocket-extensions (0.2.0)
-    will_paginate (4.0.1)
     with_advisory_lock (7.6.0)
       activerecord (>= 7.2)
     xpath (3.2.0)
@@ -1782,7 +1781,6 @@ DEPENDENCIES
   warden-basic_auth (~> 0.2.1)
   web-push (~> 3.1)
   webmock (~> 3.32)
-  will_paginate (~> 4.0.0)
   with_advisory_lock (~> 7.6.0)
   yabeda-activerecord
   yabeda-prometheus-mmap
@@ -2302,7 +2300,6 @@ CHECKSUMS
   websocket (1.2.11) sha256=b7e7a74e2410b5e85c25858b26b3322f29161e300935f70a0e0d3c35e0462737
   websocket-driver (0.9.0) sha256=4dfcc6ac0ea1b6771daf5fb54cbbca131e4d5922ea0a65ba2da980370dadbe9f
   websocket-extensions (0.2.0) sha256=6fb0d0f687aa8adc8eafa5ce68db36dfd6a8ebf232515040ce27c33c1291e589
-  will_paginate (4.0.1) sha256=107b226ebe1d393d274575956a7c472e1eefdd97d8828e01b72d425d15a875b9
   with_advisory_lock (7.6.0) sha256=638de2441fb1b50cc42752b80b74b4c0f3625fc68c7a8f24a0635ce5573b0336
   xpath (3.2.0) sha256=6dfda79d91bb3b949b947ecc5919f042ef2f399b904013eb3ef6d20dd3a4082e
   yabeda (0.16.0) sha256=7f6e51acd7d9a51d850ea8c3844f72a24882f1312b3fc3836052bcd63d384cba
