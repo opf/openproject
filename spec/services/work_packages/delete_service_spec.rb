@@ -149,8 +149,10 @@ RSpec.describe WorkPackages::DeleteService do
 
     before do
       # The stubbed descendants are not in the database, so no walk can find them.
-      # WorkPackages::Shared::DeletionPlanning has its own spec for that.
-      allow(instance).to receive_messages(deleted_descendants: descendants, unlinked_descendants: [])
+      # WorkPackages::DeletionPlan has its own spec for that.
+      allow(WorkPackages::DeletionPlan)
+        .to receive(:new)
+        .and_return(instance_double(WorkPackages::DeletionPlan, deleted_descendants: descendants, unlinked_descendants: []))
 
       descendants.each do |descendant|
         allow(descendant)
