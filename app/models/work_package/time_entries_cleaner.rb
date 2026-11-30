@@ -65,6 +65,7 @@ module WorkPackage::TimeEntriesCleaner
       reassign_to = WorkPackage
                     .joins(:project)
                     .merge(Project.allowed_to(user, :edit_time_entries))
+                    .where.not(id: work_packages)
                     .find_by_display_id(reassign_to_id)
 
       if reassign_to.nil?

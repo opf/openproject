@@ -83,7 +83,8 @@ class WorkPackages::BulkController < ApplicationController
     respond_to do |format|
       format.html do
         render locals: { work_packages: @work_packages,
-                         associated: WorkPackage.associated_classes_to_address_before_destruction_of(work_packages_to_delete) }
+                         associated: WorkPackage.associated_classes_to_address_before_destruction_of(work_packages_to_delete),
+                         excluded_ids: work_packages_to_delete.map(&:id) }
       end
       format.json do
         render json: { error_message: "Clean up of associated objects required" }, status: 420

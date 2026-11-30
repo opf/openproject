@@ -74,6 +74,35 @@ RSpec.describe "Bulk deleting work packages", :skip_csrf, type: :rails_request d
       expect(WorkPackage.where(id: [parent.id, child.id])).to be_empty
       expect(time_entry.reload.entity).to eq(other)
     end
+
+    it "refuses to move them to that child" do
+      delete "/work_packages/bulk",
+             params: { ids: [parent.id], to_do: { action: "reassign", reassign_to_id: child.id } }
+
+      expect(response).to redirect_to(reassign_work_packages_bulk_path(ids: [parent.id], delete_descendants: true))
+      expect(WorkPackage.where(id: [parent.id, child.id]).count).to eq(2)
+      expect(time_entry.reload.entity).to eq(child)
+    end
+
+    it "leaves the work packages being deleted out of the reassign picker" do
+      get "/work_packages/bulk/reassign", params: { ids: [parent.id] }
+
+      autocompleter = page.find("opce-autocompleter[data-input-name='\"to_do[reassign_to_id]\"']", visible: :all)
+      expect(JSON.parse(autocompleter["data-filters"]))
+        .to include({ "name" => "id", "operator" => "!", "values" => [parent, child, grandchild].map { it.id.to_s } })
+    end
+  end
+
+  context "when several selected work packages have logged time" do
+    let!(:time_entry) { create(:time_entry, user:, entity: parent) }
+
+    it "refuses to move them to another selected work package" do
+      delete "/work_packages/bulk",
+             params: { ids: [parent.id, other.id], to_do: { action: "reassign", reassign_to_id: other.id } }
+
+      expect(WorkPackage.where(id: [parent.id, other.id]).count).to eq(2)
+      expect(time_entry.reload.entity).to eq(parent)
+    end
   end
 
   context "when a grandchild has logged time" do
