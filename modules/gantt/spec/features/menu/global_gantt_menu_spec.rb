@@ -88,10 +88,12 @@ RSpec.describe "Gantt charts menu",
       loading_indicator_saveguard
 
       # Show global queries only
-      expect(page).to have_css(".op-submenu--item-action", text: global_starred_query)
-      expect(page).to have_css(".op-submenu--item-action", text: global_public_query)
-      expect(page).to have_css(".op-submenu--item-action", text: global_private_query)
-      expect(page).to have_no_css(".op-submenu--item-action", text: private_project_query)
+      within(:role, "group", accessible_name: "Submenu") do
+        expect(page).to have_link(global_starred_query.name)
+        expect(page).to have_link(global_public_query.name)
+        expect(page).to have_link(global_private_query.name)
+        expect(page).to have_no_link(private_project_query.name)
+      end
     end
   end
 
@@ -101,10 +103,12 @@ RSpec.describe "Gantt charts menu",
       loading_indicator_saveguard
 
       # Show project queries only
-      expect(page).to have_no_css(".op-submenu--item-action", text: global_starred_query)
-      expect(page).to have_no_css(".op-submenu--item-action", text: global_public_query)
-      expect(page).to have_no_css(".op-submenu--item-action", text: global_private_query)
-      expect(page).to have_css(".op-submenu--item-action", text: private_project_query)
+      within(:role, "group", accessible_name: "Submenu") do
+        expect(page).to have_no_link(global_starred_query.name)
+        expect(page).to have_no_link(global_public_query.name)
+        expect(page).to have_no_link(global_private_query.name)
+        expect(page).to have_link(private_project_query.name)
+      end
     end
   end
 end
