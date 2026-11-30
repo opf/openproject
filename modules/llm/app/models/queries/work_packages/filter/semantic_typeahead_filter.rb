@@ -27,11 +27,9 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class Queries::WorkPackages::Filter::SemanticSearchFilter <
+class Queries::WorkPackages::Filter::SemanticTypeaheadFilter <
   Queries::WorkPackages::Filter::WorkPackageFilter
   include Queries::WorkPackages::Filter::SemanticSearchMixin
-
-  delegate :available?, to: "Llm::WorkPackages::SemanticSearch"
 
   def type
     :search
@@ -41,23 +39,15 @@ class Queries::WorkPackages::Filter::SemanticSearchFilter <
     I18n.t("label_search_by_meaning")
   end
 
+  def search_term
+    values.first
+  end
+
   def where
     semantic_where
   end
 
   def query_vector
-    Llm::WorkPackages::SemanticSearch.query_vector(values.first)
-  end
-
-  protected
-
-  def validate_values
-    super
-
-    return unless errors.empty?
-    return if values.first.blank?
-    return unless Llm::WorkPackages::SemanticSearch.available?
-
-    errors.add(:values, :semantic_search_unavailable) if query_vector.nil?
+    Llm::WorkPackages::SemanticSearch.query_vector(search_term)
   end
 end

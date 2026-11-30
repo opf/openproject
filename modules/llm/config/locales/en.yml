@@ -51,8 +51,6 @@ en:
         status: "Status"
         title: "Display name"
     errors:
-      messages:
-        semantic_search_unavailable: "is currently unavailable."
       models:
         inference_provider:
           attributes:

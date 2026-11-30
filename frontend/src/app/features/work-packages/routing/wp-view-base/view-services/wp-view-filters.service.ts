@@ -64,8 +64,8 @@ export class WorkPackageViewFiltersService extends WorkPackageQueryStateService<
     'subjectOr',
     'manualSort',
     'typeahead',
-    'semanticSearch',
     'hybridSearch',
+    'semanticTypeahead',
   ];
 
   /** The filter the text input edits */

@@ -139,12 +139,6 @@ RSpec.describe WorkPackageEmbedding do
     end
   end
 
-  describe ".distance_to_work_package_sql" do
-    it "looks up the distance in the table of the slot" do
-      expect(described_class.distance_to_work_package_sql("[1]", slot: 3)).to include("FROM work_package_embeddings_3")
-    end
-  end
-
   describe ".with_iterative_index_scan" do
     it "scans the HNSW index iteratively within the block" do
       setting = described_class.with_iterative_index_scan do

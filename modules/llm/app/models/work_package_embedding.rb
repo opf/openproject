@@ -112,13 +112,4 @@ class WorkPackageEmbedding < ApplicationRecord
       result
     end
   end
-
-  def self.distance_to_work_package_sql(vector_literal, slot:)
-    table_name = for_slot(slot).table_name
-
-    sanitize_sql_array([<<~SQL.squish, { vector_literal: }])
-      (SELECT embedding <=> :vector_literal FROM #{table_name}
-       WHERE #{table_name}.work_package_id = #{WorkPackage.table_name}.id)
-    SQL
-  end
 end

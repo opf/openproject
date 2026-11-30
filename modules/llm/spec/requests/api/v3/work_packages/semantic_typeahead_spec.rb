@@ -31,22 +31,18 @@ require "spec_helper"
 require_module_spec_helper
 require "rack/test"
 
-RSpec.describe "API v3 work packages semantic search", content_type: :json,
-                                                       with_flag: { llm_connection: true, semantic_search: true },
-                                                       with_settings: { llm_features_enabled: true } do
+RSpec.describe "API v3 work packages semantic typeahead (search bar)", content_type: :json,
+                                                                       with_ee: %i[semantic_search],
+                                                                       with_flag: { llm_connection: true, semantic_search: true },
+                                                                       with_settings: { llm_features_enabled: true } do
   include API::V3::Utilities::PathHelper
 
   create_shared_association_defaults_for_work_package_factory
-
   current_user { create(:admin) }
-
   let(:project) { create(:project) }
-  # No textual overlap with the query: only its embedding can match.
-  let(:similar_wp) { create(:work_package, project:, subject: "Users cannot sign in") }
-  let(:less_similar_wp) { create(:work_package, project:, subject: "Sign in trouble") }
-  # Far away from the query vector: never within the semantic search distance.
-  let(:unrelated_wp) { create(:work_package, project:, subject: "Quarterly roadmap planning") }
-
+  let(:closest_wp) { create(:work_package, project:, subject: "Users cannot sign in") }
+  let(:second_closest_wp) { create(:work_package, project:, subject: "Login problems handbook") }
+  let(:far_wp) { create(:work_package, project:, subject: "Login page issues") }
   let(:semantic_index) { create(:semantic_index) }
 
   before do
@@ -55,15 +51,15 @@ RSpec.describe "API v3 work packages semantic search", content_type: :json,
            llm_connection: LlmConnection.current,
            feature_key: "semantic_search",
            semantic_index:)
-    create(:work_package_embedding, work_package: similar_wp, semantic_index:, embedding: [0.1, 0.2, 0.3])
-    create(:work_package_embedding, work_package: less_similar_wp, semantic_index:, embedding: [0.2, 0.2, 0.2])
-    create(:work_package_embedding, work_package: unrelated_wp, semantic_index:, embedding: [-0.1, -0.2, -0.3])
+    create(:work_package_embedding, work_package: closest_wp, semantic_index:, embedding: [0.1, 0.2, 0.3])
+    create(:work_package_embedding, work_package: second_closest_wp, semantic_index:, embedding: [0.1, 0.2, 0.31])
+    create(:work_package_embedding, work_package: far_wp, semantic_index:, embedding: [-0.1, -0.2, -0.3])
   end
 
-  def get_with_semantic_search_filter
-    filters = [{ semanticSearch: { operator: "**", values: ["login problems"] } }].to_json
+  def get_with_semantic_typeahead(term)
+    filters = [{ semanticTypeahead: { operator: "**", values: [term] } }].to_json
     sort_by = [["semanticSimilarity", "asc"]].to_json
-    get "#{api_v3_paths.work_packages}?filters=#{CGI.escape(filters)}&sortBy=#{CGI.escape(sort_by)}"
+    get "#{api_v3_paths.work_packages}?filters=#{CGI.escape(filters)}&sortBy=#{CGI.escape(sort_by)}&pageSize=10"
   end
 
   def element_ids
@@ -76,31 +72,36 @@ RSpec.describe "API v3 work packages semantic search", content_type: :json,
         .and_return(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
     end
 
-    it "filters by semantic search and orders by similarity" do
-      get_with_semantic_search_filter
-
+    it "returns the semantic matches, most similar first" do
+      get_with_semantic_typeahead("login")
       expect(last_response).to have_http_status 200
-      expect(element_ids).to eq [similar_wp.id, less_similar_wp.id]
+      expect(element_ids).to eq [closest_wp.id, second_closest_wp.id]
     end
   end
 
   context "with the feature flag off", with_flag: { semantic_search: false } do
-    it "matches no work packages" do
-      get_with_semantic_search_filter
-
+    it "returns no work packages" do
+      get_with_semantic_typeahead("login")
       expect(last_response).to have_http_status 200
       expect(element_ids).to be_empty
     end
   end
 
-  context "when pgvector is unavailable" do
+  context "without an enterprise token", with_ee: false do
+    it "returns no work packages" do
+      get_with_semantic_typeahead("login")
+      expect(last_response).to have_http_status 200
+      expect(element_ids).to be_empty
+    end
+  end
+
+  context "when the embedding request fails" do
     before do
-      allow(OpenProject::Llm::Pgvector).to receive(:available?).and_return(false)
+      allow(Llm::WorkPackages::SemanticSearch).to receive(:query_vector).and_return(nil)
     end
 
-    it "matches no work packages" do
-      get_with_semantic_search_filter
-
+    it "returns no work packages" do
+      get_with_semantic_typeahead("login")
       expect(last_response).to have_http_status 200
       expect(element_ids).to be_empty
     end
