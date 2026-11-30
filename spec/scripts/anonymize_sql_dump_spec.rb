@@ -174,11 +174,13 @@ RSpec.describe "script/anonymize-sql-dump", :aggregate_failures do # rubocop:dis
     # The recorders repeat the existence checks of the helpers in helpers.sql; a change to those checks
     # has to be repeated here.
     let(:recorders) { <<~SQL.squish }
-      CREATE TEMP TABLE prune_calls (tbl text, parent text, nullify boolean);
+      CREATE TEMP TABLE prune_calls (tbl text, parent text, nullify boolean); CREATE TEMP TABLE safe_references (tbl text, col text, parent text);
 
       CREATE OR REPLACE FUNCTION pg_temp.prune(tbl text, col text, parent text, nullify boolean DEFAULT false)
       RETURNS bigint LANGUAGE sql AS $$
         INSERT INTO prune_calls SELECT tbl, parent, nullify
+        WHERE pg_temp.column_exists(tbl, col) AND pg_temp.table_exists(parent);
+        INSERT INTO safe_references SELECT tbl, col, parent
         WHERE pg_temp.column_exists(tbl, col) AND pg_temp.table_exists(parent);
         SELECT 0::bigint
       $$;
@@ -186,6 +188,8 @@ RSpec.describe "script/anonymize-sql-dump", :aggregate_failures do # rubocop:dis
       CREATE OR REPLACE FUNCTION pg_temp.prune_unlinked(tbl text, link_table text, link_col text, protect text DEFAULT 'false')
       RETURNS bigint LANGUAGE sql AS $$
         INSERT INTO prune_calls SELECT tbl, link_table, false
+        WHERE pg_temp.table_exists(tbl) AND pg_temp.column_exists(link_table, link_col);
+        INSERT INTO safe_references SELECT link_table, link_col, tbl
         WHERE pg_temp.table_exists(tbl) AND pg_temp.column_exists(link_table, link_col);
         SELECT 0::bigint
       $$;
@@ -200,6 +204,8 @@ RSpec.describe "script/anonymize-sql-dump", :aggregate_failures do # rubocop:dis
       CREATE OR REPLACE FUNCTION pg_temp.prune_unreferenced_labels() RETURNS bigint LANGUAGE sql AS $$
         INSERT INTO prune_calls SELECT 'labels', NULL, false
         WHERE pg_temp.table_exists('labels') AND pg_temp.table_exists('labelings');
+        INSERT INTO safe_references SELECT 'labelings', 'label_id', 'labels'
+        WHERE pg_temp.table_exists('labels') AND pg_temp.table_exists('labelings');
         SELECT 0::bigint
       $$;
 
@@ -212,16 +218,44 @@ RSpec.describe "script/anonymize-sql-dump", :aggregate_failures do # rubocop:dis
       $$;
     SQL
 
-    def recorded_prune_calls
+    def recorded_prune_rules
       helpers, pass = %w[helpers.sql prune_pass.sql].map { File.read(File.join(data_dir, it)) }
-      calls = nil
+      rules = nil
       connection.transaction(requires_new: true) do
         [helpers, recorders, pass].each { connection.execute(it) }
         connection.execute("SELECT pg_temp.prune_pass()")
-        calls = connection.select_rows("SELECT tbl, parent, nullify FROM prune_calls")
+        rules = {
+          calls: connection.select_rows("SELECT tbl, parent, nullify FROM prune_calls"),
+          references: connection.select_rows("SELECT tbl, col, parent FROM safe_references")
+        }
         raise ActiveRecord::Rollback
       end
-      calls.reject { |_, _, nullify| nullify }.map { |table, parent, _| [table, parent] }
+      rules
+    end
+
+    def recorded_prune_calls
+      recorded_prune_rules[:calls].reject { |_, _, nullify| nullify }.map { |table, parent, _| [table, parent] }
+    end
+
+    def foreign_keys
+      connection.select_rows(<<~SQL.squish).map { |table, parent, columns| [table, parent, columns.split(",")] }
+        SELECT c.conrelid::regclass::text, c.confrelid::regclass::text,
+               string_agg(a.attname::text, ',' ORDER BY a.attname)
+        FROM pg_constraint c JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = ANY (c.conkey)
+        WHERE c.contype = 'f' AND c.connamespace = 'public'::regnamespace AND c.conrelid <> c.confrelid
+        GROUP BY c.oid, c.conrelid, c.confrelid
+      SQL
+    end
+
+    def covered_tables(edges)
+      covered = %w[projects work_packages]
+      loop do
+        reached = edges.select { |_, parent| parent.nil? || covered.include?(parent) }.map(&:first)
+        break if (reached - covered).empty?
+
+        covered |= reached
+      end
+      covered
     end
 
     def uncovered_message(tables)
@@ -245,18 +279,44 @@ RSpec.describe "script/anonymize-sql-dump", :aggregate_failures do # rubocop:dis
       MESSAGE
     end
 
-    it "follows every pruned table with a prune rule" do
-      edges = recorded_prune_calls
-      covered = %w[projects work_packages]
-      loop do
-        reached = edges.select { |_, parent| parent.nil? || covered.include?(parent) }.map(&:first)
-        break if (reached - covered).empty?
+    def unhandled_references_message(references)
+      lines = references.map { |table, column, parent| "  #{table}.#{column} references #{parent}" }
+      table, column, parent = references.first
+      <<~MESSAGE
+        Public mode can remove rows of these tables, but nothing handles the rows that point at them:
+        #{lines.join("\n")}
 
-        covered |= reached
-      end
+        The script fails when it restores the foreign keys. Add one rule per reference to
+        script/anonymize-sql-dump.d/prune_pass.sql, for example:
+          total := total + pg_temp.prune('#{table}', '#{column}', '#{parent}');          (delete the rows)
+          total := total + pg_temp.prune('#{table}', '#{column}', '#{parent}', true);    (only clear the column)
+
+        Details: script/anonymize-sql-dump.d/README.md
+      MESSAGE
+    end
+
+    it "follows every pruned table with a prune rule" do
+      covered = covered_tables(recorded_prune_calls)
       uncovered = (pruned_names & connection.tables) - covered
 
       expect(uncovered).to be_empty, uncovered_message(uncovered.sort)
+    end
+
+    it "gives every reference to a table that loses rows a prune rule" do
+      rules = recorded_prune_rules
+      lost = covered_tables(rules[:calls].reject { |_, _, nullify| nullify }.map { |table, parent, _| [table, parent] }) +
+        manifest_entries.filter_map { |name, action| name if action == "delete" }
+      actions = manifest_entries.to_h
+      handled = rules[:references].to_set
+
+      unhandled = foreign_keys.filter_map do |table, parent, columns|
+        next unless lost.include?(parent) && actions[table] && actions[table] != "delete"
+        next if columns.any? { handled.include?([table, it, parent]) }
+
+        [table, columns.join(", "), parent]
+      end
+
+      expect(unhandled).to be_empty, unhandled_references_message(unhandled.sort)
     end
   end
 end
