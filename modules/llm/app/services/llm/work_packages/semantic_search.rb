@@ -73,8 +73,8 @@ module Llm
       end
 
       private_class_method def self.embed(query)
+        # TMP: RubyLLM 2 forwards dimensions, which fixed-size models like mistral-embed reject.
         vector = runtime.embed(query,
-                               dimensions: active_semantic_index.embedding_vector_dimensions,
                                timeout: QUERY_EMBEDDING_TIMEOUT,
                                max_retries: 0).vectors
         WorkPackageEmbedding.vector_literal(vector) if vector.present?

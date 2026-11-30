@@ -120,9 +120,9 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
     context "with a searchable active semantic index" do
       before { activate_semantic_index }
 
-      it "embeds the query with the index's model and dimensions" do
+      it "embeds the query with the index's model" do
         expect(described_class.query_vector("some query")).to eq(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
-        expect(session_double).to have_received(:embed).with("some query", model: "bge-m3", dimensions: 3)
+        expect(session_double).to have_received(:embed).with("some query", model: "bge-m3", dimensions: nil)
       end
 
       it "gives up on a slow LLM server quickly and without retrying" do

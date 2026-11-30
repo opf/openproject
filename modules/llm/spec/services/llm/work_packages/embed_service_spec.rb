@@ -69,7 +69,7 @@ RSpec.describe Llm::WorkPackages::EmbedService,
 
     service.call
 
-    expect(session_double).to have_received(:embed).with(anything, model: "bge-m3", dimensions: 3)
+    expect(session_double).to have_received(:embed).with(anything, model: "bge-m3")
     expect(Llm::WorkPackages::EmbeddableText).to have_received(:for).with(work_package, context_window: 512)
   end
 

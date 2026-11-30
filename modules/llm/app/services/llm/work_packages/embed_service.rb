@@ -40,9 +40,8 @@ module Llm
 
         raise Llm::Errors::NotReady, :no_connection unless LlmConnection.available?
 
-        vectors = session.embed(texts,
-                                model: semantic_index.model_id,
-                                dimensions: semantic_index.embedding_vector_dimensions).vectors
+        # TMP: RubyLLM 2 forwards dimensions, which fixed-size models like mistral-embed reject.
+        vectors = session.embed(texts, model: semantic_index.model_id).vectors
 
         store(vectors)
       end
