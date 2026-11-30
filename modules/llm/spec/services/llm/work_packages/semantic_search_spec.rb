@@ -146,6 +146,23 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
 
         expect(described_class.query_vector("some query")).to be_nil
       end
+
+      it "reuses the embedding of an earlier request" do
+        described_class.query_vector("some query")
+        RequestStore.clear!
+
+        expect(described_class.query_vector("some query")).to eq(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
+        expect(session_double).to have_received(:embed).once
+      end
+
+      it "does not keep a failed embedding" do
+        allow(session_double).to receive(:embed).and_raise(Llm::Errors::ConnectionError, "timeout")
+        described_class.query_vector("some query")
+        RequestStore.clear!
+        allow(session_double).to receive(:embed).and_return(embedding_double)
+
+        expect(described_class.query_vector("some query")).to eq(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
+      end
     end
   end
 end
