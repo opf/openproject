@@ -328,7 +328,7 @@ class Journable::WithHistoricAttributes < SimpleDelegator
 
     {}.tap do |changes|
       old_first = historic_journable.category_id
-      new_first = loader.first_category_id_of(new_ids)
+      new_first = __getobj__.first_category_id_of(new_ids)
 
       changes["category_id"] = [new_first, old_first] if old_first != new_first
       changes["categories"] = [old_ids, new_ids].map { joined_ids(it) } if old_ids != new_ids

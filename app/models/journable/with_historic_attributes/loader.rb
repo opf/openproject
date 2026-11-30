@@ -45,14 +45,6 @@ class Journable::WithHistoricAttributes
       @at_timestamp[timestamp]
     end
 
-    def first_category_id_of(category_ids)
-      category_ids = category_ids.uniq
-      return category_ids.first if category_ids.size <= 1
-
-      cover_category_ids(category_ids)
-      category_ids.select { @category_ranks.key?(it) }.min_by { @category_ranks[it] }
-    end
-
     def work_package_ids_of_query_at_timestamp(query:, timestamp: nil)
       @work_package_ids_of_query_at_timestamp ||= Hash.new do |qh, q|
         qh[q] = Hash.new do |th, t|
@@ -122,44 +114,17 @@ class Journable::WithHistoricAttributes
 
       category_journals_by_journal_id = load_category_journals_by_journal_id(journal_ids)
 
-      historic_categories_by_work_package = journalized.index_with do |work_package|
-        Array(category_journals_by_journal_id[work_package.journal_id]).filter_map(&:category).sort_by(&:id)
-      end
-      prime_category_ranks(historic_categories_by_work_package.values)
-
-      historic_categories_by_work_package.each do |work_package, historic_categories|
+      journalized.each do |work_package|
+        category_journals = Array(category_journals_by_journal_id[work_package.journal_id])
+        historic_categories = category_journals.filter_map(&:category).sort_by(&:id)
         set_association_from_journal!(work_package:, records: historic_categories, association: :categories)
         set_category_id_from_categories!(work_package, historic_categories)
       end
     end
 
     def set_category_id_from_categories!(work_package, categories)
-      work_package.category_id = first_category_id_of(categories.map(&:id))
+      work_package.category_id = work_package.first_category_id_of(categories.map(&:id))
       work_package.clear_attribute_changes([:category_id])
-    end
-
-    def prime_category_ranks(historic_category_sets)
-      category_sets = historic_category_sets.map { |categories| categories.map(&:id) } + current_category_id_sets
-      return if category_sets.none? { it.uniq.size > 1 }
-
-      cover_category_ids(category_sets.flatten)
-    end
-
-    def current_category_id_sets
-      current = journables.reject(&:historic?)
-      ActiveRecord::Associations::Preloader.new(records: current, associations: :categories).call
-
-      current.map { |work_package| work_package.categories.map(&:id) }
-    end
-
-    # Ids are ranked on demand, so a lookup never meets an id that was not ranked; deleted categories stay unranked.
-    def cover_category_ids(category_ids)
-      @covered_category_ids ||= Set.new
-      uncovered = category_ids.to_set - @covered_category_ids
-      return if uncovered.empty?
-
-      @covered_category_ids.merge(uncovered)
-      @category_ranks = Category.where(id: @covered_category_ids.to_a).alphabetical.pluck(:id).each_with_index.to_h
     end
 
     def work_package_ids_of_query_at_timestamp_calculation(query, timestamp)
