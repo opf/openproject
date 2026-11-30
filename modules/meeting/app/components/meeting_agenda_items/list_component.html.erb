@@ -6,12 +6,11 @@
           banner
         end
       end
-      flex.with_row(id: insert_target_modifier_id, data: { "allowed-drop-type": "section" }.merge(drop_target_config)) do
-        first_and_last = [@meeting.sections.first, @meeting.sections.last]
+      flex.with_row(id: insert_target_modifier_id, data: sections_list_data) do
         render(
           MeetingSections::ShowComponent.with_collection(
             sections_except_backlog,
-            first_and_last:
+            multiple_sections: sections_except_backlog.many?
           )
         )
       end

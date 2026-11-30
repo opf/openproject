@@ -481,36 +481,6 @@ module Meetings
         end
       end
 
-      def move_section_via_turbo_stream(meeting_section: @meeting_section)
-        # Note: The `remove_component` and the `component` are pointing to the same
-        # component, but we still need to instantiate them separately, otherwise re-adding
-        # of the item will render and empty component.
-        remove_component = MeetingSections::ShowComponent.new(meeting_section:)
-        remove_via_turbo_stream(component: remove_component)
-
-        component = MeetingSections::ShowComponent.new(meeting_section:)
-
-        if meeting_section.lower_item
-          add_before_via_turbo_stream(
-            component:,
-            target_component: MeetingSections::ShowComponent.new(
-              meeting_section: meeting_section.lower_item,
-              insert_target_modified: false
-              # insert target is modified for agenda items in this section, but not for sections
-            )
-          )
-        else
-          append_via_turbo_stream(
-            component: MeetingSections::ShowComponent.new(
-              meeting_section:
-            ),
-            target_component: MeetingAgendaItems::ListComponent.new(
-              meeting: meeting_section.meeting
-            )
-          )
-        end
-      end
-
       def update_meeting_metadata_via_turbo_stream
         update_header_component_via_turbo_stream
         update_sidebar_component_via_turbo_stream
@@ -523,9 +493,39 @@ module Meetings
         update_list_via_turbo_stream
       end
 
-      def update_agenda_via_turbo_stream
-        update_list_via_turbo_stream
-        update_new_button_via_turbo_stream
+      def update_agenda_after_section_move_via_turbo_stream(meeting: @meeting)
+        morph_list_via_turbo_stream(meeting:)
+        update_header_component_via_turbo_stream(meeting:)
+        update_sidebar_details_component_via_turbo_stream(meeting:)
+      end
+
+      def update_agenda_after_move_via_turbo_stream(meeting: @meeting)
+        update_agenda_after_section_move_via_turbo_stream(meeting:)
+        morph_backlog_via_turbo_stream(meeting:)
+      end
+
+      def respond_with_refused_move(message, meeting: @meeting, backlog: true)
+        render_error_flash_message_via_turbo_stream(message:)
+        if backlog
+          update_agenda_after_move_via_turbo_stream(meeting:)
+        else
+          update_agenda_after_section_move_via_turbo_stream(meeting:)
+        end
+        update_sidebar_state_component_via_turbo_stream(meeting:)
+        # Not for an open meeting: the button would render enabled even under an open new-item form.
+        update_new_button_via_turbo_stream(meeting:) if meeting.closed?
+        respond_with_turbo_streams(status: :unprocessable_content)
+      end
+
+      def morph_list_via_turbo_stream(meeting: @meeting)
+        update_via_turbo_stream(component: MeetingAgendaItems::ListComponent.new(meeting:), method: :morph)
+      end
+
+      def morph_backlog_via_turbo_stream(meeting: @meeting)
+        update_via_turbo_stream(
+          component: MeetingSections::Backlogs::ContainerComponent.new(meeting:, collapsed: nil),
+          method: :morph
+        )
       end
     end
   end

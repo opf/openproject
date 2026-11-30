@@ -33,6 +33,9 @@ class MeetingAgendaItemsController < ApplicationController
   include OpTurbo::FlashStreamHelper
   include Meetings::AgendaComponentStreams
   include Meetings::PresentationNavigation
+  include SortableLists::DropRequestValidation
+
+  configure_drop_request list_id_scoped: true, list_type: MeetingAgendaItem::SORTABLE_LIST_TYPE
 
   load_and_authorize_with_permission_in_project :manage_agendas
   authorize_with_permission :add_work_packages,
@@ -43,17 +46,17 @@ class MeetingAgendaItemsController < ApplicationController
   before_action :set_meeting
   before_action :set_agenda_item_type, only: %i[new create]
   before_action :set_meeting_agenda_item,
-                except: %i[new cancel_new create]
+                except: %i[new cancel_new create drop]
+  before_action :set_droppable_agenda_item, only: %i[drop]
   before_action :set_current_occurrence,
-                only: %i[new cancel_new edit cancel_edit create update destroy drop move move_to_section_dialog
+                only: %i[new cancel_new edit cancel_edit create update destroy move_to_section_dialog
                          convert_to_work_package]
   before_action :set_presentation_mode,
-                only: %i[new cancel_new edit cancel_edit create update destroy drop move move_to_section_dialog
+                only: %i[new cancel_new edit cancel_edit create update destroy drop move_to_section_dialog
                          convert_to_work_package move_to_next_meeting move_to_next_meeting_dialog]
   before_action :check_recurring_meeting_param,
                 only: %i[move_to_next_meeting move_to_next_meeting_dialog duplicate_in_next_meeting
                          duplicate_in_next_meeting_dialog]
-  before_action :assign_drop_params, only: %i[drop]
   before_action :set_relative_insert, only: %i[new create cancel_new]
 
   def new
@@ -190,38 +193,19 @@ class MeetingAgendaItemsController < ApplicationController
   end
 
   def drop
-    @meeting = @current_occurrence if @current_occurrence.present?
+    return respond_with_refused_move(I18n.t(:error_invalid_list_move_anchor)) unless menu_move? || valid_drop_request?
+
     previous_index = presentation_previous_index
+    call = menu_move? ? move_by_menu : drop_agenda_item
 
-    call = if @target_id.nil?
-             update_agenda_item(meeting: @current_occurrence, meeting_section: nil)
-           else
-             ::MeetingAgendaItems::DropService
-               .new(user: current_user, meeting_agenda_item: @meeting_agenda_item)
-               .call(target_id: @target_id, position: @position)
-           end
-
-    if @presentation_mode && call.success?
+    if call.failure?
+      respond_with_refused_move(call.message)
+    elsif @presentation_mode
       advance_presentation_after_move(previous_index, t(:text_agenda_item_moved_to_backlog))
     else
-      handle_agenda_item_update_on_move(call)
+      update_agenda_after_move_via_turbo_stream
+      respond_with_turbo_streams
     end
-  end
-
-  def move
-    @meeting = @current_occurrence if @current_occurrence.present?
-
-    call = update_agenda_item(move_to: params[:move_to]&.to_sym)
-
-    if call.success?
-      update_agenda_via_turbo_stream
-      update_header_component_via_turbo_stream
-      update_backlog_via_turbo_stream(collapsed: ActiveModel::Type::Boolean.new.cast(params[:collapsed]))
-    else
-      generic_call_failure_response(call)
-    end
-
-    respond_with_turbo_streams
   end
 
   def move_to_next_meeting_dialog
@@ -358,9 +342,7 @@ class MeetingAgendaItemsController < ApplicationController
     meeting_section = section_scope.find_by(id: params[:meeting_agenda_item][:meeting_section_id])
     @meeting = meeting_section.meeting unless meeting_section.backlog?
 
-    call = update_agenda_item(meeting_section:)
-
-    handle_agenda_item_update_on_move(call)
+    respond_to_move(update_agenda_item(meeting_section:))
   end
 
   private
@@ -558,41 +540,39 @@ class MeetingAgendaItemsController < ApplicationController
     respond_with_turbo_streams
   end
 
-  def assign_drop_params # rubocop:disable Metrics/AbcSize
-    @target_id, @position =
-      if params[:type] == "to_current"
-        meeting = @current_occurrence
-        section = meeting.sections.reorder(position: :desc).first
-        [section&.id, section&.last_position]
-      elsif params[:type] == "to_backlog"
-        [@meeting.backlog.id, @meeting.backlog.last_position]
-      else
-        [params[:target_id], params[:position]]
-      end
+  def drop_agenda_item
+    ::MeetingAgendaItems::DropService
+      .new(user: current_user, meeting_agenda_item: @meeting_agenda_item, page_meeting: @meeting)
+      .call(list_id: drop_params[:list_id], prev_id: drop_params[:prev_id])
   end
 
-  def assign_drop_results(call, meeting_agenda_item_section)
-    if @target_id.nil?
-      old_section     = meeting_agenda_item_section
-      current_section = call.result.meeting_section
-      section_changed = true
-    else
-      old_section     = call.result[:old_section]
-      current_section = call.result[:current_section]
-      section_changed = call.result[:section_changed]
-    end
-
-    [old_section, current_section, section_changed]
+  def menu_move?
+    %w[to_backlog to_current].include?(params[:type])
   end
 
-  def handle_agenda_item_update_on_move(call)
+  def move_by_menu
+    destination = params[:type] == "to_backlog" ? @meeting.backlog : @meeting.sections.last
+    return update_agenda_item(meeting: @meeting, meeting_section: nil) if destination.nil?
+
+    ::MeetingAgendaItems::DropService
+      .new(user: current_user, meeting_agenda_item: @meeting_agenda_item, page_meeting: @meeting)
+      .call(list_id: destination.id.to_s, prev_id: destination.agenda_items.last&.id.to_s)
+  end
+
+  def respond_to_move(call)
     if call.success?
-      update_all_via_turbo_stream
-      update_backlog_via_turbo_stream(collapsed: ActiveModel::Type::Boolean.new.cast(params[:collapsed]))
+      update_agenda_after_move_via_turbo_stream
     else
       generic_call_failure_response(call)
     end
 
     respond_with_turbo_streams
+  end
+
+  def set_droppable_agenda_item
+    scope = MeetingAgendaItem.where(meeting_id: @meeting.id)
+    backlog = @meeting.backlog
+    scope = scope.or(MeetingAgendaItem.where(meeting_section_id: backlog.id)) if backlog
+    @meeting_agenda_item = scope.find(params.expect(:id))
   end
 end

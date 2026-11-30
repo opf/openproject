@@ -32,6 +32,8 @@ module Meetings
     include ApplicationHelper
     include OpPrimer::ComponentHelpers
 
+    AGENDA_ID = "meetings-show-component-agenda"
+
     def initialize(meeting:, state: :show)
       super
 
@@ -45,7 +47,28 @@ module Meetings
     def show_page_data_attributes
       {
         turbo: true,
-        controller: "meetings--drag-and-drop meetings--submit"
+        controller: "meetings--submit"
+      }
+    end
+
+    def agenda_data_attributes
+      {
+        controller: "sortable-lists meetings--agenda",
+        action: "turbo:before-morph-element->meetings--agenda#beforeMorph " \
+                "turbo:before-morph-attribute->meetings--agenda#keepMenuReady",
+        sortable_lists_move_url_templates_value: move_url_templates.to_json,
+        sortable_lists_sortable_lists__list_outlet: "##{AGENDA_ID} [data-controller~='sortable-lists--list']",
+        sortable_lists_sortable_lists__item_outlet: "##{AGENDA_ID} [data-controller~='sortable-lists--item']"
+      }
+    end
+
+    def move_url_templates
+      id_placeholder = "__id__"
+      {
+        MeetingSection::SORTABLE_LIST_TYPE =>
+          drop_project_meeting_section_path(@project, @meeting, id_placeholder).sub(id_placeholder, "{id}"),
+        MeetingAgendaItem::SORTABLE_LIST_TYPE =>
+          drop_project_meeting_agenda_item_path(@project, @meeting, id_placeholder).sub(id_placeholder, "{id}")
       }
     end
   end

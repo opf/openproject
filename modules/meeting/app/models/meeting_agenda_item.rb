@@ -29,6 +29,9 @@
 
 class MeetingAgendaItem < ApplicationRecord
   include Reactable
+  include Lists::MoveAfterAnchor
+
+  SORTABLE_LIST_TYPE = "meeting_agenda_item"
 
   self.allowed_emoji_reactions = %w[thumbs_up thumbs_down].freeze
   self.single_emoji_reaction_per_user = true
