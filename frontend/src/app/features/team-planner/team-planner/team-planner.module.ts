@@ -36,7 +36,6 @@ import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/o
 import { TeamPlannerComponent } from 'core-app/features/team-planner/team-planner/planner/team-planner.component';
 import { AddAssigneeComponent } from 'core-app/features/team-planner/team-planner/assignee/add-assignee.component';
 import { TeamPlannerPageComponent } from 'core-app/features/team-planner/team-planner/page/team-planner-page.component';
-import { TeamPlannerEntryComponent } from 'core-app/features/team-planner/team-planner/team-planner-entry.component';
 import { OpSharedModule } from 'core-app/shared/shared.module';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
 import { AddExistingPaneComponent } from './add-work-packages/add-existing-pane.component';
@@ -47,7 +46,6 @@ import { TeamPlannerViewSelectMenuDirective } from 'core-app/features/team-plann
   declarations: [
     TeamPlannerComponent,
     TeamPlannerPageComponent,
-    TeamPlannerEntryComponent,
     AddAssigneeComponent,
     AddExistingPaneComponent,
     TeamPlannerViewSelectMenuDirective,
@@ -64,6 +62,10 @@ import { TeamPlannerViewSelectMenuDirective } from 'core-app/features/team-plann
     OpenprojectAutocompleterModule,
     OpenprojectContentLoaderModule,
     OpTooltipDirective,
+  ],
+  exports: [
+    TeamPlannerComponent,
+    TeamPlannerPageComponent,
   ],
 })
 export class TeamPlannerModule {}
