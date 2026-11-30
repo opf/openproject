@@ -27,31 +27,20 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module LlmConnections
-  class DisconnectService
-    def initialize(connection)
-      @connection = connection
-    end
+module InferenceProviders
+  # Validations that hold for every write, including provisioning from the
+  # environment.
+  #
+  # The server probe must NOT move here: a validates line cannot be un-declared
+  # by a subclass, and an outbound request during seeding would fail the boot of
+  # a container whose LLM server has not started yet.
+  class BaseContract < ::ModelContract
+    attribute :title
+    attribute :api_key
+    attribute :base_url, writable: false
+    attribute :api_format, writable: false
 
-    def call
-      result = OpenProject::Mutex.with_advisory_lock_transaction(connection) do
-        next ServiceResult.failure(result: connection) if connection.reload.configured_from_env?
-
-        clear_api_key
-        Setting.llm_features_enabled = false if Setting.llm_features_enabled_writable?
-        ServiceResult.success(result: connection)
-      end
-
-      Llm::HealthCheckJob.toggle_cron_job if result.success?
-      result
-    end
-
-    private
-
-    attr_reader :connection
-
-    def clear_api_key
-      connection.update_columns(api_key: nil, env_provisioned_at: nil, env_fingerprint: nil, updated_at: Time.current)
-    end
+    validates :api_format, exclusion: { in: Llm::Session::UNSUPPORTED_FORMATS, message: :not_supported },
+                           unless: -> { api_format.blank? }
   end
 end
