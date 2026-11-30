@@ -47,7 +47,9 @@ module CustomFields
 
     def journalize_projects(project_ids)
       Project.where(id: project_ids).find_each do |project|
-        Journals::CreateService.new(project, user).call
+        OpenProject::Mutex.with_advisory_lock_transaction(project) do
+          Journals::CreateService.new(project, user).call
+        end
       end
     end
   end

@@ -55,6 +55,14 @@ RSpec.describe CustomFields::DeleteService, with_settings: { journal_aggregation
     expect(project.last_journal.details).to include(custom_field_key => ["10", nil])
   end
 
+  it "journals each project while holding the project's lock" do
+    allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_call_original
+
+    service_call
+
+    expect(OpenProject::Mutex).to have_received(:with_advisory_lock_transaction).with(project)
+  end
+
   it "does not journal projects without a value for the field" do
     expect { service_call }.not_to change { project_without_value.journals.count }
   end
