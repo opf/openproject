@@ -2,16 +2,16 @@
 ca:
   ee:
     feature_names:
-      team_planner_view: Planificador d'equips
+      team_planner_view: Planificador d'equip
     upsell:
       team_planner_view:
-        description: 'Obté una visió general completa del teu planificador d''equips amb el Planificador d''Equips. Estira, escurça i arrossega paquets de treball per modificar dates, moure-les o canviar l''usuari assignat. '
-        title: Planificador d'equips
+        description: Obteniu una visió general completa de la planificació del vostre equip amb el planificador d'equip. Estireu, escurceu i arrossegueu paquets de treball per modificar-ne les dates, moure'ls o canviar-ne la persona assignada.
+        title: Planificador d'equip
   permission_manage_team_planner: Administrar planificador d'equips
   permission_view_team_planner: Veure planificador d'equips
   plugin_openproject_team_planner:
-    description: Provides team planner views.
-    name: OpenProject Team Planner
+    description: Proporciona vistes de planificador d'equip.
+    name: Planificador d'equip d'OpenProject
   project_module_team_planner_view: Planificadors d'equips
   team_planner:
     label_assignees: Usuaris assignats
