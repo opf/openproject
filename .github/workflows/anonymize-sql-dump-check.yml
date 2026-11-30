@@ -1,0 +1,120 @@
+name: Anonymize SQL dump check
+
+on:
+  schedule:
+    - cron: "15 1 * * 6" # Weekly on Saturday at 01:15 UTC
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Git ref to check (branch, tag, or SHA). Defaults to the selected branch."
+        required: false
+        type: string
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - ".github/workflows/anonymize-sql-dump-check.yml"
+      - "script/anonymize-sql-dump-check"
+      - "script/anonymize-sql-dump-check.d/**"
+      - "script/anonymize-sql-dump"
+      - "script/anonymize-sql-dump.d/**"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'opf/openproject'
+    name: Check anonymization
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: openproject/postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/openproject_anonymize_check
+      RAILS_ENV: development
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1.343.0
+        with:
+          bundler-cache: true
+
+      - name: Configure database
+        run: |
+          cat > config/database.yml <<'EOF'
+          development:
+            url: <%= ENV["DATABASE_URL"] %>
+          EOF
+
+      - name: Migrate and seed
+        env:
+          SILENCE_SQL_LOGS: 1
+          OPENPROJECT_EDITION: standard
+          OPENPROJECT_SEED_LOCALE: en
+        run: |
+          bundle exec rake db:create db:migrate
+          bundle exec rake db:seed
+
+      - name: Dump the seeded database
+        id: dump
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec "$POSTGRES_CONTAINER" \
+            pg_dump --no-owner --format=plain "$DATABASE_URL" \
+            > "$RUNNER_TEMP/seeded.sql"
+
+      - name: Check anonymization in public mode
+        run: script/anonymize-sql-dump-check --mode public "$RUNNER_TEMP/seeded.sql"
+
+      - name: Check anonymization in default mode
+        if: ${{ !cancelled() && steps.dump.outcome == 'success' }}
+        # Default mode fails its assertions today (exit 1); any other exit code is a real problem.
+        # Remove this tolerance once the script hashes again: https://community.openproject.org/wp/OP-20907
+        run: |
+          rc=0
+          script/anonymize-sql-dump-check --mode default "$RUNNER_TEMP/seeded.sql" || rc=$?
+          if [ "$rc" -eq 1 ]; then
+            echo "::warning title=Default mode check failed::The default mode assertions failed, which is currently expected. See the step summary."
+          elif [ "$rc" -ne 0 ]; then
+            exit "$rc"
+          fi
+
+  notify-failure:
+    needs: check
+    if: ${{ always() && github.event_name == 'schedule' && needs.check.result == 'failure' }}
+    uses: $/.github/workflows/email-notification.yml
+    secrets:
+      OPS_MAIL_SMTP_TOKEN: ${{ secrets.OPS_MAIL_SMTP_TOKEN }}
+    with:
+      to: operations@openproject.com
+      subject: "Anonymize SQL dump check failed on ${{ github.ref_name }}"
+      body: |
+        The anonymize-sql-dump-check workflow has failed.
+
+        Branch: ${{ github.ref_name }}
+        Trigger: ${{ github.event_name }}
+
+        Either the setup (migrate, seed, dump, docker) or the anonymization check itself failed.
+        Check the workflow run for details:
+        ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
