@@ -40,9 +40,7 @@ class WorkPackages::DeleteService < BaseServices::Delete
   # Cascade deletions by default when no parameter is explicitly passed.
   def include_descendants? = params.fetch(:delete_descendants, true)
 
-  def deletable?(descendant)
-    validate(descendant, user, options: contract_options).first
-  end
+  def deletion_contract_class = contract_class
 
   def persist(service_result)
     # Read before the work package is gone, or the hierarchy comes back empty.
