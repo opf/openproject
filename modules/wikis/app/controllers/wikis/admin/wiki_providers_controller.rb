@@ -58,6 +58,7 @@ module Wikis
 
       def edit
         @wizard = wiki_provider_wizard(@wiki_provider)
+        @user_connected = @wiki_provider.user_connected?(current_user)
       end
 
       def create
