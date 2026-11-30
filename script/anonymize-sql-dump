@@ -191,14 +191,15 @@ BEGIN
 END $$;
 
 CREATE FUNCTION pg_temp.prune_unreferenced_labels() RETURNS bigint LANGUAGE plpgsql AS $$
-DECLARE affected bigint;
+DECLARE affected bigint; sql text := 'DELETE FROM labels l WHERE NOT EXISTS (SELECT FROM labelings WHERE label_id = l.id)';
 BEGIN
-  IF NOT pg_temp.table_exists('labels') THEN
+  IF NOT pg_temp.table_exists('labels') OR NOT pg_temp.table_exists('labelings') THEN
     RETURN 0;
   END IF;
-  DELETE FROM labels l
-  WHERE NOT EXISTS (SELECT FROM labelings WHERE label_id = l.id)
-    AND NOT EXISTS (SELECT FROM label_journals WHERE label_id = l.id);
+  IF pg_temp.table_exists('label_journals') THEN
+    sql := sql || ' AND NOT EXISTS (SELECT FROM label_journals WHERE label_id = l.id)';
+  END IF;
+  EXECUTE sql;
   GET DIAGNOSTICS affected = ROW_COUNT;
   RETURN pg_temp.report(affected, 'Deleted labels without labelings or label journals');
 END $$;
@@ -795,6 +796,9 @@ BEGIN
   END IF;
   IF pg_temp.column_exists('placeholder_user_details', 'description') THEN
     UPDATE placeholder_user_details SET description = NULL;
+  END IF;
+  IF pg_temp.column_exists('placeholder_user_details', 'user_filter') THEN
+    UPDATE placeholder_user_details SET user_filter = '[]'::jsonb;
   END IF;
   IF pg_temp.column_exists('repositories', 'password') THEN
     UPDATE repositories SET login = NULL, password = NULL;
