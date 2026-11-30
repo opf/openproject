@@ -339,27 +339,34 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
       end
 
       context "when another job adds the status to the type's workflow first" do
-        def add_status(name, type:)
-          status = Status.find_by!(name:)
-          create(:status_transition, type: Type.find_by!(name: type), role: Role.find_by!(name: "JiraMember"),
-                                     old_status: status, new_status: status)
+        let(:project) { Project.find_by!(identifier: jira_project_key) }
+        let(:type) { create(:type, name: "Bug") }
+        let(:workflow) { create(:named_workflow) }
+        let!(:status) { create(:status, name: "In Progress") }
+        let(:variant) { create(:project_owned_type_variant, project:, type:, workflow:) }
+
+        before { create(:project_type, project:, type:, variant:) }
+
+        def add_status
+          create(:status_transition, type_variant: variant, role: Role.find_by!(name: "JiraMember"), old_status: status,
+                                     new_status: status)
         end
 
-        def transitions_of(type)
-          Type.find_by!(name: type).default_variant.workflow.status_transitions.pluck(:role_id, :old_status_id, :new_status_id)
+        def transitions
+          workflow.status_transitions.pluck(:role_id, :old_status_id, :new_status_id)
         end
 
         it "keeps the issue's status and leaves the workflow unchanged" do
           transitions_from_other_job = nil
           as_concurrent_job(Workflow) do
-            add_status("In Progress", type: "Bug")
-            transitions_from_other_job = transitions_of("Bug")
+            add_status
+            transitions_from_other_job = transitions
           end
 
           with_query_cache { create_work_packages }
 
           expect(WorkPackage.last.status.name).to eq("In Progress")
-          expect(transitions_of("Bug")).to eq(transitions_from_other_job)
+          expect(transitions).to eq(transitions_from_other_job)
         end
       end
 
