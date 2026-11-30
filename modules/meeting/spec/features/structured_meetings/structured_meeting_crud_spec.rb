@@ -179,17 +179,19 @@ RSpec.describe "Meetings CRUD",
     show_page.assert_agenda_order! "Updated title", "Important task"
     show_page.expect_item_edit_form(second, visible: true)
 
-    # Accepting the confirmation reorders items and closes the edit state
+    # Accepting the confirmation reorders items and keeps the edit state open
     wait_for_turbo_stream do
       accept_confirm do
         show_page.select_action(wp_item, I18n.t(:label_sort_highest))
       end
     end
 
+    show_page.assert_agenda_order! "Important task", "Updated title"
+    show_page.expect_item_edit_form(second, visible: true)
+    show_page.cancel_edit_form(second)
     show_page.assert_agenda_order! "Important task", "Updated title", "Second"
-    show_page.expect_item_edit_form(second, visible: false)
 
-    # After accepting the confirmation dialog, subsequent reordering should not show the dialog again
+    # Without unsaved changes, reordering does not show the dialog
     expect do
       accept_confirm do
         show_page.select_action(second, I18n.t(:label_sort_highest))
@@ -508,10 +510,10 @@ RSpec.describe "Meetings CRUD",
           show_page.select_section_action(second_section, "Delete")
         end
 
-        expect { item_in_second_section.reload }.to raise_error(ActiveRecord::RecordNotFound)
-
         # no sections are left, and so the blankslate will be rendered
         show_page.expect_blankslate
+
+        expect { item_in_second_section.reload }.to raise_error(ActiveRecord::RecordNotFound)
       end
     end
 

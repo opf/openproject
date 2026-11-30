@@ -47,8 +47,10 @@ RSpec.describe Meetings::ShowComponent, type: :component do
   it "wires the agenda as the sortable-lists root with the meetings guard", :aggregate_failures do
     expect(root["data-controller"]).to eq("sortable-lists meetings--agenda")
     expect(root["data-action"].split).to contain_exactly(
+      "sortable-lists:before-move->meetings--agenda#confirmMove",
       "turbo:before-morph-element->meetings--agenda#beforeMorph",
-      "turbo:before-morph-attribute->meetings--agenda#keepMenuReady"
+      "turbo:before-morph-attribute->meetings--agenda#keepMenuReady",
+      "turbo:morph-element->meetings--agenda#afterMorph"
     )
     expect(root["data-sortable-lists-sortable-lists--list-outlet"])
       .to eq("#meetings-show-component-agenda [data-controller~='sortable-lists--list']")

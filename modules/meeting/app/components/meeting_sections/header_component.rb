@@ -80,7 +80,8 @@ module MeetingSections
           @meeting_section.meeting.project,
           @meeting_section.meeting,
           @meeting_section
-        )
+        ),
+        meetings__agenda_target: "editor"
       }
     end
 

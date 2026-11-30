@@ -96,11 +96,11 @@ class MeetingAgendaItemsController < ApplicationController
 
   def edit
     if @meeting_agenda_item.editable?
-      update_item_via_turbo_stream(state: :edit,
-                                   display_notes_input: params[:display_notes_input],
-                                   presentation_mode: @presentation_mode,
-                                   slide: @slide,
-                                   current_occurrence: @current_occurrence)
+      replace_item_via_turbo_stream(state: :edit,
+                                    display_notes_input: params[:display_notes_input],
+                                    presentation_mode: @presentation_mode,
+                                    slide: @slide,
+                                    current_occurrence: @current_occurrence)
     else
       update_all_via_turbo_stream
       render_error_flash_message_via_turbo_stream(message: t("text_meeting_not_editable_anymore"))
@@ -110,10 +110,10 @@ class MeetingAgendaItemsController < ApplicationController
   end
 
   def cancel_edit
-    update_item_via_turbo_stream(state: :show,
-                                 current_occurrence: @current_occurrence,
-                                 presentation_mode: @presentation_mode,
-                                 slide: @slide)
+    replace_item_via_turbo_stream(state: :show,
+                                  current_occurrence: @current_occurrence,
+                                  presentation_mode: @presentation_mode,
+                                  slide: @slide)
 
     respond_with_turbo_streams
   end
@@ -148,16 +148,16 @@ class MeetingAgendaItemsController < ApplicationController
         update_header_component_via_turbo_stream
         update_sidebar_details_component_via_turbo_stream
       end
-      update_item_via_turbo_stream(current_occurrence: @current_occurrence,
-                                   presentation_mode: @presentation_mode,
-                                   slide: @slide)
+      replace_item_via_turbo_stream(current_occurrence: @current_occurrence,
+                                    presentation_mode: @presentation_mode,
+                                    slide: @slide)
       update_section_header_via_turbo_stream(meeting_section: @meeting_agenda_item.meeting_section)
     else
       # show errors
-      update_item_via_turbo_stream(state: :edit,
-                                   current_occurrence: @current_occurrence,
-                                   presentation_mode: @presentation_mode,
-                                   slide: @slide)
+      replace_item_via_turbo_stream(state: :edit,
+                                    current_occurrence: @current_occurrence,
+                                    presentation_mode: @presentation_mode,
+                                    slide: @slide)
       render_base_error_in_flash_message_via_turbo_stream(call.errors)
     end
 
@@ -318,8 +318,8 @@ class MeetingAgendaItemsController < ApplicationController
         update_header_component_via_turbo_stream
         update_sidebar_details_component_via_turbo_stream
       end
-      update_item_via_turbo_stream(current_occurrence: @current_occurrence,
-                                   presentation_mode: @presentation_mode)
+      replace_item_via_turbo_stream(current_occurrence: @current_occurrence,
+                                    presentation_mode: @presentation_mode)
     else
       form_component = MeetingAgendaItems::ConvertToWorkPackage::CreateFormComponent.new(
         work_package: call.result,
