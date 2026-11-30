@@ -27,7 +27,7 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-# Orders the work packages matched by the semantic search filter from most to least similar.
+# Orders the work packages matched by the semantic typeahead filter from most to least similar.
 # Sort it "asc": the value is the vector distance to the search query.
 class Queries::WorkPackages::Selects::SemanticSimilaritySelect < Queries::WorkPackages::Selects::WorkPackageSelect
   # Constant fallback (always evaluates to 0, i.e. "no boost"). Deliberately a CASE
@@ -43,13 +43,14 @@ class Queries::WorkPackages::Selects::SemanticSimilaritySelect < Queries::WorkPa
   end
 
   def self.similarity_order_sql(query)
-    filter = query&.filters&.find { |f| f.field.to_s == "semantic_search" }
+    filter = query&.filters&.find { |f| f.field.to_s == "semantic_typeahead" }
     return NO_SIMILARITY_SQL unless filter
 
-    semantic_index = Llm::WorkPackages::SemanticSearch.active_semantic_index
-    vector = Llm::WorkPackages::SemanticSearch.query_vector(filter.values.first)
-    return NO_SIMILARITY_SQL if vector.nil? || semantic_index.nil?
+    vector = filter.query_vector
+    return NO_SIMILARITY_SQL if vector.nil?
 
-    WorkPackageEmbedding.distance_to_work_package_sql(vector, semantic_index_id: semantic_index.id)
+    WorkPackageEmbedding.distance_to_work_package_sql(
+      vector, semantic_index_id: Llm::WorkPackages::SemanticSearch.active_semantic_index.id
+    )
   end
 end

@@ -67,8 +67,8 @@ RSpec.describe Queries::WorkPackages::Selects::SemanticSimilaritySelect do
     login_as(admin)
   end
 
-  it "orders by vector distance when the semantic search filter is active" do
-    query.add_filter("semantic_search", "**", ["login problems"])
+  it "orders by vector distance when the semantic typeahead filter is active" do
+    query.add_filter("semantic_typeahead", "**", ["login problems"])
 
     expect(query.results.work_packages.to_a).to eq([third, first, second])
   end
@@ -81,7 +81,7 @@ RSpec.describe Queries::WorkPackages::Selects::SemanticSimilaritySelect do
 
     context "with the feature flag off", with_flag: { semantic_search: false } do
       it "uses a constant order and the filter matches nothing" do
-        query.add_filter("semantic_search", "**", ["login problems"])
+        query.add_filter("semantic_typeahead", "**", ["login problems"])
 
         expect(described_class.similarity_order_sql(query)).to eq described_class::NO_SIMILARITY_SQL
         expect(query.results.work_packages.to_a).to be_empty
@@ -94,7 +94,7 @@ RSpec.describe Queries::WorkPackages::Selects::SemanticSimilaritySelect do
       end
 
       it "uses a constant order and the filter matches nothing" do
-        query.add_filter("semantic_search", "**", ["login problems"])
+        query.add_filter("semantic_typeahead", "**", ["login problems"])
 
         expect(described_class.similarity_order_sql(query)).to eq described_class::NO_SIMILARITY_SQL
         expect(query.results.work_packages.to_a).to be_empty

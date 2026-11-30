@@ -171,8 +171,8 @@ module OpenProject::Llm
 
     config.to_prepare do
       ::Queries::Register.register(::Query) do
-        filter Queries::WorkPackages::Filter::SemanticSearchFilter
         filter Queries::WorkPackages::Filter::HybridSearchFilter
+        filter Queries::WorkPackages::Filter::SemanticTypeaheadFilter
         select Queries::WorkPackages::Selects::HybridScoreSelect
         select Queries::WorkPackages::Selects::SemanticSimilaritySelect
       end
