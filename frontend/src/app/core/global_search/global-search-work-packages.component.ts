@@ -67,9 +67,7 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
 
   @Input() public scope:'all'|'current_project'|'';
 
-  @Input() public searchMode:'semantic'|'text' = 'text';
-
-  @Input() public semanticSearchAvailable = false;
+  @Input() public hybridSearchAvailable = false;
 
   public queryProps:Partial<QueryRequestParams>;
 
@@ -98,17 +96,15 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
   }
 
   ngOnInit():void {
-    this.wpTableFilters.semanticSearchAvailable = this.semanticSearchAvailable;
-    this.wpTableFilters.semanticSearchEnabled = this.isSemanticSearch;
     this.setQueryProps();
   }
 
-  public get isSemanticSearch():boolean {
-    return this.searchMode === 'semantic';
+  private get searchFilterId():string {
+    return this.hybridSearchAvailable ? 'hybridSearch' : 'search';
   }
 
-  private get useSemanticSearch():boolean {
-    return this.isSemanticSearch && this.semanticSearchAvailable;
+  private get searchSortBy():[string, string][] {
+    return this.hybridSearchAvailable ? [['hybridScore', 'desc']] : [['updatedAt', 'desc']];
   }
 
   private setQueryProps():void {
@@ -125,7 +121,7 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
       });
     } else if (this.searchTerm.length > 0) {
       filters.push({
-        [this.useSemanticSearch ? 'semanticSearch' : 'search']: {
+        [this.searchFilterId]: {
           operator: '**',
           values: [this.searchTerm],
         },
@@ -154,7 +150,7 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
     this.queryProps = {
       'columns[]': columns,
       filters: JSON.stringify(filters),
-      sortBy: JSON.stringify(this.useSemanticSearch ? [['semanticSimilarity', 'asc']] : [['updatedAt', 'desc']]),
+      sortBy: JSON.stringify(this.searchSortBy),
       showHierarchies: false,
     };
   }
