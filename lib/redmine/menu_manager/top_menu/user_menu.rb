@@ -163,17 +163,11 @@ module Redmine::MenuManager::TopMenu::UserMenu
 
   def add_lateral_user_menu_items(list, link_entries)
     link_entries.each do |entry|
-      item = entry.node
-      list.with_divider if item.show_divider_before?
+      presentation = OpenProject::Menu::ItemPresentation.new(entry)
+      list.with_divider if entry.node.show_divider_before?
 
-      list.with_item(
-        href: entry.href,
-        label: item.caption,
-        scheme: item.scheme || :default,
-        test_selector: "op-menu--item-action",
-        **item.html_options
-      ) do |menu_item|
-        menu_item.with_leading_visual_icon(icon: item.icon) if item.icon
+      list.with_item(**presentation.arguments, scheme: entry.node.scheme || :default) do |menu_item|
+        presentation.add_visuals(menu_item)
       end
     end
   end
