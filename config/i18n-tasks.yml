@@ -147,7 +147,7 @@ search:
 ignore_unused:
   - 'activerecord.{models,attributes,errors}.*'
   - 'permission_*'
-  - '{devise,kaminari,will_paginate}.*'
+  - '{devise,kaminari}.*'
   - '*.permission_header_explanation'
   - 'storages.upsell.*'
   - 'services.*'

@@ -51,8 +51,8 @@ RSpec.describe Queries::Labels::LabelQuery do
       expect(counts).to eq(apple.id => 1, banana.id => 0, cherry.id => 0)
     end
 
-    it "paginates with a correct scalar total" do
-      expect(instance.results.paginate(page: 1, per_page: 1).total_entries).to eq(3)
+    it "returns a scalar count for pagination" do
+      expect(instance.results.count(:all)).to eq(3)
     end
   end
 

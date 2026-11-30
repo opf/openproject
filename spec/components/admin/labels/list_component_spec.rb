@@ -32,7 +32,7 @@ require "rails_helper"
 RSpec.describe Admin::Labels::ListComponent, type: :component do
   include Rails.application.routes.url_helpers
 
-  let(:labels) { Label.with_usage_count.order(:name).paginate(page: 1, per_page: 10) }
+  let(:labels) { Label.with_usage_count.order(:name) }
   let(:query) { Queries::Labels::LabelQuery.new }
 
   subject(:rendered_component) do

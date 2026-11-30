@@ -38,7 +38,7 @@ RSpec.describe Admin::Labels::TableComponent, type: :component do
 
   subject(:rendered_component) do
     with_request_url "/admin/labels" do
-      render_inline(described_class.new(rows:, query:))
+      render_inline(described_class.new(rows:, query:, pagination: Pagy::Offset.new(count: rows.size, limit: 10)))
     end
   end
 
@@ -47,7 +47,7 @@ RSpec.describe Admin::Labels::TableComponent, type: :component do
     shared_let(:unused) { create(:label, name: "Feature") }
     shared_let(:labelings) { create_list(:labeling, 2, label: used) }
 
-    let(:rows) { Label.with_usage_count.order(:name).paginate(page: 1, per_page: 10) }
+    let(:rows) { Label.with_usage_count.order(:name) }
 
     it_behaves_like "rendering Border Box Grid heading", text: "Label"
     it_behaves_like "rendering Border Box Grid heading", text: "Used in"
@@ -75,7 +75,7 @@ RSpec.describe Admin::Labels::TableComponent, type: :component do
   end
 
   context "without labels" do
-    let(:rows) { Label.with_usage_count.paginate(page: 1, per_page: 10) }
+    let(:rows) { Label.with_usage_count }
 
     it "keeps the column headers above the blank slate" do
       expect(rendered_component).to have_selector(:columnheader, "Used in")

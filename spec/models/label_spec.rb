@@ -64,11 +64,11 @@ RSpec.describe Label do
       expect(counts).to eq(used.id => 2, unused.id => 0)
     end
 
-    it "keeps a scalar total when paginated" do
+    it "returns a scalar count for pagination" do
       create_list(:label, 2)
       create(:labeling, label: described_class.first)
 
-      expect(described_class.with_usage_count.paginate(page: 1, per_page: 1).total_entries)
+      expect(described_class.with_usage_count.count(:all))
         .to eq(described_class.count)
     end
   end
@@ -98,8 +98,8 @@ RSpec.describe Label do
         .to eq([local_common, local_rare, popular_elsewhere, unused_a, unused_b])
     end
 
-    it "keeps a scalar total when paginated" do
-      expect(described_class.ordered_by_relevance_for(project).paginate(page: 1, per_page: 2).total_entries)
+    it "returns a scalar count for pagination" do
+      expect(described_class.ordered_by_relevance_for(project).count(:all))
         .to eq(5)
     end
   end

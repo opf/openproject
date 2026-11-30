@@ -330,6 +330,7 @@ RSpec.describe OpPrimer::BorderBoxTableComponent, :aggregate_failures, type: :co
       with_request_url("/projects") { render_component(rows:, pagination:) }
     end
 
+    it_behaves_like "rendering table with head and foot"
     it_behaves_like "indexing rows", rowcount: 12, first: 5, last: 7
 
     it "renders sortable headers without slicing the supplied rows again" do
@@ -343,21 +344,5 @@ RSpec.describe OpPrimer::BorderBoxTableComponent, :aggregate_failures, type: :co
       rows.each { |row| expect(page).to have_text(row.name) }
       expect(page).to have_css(".op-pagination--range", text: "(4 - 6/10)")
     end
-  end
-
-  context "with a page of a paginated collection" do
-    let(:rows) do
-      WillPaginate::Collection.create(2, 3, 10) do |pager|
-        pager.replace(build_stubbed_list(:project, 3))
-      end
-    end
-
-    subject(:rendered_component) do
-      with_request_url("/projects") { render_component(rows:) }
-    end
-
-    it_behaves_like "rendering table with head and foot"
-
-    it_behaves_like "indexing rows", rowcount: 12, first: 5, last: 7
   end
 end

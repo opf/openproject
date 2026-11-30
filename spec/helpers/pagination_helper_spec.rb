@@ -30,30 +30,15 @@
 require "spec_helper"
 
 RSpec.describe PaginationHelper do
-  let(:paginator) do
-    # creating a mock pagination object
-    # this one is then identical (from the interface) to a active record
-    paginator = WillPaginate::Collection.create(current_page, per_page) do |pager|
-      result = Array.new(pager.per_page) { |i| i }
-
-      pager.replace(result)
-
-      unless pager.total_entries
-        pager.total_entries = total_entries
-      end
-    end
-
-    paginator
-  end
-
-  describe "#pagination_links_full" do
+  describe "#pagy_pagination_links" do
     let(:per_page) { 10 }
-    let(:total_entries) { 55 }
-    let(:offset) { 1 }
+    let(:total) { 55 }
     let(:current_page) { 1 }
-    let(:pages) { (1..(total_entries / per_page)) }
+    let(:paginator) { Pagy::Offset.new(count: total, limit: per_page, page: current_page) }
+    let(:records) { (1..paginator.in).to_a }
+    let(:pages) { 1..paginator.last }
 
-    subject(:pagination) { helper.pagination_links_full(paginator) }
+    subject(:pagination) { helper.pagy_pagination_links(paginator, records) }
 
     before do
       # setup the helpers environment as if the helper is rendered after having called
@@ -143,16 +128,16 @@ RSpec.describe PaginationHelper do
 
     it "shows the range of the entries displayed" do
       range = "(#{(current_page * per_page) - per_page + 1} - " +
-              "#{current_page * per_page}/#{total_entries})"
+              "#{current_page * per_page}/#{total})"
       expect(pagination).to have_css(".op-pagination--range", text: range, aria: { live: "polite" })
     end
 
     it "has different urls if the params are specified as options" do
       params = { controller: "work_packages", action: "index" }
 
-      pagination = helper.pagination_links_full(paginator, params:)
+      pagination = helper.pagy_pagination_links(paginator, records, params:)
 
-      (1..(total_entries / per_page)).each do |i|
+      pages.each do |i|
         next if i == current_page
 
         href = work_packages_path({ page: i }.merge(params))
@@ -221,7 +206,7 @@ RSpec.describe PaginationHelper do
     end
 
     describe "WHEN the last page is the current" do
-      let(:current_page) { (total_entries / per_page) + 1 }
+      let(:current_page) { (total / per_page) + 1 }
 
       it "deactivates the next page link" do
         expect(pagination).to have_no_link "Next"
@@ -234,7 +219,7 @@ RSpec.describe PaginationHelper do
     end
 
     describe "WHEN the paginated object is empty" do
-      let(:total_entries) { 0 }
+      let(:total) { 0 }
 
       it "shows no pages" do
         expect(pagination).to have_no_css(".op-pagination--items .op-pagination--item")

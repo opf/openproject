@@ -27,8 +27,6 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "will_paginate"
-
 module PaginationHelper
   include Pagy::Method
 
@@ -54,15 +52,6 @@ module PaginationHelper
   def page_scope_without_count(scope)
     limit = per_page_param || DEFAULT_PER_PAGE
     scope.offset(checked_page_offset(page_param, limit)).limit(limit)
-  end
-
-  def pagination_links_full(paginator, **)
-    return unless paginator.total_entries.positive?
-
-    pagination_controls(paginator.current_page, paginator.total_pages, paginator.per_page, **) do
-      length = paginator.length
-      pagination_range(paginator.offset + 1, paginator.offset + length, paginator.total_entries) if length.positive?
-    end
   end
 
   def pagy_pagination_links(pagination, records, **)

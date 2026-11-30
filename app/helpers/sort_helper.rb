@@ -48,10 +48,10 @@
 #   def list
 #     sort_init 'last_name'
 #     sort_update %w(first_name last_name)
-#     @items = Contact.find_all nil, sort_clause
+#     @items = Contact.order(sort_clause)
 #   end
 #
-# Controller (using Pagination module):
+# Controller (using PaginationHelper):
 #
 #   helper :sort
 #   include SortHelper
@@ -59,9 +59,7 @@
 #   def list
 #     sort_init 'last_name'
 #     sort_update %w(first_name last_name)
-#     @contact_pages, @items = paginate :contacts,
-#       order_by: sort_clause,
-#       per_page: 10
+#     @pagination, @items = paginate_scope(Contact.order(sort_clause), limit: 10)
 #   end
 #
 # View (table header in list.rhtml):
