@@ -31,24 +31,26 @@ require "spec_helper"
 
 RSpec.describe CustomFields::DeleteService, with_settings: { journal_aggregation_time_minutes: 0 } do
   shared_let(:admin) { create(:admin) }
-  shared_let(:editor) { create(:admin) }
+  shared_let(:editor) { create(:user) }
 
   let(:project) { create(:project) }
   let(:project_without_value) { create(:project) }
   let(:custom_field) { create(:string_project_custom_field, projects: [project, project_without_value]) }
   let(:custom_field_key) { "custom_fields_#{custom_field.id}" }
 
-  subject(:service_call) { described_class.new(user: admin, model: custom_field).call }
+  subject(:service_call) do
+    User.execute_as(admin) { described_class.new(user: admin, model: custom_field).call }
+  end
 
   before do
     User.execute_as(editor) do
-      project.update!(custom_field_values: { custom_field.id => "10" })
+      Project.find(project.id).update!(custom_field_values: { custom_field.id => "10" })
     end
   end
 
-  current_user { admin }
-
   it "journals the removed value on the projects that had one, credited to the deleting user" do
+    expect(project.last_journal.user).to eq(editor)
+
     expect { service_call }.to change { project.journals.count }.by(1)
 
     expect(project.last_journal.user).to eq(admin)
@@ -71,9 +73,10 @@ RSpec.describe CustomFields::DeleteService, with_settings: { journal_aggregation
     service_call
 
     User.execute_as(editor) do
-      project.reload.update!(name: "Renamed")
+      Project.find(project.id).update!(name: "Renamed")
     end
 
+    expect(project.last_journal.user).to eq(editor)
     expect(project.last_journal.details).to include("name")
     expect(project.last_journal.details).not_to have_key(custom_field_key)
   end
