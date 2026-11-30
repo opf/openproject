@@ -14,6 +14,9 @@ processes in a `screen` each, which you can reconnect using `screen -x frontend|
 
 You can access OpenProject at http://openproject.localhost:3000. You can log in with admin:admin.
 
+All setups also create an `openproject_test` database. The container defaults to `RAILS_ENV=development`, so run
+specs with `RAILS_ENV=test bundle exec rspec ...`.
+
 ## Hocuspocus (`/.devcontainer/hocuspocus-traefik/devcontainer.json`)
 
 This setup brings up a Traefik reverse proxy alongside the Hocuspocus collaboration server. In contrast to the minimal

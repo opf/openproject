@@ -12,13 +12,19 @@ development:
   url: ${OPENPROJECT_DB_URL}
   encoding: unicode
   pool: 20
+
+test:
+  adapter: postgresql
+  url: ${OPENPROJECT_TEST_DB_URL}<%= ENV["TEST_ENV_NUMBER"] %>
+  encoding: unicode
+  pool: 20
 EOF
 
 export MAKE
 MAKE="make --jobs $(nproc)"
 
 bundle install --jobs "$(nproc)"
-bundle exec rake db:create db:migrate
+bundle exec rake db:create db:migrate db:test:prepare
 bundle exec rake db:seed
 bundle exec rake openproject:plugins:register_frontend
 bundle exec rake assets:export_locales
