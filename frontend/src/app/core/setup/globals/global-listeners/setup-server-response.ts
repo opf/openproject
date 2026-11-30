@@ -98,12 +98,8 @@ function addClickEventToAllErrorMessages() {
       if (!href?.startsWith('#')) return;
 
       const id = href.substring(1);
-      let field = document.getElementById(id);
-
-      if (!field) {
-        // Try with `_id` suffix (needed for select boxes)
-        field = document.getElementById(id + '_id');
-      }
+      // Try with `_id` suffix (needed for select boxes)
+      const field = document.getElementById(id) ?? document.getElementById(`${id}_id`);
 
       if (field) {
         field.focus();
