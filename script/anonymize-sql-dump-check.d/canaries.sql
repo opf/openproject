@@ -294,6 +294,10 @@ BEGIN
   RETURNING id INTO private_bucket;
   UPDATE work_package_journals SET sprint_id = private_sprint, backlog_bucket_id = private_bucket
   WHERE id = public_journal_data;
+  GET DIAGNOSTICS updated = ROW_COUNT;
+  IF updated = 0 THEN
+    RAISE EXCEPTION 'Canaries need the work package journal data row %, which is missing.', public_journal_data;
+  END IF;
 
   -- Label names are user-written content: a mail address in one is listed for review, not rejected.
 

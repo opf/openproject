@@ -11,6 +11,7 @@ $DATA_WARNING"
 EXPLAINED=0
 
 usage_error() {
+  [ -z "${1:-}" ] || echo "Error: $1" >&2
   echo "$USAGE" >&2
   EXPLAINED=1
   exit 2
@@ -29,6 +30,7 @@ while [[ $# -gt 0 ]]; do
       [[ $# -ge 2 ]] || usage_error
       EXPECTED_FAILURES+=("$2"); shift 2 ;;
     --expect-failure=*) EXPECTED_FAILURES+=("${1#--expect-failure=}"); shift ;;
+    -*) usage_error "unknown option $1" ;;
     *) DUMPFILE="$1"; shift ;;
   esac
 done
@@ -42,13 +44,15 @@ esac
 
 for expected in ${EXPECTED_FAILURES[@]+"${EXPECTED_FAILURES[@]}"}; do
   case "$expected" in
+    *": expected failure ran: "*) usage_error "--expect-failure '$expected' names a generated assertion" ;;
     ?*": "?*) ;;
-    *) usage_error ;;
+    *) usage_error "--expect-failure '$expected' is not in the form 'MODE: ASSERTION'" ;;
   esac
-  case " $MODES " in
-    *" ${expected%%: *} "*) ;;
-    *) usage_error ;;
-  esac
+  expected_mode_runs=0
+  for mode in $MODES; do
+    [ "$mode" != "${expected%%: *}" ] || expected_mode_runs=1
+  done
+  [ "$expected_mode_runs" = 1 ] || usage_error "--expect-failure '$expected' names a mode that does not run"
 done
 
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
