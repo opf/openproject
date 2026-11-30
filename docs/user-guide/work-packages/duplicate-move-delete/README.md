@@ -8,7 +8,7 @@ keywords: copy work package, duplicate work package, delete work package, move w
 
 # Duplicate, move to another project or delete a work package
 
-If you right-click in a work package table, or press **Shift** + **F10** on a work package with the keyboard, editing options will be displayed. Here, you can duplicate a work package, duplicate it in another project, move it to another project, copy its link or ID to the clipboard, or delete it.
+If you right-click in a work package table, editing options will be displayed. Here, you can duplicate a work package, duplicate it in another project, move it to another project, copy its link or ID to the clipboard, or delete it.
 
 ![Work package editing options in a work package table view in OpenProject](openproject_user_guide_copy_move_delete_wptableview.png)
 

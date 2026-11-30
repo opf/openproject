@@ -28,7 +28,7 @@ You can also click the **Settings** icon at the far right of the row listing col
 ![Settings icon to open work packages table configuration](openproject_user_guide_wp_settings_configure_table_icon.png)
 
 > [!TIP]
-> The work package table can also be used entirely with the keyboard, for example to move between cells, select work packages, and open their context menu. See [Navigate work package tables](../../keyboard-shortcuts-access-keys/#navigate-work-package-tables) for all keyboard shortcuts.
+> The work package table can also be used with the keyboard, for example to move between cells, select work packages, and edit cells. See [Navigate work package tables](../../keyboard-shortcuts-access-keys/#navigate-work-package-tables) for all keyboard shortcuts.
 
 ## Add or remove columns in the work package table
 
@@ -151,7 +151,7 @@ To change the sorting, open the [work package table configuration](#work-package
 
 You can sort the work package table manually, using the icon with the three dots on the left of each work package to drag and drop it.
 
-Alternatively, you can move work packages without drag and drop: right-click a work package, select **Move to position**, and then choose **Move to top**, **Move up**, **Move down**, or **Move to bottom**. This also works with the keyboard by opening the context menu of the focused work package.
+Alternatively, you can move work packages without drag and drop: right-click a work package, select **Move to position**, and then choose **Move to top**, **Move up**, **Move down**, or **Move to bottom**.
 
 Moving a work package will change its attributes, depending on the kind of table displayed, e.g. hierarchy changes or priority.
 

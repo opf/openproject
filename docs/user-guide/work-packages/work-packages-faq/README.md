@@ -171,7 +171,7 @@ You can create work package templates with hierarchies (parent and child work pa
 First, navigate to the work package table. Highlight all work packages (in the hierarchy) which you want to copy.
 To highlight and edit several work packages at once, keep the Ctrl key (Cmd on Mac) pressed and select the ones to be copied. You can also select work packages with the keyboard, see [Bulk edit work packages](../edit-work-package/#bulk-edit-work-packages).
 
-**Right-click** on the highlighted work packages, or press **Shift** + **F10**. This will open a context menu.
+**Right-click** on the highlighted work packages. This will open a context menu.
 
 Select **Bulk duplicate** in order to copy all selected work packages including their relations.
 

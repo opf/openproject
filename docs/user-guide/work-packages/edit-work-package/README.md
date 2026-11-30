@@ -311,11 +311,11 @@ To make a bulk update and edit several work packages at once, navigate to the wo
 
 - Keep **Ctrl** (Windows, Linux) or **Cmd** (Mac) pressed and click to add individual work packages to the selection.
 - Keep **Shift** pressed and click to select a range of work packages.
-- With the keyboard, move to a work package and press **Space** to select it, or **Shift** + arrow keys to extend the selection. See [Navigate work package tables](../../keyboard-shortcuts-access-keys/#navigate-work-package-tables) for all keyboard shortcuts.
+- With the keyboard, move to a work package and press **Shift** + **Space** to select or deselect it. See [Navigate work package tables](../../keyboard-shortcuts-access-keys/#navigate-work-package-tables) for all keyboard shortcuts.
 
 To clear the selection, press **Esc**.
 
-To open the quick context menu, right-click one of the selected work packages. With the keyboard, press **Shift** + **F10** or the **Menu** key.
+To open the quick context menu, right-click one of the selected work packages.
 ![Bulk edit work packages in OpenProject](openproject_user_guide_wp_bulk_edit.png)
 
 Then you have the possibility to:
@@ -338,7 +338,7 @@ At the bottom of the page you can decide whether notifications about these chang
 
 ## Update a work package in a work package table view
 
-In the work package table view, you can not only open a single work package but also trigger direct actions such as logging time and costs, duplicating, downloading or deleting said work package. To access the quick context menu, simply right-click any work package in a work package table view and select the preferred action. With the keyboard, move to the work package and press **Shift** + **F10** or the **Menu** key.
+In the work package table view, you can not only open a single work package but also trigger direct actions such as logging time and costs, duplicating, downloading or deleting said work package. To access the quick context menu, simply right-click any work package in a work package table view and select the preferred action.
 
 ![Quick context menu in OpenProject work package table](openproject_user_guide_wp_quick_context_menu.png)
 
