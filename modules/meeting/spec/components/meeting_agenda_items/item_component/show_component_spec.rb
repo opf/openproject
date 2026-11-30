@@ -185,4 +185,63 @@ RSpec.describe MeetingAgendaItems::ItemComponent::ShowComponent, type: :componen
       end
     end
   end
+
+  describe "moves to the backlog and to the current meeting" do
+    let(:meeting) { create(:meeting, project:) }
+    let(:meeting_section) { create(:meeting_section, meeting:) }
+    let!(:meeting_agenda_item) { create(:meeting_agenda_item, meeting:, meeting_section:, title: "Test item") }
+    let(:backlog_item) { create(:meeting_agenda_item, meeting:, meeting_section: meeting.backlog) }
+
+    def menu_item(label)
+      rendered_component.find(:xpath, "//li[.//span[normalize-space(.)='#{label}']]", visible: :all)
+    end
+
+    context "for an agenda item" do
+      subject(:rendered_component) do
+        render_inline(described_class.new(meeting_agenda_item:))
+        page
+      end
+
+      it "submits a plain form to the backlog move" do
+        item = menu_item(I18n.t(:label_agenda_item_move_to_backlog))
+
+        expect(item["data-action"]).to be_nil
+        expect(item).to have_css(
+          "form[action='#{move_to_backlog_project_meeting_agenda_item_path(project, meeting, meeting_agenda_item)}']",
+          visible: :all
+        ) { |form| expect(form).to have_field("_method", with: "put", type: :hidden) }
+      end
+    end
+
+    context "for an agenda item in presentation mode" do
+      subject(:rendered_component) do
+        render_inline(described_class.new(meeting_agenda_item:, presentation_mode: true,
+                                          started_at: Time.zone.parse("2026-11-30T10:00:00Z")))
+        page
+      end
+
+      it "confirms unsaved changes before moving and carries the presentation along", :aggregate_failures do
+        item = menu_item(I18n.t(:label_agenda_item_move_to_backlog))
+
+        expect(item).to have_no_css("form", visible: :all)
+        expect(item).to have_css("button[data-action='click->meetings--submit#intercept'][data-method='PUT']" \
+                                 "[data-href*='presentation_mode=true'][data-href*='started_at=']",
+                                 visible: :all)
+      end
+    end
+
+    context "for a backlog item" do
+      subject(:rendered_component) do
+        render_inline(described_class.new(meeting_agenda_item: backlog_item, current_occurrence: meeting))
+        page
+      end
+
+      it "submits a plain form to the move into the meeting the page shows" do
+        path = move_to_current_meeting_project_meeting_agenda_item_path(project, meeting, backlog_item)
+
+        expect(menu_item(I18n.t(:label_agenda_item_move_to_current_meeting)))
+          .to have_css("form[action='#{path}']", visible: :all)
+      end
+    end
+  end
 end

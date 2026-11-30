@@ -413,38 +413,42 @@ module MeetingAgendaItems
     def move_to_backlog_action_item(menu)
       return unless editable?
 
-      menu.with_item(label: I18n.t(:label_agenda_item_move_to_backlog),
-                     tag: :button,
-                     content_arguments: { data: {
-                       action: "click->meetings--submit#move",
-                       href: drop_project_meeting_agenda_item_path(
-                         page_meeting.project,
-                         page_meeting,
-                         @meeting_agenda_item,
-                         type: :to_backlog,
-                         **presentation_params
-                       )
-                     } }) do |item|
-        item.with_leading_visual_icon(icon: "discussion-outdated")
-      end
+      move_to_destination_action_item(
+        menu,
+        label: I18n.t(:label_agenda_item_move_to_backlog),
+        icon: "discussion-outdated",
+        href: move_to_backlog_project_meeting_agenda_item_path(page_meeting.project, page_meeting, @meeting_agenda_item,
+                                                               **presentation_params)
+      )
     end
 
     def move_to_current_meeting_action_item(menu)
       return unless editable?
       return if many_sections?
 
-      menu.with_item(label: I18n.t(:label_agenda_item_move_to_current_meeting),
-                     tag: :button,
-                     content_arguments: { data: {
-                       action: "click->meetings--submit#move",
-                       href: drop_project_meeting_agenda_item_path(
-                         page_meeting.project,
-                         page_meeting,
-                         @meeting_agenda_item,
-                         type: :to_current
-                       )
-                     } }) do |item|
-        item.with_leading_visual_icon(icon: "cross-reference")
+      move_to_destination_action_item(
+        menu,
+        label: I18n.t(:label_agenda_item_move_to_current_meeting),
+        icon: "cross-reference",
+        href: move_to_current_meeting_project_meeting_agenda_item_path(page_meeting.project, page_meeting,
+                                                                       @meeting_agenda_item)
+      )
+    end
+
+    def move_to_destination_action_item(menu, label:, icon:, href:)
+      menu.with_item(label:, **move_to_destination_arguments(href)) do |item|
+        item.with_leading_visual_icon(icon:)
+      end
+    end
+
+    # Presentation mode answers a move by replacing the slide, which drops open
+    # editors, so it confirms unsaved changes first.
+    def move_to_destination_arguments(href)
+      if presentation_mode?
+        { tag: :button,
+          content_arguments: { data: { action: "click->meetings--submit#intercept", href:, method: "PUT" } } }
+      else
+        { href:, form_arguments: { method: :put } }
       end
     end
 
