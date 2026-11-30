@@ -73,7 +73,7 @@ module WorkPackages
 
       def render_toggleable_banner(scheme:, icon:, text:)
         render(
-          Primer::BaseComponent.new(tag: :div, hidden: cross_project_relations_allowed?, data: effect_data)
+          Primer::BaseComponent.new(tag: :div, hidden: cross_project_relations_allowed?, data: effect_data, mt: 3)
         ) do
           render(Primer::Alpha::Banner.new(scheme:, icon:)) { text }
         end
