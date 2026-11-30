@@ -2,7 +2,6 @@
 
 set -euo pipefail
 
-export OPENPROJECT_HOST__NAME=openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
 
 OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST=""
 for NAME in traefik keycloak hocuspocus squashtm s3 s3console; do
@@ -23,11 +22,17 @@ if [ "${TRAEFIK_HOST}" = "::1" -o "${TRAEFIK_HOST}" = "127.0.0.1" ]; then
   export OPENPROJECT_CLI_PROXY="http://openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}:4200"
   export PROTOCOL=http
   export USER_PORT=":3000"
+  export OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL="ws://hocuspocus.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}:1234"
+  export OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET="${OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET:-secret12345}"
+  export OPENPROJECT_HOST__NAME="openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}:3000"
 else
   export OPENPROJECT_CLI_PROXY="https://openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
   export OPENPROJECT_HTTPS=true
   export PROTOCOL=https
   export USER_PORT=""
+  export OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__URL="wss://hocuspocus.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
+  export OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET="${OPENPROJECT_COLLABORATIVE__EDITING__HOCUSPOCUS__SECRET:-secret12345}"
+  export OPENPROJECT_HOST__NAME="openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
 fi
 
 screen -dmS backend bundle exec rails server -u puma -b 0.0.0.0

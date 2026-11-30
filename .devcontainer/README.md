@@ -10,12 +10,42 @@ We have the following environments for your convenience:
 ## Minimal (`/.devcontainer/devcontainer.json`)
 
 This setup pulls up an OpenProject with a PostgreSQL backend. The setup starts the backend and the frontend as separate
-processes in a `screen` each, which you can reconnect using `screen -x frontend|backend`.
+processes in a `screen` each, which you can reconnect using `screen -x frontend|backend|worker`.
 
-## All external features (`/.devcontainer/all/devcontainer.json`)
+You can access OpenProject at http://openproject.localhost:3000. You can log in with admin:admin.
 
-On top of the minimal setup, this pulls up Traefik, Keycloak, SquashTM and a RustFS S3 storage, and runs OpenProject
-in the BIM edition with the IFC conversion tools installed. A background worker runs in `screen -x worker`.
+## Hocuspocus (`/.devcontainer/hocuspocus-traefik/devcontainer.json`)
 
-Attachments are stored in the `openproject` bucket on RustFS and uploaded directly from the browser via
-`https://s3.localhost`. The RustFS console is available at `https://s3console.localhost` (`admin` / `openproject`).
+This setup brings up a Traefik reverse proxy alongside the Hocuspocus collaboration server. In contrast to the minimal
+setup, OpenProject will now be visible at https://openproject.localhost with a custom CA certificate. Also be sure to
+visit https://hocuspocus.localhost in your browser to trust the custom CA certificate temporarily.
+
+## Keycloak (`/.devcontainer/keycloak-traefik/devcontainer.json`)
+
+This setup brings up a Traefik reverse proxy alongside KeyCloak as an authentication source, already configured.
+In contrast to the minimal setup, OpenProject will now be visible at https://openproject.localhost with a custom CA
+certificate. Also be sure to visit https://keycloak.localhost in your browser to trust the custom CA certificate
+temporarily.
+
+Once you configure OpenProject with an enterprise token, the SSO login will start working. You can log in to KeyCloak
+with admin:admin.
+
+## SquashTM  (`/.devcontainer/squashtm-traefik/devcontainer.json`)
+
+This setup brings up a Traefik reverse proxy alongside SquashTM for integration testing.
+In contrast to the minimal setup, OpenProject will now be visible at https://openproject.localhost with a custom CA
+certificate. Also be sure to visit https://squashtm.localhost/squash/ in your browser to trust the custom CA
+certificate temporarily.
+
+You can log in to SquashTM with admin:admin.
+
+## Everything (`/.devcontainer/all/devcontainer.json`)
+
+This brings up all features:
+
+- OpenProject ( https://openproject.localhost ; login with admin:admin )
+- Hocuspocus ( https://hocuspocus.localhost )
+- KeyCloak ( https://keycloak.localhost ; login with admin:admin )
+- RustFS as an S3 backend ( https://s3.localhost and https://s3console.localhost ; login with admin:openproject )
+- SquashTM ( https://squashtm.localhost/squash/ ; login with admin:admin )
+

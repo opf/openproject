@@ -1,14 +1,15 @@
 {
-  "name": "OpenProject with SquashTM",
+  "name": "OpenProject with Hocuspocus",
   "dockerComposeFile": [
     "../docker-compose.yaml"
   ],
   "containerEnv": {
-    "PROFILES": "squashtm"
+    "PROFILES": "hocuspocus traefik"
   },
   "runServices": [
-    "squashtm", "squashtm-db", "squashtm-seed",
-    "postgresql", "openproject",
+    "openproject", "postgresql", "step", "ca-bundle",
+    "traefik",
+    "hocuspocus"
   ],
   "service": "openproject",
   "workspaceFolder": "/home/dev/openproject",

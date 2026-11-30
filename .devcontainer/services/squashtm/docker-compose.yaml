@@ -32,7 +32,7 @@ services:
       SPRING_DATASOURCE_USERNAME: ${SQUASH_DB_USER:-squashtm}
       SPRING_DATASOURCE_PASSWORD: ${SQUASH_DB_PASSWORD:-AVeryS3cureP4ssw0rd}
       SQUASH_REST_API_JWT_SECRET: Ym9uam91cmplc3Vpc2RldmVsb3BwZXVzZXN1cnNxdWFzaHRtZXRub3Vzc29tbWVzZW5sYW5uZWUyMDI0ISEhIS
-      VIRTUAL_HOST: squashtm.${OPENPROJECT_DOCKER_DEV_TLD:-local}
+      VIRTUAL_HOST: squashtm.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.squashtm.rule=Host(`squashtm.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}`)"

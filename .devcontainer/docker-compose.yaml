@@ -1,16 +1,14 @@
-networks:
-  openproject:
-    ipam:
-      config:
-        - subnet: 172.30.0.0/24
-
 include:
-  - services/keycloak/docker-compose.yaml
-  - services/stepca/docker-compose.yaml
-  - services/traefik/docker-compose.yaml
-  - services/squashtm/docker-compose.yaml
-  - services/s3/docker-compose.yaml
-
+  - ./services/hocuspocus/docker-compose.yaml
+  - ./services/keycloak/docker-compose.yaml
+  - ./services/stepca/docker-compose.yaml
+  - ./services/traefik/docker-compose.yaml
+  - ./services/squashtm/docker-compose.yaml
+  - ./services/s3/docker-compose.yaml
+volumes:
+  postgresql-data: {}
+networks:
+  openproject: {}
 services:
   openproject:
     depends_on:
@@ -86,6 +84,3 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-
-volumes:
-  postgresql-data:
