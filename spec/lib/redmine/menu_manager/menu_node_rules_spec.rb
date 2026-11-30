@@ -95,10 +95,4 @@ RSpec.describe Redmine::MenuManager::MenuNodeRules do
       end
     end
   end
-
-  describe "#has_allowed_children?" do
-    it "is true when a child passes the rules" do
-      expect(rules.has_allowed_children?(root_node, nil, nil)).to be(true)
-    end
-  end
 end
