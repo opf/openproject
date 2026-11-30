@@ -4,90 +4,90 @@ ca:
     attributes:
       ldap_departments/synchronized_department:
         dn: DN
-        group: Department
-        ldap_auth_source: LDAP connection
-        users_count: Members
+        group: Departament
+        ldap_auth_source: Connexió LDAP
+        users_count: Membres
       ldap_departments/synchronized_tree:
-        base_dn: Base DN
-        guid_attribute: Unique identifier attribute
-        ldap_auth_source: LDAP connection
-        name: Name
-        ou_name_attribute: OU name attribute
-        structure_filter_string: Organizational unit filter
-        sync_users: Sync users
-        user_filter_string: User filter
+        base_dn: DN base
+        guid_attribute: Atribut d'identificador únic
+        ldap_auth_source: Connexió LDAP
+        name: Nom
+        ou_name_attribute: Atribut de nom de l'OU
+        structure_filter_string: Filtre d'unitats organitzatives
+        sync_users: Sincronitza els usuaris
+        user_filter_string: Filtre d'usuaris
     errors:
       models:
         ldap_departments/synchronized_tree:
-          must_contain_base_dn: The base DN must be contained within the LDAP connection's base DN.
-          overlaps_other_tree: Overlaps the base DN of another synchronization on the same LDAP connection.
+          must_contain_base_dn: El DN base ha d'estar contingut dins del DN base de la connexió LDAP.
+          overlaps_other_tree: Se superposa amb el DN base d'una altra sincronització de la mateixa connexió LDAP.
     models:
       ldap_departments/synchronized_department:
-        one: Synchronized department
-        other: Synchronized departments
+        one: Departament sincronitzat
+        other: Departaments sincronitzats
       ldap_departments/synchronized_tree:
-        one: LDAP department synchronization
-        other: LDAP department synchronizations
+        one: Sincronització de departaments LDAP
+        other: Sincronitzacions de departaments LDAP
   ee:
     upsell:
       ldap_departments:
-        description: Mirror your LDAP organizational unit structure into the OpenProject department hierarchy and keep department members in sync automatically.
-        title: LDAP department synchronization
+        description: Repliqueu l'estructura d'unitats organitzatives de l'LDAP a la jerarquia de departaments d'OpenProject i mantingueu sincronitzats automàticament els membres dels departaments.
+        title: Sincronització de departaments LDAP
   ldap_departments:
-    label_menu_item: LDAP department synchronization
-    label_synchronize: Synchronize organizational units
+    label_menu_item: Sincronització de departaments LDAP
+    label_synchronize: Sincronitza les unitats organitzatives
     synchronized_departments:
       blankslate:
-        description: Run the synchronization to import the organizational units of this base DN as departments.
-        heading: No departments synchronized yet
+        description: Executeu la sincronització per importar com a departaments les unitats organitzatives d'aquest DN base.
+        heading: Encara no s'ha sincronitzat cap departament
       destroy:
-        confirmation: If you continue, %{name} is no longer managed by LDAP synchronization.
-        heading: Stop managing %{name}?
-        info: The department and its members are kept. It becomes a regular department that you can edit or delete manually.
-        title: Stop managing %{name}
-      managed_notice: Managed by LDAP synchronization
-      no_results: No departments have been synchronized yet.
-      plural: Synchronized departments
-      singular: Synchronized department
+        confirmation: Si continueu, la sincronització LDAP deixarà de gestionar %{name}.
+        heading: Voleu deixar de gestionar %{name}?
+        info: Es conserven el departament i els seus membres. Passa a ser un departament normal que podeu editar o suprimir manualment.
+        title: Deixa de gestionar %{name}
+      managed_notice: Gestionat mitjançant la sincronització LDAP
+      no_results: Encara no s'ha sincronitzat cap departament.
+      plural: Departaments sincronitzats
+      singular: Departament sincronitzat
     synchronized_trees:
-      add_new: Add LDAP department synchronization
+      add_new: Afegeix una sincronització de departaments LDAP
       blankslate:
-        description: Set up a synchronization to mirror your LDAP organizational unit structure into the OpenProject department hierarchy.
-        heading: No LDAP department synchronizations
+        description: Configureu una sincronització per replicar l'estructura d'unitats organitzatives de l'LDAP a la jerarquia de departaments d'OpenProject.
+        heading: No hi ha sincronitzacions de departaments LDAP
       destroy:
         confirmation_message:
-          one: If you continue, the synchronization %{name} is removed and its %{count} department is no longer managed by LDAP.
-          other: If you continue, the synchronization %{name} is removed and its %{count} departments are no longer managed by LDAP.
-        heading: Remove synchronization %{name}?
-        info: The departments and their members are kept and become regular departments. You can edit or delete them manually afterwards under Administration → Users and permissions → Organization.
-        title: Remove synchronization %{name}
+          one: Si continueu, s'eliminarà la sincronització %{name} i l'LDAP deixarà de gestionar %{count} departament associat.
+          other: Si continueu, s'eliminarà la sincronització %{name} i l'LDAP deixarà de gestionar els %{count} departaments associats.
+        heading: Voleu eliminar la sincronització %{name}?
+        info: Es conserven els departaments i els seus membres, que passen a ser departaments normals. Després els podeu editar o suprimir manualment a Administració → Usuaris i permisos → Organització.
+        title: Elimina la sincronització %{name}
       form:
-        auth_source_text: Select which LDAP connection should be used.
-        base_dn_text: 'Enter the base DN whose organizational units should be synchronized. Its direct child OUs become top-level departments. It must be below the base DN of the selected LDAP connection.
+        auth_source_text: Seleccioneu quina connexió LDAP s'ha d'utilitzar.
+        base_dn_text: 'Introduïu el DN base les unitats organitzatives del qual s''han de sincronitzar. Les seves OU filles directes es converteixen en departaments de primer nivell. Ha d''estar per sota del DN base de la connexió LDAP seleccionada.
 
           '
-        guid_attribute_text: 'Optional. The LDAP attribute holding a stable unique identifier (e.g. "objectGUID" or "entryUUID"). When set, departments survive OU renames and moves. Leave empty to match by DN.
+        guid_attribute_text: 'Opcional. L''atribut LDAP que conté un identificador únic estable (p. ex., «objectGUID» o «entryUUID»). Si s''estableix, els departaments es mantenen encara que es canviï el nom de les OU o es moguin. Deixeu-ho en blanc per fer la correspondència per DN.
 
           '
-        ou_name_attribute_text: The LDAP attribute used to name the department (e.g. "ou").
+        ou_name_attribute_text: L'atribut LDAP que s'utilitza per donar nom al departament (p. ex., «ou»).
         sections:
-          connection: LDAP connection
-          structure: Organizational units
-          users: Users
-        structure_filter_string_text: RFC4515 LDAP filter identifying organizational unit entries.
-        sync_users_text: 'If enabled, users found below the base DN are also created in OpenProject. Without it, only existing accounts are assigned to departments.
+          connection: Connexió LDAP
+          structure: Unitats organitzatives
+          users: Usuaris
+        structure_filter_string_text: Filtre LDAP RFC4515 que identifica les entrades d'unitats organitzatives.
+        sync_users_text: 'Si s''activa, els usuaris que es trobin per sota del DN base també es creen a OpenProject. Altrament, només s''assignen als departaments els comptes existents.
 
           '
-        user_filter_string_text: 'Optional RFC4515 LDAP filter identifying user entries. Leave empty to use the connection filter, or a generic person filter when none is set.
+        user_filter_string_text: 'Filtre LDAP RFC4515 opcional que identifica les entrades d''usuari. Deixeu-ho en blanc per fer servir el filtre de la connexió o, si no n''hi ha cap, un filtre genèric de persones.
 
           '
-      help_text: 'This module mirrors the organizational unit (OU) structure of your LDAP directory into the OpenProject department hierarchy. Each OU below the configured base DN becomes a department, and users are assigned to the department of the OU they reside in. Departments are synchronized regularly through a cron job.
+      help_text: 'Aquest mòdul replica l''estructura d''unitats organitzatives (OU) del vostre directori LDAP a la jerarquia de departaments d''OpenProject. Cada OU per sota del DN base configurat es converteix en un departament, i els usuaris s''assignen al departament de l''OU on es troben. Els departaments se sincronitzen periòdicament mitjançant una tasca cron.
 
         '
-      no_results: No LDAP department synchronizations configured yet.
-      plural: LDAP department synchronizations
-      singular: LDAP department synchronization
-      synchronization_started: Synchronization started in the background. Departments will appear once it completes.
+      no_results: Encara no hi ha cap sincronització de departaments LDAP configurada.
+      plural: Sincronitzacions de departaments LDAP
+      singular: Sincronització de departaments LDAP
+      synchronization_started: La sincronització s'ha iniciat en segon pla. Els departaments apareixeran quan acabi.
   plugin_openproject_ldap_departments:
-    description: Synchronization of LDAP organizational units into OpenProject departments.
-    name: OpenProject LDAP departments
+    description: Sincronització de les unitats organitzatives de l'LDAP amb els departaments d'OpenProject.
+    name: Departaments LDAP d'OpenProject
