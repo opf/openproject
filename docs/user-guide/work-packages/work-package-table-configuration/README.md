@@ -197,7 +197,7 @@ You can also highlight entire rows by **Priority** or **Status**.
 
 ![Highlighting of an entire row in work packages table is activated in OpenProject](openproject_user_guide_wp_table_highlighting_row_on.png)
 
-The highlighting colors are configured in the system administration, for [priorities](../../../system-admin-guide/manage-work-packages/work-package-priorities/#edit-or-remove-work-package-priority) and for [statuses](../../../system-admin-guide/manage-work-packages/work-package-statuses/#edit-reorder-or-remove-a-work-package-status).
+You can configure the colors for attribute highlighting in the system administration. Find out how to set it for the color of the priority [here](../../../system-admin-guide/manage-work-packages/work-package-priorities/#edit-or-remove-work-package-priority) and for the color of the status [here](../../../system-admin-guide/manage-work-packages/work-package-statuses/#edit-reorder-or-remove-a-work-package-status).
 
 ## Save work package views
 
