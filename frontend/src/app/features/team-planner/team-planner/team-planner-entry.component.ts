@@ -30,12 +30,14 @@ import { populateInputsFromDataset } from 'core-app/shared/components/dataset-in
 import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
+import { TeamPlannerModule } from 'core-app/features/team-planner/team-planner/team-planner.module';
 
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
   template: '<op-team-planner-page><op-team-planner /></op-team-planner-page>',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [TeamPlannerModule],
+  standalone: true,
 })
 export class TeamPlannerEntryComponent implements OnDestroy {
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);

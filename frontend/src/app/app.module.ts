@@ -38,7 +38,6 @@ import { OpSharedModule } from 'core-app/shared/shared.module';
 import { OpSpotModule } from 'core-app/spot/spot.module';
 import { OpDragScrollDirective } from 'core-app/shared/directives/op-drag-scroll/op-drag-scroll.directive';
 import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
-import { OpenprojectBoardsModule } from 'core-app/features/boards/openproject-boards.module';
 import { OpenprojectBimModule } from 'core-app/features/bim/openproject-bim.module';
 import { OpenprojectAttachmentsModule } from 'core-app/shared/components/attachments/openproject-attachments.module';
 import { OpenprojectEditorModule } from 'core-app/shared/components/editor/openproject-editor.module';
@@ -49,7 +48,6 @@ import { OpenprojectGlobalSearchModule } from 'core-app/core/global_search/openp
 import {
   OpenprojectWorkPackageGraphsModule,
 } from 'core-app/shared/components/work-package-graphs/openproject-work-package-graphs.module';
-import { OpenprojectMyPageModule } from 'core-app/features/my-page/openproject-my-page.module';
 import { KeyboardShortcutService } from 'core-app/shared/directives/a11y/keyboard-shortcut.service';
 import { CopyToClipboardService } from 'core-app/shared/components/copy-to-clipboard/copy-to-clipboard.service';
 import {
@@ -144,16 +142,11 @@ import {
 import {
   WorkPackageSplitCreateEntryComponent,
 } from 'core-app/features/work-packages/routing/wp-split-create/wp-split-create-entry.component';
-import {
-  BoardEntryComponent,
-} from 'core-app/features/boards/board/board-partitioned-page/board-entry.component';
 import { CalendarEntryComponent } from 'core-app/features/calendar/calendar-entry.component';
 import { IfcViewerEntryComponent } from 'core-app/features/bim/ifc_models/pages/viewer/ifc-viewer-entry.component';
 import {
   BcfContentRightEntryComponent,
 } from 'core-app/features/bim/ifc_models/bcf/split/right/bcf-content-right-entry.component';
-import { TeamPlannerEntryComponent } from 'core-app/features/team-planner/team-planner/team-planner-entry.component';
-import { TeamPlannerModule } from 'core-app/features/team-planner/team-planner/team-planner.module';
 import {
   StorageLoginButtonComponent,
 } from 'core-app/shared/components/storages/storage-login-button/storage-login-button.component';
@@ -207,8 +200,6 @@ import { WorkPackageFullCopyEntryComponent } from 'core-app/features/work-packag
 import { WorkPackageFullCreateEntryComponent } from 'core-app/features/work-packages/routing/wp-full-create/wp-full-create-entry.component';
 import { WorkPackageFullViewEntryComponent } from 'core-app/features/work-packages/routing/wp-full-view/wp-full-view-entry.component';
 import { WorkPackageViewPageEntryComponent } from 'core-app/features/work-packages/routing/wp-view-page/wp-view-page-entry.component';
-import { MyPageComponent } from './features/my-page/my-page.component';
-
 export function initializeServices(injector:Injector) {
   return () => {
     const topMenuService = injector.get(TopMenuService);
@@ -284,9 +275,6 @@ export function initializeServices(injector:Injector) {
     // Work packages
     OpenprojectWorkPackagesModule,
 
-    // Boards
-    OpenprojectBoardsModule,
-
     // BIM/BCF
     OpenprojectBimModule,
 
@@ -294,11 +282,6 @@ export function initializeServices(injector:Injector) {
     OpenprojectWorkPackageGraphsModule,
     // Calendar module
     OpenprojectCalendarModule,
-    // Team Planner module
-    TeamPlannerModule,
-
-    // MyPage
-    OpenprojectMyPageModule,
 
     // Global Search
     OpenprojectGlobalSearchModule,
@@ -392,11 +375,9 @@ export class OpenProjectModule implements DoBootstrap {
       { name: 'opce-notification-center', component: InAppNotificationCenterComponent },
       { name: 'opce-wp-split-view', component: WorkPackageSplitViewEntryComponent },
       { name: 'opce-wp-split-create', component: WorkPackageSplitCreateEntryComponent },
-      { name: 'opce-board-view', component: BoardEntryComponent },
       { name: 'opce-ifc-viewer-view', component: IfcViewerEntryComponent },
       { name: 'opce-bcf-content-right', component: BcfContentRightEntryComponent },
       { name: 'opce-calendar-view', component: CalendarEntryComponent },
-      { name: 'opce-team-planner-view', component: TeamPlannerEntryComponent },
       { name: 'opce-wp-full-view', component: WorkPackageFullViewEntryComponent },
       { name: 'opce-work-packages-view', component: WorkPackageViewPageEntryComponent },
       { name: 'opce-wp-full-create', component: WorkPackageFullCreateEntryComponent },
@@ -418,13 +399,15 @@ export class OpenProjectModule implements DoBootstrap {
       { name: 'opce-custom-date-action-admin', component: CustomDateActionAdminComponent },
       { name: 'opce-zen-mode-toggle-button', component: ZenModeButtonComponent },
       { name: 'opce-colors-autocompleter', component: ColorsAutocompleterComponent },
-      { name: 'opce-my-page', component: MyPageComponent },
       ],
       injector,
     );
 
     registerLazyCustomElementsOnDemand(
       [
+        { name: 'opce-board-view', loadComponent: () => import('core-app/features/boards/board/board-partitioned-page/board-entry.component').then((m) => m.BoardEntryComponent) },
+        { name: 'opce-team-planner-view', loadComponent: () => import('core-app/features/team-planner/team-planner/team-planner-entry.component').then((m) => m.TeamPlannerEntryComponent) },
+        { name: 'opce-my-page', loadComponent: () => import('core-app/features/my-page/my-page.component').then((m) => m.MyPageComponent) },
         { name: 'opce-dashboard', loadComponent: () => import('core-app/features/overview/dashboard.component').then((m) => m.DashboardComponent) },
         { name: 'opce-burndown-chart', loadComponent: () => import('core-app/features/backlogs/burndown-chart.component').then((m) => m.BurndownChartComponent) },
         { name: 'opce-burnup-chart', loadComponent: () => import('core-app/features/backlogs/burnup-chart.component').then((m) => m.BurnupChartComponent) },

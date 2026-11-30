@@ -38,6 +38,7 @@ import { BoardAssigneeActionService } from 'core-app/features/boards/board/board
 import { BoardSubprojectActionService } from 'core-app/features/boards/board/board-actions/subproject/subproject-action.service';
 import { BoardSubtasksActionService } from 'core-app/features/boards/board/board-actions/subtasks/board-subtasks-action.service';
 import { QueryUpdatedService } from 'core-app/features/boards/board/query-updated/query-updated.service';
+import { OpenprojectBoardsModule } from 'core-app/features/boards/openproject-boards.module';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -45,6 +46,7 @@ import { QueryUpdatedService } from 'core-app/features/boards/board/query-update
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
   template: '<board-partitioned-page [boardId]="boardId"><board-list-container [boardId]="boardId" /></board-partitioned-page>',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [OpenprojectBoardsModule],
   providers: [
     BoardConfigurationService,
     BoardStatusActionService,
@@ -54,7 +56,7 @@ import { QueryUpdatedService } from 'core-app/features/boards/board/query-update
     BoardSubtasksActionService,
     QueryUpdatedService,
   ],
-  standalone: false,
+  standalone: true,
 })
 export class BoardEntryComponent implements OnDestroy {
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
