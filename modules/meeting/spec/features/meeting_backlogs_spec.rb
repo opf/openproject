@@ -216,8 +216,8 @@ RSpec.describe "Meeting Backlogs", :js do
         show_page.expect_empty_backlog
       end
 
-      it "shows a confirmation dialog when moving items with unsaved changes" do
-        # Moving item to backlog with unsaved changes for a backlog item
+      it "moves items without asking while an edited form is open, and keeps its input" do
+        other_item = create(:meeting_agenda_item, meeting:, title: "Other item")
         show_page.visit!
 
         show_page.add_agenda_item_to_backlog do
@@ -227,32 +227,38 @@ RSpec.describe "Meeting Backlogs", :js do
         agenda_item = MeetingAgendaItem.find(meeting_agenda_item.id)
         backlog_item = MeetingAgendaItem.find_by(title: "Backlog item")
 
+        # Moving an item to the backlog while a backlog item is edited
         show_page.edit_agenda_item(backlog_item, save: false) do
-          fill_in "Title", with: "Unsaved edit"
+          fill_in "Title", with: "Unsaved backlog edit"
         end
         show_page.expect_backlog_count(1)
 
-        dismiss_confirm do
-          show_page.select_action(agenda_item, I18n.t(:label_agenda_item_move_to_backlog))
+        expect do
+          accept_confirm(wait: 2) do
+            show_page.select_action(agenda_item, I18n.t(:label_agenda_item_move_to_backlog))
+          end
+        end.to raise_error(Capybara::ModalNotFound)
+
+        show_page.expect_backlog_count(2)
+        wait_for { agenda_item.reload.meeting_section }.to eq(meeting.backlog)
+        show_page.expect_item_edit_title(backlog_item, "Unsaved backlog edit")
+
+        show_page.cancel_edit_form(backlog_item)
+
+        # Moving a backlog item to the current meeting while a meeting item is edited
+        show_page.edit_agenda_item(other_item, save: false) do
+          fill_in "Title", with: "Unsaved meeting edit"
         end
 
-        show_page.expect_backlog_count(1)
-        show_page.expect_item_edit_form(backlog_item, visible: true)
-
-        click_on "Cancel"
-
-        # Moving item to current meeting with unsaved changes for a meeting item
-        show_page.edit_agenda_item(agenda_item, save: false) do
-          fill_in "Title", with: "Unsaved edit"
-        end
-        show_page.expect_backlog_count(1)
-
-        dismiss_confirm do
-          show_page.select_action(backlog_item, I18n.t(:label_agenda_item_move_to_current_meeting))
-        end
+        expect do
+          accept_confirm(wait: 2) do
+            show_page.select_action(backlog_item, I18n.t(:label_agenda_item_move_to_current_meeting))
+          end
+        end.to raise_error(Capybara::ModalNotFound)
 
         show_page.expect_backlog_count(1)
-        show_page.expect_item_edit_form(agenda_item, visible: true)
+        wait_for { backlog_item.reload.meeting_section.backlog? }.to be(false)
+        show_page.expect_item_edit_title(other_item, "Unsaved meeting edit")
       end
     end
   end

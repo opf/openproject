@@ -54,8 +54,7 @@ module Meetings
     def agenda_data_attributes
       {
         controller: "sortable-lists meetings--agenda",
-        action: "sortable-lists:before-move->meetings--agenda#confirmMove " \
-                "turbo:before-morph-element->meetings--agenda#beforeMorph " \
+        action: "turbo:before-morph-element->meetings--agenda#beforeMorph " \
                 "turbo:before-morph-attribute->meetings--agenda#keepMenuReady " \
                 "turbo:morph-element->meetings--agenda#afterMorph",
         sortable_lists_move_url_templates_value: move_url_templates.to_json,

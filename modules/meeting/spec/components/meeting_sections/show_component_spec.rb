@@ -87,6 +87,10 @@ RSpec.describe MeetingSections::ShowComponent, type: :component do
       expect(rendered_component)
         .to have_css(".Box[data-controller~='sortable-lists--list'][data-sortable-lists--list-id-value='#{meeting.backlog.id}']")
     end
+
+    it "renders its collapsible header with a stable id" do
+      expect(rendered_component).to have_css("collapsible-header#meeting_section_#{meeting.backlog.id}-collapsible-header")
+    end
   end
 
   context "for a viewer" do

@@ -89,6 +89,27 @@ describe('Meetings submit controller', () => {
     expect(options.method).toBe('PUT');
   });
 
+  it('moves without asking while an agenda input has unsaved changes', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    await ctx.mount(`
+      <div data-controller="meetings--submit">
+        <input type="text" name="title" data-initial-value="Title" value="Changed">
+        <button data-href="/meetings/1/agenda_items/2/drop?type=to_backlog">Move to backlog</button>
+      </div>
+    `);
+    const controller = ctx.getController<SubmitControllerType>('meetings--submit');
+
+    controller.move(fakeClick(ctx.container.querySelector('button')!));
+
+    await waitFor(() => {
+      expect(request).toHaveBeenCalled();
+    });
+    expect(confirm).not.toHaveBeenCalled();
+    const [url, options] = request.mock.calls[0] as [string, { method:string }];
+    expect(url).toContain('/meetings/1/agenda_items/2/drop?type=to_backlog');
+    expect(options.method).toBe('PUT');
+  });
+
   it('does not send when disconnected before the context resolves', async () => {
     const resolveContext = stubPendingPluginContext();
 

@@ -26,7 +26,11 @@
 //++
 
 import { Controller } from '@hotwired/stimulus';
-import type { TurboBeforeMorphAttributeEvent, TurboBeforeMorphElementEvent } from '@hotwired/turbo';
+import type { TurboBeforeMorphAttributeEvent, TurboBeforeMorphElementEvent, TurboMorphElementEvent } from '@hotwired/turbo';
+import type { CollapsibleElement } from '@openproject/primer-view-components/app/components/primer/open_project/collapsible';
+
+const isCollapsible = (node:EventTarget|null):node is CollapsibleElement => node instanceof Element
+  && node.matches('collapsible-header, collapsible-section');
 
 const RECORD_SELECTOR = '[data-sortable-lists--item-id-value]';
 
@@ -37,6 +41,8 @@ export default class AgendaController extends Controller<HTMLElement> {
   static targets = ['editor'];
 
   declare readonly editorTargets:HTMLElement[];
+
+  private readonly collapsedBeforeMorph = new WeakMap<Element, boolean>();
 
   beforeMorph(event:TurboBeforeMorphElementEvent):void {
     const { target } = event;
@@ -49,6 +55,22 @@ export default class AgendaController extends Controller<HTMLElement> {
     const removal = (event.detail.newElement as Element|undefined) === undefined;
     if (removal ? this.containsEditor(target) : this.hostsEditor(target)) {
       event.preventDefault();
+    } else if (isCollapsible(target)) {
+      this.collapsedBeforeMorph.set(target, target.collapsed);
+    }
+  }
+
+  afterMorph(event:TurboMorphElementEvent):void {
+    const { target } = event;
+    if (!isCollapsible(target)) {
+      return;
+    }
+
+    const collapsed = this.collapsedBeforeMorph.get(target);
+    this.collapsedBeforeMorph.delete(target);
+
+    if (collapsed !== undefined && collapsed !== target.collapsed) {
+      target.collapsed = collapsed;
     }
   }
 
