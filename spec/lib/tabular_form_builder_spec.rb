@@ -227,6 +227,14 @@ JJ Abrams</textarea>
           expect(output).to have_css "textarea"
           expect(output).to have_css "opce-ckeditor-augmented-textarea"
         end
+
+        it "sets the editor inputs as plain attributes" do
+          expect(output).to have_element "opce-ckeditor-augmented-textarea",
+                                         "text-area-id": "my-id",
+                                         "editor-type": "full",
+                                         macros: "",
+                                         resource: "{}"
+        end
       end
     end
   end
