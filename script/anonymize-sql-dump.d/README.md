@@ -23,6 +23,8 @@ Pruning deletes rows whose project, work package or other parent is gone, or set
 
 ## Prune rules
 
+`manifest.txt` holds one decision per table, so that no table goes unclassified; only its `delete` actions are carried out. `prune_pass.sql` holds one line per relationship (table, column, parent table). Each line says how the rows of a table follow a removed parent row: they are deleted, or only lose the reference. A table appears once per column, and tables with a `project_id`, `work_package_id` or `journal_id` column need no line.
+
 A `prune` table is covered when one of these applies. Covered means a rule exists for the table, not that every row goes: polymorphic rows that point at a kept table such as `users` stay.
 
 - It has a `journal_id` column.
