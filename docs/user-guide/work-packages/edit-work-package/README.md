@@ -353,16 +353,14 @@ You have the following options:
 - **Move to another project** - allows moving the selected work package to a different project.
 - **Duplicate** - opens a details view of a new work package on the right side of the screen. This new work package is an exact copy of the work package you selected, but you can adjust any details you would like to change and then save it.
 - **Duplicate in another project** - allows duplicating the selected work package to a different project.
-- **Delete** - deletes a work package. You will need to confirm the deletion.
-- **Download PDF** - downloads the selected work package as a PDF file.
-- **Download Atom** - downloads the selected work package as an Atom file.
-- **Indent hierarchy** - creates a child-parent relationship with the work package directly above. The work package you selected become the child work package. The work package directly above becomes the parent work package.
 - **Create new child** - opens a new work package on the right side of the screen. This new work package already has a child relationship to the work package you selected.
-- **Move to position** - changes the position of the work package in a manually sorted table: **Move to top**, **Move up**, **Move down**, or **Move to bottom**. See [Manual sorting of the work package table](../work-package-table-configuration/#manual-sorting-of-the-work-package-table).
-
-If you have opened the quick context menu for a work package that has a parent work package, you will also see:
-
-- **Outdent hierarchy** option, which will remove the child-parent relationship.
+- **Indent hierarchy** - creates a child-parent relationship with the work package directly above. The work package you selected becomes the child work package. The work package directly above becomes the parent work package.
+- **Outdent hierarchy** - removes the child-parent relationship. This option is only shown for work packages that have a parent work package.
+- **Move to position** - changes the position of the work package: **Move to top**, **Move up**, **Move down**, or **Move to bottom**. This option is only shown in manually sorted tables. See [Manual sorting of the work package table](../work-package-table-configuration/#manual-sorting-of-the-work-package-table).
+- **Generate PDF** - creates a PDF file of the selected work package. See [Work package PDF export](../exporting/work-package-pdf/).
+- **View Markdown** - shows the work package in Markdown format. This is useful if you want to process the work package with other tools, for example AI assistants.
+- **Download Atom** - downloads the selected work package as an Atom file.
+- **Delete** - deletes a work package. You will need to confirm the deletion.
 
 > [!NOTE]
 > If you open the [Gantt charts module](../../gantt-chart/), the quick context menu will have different options than in the work package table view.
