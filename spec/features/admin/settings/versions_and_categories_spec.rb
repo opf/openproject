@@ -47,7 +47,7 @@ RSpec.describe "Versions and categories admin settings" do
     end
 
     it "shows the sidebar entry" do
-      expect(page).to have_css("#menu-sidebar .op-menu--item-title", text: "Versions and categories")
+      within("#menu-sidebar") { expect(page).to have_link("Versions and categories", exact: true) }
     end
 
     it "shows the warning banner with a link to more information" do
