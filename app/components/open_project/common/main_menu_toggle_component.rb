@@ -35,7 +35,7 @@ module OpenProject
       def initialize(expanded:, **system_arguments)
         super()
 
-        @system_arguments = system_arguments
+        @system_arguments = system_arguments.except(:scheme, :icon, :size, :id)
         @system_arguments[:scheme] = :invisible
         @system_arguments[:icon] = expanded ? :"sidebar-expand" : :"sidebar-collapse"
         @system_arguments[:size] = expanded ? :medium : :small
