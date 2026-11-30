@@ -110,7 +110,7 @@ As a general guideline:
 
 ## Security vulnerability processing
 
-This process applies to vulnerabilities that are not public yet. For vulnerabilities that are already public, see [Publicly known vulnerabilities](#publicly-known-vulnerabilities).
+This process applies to vulnerabilities that have been responsibly disclosed to us and are not public yet. For vulnerabilities that are already public, see [Publicly known vulnerabilities](#publicly-known-vulnerabilities).
 
 When we receive vulnerability reports from researchers or through internal identification, the following process takes place:
 
@@ -177,7 +177,7 @@ The process above assumes that a vulnerability stays confidential until we relea
 When a **high** or **critical** vulnerability in the latest stable release is public before our fix, we act as follows once we are aware of it:
 
 - We release a fix as soon as possible, without a pre-release notification.
-- We publish the security advisory with the release, without the 24-hour delay.
+- We publish the security advisory with the release, without the 24-hour delay. Customers will be notified via the security mailing list and other available channels.
 - If we cannot release a fix without undue delay, we first publish the security advisory with available workarounds and notify the security mailing list. We update the advisory when the fix is released.
 - If the vulnerability is actively exploited, we also report it as required by the EU Cyber Resilience Act (CRA).
 
