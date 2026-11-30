@@ -956,7 +956,7 @@ da:
           must_not_point_to_openproject_directory: må ikke pege på en repository-mappe, som OpenProject administrerer.
           no_directory: er ikke et katalog.
           not_available: SCM-leverandør utilgængelig
-          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
+          not_in_allowed_local_paths: ligger ikke i en mappe, der er tilladt til lokale repositories.
           not_whitelisted: tillades ikke af opsætningen.
         role:
           attributes:
