@@ -89,7 +89,8 @@ module PaginationHelper
            elsif options[:offset] && options[:limit]
              begin
                # + 1 as page is not 0 but 1 based
-               (options[:offset].to_i / per_page_param(options)) + 1
+               limit = per_page_param(options) || DEFAULT_PER_PAGE
+               (options[:offset].to_i / limit) + 1
              rescue ZeroDivisionError
                1
              end

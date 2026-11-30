@@ -82,10 +82,29 @@ RSpec.describe NewsController do
       end
 
       it "serves the same slice in the project Atom feed" do
-        get :index, format: :atom, params: { project_id: project.to_param, page: 2, per_page: 2 }
+        queries = ActiveRecord::QueryRecorder.new do
+          get :index, format: :atom, params: { project_id: project.to_param, page: 2, per_page: 2 }
+        end
 
+        expect(response).to have_http_status(:ok)
         expect(response.media_type).to eq("application/atom+xml")
-        expect(assigns(:items)).to eq(older_items[1, 2])
+        urls = older_items[1, 2].map { project_news_url(project, it.id) }
+        expect(Nokogiri::XML(response.body).css("entry > id").map(&:text)).to eq(urls)
+        expect(queries.log.grep(/SELECT COUNT.*FROM "news"/i)).to be_empty
+      end
+
+      it "renders an empty feed past the final page" do
+        get :index, format: :atom, params: { project_id: project.to_param, page: 4, per_page: 2 }
+
+        expect(response).to have_http_status(:ok)
+        expect(Nokogiri::XML(response.body).css("feed")).to be_present
+        expect(Nokogiri::XML(response.body).css("entry")).to be_empty
+      end
+
+      it "rejects an unrepresentable Atom offset" do
+        get :index, format: :atom, params: { project_id: project.to_param, page: 10**20 }
+
+        expect(response).to have_http_status(:not_found)
       end
 
       it "renders the final partial page" do
