@@ -47,6 +47,13 @@ module Settings
         format: :string,
         default: nil
       },
+      ai_text_assistant_thinking: {
+        description: "How much the text assistant lets the model think before it answers. " \
+                     "\"none\" turns thinking off where the model allows it, " \
+                     "any other value is sent to the model as its thinking effort.",
+        format: :string,
+        default: "none"
+      },
       ai_text_transform_run_retention_seconds: {
         description: "How long AI text transform runs and their events are kept before a cron job removes them. " \
                      "Applies to finished runs from their finish time and to unfinished runs from their creation time.",
