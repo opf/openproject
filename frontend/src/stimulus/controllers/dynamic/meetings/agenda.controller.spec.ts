@@ -30,6 +30,20 @@ import { waitFor } from '@testing-library/dom';
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
 import AgendaController from './agenda.controller';
 
+class StubCollapsibleHeader extends HTMLElement {
+  get collapsed():boolean {
+    return this.hasAttribute('data-collapsed');
+  }
+
+  set collapsed(value:boolean) {
+    this.toggleAttribute('data-collapsed', value);
+  }
+}
+
+if (!customElements.get('collapsible-header')) {
+  customElements.define('collapsible-header', StubCollapsibleHeader);
+}
+
 describe('Meetings agenda controller', () => {
   let ctx:StimulusTestContext;
 
@@ -52,7 +66,7 @@ describe('Meetings agenda controller', () => {
   async function mountAgenda(rows:string, extra = '') {
     await ctx.mount(`
       <div data-controller="meetings--agenda"
-           data-action="turbo:before-morph-element->meetings--agenda#beforeMorph turbo:before-morph-attribute->meetings--agenda#keepMenuReady">
+           data-action="turbo:before-morph-element->meetings--agenda#beforeMorph turbo:before-morph-attribute->meetings--agenda#keepMenuReady turbo:morph-element->meetings--agenda#afterMorph">
         <ul id="agenda-list">${rows}</ul>
         ${extra}
       </div>
@@ -132,6 +146,34 @@ describe('Meetings agenda controller', () => {
       await morph('agenda-list', '<li id="item-1"><span>First</span></li>');
 
       expect(ctx.container.querySelector('#item-1')).not.toHaveAttribute('data-stale');
+    });
+  });
+
+  describe('collapsible state', () => {
+    const backlog = (state:string, count:number) => `
+      <div id="backlog">
+        <collapsible-header id="backlog-header" ${state}><span data-count>${count}</span></collapsible-header>
+      </div>`;
+
+    it('keeps the collapsed state the user chose when the server renders another', async () => {
+      await mountAgenda('', backlog('', 1));
+      const header = ctx.container.querySelector<StubCollapsibleHeader>('collapsible-header')!;
+      header.collapsed = true;
+
+      await morph('backlog', '<collapsible-header id="backlog-header"><span data-count>2</span></collapsible-header>');
+
+      expect(header.collapsed).toBe(true);
+      expect(header).toHaveTextContent('2');
+    });
+
+    it('keeps an expanded state the user chose over a collapsed render', async () => {
+      await mountAgenda('', backlog('data-collapsed', 1));
+      const header = ctx.container.querySelector<StubCollapsibleHeader>('collapsible-header')!;
+      header.collapsed = false;
+
+      await morph('backlog', '<collapsible-header id="backlog-header" data-collapsed><span data-count>2</span></collapsible-header>');
+
+      expect(header.collapsed).toBe(false);
     });
   });
 });
