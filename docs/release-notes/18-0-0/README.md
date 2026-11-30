@@ -857,7 +857,7 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Bugfix: Cost report opens with preselected work package filter everywhere (once it was opened from Estimates and time section) \[[#51853](https://community.openproject.org/wp/51853)\]
 - Bugfix: Moving a WorkPackage from one Project to another does not update the user&#39;s hourly rate \[[#79968](https://community.openproject.org/wp/79968)\]
 - Bugfix: No hint when using a user in a budget and no rate is set up \[[#80065](https://community.openproject.org/wp/80065)\]
-- Bugfix: \[Accessibility\] Colour blind users cannot distinguish the overview graph bars \[[#64237](https://community.openproject.org/wp/64237)\]
+- Bugfix: \[Accessibility\] Color blind users cannot distinguish the overview graph bars \[[#64237](https://community.openproject.org/wp/64237)\]
 - Bugfix: \[Accessibility\] Card should be saved when leaving focus \[[#64238](https://community.openproject.org/wp/64238)\]
 - Bugfix: Unnecessary loading indicator and success message on going from team planner to work packages list \[[#76534](https://community.openproject.org/wp/76534)\]
 - Bugfix: Updating the &#39;Custom touch icon&#39; actually update the &#39;Custom favicon&#39; \[[#79757](https://community.openproject.org/wp/79757)\]
