@@ -228,7 +228,7 @@ export class ExampleComponent implements OnInit {
 
 There is one more class involved in this stack, the `EditFieldHandler`. It implements an adapter pattern to break the connection between the input-only characteristics of the `EditFieldComponent` and the handling of events towards an outer wrapper such as the `EditForm`. They are regular classes that handle events from the `EditFieldComponent` to make them reusable in cases where, for example, an `EditForm` does not exist.
 
-Any user event that should trigger saving or resetting of the field is being handled by the `EditFieldHandler`, hence its name. For example, pressing **Esc** on a `TextEditFieldComponent` will trigger the `EditFieldHandler#handleUserCancel` method. The same is true for submit events on the field or form (e.g., pressing **Enter** on the field), which trigger the `EditFieldHandler#handleUserSubmit` method.
+Any user event that should trigger saving or resetting of the field is being handled by the `EditFieldHandler`, hence its name. For example, pressing <kbd>Esc</kbd> on a `TextEditFieldComponent` will trigger the `EditFieldHandler#handleUserCancel` method. The same is true for submit events on the field or form (e.g., pressing <kbd>Enter</kbd> on the field), which trigger the `EditFieldHandler#handleUserSubmit` method.
 
 An example where this comes into play is the [`WidgetCustomTextComponent`](https://github.com/opf/openproject/tree/dev/frontend/src/app/shared/components/grids/widgets/custom-text/custom-text.component.ts) widget of the dashboards and My page, which uses the `<edit-form-portal>` manually and passes in a handler (the `CustomTextEditFieldService`) that saves these widgets without access to an edit form.
 
