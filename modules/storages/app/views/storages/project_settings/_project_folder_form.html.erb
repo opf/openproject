@@ -130,13 +130,12 @@ See COPYRIGHT and LICENSE files for more details.
         t(:"storages.buttons.select_folder")
       end
     %>
-    <%= angular_component_tag "opce-storage-login-button",
-                              inputs: {
-                                input: storage_login_input(@project_storage.storage)
-                              },
-                              data: {
-                                "project-storage-form-target": "loginButton"
-                              } %>
+    <%= custom_element_tag.opce_storage_login_button(
+          input: storage_login_input(@project_storage.storage),
+          data: {
+            "project-storage-form-target": "loginButton"
+          }
+        ) %>
     <span
       data-project-storage-form-target="selectedFolderText" data-test-selector="selected-folder-name">...</span>
   </div>
