@@ -75,3 +75,7 @@ To also ensure that the data hasn't changed, it is ideal to find a database that
 ## Particularities
 
 good_job creates migration files when it is upgraded. It does so simply by looking for the existence of migration files with expected names. Removing the files as it is done for other migrations would therefore only lead to the file being recreated with a different timestamp once good_job is upgraded. To prevent that from happening, good_job's migration files are not removed. But they are emptied out and their contents moved to `tables` classes just like it is done for squashed migrations.
+
+## New tables and dump anonymization
+
+A migration that creates a table must also classify it in `script/anonymize-sql-dump.d/manifest.txt`; a spec fails otherwise. The [anonymization data files README](https://github.com/opf/openproject/blob/dev/script/anonymize-sql-dump.d/README.md) explains which action to choose and what else to change.

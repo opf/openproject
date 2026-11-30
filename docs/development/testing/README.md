@@ -219,7 +219,7 @@ Identify and prevent common causes of bottlenecks in the application. As OpenPro
 **Best practices**
 
 - Include performance tests, automated or manual, in the development of every feature that involves moving a lot of user data
-- Use appropriate data for the tests, this could be anonymized or prepared data provided by customers or through statically or manually provided factories.
+- Use appropriate data for the tests, this could be anonymized or prepared data provided by customers or through statically or manually provided factories. Anonymized dumps come from [`script/anonymize-sql-dump`](https://github.com/opf/openproject/blob/dev/script/anonymize-sql-dump.d/README.md), which runs on a bastion host of the operations team so that customer data never reaches a developer machine.
 - Establish a performance baseline so that you can compare how code changes impact performance over time.
 - OpenProject implements monitoring tools for SaaS applications to monitor performance and identify bottlenecks.
 
