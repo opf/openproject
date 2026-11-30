@@ -33,10 +33,12 @@ RSpec.describe "script/anonymize-sql-dump", :aggregate_failures do # rubocop:dis
   let(:script) { File.read(File.expand_path("../../script/anonymize-sql-dump", __dir__)) }
 
   let(:manifest_names) do
-    names = script
-      .scan(/INSERT INTO table_manifest SELECT unnest\(ARRAY\[(.*?)\]\)/m)
-      .flat_map { |(list)| list.scan(/'([^']+)'/).flatten }
-    raise "No table_manifest entries found; update the parser in this spec" if names.empty?
+    lists = script.scan(/INSERT INTO table_manifest SELECT unnest\(ARRAY\[(.*?)\]\)/m).flatten
+    statements = script.scan("INSERT INTO table_manifest").size
+    names = lists.flat_map { it.scan(/'([^']+)'/).flatten }
+    if names.empty? || lists.size != statements
+      raise "Parsed #{lists.size} of #{statements} table_manifest statements; update the parser in this spec"
+    end
 
     names
   end
@@ -46,8 +48,10 @@ RSpec.describe "script/anonymize-sql-dump", :aggregate_failures do # rubocop:dis
 
     expect(unclassified).to be_empty, <<~MESSAGE.squish
       No treatment in script/anonymize-sql-dump for: #{unclassified.sort.join(', ')}.
-      Add each to the matching list: delete for secrets and credentials,
-      prune for rows that belong to a project or work package, keep for global configuration.
+      Add each to the matching table_manifest list there (kept alphabetical): delete for tables that must not
+      leave the instance (secrets, credentials, logs, embeddings), prune for rows that belong to a project
+      or work package, keep for global configuration. If no migration on this branch creates the table,
+      it is a leftover in your test database; run `RAILS_ENV=development rails db:migrate db:test:prepare` instead.
     MESSAGE
   end
 
