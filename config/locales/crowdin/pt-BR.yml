@@ -2314,6 +2314,7 @@ pt-BR:
       errors:
         connection_failed: Não foi possível acessar o serviço de IA.
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: O serviço de IA não respondeu a tempo.

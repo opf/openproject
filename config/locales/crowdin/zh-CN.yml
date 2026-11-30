@@ -2190,6 +2190,7 @@ zh-CN:
       errors:
         connection_failed: 无法访问 AI 服务。
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: AI 服务未及时响应。

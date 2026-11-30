@@ -2312,6 +2312,7 @@ fa:
       errors:
         connection_failed: دسترسی به سرویس هوش مصنوعی ممکن نشد.
         context_too_long: متن برای مدل هوش مصنوعی بیش از حد طولانی است. آن را کوتاه کنید و دوباره تلاش کنید.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: دستیار متن در دسترس نیست.
         rate_limited: سرویس هوش مصنوعی مشغول است. کمی بعد دوباره تلاش کنید.
         timeout: سرویس هوش مصنوعی در زمان مقرر پاسخ نداد.

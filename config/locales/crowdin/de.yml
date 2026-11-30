@@ -2314,6 +2314,7 @@ de:
       errors:
         connection_failed: Der KI-Dienst konnte nicht erreicht werden.
         context_too_long: Der Text ist zu lang für das KI-Modell. Bitte kürzen Sie ihn und versuchen Sie es erneut.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: Der Text-Assistent ist nicht verfügbar.
         rate_limited: Der KI-Dienst ist gerade ausgelastet. Bitte versuchen Sie es in Kürze erneut.
         timeout: Der KI-Dienst hat nicht rechtzeitig geantwortet.
