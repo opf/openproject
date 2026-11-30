@@ -98,11 +98,7 @@ module PaginationHelper
              1
            end
 
-    if page > 0
-      page
-    else
-      1
-    end
+    [page, 1].max
   end
 
   # Returns per_page option used for pagination
