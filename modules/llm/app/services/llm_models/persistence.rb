@@ -28,7 +28,7 @@
 #++
 module LlmModels
   module Persistence
-    IDENTIFIER_INDEX = "index_llm_models_on_llm_connection_id_and_external_id"
+    IDENTIFIER_INDEX = "index_llm_models_on_inference_provider_id_and_external_id"
 
     private
 
@@ -81,7 +81,7 @@ module LlmModels
     end
 
     def assert(llm_model, capability, state)
-      verdict = llm_model.llm_connection.capability_verdicts
+      verdict = llm_model.inference_provider.capability_verdicts
                          .find_or_initialize_by(model_id: llm_model.external_id, capability: capability.to_s)
 
       if state.blank?

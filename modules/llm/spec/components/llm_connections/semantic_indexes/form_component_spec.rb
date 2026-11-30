@@ -37,7 +37,7 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
 
   subject(:rendered_component) do
     with_request_url "/admin/llm_feature_bindings" do
-      render_inline(described_class.new(semantic_index, connection:))
+      render_inline(described_class.new(semantic_index))
     end
   end
 
@@ -50,7 +50,7 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(page).to have_css("form[action='#{semantic_indexes_path}'][method='post']")
     end
 
-    it "offers the connection's embedding models" do
+    it "offers the stored embedding models" do
       rendered_component
 
       autocompleter = page.find("[data-test-selector='llm-semantic-index--model']")

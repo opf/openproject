@@ -34,7 +34,7 @@ RSpec.describe SemanticIndexes::CreateService do
   include_context "with an embedding model offered"
 
   let(:user) { build_stubbed(:admin) }
-  let(:embedding_model) { connection.models.find_by!(external_id: "bge-m3") }
+  let(:embedding_model) { provider.models.find_by!(external_id: "bge-m3") }
   let(:params) do
     { title: "Nomic small", description: "Trial", llm_model_id: embedding_model.id,
       embedding_vector_dimensions: 768, context_token_length: 2048 }
