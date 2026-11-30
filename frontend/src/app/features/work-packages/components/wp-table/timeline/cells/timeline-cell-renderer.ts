@@ -125,16 +125,23 @@ export class TimelineCellRenderer {
    * value. An explicit `null` means the work package genuinely had no date at the baseline.
    */
   public getBaselineDates(renderInfo:RenderInfo):{ start:Moment, due:Moment }|null {
-    const baseline = renderInfo.workPackage.attributesByTimestamp?.[0];
+    const { workPackage } = renderInfo;
+    const baseline = workPackage.attributesByTimestamp?.[0];
     if (!baseline?._meta.exists) {
       return null;
     }
 
-    const { projectedResource } = renderInfo.change;
-    const startDate = Object.prototype.hasOwnProperty.call(baseline, 'startDate') ? baseline.startDate : projectedResource.startDate;
-    const dueDate = Object.prototype.hasOwnProperty.call(baseline, 'dueDate') ? baseline.dueDate : projectedResource.dueDate;
+    const startDate = Object.prototype.hasOwnProperty.call(baseline, 'startDate') ? baseline.startDate : workPackage.startDate;
+    const dueDate = Object.prototype.hasOwnProperty.call(baseline, 'dueDate') ? baseline.dueDate : workPackage.dueDate;
+    const start = moment(startDate);
+    const due = moment(dueDate);
 
-    return { start: moment(startDate), due: moment(dueDate) };
+    // Neither date is set, at the baseline nor now - there is nothing meaningful to draw.
+    if (Number.isNaN(start.valueOf()) && Number.isNaN(due.valueOf())) {
+      return null;
+    }
+
+    return { start, due };
   }
 
   public displayPlaceholderUnderCursor(ev:MouseEvent, renderInfo:RenderInfo):HTMLElement {
@@ -629,8 +636,12 @@ export class TimelineCellRenderer {
    */
   protected renderBaselineBar(renderInfo:RenderInfo, element:HTMLElement, currentStart:Moment, currentDue:Moment) {
     const row = element.parentElement!;
-    const previousBaselineBar = row.querySelector<HTMLElement>('.baseline-bar');
-    const previousConnector = row.querySelector('.baseline-connector');
+    // Grouped rows (e.g. milestones grouped by project) can hold more than one work
+    // package's bar/marker, so an unscoped `.baseline-bar` lookup here would find and
+    // clobber a sibling work package's element instead of this renderer's own.
+    const owner = `[data-work-package-id="${CSS.escape(renderInfo.workPackage.id!)}"]`;
+    const previousBaselineBar = row.querySelector<HTMLElement>(`.baseline-bar${owner}`);
+    const previousConnector = row.querySelector<HTMLElement>(`.baseline-connector${owner}`);
     const dates = this.wpTableBaseline().isActive() ? this.getBaselineDates(renderInfo) : null;
 
     if (previousBaselineBar) {
@@ -649,6 +660,7 @@ export class TimelineCellRenderer {
     let { start, due } = dates;
     const baselineBar = document.createElement('div');
     baselineBar.classList.add('baseline-bar');
+    baselineBar.dataset.workPackageId = renderInfo.workPackage.id!;
     if (this.type === 'milestone') {
       baselineBar.classList.add('milestone');
     }
@@ -694,6 +706,7 @@ export class TimelineCellRenderer {
 
     const connector = document.createElement('div');
     connector.classList.add('baseline-connector');
+    connector.dataset.workPackageId = renderInfo.workPackage.id!;
     connector.style.left = `${left}px`;
     connector.style.width = `${right - left}px`;
 

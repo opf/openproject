@@ -378,5 +378,19 @@ describe('TimelineCellRenderer', () => {
       expect(baselineBar.style.width).toBe(`${2 * 30}px`);
       expect(mount.side.querySelector('.baseline-connector')).toBeNull();
     });
+
+    it('draws no baseline bar when neither date is set, at the baseline nor now', () => {
+      activateBaseline();
+      const renderInfo = baselineInfo({}, { startDate: null, dueDate: null });
+
+      expect(renderer.getBaselineDates(renderInfo)).toBeNull();
+
+      const element = renderer.render(renderInfo);
+      mount.side.appendChild(element);
+      renderer.update(element, null, renderInfo);
+
+      expect(mount.side.querySelector('.baseline-bar')).toBeNull();
+      expect(mount.side.querySelector('.baseline-connector')).toBeNull();
+    });
   });
 });

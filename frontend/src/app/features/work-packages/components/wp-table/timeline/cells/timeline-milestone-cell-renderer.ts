@@ -68,7 +68,19 @@ export class TimelineMilestoneCellRenderer extends TimelineCellRenderer {
       return null;
     }
 
-    const rawDate = Object.prototype.hasOwnProperty.call(baseline, 'date') ? baseline.date : renderInfo.change.projectedResource.date;
+    // The work package's type may have changed since the baseline, so the baseline snapshot
+    // can be shaped like a milestone (`date`) or like a regular work package (`startDate`/
+    // `dueDate`) regardless of what the current type is. Only fall back to the current value
+    // when none of those keys are present at all, i.e. nothing relevant changed since baseline.
+    let rawDate:string|null|undefined;
+    if (Object.prototype.hasOwnProperty.call(baseline, 'date')) {
+      rawDate = baseline.date;
+    } else if (Object.prototype.hasOwnProperty.call(baseline, 'startDate') || Object.prototype.hasOwnProperty.call(baseline, 'dueDate')) {
+      rawDate = baseline.startDate ?? baseline.dueDate;
+    } else {
+      rawDate = renderInfo.workPackage.date;
+    }
+
     const date = moment(rawDate);
     if (Number.isNaN(date.valueOf())) {
       return null;
@@ -176,6 +188,10 @@ export class TimelineMilestoneCellRenderer extends TimelineCellRenderer {
     const { viewParams } = renderInfo;
     const date = moment(renderInfo.change.projectedResource.date);
 
+    // Render the baseline marker even if the milestone currently has no date - it may still
+    // have had one at the baseline timestamp, which should still be shown.
+    this.renderBaselineBar(renderInfo, element, date, date);
+
     // abort if no date
     if (Number.isNaN(date.valueOf())) {
       return false;
@@ -200,7 +216,6 @@ export class TimelineMilestoneCellRenderer extends TimelineCellRenderer {
     }
 
     this.checkForActiveSelectionMode(renderInfo, diamond);
-    this.renderBaselineBar(renderInfo, element, date, date);
 
     return true;
   }
