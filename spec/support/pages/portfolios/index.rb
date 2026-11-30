@@ -160,7 +160,7 @@ module Pages
       end
 
       def sidebar_menu_items
-        page.find_by_id("menu-sidebar").all(".op-submenu--item-title").map(&:text)
+        Components::Submenu.new.within_submenu { page.all(:link).map(&:text) }
       end
 
       def expect_no_sidebar_filter_selected
