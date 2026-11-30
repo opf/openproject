@@ -227,10 +227,11 @@ class DocumentsController < ApplicationController
       return
     end
 
-    @token_payload = token_result.result[:encrypted_token]
-    @resource_url = token_result.result[:resource_url]
-    @readonly = token_result.result[:readonly]
-    @token_expires_in_seconds = token_result.result[:expires_in_seconds]
+    payload = token_result.result
+    @token_payload = payload[:encrypted_token]
+    @resource_url = payload[:resource_url]
+    @readonly = payload[:readonly]
+    @token_expires_in_seconds = payload[:expires_in_seconds]
   end
 
   def update_header_component_via_turbo_stream(state: :show)
