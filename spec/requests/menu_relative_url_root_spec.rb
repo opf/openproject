@@ -32,11 +32,18 @@ require "spec_helper"
 RSpec.describe "Menu links under a relative URL root",
                type: :rails_request,
                with_config: { rails_relative_url_root: "/op" } do
-  before { login_as create(:user) }
+  before { login_as create(:admin) }
 
   it "prefixes sidebar links" do
     get "/my/account", env: { "SCRIPT_NAME" => "/op" }
 
     expect(page.find_by_id("main-menu")).to have_link("Account", href: "/op/my/account")
+  end
+
+  it "prefixes modules menu links" do
+    get "/my/account", env: { "SCRIPT_NAME" => "/op" }
+
+    modules_menu = page.find_by_id("op-app-header--modules-menu-list", visible: :all)
+    expect(modules_menu).to have_link("Projects", href: "/op/projects", visible: :all)
   end
 end

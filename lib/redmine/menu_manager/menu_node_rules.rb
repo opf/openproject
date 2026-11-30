@@ -41,10 +41,4 @@ module Redmine::MenuManager::MenuNodeRules
       items.each(&) if block_given?
     end
   end
-
-  private
-
-  def node_action_allowed?(node, project, user)
-    OpenProject::Menu::Resolver.new(project:, user:).action_allowed?(node)
-  end
 end

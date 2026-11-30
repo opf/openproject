@@ -61,6 +61,10 @@ module OpenProject
         (hidden_menu_items[menu.to_s] || []).exclude?(node.name.to_s)
       end
 
+      private
+
+      attr_reader :menu, :project, :user
+
       def action_allowed?(node)
         return true if node.skip_permissions_check?
         return false if user.nil?
@@ -74,10 +78,6 @@ module OpenProject
           false
         end
       end
-
-      private
-
-      attr_reader :menu, :project, :user
 
       def root_nodes
         @root_nodes ||= Redmine::MenuManager.items(menu, project).root.children
