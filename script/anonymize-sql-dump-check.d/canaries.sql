@@ -5,7 +5,6 @@
 --   CANARY_PRIVATE_SECRET_  must be gone in every mode
 --   CANARY_PUBLIC_          must survive --public-projects-only
 --   CANARY_HASHED_          must be hashed away in the default mode
---   CANARY_ACCEPTED_        known to survive, never asserted
 
 DO $$
 DECLARE
@@ -155,6 +154,12 @@ BEGIN
   FROM form_configuration_groups
   WHERE form_configuration_id = shared_form;
 
+  -- Queries that no form group owns stay, in a public project and outside of any project.
+
+  INSERT INTO queries (project_id, name, user_id, include_subprojects, created_at, updated_at)
+  VALUES (public_project, 'CANARY_PUBLIC_QUERY_STANDALONE', author, false, now(), now()),
+         (NULL, 'CANARY_PUBLIC_QUERY_GLOBAL', author, false, now(), now());
+
   -- A form that stays can embed a query of a private project.
 
   INSERT INTO queries (project_id, name, user_id, include_subprojects, created_at, updated_at)
@@ -252,7 +257,8 @@ BEGIN
     RAISE EXCEPTION 'Canaries need three journals of work packages in a public project.';
   END IF;
 
-  UPDATE journals SET cause = jsonb_build_object('type', 'email', 'sender_address', 'CANARY_PRIVATE_CAUSE_SENDER@acme-corp.io')
+  UPDATE journals SET cause = jsonb_build_object('type', 'email', 'sender_address', 'CANARY_PRIVATE_CAUSE_SENDER@acme-corp.io',
+                                                 'canary_kept', 'CANARY_PUBLIC_CAUSE_KEPT')
   WHERE id = cause_journals[1];
   UPDATE journals SET cause = jsonb_build_object('type', 'squashtm_requirement_linked', 'squashtm_requirement_id', 4242,
                                                  'squashtm_requirement_name', 'CANARY_PRIVATE_CAUSE_SQUASHTM_NAME',
