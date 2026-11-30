@@ -276,6 +276,23 @@ RSpec.describe WorkPackageTypes::VariantsController do
         expect(response.body).not_to include("Hand made")
       end
     end
+
+    describe "morphing the admin list after a destroy empties the last page",
+             with_settings: { per_page_options: "1" } do
+      let!(:first_type) { create(:type, name: "First") }
+      let!(:last_type) { create(:type, name: "Last") }
+      let!(:kept) { create(:type_variant, type: first_type, variant_name: "Kept migrated", created_by_migration: true) }
+      let!(:doomed) { create(:type_variant, type: last_type, variant_name: "Doomed migrated", created_by_migration: true) }
+
+      it "repaints the last remaining page" do
+        delete :destroy, params: { type_id: last_type.id, id: doomed.id, page: 2,
+                                   created_by_migration: WorkPackageTypes::MigrationFilterComponent::MIGRATED },
+                         format: :turbo_stream
+
+        expect(response.body).to include(WorkPackageTypes::Types::GroupedListComponent.component_id)
+        expect(response.body).to include("Kept migrated")
+      end
+    end
   end
 
   context "without admin access" do

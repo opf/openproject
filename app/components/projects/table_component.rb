@@ -39,8 +39,12 @@ module Projects
       super(rows: [], **)
     end
 
+    attr_reader :pagination
+
     def before_render
-      @model = projects(query)
+      @pagination, @model = helpers.paginate_scope(project_scope, page: helpers.page_param(params),
+                                                                  limit: helpers.per_page_param(params),
+                                                                  recover_last_page: true)
       super
     end
 
@@ -160,7 +164,7 @@ module Projects
       end
     end
 
-    def projects(query)
+    def project_scope
       scope = query.results
 
       # The two columns associated with the
@@ -180,9 +184,7 @@ module Projects
                             :calculated_value_errors)
       end
 
-      scope
-        .includes(:enabled_modules)
-        .paginate(page: helpers.page_param(params), per_page: helpers.per_page_param(params))
+      scope.includes(:enabled_modules)
     end
 
     def projects_with_levels_order_sensitive(projects, &)

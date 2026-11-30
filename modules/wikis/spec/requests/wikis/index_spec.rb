@@ -87,11 +87,21 @@ RSpec.describe "Wiki pages index", :skip_csrf, type: :rails_request do
       expect(page).to have_no_text "Hidden handbook"
     end
 
-    it "clamps an out-of-range page param to the last page" do
+    it "clamps an out-of-range page param to the last page", with_settings: { per_page_options: "1" } do
       get "/wiki_pages", params: { page: "5" }
 
       expect(response).to have_http_status(:ok)
-      expect(page).to have_text "Architecture handbook"
+      expect(page).to have_css(".op-pagination--range", text: "(2 - 2/2)")
+      expect(page).to have_link("Previous", href: wiki_pages_path(page: 1))
+    end
+
+    it "pushes the recovered page into browser history", with_settings: { per_page_options: "1" } do
+      get wiki_pages_path(page: 9), as: :turbo_stream
+
+      fragment = Nokogiri::HTML.fragment(response.body)
+      expect(fragment.at_css('turbo-stream[action="replace"]').text).to include("(2 - 2/2)")
+      url = fragment.at_css('turbo-stream[action="push_state"]')["url"]
+      expect(URI(url).request_uri).to eq(wiki_pages_path(page: 2))
     end
 
     context "with a name filter" do

@@ -63,6 +63,13 @@ RSpec.describe "Type ordering", :skip_csrf,
     end
   end
 
+  it "shows the last matching page for a stale filtered page" do
+    get types_path(page: 9, per_page: 2, query: "A")
+
+    expect(page).to have_css(".op-pagination--range", text: "(1 - 1/1)")
+    expect(page).to have_no_link("Previous")
+  end
+
   [nil, ""].each do |anchor|
     it "moves to page two's beginning for #{anchor.inspect}", :aggregate_failures do
       drop("D", drag_params.merge(prev_id: anchor), expand: type_named("D").id)

@@ -468,6 +468,59 @@ RSpec.describe ProjectsController do
     it_behaves_like "successful index"
   end
 
+  describe "a filtered project hierarchy on page two", with_settings: { per_page_options: "2" } do
+    render_views
+
+    shared_let(:first) { create(:public_project, name: "Listed first") }
+    shared_let(:root) { create(:public_project, name: "Listed root") }
+    shared_let(:child) { create(:public_project, name: "Listed child", parent: root) }
+    shared_let(:grandchild) { create(:public_project, name: "Listed grandchild", parent: child) }
+    shared_let(:hidden) { create(:project, name: "Listed Z private", public: false) }
+    shared_let(:unmatched) { create(:public_project, name: "Other project") }
+
+    shared_let(:field) { create(:text_project_custom_field) }
+
+    let(:columns) { "name cf_#{field.id}" }
+    let(:filters) { [{ name_and_identifier: { operator: "~", values: ["Listed"] } }].to_json }
+
+    shared_examples "a paginated project tree" do |total|
+      it "replaces the table with the ordered subtree and keeps the filters on page links" do
+        queries = ActiveRecord::QueryRecorder.new do
+          get :index, params: { page: 2, filters:, columns:, sortBy: [["lft", "asc"]].to_json }, format: :turbo_stream
+        end
+        expect(queries.log.grep(/\ASELECT COUNT.*LOWER\(projects\.identifier\)/m).size).to eq(1)
+
+        fragment = Nokogiri::HTML.fragment(response.body)
+        table = fragment.at_css('turbo-stream[action="replace"][target="projects-table"]')
+        expect(table.xpath(".//tbody/tr/@id").map(&:value)).to eq(["project-#{child.id}", "project-#{grandchild.id}"])
+        expect(table.css('[data-test-selector="project-list-row--action-menu"]').size).to eq(2)
+        expect(table.at_css("tr.idnt-1")["id"]).to eq("project-#{grandchild.id}")
+        expect(table.at_css(".op-pagination--range").text).to include("(3 - 4/#{total})")
+        previous = table.at_css('a[rel="prev"]')
+        expect(previous["data-turbo-stream"]).to eq("true")
+        expect(Rack::Utils.parse_query(URI(previous["href"]).query)).to include("page" => "1", "filters" => filters)
+      end
+    end
+
+    context "as an admin" do
+      it_behaves_like "a paginated project tree", 5
+
+      it "replaces the table with the last page for a page beyond it" do
+        get :index, params: { page: 9, filters:, columns:, sortBy: [["lft", "asc"]].to_json }, format: :turbo_stream
+
+        table = Nokogiri::HTML.fragment(response.body).at_css('turbo-stream[action="replace"][target="projects-table"]')
+        expect(table.xpath(".//tbody/tr/@id").map(&:value)).to eq(["project-#{hidden.id}"])
+        expect(table.at_css(".op-pagination--range").text).to include("(5 - 5/5)")
+      end
+    end
+
+    context "as a non-member" do
+      let(:user) { create(:user) }
+
+      it_behaves_like "a paginated project tree", 4
+    end
+  end
+
   describe "#destroy" do
     render_views
 

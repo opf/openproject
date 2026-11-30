@@ -72,6 +72,13 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
         expect(response.body).not_to include(statuses.first.name)
       end
 
+      it "shows the last page for a page beyond it" do
+        get statuses_path(page: 9)
+
+        expect(response.body).to include(statuses.last.name)
+        expect(response.body).not_to include(statuses.first.name)
+      end
+
       it "keeps the whole list on one page when asked for a larger page size" do
         get statuses_path(per_page: 100)
 

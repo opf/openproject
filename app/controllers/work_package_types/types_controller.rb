@@ -47,11 +47,11 @@ module WorkPackageTypes
 
     def index
       @expanded_type_id = admin_types_expanded_type_id
-      @page_args = admin_types_page_args
       @query = params[:query].presence
       @created_by_migration = params[:created_by_migration].presence
       @migrated_variants_exist = TypeVariant.created_by_migration.exists?
-      @types = admin_types_scope
+      @pagination, @types = paginated_admin_types
+      @page_args = admin_types_page_args(@pagination.page)
 
       render layout: false if turbo_frame_request?
     end
@@ -183,10 +183,10 @@ module WorkPackageTypes
     end
 
     def move_to_page_start
-      current_page = ::Type.page(page_param).per_page(per_page_param)
+      current_page = page_scope_without_count(::Type.all)
       return false if current_page.empty?
 
-      predecessor = ::Type.offset(current_page.offset - 1).pick(:id) if current_page.offset.positive?
+      predecessor = ::Type.offset(current_page.offset_value - 1).pick(:id) if current_page.offset_value.positive?
       @type.move_after_anchor(predecessor, scope: ::Type.all)
     end
   end

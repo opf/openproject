@@ -38,9 +38,10 @@ module WorkPackageTypes
     private
 
     def admin_types_list_component(expanded_type_id: admin_types_expanded_type_id)
+      pagination, types = paginated_admin_types
       Types::GroupedListComponent.new(
-        types: admin_types_scope,
-        page_args: admin_types_page_args,
+        types:, pagination:,
+        page_args: admin_types_page_args(pagination.page),
         expanded_type_id:,
         query: params[:query],
         created_by_migration: params[:created_by_migration]
@@ -55,12 +56,14 @@ module WorkPackageTypes
       scope = scope.with_migrated_variants if admin_types_migration_filter?
 
       scope
-        .page(page_param)
-        .per_page(per_page_param)
     end
 
-    def admin_types_page_args
-      { page: page_param, per_page: per_page_param }
+    def paginated_admin_types
+      paginate_scope(admin_types_scope, recover_last_page: true)
+    end
+
+    def admin_types_page_args(page = page_param)
+      { page:, per_page: per_page_param }
     end
 
     def admin_types_migration_filter?

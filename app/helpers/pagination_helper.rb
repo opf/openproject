@@ -38,12 +38,16 @@ module PaginationHelper
   SHOW_MORE_DEFAULT_INCREMENT = 20
   SHOW_MORE_MAX_LIMIT = 1000
 
-  def paginate_scope(scope)
-    page = page_param
-    limit = per_page_param || DEFAULT_PER_PAGE
+  def paginate_scope(scope, page: page_param, limit: per_page_param, recover_last_page: false)
+    limit ||= DEFAULT_PER_PAGE
     checked_page_offset(page, limit)
 
     pagination, records = pagy(:offset, scope, page:, limit:)
+    if recover_last_page && pagination.page > pagination.last
+      pagination = Pagy::Offset.new(count: pagination.count, page: pagination.last, limit:)
+      records = pagination.records(scope)
+    end
+
     [pagination, pagination.in.zero? ? scope.none : records.load]
   end
 
