@@ -49,7 +49,7 @@ module Redmine::MenuManager::TopMenu::QuickAddMenu
                             px: 2) do |button|
         button.with_leading_visual_icon(icon: :plus)
         button.with_tooltip(text: I18n.t("menus.quick_add.label"))
-        render(Primer::Beta::Octicon.new(icon: "triangle-down", aria: { label: I18n.t("menus.quick_add.label") }))
+        render(Primer::Beta::Octicon.new(icon: :"triangle-down", aria: { label: I18n.t("menus.quick_add.label") }))
       end
 
       with_item_group(menu) { add_quick_add_items(menu) }
@@ -154,7 +154,7 @@ module Redmine::MenuManager::TopMenu::QuickAddMenu
       label_arguments: { id: id_for_name(label) },
       test_selector: "op-menu--item-action"
     ) do |sub_menu_item|
-      sub_menu_item.with_leading_visual_icon(icon: "op-view-list")
+      sub_menu_item.with_leading_visual_icon(icon: :"op-view-list")
 
       work_package_quick_add_items.each { |item| add_work_package_type_item(sub_menu_item, item) }
     end
