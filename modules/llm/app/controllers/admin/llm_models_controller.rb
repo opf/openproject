@@ -38,13 +38,14 @@ module Admin
     before_action :require_feature
     before_action :require_admin
     before_action :set_connection
-    before_action :require_enabled_connection
+    before_action :require_available
+    before_action :set_provider, only: %i[index search refresh new create]
 
     def index
       @query = ParamsToQueryService
                  .new(LlmModel, current_user, query_class: Queries::LlmModels::LlmModelQuery)
                  .call(params)
-      @models = paginate_within_bounds(@query.results)
+      @models = paginate_within_bounds(@query.results.where(inference_provider: @provider))
     end
 
     # Answers the sub-header's filter input, replacing just the table.
@@ -52,7 +53,7 @@ module Admin
       index
 
       replace_via_turbo_stream(
-        component: LlmConnections::ModelsTableComponent.new(rows: @models, connection: @connection)
+        component: LlmConnections::ModelsTableComponent.new(rows: @models, provider: @provider)
       )
       turbo_streams << turbo_stream.push_state(llm_models_path(params.permit(:filters, :page, :per_page)))
 
@@ -60,7 +61,7 @@ module Admin
     end
 
     def refresh
-      result = ::LlmConnections::SyncModelsService.new(@connection).call
+      result = ::LlmConnections::SyncModelsService.new(@provider).call
 
       flash[result.success? ? :notice : :error] = t(result.success? ? ".success" : ".failure")
       redirect_to llm_models_path, status: :see_other
@@ -71,24 +72,24 @@ module Admin
     # /v1/chat/completions and nothing else, in which case the operator knows the
     # model name and OpenProject cannot discover it.
     def new
-      @llm_model = @connection.models.new
+      @llm_model = @provider.models.new
     end
 
     def edit
-      @llm_model = @connection.models.find(params.expect(:id))
+      @llm_model = LlmModel.find(params.expect(:id))
     end
 
     def create
       result = ::LlmModels::CreateService
                  .new(user: current_user)
-                 .call(**llm_model_params, llm_connection: @connection)
+                 .call(**llm_model_params, inference_provider: @provider)
       @llm_model = result.result
 
       respond_to_save(result, failure: :new)
     end
 
     def update
-      @llm_model = @connection.models.find(params.expect(:id))
+      @llm_model = LlmModel.find(params.expect(:id))
       result = ::LlmModels::UpdateService
                  .new(user: current_user, model: @llm_model)
                  .call(**llm_model_params)
@@ -97,14 +98,14 @@ module Admin
     end
 
     def delete_dialog
-      llm_model = @connection.models.manual.find(params.expect(:id))
+      llm_model = LlmModel.manual.find(params.expect(:id))
       return refuse_env_named_default if @connection.env_named_default?(llm_model)
 
       respond_with_dialog LlmConnections::DeleteModelDialogComponent.new(llm_model)
     end
 
     def destroy
-      llm_model = @connection.models.manual.find(params.expect(:id))
+      llm_model = LlmModel.manual.find(params.expect(:id))
       result = ::LlmModels::DeleteService.new(user: current_user, model: llm_model).call
       return refuse_env_named_default if configured_from_env?(result)
 
@@ -130,7 +131,11 @@ module Admin
     end
 
     def set_connection
-      @connection = LlmConnection.active_connection
+      @connection = LlmConnection.current
+    end
+
+    def set_provider
+      @provider = InferenceProvider.by_title.first
     end
 
     def respond_to_save(result, failure:)
@@ -168,9 +173,9 @@ module Admin
     end
 
     # The models are a tab of the LLM settings, and that tab is offered only
-    # while the AI features are switched on and a server is configured.
-    def require_enabled_connection
-      return if Setting.llm_features_enabled? && @connection.configured?
+    # while the AI features are switched on and a provider is stored.
+    def require_available
+      return if LlmConnection.available?
 
       flash[:notice] = t("admin.llm_connections.disabled_notice")
       redirect_to llm_connection_path, status: :see_other
