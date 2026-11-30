@@ -35,7 +35,7 @@ A `prune` table is covered when one of these applies. Covered means a rule exist
 
 ## Check your change
 
-- `spec/scripts/anonymize_sql_dump_spec.rb` runs with the regular test suite. It checks that every table of the test database is in the manifest, that every `prune` table has a rule that removes its rows, that every setting defined with `secret: true` is in `secret_settings.txt`, and that the script's start-up checks accept the data files and reject broken ones.
+- `spec/scripts/anonymize_sql_dump_spec.rb` runs with the regular test suite. It checks that every table of the test database is in the manifest, that every `prune` table has a rule that removes its rows, that every foreign key that points at a table that can lose rows has a rule in `prune_pass.sql`, that every setting defined with `secret: true` is in `secret_settings.txt`, and that the script's start-up checks accept the data files and reject broken ones.
 
 ## Known limits
 
