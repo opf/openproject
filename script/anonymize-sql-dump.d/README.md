@@ -34,10 +34,11 @@ A `prune` table is covered when one of these applies. Covered means a rule exist
 ## Check your change
 
 - `spec/scripts/anonymize_sql_dump_spec.rb` runs with the regular test suite. It checks that every table of the test database is in the manifest, that every `prune` table has a rule that removes its rows, that every setting defined with `secret: true` is in `secret_settings.txt`, and that the script's start-up checks accept the data files and reject broken ones.
+- `script/anonymize-sql-dump-check [--mode public|default|all] dump.sql` runs the script in Docker containers and checks which marker rows survive. It needs a complete plain `pg_dump` of a migrated and seeded database, as the workflow `.github/workflows/anonymize-sql-dump-check.yml` produces. Use it only for dumps without customer data: it skips the bastion check and prints rows. Exit status 1 means an assertion failed, 2 a setup problem. The marker rows in `script/anonymize-sql-dump-check.d/canaries.sql` cover a fixed set of tables, so a new table is exercised only if you add a marker row there.
 
 ## Known limits
 
 - `cleanup.sql`, and in default mode the hashing in `default_hashing.sql`, run without stopping on SQL errors.
 - Default mode does not hash `jsonb` or array columns.
 - Neither mode hashes `settings`; a setting that is not listed in `secret_settings.txt` or `cleanup.sql` stays readable.
-- Default mode hashes nothing ([OP-20907](https://community.openproject.org/wp/OP-20907)): hashing `project_phases.status` violates the check constraint `project_phases_status_valid`, and the error rolls back the whole hashing block.
+- Default mode fails the check ([OP-20907](https://community.openproject.org/wp/OP-20907)): hashing `project_phases.status` violates the check constraint `project_phases_status_valid`, and the error rolls back the whole hashing block.
