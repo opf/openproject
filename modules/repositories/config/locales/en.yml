@@ -12,6 +12,9 @@ en:
     errors:
       models: {}
     models:
+      repositories/github_provider:
+        one: GitHub provider
+        other: GitHub providers
       repositories/gitlab_provider:
         one: GitLab provider
         other: GitLab providers
@@ -197,6 +200,8 @@ en:
       updated_at: Updated on %{date_time}.
       updated_by: Last updated by %{name}.
     provider_types:
+      github:
+        name: GitHub
       gitlab:
         name: GitLab
     work_package_tab_component:
