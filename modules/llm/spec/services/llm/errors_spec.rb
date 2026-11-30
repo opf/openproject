@@ -123,7 +123,7 @@ RSpec.describe Llm::Errors do
     it "maps a server error that HTTP/2 re-raised as a protocol error by its cause" do
       wrapped = begin
         begin
-          raise RubyLLM::BadRequestError.new(rubyllm_response(400), "Reasoning is mandatory")
+          raise RubyLLM::BadRequestError.new("Reasoning is mandatory", response: rubyllm_response(400))
         rescue RubyLLM::BadRequestError => e
           raise HTTP2::Error::ProtocolError, e.message
         end
