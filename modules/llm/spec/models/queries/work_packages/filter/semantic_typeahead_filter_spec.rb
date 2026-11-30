@@ -68,6 +68,17 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticTypeaheadFilter do
       expect(WorkPackage.where(instance.where)).to contain_exactly(close, semantic_only)
     end
 
+    context "with a term the typeahead resolves by keyword" do
+      let(:instance) do
+        described_class.create!(name: :semantic_typeahead, operator: "**", values: ["closed #{close.type.name}"])
+      end
+
+      it "matches nothing without embedding the term" do
+        expect(WorkPackage.where(instance.where)).to be_empty
+        expect(Llm::WorkPackages::SemanticSearch).not_to have_received(:query_vector)
+      end
+    end
+
     it "matches nothing when the query cannot be embedded" do
       allow(Llm::WorkPackages::SemanticSearch).to receive(:query_vector).and_return(nil)
 

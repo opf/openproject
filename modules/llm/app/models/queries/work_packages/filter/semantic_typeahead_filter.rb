@@ -29,7 +29,8 @@
 
 # Semantic companion of the typeahead filter for the global search bar, which
 # requests it separately and appends its matches to the typeahead results.
-# Matches nothing when semantic search is unavailable or the query cannot be embedded.
+# Matches nothing for terms the typeahead resolves by keyword (IDs, statuses,
+# types), and when semantic search is unavailable or the query cannot be embedded.
 class Queries::WorkPackages::Filter::SemanticTypeaheadFilter <
   Queries::WorkPackages::Filter::WorkPackageFilter
   include Queries::WorkPackages::Filter::SemanticSearchMixin
@@ -51,6 +52,8 @@ class Queries::WorkPackages::Filter::SemanticTypeaheadFilter <
   end
 
   def query_vector
+    return if ::Queries::WorkPackages::Filter::TypeaheadFilter.keyword_query?(search_term)
+
     Llm::WorkPackages::SemanticSearch.query_vector(search_term)
   end
 end

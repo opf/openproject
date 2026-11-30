@@ -480,4 +480,38 @@ RSpec.describe Queries::WorkPackages::Filter::TypeaheadFilter do
       end
     end
   end
+
+  describe ".keyword_query?" do
+    shared_let(:status) { create(:status, name: "Ready for review") }
+    shared_let(:type) { create(:type, name: "User story") }
+
+    it "is true for IDs and semantic identifiers, with or without hash" do
+      expect(described_class.keyword_query?("123")).to be true
+      expect(described_class.keyword_query?("#123")).to be true
+      expect(described_class.keyword_query?("PROJ-12")).to be true
+      expect(described_class.keyword_query?("#proj-12")).to be true
+    end
+
+    it "is true for status categories and words of status and type names, in any case" do
+      expect(described_class.keyword_query?("closed")).to be true
+      expect(described_class.keyword_query?("In Progress")).to be true
+      expect(described_class.keyword_query?("review story")).to be true
+      expect(described_class.keyword_query?("closed user story 123")).to be true
+    end
+
+    it "is false as soon as one word is not a keyword" do
+      expect(described_class.keyword_query?("closed login story")).to be false
+      expect(described_class.keyword_query?("login")).to be false
+    end
+
+    it "is false for parts of keywords" do
+      expect(described_class.keyword_query?("clo")).to be false
+      expect(described_class.keyword_query?("stor")).to be false
+    end
+
+    it "is false for a blank term" do
+      expect(described_class.keyword_query?("")).to be false
+      expect(described_class.keyword_query?(nil)).to be false
+    end
+  end
 end
