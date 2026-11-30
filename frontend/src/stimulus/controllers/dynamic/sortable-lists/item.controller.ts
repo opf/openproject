@@ -121,6 +121,8 @@ export default class ItemController extends Controller<HTMLElement> implements R
   private dropIndicatorElement?:HTMLElement;
   private root?:SortableListsRoot;
   private moveRefreshScheduled = false;
+  private handleSyncScheduled = false;
+  private registeredHandle:HTMLElement|null = null;
   // URLs this drag handed the platform; Pragmatic builds the external payload
   // before the preview.
   private externalUrlCount = 0;
@@ -169,6 +171,34 @@ export default class ItemController extends Controller<HTMLElement> implements R
       this.moveRefreshScheduled = false;
       this.refreshMoveMenuAvailability();
     });
+  }
+
+  // Pragmatic binds the handle element at registration, so a handle that a
+  // stream render replaced without a morph would no longer start a drag.
+  handleTargetConnected():void {
+    this.scheduleHandleSync();
+  }
+
+  handleTargetDisconnected():void {
+    this.scheduleHandleSync();
+  }
+
+  private scheduleHandleSync():void {
+    if (this.handleSyncScheduled) {
+      return;
+    }
+
+    this.handleSyncScheduled = true;
+    queueMicrotask(() => {
+      this.handleSyncScheduled = false;
+      if (this.cleanupFn && this.currentHandle !== this.registeredHandle) {
+        this.reregister();
+      }
+    });
+  }
+
+  private get currentHandle():HTMLElement|null {
+    return this.hasHandleTarget ? this.handleTarget : null;
   }
 
   move(event:ActionEvent):void {
@@ -224,6 +254,7 @@ export default class ItemController extends Controller<HTMLElement> implements R
   }
 
   private register():void {
+    this.registeredHandle = this.currentHandle;
     this.cleanupFn = combine(
       // A non-movable item registers no draggable but stays a drop target:
       // its movable neighbors still anchor on it. Nor does any item of a root
@@ -255,7 +286,7 @@ export default class ItemController extends Controller<HTMLElement> implements R
   private registerDraggable():CleanupFn {
     const draggableCleanup = draggable({
       element: this.element,
-      ...(this.hasHandleTarget ? { dragHandle: this.handleTarget } : {}),
+      ...(this.registeredHandle ? { dragHandle: this.registeredHandle } : {}),
       // Native drag data for consumers outside this window (other browser
       // windows, editors, chat apps). Optional: items without an external
       // URL expose nothing, exactly as before.

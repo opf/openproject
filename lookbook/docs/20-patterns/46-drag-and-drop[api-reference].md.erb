@@ -79,7 +79,7 @@ controller with a double underscore and the rest with single ones:
 
 | Target | Cardinality | Meaning |
 | --- | --- | --- |
-| `handle` | one | the element that starts a drag; the whole row when absent ([drag handles](https://atlassian.design/components/pragmatic-drag-and-drop/core-package/adapters/element/about#drag-handles)) |
+| `handle` | one | the element that starts a drag; the whole row when absent ([drag handles](https://atlassian.design/components/pragmatic-drag-and-drop/core-package/adapters/element/about#drag-handles)); a handle replaced by a render without a morph is bound again |
 | `preview` | one | the element that follows the pointer; the row when absent ([drag previews](https://atlassian.design/components/pragmatic-drag-and-drop/core-package/adapters/element/drag-previews)) |
 | `moveItem` | one per move action | a move action; carries the `direction` param |
 | `moveMenu` | one | the submenu or group wrapping the move actions, hidden or disabled when none applies |
