@@ -1700,7 +1700,7 @@ DEPENDENCIES
   opentelemetry-sdk
   overviews!
   ox
-  pagy
+  pagy (~> 43.8)
   paper_trail (~> 17.0.0)
   parallel_tests (~> 5.9)
   pdf-inspector (~> 1.2)
