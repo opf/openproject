@@ -78,9 +78,13 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticSearchFilter do
       expect(WorkPackage.where(instance.where)).to contain_exactly(similar_open, similar_closed)
     end
 
-    it "builds the ORDER BY distance + LIMIT shape required for the HNSW index" do
-      expect(instance.where).to include("ORDER BY distance")
-      expect(instance.where).to include("LIMIT #{WorkPackageEmbedding::SEARCH_LIMIT}")
+    it "searches the nearest neighbors in the active semantic index up to the search limit" do
+      allow(WorkPackageEmbedding).to receive(:work_package_ids_within_search_distance_sql).and_call_original
+
+      instance.where
+
+      expect(WorkPackageEmbedding).to have_received(:work_package_ids_within_search_distance_sql)
+        .with(anything, hash_including(limit: WorkPackageEmbedding::SEARCH_LIMIT, semantic_index_id: semantic_index.id))
     end
 
     it "matches nothing when the query cannot be embedded" do
@@ -148,6 +152,19 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticSearchFilter do
 
     it "combines with other filters" do
       expect(query.results.work_packages).to contain_exactly(similar_open)
+    end
+
+    it "searches only once for the page and the total count of a request" do
+      searches = []
+      subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
+        searches << payload[:sql] if payload[:sql].include?("AS MATERIALIZED")
+      end
+
+      expect(query.results.work_packages.to_a).to contain_exactly(similar_open)
+      expect(query.results.work_packages.count(:id)).to eq(1)
+      expect(searches.size).to eq(1)
+    ensure
+      ActiveSupport::Notifications.unsubscribe(subscriber)
     end
 
     it "only finds work packages visible to the user" do
