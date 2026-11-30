@@ -45,6 +45,20 @@ RSpec.describe Users::UpdateService do
 
     subject { instance.call(**attributes) }
 
+    context "when the anonymous user updates its own profile" do
+      let(:current_user) { User.anonymous }
+      let(:update_user) { current_user }
+      let(:attributes) { { firstname: "Changed", lastname: "Name" } }
+
+      it "denies the update and preserves the shared profile" do
+        original_name = update_user.slice(:firstname, :lastname)
+
+        expect(subject).to be_failure
+        expect(subject.errors.symbols_for(:base)).to include(:error_unauthorized)
+        expect(update_user.reload.slice(:firstname, :lastname)).to eq(original_name)
+      end
+    end
+
     context "when invalid" do
       let(:attributes) { { mail: "invalid" } }
 
