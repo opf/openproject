@@ -157,9 +157,7 @@ class WorkPackages::ActivitiesTab::Paginator::JournalChangesFilter
     end
 
     def data_changes_condition_sql
-      data_change_columns = Journal::WorkPackageJournal.column_names - ["id"]
-
-      data_change_columns.map do |column_name|
+      Journal::WorkPackageJournal.journaled_attributes.map do |column_name|
         "pred_data.#{column_name} IS DISTINCT FROM curr_data.#{column_name}"
       end.join(" OR ")
     end

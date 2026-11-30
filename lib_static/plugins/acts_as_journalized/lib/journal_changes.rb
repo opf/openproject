@@ -34,7 +34,7 @@ module JournalChanges
 
     merged = all_changes.compact.reduce({}.with_indifferent_access, :merge!)
 
-    @changes = suppress_category_change(suppress_version_change(merged))
+    @changes = suppress_version_change(merged)
   end
 
   def all_changes
@@ -224,12 +224,6 @@ module JournalChanges
   # render from it too, since every versioned journal has a backfilled target snapshot.
   def suppress_version_change(changes)
     changes.delete("version_id")
-
-    changes
-  end
-
-  def suppress_category_change(changes)
-    changes.delete("category_id") if journable.respond_to?(:work_package_categories)
 
     changes
   end

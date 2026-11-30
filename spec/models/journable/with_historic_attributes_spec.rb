@@ -977,6 +977,53 @@ RSpec.describe Journable::WithHistoricAttributes,
     end
 
     describe "#changed_at_timestamp" do
+      context "when the stored category_id column of the historic data row differs from its snapshot" do
+        it "reads the category from the snapshot and reports no change" do
+          work_package.journals.each { it.data.update_column(:category_id, category_b.id) }
+
+          historic = subject.at_timestamp(baseline)
+
+          expect(historic.category_id).to eq(category_a.id)
+          expect(historic.effective_category).to eq(category_a)
+          expect(subject.changed_at_timestamp(baseline)).to be_empty
+        end
+      end
+
+      context "when the stored category_id column of the historic data row is NULL" do
+        it "derives the category from the snapshot" do
+          work_package.journals.each { it.data.update_column(:category_id, nil) }
+
+          expect(subject.at_timestamp(baseline).category_id).to eq(category_a.id)
+          expect(subject.changed_at_timestamp(baseline)).to be_empty
+        end
+      end
+
+      context "when the history holds several categories" do
+        let(:work_package) do
+          create(:work_package,
+                 project:,
+                 category: category_b,
+                 journals: { created_at => { category_ids: [category_b.id, category_a.id] }, 1.day.ago => {} })
+        end
+
+        it "derives the category_id from the alphabetically first one with the gate inactive" do
+          historic = subject.at_timestamp(baseline)
+
+          expect(historic.categories).to contain_exactly(category_a, category_b)
+          expect(historic.category_id).to eq(category_a.id)
+        end
+
+        context "with the gate active",
+                with_flag: { work_package_multiple_categories: true },
+                with_settings: { work_package_multiple_categories: true } do
+          it "pairs the current first category with the historic first category" do
+            expect(subject.send(:changes_at_timestamp, baseline))
+              .to include("category_id" => [category_b.id, category_a.id],
+                          "categories" => [[category_a.id, category_b.id].join(","), category_b.id.to_s])
+          end
+        end
+      end
+
       context "when the single category was swapped" do
         it "marks both the category and the categories as changed" do
           work_package.update!(category: category_b)
@@ -986,6 +1033,16 @@ RSpec.describe Journable::WithHistoricAttributes,
           expect(subject.send(:changes_at_timestamp, baseline))
             .to include("category_id" => [category_b.id, category_a.id],
                         "categories" => [category_a.id.to_s, category_b.id.to_s])
+        end
+      end
+
+      context "when the single category was swapped and only changed attributes are wrapped" do
+        subject { described_class.wrap(work_package, timestamps:, include_only_changed_attributes: true) }
+
+        it "exposes the baseline category_id as the attribute at that timestamp" do
+          work_package.update!(category: category_b)
+
+          expect(subject.attributes_by_timestamp[baseline.to_s].category_id).to eq(category_a.id)
         end
       end
 

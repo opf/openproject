@@ -192,7 +192,6 @@ RSpec.describe JournalFormatter::NamedAssociation do
     shared_let(:work_package) { create(:work_package, project: permitted_project, subject: "Moved") }
 
     shared_let(:other_version) { create(:version, project: other_project, name: "Version in other project") }
-    shared_let(:other_category) { create(:category, project: other_project, name: "Category in other project") }
     shared_let(:other_budget) { create(:budget, project: other_project, subject: "Budget in other project") }
 
     let(:journal) { work_package.journals.last }
@@ -203,11 +202,6 @@ RSpec.describe JournalFormatter::NamedAssociation do
       it "withholds the version name" do
         expect(journal.render_detail(["version_id", [other_version.id, nil]]))
           .to eq("<strong>Version</strong> deleted (<strike><i>a non-visible version</i></strike>)")
-      end
-
-      it "withholds the category name" do
-        expect(journal.render_detail(["category_id", [other_category.id, nil]]))
-          .not_to include(other_category.name)
       end
 
       it "withholds the budget name" do
@@ -229,7 +223,6 @@ RSpec.describe JournalFormatter::NamedAssociation do
 
       it "names all of them" do
         expect(journal.render_detail(["version_id", [other_version.id, nil]])).to include(other_version.name)
-        expect(journal.render_detail(["category_id", [other_category.id, nil]])).to include(other_category.name)
         expect(journal.render_detail(["budget_id", [other_budget.id, nil]])).to include(other_budget.subject)
       end
     end

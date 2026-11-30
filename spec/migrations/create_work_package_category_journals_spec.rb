@@ -46,6 +46,11 @@ RSpec.describe CreateWorkPackageCategoryJournals, type: :model,
     # reconstruct a distinct set per journal, not per work package.
     work_package_with_category.update!(category: other_category)
 
+    # The backfill reads each journal's category from its data row.
+    first_journal, second_journal = work_package_with_category.journals.order(:version)
+    first_journal.data.update_column(:category_id, category.id)
+    second_journal.data.update_column(:category_id, other_category.id)
+
     # Journals exist but the snapshot table does not yet.
     ActiveRecord::Base.connection.drop_table(:work_package_category_journals)
   end

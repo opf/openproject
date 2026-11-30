@@ -34,4 +34,9 @@ class Journal::WorkPackageJournal < Journal::BaseJournal
   belongs_to :assigned_to, class_name: "Principal"
   belongs_to :responsible, class_name: "Principal"
   belongs_to :reporter, class_name: "User", optional: true
+
+  def self.excluded_attributes
+    super + %i[category_id]
+  end
+  private_class_method :excluded_attributes
 end

@@ -671,6 +671,15 @@ RSpec.describe WorkPackage do
           expect(journable.category_id).to eq(category.id)
         end
 
+        it "creates no journal when the mirrored category_id flips without a change to the set" do
+          set_categories([category, other_category])
+          Category.find(category.id).update!(name: "Zeta")
+
+          expect { set_categories([category, other_category]) }
+            .not_to change { journable.journals.count }
+          expect(journable.reload.category_id).to eq(other_category.id)
+        end
+
         it "records both categories on the new side of the categories detail" do
           set_categories([category, other_category])
 

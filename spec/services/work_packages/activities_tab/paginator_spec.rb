@@ -884,12 +884,12 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator,
         let!(:journal_with_category_swapped) { create_journal(version: 6, categories: [category_b]) }
         let!(:journal_with_all_categories_removed) { create_journal(version: 7, categories: []) }
 
-        def create_journal(version:, categories:)
+        def create_journal(version:, categories:, **data_overrides)
           create(:work_package_journal,
                  user:,
                  journable: work_package,
                  version:,
-                 data: build(:journal_work_package_journal, data_attributes),
+                 data: build(:journal_work_package_journal, data_attributes.merge(data_overrides)),
                  work_package_category_journals: categories.map do |category|
                    build(:journal_work_package_category_journal, category_id: category.id)
                  end)
@@ -913,6 +913,14 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator,
         it "excludes journal with only a category snapshot" do
           _pagy, records = paginator.call
           expect(records.map(&:id)).not_to include(journal_with_category_snapshot.id)
+        end
+
+        it "excludes journal where only the stored category_id column differs" do
+          populated = create_journal(version: 8, categories: [], category_id: category_b.id)
+          unpopulated = create_journal(version: 9, categories: [], category_id: nil)
+
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).not_to include(populated.id, unpopulated.id)
         end
       end
 
