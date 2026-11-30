@@ -426,8 +426,7 @@ gem "googleauth", require: false
 gem "disposable", "~> 0.6.2"
 
 # Used for formula evaluation of calculated values
-# Pinned to an unreleased commit that loads MUL. Switch back to a release once there is a new one.
-gem "dentaku", "~> 4.1.0", git: "https://github.com/rubysolo/dentaku", ref: "a43d9e328b800409a7af8f0c5ef072b9a0ae9fee"
+gem "dentaku", "~> 4.2.0"
 
 # Used for more powerful counter caches
 gem "counter_culture", "~> 3.14"
