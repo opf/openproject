@@ -36,10 +36,6 @@ module Redmine::MenuManager::MenuNodeRules
     OpenProject::Menu::Resolver.new(menu:).visible?(node)
   end
 
-  def has_allowed_children?(node, project, user = User.current)
-    node.has_children? && node.children.any? { allowed_node?(it, user, project) }
-  end
-
   def first_level_menu_items_for(menu, project = nil, user = User.current, &)
     OpenProject::Menu::Resolver.new(menu:, project:, user:).nodes.tap do |items|
       items.each(&) if block_given?
@@ -47,14 +43,6 @@ module Redmine::MenuManager::MenuNodeRules
   end
 
   private
-
-  def menu_items_for(enumerable, menu, project = nil, user = User.current)
-    enumerable.select do |node|
-      next if node.name == :root
-
-      allowed_node?(node, user, project) && visible_node?(menu, node)
-    end
-  end
 
   def node_action_allowed?(node, project, user)
     OpenProject::Menu::Resolver.new(project:, user:).action_allowed?(node)

@@ -67,14 +67,14 @@ export function navigateToBoardStep():OnboardingStep {
   const boardName= 'Kanban';
 
   return {
-    'next #boards-wrapper>.boards-menu-item': I18n.t('js.onboarding.steps.boards.overview'),
+    'next .boards-menu-item': I18n.t('js.onboarding.steps.boards.overview'),
     showSkip: false,
     nextButton: { text: I18n.t('js.onboarding.buttons.next') },
     onNext() {
-      document.querySelector<HTMLElement>('#boards-wrapper>.boards-menu-item ~ .toggler')?.click();
+      document.querySelector<HTMLElement>('[data-action~="menus--main#descend"][data-menus--main-name-param="boards"]')?.click();
       waitForElement(
-        '.op-submenu--item-action',
-        '#main-menu',
+        'a[href]',
+        'turbo-frame#boards_sidemenu',
         (match) => match.click(),
         (match) => !!match.textContent?.includes(boardName),
       );

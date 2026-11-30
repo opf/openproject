@@ -108,15 +108,6 @@ function addClickEventToAllErrorMessages() {
   });
 }
 
-export function initMainMenuExpandStatus() {
-  const wrapper = document.querySelector('#wrapper')!;
-  const upToggle = document.querySelector<HTMLAnchorElement>('ul.menu_root.closed li.open a.arrow-left-to-project');
-
-  if (upToggle && wrapper.classList.contains('hidden-navigation')) {
-    upToggle.click();
-  }
-}
-
 function activateFlash(selector:string) {
   const flashMessages = document.querySelectorAll<HTMLElement>(selector);
 
