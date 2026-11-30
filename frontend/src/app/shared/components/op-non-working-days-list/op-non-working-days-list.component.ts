@@ -25,10 +25,10 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, HostBinding, Input, OnInit, ViewChild, ViewEncapsulation, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostBinding, OnInit, ViewChild, ViewEncapsulation, inject, input } from '@angular/core';
 import { uniqBy } from 'lodash-es';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
-import { populateInputsFromDataset } from 'core-app/shared/components/dataset-inputs';
+import { jsonAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
 import { FullCalendarComponent } from '@fullcalendar/angular';
 import { CalendarOptions, EventInput, EventSourceFuncArg } from '@fullcalendar/core';
 import listPlugin from '@fullcalendar/list';
@@ -49,7 +49,6 @@ export interface INonWorkingDay {
 
 @Component({
   selector: 'opce-non-working-days-list',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['./op-non-working-days-list.component.sass'],
   templateUrl: './op-non-working-days-list.component.html',
@@ -66,7 +65,7 @@ export class OpNonWorkingDaysListComponent implements OnInit {
 
   @HostBinding('class.op-non-working-days-list') className = true;
 
-  @Input() public modifiedNonWorkingDays:INonWorkingDay[] = [];
+  readonly modifiedNonWorkingDays = input<INonWorkingDay[]>([], { transform: jsonAttribute<INonWorkingDay[]>([]) });
 
   text = {
     empty_state_header: this.I18n.t('js.admin.working_days.calendar.empty_state_header'),
@@ -120,10 +119,6 @@ export class OpNonWorkingDaysListComponent implements OnInit {
 
   };
 
-  constructor() {
-    populateInputsFromDataset(this);
-  }
-
   private markNonWorkingDayForRemoval(date:string):void {
     this.nonWorkingDays = this.nonWorkingDays.map((item) => {
       if (item.date === date) {
@@ -136,7 +131,7 @@ export class OpNonWorkingDaysListComponent implements OnInit {
 
   ngOnInit():void {
     this
-      .modifiedNonWorkingDays
+      .modifiedNonWorkingDays()
       .forEach((el) => {
         this.nonWorkingDays.push({ ...el });
       });
