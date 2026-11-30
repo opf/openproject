@@ -256,6 +256,28 @@ RSpec.describe "Bulk deleting work packages", :skip_csrf, type: :rails_request d
       expect(WorkPackage.where(id: [parent.id, other.id]).count).to eq(2)
       expect(time_entry.reload.entity).to eq(parent)
     end
+
+    context "when a child has logged time too and the children are kept" do
+      let!(:child_time_entry) { create(:time_entry, user:, entity: child) }
+
+      it "deletes only the parent's time entries" do
+        delete "/work_packages/bulk",
+               params: { ids: [parent.id], delete_descendants: false, to_do: { action: "destroy" } }
+
+        expect(TimeEntry).not_to exist(time_entry.id)
+        expect(child_time_entry.reload.entity).to eq(child)
+      end
+
+      it "moves the parent's time entries to that child" do
+        delete "/work_packages/bulk",
+               params: { ids: [parent.id], delete_descendants: false,
+                         to_do: { action: "reassign", reassign_to_id: child.id } }
+
+        expect(WorkPackage).not_to exist(parent.id)
+        expect(time_entry.reload.entity).to eq(child)
+        expect(child_time_entry.reload.entity).to eq(child)
+      end
+    end
   end
 
   context "when a child the user cannot see has logged time" do
