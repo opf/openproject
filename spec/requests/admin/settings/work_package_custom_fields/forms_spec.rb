@@ -51,6 +51,16 @@ RSpec.describe "Work package custom field forms tab", type: :rails_request do
   context "as an admin" do
     current_user { create(:admin) }
 
+    it "replaces the forms list with the second matching row", with_settings: { per_page_options: "1" } do
+      filters = [{ name: { operator: "~", values: ["form"] } }].to_json
+      get forms_admin_settings_work_package_custom_field_path(custom_field, filters:, page: 2), as: :turbo_stream
+
+      expect(response.body).to include("Software form", "(2 - 2/2)")
+      expect(response.body).not_to include("Hardware form", "Unrelated form")
+      previous = Nokogiri::HTML.fragment(response.body).at_css('a[rel="prev"]')
+      expect(Rack::Utils.parse_query(URI(previous["href"]).query)).to include("page" => "1", "filters" => filters)
+    end
+
     it "shows the forms tab" do
       request
 

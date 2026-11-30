@@ -101,6 +101,6 @@ See COPYRIGHT and LICENSE files for more details.
     </div>
   </div>
   <% if paginated? %>
-    <%= helpers.pagination_links_full(model, **pagination_options) %>
+    <%= helpers.pagy_pagination_links(pagination, model, **pagination_options) %>
   <% end %>
 <% end %>

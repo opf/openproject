@@ -65,6 +65,13 @@ RSpec.describe "Work package custom field types and variants tab", type: :rails_
   context "as an admin" do
     current_user { create(:admin) }
 
+    it "replaces the table with the second matching variant", with_settings: { per_page_options: "1" } do
+      get types_and_variants_admin_settings_work_package_custom_field_path(custom_field, page: 2), as: :turbo_stream
+
+      expect(response.body).to include(row(owned_variant), "(2 - 2/2)")
+      expect(response.body).not_to include(row(hardware), row(unrelated_variant))
+    end
+
     it "shows the types and variants tab" do
       request
 

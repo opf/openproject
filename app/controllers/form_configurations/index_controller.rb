@@ -96,8 +96,9 @@ module FormConfigurations
     def filtered? = requested_filters.any?
 
     def results_component
-      WorkPackageTypes::NamedReferences::Index::TableComponent.new(records: forms,
-                                                                   variants: form_variants,
+      pagination, forms = paginate_scope(@query.results, recover_last_page: true)
+      WorkPackageTypes::NamedReferences::Index::TableComponent.new(records: forms, pagination:,
+                                                                   variants: form_variants(forms),
                                                                    model_class:,
                                                                    filtered: filtered?)
     end
@@ -106,16 +107,8 @@ module FormConfigurations
       WorkPackageTypes::NamedReferences::Index::SubHeaderComponent.new(query: @query, model_class:)
     end
 
-    def forms
-      @forms ||= begin
-        page = @query.results.page(page_param).per_page(per_page_param)
-        page = page.page(page.total_pages) if page.out_of_bounds? && page.total_pages.positive?
-        page
-      end
-    end
-
-    def form_variants
-      @form_variants ||= ordered_variants.where(form_configuration_id: forms.map(&:id)).group_by(&:form_configuration_id)
+    def form_variants(forms)
+      ordered_variants.where(form_configuration_id: forms.map(&:id)).group_by(&:form_configuration_id)
     end
 
     def ordered_variants

@@ -98,7 +98,8 @@ module WorkPackageTypes
       end
 
       def projects_table_component
-        ProjectsTab::TableComponent.new(rows: paginated_projects, variant: @variant, filtered: requested_filters.any?,
+        pagination, projects = paginated_projects
+        ProjectsTab::TableComponent.new(rows: projects, pagination:, variant: @variant, filtered: requested_filters.any?,
                                         wizard: wizard?)
       end
 
@@ -106,10 +107,7 @@ module WorkPackageTypes
 
       def paginated_projects
         projects = @query.results.includes(project_types: :variant)
-        paginated = projects.paginate(page: page_param, per_page: per_page_param)
-        return paginated unless paginated.out_of_bounds? && paginated.total_pages.positive?
-
-        projects.paginate(page: paginated.total_pages, per_page: per_page_param)
+        paginate_scope(projects, recover_last_page: true)
       end
     end
   end

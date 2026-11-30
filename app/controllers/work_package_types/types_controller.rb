@@ -50,7 +50,7 @@ module WorkPackageTypes
       @query = params[:query].presence
       @created_by_migration = params[:created_by_migration].presence
       @migrated_variants_exist = TypeVariant.created_by_migration.exists?
-      @types = types_for_index
+      @pagination, @types = types_for_index
 
       render layout: false if turbo_frame_request?
     end
@@ -117,9 +117,7 @@ module WorkPackageTypes
       scope = scope.with_own_or_variant_name_like(@query) if @query
       scope = scope.with_migrated_variants if migration_filter?
 
-      scope
-        .page(page_param)
-        .per_page(per_page_param)
+      paginate_scope(scope)
     end
 
     def migration_filter? = params[:created_by_migration].presence == "t"
@@ -177,7 +175,8 @@ module WorkPackageTypes
     end
 
     def ordering_component
-      Types::GroupedListComponent.new(types: types_for_index, page_args:, expanded_type_id:)
+      pagination, types = types_for_index
+      Types::GroupedListComponent.new(types:, pagination:, page_args:, expanded_type_id:)
     end
 
     def render_ordering_result(moved, error_message:)
@@ -209,10 +208,10 @@ module WorkPackageTypes
     end
 
     def move_to_page_start
-      current_page = ::Type.page(page_param).per_page(per_page_param)
+      current_page = page_scope_without_count(::Type.all)
       return false if current_page.empty?
 
-      predecessor = ::Type.offset(current_page.offset - 1).pick(:id) if current_page.offset.positive?
+      predecessor = ::Type.offset(current_page.offset_value - 1).pick(:id) if current_page.offset_value.positive?
       @type.move_after_anchor(predecessor, scope: ::Type.all)
     end
   end
