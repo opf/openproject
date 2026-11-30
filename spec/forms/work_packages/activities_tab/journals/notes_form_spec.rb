@@ -40,7 +40,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NotesForm, type: :forms do
   it "renders the rich text editor" do
     expect(page).to have_element "opce-ckeditor-augmented-textarea",
                                  "data-test-selector": "augmented-text-area-notes",
-                                 "data-text-area-id": "journal_notes".to_json,
-                                 "data-show-attachments": "false"
+                                 "text-area-id": "journal_notes",
+                                 "show-attachments": "false"
   end
 end

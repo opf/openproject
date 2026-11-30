@@ -69,7 +69,7 @@ describe('MultiLangTextSetting', () => {
         <textarea id="settings_admin_field_en"
                   name="settings[admin_field][en]"
                   data-admin--multi-lang-text-setting-target="textArea">Initial textarea content</textarea>
-        <opce-ckeditor-augmented-textarea data-text-area-id='"settings_admin_field_en"'>
+        <opce-ckeditor-augmented-textarea text-area-id="settings_admin_field_en">
           <div class="ck-editor__editable_inline"></div>
         </opce-ckeditor-augmented-textarea>
       </div>

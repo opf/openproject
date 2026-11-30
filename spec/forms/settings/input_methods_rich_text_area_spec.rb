@@ -57,6 +57,6 @@ RSpec.describe Settings::InputMethods, "#rich_text_area", :aggregate_failures, :
 
   it "renders the augmented text area" do
     expect(rendered_form).to have_element "opce-ckeditor-augmented-textarea",
-                                          "data-text-area-id": "ultimate_answer".to_json
+                                          "text-area-id": "ultimate_answer"
   end
 end
