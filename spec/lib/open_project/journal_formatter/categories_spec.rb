@@ -65,6 +65,19 @@ RSpec.describe OpenProject::JournalFormatter::Categories do
       end
     end
 
+    context "when the reader cannot see the category project" do
+      before do
+        [category, other_category].each { allow(it.project).to receive(:visible?).and_return(false) }
+      end
+
+      it "withholds the category names" do
+        non_visible = "<i>#{I18n.t('journals.non_visible.category')}</i>"
+
+        expect(instance.render(:categories, [category.id.to_s, other_category.id.to_s]))
+          .to eq(I18n.t(:text_journal_changed_plain, label:, linebreak: nil, old: non_visible, new: non_visible))
+      end
+    end
+
     context "when removing all categories" do
       it "renders the old category names as deleted" do
         expect(instance.render(:categories, ["#{category.id},#{other_category.id}", nil]))
