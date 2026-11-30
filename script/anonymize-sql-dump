@@ -178,15 +178,30 @@ BEGIN
   RETURN total;
 END $$;
 
-CREATE FUNCTION pg_temp.prune_unlinked(tbl text, link_table text, link_col text) RETURNS bigint LANGUAGE plpgsql AS $$
+CREATE FUNCTION pg_temp.prune_unlinked(tbl text, link_table text, link_col text, protect text DEFAULT 'false') RETURNS bigint LANGUAGE plpgsql AS $$
 DECLARE affected bigint;
 BEGIN
   IF NOT pg_temp.table_exists(tbl) OR NOT pg_temp.column_exists(link_table, link_col) THEN
     RETURN 0;
   END IF;
-  EXECUTE format('DELETE FROM %1$I r WHERE NOT EXISTS (SELECT FROM %2$I l WHERE l.%3$I = r.id)', tbl, link_table, link_col);
+  EXECUTE format('DELETE FROM %1$I r WHERE NOT (%4$s) AND NOT EXISTS (SELECT FROM %2$I l WHERE l.%3$I = r.id)',
+                 tbl, link_table, link_col, protect);
   GET DIAGNOSTICS affected = ROW_COUNT;
   RETURN pg_temp.report(affected, format('Deleted %s without %s', tbl, link_table));
+END $$;
+
+CREATE FUNCTION pg_temp.prune_unreferenced_labels() RETURNS bigint LANGUAGE plpgsql AS $$
+DECLARE affected bigint; sql text := 'DELETE FROM labels l WHERE NOT EXISTS (SELECT FROM labelings WHERE label_id = l.id)';
+BEGIN
+  IF NOT pg_temp.table_exists('labels') OR NOT pg_temp.table_exists('labelings') THEN
+    RETURN 0;
+  END IF;
+  IF pg_temp.table_exists('label_journals') THEN
+    sql := sql || ' AND NOT EXISTS (SELECT FROM label_journals WHERE label_id = l.id)';
+  END IF;
+  EXECUTE sql;
+  GET DIAGNOSTICS affected = ROW_COUNT;
+  RETURN pg_temp.report(affected, 'Deleted labels without labelings or label journals');
 END $$;
 
 CREATE TEMP TABLE polymorphic_types (type text PRIMARY KEY, table_name text NOT NULL);
@@ -308,6 +323,7 @@ BEGIN
   total := total + pg_temp.prune('relations', 'to_id', 'work_packages');
   total := total + pg_temp.prune('work_package_versions', 'version_id', 'versions');
   total := total + pg_temp.prune('version_settings', 'version_id', 'versions');
+  total := total + pg_temp.prune('work_package_categories', 'category_id', 'categories');
   total := total + pg_temp.prune('time_entries', 'rate_id', 'rates', true);
   total := total + pg_temp.prune('cost_entries', 'rate_id', 'rates', true);
 
@@ -320,6 +336,7 @@ BEGIN
   total := total + pg_temp.prune('messages', 'forum_id', 'forums');
   total := total + pg_temp.prune('messages', 'parent_id', 'messages');
   total := total + pg_temp.prune('messages', 'last_reply_id', 'messages', true);
+  total := total + pg_temp.prune('message_work_packages', 'message_id', 'messages');
   total := total + pg_temp.prune('forums', 'last_message_id', 'messages', true);
 
   total := total + pg_temp.prune('meetings', 'recurring_meeting_id', 'recurring_meetings', true);
@@ -348,6 +365,13 @@ BEGIN
   total := total + pg_temp.prune('changes', 'changeset_id', 'changesets');
   total := total + pg_temp.prune('changesets_work_packages', 'changeset_id', 'changesets');
   total := total + pg_temp.prune('issue_form_fields', 'issue_form_id', 'issue_forms');
+  total := total + pg_temp.prune_unlinked('form_configurations', 'type_variants', 'form_configuration_id', 'r.is_default');
+  total := total + pg_temp.prune('form_configuration_groups', 'form_configuration_id', 'form_configurations');
+  total := total + pg_temp.prune('form_configuration_groups', 'query_id', 'queries');
+  total := total + pg_temp.prune('form_configuration_attributes', 'form_configuration_id', 'form_configurations');
+  total := total + pg_temp.prune('form_configuration_attributes', 'form_configuration_group_id', 'form_configuration_groups');
+  total := total + pg_temp.prune_unlinked('workflows', 'type_variants', 'workflow_id');
+  total := total + pg_temp.prune('workflows_status_transitions', 'workflow_id', 'workflows');
   total := total + pg_temp.prune('workflows', 'type_variant_id', 'type_variants');
   total := total + pg_temp.prune('custom_fields_types', 'type_variant_id', 'type_variants');
   total := total + pg_temp.prune('project_custom_field_type_mappings', 'type_variant_id', 'type_variants');
@@ -357,6 +381,7 @@ BEGIN
   total := total + pg_temp.prune('bcf_comments', 'viewpoint_id', 'bcf_viewpoints', true);
   total := total + pg_temp.prune('reminder_notifications', 'reminder_id', 'reminders');
   total := total + pg_temp.prune('reminder_notifications', 'notification_id', 'notifications');
+  total := total + pg_temp.prune('resource_allocation_scheduled_entries', 'resource_allocation_id', 'resource_allocations');
 
   total := total + pg_temp.prune_unlinked('github_pull_requests', 'github_pull_requests_work_packages', 'github_pull_request_id');
   total := total + pg_temp.prune('github_check_runs', 'github_pull_request_id', 'github_pull_requests');
@@ -364,6 +389,7 @@ BEGIN
   total := total + pg_temp.prune_unlinked('gitlab_merge_requests', 'gitlab_merge_requests_work_packages', 'gitlab_merge_request_id');
   total := total + pg_temp.prune('gitlab_pipelines', 'gitlab_merge_request_id', 'gitlab_merge_requests');
   total := total + pg_temp.prune_unlinked('gitlab_issues', 'gitlab_issues_work_packages', 'gitlab_issue_id');
+  total := total + pg_temp.prune_unlinked('gitlab_commits', 'gitlab_commits_work_packages', 'gitlab_commit_id');
 
   total := total + pg_temp.prune_polymorphic('attachments', 'container');
   total := total + pg_temp.prune_polymorphic('comments', 'commented');
@@ -382,6 +408,8 @@ BEGIN
   total := total + pg_temp.prune_polymorphic('grids', 'linked');
   total := total + pg_temp.prune_polymorphic('friendly_id_slugs', 'sluggable');
   total := total + pg_temp.prune_polymorphic('wiki_page_links', 'linkable');
+  total := total + pg_temp.prune_polymorphic('labelings', 'labelable');
+  total := total + pg_temp.prune_unreferenced_labels();
   total := total + pg_temp.prune_polymorphic('ordered_persisted_query_entities', 'entity');
   total := total + pg_temp.prune_polymorphic('persisted_views', 'query');
   total := total + pg_temp.prune_polymorphic('journals', 'journable');
@@ -396,6 +424,7 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'attachable_journals',
   'attachment_journals',
   'attachments',
+  'automations_projects',
   'backlog_buckets',
   'backlog_excluded_types',
   'bcf_comments',
@@ -416,6 +445,7 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'custom_actions_projects',
   'custom_comment_journals',
   'custom_comments',
+  'custom_field_project_specific_value_restrictions',
   'custom_fields_projects',
   'custom_values',
   'customizable_journals',
@@ -427,11 +457,17 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'enumerations',
   'export_settings',
   'favorites',
+  'form_configuration_attributes',
+  'form_configuration_groups',
+  'form_configurations',
   'forums',
   'friendly_id_slugs',
   'github_check_runs',
   'github_pull_requests',
   'github_pull_requests_work_packages',
+  'gitlab_branches',
+  'gitlab_commits',
+  'gitlab_commits_work_packages',
   'gitlab_issues',
   'gitlab_issues_work_packages',
   'gitlab_merge_requests',
@@ -443,6 +479,9 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'issue_form_fields',
   'issue_forms',
   'journals',
+  'label_journals',
+  'labelings',
+  'labels',
   'labor_budget_items',
   'material_budget_items',
   'meeting_agenda_item_journals',
@@ -459,6 +498,7 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'members',
   'menu_items',
   'message_journals',
+  'message_work_packages',
   'messages',
   'news',
   'news_journals',
@@ -486,6 +526,7 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'reminders',
   'repositories',
   'resource_allocation_journals',
+  'resource_allocation_scheduled_entries',
   'resource_allocations',
   'scheduled_meetings',
   'sprint_goals',
@@ -503,13 +544,15 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'wiki_pages',
   'wiki_redirects',
   'wikis',
+  'work_package_categories',
   'work_package_hierarchies',
   'work_package_journals',
   'work_package_semantic_aliases',
   'work_package_version_journals',
   'work_package_versions',
   'work_packages',
-  'workflows'
+  'workflows',
+  'workflows_status_transitions'
 ]), 'prune';
 INSERT INTO table_manifest SELECT unnest(ARRAY[
   'ai_text_action_types',
@@ -517,6 +560,12 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'announcements',
   'ar_internal_metadata',
   'attribute_help_texts',
+  'automation_actions',
+  'automation_triggers',
+  'automations',
+  'automations_roles',
+  'automations_statuses',
+  'automations_types',
   'colors',
   'cost_types',
   'custom_actions',
@@ -538,6 +587,7 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'hierarchical_item_hierarchies',
   'hierarchical_items',
   'non_working_days',
+  'placeholder_user_details',
   'project_phase_definitions',
   'project_queries',
   'role_permissions',
@@ -571,6 +621,13 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'good_jobs',
   'health_reports',
   'ical_token_query_assignments',
+  'itsm_email_messages',
+  'itsm_email_threads',
+  'itsm_incoming_mailboxes',
+  'itsm_mail_servers',
+  'itsm_outgoing_mailboxes',
+  'jira_attachments',
+  'jira_boards',
   'jira_fields',
   'jira_import_job_cursors',
   'jira_import_transitions',
@@ -580,6 +637,7 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'jira_open_project_references',
   'jira_priorities',
   'jira_projects',
+  'jira_sprints',
   'jira_statuses',
   'jira_users',
   'jira_versions',
@@ -593,6 +651,10 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'ldap_groups_memberships',
   'ldap_groups_synchronized_filters',
   'ldap_groups_synchronized_groups',
+  'llm_capability_verdicts',
+  'llm_connections',
+  'llm_feature_bindings',
+  'llm_models',
   'mcp_configurations',
   'multitenancy_accounts',
   'multitenancy_email_accounts',
@@ -609,11 +671,26 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'outbound_mail_recipients',
   'paper_trail_audits',
   'project_storages',
+  'push_subscriptions',
   'recaptcha_entries',
   'remote_identities',
+  'repository_branches',
+  'repository_commit_work_packages',
+  'repository_commits',
+  'repository_issue_work_packages',
+  'repository_issues',
+  'repository_merge_request_work_packages',
+  'repository_merge_requests',
+  'repository_pipelines',
+  'repository_providers',
+  'repository_users',
   'scim_clients',
+  'semantic_indexes',
   'service_account_associations',
   'sessions',
+  'squashtm_project_links',
+  'squashtm_servers',
+  'squashtm_work_package_links',
   'storages',
   'storages_file_links_journals',
   'subscriptions',
@@ -628,7 +705,8 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'webhooks_projects',
   'webhooks_webhooks',
   'wiki_page_links',
-  'wiki_providers'
+  'wiki_providers',
+  'work_package_embeddings'
 ]), 'delete';
 
 DO $$
@@ -712,6 +790,15 @@ BEGIN
   END IF;
   IF pg_temp.column_exists('gitlab_users', 'gitlab_email') THEN
     UPDATE gitlab_users SET gitlab_email = 'gitlab-user' || id || '@example.com' WHERE gitlab_email IS NOT NULL;
+  END IF;
+  IF pg_temp.column_exists('gitlab_commits', 'author_email') THEN
+    UPDATE gitlab_commits SET author_email = 'commit-author' || id || '@example.com', author_name = 'Commit Author ' || id;
+  END IF;
+  IF pg_temp.column_exists('placeholder_user_details', 'description') THEN
+    UPDATE placeholder_user_details SET description = NULL;
+  END IF;
+  IF pg_temp.column_exists('placeholder_user_details', 'user_filter') THEN
+    UPDATE placeholder_user_details SET user_filter = '[]'::jsonb;
   END IF;
   IF pg_temp.column_exists('repositories', 'password') THEN
     UPDATE repositories SET login = NULL, password = NULL;
@@ -896,7 +983,7 @@ if [ "$PUBLIC_PROJECTS_ONLY" = true ]; then
   SECRET_PATTERN='-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|glpat-[A-Za-z0-9_-]{20}|xox[abprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}'
   EMAIL_PATTERN='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
   CREDENTIAL_URL_PATTERN='[a-z][a-z0-9+.-]*://[^/[:space:]:@]+:[^/[:space:]@]+@'
-  CONTENT_TABLES='^public[.](attachments|attachment_journals|budgets|budget_journals|changesets|changeset_journals|comments|cost_entries|custom_comments|custom_comment_journals|custom_values|customizable_journals|documents|document_journals|github_check_runs|github_pull_requests|gitlab_issues|gitlab_merge_requests|gitlab_pipelines|grid_widgets|journals|meeting_agenda_items|meeting_agenda_item_journals|meeting_journals|meeting_outcomes|meeting_outcome_journals|meeting_sections|meeting_section_journals|meetings|message_journals|messages|news|news_journals|project_journals|projects|time_entries|time_entry_journals|type_variants|versions|wiki_page_journals|wiki_pages|work_package_journals|work_packages)$'
+  CONTENT_TABLES='^public[.](attachments|attachment_journals|budgets|budget_journals|changesets|changeset_journals|comments|cost_entries|custom_comments|custom_comment_journals|custom_values|customizable_journals|documents|document_journals|github_check_runs|github_pull_requests|gitlab_commits|gitlab_issues|gitlab_merge_requests|gitlab_pipelines|grid_widgets|journals|meeting_agenda_items|meeting_agenda_item_journals|meeting_journals|meeting_outcomes|meeting_outcome_journals|meeting_sections|meeting_section_journals|meetings|message_journals|messages|news|news_journals|project_journals|projects|time_entries|time_entry_journals|type_variants|versions|wiki_page_journals|wiki_pages|work_package_journals|work_packages)$'
 
   findings=$(
     {
