@@ -66,11 +66,10 @@ See COPYRIGHT and LICENSE files for more details.
   <%= styled_label_tag :project_folder_mode,
                        class: "-bold -flex" do %>
     <%= t(:"storages.label_project_folder") %>
-    <%= angular_component_tag "opce-static-attribute-help-text",
-                              inputs: {
-                                title: t(:"storages.label_project_folder"),
-                                content: t(:"storages.help_texts.project_folder")
-                              } %>
+    <%= custom_element_tag.opce_static_attribute_help_text(
+          help_title: t(:"storages.label_project_folder"),
+          content: t(:"storages.help_texts.project_folder")
+        ) %>
   <% end %>
   <% if @project_storage.project_folder_mode_possible?('inactive') %>
     <div class="form--field-container">
