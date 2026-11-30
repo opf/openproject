@@ -3,7 +3,9 @@
 set -euo pipefail
 
 DATA_WARNING="Only for dumps without customer data: this check skips the bastion check of script/anonymize-sql-dump and prints rows of the dump."
-USAGE="Usage: script/anonymize-sql-dump-check [--mode public|default|all] dump.sql
+USAGE="Usage: script/anonymize-sql-dump-check [--mode public|default|all] [--expect-failure 'MODE: ASSERTION']... dump.sql
+--expect-failure marks one assertion of a mode that runs as a known failure (XFAIL). The check fails if that
+assertion passes (XPASS) or does not run, so the option can only narrow what is tolerated.
 $DATA_WARNING"
 
 EXPLAINED=0
@@ -16,12 +18,17 @@ usage_error() {
 
 MODE=all
 DUMPFILE=""
+EXPECTED_FAILURES=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --mode)
       [[ $# -ge 2 ]] || usage_error
       MODE="$2"; shift 2 ;;
     --mode=*) MODE="${1#--mode=}"; shift ;;
+    --expect-failure)
+      [[ $# -ge 2 ]] || usage_error
+      EXPECTED_FAILURES+=("$2"); shift 2 ;;
+    --expect-failure=*) EXPECTED_FAILURES+=("${1#--expect-failure=}"); shift ;;
     *) DUMPFILE="$1"; shift ;;
   esac
 done
@@ -33,6 +40,17 @@ case "$MODE" in
   *) usage_error ;;
 esac
 
+for expected in ${EXPECTED_FAILURES[@]+"${EXPECTED_FAILURES[@]}"}; do
+  case "$expected" in
+    ?*": "?*) ;;
+    *) usage_error ;;
+  esac
+  case " $MODES " in
+    *" ${expected%%: *} "*) ;;
+    *) usage_error ;;
+  esac
+done
+
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 MAIN_SCRIPT="$SCRIPT_DIR/anonymize-sql-dump"
 CANARIES="$SCRIPT_DIR/anonymize-sql-dump-check.d/canaries.sql"
@@ -43,6 +61,7 @@ ERROR_PATTERN='^(psql:[^ ]+ )?(ERROR|FATAL|PANIC)|^psql: error'
 WORKDIR=""
 CONTAINERS=()
 RESULTS=()
+CHECKED_EXPECTATIONS=()
 FAILED=0
 REPORTED=0
 
@@ -127,15 +146,46 @@ markers_in() {
   grep -a -o -E -e "$1[A-Z_]+" "$2" | sort | uniq -c || true
 }
 
+listed() {
+  local wanted="$1" entry
+  shift
+  for entry in "$@"; do
+    [ "$entry" != "$wanted" ] || return 0
+  done
+  return 1
+}
+
 record() {
-  local mode="$1" status="$2" assertion="$3" detail="${4:-}"
+  local mode="$1" status="$2" assertion="$3" detail="${4:-}" report="failures.txt"
+  if [ "$status" != SKIP ] && listed "$mode: $assertion" ${EXPECTED_FAILURES[@]+"${EXPECTED_FAILURES[@]}"}; then
+    CHECKED_EXPECTATIONS+=("$mode: $assertion")
+    if [ "$status" = FAIL ]; then
+      status=XFAIL
+      report="expected-failures.txt"
+    else
+      status=XPASS
+      detail="Expected to fail, but passed. Remove --expect-failure '$mode: $assertion'."
+    fi
+  fi
   RESULTS+=("$mode|$status|$assertion")
-  [ "$status" = FAIL ] || return 0
-  FAILED=1
+  case "$status" in
+    FAIL | XPASS) FAILED=1 ;;
+    XFAIL) ;;
+    *) return 0 ;;
+  esac
   {
     echo "[$mode] $assertion"
     [ -z "$detail" ] || echo "$detail" | awk '{ print "    " $0 }'
-  } >> "$WORKDIR/failures.txt"
+  } >> "$WORKDIR/$report"
+}
+
+check_expectations() {
+  local expected
+  for expected in ${EXPECTED_FAILURES[@]+"${EXPECTED_FAILURES[@]}"}; do
+    listed "$expected" ${CHECKED_EXPECTATIONS[@]+"${CHECKED_EXPECTATIONS[@]}"} && continue
+    record "${expected%%: *}" FAIL "expected failure ran: ${expected#*: }" \
+      "No assertion with this name ran in ${expected%%: *} mode, so --expect-failure '$expected' tolerates nothing."
+  done
 }
 
 plant_canaries() {
@@ -303,6 +353,11 @@ print_report() {
     IFS='|' read -r mode status assertion <<< "$entry"
     printf '%-8s %-6s %s\n' "$mode" "$status" "$assertion"
   done
+  if [ -f "$WORKDIR/expected-failures.txt" ]; then
+    echo
+    echo "Expected failures:"
+    cat "$WORKDIR/expected-failures.txt"
+  fi
   if [ -f "$WORKDIR/failures.txt" ]; then
     echo
     echo "Failures:"
@@ -319,8 +374,16 @@ print_report() {
       IFS='|' read -r mode status assertion <<< "$entry"
       echo "| $mode | $status | $assertion |"
     done
+    if [ -f "$WORKDIR/expected-failures.txt" ]; then
+      echo
+      echo "Expected failures:"
+      echo '````'
+      cat "$WORKDIR/expected-failures.txt"
+      echo '````'
+    fi
     if [ -f "$WORKDIR/failures.txt" ]; then
       echo
+      echo "Failures:"
       echo '````'
       cat "$WORKDIR/failures.txt"
       echo '````'
@@ -355,6 +418,7 @@ for mode in $MODES; do
   echo "Running script/anonymize-sql-dump in $mode mode"
   check_mode "$mode"
 done
+check_expectations
 
 print_report
 REPORTED=1

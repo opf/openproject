@@ -85,16 +85,14 @@ jobs:
 
       - name: Check anonymization in default mode
         if: ${{ !cancelled() && steps.dump.outcome == 'success' }}
-        # Default mode fails its assertions today (exit 1); any other exit code is a real problem.
-        # Remove this tolerance once the script hashes again: https://community.openproject.org/wp/OP-20907
+        # Default mode hashes nothing until https://community.openproject.org/wp/OP-20907 is fixed. Only these three
+        # assertions may fail; any other failure fails the step, and so does one of them passing.
         run: |
-          rc=0
-          script/anonymize-sql-dump-check --mode default "$RUNNER_TEMP/seeded.sql" || rc=$?
-          if [ "$rc" -eq 1 ]; then
-            echo "::warning title=Default mode check failed::The default mode assertions failed, which is currently expected. See the step summary."
-          elif [ "$rc" -ne 0 ]; then
-            exit "$rc"
-          fi
+          script/anonymize-sql-dump-check --mode default \
+            --expect-failure "default: no ERROR after the import" \
+            --expect-failure "default: CANARY_HASHED_LABEL not in clear text" \
+            --expect-failure "default: md5 of CANARY_HASHED_LABEL in the result" \
+            "$RUNNER_TEMP/seeded.sql"
 
   notify-failure:
     needs: check
