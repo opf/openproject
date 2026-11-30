@@ -43,6 +43,10 @@ module Llm
 
       QUERY_VECTOR_CACHE_TTL = 1.day
 
+      # Search requests wait for the query embedding, so a slow LLM server must not
+      # hold them for the general inference timeout.
+      QUERY_EMBEDDING_TIMEOUT = 3
+
       # Memoized per request: the query filter and the similarity sort both need it.
       def self.query_vector(query)
         RequestStore.fetch([:semantic_search_query_vector, query]) { fetch_query_vector(query) }
@@ -70,7 +74,9 @@ module Llm
 
       private_class_method def self.embed(query)
         vector = runtime.embed(query,
-                               dimensions: active_semantic_index.embedding_vector_dimensions).vectors
+                               dimensions: active_semantic_index.embedding_vector_dimensions,
+                               timeout: QUERY_EMBEDDING_TIMEOUT,
+                               max_retries: 0).vectors
         WorkPackageEmbedding.vector_literal(vector) if vector.present?
       rescue Llm::Errors::Error
         nil
