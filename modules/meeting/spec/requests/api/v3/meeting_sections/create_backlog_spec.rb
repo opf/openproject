@@ -74,7 +74,8 @@ RSpec.describe "API v3 Meeting Section create with backlog flag", content_type: 
       expect { response }.not_to change { MeetingSection.where(meeting:, backlog: true).count }
 
       expect(response).to have_http_status(:created)
-      expect(MeetingSection.find(response.parsed_body["id"])).not_to be_backlog
+      # rubocop:disable-next Rails/ResponseParsedBody
+      expect(MeetingSection.find(JSON.parse(response.body)["id"])).not_to be_backlog
     end
   end
 end
