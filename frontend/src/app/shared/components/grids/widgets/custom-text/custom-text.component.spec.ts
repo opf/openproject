@@ -129,7 +129,7 @@ describe('WidgetCustomTextComponent editing attachments', () => {
   it('uploads to the grid and waits for editor submit callbacks before saving', async () => {
     await activate();
     const attachments = fixture.debugElement.query(By.directive(OpAttachmentsComponent)).componentInstance as OpAttachmentsComponent;
-    expect(attachments.resource).toBe(grid);
+    expect(attachments.halResource()).toBe(grid);
     const files = new DataTransfer();
     const file = new File(['Attachment'], 'notes.txt', { type: 'text/plain' });
     files.items.add(file);

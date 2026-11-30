@@ -93,9 +93,10 @@ RSpec.describe AttributeHelpTexts::ShowDialogComponent, type: :component do
 
       it "renders the opce-attachments component" do
         expect(subject).to have_element "opce-attachments" do |element|
-          expect(element["data-allow-uploading"]).to be_json_eql("false")
-          expect(element["data-destroy-immediately"]).to be_json_eql("true")
-          expect(element["data-resource"]).to have_json_path("_links/attachments/href")
+          expect(element["allow-uploading"]).to eq("false")
+          expect(element["allow-removal"]).to eq("false")
+          expect(element["destroy-immediately"]).to eq("")
+          expect(element["resource"]).to have_json_path("_links/attachments/href")
         end
       end
     end
