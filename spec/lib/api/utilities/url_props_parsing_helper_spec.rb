@@ -37,6 +37,17 @@ RSpec.describe API::Utilities::UrlPropsParsingHelper do
   end
   let(:subject) { clazz.new }
 
+  describe "#resulting_page_size", with_settings: { per_page_options: "5,10", apiv3_max_page_size: 40 } do
+    it "defaults relations to thirty and other callers to the smallest configured page size" do
+      expect(subject.resulting_page_size(nil, Project.all)).to eq(30)
+      expect(subject.resulting_page_size(nil)).to eq(5)
+    end
+
+    it "caps the relation default", with_settings: { apiv3_max_page_size: 12 } do
+      expect(subject.resulting_page_size(nil, Project.all)).to eq(12)
+    end
+  end
+
   describe "#maximum_page_size" do
     context "when small values in per_page_options",
             with_settings: { per_page_options: "20,100", apiv3_max_page_size: 57 } do

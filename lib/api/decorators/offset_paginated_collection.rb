@@ -32,16 +32,15 @@ module API
     class OffsetPaginatedCollection < ::API::Decorators::Collection
       include ::API::Utilities::UrlPropsParsingHelper
 
-      def self.per_page_default(relation)
-        relation.base_class.per_page
+      def self.per_page_default(_relation)
+        ::Pagination::DEFAULT_PAGE_SIZE
       end
 
       def initialize(models, self_link:, current_user:, query_params: {}, page: nil, per_page: nil, groups: nil)
         @self_link_base = self_link
         @query_params = query_params
         @page = page.to_i > 0 ? page.to_i : 1
-        resolved_page_size = resolve_page_size(per_page)
-        @per_page = resulting_page_size(resolved_page_size, models)
+        @per_page = resulting_page_size(per_page, models)
 
         full_self_link = make_page_link(page: @page, page_size: @per_page)
         paged = paged_models(models)
@@ -108,27 +107,10 @@ module API
       end
 
       def paged_models(models)
-        if @per_page == 0
-          # Optimization. If we are not interested in the model, we can
-          # save the round trip to the database.
-          models.none
-        else
-          # Keeping the WillPaginate interface as before but avoid the builtin
-          # page(@page).per_page(@per_page) way of fetching.
-          # It would, on top of fetching the values, also do a count of all elements matching the query
-          # which we do not need at this point.
-          page_number = ::WillPaginate::PageNumber(@page.nil? ? 1 : @page)
+        return models.none if @per_page.zero?
 
-          paged_models = models
-                  .offset(page_number.to_offset(@per_page).to_i)
-                  .limit(@per_page)
-
-          if eager_load_for_element_decorator?
-            eager_loaded_paged_models(paged_models)
-          else
-            paged_models
-          end
-        end
+        page = models.offset(::Pagination.row_offset(@page, @per_page)).limit(@per_page)
+        eager_load_for_element_decorator? ? eager_loaded_paged_models(page) : page
       end
 
       def eager_loaded_paged_models(models)
