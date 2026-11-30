@@ -14,6 +14,8 @@ BEGIN
   total := total + pg_temp.prune('work_packages', 'budget_id', 'budgets', true);
   total := total + pg_temp.prune('work_packages', 'sprint_id', 'sprints', true);
   total := total + pg_temp.prune('work_packages', 'backlog_bucket_id', 'backlog_buckets', true);
+  total := total + pg_temp.prune('work_package_journals', 'sprint_id', 'sprints', true);
+  total := total + pg_temp.prune('work_package_journals', 'backlog_bucket_id', 'backlog_buckets', true);
   total := total + pg_temp.prune('work_package_hierarchies', 'ancestor_id', 'work_packages');
   total := total + pg_temp.prune('work_package_hierarchies', 'descendant_id', 'work_packages');
   total := total + pg_temp.prune('relations', 'from_id', 'work_packages');
@@ -23,6 +25,7 @@ BEGIN
   total := total + pg_temp.prune('work_package_categories', 'category_id', 'categories');
   total := total + pg_temp.prune('time_entries', 'rate_id', 'rates', true);
   total := total + pg_temp.prune('cost_entries', 'rate_id', 'rates', true);
+  total := total + pg_temp.prune('time_entry_activities_projects', 'activity_id', 'enumerations');
 
   total := total + pg_temp.prune('wiki_pages', 'wiki_id', 'wikis');
   total := total + pg_temp.prune('wiki_pages', 'parent_id', 'wiki_pages', true);
@@ -74,6 +77,8 @@ BEGIN
   total := total + pg_temp.prune('workflows', 'type_variant_id', 'type_variants');
   total := total + pg_temp.prune('custom_fields_types', 'type_variant_id', 'type_variants');
   total := total + pg_temp.prune('project_custom_field_type_mappings', 'type_variant_id', 'type_variants');
+  total := total + pg_temp.prune('custom_field_project_specific_value_restrictions', 'custom_option_id', 'custom_options');
+  total := total + pg_temp.prune('custom_field_project_specific_value_restrictions', 'hierarchy_item_id', 'hierarchical_items');
   total := total + pg_temp.prune('project_types', 'variant_id', 'type_variants');
   total := total + pg_temp.prune('bcf_viewpoints', 'issue_id', 'bcf_issues');
   total := total + pg_temp.prune('bcf_comments', 'issue_id', 'bcf_issues');
