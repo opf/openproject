@@ -34,10 +34,14 @@ module Wikis
 
       alias wiki_provider model
 
-      options user_connected: false
+      options current_user: nil
 
       def title_with_provider_type_label
         helpers.safe_join([wiki_provider.name, " ", provider_type_label])
+      end
+
+      def user_connected?
+        wiki_provider.user_connected?(current_user)
       end
 
       private

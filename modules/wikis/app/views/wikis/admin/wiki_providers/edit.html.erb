@@ -31,7 +31,7 @@ See COPYRIGHT and LICENSE files for more details.
 <% html_title t(:label_administration), t("menus.admin.external_wiki_providers"), page_title %>
 
 <%= content_tag("turbo-frame", id: "wiki_provider_content") do %>
-  <%= render(Wikis::Admin::EditProviderHeaderComponent.new(@wiki_provider, user_connected: @user_connected)) %>
+  <%= render(Wikis::Admin::EditProviderHeaderComponent.new(@wiki_provider, current_user:)) %>
 
   <%=
     render(Primer::Alpha::Layout.new(stacking_breakpoint: :lg)) do |page|
