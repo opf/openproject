@@ -42,7 +42,11 @@ module CustomFields
     def project_ids_with_values
       return [] unless model.is_a?(ProjectCustomField)
 
-      model.custom_values.where(customized_type: Project.name).distinct.pluck(:customized_id)
+      model.custom_values
+           .where(customized_type: Project.name)
+           .where.not(value: [nil, ""])
+           .distinct
+           .pluck(:customized_id)
     end
 
     def journalize_projects(project_ids)

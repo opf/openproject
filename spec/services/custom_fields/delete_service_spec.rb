@@ -69,6 +69,15 @@ RSpec.describe CustomFields::DeleteService, with_settings: { journal_aggregation
     expect { service_call }.not_to change { project_without_value.journals.count }
   end
 
+  it "does not lock projects whose value for the field is empty" do
+    create(:custom_value, customized: project_without_value, custom_field:, value: "")
+    allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_call_original
+
+    service_call
+
+    expect(OpenProject::Mutex).not_to have_received(:with_advisory_lock_transaction).with(project_without_value)
+  end
+
   it "does not attribute the removal to the next change of the project" do
     service_call
 
