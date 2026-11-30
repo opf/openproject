@@ -30,7 +30,7 @@
 # Orders work packages matched by the hybrid search filter by their reciprocal rank
 # fusion (RRF) score: each work package's rank in the text-based result list (by
 # recency) and in the semantic result list (by vector distance) contributes
-# weight / (RRF_K + rank). Work packages matched by both lists get both terms.
+# 1 / (RRF_K + rank). Work packages matched by both lists get both terms.
 # Higher score sorts first ("desc").
 #
 # The ranks are window functions of the query's own rows, which Postgres evaluates
@@ -42,8 +42,6 @@
 # ranking.
 class Queries::WorkPackages::Selects::HybridScoreSelect < Queries::WorkPackages::Selects::WorkPackageSelect
   RRF_K = 60
-  TEXT_WEIGHT = 2.0
-  SEMANTIC_WEIGHT = 1.0
 
   # Constant fallback (always evaluates to 0, i.e. "no score"). Deliberately a CASE
   # expression, not a bare integer literal — Postgres treats a bare integer in ORDER BY
@@ -66,8 +64,7 @@ class Queries::WorkPackages::Selects::HybridScoreSelect < Queries::WorkPackages:
 
   def self.text_score_sql(filter)
     table = WorkPackage.table_name
-    rrf_term_sql(weight: TEXT_WEIGHT,
-                 matches: "(#{filter.text_where})",
+    rrf_term_sql(matches: "(#{filter.text_where})",
                  rank_order: "#{table}.updated_at DESC, #{table}.id DESC")
   end
 
@@ -76,19 +73,18 @@ class Queries::WorkPackages::Selects::HybridScoreSelect < Queries::WorkPackages:
     return "0" if ids.empty?
 
     table = WorkPackage.table_name
-    rrf_term_sql(weight: SEMANTIC_WEIGHT,
-                 matches: "#{table}.id IN (#{ids.join(',')})",
+    rrf_term_sql(matches: "#{table}.id IN (#{ids.join(',')})",
                  rank_order: "array_position(ARRAY[#{ids.join(',')}]::bigint[], #{table}.id::bigint)")
   end
 
   # Partitioning by the match condition numbers the matching rows among themselves.
   # Conditions can evaluate to NULL (e.g. ILIKE on a NULL column),
   # which has to count as no match.
-  def self.rrf_term_sql(weight:, matches:, rank_order:)
+  def self.rrf_term_sql(matches:, rank_order:)
     matches = "COALESCE(#{matches}, FALSE)"
     rank = "ROW_NUMBER() OVER (PARTITION BY #{matches} ORDER BY #{rank_order})"
 
-    "CASE WHEN #{matches} THEN #{weight} / (#{RRF_K} + #{rank}) ELSE 0 END"
+    "CASE WHEN #{matches} THEN 1.0 / (#{RRF_K} + #{rank}) ELSE 0 END"
   end
   private_class_method :text_score_sql, :semantic_score_sql, :rrf_term_sql
 end

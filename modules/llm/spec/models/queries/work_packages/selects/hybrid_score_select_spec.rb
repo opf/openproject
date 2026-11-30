@@ -32,13 +32,12 @@ require_module_spec_helper
 
 RSpec.describe Queries::WorkPackages::Selects::HybridScoreSelect do
   shared_let(:admin) { create(:admin) }
-  # Scores below use TEXT_WEIGHT = 2 and SEMANTIC_WEIGHT = 1.
-  # Text match (most recent), no semantic match: text rank 1, RRF 2/61.
+  # Text match (most recent), no semantic match: text rank 1, RRF 1/61.
   shared_let(:text_recent) do
     create(:work_package, subject: "Login problems guide", updated_at: 1.day.ago)
   end
   # Text match (older) and semantic match (closest): text rank 2 + semantic rank 1,
-  # RRF 2/62 + 1/61 — the highest score.
+  # RRF 1/62 + 1/61 — the highest score.
   shared_let(:both) do
     create(:work_package, subject: "Login problems handbook", updated_at: 3.days.ago)
   end
@@ -81,16 +80,15 @@ RSpec.describe Queries::WorkPackages::Selects::HybridScoreSelect do
   end
 
   context "with a lower ranked text match" do
-    # Text match (oldest), no semantic match: text rank 3, RRF 2/63. Unweighted it
-    # would score 1/63 and rank below the semantic-only match (1/62).
+    # Text match (oldest), no semantic match: text rank 3, RRF 1/63.
     let!(:text_old) do
       create(:work_package, subject: "Login problems archive", updated_at: 5.days.ago)
     end
 
-    it "weights text matches above semantic matches of similar rank" do
+    it "weights text and semantic ranks equally" do
       query.add_filter("hybrid_search", "**", ["login problems"])
 
-      expect(query.results.work_packages.to_a).to eq([both, text_recent, text_old, semantic_only])
+      expect(query.results.work_packages.to_a).to eq([both, text_recent, semantic_only, text_old])
     end
   end
 
@@ -111,17 +109,23 @@ RSpec.describe Queries::WorkPackages::Selects::HybridScoreSelect do
   end
 
   context "with many more recent text matches the user cannot see" do
-    # With RRF_K = 1, ranks counted across all work packages would put the visible
-    # text match (text rank 6 behind the invisible ones: 2/7) below the visible
-    # semantic match (semantic rank 1 or 2: at least 1/3).
+    # With RRF_K = 1, among the visible work packages: the text match scores 1/2
+    # (text rank 1), the semantic match 1/3 (semantic rank 2). Ranks counted across
+    # all work packages would put the text match behind the invisible ones (text
+    # rank 4: 1/5), below the semantic match.
     let(:project) { create(:project) }
     let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages] }) }
     let!(:visible_text_match) do
       create(:work_package, project:, subject: "Login problems on mobile", updated_at: 10.days.ago)
     end
+    let!(:visible_both) do
+      create(:work_package, project:, subject: "Login problems, cannot sign in", updated_at: 20.days.ago).tap do |work_package|
+        create(:work_package_embedding, work_package:, semantic_index:, embedding: [0.1, 0.2, 0.3])
+      end
+    end
     let!(:visible_semantic_match) do
       create(:work_package, project:, subject: "Cannot sign in on mobile").tap do |work_package|
-        create(:work_package_embedding, work_package:, semantic_index:, embedding: [0.1, 0.2, 0.3])
+        create(:work_package_embedding, work_package:, semantic_index:, embedding: [0.2, 0.2, 0.2])
       end
     end
 
@@ -135,7 +139,7 @@ RSpec.describe Queries::WorkPackages::Selects::HybridScoreSelect do
     it "ranks among the visible work packages only" do
       query.add_filter("hybrid_search", "**", ["login problems"])
 
-      expect(query.results.work_packages.to_a).to eq([visible_text_match, visible_semantic_match])
+      expect(query.results.work_packages.to_a).to eq([visible_both, visible_text_match, visible_semantic_match])
     end
   end
 
