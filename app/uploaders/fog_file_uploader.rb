@@ -58,7 +58,7 @@ class FogFileUploader < CarrierWave::Uploader::Base
   module MovableSource
   end
 
-  def cache!(new_file = file)
+  def cache!(new_file = nil)
     @move_new_file_to_cache = new_file.is_a?(MovableSource)
     super
   end

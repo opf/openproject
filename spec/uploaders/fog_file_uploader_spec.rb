@@ -94,5 +94,14 @@ RSpec.describe FogFileUploader,
 
       expect(File).to exist(path)
     end
+
+    it "keeps the remote file when the downloaded file is stored again" do
+      Rails.application.executor.wrap do
+        uploader.local_file
+        uploader.store!
+      end
+
+      expect(uploader.remote_file).to exist
+    end
   end
 end

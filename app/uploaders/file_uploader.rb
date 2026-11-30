@@ -91,9 +91,11 @@ module FileUploader
   end
 
   # remember the tmp file
-  def cache!(new_file = sanitized_file)
-    super
-    @old_tmp_file = new_file
+  def cache!(new_file = nil)
+    super(new_file || file)
+    # Without an argument, the stored file is re-cached (e.g. for #local_file). Remembering it
+    # would delete the stored file once the record is stored again (OP#20819).
+    @old_tmp_file = new_file if new_file
   rescue StandardError => e
     Rails.logger.error "Failed cache! of temporary upload file: #{e}"
   end
