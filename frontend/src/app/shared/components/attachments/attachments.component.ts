@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, HostBinding, Input, OnDestroy, OnInit, Output, ViewChild, ViewEncapsulation, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostBinding, OnDestroy, OnInit, Output, ViewChild, ViewEncapsulation, inject, input, linkedSignal } from '@angular/core';
 import { fromEvent, Observable } from 'rxjs';
 import { filter, map, tap } from 'rxjs/operators';
 
@@ -34,7 +34,7 @@ import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
-import { populateInputsFromDataset } from 'core-app/shared/components/dataset-inputs';
+import { booleanAttributeOr, jsonAttribute, optionalStringAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
 import { AttachmentsResourceService } from 'core-app/core/state/attachments/attachments.service';
 import { ToastService } from 'core-app/shared/components/toaster/toast.service';
 import { OpUploadService } from 'core-app/core/upload/upload.service';
@@ -51,7 +51,6 @@ function containsFiles(dataTransfer:DataTransfer):boolean {
   selector: 'op-attachments',
   templateUrl: './attachments.component.html',
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
 })
 export class OpAttachmentsComponent extends UntilDestroyedMixin implements OnInit, OnDestroy {
@@ -69,17 +68,26 @@ export class OpAttachmentsComponent extends UntilDestroyedMixin implements OnIni
 
   @HostBinding('class.op-file-section') public className = true;
 
-  @Input() public resource:HalResource;
+  readonly resource = input<HalResource|object|null>(null, { transform: jsonAttribute<HalResource|object|null>(null) });
 
-  @Input() public allowUploading = true;
+  readonly allowUploading = input(true, { transform: booleanAttributeOr(true) });
 
-  @Input() public allowRemoval = true;
+  readonly allowRemoval = input(true, { transform: booleanAttributeOr(true) });
 
-  @Input() public destroyImmediately = true;
+  readonly destroyImmediately = input(true, { transform: booleanAttributeOr(true) });
 
-  @Input() public externalUploadButton:string|null = null;
+  readonly externalUploadButton = input(undefined, { transform: optionalStringAttribute() });
 
-  @Input() public showTimestamp = true;
+  readonly showTimestamp = input(true, { transform: booleanAttributeOr(true) });
+
+  readonly halResource = linkedSignal<HalResource|null>(() => {
+    const resource = this.resource();
+    if (!resource || resource instanceof HalResource) {
+      return resource;
+    }
+
+    return this.halResourceService.createHalResource(resource, true);
+  });
 
   @Output() public attachmentRemoved = new EventEmitter<void>();
 
@@ -102,12 +110,12 @@ export class OpAttachmentsComponent extends UntilDestroyedMixin implements OnIni
   };
 
   private get attachmentsSelfLink():string {
-    const attachments = this.resource.attachments as { href:string };
+    const attachments = this.halResource()!.attachments as { href:string };
     return attachments.href;
   }
 
   public get collectionKey():string {
-    return isNewResource(this.resource) ? 'new' : this.attachmentsSelfLink;
+    return isNewResource(this.halResource()!) ? 'new' : this.attachmentsSelfLink;
   }
 
   private onGlobalDragLeave:(_event:DragEvent) => void = (_event) => {
@@ -131,37 +139,27 @@ export class OpAttachmentsComponent extends UntilDestroyedMixin implements OnIni
     this.cdRef.detectChanges();
   };
 
-  constructor() {
-    super();
-
-    populateInputsFromDataset(this);
-  }
-
   ngOnInit():void {
-    if (!(this.resource instanceof HalResource)) {
-      // Parse the resource if any exists
-      this.resource = this.halResourceService.createHalResource(this.resource, true);
-    }
-
-    if (this.externalUploadButton) {
-      fromEvent(document.querySelector(this.externalUploadButton)!, 'click')
+    const externalUploadButton = this.externalUploadButton();
+    if (externalUploadButton) {
+      fromEvent(document.querySelector(externalUploadButton)!, 'click')
         .pipe(
           this.untilDestroyed(),
         )
         .subscribe(() => this.triggerFileInput());
     }
 
-    this.states.forResource(this.resource)!.changes$()
+    this.states.forResource(this.halResource()!)!.changes$()
       .pipe(
         this.untilDestroyed(),
         filter((newResource) => !!newResource),
       )
       .subscribe((newResource:HalResource) => {
-        this.resource = newResource || this.resource;
+        this.halResource.set(newResource);
       });
 
     // ensure collection is loaded to the store
-    if (!isNewResource(this.resource)) {
+    if (!isNewResource(this.halResource()!)) {
       this.attachmentsResourceService.requireCollection(this.attachmentsSelfLink).subscribe();
     }
 
@@ -180,8 +178,9 @@ export class OpAttachmentsComponent extends UntilDestroyedMixin implements OnIni
         // store attachments for new resources directly into the resource. This way, the POST request to create the
         // resource embeds the attachments and the backend reroutes the anonymous attachments to the resource.
         tap((attachments) => {
-          if (isNewResource(this.resource)) {
-            this.resource.attachments = { elements: attachments.map((a) => a._links.self) };
+          const resource = this.halResource()!;
+          if (isNewResource(resource)) {
+            resource.attachments = { elements: attachments.map((a) => a._links.self) };
           }
         }),
       );
@@ -249,7 +248,7 @@ export class OpAttachmentsComponent extends UntilDestroyedMixin implements OnIni
 
     this
       .attachmentsResourceService
-      .attachFiles(this.resource, filesWithoutFolders)
+      .attachFiles(this.halResource()!, filesWithoutFolders)
       .subscribe({
         next: () => { this.attachmentAdded.emit(); },
         error: (error:HttpErrorResponse) => this.toastService.addError(error),
