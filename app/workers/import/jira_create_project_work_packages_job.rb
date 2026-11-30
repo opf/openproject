@@ -279,7 +279,7 @@ module Import
       form = type_variant.form_configuration
       OpenProject::Mutex.with_advisory_lock_transaction(form, WorkPackageTypes::FormConfiguration::LayoutLock::SUFFIX) do
         type_variant.reload
-        new_custom_fields = new_custom_fields_in_type(jira_issue, type, @custom_field_registry)
+        new_custom_fields = new_custom_fields_in_type(jira_issue, type_variant, @custom_field_registry)
         next if new_custom_fields.empty?
 
         update_custom_fields_in_type(type_variant, new_custom_fields)
