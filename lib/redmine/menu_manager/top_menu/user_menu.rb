@@ -39,7 +39,7 @@ module Redmine::MenuManager::TopMenu::UserMenu
   private
 
   def render_direct_login
-    render(Primer::Beta::IconButton.new(icon: "person",
+    render(Primer::Beta::IconButton.new(icon: :person,
                                         tag: :a,
                                         scheme: :invisible,
                                         href: signin_path,

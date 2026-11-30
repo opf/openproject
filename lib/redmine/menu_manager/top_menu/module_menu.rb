@@ -35,7 +35,7 @@ module Redmine::MenuManager::TopMenu::ModuleMenu
                                        visually_hide_title: true,
                                        size: :small,
                                        position: :left) do |dialog|
-        dialog.with_show_button(icon: "op-grid-menu",
+        dialog.with_show_button(icon: :"op-grid-menu",
                                 scheme: :invisible,
                                 classes: "op-app-header--primer-button",
                                 test_selector: "op-app-header--modules-menu-button",
@@ -105,7 +105,7 @@ module Redmine::MenuManager::TopMenu::ModuleMenu
   end
 
   def upsell_icon
-    render(Primer::Beta::Octicon.new(icon: "op-enterprise-addons", classes: "upsell-colored", ml: 2))
+    render(Primer::Beta::Octicon.new(icon: :"op-enterprise-addons", classes: "upsell-colored", ml: 2))
   end
 
   def module_top_menu_item_groups
