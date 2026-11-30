@@ -91,8 +91,7 @@ See COPYRIGHT and LICENSE files for more details.
       <p>
         <%= t("working_days.instance_wide_info") %>
       </p>
-      <%= angular_component_tag "opce-non-working-days-list",
-                                data: { modified_non_working_days: @modified_non_working_days } %>
+      <%= custom_element_tag.opce_non_working_days_list(modified_non_working_days: @modified_non_working_days) %>
 
     </fieldset>
   </section>
