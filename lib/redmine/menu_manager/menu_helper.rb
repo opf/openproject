@@ -30,6 +30,7 @@
 module Redmine::MenuManager::MenuHelper
   include ::Redmine::MenuManager::TopMenuHelper
   include ::Redmine::MenuManager::WikiMenuHelper
+  include ::Redmine::MenuManager::MenuNodeRules
   include AccessibilityHelper
   include IconsHelper
   include IconsHelper
@@ -218,16 +219,16 @@ module Redmine::MenuManager::MenuHelper
     link_to link_text, url, html_options
   end
 
+  def menu_entries(menu, project = nil)
+    OpenProject::Menu::Resolver
+      .new(menu:, project:, user: User.current)
+      .entries(href: ->(node) { node_url(node, project) })
+  end
+
   def current_menu_item_part_of_menu?(menu, project = nil)
     return true if no_menu_item_wiki_prefix? || wiki_prefix?
 
     all_menu_items_for(menu, project).any? { |node| node.name == current_menu_item }
-  end
-
-  def first_level_menu_items_for(menu, project = nil, &)
-    menu_items_for(Redmine::MenuManager.items(menu, project).root.children, menu, project).tap do |items|
-      items.each(&) if block_given?
-    end
   end
 
   private
@@ -317,88 +318,22 @@ module Redmine::MenuManager::MenuHelper
 
   def node_url(node, project)
     engine = node_engine(node)
+    url = node.url(project)
 
-    case node.url(project)
+    case url
     when NilClass
       "#"
     when Hash
-      engine.url_for(project.nil? ? node.url(project) : { node.param => project }.merge(node.url(project)))
+      engine.url_for((project.nil? ? url : { node.param => project }.merge(url)).merge(only_path: true))
+    when Array
+      components = url.dup
+      options = components.extract_options!
+      engine.polymorphic_path(components, options)
     when Symbol
-      engine.send(node.url(project))
+      engine.respond_to?(url) ? engine.send(url) : engine.polymorphic_path(url)
     else
-      engine.url_for(node.url(project))
+      engine.url_for(url)
     end
-  end
-
-  def menu_items_for(enumerable, menu, project = nil)
-    user = User.current
-
-    enumerable.select do |node|
-      next if node.name == :root
-
-      allowed_node?(node, user, project) && visible_node?(menu, node)
-    end
-  end
-
-  # Checks if a user is allowed to access the menu item by:
-  #
-  # * Checking the conditions of the item
-  # * Checking the url target (project only)
-  def allowed_node?(node, user, project)
-    if node.condition && !node.condition.call(project)
-      # Condition that doesn't pass
-      return false
-    end
-
-    if project
-      allowed_project_node?(node, project, user)
-    else
-      # outside a project, all menu items allowed
-      true
-    end
-  end
-
-  def has_allowed_children?(node, project)
-    user = User.current
-
-    node.has_children? && node.children.any? { allowed_node?(it, user, project) }
-  end
-
-  def allowed_project_node?(node, project, user)
-    if node_action_allowed?(node, project, user)
-      true
-    elsif node.allow_deeplink?
-      node.children.any? do |child|
-        node_action_allowed?(child, project, user)
-      end
-    else
-      false
-    end
-  end
-
-  def node_action_allowed?(node, project, user)
-    return true if node.skip_permissions_check?
-    return false if user.nil?
-
-    url = node.url(project)
-    return true unless url
-
-    begin
-      user.allowed_based_on_permission_context?(url, project:)
-    rescue Authorization::UnknownPermissionError, Authorization::IllegalPermissionContextError
-      false
-    end
-  end
-
-  def hidden_menu_items
-    @hidden_menu_items ||= OpenProject::Configuration.hidden_menu_items
-  end
-
-  def visible_node?(menu, node)
-    return true if hidden_menu_items.blank?
-
-    hidden_nodes = hidden_menu_items[menu.to_s] || []
-    hidden_nodes.exclude? node.name.to_s
   end
 
   def node_engine(node)

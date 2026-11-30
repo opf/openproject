@@ -63,21 +63,6 @@ RSpec.describe Redmine::MenuManager::MenuHelper, type: :helper do
 
   current_user { build_stubbed(:user) }
 
-  describe "#allowed_project_node?" do
-    let(:project) { build_stubbed(:project) }
-    let(:allowed_projects) { [project] }
-    let(:allowed_urls) { ["/allowed"] }
-    let(:parent) do
-      Redmine::MenuManager::MenuItem.new(:parent, "/forbidden", allow_deeplink: true).tap do |node|
-        node << Redmine::MenuManager::MenuItem.new(:child, "/allowed", {})
-      end
-    end
-
-    it "allows a deeplink parent when one of its children is allowed" do
-      expect(allowed_project_node?(parent, project, current_user)).to be(true)
-    end
-  end
-
   describe "#render_menu" do
     let(:project) { build_stubbed(:project) }
     let(:allowed_projects) { [project] }
@@ -582,106 +567,123 @@ RSpec.describe Redmine::MenuManager::MenuHelper, type: :helper do
     end
   end
 
-  describe "#first_level_menu_items_for" do
-    let(:project) { build_stubbed(:project) }
-    let(:allowed_projects) { [project] }
-    let(:allowed_urls) { ["/test"] }
+  describe "#menu_entries" do
+    subject(:hrefs) { helper.menu_entries(:test_menu, project).map(&:href) }
 
-    let(:root_node) do
-      instance_double(Redmine::MenuManager::TreeNode).tap do |root_node|
-        allow(root_node)
-          .to receive(:root)
-                .and_return(root_node)
+    let(:project) { nil }
+    let(:root_node) { Redmine::MenuManager::MenuItem.new(:root, nil, {}) }
+    let(:nodes) { [] }
 
-        allow(root_node)
-          .to receive(:children)
-                .and_return(children)
-      end
-    end
-
-    let(:children) do
-      (0..2).map do |i|
-        Redmine::MenuManager::MenuItem.new("test_child#{i}",
-                                           allowed_urls[0],
-                                           {})
-      end
+    def menu_item(name, url, **)
+      Redmine::MenuManager::MenuItem.new(name, url, { skip_permissions_check: true, ** })
     end
 
     before do
-      allow(Redmine::MenuManager)
-        .to receive(:items)
-              .with(:test_menu, project)
-              .and_return(root_node)
+      allow(Redmine::MenuManager).to receive(:items).with(:test_menu, project).and_return(root_node)
+      nodes.each { root_node << it }
     end
 
-    context "when passed a block" do
-      it "yields three times" do
-        expect { |b| first_level_menu_items_for(:test_menu, project, &b) }
-          .to yield_successive_args(*children)
+    context "without a project" do
+      let(:nodes) do
+        [
+          menu_item(:account, { controller: "/my", action: "account" }),
+          menu_item(:my_page, :my_page_path),
+          menu_item(:external, "https://example.com/x"),
+          menu_item(:kittens, "/angular_kittens"),
+          menu_item(:empty, ""),
+          menu_item(:without_url, nil),
+          menu_item(:anchored, anchored_url),
+          menu_item(:unroutable_partial, { controller: "/projects", action: "show" }, partial: "some/partial"),
+          menu_item(:named_route, :projects)
+        ]
       end
-    end
+      let(:anchored_url) { [:new, :project, { anchor: "details" }] }
 
-    context "without a block" do
-      it "returns the child items" do
-        expect(first_level_menu_items_for(:test_menu, project))
-          .to eq children
-      end
-    end
-
-    context "with a child not being allowed" do
-      let(:children) do
-        [Redmine::MenuManager::MenuItem.new("test_child1",
-                                            allowed_urls[0],
-                                            {}),
-         Redmine::MenuManager::MenuItem.new("test_child2",
-                                            "/not_allowed",
-                                            {}),
-         Redmine::MenuManager::MenuItem.new("test_child3",
-                                            allowed_urls[0],
-                                            {})]
+      it "builds a path for a hash url" do
+        expect(hrefs[0]).to eq("/my/account")
       end
 
-      it "returns only the allowed child items" do
-        expect(first_level_menu_items_for(:test_menu, project))
-          .to eq(children.reject { |child| child == children[1] })
-      end
-    end
-
-    context "with a child having an if proc returning true" do
-      let(:children) do
-        [Redmine::MenuManager::MenuItem.new("test_child1",
-                                            allowed_urls[0],
-                                            {}),
-         Redmine::MenuManager::MenuItem.new("test_child2",
-                                            allowed_urls[0],
-                                            if: Proc.new { true }),
-         Redmine::MenuManager::MenuItem.new("test_child3",
-                                            allowed_urls[0],
-                                            {})]
+      it "calls the route helper for a symbol url" do
+        expect(hrefs[1]).to eq("/my/page")
       end
 
-      it "returns only the allowed child items" do
-        expect(first_level_menu_items_for(:test_menu, project))
-          .to eq children
+      it "leaves string urls untouched" do
+        expect(hrefs[2..4]).to eq(["https://example.com/x", "/angular_kittens", ""])
+      end
+
+      it "returns # for a nil url" do
+        expect(hrefs[5]).to eq("#")
+      end
+
+      it "passes trailing options of an array url on without changing the registered array" do
+        expect(hrefs[6]).to eq("/projects/new#details")
+        expect(anchored_url).to eq([:new, :project, { anchor: "details" }])
+      end
+
+      it "resolves a symbol that names a route rather than a route helper" do
+        expect(hrefs[8]).to eq("/projects")
+      end
+
+      it "builds no link for an entry that is rendered as a partial" do
+        expect(hrefs[7]).to be_nil
+      end
+
+      it "resolves the entries for the current user" do
+        expect(helper.menu_entries(:test_menu)).to all(be_a(OpenProject::Menu::Entry))
       end
     end
 
-    context "with a child having an if proc returning false" do
-      let(:children) do
-        [Redmine::MenuManager::MenuItem.new("test_child1",
-                                            allowed_urls[0],
-                                            {}),
-         Redmine::MenuManager::MenuItem.new("test_child2",
-                                            allowed_urls[0],
-                                            if: Proc.new { false }),
-         Redmine::MenuManager::MenuItem.new("test_child3",
-                                            allowed_urls[0],
-                                            {})]
+    context "with a project" do
+      let(:project) { build_stubbed(:project) }
+      let(:nodes) do
+        [
+          menu_item(:news, { controller: "/news", action: "index" }),
+          menu_item(:new_board, ->(project) { [:new, project, :work_package_board] })
+        ]
       end
 
-      it "returns only the allowed child items" do
-        expect(first_level_menu_items_for(:test_menu, project))
-          .to eq(children.reject { |child| child == children[1] })
+      it "merges the project into a hash url" do
+        expect(hrefs[0]).to eq("/projects/#{project.identifier}/news")
+      end
+
+      it "builds a path for an array url" do
+        expect(hrefs[1]).to eq("/projects/#{project.identifier}/boards/new")
+      end
+    end
+
+    context "with a node registered for an engine" do
+      let(:engine_routes) { instance_double(ActionDispatch::Routing::RoutesProxy) }
+      let(:nodes) do
+        [
+          menu_item(:notes, { controller: "/notes", action: "index" }, engine: :fake_engine),
+          menu_item(:new_note, %i[new note], engine: :fake_engine)
+        ]
+      end
+
+      before do
+        routes = engine_routes
+        helper.define_singleton_method(:fake_engine) { routes }
+        allow(engine_routes).to receive(:url_for)
+          .with({ controller: "/notes", action: "index", only_path: true }).and_return("/tools/notes")
+        allow(engine_routes).to receive(:polymorphic_path).with(%i[new note], {}).and_return("/tools/notes/new")
+      end
+
+      it "builds hash and array urls through the node's engine" do
+        expect(hrefs).to eq(["/tools/notes", "/tools/notes/new"])
+      end
+
+      context "with a project and a non-default project param" do
+        let(:project) { build_stubbed(:project) }
+        let(:nodes) { [menu_item(:note, { controller: "/notes", action: "show" }, engine: :fake_engine, param: :id)] }
+
+        before do
+          allow(engine_routes).to receive(:url_for)
+            .with({ id: project, controller: "/notes", action: "show", only_path: true }).and_return("/tools/notes/1")
+        end
+
+        it "merges the project under that param" do
+          expect(hrefs).to eq(["/tools/notes/1"])
+        end
       end
     end
   end
