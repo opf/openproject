@@ -377,4 +377,47 @@ RSpec.describe Users::UpdateContract do
       end
     end
   end
+
+  describe "custom fields" do
+    include_context "ModelContract shared context"
+
+    shared_let(:editable_custom_field) { create(:user_custom_field, :string, editable: true) }
+    shared_let(:non_editable_custom_field) { create(:user_custom_field, :string, editable: false) }
+
+    let(:user) { create(:user) }
+    let(:contract) { described_class.new(user, current_user) }
+
+    before do
+      login_as current_user
+      user.custom_field_values = { custom_field.id => "changed" }
+    end
+
+    context "when updated user is current user" do
+      let(:current_user) { user }
+
+      context "when changing an editable custom field" do
+        let(:custom_field) { editable_custom_field }
+
+        it_behaves_like "contract is valid"
+      end
+
+      context "when changing a non-editable custom field" do
+        let(:custom_field) { non_editable_custom_field }
+
+        it "is invalid" do
+          expect_contract_invalid(custom_field.attribute_name => :error_readonly)
+        end
+      end
+    end
+
+    context "when user with global manage_user permission" do
+      let(:current_user) { create(:user, global_permissions: :manage_user) }
+
+      context "when changing a non-editable custom field" do
+        let(:custom_field) { non_editable_custom_field }
+
+        it_behaves_like "contract is valid"
+      end
+    end
+  end
 end

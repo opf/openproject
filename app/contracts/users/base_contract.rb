@@ -131,6 +131,12 @@ module Users
       user.allowed_globally?(:manage_user) || user.allowed_globally?(:create_user)
     end
 
+    def collect_available_custom_field_attributes
+      return super if can_create_or_manage_users?
+
+      available_custom_fields.select(&:editable?).flat_map(&:all_attribute_names)
+    end
+
     def editing_self?
       model.id == user.id
     end
