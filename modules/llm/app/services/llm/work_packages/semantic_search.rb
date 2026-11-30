@@ -31,6 +31,7 @@ module Llm
   module WorkPackages
     module SemanticSearch
       ENTERPRISE_FEATURE = :semantic_search
+      QUERY_EMBEDDING_TIMEOUT = 3.seconds
 
       def self.available?
         return false unless EnterpriseToken.allows_to?(ENTERPRISE_FEATURE)
@@ -63,7 +64,9 @@ module Llm
 
       private_class_method def self.embed(query)
         vector = runtime.embed(query,
-                               dimensions: active_semantic_index.requested_dimensions).vectors
+                               dimensions: active_semantic_index.requested_dimensions,
+                               timeout: QUERY_EMBEDDING_TIMEOUT.to_i,
+                               max_retries: 0).vectors
         WorkPackageEmbedding.vector_literal(vector) if vector.present?
       rescue Llm::Errors::Error
         nil

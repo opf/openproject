@@ -111,7 +111,7 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
 
   describe ".query_vector" do
     before do
-      allow(Llm::Session).to receive(:for).with(provider).and_return(session_double)
+      allow(Llm::Session).to receive(:for).and_return(session_double)
       allow(session_double).to receive(:embed).and_return(embedding_double)
     end
 
@@ -142,6 +142,13 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
         described_class.query_vector("some query")
 
         expect(session_double).to have_received(:embed).with("some query", model: "bge-m3", dimensions: nil)
+      end
+
+      it "gives up on a slow LLM server quickly and without retrying" do
+        described_class.query_vector("some query")
+
+        expect(Llm::Session).to have_received(:for)
+          .with(provider, timeout: described_class::QUERY_EMBEDDING_TIMEOUT.to_i, max_retries: 0)
       end
 
       it "embeds the same query only once per request" do
