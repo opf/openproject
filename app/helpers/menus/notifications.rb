@@ -48,12 +48,12 @@ module Menus
 
     def first_level_menu_items
       [
-        OpenProject::Menu::MenuGroup.new(header: nil,
-                                         children: [inbox_menu]),
-        OpenProject::Menu::MenuGroup.new(header: I18n.t("notifications.menu.by_reason"),
-                                         children: reason_filters),
-        OpenProject::Menu::MenuGroup.new(header: I18n.t("notifications.menu.by_project"),
-                                         children: project_filters)
+        OpenProject::Menu::SubmenuGroup.new(header: nil,
+                                            children: [inbox_menu]),
+        OpenProject::Menu::SubmenuGroup.new(header: I18n.t("notifications.menu.by_reason"),
+                                            children: reason_filters),
+        OpenProject::Menu::SubmenuGroup.new(header: I18n.t("notifications.menu.by_project"),
+                                            children: project_filters)
       ]
     end
 
@@ -74,10 +74,10 @@ module Menus
     end
 
     def inbox_menu
-      OpenProject::Menu::MenuItem.new(title: I18n.t("notifications.menu.inbox"),
-                                      icon: :inbox,
-                                      href: notifications_path,
-                                      selected: !(params[:name] && params[:filter]))
+      OpenProject::Menu::SubmenuItem.new(title: I18n.t("notifications.menu.inbox"),
+                                         icon: :inbox,
+                                         href: notifications_path,
+                                         selected: !(params[:name] && params[:filter]))
     end
 
     def selected?(filter, name)
@@ -87,20 +87,20 @@ module Menus
     def reason_filters
       %w[mentioned assigned responsible watched date_alert shared].map do |reason|
         count = unread_by_reason[reason]
-        OpenProject::Menu::MenuItem.new(title: I18n.t("mail.work_packages.reason.#{reason}"),
-                                        icon: icon_map.fetch(reason, reason),
-                                        href: notifications_path(filter: "reason", name: reason),
-                                        count: count == 0 ? nil : count,
-                                        selected: selected?("reason", reason))
+        OpenProject::Menu::SubmenuItem.new(title: I18n.t("mail.work_packages.reason.#{reason}"),
+                                           icon: icon_map.fetch(reason, reason),
+                                           href: notifications_path(filter: "reason", name: reason),
+                                           count: count == 0 ? nil : count,
+                                           selected: selected?("reason", reason))
       end
     end
 
     def project_filters
       unread_by_project.map do |project, count|
-        OpenProject::Menu::MenuItem.new(title: project.name,
-                                        href: notifications_path(filter: "project", name: project.id),
-                                        count:,
-                                        selected: selected?("project", project.id))
+        OpenProject::Menu::SubmenuItem.new(title: project.name,
+                                           href: notifications_path(filter: "project", name: project.id),
+                                           count:,
+                                           selected: selected?("project", project.id))
       end
     end
 

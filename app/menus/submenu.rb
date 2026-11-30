@@ -95,10 +95,10 @@ class Submenu
 
   def base_query
     base_query ||= Query
-                     .visible(User.current)
-                     .includes(:project)
-                     .joins(:views)
-                     .where("views.type" => view_type)
+                   .visible(User.current)
+                   .includes(:project)
+                   .joins(:views)
+                   .where("views.type" => view_type)
 
     if project.present?
       base_query.where("queries.project_id" => project.id)
@@ -112,18 +112,18 @@ class Submenu
   end
 
   def menu_group(header:, children:)
-    OpenProject::Menu::MenuGroup.new(header:, children:)
+    OpenProject::Menu::SubmenuGroup.new(header:, children:)
   end
 
   def menu_item(title:, icon_key: nil, count: nil, show_enterprise_icon: false,
                 query_params: {}, selected: selected?(query_params), href: query_path(query_params))
-    OpenProject::Menu::MenuItem.new(title:,
-                                    href:,
-                                    icon: icon_map.fetch(icon_key, icon_key),
-                                    count:,
-                                    selected:,
-                                    favorited: favorited?(query_params),
-                                    show_enterprise_icon:)
+    OpenProject::Menu::SubmenuItem.new(title:,
+                                       href:,
+                                       icon: icon_map.fetch(icon_key, icon_key),
+                                       count:,
+                                       selected:,
+                                       favorited: favorited?(query_params),
+                                       show_enterprise_icon:)
   end
 
   def selected?(query_params)
