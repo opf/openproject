@@ -123,6 +123,7 @@ module OpenProject
         def add_descend_action(item, node)
           item.with_trailing_action(
             icon: :"arrow-right",
+            tooltip_direction: :se,
             aria: { label: I18n.t(:label_go_forward, module: node.html_options[:title] || node.caption(project)) },
             data: { action: "menus--main#descend", menus__main_name_param: node.name }
           )
