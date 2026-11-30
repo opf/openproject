@@ -67,8 +67,6 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
 
   @Input() public scope:'all'|'current_project'|'';
 
-  @Input() public searchMode:'semantic'|'text' = 'text';
-
   @Input() public semanticSearchAvailable = false;
 
   public queryProps:Partial<QueryRequestParams>;
@@ -98,17 +96,17 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
   }
 
   ngOnInit():void {
-    this.wpTableFilters.semanticSearchAvailable = this.semanticSearchAvailable;
-    this.wpTableFilters.semanticSearchEnabled = this.isSemanticSearch;
+    this.wpTableFilters.showKeywordSearchCheckbox = this.semanticSearchAvailable;
+    this.wpTableFilters.textFilterId = this.searchFilterId;
     this.setQueryProps();
   }
 
-  public get isSemanticSearch():boolean {
-    return this.searchMode === 'semantic';
+  private get searchFilterId():'search'|'hybridSearch' {
+    return this.semanticSearchAvailable ? 'hybridSearch' : 'search';
   }
 
-  private get useSemanticSearch():boolean {
-    return this.isSemanticSearch && this.semanticSearchAvailable;
+  private get searchSortBy():[string, string][] {
+    return this.semanticSearchAvailable ? [['hybridScore', 'desc']] : [['updatedAt', 'desc']];
   }
 
   private setQueryProps():void {
@@ -125,7 +123,7 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
       });
     } else if (this.searchTerm.length > 0) {
       filters.push({
-        [this.useSemanticSearch ? 'semanticSearch' : 'search']: {
+        [this.searchFilterId]: {
           operator: '**',
           values: [this.searchTerm],
         },
@@ -154,7 +152,7 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
     this.queryProps = {
       'columns[]': columns,
       filters: JSON.stringify(filters),
-      sortBy: JSON.stringify(this.useSemanticSearch ? [['semanticSimilarity', 'asc']] : [['updatedAt', 'desc']]),
+      sortBy: JSON.stringify(this.searchSortBy),
       showHierarchies: false,
     };
   }

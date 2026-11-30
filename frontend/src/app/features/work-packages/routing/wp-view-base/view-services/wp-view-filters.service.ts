@@ -65,29 +65,46 @@ export class WorkPackageViewFiltersService extends WorkPackageQueryStateService<
     'manualSort',
     'typeahead',
     'semanticSearch',
+    'hybridSearch',
   ];
 
   /** The filter the text input edits */
-  public textFilterId:'search'|'semanticSearch' = 'search';
+  public textFilterId:'search'|'hybridSearch' = 'search';
 
-  /** Whether the semantic search toggle is rendered */
-  public semanticSearchAvailable = false;
+  public showKeywordSearchCheckbox = false;
 
-  public semanticSearchEnabled = false;
+  public get keywordSearchEnabled():boolean {
+    return this.textFilterId === 'search';
+  }
+
+  public switchTextFilter(id:'search'|'hybridSearch'):void {
+    const current = this.find(this.textFilterId);
+    this.textFilterId = id;
+    if (!current || current.id === id) {
+      return;
+    }
+
+    const replacement = this.instantiate(id);
+    replacement.operator = replacement.findOperator('**')!;
+    replacement.values = current.values;
+    this.update(this.rawFilters.map((filter) => (filter.id === current.id ? replacement : filter)));
+  }
 
   /**
-   * The search mode is resolved by the server on page load,
-   * so switching the mode links to the same page with the
-   * search_mode parameter set accordingly.
+   * The text filter is edited outside the filter list,
+   * so the list may still hold an outdated one.
    */
-  public searchModeUrl(mode:'text'|'semantic'):string {
-    const url = new URL(window.location.href);
-    if (mode === 'semantic') {
-      url.searchParams.set('search_mode', 'semantic');
-    } else {
-      url.searchParams.delete('search_mode');
+  public withCurrentTextFilter(filters:QueryFilterInstanceResource[]):QueryFilterInstanceResource[] {
+    const textFilter = this.find(this.textFilterId);
+    const isTextFilter = (filter:QueryFilterInstanceResource) => filter.id === 'search' || filter.id === 'hybridSearch';
+    const index = filters.findIndex(isTextFilter);
+    const others = filters.filter((filter) => !isTextFilter(filter));
+
+    if (textFilter) {
+      others.splice(index === -1 ? 0 : index, 0, textFilter);
     }
-    return url.toString();
+
+    return others;
   }
 
   /** Flag state to determine whether the filters are incomplete */
@@ -107,8 +124,8 @@ export class WorkPackageViewFiltersService extends WorkPackageQueryStateService<
   }
 
   private updateTextFilterId(filters:QueryFilterInstanceResource[]):void {
-    if (filters.some((filter) => filter.id === 'semanticSearch')) {
-      this.textFilterId = 'semanticSearch';
+    if (filters.some((filter) => filter.id === 'hybridSearch')) {
+      this.textFilterId = 'hybridSearch';
     } else if (filters.some((filter) => filter.id === 'search')) {
       this.textFilterId = 'search';
     }
