@@ -11,6 +11,7 @@ keywords: edit work packages, reminders, work package reminders, attachment, int
 | Feature                                                      | Documentation for                                            |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [Update a work package](#update-a-work-package)              | How to make a change to an existing work package.            |
+| [Add a label to a work package](#add-a-label)                | How to add, create, and remove labels in work packages.      |
 | [Link to or create a new Wiki page](#link-to-or-create-a-wiki-page) | How to link a work package to an existing wiki page or create a new wiki page. |
 | [Add an internal comment (Enterprise add-on)](#internal-comments-enterprise-add-on) | How to leave work package comments with limited visibility.  |
 | [Update a work package in a table view](#update-a-work-package-in-a-work-package-table-view) | How to use the quick context menu in the work package table view. |
@@ -52,6 +53,31 @@ All changes of a work package are documented in the work package [Activity](../.
 > [!NOTE]
 > There is no possibility to undo changes to work packages by using Ctrl+Z combination.
 
+### Add a label
+
+Labels help you categorize work packages and are shared across all projects.
+
+To add a label, open a work package and click the **Labels** field in the work package details. Start typing to select an existing label.
+
+![Labels field in a work package showing existing labels and autocomplete suggestions](openproject_user_guide_wp_labels.png)
+
+You can assign multiple labels to a work package.
+
+#### Create a new label
+
+If the label does not exist, enter a new name in the **Labels** field and select the option to create it.
+
+> [!NOTE]
+> Creating new labels requires the "Edit work packages" permission.
+
+![Creating a new label directly in a work package using the Labels field](openproject_user_guide_wp_labels_create.png)
+
+#### Remove a label
+
+To remove a label, open the **Labels** field and remove the label from the work package.
+
+For global label management, see the [system administration guide](../../../system-admin-guide/labels/).
+
 ### Improve text with the AI Text Assistant
 
 [feature: text_assistant ]
@@ -68,9 +94,9 @@ Which actions are available depends on the configuration of your administrator. 
 
 The result is shown in a popover. While it is being generated, you can stop the action with **Cancel**. When the result is ready, you can:
 
-- **Replace:** Apply the result. If you selected text, only the selection is replaced. Otherwise, the whole text is replaced.
 - **Copy:** Copy the result to your clipboard.
 - **Discard:** Close the popover and keep your original text.
+- **Replace:** Apply the result. If you selected text, only the selection is replaced. Otherwise, the whole text is replaced.
 
 For more information, see the [Text assistant](../../../system-admin-guide/ai/text-assistant/) guide.
 
@@ -345,8 +371,6 @@ To open the quick context menu, right-click one of the selected work packages.
 
 Then you have the possibility to:
 
-- Open details view of all selected work packages.
-- Open the fullscreen view of all selected work packages.
 - Bulk edit all selected work packages.
 - Bulk change of the project of all selected work packages.
 - Bulk duplicate all selected work packages, incl. the hierarchy relations (parent-child relations).
@@ -370,21 +394,41 @@ In the work package table view, you can not only open a single work package but 
 You have the following options:
 
 - **Open details view** - opens the details view of a work package on the right side of the screen.
+
 - **Open fullscreen view** - opens the detailed view of a work package across the entire screen.
+
 - **Copy link to clipboard** - copies a short link to the selected work package to your clipboard.
+
 - **Copy work package ID** - copies the ID of the selected work package to your clipboard.
+
 - **Log time** - opens a pop-up dialogue allowing you to [log time](../../time-and-costs/time-tracking/#log-time-in-the-work-package-view) directly to a work package without having to open it first.
+
 - **Log unit costs** - navigates you to the cost logging screen. Once you [log the costs](../../time-and-costs/cost-tracking/) and save the entry, you will return to the work package table view.
+
 - **Move to another project** - allows moving the selected work package to a different project.
+
 - **Duplicate** - opens a details view of a new work package on the right side of the screen. This new work package is an exact copy of the work package you selected, but you can adjust any details you would like to change and then save it.
+
 - **Duplicate in another project** - allows duplicating the selected work package to a different project.
+
 - **Create new child** - opens a new work package on the right side of the screen. This new work package already has a child relationship to the work package you selected.
+
+- **Move to position** - changes the position of the work package: **Move to top**, **Move up**, **Move down**, or **Move to bottom**. 
+
+  > [!TIP]
+  >
+  > This option is only shown in manually sorted tables. See [Manual sorting of the work package table](../work-package-table-configuration/#manual-sorting-of-the-work-package-table).
+
 - **Indent hierarchy** - creates a child-parent relationship with the work package directly above. The work package you selected becomes the child work package. The work package directly above becomes the parent work package.
+
 - **Outdent hierarchy** - removes the child-parent relationship. This option is only shown for work packages that have a parent work package.
-- **Move to position** - changes the position of the work package: **Move to top**, **Move up**, **Move down**, or **Move to bottom**. This option is only shown in manually sorted tables. See [Manual sorting of the work package table](../work-package-table-configuration/#manual-sorting-of-the-work-package-table).
+
 - **Generate PDF** - creates a PDF file of the selected work package. See [Work package PDF export](../exporting/work-package-pdf/).
+
 - **View Markdown** - shows the work package in Markdown format. This is useful if you want to process the work package with other tools, for example AI assistants.
+
 - **Download Atom** - downloads the selected work package as an Atom file.
+
 - **Delete** - deletes a work package. You will need to confirm the deletion.
 
 > [!NOTE]

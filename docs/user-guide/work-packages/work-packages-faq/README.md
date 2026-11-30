@@ -175,7 +175,7 @@ To highlight and edit several work packages at once, keep the Ctrl key (Cmd on M
 
 Select **Bulk duplicate** in order to copy all selected work packages including their relations.
 
-![image-20200331132513748](image-20200331132513748.png)
+![Context menu with the Bulk duplicate option for several selected work packages in a work package table in OpenProject](openproject_user_guide_wp_faq_bulk_duplicate_hierarchy.png)
 
 In the following view you have the possibility to change additional attributes of the work packages to be copied. Confirm your selection with **Duplicate**.
 

@@ -34,7 +34,7 @@ To create the copy in a different project, select **Duplicate in another project
 
 ## Copy work package ID
 
-**Copy work package ID** copies the ID of the work package to your clipboard, for example `#2421` or `#PROJ-42`, depending on the identifiers used in your installation. This is useful when you want to refer to a work package elsewhere, for example in a comment, a document, or a commit message.
+**Copy work package ID** copies the ID of the work package to your clipboard, for example `2421` or `PROJ-42`, depending on the identifiers used in your installation. This is useful when you want to refer to a work package elsewhere, for example in a comment, a document, or a commit message.
 
 The option is available in the **More** (three dots) menu of a work package, for example in the work package table, the Gantt chart, the work package details, and on boards.
 

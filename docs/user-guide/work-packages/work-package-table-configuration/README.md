@@ -153,6 +153,12 @@ You can sort the work package table manually, using the icon with the three dots
 
 Alternatively, you can move work packages without drag and drop: right-click a work package, select **Move to position**, and then choose **Move to top**, **Move up**, **Move down**, or **Move to bottom**.
 
+The **Move to position** option is only available if:
+
+- the table is sorted manually in ascending order and drag and drop is possible in the table,
+- you have the permission to change the order of the view,
+- in grouped or hierarchy tables, all selected work packages belong to the same group or have the same parent.
+
 Moving a work package will change its attributes, depending on the kind of table displayed, e.g. hierarchy changes or priority.
 
 To keep the sorting, [save the work package view](#save-work-package-views).
@@ -197,7 +203,7 @@ You can also highlight entire rows by **Priority** or **Status**.
 
 ![Highlighting of an entire row in work packages table is activated in OpenProject](openproject_user_guide_wp_table_highlighting_row_on.png)
 
-You can configure the colors for attribute highlighting in the system administration. Find out how to set it for the color of the priority [here](../../../system-admin-guide/manage-work-packages/work-package-priorities/#edit-or-remove-work-package-priority) and for the color of the status [here](../../../system-admin-guide/manage-work-packages/work-package-statuses/#edit-reorder-or-remove-a-work-package-status).
+The highlighting colors are configured in the system administration, for [priorities](../../../system-admin-guide/manage-work-packages/work-package-priorities/#edit-or-remove-work-package-priority) and for [statuses](../../../system-admin-guide/manage-work-packages/work-package-statuses/#edit-reorder-or-remove-a-work-package-status).
 
 ## Save work package views
 
