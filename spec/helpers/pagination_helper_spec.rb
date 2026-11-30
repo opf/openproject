@@ -327,6 +327,10 @@ RSpec.describe PaginationHelper do
       end
     end
 
+    it "uses the default size for offsets when no sizes are configured", with_settings: { per_page_options: "" } do
+      expect(page_param(offset: 30, limit: 1)).to eq(2)
+    end
+
     it "ignores offset and limit if page is provided" do
       offset = 55
       limit = 10

@@ -320,8 +320,8 @@ class WorkPackagesController < ApplicationController
     I18n.t("work_packages.assign_to_me.success", work_package: "#{work_package.formatted_id} #{work_package.subject}")
   end
 
-  def per_page_param
-    case params[:format]
+  def per_page_param(options = params)
+    case options[:format]
     when "atom"
       Setting.feeds_limit.to_i
     else
@@ -370,10 +370,7 @@ class WorkPackagesController < ApplicationController
     @results = @query.results
     @work_packages =
       if @query.valid?
-        @results
-          .work_packages
-          .page(page_param)
-          .per_page(per_page_param)
+        page_scope_without_count(@results.work_packages)
       else
         []
       end
