@@ -80,7 +80,7 @@ class Queries::WorkPackages::Filter::SemanticSearchFilter <
                                                                            limit: search_limit)
 
     RequestStore.fetch([:semantic_search_work_package_ids, sql]) do
-      WorkPackageEmbedding.connection.select_values(sql)
+      WorkPackageEmbedding.with_iterative_index_scan { WorkPackageEmbedding.connection.select_values(sql) }
     end
   end
 

@@ -50,9 +50,10 @@ class WorkPackageEmbedding < ApplicationRecord
   end
 
   # The distance threshold must stay outside the materialized CTE: inside it, the
-  # hnsw.iterative_scan session setting would keep scanning (up to hnsw.max_scan_tuples)
-  # whenever fewer than :limit embeddings are within the threshold.
-  # https://github.com/pgvector/pgvector#iterative-search-options
+  # hnsw.iterative_scan setting would keep scanning (up to hnsw.max_scan_tuples)
+  # whenever fewer than :limit embeddings are within the threshold. Postgres 17+ skips the
+  # outer sort that restores the order relaxed_order gives up unless it sorts by distance + 0.
+  # https://github.com/pgvector/pgvector#iterative-index-scans
   def self.work_package_ids_within_search_distance_sql(vector_literal, semantic_index_id:, work_packages:,
                                                        limit: SEARCH_LIMIT)
     nearest = where(semantic_index_id:, work_package_id: work_packages.select(:id))
@@ -63,7 +64,14 @@ class WorkPackageEmbedding < ApplicationRecord
     "WITH nearest AS MATERIALIZED (#{nearest.to_sql}) " \
       "SELECT work_package_id FROM nearest " \
       "WHERE distance < #{MAX_SEARCH_DISTANCE} " \
-      "ORDER BY distance"
+      "ORDER BY distance + 0"
+  end
+
+  def self.with_iterative_index_scan
+    transaction do
+      connection.execute("SET LOCAL hnsw.iterative_scan = 'relaxed_order'")
+      yield
+    end
   end
 
   def self.distance_to_work_package_sql(vector_literal, semantic_index_id:)
