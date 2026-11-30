@@ -26,8 +26,8 @@
 //++
 
 import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, HostListener, Input, OnDestroy, ViewChild, ViewEncapsulation, inject } from '@angular/core';
-import { BehaviorSubject, Observable, of } from 'rxjs';
-import { first, map, switchMap } from 'rxjs/operators';
+import { BehaviorSubject, combineLatest, Observable, of } from 'rxjs';
+import { catchError, distinctUntilChanged, first, map, startWith, switchMap, timeout } from 'rxjs/operators';
 import { GlobalSearchService } from 'core-app/core/global_search/services/global-search.service';
 import { isClickedWithModifier } from 'core-app/shared/helpers/link-handling/link-handling';
 import { DeviceService } from 'core-app/core/browser/device.service';
@@ -43,6 +43,7 @@ import { WorkPackageResource } from 'core-app/features/hal/resources/work-packag
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { ApiV3Service } from '../../apiv3/api-v3.service';
+import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import {
   ApiV3WorkPackageCachedSubresource,
 } from 'core-app/core/apiv3/endpoints/work_packages/api-v3-work-package-cached-subresource';
@@ -88,6 +89,7 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly I18n = inject(I18nService);
   readonly apiV3Service = inject(ApiV3Service);
+  readonly configuration = inject(ConfigurationService);
   readonly pathHelperService = inject(PathHelperService);
   readonly halResourceService = inject(HalResourceService);
   readonly globalSearchService = inject(GlobalSearchService);
@@ -108,6 +110,12 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
   public expanded = false;
 
   private _searchTermInitialized = false;
+
+  private static readonly FIRST_TYPEAHEAD_RESULTS = 5;
+
+  private static readonly SEMANTIC_RESULTS = 5;
+
+  private static readonly SEMANTIC_TIMEOUT_MS = 2000;
 
   // Computed placeholder that changes based on expanded state
   public get effectivePlaceholder():string {
@@ -327,9 +335,10 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
 
     return this
       .fetchSearchResults(hashFreeQuery, hashFreeQuery !== query)
-      .get()
       .pipe(
-        map((collection) => this.searchResultsToOptions(collection.elements, hashFreeQuery))
+        map(({ workPackages, appended }) => (appended
+          ? this.appendedSearchResultsToOptions(workPackages)
+          : this.searchResultsToOptions(workPackages, hashFreeQuery)))
       );
   }
 
@@ -376,11 +385,61 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     return query;
   }
 
-  private fetchSearchResults(query:string, idOnly:boolean):ApiV3WorkPackageCachedSubresource {
-    return this
-      .apiV3Service
-      .work_packages
-      .filterByTypeaheadOrId(query, idOnly, { pageSize: '20' });
+  private get semanticSearchAvailable():boolean {
+    return this.configuration.activeFeatureFlags.includes('semanticSearch');
+  }
+
+  // The typeahead and semantic requests run in parallel. The first typeahead
+  // results are shown as soon as they arrive. Once the semantic results arrive, fail
+  // or time out, the semantic matches and then the remaining typeahead results are
+  // appended, so the order of what is already shown never changes.
+  private fetchSearchResults(query:string, idOnly:boolean):Observable<{ workPackages:WorkPackageResource[], appended:boolean }> {
+    const typeahead$ = this.fetchTypeaheadResults(query, idOnly);
+
+    if (!this.semanticSearchAvailable || idOnly) {
+      return typeahead$.pipe(map((workPackages) => ({ workPackages, appended: false })));
+    }
+
+    const semantic$ = this
+      .elementsOf(this.apiV3Service.work_packages.filterBySemanticTypeahead(query, { pageSize: '10' }))
+      .pipe(
+        timeout(GlobalSearchInputComponent.SEMANTIC_TIMEOUT_MS),
+        catchError(() => of([])),
+        startWith(null),
+      );
+
+    return combineLatest([typeahead$, semantic$]).pipe(
+      map(([typeaheadResults, semanticResults]) => this.mergeSearchResults(typeaheadResults, semanticResults)),
+      distinctUntilChanged((previous, current) => previous.length === current.length),
+      map((workPackages, index) => ({ workPackages, appended: index > 0 })),
+    );
+  }
+
+  // Semantic matches go right after the first typeahead results to be visible
+  // without scrolling. A semantic match further down the typeahead results moves up
+  // into the semantic block rather than appearing twice.
+  private mergeSearchResults(typeaheadResults:WorkPackageResource[], semanticResults:WorkPackageResource[]|null):WorkPackageResource[] {
+    const first = typeaheadResults.slice(0, GlobalSearchInputComponent.FIRST_TYPEAHEAD_RESULTS);
+    if (semanticResults === null) {
+      return first;
+    }
+
+    const semanticBlock = semanticResults
+      .filter((wp) => !first.some((shown) => shown.id === wp.id))
+      .slice(0, GlobalSearchInputComponent.SEMANTIC_RESULTS);
+    const rest = typeaheadResults
+      .slice(GlobalSearchInputComponent.FIRST_TYPEAHEAD_RESULTS)
+      .filter((wp) => !semanticBlock.some((semantic) => semantic.id === wp.id));
+
+    return [...first, ...semanticBlock, ...rest];
+  }
+
+  private fetchTypeaheadResults(query:string, idOnly:boolean):Observable<WorkPackageResource[]> {
+    return this.elementsOf(this.apiV3Service.work_packages.filterByTypeaheadOrId(query, idOnly, { pageSize: '20' }));
+  }
+
+  private elementsOf(resource:ApiV3WorkPackageCachedSubresource):Observable<WorkPackageResource[]> {
+    return resource.get().pipe(map((collection) => collection.elements));
   }
 
   private searchResultsToOptions(results:WorkPackageResource[], query:string) {
@@ -399,6 +458,15 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
 
     return [
       ...searchOptions,
+      ...results,
+    ];
+  }
+
+  // Leaves the selected and marked option alone: the user may already have moved on
+  // from the initial results.
+  private appendedSearchResultsToOptions(results:WorkPackageResource[]) {
+    return [
+      ...this.detailedSearchOptions(),
       ...results,
     ];
   }
