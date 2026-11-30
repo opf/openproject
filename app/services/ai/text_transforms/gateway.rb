@@ -34,6 +34,21 @@ module AI
         def ready? = ready
       end
 
+      # How the thinking setting is offered: a :select of +choices+ when the model's thinking
+      # controls are known, a :free_text field when they are not, :unsupported when the model
+      # cannot think, and :unavailable while no model can be resolved.
+      ThinkingOptions = Data.define(:kind, :choices)
+
+      # What a test request found out about a thinking value: :accepted, :rejected or :inconclusive.
+      ThinkingCheck = Data.define(:state, :reason) do
+        def accepted? = state == :accepted
+        def rejected? = state == :rejected
+      end
+
+      def thinking_options = ThinkingOptions.new(kind: :unavailable, choices: [])
+
+      def check_thinking(_value) = ThinkingCheck.new(state: :inconclusive, reason: :not_configured)
+
       class << self
         attr_accessor :factory
 
