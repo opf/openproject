@@ -127,7 +127,7 @@ export default class ExpandableTextController extends Controller<HTMLElement> {
   // Calculate a tolerance since some fonts have glyphs that exceed the line box (e.g. Noto Sans on Linux),
   // causing overflow of the clamped lines by a pixel or so even when nothing is clamped away.
   private get overhangTolerance():number {
-    return parseFloat(getComputedStyle(this.truncateTarget).fontSize) / 2;
+    return Number.parseFloat(getComputedStyle(this.truncateTarget).fontSize) / 2 || 0;
   }
 
   private expanderClicked() {
