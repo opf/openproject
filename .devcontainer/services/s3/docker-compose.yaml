@@ -4,7 +4,6 @@ services:
     restart: on-failure
     networks:
       openproject:
-        ipv4_address: 172.30.0.15
     depends_on:
       rustfs:
         condition: service_healthy
@@ -47,7 +46,6 @@ services:
       - rustfs-data:/data
     networks:
       openproject:
-        ipv4_address: 172.30.0.14
     labels:
       traefik.enable: "true"
 

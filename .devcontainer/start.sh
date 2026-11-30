@@ -2,6 +2,15 @@
 
 set -euo pipefail
 
+export OPENPROJECT_HOST__NAME=openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
+
+OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST=""
+for NAME in traefik keycloak hocuspocus squashtm s3 s3console; do
+  OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST="$(getent ahosts "${NAME}.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}" | cut -f 1 -d ' ' | uniq)
+${OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST}"
+done
+OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST="$(echo "${OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST}" | sort | uniq)"
+
 screen -dmS backend bundle exec rails server -u puma -b 0.0.0.0
 screen -dmS frontend npm run serve
 screen -dmS worker bundle exec good_job start

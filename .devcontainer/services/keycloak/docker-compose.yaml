@@ -32,7 +32,6 @@ services:
     entrypoint: [ "/usr/local/bin/keycloak-create-client.sh" ]
     networks:
       openproject:
-        ipv4_address: 172.30.0.32
     volumes:
       - ./keycloak-create-client.sh:/usr/local/bin/keycloak-create-client.sh:ro
       - cacert:/tls:ro
@@ -44,7 +43,6 @@ services:
     restart: unless-stopped
     networks:
       openproject:
-        ipv4_address: 172.30.0.30
     healthcheck:
       test:
         - CMD
@@ -94,7 +92,6 @@ services:
     restart: unless-stopped
     networks:
       openproject:
-        ipv4_address: 172.30.0.31
     environment:
       POSTGRES_USER: keycloak
       POSTGRES_PASSWORD: keycloak
