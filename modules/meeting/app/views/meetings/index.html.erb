@@ -33,6 +33,7 @@ See COPYRIGHT and LICENSE files for more details.
 <%= render Meetings::IndexResultsComponent.new(
       grouped_meetings: @grouped_meetings,
       meetings: @meetings,
+      total: @total,
       project: @project,
       upcoming: params[:upcoming]
     ) %>

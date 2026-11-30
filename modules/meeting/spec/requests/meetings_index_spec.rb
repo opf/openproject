@@ -316,6 +316,14 @@ RSpec.describe "Meeting index",
 
         expect(page).to have_css("#meetings-table-footer-component")
         expect(page).to have_text "There are 6 more meetings."
+        link = page.find_link("Show more")
+        query = Rack::Utils.parse_query(URI(link[:href]).query)
+        expect(query).to include("limit" => "21", "sortBy" => [["start_time", "desc"]].to_json)
+        expect(JSON.parse(query.fetch("filters"))).to eq([{ "time" => { "operator" => "past", "values" => [] } }])
+        Timecop.freeze(current_time) { get link[:href], as: :turbo_stream }
+        stream = Nokogiri::HTML.fragment(response.body)
+        history_url = stream.at_css('turbo-stream[action="push_state"]')["url"]
+        expect(Rack::Utils.parse_query(URI(history_url).query)).to eq(query)
       end
     end
   end
@@ -365,6 +373,37 @@ RSpec.describe "Meeting index",
   end
 
   describe "paginating options", with_settings: { start_of_week: 1 } do
+    it "grows only the later group by 20 and removes the link when the list is exhausted" do
+      24.times do |index|
+        create(:meeting, :author_participates, author: user, project:, start_time: next_friday.start_time + (index + 1).days)
+      end
+
+      Timecop.freeze(current_time) do
+        get project_meetings_path(project)
+        groups = ->(key) { page.find("[data-test-selector='meetings-table-#{key}']").all(".title a").map(&:text) }
+        earlier = groups.call(:today)
+        prefix = groups.call(:later)
+        expect(prefix.size).to eq(5)
+
+        link = page.find_link("Show more")
+        expect(link[:href]).to eq(project_meetings_path(project, limit: 25))
+        get link[:href]
+        expect(groups.call(:today)).to eq(earlier)
+        expect(groups.call(:later).first(5)).to eq(prefix)
+        expect(groups.call(:later).size).to eq(25)
+
+        get page.find_link("Show more")[:href]
+        expect(groups.call(:later).size).to eq(26)
+        expect(page).to have_no_link("Show more")
+      end
+    end
+
+    it "rejects a negative limit" do
+      get project_meetings_path(project, limit: -1)
+
+      expect(response).to have_http_status(:bad_request)
+    end
+
     context "when requesting the first page with limit=1" do
       let(:request) { get "/projects/#{project.id}/meetings?limit=1" }
 

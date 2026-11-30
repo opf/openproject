@@ -46,7 +46,9 @@ class RecurringMeetingsController < ApplicationController
   menu_item :meetings
 
   def index
-    @recurring_meetings = show_more_pagination(visible_recurring_meetings_scope, limit: params[:limit])
+    return head :bad_request if params[:limit].to_i.negative?
+
+    @total, @recurring_meetings = show_more_pagination(visible_recurring_meetings_scope.order(:id), limit: params[:limit])
 
     respond_to do |format|
       format.html do

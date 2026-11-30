@@ -29,21 +29,22 @@
 
 module Meetings
   class IndexResultsComponent < ApplicationComponent
-    def initialize(grouped_meetings:, meetings:, project:, upcoming:)
+    def initialize(grouped_meetings:, meetings:, total:, project:, upcoming:)
       super()
       @grouped_meetings = grouped_meetings
       @meetings = meetings
+      @total = total
       @project = project
       @upcoming = upcoming
     end
 
     def content_component
       if @grouped_meetings
-        Meetings::GroupedMeetingsComponent.new(grouped_meetings: @grouped_meetings, project: @project)
+        Meetings::GroupedMeetingsComponent.new(grouped_meetings: @grouped_meetings, later_total: @total, project: @project)
       elsif @meetings.empty?
         Meetings::BlankSlateComponent.new(project: @project)
       else
-        Meetings::TableComponent.new(rows: @meetings, current_project: @project, upcoming: @upcoming)
+        Meetings::TableComponent.new(rows: @meetings, total: @total, current_project: @project, upcoming: @upcoming)
       end
     end
   end
