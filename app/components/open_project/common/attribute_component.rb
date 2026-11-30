@@ -65,7 +65,7 @@ module OpenProject
       end
 
       def full_text
-        @full_text ||= format ? helpers.format_text(description) : description
+        @full_text ||= format ? helpers.format_text(description) : ERB::Util.html_escape(description)
       end
 
       def show_expander?
@@ -79,8 +79,7 @@ module OpenProject
       private
 
       # rubocop:disable Rails/OutputSafety
-      # OG: html_safe double-checked and expected here,
-      # output is coming from format_text which we output elsewhere, too.
+      # full_text is either the output of format_text or html-escaped.
       def first_paragraph
         @first_paragraph ||= if body_children.any?
                                body_children
