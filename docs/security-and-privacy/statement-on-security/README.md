@@ -145,7 +145,12 @@ A security issue is considered fixed when a release with a fix for the vulnerabi
 
 ### Security vulnerabilities in external dependencies
 
-Like every modern software product, OpenProject depends on libraries and when security vulnerabilities are discovered in those libraries, we learn about them once they are publicly disclosed. When a dependency publishes a **high** or **critical** vulnerability we attempt to release a version of OpenProject with a fixed version of that library within **10 calendar days**, if the vulnerability can actively be exploited in OpenProject.
+Like every modern software product, OpenProject depends on libraries and when security vulnerabilities are discovered in those libraries, we learn about them once they are publicly disclosed. For every **high** or **critical** vulnerability in a dependency, we check whether it affects OpenProject:
+
+- If the vulnerability can actively be exploited in OpenProject, we attempt to release a version of OpenProject with a fixed version of that library within **10 calendar days** after the vulnerability has been published.
+- If it cannot be exploited in OpenProject, the fixed version of the library ships with the next scheduled patch release.
+
+We publish the result of this assessment in our VEX documents, see [Software supply chain security](#software-supply-chain-security).
 
 For our main dependencies, we are actively monitoring their security mailing lists or release channels. We have [Dependabot](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart) enabled on our repositories so security updates in our dependencies are actively being pushed into the repository.
 
