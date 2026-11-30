@@ -110,6 +110,7 @@ RSpec.describe "Meetings edit agenda", :js do
     second_item = MeetingAgendaItem.find_by(title: "Second Item")
 
     show_page.select_action(second_item, "Edit")
+    show_page.expect_item_edit_form(second_item)
 
     # No confirmation when title isn't changed
     expect do
@@ -118,11 +119,11 @@ RSpec.describe "Meetings edit agenda", :js do
       end
     end.to raise_error(Capybara::ModalNotFound)
 
-    show_page.assert_agenda_order! "Second Item", "First Item"
+    # The open form moves along with the agenda
+    expect(page).to have_css("#meeting-agenda-item-#{second_item.id} + #meeting-agenda-item-#{first_item.id}")
+    show_page.expect_item_edit_form(second_item)
 
-    second_item.reload
-
-    show_page.edit_agenda_item(second_item, save: false) do
+    page.within("#meeting-agenda-items-form-component-#{second_item.id}") do
       fill_in "Title", with: "Modified Second Item"
     end
 
@@ -130,5 +131,7 @@ RSpec.describe "Meetings edit agenda", :js do
     dismiss_confirm do
       show_page.select_action(first_item, I18n.t(:label_sort_highest))
     end
+
+    expect(page).to have_css("#meeting-agenda-item-#{second_item.id} + #meeting-agenda-item-#{first_item.id}")
   end
 end

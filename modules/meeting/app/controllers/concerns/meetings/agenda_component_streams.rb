@@ -311,12 +311,12 @@ module Meetings
         update_new_button_via_turbo_stream(disabled: false, meeting:) if form_hidden == true
       end
 
-      def update_item_via_turbo_stream(current_occurrence:,
-                                       state: :show,
-                                       meeting_agenda_item: @meeting_agenda_item,
-                                       presentation_mode: false,
-                                       **)
-        update_via_turbo_stream(
+      def replace_item_via_turbo_stream(current_occurrence:,
+                                        state: :show,
+                                        meeting_agenda_item: @meeting_agenda_item,
+                                        presentation_mode: false,
+                                        **)
+        replace_via_turbo_stream(
           component: MeetingAgendaItems::ItemComponent.new(
             state:,
             meeting_agenda_item:,

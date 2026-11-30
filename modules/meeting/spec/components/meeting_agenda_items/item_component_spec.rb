@@ -64,9 +64,10 @@ RSpec.describe MeetingAgendaItems::ItemComponent, type: :component do
     context "when it is edited" do
       let(:state) { :edit }
 
-      it "keeps the row as an anchor that does not move" do
+      it "keeps the row as an anchor that does not move, holding the open editor" do
         expect(rendered_component)
-          .to have_css("li#meeting-agenda-item-#{meeting_agenda_item.id}[data-sortable-lists--item-mobility-value='fixed']")
+          .to have_css("li#meeting-agenda-item-#{meeting_agenda_item.id}[data-sortable-lists--item-mobility-value='fixed'] " \
+                       "> [data-meetings--agenda-target='editor']")
       end
     end
 
