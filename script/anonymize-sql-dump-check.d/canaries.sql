@@ -37,6 +37,9 @@ DECLARE
   private_automation bigint;
   shared_automation bigint;
   cause_journals bigint[];
+  private_sprint bigint;
+  private_bucket bigint;
+  public_journal_data bigint;
   updated bigint;
   secret_name text;
   secret_marker text;
@@ -271,6 +274,26 @@ BEGIN
       'items', jsonb_build_array(jsonb_build_object('field', 'assignee', 'fromString', 'CANARY_PRIVATE_CAUSE_IMPORT_FROM',
                                                     'toString', 'CANARY_PRIVATE_CAUSE_IMPORT_TO')))))
   WHERE id = cause_journals[3];
+
+  -- A journal of a public work package can point at a sprint and a bucket of a private project.
+
+  SELECT j.data_id INTO public_journal_data FROM journals j
+  WHERE j.journable_type = 'WorkPackage' AND j.journable_id = public_work_package
+    AND j.data_type = 'Journal::WorkPackageJournal' AND NOT j.restricted
+  ORDER BY j.version
+  LIMIT 1;
+  IF public_journal_data IS NULL THEN
+    RAISE EXCEPTION 'Canaries need a work package journal of a work package in a public project.';
+  END IF;
+
+  INSERT INTO sprints (name, project_id, created_at, updated_at)
+  VALUES ('CANARY_PRIVATE_SPRINT', private_project, now(), now())
+  RETURNING id INTO private_sprint;
+  INSERT INTO backlog_buckets (name, project_id, created_at, updated_at)
+  VALUES ('CANARY_PRIVATE_BACKLOG_BUCKET', private_project, now(), now())
+  RETURNING id INTO private_bucket;
+  UPDATE work_package_journals SET sprint_id = private_sprint, backlog_bucket_id = private_bucket
+  WHERE id = public_journal_data;
 
   -- Label names are user-written content: a mail address in one is listed for review, not rejected.
 
