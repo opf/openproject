@@ -35,7 +35,7 @@ Any security related information will also be published in the [release notes](.
 
 ### Security advisory list
 
-OpenProject uses GitHub to manage and publish [security advisory listings](https://github.com/opf/openproject/security/advisories). All publicly known security issues on OpenProject with at least a medium CVSS score are reported as CVEs and can be found through these advisories. All published CVEs will also be listed on [cve.org](https://www.cve.org/CVERecord/SearchResults?query=OpenProject).
+OpenProject uses GitHub to manage and publish [security advisory listings](https://github.com/opf/openproject/security/advisories). All publicly known security issues on OpenProject can be found through these advisories. Issues with a high or critical CVSS score are always reported as CVEs, issues with a low or medium score if needed. All published CVEs will also be listed on [cve.org](https://www.cve.org/CVERecord/SearchResults?query=OpenProject).
 
 ### Email
 
@@ -110,6 +110,8 @@ As a general guideline:
 
 ## Security vulnerability processing
 
+This process applies to vulnerabilities that are not public yet. For vulnerabilities that are already public, see [Publicly known vulnerabilities](#publicly-known-vulnerabilities).
+
 When we receive vulnerability reports from researchers or through internal identification, the following process takes place:
 
 1. A security vulnerability is reported internally, through GitHub advisories, an active bug bounty program, or through [security@openproject.com](mailto:security@openproject.com).
@@ -118,14 +120,14 @@ When we receive vulnerability reports from researchers or through internal ident
 4. The security engineer coordinates with the security and development teams to prepare and test a fix.
 5. A GitHub advisory draft is created or updated, if appropriate. Security researchers are invited to collaborate on the draft, if available.
 6. If possible, a patch or fixed version is provided to the reporter for feedback and confirmation.
-7. For critical and high-severity issues, a **pre-release notification** is sent to the security mailing list without undue delay, at the latest 24 hours after the vulnerability has been confirmed and a release for the fix has been scheduled. It is sent at least **3 business days** before the planned release and includes the release date, time and severity of the vulnerability (but no vulnerability details).
+7. For critical and high-severity issues, a **pre-release notification** is sent to the security mailing list without undue delay, at the latest 24 hours after the vulnerability has been confirmed and a release for the fix has been scheduled. It is sent at least **3 calendar days** before the planned release and includes the release date, time and severity of the vulnerability (but no vulnerability details).
     - This information will include the current releases an upgrade will be available for.
     - For security fixes deemed critical, we will attempt to provide fixes for the newest versions of the last two minor releases.
     - Generally, OpenProject only supports the **latest stable** release. Please consult your enterprise contract or our [terms of services](https://www.openproject.org/legal/terms-of-service/) for details.
 8. A patch release is created, published, and distributed for all supported installations.
     - When the release contains fixes for **high** or **critical** vulnerabilities, the release notes will mention this, but will not contain any details about the vulnerabilities yet.
 9. The security mailing list is notified of the release with upgrade guidance when the releases are available.
-10. The advisory with full details and full release notes are published and if needed, a CVE is requested
+10. The advisory with full details and full release notes are published, and a CVE is requested (always for high and critical, if needed for low and medium)
     - for **low** and **medium** vulnerabilities: with the release.
     - for **high** and **critical** vulnerabilities: 24 hours after the release.
 
@@ -143,13 +145,13 @@ A security issue is considered fixed when a release with a fix for the vulnerabi
 
 ### Security vulnerabilities in external dependencies
 
-Like every modern software product, OpenProject depends on libraries and when security vulnerabilities are discovered in those libraries, we learn about them once they are publicly disclosed. When a dependency publishes a **high** or **critical** vulnerability we attempt to release a version of OpenProject with a fixed version of that library within **7 business days**, if the vulnerability can actively be exploited in OpenProject.
+Like every modern software product, OpenProject depends on libraries and when security vulnerabilities are discovered in those libraries, we learn about them once they are publicly disclosed. When a dependency publishes a **high** or **critical** vulnerability we attempt to release a version of OpenProject with a fixed version of that library within **10 calendar days**, if the vulnerability can actively be exploited in OpenProject.
 
 For our main dependencies, we are actively monitoring their security mailing lists or release channels. We have [Dependabot](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart) enabled on our repositories so security updates in our dependencies are actively being pushed into the repository.
 
 ### Pre-release notification
 
-For critical and high-risk vulnerabilities with clear attack vectors, and immediate action to be taken by administrators, subscribers of our [security mailing list](#security-announcements-mailing-list) will receive a pre-release notification at least **3 business days before** the security release. This notification will include the planned release date, time and the severity of the issue, but will not include vulnerability details or patches. This gives administrators time to schedule maintenance windows and prepare for an upgrade.
+For critical and high-risk vulnerabilities with clear attack vectors, and immediate action to be taken by administrators, subscribers of our [security mailing list](#security-announcements-mailing-list) will receive a pre-release notification at least **3 calendar days before** the security release. This notification will include the planned release date, time and the severity of the issue, but will not include vulnerability details or patches. This gives administrators time to schedule maintenance windows and prepare for an upgrade.
 
 ### Public disclosure
 
@@ -167,6 +169,19 @@ For releases with **high** and **critical** fixes:
 - The GitHub security advisory and full vulnerability details are published **24 hours after** the patch release and a CVE will be requested.
 - The security mailing list is notified when the release is published. We do not notify the list again after the details have been published. Interested parties are encouraged to check the [release notes](../../release-notes/) or [GitHub Security Advisories](https://github.com/opf/openproject/security/advisories).
 - Initially, the release notes will only mention that vulnerabilities have been fixed. Full release notes will be amended when the security advisory is published.
+
+### Publicly known vulnerabilities
+
+The process above assumes that a vulnerability stays confidential until we release a fix. Sometimes details become public before that, for example through a public issue, a blog post, published exploit code, or attacks in the wild.
+
+When a **high** or **critical** vulnerability in the latest stable release is public before our fix, we act as follows once we are aware of it:
+
+- We release a fix as soon as possible, without a pre-release notification.
+- We publish the security advisory with the release, without the 24-hour delay.
+- If we cannot release a fix without undue delay, we first publish the security advisory with available workarounds and notify the security mailing list. We update the advisory when the fix is released.
+- If the vulnerability is actively exploited, we also report it as required by the EU Cyber Resilience Act (CRA).
+
+These rules also cover vulnerabilities in third-party libraries that we assess as exploitable in OpenProject. The severity is our own assessment, as described in [Severity assessment](#severity-assessment).
 
 ## Bug bounty program
 
