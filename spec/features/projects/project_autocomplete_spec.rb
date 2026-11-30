@@ -183,7 +183,7 @@ RSpec.describe "Projects autocomplete page", :js do
 
     it "keeps the current module" do
       visit project_news_index_path(project2)
-      expect(page).to have_css(".news-menu-item.selected")
+      expect(page).to have_link("News", current: "page")
 
       retry_block do
         top_menu.toggle
@@ -193,7 +193,7 @@ RSpec.describe "Projects autocomplete page", :js do
 
       expect(page).to have_current_path(project_news_index_path(project),
                                         ignore_query: true)
-      expect(page).to have_css(".news-menu-item.selected")
+      expect(page).to have_link("News", current: "page")
     end
   end
 

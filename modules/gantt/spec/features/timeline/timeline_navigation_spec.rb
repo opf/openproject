@@ -121,8 +121,8 @@ RSpec.describe "Work package timeline navigation",
       wp_timeline.ensure_work_package_not_listed! work_package
 
       # Navigate to the WP module
-      find(".main-menu--arrow-left-to-project").click
-      page.find_test_selector("main-menu-toggler--work_packages").click
+      find(:button, accessible_name: "Go back one menu level").click
+      find(:button, accessible_name: "Open Work packages sub-menu").click
 
       # Select other query
       query_menu.search_for_item query.name
@@ -133,8 +133,8 @@ RSpec.describe "Work package timeline navigation",
       wp_table.ensure_work_package_not_listed! work_package2
 
       # Navigate to the Gantt module again
-      find(".main-menu--arrow-left-to-project").click
-      page.find_test_selector("main-menu-toggler--gantt").click
+      find(:button, accessible_name: "Go back one menu level").click
+      find(:button, accessible_name: "Open Gantt charts sub-menu").click
 
       # Select first query again
       query_menu.click_item query_tl.name
