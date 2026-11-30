@@ -1,5 +1,7 @@
 services:
   rustfs-setup:
+    profiles:
+      - s3
     image: alpine:3.22
     restart: on-failure
     networks:
@@ -19,6 +21,8 @@ services:
       - apk add --no-cache curl && exec sh /setup.sh
 
   rustfs:
+    profiles:
+      - s3
     image: rustfs/rustfs:latest
     restart: unless-stopped
     environment:

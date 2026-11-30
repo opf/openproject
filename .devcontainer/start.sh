@@ -35,6 +35,21 @@ else
   export OPENPROJECT_HOST__NAME="openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
 fi
 
+if [[ " ${PROFILES:-} " == *" s3 "* ]]; then
+  export OPENPROJECT_ATTACHMENTS__STORAGE=fog
+  export OPENPROJECT_DIRECT__UPLOADS=true
+  export OPENPROJECT_FOG_DIRECTORY="${RUSTFS_BUCKET:-openproject}"
+  export OPENPROJECT_FOG_CREDENTIALS_PROVIDER=AWS
+  export OPENPROJECT_FOG_CREDENTIALS_AWS__ACCESS__KEY__ID="${RUSTFS_ACCESS_KEY:-admin}"
+  export OPENPROJECT_FOG_CREDENTIALS_AWS__SECRET__ACCESS__KEY="${RUSTFS_SECRET_KEY:-openproject}"
+  export OPENPROJECT_FOG_CREDENTIALS_REGION=us-east-1
+  export OPENPROJECT_FOG_CREDENTIALS_HOST="s3.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
+  export OPENPROJECT_FOG_CREDENTIALS_ENDPOINT="https://s3.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
+  export OPENPROJECT_FOG_CREDENTIALS_PATH__STYLE=true
+  export OPENPROJECT_REMOTE__STORAGE__UPLOAD__HOST="s3.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
+  export OPENPROJECT_REMOTE__STORAGE__DOWNLOAD__HOST="s3.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
+fi
+
 screen -dmS backend bundle exec rails server -u puma -b 0.0.0.0
 screen -dmS frontend npm run serve
 screen -dmS worker bundle exec good_job start
