@@ -55,6 +55,12 @@ module Components
         expect(page).to have_css(dialog_css_selector)
       end
 
+      # A short wait suffices: the dialog, when it appears at all, is rendered
+      # right after the turbo request completes, not after a page navigation.
+      def open?(wait: 1)
+        page.has_css?(dialog_css_selector, wait:)
+      end
+
       def expect_descendants_choice
         within_dialog do
           expect(page).to have_text "Move all descendants too?"

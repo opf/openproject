@@ -241,7 +241,7 @@ RSpec.describe "Work package moves", :webmock, type: :rails_request do
     context "when the work package has a descendant and cross-project relations are disabled",
             with_settings: { cross_project_work_package_relations: false } do
       let!(:child) { create(:work_package, project: source, parent: work_package, type:) }
-      let(:dialog) { Capybara.string(response.body) }
+      let(:dialog) { Capybara.string(response.body[%r{<template>(.*)</template>}m, 1].to_s) }
 
       it "shows the same dialog with 'move just this work package' disabled and the info banner" do
         open_dialog(ids: [work_package.id])

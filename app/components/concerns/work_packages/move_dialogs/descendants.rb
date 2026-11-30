@@ -47,8 +47,7 @@ module WorkPackages
       def render_descendants_choice
         render(Primer::Alpha::RadioButtonGroup.new(
                  name: "move_descendants",
-                 label: description,
-                 mb: 3
+                 label: description
                )) do |group|
           group.radio_button(value: "false",
                              checked: cross_project_relations_allowed?,
