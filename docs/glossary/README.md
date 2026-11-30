@@ -148,7 +148,7 @@ Automations in OpenProject let you configure buttons that apply predefined chang
 **More information on automations in OpenProject**
 
 - [Watch a short video showing how automations work](../system-admin-guide/manage-work-packages/work-package-automations/).
-- [Read this guide on how to create automations](../system-admin-guide/manage-work-packages/work-package-automations/#create-automations).
+- [Read this guide on how to create automations](../system-admin-guide/manage-work-packages/work-package-automations/#create-an-automation).
 - [Read this blog article on how to create an intelligent workflow with custom action - explained with an example](https://www.openproject.org/blog/customize-workflows/).
 
 ### Custom field
@@ -523,7 +523,7 @@ A sprint is a time-boxed iteration used in agile project management to plan and 
 
 ### Story points
 
-Story points is a term known in Scrum. They are defined as numbers assigned to a [work package](#work-package) used to estimate (relatively) the size of the work. In OpenProject, you can add story points to work packages. [Read how to work with story points in OpenProject](../user-guide/backlogs-scrum/#story-points).
+Story points is a term known in Scrum. They are defined as numbers assigned to a [work package](#work-package) used to estimate (relatively) the size of the work. In OpenProject, you can add story points to work packages. [Read how to work with story points in OpenProject](../user-guide/backlogs-scrum/#effort-estimation).
 
 ## T
 

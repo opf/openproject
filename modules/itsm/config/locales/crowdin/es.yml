@@ -4,7 +4,7 @@ es:
     attributes:
       itsm/email_message:
         direction: Dirección
-        from_address: Desde
+        from_address: De
         journal: Journal
         message_id: Message ID
         status: Estado
@@ -13,7 +13,7 @@ es:
         recipients: Recipients
         requester_email: Requester email
         requester_name: Requester name
-        work_package: paquete de trabajo
+        work_package: Paquete de trabajo
       itsm/incoming_mailbox:
         active: Activo
         aliases: Known email addresses
