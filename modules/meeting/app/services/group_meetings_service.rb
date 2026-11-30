@@ -33,10 +33,12 @@ class GroupMeetingsService
 
   GROUPS = %i[today tomorrow this_week later].freeze
 
+  attr_reader :later_total
+
   def initialize(all_meetings, as_options: false, limit: nil)
     @all_meetings = all_meetings
     @as_options = as_options
-    @limit = @as_options ? @all_meetings.count : limit
+    @limit = limit
   end
 
   def call
@@ -58,7 +60,7 @@ class GroupMeetingsService
 
     @all_meetings
       .where(start_time: ...next_week)
-      .order(start_time: :asc)
+      .order(:start_time, :id)
       .each do |meeting|
       start_date = in_user_zone(meeting.start_time).to_date
 
@@ -75,9 +77,12 @@ class GroupMeetingsService
     end
 
     # Order of groups here affects group ordering in autocompleter
-    groups[:later] = show_more_pagination(@all_meetings
-                                            .where(start_time: next_week..)
-                                            .order(start_time: :asc), limit: @limit)
+    later = @all_meetings.where(start_time: next_week..).order(:start_time, :id)
+    if @as_options
+      groups[:later] = later.limit(SHOW_MORE_MAX_LIMIT)
+    else
+      @later_total, groups[:later] = show_more_pagination(later, limit: @limit)
+    end
 
     groups
   end

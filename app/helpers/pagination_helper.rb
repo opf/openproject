@@ -137,8 +137,12 @@ module PaginationHelper
 
   ##
   # Paginate an AR relation for the "show more" pagination functionality
-  def show_more_pagination(paginator, limit: nil, initial_limit: SHOW_MORE_DEFAULT_LIMIT)
-    paginator.paginate(page: 1, per_page: show_more_limit_param(limit:, initial_limit:))
+  def show_more_pagination(scope, limit: nil, initial_limit: SHOW_MORE_DEFAULT_LIMIT)
+    limit = show_more_limit_param(limit:, initial_limit:)
+    page = Pagy::Offset::Countless.new(page: 1, limit:)
+    records = page.records(scope)
+    total = page.next ? scope.count(:all) : records.size
+    [total, records]
   end
 
   private

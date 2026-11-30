@@ -50,6 +50,7 @@ module Meetings
     def next_count
       [
         total,
+        PaginationHelper::SHOW_MORE_MAX_LIMIT,
         count + PaginationHelper::SHOW_MORE_DEFAULT_INCREMENT
       ].min
     end

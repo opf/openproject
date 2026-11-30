@@ -31,6 +31,8 @@ module Meetings
   class TableComponent < ::OpPrimer::BorderBoxTableComponent
     options :current_project # used to determine if displaying the projects column
 
+    options :total
+
     columns :title, :start_time, :project_name, :duration, :location, :frequency
 
     mobile_columns :title, :start_time, :project_name
@@ -48,14 +50,13 @@ module Meetings
     end
 
     def has_footer?
-      model.is_a?(ActiveRecord::Relation) &&
-        (model.total_entries > model.size)
+      total && model.size < [total, PaginationHelper::SHOW_MORE_MAX_LIMIT].min
     end
 
     def footer
       render Meetings::TableFooterComponent.new(
         upcoming: options[:upcoming],
-        total: model.total_entries,
+        total:,
         count: model.size
       )
     end

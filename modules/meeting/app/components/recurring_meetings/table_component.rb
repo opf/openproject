@@ -47,7 +47,7 @@ module RecurringMeetings
     end
 
     def has_footer?
-      return false if options[:hide_footer]
+      return false if options[:hide_footer] || options[:count] >= PaginationHelper::SHOW_MORE_MAX_LIMIT
       return true if options[:max_count].nil?
 
       options[:max_count] - count > 0

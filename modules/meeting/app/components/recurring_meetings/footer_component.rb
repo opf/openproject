@@ -44,7 +44,7 @@ module RecurringMeetings
     end
 
     def next_count
-      @current_count + PaginationHelper::SHOW_MORE_DEFAULT_INCREMENT
+      [@current_count + PaginationHelper::SHOW_MORE_DEFAULT_INCREMENT, PaginationHelper::SHOW_MORE_MAX_LIMIT].min
     end
 
     def label

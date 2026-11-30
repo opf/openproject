@@ -3,5 +3,10 @@
 <% end %>
 <% each_present_group do |key, meetings, mt| %>
   <%= render(Primer::OpenProject::Heading.new(tag: :h3, mb: 3, mt:)) { I18n.t("label_meeting_index_#{key}") } %>
-  <%= render Meetings::TableComponent.new(rows: meetings, current_project: @project, test_selector: "meetings-table-#{key}") %>
+  <%= render Meetings::TableComponent.new(
+        rows: meetings,
+        total: key == :later ? @later_total : nil,
+        current_project: @project,
+        test_selector: "meetings-table-#{key}"
+      ) %>
 <% end %>
