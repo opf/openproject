@@ -750,27 +750,6 @@ DECLARE affected bigint;
 BEGIN
   PERFORM pg_temp.delete_all(table_name) FROM table_manifest WHERE treatment = 'delete' ORDER BY table_name;
 
-  DELETE FROM settings WHERE name IN (
-    'collaborative_editing_hocuspocus_secret',
-    'consent_decline_mail',
-    'hashed_token_pepper',
-    'health_checks_authentication_password',
-    'mail_handler_api_key',
-    'mail_handler_body_delimiter_regex',
-    'plugin_openproject_auth_saml',
-    'plugin_openproject_github_integration',
-    'plugin_openproject_gitlab_integration',
-    'plugin_openproject_openid_connect',
-    'plugin_openproject_recaptcha',
-    'plugin_openproject_slack',
-    'plugin_openproject_two_factor_authentication',
-    'seed_admin_user_password',
-    'seed_enterprise_token',
-    'smtp_password',
-    'smtp_user_name',
-    'sys_api_key'
-  );
-
   DELETE FROM rates WHERE type IN ('HourlyRate', 'DefaultHourlyRate');
   GET DIAGNOSTICS affected = ROW_COUNT;
   RAISE NOTICE 'Deleted hourly rates: %', affected;
@@ -841,6 +820,36 @@ fi
 
 
 echo_header "ANONYMIZING DATA"
+
+psql_work --set ON_ERROR_STOP=1 <<'SQL'
+DELETE FROM settings WHERE name IN (
+  'appsignal_frontend_key',
+  'collaborative_editing_hocuspocus_secret',
+  'consent_decline_mail',
+  'database_cipher_key',
+  'database_encryption_key',
+  'database_encryption_previous_key',
+  'good_job_engine_basic_auth',
+  'hashed_token_pepper',
+  'health_checks_authentication_password',
+  'mail_handler_api_key',
+  'mail_handler_body_delimiter_regex',
+  'plugin_openproject_auth_saml',
+  'plugin_openproject_github_integration',
+  'plugin_openproject_gitlab_integration',
+  'plugin_openproject_openid_connect',
+  'plugin_openproject_recaptcha',
+  'plugin_openproject_slack',
+  'plugin_openproject_two_factor_authentication',
+  'seed_admin_user_password',
+  'seed_enterprise_token',
+  'smtp_password',
+  'smtp_user_name',
+  'sys_api_key',
+  'web_push_vapid_private_key'
+);
+SQL
+
 cleanup_sql_file=$(mktemp /tmp/cleanup.sql.XXXXXX)
 
 cat <<SQL > "$cleanup_sql_file"
