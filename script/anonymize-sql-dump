@@ -823,8 +823,10 @@ echo_header "ANONYMIZING DATA"
 
 psql_work --set ON_ERROR_STOP=1 <<'SQL'
 DELETE FROM settings WHERE name IN (
+  'appsignal_frontend_key',
   'collaborative_editing_hocuspocus_secret',
   'consent_decline_mail',
+  'good_job_engine_basic_auth',
   'hashed_token_pepper',
   'health_checks_authentication_password',
   'mail_handler_api_key',
@@ -840,7 +842,8 @@ DELETE FROM settings WHERE name IN (
   'seed_enterprise_token',
   'smtp_password',
   'smtp_user_name',
-  'sys_api_key'
+  'sys_api_key',
+  'web_push_vapid_private_key'
 );
 SQL
 
