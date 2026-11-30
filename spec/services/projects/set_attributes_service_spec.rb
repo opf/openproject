@@ -293,6 +293,36 @@ RSpec.describe Projects::SetAttributesService, type: :model do
         end
       end
 
+      describe "internal comments default value" do
+        it "enables internal comments" do
+          expect(subject.result.enabled_internal_comments).to be true
+        end
+
+        context "with internal comments explicitly disabled" do
+          let(:call_attributes) { { enabled_internal_comments: false } }
+
+          it "keeps internal comments disabled" do
+            expect(subject.result.enabled_internal_comments).to be false
+          end
+        end
+
+        context "with settings copied from a project template" do
+          let(:call_attributes) { { settings: { "enabled_internal_comments" => false } } }
+
+          it "keeps the template setting" do
+            expect(subject.result.enabled_internal_comments).to be false
+          end
+
+          context "when the template has never enabled internal comments" do
+            let(:call_attributes) { { settings: {} } }
+
+            it "leaves internal comments disabled" do
+              expect(subject.result.enabled_internal_comments).to be_nil
+            end
+          end
+        end
+      end
+
       describe "project status" do
         context "with valid status attributes" do
           let(:status_code) { "on_track" }
