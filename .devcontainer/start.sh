@@ -6,10 +6,29 @@ export OPENPROJECT_HOST__NAME=openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhos
 
 OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST=""
 for NAME in traefik keycloak hocuspocus squashtm s3 s3console; do
-  OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST="$(getent ahosts "${NAME}.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}" | cut -f 1 -d ' ' | uniq)
+  set +e
+  HOST=$(getent ahosts "${NAME}.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}" | cut -f 1 -d ' ' | uniq)
+  if [ -n "${HOST}" ]; then
+    OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST="${HOST}
 ${OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST}"
+  fi
+  set -e
 done
-OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST="$(echo "${OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST}" | sort | uniq)"
+export OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST="$(echo "${OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST}" | sort | uniq)"
+
+set +e
+TRAEFIK_HOST=$(getent hosts traefik.${OPENPROJECT_DOCKER_DEV_TLD:-localhost} 2>/dev/null | cut -f 1 -d ' ')
+set -e
+if [ "${TRAEFIK_HOST}" = "::1" -o "${TRAEFIK_HOST}" = "127.0.0.1" ]; then
+  export OPENPROJECT_CLI_PROXY="http://openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}:4200"
+  export PROTOCOL=http
+  export USER_PORT=":3000"
+else
+  export OPENPROJECT_CLI_PROXY="https://openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
+  export OPENPROJECT_HTTPS=true
+  export PROTOCOL=https
+  export USER_PORT=""
+fi
 
 screen -dmS backend bundle exec rails server -u puma -b 0.0.0.0
 screen -dmS frontend npm run serve
@@ -37,7 +56,7 @@ cat <<EOF
 
 You can then open OpenProject in your browser:
 
-    https://openproject.localhost
+    ${PROTOCOL}://openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}${USER_PORT}
 
 You will get a certificate warning on this host, that is normal.
 
