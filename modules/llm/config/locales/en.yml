@@ -98,6 +98,10 @@ en:
             llm_model_id:
               locked_while_indexing: "cannot be changed while the semantic index is being indexed."
               not_offered: "is not an embedding model offered by any inference provider."
+    models:
+      inference_provider:
+        one: "Inference provider"
+        other: "Inference providers"
   admin:
     inference_providers:
       form:
