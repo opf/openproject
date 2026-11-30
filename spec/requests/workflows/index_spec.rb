@@ -113,6 +113,16 @@ RSpec.describe "Workflows index", :skip_csrf, type: :rails_request do
     expect(row_for("Standard flow")).to have_no_text("Created in")
   end
 
+  it "replaces the filtered results on a stale Turbo page", with_settings: { per_page_options: "1" } do
+    get workflows_path(page: 9, filters: 'name ~ "Standard"'), as: :turbo_stream
+
+    expect(response).to have_http_status(:ok)
+    fragment = Nokogiri::HTML.fragment(response.body)
+    results = fragment.at_css('turbo-stream[action="update"]')
+    expect(results.text).to include("Standard flow", "(1 - 1/1)")
+    expect(results.css(".Box-row").size).to eq(1)
+  end
+
   describe "filtering" do
     it "answers a turbo stream replacing the results" do
       create(:named_workflow, name: "Spare flow")

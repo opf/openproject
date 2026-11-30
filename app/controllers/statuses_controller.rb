@@ -40,8 +40,8 @@ class StatusesController < ApplicationController
 
   def index
     @query = load_query
-    @statuses = paginated_statuses
-    @page_args = page_args
+    @pagination, @statuses = paginated_statuses
+    @page_args = page_args(@pagination.page)
   end
 
   def new
@@ -110,7 +110,8 @@ class StatusesController < ApplicationController
   end
 
   def index_component
-    Statuses::IndexComponent.new(statuses: paginated_statuses, query: @query, page_args:)
+    pagination, statuses = paginated_statuses
+    Statuses::IndexComponent.new(statuses:, pagination:, query: @query, page_args: page_args(pagination.page))
   end
 
   def load_query
@@ -118,11 +119,11 @@ class StatusesController < ApplicationController
   end
 
   def paginated_statuses
-    @query.results.page(page_param).per_page(per_page_param)
+    paginate_scope(@query.results, recover_last_page: true)
   end
 
-  def page_args
-    { page: page_param, per_page: per_page_param }
+  def page_args(page)
+    { page:, per_page: per_page_param }
   end
 
   def move_in_direction(status)
@@ -144,10 +145,10 @@ class StatusesController < ApplicationController
   end
 
   def move_to_page_start(status)
-    statuses = Status.page(page_param).per_page(per_page_param)
+    statuses = page_scope_without_count(Status.all)
     return false if statuses.empty?
 
-    prev_id = Status.offset(statuses.offset - 1).pick(:id)
+    prev_id = Status.offset(statuses.offset_value - 1).pick(:id)
     status.move_after_anchor(prev_id, scope: Status.all)
   end
 

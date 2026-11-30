@@ -34,8 +34,9 @@ module Wikis
 
       alias_method :wiki_pages, :model
 
-      def initialize(wiki_pages:)
+      def initialize(wiki_pages:, pagination:)
         super(wiki_pages)
+        @pagination = pagination
       end
     end
   end

@@ -68,6 +68,18 @@ RSpec.describe "Cost type projects activation", :js do
     expect(CostTypesProject.where(cost_type:, project:)).not_to exist
   end
 
+  it "keeps page two on the project removal action", with_settings: { per_page_options: "1" } do
+    other = create(:project, name: "Beta")
+    [project, other].each { |item| CostTypesProject.create!(cost_type:, project: item) }
+    visit admin_cost_type_projects_path(cost_type, page: 2)
+
+    row = find("#admin-cost-types-cost-type-projects-row-component-project-#{other.id}")
+    row.hover
+    row.find("[data-test-selector='project-list-row--action-menu'] button").click
+    action = admin_cost_type_project_path(cost_type, cost_types_project: { project_id: other.id }, page: 2)
+    expect(page).to have_link("Remove from project", href: action)
+  end
+
   it_behaves_like "a fill-in project autocompleter searchable by identifier" do
     let(:target_project) { create(:project, name: "Searched Cost Project", identifier: "searched-cost-project") }
     let(:control_project) { create(:project, name: "Unrelated Cost Project", identifier: "unrelated-cost-project") }

@@ -59,6 +59,15 @@ RSpec.describe "Admin work package custom field projects", :skip_csrf, type: :ra
       login_as(admin)
     end
 
+    it "shows the second matching project in the frame", with_settings: { per_page_options: "1" } do
+      last = create(:project, name: "Zebra", types: [feature])
+      get projects_path, params: { page: 2 }, headers: { "Turbo-Frame" => "custom-field-projects-list" }
+
+      expect(page).to have_test_selector("custom-field-projects-row-#{last.id}")
+      expect(page).to have_no_test_selector("custom-field-projects-row-#{using_project.id}")
+      expect(page).to have_css(".op-pagination--range", text: "(2 - 2/2)")
+    end
+
     context "with project-specific values enabled" do
       before do
         create(:project_specific_value_restriction, project: using_project,

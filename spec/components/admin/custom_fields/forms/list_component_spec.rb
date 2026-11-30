@@ -34,7 +34,8 @@ RSpec.describe Admin::CustomFields::Forms::ListComponent, type: :component do
 
   def render_list(forms, filtered: false)
     with_request_url "/admin/settings/work_package_custom_fields/1/forms" do
-      render_inline(described_class.new(forms:, filtered:))
+      pagination = Pagy::Offset.new(count: forms.size, limit: 20)
+      render_inline(described_class.new(forms:, pagination:, filtered:))
     end
   end
 
@@ -42,7 +43,7 @@ RSpec.describe Admin::CustomFields::Forms::ListComponent, type: :component do
     shared_let(:form) { create(:form_configuration, name: "Hardware form", description: "For hardware") }
 
     it "links the form name to its edit page and renders its description" do
-      rendered = render_list(FormConfiguration.where(id: form.id).page(1).per_page(20))
+      rendered = render_list(FormConfiguration.where(id: form.id))
 
       expect(rendered).to have_link("Hardware form", href: edit_form_configuration_path(form))
       expect(rendered).to have_text("For hardware")

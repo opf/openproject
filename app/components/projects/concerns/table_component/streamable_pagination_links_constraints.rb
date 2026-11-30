@@ -32,7 +32,7 @@ module Projects
     module TableComponent
       module StreamablePaginationLinksConstraints
         # @override optional_pagination_options are passed to the pagination_options
-        # which are passed to #pagination_links_full in pagination_helper.rb
+        # which are passed to #pagy_pagination_links in pagination_helper.rb
         #
         # In Turbo streamable components, we need to be able to specify the url_for(action:) so that links are
         # generated in the context of the component index action, instead of any turbo stream actions performing

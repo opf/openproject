@@ -43,6 +43,25 @@ RSpec.describe "Recurring meetings index",
   end
 
   context "when user has permissions to access" do
+    it "rejects a negative limit" do
+      get project_recurring_meetings_path(project, limit: -1)
+
+      expect(response).to have_http_status(:bad_request)
+    end
+
+    it "retains the first five series when showing the rest" do
+      others = create_list(:recurring_meeting, 5, project:, author: user)
+      get project_recurring_meetings_path(project)
+
+      expect(page).to have_link(series.title, href: project_recurring_meeting_path(project, series))
+      expect(page).to have_no_link(others.last.title, href: project_recurring_meeting_path(project, others.last))
+      get page.find_link("Show more")[:href]
+      [series, *others].each do |meeting|
+        expect(page).to have_link(meeting.title, href: project_recurring_meeting_path(project, meeting))
+      end
+      expect(page).to have_no_link("Show more")
+    end
+
     it "does not show the recurring meetings" do
       get recurring_meetings_path
       expect(response).to have_http_status(:ok)

@@ -351,7 +351,7 @@ module Projects
     end
 
     def current_page
-      table.model.current_page.to_s
+      table.pagination.page.to_s
     end
   end
 end

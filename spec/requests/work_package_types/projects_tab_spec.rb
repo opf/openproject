@@ -81,6 +81,25 @@ RSpec.describe "Work package type projects tab", :skip_csrf, type: :rails_reques
   end
 
   describe "a page past the last one", with_settings: { per_page_options: "1, 100" } do
+    it "recovers inside the frame after the last matching projects are removed" do
+      filter = variant_filter(hardware, firmware)
+      path = edit_type_projects_path(type_id: type.id, page: 2, filters: filter)
+      get path
+      expect(page).to have_css(".op-pagination--range", text: "(2 - 2/2)")
+
+      on_firmware.project_types.destroy_all
+      get path
+      frame = page.find("turbo-frame#type-configuration-frame")
+      expect(frame).to have_css("#project-table", text: on_hardware.name)
+      expect(frame).to have_css(".op-pagination--range", text: "(1 - 1/1)")
+
+      on_hardware.project_types.destroy_all
+      get path
+      expect(page).to have_css("turbo-frame#type-configuration-frame #project-table")
+      expect(listed).to be_empty
+      expect(page).to have_no_css(".op-pagination--range")
+    end
+
     it "shows the last page instead" do
       get edit_type_projects_path(type_id: type.id, per_page: 1, page: 9)
 

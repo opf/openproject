@@ -35,8 +35,8 @@ module Admin
         main_column :type_or_variant
         mobile_labels :form
 
-        def initialize(rows:, filtered: false)
-          super(rows:)
+        def initialize(rows:, filtered: false, pagination: nil)
+          super(rows:, pagination:)
 
           @filtered = filtered
         end

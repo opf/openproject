@@ -47,6 +47,12 @@ RSpec.describe Meetings::TableComponent, type: :component do
     include_examples "rendering Border Box Grid mobile heading", text: "Meetings"
   end
 
+  it "hides Show more once the visible prefix reaches the cap" do
+    table = described_class.new(rows: Array.new(1000), total: 1001)
+
+    expect(table).not_to have_footer
+  end
+
   context "with no meetings" do
     let(:meetings) { create_list(:meeting, 0) }
 

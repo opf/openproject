@@ -32,5 +32,5 @@ See COPYRIGHT and LICENSE files for more details.
 <% if @recurring_meetings.empty? -%>
   <%= no_results_box %>
 <% else -%>
-  <%= render Meetings::TableComponent.new(rows: @recurring_meetings, current_project: @project) %>
+  <%= render Meetings::TableComponent.new(rows: @recurring_meetings, total: @total, current_project: @project) %>
 <% end -%>

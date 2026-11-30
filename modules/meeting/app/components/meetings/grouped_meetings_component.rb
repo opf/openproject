@@ -29,10 +29,11 @@
 
 module Meetings
   class GroupedMeetingsComponent < ApplicationComponent
-    def initialize(grouped_meetings:, project:)
+    def initialize(grouped_meetings:, later_total:, project:)
       super()
       @grouped_meetings = grouped_meetings
       @project = project
+      @later_total = later_total
     end
 
     def blank_slate?

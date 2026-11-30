@@ -58,6 +58,8 @@ class MeetingsController < ApplicationController
   menu_item :new_meeting, only: %i[new create]
 
   def index # rubocop:disable Metrics/AbcSize
+    return head :bad_request if params[:limit].to_i.negative?
+
     load_meetings
 
     respond_to do |format|
@@ -71,12 +73,13 @@ class MeetingsController < ApplicationController
           method: "morph"
         )
 
-        current_url = url_for(params.permit(:controller, :action, :filters, :project_id, :sortBy, :upcoming))
+        current_url = url_for(params.permit(:controller, :action, :filters, :project_id, :sortBy, :upcoming, :limit))
         turbo_streams << turbo_stream.replace(
           "meetings-index-results",
           Meetings::IndexResultsComponent.new(
             grouped_meetings: @grouped_meetings,
             meetings: @meetings,
+            total: @total,
             project: @project,
             upcoming: params[:upcoming]
           )
@@ -492,13 +495,11 @@ class MeetingsController < ApplicationController
     time_filter = @query.find_active_filter(:time)
     # We group meetings into individual groups, but only for upcoming meetings
     if time_filter&.past?
-      @meetings = show_more_pagination(@query.results, limit: params[:limit],
-                                                       initial_limit: SHOW_MORE_PAST_DEFAULT_LIMIT)
+      @total, @meetings = show_more_pagination(@query.results, limit: params[:limit], initial_limit: SHOW_MORE_PAST_DEFAULT_LIMIT)
     else
       service = ::GroupMeetingsService.new(@query.results, limit: params[:limit])
-      call = service.call
-
-      @grouped_meetings = call.result
+      @grouped_meetings = service.call.result
+      @total = service.later_total
     end
   end
 

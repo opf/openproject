@@ -72,6 +72,13 @@ RSpec.describe "Recurring meetings show",
       expect(response).to redirect_to(project_recurring_meeting_path(project, recurring_meeting))
     end
 
+    it "keeps the planned list empty for a negative limit on a series with no open occurrences" do
+      get project_recurring_meeting_path(project, recurring_meeting, limit: -1)
+
+      expect(response).to have_http_status(:ok)
+      expect(page.find("[data-test-selector='planned-table']")).to have_text(I18n.t("recurring_meeting.planned.blankslate.title"))
+    end
+
     it "shows project recurring meetings" do
       get project_recurring_meeting_path(project, recurring_meeting)
       expect(response).to have_http_status(:ok)

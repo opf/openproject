@@ -43,6 +43,16 @@ RSpec.describe "Forms index", :skip_csrf, type: :rails_request do
 
   before { login_as admin }
 
+  it "replaces the filtered results on a stale Turbo page", with_settings: { per_page_options: "1" } do
+    get form_configurations_path(page: 9, filters: 'name ~ "Standard"'), as: :turbo_stream
+
+    expect(response).to have_http_status(:ok)
+    fragment = Nokogiri::HTML.fragment(response.body)
+    results = fragment.at_css('turbo-stream[action="update"]')
+    expect(results.text).to include("Standard form", "(1 - 1/1)")
+    expect(results.css(".Box-row").size).to eq(1)
+  end
+
   describe "filtering" do
     it "keeps only forms active in no project when the project filter is empty" do
       spare = create(:type, name: "Spare type")

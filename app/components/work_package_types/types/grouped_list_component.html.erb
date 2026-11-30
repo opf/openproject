@@ -120,8 +120,8 @@ See COPYRIGHT and LICENSE files for more details.
       <% end %>
     <% end %>
   <% end %>
-  <%= helpers.pagination_links_full(
-        types,
+  <%= helpers.pagy_pagination_links(
+        @pagination, types,
         params: { controller: "/work_package_types/types", action: "index", id: nil, **context_args }
       ) %>
 <% end %>
