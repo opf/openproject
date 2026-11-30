@@ -74,13 +74,29 @@ RSpec.describe WorkPackageEmbedding do
     let(:semantic_index) { create(:semantic_index) }
     let(:vector) { described_class.vector_literal([0.1, 0.2, 0.3]) }
 
-    it "applies the distance threshold outside the ORDER BY distance + LIMIT query that uses the HNSW index" do
-      sql = described_class.work_package_ids_within_search_distance_sql(vector,
-                                                                        semantic_index_id: semantic_index.id,
-                                                                        work_packages: WorkPackage.all,
-                                                                        limit: 10)
+    let(:sql) do
+      described_class.work_package_ids_within_search_distance_sql(vector,
+                                                                  semantic_index_id: semantic_index.id,
+                                                                  work_packages: WorkPackage.all,
+                                                                  limit: 10)
+    end
 
+    it "applies the distance threshold outside the ORDER BY distance + LIMIT query that uses the HNSW index" do
       expect(sql).to match(/AS MATERIALIZED \(.*ORDER BY distance LIMIT 10\) SELECT .* WHERE distance < /)
+    end
+
+    it "sorts the nearest work packages strictly by distance" do
+      expect(sql).to end_with("ORDER BY distance + 0")
+    end
+  end
+
+  describe ".with_iterative_index_scan" do
+    it "scans the HNSW index iteratively within the block" do
+      setting = described_class.with_iterative_index_scan do
+        described_class.connection.select_value("SHOW hnsw.iterative_scan")
+      end
+
+      expect(setting).to eq("relaxed_order")
     end
   end
 end

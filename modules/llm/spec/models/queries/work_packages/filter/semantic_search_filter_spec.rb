@@ -87,6 +87,14 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticSearchFilter do
         .with(anything, hash_including(limit: WorkPackageEmbedding::SEARCH_LIMIT, semantic_index_id: semantic_index.id))
     end
 
+    it "scans the HNSW index iteratively" do
+      allow(WorkPackageEmbedding).to receive(:with_iterative_index_scan).and_call_original
+
+      instance.where
+
+      expect(WorkPackageEmbedding).to have_received(:with_iterative_index_scan)
+    end
+
     it "matches nothing when the query cannot be embedded" do
       allow(Llm::WorkPackages::SemanticSearch).to receive(:query_vector).and_return(nil)
 
