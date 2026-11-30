@@ -31,6 +31,7 @@ class MeetingAgendaItem::MeetingForm < ApplicationForm
   include Redmine::I18n
 
   form do |agenda_item_form|
+    options = meeting_options
     agenda_item_form.autocompleter(
       name: :meeting_id,
       required: true,
@@ -40,7 +41,7 @@ class MeetingAgendaItem::MeetingForm < ApplicationForm
       autocomplete_options: {
         component: "opce-meeting-autocompleter",
         hiddenFieldAction: "change->refresh-on-form-changes#triggerTurboStream",
-        items: meeting_options,
+        items: options,
         group_by: "group_label",
         focus_directly: true,
         defaultData: false,
@@ -48,7 +49,7 @@ class MeetingAgendaItem::MeetingForm < ApplicationForm
         bindValue: "id",
         multiple: false,
         append_to: append_to_container,
-        model: meeting_options.detect { |option| option[:id] == model.meeting_id },
+        model: options.detect { |option| option[:id] == model.meeting_id },
         inputValue: model.meeting_id,
         virtualScroll: false
       }

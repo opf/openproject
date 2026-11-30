@@ -59,6 +59,12 @@ RSpec.describe RecurringMeetings::TableComponent, type: :component do
     include_examples "rendering Border Box Grid mobile heading", text: "Recurring meetings"
   end
 
+  it "stops offering more occurrences at the cap, even for an endless series" do
+    table = described_class.new(recurring_meeting:, rows: [], count: 1000, direction:, max_count: nil)
+
+    expect(table).not_to have_footer
+  end
+
   context "with no recurring meetings" do
     let(:count) { 0 }
 
