@@ -27,7 +27,6 @@
 
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, forwardRef, HostBinding, Input, Output, ViewChild, inject } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { populateInputsFromDataset } from 'core-app/shared/components/dataset-inputs';
 
 export type SpotSwitchState = boolean;
 
@@ -78,10 +77,6 @@ export class SpotSwitchComponent implements ControlValueAccessor {
    * Emits when the checked state changes.
    */
   @Output() checkedChange = new EventEmitter<boolean>();
-
-  constructor() {
-    populateInputsFromDataset(this);
-  }
 
   onStateChange():void {
     const value = this.input.nativeElement.checked;
