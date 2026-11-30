@@ -47,11 +47,12 @@
     .work-packages-split-view--tabletimeline-footer
       margin-left: 20px
 
-[data-name="bim"] .main-menu--children
-  overflow-x: hidden !important
+.op-main-menu-panel[data-name="ifc_models"]:not([hidden])
+  overflow-x: hidden
+  overflow-y: auto
 
-[data-name="ifc_viewer_panels"]
-  height: initial !important
+  > turbo-frame
+    flex: 0 1 auto
 
 // -------------------------- XEOKIT specific rules for BUTTONS --------------------------
 .xeokit-btn-group
