@@ -31,6 +31,7 @@ module MeetingAgendaItems
   class ItemComponent::EditComponent < ApplicationComponent
     include ApplicationHelper
     include OpPrimer::ComponentHelpers
+    include MeetingAgendaItems::SortableItem
 
     def initialize(meeting_agenda_item:,
                    display_notes_input: nil,
@@ -48,7 +49,7 @@ module MeetingAgendaItems
     end
 
     def call
-      render(Primer::Box.new(pl: 3)) do
+      render(Primer::Box.new(pl: 3, data: sortable_item_data(mobility: "fixed"))) do
         render(
           MeetingAgendaItems::FormComponent.new(
             meeting: @meeting_agenda_item.meeting,

@@ -33,80 +33,105 @@ module MeetingAgendaItems
 
     attr_reader :user
 
-    def initialize(user:, meeting_agenda_item:)
+    def initialize(user:, meeting_agenda_item:, page_meeting:)
       super()
       @user = user
       @meeting_agenda_item = meeting_agenda_item
-      @meeting = meeting_agenda_item.meeting
+      @page_meeting = page_meeting
       @old_section = meeting_agenda_item.meeting_section
     end
 
     def perform
-      service_call = validate_permission
-      service_call = validate_meeting_existence if service_call.success?
-      service_call = validate_meeting_agenda_item_editable if service_call.success?
-      service_call = validate_manual_ordering if service_call.success?
+      service_call = validate_drop
+      return service_call if service_call.failure?
 
-      service_call = perform_drop(service_call, params) if service_call.success?
+      service_call = perform_drop
+      return service_call if service_call.failure?
 
-      if service_call.success?
-        journalize_move_on_work_package
-        journalize_meetings
-      end
-
-      # after_perform(service_call) if service_call.success? # TODO properly integrate after_perform_hook
-
-      service_call
-    end
-
-    def validate_permission
-      if @user.allowed_in_project?(:manage_agendas, @meeting.project)
-        ServiceResult.success
-      else
-        ServiceResult.failure(errors: { base: :error_unauthorized })
-      end
-    end
-
-    def validate_meeting_existence
-      if @meeting.present?
-        ServiceResult.success
-      else
-        ServiceResult.failure(errors: { base: :does_not_exist })
-      end
-    end
-
-    def validate_meeting_agenda_item_editable
-      if @meeting_agenda_item.editable?
-        ServiceResult.success
-      else
-        ServiceResult.failure(errors: { base: :error_unauthorized })
-      end
-    end
-
-    def perform_drop(service_call, params)
-      begin
-        section_changed, current_section, old_section = check_and_update_section_if_changed(params)
-        update_position(params[:position]&.to_i)
-
-        service_call.success = true
-        service_call.result = { section_changed:, current_section:, old_section: }
-      rescue StandardError => e
-        service_call.success = false
-        service_call.errors.add(:base, e.message)
-      end
+      journalize_move_on_work_package
+      journalize_meetings
 
       service_call
     end
 
     private
 
-    def validate_manual_ordering
-      if @meeting_agenda_item.vote_based_ordering? && params[:target_id].to_i == @meeting_agenda_item.meeting_section_id
-        @meeting_agenda_item.errors.add :base, I18n.t("meeting.agenda_sorting.manual_order_disabled")
-        ServiceResult.failure(result: @meeting_agenda_item, errors: @meeting_agenda_item.errors)
-      else
-        ServiceResult.success
+    def validate_drop
+      refusal = refusal_message
+      refusal ? failure(refusal) : ServiceResult.success
+    end
+
+    def refusal_message
+      return :error_unauthorized unless @user.allowed_in_project?(:manage_agendas, @page_meeting.project)
+      return I18n.t(:error_invalid_list_move_anchor) unless target_section && valid_anchor?
+      return I18n.t(:text_agenda_item_not_editable_anymore) unless editable?
+
+      I18n.t("meeting.agenda_sorting.manual_order_disabled") if reorders_vote_sorted_item?
+    end
+
+    def editable?
+      @meeting_agenda_item.editable? && target_section.editable?
+    end
+
+    def reorders_vote_sorted_item?
+      @meeting_agenda_item.vote_based_ordering? && !section_changed?
+    end
+
+    def perform_drop
+      moved = MeetingSection.transaction do
+        lock_sections
+        move_to_target_section if section_changed?
+        move_after_anchor || raise(ActiveRecord::Rollback)
       end
+
+      return failure(I18n.t(:error_invalid_list_move_anchor)) unless moved
+
+      ServiceResult.success(result: { section_changed: section_changed?,
+                                      current_section: target_section,
+                                      old_section: @old_section })
+    rescue ActiveRecord::RecordInvalid => e
+      failure(e.record.errors.full_messages.to_sentence)
+    end
+
+    def lock_sections
+      MeetingSection.where(id: [@old_section.id, target_section.id]).order(:id).lock.load
+    end
+
+    def move_to_target_section
+      @meeting_agenda_item.remove_from_list
+      @meeting_agenda_item.update!(meeting_section: target_section)
+    end
+
+    def move_after_anchor
+      return true if @meeting_agenda_item.vote_based_ordering?
+
+      @meeting_agenda_item.move_after_anchor(params[:prev_id], scope: target_section.agenda_items)
+    end
+
+    def valid_anchor?
+      prev_id = params[:prev_id]
+      return true if prev_id.nil? || prev_id == ""
+
+      anchor_id = Lists::MoveAfterAnchor.canonical_id(prev_id)
+      anchor_id.present? &&
+        anchor_id != @meeting_agenda_item.id &&
+        target_section.agenda_items.exists?(id: anchor_id)
+    end
+
+    def section_changed?
+      target_section.id != @old_section.id
+    end
+
+    def target_section
+      return @target_section if defined?(@target_section)
+
+      id = Lists::MoveAfterAnchor.canonical_id(params[:list_id])
+      @target_section = id && (@page_meeting.sections.find_by(id:) || backlog_with_id(id))
+    end
+
+    def backlog_with_id(id)
+      backlog = @page_meeting.backlog
+      backlog if backlog&.id == id
     end
 
     def journalize_meetings
@@ -123,47 +148,10 @@ module MeetingAgendaItems
                              Journal::CausedByMeetingAgendaItemMoved.new(destination, source_meeting:))
     end
 
-    def check_and_update_section_if_changed(params)
-      current_section = @meeting_agenda_item.meeting_section
-      new_section_id = params[:target_id]&.to_i
-
-      if current_section.id != new_section_id
-        old_section = current_section
-        current_section = update_section(new_section_id)
-        return [true, current_section, old_section]
+    def failure(message)
+      ServiceResult.failure(result: @meeting_agenda_item).tap do |call|
+        call.errors.add(:base, message)
       end
-
-      [false, current_section, nil]
-    end
-
-    def update_section(new_section_id)
-      target_section(new_section_id).tap do |new_section|
-        @meeting_agenda_item.remove_from_list
-        @meeting_agenda_item.update(meeting_section: new_section)
-      end
-    end
-
-    def update_position(new_position)
-      return if @meeting_agenda_item.vote_based_ordering?
-
-      @meeting_agenda_item.insert_at(new_position)
-    end
-
-    def target_section(new_section_id)
-      # allows from backlog to current meeting
-      target_section = if @meeting.recurring? && @old_section.backlog? && @meeting.backlog == @old_section
-                         MeetingSection
-                         .joins(:meeting)
-                         .where(meetings: { recurring_meeting_id: @meeting.recurring_meeting_id })
-                         .find_by(id: new_section_id)
-                       end
-
-      # allows from current meeting to backlog
-      if @meeting.backlog&.id == new_section_id.to_i
-        target_section ||= @meeting.backlog
-      end
-
-      target_section || @meeting.sections.find(new_section_id)
     end
   end
 end

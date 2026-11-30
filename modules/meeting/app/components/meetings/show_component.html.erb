@@ -6,8 +6,8 @@
 
     show_page.with_row do
       render(Primer::Alpha::Layout.new(stacking_breakpoint: :md)) do |content|
-        content.with_main(classes: "dragula-container") do
-          flex_layout do |agenda|
+        content.with_main do
+          flex_layout(id: AGENDA_ID, data: agenda_data_attributes) do |agenda|
             agenda.with_row do
               render(MeetingAgendaItems::ListComponent.new(meeting: @meeting))
             end

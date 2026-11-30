@@ -32,14 +32,15 @@ module MeetingSections
     include ApplicationHelper
     include OpPrimer::ComponentHelpers
     include OpTurbo::Streamable
+    include SortableLists::MoveMenu
 
-    def initialize(meeting_section:, state: :show, first_and_last: [])
+    def initialize(meeting_section:, state: :show, multiple_sections: nil)
       super
 
       @meeting_section = meeting_section
       @meeting_agenda_items = meeting_section.agenda_items
-      @first_and_last = first_and_last
       @state = state
+      @multiple_sections = multiple_sections
     end
 
     private
@@ -58,51 +59,29 @@ module MeetingSections
       @meeting_section.agenda_editable?
     end
 
-    def first?
-      @first ||=
-        if @first_and_last.first
-          @first_and_last.first == @meeting_section
-        else
-          @meeting_section.first?
-        end
+    def movable?
+      @multiple_sections = @meeting_section.meeting.sections.many? if @multiple_sections.nil?
+      @multiple_sections
     end
 
-    def last?
-      @last ||=
-        if @first_and_last.last
-          @first_and_last.last == @meeting_section
-        else
-          @meeting_section.last?
-        end
+    def drag_handle
+      render(
+        Primer::OpenProject::DragHandle.new(
+          classes: "handle",
+          data: { sortable_lists__item_target: "handle", test_selector: "meeting-section-drag-handle" }
+        )
+      )
     end
 
-    def move_actions(menu)
-      unless first?
-        move_action_item(menu, :highest, t("label_agenda_item_move_to_top"),
-                         "move-to-top")
-        move_action_item(menu, :higher, t("label_agenda_item_move_up"), "chevron-up")
-      end
-      unless last?
-        move_action_item(menu, :lower, t("label_agenda_item_move_down"),
-                         "chevron-down")
-        move_action_item(menu, :lowest, t("label_agenda_item_move_to_bottom"),
-                         "move-to-bottom")
-      end
-    end
-
-    def move_action_item(menu, move_to, label_text, icon)
-      menu.with_item(label: label_text,
-                     tag: :button,
-                     content_arguments: { data: {
-                       action: "click->meetings--submit#intercept",
-                       href: move_project_meeting_section_path(@meeting_section.meeting.project,
-                                                               @meeting_section.meeting,
-                                                               @meeting_section,
-                                                               move_to:),
-                       test_selector: "meeting-section-move-#{move_to}"
-                     } }) do |item|
-        item.with_leading_visual_icon(icon:)
-      end
+    def edit_form_data
+      {
+        controller: "meetings--section-form scroll-into-view",
+        "meetings--section-form-cancel-url-value": cancel_edit_project_meeting_section_path(
+          @meeting_section.meeting.project,
+          @meeting_section.meeting,
+          @meeting_section
+        )
+      }
     end
 
     def edit_action_item(menu)

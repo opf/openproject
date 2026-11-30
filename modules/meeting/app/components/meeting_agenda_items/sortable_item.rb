@@ -27,25 +27,26 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module MeetingSections
-  class MoveContract < BaseContract
-    attribute :meeting, writable: false
+module MeetingAgendaItems
+  module SortableItem
+    private
 
-    validate :user_allowed_to_edit
+    def sortable_item?
+      return false if @presentation_mode || @meeting_agenda_item.vote_based_ordering?
 
-    # We allow an empty title internally via create to mark an untitled/implicit section
-    # Moving/Dragging them needs to be possible as well
-    # this we're not validating the title here in contrast to the UpdateContract
-    # validates :title, presence: true
+      @meeting_agenda_item.agenda_editable?
+    end
 
-    # Meeting agenda items can currently be only edited
-    # through the project permission :manage_agendas
-    # When MeetingRole becomes available, agenda items will
-    # be edited through meeting permissions :manage_agendas
-    def user_allowed_to_edit
-      unless user.allowed_in_project?(:manage_agendas, model.project)
-        errors.add :base, :error_unauthorized
-      end
+    def sortable_item_data(mobility: nil)
+      return {} unless sortable_item?
+
+      {
+        controller: "sortable-lists--item",
+        sortable_lists__item_id_value: @meeting_agenda_item.id,
+        sortable_lists__item_type_value: MeetingAgendaItem::SORTABLE_LIST_TYPE,
+        sortable_lists__item_label_value: @meeting_agenda_item.display_title,
+        sortable_lists__item_mobility_value: mobility
+      }.compact
     end
   end
 end
