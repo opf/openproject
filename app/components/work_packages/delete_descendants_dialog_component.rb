@@ -63,15 +63,15 @@ module WorkPackages
     end
 
     def confirmation_checkbox_text
-      t_dialog(deleted_descendants.any? ? "confirm_descendants_deletion" : "confirm_deletion")
+      t_dialog(deletion_plan.deleted_descendants.any? ? "confirm_descendants_deletion" : "confirm_deletion")
     end
 
     def cross_project_descendants?
-      deleted_descendants.any? { |d| d.project != work_package.project }
+      deletion_plan.deleted_descendants.any? { |d| d.project != work_package.project }
     end
 
     def all_project_links
-      projects = deleted_descendants
+      projects = deletion_plan.deleted_descendants
         .filter_map(&:project)
         .uniq
         .reject { |p| p == work_package.project }
