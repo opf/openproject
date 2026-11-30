@@ -57,18 +57,6 @@ module Redmine::MenuManager::MenuHelper
       .entries(href: ->(node) { node_url(node, project) })
   end
 
-  def allowed_node_url(node, project)
-    user = User.current
-    if !(node_action_allowed? node, project, user) && node.allow_deeplink?
-      allowed_child = node.children.find { |child| node_action_allowed? child, project, user }
-      if allowed_child
-        node_url allowed_child, project
-      end
-    else
-      node_url node, project
-    end
-  end
-
   private
 
   def node_url(node, project)
