@@ -33,7 +33,7 @@ module WorkPackages
     #  - that the user may see and delete, so they go with their root
     #  - and the rest, which survive and only lose their parent
     #
-    # WorkPackages::DeleteService and the delete dialogs both use this module
+    # WorkPackages::DeleteService, WorkPackages::DeletionPlan and the delete dialogs use this module
     # to preview what will happen, and to find the work packages to be deleted.
     module DeletionPlanning
       def deleted_descendants
@@ -71,8 +71,10 @@ module WorkPackages
       end
 
       def deletable?(descendant)
-        descendant.project && deletion_user.allowed_in_project?(:delete_work_packages, descendant.project)
+        deletion_contract_class.new(descendant, deletion_user).validate
       end
+
+      def deletion_contract_class = WorkPackages::DeleteContract
 
       def deletion_root_ids
         @deletion_root_ids ||= deletion_roots.map(&:id)
