@@ -14,7 +14,7 @@ workflows:
         - 'actions/setup-node@v7.1.0'
     '.github/workflows/brakeman-scan-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.3'
+        - 'github/codeql-action@v4.39.4'
         - 'ruby/setup-ruby@v1.343.0'
     '.github/workflows/bundle-audit.yml':
         - 'actions/checkout@v7.0.1'
@@ -23,7 +23,7 @@ workflows:
         - 'contributor-assistant/github-action@v2.6.1'
     '.github/workflows/codeql-scan-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.3'
+        - 'github/codeql-action@v4.39.4'
     '.github/workflows/continuous-delivery.yml': []
     '.github/workflows/core-docker-release.yml': []
     '.github/workflows/create-merge-from-previous-release-branch-pr.yml':
@@ -96,7 +96,7 @@ workflows:
         - 'ruby/setup-ruby@v1.343.0'
     '.github/workflows/semgrep-scan-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.3'
+        - 'github/codeql-action@v4.39.4'
     '.github/workflows/service-worker-test.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
@@ -173,9 +173,9 @@ dependencies:
         commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
         owner_id: 9919
         repo_id: 259445878
-    'github/codeql-action@v4.39.3':
-        ref: 'v4.39.3'
-        commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
+    'github/codeql-action@v4.39.4':
+        ref: 'v4.39.4'
+        commit: 'sha1-1bd86f2fdb4b86187fa4059f16f31a3202acc9ea'
         owner_id: 9919
         repo_id: 259445878
     'marocchino/sticky-pull-request-comment@v3.0.5':
