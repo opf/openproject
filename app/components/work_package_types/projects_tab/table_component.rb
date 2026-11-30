@@ -40,8 +40,8 @@ module WorkPackageTypes
 
       attr_reader :variant
 
-      def initialize(rows:, variant:, filtered:, wizard: false)
-        super(rows:)
+      def initialize(rows:, variant:, filtered:, wizard: false, pagination: nil)
+        super(rows:, pagination:)
 
         @variant = variant
         @filtered = filtered

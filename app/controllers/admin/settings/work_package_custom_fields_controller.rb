@@ -49,14 +49,14 @@ module Admin
         @filtered = @query.find_active_filter(:name_and_identifier).present? ||
                     @query.find_active_filter(:project_specific_values).present?
         @type_ids_by_project_id = @custom_field.type_ids_by_project_id
-        @projects = @query.results.paginate(page: page_param, per_page: per_page_param)
+        @pagination, @projects = paginate_scope(@query.results)
 
         render layout: false if turbo_frame_request?
       end
 
       def forms
         @query = forms_query
-        @forms = @query.results.page(page_param).per_page(per_page_param)
+        @pagination, @forms = paginate_scope(@query.results)
 
         respond_to do |format|
           format.html
@@ -69,10 +69,7 @@ module Admin
 
       def types_and_variants
         @query = types_and_variants_query
-        @variants = @query.results
-                          .includes(:type, :form_configuration, :project)
-                          .page(page_param)
-                          .per_page(per_page_param)
+        @pagination, @variants = paginate_scope(@query.results.includes(:type, :form_configuration, :project))
 
         respond_to do |format|
           format.html
@@ -102,7 +99,7 @@ module Admin
       end
 
       def forms_results_component
-        Admin::CustomFields::Forms::ListComponent.new(forms: @forms, filtered: name_filtered?)
+        Admin::CustomFields::Forms::ListComponent.new(forms: @forms, pagination: @pagination, filtered: name_filtered?)
       end
       helper_method :forms_results_component
 
@@ -114,7 +111,8 @@ module Admin
       end
 
       def types_and_variants_results_component
-        Admin::CustomFields::TypesAndVariants::TableComponent.new(rows: @variants, filtered: name_filtered?)
+        Admin::CustomFields::TypesAndVariants::TableComponent.new(rows: @variants, pagination: @pagination,
+                                                                  filtered: name_filtered?)
       end
       helper_method :types_and_variants_results_component
 

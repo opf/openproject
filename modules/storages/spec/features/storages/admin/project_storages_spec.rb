@@ -135,6 +135,19 @@ RSpec.describe "Admin lists project mappings for a storage",
       end
     end
 
+    it "links to the next storage page and shows the folder mode of its project", with_settings: { per_page_options: "1" } do
+      next_page = find_link("Next")
+      expect(URI(next_page[:href]).request_uri).to eq(admin_settings_storage_project_storages_path(storage, page: 2))
+      first_id = find("#project-table tbody tr")[:id]
+      next_page.click
+
+      folder_modes = { "project-#{project.id}" => "Automatically managed",
+                       "project-#{archived_project.id}" => "No specific folder" }
+      second_id, mode = folder_modes.except(first_id).first
+      expect(page).to have_css("#project-table tr##{second_id}", text: mode)
+      expect(page).to have_no_css("#project-table tr##{first_id}")
+    end
+
     it "shows an error in the dialog when no project is selected before adding" do
       create(:project)
       expect(page).to have_no_css("dialog")

@@ -37,8 +37,8 @@ module WorkPackageTypes
         main_column :name
         mobile_labels :types_and_variants, :projects
 
-        def initialize(records:, variants:, model_class:, filtered: false)
-          super(rows: records)
+        def initialize(records:, variants:, model_class:, filtered: false, pagination: nil)
+          super(rows: records, pagination:)
 
           @variants = variants
           @model_class = model_class

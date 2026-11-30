@@ -137,8 +137,11 @@ RSpec.describe "Project Custom Field Mappings", :js do
       projects = create_list(:project, 4)
       projects.each { |project| create(:project_custom_field_project_mapping, project_custom_field:, project:) }
 
+      visit project_mappings_admin_settings_project_custom_field_path(project_custom_field, page: 2)
+      project_custom_field_mappings_page.expect_page_links(model: project_custom_field, current_page: 2)
+
       current_page = 3
-      visit project_mappings_admin_settings_project_custom_field_path(project_custom_field, page: current_page)
+      click_link "Next"
       project_custom_field_mappings_page.expect_current_page_number(current_page)
 
       project = project_custom_field_mappings_page.project_in_first_actionable_row

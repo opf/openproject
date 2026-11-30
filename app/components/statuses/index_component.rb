@@ -32,6 +32,7 @@ module Statuses
     include OpPrimer::ComponentHelpers
     include OpTurbo::Streamable
 
+    options :pagination
     options :statuses
     options :query
     options :page_args

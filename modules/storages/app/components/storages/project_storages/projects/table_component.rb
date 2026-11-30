@@ -52,10 +52,8 @@ module Storages::ProjectStorages::Projects
     end
 
     # Overwritten to avoid loading data that is not needed in this context
-    def projects(query)
-      @projects ||= query
-        .results
-        .paginate(page: helpers.page_param(params), per_page: helpers.per_page_param(params))
+    def project_scope
+      query.results
     end
 
     # Load the project_storages for the current paginated batch of projects grouped
@@ -63,7 +61,7 @@ module Storages::ProjectStorages::Projects
     def project_storages
       @project_storages ||= Storages::ProjectStorage
         .where(storage_id: storage.id)
-        .where(project_id: @projects.map(&:id))
+        .where(project_id: model.map(&:id))
         .index_by(&:project_id)
     end
   end

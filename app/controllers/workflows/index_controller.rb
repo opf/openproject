@@ -96,9 +96,11 @@ module Workflows
     def filtered? = requested_filters.any?
 
     def results_component
-      Index::TableComponent.new(records: workflows,
-                                variants: workflow_variants,
-                                role_counts: workflow_role_counts,
+      pagination, workflows = paginate_scope(@query.results, recover_last_page: true)
+      workflow_ids = workflows.map(&:id)
+      Index::TableComponent.new(records: workflows, pagination:,
+                                variants: workflow_variants(workflow_ids),
+                                role_counts: workflow_role_counts(workflow_ids),
                                 filtered: filtered?)
     end
 
@@ -106,16 +108,8 @@ module Workflows
       WorkPackageTypes::NamedReferences::Index::SubHeaderComponent.new(query: @query, model_class:)
     end
 
-    def workflows
-      @workflows ||= begin
-        page = @query.results.page(page_param).per_page(per_page_param)
-        page = page.page(page.total_pages) if page.out_of_bounds? && page.total_pages.positive?
-        page
-      end
-    end
-
-    def workflow_variants
-      @workflow_variants ||= ordered_variants.where(workflow_id: workflow_ids).group_by(&:workflow_id)
+    def workflow_variants(workflow_ids)
+      ordered_variants.where(workflow_id: workflow_ids).group_by(&:workflow_id)
     end
 
     def ordered_variants
@@ -126,15 +120,13 @@ module Workflows
         .in_display_order
     end
 
-    def workflow_role_counts
-      @workflow_role_counts ||= ::Workflows::StatusTransition
-                                  .where(workflow_id: workflow_ids)
-                                  .distinct
-                                  .group(:workflow_id)
-                                  .count(:role_id)
+    def workflow_role_counts(workflow_ids)
+      ::Workflows::StatusTransition
+        .where(workflow_id: workflow_ids)
+        .distinct
+        .group(:workflow_id)
+        .count(:role_id)
     end
-
-    def workflow_ids = @workflow_ids ||= workflows.map(&:id)
 
     def candidate_projects
       scope = ::Project.order(:lft)

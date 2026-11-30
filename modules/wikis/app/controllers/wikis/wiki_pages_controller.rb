@@ -44,7 +44,8 @@ module Wikis
           render locals: { menu_name: project_or_global_menu }
         end
         format.turbo_stream do
-          replace_via_turbo_stream component: Wikis::WikiPages::IndexResultsComponent.new(wiki_pages: @wiki_pages)
+          replace_via_turbo_stream component: Wikis::WikiPages::IndexResultsComponent.new(wiki_pages: @wiki_pages,
+                                                                                          pagination: @pagination)
           turbo_streams << turbo_stream.push_state(current_state)
           render turbo_stream: resolve_turbo_streams
         end
@@ -54,7 +55,9 @@ module Wikis
     private
 
     def current_state
-      url_for(params.permit(:controller, :action, :filters, :query_id))
+      state = params.permit(:controller, :action, :filters, :query_id, :per_page)
+      state[:page] = @pagination.page if @pagination.page > 1
+      url_for(state)
     end
 
     def load_query
@@ -67,12 +70,8 @@ module Wikis
     end
 
     def load_wiki_pages
-      @wiki_pages = @query
-        .results
-        .preload(:parent, wiki: :project)
-        .page(page_param)
-        .per_page(per_page_param)
-      @wiki_pages = @wiki_pages.page(@wiki_pages.total_pages) if @wiki_pages.out_of_bounds?
+      scope = @query.results.preload(:parent, wiki: :project)
+      @pagination, @wiki_pages = paginate_scope(scope, recover_last_page: true)
     end
   end
 end

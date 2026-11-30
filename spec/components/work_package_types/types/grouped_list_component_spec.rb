@@ -34,6 +34,11 @@ RSpec.describe WorkPackageTypes::Types::GroupedListComponent, type: :component d
 
   current_user { create(:admin) }
 
+  def grouped_list(scope, page: 1, limit: 10, **)
+    pagination = Pagy::Offset.new(count: scope.count, page:, limit:)
+    described_class.new(types: pagination.records(scope), pagination:, **)
+  end
+
   describe "a variant a project owns" do
     shared_let(:owning_project) { create(:project, name: "Apollo") }
     shared_let(:root_type) { create(:type, name: "Bug") }
@@ -44,7 +49,7 @@ RSpec.describe WorkPackageTypes::Types::GroupedListComponent, type: :component d
 
     subject(:rendered_component) do
       with_request_url "/types" do
-        render_inline(described_class.new(types: Type.where(id: root_type.id).page(1).per_page(10)))
+        render_inline(grouped_list(Type.where(id: root_type.id)))
       end
     end
 
@@ -116,7 +121,7 @@ RSpec.describe WorkPackageTypes::Types::GroupedListComponent, type: :component d
 
     subject(:rendered_component) do
       with_request_url "/types" do
-        render_inline(described_class.new(types: Type.where(id: root_type.id).page(1).per_page(10)))
+        render_inline(grouped_list(Type.where(id: root_type.id)))
       end
     end
 
@@ -134,8 +139,8 @@ RSpec.describe WorkPackageTypes::Types::GroupedListComponent, type: :component d
 
     subject(:rendered_component) do
       with_request_url "/types" do
-        render_inline(described_class.new(types: Type.where(id: root_type.id).page(1).per_page(10),
-                                          expanded_type_id: root_type.id))
+        render_inline(grouped_list(Type.where(id: root_type.id),
+                                   expanded_type_id: root_type.id))
       end
     end
 
@@ -166,14 +171,14 @@ RSpec.describe WorkPackageTypes::Types::GroupedListComponent, type: :component d
 
   describe "sortable groups", with_settings: { per_page_options: "2,100" } do
     let!(:types) { %w[A B C D E].map { |name| create(:type, name:) } }
-    let(:page_two) { Type.order(:position).page(2).per_page(2) }
+    let(:page_two) { Type.order(:position).offset(2).limit(2) }
     let(:expanded) { page_two.first }
     let!(:variant) { create(:type_variant, type: expanded, variant_name: "Variant") }
     let(:wrapper) { described_class.wrapper_key }
 
     subject(:rendered_component) do
       with_request_url "/types?page=2&per_page=2" do
-        render_inline(described_class.new(types: page_two, expanded_type_id: expanded.id))
+        render_inline(grouped_list(Type.order(:position), page: 2, limit: 2, expanded_type_id: expanded.id))
       end
     end
 
@@ -236,7 +241,7 @@ RSpec.describe WorkPackageTypes::Types::GroupedListComponent, type: :component d
 
     subject(:rendered_component) do
       with_request_url "/types" do
-        render_inline(described_class.new(types: Type.page(1).per_page(10)))
+        render_inline(grouped_list(Type.all))
       end
     end
 
@@ -253,7 +258,7 @@ RSpec.describe WorkPackageTypes::Types::GroupedListComponent, type: :component d
 
     subject(:rendered_component) do
       with_request_url "/types" do
-        render_inline(described_class.new(types: Type.where(id: root_type.id).page(1).per_page(10)))
+        render_inline(grouped_list(Type.where(id: root_type.id)))
       end
     end
 

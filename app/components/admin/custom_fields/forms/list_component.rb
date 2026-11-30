@@ -34,10 +34,11 @@ module Admin
         include OpPrimer::ComponentHelpers
         include OpTurbo::Streamable
 
-        def initialize(forms:, filtered: false)
+        def initialize(forms:, pagination:, filtered: false)
           super()
 
           @forms = forms
+          @pagination = pagination
           @filtered = filtered
         end
 

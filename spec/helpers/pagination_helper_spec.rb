@@ -250,6 +250,28 @@ RSpec.describe PaginationHelper do
     end
   end
 
+  describe "#paginate_scope with last-page recovery" do
+    before { allow(helper).to receive_messages(page_param: 3, per_page_param: 1) }
+
+    it "loads the final record with one count and one page query" do
+      projects = create_list(:project, 2)
+      scope = Project.where(id: projects).order(:id)
+      result = nil
+      expect { result = helper.paginate_scope(scope, recover_last_page: true) }.to have_a_query_limit(2)
+
+      pagination, records = result
+      expect(pagination.page).to eq(2)
+      expect(records).to eq([projects.last])
+    end
+
+    it "returns an empty first page when the final record disappears" do
+      pagination, records = helper.paginate_scope(Project.none, recover_last_page: true)
+
+      expect(pagination.page).to eq(1)
+      expect(records).to be_empty
+    end
+  end
+
   describe "#page_scope_without_count" do
     it "fetches a numbered slice with a single query" do
       allow(helper).to receive_messages(page_param: 2, per_page_param: 3)

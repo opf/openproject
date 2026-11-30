@@ -41,7 +41,6 @@ See COPYRIGHT and LICENSE files for more details.
         <% end %>
       <% end %>
     <% end %>
-    <%= helpers.pagination_links_full(forms, params: { action: "forms" }, allowed_params: %w[filters]) %>
   <% else %>
     <%= render(Primer::Beta::Blankslate.new(border: true)) do |blank_slate| %>
       <% blank_slate.with_visual_icon(icon: blank_icon, size: :medium) %>
@@ -49,4 +48,5 @@ See COPYRIGHT and LICENSE files for more details.
       <% blank_slate.with_description { blank_description } %>
     <% end %>
   <% end %>
+  <%= helpers.pagy_pagination_links(@pagination, forms, params: { action: "forms" }, allowed_params: %w[filters]) %>
 <% end %>

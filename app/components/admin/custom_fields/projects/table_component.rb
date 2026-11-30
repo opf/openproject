@@ -40,8 +40,8 @@ module Admin
 
         attr_reader :custom_field
 
-        def initialize(rows:, custom_field:, type_ids_by_project_id:, filtered: false)
-          super(rows:)
+        def initialize(rows:, custom_field:, type_ids_by_project_id:, filtered: false, pagination: nil)
+          super(rows:, pagination:)
 
           @custom_field = custom_field
           @type_ids_by_project_id = type_ids_by_project_id
