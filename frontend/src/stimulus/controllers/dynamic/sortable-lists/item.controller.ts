@@ -33,6 +33,7 @@ import { draggable, dropTargetForElements } from '@atlaskit/pragmatic-drag-and-d
 import { formatURLsForExternal } from '@atlaskit/pragmatic-drag-and-drop/utils/format-urls-for-external';
 import { preserveOffsetOnSource } from '@atlaskit/pragmatic-drag-and-drop/utils/preserve-offset-on-source';
 import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview';
+import { getElementFromPointWithoutHoneypot } from '@atlaskit/pragmatic-drag-and-drop/get-element-from-point-without-honey-pot';
 import { preventUnhandled } from '@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled';
 import { type Input } from '@atlaskit/pragmatic-drag-and-drop/types';
 import { Controller, type ActionEvent } from '@hotwired/stimulus';
@@ -253,7 +254,6 @@ export default class ItemController extends Controller<HTMLElement> implements R
   private registerDraggable():CleanupFn {
     const draggableCleanup = draggable({
       element: this.element,
-      ...(this.hasHandleTarget ? { dragHandle: this.handleTarget } : {}),
       // Native drag data for consumers outside this window (other browser
       // windows, editors, chat apps). Optional: items without an external
       // URL expose nothing, exactly as before.
@@ -392,16 +392,22 @@ export default class ItemController extends Controller<HTMLElement> implements R
     });
   }
 
+  // Checks the handle itself instead of passing it to Pragmatic as
+  // `dragHandle`, which would bind the element present at registration and
+  // miss a handle that a render without a morph replaced.
   private canDragFromPoint(clientX:number, clientY:number):boolean {
-    const target = this.element.ownerDocument.elementFromPoint(clientX, clientY);
+    const target = getElementFromPointWithoutHoneypot({ x: clientX, y: clientY });
+
+    if (this.hasHandleTarget) {
+      return this.handleTarget.contains(target)
+        && closestDragBlockingElement(target, this.handleTarget) == null;
+    }
 
     if (!(target instanceof Element) || !this.element.contains(target)) {
       return true;
     }
 
-    const dragHandle = this.hasHandleTarget ? this.handleTarget : this.element;
-
-    return closestDragBlockingElement(target, dragHandle) == null;
+    return closestDragBlockingElement(target, this.element) == null;
   }
 
   // Stickiness bridges the gaps between rows so the drop indicator does not

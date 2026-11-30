@@ -164,9 +164,11 @@ describe('Sortable lists item controller', () => {
 
   // Pragmatic asks canDrag before it builds payloads, renders the preview or
   // starts the drag; the item begins its session there. The pointer lands on
-  // nothing, so the point check passes.
+  // the handle, or on nothing for an item without one, so the point check
+  // passes.
   function permitDrag(element:HTMLElement, root:FakeRoot):DragSession {
-    vi.spyOn(document, 'elementFromPoint').mockReturnValue(null);
+    const handle = element.querySelector('[data-sortable-lists--item-target~="handle"]');
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue(handle ? [handle] : []);
     expect(vi.mocked(draggable).mock.lastCall?.[0].canDrag?.({
       element, dragHandle: null, input: { clientX: 10, clientY: 10 } as never,
     })).toBe(true);
@@ -904,7 +906,7 @@ describe('Sortable lists item controller', () => {
 
     link.href = '/work_packages/123';
     element.appendChild(link);
-    vi.spyOn(document, 'elementFromPoint').mockReturnValue(link);
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue([link]);
     connectedControllerFor(element);
 
     expect(vi.mocked(draggable).mock.lastCall?.[0].canDrag?.({
@@ -919,7 +921,7 @@ describe('Sortable lists item controller', () => {
     const text = document.createElement('span');
 
     element.appendChild(text);
-    vi.spyOn(document, 'elementFromPoint').mockReturnValue(text);
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue([text]);
     connectedControllerFor(element);
 
     expect(vi.mocked(draggable).mock.lastCall?.[0].canDrag?.({
@@ -937,7 +939,7 @@ describe('Sortable lists item controller', () => {
     handle.setAttribute('data-sortable-lists--item-target', 'preview handle');
     element.appendChild(handle);
     document.body.appendChild(element);
-    vi.spyOn(document, 'elementFromPoint').mockReturnValue(handle);
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue([handle]);
     connectedControllerFor(element, { handle });
 
     expect(vi.mocked(draggable).mock.lastCall?.[0].canDrag?.({
@@ -949,11 +951,77 @@ describe('Sortable lists item controller', () => {
     element.remove();
   });
 
+  it('does not start dragging from outside the drag handle', () => {
+    const element = document.createElement('li');
+    const handle = document.createElement('article');
+    const text = document.createElement('span');
+
+    element.append(handle, text);
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue([text]);
+    connectedControllerFor(element, { handle });
+
+    expect(vi.mocked(draggable).mock.lastCall?.[0].canDrag?.({
+      element,
+      dragHandle: null,
+      input: { clientX: 10, clientY: 10 } as never,
+    })).toBe(false);
+  });
+
+  it('does not start dragging from an interactive descendant of the drag handle', () => {
+    const element = document.createElement('li');
+    const handle = document.createElement('article');
+    const link = document.createElement('a');
+
+    link.href = '/work_packages/123';
+    handle.appendChild(link);
+    element.appendChild(handle);
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue([link]);
+    connectedControllerFor(element, { handle });
+
+    expect(vi.mocked(draggable).mock.lastCall?.[0].canDrag?.({
+      element,
+      dragHandle: null,
+      input: { clientX: 10, clientY: 10 } as never,
+    })).toBe(false);
+  });
+
+  it('does not start a drag from the drag handle when the pointer lands on nothing', () => {
+    const element = document.createElement('li');
+    const handle = document.createElement('article');
+
+    element.appendChild(handle);
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue([]);
+    connectedControllerFor(element, { handle });
+
+    expect(vi.mocked(draggable).mock.lastCall?.[0].canDrag?.({
+      element,
+      dragHandle: null,
+      input: { clientX: 10, clientY: 10 } as never,
+    })).toBe(false);
+  });
+
+  it('sees past Pragmatic\'s honey-pot overlay to the drag handle underneath it', () => {
+    const element = document.createElement('li');
+    const handle = document.createElement('article');
+    const honeyPot = document.createElement('div');
+
+    element.appendChild(handle);
+    honeyPot.setAttribute('data-pdnd-honey-pot', 'true');
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue([honeyPot, handle]);
+    connectedControllerFor(element, { handle });
+
+    expect(vi.mocked(draggable).mock.lastCall?.[0].canDrag?.({
+      element,
+      dragHandle: null,
+      input: { clientX: 10, clientY: 10 } as never,
+    })).toBe(true);
+  });
+
   it('does not start dragging while the root is busy moving another item', () => {
     const element = document.createElement('article');
     const text = document.createElement('span');
     element.appendChild(text);
-    vi.spyOn(document, 'elementFromPoint').mockReturnValue(text);
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue([text]);
 
     connectedControllerFor(element, { root: fakeRoot(document.createElement('div'), { busy: true }) });
 
@@ -966,7 +1034,7 @@ describe('Sortable lists item controller', () => {
     const element = document.createElement('article');
     const text = document.createElement('span');
     element.appendChild(text);
-    vi.spyOn(document, 'elementFromPoint').mockReturnValue(text);
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue([text]);
 
     const root = fakeRoot(undefined, {
       maxBatchSize: 1,
@@ -983,7 +1051,7 @@ describe('Sortable lists item controller', () => {
     const element = document.createElement('article');
     const button = document.createElement('button');
     element.appendChild(button);
-    vi.spyOn(document, 'elementFromPoint').mockReturnValue(button);
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue([button]);
 
     const root = fakeRoot(undefined, {
       maxBatchSize: 1,
@@ -1001,7 +1069,7 @@ describe('Sortable lists item controller', () => {
     const element = document.createElement('article');
     const text = document.createElement('span');
     element.appendChild(text);
-    vi.spyOn(document, 'elementFromPoint').mockReturnValue(text);
+    vi.spyOn(document, 'elementsFromPoint').mockReturnValue([text]);
 
     connectedControllerFor(element, { root: null });
 
@@ -1142,20 +1210,38 @@ describe('Sortable lists item controller', () => {
       }));
     });
 
-    it('uses the handle target as the pointer drag handle without adding drag ARIA', async () => {
-      const { article } = renderBacklogsRow();
+    it('starts a drag from the handle target without adding drag ARIA', async () => {
+      const { row, article } = renderBacklogsRow();
 
       await ctx.nextFrame();
+      const root = fakeRoot(row);
+      ctx.getController<InstanceType<typeof ItemControllerType>>('sortable-lists--item', row).connectRoot(root);
 
-      expect(vi.mocked(draggable)).toHaveBeenCalledWith(expect.objectContaining({
-        dragHandle: article,
-      }));
+      permitDrag(row, root);
       expect(article.hasAttribute('aria-roledescription')).toBe(false);
       expect(article.hasAttribute('aria-disabled')).toBe(false);
       expect(article.hasAttribute('aria-pressed')).toBe(false);
       expect(article.hasAttribute('role')).toBe(false);
       expect(article.getAttribute('tabindex')).toEqual('0');
       expect(fixture.querySelector('[id^="sortable-lists-drag-handle-instructions"]')).toBeNull();
+    });
+
+    it('starts a drag from a handle that a render without a morph replaced', async () => {
+      const { row, article } = renderBacklogsRow();
+      await ctx.nextFrame();
+      ctx.getController<InstanceType<typeof ItemControllerType>>('sortable-lists--item', row).connectRoot(fakeRoot(row));
+
+      const replacement = document.createElement('div');
+      replacement.setAttribute('data-sortable-lists--item-target', 'handle');
+      article.replaceWith(replacement);
+      await ctx.nextFrame();
+
+      vi.spyOn(document, 'elementsFromPoint').mockReturnValue([replacement]);
+      expect(vi.mocked(draggable).mock.lastCall?.[0].canDrag?.({
+        element: row,
+        dragHandle: null,
+        input: { clientX: 10, clientY: 10 } as never,
+      })).toBe(true);
     });
 
     it('does not intercept keyboard events on the card handle', async () => {
