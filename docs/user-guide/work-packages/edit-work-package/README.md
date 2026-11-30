@@ -11,7 +11,6 @@ keywords: edit work packages, reminders, work package reminders, attachment, int
 | Feature                                                      | Documentation for                                            |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [Update a work package](#update-a-work-package)              | How to make a change to an existing work package.            |
-| [Add a label to a work package](#add-a-label)                | How to add, create, and remove labels in work packages.      |
 | [Link to or create a new Wiki page](#link-to-or-create-a-wiki-page) | How to link a work package to an existing wiki page or create a new wiki page. |
 | [Add an internal comment (Enterprise add-on)](#internal-comments-enterprise-add-on) | How to leave work package comments with limited visibility.  |
 | [Update a work package in a table view](#update-a-work-package-in-a-work-package-table-view) | How to use the quick context menu in the work package table view. |
@@ -53,29 +52,30 @@ All changes of a work package are documented in the work package [Activity](../.
 > [!NOTE]
 > There is no possibility to undo changes to work packages by using Ctrl+Z combination.
 
-### Add a label
+### Improve text with the AI Text Assistant
 
-Labels help you categorize work packages and are shared across all projects.
+[feature: text_assistant ]
 
-To add a label, open a work package and click the **Labels** field in the work package details. Start typing to select an existing label.
+If your administrator has set up the [AI Text Assistant](../../../system-admin-guide/ai/text-assistant/), you can use AI to improve the description of a work package or a comment, for example to proofread it, rewrite it in a different tone, or turn it into a list or a table.
 
-![Labels field in a work package showing existing labels and autocomplete suggestions](openproject_user_guide_wp_labels.png)
+1. Click into the description or a comment to open the editor.
+2. Optionally, select the text you want to change. If you select nothing, the whole text is used.
+3. Click the **AI Text Assistant** icon (sparkle) at the right end of the editor toolbar to run the action you used last, or click the arrow next to it to choose another action.
 
-You can assign multiple labels to a work package.
+![AI Text Assistant actions in the description editor of a work package in OpenProject](openproject_user_guide_wp_ai_text_assistant_actions.png)
 
-#### Create a new label
+Which actions are available depends on the configuration of your administrator. In work package descriptions, you also see actions configured for the respective work package type, for example to suggest a subject or to create acceptance criteria. In comments, only actions that are available everywhere are shown.
 
-If the label does not exist, enter a new name in the **Labels** field and select the option to create it.
+The result is shown in a popover. While it is being generated, you can stop the action with **Cancel**. When the result is ready, you can:
 
-> [!NOTE]
-> Creating new labels requires the "Edit work packages" permission.
+- **Replace:** Apply the result. If you selected text, only the selection is replaced. Otherwise, the whole text is replaced.
+- **Copy:** Copy the result to your clipboard.
+- **Discard:** Close the popover and keep your original text.
 
-![Creating a new label directly in a work package using the Labels field](openproject_user_guide_wp_labels_create.png)
-#### Remove a label
+For more information, see the [Text assistant](../../../system-admin-guide/ai/text-assistant/) guide.
 
-To remove a label, open the **Labels** field and remove the label from the work package.
-
-For global label management, see the [system administration guide](../../../system-admin-guide/labels/).
+> [!CAUTION]
+> Always review AI-generated results before applying them. AI can leave out relevant information or change the meaning of your text.
 
 ### Link to or create a wiki page
 
