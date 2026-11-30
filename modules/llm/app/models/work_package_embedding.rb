@@ -103,9 +103,9 @@ class WorkPackageEmbedding < ApplicationRecord
   end
 
   # A savepoint, so that a canceled query leaves the enclosing transaction usable.
-  def self.with_search_timeout
+  def self.with_search_timeout(timeout = SEARCH_TIMEOUT)
     transaction(requires_new: true) do
-      connection.execute("SET LOCAL statement_timeout = #{SEARCH_TIMEOUT.in_milliseconds.to_i}")
+      connection.execute("SET LOCAL statement_timeout = #{timeout.in_milliseconds.to_i}")
       result = yield
       # SET LOCAL outlasts the savepoint.
       connection.execute("SET LOCAL statement_timeout TO DEFAULT")

@@ -145,6 +145,20 @@ export class ApiV3WorkPackagesPaths extends ApiV3Collection<WorkPackageResource,
     return this.filtered(filters, params);
   }
 
+  public filterBySemanticTypeahead(term:string, additionalParams:Record<string, string> = {}):ApiV3WorkPackageCachedSubresource {
+    const filters:ApiV3FilterBuilder = new ApiV3FilterBuilder();
+    filters.add('semanticTypeahead', '**', [term]);
+
+    const params = {
+      sortBy: '[["semanticSimilarity","asc"]]',
+      offset: '1',
+      pageSize: '10',
+      ...additionalParams,
+    };
+
+    return this.filtered(filters, params);
+  }
+
   /**
    * Returns work packages within the ids array to be updated since <timestamp>
    * @param ids work package IDs to filter for

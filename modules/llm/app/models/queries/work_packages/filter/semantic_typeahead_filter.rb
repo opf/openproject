@@ -31,6 +31,10 @@ class Queries::WorkPackages::Filter::SemanticTypeaheadFilter <
   Queries::WorkPackages::Filter::WorkPackageFilter
   include Queries::WorkPackages::Filter::SemanticSearchMixin
 
+  # Together below the 2 seconds the global search bar waits for semantic matches.
+  QUERY_EMBEDDING_TIMEOUT = 1.second
+  SEARCH_TIMEOUT = 0.5.seconds
+
   def type
     :search
   end
@@ -48,6 +52,12 @@ class Queries::WorkPackages::Filter::SemanticTypeaheadFilter <
   end
 
   def query_vector
-    Llm::WorkPackages::SemanticSearch.query_vector(search_term)
+    Llm::WorkPackages::SemanticSearch.query_vector(search_term, timeout: QUERY_EMBEDDING_TIMEOUT)
+  end
+
+  private
+
+  def search_timeout
+    SEARCH_TIMEOUT
   end
 end

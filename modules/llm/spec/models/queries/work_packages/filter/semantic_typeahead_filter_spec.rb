@@ -57,7 +57,7 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticTypeaheadFilter do
 
   before do
     allow(Llm::WorkPackages::SemanticSearch).to receive(:query_vector)
-      .with("login problems")
+      .with("login problems", timeout: described_class::QUERY_EMBEDDING_TIMEOUT)
       .and_return(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
   end
 
@@ -66,6 +66,14 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticTypeaheadFilter do
 
     it "matches only the work packages within search distance, regardless of text" do
       expect(WorkPackage.where(instance.where)).to contain_exactly(close, semantic_only)
+    end
+
+    it "limits the search to the time the search bar waits" do
+      allow(WorkPackageEmbedding).to receive(:with_search_timeout).and_call_original
+
+      instance.where
+
+      expect(WorkPackageEmbedding).to have_received(:with_search_timeout).with(described_class::SEARCH_TIMEOUT)
     end
 
     it "matches nothing when the query cannot be embedded" do

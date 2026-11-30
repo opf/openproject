@@ -148,7 +148,13 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
         described_class.query_vector("some query")
 
         expect(Llm::Session).to have_received(:for)
-          .with(provider, timeout: described_class::QUERY_EMBEDDING_TIMEOUT.to_i, max_retries: 0)
+          .with(provider, timeout: described_class::QUERY_EMBEDDING_TIMEOUT.to_f, max_retries: 0)
+      end
+
+      it "gives up after the given timeout" do
+        described_class.query_vector("some query", timeout: 0.5.seconds)
+
+        expect(Llm::Session).to have_received(:for).with(provider, timeout: 0.5, max_retries: 0)
       end
 
       it "embeds the same query only once per request" do

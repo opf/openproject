@@ -65,7 +65,7 @@ module Queries::WorkPackages::Filter::SemanticSearchMixin
                                                                              work_packages: candidates,
                                                                              limit: search_limit,
                                                                              exact:)
-      WorkPackageEmbedding.with_search_timeout do
+      WorkPackageEmbedding.with_search_timeout(search_timeout) do
         if exact
           WorkPackageEmbedding.connection.select_values(sql)
         else
@@ -115,5 +115,9 @@ module Queries::WorkPackages::Filter::SemanticSearchMixin
 
   def search_limit
     WorkPackageEmbedding::SEARCH_LIMIT
+  end
+
+  def search_timeout
+    WorkPackageEmbedding::SEARCH_TIMEOUT
   end
 end
