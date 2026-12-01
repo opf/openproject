@@ -296,12 +296,8 @@ class UsersController < ApplicationController
 
     result = Users::DeleteService.new(model: @user, user: User.current).call
 
-    if result.success?
-      log_out_deleted_self if self_delete
-      flash[:notice] = I18n.t("account.deletion_pending")
-    else
-      flash[:error] = result.errors.full_messages.join(", ")
-    end
+    log_out_deleted_self if self_delete && result.success?
+    flash_deletion_result(result)
 
     respond_to do |format|
       format.html do
@@ -319,6 +315,14 @@ class UsersController < ApplicationController
   def log_out_deleted_self
     ::Users::LogoutService.new(controller: self).call!(@user)
     clear_site_data
+  end
+
+  def flash_deletion_result(result)
+    if result.success?
+      flash[:notice] = I18n.t("account.deletion_pending")
+    else
+      flash[:error] = result.errors.full_messages.join(", ")
+    end
   end
 
   def update_user_notification_setting(update_params)
