@@ -98,6 +98,7 @@ export interface QueryRequestParams {
   query_id:string|null;
   timestamps:string;
   valid_subset?:boolean;
+  exclude?:string;
 }
 
 interface QueryValueLink {

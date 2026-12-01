@@ -125,7 +125,10 @@ export class WorkPackagesListService {
     const stream = this
       .apiV3Service
       .queries
-      .find(queryData, queryParams.query_id, projectIdentifier);
+      .find(
+        {...queryData, exclude: ["results/elements/@formattable", "results/elements/has_project_attributes"].join(",")},
+        queryParams.query_id, projectIdentifier
+      );
 
     return stream.pipe(
       catchError((error:ErrorResource) => {
