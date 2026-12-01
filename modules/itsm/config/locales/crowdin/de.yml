@@ -114,6 +114,16 @@ de:
         greeting: Hallo %{name},
         received: Wir haben Ihre Anfrage "%{subject}" erhalten und unter der Kennzeichnung "%{id}" erfasst.
         reply: Um Ihrer Anfrage weitere Informationen hinzuzufügen, antworten Sie auf diese E-Mail.
+    project_settings:
+      incoming_mail_configuration_component:
+        description: Configure an IMAP mailbox for incoming emails.
+        edit: Edit incoming mail configuration
+        title: Incoming email
+      mailbox_configuration: Mailbox configuration
+      outgoing_mail_configuration_component:
+        description: Configure an SMTP mailbox for outgoing emails.
+        edit: Edit outgoing mail configuration
+        title: Outgoing email
   label_email_without_subject: "(kein Betreff)"
   label_helpdesk: Helpdesk
   label_helpdesk_role: Helpdesk
