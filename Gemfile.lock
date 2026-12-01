@@ -515,7 +515,7 @@ GEM
       concurrent-ruby (~> 1.1)
       tsort (>= 0.1.1)
     diff-lcs (1.6.2)
-    disposable (0.6.3)
+    disposable (0.7.0)
       declarative (>= 0.0.9, < 1.0.0)
       representable (>= 3.1.1, < 4)
     doorkeeper (5.9.10)
@@ -1588,7 +1588,7 @@ DEPENDENCIES
   date_validator (~> 0.12.0)
   deckar01-task_list (~> 2.3.1)
   dentaku (~> 4.2.0)
-  disposable (~> 0.6.2)
+  disposable (~> 0.7.0)
   doorkeeper (~> 5.9.9)
   dotenv-rails
   dry-core
@@ -1894,7 +1894,7 @@ CHECKSUMS
   declarative (0.0.20) sha256=8021dd6cb17ab2b61233c56903d3f5a259c5cf43c80ff332d447d395b17d9ff9
   dentaku (4.2.0) sha256=d8c7697111e2a59bcd92cd8e0033fe9698ae9e2f7f5dbc16c812f746c69b4cab
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
-  disposable (0.6.3) sha256=7f2a3fb251bff6cd83f25b164043d4ec3531209b51b066ed476a9df9c2d384cc
+  disposable (0.7.0) sha256=8fb1b2cf8027090063a77113b5470fcaf85af4e948f4d32003482ee396c5c1d5
   doorkeeper (5.9.10) sha256=6345423418223edb196d1609dc31165315e40b96945ab2c77850b98eea3f1375
   dotenv (3.2.0) sha256=e375b83121ea7ca4ce20f214740076129ab8514cd81378161f11c03853fe619d
   dotenv-rails (3.2.0) sha256=657e25554ba622ffc95d8c4f1670286510f47f2edda9f68293c3f661b303beab

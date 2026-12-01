@@ -423,7 +423,7 @@ gem "google-apis-gmail_v1", require: false
 gem "googleauth", require: false
 
 # Required for contracts
-gem "disposable", "~> 0.6.2"
+gem "disposable", "~> 0.7.0"
 
 # Used for formula evaluation of calculated values
 gem "dentaku", "~> 4.2.0"
