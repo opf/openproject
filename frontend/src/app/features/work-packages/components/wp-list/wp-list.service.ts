@@ -126,7 +126,7 @@ export class WorkPackagesListService {
       .apiV3Service
       .queries
       .find(
-        {...queryData, exclude: ["results/elements/@formattable", "results/elements/has_project_attributes"].join(",")},
+        {...queryData, exclude: ['results/elements/@formattable', 'results/elements/has_project_attributes'].join(',')},
         queryParams.query_id, projectIdentifier
       );
 

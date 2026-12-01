@@ -55,7 +55,7 @@ export class ApiV3QueryPaths extends ApiV3GettableResource<QueryResource> {
       .halResourceService
       .get<QueryResource>(this.path, {
         ...params,
-        exclude: ["results/elements/@formattable", "results/elements/has_project_attributes"].join(",")
+        exclude: ['results/elements/@formattable', 'results/elements/has_project_attributes'].join(',')
       }
     );
   }
