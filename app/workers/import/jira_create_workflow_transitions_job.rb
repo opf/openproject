@@ -51,12 +51,9 @@ module Import
     private
 
     def workflows_of_imported_types(jira_import_id)
-      references = JiraOpenProjectReference.where(jira_import_id:)
-      type_ids = references.where(op_entity_class: Type.name).select("op_entity_id::bigint")
-      project_ids = references.where(op_entity_class: Project.name).select("op_entity_id::bigint")
-
-      variant_ids = ProjectType.where(project_id: project_ids, type_id: type_ids).select(:variant_id)
-      workflow_ids = TypeVariant.where(id: variant_ids).select(:workflow_id)
+      workflow_ids = JiraOpenProjectReference
+        .where(jira_import_id:, op_entity_class: Workflow.name, uses_existing: false)
+        .select("op_entity_id::bigint")
       Workflow.where(id: workflow_ids)
     end
   end

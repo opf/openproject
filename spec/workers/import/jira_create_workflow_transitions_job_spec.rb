@@ -43,18 +43,25 @@ RSpec.describe Import::JiraCreateWorkflowTransitionsJob do
     create_list(:status, 3)
     create(:project_type, project:, type: type, variant: type_variant)
     create(:project_type, project:, type: other_type)
-    create(:jira_open_project_reference, jira_import:, op_entity_class: "Type", op_entity_id: type.id,
-                                         jira_entity_class: "Import::JiraIssueType")
-    create(:jira_open_project_reference, jira_import:, op_entity_class: "Project", op_entity_id: project.id,
-                                         jira_entity_class: "Import::JiraProject")
+    create_reference(type, jira_entity_class: "Import::JiraIssueType")
+    create_reference(project, jira_entity_class: "Import::JiraProject")
+    create_reference(workflow)
   end
 
   def transitions_of(workflow)
     workflow.status_transitions.where(role:).pluck(:old_status_id, :new_status_id)
   end
 
+  def create_reference(record, jira_entity_class: nil, uses_existing: false)
+    create(:jira_open_project_reference, jira_import:,
+                                         op_entity_class: record.class.name,
+                                         op_entity_id: record.id,
+                                         jira_entity_class:,
+                                         uses_existing:)
+  end
+
   describe "#perform" do
-    it "allows the JiraMember role every transition between all statuses on the import's types" do
+    it "allows the JiraMember role every transition between all statuses on the import's created workflows" do
       allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_call_original
 
       described_class.perform_now(jira_import.id)
@@ -98,6 +105,31 @@ RSpec.describe Import::JiraCreateWorkflowTransitionsJob do
       it "leaves the other project's workflow alone" do
         described_class.perform_now(jira_import.id)
         expect(transitions_of(other_workflow)).to be_empty
+      end
+    end
+
+    context "with another imported project that has the type's default variant" do
+      let(:other_project) { create(:project) }
+
+      before do
+        create(:project_type, project: other_project, type:)
+        create_reference(other_project, jira_entity_class: "Import::JiraProject")
+      end
+
+      it "leaves the default variant's workflow alone" do
+        described_class.perform_now(jira_import.id)
+        expect(transitions_of(type.default_variant.workflow)).to be_empty
+      end
+    end
+
+    context "with a workflow reused by the import" do
+      let(:reused_workflow) { create(:named_workflow) }
+
+      before { create_reference(reused_workflow, uses_existing: true) }
+
+      it "leaves the workflow alone" do
+        described_class.perform_now(jira_import.id)
+        expect(transitions_of(reused_workflow)).to be_empty
       end
     end
   end
