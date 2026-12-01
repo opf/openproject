@@ -62,10 +62,12 @@ ahead of time
 
 ## Decision Outcome
 
-Chosen option: "C: Combined scopes for resource actions, and resource location, but separate scopes for allowed API protocol",
-because it allows to remain expressive in the situations where we need expressiveness, while simplifying our capabilities in
-scenarios that are deemed unlikely to occur in real-world deployments (such as allowing vastly different access per protocol in
-the same client configuration).
+Chosen option: "A: Separate scopes for allowed API protocol, resource actions, and resource location",
+because it is expected to be sufficiently flexible for single-token scenarios (e.g. generating a personal API token that can only be
+used in one specific project — once location scopes exist), while keeping the management overhead in third-party identity providers
+and implementation complexity in OpenProject as low as possible (given the scope of overall capabilities we want to achieve).
+
+The introduction of location scopes themselves is deferred to a later ADR.
 
 Additionally the new naming scheme common to most of the options is being adopted for new token scopes (see "More information" at the bottom).
 The existing API scopes remain as legacy scopes until the new scoping scheme has been implemented and documented **and** we are able
@@ -78,11 +80,13 @@ but it's suggested that we raise an API error in this case.
 ### A: Separate scopes for allowed API protocol, resource actions, and resource location
 
 ```
+# Note: Exact naming scheme and features of location scopes are out-of-scope for this ADR
+# They have been included here to illustrate what OAuth scopes might look like eventually, but are not required for now
+
 # a token capable of reading any work package via MCP
 op:api:mcp op:resource:work_packages:read op:location:*
 
 # a token capable of reading and writing work packages in a certain resource location (e.g. project) via APIv3
-# Note: Exact naming scheme and features of location scope is out-of-scope for this ADR
 op:api:api_v3 op:resource:work_packages:write op:location:project:42
 
 # a token capable of reading any resource over any protocol in any location
@@ -96,14 +100,16 @@ op:api:* op:resource:work_packages:write op:resource:meetings:read op:location:*
 ```
 
 All dimensions of token access are carried in an extra kind of scope, no two dimensions are conflated in the same kind.
-A scope can use wildcards to allow any value in the omitted part(s). A trailing wildcard includes further parts.
+A scope can use wildcards to allow any value in that part. A trailing wildcard includes further parts.
 
-* Good, because new kinds can be added later on (including location kind)
+* Good, because new kinds can be added later on
 * Good, because kinds are strictly separated and can be checked independently
 * Good, because wildcards can only appear once per scope
 * Good, because dimensions combine freely, so the number of scopes to configure in an external identity provider grows additively
 * Neutral, because protocol expressiveness is limited; it's not possible to allow fetching work packages via APIv3 while allowing to
   fetch meetings via MCP
+* Neutral, because adding location scopes later is a breaking change unless `op:location:*` is required from the start;
+  requiring it from the start forces every client to send a scope that has no effect yet
 * Bad, because location expressiveness is limited; locations apply to all resource scopes of a token alike, so it's not possible
   to allow work packages of project A and meetings of project B
 
@@ -131,7 +137,7 @@ op:api_v3:work_packages:write:project:42 op:mcp:meetings:read
 A single scope carries all dimensions of token access. A scope can use wildcards to allow any value in the omitted part(s).
 A trailing wildcard includes further parts.
 A trailing wildcard can be omitted entirely, this specifically allows forward-compatibility with defining the schema for resource
-locations later on, while staying compatible with our decision of today.
+locations later on, while staying compatible with the exact scope names defined so far.
 
 * Good, because it can express very specific shapes of access, each resource scope can be restricted to its own locations
 * Good, because it's still possible to decide on location schema later on
@@ -169,7 +175,7 @@ The protocol dimension is carried in a separate kind of scope, but resource clas
 A scope can use wildcards to allow any value in the omitted part(s).
 A trailing wildcard includes further parts.
 A trailing wildcard can be omitted entirely, this specifically allows forward-compatibility with defining the schema for resource
-locations later on, while staying compatible with our decision of today.
+locations later on, while staying compatible with the exact scope names defined so far.
 
 * Good, because new kinds can be added later on
 * Good, because it's still possible to decide on location schema later on
@@ -199,20 +205,18 @@ Compared to C it's:
 ### Details on the chosen naming schema
 
 The naming schema was very similar across the options, however it's new compared to what we use nowadays. What follows is
-a short rundown of the schema along with some rationalization. The description below is normative for the chosen solution C. Other
+a short rundown of the schema along with some rationalization. The description below is normative for the chosen solution A. Other
 solutions might have required a slightly different definition.
 
 Each scope consists of several parts that are separated by a colon (`:`). The first part is always `op`, followed by a part
-describing the kind of scope. Depending on the kind of scope further parts may follow. A wildcard can be used to signify that
-any value is allowed in a single part between two others. E.g. `op:example:*:foo` would satisfy access that requires `op:example:a:foo`,
-but also `op:example:b:foo` and all other values for the third part.
+describing the kind of scope. Each kind defines which further parts follow. A scope must contain all parts its kind defines,
+unless it ends in a trailing wildcard (see below).
+A wildcard can be used to signify that any value is allowed in a single part between two others. E.g. `op:example:*:foo` would
+satisfy access that requires `op:example:a:foo`, but also `op:example:b:foo` and all other values for the third part.
 A trailing wildcard also satisfies additional trailing parts, so `op:example:*` would satisfy access that requires `op:example:a`,
 but also `op:example:a:b:c:d`.
 
-A trailing `:*` can be omitted. This requires that all current and future uses of trailing scope parts are always more restrictive
-than leaving them out.
-
-A wildcard is not allowed in the first and second part of a scope. So neither `op`, nor `op:*`, nor `*` are valid scopes.
+A wildcard is not allowed in the first and second part of a scope. So neither `op:*`, nor `*` are valid scopes.
 Rationale: If a wildcard was allowed in either of these, it would hurt forward compatibility, because we can't yet know what other kinds of
 scopes could even mean. And the `op` in the first part literally means "OpenProject", so there is no other first part we'd ever want
 to accept.
@@ -237,8 +241,13 @@ Resource scopes grant access to a class of resources. Their kind is `resource`, 
 plural and another part naming the action performed on the resource. Decisions on implementation details and naming for
 generic resource scopes are still pending.
 
-Allowing to scope down access to resources further by their logical location in OpenProject is explicitly intended to be supported
-in the future by the addition of further (optional) parts to the resource scope. Their exact schema, naming and capabilities are
-beyond the scope of this ADR. When defining them, keep in mind that external identity providers issuing
-tokens for OpenProject will need to reference locations as well, e.g. by their identifiers.
-Mechanisms to decouple the number of scopes from the number of locations in OpenProject are strongly encouraged.
+### Location scopes
+
+This ADR does not yet introduce location scopes. They will most likely have a kind of `location` and allow restricting where a resource
+being accessed is allowed to be located. They are beyond the scope of this ADR however, and will not be implemented in the first batch
+of scoping changes. One consequence stemming from this decision is that the introduction of location scopes will most likely become
+a breaking change: Once they exist, accessing a resource that is bound to a location will require a matching location scope,
+so tokens issued without one will lose access to such resources.
+
+We are writing this down here, because it's a direct consequence of not preemptively requiring an `op:location:*` scope in every request
+that would be practically ignored in the beginning.
