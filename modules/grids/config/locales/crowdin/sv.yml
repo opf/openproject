@@ -12,6 +12,8 @@ sv:
       models:
         grids/grid:
           end_before_start: slutvärdet måste vara större än startvärdet.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: är utanför nätet.
           overlaps: överlappar.
     models:
@@ -31,8 +33,8 @@ sv:
         title: Medlemmar
         view_all_members: Visa alla medlemmar
         x_more:
-          one: och ytterligare en medlem.
-          other: och %{count} fler medlemmar.
+          one: and %{count} more member.
+          other: and %{count} more members.
       news:
         no_results: Inget nytt att rapportera.
       not_available: Denna widget är inte tillgänglig.

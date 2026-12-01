@@ -1,0 +1,132 @@
+---
+ca:
+  activerecord:
+    attributes:
+      itsm/email_message:
+        direction: Direcció
+        from_address: De
+        journal: Diari
+        message_id: ID del missatge
+        status: Estat
+        subject: Assumpte
+      itsm/email_thread:
+        recipients: Destinataris
+        requester_email: Correu electrònic del sol·licitant
+        requester_name: Nom del sol·licitant
+        work_package: Paquet de treball
+      itsm/incoming_mailbox:
+        active: Actiu
+        aliases: Adreces de correu electrònic conegudes
+        email: Adreça de correu electrònic
+        mail_server: Servidor IMAP
+        password: Contrasenya
+        project: Projecte
+        username: Nom d'usuari
+      itsm/mail_server:
+        encryption: Xifratge
+        host: Nom del servidor
+        incoming_mailboxes: Bústies d'entrada
+        name: Nom
+        outgoing_mailboxes: Bústies de sortida
+        port: Port
+        protocol: Protocol
+      itsm/outgoing_mailbox:
+        mail_server: Servidor SMTP
+        password: Contrasenya
+        project: Projecte
+        sender_email: Correu electrònic del remitent
+        sender_name: Nom del remitent
+        username: Nom d'usuari
+    errors:
+      models:
+        itsm/email_message:
+          delivery_failed: No s'ha pogut enviar el correu electrònic.
+          delivery_rejected: El servidor SMTP ha rebutjat el correu electrònic.
+          not_delivered: No s'ha enviat el correu electrònic perquè tots els destinataris estan bloquejats o s'ha arribat al límit de correus.
+          unexpected_error: No s'ha pogut enviar el correu electrònic a causa d'un error inesperat.
+        itsm/email_thread:
+          address_not_allowed: L'adreça del servidor SMTP no està permesa.
+          no_outgoing_mailbox: El projecte no té cap bústia de sortida.
+          too_many_confirmations: Recentment s'han enviat massa confirmacions a la persona sol·licitant.
+          unreachable: No s'ha pogut connectar amb el servidor SMTP.
+        itsm/incoming_mailbox:
+          attributes:
+            base:
+              address_not_allowed: El servidor de correu es resol en una adreça bloquejada. Si s'executa en una xarxa interna, permeteu-ne la IP amb la variable d'entorn OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.
+              authentication_failed: 'El servidor de correu ha rebutjat l''inici de sessió: %{server_message}'
+              fetch_in_progress: Ja s'està comprovant la bústia.
+              inactive: La bústia està en pausa.
+              processing_failed: No s'han pogut processar els correus electrònics. Es queden a la bústia i es tornarà a intentar. Consulteu els registres del worker d'OpenProject per a més detalls.
+              server_error: 'El servidor de correu ha retornat un error: %{server_message}'
+              timeout: El servidor de correu ha deixat de respondre.
+              tls_failed: No s'ha pogut establir una connexió segura amb el servidor de correu. Comproveu-ne el certificat.
+              unreachable: No s'ha pogut connectar amb el servidor de correu.
+              work_package_not_created: No s'ha pogut crear cap paquet de treball a partir d'un correu electrònic, per exemple, a causa d'un camp personalitzat obligatori sense valor per defecte. El correu es queda a la bústia i es tornarà a intentar. Consulteu els registres del worker d'OpenProject per a més detalls.
+    models:
+      itsm/email_message:
+        one: Missatge de correu electrònic
+        other: Missatges de correu electrònic
+      itsm/email_thread:
+        one: Fil de correu electrònic
+        other: Fils de correu electrònic
+      itsm/helpdesk_role:
+        one: Rol del servei d'assistència
+        other: Rols del servei d'assistència
+      itsm/incoming_mailbox:
+        one: Bústia d'entrada
+        other: Bústies d'entrada
+      itsm/mail_server:
+        one: Servidor de correu
+        other: Servidors de correu
+      itsm/outgoing_mailbox:
+        one: Bústia de sortida
+        other: Bústies de sortida
+  itsm:
+    admin:
+      description: Activa la funcionalitat de crear paquets de treball enviant correus electrònics mitjançant un servidor IMAP i de respondre'ls mitjançant un servidor SMTP.
+      enable_helpdesk: Activa el servei d'assistència en aquesta instància
+      helpdesk_not_enabled: 'No s''ha pogut activar el servei d''assistència perquè no se n''ha pogut crear el rol o l''usuari: %{reason}'
+      helpdesk_set_by_environment: La funcionalitat de servei d'assistència s'estableix mitjançant una variable d'entorn i no es pot canviar aquí.
+      imap_server_configuration_component:
+        description: Configureu el servidor IMAP per transformar els correus electrònics entrants en paquets de treball.
+        edit: Edita la configuració del servidor IMAP
+        title: Configuració del servidor IMAP
+      mail_servers: Servidors de correu
+      port: Port
+      server_configuration_form:
+        encryption: Xifratge
+        imap:
+          instruction: 'Configureu el servidor IMAP per convertir els correus electrònics entrants en paquets de treball. Tingueu en compte que OpenProject no té cap mecanisme per impedir la falsificació de correus electrònics (spoofing); assegureu-vos que el servidor de correu configurat fa les comprovacions SPF, DKIM i DMARC i posa en quarantena els correus que no les superen.
+
+            '
+          title: Configuració del servidor IMAP
+        name: Nom del servidor
+        port: Port del servidor
+        smtp:
+          instruction: Configureu el servidor SMTP per respondre els correus electrònics directament des de l'activitat dels paquets de treball.
+          title: Configuració del servidor SMTP
+      smtp_server_configuration_component:
+        description: Configureu el servidor SMTP per respondre els correus electrònics directament des de l'activitat dels paquets de treball.
+        edit: Edita la configuració del servidor SMTP
+        title: Configuració del servidor SMTP
+    helpdesk_mailer:
+      confirmation:
+        greeting: Hola, %{name},
+        received: hem rebut la vostra sol·licitud «%{subject}» i l'hem registrada amb el número %{id}.
+        reply: Per afegir informació a la vostra sol·licitud, responeu a aquest correu electrònic.
+    project_settings:
+      incoming_mail_configuration_component:
+        description: Configure an IMAP mailbox for incoming emails.
+        edit: Edit incoming mail configuration
+        title: Incoming email
+      mailbox_configuration: Mailbox configuration
+      outgoing_mail_configuration_component:
+        description: Configure an SMTP mailbox for outgoing emails.
+        edit: Edit outgoing mail configuration
+        title: Outgoing email
+  label_email_without_subject: "(sense assumpte)"
+  label_helpdesk: Servei d'assistència
+  label_helpdesk_role: Servei d'assistència
+  label_helpdesk_user: Servei d'assistència
+  permission_manage_helpdesk: Gestionar el servei d'assistència
+  project_module_helpdesk: Servei d'assistència

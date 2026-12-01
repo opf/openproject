@@ -21,6 +21,8 @@ Project management is a complex process. At the same time, when it comes to soft
 [G](#g)
 [H](#h)
 [I](#i)
+[J](#j)
+[L](#l)
 [M](#m)
 [N](#n)
 [O](#o)
@@ -32,6 +34,8 @@ Project management is a complex process. At the same time, when it comes to soft
 [U](#u)
 [V](#v)
 [W](#w)
+[X](#x)
+[Z](#z)
 
 ## A
 
@@ -75,6 +79,16 @@ In OpenProject, authentication is an important element to guarantee a data prote
 - [See our blog post on multi-factor authentication to improve data security](https://www.openproject.org/blog/multi-factor-authentication-for-data-security/).
 - [Read more about Two-factor authentication (2FA) in OpenProject](../system-admin-guide/authentication/two-factor-authentication/).
 - [Read more about LDAP Authentication in OpenProject](../system-admin-guide/authentication/ldap-connections/).
+
+### Automations
+
+Automations in OpenProject let you configure buttons that apply predefined changes to work package attributes with a single click. This feature is available as an [Enterprise add-on](#enterprise-add-on).
+
+**More information on automations in OpenProject**
+
+- [Watch a short video showing how automations work](../system-admin-guide/manage-work-packages/work-package-automations/).
+- [Read this guide on how to create automations](../system-admin-guide/manage-work-packages/work-package-automations/#create-an-automation).
+- [Read this blog article on how to create an intelligent workflow with custom action - explained with an example](https://www.openproject.org/blog/customize-workflows/).
 
 ## B
 
@@ -141,24 +155,11 @@ with [Nextcloud](#nextcloud-integration) and [OneDrive](#onedrive-integration). 
 triggered test to check the connection between OpenProject and the respective
 storage. [Read more about health status checks for OpenProject's external file storages](../system-admin-guide/files/external-file-storages/health-status/).
 
-### Custom action
-
-A custom action in OpenProject is defined as customizable buttons which trigger a certain action upon work packages. Custom actions are included in the [Enterprise](#enterprise-add-on) edition of OpenProject and part of automated _workflows_. Custom actions support you to easily update several work package attributes at once – with a single click.
-
-**More information on custom actions in OpenProject**
-
-- [Watch a short video how custom actions work](../system-admin-guide/manage-work-packages/custom-actions/#automated-workflows-with-custom-actions-enterprise-add-on).
-- [Read this guide on how to create custom actions](../system-admin-guide/manage-work-packages/custom-actions/#create-custom-actions).
-- [Read this blog article on how to create an intelligent workflow with custom action - explained with an example](https://www.openproject.org/blog/customize-workflows/).
-
 ### Custom field
 
-In OpenProject, a custom field is defined as an additional field which can be added to existing fields. Custom fields can be created for the following resources: [work packages](#work-package), [spent time](#time-and-costs), [versions](#versions), [users](#user), and [groups](#group). If you want to add a custom field that refers to a project (or several projects), navigate to _Administration → Projects_ and create a [project attribute](#project-attribute).
+In OpenProject, a custom field is defined as an additional field which can be added to existing fields. Custom fields can be created for the following resources: [work packages](#work-package), [spent time](#time-and-costs), [versions](#versions), [users](#user), and [groups](#group). If you want to add a custom field that refers to a project (or several projects), navigate to _Administration → Projects_ and create a [project attribute](#project-attribute). Custom fields for work packages are added to [work package forms](#work-package-form).
 
-**More information on custom fields in OpenProject**
-
-- [Read how to enable custom fields in projects to use them in work packages](../user-guide/projects/project-settings/work-packages/#work-package-custom-fields)
-- [Read how to create custom fields as a system admin in OpenProject](../system-admin-guide/custom-fields/)
+[Read how to create custom fields as a system admin in OpenProject](../system-admin-guide/custom-fields/).
 
 ### Custom query
 
@@ -208,7 +209,7 @@ Filters are essential for task and project management in OpenProject. You have s
 
 ### Forum
 
-A forum in OpenProject is defined as a module used to display forums and forum messages. The module has to be activated in the [project settings](#project-settings) by a project admin and a forum has to be created in the forums tab in the project settings to be displayed in the side navigation. [Read more about forums in OpenProject](../user-guide/forums/).
+A forum in OpenProject is defined as a module used to display forums and their topics. The module has to be activated in the [project settings](#project-settings) by a project admin to be displayed in the side navigation. [Read more about forums in OpenProject](../user-guide/forums/).
 
 ## G
 
@@ -250,7 +251,7 @@ In OpenProject, you can choose from several integrations, such as the [Excel syn
 
 ### Internal comment
 
-Internal comments are available as [Enterprise add-on](#enterprise-add-on) in OpenProject. If enabled, users can choose whether their comment in a work package Activity tab is visible to everyone that has access to the work package – or if it is internal. An internal comment is only visible to users with a dedicated permission – by default, those with a project admin role. [Learn more about internal comments for work packages in OpenProject in this blog article](https://www.openproject.org/blog/internal-comments/).
+Internal comments are available as an [Enterprise add-on](#enterprise-add-on) in OpenProject. If enabled, users can choose whether their comment in a work package Activity tab is visible to everyone that has access to the work package – or if it is internal. An internal comment is only visible to users with a dedicated permission – by default, those with a project admin role. [Learn more about internal comments for work packages in OpenProject in this blog article](https://www.openproject.org/blog/internal-comments/).
 
 ## J
 
@@ -282,7 +283,7 @@ Macros in OpenProject are dynamic shortcuts that help automate repetitive tasks.
 
 ### MCP Server
 
-The OpenProject MCP Server is an [Enterprise add-on](#enterprise-add-on) that enables the integration of [artificial intelligence (AI)](#artificial-intelligence-ai) with OpenProject. AI assistants and similar tools can connect to OpenProject using the Model Context Protocol (MCP), an open standard that enables AI applications to connect to external systems and access their data and functionality. Through the MCP Server, connected tools can access project information and perform supported actions in OpenProject while respecting existing permissions and business rules. [Read more about the MCP Server in OpenProject](../system-admin-guide/integrations/mcp-server/).
+The OpenProject MCP Server is a Community edition feature that enables the integration of [artificial intelligence (AI)](#artificial-intelligence-ai) with OpenProject. AI assistants and similar tools can connect to OpenProject using the Model Context Protocol (MCP), an open standard that enables AI applications to connect to external systems and access their data and functionality. Through the MCP Server, connected tools can access project information and perform supported actions in OpenProject while respecting existing permissions and business rules. [Read more about the MCP Server in OpenProject](../system-admin-guide/ai/mcp-server/).
 
 ### Meetings
 
@@ -304,13 +305,13 @@ In OpenProject, a member is defined as a single person in a project. Project mem
 
 A module in OpenProject is defined as an independent unit of functionality that can be used to extend and improve the existing core functions. A project admin can activate and de-activate modules in the project settings. Some examples for modules in OpenProject are: Forums, Time and costs, Wiki or the Work packages module. [See our user guide for more information on all modules in OpenProject](../user-guide/#overview-of-modules-in-openproject).
 
-### My time tracking
-
-My time tracking is the name of an OpenProject [module](#module) that allows users to view, log and edit their personal time tracked on work packages. It can be displayed in a calendar or list view. A [system admin](#admin) can decide whether exact time tracking is allowed, which means users can add start and finish time to their entries. If administrators want to force their users to log start and finish time, an option to 'Require exact times' is available as an [Enterprise add-on](#enterprise-add-on). [Read more about time tracking with OpenProject in our user guide](../user-guide/time-and-costs/time-tracking/).
-
 ### My page
 
 The My page in OpenProject is defined as your personal [dashboard](#dashboard) with important overarching project information, such as work package reports, news, spent time, or a calendar. It can be configured to your specific needs. [Read more about the My page in OpenProject](../getting-started/my-page/).
+
+### My work
+
+My work is the name of an OpenProject [module](#module) that allows users to view, log and edit their tracked time. As part of [resource management](#resource-management), users can also view their personal resource allocations. A [system admin](#admin) can decide whether exact time tracking is allowed, which means users can add start and finish time to their entries. If administrators want to force their users to log start and finish time, an option to 'Require exact times' is available as an [Enterprise add-on](#enterprise-add-on). [Read more about time tracking with OpenProject in our user guide](../user-guide/time-and-costs/time-tracking/).
 
 ## N
 
@@ -363,6 +364,10 @@ A phase in OpenProject can either be a [work package type](#work-package-type) o
 ### Phase gate
 
 A phase gate is a decision point between two [project phases](#phase) within the [project life cycle](#project-life-cycle). It marks the review of progress and determines whether the project can move to the next phase. In OpenProject, phase gates follow the structure defined by the [PM² project management framework](#pm--pm2).
+
+### Placeholder user
+
+A placeholder user in OpenProject represents a person or resource that has not yet been identified or assigned. Placeholder users allow teams to plan work before specific team members are known. They are available as an [Enterprise add-on](#enterprise-add-on).
 
 ### Plugin
 
@@ -495,6 +500,10 @@ Apart from the Resource management module, users on all plans can view their wor
 
 [Read more about resource management with OpenProject](../user-guide/resource-management/).
 
+### RICE score
+
+In product management, the RICE score indicates the level of prioritization of a single element, e.g. a feature. With the RICE scoring model, you evaluate and compare requirements with each other to decide which products or features to prioritize on the roadmap – in an as objective manner as possible. The formula for the RICE score is the following: **R**each x **I**mpact x **C**onfidence / **E**ffort
+
 ### Roadmap
 
 In OpenProject, a roadmap is defined as an overview page displaying the [versions](#versions) sorted alphabetically and the [work packages](#work-package) assigned to them. The roadmap is displayed in the [project navigation](#project-navigation) when the work package module is activated and a version has been created ([project settings](#project-settings)).
@@ -502,10 +511,6 @@ In OpenProject, a roadmap is defined as an overview page displaying the [version
 ### Role
 
 In OpenProject, a role is defined as a set of permissions defined by a unique name. Project [members](#member) are assigned to a project by specifying a user’s, [group’s](#group) or placeholder user’s name and the role(s) they should assume in the project.
-
-### RICE score
-
-In product management, the RICE score indicates the level of prioritization of a single element, e.g. a feature. With the RICE scoring model, you evaluate and compare requirements with each other to decide which products or features to prioritize on the roadmap – in an as objective manner as possible. The formula for the RICE score is the following: **R**each x **I**mpact x **C**onfidence / **E**ffort
 
 ## S
 
@@ -521,9 +526,13 @@ OpenProject offers the possibility to share work packages with external groups o
 
 A sprint is a time-boxed iteration used in agile project management to plan and execute work during a defined period. In OpenProject, sprints are managed through the [Backlogs](#backlogs) module and include attributes such as start and end dates as well as sprint goals. Sprint [boards](#board) are automatically created when a sprint is started.
 
+### Status category
+
+A status category in OpenProject classifies a work package status according to its general meaning: To-do, In progress, or Closed. This provides a consistent way to interpret statuses regardless of their individual names.
+
 ### Story points
 
-Story points is a term known in Scrum. They are defined as numbers assigned to a [work package](#work-package) used to estimate (relatively) the size of the work. In OpenProject, you can add story points to work packages. [Read how to work with story points in OpenProject](../user-guide/backlogs-scrum/#story-points).
+Story points is a term known in Scrum. They are defined as numbers assigned to a [work package](#work-package) used to estimate (relatively) the size of the work. In OpenProject, you can add story points to work packages. [Read how to work with story points in OpenProject](../user-guide/backlogs-scrum/#effort-estimation).
 
 ## T
 
@@ -533,6 +542,10 @@ The team planner in OpenProject is a [module](#module) available as an [Enterpri
 
 For planning and allocating work based on team members’ availability and capacity, use the [Resource management](#resource-management) module, which is also available as an Enterprise add-on.
 
+### Theme
+
+A theme is a visual customization setting that changes the overall look and feel of the application. In OpenProject, [Enterprise customers can set a custom color theme along with a custom logo](../system-admin-guide/design/). Please note: Users of all versions can choose a personal mode (e.g. [high contrast mode](#high-contrast-mode) or [dark mode](#dark-mode)), but the theme is set globally by an administrator in the design settings.
+
 ### Time and costs
 
 Time and costs in OpenProject is defined as a [module](#module) which allows users to log time on [work packages](#work-package), track costs and create time and cost reports. Once the time and costs module is activated by a project admin, time and unit cost can be logged via the action menu of a work package. Logged time and costs can be searched for, aggregated and reported using the Cost reports menu item. [Read more about the time and costs module in OpenProject](../user-guide/time-and-costs/).
@@ -540,10 +553,6 @@ Time and costs in OpenProject is defined as a [module](#module) which allows use
 ### Time tracking button
 
 The time tracking button in OpenProject is a feature to track time spent on work packages in real time. [Read more about logging time via the time tracking button in OpenProject](../user-guide/time-and-costs/time-tracking/#log-time-via-the-time-tracking-button).
-
-### Theme
-
-A theme is a visual customization setting that changes the overall look and feel of the application. In OpenProject, [Enterprise customers can set a custom color theme along with a custom logo](../system-admin-guide/design/). Please note: Users of all versions can choose a personal mode (e.g. [high contrast mode](#high-contrast-mode) or [dark mode](#dark-mode)), but the theme is set globally by an administrator in the design settings.
 
 ## U
 
@@ -597,7 +606,7 @@ To make it easier for project managers to work with work package hierarchies, Op
 
 ### Workflow
 
-A workflow in OpenProject is defined as the allowed transitions between status for a [role](#role) and a type, i.e. which status changes can a certain role implement depending on the [work package type](#work-package-type). Workflows can be defined in the admin settings. For example, you might only want developers to be able to set the status "developed". [Read more about work package workflows in OpenProject](../system-admin-guide/manage-work-packages/work-package-types/workflows).
+A workflow in OpenProject defines the allowed status transitions for different [roles](#role). Workflows can be assigned to and reused across multiple [work package types and type variants](#work-package-type). For example, you might only want developers to be able to set the status "developed". [Read more about work package workflows in OpenProject](../system-admin-guide/manage-work-packages/work-package-workflows).
 
 ### Work package
 
@@ -617,6 +626,10 @@ In OpenProject, categories are useful for classifying work packages. A new categ
 If you need a Category that applies to all projects on your instance, we recommend using a [custom field](#custom-field) instead.
 
 [Read more about work package categories in OpenProject](../user-guide/projects/project-settings/work-packages/#work-package-categories).
+
+### Work package form
+
+A work package form defines which attributes are displayed in a [work package](#work-package) and how they are organized. Forms can be assigned to and reused across multiple [work package types and type variants](#work-package-type).
 
 ### Work package ID
 
@@ -638,7 +651,9 @@ The work package table in OpenProject is defined as the overview of all work pac
 
 ### Work package type
 
-Work package types are the different items a work package can represent. Each work package is associated to exactly one type. Examples for most used work package types are Task, Milestone, [Phase](#phase) or Bug. The work package types can be customized in the system administration. [Read more about work package types in OpenProject](../user-guide/projects/project-settings/work-packages/#work-package-types).
+Work package types are the different items a work package can represent. Each work package is associated to exactly one type. Examples for most used work package types are Task, Milestone, [Phase](#phase) or Bug. The work package types can be customized in the system administration. A **type variant** is an adaptation of an existing work package type to specific project needs. Type variants allow projects to use different workflows and forms without creating separate work package types.
+
+[Read more about work package types in OpenProject](../user-guide/projects/project-settings/work-packages/#work-package-types).
 
 ### Work package view
 

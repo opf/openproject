@@ -16,7 +16,7 @@
 #GNU General Public License for more details.
 #You should have received a copy of the GNU General Public License
 #along with this program; if not, write to the Free Software
-#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
 #See COPYRIGHT and LICENSE files for more details.
 #++
 ---
@@ -24,319 +24,561 @@ ca:
   activerecord:
     attributes:
       project:
-        allow_multiple_active_sprints: Allow multiple active sprints
-        backlog_excluded_types: Excluded work package types
-        sprint_sharing: Sprint sharing
-        statuses_considered_closed: Statuses considered closed
+        allow_multiple_active_sprints: Permet diversos sprints actius
+        backlog_excluded_types: Tipus de paquet de treball exclosos
+        estimation_unit: Unitat
+        sprint_sharing: Compartició d'sprints
+        statuses_considered_closed: Estats considerats tancats
       sprint:
-        duration: Duration
-        finish_date: Finish date
-        goal: Sprint goal
-        name: Sprint name
-        sharing: Sharing
+        duration: Durada
+        finish_date: Data de finalització
+        goal: Objectiu de l'sprint
+        name: Nom de l'sprint
+        origin: Origen
+        origin_host: Amfitrió d'origen
+        origin_id: ID d'origen
+        origin_source: Font d'origen
+        origin_url: URL d'origen
+        sharing: Compartició
         statuses:
-          active: Active
-          completed: Completed
-          in_planning: In planning
-        work_packages: Work packages
+          active: Actiu
+          completed: Completat
+          in_planning: En planificació
+        work_packages: Paquets de treball
       sprint_goal:
-        text: Sprint goal
+        text: Objectiu de l'sprint
       work_package:
-        backlog_bucket: Backlog bucket
-        backlog_inbox: Backlog inbox
+        backlog_bucket: Contenidor del backlog
+        backlog_inbox: Safata d'entrada del backlog
         backlogs_work_package_type: Tipus de backlog
         position: Posició
         sprint: Sprint
         story_points: Punts d'història
     errors:
       messages:
-        cannot_start_while_receiving_shared_sprints: cannot be started while the project is receiving shared sprints.
-        dates_required: Start and finish dates are required in order to start the sprint.
-        must_be_in_planning: must be in planning to start.
-        only_one_active_sprint_allowed: only one active sprint is allowed per project.
+        cannot_start_while_receiving_shared_sprints: no es pot iniciar mentre el projecte rep sprints compartits.
+        dates_required: Cal indicar les dates d'inici i de finalització per poder iniciar l'sprint.
+        finish_date_in_past: no es pot iniciar mentre la data de finalització prevista sigui en el passat.
+        must_be_in_planning: ha d'estar en planificació per poder-se iniciar.
+        only_one_active_sprint_allowed: només es permet un sprint actiu per projecte.
       models:
         project:
           attributes:
             allow_multiple_active_sprints:
-              locked_by_multiple_active_sprints: cannot be changed while multiple active sprints are running.
-              requires_no_sharing: can only be enabled when sprint sharing is set to 'Don't share'.
+              locked_by_multiple_active_sprints: no es pot canviar mentre hi hagi diversos sprints actius en curs.
+              requires_no_sharing: només es pot activar quan la compartició d'sprints està definida com a «No comparteixis».
             sprint_sharing:
-              active_or_borrowed_sprint_blocks_receiving: cannot be set to receive because the project has an active or borrowed sprint. Close or unassign the work packages first.
-              locked_by_multiple_active_sprints: cannot be changed while multiple active sprints are enabled.
-              share_all_projects_already_taken: cannot be set because project "%{name}" is already sharing with all projects.
-              share_all_projects_already_taken_anonymous: cannot be set because another project is already sharing with all projects.
-              work_packages_still_linked_to_shared_sprints: cannot be changed because work packages are still linked to shared sprints. Unassign them first.
-          receiving_sprints: is receiving shared sprints. Own sprints cannot be created.
+              active_or_borrowed_sprint_blocks_receiving: no es pot definir per rebre perquè el projecte té un sprint actiu o manllevat. Primer tanqueu els paquets de treball o desfeu-ne l'assignació.
+              locked_by_multiple_active_sprints: no es pot canviar mentre estigui activada l'opció de diversos sprints actius.
+              share_all_projects_already_taken: no es pot definir perquè el projecte «%{name}» ja comparteix amb tots els projectes.
+              share_all_projects_already_taken_anonymous: no es pot definir perquè un altre projecte ja comparteix amb tots els projectes.
+              work_packages_still_linked_to_shared_sprints: no es pot canviar perquè hi ha paquets de treball encara vinculats a sprints compartits. Primer desfeu-ne l'assignació.
+          receiving_sprints: rep sprints compartits. No es poden crear sprints propis.
         sprint:
           attributes:
             base:
               format: "%{message}"
               unfinished_work_packages:
-                one: There is one work package that was not completed in this sprint.
-                other: There are %{count} work packages that were not completed in this sprint.
+                one: Hi ha %{count} paquet de treball que no s'ha completat en aquest sprint.
+                other: Hi ha %{count} paquets de treball que no s'han completat en aquest sprint.
             status:
-              not_active: is not active so it cannot be closed.
+              not_active: no està actiu i, per tant, no es pot tancar.
         sprint_goal:
-          project_already_has_goal: already has a goal for this sprint.
+          project_already_has_goal: ja té un objectiu per a aquest sprint.
         work_package:
           attributes:
             backlog_bucket:
-              backlog_bucket_from_another_project: must belong to the same project as the work package.
+              backlog_bucket_from_another_project: ha de pertànyer al mateix projecte que el paquet de treball.
             blocks_ids:
               can_only_contain_work_packages_of_current_sprint: només pot contenir els IDs dels paquets de treball del sprint actual.
               must_block_at_least_one_work_package: ha de contenir l'ID d'almenys un tiquet.
             sprint:
-              not_assignable: is not assignable since it is either not shared with the project or already finished.
-              not_eligible_for_moving: is not an active sprint in the project which holds the sprint the work package is moved out of.
+              not_assignable: no es pot assignar perquè no està compartit amb el projecte o ja ha finalitzat.
+              not_eligible_for_moving: no és un sprint actiu del projecte que conté l'sprint d'on es treu el paquet de treball.
             version_id:
               task_version_must_be_the_same_as_story_version: ha de ser la mateixa que la versió de la història pare.
-          backlog_bucket_xor_sprint: cannot be assigned to both a sprint and a backlog bucket.
+          backlog_bucket_xor_sprint: no es pot assignar alhora a un sprint i a un contenidor del backlog.
     models:
       backlog_bucket:
-        one: Backlog bucket
-        other: Backlog buckets
+        one: Contenidor del backlog
+        other: Contenidors del backlog
       sprint:
         one: Sprint
         other: Sprints
       sprint_goal:
-        one: Sprint goal
-        other: Sprint goals
+        one: Objectiu de l'sprint
+        other: Objectius de l'sprint
   backlogs:
     add_existing_work_package_dialog_component:
-      title_without_container: Add existing work package
+      title_without_container: Afegeix un paquet de treball existent
     administration_blankslate:
-      text: We are currently redesigning the Backlogs module. Admin settings for sprints and backlogs will be visible here in the near future. Project-level settings remain available.
-      title: Backlog admin settings are evolving
+      text: Estem redissenyant el mòdul Backlogs. La configuració d'administració dels sprints i els backlogs estarà visible aquí en un futur proper. La configuració de cada projecte continua disponible.
+      title: La configuració d'administració del backlog està evolucionant
     backlog_component:
-      button_new_backlog_bucket: New backlog bucket
+      button_new_backlog_bucket: Contenidor del backlog nou
     backlog_filter_select_panel_component:
       label_backlog_bucket_filter:
-        one: Backlog bucket
-        other: Backlog buckets
-        zero: All backlog buckets
+        one: Contenidor del backlog
+        other: Contenidors del backlog
+        zero: Tots els contenidors del backlog
       label_sprint_filter:
         one: Sprint
         other: Sprints
-        zero: All sprints
-      select_panel_title: Select items
-    blankslate_filtered_title: No work packages match the filter criteria.
+        zero: Tots els sprints
+      select_panel_title: Selecciona elements
+    blankslate_filtered_title: Cap paquet de treball no coincideix amb els criteris del filtre.
     bucket_component:
       action_menu:
-        add_existing_work_package: Add existing work package
-        add_new_work_package: Add new work package
-        delete_backlog_bucket: Delete backlog bucket
-        edit_backlog_bucket: Edit backlog bucket
-      blankslate_description: Drag items here to add them
-      blankslate_title: Backlog bucket is empty
-      drop_zone_label: Drop here to add this item
-      label_actions: Backlog bucket actions
+        add_existing_work_package: Afegeix un paquet de treball existent
+        add_new_work_package: Afegeix un paquet de treball nou
+        delete_backlog_bucket: Suprimeix el contenidor del backlog
+        edit_backlog_bucket: Edita el contenidor del backlog
+      blankslate_description: Arrossegueu elements aquí per afegir-los
+      blankslate_title: El contenidor del backlog és buit
+      drop_zone_label: Deixeu-lo anar aquí per afegir aquest element
+      label_actions: Accions del contenidor del backlog
     bucket_destroy_modal_component:
-      details: The backlog bucket '%{name}' will be deleted and all work packages will be moved to the backlog inbox. No work package will be deleted.
-      title: Delete backlog bucket?
-    burndown_chart:
-      show:
-        blankslate_description: Set start and end date for the sprint to generate a burndown chart.
-        blankslate_title: No burndown data available
-    excluded_work_package_types_caption: 'Choose which work package types to hide from the backlog. Items of the selected types will not appear in the backlog automatically, keeping it focused on the work that matters to your team. For example, types like Epics or Milestones that are managed at a higher level can be hidden to keep the backlog focused on actionable items.
+      details: Se suprimirà el contenidor del backlog «%{name}» i tots els paquets de treball es mouran a la safata d'entrada del backlog. No se suprimirà cap paquet de treball.
+      title: Voleu suprimir el contenidor del backlog?
+    created_resolved_chart:
+      series:
+        created: Creats
+        resolved: Resolts
+    estimation_unit: Unitats
+    excluded_work_package_types_caption: 'Trieu quins tipus de paquet de treball voleu amagar del backlog. Els elements dels tipus seleccionats no apareixeran automàticament al backlog, de manera que es mantindrà centrat en la feina que importa al vostre equip. Per exemple, podeu amagar tipus com ara Èpica o Fita, que es gestionen a un nivell superior, perquè el backlog se centri en elements accionables.
 
       '
     finish_sprint_dialog_component:
       actions:
-        move_to_bottom_of_backlog: Move them to the bottom of the backlog
-        move_to_sprint: Move them to another sprint
-        move_to_top_of_backlog: Move them to the top of the backlog
-      body: "%{message} What would you like to do with these?"
-      button_complete_sprint: Complete sprint
-      legend: Action for unfinished work packages
-      select_sprint_label: Select sprint
-      title: There are work in progress items
+        move_to_bottom_of_backlog: Mou-los a la part inferior del backlog
+        move_to_sprint: Mou-los a un altre sprint
+        move_to_top_of_backlog: Mou-los a la part superior del backlog
+      body: "%{message} Què voleu fer-ne?"
+      button_complete_sprint: Completa l'sprint
+      legend: Acció per als paquets de treball no acabats
+      select_sprint_label: Selecciona un sprint
+      title: Hi ha elements en curs
     inbox_component:
       action_menu:
-        add_existing_work_package: Add existing work package
-        add_new_work_package: Add new work package
-      blankslate_description: Open work packages that are not in a sprint or backlog bucket automatically appear here
-      blankslate_title: Backlog inbox is empty
-      drop_zone_label: Drop here to add this item
-      label_actions: Inbox actions
+        add_existing_work_package: Afegeix un paquet de treball existent
+        add_new_work_package: Afegeix un paquet de treball nou
+      blankslate_description: Els paquets de treball oberts que no són en cap sprint ni en cap contenidor del backlog apareixen aquí automàticament
+      blankslate_title: La safata d'entrada del backlog és buida
+      drop_zone_label: Deixeu-lo anar aquí per afegir aquest element
+      label_actions: Accions de la safata d'entrada
       show_more:
-        one: Show 1 more item
-        other: Show %{count} more items
-      title: Inbox
+        one: Mostra %{count} element més
+        other: Mostra %{count} elements més
+      title: Safata d'entrada
     index_subheader_component:
-      label_search_by_subject: Search work packages by subject
-    label_burndown_chart: Burndown chart
+      label_search_by_subject: Cerca paquets de treball per assumpte
+    label_burndown_chart: Gràfica de burndown
     label_is_done_status: L'estat %{status_name} significa fet
-    label_sprint_board: Sprint board
-    label_sprint_report: Sprint report
+    label_sprint_board: Tauler de l'sprint
+    label_sprint_report: Informe de l'sprint
     move_to_bucket_dialog_component:
-      title: Move to backlog bucket
+      title: Mou a un contenidor del backlog
     move_to_sprint_dialog_component:
       label_sprint: Sprint
-      title: Move to sprint
-    multiple_active_sprints: Multiple active sprints
+      title: Mou a un sprint
+    multiple_active_sprints: Diversos sprints actius
     points_label:
-      one: point
-      other: points
+      one: punt
+      other: punts
     positions_could_not_be_rebuilt: No es poden reconstruir les posicions.
     positions_rebuilt_successfully: Posicions reconstruïdes amb èxit.
     rebuild: Reconstruir
     rebuild_positions: Reconstruir posicions
     remaining_hours: Treball restant
-    sharing: Sprint sharing
-    show_burndown_chart: Burndown chart
+    selected_work_packages_component:
+      label:
+        one: "%{count} paquet de treball seleccionat"
+        other: "%{count} paquets de treball seleccionats"
+    sharing: Compartició d'sprints
     sprint_component:
       action_menu:
-        add_existing_work_package: Add existing work package
-        add_new_work_package: Add new work package
-        edit_sprint: Edit sprint
-      blankslate_description: No items planned yet. Drag items here to add them.
-      blankslate_title: "%{name} is empty"
-      drop_zone_label: Drop here to add this item
-      label_actions: Sprint actions
-      label_complete_sprint: Complete sprint
-      label_start_sprint: Start sprint
-      start_sprint_disabled_reason_active_sprint: Another sprint is already active.
-      start_sprint_disabled_reason_missing_dates: Start and finish dates are required in order to start the sprint.
-      start_sprint_disabled_reason_receiving_shared_sprints: This project's own sprints cannot be started while it is receiving shared sprints.
-      start_sprint_disabled_reason_shared_sprint: This sprint is from another project that doesn't support multiple active sprints.
+        add_existing_work_package: Afegeix un paquet de treball existent
+        add_new_work_package: Afegeix un paquet de treball nou
+        edit_sprint: Edita l'sprint
+      blankslate_description: Encara no hi ha cap element planificat. Arrossegueu elements aquí per afegir-los.
+      blankslate_title: "%{name} és buit"
+      drop_zone_label: Deixeu-lo anar aquí per afegir aquest element
+      label_actions: Accions de l'sprint
+      label_complete_sprint: Completa l'sprint
+      label_start_sprint: Inicia l'sprint
+      start_sprint_disabled_reason_active_sprint: Ja hi ha un altre sprint actiu.
+      start_sprint_disabled_reason_finish_date_in_past: La data de finalització prevista és en el passat. Primer corregiu les dates de l'sprint.
+      start_sprint_disabled_reason_missing_dates: Cal indicar les dates d'inici i de finalització per poder iniciar l'sprint.
+      start_sprint_disabled_reason_receiving_shared_sprints: Els sprints propis d'aquest projecte no es poden iniciar mentre rebi sprints compartits.
+      start_sprint_disabled_reason_shared_sprint: Aquest sprint és d'un altre projecte que no admet diversos sprints actius.
     sprint_form:
-      goal_caption: The sprint goal is unique to this project and is not shared with other projects also using this sprint.
-      goal_for_this_project_label: "%{attribute} (for this project)"
+      goal_caption: L'objectiu de l'sprint és exclusiu d'aquest projecte i no es comparteix amb altres projectes que també fan servir aquest sprint.
+      goal_for_this_project_label: "%{attribute} (per a aquest projecte)"
     sprint_form_component:
-      shared_sprint_info_banner: This is a shared sprint. Modifications will be reflected in all projects using it.
-      shared_sprint_warning_banner: This is a shared sprint. You do not have the necessary permissions to edit it.
+      shared_sprint_info_banner: Aquest és un sprint compartit. Les modificacions es reflectiran a tots els projectes que el fan servir.
+      shared_sprint_warning_banner: Aquest és un sprint compartit. No teniu els permisos necessaris per editar-lo.
     sprint_reports:
+      header_infoline_component:
+        planned_html: 'Planificat: %{range}'
+        started_at: 'Hora d''inici:'
+      navigation_component:
+        next: Següent
+        previous: Anterior
       page_header_component:
-        breadcrumb: Report
-        title: "%{sprint} report"
+        breadcrumb: Informe
+        title: Informe de %{sprint}
+      report_unavailable_blankslate_component:
+        missing_dates:
+          description: Cal que l'sprint tingui dates d'inici i de finalització perquè es mostri l'informe.
+          heading: Falten les dates de l'sprint
+        planned_dates_in_past:
+          description: L'sprint es va planificar, però no es va executar mai. Canvieu les dates d'inici i de finalització planificades a un moment futur per veure l'informe de l'sprint.
+          heading: Les dates planificades de l'sprint són en el passat
+      widgets:
+        burndown_chart:
+          blankslate:
+            no_estimated_hours:
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              heading: No hi ha treball per mostrar
+            no_story_points:
+              description: La gràfica de burndown apareixerà aquí quan l'sprint contingui paquets de treball oberts amb punts d'història estimats.
+              heading: No hi ha treball per mostrar
+            not_started:
+              description: La gràfica de burndown apareixerà aquí quan comenci l'sprint.
+              heading: No hi ha treball per mostrar
+            not_started_without_estimated_hours:
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
+              heading: No hi ha treball per mostrar
+            not_started_without_story_points:
+              description: La gràfica de burndown apareixerà aquí quan comenci l'sprint, un cop contingui paquets de treball oberts amb punts d'història estimats.
+              heading: No hi ha treball per mostrar
+            too_long:
+              description: La durada de l'sprint supera el límit d'un any de l'interval de temps de la gràfica de burndown.
+              heading: No hi ha cap gràfica per mostrar
+          series:
+            guideline: Línia de referència
+            projection:
+              story_points: Punts d'història restants (projecció)
+              time: Temps estimat restant (projecció)
+            remaining:
+              story_points: Punts d'història restants
+              time: Temps estimat restant
+          title: Gràfica de burndown
+        burnup_chart:
+          blankslate:
+            no_estimated_hours:
+              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              heading: No hi ha treball per mostrar
+            no_story_points:
+              description: La gràfica de burnup apareixerà aquí quan l'sprint contingui paquets de treball amb punts d'història estimats.
+              heading: No hi ha treball per mostrar
+            not_started:
+              description: La gràfica de burnup apareixerà aquí quan comenci l'sprint.
+              heading: No hi ha treball per mostrar
+            not_started_without_estimated_hours:
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
+              heading: No hi ha treball per mostrar
+            not_started_without_story_points:
+              description: La gràfica de burnup apareixerà aquí quan comenci l'sprint, un cop contingui paquets de treball amb punts d'història estimats.
+              heading: No hi ha treball per mostrar
+            too_long:
+              description: La durada de l'sprint supera el límit d'un any de l'interval de temps de la gràfica de burnup.
+              heading: No hi ha cap gràfica per mostrar
+          series:
+            completed: Treball completat
+            guideline: Línia de referència
+            projection: Abast total del treball (projecció)
+            scope: Abast total del treball
+          title: Gràfica de burnup
+        created_resolved_chart:
+          blankslate:
+            no_work:
+              description: La gràfica de creats i resolts apareixerà aquí quan s'hagi creat o resolt un paquet de treball dins de l'sprint.
+              heading: No hi ha treball per mostrar
+            too_long:
+              description: La durada de l'sprint supera el límit d'un any de l'interval de temps de la gràfica de creats i resolts.
+              heading: No hi ha cap gràfica per mostrar
+          title: Paquets de treball creats i resolts
+        epic_progress:
+          blankslate:
+            no_epics:
+              description: El gràfic de progrés de les èpiques apareixerà aquí quan l'sprint contingui paquets de treball vinculats a una èpica.
+              heading: No hi ha cap èpica per mostrar
+          card:
+            progress:
+              story_points:
+                one: "%{resolved} / %{count} punt d'història"
+                other: "%{resolved} / %{count} punts d'història"
+              time: "%{resolved} / %{count}"
+              work_packages:
+                one: "%{resolved} / %{count} paquet de treball"
+                other: "%{resolved} / %{count} paquets de treball"
+            progress_label:
+              story_points:
+                one: "%{epic}: %{resolved} de %{count} punt d'història completat"
+                other: "%{epic}: %{resolved} de %{count} punts d'història completats"
+              time: "%{epic}: %{resolved} de %{count} completats"
+              work_packages:
+                one: "%{epic}: %{resolved} de %{count} paquet de treball completat"
+                other: "%{epic}: %{resolved} de %{count} paquets de treball completats"
+            work_package_completed: "(%{percentage})"
+          title: Progrés de les èpiques
+        velocity_chart:
+          average:
+            one: 'Mitjana de l''sprint anterior:'
+            other: 'Mitjana dels %{count} sprints anteriors:'
+          average_legend: Mitjana
+          committed: Compromès
+          completed: Completat
+          story_points: "%{value} PH"
+          summary:
+            story_points:
+              one: Gràfica de barres dels punts d'història compromesos i completats de l'últim sprint.
+              other: Gràfica de barres dels punts d'història compromesos i completats dels últims %{count} sprints.
+            time:
+              one: Gràfica de barres del temps estimat compromès i completat de l'últim sprint.
+              other: Gràfica de barres del temps estimat compromès i completat dels últims %{count} sprints.
+          summary_average: 'Velocitat mitjana: %{average}.'
+          title: Gràfica de velocitat
+          velocity: "%{sprint}:"
+          y_axis_title:
+            story_points: Punts d'història
+            time: Temps estimat
+        work_package_graph:
+          blankslate:
+            no_work:
+              description: La gràfica de paquets de treball apareixerà aquí quan l'sprint hagi rebut un paquet de treball.
+              heading: No hi ha treball per mostrar
+          summary:
+            completed: 'Gràfica de barres dels paquets de treball de l''sprint en el moment de completar-lo, per estat: %{description}.'
+            current: 'Gràfica de barres dels paquets de treball que hi ha actualment a l''sprint, per estat: %{description}.'
+          title: Gràfica de paquets de treball
+        work_package_overview:
+          blocks:
+            changed_after_start:
+              change_html: "+%{added} %{divider} -%{removed}"
+              heading: Canvi d'abast
+              story_points_change_html: "+%{added} %{divider} -%{removed} punts d'història"
+            completed:
+              heading: Completat
+            initially_planned:
+              heading: Planificat inicialment
+            unfinished:
+              heading: No acabat
+          breakdown_block:
+            blocks:
+              show_all: Mostra-ho tot
+              show_all_label: 'Mostra-ho tot: %{heading}'
+          closed_work_packages: Paquets de treball tancats
+          completed_estimated_time: Temps estimat completat
+          completed_story_points: Punts d'història completats
+          progress_summary:
+            story_points:
+              one: "%{percentage} (%{resolved} de %{count} punt d'història)"
+              other: "%{percentage} (%{resolved} de %{count} punts d'història)"
+            time: "%{percentage} (%{resolved} de %{count})"
+            work_packages:
+              one: "%{percentage} (%{resolved} de %{count} paquet de treball)"
+              other: "%{percentage} (%{resolved} de %{count} paquets de treball)"
+          title: Paquets de treball de l'sprint
+        work_package_table:
+          added:
+            blankslate:
+              empty:
+                description: Els paquets de treball que s'hagin afegit després de l'inici de l'sprint apareixeran aquí.
+              not_started:
+                description: Els paquets de treball afegits apareixeran aquí quan comenci l'sprint.
+            title: Augment de l'abast després de l'inici de l'sprint
+          blankslate:
+            heading: No hi ha cap paquet de treball per mostrar
+          completed:
+            blankslate:
+              empty:
+                description: Els paquets de treball que s'hagin completat a l'sprint apareixeran aquí.
+              not_started:
+                description: Els paquets de treball completats apareixeran aquí quan comenci l'sprint.
+            title: Treball completat
+          removed:
+            blankslate:
+              empty:
+                description: Els paquets de treball que s'hagin eliminat després de l'inici de l'sprint apareixeran aquí.
+              not_started:
+                description: Els paquets de treball eliminats apareixeran aquí quan comenci l'sprint.
+            title: Reducció de l'abast després de l'inici de l'sprint
+          unfinished:
+            blankslate:
+              empty:
+                description: Tots els paquets de treball d'aquest sprint estan completats.
+                heading: Ostres, tot fet!
+              not_started:
+                description: Els paquets de treball no acabats apareixeran aquí quan comenci l'sprint.
+            title: Treball no acabat
     sprints:
+      date_cell_component:
+        planned: "(planificat)"
       row_component:
         action_menu:
-          edit_sprint: Edit sprint
-          sprint_report: Sprint report
+          edit_sprint: Edita l'sprint
+          sprint_report: Informe de l'sprint
     sprints_component:
       blankslate:
-        create_and_manage_description_html: To start planning your sprint, create one here or go to the %{settings_link} to receive sprints from a different project.
-        create_description_text: To start planning your sprint, create one here.
-        manage_description_html: To start planning your sprint, go to the %{settings_link} to receive sprints from a different project.
-        no_actions_description_text: No sprints are available for this project yet.
-        receive_and_manage_description_html: This project receives sprints from a different project. Manage this in the %{settings_link}.
-        receive_description_text: This project receives shared sprints from a different project, but none are available right now.
-        settings_link_text: project settings
-        title: No sprints present yet
-      button_new_sprint: New sprint
-    statuses_considered_closed_caption: 'Choose the statuses that represent a closed or finished state in your workflow. These will be treated as the "Closed" state across reporting (e.g. burndown) and sprint planning. For example, statuses like Done, Resolved, or Won''t Fix may all represent a closed work item in your process.
+        create_and_manage_description_html: Per començar a planificar l'sprint, creeu-ne un aquí o aneu a la %{settings_link} per rebre sprints d'un altre projecte.
+        create_description_text: Per començar a planificar l'sprint, creeu-ne un aquí.
+        manage_description_html: Per començar a planificar l'sprint, aneu a la %{settings_link} per rebre sprints d'un altre projecte.
+        no_actions_description_text: Encara no hi ha cap sprint disponible per a aquest projecte.
+        receive_and_manage_description_html: Aquest projecte rep sprints d'un altre projecte. Podeu gestionar-ho a la %{settings_link}.
+        receive_description_text: Aquest projecte rep sprints compartits d'un altre projecte, però ara mateix no n'hi ha cap de disponible.
+        settings_link_text: configuració del projecte
+        title: Encara no hi ha cap sprint
+      button_new_sprint: Sprint nou
+    statuses_considered_closed_caption: 'Trieu els estats que representen un estat tancat o acabat al vostre flux de treball. Es tractaran com l''estat «Tancat» als informes (p. ex., el burndown) i a la planificació dels sprints. Per exemple, estats com ara Fet, Resolt o No es corregirà poden representar un element de treball tancat al vostre procés.
 
       '
     story_points:
-      one: "%{count} story point"
-      other: "%{count} story points"
-    types_and_statuses: Types and statuses
+      one: "%{count} punt d'història"
+      other: "%{count} punts d'història"
+    types_and_statuses: Tipus i estats
     unassigned: No assignat
     user_preference:
-      button_update_backlogs: Actualitza el mòdul de registres enrere
+      button_update_backlogs: Actualitza el mòdul Backlogs
       header_backlogs: Mòdul Backlogs
     work_package_card_menu_component:
       action_menu:
-        copy_url_to_clipboard: Copy URL to clipboard
-        copy_work_package_id: Copy work package ID
-        move_menu: Move to position
-        move_to_backlog_bucket: Move to backlog bucket
-        move_to_inbox: Move to backlog inbox
-        move_to_sprint: Move to sprint
+        copy_work_package_id: Copia l'ID del paquet de treball
+        move_menu: Mou a una posició
+        move_to_backlog_bucket: Mou a un contenidor del backlog
+        move_to_inbox: Mou a la safata d'entrada del backlog
+        move_to_sprint: Mou a un sprint
+        no_batch_actions: No hi ha cap acció disponible per als paquets de treball seleccionats.
+        stale_selection: La selecció ha canviat. Actualitzeu-la abans de moure paquets de treball.
     work_package_is_closed: Paquet de treball completat, quan
     work_packages:
       add_existing_dialog:
-        invalid_target: The target you are trying to add to is invalid.
-        target_not_found: The sprint or backlog you are trying to add to was not found.
+        invalid_target: La destinació on intenteu afegir no és vàlida.
+        target_not_found: No s'ha trobat l'sprint o el backlog on intenteu afegir.
+      batch_update_service:
+        mixed_projects: Tots els paquets de treball d'un lot han de pertànyer al mateix projecte.
+        stale_batch: Almenys un paquet de treball ha canviat mentre es preparava el moviment. Comproveu les posicions actuals i torneu-ho a provar.
+        stale_predecessor: El paquet de treball darrere del qual s'havia d'inserir s'ha mogut a un altre lloc. Comproveu les posicions actuals i torneu-ho a provar.
+        unavailable_target: La llista de destinació ja no està disponible. Torneu a carregar la pàgina i torneu-ho a provar.
+        unexpected_failure: No s'han pogut moure els paquets de treball. Torneu-ho a provar.
       move:
-        moved_announcement: "%{label} moved to %{list}, position %{position} of %{total}"
+        moved_announcement: "%{label} s'ha mogut a %{list}, posició %{position} de %{total}"
+      move_collection:
+        invalid_ids: La llista de paquets de treball que s'han de moure no és vàlida.
+        member_failed: "%{work_package}: %{reason}"
+        moved_announcement:
+          one: "%{count} paquet de treball s'ha mogut a %{list}, posició %{first} de %{total}"
+          other: "%{count} paquets de treball s'han mogut a %{list}, posicions de la %{first} a la %{last} de %{total}"
+        too_many_work_packages: No es poden moure més de %{max} paquets de treball alhora.
+        work_packages_not_found: No s'ha trobat almenys un paquet de treball en aquest projecte.
+      move_to_bucket_dialog:
+        no_available_destinations: No hi ha cap contenidor del backlog disponible per a aquests paquets de treball.
+      move_to_sprint_dialog:
+        no_available_destinations: No hi ha cap sprint disponible per a aquests paquets de treball.
       update_service:
-        invalid_target_type: 'list_type must be one of: backlog_bucket with a list_id, sprint with a list_id, or inbox without a list_id.'
-        missing_target: list_type or list_id must be present.
-  burndown:
-    story_points: Story points
-    story_points_ideal: Story points (ideal)
+        invalid_target_type: 'list_type ha de ser un dels valors següents: backlog_bucket amb un list_id, sprint amb un list_id o inbox sense list_id.'
+        missing_target: cal indicar list_type o list_id.
   ee:
     features:
-      multiple_active_sprints: Multiple active sprints
-      sprint_sharing: Sprint sharing
+      multiple_active_sprints: Diversos sprints actius
+      sprint_report_pro_widgets: Informe complet de l'sprint
+      sprint_sharing: Compartició d'sprints
     upsell:
       multiple_active_sprints:
-        description: Run multiple sprints in parallel for different teams in your project for more control and flexibility.
+        description: Executeu diversos sprints en paral·lel per a diferents equips del vostre projecte i tingueu més control i flexibilitat.
+      sprint_report_pro_widgets:
+        description: Afegiu-hi més gràfiques, personalitzeu l'informe i accediu a dades detallades sobre la planificació de la feina del vostre equip.
       sprint_sharing:
-        description: Share sprints across projects to align teams and coordinate work in scaled agile setups (SAFe).
-  label_all_sprints: All sprints
+        description: Compartiu sprints entre projectes per alinear els equips i coordinar la feina en entorns àgils a escala (SAFe).
+  label_all_sprints: Tots els sprints
   label_backlog: Backlog
-  label_backlog_and_sprints: Backlog and sprints
-  label_backlog_bucket_edit: Edit backlog bucket
-  label_backlog_bucket_new: New backlog bucket
+  label_backlog_and_sprints: Backlog i sprints
+  label_backlog_bucket_edit: Edita el contenidor del backlog
+  label_backlog_bucket_new: Contenidor del backlog nou
   label_backlogs: Backlogs
-  label_burndown_chart: Burndown chart
-  label_inbox: Inbox
+  label_burndown_chart: Gràfica de burndown
+  label_inbox: Safata d'entrada
   label_points_burn_down: A baix
   label_points_burn_up: Amunt
-  label_sprint_board: Sprint board
-  label_sprint_edit: Edit sprint
-  label_sprint_new: New sprint
+  label_sprint_board: Tauler de l'sprint
+  label_sprint_edit: Edita l'sprint
+  label_sprint_new: Sprint nou
   label_task_board: Tauler de tasques
-  notice_successful_finish: The sprint was completed.
-  notice_successful_start: The sprint was started.
-  notice_unsuccessful_finish: The sprint could not be completed.
-  notice_unsuccessful_finish_with_reason: 'The sprint could not be completed: %{reason}'
-  notice_unsuccessful_start: The sprint could not be started.
-  notice_unsuccessful_start_with_reason: 'The sprint could not be started: %{reason}'
-  notice_work_package_invisible_after_move: 'The work package was moved to %{backlog} but is not visible because its type or status is excluded from the backlog.
+  notice_successful_finish: S'ha completat l'sprint.
+  notice_successful_start: S'ha iniciat l'sprint.
+  notice_unsuccessful_finish: No s'ha pogut completar l'sprint.
+  notice_unsuccessful_finish_with_reason: 'No s''ha pogut completar l''sprint: %{reason}'
+  notice_unsuccessful_start: No s'ha pogut iniciar l'sprint.
+  notice_unsuccessful_start_with_reason: 'No s''ha pogut iniciar l''sprint: %{reason}'
+  notice_work_package_invisible_after_move:
+    one: 'El paquet de treball s''ha mogut a %{backlog}, però no és visible perquè el seu tipus o estat està exclòs del backlog.
+
+      '
+    other: "%{count} paquets de treball s'han mogut a %{backlog}, però no són visibles perquè el seu tipus o estat està exclòs del backlog.\n"
+  permission_create_sprints: Crear sprints
+  permission_manage_backlogs_configuration: Gestionar la configuració dels backlogs
+  permission_manage_backlogs_configuration_explanation: 'Permet configurar el mòdul de backlogs, incloent-hi triar quins tipus de paquet de treball s''amaguen del backlog, definir quins estats representen un estat tancat o acabat al flux de treball del projecte i seleccionar la unitat de velocitat.
 
     '
-  permission_create_sprints: Create sprints
-  permission_manage_sprint_items: Manage sprint items
-  permission_select_backlog_types_and_statuses: Select backlog types and statuses
-  permission_select_backlog_types_and_statuses_explanation: 'Allows choosing which work package types to hide from the backlog. Also allows defining which statuses represent a closed or finished state in the project''s workflow.
-
-    '
-  permission_share_sprint: Share sprint
-  permission_start_complete_sprint: Start/complete sprint
-  permission_view_sprints: View sprints
+  permission_manage_sprint_items: Gestionar els elements de l'sprint
+  permission_share_sprint: Compartir l'sprint
+  permission_start_complete_sprint: Iniciar/completar l'sprint
+  permission_view_sprints: Veure sprints
   plugin_openproject_backlogs:
-    description: This module adds features enabling agile teams to work with OpenProject in Scrum projects.
-    name: OpenProject Backlogs
+    description: Aquest mòdul afegeix funcionalitats que permeten als equips àgils treballar amb OpenProject en projectes Scrum.
+    name: Backlogs d'OpenProject
   project_module_backlogs: Backlogs
   projects:
     copy:
-      backlog_buckets: Backlog buckets
+      backlog_buckets: Contenidors del backlog
       sprints: Sprints
     settings:
+      backlog_estimation_unit:
+        estimation_unit: Unitat
+        options:
+          none:
+            caption: El nombre de paquets de treball s'utilitzarà com a unitat per defecte a les gràfiques. Algunes gràfiques de l'informe de l'sprint no es mostraran.
+            label: Cap
+          story_points:
+            caption: Les targetes i les gràfiques mostraran punts d'història.
+            label: Punts d'història
+          time:
+            caption: The cards and charts will display estimated time.
+            label: Estimated time
       backlog_sharing:
         options:
           no_sharing:
-            caption: Sprints created in this project will only be available and visible to this project. They will also not be visible to subprojects.
-            label: Don't share
+            caption: Els sprints creats en aquest projecte només estaran disponibles i visibles en aquest projecte. Tampoc no seran visibles als subprojectes.
+            label: No comparteixis
           receive_shared:
-            caption: This project can only use sprints shared by other projects.
-            label: Receive shared sprints
-            warning: This project can only use sprints shared by other projects. Unused sprints created in this project in the past, will no longer be visible.
+            caption: Aquest projecte només pot fer servir sprints compartits per altres projectes.
+            label: Rep sprints compartits
+            warning: Aquest projecte només pot fer servir sprints compartits per altres projectes. Els sprints no utilitzats que es van crear en aquest projecte en el passat deixaran de ser visibles.
           share_all_projects:
-            caption: Sprints created in this project will be available to all projects in this instance. If you select this option, it will no longer be available to other projects.
-            disabled_caption: Option not available since project "%{name}" is currently sharing with all projects and only one project can do this.
-            disabled_caption_anonymous: Option not available since another project is currently sharing with all projects and only one project can do this.
+            caption: Els sprints creats en aquest projecte estaran disponibles per a tots els projectes d'aquesta instància. Si seleccioneu aquesta opció, deixarà d'estar disponible per a altres projectes.
+            disabled_caption: L'opció no està disponible perquè el projecte «%{name}» ja comparteix amb tots els projectes i només un projecte ho pot fer.
+            disabled_caption_anonymous: L'opció no està disponible perquè un altre projecte ja comparteix amb tots els projectes i només un projecte ho pot fer.
             label: Tots els projectes
           share_subprojects:
-            caption: Sprints created in this project will be available to all subprojects of the current project.
-            info: Sharing a sprint will share the name, status and the start and finish dates in all projects. These cannot be modified in projects that receive and use these sprints.
-            label: Subprojects
-        sprint_sharing: Share sprints
+            caption: Els sprints creats en aquest projecte estaran disponibles per a tots els subprojectes del projecte actual.
+            info: En compartir un sprint, se'n compartiran el nom, l'estat i les dates d'inici i de finalització a tots els projectes. Aquestes dades no es poden modificar als projectes que reben i fan servir aquests sprints.
+            label: Subprojectes
+        sprint_sharing: Comparteix els sprints
       backlogs:
+        estimation_unit_form_component:
+          description: Seleccioneu la unitat per defecte per mesurar l'esforç, la velocitat i la capacitat que s'adapti al flux de treball del vostre equip àgil. Es mostrarà al backlog i als informes dels sprints.
+          heading: Unitat per defecte de velocitat, esforç i capacitat
         multiple_active_sprints:
-          description: By default, only one sprint can be active at a time per project. You can change this so that multiple sprints can be active in parallel in this project.
-          heading: Number of active sprints
+          description: Per defecte, només pot haver-hi un sprint actiu alhora per projecte. Podeu canviar-ho perquè hi pugui haver diversos sprints actius en paral·lel en aquest projecte.
+          heading: Nombre d'sprints actius
         multiple_active_sprints_component:
-          cannot_turn_off: Multiple sprints are currently active. To switch back to allow only one active sprint at a time, please first ensure that at most one sprint is active.
-          not_available_html: Multiple active sprints are not available when <a href=%{sprint_sharing_url}>sprint sharing</a> or receiving is enabled.
+          cannot_turn_off: Ara mateix hi ha diversos sprints actius. Per tornar a permetre només un sprint actiu alhora, assegureu-vos primer que com a màxim hi ha un sprint actiu.
+          not_available_html: No es poden tenir diversos sprints actius quan la <a href=%{sprint_sharing_url}>compartició d'sprints</a> o la recepció estan activades.
         sharing_form_component:
-          disabled_due_to_multiple_active_sprints: Sprint sharing is not available when multiple active sprints are enabled.
-          sharing_description: This project can either share its own sprints, receive shared sprints or handle sprints independently (no sharing).
-          sharing_fallback_description: Lacking a corporate enterprise plan, the sharing options are limited to the project's own sprints. The currently active setting remains active.
+          disabled_due_to_multiple_active_sprints: La compartició d'sprints no està disponible quan està activada l'opció de diversos sprints actius.
+          sharing_description: Aquest projecte pot compartir els seus propis sprints, rebre sprints compartits o gestionar els sprints de manera independent (sense compartir).
+          sharing_fallback_description: Sense el pla Enterprise Corporate, les opcions de compartició es limiten als sprints propis del projecte. La configuració activa actualment continua activa.
   query_fields:
-    backlog_inbox: Backlog inbox
+    backlog_inbox: Safata d'entrada del backlog
   remaining_hours: treball restant
