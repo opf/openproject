@@ -32,7 +32,7 @@ The Jira Migrator is currently in beta and supports the following data:
 - Projects
 - Project identifiers
 - Project versions
-- Sprints and sprint assignments (requires Jira Software, see [Sprints](./field-mapping/#sprints))
+- Sprints and sprint assignments (requires Jira Software, see [Sprints and agile data migration](./sprints-and-agile-data/))
 - Issues
 - Issue identifiers
 - Issue descriptions, history, watchers, labels, comments, and attachments
@@ -99,7 +99,7 @@ Provide the following details:
 The Jira user must also be a member of every Jira project you want to migrate. Only projects the user is a member of can be selected as import scope.
 
 > [!IMPORTANT]
-> Admin permissions are not enough to import sprints. The token user must also be able to see the Scrum boards of the projects you import, which in Jira depends on the sharing of each board's filter. Sprints the token user cannot see in Jira are skipped, and their issues are imported without a sprint. See [Sprints](./field-mapping/#sprints) for all requirements.
+> Admin permissions are not enough to import sprints. The token user must also be able to see the Scrum boards of the projects you import, which in Jira depends on the sharing of each board's filter. Sprints the token user cannot see in Jira are skipped, and their issues are imported without a sprint. See [Sprints (Jira Software)](./pre-migration-checklist/#sprints-jira-software) for all requirements.
 
 Optionally, select **Exclude resolution fields for this configuration** if you do not want to import Jira's resolution and resolution date. See [Field mapping](field-mapping/) for how these fields are imported otherwise.
 
