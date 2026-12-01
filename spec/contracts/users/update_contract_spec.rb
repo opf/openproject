@@ -133,6 +133,14 @@ RSpec.describe Users::UpdateContract do
     context "when user is an admin" do
       let(:current_user) { create(:admin) }
 
+      %i[anonymous system deleted_user service_account].each do |factory|
+        context "when updating a #{factory} account" do
+          let(:user) { build_stubbed(factory) }
+
+          it_behaves_like "contract user is unauthorized"
+        end
+      end
+
       describe "can update the email" do
         before do
           user.mail = "a.new@email.address"
@@ -403,6 +411,49 @@ RSpec.describe Users::UpdateContract do
         end
 
         it_behaves_like "contract is invalid", firstname: :error_readonly, lastname: :error_readonly, mail: :error_readonly
+      end
+    end
+  end
+
+  describe "custom fields" do
+    include_context "ModelContract shared context"
+
+    shared_let(:editable_custom_field) { create(:user_custom_field, :string, editable: true) }
+    shared_let(:non_editable_custom_field) { create(:user_custom_field, :string, editable: false) }
+
+    let(:user) { create(:user) }
+    let(:contract) { described_class.new(user, current_user) }
+
+    before do
+      login_as current_user
+      user.custom_field_values = { custom_field.id => "changed" }
+    end
+
+    context "when updated user is current user" do
+      let(:current_user) { user }
+
+      context "when changing an editable custom field" do
+        let(:custom_field) { editable_custom_field }
+
+        it_behaves_like "contract is valid"
+      end
+
+      context "when changing a non-editable custom field" do
+        let(:custom_field) { non_editable_custom_field }
+
+        it "is invalid" do
+          expect_contract_invalid(custom_field.attribute_name => :error_readonly)
+        end
+      end
+    end
+
+    context "when user with global manage_user permission" do
+      let(:current_user) { create(:user, global_permissions: :manage_user) }
+
+      context "when changing a non-editable custom field" do
+        let(:custom_field) { non_editable_custom_field }
+
+        it_behaves_like "contract is valid"
       end
     end
   end

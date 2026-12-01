@@ -59,6 +59,26 @@ RSpec.describe MeetingSections::UpdateContract do
 
       it_behaves_like "contract is invalid", base: :error_readonly
     end
+
+    context "when the backlog flag is removed from the backlog" do
+      let(:section) { MeetingSection.backlog.find_by!(meeting:) }
+
+      before do
+        section.backlog = false
+      end
+
+      it_behaves_like "contract is invalid", backlog: :error_readonly
+    end
+
+    context "when a regular section is turned into a backlog" do
+      let(:section) { create(:meeting_section, meeting:) }
+
+      before do
+        section.backlog = true
+      end
+
+      it_behaves_like "contract is invalid", backlog: :error_readonly
+    end
   end
 
   context "without permission" do
