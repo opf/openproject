@@ -19,3 +19,4 @@ The purpose of this document is to equip users of OpenProject with the  necessar
 
 - Security documentation: **BSI Grundschutz Zertifizierung im Rahmen von openDesk**
 - Statement on data security: [Statement on data security](./statement-on-security)
+- Severity assessment of vulnerabilities: [Severity assessment](./severity-assessment)

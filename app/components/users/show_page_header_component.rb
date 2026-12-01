@@ -42,4 +42,8 @@ class Users::ShowPageHeaderComponent < ApplicationComponent
     [{ href: users_path, text: t(:label_user_plural) },
      @user.name]
   end
+
+  def show_edit_button?
+    @current_user.allowed_globally?(:manage_user) && Users::UpdateContract.new(@user, @current_user).allowed_to_update?
+  end
 end
