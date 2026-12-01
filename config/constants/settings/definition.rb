@@ -396,6 +396,9 @@ module Settings
         default: "en",
         allowed: -> { Redmine::I18n.all_languages }
       },
+      default_projects_internal_comments: {
+        default: true
+      },
       default_projects_modules: {
         default: -> { OpenProject::AccessControl.default_project_modules.map(&:to_s) },
         allowed: -> { OpenProject::AccessControl.available_project_modules.map(&:to_s) }

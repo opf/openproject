@@ -83,7 +83,9 @@ module Projects
     end
 
     def set_default_internal_comments(provided)
-      model.enabled_internal_comments = true if !provided && model.enabled_internal_comments.nil?
+      return if provided || !model.enabled_internal_comments.nil?
+
+      model.enabled_internal_comments = Setting.default_projects_internal_comments?
     end
 
     def set_default_types(provided)
