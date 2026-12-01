@@ -16,6 +16,9 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.4'
         - 'ruby/setup-ruby@v1.343.0'
+    '.github/workflows/bundle-audit-pr.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'ruby/setup-ruby@v1.343.0'
     '.github/workflows/bundle-audit.yml':
         - 'actions/checkout@v7.0.1'
         - 'ruby/setup-ruby@v1.343.0'
@@ -42,7 +45,6 @@ workflows:
     '.github/workflows/dependency-review.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/dependency-review-action@v5.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
     '.github/workflows/docs.yaml':
         - 'actions/checkout@v7.0.1'
         - 'ruby/setup-ruby@v1.343.0'
