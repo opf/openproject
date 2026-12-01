@@ -26,6 +26,7 @@
 //++
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
@@ -44,11 +45,20 @@ import {
 import {
   FilePickerBaseModalComponent,
 } from 'core-app/shared/components/storages/file-picker-base-modal/file-picker-base-modal.component';
+import { IconModule } from 'core-app/shared/components/icon/icon.module';
+import { OpSpotModule } from 'core-app/spot/spot.module';
+import {
+  StorageFileListItemComponent,
+} from 'core-app/shared/components/storages/storage-file-list-item/storage-file-list-item.component';
+import {
+  LoadingFileListComponent,
+} from 'core-app/shared/components/storages/loading-file-list/loading-file-list.component';
 
 @Component({
   templateUrl: 'file-picker-modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule, IconModule, OpSpotModule, StorageFileListItemComponent, LoadingFileListComponent],
 })
 export class FilePickerModalComponent extends FilePickerBaseModalComponent {
   private readonly i18n = inject(I18nService);

@@ -33,7 +33,7 @@ import { OpModalComponent } from 'core-app/shared/components/modal/modal.compone
 @Component({
   templateUrl: 'upload-conflict-modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  standalone: true,
 })
 export class UploadConflictModalComponent extends OpModalComponent {
   private readonly i18n = inject(I18nService);

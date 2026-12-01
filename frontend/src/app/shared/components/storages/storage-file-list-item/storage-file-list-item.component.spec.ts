@@ -25,15 +25,10 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { CommonModule } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
-import { IconModule } from 'core-app/shared/components/icon/icon.module';
-import { SpotCheckboxComponent } from 'core-app/spot/components/checkbox/checkbox.component';
-import { SpotTooltipComponent } from 'core-app/spot/components/tooltip/tooltip.component';
-import { OpenprojectPrincipalRenderingModule } from 'core-app/shared/components/principal/principal-rendering.module';
 import { IStorageFile } from 'core-app/core/state/storage-files/storage-file.model';
 import { StorageFileListItem, StorageFileListItemCheckbox } from './storage-file-list-item';
 import { StorageFileListItemComponent } from './storage-file-list-item.component';
@@ -41,8 +36,7 @@ import { StorageFileListItemComponent } from './storage-file-list-item.component
 describe('StorageFileListItemComponent selection contract', () => {
   function setup(checkbox:StorageFileListItemCheckbox) {
     TestBed.configureTestingModule({
-      imports: [CommonModule, IconModule, OpenprojectPrincipalRenderingModule],
-      declarations: [StorageFileListItemComponent, SpotCheckboxComponent, SpotTooltipComponent],
+      imports: [StorageFileListItemComponent],
       providers: [
         { provide: I18nService, useValue: { t: (key:string) => key } },
         { provide: TimezoneService, useValue: {} },
