@@ -2507,6 +2507,7 @@ en:
       status_button: "Status"
       statuses_dialog:
         caption: "Add or remove statuses you would like to associate with this type. Removing a status will also delete the workflow associated with it."
+        default_included: "The default status %{name} is always included."
         label: "Statuses enabled for this type"
         title: "Statuses"
       statuses_removal_dialog:
@@ -8936,6 +8937,9 @@ en:
         label: "Copy from"
         placeholder: "Select a workflow…"
       copy_title: "Copy workflow %{name}"
+      default_status:
+        caption: "New work packages start in this status. It is always part of the workflow."
+        label: "Default status"
       description:
         caption: "Add a short description about where and how will this workflow be used."
         label: "Description"
@@ -8957,7 +8961,7 @@ en:
         create: "Workflow"
         edit: "Edit transitions"
         menu: "Actions for %{name}"
-        rename: "Edit name and description"
+        rename: "Edit name and other options"
       blank_slate:
         description: "Create a workflow to define the status transitions a type or variant may use."
         filtered_description: "No workflow matches the current filters."

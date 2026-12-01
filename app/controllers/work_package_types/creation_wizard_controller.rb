@@ -252,7 +252,7 @@ module WorkPackageTypes
     end
 
     def naming_params(record)
-      params.expect(record.model_name.param_key => %i[name description]).to_h.symbolize_keys
+      params.expect(record.model_name.param_key => %i[name description default_status_id]).to_h.symbolize_keys
     end
 
     # The matrix submits its inputs with the wizard form, along with the roles and

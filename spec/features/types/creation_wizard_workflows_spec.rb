@@ -79,7 +79,8 @@ RSpec.describe "Type creation wizard workflows step", :js do
     name_workflow_and_continue("Bug flow")
 
     expect(page).to have_current_path(type_creation_wizard_path(type, step: :project_attributes))
-    expect(workflows_for(type, role).count).to be 2
+    # The two configured transitions and the default status's mandatory one
+    expect(workflows_for(type, role).count).to be 3
     expect(type.default_variant.reload.workflow.name).to eq("Bug flow")
   end
 
@@ -123,7 +124,8 @@ RSpec.describe "Type creation wizard workflows step", :js do
     name_workflow_and_continue("Empty tab flow")
 
     expect(page).to have_current_path(type_creation_wizard_path(type, step: :project_attributes))
-    expect(workflows_for(type, role).count).to be 1
+    # Its transition and the default status's mandatory one
+    expect(workflows_for(type, role).count).to be 2
   end
 
   context "when switching tabs" do

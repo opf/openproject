@@ -149,7 +149,7 @@ module Workflows
     end
 
     def workflow_params
-      params.expect(workflow: %i[name description copy_from_id]).to_h.symbolize_keys
+      params.expect(workflow: %i[name description copy_from_id default_status_id]).to_h.symbolize_keys
     end
 
     def name_dialog(workflow, **)

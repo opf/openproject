@@ -46,7 +46,7 @@ module Workflows
 
     attr_reader :context
 
-    delegate :tab, :statuses, :workflows, :roles, :added_status_ids, :readonly?, to: :context
+    delegate :tab, :statuses, :workflows, :roles, :added_status_ids, :readonly?, :default_status, to: :context
 
     def dom_id = "workflow_form_#{tab}"
 
@@ -71,6 +71,10 @@ module Workflows
 
     def row_toggle_label(old_status)
       t("workflows.form.matrix_check_uncheck_all_in_row_label_html", old_status: old_status.name)
+    end
+
+    def locked?(old_status, new_status)
+      tab == Workflows::MatrixContext::DEFAULT_TAB && old_status == default_status && new_status == default_status
     end
 
     def checked?(old_status, new_status)

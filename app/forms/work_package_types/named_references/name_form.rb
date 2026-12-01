@@ -53,6 +53,8 @@ module WorkPackageTypes
                             label: reference_translate("form.description.label"),
                             caption: reference_translate("form.description.caption"))
 
+        default_status_select(name_form) if model.is_a?(::Workflow)
+
         next if model.persisted?
 
         if copy_from_id.present?
@@ -82,6 +84,18 @@ module WorkPackageTypes
       private
 
       attr_reader :model_class, :copy_from_id, :ask_copy_source
+
+      def default_status_select(name_form)
+        name_form.select_list(name: :default_status_id,
+                              label: reference_translate("form.default_status.label"),
+                              caption: reference_translate("form.default_status.caption"),
+                              required: true,
+                              include_blank: false) do |list|
+          Status.all.reject(&:is_readonly?).each do |status|
+            list.option(label: status.name, value: status.id, selected: status == model.effective_default_status)
+          end
+        end
+      end
 
       def copy_sources
         @copy_sources ||= model_class.in_display_order.to_a

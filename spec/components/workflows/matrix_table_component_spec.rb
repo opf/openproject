@@ -42,11 +42,13 @@ RSpec.describe Workflows::MatrixTableComponent, type: :component do
   let(:added_status_ids) { [] }
   let(:readonly) { false }
   let(:tab) { "always" }
+  let(:default_status) { nil }
 
   # Stubbed rather than resolved from a persisted type: the matrix is a pure function of
   # these values, and MatrixContext's own resolution rules are specced separately.
   let(:context) do
-    instance_double(Workflows::MatrixContext, tab:, statuses:, workflows:, roles:, added_status_ids:, readonly?: readonly)
+    instance_double(Workflows::MatrixContext, tab:, statuses:, workflows:, roles:, added_status_ids:, readonly?: readonly,
+                                              default_status:)
   end
 
   subject(:rendered_component) { render_inline(described_class.new(context:)) }
@@ -72,6 +74,33 @@ RSpec.describe Workflows::MatrixTableComponent, type: :component do
   it "keys the table by tab so several tabs can coexist in one form" do
     expect(rendered_component.at_css("#workflow_form_always")).to be_present
     expect(rendered_component.at_css("table")["class"]).to include("transitions-always")
+  end
+
+  describe "the default status's own transition" do
+    let(:default_status) { status_a }
+
+    it "is checked and cannot be unchecked" do
+      checkbox = checkbox_for(old_status: status_a, new_status: status_a)
+
+      expect(checkbox["checked"]).to be_present
+      expect(checkbox["disabled"]).to be_present
+    end
+
+    it "is left out of the row and column toggles" do
+      expect(checkbox_for(old_status: status_a, new_status: status_a)["data-checkable-target"]).to be_nil
+    end
+
+    it "leaves the other statuses' own transitions editable" do
+      expect(checkbox_for(old_status: status_b, new_status: status_b)["disabled"]).to be_nil
+    end
+
+    context "on the author tab" do
+      let(:tab) { "author" }
+
+      it "stays editable" do
+        expect(checkbox_for(old_status: status_a, new_status: status_a)["disabled"]).to be_nil
+      end
+    end
   end
 
   describe "checked state" do

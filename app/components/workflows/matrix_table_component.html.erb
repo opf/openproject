@@ -163,6 +163,7 @@ See COPYRIGHT and LICENSE files for more details.
             </th>
             <% statuses.each do |new_status| -%>
               <% indeterminate = indeterminate?(old_status, new_status) %>
+              <% locked = locked?(old_status, new_status) %>
               <td>
                 <%= hidden_field_tag "indeterminate_status[#{old_status.id}][#{new_status.id}]", "1" if indeterminate %>
                 <%=
@@ -173,12 +174,12 @@ See COPYRIGHT and LICENSE files for more details.
                         name: "status[#{old_status.id}][#{new_status.id}]",
                         id: "status_#{old_status.id}_#{new_status.id}", # See BUG https://github.com/primer/view_components/issues/3811
                         value: tab,
-                        disabled: readonly?,
-                        checked: checked?(old_status, new_status),
+                        disabled: readonly? || locked,
+                        checked: locked || checked?(old_status, new_status),
                         label: checkbox_label(old_status, new_status),
                         visually_hide_label: true,
                         data: {
-                          checkable_target: "checkbox",
+                          checkable_target: ("checkbox" unless locked),
                           old_status: old_status.id,
                           new_status: new_status.id,
                           indeterminate: (true if indeterminate)
