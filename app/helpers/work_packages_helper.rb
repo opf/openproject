@@ -162,7 +162,7 @@ module WorkPackagesHelper
     if Setting::WorkPackageMultipleCategories.active?
       work_package.categories.sort_by(&:name).join(", ")
     else
-      work_package.category
+      work_package.effective_category
     end
   end
 

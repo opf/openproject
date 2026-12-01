@@ -292,7 +292,7 @@ RSpec.describe WorkPackageMailer do
       let(:category_b) { build_stubbed(:category, name: "Beta") }
 
       before do
-        allow(work_package).to receive_messages(category: category_a, categories: [category_b, category_a])
+        allow(work_package).to receive_messages(effective_category: category_a, categories: [category_b, category_a])
       end
 
       context "with multiple categories disabled",
