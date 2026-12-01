@@ -544,6 +544,38 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     end
   end
 
+  describe "changing the type and the status together" do
+    shared_let(:other_type) { create(:type, name: "Other type") }
+    shared_let(:closed_status) { create(:closed_status) }
+    shared_let(:other_role) { create(:project_role) }
+
+    before do
+      project.project_types.create!(type: other_type)
+
+      create(:workflow, type:, role:, old_status: default_status, new_status: non_default_status)
+      create(:workflow, type: other_type, role: other_role, old_status: default_status, new_status: closed_status)
+    end
+
+    context "when requesting a status the user's workflow does not allow" do
+      let(:attributes) { { type: other_type, status: closed_status } }
+
+      it "is rejected and leaves the work package unchanged" do
+        expect(subject).to be_failure
+        expect(subject.errors.symbols_for(:status)).to include(:changed_together_with_type)
+        expect(work_package.reload).to have_attributes(type:, status: default_status)
+      end
+    end
+
+    context "when changing only the type" do
+      let(:attributes) { { type: other_type } }
+
+      it "keeps the status" do
+        expect(subject).to be_success
+        expect(work_package.reload).to have_attributes(type: other_type, status: default_status)
+      end
+    end
+  end
+
   describe "inheriting dates" do
     let(:attributes) do
       {
