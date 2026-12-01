@@ -956,6 +956,7 @@ pt-PT:
           must_not_point_to_openproject_directory: não deve apontar para um diretório de repositório gerido pelo OpenProject.
           no_directory: não é um diretório.
           not_available: Fornecedor SCM não está disponível
+          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
           not_whitelisted: não é permitido pela configuração.
         role:
           attributes:
@@ -1098,6 +1099,8 @@ pt-PT:
               not_a_valid_parent: é inválido.
             priority_id:
               only_active_priorities_allowed: tem que estar ativo.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: não pode ser superior a Trabalho.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: tem de estar vazio quando o Trabalho está vazio e % de conclusão é 100 %.
@@ -2058,12 +2061,14 @@ pt-PT:
     labels:
       delete_dialog_component:
         confirmation: Compreendo que esta ação não é reversível
-        description_html: This will remove the label <strong>%{name}</strong> from all work packages in all projects.
         heading: Delete this label?
         title: Delete this label?
+        usage_description_html:
+          one: This will remove the label <strong>%{name}</strong> from %{count} work package that currently uses it. Are you sure you want to delete it?
+          other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
         create_title: Create label
-        rename_title: Rename "%{name}"
+        rename_label_title: Rename label
       index:
         description: All users able to edit work packages can freely tag work packages with either existing labels or create new ones instantly. This includes all labels created by users across all projects.
       row_component:
@@ -2415,6 +2420,7 @@ pt-PT:
       errors:
         connection_failed: Não foi possível aceder ao serviço de IA.
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: O serviço de IA não respondeu a tempo.
@@ -3424,8 +3430,8 @@ pt-PT:
       capture_external_links:
         description: Evite ataques de engenharia social ao identificar e alertar para links externos antes de os utilizadores os visitarem.
       custom_actions:
-        description: As ações personalizadas são atalhos de um clique para um conjunto de ações predefinidas que pode disponibilizar em determinados pacotes de trabalho, com base em estado, função, tipo ou projeto.
-        title: Ações personalizadas
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: Os campos personalizados de hierarquia permitem organizar estruturas hierárquicas em pacotes de trabalho e projetos, fazendo uso de listas de seleção de vários níveis.
       customize_life_cycle:
@@ -3961,40 +3967,36 @@ pt-PT:
     blocks:
       community: Comunidade de OpenProject
       new_features:
-        '17_9':
-          new_features_list:
-            line_0: Crie pacotes de trabalho diretamente em Documentos.
-            line_1: Pesquise e filtre pacotes de trabalho nos Backlogs.
-            line_2: Escolha se pretende manter os elementos descendentes ao eliminar um pacote de trabalho.
-            line_3: Utilize o servidor MCP para registar o tempo, pesquisar pacotes de trabalho através do respetivo ID de apresentação e muito mais (plano Professional).
-            line_4: Introduza a mão de obra prevista em horas, dias, semanas ou meses.
-            line_5: Veja o progresso da importação ao utilizar o Jira Migrator.
-            line_6: Utilize os alertas de data na Edição Community.
-          new_features_title: 'A versão contém várias novas funcionalidades e melhorias, como:
-
-            '
         '18_0':
           new_features_list:
             line_0:
-              description: Use with shared and project-specific workflows and forms
+              description: Customize types with shared or project-specific workflows and forms.
               title: Type variants
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
             line_1:
-              description: Sprint reports, including many new charts
-              title: Agile Reporting
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
+              title: Agile reporting
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
             line_2:
-              description: Summarize text, change formats, base it on templates
-              title: AI Text Actions
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
+              title: AI Text Assistant
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
             line_3:
-              description: Create and reuse tags
-              title: Etiquetas
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Organize and find related work packages more easily.
+              title: Work package labels
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
             line_4:
-              description: Configure or delegate custom fields per project
-              title: Project-specific values
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
+              title: Extended resource management
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+            line_5:
+              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
+              title: Enhanced accessibility
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
+            line_6:
+              description: Connect external AI assistants to OpenProject.
+              title: MCP Server released to Community
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
           new_features_title: 'A versão contém várias novas funcionalidades e melhorias, como:
 
             '
@@ -7145,7 +7147,7 @@ pt-PT:
       status_color_text: |
         Clique para atribuir ou alterar a cor deste status.
         É mostrada no botão de status e pode ser usada para destacar os pacotes de trabalho na tabela.
-      status_default_text: Por defeito, os novos pacotes de trabalho são definidos para este tipo. Não podem ser só de leitura.
+      status_default_text: New work packages are by default set to this status. They cannot be read-only.
       status_excluded_from_totals_text: |-
         Assinale esta opção para excluir pacotes de trabalho com este estado dos totais de Trabalho,
         Trabalho restante e % Completo numa hierarquia.
@@ -7451,6 +7453,7 @@ pt-PT:
       placeholder_description: Este passo estará disponível em breve.
       progress_label: Passo %{number} de %{total}
       start:
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
         next_heading: What happens next?
         submit: Iniciar
         type:
@@ -8214,6 +8217,10 @@ pt-PT:
       undeletable_descendants_warning_html:
         one: You are not able to delete %{count} descendant because you lack the necessary permissions in %{projects}. It will be preserved but the hierarchical relation will be removed.
         other: Não é possível eliminar %{count} descendentes porque não dispõe das permissões necessárias em %{projects}. Estes serão preservados, mas quaisquer relações hierárquicas serão removidas.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8427,6 +8434,18 @@ pt-PT:
         '
       no_common_statuses_exists: Não há nenhum status disponível para todos os pacotes de trabalho selecionados. O seu status não pode ser alterado.
       unsupported_for_multiple_projects: Mover/copiar em massa não é suportado por pacotes de trabalho de vários projetos
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Configure os fluxos de trabalho na administração.

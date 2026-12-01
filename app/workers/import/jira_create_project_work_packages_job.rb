@@ -228,7 +228,9 @@ module Import
         return [resource, true] if resource
 
         OpenProject::Mutex.with_advisory_lock(klass, resource_lock_key(klass, name), transaction: true) do
-          resource = find_resource(klass, name)
+          # Skip the query cache because another job may have created the record while this one waited for the lock
+          # and the cache would still say it doesn't exist.
+          resource = klass.uncached { find_resource(klass, name) }
           return [resource, true] if resource
 
           Rails.logger.debug { "Creating #{klass.name}" }
@@ -386,6 +388,7 @@ module Import
             target_versions:,
             observed_in_versions:,
             sprint: sprint_for(jira_issue),
+            start_date: nil,
             due_date:,
             # Otherwise SetAttributesService moves the due date to the next working day.
             ignore_non_working_days: due_on_non_working_day?(due_date),

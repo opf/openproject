@@ -955,6 +955,7 @@ zh-CN:
           must_not_point_to_openproject_directory: 不得指向 OpenProject 管理的仓库目录。
           no_directory: 不是一个目录。
           not_available: SCM提供商不可用
+          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
           not_whitelisted: 配置所不允许的。
         role:
           attributes:
@@ -1096,6 +1097,8 @@ zh-CN:
               not_a_valid_parent: 是无效的。
             priority_id:
               only_active_priorities_allowed: 需要被激活。
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: 不能高于工时。
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: 当“工时”为空，且“完成%”为 100% 时，必须为空。
@@ -1939,12 +1942,13 @@ zh-CN:
     labels:
       delete_dialog_component:
         confirmation: 我明白此操作无法撤消
-        description_html: 此操作将从所有项目中的所有工作包中移除标签 <strong>%{name}</strong>。
         heading: 删除此标签？
         title: 删除此标签？
+        usage_description_html:
+          other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
         create_title: 创建标签
-        rename_title: 重命名“%{name}”
+        rename_label_title: Rename label
       index:
         description: 所有能够编辑工作包的用户都可以自由地使用现有标签对工作包进行标记，或即时创建新标签。这包括用户在所有项目中创建的所有标签。
       row_component:
@@ -2292,6 +2296,7 @@ zh-CN:
       errors:
         connection_failed: 无法访问 AI 服务。
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: AI 服务未及时响应。
@@ -3276,8 +3281,8 @@ zh-CN:
       capture_external_links:
         description: 在用户访问外部链接前捕获链接并发出警告，以防范社会工程攻击。
       custom_actions:
-        description: 自定义操作是一键快捷方式，指向一组预定义的操作，您可以根据状态、角色、类型或项目在某些工作包上使用这些操作。
-        title: 自定义操作
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: 层级自定义字段通过使用多级选择列表，支持在工作包和项目中构建层级结构。
       customize_life_cycle:
@@ -3801,40 +3806,36 @@ zh-CN:
     blocks:
       community: OpenProject 社区
       new_features:
-        '17_9':
-          new_features_list:
-            line_0: 直接在文档中创建工作包。
-            line_1: 在积压工作中搜索并筛选工作包。
-            line_2: 选择删除工作包时是否保留其子项。
-            line_3: 使用 MCP 服务器跟踪时间、按显示 ID 搜索工作包等（专业方案）。
-            line_4: 以小时、天、周或月为单位输入计划人工成本。
-            line_5: 使用 Jira Migrator 时查看导入进度。
-            line_6: 在社区版本中使用日期提醒。
-          new_features_title: '此版本包含各种新功能和改进，例如：
-
-            '
         '18_0':
           new_features_list:
             line_0:
-              description: Use with shared and project-specific workflows and forms
+              description: Customize types with shared or project-specific workflows and forms.
               title: Type variants
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
             line_1:
-              description: Sprint reports, including many new charts
-              title: Agile Reporting
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
+              title: Agile reporting
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
             line_2:
-              description: Summarize text, change formats, base it on templates
-              title: AI Text Actions
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
+              title: AI Text Assistant
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
             line_3:
-              description: Create and reuse tags
-              title: 标签
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Organize and find related work packages more easily.
+              title: Work package labels
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
             line_4:
-              description: Configure or delegate custom fields per project
-              title: Project-specific values
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
+              title: Extended resource management
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+            line_5:
+              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
+              title: Enhanced accessibility
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
+            line_6:
+              description: Connect external AI assistants to OpenProject.
+              title: MCP Server released to Community
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
           new_features_title: '此版本包含多项新功能和改进，例如：
 
             '
@@ -6955,7 +6956,7 @@ zh-CN:
       status_color_text: |
         单击可以分配或更改此状态的颜色。
         颜色显示在状态按钮中，可用于突出显示表中的工作包。
-      status_default_text: 新工作包默认状态不能为只读。
+      status_default_text: New work packages are by default set to this status. They cannot be read-only.
       status_excluded_from_totals_text: |-
         选中此选项可将具有此状态的工作包排除在层次结构中的 "工时"、
         "剩余工时 "和 "完成百分比 "总数之外。
@@ -7258,6 +7259,7 @@ zh-CN:
       placeholder_description: 此步骤即将推出。
       progress_label: 第 %{number} 步，共 %{total} 步
       start:
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
         next_heading: What happens next?
         submit: 开始
         type:
@@ -8008,6 +8010,10 @@ zh-CN:
         other: 由于缺乏必要的权限，您无法删除 %{count} 个后代。这些后代将被保留，但其中的任何层级关系都将被移除。
       undeletable_descendants_warning_html:
         other: 由于在 %{projects} 中缺乏必要的权限，您无法删除 %{count} 个后代。这些后代将被保留，但其中的任何层级关系都将被移除。
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8212,6 +8218,18 @@ zh-CN:
         '
       no_common_statuses_exists: 所有选中的工作包都没有可用的状态，因此无法更改其状态。
       unsupported_for_multiple_projects: 不支持多个项目工作包的大批量移动/复制
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: 在管理中配置工作流。

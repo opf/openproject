@@ -954,6 +954,7 @@ fa:
           must_not_point_to_openproject_directory: نباید به دایرکتوری مخزنی که توسط OpenProject مدیریت می‌شود اشاره کند.
           no_directory: دایرکتوری نیست.
           not_available: ارائه‌دهنده SCM در دسترس نیست
+          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
           not_whitelisted: طبق پیکربندی مجاز نیست.
         role:
           attributes:
@@ -1096,6 +1097,8 @@ fa:
               not_a_valid_parent: نامعتبر است.
             priority_id:
               only_active_priorities_allowed: باید فعال باشد.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: نمی‌تواند بیشتر از کار باشد.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: وقتی کار خالی و ٪ تکمیل ۱۰۰٪ است باید خالی باشد.
@@ -2056,12 +2059,14 @@ fa:
     labels:
       delete_dialog_component:
         confirmation: می‌دانم که این عملیات برگشت‌پذیر نیست
-        description_html: این کار برچسب <strong>%{name}</strong> را از همه بسته‌های کاری در همه پروژه‌ها حذف می‌کند.
         heading: این برچسب حذف شود؟
         title: این برچسب حذف شود؟
+        usage_description_html:
+          one: This will remove the label <strong>%{name}</strong> from %{count} work package that currently uses it. Are you sure you want to delete it?
+          other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
         create_title: ایجاد برچسب
-        rename_title: تغییر نام «%{name}»
+        rename_label_title: Rename label
       index:
         description: همه کاربرانی که امکان ویرایش بسته‌های کاری را دارند می‌توانند آزادانه بسته‌های کاری را با برچسب‌های موجود علامت‌گذاری کنند یا فوراً برچسب جدید بسازند. این شامل همه برچسب‌هایی است که کاربران در تمام پروژه‌ها ساخته‌اند.
       row_component:
@@ -2413,6 +2418,7 @@ fa:
       errors:
         connection_failed: دسترسی به سرویس هوش مصنوعی ممکن نشد.
         context_too_long: متن برای مدل هوش مصنوعی بیش از حد طولانی است. آن را کوتاه کنید و دوباره تلاش کنید.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: دستیار متن در دسترس نیست.
         rate_limited: سرویس هوش مصنوعی مشغول است. کمی بعد دوباره تلاش کنید.
         timeout: سرویس هوش مصنوعی در زمان مقرر پاسخ نداد.
@@ -3420,8 +3426,8 @@ fa:
       capture_external_links:
         description: با ثبت پیوندهای خارجی و هشدار پیش از بازدید کاربران، از حملات مهندسی اجتماعی جلوگیری کنید.
       custom_actions:
-        description: اقدام‌های سفارشی میانبرهای یک‌کلیکی برای مجموعه‌ای از اقدامات از پیش تعریف‌شده‌اند که می‌توانید براساس وضعیت، نقش، نوع یا پروژه روی بسته‌های کاری مشخص در دسترس قرار دهید.
-        title: اقدام‌های سفارشی
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: فیلدهای سفارشی سلسله‌مراتبی با استفاده از فهرست‌های انتخاب چندسطحی امکان سازمان‌دهی ساختارهای سلسله‌مراتبی در بسته‌های کاری و پروژه‌ها را فراهم می‌کنند.
       customize_life_cycle:
@@ -3957,40 +3963,36 @@ fa:
     blocks:
       community: جامعه OpenProject
       new_features:
-        '17_9':
-          new_features_list:
-            line_0: بسته‌های کاری را مستقیماً در اسناد ایجاد کنید.
-            line_1: بسته‌های کاری را در بک‌لاگ‌ها جستجو و فیلتر کنید.
-            line_2: هنگام حذف یک بسته کاری، انتخاب کنید که زیرمجموعه‌ها حفظ شوند یا خیر.
-            line_3: از سرور MCP برای ثبت زمان، جستجوی بسته‌های کاری بر اساس شناسه نمایشی آن‌ها و موارد بیشتر استفاده کنید (طرح Professional).
-            line_4: کار برنامه‌ریزی‌شده را به ساعت، روز، هفته یا ماه وارد کنید.
-            line_5: هنگام استفاده از Jira Migrator پیشرفت واردسازی را مشاهده کنید.
-            line_6: از هشدارهای تاریخ در نسخه Community استفاده کنید.
-          new_features_title: 'این نسخه شامل قابلیت‌ها و بهبودهای جدید متنوعی است، از جمله:
-
-            '
         '18_0':
           new_features_list:
             line_0:
-              description: استفاده با فرم‌ها و گردش‌کارهای مشترک و ویژه هر پروژه
+              description: Customize types with shared or project-specific workflows and forms.
               title: گونه‌های نوع
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
             line_1:
-              description: گزارش‌های اسپرینت، از جمله نمودارهای جدید متعدد
-              title: گزارش‌دهی چابک
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
+              title: Agile reporting
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
             line_2:
-              description: خلاصه‌کردن متن، تغییر قالب‌ها و استفاده از الگوها
-              title: عملیات متنی هوش مصنوعی
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
+              title: AI Text Assistant
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
             line_3:
-              description: ایجاد و استفاده مجدد از برچسب‌ها
-              title: برچسب‌ها
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Organize and find related work packages more easily.
+              title: Work package labels
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
             line_4:
-              description: پیکربندی فیلدهای سفارشی برای هر پروژه یا واگذاری مدیریت آن‌ها
-              title: مقادیر ویژه هر پروژه
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
+              title: Extended resource management
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+            line_5:
+              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
+              title: Enhanced accessibility
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
+            line_6:
+              description: Connect external AI assistants to OpenProject.
+              title: MCP Server released to Community
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
           new_features_title: 'این نسخه شامل قابلیت‌ها و بهبودهای جدید متنوعی است، از جمله:
 
             '
@@ -7155,7 +7157,7 @@ fa:
       status_color_text: |
         برای تخصیص یا تغییر رنگ این وضعیت کلیک کنید.
         این رنگ در دکمه وضعیت نمایش داده می‌شود و می‌تواند برای برجسته‌سازی بسته‌های کاری در جدول استفاده شود.
-      status_default_text: بسته‌های کاری جدید به‌طور پیش‌فرض روی این نوع تنظیم می‌شوند. این نوع نمی‌تواند فقط‌خواندنی باشد.
+      status_default_text: New work packages are by default set to this status. They cannot be read-only.
       status_excluded_from_totals_text: |-
         این گزینه را فعال کنید تا بسته‌های کاری با این وضعیت از مجموع‌های کار،
         کار باقی‌مانده و ٪ تکمیل در سلسله‌مراتب حذف شوند.
@@ -7462,6 +7464,7 @@ fa:
       placeholder_description: این مرحله به‌زودی در دسترس خواهد بود.
       progress_label: مرحله %{number} از %{total}
       start:
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
         next_heading: بعد چه اتفاقی می‌افتد؟
         submit: شروع
         type:
@@ -8225,6 +8228,10 @@ fa:
       undeletable_descendants_warning_html:
         one: به دلیل نداشتن مجوز لازم در %{projects} نمی‌توانید %{count} فرزند را حذف کنید. حفظ می‌شود، ولی رابطه سلسله‌مراتبی آن برداشته می‌شود.
         other: به دلیل نداشتن مجوز لازم در %{projects} نمی‌توانید %{count} فرزند را حذف کنید. حفظ می‌شوند، ولی روابط سلسله‌مراتبی آن‌ها برداشته می‌شوند.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8438,6 +8445,18 @@ fa:
         '
       no_common_statuses_exists: هیچ وضعیتی برای همه بسته‌های کاری انتخاب‌شده مشترکاً در دسترس نیست. وضعیت آن‌ها قابل تغییر نیست.
       unsupported_for_multiple_projects: انتقال/کپی گروهی برای بسته‌های کاری چند پروژه پشتیبانی نمی‌شود
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: گردش‌کارها را در بخش مدیریت پیکربندی کنید.

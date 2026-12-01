@@ -229,22 +229,28 @@ da:
         title: Rapport for %{sprint}
       report_unavailable_blankslate_component:
         missing_dates:
-          description: Sprint start and finish dates are necessary for the report to show.
-          heading: Missing sprint dates
+          description: Sprinten skal have en start- og slutdato, før rapporten kan vises.
+          heading: Sprintens datoer mangler
         planned_dates_in_past:
-          description: The sprint was planned, but it was never executed. Change the planned start and finish dates to a future time in order to see the sprint report.
-          heading: Planned sprint dates are in the past
+          description: Sprinten blev planlagt, men aldrig gennemført. Flyt den planlagte start- og slutdato frem i tiden for at se sprintrapporten.
+          heading: Sprintens planlagte datoer ligger i fortiden
       widgets:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: Burndown-diagrammet vises her, når sprinten har en åben arbejdspakke med estimeret arbejdstid.
+              description: Burndown-diagrammet vises her, når sprinten indeholder åbne arbejdspakker med estimeret arbejdstid.
               heading: Der er intet arbejde at vise
             no_story_points:
-              description: Burndown-diagrammet vises her, når sprinten har en åben arbejdspakke med estimerede story points.
+              description: Burndown-diagrammet vises her, når sprinten indeholder åbne arbejdspakker med estimerede story points.
               heading: Der er intet arbejde at vise
             not_started:
               description: Burndown-diagrammet vises her, når sprinten er startet.
+              heading: Der er intet arbejde at vise
+            not_started_without_estimated_hours:
+              description: Burndown-diagrammet vises her, når sprinten er startet og indeholder åbne arbejdspakker med estimeret arbejdstid.
+              heading: Der er intet arbejde at vise
+            not_started_without_story_points:
+              description: Burndown-diagrammet vises her, når sprinten er startet og indeholder åbne arbejdspakker med estimerede story points.
               heading: Der er intet arbejde at vise
             too_long:
               description: Sprinten er længere end burndown-diagrammets grænse på 1 år.
@@ -261,13 +267,19 @@ da:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: Burnup-diagrammet vises her, når sprinten har fået en arbejdspakke med estimeret arbejdstid.
+              description: Burnup-diagrammet vises her, når sprinten indeholder arbejdspakker med estimeret arbejdstid.
               heading: Der er intet arbejde at vise
             no_story_points:
-              description: Burnup-diagrammet vises her, når sprinten har fået en arbejdspakke med estimerede story points.
+              description: Burnup-diagrammet vises her, når sprinten indeholder arbejdspakker med estimerede story points.
               heading: Der er intet arbejde at vise
             not_started:
               description: Burnup-diagrammet vises her, når sprinten er startet.
+              heading: Der er intet arbejde at vise
+            not_started_without_estimated_hours:
+              description: Burnup-diagrammet vises her, når sprinten er startet og indeholder arbejdspakker med estimeret arbejdstid.
+              heading: Der er intet arbejde at vise
+            not_started_without_story_points:
+              description: Burnup-diagrammet vises her, når sprinten er startet og indeholder arbejdspakker med estimerede story points.
               heading: Der er intet arbejde at vise
             too_long:
               description: Sprinten er længere end burnup-diagrammets grænse på 1 år.
@@ -376,7 +388,7 @@ da:
           added:
             blankslate:
               empty:
-                description: Arbejdspakker, der er tilføjet efter sprintens startdato, vises her.
+                description: Arbejdspakker, der er tilføjet efter sprintstart, vises her.
               not_started:
                 description: Tilføjede arbejdspakker vises her, når sprinten er startet.
             title: Øget omfang efter sprintstart
@@ -392,7 +404,7 @@ da:
           removed:
             blankslate:
               empty:
-                description: Arbejdspakker, der er fjernet efter sprintens startdato, vises her.
+                description: Arbejdspakker, der er fjernet efter sprintstart, vises her.
               not_started:
                 description: Fjernede arbejdspakker vises her, når sprinten er startet.
             title: Reduceret omfang efter sprintstart

@@ -509,7 +509,7 @@ es:
     label_in: en
     label_in_less_than: en menos de
     label_in_more_than: en más de
-    label_in_progress_work_packages: en progreso
+    label_in_progress_work_packages: en curso
     label_incoming_emails: Correos electrónicos entrantes
     label_infinity: Infinito
     label_information_plural: Información
@@ -983,6 +983,7 @@ es:
         edit: Edición en masa
         move: Cambio masivo del proyecto
       button_clear: Eliminar
+      button_edit_subject: Edit subject
       comment_added: El comentario fue añadido con éxito.
       comment_send_failed: Ha ocurrido un error. No se pudo añadir el comentario.
       comment_updated: El comentario se actualizó correctamente.

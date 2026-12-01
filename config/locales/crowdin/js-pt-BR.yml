@@ -755,7 +755,7 @@ pt-BR:
         label: Autocompletar projeto
       click_to_switch_to_project: 'Projeto: %{projectname}'
       context: Contexto do projeto
-      not_available: Projeto N/A
+      not_available: Projeto não aplicável
       required_outside_context: 'Por favor, escolha o projeto onde vai criar o pacote de trabalho para visualizar todos os atributos. Você pode selecionar somente projetos que possuam o tipo acima ativado.
 
         '
@@ -985,6 +985,7 @@ pt-BR:
         edit: Edição em massa
         move: Mudança em massa de projeto
       button_clear: Limpar
+      button_edit_subject: Edit subject
       comment_added: O comentário foi adicionado com sucesso.
       comment_send_failed: Ocorreu um erro. Não foi possível enviar o comentário.
       comment_updated: O comentário foi atualizado com sucesso.

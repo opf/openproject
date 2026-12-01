@@ -36,12 +36,12 @@ module WorkPackageTypes
 
       FRAME_ID = "admin-types-list"
 
-      def initialize(types:, expanded_type_id: nil, page_args: {}, query: nil, created_by_migration: nil)
+      def initialize(types:, expanded_type_id: nil, query: nil, created_by_migration: nil)
         super()
 
         @types = types
         @expanded_type_id = expanded_type_id
-        @page_args = page_args.presence || { page: types.current_page, per_page: types.per_page }
+        @page_args = { page: types.current_page, per_page: types.per_page }
         @query = query.presence
         @created_by_migration = created_by_migration.presence
       end
@@ -50,7 +50,7 @@ module WorkPackageTypes
 
       attr_reader :types, :expanded_type_id, :page_args, :query, :created_by_migration
 
-      def migration_filter? = created_by_migration == "t"
+      def migration_filter? = created_by_migration == WorkPackageTypes::MigrationFilterComponent::MIGRATED
 
       def filtered? = query.present? || migration_filter?
 
@@ -114,7 +114,10 @@ module WorkPackageTypes
       end
 
       def variant_menu_src(variant)
-        menu_type_variant_path(type_id: variant.type_id, id: variant.id)
+        menu_type_variant_path(
+          type_id: variant.type_id, id: variant.id,
+          query:, created_by_migration:, **page_args
+        )
       end
 
       def reorderable?(type)

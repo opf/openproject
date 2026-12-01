@@ -281,7 +281,6 @@ group :test do
   # Test prof provides factories from code
   # and other niceties
   gem "test-prof", "~> 1.6.4"
-  gem "turbo_tests", github: "opf/turbo_tests", ref: "with-patches"
 
   gem "rack_session_access"
   gem "rspec", "~> 3.13.2"
@@ -332,7 +331,7 @@ group :test do
   gem "json_spec", "~> 1.1.4"
   gem "shoulda-matchers", "~> 8.0", require: nil
 
-  gem "parallel_tests", "~> 4.0"
+  gem "parallel_tests", "~> 5.9"
 end
 
 group :ldap do
@@ -427,8 +426,7 @@ gem "googleauth", require: false
 gem "disposable", "~> 0.6.2"
 
 # Used for formula evaluation of calculated values
-# Pinned to an unreleased commit that loads MUL. Switch back to a release once there is a new one.
-gem "dentaku", "~> 4.1.0", git: "https://github.com/rubysolo/dentaku", ref: "a43d9e328b800409a7af8f0c5ef072b9a0ae9fee"
+gem "dentaku", "~> 4.2.0"
 
 # Used for more powerful counter caches
 gem "counter_culture", "~> 3.14"
