@@ -1103,6 +1103,8 @@ ru:
               not_a_valid_parent: имеет неверное значение.
             priority_id:
               only_active_priorities_allowed: требуется быть активным.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: не может быть больше, чем Предполагаемое время.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: должно быть пустым, если параметр Предполагаемое время не установлен, а % завершения равен 100%.
@@ -2306,7 +2308,7 @@ ru:
           other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
         create_title: Создать метку
-        rename_title: Переименовать "%{name}"
+        rename_label_title: Rename label
       index:
         description: Все пользователи, способные редактировать пакеты работ, могут свободно помечать пакеты работ как существующими, так и сразу создавать новые. Сюда входят все метки, созданные пользователями во всех проектах.
       row_component:
@@ -2670,6 +2672,7 @@ ru:
       errors:
         connection_failed: Не удалось установить соединение с сервисом ИИ.
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: Сервис ИИ не ответил вовремя.
@@ -3727,8 +3730,8 @@ ru:
       capture_external_links:
         description: Предотвращать атаки социальной инженерии путем перехвата внешних ссылок до того, как пользователи их посетят.
       custom_actions:
-        description: Пользовательские действия являются ярлыками к набору заранее определенных действий, которые вы можете сделать доступными для определенных пакетов работ на основе статуса, роли, типа или проекта.
-        title: Пользовательские действия
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: Пользовательские поля типа Иерархия позволяют организовывать иерархические структуры в пакетах работ и проектах с использованием многоуровневых списков.
       customize_life_cycle:
@@ -7840,6 +7843,7 @@ ru:
       placeholder_description: Этот шаг скоро будет доступен.
       progress_label: Шаг %{number} из %{total}
       start:
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
         next_heading: What happens next?
         submit: Начать
         type:
@@ -8631,6 +8635,10 @@ ru:
         few: You are not able to delete %{count} descendants because you lack the necessary permissions in %{projects}. These will be preserved but any hierarchical relations will be removed.
         many: You are not able to delete %{count} descendants because you lack the necessary permissions in %{projects}. These will be preserved but any hierarchical relations will be removed.
         other: You are not able to delete %{count} descendants because you lack the necessary permissions in %{projects}. These will be preserved but any hierarchical relations will be removed.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8862,6 +8870,18 @@ ru:
         '
       no_common_statuses_exists: Статус не доступен для всех выбранных пакетов работ. Их статус изменен быть не может.
       unsupported_for_multiple_projects: Массовое перемещение/копирование не поддерживается при работе с пакетами из нескольких проектов
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Настройка рабочих процессов в администрации.

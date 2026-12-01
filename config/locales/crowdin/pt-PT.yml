@@ -1099,6 +1099,8 @@ pt-PT:
               not_a_valid_parent: é inválido.
             priority_id:
               only_active_priorities_allowed: tem que estar ativo.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: não pode ser superior a Trabalho.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: tem de estar vazio quando o Trabalho está vazio e % de conclusão é 100 %.
@@ -2066,7 +2068,7 @@ pt-PT:
           other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
         create_title: Create label
-        rename_title: Rename "%{name}"
+        rename_label_title: Rename label
       index:
         description: All users able to edit work packages can freely tag work packages with either existing labels or create new ones instantly. This includes all labels created by users across all projects.
       row_component:
@@ -2418,6 +2420,7 @@ pt-PT:
       errors:
         connection_failed: Não foi possível aceder ao serviço de IA.
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: O serviço de IA não respondeu a tempo.
@@ -3427,8 +3430,8 @@ pt-PT:
       capture_external_links:
         description: Evite ataques de engenharia social ao identificar e alertar para links externos antes de os utilizadores os visitarem.
       custom_actions:
-        description: As ações personalizadas são atalhos de um clique para um conjunto de ações predefinidas que pode disponibilizar em determinados pacotes de trabalho, com base em estado, função, tipo ou projeto.
-        title: Ações personalizadas
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: Os campos personalizados de hierarquia permitem organizar estruturas hierárquicas em pacotes de trabalho e projetos, fazendo uso de listas de seleção de vários níveis.
       customize_life_cycle:
@@ -7450,6 +7453,7 @@ pt-PT:
       placeholder_description: Este passo estará disponível em breve.
       progress_label: Passo %{number} de %{total}
       start:
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
         next_heading: What happens next?
         submit: Iniciar
         type:
@@ -8213,6 +8217,10 @@ pt-PT:
       undeletable_descendants_warning_html:
         one: You are not able to delete %{count} descendant because you lack the necessary permissions in %{projects}. It will be preserved but the hierarchical relation will be removed.
         other: Não é possível eliminar %{count} descendentes porque não dispõe das permissões necessárias em %{projects}. Estes serão preservados, mas quaisquer relações hierárquicas serão removidas.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8426,6 +8434,18 @@ pt-PT:
         '
       no_common_statuses_exists: Não há nenhum status disponível para todos os pacotes de trabalho selecionados. O seu status não pode ser alterado.
       unsupported_for_multiple_projects: Mover/copiar em massa não é suportado por pacotes de trabalho de vários projetos
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Configure os fluxos de trabalho na administração.

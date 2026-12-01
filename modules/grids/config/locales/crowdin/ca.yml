@@ -12,6 +12,8 @@ ca:
       models:
         grids/grid:
           end_before_start: el valor final ha de ser major que el valor inicial.
+          invalid_query: fan referència a una consulta que no us pertany ni pertany al projecte.
+          query_unchangeable: no poden canviar de consulta un cop definida.
           outside: és fora de la graella.
           overlaps: superposició.
     models:

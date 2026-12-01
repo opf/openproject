@@ -1107,6 +1107,8 @@ uk:
               not_a_valid_parent: зазначено невірно
             priority_id:
               only_active_priorities_allowed: має бути активним.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: не може перевищувати значення атрибута «Робота».
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: має бути пустим, якщо визначено атрибути «Робота» й «% завершення».
@@ -2310,7 +2312,7 @@ uk:
           other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
         create_title: Створити мітку
-        rename_title: Перейменувати «%{name}»
+        rename_label_title: Rename label
       index:
         description: Усі користувачі, які мають право редагувати пакети робіт, можуть вільно додавати до них наявні теги або миттєво створювати нові. Це стосується всіх тегів, створених користувачами в усіх проєктах.
       row_component:
@@ -2674,6 +2676,7 @@ uk:
       errors:
         connection_failed: Не вдалося встановити з’єднання зі службою ШІ.
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: Служба ШІ не відповіла вчасно.
@@ -3727,8 +3730,8 @@ uk:
       capture_external_links:
         description: Запобігайте атакам соціальної інженерії, виявляючи зовнішні посилання й попереджаючи про них користувачів перед переходом за ними.
       custom_actions:
-        description: Користувацькі дії – це ярлики набору попередньо визначених дій, які ви можете включати в певні пакети робіт залежно від статусу, ролі, типу або проєкту.
-        title: Користувацькі дії
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: Користувацькі поля типу «Ієрархія» дають змогу впорядковувати ієрархічні структури в пакети робіт і проєкти, використовуючи багаторівневі розкривні списки.
       customize_life_cycle:
@@ -7857,6 +7860,7 @@ uk:
       placeholder_description: Цей крок стане доступним незабаром.
       progress_label: Крок %{number} з %{total}
       start:
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
         next_heading: What happens next?
         submit: Почати
         type:
@@ -8644,6 +8648,10 @@ uk:
         few: Є %{count} нащадки, для видалення яких ви не маєте необхідних дозволів у проєктах %{projects}. Вони залишаться, але відповідні ієрархічні зв’язки буде вилучено.
         many: Є %{count} нащадків, для видалення яких ви не маєте необхідних дозволів у проєктах %{projects}. Вони залишаться, але відповідні ієрархічні зв’язки буде вилучено.
         other: Є %{count} нащадка, для видалення яких ви не маєте необхідних дозволів у проєктах %{projects}. Вони залишаться, але відповідні ієрархічні зв’язки буде вилучено.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8875,6 +8883,18 @@ uk:
         '
       no_common_statuses_exists: Немає доступного статусу для всіх вибраних робочих пакетів. Їх статус не може бути змінений.
       unsupported_for_multiple_projects: Масове переміщення/копіювання не підтримується для робочих пакетів з декількох проектів
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Налаштуйте робочі процеси на панелі адміністрування.

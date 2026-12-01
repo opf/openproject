@@ -1099,6 +1099,8 @@ ca:
               not_a_valid_parent: no és vàlid.
             priority_id:
               only_active_priorities_allowed: ha de ser activa.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: no pot ser superior a Treball.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: ha d'estar en blanc quan Treball està en blanc i % completat és 100%.
@@ -2066,7 +2068,7 @@ ca:
           other: Això traurà l'etiqueta <strong>%{name}</strong> de %{count} paquets de treball que la fan servir actualment. Segur que la voleu suprimir?
       dialog_component:
         create_title: Crea una etiqueta
-        rename_title: Canvia el nom de «%{name}»
+        rename_label_title: Canvia el nom de l'etiqueta
       index:
         description: Tots els usuaris que poden editar paquets de treball poden etiquetar-los lliurement amb etiquetes existents o crear-ne de noves a l'instant. Això inclou totes les etiquetes creades pels usuaris a tots els projectes.
       row_component:
@@ -2418,6 +2420,7 @@ ca:
       errors:
         connection_failed: No s'ha pogut connectar amb el servei d'IA.
         context_too_long: El text és massa llarg per al model d'IA. Escurceu-lo i torneu-ho a provar.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: L'assistent de text no està disponible.
         rate_limited: El servei d'IA està ocupat. Torneu-ho a provar d'aquí a un moment.
         timeout: El servei d'IA no ha respost a temps.
@@ -3425,8 +3428,8 @@ ca:
       capture_external_links:
         description: Eviteu atacs d'enginyeria social capturant els enllaços externs i avisant-ne abans que els usuaris els visitin.
       custom_actions:
-        description: Les accions personalitzades són dreceres d'un sol clic a un conjunt d'accions predefinides que podeu posar a disposició en determinats paquets de treball segons l'estat, el rol, el tipus o el projecte.
-        title: Accions personalitzades
+        description: Les automatitzacions són dreceres d'un sol clic a un conjunt d'accions predefinides que podeu posar a disposició en determinats paquets de treball segons l'estat, el rol, el tipus o el projecte.
+        title: Automatitzacions
       custom_field_hierarchies:
         description: Els camps personalitzats de jerarquia permeten organitzar estructures jeràrquiques als paquets de treball i als projectes mitjançant llistes de selecció de diversos nivells.
       customize_life_cycle:
@@ -7450,6 +7453,7 @@ ca:
       placeholder_description: Aquest pas estarà disponible aviat.
       progress_label: Pas %{number} de %{total}
       start:
+        more_information: Per a més informació, mireu el [tutorial](video) o llegiu la [documentació](docs).
         next_heading: Què passarà a continuació?
         submit: Inici
         type:
@@ -8213,6 +8217,10 @@ ca:
       undeletable_descendants_warning_html:
         one: No podeu suprimir %{count} descendent perquè no teniu els permisos necessaris a %{projects}. Es conservarà, però s'eliminarà la relació jeràrquica.
         other: No podeu suprimir %{count} descendents perquè no teniu els permisos necessaris a %{projects}. Es conservaran, però s'eliminaran totes les relacions jeràrquiques.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8426,6 +8434,18 @@ ca:
         '
       no_common_statuses_exists: No hi ha estats disponibles per a tots els paquets de treball seleccionats. El seus estats no es poden canviar.
       unsupported_for_multiple_projects: Moure o copiar en massa no està soportat per paquets de treball de múltiples projectes
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Configura els fluxos de treball a l'administració.

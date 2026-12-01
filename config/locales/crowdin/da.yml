@@ -1099,6 +1099,8 @@ da:
               not_a_valid_parent: er ugyldig.
             priority_id:
               only_active_priorities_allowed: skal være aktiv.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: kan ikke være større end Arbejde.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: skal være tomt, når Arbejde er tomt, og % færdigt er 100 %.
@@ -2066,7 +2068,7 @@ da:
           other: Mærkaten <strong>%{name}</strong> fjernes fra de %{count} arbejdspakker, der bruger den nu. Er du sikker på, at du vil slette den?
       dialog_component:
         create_title: Opret mærkat
-        rename_title: Omdøb "%{name}"
+        rename_label_title: Omdøb mærkat
       index:
         description: Alle brugere, der kan redigere arbejdspakker, kan frit sætte eksisterende mærkater på arbejdspakker eller oprette nye med det samme. Det omfatter alle mærkater, som brugerne har oprettet i alle projekter.
       row_component:
@@ -2418,6 +2420,7 @@ da:
       errors:
         connection_failed: AI-tjenesten kunne ikke nås.
         context_too_long: Teksten er for lang til AI-modellen. Forkort den, og prøv igen.
+        interrupted: Genereringen af teksten blev afbrudt, før den var færdig.
         not_available: Tekstassistenten er ikke tilgængelig.
         rate_limited: AI-tjenesten er optaget. Prøv igen om et øjeblik.
         timeout: AI-tjenesten svarede ikke i tide.
@@ -3427,8 +3430,8 @@ da:
       capture_external_links:
         description: Forebyg social engineering-angreb ved at opfange eksterne links og advare om dem, før brugerne åbner dem.
       custom_actions:
-        description: Brugerdefinerede handlinger er genveje, der med ét klik udfører en række foruddefinerede handlinger. Du kan gøre dem tilgængelige på bestemte arbejdspakker ud fra status, rolle, type eller projekt.
-        title: Brugerdefinerede handlinger
+        description: Automatiseringer er genveje, der med ét klik udfører en række foruddefinerede handlinger. Du kan gøre dem tilgængelige på bestemte arbejdspakker ud fra status, rolle, type eller projekt.
+        title: Automatiseringer
       custom_field_hierarchies:
         description: Brugerdefinerede felter af typen hierarki gør det muligt at ordne hierarkiske strukturer i arbejdspakker og projekter med valglister i flere niveauer.
       customize_life_cycle:
@@ -7456,6 +7459,7 @@ da:
       placeholder_description: Dette trin bliver snart tilgængeligt.
       progress_label: Trin %{number} af %{total}
       start:
+        more_information: Se [videovejledningen](video), eller læs [dokumentationen](docs) for at få flere oplysninger.
         next_heading: Hvad sker der nu?
         submit: Start
         type:
@@ -8219,6 +8223,10 @@ da:
       undeletable_descendants_warning_html:
         one: Du kan ikke slette %{count} underliggende arbejdspakke, fordi du mangler de nødvendige tilladelser i %{projects}. Den bevares, men den hierarkiske relation fjernes.
         other: Du kan ikke slette %{count} underliggende arbejdspakker, fordi du mangler de nødvendige tilladelser i %{projects}. De bevares, men alle hierarkiske relationer fjernes.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8432,6 +8440,18 @@ da:
         '
       no_common_statuses_exists: Der er ingen status, der er tilgængelig for alle de valgte arbejdspakker. Deres status kan ikke ændres.
       unsupported_for_multiple_projects: Flytning eller kopiering af flere arbejdspakker på én gang understøttes ikke for arbejdspakker fra flere projekter
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Konfigurer arbejdsgangene under administration.
