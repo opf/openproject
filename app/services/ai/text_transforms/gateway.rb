@@ -43,6 +43,12 @@ module AI
       ThinkingCheck = Data.define(:state, :reason) do
         def accepted? = state == :accepted
         def rejected? = state == :rejected
+
+        # Why a test request gave no clear answer, as the end of a sentence.
+        def reason_message
+          scope = "admin.text_actions.unchecked_reasons"
+          I18n.t(reason.to_s, scope:, default: I18n.t(:default, scope:))
+        end
       end
 
       def thinking_options = ThinkingOptions.new(kind: :unavailable, choices: [])

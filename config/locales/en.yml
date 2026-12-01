@@ -976,6 +976,10 @@ en:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: "The LLM server does not offer this model. Refresh the model list under LLM settings."
+              ai_text_assistant_thinking_rejected: "The model does not accept this thinking value."
+              ai_text_assistant_thinking_unchecked: "The thinking value could not be tested because %{reason}."
+              ai_text_assistant_unavailable: "The text assistant is not available."
               durations_are_not_positive_numbers: "The durations must be positive numbers."
               hours_per_day_are_missing: "The number of hours per day must be defined."
               hours_per_day_is_out_of_bounds: "Hours per day can't be more than 24"
@@ -2410,6 +2414,15 @@ en:
         scope_specific_work_package_types:
           one: "%{count} work package type"
           other: "%{count} work package types"
+      unchecked_reasons:
+        connection_error: "the LLM server could not be reached"
+        default: "the LLM server did not give a clear answer"
+        http_404: "the LLM server does not offer the selected model"
+        http_408: "the LLM server did not answer in time"
+        http_429: "the LLM server is limiting requests, try again later"
+        not_configured: "no model is available for the text assistant"
+        timeout_error: "the LLM server did not answer in time"
+        unauthorized: "the LLM server rejected the API key"
       usage_scopes:
         all_work_package_types: "All work package types"
         everywhere: "Everywhere"
@@ -6801,6 +6814,7 @@ en:
     <br/>
     Example: %{example_code}
 
+  setting_ai_text_assistant_thinking: "Thinking effort"
   setting_allowed_link_protocols: "Allowed link protocols"
   setting_allowed_link_protocols_text_html: >-
     Allow these protocols to be rendered as links in work package descriptions, long text fields and comments.
