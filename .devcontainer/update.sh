@@ -31,6 +31,6 @@ bundle exec rake assets:export_locales
 
 rm -rf "/home/${USER}/openproject/tmp/*"
 
-cd frontend
+cd frontend # TODO this is location-dependent
 npm i
 

@@ -18,7 +18,7 @@ export OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST="$(echo "${OPENPROJECT_SSRF_PROT
 set +e
 TRAEFIK_HOST=$(getent hosts traefik.${OPENPROJECT_DOCKER_DEV_TLD:-localhost} 2>/dev/null | cut -f 1 -d ' ')
 set -e
-if [ "${TRAEFIK_HOST}" = "::1" -o "${TRAEFIK_HOST}" = "127.0.0.1" ]; then
+if [ -z "${TRAEFIK_HOST}" -o "${TRAEFIK_HOST}" = "::1" -o "${TRAEFIK_HOST}" = "127.0.0.1" ]; then
   export OPENPROJECT_CLI_PROXY="http://openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}:4200"
   export PROTOCOL=http
   export USER_PORT=":3000"
