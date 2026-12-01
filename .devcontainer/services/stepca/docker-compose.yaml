@@ -36,6 +36,7 @@ services:
     volumes:
       - step:/step:ro:z
       - cacert:/cacert:z
-      - ./create-ca-bundle.sh:/create-ca-bundle.sh:ro:Z
+      - ./create-ca-bundle.sh:/create-ca-bundle.sh:ro:z
     command:
+      - sh
       - /create-ca-bundle.sh
