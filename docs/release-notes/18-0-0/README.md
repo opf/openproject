@@ -540,6 +540,7 @@ Read more: [Jira field mapping guide](../../installation-and-operations/jira-mig
 - **Custom fields** are now managed in the area of the administration they belong to, for example work package custom fields under **Work packages**. The **Custom fields** section remains, but only offers an overview with links to these areas.
 - The **Copy to other types** workflow action has been removed. Workflows can now be reused across types and variants instead.
 - The **Boards** module is now enabled automatically when Backlogs is enabled in a project.
+- **Internal comments** (Enterprise add-on) are enabled by default for new projects after upgrading to 18.0. Admins can clear **Enable internal comments for new projects by default** under [**Administration → Work packages → General**](../../system-admin-guide/manage-work-packages/work-package-settings/). Projects created from a template inherit the template's setting.
 - The **Meetings API** now returns durations in ISO 8601 format instead of numbers. Integrations that read meeting durations need to be updated.
 
 Several existing features have also been renamed. **Custom actions** are now called **Automations**, **Form configuration** is now **Form**, **My time tracking** is now **My time**, and the **GitLab** tab in work packages is now called **Code**.

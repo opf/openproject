@@ -88,7 +88,9 @@ Press the **Save** button to apply your changes.
 
 ## Work package internal comments (Enterprise add-on)
 
-Under the **Internal comments** tab you can enable internal comments for the project. Simply check the **Enable internal comments** checkbox and **Save** your changes. Once enabled, users with necessary permissions will be able to [add internal comments](../../../activity/#internal-comments-enterprise-add-on) under work package activity tab.
+Internal comments are enabled by default for new projects unless the system administrator changes the [instance-wide default](../../../../system-admin-guide/manage-work-packages/work-package-settings/). Projects created from a template inherit the template's setting.
+
+To change this setting, open the **Internal comments** tab, select or clear **Enable internal comments**, and select **Save**. When the setting is enabled, users with the necessary permissions can [add internal comments](../../../activity/#internal-comments-enterprise-add-on) in the work package **Activity** tab.
 
 ![Internal comments settings in OpenProject project settings](openproject_user_guide_project_settings_work_packages_internal_comments.png)
 

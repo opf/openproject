@@ -40,6 +40,10 @@ module Admin
         sf.check_box(name: :cross_project_work_package_relations)
         sf.check_box(name: :display_subprojects_work_packages)
         sf.check_box(name: :work_package_startdate_is_adddate)
+        sf.check_box(
+          name: :default_projects_internal_comments,
+          caption: I18n.t(:setting_default_projects_internal_comments_caption)
+        )
         sf.select_list(
           name: :work_package_list_default_highlighting_mode,
           values: highlight_mode_options,
