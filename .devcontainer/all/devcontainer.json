@@ -4,7 +4,7 @@
     "../docker-compose.yaml"
   ],
   "containerEnv": {
-    "PROFILES": "squashtm keycloak traefik"
+    "PROFILES": "squashtm keycloak traefik s3"
   },
   "service": "openproject",
   "workspaceFolder": "/home/dev/openproject",
