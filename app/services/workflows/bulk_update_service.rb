@@ -44,6 +44,7 @@ class Workflows::BulkUpdateService < BaseServices::BaseCallable
 
       if (valid = new_workflows.each(&:valid?))
         bulk_insert(new_workflows)
+        workflow.ensure_default_transition
       else
         raise ActiveRecord::Rollback
       end
