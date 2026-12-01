@@ -20,7 +20,7 @@ description: |-
   | :-----------------: | ---------------------------------------------------------------------------------- | ---------------- |
   | _dependencies       | A list of dependencies between one property's value and another property           | SchemaDependency |
 
-  The `_dependencies` property contains the list of dependencies that exist between the value selected for one of the properties of the described resource and the resource's structure. Depending on the value, additional properties might exist or properties might have other values allowed to be assigned. See [SchemaDependency](https://www.openproject.org/docs/api/schemas/#schema-dependencies) for more information.
+  The `_dependencies` property contains the list of dependencies that exist between the value selected for one of the properties of the described resource and the resource's structure. Depending on the value, additional properties might exist or properties might have other values allowed to be assigned. See [SchemaDependency](https://www.openproject.org/docs/api/endpoints/schemas/#schema-dependencies) for more information.
 
   ## Field schema
 
