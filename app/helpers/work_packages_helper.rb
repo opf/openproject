@@ -160,7 +160,7 @@ module WorkPackagesHelper
 
   def work_package_categories_value(work_package)
     if Setting::WorkPackageMultipleCategories.active?
-      work_package.categories.sort_by(&:name).join(", ")
+      work_package.categories.sort_by { [it.name.downcase, it.id] }.join(", ")
     else
       work_package.effective_category
     end

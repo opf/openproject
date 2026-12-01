@@ -288,18 +288,22 @@ RSpec.describe WorkPackageMailer do
     describe "rendering the category detail" do
       subject(:mail) { described_class.watcher_changed(work_package, recipient, author, "added") }
 
-      let(:category_a) { build_stubbed(:category, name: "Alpha") }
-      let(:category_b) { build_stubbed(:category, name: "Beta") }
+      let(:project) { create(:project) }
+      let(:work_package) { create(:work_package, project:) }
+      let!(:category_b) { create(:category, project:, name: "Beta") }
+      let!(:category_a) { create(:category, project:, name: "alpha") }
 
       before do
-        allow(work_package).to receive_messages(effective_category: category_a, categories: [category_b, category_a])
+        create(:work_package_category, work_package:, category: category_b)
+        create(:work_package_category, work_package:, category: category_a)
       end
 
       context "with multiple categories disabled",
+              with_flag: { work_package_multiple_categories: true },
               with_settings: { work_package_multiple_categories: false } do
-        it "labels the row 'Category' and shows the single category" do
-          expect(mail.text_part.body.encoded).to include("Category: Alpha")
-          expect(mail.html_part.body.encoded).to include("<li>Category: Alpha</li>")
+        it "labels the row 'Category' and shows the alphabetically first category" do
+          expect(mail.text_part.body.encoded).to include("Category: alpha")
+          expect(mail.html_part.body.encoded).to include("<li>Category: alpha</li>")
         end
       end
 
@@ -307,8 +311,8 @@ RSpec.describe WorkPackageMailer do
               with_flag: { work_package_multiple_categories: true },
               with_settings: { work_package_multiple_categories: true } do
         it "labels the row 'Categories' and lists all categories ordered by name" do
-          expect(mail.text_part.body.encoded).to include("Categories: Alpha, Beta")
-          expect(mail.html_part.body.encoded).to include("<li>Categories: Alpha, Beta</li>")
+          expect(mail.text_part.body.encoded).to include("Categories: alpha, Beta")
+          expect(mail.html_part.body.encoded).to include("<li>Categories: alpha, Beta</li>")
         end
       end
     end
