@@ -413,6 +413,7 @@ en:
       status:
         category: "Category"
         default_done_ratio: "% Complete"
+        defaulting_workflows: "Workflows"
         excluded_from_totals: "Exclude from calculation of totals in hierarchy"
         is_readonly: "Work package read-only"
       status/category:
@@ -984,8 +985,13 @@ en:
               working_days_are_missing: "At least one day of the week must be defined as a working day."
         status:
           attributes:
+            base:
+              restrict_dependent_destroy:
+                has_many: "Unable to delete a status that is the default of a workflow. Choose another default for those workflows first."
             default_done_ratio:
               inclusion: "must be between 0 and 100."
+            is_readonly:
+              readonly_workflow_default: "cannot be set while the status is the default of a workflow."
           readonly_default_exlusive: "can not be activated for statuses that are marked default."
         time_entry:
           attributes:
