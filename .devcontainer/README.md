@@ -52,3 +52,34 @@ This brings up all features:
 - RustFS as an S3 backend ( https://s3.localhost and https://s3console.localhost ; login with admin:openproject )
 - SquashTM ( https://squashtm.localhost/squash/ ; login with admin:admin )
 
+## Manual start
+
+You can also use the docker-compose files to start the development container manually. To start a basic development
+environment, run the following command:
+
+```
+docker compose --profile base up -d
+```
+
+You can then open a shell inside the container:
+
+```
+docker compose exec openproject /bin/bash 
+```
+
+Inside the container you can now update the dependencies:
+
+```bash
+.devcontainer/update.sh
+```
+
+Finally, you can start the development server:
+
+```bash
+.devcontainer/start.sh
+```
+
+Now you need to wait a few minutes for the dev server to be available at http://openproject.localhost:3000
+
+If you need a more complete setup with TLS, add the `traefik` profile to your setup. OpenProject will be available at
+https://openproject.localhost with a custom certificate.
