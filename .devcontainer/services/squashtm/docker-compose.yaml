@@ -15,8 +15,8 @@ services:
       OPENPROJECT_DOCKER_DEV_TLD: ${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
       CURL_CA_BUNDLE: /tls/ca-certificates.crt
     volumes:
-      - ./:/seed:ro:z
-      - cacert:/tls:ro:z
+      - ./:/seed:ro,z
+      - cacert:/tls:ro,z
     command:
       - sh
       - -c

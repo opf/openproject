@@ -44,7 +44,7 @@ services:
     volumes:
       - ../:/home/dev/openproject:z
       - /tmp/.X11-unix:/tmp/.X11-unix:z
-      - cacert:/tls:ro:z
+      - cacert:/tls:ro,z
     environment:
       SSL_CERT_FILE: /tls/ca-certificates.crt
 

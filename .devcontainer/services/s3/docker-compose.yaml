@@ -14,7 +14,7 @@ services:
       RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY:-openproject}
       RUSTFS_BUCKET: ${RUSTFS_BUCKET:-openproject}
     volumes:
-      - ./setup.sh:/setup.sh:ro:z
+      - ./setup.sh:/setup.sh:ro,z
     command:
       - sh
       - -c
