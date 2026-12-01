@@ -10,7 +10,7 @@
     "step", "ca-bundle",
     "traefik",
     "keycloak-db", "keycloak", "keycloak_client_setup",
-    "postgresql", "openproject",
+    "postgresql", "openproject"
   ],
   "service": "openproject",
   "workspaceFolder": "/home/dev/openproject",

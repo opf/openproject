@@ -10,7 +10,7 @@
     "step", "ca-bundle",
     "traefik",
     "squashtm", "squashtm-db", "squashtm-seed",
-    "postgresql", "openproject",
+    "postgresql", "openproject"
   ],
   "service": "openproject",
   "workspaceFolder": "/home/dev/openproject",
