@@ -33,6 +33,7 @@ RSpec.describe AI::TextTransforms::SettingsCheck do
   subject(:settings_check) { described_class.new(gateway:) }
 
   let(:gateway) { instance_double(AI::TextTransforms::Gateway, check_thinking: check) }
+  let(:check) { check_with(:accepted) }
 
   def check_with(state, reason = nil) = AI::TextTransforms::Gateway::ThinkingCheck.new(state:, reason:)
 
@@ -93,6 +94,41 @@ RSpec.describe AI::TextTransforms::SettingsCheck do
           expect(settings_check.thinking_retest_error("low")).to be_nil
           expect(gateway).not_to have_received(:check_thinking)
         end
+      end
+    end
+  end
+
+  describe "#temperature_error" do
+    let(:options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :range, min: 0.0, max: 1.0) }
+
+    before do
+      allow(gateway).to receive_messages(temperature_options: options, check_temperature: check)
+    end
+
+    it "accepts a blank value" do
+      expect(settings_check.temperature_error("")).to be_nil
+    end
+
+    it "rejects what is not a finite number" do
+      expect(settings_check.temperature_error("1e400")).to eq([:ai_text_assistant_temperature_not_a_number, {}])
+    end
+
+    it "rejects a negative number" do
+      expect(settings_check.temperature_error("-1")).to eq([:ai_text_assistant_temperature_negative, {}])
+    end
+
+    it "rejects a number outside the range of the model" do
+      expect(settings_check.temperature_error("1.5"))
+        .to eq([:ai_text_assistant_temperature_out_of_range, { min: 0.0, max: 1.0 }])
+    end
+
+    context "when the model is unknown to the registry" do
+      let(:options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :free_text, min: 0.0, max: nil) }
+      let(:check) { check_with(:inconclusive, "http_404") }
+
+      it "blames the model when the server does not offer it" do
+        expect(settings_check.temperature_error("0.5")).to eq([:ai_text_assistant_model_not_offered, {}])
+        expect(gateway).to have_received(:check_temperature).with(0.5)
       end
     end
   end

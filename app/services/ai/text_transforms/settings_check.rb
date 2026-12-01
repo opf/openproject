@@ -44,11 +44,38 @@ module AI
         thinking_error(value) if gateway.thinking_options.kind == :free_text
       end
 
+      # A blank value sends no temperature.
+      def temperature_error(value)
+        return if value.blank?
+
+        temperature = Float(value, exception: false)
+        return [:ai_text_assistant_temperature_not_a_number, {}] unless temperature&.finite?
+        return [:ai_text_assistant_temperature_negative, {}] if temperature.negative?
+
+        temperature_bounds_error(temperature)
+      end
+
       def message(key, options) = I18n.t(key, scope: ERROR_SCOPE, **options)
 
       private
 
       attr_reader :gateway
+
+      def temperature_bounds_error(temperature)
+        bounds = gateway.temperature_options
+
+        case bounds.kind
+        when :unsupported then [:ai_text_assistant_temperature_not_allowed, {}]
+        when :range then range_error(temperature, bounds)
+        when :free_text then error_for(gateway.check_temperature(temperature), :ai_text_assistant_temperature)
+        end
+      end
+
+      def range_error(temperature, bounds)
+        return if (bounds.min..bounds.max).cover?(temperature)
+
+        [:ai_text_assistant_temperature_out_of_range, { min: bounds.min, max: bounds.max }]
+      end
 
       def error_for(check, setting)
         return if check.accepted?

@@ -109,6 +109,40 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
     end
   end
 
+  describe "#temperature_options" do
+    it "is unavailable while no model can be resolved" do
+      expect(gateway.temperature_options.kind).to eq(:unavailable)
+    end
+
+    it "is free text from zero for a model the registry does not know" do
+      create(:inference_provider, :with_models, default_chat_model_identifier: "qwen3.6-27b")
+
+      expect(gateway.temperature_options).to have_attributes(kind: :free_text, min: 0.0, max: nil)
+    end
+
+    it "is the range of the provider for a model the registry knows" do
+      create_provider_defaulting_to("gpt-4.1")
+
+      expect(gateway.temperature_options).to have_attributes(kind: :range, min: 0.0, max: 2.0)
+    end
+  end
+
+  describe "#check_temperature" do
+    it "accepts a value for a model the registry knows without a request" do
+      create_provider_defaulting_to("gpt-4.1")
+
+      expect(gateway.check_temperature(0.5)).to be_accepted
+      expect(WebMock).not_to have_requested(:post, completions)
+    end
+
+    it "tests a value for a model the registry does not know" do
+      create(:inference_provider, :with_models, default_chat_model_identifier: "qwen3.6-27b")
+      stub_request(:post, completions).to_return(bad_request("Unsupported value: 'temperature'"))
+
+      expect(gateway.check_temperature(0.5)).to be_rejected
+    end
+  end
+
   describe "#check_thinking" do
     let!(:provider) { create(:inference_provider, :with_models, default_chat_model_identifier: "qwen3.6-27b") }
 
@@ -218,6 +252,63 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
           body["messages"] == [{ "role" => "system", "content" => "Fix the grammar." },
                                { "role" => "user", "content" => "Teh text" }]
       end)
+    end
+
+    it "sends the temperature it is given" do
+      stub_stream("ok")
+
+      gateway.stream(system: "Fix the grammar.", user: "Some text", timeout: 30, temperature: 0.4) { nil }
+
+      expect(WebMock).to(have_requested(:post, completions).with do |request|
+        (JSON.parse(request.body)["temperature"] - 0.4).abs < 0.001
+      end)
+    end
+
+    it "retries once without the temperature when the server refuses it" do
+      stub_request(:post, completions)
+        .to_return(bad_request("Unsupported value: 'temperature' does not support 0.4 with this model."))
+        .then.to_return(stream_response("Hello"))
+
+      text = gateway.stream(system: "Fix the grammar.", user: "Some text", timeout: 30, temperature: 0.4) { nil }
+
+      expect(text).to eq("Hello")
+      expect(WebMock).to(have_requested(:post, completions).once.with do |request|
+        !JSON.parse(request.body).key?("temperature")
+      end)
+    end
+
+    it "drops the temperature first when a refusal names both the temperature and the thinking setting" do
+      stub_request(:post, completions)
+        .to_return(bad_request("temperature is not supported when thinking is enabled"))
+        .then.to_return(stream_response("Hello"))
+
+      text = gateway.stream(system: "Fix the grammar.", user: "Some text", timeout: 30, temperature: 0.4) { nil }
+
+      expect(text).to eq("Hello")
+      expect(WebMock).to(have_requested(:post, completions).once.with do |request|
+        body = JSON.parse(request.body)
+        !body.key?("temperature") && body["reasoning_effort"] == "none"
+      end)
+    end
+
+    it "sends no temperature without one" do
+      stub_stream("ok")
+
+      stream { nil }
+
+      expect(WebMock).to(have_requested(:post, completions).with { |request| !JSON.parse(request.body).key?("temperature") })
+    end
+
+    context "with a model that takes no custom temperature" do
+      let!(:provider) { create_provider_defaulting_to("gpt-5") }
+
+      it "sends no temperature" do
+        stub_stream("ok")
+
+        gateway.stream(system: "Fix the grammar.", user: "Some text", timeout: 30, temperature: 0.4) { nil }
+
+        expect(WebMock).to(have_requested(:post, completions).with { |request| !JSON.parse(request.body).key?("temperature") })
+      end
     end
 
     it "sends the thinking setting as the reasoning effort to a model the registry does not know" do

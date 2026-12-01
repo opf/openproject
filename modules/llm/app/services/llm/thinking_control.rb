@@ -55,6 +55,16 @@ module Llm
       value.blank? || value == NONE || options.choices.include?(value)
     end
 
+    def enabled?(value)
+      value = value.to_s.strip
+
+      case options.kind
+      when :unsupported then false
+      when :free_text then value.present? && value != NONE
+      else options.choices.include?(value) && value.present?
+      end
+    end
+
     def apply(chat, value)
       value = value.to_s.strip
 

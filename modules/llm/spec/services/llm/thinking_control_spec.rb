@@ -111,6 +111,28 @@ RSpec.describe Llm::ThinkingControl do
     end
   end
 
+  describe "#enabled?" do
+    context "with a model the registry does not know" do
+      let(:model_id) { "my-finetune-v3" }
+
+      it "is on for any value but a blank one or none" do
+        expect(control.enabled?("low")).to be(true)
+        expect(control.enabled?("")).to be(false)
+        expect(control.enabled?("none")).to be(false)
+      end
+    end
+
+    context "with a model the registry knows" do
+      let(:model_id) { "gpt-5.1" }
+
+      it "is on for a level the model offers only" do
+        expect(control.enabled?("high")).to be(true)
+        expect(control.enabled?("bogus")).to be(false)
+        expect(control.enabled?("")).to be(false)
+      end
+    end
+  end
+
   describe "#apply" do
     before do
       allow(chat).to receive(:with_thinking).and_return(chat)
