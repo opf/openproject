@@ -4,6 +4,8 @@ services:
   squashtm-seed:
     image: alpine:3.22
     restart: on-failure
+    profiles:
+      - squashtm
     networks:
       openproject:
     depends_on:
@@ -23,6 +25,8 @@ services:
   squashtm:
     image: squashtest/squash
     restart: unless-stopped
+    profiles:
+      - squashtm
     networks:
       openproject:
     environment:

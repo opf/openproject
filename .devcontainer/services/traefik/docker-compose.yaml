@@ -2,6 +2,9 @@ services:
   traefik:
     profiles:
       - traefik
+      - keycloak
+      - s3
+      - hocuspocus
     image: traefik:latest
     depends_on:
       step:

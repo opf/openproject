@@ -11,6 +11,8 @@ networks:
   openproject: {}
 services:
   openproject:
+    profiles:
+      - base
     depends_on:
       postgresql:
         condition: service_healthy
@@ -69,6 +71,8 @@ services:
     image: postgres:17.11
     restart: always
     shm_size: 128mb
+    profiles:
+      - base
     networks:
       openproject:
     environment:

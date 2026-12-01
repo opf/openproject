@@ -2,6 +2,8 @@ services:
   rustfs-setup:
     image: alpine:3.22
     restart: on-failure
+    profiles:
+      - s3
     networks:
       openproject:
     depends_on:
@@ -21,6 +23,8 @@ services:
   rustfs:
     image: rustfs/rustfs:latest
     restart: unless-stopped
+    profiles:
+      - s3
     environment:
       RUSTFS_ADDRESS: 0.0.0.0:9000
       RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
