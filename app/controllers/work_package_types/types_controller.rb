@@ -47,7 +47,6 @@ module WorkPackageTypes
 
     def index
       @expanded_type_id = admin_types_expanded_type_id
-      @page_args = admin_types_page_args
       @query = params[:query].presence
       @created_by_migration = params[:created_by_migration].presence
       @migrated_variants_exist = TypeVariant.created_by_migration.exists?
@@ -101,7 +100,8 @@ module WorkPackageTypes
     end
 
     def menu
-      render Types::TypeActionsComponent.new(type: @type, page_args: admin_types_page_args,
+      page_args = { page: page_param, per_page: per_page_param }
+      render Types::TypeActionsComponent.new(type: @type, page_args:,
                                              expanded_type_id: admin_types_expanded_type_id, filtered: admin_types_filtered?),
              layout: false
     end
