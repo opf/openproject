@@ -68,11 +68,7 @@ class Status < ApplicationRecord
 
   # Returns the default status for new issues
   def self.default
-    where_default.first
-  end
-
-  def self.where_default
-    where(is_default: true)
+    find_by(is_default: true)
   end
 
   def self.order_by_position

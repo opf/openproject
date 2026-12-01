@@ -295,6 +295,8 @@ class WorkPackage < ApplicationRecord
     project.type_variant(type)
   end
 
+  def default_status = type_variant&.default_status || Status.default
+
   def included_in_totals_calculation?
     !status.excluded_from_totals
   end
