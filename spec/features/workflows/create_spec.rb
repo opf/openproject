@@ -46,15 +46,6 @@ RSpec.describe "Creating a named workflow", :js do
 
   before { login_as admin }
 
-  def add_first_status(status)
-    within("#workflow-table") { first(:link, "Status").click }
-    within_dialog "Statuses" do
-      find(".ng-arrow-wrapper").click
-      find(".ng-option", text: status.name).click
-      click_button "Apply"
-    end
-  end
-
   def open_create_dialog(start: "scratch", &)
     visit workflows_path
     wait_for_turbo_stream { click_on "Workflow" }
@@ -90,8 +81,9 @@ RSpec.describe "Creating a named workflow", :js do
     expect(page).to have_current_path(%r{/workflows/\d+/edit})
 
     created = Workflow.find_by(name: "Copied flow")
+    expect(created.default_status).to eq(status_a)
     expect(created.status_transitions.pluck(:old_status_id, :new_status_id))
-      .to contain_exactly([status_a.id, status_b.id])
+      .to contain_exactly([status_a.id, status_b.id], [status_a.id, status_a.id])
   end
 
   it "refuses a name another workflow already has" do
@@ -108,10 +100,10 @@ RSpec.describe "Creating a named workflow", :js do
     open_create_dialog
 
     fill_in "Workflow name", with: "Release flow"
+    select "New", from: "Default status"
     click_on "Create"
     expect(page).to have_text("No type or variant uses this workflow yet.")
 
-    add_first_status(status_a)
     add_status_via_dialog(status_b)
 
     check "status_#{status_a.id}_#{status_b.id}"
