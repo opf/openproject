@@ -102,11 +102,7 @@ We appreciate your time in every security report you communicate to us. There ar
 
 The severity of security issues is assessed on a case-by-case basis by our security team using the [CVSS v3.1 calculator](https://nvd.nist.gov/vuln-metrics/cvss/v3-calculator). We consider both the potential impact (e.g., a vulnerability affecting all users is more severe than one requiring specific conditions) and the difficulty to exploit (e.g., a vulnerability requiring administrator access or advanced permissions is less severe than one exploitable by unauthenticated users).
 
-As a general guideline:
-
-- **Critical**: Vulnerabilities with a high CVSS score that can be exploited remotely with no or low privileges, no user interaction, and high impact on confidentiality, integrity, or availability.
-- **High**: Vulnerabilities with significant impact but that require some privileges, user interaction, or have high attack complexity.
-- **Medium/Low**: Vulnerabilities with limited impact or that require high privileges, unusual configurations, or active user interaction to exploit.
+See [Severity assessment](../severity-assessment/) for the scenarios in which we assign each value of the CVSS v3.1 base metrics, and how the resulting severity affects the handling of a vulnerability.
 
 ## Security vulnerability processing
 
