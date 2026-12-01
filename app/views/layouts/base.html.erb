@@ -135,9 +135,9 @@ See COPYRIGHT and LICENSE files for more details.
           </div>
         </div>
       </nav>
+      <div class="content-overlay"
+           data-action="click->menus--main-toggle#toggleNavigation"></div>
     <% end %>
-    <div class="content-overlay"
-         data-action="click->menus--main-toggle#toggleNavigation"></div>
     <%= content_tag :main, id: "content-wrapper", class: initial_classes, data: stimulus_content_data do %>
       <% if show_onboarding_modal? %>
         <section data-augmented-model-wrapper
