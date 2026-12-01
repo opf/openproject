@@ -51,6 +51,12 @@ import {
 import { QueryRequestParams } from 'core-app/features/work-packages/components/wp-query/url-params-helper';
 import { populateInputsFromDataset } from 'core-app/shared/components/dataset-inputs';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
+import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
+import { UrlParamsHelperService } from 'core-app/features/work-packages/components/wp-query/url-params-helper';
+import { ApiV3FilterBuilder } from 'core-app/shared/helpers/api-v3/api-v3-filter-builder';
+import { QueryResource } from 'core-app/features/hal/resources/query-resource';
+import { forkJoin, Observable, of } from 'rxjs';
+import { catchError, map, switchMap } from 'rxjs/operators';
 
 @Component({
   selector: 'opce-global-search-work-packages',
@@ -79,6 +85,8 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
   readonly querySpace= inject(IsolatedQuerySpace);
   readonly currentProject= inject(CurrentProjectService);
   readonly cdRef= inject(ChangeDetectorRef);
+  readonly apiV3Service = inject(ApiV3Service);
+  readonly urlParamsHelper = inject(UrlParamsHelperService);
 
   public tableConfiguration:WorkPackageTableConfigurationObject = {
     actionsColumnEnabled: false,
@@ -97,6 +105,81 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
 
   ngOnInit():void {
     this.setQueryProps();
+
+    if (this.hybridSearchAvailable) {
+      this.markSemanticMatches();
+    }
+  }
+
+  // TMP: tints the rows matched semantically (green) and by both text and meaning
+  // (blue), for testing. The semantic typeahead filter with the table's other filters
+  // yields the same nearest neighbors as the hybrid search filter; the text matches
+  // are only looked up among the rows on the current page.
+  private markSemanticMatches():void {
+    const style = this.renderer.createElement('style') as HTMLStyleElement;
+    this.renderer.appendChild(this.elementRef.nativeElement, style);
+
+    this.querySpace.results
+      .values$()
+      .pipe(
+        switchMap((results) => {
+          const query = this.querySpace.query.value;
+          const pageIds = results.elements.map((wp) => wp.id!);
+          if (!query || pageIds.length === 0) {
+            return of([[], []] as string[][]);
+          }
+
+          return forkJoin([
+            this.matchIds(query, 'semanticTypeahead'),
+            this.matchIds(query, 'search', pageIds),
+          ]);
+        }),
+        this.untilDestroyed(),
+      )
+      .subscribe(([semanticIds, textIds]) => {
+        const both = semanticIds.filter((id) => textIds.includes(id));
+        const semanticOnly = semanticIds.filter((id) => !textIds.includes(id));
+
+        style.textContent = [
+          this.rowBackgroundRule(semanticOnly, 'var(--bgColor-success-muted)'),
+          this.rowBackgroundRule(both, 'var(--bgColor-accent-muted)'),
+        ].join('\n');
+      });
+  }
+
+  private rowBackgroundRule(ids:string[], color:string):string {
+    if (ids.length === 0) {
+      return '';
+    }
+
+    return `${ids.map((id) => `.wp-row-${id} > *`).join(', ')} { background-color: ${color}; }`;
+  }
+
+  private matchIds(query:QueryResource, searchFilterId:string, amongIds?:string[]):Observable<string[]> {
+    const filters = this.urlParamsHelper.buildV3GetFilters(query.filters);
+    if (!filters.some((filter) => 'hybridSearch' in filter)) {
+      return of([]);
+    }
+
+    const builder = new ApiV3FilterBuilder();
+    filters.forEach((filter) => {
+      Object.entries(filter).forEach(([id, { operator, values }]) => {
+        builder.add(id === 'hybridSearch' ? searchFilterId : id, operator, values);
+      });
+    });
+    if (amongIds) {
+      builder.add('id', '=', amongIds);
+    }
+
+    return this.apiV3Service
+      .withOptionalProject(query.project?.id)
+      .work_packages
+      .filtered(builder, { pageSize: String(Math.max(amongIds?.length ?? 0, 100)) })
+      .get()
+      .pipe(
+        map((collection) => collection.elements.map((wp) => wp.id!)),
+        catchError(() => of([])),
+      );
   }
 
   private get searchFilterId():string {

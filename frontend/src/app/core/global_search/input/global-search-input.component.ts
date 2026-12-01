@@ -313,6 +313,13 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
 
   protected readonly isWorkPackage = isWorkPackage;
 
+  // TMP: marks semantic matches for testing
+  private semanticResultIds = new Set<string>();
+
+  protected isSemanticMatch(workPackage:WorkPackageResource):boolean {
+    return this.semanticResultIds.has(workPackage.id!);
+  }
+
   private autocompleteWorkPackages():Observable<(WorkPackageResource|SearchOptionItem)[]> {
     // ng-select v21 initializes _searchTerm as null (signal). Treat null as '' so that
     // the initial typeahead emission triggers loadRecentItems() instead of returning empty.
@@ -397,6 +404,7 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     const typeahead$ = this.fetchTypeaheadResults(query, idOnly);
 
     if (!this.semanticSearchAvailable || idOnly) {
+      this.semanticResultIds = new Set();
       return typeahead$.pipe(map((workPackages) => ({ workPackages, appended: false })));
     }
 
@@ -421,12 +429,14 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
   private mergeSearchResults(typeaheadResults:WorkPackageResource[], semanticResults:WorkPackageResource[]|null):WorkPackageResource[] {
     const first = typeaheadResults.slice(0, GlobalSearchInputComponent.FIRST_TYPEAHEAD_RESULTS);
     if (semanticResults === null) {
+      this.semanticResultIds = new Set();
       return first;
     }
 
     const semanticBlock = semanticResults
       .filter((wp) => !first.some((shown) => shown.id === wp.id))
       .slice(0, GlobalSearchInputComponent.SEMANTIC_RESULTS);
+    this.semanticResultIds = new Set(semanticBlock.map((wp) => wp.id!));
     const rest = typeaheadResults
       .slice(GlobalSearchInputComponent.FIRST_TYPEAHEAD_RESULTS)
       .filter((wp) => !semanticBlock.some((semantic) => semantic.id === wp.id));
