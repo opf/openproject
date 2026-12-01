@@ -15,9 +15,9 @@ services:
       - "[::1]:80:80"
       - "[::1]:443:443"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - acme:/acme
-      - step:/step:ro
+      - /var/run/docker.sock:/var/run/docker.sock:z
+      - acme:/acme:z
+      - step:/step:ro:z
     restart: unless-stopped
     environment:
       TRAEFIK_LOG_LEVEL: INFO

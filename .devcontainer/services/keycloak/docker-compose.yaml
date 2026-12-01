@@ -33,7 +33,7 @@ services:
     networks:
       openproject:
     volumes:
-      - ./keycloak-create-client.sh:/usr/local/bin/keycloak-create-client.sh:ro
+      - ./keycloak-create-client.sh:/usr/local/bin/keycloak-create-client.sh:ro:Z
       - cacert:/tls:ro
 
   keycloak:

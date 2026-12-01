@@ -15,8 +15,8 @@ services:
       OPENPROJECT_DOCKER_DEV_TLD: ${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
       CURL_CA_BUNDLE: /tls/ca-certificates.crt
     volumes:
-      - ./:/seed:ro
-      - cacert:/tls:ro
+      - ./:/seed:ro:z
+      - cacert:/tls:ro:z
     command:
       - sh
       - -c
@@ -60,7 +60,7 @@ services:
       POSTGRES_USER: ${SQUASH_DB_USER:-squashtm}
       POSTGRES_PASSWORD: ${SQUASH_DB_PASSWORD:-AVeryS3cureP4ssw0rd}
     volumes:
-      - "squashtm_db_data:/var/lib/postgresql/data"
+      - squashtm_db_data:/var/lib/postgresql/data:Z
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}" ]
       interval: 10s

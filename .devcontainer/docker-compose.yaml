@@ -42,9 +42,9 @@ services:
       - "[::1]:3000:3000"
       - "[::1]:4200:4200"
     volumes:
-      - ../:/home/dev/openproject
-      - /tmp/.X11-unix:/tmp/.X11-unix
-      - cacert:/tls:ro
+      - ../:/home/dev/openproject:z
+      - /tmp/.X11-unix:/tmp/.X11-unix:z
+      - cacert:/tls:ro:z
     environment:
       SSL_CERT_FILE: /tls/ca-certificates.crt
 
@@ -82,7 +82,7 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - postgresql-data:/var/lib/postgresql/data
+      - postgresql-data:/var/lib/postgresql/data:Z
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s

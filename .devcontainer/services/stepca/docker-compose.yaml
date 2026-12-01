@@ -17,7 +17,7 @@ services:
       - DOCKER_STEPCA_INIT_PASSWORD=openproject
       - DOCKER_STEPCA_INIT_ACME=true
     volumes:
-      - step:/home/step
+      - step:/home/step:z
     healthcheck:
       test:
         - "CMD-SHELL"
@@ -34,8 +34,8 @@ services:
       step:
         condition: service_healthy
     volumes:
-      - step:/step:ro
-      - cacert:/cacert
-      - ./create-ca-bundle.sh:/create-ca-bundle.sh
+      - step:/step:ro:z
+      - cacert:/cacert:z
+      - ./create-ca-bundle.sh:/create-ca-bundle.sh:ro:Z
     command:
       - /create-ca-bundle.sh
