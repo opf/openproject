@@ -137,7 +137,7 @@ RSpec.describe "Wysiwyg work package mentions",
 
     # Work Package viewers aren't mentionable
     activity_tab.type_comment("@Richard Hendricks")
-    page.driver.wait_for_reload
+    wait_for_reload
     expect(page)
         .to have_no_css(".mention-list-item", text: work_package_viewer.name)
 

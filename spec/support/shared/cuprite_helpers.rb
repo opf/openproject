@@ -27,7 +27,7 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-# Wrapper for Cuprite's `page.driver.wait_for_network_idle`
+# Wrapper for Ferrum's `page.driver.browser.network.wait_for_idle`
 # Used to wait for Network traffic to become idle, helping
 # in specs where AJAX requests are performed by angular components.
 # This is especially helpful as it doesn't depend on DOM elements
@@ -35,7 +35,7 @@
 # requested data is done being fetched.
 def wait_for_network_idle(...)
   if using_cuprite?
-    page.driver.wait_for_network_idle(...)
+    page.driver.browser.network.wait_for_idle(...)
   else
     warn_about_cuprite_helper_misuse(:wait_for_network_idle)
   end
@@ -45,7 +45,7 @@ end
 # for the page to be reloaded after some triggering action.
 def wait_for_reload(...)
   if using_cuprite?
-    page.driver.wait_for_reload(...)
+    page.driver.browser.wait_for_reload(...)
   else
     warn_about_cuprite_helper_misuse(:wait_for_reload)
   end
@@ -112,11 +112,11 @@ end
 def wait_for_request(url_pattern, method: "GET", wait: Capybara.default_max_wait_time)
   return yield unless using_cuprite?
 
-  page.driver.clear_network_traffic
+  page.driver.browser.network.clear(:traffic)
   result = yield
 
   page.document.synchronize(wait) do
-    requested = page.driver.network_traffic.any? do |exchange|
+    requested = page.driver.browser.network.traffic.any? do |exchange|
       exchange.finished? && exchange.request&.method == method && exchange.request.url.match?(url_pattern)
     end
     raise Capybara::ExpectationNotMet, "Expected a finished #{method} request to #{url_pattern.inspect}" unless requested
