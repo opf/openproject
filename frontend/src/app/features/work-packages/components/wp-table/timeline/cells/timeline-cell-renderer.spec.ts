@@ -392,5 +392,28 @@ describe('TimelineCellRenderer', () => {
       expect(mount.side.querySelector('.baseline-bar')).toBeNull();
       expect(mount.side.querySelector('.baseline-connector')).toBeNull();
     });
+
+    it('falls back to the baseline date when the work package was a milestone at the baseline', () => {
+      activateBaseline();
+      // startDate/dueDate are absent entirely (a Milestone snapshot never carries them, a Task
+      // does), and date carries the historic value - this is what a Milestone-to-Task type
+      // change looks like. The current work package (from info()'s defaults) has valid current
+      // start/due dates, which must NOT leak into the baseline bar just because they're not NaN.
+      const renderInfo = baselineInfo({ date: '2026-10-10' });
+
+      const dates = renderer.getBaselineDates(renderInfo)!;
+
+      expect(dates.start.format('YYYY-MM-DD')).toBe('2026-10-10');
+      expect(dates.due.format('YYYY-MM-DD')).toBe('2026-10-10');
+    });
+
+    it('draws no baseline bar when the work package was a dateless milestone at the baseline', () => {
+      activateBaseline();
+      // The milestone genuinely had no date yet at the baseline timestamp - date is present
+      // but null, distinct from startDate/dueDate being absent entirely above.
+      const renderInfo = baselineInfo({ date: null });
+
+      expect(renderer.getBaselineDates(renderInfo)).toBeNull();
+    });
   });
 });

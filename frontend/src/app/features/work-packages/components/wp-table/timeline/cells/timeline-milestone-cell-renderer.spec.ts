@@ -137,4 +137,16 @@ describe('TimelineMilestoneCellRenderer', () => {
     expect(mount.side.querySelector('.baseline-bar')).toBeNull();
     expect(mount.side.querySelector('.baseline-connector')).toBeNull();
   });
+
+  it('falls back to the baseline start date when the work package was a regular work package at the baseline', () => {
+    activateBaseline();
+    // date is explicitly null (a Milestone has it, a Task doesn't), and startDate/dueDate
+    // carry the historic values - this is what a Task-to-Milestone type change looks like.
+    const renderInfo = info({ date: null, startDate: '2026-10-10', dueDate: '2026-10-15' });
+
+    const dates = renderer.getBaselineDates(renderInfo)!;
+
+    expect(dates.start.format('YYYY-MM-DD')).toBe('2026-10-10');
+    expect(dates.due.format('YYYY-MM-DD')).toBe('2026-10-10');
+  });
 });

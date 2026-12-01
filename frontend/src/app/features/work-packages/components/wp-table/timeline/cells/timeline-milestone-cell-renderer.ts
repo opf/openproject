@@ -72,16 +72,19 @@ export class TimelineMilestoneCellRenderer extends TimelineCellRenderer {
     // can be shaped like a milestone (`date`) or like a regular work package (`startDate`/
     // `dueDate`) regardless of what the current type is. Only fall back to the current value
     // when none of those keys are present at all, i.e. nothing relevant changed since baseline.
-    let rawDate:string|null|undefined;
-    if (Object.prototype.hasOwnProperty.call(baseline, 'date')) {
-      rawDate = baseline.date;
-    } else if (Object.prototype.hasOwnProperty.call(baseline, 'startDate') || Object.prototype.hasOwnProperty.call(baseline, 'dueDate')) {
-      rawDate = baseline.startDate ?? baseline.dueDate;
-    } else {
-      rawDate = renderInfo.workPackage.date;
+    const rawDate = Object.prototype.hasOwnProperty.call(baseline, 'date') ? baseline.date : renderInfo.workPackage.date;
+    let date = moment(rawDate);
+
+    // The work package may have been a regular work package (startDate/dueDate, no single
+    // `date`) at the baseline - its type may have changed to a milestone since.
+    if (Number.isNaN(date.valueOf())) {
+      const hasStartDateKey = Object.prototype.hasOwnProperty.call(baseline, 'startDate');
+      const hasDueDateKey = Object.prototype.hasOwnProperty.call(baseline, 'dueDate');
+      if (hasStartDateKey || hasDueDateKey) {
+        date = moment(baseline.startDate ?? baseline.dueDate);
+      }
     }
 
-    const date = moment(rawDate);
     if (Number.isNaN(date.valueOf())) {
       return null;
     }

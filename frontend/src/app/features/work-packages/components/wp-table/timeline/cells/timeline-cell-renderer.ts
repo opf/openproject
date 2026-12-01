@@ -131,10 +131,21 @@ export class TimelineCellRenderer {
       return null;
     }
 
-    const startDate = Object.prototype.hasOwnProperty.call(baseline, 'startDate') ? baseline.startDate : workPackage.startDate;
-    const dueDate = Object.prototype.hasOwnProperty.call(baseline, 'dueDate') ? baseline.dueDate : workPackage.dueDate;
-    const start = moment(startDate);
-    const due = moment(dueDate);
+    const hasStartDateKey = Object.prototype.hasOwnProperty.call(baseline, 'startDate');
+    const hasDueDateKey = Object.prototype.hasOwnProperty.call(baseline, 'dueDate');
+    const startDate = hasStartDateKey ? baseline.startDate : workPackage.startDate;
+    const dueDate = hasDueDateKey ? baseline.dueDate : workPackage.dueDate;
+    let start = moment(startDate);
+    let due = moment(dueDate);
+
+    // The work package may have been a milestone (a single `date`, no start/due) at the
+    // baseline. A milestone snapshot never carries startDate/dueDate keys at all, so check for their absence
+    // directly - otherwise a WP with valid current dates would silently keep
+    // showing those instead of the historical milestone date.
+    if (!hasStartDateKey && !hasDueDateKey && Object.prototype.hasOwnProperty.call(baseline, 'date')) {
+      start = moment(baseline.date);
+      due = start;
+    }
 
     // Neither date is set, at the baseline nor now - there is nothing meaningful to draw.
     if (Number.isNaN(start.valueOf()) && Number.isNaN(due.valueOf())) {
