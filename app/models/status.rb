@@ -43,6 +43,11 @@ class Status < ApplicationRecord
            foreign_key: "old_status_id",
            inverse_of: :old_status,
            dependent: :delete_all
+  has_many :defaulting_workflows,
+           class_name: "Workflow",
+           foreign_key: "default_status_id",
+           inverse_of: :default_status,
+           dependent: :restrict_with_error
   acts_as_list
 
   belongs_to :color, class_name: "Color"
@@ -57,6 +62,7 @@ class Status < ApplicationRecord
   validates :default_done_ratio, inclusion: { in: 0..100, allow_nil: false }
 
   validate :default_status_must_not_be_readonly
+  validate :workflow_default_must_not_be_readonly
 
   after_save :unmark_old_default_value, if: :is_default?
 
@@ -65,6 +71,8 @@ class Status < ApplicationRecord
   def unmark_old_default_value
     Status.where.not(id:).update_all(is_default: false)
   end
+
+  def workflow_default? = defaulting_workflows.exists?
 
   # Returns the default status for new issues
   def self.default
@@ -129,6 +137,10 @@ class Status < ApplicationRecord
     if is_readonly? && is_default?
       errors.add(:is_readonly, :readonly_default_exlusive)
     end
+  end
+
+  def workflow_default_must_not_be_readonly
+    errors.add(:is_readonly, :readonly_workflow_default) if is_readonly? && workflow_default?
   end
 
   # Deletes associated workflows

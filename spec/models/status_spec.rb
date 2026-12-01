@@ -56,6 +56,30 @@ RSpec.describe Status do
       end
     end
 
+    context "when it is the default status of a workflow", with_ee: %i[readonly_work_packages] do
+      subject(:save) { status.save }
+
+      let!(:status) { create(:status) }
+
+      before do
+        create(:named_workflow, default_status: status)
+        status.is_readonly = true
+      end
+
+      it "can not be set read only" do
+        expect(save).to be false
+        expect(status.errors[:is_readonly]).to include("cannot be set while the status is the default of a workflow.")
+      end
+    end
+
+    context "for a new read-only status while a workflow stores no default", with_ee: %i[readonly_work_packages] do
+      subject(:status) { described_class.new(name: "Locked", is_readonly: true) }
+
+      before { create(:named_workflow).update_column(:default_status_id, nil) }
+
+      it { is_expected.to be_valid }
+    end
+
     it "is not true by default" do
       status = described_class.new name: "Status"
 
@@ -127,6 +151,34 @@ RSpec.describe Status do
 
       expect { work_package.status.destroy }
         .to raise_error(RuntimeError, "Can't delete status")
+    end
+
+    context "when it is the default status of a workflow" do
+      subject(:destroy) { status.destroy }
+
+      let!(:status) { create(:status) }
+
+      before { create(:named_workflow, default_status: status) }
+
+      it "is refused" do
+        expect(destroy).to be(false)
+        expect(status.errors.full_messages)
+          .to contain_exactly("Unable to delete a status that is the default of a workflow. " \
+                              "Choose another default for those workflows first.")
+        expect(described_class.exists?(status.id)).to be(true)
+      end
+    end
+
+    context "when it is the default status of a workflow and skipping callbacks" do
+      subject(:delete) { status.delete }
+
+      let!(:status) { create(:status) }
+
+      before { create(:named_workflow, default_status: status) }
+
+      it "is refused by the database" do
+        expect { delete }.to raise_error(ActiveRecord::StatementInvalid, /violates RESTRICT/)
+      end
     end
 
     it "cleans up the workflows" do
