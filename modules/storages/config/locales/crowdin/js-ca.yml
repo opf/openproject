@@ -2,7 +2,7 @@
 ca:
   js:
     storages:
-      authentication_error: Authentication with %{storageType} failed
+      authentication_error: No s'ha pogut autenticar amb %{storageType}
       choose_location: Tria ubicació
       drop_files: Arrossega els fitxers aquí per carregar-los a %{name}.
       drop_or_click_files: Arrossega els fitxers o fes clic aquí per carregar-los a %{name}.
@@ -26,16 +26,16 @@ ca:
         select: Selecciona fitxers
         select_all: Selecciona-ho tot
         selection:
-          zero: Selecciona fitxers a enllaçar
-          one: Enllaça 1 fitxer
+          none: Seleccioneu els fitxers per enllaçar
+          one: Enllaça %{count} fitxer
           other: Enllaça %{count} fitxers
         success_create:
-          one: 1 enllaç de fitxer creat correctament.
-          other: "%{count} enllaços de fitxer creat correctament."
+          one: S'ha creat %{count} enllaç de fitxer correctament.
+          other: S'han creat %{count} enllaços de fitxers correctament.
         tooltip:
-          not_found: This file cannot be found.
-          not_logged_in: Please log in to the storage to access this file.
-          view_not_allowed: No tens permisos per veure aquest fitxer.
+          not_found: No es troba aquest fitxer.
+          not_logged_in: Inicieu la sessió a l'emmagatzematge per accedir a aquest fitxer.
+          view_not_allowed: No teniu permís per veure aquest fitxer.
         upload_error:
           403: 'El fitxer (%{fileName}) no s''ha pogut carregar a causa de les restriccions del sistema. Si us plau, contacta el teu administrador per a més informació.
 
@@ -58,7 +58,7 @@ ca:
 
           '
         already_existing_header: Aquest fitxer ja existeix
-        cannot_create_folder: Failed to create folder. Avoid using special characters and symbols and make sure the folder does not exist already.
+        cannot_create_folder: No s'ha pogut crear la carpeta. Eviteu fer servir caràcters especials i símbols i assegureu-vos que la carpeta no existeixi ja.
         directory_not_writeable: No tens permís per afegir fitxers dins d'aquesta carpeta.
         dragging_folder: Les carpetes no estan permeses a la càrrega a %{storageType}.
         dragging_many_files: La càrrega a %{storageType} només permet un fitxer per càrrega.
@@ -77,7 +77,7 @@ ca:
         upload_keep_both: Conserva els dos
         upload_replace: Substitueix
       information:
-        authentication_error: The request to %{storageType} could not be authenticated, that's an error.
+        authentication_error: No s'ha pogut autenticar la petició a %{storageType}; això és un error.
         connection_error: 'Alguna configuració de %{storageType} no està funcionant. Si us plau, contacta el teu administrador de %{storageType}.
 
           '
@@ -89,13 +89,13 @@ ca:
         not_logged_in: 'Per afegir un enllaç, veure o pujar fitxers relacionats amb aquest paquet de treball si us plau inicia sessió a %{storageType}.
 
           '
-        suggest_logout: You can try whether logging out and back in fixes this problem.
-        suggest_relink: You can try whether re-linking your account via the login button below fixes this problem.
+        suggest_logout: Podeu provar si es resol el problema tancant la sessió i tornant-la a iniciar.
+        suggest_relink: Podeu provar si es resol el problema tornant a vincular el vostre compte amb el botó d'inici de sessió de més avall.
       link_existing_files: Enllaça fitxers existents
       link_files_in_storage: Fitxers enllaçats a %{storageType}
       login: "%{storageType} inici de sessió"
       login_to: Inicia sessió a %{storageType}
-      new_folder: New folder
+      new_folder: Carpeta nova
       no_connection: "%{storageType} sense connexió"
       open_storage: Obre %{storageType}
       select_location: Selecciona ubicació

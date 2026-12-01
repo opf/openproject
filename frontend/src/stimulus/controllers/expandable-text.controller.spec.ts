@@ -20,13 +20,10 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
-
-/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment */
 
 import ExpandableTextController from './expandable-text.controller';
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
@@ -39,7 +36,7 @@ const singleLineTemplate = `
       </span>
     </div>
     <div data-expandable-text-target="expander">
-      <button type="button">Toggle</button>
+      <button type="button" aria-label="Expand text">…</button>
     </div>
   </div>
 `;
@@ -53,7 +50,7 @@ const multiLineTemplate = `
       <p>Line four is hidden by the clamp.</p>
     </div>
     <div data-expandable-text-target="expander">
-      <button type="button">Toggle</button>
+      <button type="button" aria-label="Expand text">…</button>
     </div>
   </div>
 `;
@@ -132,6 +129,22 @@ describe('ExpandableTextController', () => {
         await ctx.nextFrame();
 
         expect(truncateEl).toHaveClass('Truncate--expanded');
+      });
+    });
+
+    describe('server-rendered label', () => {
+      const serverLabelTemplate = singleLineTemplate.replace('aria-label="Expand text"', 'aria-label="Server-rendered label"');
+
+      it('is kept on connect', async () => {
+        await ctx.mount(serverLabelTemplate);
+
+        expect(ctx.screen.getByRole('button', { hidden: true })).toHaveAttribute('aria-label', 'Server-rendered label');
+      });
+
+      it('is kept on connect without an expanded value attribute', async () => {
+        await ctx.mount(serverLabelTemplate.replace(' data-expandable-text-expanded-value="false"', ''));
+
+        expect(ctx.screen.getByRole('button', { hidden: true })).toHaveAttribute('aria-label', 'Server-rendered label');
       });
     });
 
@@ -350,7 +363,7 @@ describe('ExpandableTextController', () => {
       expect(controller).toBeDefined();
     });
 
-    it('detects vertical truncation via scrollHeight > clientHeight', async () => {
+    it('detects vertical truncation when lines are clamped away', async () => {
       await ctx.mount(multiLineTemplate);
 
       const truncateEl = ctx.container.querySelector<HTMLElement>('[data-expandable-text-target="truncate"]')!;
@@ -378,6 +391,38 @@ describe('ExpandableTextController', () => {
       controller.resize();
 
       expect(expander.hidden).toBe(true);
+    });
+
+    it('hides expander when glyphs only overhang the clamped lines by a pixel', async () => {
+      await ctx.mount(multiLineTemplate);
+
+      const truncateEl = ctx.container.querySelector<HTMLElement>('[data-expandable-text-target="truncate"]')!;
+      const expander = ctx.container.querySelector<HTMLElement>('[data-expandable-text-target="expander"]')!;
+
+      truncateEl.style.fontSize = '12px';
+      Object.defineProperty(truncateEl, 'scrollHeight', { configurable: true, value: 19 });
+      Object.defineProperty(truncateEl, 'clientHeight', { configurable: true, value: 18 });
+
+      const controller = ctx.getController<ExpandableTextController>('expandable-text');
+      controller.resize();
+
+      expect(expander.hidden).toBe(true);
+    });
+
+    it('shows expander when a whole line is clamped away', async () => {
+      await ctx.mount(multiLineTemplate);
+
+      const truncateEl = ctx.container.querySelector<HTMLElement>('[data-expandable-text-target="truncate"]')!;
+      const expander = ctx.container.querySelector<HTMLElement>('[data-expandable-text-target="expander"]')!;
+
+      truncateEl.style.fontSize = '12px';
+      Object.defineProperty(truncateEl, 'scrollHeight', { configurable: true, value: 54 });
+      Object.defineProperty(truncateEl, 'clientHeight', { configurable: true, value: 36 });
+
+      const controller = ctx.getController<ExpandableTextController>('expandable-text');
+      controller.resize();
+
+      expect(expander.hidden).toBe(false);
     });
 
     it('toggles op-vertical-truncate--expanded class instead of Truncate--expanded', async () => {

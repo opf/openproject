@@ -3,241 +3,241 @@ ca:
   activerecord:
     attributes:
       wikis/page_link:
-        identifier: Identifier
-        provider: Wiki Provider
+        identifier: Identificador
+        provider: Proveïdor de wiki
       wikis/provider:
-        name: Name
-        universal_identifier: Universal identifier
+        name: Nom
+        universal_identifier: Identificador universal
       wikis/xwiki_provider:
-        authentication_method: Authentication method
+        authentication_method: Mètode d'autenticació
         authentication_methods:
-          oauth2_sso: Single-Sign-On through OpenID Connect Identity Provider
-          two_way_oauth2: Two-way OAuth 2.0 authorization code flow
-        token_exchange_scope: XWiki Scope
-        url: Instance URL
-        wiki_audience: XWiki Audience
+          oauth2_sso: Inici de sessió únic a través d'un proveïdor d'identitat OpenID Connect
+          two_way_oauth2: Flux de codi d'autorització OAuth 2.0 bidireccional
+        token_exchange_scope: Àmbit d'XWiki
+        url: URL de la instància
+        wiki_audience: Audiència d'XWiki
     errors:
       models:
         wikis/provider:
           attributes:
             url:
-              already_taken: belongs to the wiki provider that's already known as "%{name}".
-              wiki_provider_unreachable: could not be reached.
+              already_taken: pertany al proveïdor de wiki que ja es coneix com a «%{name}».
+              wiki_provider_unreachable: no és accessible.
     models:
       wikis/inline_page_link:
-        one: Inline page link
-        other: Inline page links
+        one: Enllaç de pàgina en línia
+        other: Enllaços de pàgina en línia
       wikis/internal_provider:
-        one: Internal provider
-        other: Internal providers
+        one: Proveïdor intern
+        other: Proveïdors interns
       wikis/page_link:
-        one: Page link
-        other: Page links
+        one: Enllaç de pàgina
+        other: Enllaços de pàgina
       wikis/provider:
-        one: Wiki provider
-        other: Wiki providers
+        one: Proveïdor de wiki
+        other: Proveïdors de wiki
       wikis/relation_page_link:
-        one: Relation page link
-        other: Relation page links
+        one: Enllaç de pàgina relacionada
+        other: Enllaços de pàgina relacionada
       wikis/xwiki_provider:
-        one: XWiki provider
-        other: XWiki providers
+        one: Proveïdor d'XWiki
+        other: Proveïdors d'XWiki
   menus:
     admin:
-      external_wiki_providers: External wiki providers
-      internal_wiki_provider: Project wikis
+      external_wiki_providers: Proveïdors de wiki externs
+      internal_wiki_provider: Wikis de projecte
       wikis: Wikis
     project_settings:
-      wiki: Project wiki
-  permission_manage_wiki_page_links: Manage wiki page links
+      wiki: Wiki del projecte
+  permission_manage_wiki_page_links: Gestionar els enllaços de pàgines wiki
   wikis:
     admin:
       destroy_confirmation_dialog_component:
-        description_html: The wiki provider %{wiki_provider} and all the related wiki page links will be deleted. In addition, every inline wiki page link will no longer be accessible. This action is irreversible.
-        heading: Permanently delete this wiki provider?
-        title: Delete wiki provider
+        description_html: Se suprimiran el proveïdor de wiki %{wiki_provider} i tots els enllaços de pàgines wiki relacionats. A més, cap enllaç de pàgina wiki en línia no continuarà sent accessible. Aquesta acció és irreversible.
+        heading: Voleu suprimir definitivament aquest proveïdor de wiki?
+        title: Suprimeix el proveïdor de wiki
       forms:
         general_info_form_component:
-          provider_description: Please make sure you have administration privileges in your XWiki instance before doing the setup.
+          provider_description: Assegureu-vos que teniu privilegis d'administració a la vostra instància d'XWiki abans de fer la configuració.
         oauth_application_form_component:
-          application_id: OpenProject OAuth Application ID
-          application_secret: OpenProject OAuth Application secret
+          application_id: ID de l'aplicació OAuth d'OpenProject
+          application_secret: Secret de l'aplicació OAuth d'OpenProject
         oauth_client_form_component:
-          client_id: Wiki OAuth Client ID
-          client_secret: Wiki OAuth Client secret
+          client_id: ID de client OAuth de la wiki
+          client_secret: Secret de client OAuth de la wiki
       health_status:
         show:
           actions:
-            download_report: Download
-            rerun_checks: Re-run all checks
-            run_checks: Run checks now
-          last_check: 'Last check: %{datetime}'
-          no_health_report: No report available
-          no_health_report_description: Run the checks now for a full health status report for this wiki provider.
-          title: Health Report
+            download_report: Baixa
+            rerun_checks: Torna a executar totes les comprovacions
+            run_checks: Executa les comprovacions ara
+          last_check: 'Última comprovació: %{datetime}'
+          no_health_report: No hi ha cap informe disponible
+          no_health_report_description: Executeu ara les comprovacions per obtenir un informe complet de l'estat de salut d'aquest proveïdor de wiki.
+          title: Informe de salut
       internal_provider_form:
-        checkbox_caption: Allow projects to use project wikis along with external wiki providers
-        checkbox_label: Enable OpenProject project wikis
+        checkbox_caption: Permet que els projectes facin servir wikis de projecte juntament amb proveïdors de wiki externs
+        checkbox_label: Activa les wikis de projecte d'OpenProject
       internal_wiki_provider:
         show:
-          description: Choose to enable or disable project wikis
+          description: Trieu si voleu activar o desactivar les wikis de projecte
       oauth_application_info_component:
-        confirm_replace_oauth_application: This action will reset the current OAuth credentials. After confirming you will have to reenter the credentials in your XWiki instance and all users will have to reauthorize. Are you sure you want to proceed?
-        label_oauth_client_id: OAuth Client ID
-        replace_oauth_application: Replace OpenProject OAuth application
+        confirm_replace_oauth_application: Aquesta acció restablirà les credencials OAuth actuals. Després de confirmar-ho, haureu de tornar a introduir les credencials a la vostra instància d'XWiki i tots els usuaris s'hauran de tornar a autoritzar. Segur que voleu continuar?
+        label_oauth_client_id: ID de client OAuth
+        replace_oauth_application: Substitueix l'aplicació OAuth d'OpenProject
       oauth_client_info_component:
-        confirm_replace_oauth_client: This action will reset the current XWiki OAuth credentials. All users will need to reauthorize against XWiki. Are you sure you want to proceed?
-        label_oauth_client_id: OAuth Client ID
-        replace_oauth_client: Replace XWiki OAuth application
+        confirm_replace_oauth_client: Aquesta acció restablirà les credencials OAuth d'XWiki actuals. Tots els usuaris s'hauran de tornar a autoritzar a XWiki. Segur que voleu continuar?
+        label_oauth_client_id: ID de client OAuth
+        replace_oauth_client: Substitueix l'aplicació OAuth d'XWiki
       redirect_uri_info_component:
-        description: The redirect URI is generated once the wiki OAuth client is configured.
+        description: L'URI de redirecció es genera un cop configurat el client OAuth de la wiki.
         label_uri: URI
-        show_redirect_uri: Show redirect URI
+        show_redirect_uri: Mostra l'URI de redirecció
       side_panel:
         health_status_component:
-          last_check: 'Last check: %{datetime}'
-          open_report: Open full health report
-          run_checks: Run checks now
-          title: Health status report
+          last_check: 'Última comprovació: %{datetime}'
+          open_report: Obre l'informe de salut complet
+          run_checks: Executa les comprovacions ara
+          title: Informe de l'estat de salut
       wiki_provider_list_component:
-        label_creation_time: Created
-        label_name: Name
-        label_provider: Provider
-        no_results_description: Add a wiki provider to see them here.
-        no_results_title: You don't have any wiki providers set up yet.
+        label_creation_time: Creats
+        label_name: Nom
+        label_provider: Proveïdor
+        no_results_description: Afegiu un proveïdor de wiki per veure'l aquí.
+        no_results_title: Encara no teniu cap proveïdor de wiki configurat.
       wiki_providers:
-        index_description: Add an external wiki service to link work packages to existing wiki pages or create new ones directly from OpenProject.
-        label_add_new: Add new wiki provider
-        label_edit: Edit XWiki provider
-        label_new_provider: New XWiki provider
-        label_wiki_platform: Wiki provider
-        name_caption: Give your wiki provider a name so that users can differentiate between multiple wiki platforms.
-        name_placeholder: XWiki knowledge base
-        new_provider_html: Read our documentation on [setting up an XWiki integration](docs_url) for more information.
-        successful_setup: Wiki provider configured successfully!
+        index_description: Afegiu un servei de wiki extern per enllaçar paquets de treball amb pàgines wiki existents o crear-ne de noves directament des d'OpenProject.
+        label_add_new: Afegeix un proveïdor de wiki nou
+        label_edit: Edita el proveïdor d'XWiki
+        label_new_provider: Proveïdor d'XWiki nou
+        label_wiki_platform: Proveïdor de wiki
+        name_caption: Doneu un nom al vostre proveïdor de wiki perquè els usuaris puguin distingir entre diverses plataformes wiki.
+        name_placeholder: Base de coneixement d'XWiki
+        new_provider_html: Per a més informació, llegiu la nostra documentació sobre [com configurar una integració amb XWiki](docs_url).
+        successful_setup: El proveïdor de wiki s'ha configurat correctament!
         oauth:
           openproject_oauth: OpenProject OAuth
-          redirect_uri: Redirect URI
-          redirect_uri_caption: Copy this value into the Redirect URI field of your XWiki OIDC client registration.
+          redirect_uri: URI de redirecció
+          redirect_uri_caption: Copieu aquest valor al camp «URI de redirecció» del registre del client OIDC d'XWiki.
         sections:
-          general_information: General information
-          oauth_configuration: OAuth configuration
-        url_caption: The host address of your wiki platform including the https://. It should not be longer than 255 characters.
+          general_information: Informació general
+          oauth_configuration: Configuració d'OAuth
+        url_caption: L'adreça del servidor de la vostra plataforma wiki, incloent-hi https://. No ha de superar els 255 caràcters.
         xwiki:
           oauth:
-            openproject_oauth_description: Allow XWiki to access OpenProject data using an OAuth application.
-            provider_oauth: Wiki OAuth
-            provider_oauth_configuration: Copy these values to the [XWiki OIDC Connection client](xwiki_oidc_link).
-            provider_oauth_description: Allow OpenProject to access XWiki data using OAuth.
-          openproject_oauth_description: Allow XWiki to access OpenProject data using an OAuth.
+            openproject_oauth_description: Permet que XWiki accedeixi a les dades d'OpenProject mitjançant una aplicació OAuth.
+            provider_oauth: OAuth de la wiki
+            provider_oauth_configuration: Copieu aquests valors al [client de connexió OIDC d'XWiki](xwiki_oidc_link).
+            provider_oauth_description: Permet que OpenProject accedeixi a les dades d'XWiki mitjançant OAuth.
+          openproject_oauth_description: Permet que XWiki accedeixi a les dades d'OpenProject mitjançant OAuth.
           xwiki_oauth: XWiki OAuth
-          xwiki_oauth_description: Allow OpenProject to access XWiki data using an OAuth.
+          xwiki_oauth_description: Permet que OpenProject accedeixi a les dades d'XWiki mitjançant OAuth.
     buttons:
-      connect_account: Connect %{provider} account
-      done_continue: Done, continue
-      open_wiki: Open wiki
-      save_and_continue: Save and continue
-      wiki_page: Wiki page
+      connect_account: Connecta el compte de %{provider}
+      done_continue: Fet, continua
+      open_wiki: Obre la wiki
+      save_and_continue: Desa i continua
+      wiki_page: Pàgina wiki
     create_new_wiki_page_dialog:
-      title: Create new wiki page
+      title: Crea una pàgina wiki nova
     deferred_inline_page_link_macro_component:
-      loading: Loading…
+      loading: S'està carregant…
     delete_relation_page_link_confirmation_dialog:
-      heading: Delete related wiki page link?
-      title: Delete related wiki page link
+      heading: Voleu suprimir l'enllaç de pàgina wiki relacionada?
+      title: Suprimeix l'enllaç de pàgina wiki relacionada
     errors:
-      connection_error: Could not connect to the wiki provider.
-      invalid_parent: The selected page is not a valid parent page.
-      invalid_response: The wiki provider responded unexpectedly.
-      missing_token: The user account is not yet connected to the wiki provider.
-      request_failed: The wiki provider experienced an unexpected error.
-      unauthorized: An authorization error occurred.
+      connection_error: No s'ha pogut connectar amb el proveïdor de wiki.
+      invalid_parent: La pàgina seleccionada no és una pàgina pare vàlida.
+      invalid_response: El proveïdor de wiki ha respost de manera inesperada.
+      missing_token: El compte d'usuari encara no està connectat al proveïdor de wiki.
+      request_failed: El proveïdor de wiki ha tingut un error inesperat.
+      unauthorized: S'ha produït un error d'autorització.
     health_checks:
       authentication:
-        existing_token: User token
-        header: Authentication
-        user_bound_request: User-based request authentication
+        existing_token: Token d'usuari
+        header: Autenticació
+        user_bound_request: Autenticació de peticions basada en l'usuari
       base_configuration:
-        header: Configuration
-        provider_configured: Configuration complete
-        universal_id_known: Provider recognized
+        header: Configuració
+        provider_configured: Configuració completa
+        universal_id_known: Proveïdor reconegut
       errors:
-        connection_error: OpenProject could not connect to the wiki provider.
-        not_configured: The connection could not be validated. Please finish configuration first.
-        uid_mismatch: The universal identifier reported by the wiki provider does not match the identifier that OpenProject recorded during setup.
-        xwiki_oauth_connection_error: OpenProject could not connect to the configured XWiki instance.
-        xwiki_oauth_request_error: An unexpected error occurred when trying to communicate with the XWiki instance.
-        xwiki_oauth_token_missing: OpenProject cannot test the user-level communication with XWiki as the user did not yet connect their XWiki account.
-        xwiki_oauth_unauthorized: The user token was not recognized by XWiki.
+        connection_error: OpenProject no s'ha pogut connectar al proveïdor de wiki.
+        not_configured: No s'ha pogut validar la connexió. Primer acabeu la configuració.
+        uid_mismatch: L'identificador universal que indica el proveïdor de wiki no coincideix amb l'identificador que OpenProject va registrar durant la configuració.
+        xwiki_oauth_connection_error: OpenProject no s'ha pogut connectar a la instància d'XWiki configurada.
+        xwiki_oauth_request_error: S'ha produït un error inesperat en intentar comunicar-se amb la instància d'XWiki.
+        xwiki_oauth_token_missing: OpenProject no pot provar la comunicació amb XWiki per a l'usuari perquè encara no ha connectat el seu compte d'XWiki.
+        xwiki_oauth_unauthorized: XWiki no ha reconegut el token d'usuari.
     index:
-      column_last_edited: Last edited
-      column_name: Wiki page
-      column_parent: Parent
-      column_project: Project
-      column_sub_pages: Sub-pages
-      filter_by_name: Filter by page name
-      filter_placeholder: Search by name
+      column_last_edited: Última edició
+      column_name: Pàgina wiki
+      column_parent: Pare
+      column_project: Projecte
+      column_sub_pages: Subpàgines
+      filter_by_name: Filtra per nom de pàgina
+      filter_placeholder: Cerca per nom
       menu_title: Wiki
-      no_results_description: No wiki pages are available.
-      no_results_title: No wiki pages yet
+      no_results_description: No hi ha cap pàgina wiki disponible.
+      no_results_title: Encara no hi ha pàgines wiki
       queries:
-        all: All wiki pages
-        main: Main wiki pages
+        all: Totes les pàgines wiki
+        main: Pàgines wiki principals
       sub_pages_count:
-        one: 1 sub-page
-        other: "%{count} sub-pages"
+        one: "%{count} subpàgina"
+        other: "%{count} subpàgines"
     inline_wiki_page_dialog:
-      title_add: Add existing wiki page
-      title_create: Create new wiki page
+      title_add: Afegeix una pàgina wiki existent
+      title_create: Crea una pàgina wiki nova
     instructions:
       xwiki:
-        integration: XWiki Administration
-        oauth_application_details_html: The client secret value will not be accessible again after you close this window. Please copy these values into the [XWiki OpenProject Integration settings](xwiki_admin_link).
+        integration: Administració d'XWiki
+        oauth_application_details_html: El valor del secret de client no tornarà a ser accessible després de tancar aquesta finestra. Copieu aquests valors a la [configuració de la integració d'OpenProject a XWiki](xwiki_admin_link).
     link_existing_wiki_page_dialog:
-      title: Add existing wiki page
+      title: Afegeix una pàgina wiki existent
     oauth_login_component:
-      connect_button: Connect %{provider} account
-      description: Log in to %{provider} to view and manage related wiki pages from this OpenProject instance.
-      heading: Not connected to %{provider}
+      connect_button: Connecta el compte de %{provider}
+      description: Inicieu la sessió a %{provider} per veure i gestionar les pàgines wiki relacionades des d'aquesta instància d'OpenProject.
+      heading: No connectat a %{provider}
     page_link_component:
-      add_to_related_pages: Add to related pages
-      remove: Remove page link
+      add_to_related_pages: Afegeix a les pàgines relacionades
+      remove: Elimina l'enllaç de pàgina
     page_link_forms:
       labels:
-        page_title: Title
-        parent: Parent
-        wiki_page: Wiki page
+        page_title: Títol
+        parent: Pare
+        wiki_page: Pàgina wiki
       search:
-        no_results: No wiki pages found
-        placeholder: Search for a wiki page (or enter its URL)
+        no_results: No s'ha trobat cap pàgina wiki
+        placeholder: Cerqueu una pàgina wiki (o introduïu-ne l'URL)
     page_links:
-      aria_label: A dynamic link to a wiki page placed using a macro.
+      aria_label: Un enllaç dinàmic a una pàgina wiki inserit mitjançant una macro.
       errors:
-        page_access_forbidden: You do not have permission to access this wiki page
-        page_not_found: Linked wiki page no longer available
-        unexpected: An unexpected error occurred
+        page_access_forbidden: No teniu permís per accedir a aquesta pàgina wiki
+        page_not_found: La pàgina wiki enllaçada ja no està disponible
+        unexpected: S'ha produït un error inesperat
       source:
-        parent: As parent
+        parent: Com a pare
     project_settings:
       project_internal_wiki_component:
-        blankslate_description: For this instance, project wikis are disabled globally and therefore can’t be enabled per project. Please, ask your administrator to enable the global wikis in the administration settings.
-        blankslate_title: Project wikis are disabled globally
-        caption: This enables native wiki functionality for this project. Members will be able to create and read wiki pages that are stored in OpenProject.
-        enable: Enable the OpenProject wiki for this project
+        blankslate_description: En aquesta instància, les wikis de projecte estan desactivades globalment i, per tant, no es poden activar per a cada projecte. Demaneu a l'administrador que activi les wikis globals a la configuració d'administració.
+        blankslate_title: Les wikis de projecte estan desactivades globalment
+        caption: Activa la funcionalitat de wiki nativa per a aquest projecte. Els membres podran crear i llegir pàgines wiki emmagatzemades a OpenProject.
+        enable: Activa la wiki d'OpenProject per a aquest projecte
     provider_types:
       internal:
         name: OpenProject
       xwiki:
         name: XWiki
     relation_page_links_component:
-      empty_heading: No related pages
-      empty_text: Add wiki pages that are relevant to this work package.
-      link_existing: Existing wiki page
-      link_new: New wiki page
+      empty_heading: No hi ha pàgines relacionades
+      empty_text: Afegiu pàgines wiki que siguin rellevants per a aquest paquet de treball.
+      link_existing: Pàgina wiki existent
+      link_new: Pàgina wiki nova
     upsell:
       xwiki:
-        description: Connect XWiki with OpenProject and keep documentation and work in sync, link pages, track references and manage everything in one place.
-        title: XWiki Integration
+        description: Connecteu XWiki amb OpenProject i mantingueu sincronitzats la documentació i el treball, enllaceu pàgines, feu el seguiment de les referències i gestioneu-ho tot des d'un sol lloc.
+        title: Integració amb XWiki
     work_package_wikis_tab_component:
-      inline_page_links: Mentioned in description
-      referencing_pages: Referenced in
+      inline_page_links: Esmentat a la descripció
+      referencing_pages: Referenciat a

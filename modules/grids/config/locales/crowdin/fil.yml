@@ -12,6 +12,8 @@ fil:
       models:
         grids/grid:
           end_before_start: end value needs to be larger than the start value.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: is outside of the grid.
           overlaps: overlap.
     models:
@@ -31,7 +33,7 @@ fil:
         title: Members
         view_all_members: Tingnan ang lahat na mga miyembro
         x_more:
-          one: and one more member.
+          one: and %{count} more member.
           other: and %{count} more members.
       news:
         no_results: Walang bago para ireport.

@@ -26,12 +26,12 @@ ca:
       budget:
         author: Autor/a
         available: Disponible
-        base_amount: Base amount
+        base_amount: Import base
         budget: Planificat
         budget_ratio: Utilitzat (proporció)
         description: Descripció
         labor_budget: Costs de treball planejats
-        labor_budget_items: Planned labor costs
+        labor_budget_items: Costs de mà d'obra previstos
         material_budget: Costs d'unitat planejats
         spent: Utilitzat
         status: Estat
@@ -44,56 +44,58 @@ ca:
         labor_budget_item:
           attributes:
             principal:
-              not_a_member_of_budget_project: is not a member of the budget's project
+              not_a_member_of_budget_project: no és membre del projecte del pressupost
     models:
       budget:
-        one: Budget
-        other: Budgets
+        one: Pressupost
+        other: Pressupostos
       labor_budget_item:
-        one: Planned labor cost
-        other: Planned labor costs
+        one: Cost de mà d'obra planificat
+        other: Costs de mà d'obra planificats
       material_budget_item:
-        one: Unit
-        other: Units
+        one: Unitat
+        other: Unitats
   activity:
     filter:
       budget: Pressupostos
   attributes:
     budget: Pressupost
   budgets:
+    labor_budget_items:
+      no_rate_at_fixed_date: No hi ha cap tarifa horària el %{date}
     widgets:
       budget_by_cost_type:
         blankslate:
-          description: Get an overview of your budgets and costs to efficiently track the health status of your project
-          heading: Start project controlling
+          description: Obteniu una visió general dels pressupostos i els costs per fer un seguiment eficaç de l'estat de salut del projecte
+          heading: Comenceu el control del projecte
         blankslate_zero:
-          description: Add details about your planned budget to see data here
-          heading: Budget details missing
+          description: Afegiu detalls sobre el pressupost planificat per veure'n les dades aquí
+          heading: Falten els detalls del pressupost
         count_caption:
-          one: Data aggregated from %{count} budget
-          other: Data aggregated from %{count} budgets
-          zero: No budget data.
+          one: Dades agregades de %{count} pressupost
+          other: Dades agregades de %{count} pressupostos
+          zero: No hi ha dades de pressupost.
         count_caption_with_subitems:
           portfolio:
-            one: Data aggregated from %{count} budget included in this portfolio and its subitems.
-            other: Data aggregated from %{count} budgets included in this portfolio and its subitems.
-            zero: No budget data.
+            one: Dades agregades de %{count} pressupost inclòs en aquesta cartera i els seus subelements.
+            other: Dades agregades de %{count} pressupostos inclosos en aquesta cartera i els seus subelements.
+            zero: No hi ha dades de pressupost.
           program:
-            one: Data aggregated from %{count} budget included in this program and its subitems.
-            other: Data aggregated from %{count} budgets included in this program and its subitems.
-            zero: No budget data.
+            one: Dades agregades de %{count} pressupost inclòs en aquest programa i els seus subelements.
+            other: Dades agregades de %{count} pressupostos inclosos en aquest programa i els seus subelements.
+            zero: No hi ha dades de pressupost.
           project:
-            one: Data aggregated from %{count} budget included in this project and its subitems.
-            other: Data aggregated from %{count} budgets included in this project and its subitems.
-            zero: No budget data.
-        title: Budget by cost type
-        view_details: View budget details
+            one: Dades agregades de %{count} pressupost inclòs en aquest projecte i els seus subelements.
+            other: Dades agregades de %{count} pressupostos inclosos en aquest projecte i els seus subelements.
+            zero: No hi ha dades de pressupost.
+        title: Pressupost per tipus de cost
+        view_details: Mostra els detalls del pressupost
       budget_totals:
-        remaining_budget: Remaining budget
-        spent_budget: Spent budget
-        title: Budget totals
-        total_actual_costs: Total actual costs
-        total_planned_budget: Total planned budget
+        remaining_budget: Pressupost restant
+        spent_budget: Pressupost gastat
+        title: Totals del pressupost
+        total_actual_costs: Total de costs reals
+        total_planned_budget: Total del pressupost planificat
   budgets_title: Pressupostos
   button_add_budget: Afegeix pressupost
   button_add_budget_item: Afegeix costs planejats
@@ -106,16 +108,16 @@ ca:
   events:
     budget: Pressupost editat
   help_click_to_edit: Feu clic per editar.
-  help_currency_format: Format de valor de divisa actual. %n és substituït amb el valor de divisa, %u és substituït amb la unitat de divisa.
+  help_currency_format: Format dels valors monetaris que es mostren. %n se substitueix pel valor i %u, per la unitat monetària.
   help_override_rate: Entra un valor aquí per substituir la ràtio per defecte.
-  label_budget_available: Budget available
-  label_budget_details: Budget details
+  label_budget_available: Pressupost disponible
+  label_budget_details: Detalls del pressupost
   label_budget_id: 'Pressupost #%{id}'
   label_budget_new: Nou pressupost
-  label_budget_planned: Budget planned
+  label_budget_planned: Pressupost planificat
   label_budget_plural: Pressupostos
-  label_budget_spent: Budget spent
-  label_budget_spent_ratio: Budget spent ratio
+  label_budget_spent: Pressupost gastat
+  label_budget_spent_ratio: Percentatge de pressupost gastat
   label_budget_totals: Totals
   label_deliverable: Pressupost
   label_example_placeholder: ex. %{decimal}

@@ -26,8 +26,8 @@ ca:
       type_form:
         edit_query: Editar consulta
       work_packages_settings:
-        warning_progress_calculation_mode_change_from_field_to_status_html: Changing progress calculation mode from work-based to status-based will result in all existing <i>% Complete</i> values to be lost and replaced with values associated with each status. Existing values for <i>Remaining work</i> may also be recalculated to reflect this change. This action is not reversible.
-        warning_progress_calculation_mode_change_from_status_to_field_html: Changing progress calculation mode from status-based to work-based will make the <i>% Complete</i> field freely editable. If you optionally enter values for <i>Work</i> or <i>Remaining work</i>, they will also be linked to <i>% Complete</i>. Changing <i>Remaining work</i> can then update <i>% Complete</i>.
+        warning_progress_calculation_mode_change_from_field_to_status_html: Si canvieu el mode de càlcul del progrés de basat en el treball a basat en l'estat, es perdran tots els valors existents de <i>% completat</i> i se substituiran pels valors associats a cada estat. També és possible que es tornin a calcular els valors existents de <i>Treball restant</i> per reflectir aquest canvi. Aquesta acció no es pot desfer.
+        warning_progress_calculation_mode_change_from_status_to_field_html: Si canvieu el mode de càlcul del progrés de basat en l'estat a basat en el treball, el camp <i>% completat</i> es podrà editar lliurement. Si opcionalment introduïu valors per a <i>Treball</i> o <i>Treball restant</i>, també quedaran vinculats a <i>% completat</i>. Aleshores, si canvieu <i>Treball restant</i>, es pot actualitzar <i>% completat</i>.
       working_days:
         add_non_working_day: Dia no laborable
         already_added_error: Ja existeix un dia no laborable per aquesta data. Només hi pot haver un dia no laborable creat per a cada data.
@@ -47,7 +47,9 @@ ca:
       draggable_hint: 'Arrossega a l''editor per a pujar una imatge o referenciar un fitxer adjunt. Els camps tancats de l''editor seguiran oberts mentre se segueixi arrossegant.
 
         '
-      quarantined_hint: The file is quarantined, as a virus was found. It is not available for download.
+      import_failed_hint: No s'ha pogut importar el fitxer. No es pot baixar.
+      import_prepared_hint: El fitxer encara s'està important. Encara no es pot baixar.
+      quarantined_hint: El fitxer està en quarantena perquè s'hi ha trobat un virus. No es pot baixar.
     autocomplete_ng_select:
       add_tag: Afegeix element
       clear_all: Esborra-ho tot
@@ -61,11 +63,12 @@ ca:
         single: Seleccionar "%{name}"
       remove: Eliminar %{name}
     autocompleter:
+      create_label: Crea una etiqueta
       notFoundText: Elements no trobats
       placeholder: Escriviu per cercar
       project:
-        placeholder: Select project
-      search: Cercar
+        placeholder: Selecciona un projecte
+      search: Cerca
     backup:
       attachments_disabled: Els fitxers adjunts no s'han pogut incloure, ja que excedeixen la mida màxima permesa. Pots canviar això utilitzant la configuració (requereix un reinici del servidor).
       download_backup: Descarregar còpia de seguretat
@@ -100,27 +103,28 @@ ca:
         changed: Mantingut amb canvis
         removed: Eliminat de la vista en el període de temps de la comparació
       legends:
-        changes_between: Changes between
+        changes_between: Canvis entre
         changes_since: Canvis des de
         in_your_timezone: 'En la teva zona horària:'
         maintained_with_changes: Mantingut amb canvis
         no_longer_meets_filter_criteria: Ja no compleix els criteris del filtre
         now_meets_filter_criteria: Ara compleix els criteris del filtre
+        state_at: Estat a
       show_changes_since: Mostra canvis des de
       time: Hora
       time_description: 'En el temps local: %{datetime}'
       to: Fins
       toggle_title: Base de referència
-    breadcrumb: Breadcrumb
+    breadcrumb: Ruta de navegació
     button_add: Afegir
     button_add_watcher: Afegir observador
     button_advanced_filter: Filtres avançats
     button_back: Endarrere
     button_back_to_list_view: Tornar a la vista de llista
     button_cancel: Cancel·la
-    button_change_project: Move to another project
+    button_change_project: Mou a un altre projecte
     button_check_all: Marcar-ho tot
-    button_clear: Clear
+    button_clear: Esborra
     button_close: Tanca
     button_close_details: Tancar vista detallada
     button_collapse_all: Col·lapsar tot
@@ -128,10 +132,10 @@ ca:
     button_confirm: Confirmar
     button_continue: Continua
     button_copy: Copiar
-    button_copy_link_to_clipboard: Copy link to clipboard
-    button_copy_numeric_id_to_clipboard: Copy numeric ID to clipboard
+    button_copy_link_to_clipboard: Copia l'enllaç al porta-retalls
     button_copy_to_clipboard: Copiar al porta-retalls
-    button_copy_to_other_project: Duplicate in another project
+    button_copy_to_other_project: Duplica en un altre projecte
+    button_copy_work_package_id: Copia l'ID del paquet de treball
     button_create: Crear
     button_custom-fields: Camps personalitzats
     button_delete: Esborrar
@@ -142,11 +146,12 @@ ca:
     button_expand_all: Expandir tot
     button_export-atom: Descarregar Atom
     button_filter: Filtre
-    button_generate_pdf: Generate PDF
+    button_generate_pdf: Genera un PDF
     button_list_view: Vista de llista
     button_log_time: Registrar temps
     button_more: Més
     button_more_actions: Més accions
+    button_move_to_position: Mou a una posició
     button_open_details: Obrir vista detallada
     button_open_fullscreen: Obrir vista en pantalla completa
     button_quote: Citar
@@ -158,10 +163,11 @@ ca:
     button_show_list: Mostrar la vista de llista
     button_show_table: Mostra la vista de taula
     button_show_view: Vista en pantalla completa
-    button_start_timer: Start timer
-    button_stop_timer: Stop timer
+    button_start_timer: Inicia el temporitzador
+    button_stop_timer: Atura el temporitzador
     button_uncheck_all: Desmarca-ho tot
     button_update: Actualitzar
+    button_view_markdown: Mostra el Markdown
     caption_rate_history: Història d'índex
     card:
       add_new: Afegir nova targeta
@@ -201,25 +207,29 @@ ca:
     description_select_work_package: 'Selecciona el paquet de treball #%{id}'
     description_subwork_package: 'Fill del paquet de treball #%{id}'
     editor:
+      ai_actions:
+        caption: Assistent
+        start_failed: L'assistent no s'ha pogut iniciar. Torneu-ho a provar.
       ckeditor_error: S'ha produït un error amb el CKEditor
+      ckeditor_error_reload: L'editor ha deixat de funcionar. El vostre text encara hi és, però no el podeu modificar. Copieu el text que vulgueu conservar i torneu a carregar la pàgina.
       error_saving_failed: 'No s''ha pogut guardar el document per culpa del següent error: %{error}'
       macro:
         attribute_reference:
-          aria_label_project_attribute: A dynamic project attribute placed using a macro.
+          aria_label_project_attribute: Un atribut dinàmic del projecte inserit mitjançant una macro.
           aria_label_with_name: "%{name}: %{description}"
-          aria_label_work_package_attribute: A dynamic work package attribute placed using a macro.
-          aria_label_work_package_link: A dynamic link to a work package placed using a macro.
+          aria_label_work_package_attribute: Un atribut dinàmic del paquet de treball inserit mitjançant una macro.
+          aria_label_work_package_link: Un enllaç dinàmic a un paquet de treball inserit mitjançant una macro.
           invalid_attribute: L'atribut seleccionat "%{name}" no existeix.
-          nested_macro: This macro is recursively referencing %{model} %{id}.
+          nested_macro: Aquesta macro fa referència de manera recursiva a %{model} %{id}.
           not_found: El recurs sol·licitat no s'ha trobat
         child_pages:
-          button: List of sub-pages
+          button: Llista de subpàgines
           hint: 'Deixa aquest camp buit per llistar totes les pàgines filles de la pàgina actual. Si vols referenciar a una pàgina diferent, indica el seu títol o slug.
 
             '
           include_parent: Afegir pare
           page: Pàgina wiki
-          text: "[Placeholder] List of sub-pages of"
+          text: "[Marcador de posició] Llista de subpàgines de"
           this_page: aquesta pàgina
         code_block:
           button: Inserir un fragment de codi
@@ -233,7 +243,7 @@ ca:
           text: "[Placeholder] Taula de paquets de treball incrustada"
         error: 'No es pot expandir la macro: %{message}'
         macro_dropdown:
-          caption: Insert
+          caption: Insereix
         toc: Taula de continguts
         toolbar_help: Fes clic per seleccionar el widget i mostrar la barra d'eines. Fes doble clic per editar el widget
         wiki_page_include:
@@ -254,9 +264,9 @@ ca:
       mode:
         manual: Canviar a la font Markdown
         wysiwyg: Canviar a l'editor WYSIWYG
-      no_revisions: No local modifications found
+      no_revisions: No s'ha trobat cap modificació local
       preview: Canvia al mode de vista prèvia
-      revisions: Show local modifications
+      revisions: Mostra les modificacions locals
       source_code: Canvia al mode de font Markdown
     enumeration_activities: Activitats (registre temporal)
     enumeration_doc_categories: Categories de documents
@@ -272,11 +282,11 @@ ca:
     error_could_not_resolve_version_name: No s'ha pogut resoldre el nom de versió
     exclusion_info:
       modal:
-        content: The status '%{status_name}' has been configured to be excluded from hierarchy totals of Work, Remaining work, and % Complete. The totals do not take this value into account.
-        title: Status excluded from hierarchy totals
+        content: L'estat «%{status_name}» s'ha configurat perquè s'exclogui dels totals de la jerarquia de Treball, Treball restant i % completat. Els totals no tenen en compte aquest valor.
+        title: Estat exclòs dels totals de la jerarquia
     favorite_projects:
-      no_results: You have no favorite projects
-      no_results_subtext: Add one or multiple projects as favorite through their overview or in a project list.
+      no_results: No teniu cap projecte preferit
+      no_results_subtext: Afegiu un o més projectes com a preferits des de la seva visió general o des d'una llista de projectes.
     field_value_enter_prompt: Introduïu un valor per a '%{field}'
     filter:
       description:
@@ -307,26 +317,26 @@ ca:
       label: Diagrama de Gantt
       labels:
         bar: Etiquetes de barres
-        description: 'Selecciona els atributs que vols que es mostrin en les posicions corresponents del diagrama de Gantt en tot moment. Tingui en compte que, en mantenir el ratolí sobre un element, es mostraran les etiquetes de data en lloc d''aquests atributs.
+        description: 'Seleccioneu els atributs que voleu mostrar en tot moment a les posicions corresponents del diagrama de Gantt. Tingueu en compte que, en passar el ratolí per sobre d''un element, es mostraran les etiquetes de data en lloc d''aquests atributs.
 
           '
         farRight: Extrem dret
         left: Esquerra
         right: Dreta
         title: Configuració d'etiquetes
-      quarter_label: Q%{quarter_number}
+      quarter_label: T%{quarter_number}
       selection_mode:
-        notification: Faci clic en qualsevol paquet de treball ressaltat per a crear la relació. Cliqui Esc per a cancel·lar.
+        notification: Feu clic en qualsevol paquet de treball ressaltat per crear la relació. Premeu Esc per cancel·lar.
       zoom:
         auto: Zoom automàtic
         days: Dies
-        description: 'Seleccioni el nivell inicial de zoom que s''ha de mostrar quan el zoom automàtic no estigui disponible.
+        description: 'Seleccioneu el nivell de zoom inicial que s''ha de mostrar quan el zoom automàtic no estigui disponible.
 
           '
-        in: Ampliar
+        in: Amplia
         months: Mesos
-        out: Allunyar
-        quarters: Quatrimestres
+        out: Redueix
+        quarters: Trimestres
         weeks: Setmanes
         years: Anys
     general_text_No: 'No'
@@ -338,10 +348,12 @@ ca:
       close_search: Tanca la cerca
       current_project: En aquest projecte
       current_project_and_all_descendants: En aquest projecte + subprojectes
-      direct_hit_available: Work package with exact ID found. Press Enter to open it.
-      items_available: "%{count} items available"
+      direct_hit_available: S'ha trobat un paquet de treball amb l'ID exacte. Premeu Retorn per obrir-lo.
+      items_available: "%{count} elements disponibles"
       recently_viewed: Vist recentment
-      search_placeholder_expanded: Search work packages by subject, project, type, status or ID
+      search_by_meaning: Cerca per significat
+      search_mode: Mode de cerca
+      search_placeholder_expanded: Cerca paquets de treball per assumpte, projecte, tipus, estat o ID
       title:
         all_projects: tots els projectes
         project_and_subprojects: i tots els subprojectes
@@ -354,24 +366,24 @@ ca:
         general: S'ha produït un error.
         update_conflict_refresh: Cliqui aquí per refrescar la font i actualitzar a la última versió.
     help_texts:
-      show_modal: Show help text
+      show_modal: Mostra el text d'ajuda
     ical_sharing_modal:
       copy_url_label: Copia l'URL
-      description: You can use the URL (iCalendar) to subscribe to this calendar in an external client and view up-to-date work package information from there.
-      ical_generation_error_text: An error occured while generating the calendar URL.
-      inital_setup_error_message: S'ha produït un error en carregar les dades.
-      success_message: The URL "%{name}" was successfully copied to your clipboard. Paste it in your calendar client to complete the subscription.
-      title: Subscribe to calendar
-      token_name_description_text: If you subscribe to this calendar from multiple devices, this name will help you distinguish between them in your <a href="%{myAccessTokensUrl}" target="_blank">access tokens</a> list.
-      token_name_label: Where will you be using this?
-      token_name_placeholder: Type a name, e.g. "Phone"
-      warning: Please don't share this URL with other users. Anyone with this link will be able to view work package details without an account or password.
+      description: Podeu fer servir l'URL (iCalendar) per subscriure-us a aquest calendari des d'un client extern i consultar-hi la informació actualitzada dels paquets de treball.
+      ical_generation_error_text: S'ha produït un error en generar l'URL del calendari.
+      inital_setup_error_message: S'ha produït un error en obtenir les dades.
+      success_message: L'URL «%{name}» s'ha copiat correctament al porta-retalls. Enganxeu-lo al vostre client de calendari per completar la subscripció.
+      title: Subscriu-te al calendari
+      token_name_description_text: Si us subscriviu a aquest calendari des de diversos dispositius, aquest nom us ajudarà a distingir-los a la vostra llista de <a href="%{myAccessTokensUrl}" target="_blank">tokens d'accés</a>.
+      token_name_label: On el fareu servir?
+      token_name_placeholder: Escriviu un nom, p. ex. «Telèfon»
+      warning: No compartiu aquest URL amb altres usuaris. Qualsevol persona que tingui aquest enllaç podrà veure els detalls dels paquets de treball sense compte ni contrasenya.
     include_projects:
       apply: Aplicar
       clear_selection: Neteja la selecció
       include_subprojects: Inclou tots els subprojectes
       no_results: Cap projecte s'ajusta a la teva cerca.
-      search_placeholder: Search projects...
+      search_placeholder: Cerca projectes...
       selected_filter:
         all: Tots els projectes
         selected: Només seleccionats
@@ -383,8 +395,8 @@ ca:
         include_all_selected: Projecte ja inclòs, ja que "Inclou tots els subprojectes" està activat.
     include_workspaces:
       types:
-        portfolio: Portfolio
-        program: Program
+        portfolio: Cartera
+        program: Programa
     inplace:
       btn_preview_disable: Deshabilita la visualització prèvia
       btn_preview_enable: Previsualitzar
@@ -402,10 +414,10 @@ ca:
         required: "%{field} no pot estar buit"
       link_formatting_help: Ajuda de format de text
       null_value_label: Cap valor
-    invalid_job_response: Invalid response from server.
+    invalid_job_response: Resposta del servidor no vàlida.
     invite_user_modal:
       invite: Convida
-      placeholder_add_tag: Create placeholder user
+      placeholder_add_tag: Crea un usuari de marcador de posició
     label_activate: Activar
     label_activity_show_all: Mostra totes les activitats
     label_activity_show_only_comments: Mostra només activitats amb comentaris
@@ -424,14 +436,13 @@ ca:
     label_ago: dies abans
     label_all: tot
     label_all_projects: Tots els projectes
-    label_all_uppercase: Totes
+    label_all_uppercase: Tots
     label_all_work_packages: tots els paquets de treball
     label_and: i
     label_ascending: Ascendent
     label_assignee: Assignat a
-    label_assignee_alt_text: This work package is assigned to %{name}
+    label_assignee_alt_text: Aquest paquet de treball està assignat a %{name}
     label_attachments: Fitxers adjunts
-    label_author: 'Autor: %{user}'
     label_avatar: Avatar
     label_between: entre
     label_board: Taulell
@@ -444,7 +455,7 @@ ca:
     label_closed_work_packages: tancat
     label_collapse: Col·lapsa
     label_collapse_all: Col·lapsar tot
-    label_collapse_text: Collapse text
+    label_collapse_text: Redueix el text
     label_collapsed: col·lapsat
     label_columns: Columnes
     label_comment: Comentari
@@ -453,7 +464,7 @@ ca:
     label_create_work_package: Crear nou paquet de treball
     label_created_by: Creat per
     label_created_on: creat el
-    label_current: current
+    label_current: actual
     label_custom_queries: Privat
     label_date: Data
     label_date_with_format: 'Introdueix el %{date_attribute} amb el format següent: %{format}'
@@ -473,11 +484,11 @@ ca:
     label_expand: Expandir
     label_expand_all: Expandir tot
     label_expand_project_menu: Expandieix el menú de projecte
-    label_expand_text: Show full text
+    label_expand_text: Mostra el text complet
     label_expanded: expandit
     label_export: Exportar
     label_export_preparing: S'està preparant l'exportació i serà descarregada aviat.
-    label_favorites: Favorites
+    label_favorites: Preferits
     label_filename: Fitxer
     label_files_to_upload: 'Es carregaran aquests fitxers:'
     label_filesize: Mida
@@ -495,8 +506,9 @@ ca:
     label_in: en
     label_in_less_than: en menys de
     label_in_more_than: en més de
+    label_in_progress_work_packages: en curs
     label_incoming_emails: Correu electrònics d'entrada
-    label_infinity: Infinity
+    label_infinity: Infinit
     label_information_plural: Informació
     label_invalid: Invàlid
     label_last_updated_on: Última actualització el
@@ -506,11 +518,11 @@ ca:
     label_less_than_ago: menys que fa uns dies
     label_loading: Carregant...
     label_mail_notification: Notificacions de correu electrònic
-    label_manage_columns: Manage and reorder columns
+    label_manage_columns: Gestiona i reordena les columnes
     label_me: jo
     label_meeting_agenda: Agenda
     label_meeting_minutes: Acta
-    label_moderate_comment: Moderate comment
+    label_moderate_comment: Modera el comentari
     label_more_than_ago: més que fa uns dies
     label_next: Següent
     label_no_color: Sense color
@@ -520,13 +532,17 @@ ca:
     label_no_start_date: no hi ha data d'inici
     label_no_value: Cap valor
     label_none: cap
-    label_not_available: Not available
+    label_not_available: No disponible
     label_not_contains: no conté
     label_not_equals: no és
     label_on: en
     label_open_context_menu: Obre el menú contextual
     label_open_menu: Obrir menú
     label_open_work_packages: obrir
+    label_origin: Origen
+    label_origin_id: ID
+    label_origin_jira_data_center: Jira Data Center
+    label_origin_source: Origen
     label_password: Contrasenya
     label_per_page: 'Per pàgina:'
     label_please_wait: Espereu, si us plau
@@ -549,26 +565,31 @@ ca:
     label_report: Reportar
     label_repository_plural: Repositoris
     label_reset: Reinciar
-    label_resize_project_menu: Resize project menu
+    label_resize_project_menu: Canvia la mida del menú del projecte
     label_save_as: Desa com a
-    label_search_columns: Search a column
+    label_scroll_left: Desplaça a l'esquerra
+    label_scroll_right: Desplaça a la dreta
+    label_search_columns: Cerca una columna
     label_select_watcher: Seleccioneu un observador...
     label_selected_filter_list: Filtres seleccionats
     label_show_attributes: Mostrar tots els atributs
     label_show_in_menu: Mostrar vista al menú
     label_sort_by: Ordena per
     label_sort_higher: Mou amunt
+    label_sort_highest: Mou a dalt de tot
     label_sort_lower: Mou avall
+    label_sort_lowest: Mou a baix de tot
     label_sorted_by: ordenat per
     label_sorting: Ordenació
     label_spent_time: Temps utilitzat
-    label_star_query: Favorited
+    label_star_query: Preferit
     label_starred_queries: Preferit
     label_subject: Assumpte
     label_sum: Suma
     label_sum_for: Suma de
     label_this_week: aquesta setmana
     label_time_entry_plural: Temps utilitzat
+    label_to_do_work_packages: pendents
     label_today: Avui
     label_total_amount: 'Total: %{amount}'
     label_total_progress: "%{percent}% Progrés total"
@@ -593,7 +614,7 @@ ca:
     label_watcher_added_successfully: Observador afegit correctament!
     label_watcher_deleted_successfully: Observador eliminat correctament!
     label_work_package: Paquet de treball
-    label_work_package_context_menu: Work package context menu
+    label_work_package_context_menu: Menú contextual del paquet de treball
     label_work_package_details_you_are_here: Estàs a la pestanya %{tab} per %{type} %{subject}.
     label_work_package_parent: Paquet de treball pare
     label_work_package_plural: Paquets de treball
@@ -613,7 +634,7 @@ ca:
         title: Confirma per continuar
       label_delete_page: Elimina la pàgina actual
       label_name: Nom
-    no_job_id: No job ID returned from server.
+    no_job_id: El servidor no ha retornat cap ID de tasca.
     notice_bad_request: Sol·licitud incorrecta.
     notice_job_started: feina començada.
     notice_no_results_to_display: No hi han resultats per mostrar.
@@ -623,20 +644,20 @@ ca:
     notifications:
       center:
         and_more_users:
-          one: " i 1 altre"
-          other: " i %{count} altres"
+          one: i %{count} més
+          other: i %{count} més
         empty_state:
           no_notification: Sembla que ja estàs al dia.
-          no_notification_for_filter: Looks like you are all caught up for this filter.
+          no_notification_for_filter: Sembla que ja esteu al dia amb aquest filtre.
           no_notification_with_current_filter: Sembla que ja estàs al dia pel filtre %{filter}.
           no_notification_with_current_project_filter: Sembla que ja estàs al dia per al projecte seleccionat.
           no_selection: Fes clic en una notificació per veure els detalls de l'activitat.
         label_actor_and: i
         mark_all_read: Marca tot com a llegit
-        mark_all_read_confirmation: This will mark all notifications in this view as read. Are you sure you want to do this?
+        mark_all_read_confirmation: Això marcarà com a llegides totes les notificacions d'aquesta vista. Segur que ho voleu fer?
         mark_as_read: Marca com a llegit
         new_notifications:
-          link_text: Click here to load them.
+          link_text: Feu clic aquí per carregar-les.
           message: No hi ha notificacions noves
         no_results:
           at_all: Noves notificacions apareixeran aquí quan hi hagi activitat que sigui important per a tu.
@@ -646,27 +667,27 @@ ca:
       date_alerts:
         milestone_date: Data de fita
         overdue: Vençut
-        overdue_since: for %{difference_in_days}.
-        property_is: is in %{difference_in_days}.
-        property_is_deleted: is deleted.
-        property_today: is today.
-        property_was: was %{difference_in_days} ago.
+        overdue_since: des de fa %{difference_in_days}.
+        property_is: és d'aquí a %{difference_in_days}.
+        property_is_deleted: s'ha suprimit.
+        property_today: és avui.
+        property_was: va ser fa %{difference_in_days}.
       no_unread: No hi ha notificacions sense llegir
       reasons:
-        assigned: Assignat a
+        assigned: Persona assignada
         commented: Comentat
         created: Creat
         dateAlert: Alerta per dates
-        mentioned: Mencionat
-        prioritized: Prioritized
-        processed: Processed
-        reminder: Reminder
+        mentioned: Esmentat
+        prioritized: Prioritzat
+        processed: Processat
+        reminder: Recordatori
         responsible: Responsable
         scheduled: Programat
-        shared: Compartida
+        shared: Compartit
         watched: Observador
       reminders:
-        note: 'Note: “%{note}”'
+        note: 'Nota: «%{note}»'
       settings:
         change_notification_settings: Pots modificar la teva <a target="_blank" href="%{url}">configuració de notificacions</a> per assegurar-te que mai et perds informació important.
         title: Configuració de notificacions
@@ -693,33 +714,34 @@ ca:
           calendar: El taulell de planificació setmanal o bisetmanal mostra tots els paquets de treball assignats als membres del teu equip.
           card: Arrossega paquets de treball horitzontalment per moure'ls endavant o enrere temporalment, arrossega els extrems per canviar les dates o arrossega'ls verticalment a una altra fila per canviar l'assignat a un altre membre.
           overview: El planificador d'equips et permet visualment assignar tasques a membres de l'equip i obtenir una visió general de qui està treballant en què.
-        welcome: Take a three-minute introduction tour to learn the most <b>important features</b>. <br> We recommend completing the steps until the end. You can restart the tour any time.
+        welcome: Feu una visita guiada de tres minuts per conèixer les <b>funcionalitats més importants</b>. <br> Us recomanem que completeu tots els passos fins al final. Podeu tornar a començar la visita en qualsevol moment.
         wiki: Dintre de la <b>wiki</b> pots documentar i compartir el coneixement conjuntament amb el teu equip.
         wp:
           back_button: Utilitza la fletxa de retorn a la cantonada superior esquerra per sortir i tornar a la llista de paquets de treball.
           create_button: El botó <b>+ Crear</b> afegirà un nou paquet de treball al teu projecte.
           full_view: La vista dels <b>detalls dels paquets de treball</b> proveeixen tota la informació rellevant que pertany al paquet de treball, com ara la descripció, l'estat, la prioritat, activitats, dependències i comentaris.
-          gantt_menu: Create project schedules and timelines effortlessly using the Gantt chart module.
+          gantt_menu: Creeu planificacions i cronogrames del projecte fàcilment amb el mòdul de diagrama de Gantt.
           list: Aquesta visió general de <b>paquets de treball</b> proporciona una llista de totes les feines en el teu projecte, com ara tasques, fites, fases i més. <br>Els paquets de treball poden ser creats directament des d'aquesta vista. Per accedir als detalls d'un paquet de treball en particular simplement fes doble clic a la seva fila.
           timeline: Aquí pots <b>editar el teu pla de projecte</b>, crear nous paquets de treball com tasques, fites, fases i més. També pots afegir <b>dependències</b>. Tots els membres poden veure i actualitzar l'últim pla en qualsevol moment.
           toggler: Ara fem un cop d'ull a la secció <b>Paquets de treball</b>, la qual ens dona una vista més detallada de les teves tasques.
     open_project_storage_modal:
       waiting_subtitle:
-        network_off: There is a network problem.
-        network_on: Network is back. We are trying.
+        network_off: Hi ha un problema de xarxa.
+        network_on: La xarxa torna a funcionar. Ho estem intentant.
       waiting_title:
-        timeout: Timeout
+        timeout: Temps d'espera esgotat
     pagination:
       no_other_page: Estàs en la pàgina única.
-      page_navigation: Pagination navigation
+      page_navigation: Navegació per la paginació
       pages:
-        page_number: Page %{number}
-        show_per_page: Show %{number} per page
-      pages_skipped: Pages skipped.
-      per_page_navigation: Items per page selection
+        page_number: Pàgina %{number}
+        show_per_page: Mostra'n %{number} per pàgina
+      pages_skipped: Pàgines omeses.
+      per_page_navigation: Selecció d'elements per pàgina
     placeholders:
       default: "-"
       description: 'Descripció: Fes clic per editar...'
+      description_double_click: 'Descripció: feu doble clic per editar...'
       relation_description: Fes clic per afegir una descripció per aquesta relació
       selection: Si us plau, selecciona
       subject: Introdueixi l'assumpte aquí
@@ -728,31 +750,33 @@ ca:
         label: Autoemplenament del projecte
       click_to_switch_to_project: 'Projecte: %{projectname}'
       context: Context del projecte
-      not_available: Project N/A
+      not_available: Projecte N/D
       required_outside_context: 'Si us plau, selecciona un projecte on crear el paquet de treball per a veure tots els atributs. Només pots seleccionar projectes que tinguin activat la classe indicada anteriorment.
 
         '
     project_menu_details: Detalls
     projects:
       identifier_suggestion:
-        loading: Loading suggestion...
-        set_name_first: Please set the name first.
+        loading: S'està carregant el suggeriment...
+        set_name_first: Primer establiu el nom.
     relation_buttons:
       abort: Anul·la
       add_existing: Afegir existent
-      add_existing_child: Afegir fill
+      add_existing_child: Afegeix un fill
       add_existing_relation: Afegir relació existent
       add_new_child: Crear nou fill
       add_new_relation: Crea una nova relació
       add_parent: Afegir pare existent
       add_predecessor: Afegir predecessor
-      add_successor: Add successor
+      add_successor: Afegeix un successor
       change_parent: Canviar pare
       create_new: Crear nou
       group_by_relation_type: Agrupar per classe de relació
       group_by_wp_type: Agrupar per classe de paquet de treball
+      hierarchy_change_timed_out: No s'ha pogut canviar la jerarquia perquè el servidor no ha respost. Torneu-ho a provar.
       hierarchy_indent: Jerarquia cap a l'interior
       hierarchy_outdent: Jerarquia cap a l'exterior
+      hierarchy_refresh_failed: No s'ha pogut actualitzar la taula. No es pot augmentar ni reduir el sagnat fins que no s'hagi tornat a carregar.
       remove: Eliminar la relació
       remove_child: Eliminar fill
       remove_parent: Eliminar pare
@@ -765,7 +789,7 @@ ca:
     relation_labels:
       blocked: Bloquejat per
       blocks: Bloqueja
-      child: Child
+      child: Fill
       children: Fills
       duplicated: Duplicat per
       duplicates: Duplica
@@ -792,10 +816,10 @@ ca:
       select_branch: Seleccionar branca
       select_tag: Seleccionar l'etiqueta
     sharing:
-      selected_count: "%{count} selected"
+      selected_count: "%{count} seleccionats"
       selection:
-        mixed: Mixed
-      share: Compartir
+        mixed: Mixt
+      share: Comparteix
     sort:
       activate_asc: 'activeu per aplicar ordenació ascendent '
       activate_dsc: activeu per aplicar ordenació descendent
@@ -806,34 +830,53 @@ ca:
       sorting_disabled: ordenació deshabilitada
     sortable_lists:
       announcements:
-        fallback_item_label: Item
-        fallback_list_name: another list
-        move_failed_check_position: Move failed. Check the item's current position.
-        move_failed_rolled_back: Move failed. %{label} returned to its previous position.
-        moved: "%{label} moved to position %{position} of %{total}"
-        moved_to_list: "%{label} moved to %{list}, position %{position} of %{total}"
+        batch_too_large: No es poden moure %{count} elements alhora. Seleccioneu-ne %{max} com a màxim.
+        fallback_item_label: Element
+        fallback_list_name: una altra llista
+        menu_scope_changed: La selecció del menú ha canviat. Torneu a obrir el menú abans de moure elements.
+        move_failed_check_position: No s'ha pogut moure. Comproveu la posició actual de l'element.
+        move_failed_check_positions_batch:
+          other: No s'han pogut moure. Comproveu les posicions actuals dels elements.
+        move_failed_rolled_back: No s'ha pogut moure. %{label} ha tornat a la posició anterior.
+        move_failed_rolled_back_batch:
+          other: No s'han pogut moure. %{count} elements han tornat a les posicions anteriors.
+        moved: "%{label} s'ha mogut a la posició %{position} de %{total}"
+        moved_batch:
+          other: "%{count} elements s'han mogut a les posicions %{first} a %{last} de %{total}"
+        moved_batch_to_list:
+          other: "%{count} elements s'han mogut a %{list}, posicions %{first} a %{last} de %{total}"
+        moved_to_list: "%{label} s'ha mogut a %{list}, posició %{position} de %{total}"
+      selection:
+        cleared: S'ha esborrat la selecció.
+        not_selectable: La selecció no ha canviat. Aquest element no participa en l'ordenació d'aquesta llista.
+        range_blocked: La selecció no ha canviat. Aquest interval conté un element que no participa en l'ordenació d'aquesta llista.
+        range_restarted:
+          one: No s'ha pogut ampliar l'interval. %{count} element seleccionat.
+          other: No s'ha pogut ampliar l'interval. %{count} elements seleccionats.
+        range_unavailable: La selecció no ha canviat. Amplieu aquesta llista per seleccionar aquest interval.
+        selected:
+          one: "%{count} element seleccionat."
+          other: "%{count} elements seleccionats."
     spot:
       drop_modal:
-        close: Close modal
+        close: Tanca el quadre modal
         focus_grab: Estàs en un focus ancorat per a finestres emergents. Fes clic a shift+tab per tornar a l'element que ha activat la finestra emergent.
       filter_chip:
         remove: Eliminar
     text_are_you_sure: N'esteu segur?
-    text_are_you_sure_to_cancel: You have unsaved changes on this page. Are you sure you want to discard them?
+    text_are_you_sure_to_cancel: Teniu canvis sense desar en aquesta pàgina. Segur que els voleu descartar?
     text_data_lost: Totes les dades entrades es perdran.
     text_query_destroy_confirmation: Estàs segur que vols eliminar la vista seleccionada?
     text_user_wrote: "%{value} va escriure:"
     text_work_packages_destroy_confirmation: "¿Estàs segur que vols eliminar el(s) paquet(s) de treball seleccionat(s)?"
     time_entry:
-      stop: Aturar
       title: Registrar temps
-      tracking: Seguiment de temps
       work_package_required: Requereix seleccionar un paquet de treball primer.
     timer:
       button_stop: Aturar el temporitzador actual
       start_new_timer: Iniciar nou temporitzador
       timer_already_running: 'Per començar un nou temporitzador, has de parar el temporitzador actual:'
-      timer_already_stopped: No active timer for this work package, have you stopped it in another window?
+      timer_already_stopped: No hi ha cap temporitzador actiu per a aquest paquet de treball. L'heu aturat en una altra finestra?
       tracking_time: Seguiment de temps
     tl_toolbar:
       outlines: Nivell de jerarquia
@@ -854,7 +897,7 @@ ca:
         page_settings: Reanomena la vista
         save: Desa
         save_as: Desa com a
-        share_calendar: Subscribe to calendar
+        share_calendar: Subscriu-te al calendari
         sort_by: Ordena per
         visibility_settings: Configuració de visibilitat
       unselected_title: Paquet de treball
@@ -862,25 +905,25 @@ ca:
       label_two_factor_authentication: Autentificació en dos passos
     units:
       child_work_packages:
-        one: un paquet de treball fill
+        one: "%{count} paquet de treball fill"
         other: "%{count} paquets de treball fills"
       day:
-        one: 1 dia
+        one: "%{count} dia"
         other: "%{count} dies"
         zero: 0 dies
       hour:
-        one: 1 h
+        one: "%{count} h"
         other: "%{count} h"
         zero: 0 h
       hour_string: "%{hours} h"
       word:
-        one: 1 word
-        other: "%{count} words"
+        one: "%{count} paraula"
+        other: "%{count} paraules"
       workPackage:
         one: paquet de treball
         other: paquets de treball
     upsell:
-      ee_only: Extensió de l'edició Enterprise
+      ee_only: Complement de l'edició Enterprise
     views:
       card: Targetes
       list: Taula
@@ -911,15 +954,16 @@ ca:
     work_packages:
       baseline:
         addition_label: Afegit a la vista en el període de temps de la comparació
-        column_incompatible: This column does not show changes in Baseline mode.
+        column_incompatible: Aquesta columna no mostra els canvis en el mode de línia de base.
         modification_label: Modificat dins del període de temps de la comparació
         removal_label: Eliminat de la vista en el període de temps de la comparació
       bulk_actions:
         delete: Eliminació massiva
-        duplicate: Bulk duplicate
+        duplicate: Duplica en bloc
         edit: Edició massiva
         move: Canvi massiu de projecte
       button_clear: Neteja
+      button_edit_subject: Edita l'assumpte
       comment_added: El comentari s'ha afegit correctament.
       comment_send_failed: S'ha produït un error. No s'ha pogut sotmetre el comentari.
       comment_updated: El comentari s'ha actualitzat correctament.
@@ -934,25 +978,27 @@ ca:
         all_open: Tots els oberts
         assigned_to_me: Assignat a mi
         created_by_me: Creat per mi
+        in_progress: En curs
         latest_activity: Última activitat
-        manually_sorted: New manually sorted query
+        manually_sorted: Nova consulta ordenada manualment
         overdue: Vençut
         recently_created: Creat recentment
-        shared_with_me: Shared with me
-        shared_with_users: Shared with users
+        shared_with_me: Compartit amb mi
+        shared_with_users: Compartit amb usuaris
         summary: Resum
+        to_do: Pendent
       description_enter_text: Introduïu text
       description_filter: Filtre
       description_options_hide: Amagar opcions
       description_options_show: Mostra opcions
       duplicate:
-        title: Duplicate work package
+        title: Duplica el paquet de treball
       edit_attribute: "%{attribute} - Edita"
       faulty_query:
         description: La vista és errònia i no pot ser processada.
         title: No s'ha pogut carregar el paquet de treball.
       filters:
-        baseline_incompatible: This filter attribute is not taken into consideration in Baseline mode.
+        baseline_incompatible: Aquest atribut del filtre no es té en compte en el mode de línia de base.
         baseline_warning: La base de referència està activat però alguns dels teus filtres actius no estan actius en la comparació.
         title: Filtrar paquets de treball
       hierarchy:
@@ -970,6 +1016,7 @@ ca:
         label_pagination: Fes clic aquí per saltar per sobre la taula de paquets de treball i anar a paginació
         pagination: Saltar a la paginació de la taula
       key_value: "%{key}: %{value}"
+      label_collapse_expand_groups: Redueix o amplia els grups
       label_column_multiselect: 'Camp combinat desplegable: selecciona amb les tecles de fletxa, confirma la selecció amb enter, elimina amb retrocés'
       label_disable_multi_select: Deshabilita la selecció múltiple
       label_enable_multi_select: Permetre selecció múltiple
@@ -991,7 +1038,7 @@ ca:
         date: Seleccionar data
         default: "-"
       progress:
-        title: Work estimates and progress
+        title: Estimacions de treball i progrés
       properties:
         assignee: Assignat a
         author: Autor
@@ -1001,8 +1048,8 @@ ca:
         description: Descripció
         dueDate: Data final
         duration: Durada
-        percentComplete: "% Complet"
-        percentCompleteAlternative: Progress
+        percentComplete: "% completat"
+        percentCompleteAlternative: Progrés
         percentageDone: Percentatge fet
         priority: Prioritat
         projectName: Projecte
@@ -1028,6 +1075,7 @@ ca:
         other: Altres
         people: Persones
       query:
+        add_columns: Afegeix columnes
         click_to_edit_query_name: Fes clic aquí per editar el títol d'aquesta vista.
         column_names: Columnes
         confirm_edit_cancel: Estàs segur que vols cancel·lar l'edició del nom d'aquesta vista? El títol tornarà al valor anterior.
@@ -1037,46 +1085,56 @@ ca:
           not_found: No existeix aquesta vista
           unretrievable_query: No es pot recuperar la vista de l'URL
         filters: Filtres
-        group: Agrupa per
         group_by: Agrupa els resultats per
+        group_by_column: Agrupa per %{column}
         group_by_disabled_by_hierarchy: L'agrupament està desactivat a causa que el mètode de jerarquia està actiu.
-        hide_column: Amagar columna
         hierarchy_disabled_by_group_by: El mètode de jerarquia està desactivat a causa que els resultats estan agrupats en %{column}.
-        insert_columns: Insereix columnes
         move_column_left: Moure la columna a l'esquerra
         move_column_right: Moure la columna a la dreta
         public_text: 'Publica aquesta vista permetent a altres usuaris accedir a les teves vistes. Els usuaris amb el permís per "Administrar vistes públiques" poden modificar o eliminar elements públics. Aquesta acció no afecta la visibilitat dels paquets de treball resultants en aquella vista i depenent dels permisos altres usuaris potser veuen resultats diferents.
 
           '
+        remove_column: Elimina la columna
         rename_query_placeholder: Nom d'aquesta vista
         sort_ascending: Ordenació ascendent
         sort_descending: Ordenació descendent
         star_text: Marca aquesta vista com a favorita i afegeix-la a les vistes guardades en el menú lateral de l'esquerra.
         text_no_results: No hi ha vistes que coincideixin
       reminders:
-        button_label: Set reminder
+        button_label: Defineix un recordatori
         presets:
-          custom: At a particular date/time
-          month: In a month
-          three_days: In 3 days
-          tomorrow: Tomorrow
-          week: In a week
-        subtitle: You will receive a notification for this work package at the chosen time.
+          custom: En una data i hora concretes
+          month: D'aquí a un mes
+          three_days: D'aquí a 3 dies
+          tomorrow: Demà
+          week: D'aquí a una setmana
+        subtitle: Rebreu una notificació per a aquest paquet de treball en el moment triat.
         title:
-          edit: Edit reminder
-          new: Set a reminder
+          edit: Edita el recordatori
+          new: Estableix un recordatori
       scheduling:
         is_parent: Les dates d'aquest paquet de treball estan derivades automàticament dels seus fills. Activa la "Planificació manual" per canviar les dates.
         is_switched_from_manual_to_automatic: Pot ser que les dates d'aquest paquet de treball no es tornin a calcular automàticament en canviar de planificació manual a automàtica a causa de les relacions amb altres paquets de treball.
+      selection:
+        all_selected:
+          one: 'S''ha seleccionat tot el que hi ha en aquesta pàgina: %{count} paquet de treball.'
+          other: S'han seleccionat tots els %{count} paquets de treball d'aquesta pàgina.
+        cleared: S'ha esborrat la selecció.
+        selected:
+          one: "%{count} paquet de treball seleccionat."
+          other: "%{count} paquets de treball seleccionats."
       sharing:
-        show_all_users: Show all users with whom the work package has been shared with
-        title: Share work package
+        show_all_users: Mostra tots els usuaris amb qui s'ha compartit el paquet de treball
+        title: Comparteix el paquet de treball
       table:
         configure_button: Configura la taula de paquets de treball
-        summary: Taula amb fileres de paquets de treball i columnes amb els atributs dels paquets de treball.
-        text_inline_edit: La majoria de les cel·les d'aquesta taula són botons que activen la funcionalitat d'edició en línia de l'atribut.
-        text_select_hint: Les caixes seleccionades es poden obrir amb la tecla "ALT" i les fletxes.
-        text_sort_hint: Amb els enllaços a les capçaleres de les taules es pot ordenar, agrupar, reordenar, treure i afegir columnes de la taula.
+        grid_actions_header: Accions
+        grid_baseline_header: Estat de la comparació
+        relations_button: Relacions a %{column} de %{work_package}
+        sort_criterion_ascending: "%{column} ascendent"
+        sort_criterion_descending: "%{column} descendent"
+        sorted_by: Ordenat per %{criteria}.
+        sorted_manually: Ordenat manualment.
       table_configuration:
         button: Configura aquesta taula de paquets de treball
         choose_display_mode: Mostra els paquets de treball com a
@@ -1085,7 +1143,6 @@ ca:
         default_mode: Llista plana
         display_settings: Configuració de visualització
         display_sums_hint: Mostra les sumes totals dels atributs que es poden sumar en una fila a sota de la taula de resultats.
-        embedded_tab_disabled: Aquesta pestanya de configuració no està disponible per a la vista incrustada que estàs editant.
         hierarchy_hint: A tots els resultats filtrats de la taula se'ls afegirà els seus antecessors. Les jerarquies es poden expandir i col·lapsar.
         hierarchy_mode: Jerarquia
         highlighting: Ressaltar
@@ -1111,7 +1168,7 @@ ca:
         activity: Activitat
         files: Fitxers
         overview: Visió general
-        project_attributes: Project attributes
+        project_attributes: Atributs del projecte
         relations: Relacions
         watchers: Observadors
       time_relative:

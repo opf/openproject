@@ -47,7 +47,7 @@ ca:
           name: Conflicte
       global_queries:
         item_0:
-          name: 'Embedded table: Children'
+          name: 'Taula incrustada: fills'
       type_configuration:
         item_0:
           form_configuration:
@@ -61,7 +61,7 @@ ca:
         item_2:
           name: Caps BIM
         item_3:
-          name: Modelador BIM
+          name: Modeladors BIM
         item_4:
           name: Líders coordinadors BIM
         item_5:
@@ -71,25 +71,25 @@ ca:
         item_7:
           name: Enginyers estructurals
       welcome:
-        title: Welcome to OpenProject BIM edition!
+        title: Us donem la benvinguda a l'edició BIM d'OpenProject!
         text: |
-          Checkout the demo projects to get started with some examples.
+          Consulteu els projectes de demostració per començar amb alguns exemples.
 
-          * [(Demo) Construction project]({{opSetting:base_url}}/projects/demo-construction-project): Planning, BIM process, BCF management, and constructing, all at a glance.
-              * [(Demo) Planning & constructing]({{opSetting:base_url}}/projects/demo-planning-constructing-project): Classical planning and construction management.
-              * [(Demo) Bim project]({{opSetting:base_url}}/projects/demo-bim-project): BIM process and coordination.
-                  * [(Demo) BCF management]({{opSetting:base_url}}/projects/demo-bcf-management-project): BCF management.
+          * [(Demo) Projecte de construcció]({{opSetting:base_url}}/projects/demo-construction-project): planificació, procés BIM, gestió de BCF i construcció, tot d'un cop d'ull.
+              * [(Demo) Planificació i construcció]({{opSetting:base_url}}/projects/demo-planning-constructing-project): planificació clàssica i gestió de la construcció.
+              * [(Demo) Projecte BIM]({{opSetting:base_url}}/projects/demo-bim-project): procés i coordinació BIM.
+                  * [(Demo) Gestió de BCF]({{opSetting:base_url}}/projects/demo-bcf-management-project): gestió de BCF.
 
-          Also, you can create a blank [new project]({{opSetting:base_url}}/projects/new).
+          També podeu crear un [projecte nou]({{opSetting:base_url}}/projects/new) en blanc.
 
-          Never stop collaborating. With open source and open mind.
+          No deixeu mai de col·laborar. Amb codi obert i ment oberta.
 
-          You can change this welcome text [here]({{opSetting:base_url}}/admin/settings/general).
+          Podeu canviar aquest text de benvinguda [aquí]({{opSetting:base_url}}/admin/settings/general).
       projects:
         demo-construction-project:
-          name: "(Demo) Construction project"
-          status_explanation: All tasks and the sub-projects are on schedule. The people involved know their tasks. The system is completely set up.
-          description: This is a short summary of the goals of this demo construction project.
+          name: "(Demo) Projecte de construcció"
+          status_explanation: Totes les tasques i els subprojectes van segons el calendari previst. Les persones implicades coneixen les seves tasques. El sistema està completament configurat.
+          description: Aquest és un breu resum dels objectius d'aquest projecte de construcció de demostració.
           news:
             item_0:
               title: Benvingut al teu projecte de demostració
@@ -110,7 +110,7 @@ ca:
               name: Planificador d'equips
           boards:
             bcf:
-              name: Simple drag'n drop workflow
+              name: Flux de treball senzill d'arrossegar i deixar anar
           project-overview:
             widgets:
               item_0:
@@ -120,25 +120,25 @@ ca:
                 options:
                   name: Primers passos
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    Ens alegrem que us hi hàgiu unit! Us suggerim que proveu algunes coses per començar a fer servir OpenProject.
 
-                    But before you jump right into it, you should know that this exemplary project is split up into two different projects:
+                    Però abans de començar, heu de saber que aquest projecte d'exemple es divideix en dos projectes diferents:
 
-                    1.  [Construction project]({{opSetting:base_url}}/projects/demo-planning-constructing-project): Here you will find the classical roles, some workflows and work packages for your construction project.
-                    2.  [Creating BIM Model]({{opSetting:base_url}}/projects/demo-bim-project): This project also offers roles, workflows and work packages but especially in the BIM context.
+                    1.  [Projecte de construcció]({{opSetting:base_url}}/projects/demo-planning-constructing-project): aquí trobareu els rols clàssics, alguns fluxos de treball i paquets de treball per al vostre projecte de construcció.
+                    2.  [Creació del model BIM]({{opSetting:base_url}}/projects/demo-bim-project): aquest projecte també ofereix rols, fluxos de treball i paquets de treball, però especialment en el context BIM.
 
-                    _Try the following steps:_
+                    _Proveu els passos següents:_
 
-                    1.  _Invite new members to your project_: → Go to [Members]({{opSetting:base_url}}/projects/demo-construction-project/members) in the project navigation.
-                    2.  _View the work in your projects_: → Go to [Work packages]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    3.  _Create a new work package_: → Go to [Work packages → Create]({{opSetting:base_url}}/projects/demo-construction-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    4.  _Create and update a Gantt chart_: → Go to [Gantt chart]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    5.  _Activate further modules_: → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/demo-construction-project/settings/modules).
-                    6.  _Check out the tile view to get an overview of your BCF issues:_ → Go to [Work packages]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    7.  _Agile working? Check out our brand new boards:_ → Go to [Boards]({{opSetting:base_url}}/projects/demo-construction-project/boards)
+                    1.  _Convideu membres nous al vostre projecte_: → Aneu a [Membres]({{opSetting:base_url}}/projects/demo-construction-project/members) a la navegació del projecte.
+                    2.  _Consulteu la feina dels vostres projectes_: → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    3.  _Creeu un paquet de treball nou_: → Aneu a [Paquets de treball → Crea]({{opSetting:base_url}}/projects/demo-construction-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _Creeu i actualitzeu un diagrama de Gantt_: → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    5.  _Activeu més mòduls_: → Aneu a [Configuració del projecte → Mòduls]({{opSetting:base_url}}/projects/demo-construction-project/settings/modules).
+                    6.  _Consulteu la vista de targetes per tenir una visió general de les vostres incidències BCF:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    7.  _Treballeu amb metodologies àgils? Doneu un cop d'ull als nostres taulers nous:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/demo-construction-project/boards)
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Aquí trobareu les nostres [guies d'usuari](https://www.openproject.org/docs/user-guide/).
+                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu-nos: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membres
@@ -149,18 +149,18 @@ ca:
                 options:
                   name: Fites
         demo-planning-constructing-project:
-          name: "(Demo) Planning & constructing"
+          name: "(Demo) Planificació i construcció"
           status_explanation: Totes les tasques estan planificades. Les persones involucrades saben les seves tasques. El sistema s'ha configurat per complet.
-          description: This is a short summary of the goals of this demo planning and constructing project.
+          description: Aquest és un breu resum dels objectius d'aquest projecte de planificació i construcció de demostració.
           news:
             item_0:
               title: Benvingut al teu projecte de demostració
               summary: |
                 Estem contents que t'hagis unit.
                 En aquest mòdul pots comunicar notícies del projecte a nous membres de l'equip.
-              description: Les notícies actuals
+              description: El contingut de la notícia
           categories:
-            item_0: Categoria 1 (per ser canviada en la configuració del projecte)
+            item_0: Categoria 1 (es pot canviar a la configuració del projecte)
           queries:
             item_0:
               name: Pla de projecte
@@ -169,31 +169,31 @@ ca:
             item_2:
               name: Tasques
             item_3:
-              name: Planificador d'equips
+              name: Planificador d'equip
           project-overview:
             widgets:
               item_0:
                 options:
-                  name: Benvingut
+                  name: Benvinguda
               item_1:
                 options:
                   name: Primers passos
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    Ens alegrem que us hi hàgiu unit! Us suggerim que proveu algunes coses per començar a fer servir OpenProject.
 
-                    Here you will find the classical roles, some workflows and work packages for your construction project.
+                    Aquí trobareu els rols clàssics, alguns fluxos de treball i paquets de treball per al vostre projecte de construcció.
 
-                    _Try the following steps:_
+                    _Proveu els passos següents:_
 
-                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/demo-planning-constructing-project/members) in the project navigation.
-                    2.  _View the work in your projects:_ → Go to [Work packages]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    3.  _Create a new work package:_ → Go to [Work packages → Create]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    4.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    5.  _Activate further modules:_ → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/demo-planning-constructing-project/settings/modules).
-                    6.  _Working agile? Create a new board:_ → Go to [Boards]({{opSetting:base_url}}/projects/demo-planning-constructing-project/boards)
+                    1.  _Convideu membres nous al vostre projecte:_ → Aneu a [Membres]({{opSetting:base_url}}/projects/demo-planning-constructing-project/members) a la navegació del projecte.
+                    2.  _Consulteu la feina dels vostres projectes:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    3.  _Creeu un paquet de treball nou:_ → Aneu a [Paquets de treball → Crea]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _Creeu i actualitzeu un diagrama de Gantt:_ → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    5.  _Activeu més mòduls:_ → Aneu a [Configuració del projecte → Mòduls]({{opSetting:base_url}}/projects/demo-planning-constructing-project/settings/modules).
+                    6.  _Treballeu amb metodologies àgils? Creeu un tauler nou:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/demo-planning-constructing-project/boards)
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Aquí trobareu les nostres [guies d'usuari](https://www.openproject.org/docs/user-guide/).
+                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu-nos: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membres
@@ -205,216 +205,216 @@ ca:
                   name: Fites
           work_packages:
             item_0:
-              subject: Project kick off construction project
+              subject: Inici del projecte de construcció
               description: |-
-                The project kick off initializes the start of the project in your company. Everybody being part of this project should be invited to the kick off for a first briefing.
+                La reunió d'inici marca el començament del projecte a la vostra empresa. Totes les persones que formen part d'aquest projecte haurien de ser convidades a la reunió d'inici per a una primera presentació.
 
-                The next step could be checking out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
+                El pas següent podria ser revisar el calendari i ajustar les cites consultant el [diagrama de Gantt]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
             item_1:
-              subject: Basic evaluation
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Avaluació bàsica
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
               children:
                 item_0:
-                  subject: Gathering first project information
+                  subject: Recopilació de la primera informació del projecte
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Define tasks based on the customer needs
-                    *   Time frame and cost estimation shall be defined
+                    *   Definir les tasques segons les necessitats del client
+                    *   S'han de definir el termini i l'estimació de costs
 
-                    ## Description
+                    ## Descripció
 
-                    *   Identify the customer needs by having a workshop with him/ her
-                    *   Each need shall represent a task with its corresponding work packages
-                    *   Derive the cost estimation and time frame
+                    *   Identificar les necessitats del client fent-hi un taller
+                    *   Cada necessitat ha de representar una tasca amb els paquets de treball corresponents
+                    *   Obtenir l'estimació de costs i el termini
                 item_1:
-                  subject: Summarize the results
+                  subject: Resumir els resultats
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Create a useful overview of the results
-                    *   Check what has been done and summarize the results
-                    *   Communicate all the relevant results with the customer
-                    *   Identify the fundamental boundary conditions of the project
+                    *   Crear una visió general útil dels resultats
+                    *   Comprovar què s'ha fet i resumir els resultats
+                    *   Comunicar tots els resultats rellevants al client
+                    *   Identificar les condicions de contorn fonamentals del projecte
 
-                    ## Description
+                    ## Descripció
 
-                    *   Each topic gets its own overview which will be used as a catalogue of results
-                    *   This overview informs all participants about the decisions made
+                    *   Cada tema té la seva pròpia visió general, que s'utilitzarà com a catàleg de resultats
+                    *   Aquesta visió general informa tots els participants de les decisions preses
                     *   ...
                 item_2:
-                  subject: End of basic evaluation
-                  description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+                  subject: Final de l'avaluació bàsica
+                  description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
             item_2:
-              subject: Preliminary planning
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Planificació preliminar
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
               children:
                 item_0:
-                  subject: Developing first draft
+                  subject: Elaboració del primer esborrany
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Create a useful overview of the results
-                    *   Check what has been done and summarize the results
-                    *   Communicate all the relevant results with the customer
-                    *   Identify the fundamental boundary conditions of the project
+                    *   Crear una visió general útil dels resultats
+                    *   Comprovar què s'ha fet i resumir els resultats
+                    *   Comunicar tots els resultats rellevants al client
+                    *   Identificar les condicions de contorn fonamentals del projecte
 
-                    ## Description
+                    ## Descripció
 
-                    *   Each topic gets its own overview which will be used as a catalogue of results
-                    *   This overview informs all participants about the decisions made
+                    *   Cada tema té la seva pròpia visió general, que s'utilitzarà com a catàleg de resultats
+                    *   Aquesta visió general informa tots els participants de les decisions preses
                     *   ...
                 item_1:
-                  subject: Summarize results
+                  subject: Resumir els resultats
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Create a useful overview of the results
-                    *   Check what has been done and summarize the results
-                    *   Communicate all the relevant results with the customer
-                    *   Identify the fundamental boundary conditions of the project
+                    *   Crear una visió general útil dels resultats
+                    *   Comprovar què s'ha fet i resumir els resultats
+                    *   Comunicar tots els resultats rellevants al client
+                    *   Identificar les condicions de contorn fonamentals del projecte
 
-                    ## Description
+                    ## Descripció
 
-                    *   Each topic gets its own overview which will be used as a catalogue of results
-                    *   This overview informs all participants about the decisions made
+                    *   Cada tema té la seva pròpia visió general, que s'utilitzarà com a catàleg de resultats
+                    *   Aquesta visió general informa tots els participants de les decisions preses
                     *   ...
             item_3:
-              subject: Passing of preliminary planning
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Aprovació de la planificació preliminar
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
             item_4:
-              subject: Design planning
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Planificació del disseny
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
               children:
                 item_0:
-                  subject: Finishing design
+                  subject: Finalització del disseny
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Design is done
-                    *   All parties are happy with the results of the design planning phase
+                    *   El disseny està enllestit
+                    *   Totes les parts estan satisfetes amb els resultats de la fase de planificació del disseny
 
-                    ## Description
+                    ## Descripció
 
-                    *   The design of the project will be finished
-                    *   All parties agree on the design
-                    *   The owner is happy with the results
+                    *   S'acabarà el disseny del projecte
+                    *   Totes les parts estan d'acord amb el disseny
+                    *   El propietari està content amb els resultats
                     *   ...
                 item_1:
-                  subject: Design freeze
-                  description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+                  subject: Congelació del disseny
+                  description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
             item_5:
-              subject: Construction phase
+              subject: Fase de construcció
               children:
                 item_0:
-                  subject: Start constructing
+                  subject: Començar la construcció
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Ground breaking ceremony
-                    *   Setting up the construction site
+                    *   Cerimònia de primera pedra
+                    *   Instal·lació de l'obra
                     *   ...
 
-                    ## Description
+                    ## Descripció
 
-                    *   Preparing the site for the project
-                    *   Get the team together
+                    *   Preparar el terreny per al projecte
+                    *   Reunir l'equip
                     *   ...
                 item_1:
-                  subject: Foundation
+                  subject: Fonaments
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Laying of the foundation stone
+                    *   Col·locació de la primera pedra
                     *   ...
 
-                    ## Description
+                    ## Descripció
 
-                    *   Setting up the concrete mixer
-                    *   Setting up the supply chain for the concrete
+                    *   Instal·lar la formigonera
+                    *   Establir la cadena de subministrament del formigó
                     *   ...
                 item_2:
-                  subject: Building construction
+                  subject: Construcció de l'edifici
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Topping out ceremony
-                    *   Walls and ceilings are done
+                    *   Festa de coronament de l'estructura
+                    *   Les parets i els sostres estan enllestits
                     *   ...
 
-                    ## Description
+                    ## Descripció
 
-                    *   Creating all structural levels of the building
-                    *   Installing doors and windows
-                    *   Finishing the roof structure
+                    *   Construir tots els nivells estructurals de l'edifici
+                    *   Instal·lar les portes i les finestres
+                    *   Acabar l'estructura de la coberta
                     *   ...
                 item_3:
-                  subject: Finishing the facade
+                  subject: Acabament de la façana
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Facade is done
-                    *   Whole building is waterproof
+                    *   La façana està enllestida
+                    *   Tot l'edifici és impermeable
                     *   ...
 
-                    ## Description
+                    ## Descripció
 
-                    *   Install all elements for the facade
-                    *   Finish the roof
+                    *   Instal·lar tots els elements de la façana
+                    *   Acabar la coberta
                     *   ...
                 item_4:
-                  subject: Installing the building service systems
+                  subject: Muntatge de les instal·lacions de l'edifici
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   All building service systems are ready to be used
+                    *   Totes les instal·lacions de l'edifici estan a punt per fer-se servir
 
-                    ## Description
+                    ## Descripció
 
-                    *   Installing the heating system
-                    *   Installing the climate system
-                    *   Electrical installation
+                    *   Instal·lar el sistema de calefacció
+                    *   Instal·lar el sistema de climatització
+                    *   Instal·lació elèctrica
                     *   ...
                 item_5:
-                  subject: Final touches
+                  subject: Retocs finals
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Handover of the keys
-                    *   The customer is happy with his building
+                    *   Lliurament de les claus
+                    *   El client està content amb el seu edifici
                     *   ...
 
-                    ## Description
+                    ## Descripció
 
-                    *   Finishing the installation of the building service systems
-                    *   Finishing the interior construction
-                    *   Finishing the facade
+                    *   Acabar el muntatge de les instal·lacions de l'edifici
+                    *   Acabar la construcció interior
+                    *   Acabar la façana
                     *   ...
                 item_6:
-                  subject: House warming party
+                  subject: Festa d'inauguració
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Have a blast!
+                    *   Passar-ho d'allò més bé!
 
-                    ## Description
+                    ## Descripció
 
-                    *   Invite the construction team
-                    *   Invite your friends
-                    *   Bring some drinks, snacks and your smile
+                    *   Convidar l'equip de construcció
+                    *   Convidar els vostres amics
+                    *   Portar begudes, pica-pica i un somriure
         demo-bim-project:
-          name: "(Demo) BIM project"
-          status_explanation: All tasks and sub-projects are on schedule. The people involved know their tasks. The system is completely set up.
-          description: This is a short summary of the goals of this demo BIM project.
+          name: "(Demo) Projecte BIM"
+          status_explanation: Totes les tasques i els subprojectes van segons el calendari previst. Les persones implicades coneixen les seves tasques. El sistema està completament configurat.
+          description: Aquest és un breu resum dels objectius d'aquest projecte BIM de demostració.
           news:
             item_0:
-              title: Benvingut al teu projecte de demostració
+              title: Us donem la benvinguda al vostre projecte de demostració
               summary: |
-                Estem contents que t'hagis unit.
-                En aquest mòdul pots comunicar notícies del projecte a nous membres de l'equip.
-              description: Les notícies actuals
+                Ens alegra que us hi hàgiu unit.
+                En aquest mòdul podeu comunicar notícies del projecte als membres del vostre equip.
+              description: El contingut de la notícia
           categories:
-            item_0: Categoria 1 (per ser canviat en la configuració del projecte)
+            item_0: Categoria 1 (es pot canviar a la configuració del projecte)
           queries:
             item_0:
               name: Pla de projecte
@@ -423,34 +423,34 @@ ca:
             item_2:
               name: Tasques
             item_3:
-              name: Planificador d'equips
+              name: Planificador d'equip
           project-overview:
             widgets:
               item_0:
                 options:
-                  name: Benvingut
+                  name: Benvinguda
               item_1:
                 options:
                   name: Primers passos
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    Ens alegrem que us hi hàgiu unit! Us suggerim que proveu algunes coses per començar a fer servir OpenProject.
 
-                    This demo project offers roles, workflows and work packages that are specialized for BIM.
+                    Aquest projecte de demostració ofereix rols, fluxos de treball i paquets de treball especialitzats per a BIM.
 
-                    _Try the following steps:_
+                    _Proveu els passos següents:_
 
-                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/demo-bim-project/members) in the project navigation.
-                    2.  _Upload and view 3D-models in IFC format:_ → Go to [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) in the project navigation.
-                    3.  _Create and manage BCF issues linked directly in the IFC model:_ → Go to [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → Create.
-                    4.  _View the work in your projects:_ → Go to [Work packages]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    5.  _Create a new work package:_ → Go to [Work packages → Create]({{opSetting:base_url}}/projects/demo-bim-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    6.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    7.  _Activate further modules:_ → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/demo-bim-project/settings/modules).
-                    8.  _Check out the tile view to get an overview of your BCF issues:_ → Go to [Work packages]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    9.  _Working agile? Create a new board:_ → Go to [Boards]({{opSetting:base_url}}/projects/demo-bim-project/boards)
+                    1.  _Convideu membres nous al vostre projecte:_ → Aneu a [Membres]({{opSetting:base_url}}/projects/demo-bim-project/members) a la navegació del projecte.
+                    2.  _Pugeu i visualitzeu models 3D en format IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) a la navegació del projecte.
+                    3.  _Creeu i gestioneu incidències BCF vinculades directament al model IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → Crea.
+                    4.  _Consulteu la feina dels vostres projectes:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    5.  _Creeu un paquet de treball nou:_ → Aneu a [Paquets de treball → Crea]({{opSetting:base_url}}/projects/demo-bim-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    6.  _Creeu i actualitzeu un diagrama de Gantt:_ → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) a la navegació del projecte.
+                    7.  _Activeu més mòduls:_ → Aneu a [Configuració del projecte → Mòduls]({{opSetting:base_url}}/projects/demo-bim-project/settings/modules).
+                    8.  _Consulteu la vista de targetes per tenir una visió general de les vostres incidències BCF:_ → Aneu a [Paquets de treball]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    9.  _Treballeu amb metodologies àgils? Creeu un tauler nou:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/demo-bim-project/boards)
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Aquí trobareu les nostres [guies d'usuari](https://www.openproject.org/docs/user-guide/).
+                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu-nos: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membres
@@ -462,233 +462,233 @@ ca:
                   name: Fites
           work_packages:
             item_0:
-              subject: Project kick off creating BIM model
+              subject: Inici del projecte de creació del model BIM
               description: |-
-                The project Kickoff initializes the start of the project in your company. The whole project team should be invited to the Kickoff for a first briefing.
+                La reunió d'inici marca el començament del projecte a la vostra empresa. Tot l'equip del projecte hauria de ser convidat a la reunió d'inici per a una primera presentació.
 
-                The next step could be to check out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
+                El pas següent podria ser revisar el calendari i ajustar les cites consultant el [diagrama de Gantt]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
             item_1:
-              subject: Project preparation
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Preparació del projecte
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
               children:
                 item_0:
-                  subject: Gathering the project specific data and information for the BIM model
+                  subject: Recopilació de les dades i la informació específiques del projecte per al model BIM
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Identify the information strategy for the customer (e.g. by using plain language questions)
-                    *   If provided, analyze the customer information requirements for the BIM model
-                    *   Define an information delivery strategy according to the customers needs
+                    *   Identificar l'estratègia d'informació per al client (p. ex., amb preguntes en llenguatge planer)
+                    *   Si se'n proporcionen, analitzar els requisits d'informació del client per al model BIM
+                    *   Definir una estratègia de lliurament de la informació d'acord amb les necessitats del client
 
-                    ## Description
+                    ## Descripció
 
-                    *   Analyzing the customers needs and goals for using the BIM methodology
-                    *   Results of this tasks should be:
-                    *   The requirements for the project
-                    *   A strategy for the delivery phase
+                    *   Analitzar les necessitats i els objectius del client per fer servir la metodologia BIM
+                    *   Els resultats d'aquesta tasca haurien de ser:
+                    *   Els requisits del projecte
+                    *   Una estratègia per a la fase de lliurament
                     *   ...
                 item_1:
-                  subject: Creating the BIM execution plan
+                  subject: Elaboració del pla d'execució BIM
                   description: |-
-                    # Goal
+                    # Objectiu
 
-                    *   A BIM execution plan will be defined according to the exchange requirements specifications (ERS)
-                    *   All team members and partners have a plan on how to reach each of the project goals
+                    *   Es definirà un pla d'execució BIM d'acord amb les especificacions dels requisits d'intercanvi (ERS)
+                    *   Tots els membres de l'equip i els socis tenen un pla per assolir cadascun dels objectius del projecte
 
-                    # Description
+                    # Descripció
 
-                    *   Depending on the identifies use cases, the individual Information Delivery Manuals will be defined
-                    *   To handle the technological interfaces, a software topology will be defined and analyzed and verified
+                    *   Segons els casos d'ús identificats, es definiran els manuals de lliurament d'informació (IDM) individuals
+                    *   Per gestionar les interfícies tecnològiques, es definirà, s'analitzarà i es verificarà una topologia de programari
                     *   ...
                 item_2:
-                  subject: Completion of the BIM execution plan
-                  description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+                  subject: Finalització del pla d'execució BIM
+                  description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
             item_2:
-              subject: End of preparation phase
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Final de la fase de preparació
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
             item_3:
-              subject: Creating initial BIM model
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Creació del model BIM inicial
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
               children:
                 item_0:
-                  subject: Modelling initial BIM model
+                  subject: Modelatge del model BIM inicial
                   description: |-
-                    # Goal
+                    # Objectiu
 
-                    *   Modelling the initial BIM model
-                    *   Creating a BIM model for the whole project team
+                    *   Modelar el model BIM inicial
+                    *   Crear un model BIM per a tot l'equip del projecte
 
-                    # Description
+                    # Descripció
 
-                    *   According to the gathered data from the customer, the initial model will be modelled
-                    *   The model shall be modelled according to the LOD Matrices and contain the information needed
+                    *   El model inicial es modelarà a partir de les dades recollides del client
+                    *   El model s'ha de modelar d'acord amb les matrius LOD i ha de contenir la informació necessària
                     *   ...
                 item_1:
-                  subject: Initial, internal model check and revising
+                  subject: Comprovació i revisió inicial i interna del model
                   description: |-
-                    # Goal
+                    # Objectiu
 
-                    *   Submitting a BIM model according to the defined standards
+                    *   Lliurar un model BIM d'acord amb els estàndards definits
 
-                    # Description
+                    # Descripció
 
-                    *   The model shall be checked, according to the defined standards (conventions, LOD, ...) and revised
+                    *   Cal comprovar el model d'acord amb els estàndards definits (convencions, LOD...) i revisar-lo
                     *   ...
                 item_2:
-                  subject: Submitting initial BIM model
-                  description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+                  subject: Lliurament del model BIM inicial
+                  description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
             item_4:
-              subject: Modelling, first cycle
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Modelatge, primer cicle
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
               children:
                 item_0:
-                  subject: Referencing external BIM models
+                  subject: Referenciació de models BIM externs
                   description: |-
-                    # Goal
+                    # Objectiu
 
-                    *   Having a foundation for developing the internal model/ offering answers
-                    *   Using the external model to develop the internal model
+                    *   Disposar d'una base per desenvolupar el model intern o oferir respostes
+                    *   Utilitzar el model extern per desenvolupar el model intern
 
-                    # Description
+                    # Descripció
 
-                    *   The external model will be referenced in the BIM platform, thus used for modelling the internal model
+                    *   El model extern es referenciarà a la plataforma BIM i, per tant, s'utilitzarà per modelar el model intern
                     *   ...
                 item_1:
-                  subject: Modelling the BIM model
+                  subject: Modelatge del model BIM
                   description: |-
-                    # Goal
+                    # Objectiu
 
-                    *   Creating a BIM model for the project
-                    *   Creating a BIM model for the whole project team
+                    *   Crear un model BIM per al projecte
+                    *   Crear un model BIM per a tot l'equip del projecte
 
-                    # Description
+                    # Descripció
 
-                    *   The model will be created according to the BIM execution plan
+                    *   El model es crearà d'acord amb el pla d'execució BIM
                     *   ...
                 item_2:
-                  subject: First Cycle, internal model check and revising
+                  subject: Primer cicle, comprovació i revisió interna del model
                   description: |-
-                    # Goal
+                    # Objectiu
 
-                    *   Submitting a BIM model according to the defined standards
+                    *   Lliurar un model BIM d'acord amb els estàndards definits
 
-                    # Description
+                    # Descripció
 
-                    *   The model shall be checked, according to the defined standards (conventions, LOD, ...) and revised.
+                    *   Cal comprovar el model d'acord amb els estàndards definits (convencions, LOD...) i revisar-lo.
                     *   ...
                 item_3:
-                  subject: Submitting BIM model
-                  description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+                  subject: Lliurament del model BIM
+                  description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
             item_5:
-              subject: Coordination, first cycle
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Coordinació, primer cicle
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
               children:
                 item_0:
-                  subject: Coordinate the different BIM models
+                  subject: Coordinar els diferents models BIM
                   description: |-
-                    # Goal
+                    # Objectiu
 
-                    *   Assemble the different BIM models of the whole project team
-                    *   Coordinate the identified issues
+                    *   Agrupar els diferents models BIM de tot l'equip del projecte
+                    *   Coordinar les incidències identificades
 
-                    # Description
+                    # Descripció
 
-                    *   The different BIM models will be assembled and checked
-                    *   The identified model specific issues will be communicated via BCF files
+                    *   Els diferents models BIM s'agruparan i es comprovaran
+                    *   Les incidències identificades específiques de cada model es comunicaran mitjançant fitxers BCF
                     *   ...
                 item_1:
-                  subject: Issue management, first cycle
+                  subject: Gestió d'incidències, primer cicle
                 item_2:
-                  subject: Finishing coordination, first cycle
-                  description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+                  subject: Finalització de la coordinació, primer cicle
+                  description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
             item_6:
-              subject: Modelling & coordinating, second cycle
-              description: "## Goal\r\n\r\n*   ...\r\n\r\n## Description\r\n\r\n* \\  ..."
+              subject: Modelatge i coordinació, segon cicle
+              description: "## Objectiu\r\n\r\n*   ...\r\n\r\n## Descripció\r\n\r\n* \\  ..."
             item_7:
-              subject: Modelling & coordinating, ... cycle
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Modelatge i coordinació, cicle ...
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
             item_8:
-              subject: Modelling & coordinating, (n-th minus 1) cycle
-              description: "## Goal\r\n\r\n*   ...\r\n\r\n## Description\r\n\r\n* \\  ..."
+              subject: Modelatge i coordinació, cicle (n-èsim menys 1)
+              description: "## Objectiu\r\n\r\n*   ...\r\n\r\n## Descripció\r\n\r\n* \\  ..."
             item_9:
-              subject: Modelling & coordinating n-th cycle
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Modelatge i coordinació, cicle n-èsim
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
             item_10:
-              subject: Finishing modelling & coordinating, n-th cycle
-              description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
+              subject: Finalització del modelatge i la coordinació, cicle n-èsim
+              description: Aquest tipus és jeràrquicament pare dels tipus &quot;Conflicte&quot; i &quot;Sol·licitud&quot; i, per tant, representa una nota general.
             item_11:
-              subject: Use model for construction phase
+              subject: Utilitzar el model per a la fase de construcció
               children:
                 item_0:
-                  subject: Handover model for construction crew
+                  subject: Lliurament del model a l'equip de construcció
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   Everyone knows the model and their tasks
-                    *   Everybody gets all the relevant information, model based
+                    *   Tothom coneix el model i les seves tasques
+                    *   Tothom rep tota la informació rellevant, basada en el model
                     *   ...
 
-                    ## Description
+                    ## Descripció
 
-                    *   The Kickoff on the construction site includes an introduction to the model
-                    *   All the objects should have the information needed for the assigned tasks. If not, data enrichment of the model needs to be done
+                    *   La reunió d'inici a l'obra inclou una introducció al model
+                    *   Tots els objectes haurien de tenir la informació necessària per a les tasques assignades. Si no és així, cal enriquir les dades del model
                     *   ...
                 item_1:
-                  subject: Construct the building
+                  subject: Construir l'edifici
                   description: |-
-                    ## Goal
+                    ## Objectiu
 
-                    *   New issues realized on construction site will be handled model based
-                    *   Issues will be documented by using the BCF files and the BIM model
+                    *   Les incidències noves detectades a l'obra es gestionaran a partir del model
+                    *   Les incidències es documentaran amb els fitxers BCF i el model BIM
 
-                    ## Description
+                    ## Descripció
 
-                    *   New issues will be documented using BCF files as sticky notes for the model
-                    *   The BCF files will be used to assign, track and correct issues
+                    *   Les incidències noves es documentaran amb fitxers BCF com a notes adhesives del model
+                    *   Els fitxers BCF s'utilitzaran per assignar, seguir i corregir les incidències
                     *   ...
                 item_2:
-                  subject: Finish construction
+                  subject: Acabar la construcció
             item_12:
-              subject: Issue management, construction phase
+              subject: Gestió d'incidències, fase de construcció
             item_13:
-              subject: Handover for Facility Management
+              subject: Lliurament per a la gestió d'instal·lacions
               description: |-
-                ## Goal
+                ## Objectiu
 
-                *   The BIM model will be used for the Facility Management
-                *   The model provides all the relevant information for commissioning and operating the building
+                *   El model BIM s'utilitzarà per a la gestió d'instal·lacions
+                *   El model proporciona tota la informació rellevant per a la posada en servei i l'explotació de l'edifici
                 *   ...
 
-                ## Description
+                ## Descripció
 
-                *   The model contains the relevant information for the facility manager
-                *   The model can be used for the operating system of the building
+                *   El model conté la informació rellevant per al gestor d'instal·lacions
+                *   El model es pot utilitzar per al sistema d'explotació de l'edifici
                 *   ...
             item_14:
-              subject: Asset Management
-              description: Enjoy your building :)
+              subject: Gestió d'actius
+              description: Gaudiu del vostre edifici :)
         demo-bcf-management-project:
-          name: "(Demo) BCF management"
-          status_explanation: Totes les tasques estan planificades. Les persones involucrades saben les seves tasques. El sistema s'ha configurat per complet.
-          description: This is a short summary of the goals of this demo BCF management project.
+          name: "(Demo) Gestió de BCF"
+          status_explanation: Totes les tasques van segons el calendari previst. Les persones implicades coneixen les seves tasques. El sistema està completament configurat.
+          description: Aquest és un breu resum dels objectius d'aquest projecte de gestió de BCF de demostració.
           ifc_models:
             item_0:
-              name: Hospital - Architecture (cc-by-sa-3.0 Autodesk Inc.)
+              name: Hospital - Arquitectura (cc-by-sa-3.0 Autodesk Inc.)
             item_1:
-              name: Hospital - Structural (cc-by-sa-3.0 Autodesk Inc.)
+              name: Hospital - Estructura (cc-by-sa-3.0 Autodesk Inc.)
             item_2:
-              name: Hospital - Mechanical (cc-by-sa-3.0 Autodesk Inc.)
+              name: Hospital - Instal·lacions mecàniques (cc-by-sa-3.0 Autodesk Inc.)
           categories:
-            item_0: Categoria 1 (per ser canviada en la configuració del projecte)
+            item_0: Categoria 1 (es pot canviar a la configuració del projecte)
           queries:
             item_0:
-              name: Problemes
+              name: Incidències
             item_1:
-              name: Clashes
+              name: Conflictes
             item_2:
-              name: Requests
+              name: Sol·licituds
             item_3:
-              name: Remarks
+              name: Observacions
             item_4:
               name: Pla de projecte
             item_5:
@@ -696,36 +696,36 @@ ca:
             item_6:
               name: Tasques
             item_7:
-              name: Planificador d'equips
+              name: Planificador d'equip
           boards:
             bcf:
-              name: BCF issues
+              name: Incidències BCF
           project-overview:
             widgets:
               item_0:
                 options:
-                  name: Benvingut
+                  name: Benvinguda
               item_1:
                 options:
                   name: Primers passos
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    Ens alegrem que us hi hàgiu unit! Us suggerim que proveu algunes coses per començar a fer servir OpenProject.
 
-                    This demo project shows BCF management functionalities.
+                    Aquest projecte de demostració mostra les funcionalitats de gestió de BCF.
 
-                    _Try the following steps:_
+                    _Proveu els passos següents:_
 
-                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/demo-bcf-management-project/members?show_add_members=true) in the project navigation.
-                    2.  _Upload and view 3D-models in IFC format:_ → Go to [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) in the project navigation.
-                    3.  _Create and manage BCF issues linked directly in the IFC model:_ → Go to [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → Create.
-                    4.  _View the BCF files in your project:_ → Go to [BCF]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) in the project navigation.
-                    5.  _Load your BCF files:_ → Go to [BCF → Import.]({{opSetting:base_url}}/projects/demo-bcf-management-project/issues/upload)
-                    6.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) in the project navigation.
-                    7.  _Activate further modules:_ → Go to [Project settings → Modules.]({{opSetting:base_url}}/projects/demo-bcf-management-project/settings/modules)
-                    8.  _You love the agile approach? Create a board:_ → Go to [Boards]({{opSetting:base_url}}/projects/demo-bcf-management-project/boards).
+                    1.  _Convideu membres nous al vostre projecte:_ → Aneu a [Membres]({{opSetting:base_url}}/projects/demo-bcf-management-project/members?show_add_members=true) a la navegació del projecte.
+                    2.  _Pugeu i visualitzeu models 3D en format IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) a la navegació del projecte.
+                    3.  _Creeu i gestioneu incidències BCF vinculades directament al model IFC:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → Crea.
+                    4.  _Consulteu els fitxers BCF del vostre projecte:_ → Aneu a [BCF]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) a la navegació del projecte.
+                    5.  _Carregueu els vostres fitxers BCF:_ → Aneu a [BCF → Importa.]({{opSetting:base_url}}/projects/demo-bcf-management-project/issues/upload)
+                    6.  _Creeu i actualitzeu un diagrama de Gantt:_ → Aneu a [Diagrama de Gantt]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) a la navegació del projecte.
+                    7.  _Activeu més mòduls:_ → Aneu a [Configuració del projecte → Mòduls.]({{opSetting:base_url}}/projects/demo-bcf-management-project/settings/modules)
+                    8.  _Us agrada l'enfocament àgil? Creeu un tauler:_ → Aneu a [Taulers]({{opSetting:base_url}}/projects/demo-bcf-management-project/boards).
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Aquí trobareu les nostres [guies d'usuari](https://www.openproject.org/docs/user-guide/).
+                    Si teniu cap pregunta o necessiteu ajuda, feu-nos-ho saber. Contacteu-nos: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membres
