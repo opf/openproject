@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { http } from 'msw';
+import { http, HttpResponse } from 'msw';
 import '@blocknote/core/fonts/inter.css';
 import { TextSelection } from 'prosemirror-state';
 import { renderEditor, renderEditorInShadowDom } from '../../../helpers/renderEditor';
@@ -8,7 +8,7 @@ import type { AnyEditor } from '../../../../lib/editorTypes';
 import { worker } from '../../../mocks/browser';
 import { requestedWorkPackageIds, workPackageCollection } from '../../../mocks/handlers';
 import { loadUnavailableWorkPackages, requestsDuring } from '../../../helpers/requestHelpers';
-import { mockAttributeWorkPackage } from '../../../mocks/workPackageAttributes';
+import { mockAttributeWorkPackage, SPENT_UNITS_HREF } from '../../../mocks/workPackageAttributes';
 import {
   buildWorkPackageAttributeExternalDOM,
   computeWorkPackageAttributeExternalData,
@@ -139,6 +139,19 @@ describe('Inline work package attribute', () => {
     renderAttribute('status', 'value');
 
     await vi.waitFor(() => expect(chip().textContent).toBe('Work package unavailable: no permission'));
+  });
+
+  it('shows the spent units, which the work package only links to', async () => {
+    renderAttribute('Spent units', 'value');
+
+    await vi.waitFor(() => expect(chip().textContent).toBe('1 Work phone, 2.5 Car kilometers'));
+  });
+
+  it('says so when the spent units cannot be loaded', async () => {
+    worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, () => new HttpResponse(null, { status: 500 })));
+    renderAttribute('Spent units', 'value');
+
+    await vi.waitFor(() => expect(chip().textContent).toBe('Unavailable: error'));
   });
 
   it('is recreated from its external HTML', async () => {

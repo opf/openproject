@@ -281,6 +281,17 @@ describe('Insert work package attribute', () => {
     await vi.waitFor(() => expect(attributeProps()[0]).toMatchObject({ attribute: 'Content owner', display: 'value' }));
   });
 
+  it('previews and inserts the spent units, which the work package only links to', async () => {
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+    await pickAttribute('Spent units');
+
+    await expect.element(preview()).toHaveTextContent('1 Work phone, 2.5 Car kilometers');
+    await userEvent.click(insertButton());
+
+    await expect.element(page.getByRole('button', { name: '1 Work phone, 2.5 Car kilometers' })).toBeVisible();
+  });
+
   it('leaves nothing behind when cancelled', async () => {
     await openWorkPackageAttributeDialog();
     await userEvent.click(page.getByRole('button', { name: 'Cancel' }));
@@ -442,7 +453,7 @@ describe('Insert work package attribute', () => {
     expect(labels.at(-1)).toBe('% Complete');
 
     await userEvent.keyboard('s');
-    await expect.element(attributeField).toHaveAttribute('aria-activedescendant', `op-bn-wp-attribute-select-list-option-${labels.indexOf('Start date')}`);
+    await expect.element(attributeField).toHaveAttribute('aria-activedescendant', `op-bn-wp-attribute-select-list-option-${labels.indexOf('Spent units')}`);
   });
 
   it('prefills the next invocation with the previous choice, which can be cleared', async () => {

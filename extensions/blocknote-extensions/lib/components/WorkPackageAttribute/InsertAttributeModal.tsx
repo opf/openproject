@@ -18,7 +18,6 @@ import {
 } from '../Shared/atoms';
 import {
   findAttribute,
-  formatAttributeValue,
   listAttributes,
   sortByLabel,
   type WorkPackageAttribute,
@@ -27,7 +26,7 @@ import type { AttributeNodeKind } from './externalHtml';
 import { ATTRIBUTE_DISPLAYS, DEFAULT_ATTRIBUTE_DISPLAY, type AttributeDisplay } from './display';
 import type { AttributeChoice } from './types';
 import { WorkPackageAttributeBlockView, WorkPackageAttributeView } from './WorkPackageAttributeView';
-import { useAttributeFormatOptions, type ReadyAttribute } from './useWorkPackageAttribute';
+import { useAttributeValue, type ReadyAttribute } from './useWorkPackageAttribute';
 import { WorkPackagePicker } from './WorkPackagePicker';
 import {
   AttributeSurface,
@@ -110,7 +109,7 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
   );
   const found = schema && attribute ? findAttribute(schema, attribute) : undefined;
   const selected = found && isOffered(found, offersLongText) ? found : undefined;
-  const formatOptions = useAttributeFormatOptions(selected);
+  const preview = useAttributeValue(workPackage, selected);
 
   useEffect(() => {
     if (!schema || !attribute || findAttribute(schema, attribute) || !workPackage) return;
@@ -259,15 +258,10 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
 
         <PreviewLabel>{t('workPackageAttribute.dialog.preview')}</PreviewLabel>
         <PreviewBox data-testid="insert-attribute-preview">
-          {workPackage && selected && formatOptions
+          {workPackage && selected && preview.state === 'ready'
             ? (
               <AttributePreview
-                resolved={{
-                  state: 'ready',
-                  workPackage,
-                  attribute: selected,
-                  value: formatAttributeValue(workPackage, selected, formatOptions),
-                }}
+                resolved={{ state: 'ready', workPackage, attribute: selected, value: preview.value }}
                 display={display}
               />
             )

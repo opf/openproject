@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLinkedCollection } from '../../hooks/useLinkedCollection';
 import { useWorkPackage } from '../../hooks/useWorkPackage';
 import type { WorkPackage } from '../../openProjectTypes';
 import { languageDateTimeSettings, useDateTimeSettings } from '../../services/dateTimeSettings';
@@ -7,6 +8,7 @@ import { cachedWorkPackageSchema } from '../../services/workPackageLoader';
 import {
   findAttribute,
   formatAttributeValue,
+  linkedCollectionHref,
   usesDateTimeSettings,
   type FormatOptions,
   type WorkPackageAttribute,
@@ -25,7 +27,9 @@ export interface UnresolvedAttribute {
 
 export type ResolvedAttribute = UnresolvedAttribute | ReadyAttribute;
 
-export function useAttributeFormatOptions(attribute:WorkPackageAttribute | undefined):FormatOptions | null {
+export type AttributeValue = { state:'ready'; value:string } | { state:'loading' | 'error' };
+
+function useAttributeFormatOptions(attribute:WorkPackageAttribute | undefined):FormatOptions | null {
   const { t, i18n } = useTranslation();
   const needsUserSettings = !!attribute && usesDateTimeSettings(attribute);
   const userSettings = useDateTimeSettings(needsUserSettings);
@@ -41,12 +45,29 @@ export function useAttributeFormatOptions(attribute:WorkPackageAttribute | undef
   }, [t, i18n.language, needsUserSettings, userSettings]);
 }
 
+export function useAttributeValue(
+  workPackage:WorkPackage | null | undefined,
+  attribute:WorkPackageAttribute | undefined,
+):AttributeValue {
+  const formatOptions = useAttributeFormatOptions(attribute);
+  const linkedHref = workPackage && attribute ? linkedCollectionHref(workPackage, attribute) : undefined;
+  const linked = useLinkedCollection(linkedHref);
+  const linkedElements = linked.state === 'ready' ? linked.elements : undefined;
+
+  return useMemo(() => {
+    if (linked.state === 'error') return { state: 'error' };
+    if (!workPackage || !attribute || !formatOptions || linked.state === 'loading') return { state: 'loading' };
+
+    return { state: 'ready', value: formatAttributeValue(workPackage, attribute, formatOptions, linkedElements) };
+  }, [workPackage, attribute, formatOptions, linked.state, linkedElements]);
+}
+
 export function useWorkPackageAttribute(wpid:string, reference:string):ResolvedAttribute {
   const numericId = /^\d+$/.test(wpid) ? Number(wpid) : undefined;
   const { workPackage, loading, unauthorized, error } = useWorkPackage(numericId);
   const schema = workPackage ? cachedWorkPackageSchema(workPackage) : undefined;
   const attribute = useMemo(() => (schema ? findAttribute(schema, reference) : undefined), [schema, reference]);
-  const formatOptions = useAttributeFormatOptions(attribute);
+  const value = useAttributeValue(workPackage, attribute);
 
   return useMemo(() => {
     if (unauthorized) return { state: 'unauthorized' };
@@ -59,8 +80,8 @@ export function useWorkPackageAttribute(wpid:string, reference:string):ResolvedA
 
     if (!attribute) return { state: 'missing' };
 
-    if (!formatOptions) return { state: 'loading' };
+    if (value.state !== 'ready') return { state: value.state };
 
-    return { state: 'ready', workPackage, attribute, value: formatAttributeValue(workPackage, attribute, formatOptions) };
-  }, [unauthorized, error, numericId, loading, workPackage, schema, attribute, formatOptions]);
+    return { state: 'ready', workPackage, attribute, value: value.value };
+  }, [unauthorized, error, numericId, loading, workPackage, schema, attribute, value]);
 }
