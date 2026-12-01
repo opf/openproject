@@ -55,6 +55,86 @@ RSpec.describe Workflow do
     end
   end
 
+  describe "#default_status" do
+    subject(:default_status) { create(:named_workflow, **attributes).reload.default_status }
+
+    shared_let(:global_default) { create(:default_status) }
+
+    let(:attributes) { {} }
+
+    it "starts out as the global default status" do
+      expect(default_status).to eq(global_default)
+    end
+
+    context "when given one" do
+      let(:attributes) { { default_status: status_a } }
+
+      it "keeps it" do
+        expect(default_status).to eq(status_a)
+      end
+    end
+  end
+
+  describe "validation of the default status", with_ee: %i[readonly_work_packages] do
+    subject(:workflow) { build(:named_workflow, default_status: create(:status, is_readonly: true)) }
+
+    it "refuses a read-only status" do
+      expect(workflow).not_to be_valid
+      expect(workflow.errors).to be_of_kind(:default_status, :readonly)
+    end
+  end
+
+  describe "#effective_default_status" do
+    subject(:effective_default_status) { workflow.reload.effective_default_status }
+
+    shared_let(:global_default) { create(:default_status) }
+
+    let(:workflow) { create(:named_workflow, default_status: status_a) }
+
+    before { workflow.update_column(:default_status_id, nil) }
+
+    it "falls back to the global default status while none is stored" do
+      expect(effective_default_status).to eq(global_default)
+    end
+  end
+
+  describe "#ensure_default_transition" do
+    subject(:ensure_default_transition) { workflow.ensure_default_transition }
+
+    shared_let(:default) { create(:status) }
+    shared_let(:workflow) { create(:named_workflow, default_status: default) }
+    shared_let(:author_only_role) { create(:project_role) }
+    shared_let(:unused_role) { create(:project_role) }
+
+    let(:default_transitions) do
+      workflow.status_transitions.where(old_status: default, new_status: default, author: false, assignee: false)
+    end
+
+    before do
+      create(:status_transition, workflow:, role:, old_status: status_a, new_status: status_b)
+      create(:status_transition, workflow:, role: author_only_role, old_status: status_a, new_status: status_b,
+                                 author: true)
+    end
+
+    it "lets every role with transitions here stay in the default status" do
+      expect { ensure_default_transition }
+        .to change { default_transitions.pluck(:role_id) }
+        .from([]).to(contain_exactly(role.id, author_only_role.id))
+    end
+
+    context "when the transitions are already there" do
+      before do
+        [role, author_only_role].each do |with_transitions|
+          create(:status_transition, workflow:, role: with_transitions, old_status: default, new_status: default)
+        end
+      end
+
+      it "adds nothing" do
+        expect { ensure_default_transition }.not_to change(default_transitions, :count)
+      end
+    end
+  end
+
   describe ".available_name" do
     it "keeps the name it is given while it is free" do
       expect(described_class.available_name("Bug")).to eq("Bug")
