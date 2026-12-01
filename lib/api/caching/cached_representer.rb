@@ -37,7 +37,7 @@ module API
       }.freeze
 
       included do
-        def to_json(options = {})
+        def to_json(*)
           return super if no_caching?
 
           cached_json_rep = OpenProject::Cache.fetch(json_cache_key) do
