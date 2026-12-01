@@ -33,7 +33,7 @@ es:
         title: Miembros
         view_all_members: Ver todos los miembros
         x_more:
-          one: and %{count} more member.
+          one: y %{count} miembro más.
           other: y %{count} miembros más.
       news:
         no_results: Nada nuevo sobre lo que informar.

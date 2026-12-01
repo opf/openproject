@@ -33,7 +33,7 @@ pt-PT:
         title: Membros
         view_all_members: Ver todos os membros
         x_more:
-          one: and %{count} more member.
+          one: e mais %{count} membro.
           other: e mais %{count} membros.
       news:
         no_results: Não há novidades a reportar.

@@ -35,10 +35,10 @@ pt-PT:
         goal: Objetivo do sprint
         name: Nome do sprint
         origin: Origem
-        origin_host: Origin host
-        origin_id: Origin ID
-        origin_source: Origin source
-        origin_url: Origin URL
+        origin_host: Anfitrião de origem
+        origin_id: ID de origem
+        origin_source: Fonte de origem
+        origin_url: URL de origem
         sharing: Partilha
         statuses:
           active: Ativo
@@ -58,7 +58,7 @@ pt-PT:
       messages:
         cannot_start_while_receiving_shared_sprints: não pode ser iniciado enquanto o projeto estiver a receber sprints partilhados.
         dates_required: As datas de início e de fim são necessárias para iniciar o sprint.
-        finish_date_in_past: cannot be started as long as the planned finish date is in the past.
+        finish_date_in_past: não pode ser iniciado enquanto a data de conclusão planeada estiver no passado.
         must_be_in_planning: deve estar no planeamento para começar.
         only_one_active_sprint_allowed: só é permitido um sprint ativo por projeto.
       models:
@@ -142,8 +142,8 @@ pt-PT:
       title: Eliminar grupo de backlog?
     created_resolved_chart:
       series:
-        created: Created
-        resolved: Resolved
+        created: Criados
+        resolved: Resolvidos
     estimation_unit: Unidades
     excluded_work_package_types_caption: 'Escolha os tipos de pacotes de trabalho que pretende ocultar do backlog. Os elementos dos tipos selecionados não aparecerão automaticamente no backlog, mantendo o seu foco no trabalho que é importante para a sua equipa. Por exemplo, tipos como Épicos ou Marcos, que são geridos a um nível superior, podem ser ocultados para manter o backlog focado em elementos passíveis de ação.
 
@@ -167,7 +167,7 @@ pt-PT:
       drop_zone_label: Arraste para aqui para adicionar este elemento
       label_actions: Ações na caixa de entrada
       show_more:
-        one: Show %{count} more item
+        one: Mostrar mais %{count} elemento
         other: Mostrar mais %{count} elementos
       title: Caixa de entrada
     index_subheader_component:
@@ -192,8 +192,8 @@ pt-PT:
     remaining_hours: Trabalho restante
     selected_work_packages_component:
       label:
-        one: "%{count} selected work package"
-        other: "%{count} selected work packages"
+        one: "%{count} pacote de trabalho selecionado"
+        other: "%{count} pacotes de trabalho selecionados"
     sharing: Partilha de sprint
     sprint_component:
       action_menu:
@@ -207,7 +207,7 @@ pt-PT:
       label_complete_sprint: Concluir sprint
       label_start_sprint: Iniciar sprint
       start_sprint_disabled_reason_active_sprint: Outro sprint já está ativo.
-      start_sprint_disabled_reason_finish_date_in_past: The planned finish date is in the past. Correct the sprint dates first.
+      start_sprint_disabled_reason_finish_date_in_past: A data de conclusão planeada está no passado. Corrija primeiro as datas do sprint.
       start_sprint_disabled_reason_missing_dates: As datas de início e de fim são necessárias para iniciar o sprint.
       start_sprint_disabled_reason_receiving_shared_sprints: Os sprints próprios deste projeto não podem ser iniciados enquanto este estiver a receber sprints partilhados.
       start_sprint_disabled_reason_shared_sprint: Este sprint pertence a outro projeto que não é compatível com vários sprints ativos.
@@ -219,8 +219,8 @@ pt-PT:
       shared_sprint_warning_banner: É um sprint partilhado. Não dispõe das permissões necessárias para o editar.
     sprint_reports:
       header_infoline_component:
-        planned_html: 'Planned: %{range}'
-        started_at: 'Start time:'
+        planned_html: 'Planeado: %{range}'
+        started_at: 'Hora de início:'
       navigation_component:
         next: Seguinte
         previous: Anterior
@@ -229,120 +229,120 @@ pt-PT:
         title: "%{sprint} relatório"
       report_unavailable_blankslate_component:
         missing_dates:
-          description: Sprint start and finish dates are necessary for the report to show.
-          heading: Missing sprint dates
+          description: As datas de início e de conclusão do sprint são necessárias para mostrar o relatório.
+          heading: Datas do sprint em falta
         planned_dates_in_past:
-          description: The sprint was planned, but it was never executed. Change the planned start and finish dates to a future time in order to see the sprint report.
-          heading: Planned sprint dates are in the past
+          description: O sprint foi planeado, mas nunca foi executado. Altere as datas de início e de conclusão planeadas para uma data futura para ver o relatório do sprint.
+          heading: As datas planeadas do sprint estão no passado
       widgets:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with work time estimates.
-              heading: No work to display
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              heading: Sem trabalho para mostrar
             no_story_points:
               description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              heading: Sem trabalho para mostrar
             not_started:
-              description: The burndown chart will appear here after the sprint starts.
-              heading: No work to display
+              description: O gráfico de burndown será apresentado aqui após o sprint começar.
+              heading: Sem trabalho para mostrar
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with work time estimates.
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
               heading: No work to display
             not_started_without_story_points:
               description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
               heading: No work to display
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the burndown chart's timespan.
-              heading: No chart to display
+              description: A duração do sprint excedeu o limite de 1 ano do intervalo de tempo do gráfico de burndown.
+              heading: Sem gráfico para mostrar
           series:
-            guideline: Guideline
+            guideline: Linha de referência
             projection:
-              story_points: Remaining story points (projection)
-              time: Remaining estimated time (projection)
+              story_points: Pontos da história restantes (projeção)
+              time: Tempo estimado restante (projeção)
             remaining:
-              story_points: Remaining story points
-              time: Remaining estimated time
-          title: Burndown chart
+              story_points: Pontos da história restantes
+              time: Tempo estimado restante
+          title: Gráfico de burndown
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with work time estimates.
-              heading: No work to display
+              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              heading: Sem trabalho para mostrar
             no_story_points:
               description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              heading: Sem trabalho para mostrar
             not_started:
-              description: The burnup chart will appear here after the sprint starts.
-              heading: No work to display
+              description: O gráfico de burnup será apresentado aqui após o sprint começar.
+              heading: Sem trabalho para mostrar
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with work time estimates.
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
               heading: No work to display
             not_started_without_story_points:
               description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
               heading: No work to display
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the burnup chart's timespan.
-              heading: No chart to display
+              description: A duração do sprint excedeu o limite de 1 ano do intervalo de tempo do gráfico de burnup.
+              heading: Sem gráfico para mostrar
           series:
-            completed: Completed work
-            guideline: Guideline
-            projection: Total work scope (projection)
-            scope: Total work scope
-          title: Burnup chart
+            completed: Trabalho concluído
+            guideline: Linha de referência
+            projection: Âmbito total do trabalho (projeção)
+            scope: Âmbito total do trabalho
+          title: Gráfico de burnup
         created_resolved_chart:
           blankslate:
             no_work:
-              description: The created vs resolved chart will appear here once a work package has been created or resolved within the sprint.
-              heading: No work to display
+              description: O gráfico de criados vs resolvidos será apresentado aqui assim que um pacote de trabalho for criado ou resolvido no sprint.
+              heading: Sem trabalho para mostrar
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the created vs resolved chart's timespan.
-              heading: No chart to display
-          title: Created vs resolved work packages
+              description: A duração do sprint excedeu o limite de 1 ano do intervalo de tempo do gráfico de criados vs resolvidos.
+              heading: Sem gráfico para mostrar
+          title: Pacotes de trabalho criados vs resolvidos
         epic_progress:
           blankslate:
             no_epics:
-              description: The epic progress chart will appear here once the sprint contains work packages tied to an epic.
-              heading: No epics to display
+              description: O gráfico de progresso dos épicos será apresentado aqui quando o sprint contiver pacotes de trabalho associados a um épico.
+              heading: Sem épicos para mostrar
           card:
             progress:
               story_points:
-                one: "%{resolved} / %{count} story point"
-                other: "%{resolved} / %{count} story points"
+                one: "%{resolved} / %{count} ponto da história"
+                other: "%{resolved} / %{count} pontos da história"
               time: "%{resolved} / %{count}"
               work_packages:
-                one: "%{resolved} / %{count} work package"
-                other: "%{resolved} / %{count} work packages"
+                one: "%{resolved} / %{count} pacote de trabalho"
+                other: "%{resolved} / %{count} pacotes de trabalho"
             progress_label:
               story_points:
-                one: "%{epic}: %{resolved} of %{count} story point completed"
-                other: "%{epic}: %{resolved} of %{count} story points completed"
-              time: "%{epic}: %{resolved} of %{count} completed"
+                one: "%{epic}: %{resolved} de %{count} ponto da história concluído"
+                other: "%{epic}: %{resolved} de %{count} pontos da história concluídos"
+              time: "%{epic}: %{resolved} de %{count} concluído"
               work_packages:
-                one: "%{epic}: %{resolved} of %{count} work package completed"
-                other: "%{epic}: %{resolved} of %{count} work packages completed"
+                one: "%{epic}: %{resolved} de %{count} pacote de trabalho concluído"
+                other: "%{epic}: %{resolved} de %{count} pacotes de trabalho concluídos"
             work_package_completed: "(%{percentage})"
-          title: Epic progress
+          title: Progresso dos épicos
         velocity_chart:
           average:
-            one: 'Average of previous sprint:'
-            other: 'Average of previous %{count} sprints:'
-          average_legend: Average
-          committed: Committed
+            one: 'Média do sprint anterior:'
+            other: 'Média dos %{count} sprints anteriores:'
+          average_legend: Média
+          committed: Com commit
           completed: Concluído
-          story_points: "%{value} SP"
+          story_points: "%{value} PH"
           summary:
             story_points:
-              one: Bar chart of committed and completed story points of the last sprint.
-              other: Bar chart of committed and completed story points of the last %{count} sprints.
+              one: Gráfico de barras dos pontos da história com commit e concluídos do último sprint.
+              other: Gráfico de barras dos pontos da história com commit e concluídos dos últimos %{count} sprints.
             time:
-              one: Bar chart of committed and completed estimated time of the last sprint.
-              other: Bar chart of committed and completed estimated time of the last %{count} sprints.
-          summary_average: 'Average velocity: %{average}.'
+              one: Gráfico de barras do tempo estimado com commit e concluído do último sprint.
+              other: Gráfico de barras do tempo estimado com commit e concluído dos últimos %{count} sprints.
+          summary_average: 'Velocidade média: %{average}.'
           summary_story_points:
-            one: "%{value} story point"
-            other: "%{value} story points"
-          title: Velocity chart
+            one: "%{value} ponto da história"
+            other: "%{value} pontos da história"
+          title: Gráfico de velocidade
           velocity: "%{sprint}:"
           y_axis_title:
             story_points: Pontos de história
@@ -350,18 +350,18 @@ pt-PT:
         work_package_graph:
           blankslate:
             no_work:
-              description: The work package graph will appear here once the sprint has received a work package.
-              heading: No work to display
+              description: O gráfico de pacotes de trabalho será apresentado aqui assim que o sprint tiver recebido um pacote de trabalho.
+              heading: Sem trabalho para mostrar
           summary:
-            completed: 'Bar chart of the work packages in the sprint when it was completed, by status: %{description}.'
-            current: 'Bar chart of the work packages currently in the sprint, by status: %{description}.'
+            completed: 'Gráfico de barras dos pacotes de trabalho no sprint quando foi concluído, por estado: %{description}.'
+            current: 'Gráfico de barras dos pacotes de trabalho atualmente no sprint, por estado: %{description}.'
           title: Gráfico de pacotes de trabalho
         work_package_overview:
           blocks:
             changed_after_start:
               change_html: "+%{added} %{divider} -%{removed}"
               heading: Alteração de âmbito
-              story_points_change_html: "+%{added} %{divider} -%{removed} story points"
+              story_points_change_html: "+%{added} %{divider} -%{removed} pontos da história"
             completed:
               heading: Concluído
             initially_planned:
@@ -371,54 +371,54 @@ pt-PT:
           breakdown_block:
             blocks:
               show_all: Ver tudo
-              show_all_label: 'View all: %{heading}'
+              show_all_label: 'Ver tudo: %{heading}'
           closed_work_packages: Pacotes de trabalho fechados
-          completed_estimated_time: Completed estimated time
-          completed_story_points: Completed story points
+          completed_estimated_time: Tempo estimado concluído
+          completed_story_points: Pontos da história concluídos
           progress_summary:
             story_points:
-              one: "%{percentage} (%{resolved} of %{count} story point)"
-              other: "%{percentage} (%{resolved} of %{count} story points)"
-            time: "%{percentage} (%{resolved} of %{count})"
+              one: "%{percentage} (%{resolved} de %{count} ponto da história)"
+              other: "%{percentage} (%{resolved} de %{count} pontos da história)"
+            time: "%{percentage} (%{resolved} de %{count})"
             work_packages:
-              one: "%{percentage} (%{resolved} of %{count} work package)"
-              other: "%{percentage} (%{resolved} of %{count} work packages)"
-          title: Work packages within the sprint
+              one: "%{percentage} (%{resolved} de %{count} pacote de trabalho)"
+              other: "%{percentage} (%{resolved} de %{count} pacotes de trabalho)"
+          title: Pacotes de trabalho dentro do sprint
         work_package_table:
           added:
             blankslate:
               empty:
                 description: Work packages that were added after the sprint starts will appear here.
               not_started:
-                description: Added work packages will appear here after the sprint starts.
-            title: Scope increase after sprint start
+                description: Os pacotes de trabalho adicionados serão apresentados aqui após o sprint começar.
+            title: Aumento do âmbito após o início do sprint
           blankslate:
             heading: Não há pacotes de trabalho a apresentar
           completed:
             blankslate:
               empty:
-                description: Work packages that were completed in the sprint will appear here.
+                description: Os pacotes de trabalho concluídos no sprint serão apresentados aqui.
               not_started:
-                description: Completed work packages will appear here after the sprint starts.
-            title: Completed work
+                description: Os pacotes de trabalho concluídos serão apresentados aqui após o sprint começar.
+            title: Trabalho concluído
           removed:
             blankslate:
               empty:
                 description: Work packages that were removed after the sprint starts will appear here.
               not_started:
-                description: Removed work packages will appear here after the sprint starts.
-            title: Scope decrease after sprint start
+                description: Os pacotes de trabalho removidos serão apresentados aqui após o sprint começar.
+            title: Redução do âmbito após o início do sprint
           unfinished:
             blankslate:
               empty:
-                description: All work packages in this sprint are completed.
-                heading: Wow, all done!
+                description: Todos os pacotes de trabalho neste sprint estão concluídos.
+                heading: Uau, tudo feito!
               not_started:
-                description: Unfinished work packages will appear here after the sprint starts.
-            title: Unfinished work
+                description: Os pacotes de trabalho por concluir serão apresentados aqui após o sprint começar.
+            title: Trabalho por concluir
     sprints:
       date_cell_component:
-        planned: "(planned)"
+        planned: "(planeado)"
       row_component:
         action_menu:
           edit_sprint: Editar sprint
@@ -452,8 +452,8 @@ pt-PT:
         move_to_backlog_bucket: Mover para o grupo de backlog
         move_to_inbox: Mover para a caixa de entrada de backlog
         move_to_sprint: Mover para sprint
-        no_batch_actions: No actions available for the selected work packages.
-        stale_selection: The selection has changed. Refresh it before moving work packages.
+        no_batch_actions: Não existem ações disponíveis para os pacotes de trabalho selecionados.
+        stale_selection: A seleção foi alterada. Atualize-a antes de mover pacotes de trabalho.
     work_package_is_closed: Pacote de trabalho está feito quando
     work_packages:
       add_existing_dialog:
@@ -471,27 +471,27 @@ pt-PT:
         invalid_ids: A lista de pacotes de trabalho a mover não é válida.
         member_failed: "%{work_package}: %{reason}"
         moved_announcement:
-          one: "%{count} work package moved to %{list}, position %{first} of %{total}"
-          other: "%{count} pacotes de trabalho transferidos para %{list}, posições %{first} até %{last} de %{total}"
+          one: "%{count} pacote de trabalho movido para %{list}, posição %{first} de %{total}"
+          other: "%{count} pacotes de trabalho movidos para %{list}, posições %{first} a %{last} de %{total}"
         too_many_work_packages: Não é possível transferir mais do que %{max} pacotes de trabalho de uma só vez.
         work_packages_not_found: Não foi possível encontrar pelo menos um pacote de trabalho neste projeto.
       move_to_bucket_dialog:
-        no_available_destinations: There are no available backlog buckets for these work packages.
+        no_available_destinations: Não existem grupos de backlog disponíveis para estes pacotes de trabalho.
       move_to_sprint_dialog:
-        no_available_destinations: There are no available sprints for these work packages.
+        no_available_destinations: Não existem sprints disponíveis para estes pacotes de trabalho.
       update_service:
         invalid_target_type: 'list_type deve ser um de: backlog_bucket com um list_id, sprint com um list_id, ou caixa de entrada sem um list_id.'
         missing_target: list_type ou list_id deve estar presente.
   ee:
     features:
       multiple_active_sprints: Vários sprints ativos
-      sprint_report_pro_widgets: Full sprint report
+      sprint_report_pro_widgets: Relatório completo do sprint
       sprint_sharing: Partilha de sprint
     upsell:
       multiple_active_sprints:
         description: Execute vários sprints em paralelo para diferentes equipas do seu projeto, para maior controlo e flexibilidade.
       sprint_report_pro_widgets:
-        description: Add more charts, customize your report and access in-depth data about planning your team’s work.
+        description: Adicione mais gráficos, personalize o seu relatório e aceda a dados detalhados sobre o planeamento do trabalho da sua equipa.
       sprint_sharing:
         description: Partilhe sprints entre projetos para alinhar as equipas e coordenar o trabalho em estruturas Agile escaláveis (SAFe).
   label_all_sprints: Todos os sprints
@@ -520,8 +520,8 @@ pt-PT:
       '
     other: "%{count} pacotes de trabalho foram movidos para %{backlog}, mas não são visíveis porque o seu tipo ou estado está excluído do backlog.\n"
   permission_create_sprints: Criar sprints
-  permission_manage_backlogs_configuration: Manage backlogs configuration
-  permission_manage_backlogs_configuration_explanation: 'Allows configuring the backlogs module including: choosing which work package types to hide from the backlog, defining which statuses represent a closed or finished state in the project''s workflow and selecting the unit for velocity.
+  permission_manage_backlogs_configuration: Gerir configuração dos backlogs
+  permission_manage_backlogs_configuration_explanation: 'Permite configurar o módulo de backlogs, incluindo: escolher quais os tipos de pacote de trabalho a ocultar do backlog, definir quais os estados que representam um estado fechado ou concluído no fluxo de trabalho do projeto e selecionar a unidade de velocidade.
 
     '
   permission_manage_sprint_items: Gerir elementos de sprint
@@ -541,14 +541,14 @@ pt-PT:
         estimation_unit: Unidade
         options:
           none:
-            caption: The number of work packages will be used as the default unit in charts. Some sprint report charts won't be displayed.
+            caption: O número de pacotes de trabalho será utilizado como unidade predefinida nos gráficos. Alguns gráficos do relatório do sprint não serão apresentados.
             label: Nenhum
           story_points:
-            caption: The cards and charts will display story points.
+            caption: Os cartões e os gráficos mostrarão pontos da história.
             label: Pontos de história
           time:
-            caption: The cards and charts will display work time estimates.
-            label: Work time estimate
+            caption: The cards and charts will display estimated time.
+            label: Estimated time
       backlog_sharing:
         options:
           no_sharing:
@@ -570,8 +570,8 @@ pt-PT:
         sprint_sharing: Partilhar sprints
       backlogs:
         estimation_unit_form_component:
-          description: Select the default unit of measuring effort, velocity and capacity that matches the workflow of your agile team. They will be shown in the backlog and sprint reports.
-          heading: Default unit of velocity, effort and capacity
+          description: Selecione a unidade predefinida para medir o esforço, a velocidade e a capacidade que corresponda ao fluxo de trabalho da sua equipa ágil. Será mostrada nos relatórios do backlog e do sprint.
+          heading: Unidade predefinida de velocidade, esforço e capacidade
         multiple_active_sprints:
           description: Por padrão, só um sprint pode estar ativo de cada vez por projeto. Pode alterar esta definição para que vários sprints possam estar ativos em paralelo neste projeto.
           heading: Número de sprints ativos

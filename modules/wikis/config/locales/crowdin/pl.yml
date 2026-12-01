@@ -196,10 +196,10 @@ pl:
         all: Wszystkie strony wiki
         main: Główne strony wiki
       sub_pages_count:
-        one: "%{count} sub-page"
+        one: "%{count} podstrona"
         few: "%{count} podstrony"
         many: "%{count} podstron"
-        other: "%{count} podstron"
+        other: "%{count} podstrony"
     inline_wiki_page_dialog:
       title_add: Dodaj istniejącą stronę wiki
       title_create: Utwórz nową stronę wiki

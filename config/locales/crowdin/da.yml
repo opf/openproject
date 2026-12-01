@@ -1100,7 +1100,7 @@ da:
             priority_id:
               only_active_priorities_allowed: skal være aktiv.
             project_id:
-              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
+              descendants_would_cross_projects: 'kan ikke ændres: En eller flere underordnede ville blive tilbage i et andet projekt end deres overordnede, og det er ikke tilladt, når relationer mellem arbejdspakker på tværs af projekter er slået fra.'
             remaining_hours:
               cant_exceed_work: kan ikke være større end Arbejde.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: skal være tomt, når Arbejde er tomt, og % færdigt er 100 %.
@@ -1794,6 +1794,8 @@ da:
             title: Opret sprints
           JiraCreateUsersJob:
             title: Opret brugere
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Hent vedhæftede filer til arbejdspakker for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
@@ -8225,8 +8227,8 @@ da:
         other: Du kan ikke slette %{count} underliggende arbejdspakker, fordi du mangler de nødvendige tilladelser i %{projects}. De bevares, men alle hierarkiske relationer fjernes.
     bulk_move_dialog:
       descendants_choice:
-        heading: The selected work packages have descendants. Do you want to move them as well?
-        self_only_label: Move just the selected work packages
+        heading: De valgte arbejdspakker har underordnede arbejdspakker. Vil du også flytte dem?
+        self_only_label: Flyt kun de valgte arbejdspakker
     datepicker_modal:
       banner:
         description:
@@ -8442,16 +8444,16 @@ da:
       unsupported_for_multiple_projects: Flytning eller kopiering af flere arbejdspakker på én gang understøttes ikke for arbejdspakker fra flere projekter
     move_dialog:
       descendants_choice:
-        heading: This work package has descendants. Do you want to move them as well?
-        self_only_label: Move just this work package
+        heading: Arbejdspakken har underordnede arbejdspakker. Vil du også flytte dem?
+        self_only_label: Flyt kun denne arbejdspakke
     move_dialog_shared:
       descendants_choice:
-        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
-        title: Move all descendants too?
-        with_descendants_caption: Child work packages will also be moved to the new project.
-        with_descendants_label: Include all descendants
-      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
-      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
+        self_only_caption: De underordnede arbejdspakker bliver i deres nuværende projekt, men har stadig denne som overordnet.
+        title: Vil du også flytte alle underordnede?
+        with_descendants_caption: De underordnede arbejdspakker flyttes også til det nye projekt.
+        with_descendants_label: Medtag alle underordnede
+      permission_banner: Kun arbejdspakker, som du har tilladelse til at redigere, bliver flyttet. Andre bliver i det nuværende projekt.
+      same_project_required_notice: Relationer mellem arbejdspakker på tværs af projekter er slået fra, så alle underordnede flyttes med. Flytningen mislykkes, hvis du ikke har tilladelse til at flytte dem alle.
     sharing:
       missing_workflow_warning:
         link_message: Konfigurer arbejdsgangene under administration.

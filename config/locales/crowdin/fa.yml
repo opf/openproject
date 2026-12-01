@@ -1792,6 +1792,8 @@ fa:
             title: Create sprints
           JiraCreateUsersJob:
             title: ایجاد کاربران
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: دریافت پیوست‌های بسته‌های کاری «%{jira_project_name}»
           JiraFetchCustomFieldJob:

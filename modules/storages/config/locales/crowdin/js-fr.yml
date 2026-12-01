@@ -27,11 +27,11 @@ fr:
         select_all: Tout sélectionner
         selection:
           none: Sélectionner les fichiers à lier
-          one: Link %{count} file
+          one: Lier %{count} fichier
           other: Lier %{count} fichiers
         success_create:
-          one: Successfully created %{count} file link.
-          other: "%{count} liens de fichier ont été créés avec succès."
+          one: "%{count} lien de fichier a été créé."
+          other: "%{count} liens de fichiers ont été créés."
         tooltip:
           not_found: Impossible de trouver ce fichier.
           not_logged_in: Veuillez vous connecter au stockage pour accéder à ce fichier.

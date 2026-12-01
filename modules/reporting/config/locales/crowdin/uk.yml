@@ -49,7 +49,7 @@ uk:
       end_time: Час завершення
       start_time: Час початку
       title: Експорт звітів про витрати у форматі XLS
-    invalid_filters: 'The export could not be generated: %{errors}'
+    invalid_filters: 'Не вдалося сформувати експорт: %{errors}'
     timesheet:
       button: Експортувати табель обліку часу в PDF
       overview_per_user_day: 'Огляд: «Годин на користувача в день»'
@@ -58,13 +58,13 @@ uk:
       time: Час
       timesheet: Табель обліку часу
       title: Ваші табелі обліку часу, експортовані в PDF
-  filter_error_invalid_date: "%{filter}: %{value} is not a valid date."
-  filter_error_invalid_integer: "%{filter}: %{value} is not a valid integer."
+  filter_error_invalid_date: "%{filter}: %{value} — недійсна дата."
+  filter_error_invalid_integer: "%{filter}: %{value} не є цілим числом."
   filter_error_missing_values:
-    one: "%{filter} requires a value."
-    few: "%{filter} requires %{count} values."
-    many: "%{filter} requires %{count} values."
-    other: "%{filter} requires %{count} values."
+    one: Для фільтра «%{filter}» потрібно вказати значення.
+    few: Для фільтра «%{filter}» потрібно вказати %{count} значення.
+    many: Для фільтра «%{filter}» потрібно вказати %{count} значень.
+    other: Для фільтра «%{filter}» потрібно вказати %{count} значення.
   information_restricted_depending_on_permission: Залежно від ваших дозволів ця сторінка може містити обмежену інформацію.
   label_click_to_edit: Натисніть для редагування.
   label_closed: зачинено

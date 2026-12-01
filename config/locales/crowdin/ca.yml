@@ -1794,6 +1794,8 @@ ca:
             title: Crear sprints
           JiraCreateUsersJob:
             title: Crea usuaris
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Baixa els fitxers adjunts dels paquets de treball de «%{jira_project_name}»
           JiraFetchCustomFieldJob:
