@@ -103,26 +103,28 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
   end
 
   context "when another job adds the field to the type's form first" do
-    def add_custom_field(name, type:)
-      form = Type.find_by!(name: type).default_variant.form_configuration
-      form.custom_field_ids |= [WorkPackageCustomField.find_by!(name:).id]
-    end
+    let(:project) { Project.find_by!(identifier: jira_project_key) }
+    let(:type) { create(:type, name: "Task") }
+    let(:form) { create(:form_configuration) }
+    let(:variant) { create(:project_owned_type_variant, project:, type:, form_configuration: form) }
 
-    def form_groups_of(type)
-      Type.find_by!(name: type).default_variant.attribute_groups.map { |group| [group.key, group.attributes] }
+    before { create(:project_type, project:, type:, variant:) }
+
+    def form_groups
+      variant.reload.attribute_groups.map { |group| [group.key, group.attributes] }
     end
 
     it "sets the issue's value and leaves the form unchanged" do
       groups_from_other_job = nil
       as_concurrent_job(FormConfiguration) do
-        add_custom_field("CF String", type: "Task")
-        groups_from_other_job = form_groups_of("Task")
+        form.custom_field_ids |= [WorkPackageCustomField.find_by!(name: "CF String").id]
+        groups_from_other_job = form_groups
       end
 
       with_query_cache { create_work_packages }
 
       expect(cf_value("CF String")).to eq("my plain string value")
-      expect(form_groups_of("Task")).to eq(groups_from_other_job)
+      expect(form_groups).to eq(groups_from_other_job)
     end
   end
 end
