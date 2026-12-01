@@ -51,8 +51,13 @@ export class ApiV3QueryPaths extends ApiV3GettableResource<QueryResource> {
    * @param queryData
    */
   public parameterised(params:object):Observable<QueryResource> {
-    return this.halResourceService
-      .get<QueryResource>(this.path, params as HTTPClientParamMap);
+    return this
+      .halResourceService
+      .get<QueryResource>(this.path, {
+        ...params,
+        exclude: ["results/elements/@formattable", "results/elements/has_project_attributes"].join(",")
+      }
+    );
   }
 
   /**
