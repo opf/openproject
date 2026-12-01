@@ -1,0 +1,33 @@
+name: bundle audit
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - Gemfile
+      - Gemfile.lock
+      - Gemfile.modules
+      - modules/*/*.gemspec
+      - .bundler-audit.yml
+
+permissions: {}
+
+jobs:
+  bundle-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      BUNDLE_ONLY: bundle_audit
+    steps:
+      - name: 'Checkout repository'
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: 'Setup Ruby'
+        uses: ruby/setup-ruby@v1.343.0
+        with:
+          bundler-cache: true
+      - name: 'Bundle Audit'
+        run: bundle exec bundle-audit check --update

@@ -182,7 +182,7 @@ Each sprint now has its own report page, showing the sprint's status and dates, 
 
 The **burndown chart** has been reworked to make sprint progress easier to read. The new **burnup chart** additionally shows the sprint's scope as its own line, so you can see at a glance when work was added to or removed from a sprint. Scope changes are also reflected in the work package overview, including changes to story points.
 
-Under **Project settings → Backlogs**, you can choose the default unit for velocity, effort, and capacity: story points, work time estimate, or none. This setting affects both backlog cards and sprint report charts. If you select **None**, charts use the number of work packages instead, and some sprint report charts are not displayed.
+Under **Project settings → Backlogs**, you can choose the default unit for velocity, effort, and capacity: story points, estimated time, or none. This setting affects both backlog cards and sprint report charts. If you select **None**, charts use the number of work packages instead, and some sprint report charts are not displayed.
 
 > [!TIP]
 > **Reports are frozen once a sprint is completed.** Changing a work package's status, estimate, or sprint afterwards no longer affects the report. This keeps reports reliable for sprint reviews and for looking back over longer periods.
@@ -469,7 +469,7 @@ Read more: [My time user guide](../../user-guide/time-and-costs/my-time/#stack-v
 
 **[Project life cycle phases](../../user-guide/projects/project-home/project-life-cycle/)** now have a state: Open, In progress, or Completed. The state is set manually on the project overview and shows which phase is currently active. It does not change the phase dates.
 
-**[Weighted item lists](../../system-admin-guide/custom-fields/#weighted-item-list-custom-field-enterprise-add-on)** used as project attributes now support multiple selections. Calculated values can process them with the new MUL and COUNT functions, for example to score projects by several strategic reasons at once.
+**[Weighted item lists](../../system-admin-guide/custom-fields/#weighted-list-custom-field-enterprise-add-on)** used as project attributes now support multiple selections. Calculated values can process them with the new MUL and COUNT functions, for example to score projects by several strategic reasons at once.
 
 For projects following PMflex, **wiki pages** can now be included in artefact exports. In addition, the new **project hover card** and a redesigned project status badge make it easier to identify projects.
 
@@ -480,7 +480,7 @@ For administrators:
 - When deleting a role, OpenProject shows which members still use it.
 - Creating **OAuth applications** has been improved.
 
-Read more: [Project life cycle user guide](../../user-guide/projects/project-home/project-life-cycle/), [Weighted item list project attributes system admin guide](../../system-admin-guide/projects/project-attributes/#weighted-item-list-project-attribute-enterprise-add-on), [PM² and PMflex use case](../../use-cases/project-management-pm2-pmflex/), [Roles and permissions system admin guide](../../system-admin-guide/users-permissions/roles-permissions/)
+Read more: [Project life cycle user guide](../../user-guide/projects/project-home/project-life-cycle/), [Weighted item list project attributes system admin guide](../../system-admin-guide/projects/project-attributes/#weighted-list-project-attribute-enterprise-add-on), [PM² and PMflex use case](../../use-cases/project-management-pm2-pmflex/), [Roles and permissions system admin guide](../../system-admin-guide/users-permissions/roles-permissions/)
 
 #### Application redesign
 
@@ -504,6 +504,17 @@ Read more: [What's new user guide](../../user-guide/home/#whats-new), [Blog arti
 
 ## Important updates and breaking changes
 
+### PostgreSQL 18 and pgvector
+
+New packaged, all-in-one (AIO), and Docker Compose installations now default to PostgreSQL 18 with pgvector available. OpenProject handles extension creation during application migrations. Compose uses the `openproject/postgres` image, which is the official PostgreSQL image with pgvector added. AIO bundles only PostgreSQL 17 and 18; PostgreSQL 13 and 15 users must migrate before switching images.
+
+Existing databases are **not upgraded automatically**. Packaged installations retain their current database server. AIO now stops on a database-version mismatch instead of automatically selecting the older server; set `PGVERSION=17` to keep using PostgreSQL 17 data.
+
+Compose users must upgrade their database or retain both their current image and volume mount. Setting `POSTGRES_VERSION=17` alone is insufficient because PostgreSQL 18 uses a different container data layout. Existing databases do not require pgvector for this application update.
+
+Follow the [PostgreSQL 18 migration guide](../../installation-and-operations/misc/migration-to-postgresql18/) before updating. It includes backup, restore, pgvector activation, and stay-on-current-version instructions.
+
+Helm users should pin their current PostgreSQL image repository and complete tag, including a PostgreSQL 17 tag if that is their running major version. Do not replace the Bitnami image with an upstream pgvector image in the existing chart.
 OpenProject 18.0 introduces changes to existing configuration options, administration terminology, and certain technical interfaces. While many improvements are available immediately after upgrading, some changes may require administrators to review their configurations or update existing integrations. We recommend reviewing the following information before upgrading, particularly if your organization uses project-specific work package configurations, the Jira Migrator, or integrations with the OpenProject API.
 
 ### Migration of project-specific work package configurations to type variants
@@ -516,7 +527,7 @@ Read more: [Work package types system admin guide](../../system-admin-guide/mana
 
 With OpenProject 18.0, every work package status belongs to a category: To-do, In progress, or Closed. During the upgrade, closed statuses are assigned to the Closed category automatically. All other statuses remain without a category until an administrator assigns one. A system message reminds administrators to complete this setup.
 
-Read more: [Work package status system admin guide](../../system-admin-guide/manage-work-packages/work-package-status/)
+Read more: [Work package statuses system admin guide](../../system-admin-guide/manage-work-packages/work-package-statuses/)
 
 ### Jira Migrator: changed import of Resolution fields
 
@@ -652,7 +663,7 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Labels for work package table + exports + Gantt charts \[[#79953](https://community.openproject.org/wp/79953)\]
 - Feature: Support labels in work package operations (copy + move + bulk edit) \[[#79962](https://community.openproject.org/wp/79962)\]
 - Feature: Support labels in journal-based operations (activity + baseline) \[[#79963](https://community.openproject.org/wp/79963)\]
-- Feature: Suport labels in auto-generated subjects \[[#79964](https://community.openproject.org/wp/79964)\]
+- Feature: Support labels in auto-generated subjects \[[#79964](https://community.openproject.org/wp/79964)\]
 - Feature: Labels administration \[[#79965](https://community.openproject.org/wp/79965)\]
 - Feature: Labels for MCP server \[[#79971](https://community.openproject.org/wp/79971)\]
 - Feature: Enable advanced table support in BlockNote on documents \[[#81052](https://community.openproject.org/wp/81052)\]
@@ -678,9 +689,9 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Split screen nav bar: add a fading background to the right-side actions \[[#57524](https://community.openproject.org/wp/57524)\]
 - Feature: WorkPackage split screen should go full height like in the notification center (by removing uiRouter) \[[#67012](https://community.openproject.org/wp/67012)\]
 - Feature: Migrate and cleanup blocks on the Homepage \[[#67340](https://community.openproject.org/wp/67340)\]
-- Feature: Harmonise phrasing and icons for Copy, Copy to URL and Duplicate actions \[[#68824](https://community.openproject.org/wp/68824)\]
+- Feature: Harmonize phrasing and icons for Copy, Copy to URL and Duplicate actions \[[#68824](https://community.openproject.org/wp/68824)\]
 - Feature: Primerise the user settings page in the administration \[[#73151](https://community.openproject.org/wp/73151)\]
-- Feature: Harmonise user data in WP auto completer \[[#78556](https://community.openproject.org/wp/78556)\]
+- Feature: Harmonize user data in WP auto completer \[[#78556](https://community.openproject.org/wp/78556)\]
 - Feature: Provide accessible descriptions for dashboard widgets containing charts \[[#80033](https://community.openproject.org/wp/80033)\]
 - Feature: Make selection and existing context actions in the Work Packages table fully accessible to keyboard and assistive-technology users \[[#80153](https://community.openproject.org/wp/80153)\]
 - Feature: Primerize announcement page \[[#80344](https://community.openproject.org/wp/80344)\]
@@ -733,7 +744,7 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Add full text search for meeting minutes \[[#49490](https://community.openproject.org/wp/49490)\]
 - Feature: Try and match sections when moving an agenda item to the next meeting \[[#80932](https://community.openproject.org/wp/80932)\]
 - Feature: Update the meeting status labels to use the new muted style \[[#81122](https://community.openproject.org/wp/81122)\]
-- Feature: Allow splitting one agenda item into multiple slides using a seperator \[[#81164](https://community.openproject.org/wp/81164)\]
+- Feature: Allow splitting one agenda item into multiple slides using a separator \[[#81164](https://community.openproject.org/wp/81164)\]
 - Feature: Reorder sidebar sections \[[#81765](https://community.openproject.org/wp/81765)\]
 - Feature: Change text in success message after requesting quote in Enterprise cloud \[[#35847](https://community.openproject.org/wp/35847)\]
 - Feature: When deleting a role, show which members are still using it \[[#36834](https://community.openproject.org/wp/36834)\]
@@ -743,7 +754,7 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: All open view with default sort order to show the latest on top (ID descending) \[[#57962](https://community.openproject.org/wp/57962)\]
 - Feature: Dark mode: Improve visibility of relations in Gantt chart \[[#61478](https://community.openproject.org/wp/61478)\]
 - Feature: Relocate administration of custom fields for work packages \[[#62183](https://community.openproject.org/wp/62183)\]
-- Feature: Improve and modernise the login screen / dropdown \[[#63849](https://community.openproject.org/wp/63849)\]
+- Feature: Improve and modernize the login screen / dropdown \[[#63849](https://community.openproject.org/wp/63849)\]
 - Feature: Filter for status of past meetings \[[#64232](https://community.openproject.org/wp/64232)\]
 - Feature: Built-in types that are available in all installations \[[#66428](https://community.openproject.org/wp/66428)\]
 - Feature: Display full work package name for column titles on boards \[[#66468](https://community.openproject.org/wp/66468)\]
@@ -803,12 +814,12 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Bugfix: Sprint report automatically opens when we move a wp to a sprint if sprint report was previously opened \[[#80946](https://community.openproject.org/wp/80946)\]
 - Bugfix: Sprint report: reference dates are missing on View all link \[[#81170](https://community.openproject.org/wp/81170)\]
 - Bugfix: Remove grey background in project phase date input fields. \[[#81429](https://community.openproject.org/wp/81429)\]
-- Bugfix: Work Pacakges graph widget switches to decimal scale with a few work packages. \[[#82036](https://community.openproject.org/wp/82036)\]
+- Bugfix: Work packages graph widget switches to decimal scale with a few work packages. \[[#82036](https://community.openproject.org/wp/82036)\]
 - Bugfix: Velocity chart: information are incorrect when sprint is In planning mode \[[#82411](https://community.openproject.org/wp/82411)\]
 - Bugfix: Sprint report initially planned is incorrect when sprint finished with incomplete work packages. \[[#82432](https://community.openproject.org/wp/82432)\]
 - Bugfix: Velocity chart: story points are not bolded on two places \[[#82443](https://community.openproject.org/wp/82443)\]
 - Bugfix: Sprint reporting: when sprint is in planning and starts today, reports show wrong number of wps \[[#82480](https://community.openproject.org/wp/82480)\]
-- Bugfix: Velocity chart is hidden when the sprint doesn&#39;t have dates, unlike other reports that do show with blansklates \[[#82507](https://community.openproject.org/wp/82507)\]
+- Bugfix: Velocity chart is hidden when the sprint doesn&#39;t have dates, unlike other reports that do show with blankslates \[[#82507](https://community.openproject.org/wp/82507)\]
 - Bugfix: Fix description of tools so that LLM understand that filters can be an array of IDs \[[#75407](https://community.openproject.org/wp/75407)\]
 - Bugfix: Position of extra actions relative to the SubHeader \[[#80397](https://community.openproject.org/wp/80397)\]
 - Bugfix: Rename Text transform actions to Text actions in the administration \[[#80893](https://community.openproject.org/wp/80893)\]
@@ -819,7 +830,7 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Bugfix: Wrong banner on project variant form page \[[#82227](https://community.openproject.org/wp/82227)\]
 - Bugfix: Accumulation of labels of type/variant form wizard step look stuffy on regular sized screens \[[#82248](https://community.openproject.org/wp/82248)\]
 - Bugfix: In read-only workflow table, the status blankslate is weird \[[#82285](https://community.openproject.org/wp/82285)\]
-- Bugfix: Unable to close dropdown for required custom fields (execpt for clicking anywhere else) \[[#80062](https://community.openproject.org/wp/80062)\]
+- Bugfix: Unable to close dropdown for required custom fields (except for clicking anywhere else) \[[#80062](https://community.openproject.org/wp/80062)\]
 - Bugfix: Documents: In create work package modal, automatic subject placeholder text is cut off on small screens \[[#80569](https://community.openproject.org/wp/80569)\]
 - Bugfix: Translations missing after repo &amp; Crowdin move \[[#81662](https://community.openproject.org/wp/81662)\]
 - Bugfix: Wrong selection when /wp is called between work package link cards \[[#81980](https://community.openproject.org/wp/81980)\]
@@ -834,7 +845,7 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Bugfix: &quot;Changes were retracted&quot; info should not have a &#39;edit&#39; option \[[#66118](https://community.openproject.org/wp/66118)\]
 - Bugfix: Updating a document title does not update the browser page title \[[#77618](https://community.openproject.org/wp/77618)\]
 - Bugfix: Searching for a project by its identifier in the project selector or filter should find the correct result \[[#78292](https://community.openproject.org/wp/78292)\]
-- Bugfix: Project identifier field does not autocapitalise input \[[#78435](https://community.openproject.org/wp/78435)\]
+- Bugfix: Project identifier field does not autocapitalize input \[[#78435](https://community.openproject.org/wp/78435)\]
 - Bugfix: Unable to add emoji reactions to/open the action menu for activity comments sometimes \[[#80079](https://community.openproject.org/wp/80079)\]
 - Bugfix: PDF export WorkPackages::ExportJob#perform : undefined method &#39;version&#39; for an instance of WorkPackage \[[#80056](https://community.openproject.org/wp/80056)\]
 - Bugfix: IntegerOutOf64BitRange on GET::API::V3::WorkPackages::WorkPackagesAPI#/work\_packages/ \[[#80938](https://community.openproject.org/wp/80938)\]
@@ -846,7 +857,7 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Bugfix: Cost report opens with preselected work package filter everywhere (once it was opened from Estimates and time section) \[[#51853](https://community.openproject.org/wp/51853)\]
 - Bugfix: Moving a WorkPackage from one Project to another does not update the user&#39;s hourly rate \[[#79968](https://community.openproject.org/wp/79968)\]
 - Bugfix: No hint when using a user in a budget and no rate is set up \[[#80065](https://community.openproject.org/wp/80065)\]
-- Bugfix: \[Accessibility\] Colour blind users cannot distinguis the overview graph bars \[[#64237](https://community.openproject.org/wp/64237)\]
+- Bugfix: \[Accessibility\] Color blind users cannot distinguish the overview graph bars \[[#64237](https://community.openproject.org/wp/64237)\]
 - Bugfix: \[Accessibility\] Card should be saved when leaving focus \[[#64238](https://community.openproject.org/wp/64238)\]
 - Bugfix: Unnecessary loading indicator and success message on going from team planner to work packages list \[[#76534](https://community.openproject.org/wp/76534)\]
 - Bugfix: Updating the &#39;Custom touch icon&#39; actually update the &#39;Custom favicon&#39; \[[#79757](https://community.openproject.org/wp/79757)\]

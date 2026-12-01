@@ -40,7 +40,7 @@ es:
       label_new_provider: New %{provider_type} provider
       label_provider: Repository provider
       menu: Repositorios
-      open_provider: Abierta
+      open_provider: Abrir
       regenerate_webhook_secret_dialog_component:
         confirm_button: Regenerate secret
         description: The current webhook secret will stop working immediately. You have to enter the new secret in all webhooks of this provider.
@@ -89,27 +89,27 @@ es:
       created_by: Created by %{name}.
       empty_message: "<empty commit message>"
     git_snippets_dialog_component:
-      branch_name: Nombre de la sucursal
-      commit_message: Commit mensaje
+      branch_name: Nombre de rama
+      commit_message: Mensaje de confirmación
       copy_branch_name: Copy branch name
       copy_commit_message: Copy commit message
       copy_create_branch_command: Copy command to create a branch with empty commit
-      create_branch_with_empty_commit: Crear rama con commit vacío
+      create_branch_with_empty_commit: Crear rama con confirmación vacía
       title: Git quick snippets
     gitlab:
-      issue_closed_referenced_comment: "**Incidencia cerrada:** La incidencia %{issue_number} [%{issue_title}](%{issue_url}) para [%{repository}](%{repository_url}) ha sido cerrada por [%{gitlab_user}](%{gitlab_user_url}).\n"
-      issue_opened_referenced_comment: "**Incidencia abierta:** La incidencia %{issue_number} [%{issue_title}](%{issue_url}) para [%{repository}](%{repository_url}) ha sido abierta por [%{gitlab_user}](%{gitlab_user_url}).\n"
-      issue_reopened_referenced_comment: "**Incidencia reabierta:** La incidencia %{issue_number} [%{issue_title}](%{issue_url}) para [%{repository}](%{repository_url}) ha sido reabierta por [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_closed_comment: "**MR cerrada:** la solicitud de fusión %{mr_number} [%{mr_title}](%{mr_url}) para [%{repository}](%{repository_url}) ha sido cerrada por [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_merged_comment: "**MR fusionada:** La solicitud de fusión %{mr_number} [%{mr_title}](%{mr_url}) para [%{repository}](%{repository_url}) ha sido fusionada por [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_opened_comment: "**MR abierta:** La solicitud de fusión %{mr_number} [%{mr_title}](%{mr_url}) para [%{repository}](%{repository_url}) ha sido abierta por [%{gitlab_user}](%{gitlab_user_url}).\n"
-      merge_request_reopened_comment: "**MR reabierta:** La solicitud de fusión %{mr_number} [%{mr_title}](%{mr_url}) para [%{repository}](%{repository_url}) ha sido reabierta por [%{gitlab_user}](%{gitlab_user_url}).\n"
+      issue_closed_referenced_comment: "**Incidencia cerrada:** [%{gitlab_user}](%{gitlab_user_url}) ha cerrado la incidencia %{issue_number} [%{issue_title}](%{issue_url}) para [%{repository}](%{repository_url}).\n"
+      issue_opened_referenced_comment: "**Incidencia abierta:** [%{gitlab_user}](%{gitlab_user_url}) ha abirto la incidencia %{issue_number} [%{issue_title}](%{issue_url}) para [%{repository}](%{repository_url}).\n"
+      issue_reopened_referenced_comment: "**Incidencia reabierta:** [%{gitlab_user}](%{gitlab_user_url}) ha reabierto la incidencia %{issue_number} [%{issue_title}](%{issue_url}) para [%{repository}](%{repository_url}).\n"
+      merge_request_closed_comment: "**MR cerrada:** [%{gitlab_user}](%{gitlab_user_url}) ha cerrado la solicitud de fusión %{mr_number} [%{mr_title}](%{mr_url}) para [%{repository}](%{repository_url}).\n"
+      merge_request_merged_comment: "**MR fusionada:** [%{gitlab_user}](%{gitlab_user_url}) ha fusionaod la solicitud de fusión %{mr_number} [%{mr_title}](%{mr_url}) para [%{repository}](%{repository_url}).\n"
+      merge_request_opened_comment: "**MR abierta:** [%{gitlab_user}](%{gitlab_user_url}) ha reabierto la solicitud de fusión %{mr_number} [%{mr_title}](%{mr_url}) para [%{repository}](%{repository_url}).\n"
+      merge_request_reopened_comment: "**MR reabierta:** [%{gitlab_user}](%{gitlab_user_url}) ha reabirto la solicitud de fusión %{mr_number} [%{mr_title}](%{mr_url}) para [%{repository}](%{repository_url}).\n"
       note_commit_referenced_comment: "**Referenciado en Commit:** [%{gitlab_user}](%{gitlab_user_url}) hizo referencia a este WP en una Commit Note [%{commit_id}](%{commit_url}) en [%{repository}](%{repository_url}): %{commit_note}\n"
       note_issue_commented_comment: "**Comentado en incidencia:** [%{gitlab_user}](%{gitlab_user_url}) comentó este WP en la Incidencia %{issue_number} [%{issue_title}](%{issue_url}) en [%{repository}](%{repository_url}): %{issue_note}\n"
       note_issue_referenced_comment: "**Referenciado en incidencia:** [%{gitlab_user}](%{gitlab_user_url}) hizo referencia a este WP en la Incidencia %{issue_number} [%{issue_title}](%{issue_url}) en [%{repository}](%{repository_url}): %{issue_note}\n"
       note_mr_commented_comment: "**Comentado en MR:** [%{gitlab_user}](%{gitlab_user_url}) comentó este WP en la solicitud de fusión %{mr_number} [%{mr_title}](%{mr_url}) sobre [%{repository}](%{repository_url}): %{mr_note}\n"
       note_mr_referenced_comment: "**Referenciado en MR:** [%{gitlab_user}](%{gitlab_user_url}) hizo referencia a este WP en la solicitud de fusión %{mr_number} [%{mr_title}](%{mr_url}) en [%{repository}](%{repository_url}): %{mr_note}\n"
-      note_snippet_referenced_comment: "**Referenced in Snippet:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in Snippet %{snippet_number} [%{snippet_title}](%{snippet_url}) on [%{repository}](%{repository_url}): %{snippet_note} %{commit_note} %{commit_note}\n"
+      note_snippet_referenced_comment: "**Referenced in Snippet:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in Snippet %{snippet_number} [%{snippet_title}](%{snippet_url}) on [%{repository}](%{repository_url}): %{snippet_note}\n"
       push_single_commit_comment_with_ref: "**Enviado en %{reference}:** [%{gitlab_user}](%{gitlab_user_url}) envió [%{commit_number}](%{commit_url}) a [%{repository}](%{repository_url}) a las %{commit_timestamp}: %{commit_note}\n"
     issue_component:
       states:
@@ -127,16 +127,16 @@ es:
         pending: Pendiente
         preparing: Preparing
         running: En ejecución
-        scheduled: Programada
+        scheduled: Programado
         skipped: Omitido
         success: Success
         waiting_for_callback: Waiting for callback
         waiting_for_resource: Waiting for resource
       states:
-        closed: Cerrada
+        closed: Cerrado
         locked: Bloqueado
         merged: Merged
-        opened: Abierta
+        opened: Abierto
       updated_at: Updated on %{date_time}.
       updated_by: Last updated by %{name}.
     provider_types:

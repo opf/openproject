@@ -148,7 +148,7 @@ Automations in OpenProject let you configure buttons that apply predefined chang
 **More information on automations in OpenProject**
 
 - [Watch a short video showing how automations work](../system-admin-guide/manage-work-packages/work-package-automations/).
-- [Read this guide on how to create automations](../system-admin-guide/manage-work-packages/work-package-automations/#create-automations).
+- [Read this guide on how to create automations](../system-admin-guide/manage-work-packages/work-package-automations/#create-an-automation).
 - [Read this blog article on how to create an intelligent workflow with custom action - explained with an example](https://www.openproject.org/blog/customize-workflows/).
 
 ### Custom field
@@ -208,7 +208,7 @@ Filters are essential for task and project management in OpenProject. You have s
 
 ### Forum
 
-A forum in OpenProject is defined as a module used to display forums and forum messages. The module has to be activated in the [project settings](#project-settings) by a project admin and a forum has to be created in the forums tab in the project settings to be displayed in the side navigation. [Read more about forums in OpenProject](../user-guide/forums/).
+A forum in OpenProject is defined as a module used to display forums and their topics. The module has to be activated in the [project settings](#project-settings) by a project admin to be displayed in the side navigation. [Read more about forums in OpenProject](../user-guide/forums/).
 
 ## G
 
@@ -523,7 +523,7 @@ A sprint is a time-boxed iteration used in agile project management to plan and 
 
 ### Story points
 
-Story points is a term known in Scrum. They are defined as numbers assigned to a [work package](#work-package) used to estimate (relatively) the size of the work. In OpenProject, you can add story points to work packages. [Read how to work with story points in OpenProject](../user-guide/backlogs-scrum/#story-points).
+Story points is a term known in Scrum. They are defined as numbers assigned to a [work package](#work-package) used to estimate (relatively) the size of the work. In OpenProject, you can add story points to work packages. [Read how to work with story points in OpenProject](../user-guide/backlogs-scrum/#effort-estimation).
 
 ## T
 
@@ -567,9 +567,9 @@ Versions in OpenProject are used to group and organize work packages, for exampl
 
 In OpenProject, a watcher is a [user](#user) who receives [notifications](#notifications) about updates or changes to a specific [work package](#work-package), even if they are not the assignee or the accountable. Watching a work package helps users stay informed about its progress, comments, or status changes without actively participating in the task. Users can choose to watch a work package themselves or be added as watchers by other project members with sufficient permissions.
 
-### Weighted item list
+### Weighted list
 
-In OpenProject, a Weighted item list can be used both as a [custom field](#custom-field) and as a [project attribute](#project-attribute) and is available as an [Enterprise add-on](#enterprise-add-on). It allows adding items as a hierarchy, together with underlying numerical values. This can be helpful for project evaluation, but also used for other purposes.
+In OpenProject, a Weighted list can be used both as a [custom field](#custom-field) and as a [project attribute](#project-attribute) and is available as an [Enterprise add-on](#enterprise-add-on). It allows adding values as a hierarchy, together with underlying numerical values. This can be helpful for project evaluation, but also used for other purposes.
 
 ### Widget
 

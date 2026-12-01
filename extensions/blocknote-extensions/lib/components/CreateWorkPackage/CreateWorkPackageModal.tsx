@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { AlertIcon, SyncIcon } from '@primer/octicons-react';
 import type { WorkPackage } from '../../openProjectTypes';
 import { useColors } from '../../services/colors';
-import { linkToNewWorkPackage } from '../../services/openProjectApi';
+import { linkToNewWorkPackage } from '../../services/openProjectApi/workPackages';
 import { projectIdFromHref } from '../../utils/id';
 import { dependencyOf, writable } from './formSchema';
 import type { FormField } from './formSchema';
@@ -118,6 +118,8 @@ export const CreateWorkPackageModal = ({ anchorEl, initialSubject, onCreated, on
       onCancel={onCancel}
     >
       <Form
+        // flatpickr steps its minute input by 5, so the browser would reject other minutes and block the submit.
+        noValidate
         onSubmit={(event) => {
           event.preventDefault();
           if (!submitEnabled) return;

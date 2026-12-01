@@ -1,6 +1,6 @@
 {
   "name": "@openproject/blocknote-extensions",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Extensions for BlockNote for integrating with OpenProject",
   "license": "GPL-3.0-only",
   "repository": {
@@ -84,8 +84,9 @@
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.12.0",
     "jsdom": "^30.1.1",
-    "msw": "^2.15.0",
+    "msw": "^3.0.2",
     "playwright": "^1.63.0",
+    "prosemirror-gapcursor": "^1.4.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "typescript": "~6.0.3",

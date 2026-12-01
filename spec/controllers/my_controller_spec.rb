@@ -317,19 +317,27 @@ RSpec.describe MyController do
   end
 
   describe "updating custom field values" do
-    let!(:editable_cf) { create(:user_custom_field, :string, editable: true) }
-    let!(:readonly_cf) { create(:user_custom_field, :string, editable: false) }
+    let!(:editable_cf) { create(:user_custom_field, :string, user_self_editable: true) }
+    let!(:readonly_cf) { create(:user_custom_field, :string, user_self_editable: false) }
 
-    it "persists editable custom fields but ignores non-editable ones" do
+    it "persists editable custom fields" do
       as_logged_in_user user do
         patch :update_settings, params: {
-          user: { custom_field_values: { editable_cf.id.to_s => "ok",
-                                         readonly_cf.id.to_s => "tampered" } }
+          user: { custom_field_values: { editable_cf.id.to_s => "ok" } }
         }
       end
 
       expect(user.reload.custom_value_for(editable_cf)&.value).to eq "ok"
-      expect(user.custom_value_for(readonly_cf)&.value).to be_blank
+    end
+
+    it "does not persist non-editable custom fields" do
+      as_logged_in_user user do
+        patch :update_settings, params: {
+          user: { custom_field_values: { readonly_cf.id.to_s => "tampered" } }
+        }
+      end
+
+      expect(user.reload.custom_value_for(readonly_cf)&.value).to be_blank
     end
   end
 
