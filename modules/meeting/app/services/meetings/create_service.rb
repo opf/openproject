@@ -56,7 +56,7 @@ module Meetings
 
     def create_backlog(meeting)
       MeetingSections::CreateService
-        .new(user: user)
+        .new(user:, contract_class: MeetingSections::CreateBacklogContract)
         .call(
           {
             meeting_id: meeting.id,
