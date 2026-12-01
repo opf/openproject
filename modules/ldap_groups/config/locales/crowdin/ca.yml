@@ -3,15 +3,15 @@ ca:
   activerecord:
     attributes:
       ldap_groups/synchronized_filter:
-        auth_source: Auth source
+        auth_source: Font d'autenticació
         base_dn: Base de cerca DN
         filter_string: Filtre LDAP
         group_name_attribute: Atribut de nom de grup
         ldap_auth_source: Connexió LDAP
-        member_lookup_attribute: Group member attribute
+        member_lookup_attribute: Atribut de membre del grup
         sync_users: Usuaris sincronitzats
       ldap_groups/synchronized_group:
-        auth_source: Auth source
+        auth_source: Font d'autenticació
         dn: DN
         ldap_auth_source: Connexió LDAP
         sync_users: Usuaris sincronitzats
@@ -23,20 +23,20 @@ ca:
             '
     models:
       ldap_groups/synchronized_filter:
-        one: LDAP Group synchronization filter
-        other: LDAP Group synchronization filters
+        one: Filtre de sincronització de grups LDAP
+        other: Filtres de sincronització de grups LDAP
       ldap_groups/synchronized_group:
-        one: Synchronized LDAP group
-        other: Synchronized LDAP groups
+        one: Grup LDAP sincronitzat
+        other: Grups LDAP sincronitzats
   ee:
     upsell:
       ldap_groups:
-        description: Synchronize LDAP groups with OpenProject groups to manage users, change their permissions and facilitate user management across groups.
+        description: Sincronitzeu grups LDAP amb grups d'OpenProject per gestionar usuaris, canviar-ne els permisos i facilitar la gestió d'usuaris entre grups.
         title: Sincronització de grup LDAP
   ldap_groups:
     label_group_key: Filtre clau de grup LDAP
     label_menu_item: Sincronització de grup LDAP
-    label_synchronize: Discover LDAP groups
+    label_synchronize: Descobreix grups LDAP
     settings:
       name_attribute: Atribut de nom de grup LDAP
       name_attribute_text: L'atribut LDAP utilitzat per nomenar el grup d'OpenProject quan s'ha creat a través d'un filtre
@@ -44,21 +44,21 @@ ca:
       add_new: Afegeix sincronització del filtre LDAP
       destroy:
         confirmation: Si continues, el filtre de sincronització %{name} i tots els grups %{groups_count} creats seran eliminats.
-        heading: Remove synchronized filter %{name}?
+        heading: Voleu eliminar el filtre sincronitzat %{name}?
         removed_groups: 'Alerta: Aquest eliminarà els següents grups d''OpenProject i l''eliminarà de tots els projectes!'
         title: Elimina el filtre de sincronització %{name}
-        verification_html: Enter the filter name %{name} to verify the deletion.
+        verification_html: Introduïu el nom del filtre %{name} per confirmar la supressió.
       form:
         base_dn_text: 'Afegeix la base de cerca DN per utilitzar aquest filtre. Ha d''estar dins de la base DN de la connexió LDAP seleccionada. Deixa aquest camp buit per reutilitzar la base DN de la connexió.
 
           '
         filter_string_text: Afegeix el filtre LDAP RFC4515 que retorna els grups en el teu LDAP per sincronitzar amb OpenProject.
         group_name_attribute_text: Afegeix l'atribut del grup LDAP utilitzat per a la configuració del nom de grup d'OpenProject.
-        member_lookup_attribute_text: 'Leave empty to use the default reverse lookup: OpenProject searches for users whose memberOf attribute matches the group DN. This requires the memberOf attribute to be present on user entries (Active Directory, OpenLDAP with memberof overlay). Set this to the attribute name on group entries that lists member DNs to use forward lookup instead. Examples: "uniqueMember" (groupOfUniqueNames), "member" (groupOfNames). Use this for LDAP servers that do not maintain the memberOf attribute on user entries.
+        member_lookup_attribute_text: 'Deixeu-lo en blanc per fer servir la cerca inversa per defecte: OpenProject cerca els usuaris amb un atribut memberOf que coincideixi amb el DN del grup. Cal que l''atribut memberOf sigui present a les entrades d''usuari (Active Directory, OpenLDAP amb la superposició memberof). Per fer servir la cerca directa, introduïu-hi el nom de l''atribut de les entrades de grup que llista els DN dels membres. Exemples: «uniqueMember» (groupOfUniqueNames), «member» (groupOfNames). Feu-ho servir en servidors LDAP que no mantenen l''atribut memberOf a les entrades d''usuari.
 
           '
       label_n_groups_found:
-        one: 1 grup trobat a través del filtre
+        one: "%{count} grup trobat pel filtre"
         other: "%{count} grups trobats a través del filtre"
         zero: No s'ha trobat cap grup a través del filtre
       plural: Filtres de sincronització de grup LDAP
@@ -67,8 +67,8 @@ ca:
       add_new: Afegeix grup de sincronització LDAP
       destroy:
         confirmation: Si continues, el grup de sincronització %{name} i tots els %{users_count} usuaris sincronitzats seran eliminats.
-        heading: Remove synchronized group %{name}?
-        info: The OpenProject group itself and members added outside this LDAP synchronization will not be removed.
+        heading: Voleu eliminar el grup sincronitzat %{name}?
+        info: No s'eliminaran ni el grup d'OpenProject ni els membres que s'hi hagin afegit fora d'aquesta sincronització LDAP.
         title: Elimina el grup de sincronització %{name}
       form:
         auth_source_text: Selecciona quina connexió LDAP s'ha d'utilitzar.
@@ -78,22 +78,22 @@ ca:
 
           '
       help_text_html: |
-        This module allows you to set up a synchronization between LDAP and OpenProject groups.
+        Aquest mòdul permet configurar una sincronització entre els grups de LDAP i els d'OpenProject.
         <br/>
-        By default, OpenProject uses <strong>reverse lookup</strong>: it searches for users whose <em>memberOf</em> attribute matches the group DN.
-        This requires the <em>memberOf</em> attribute to be present on user entries (Active Directory, OpenLDAP with memberof overlay).
+        Per defecte, OpenProject fa servir la <strong>cerca inversa</strong>: cerca els usuaris amb un atribut <em>memberOf</em> que coincideixi amb el DN del grup.
+        Cal que l'atribut <em>memberOf</em> sigui present a les entrades d'usuari (Active Directory, OpenLDAP amb la superposició memberof).
         <br/>
-        If your LDAP server does not maintain <em>memberOf</em> on user entries (e.g. it uses <em>groupOfUniqueNames</em> with <em>uniqueMember</em>),
-        you can configure <strong>forward lookup</strong> by setting the <em>Group member attribute</em> on the synchronization filter.
+        Si el vostre servidor LDAP no manté <em>memberOf</em> a les entrades d'usuari (p. ex., si fa servir <em>groupOfUniqueNames</em> amb <em>uniqueMember</em>),
+        podeu configurar la <strong>cerca directa</strong> definint l'<em>Atribut de membre del grup</em> al filtre de sincronització.
         <br/>
-        Groups are synchronized hourly through a cron job.
-        [Please see our documentation on this topic](docs_url).
+        Els grups se sincronitzen cada hora mitjançant una tasca cron.
+        [Consulteu la nostra documentació sobre aquest tema](docs_url).
       no_members: Aquest grup no té membres de sincronització encara.
       no_results: No s'ha trobat cap sincronització de grups.
       plural: Grups LDAP sincronitzats
       singular: Grup LDAP sincronitzat
       upsell:
-        description: Beneficiat de la sincronització de grups LDAP per administrar usuaris, cambiar permisos i facilitar l'administració d'usuaris entre grups.
+        description: Aprofiteu els grups LDAP sincronitzats per gestionar usuaris, canviar-ne els permisos i facilitar la gestió d'usuaris entre grups.
   plugin_openproject_ldap_groups:
-    description: Synchronization of LDAP group memberships.
-    name: OpenProject LDAP groups
+    description: Sincronització de la pertinença a grups LDAP.
+    name: Grups LDAP d'OpenProject
