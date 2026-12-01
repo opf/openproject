@@ -123,9 +123,8 @@ en:
         heading: "Delete %{title}?"
         title: "Delete inference provider"
         use: "%{use} (%{model})"
-      dialog:
-        edit_title: "Edit \"%{title}\""
-        new_title: "New inference provider"
+      edit:
+        description: "Change the display name, API format or key. To use another server, create a new provider."
       form:
         api_format_caption: "Which API the server speaks. Choose OpenAI for most gateways and self-hosted servers."
         api_format_caption_stored: "Which API the server speaks. After changing it, refresh the model list on the Models tab."
@@ -134,8 +133,11 @@ en:
         api_key_caption_stored: "The stored key, masked. Clear the field to remove it, or enter a new one to replace it."
         base_url_caption: "The base URL of the server, for example https://example.com/v1."
         base_url_caption_locked: "To use another server, create a new provider."
+        save_anyway: "Save anyway"
         server_description: "Connect OpenProject to a server that speaks the %{api_format} API, so AI features can use it. The host URL below decides which server that is."
         title_caption: "Leave blank to use a default for the server."
+        unverified_warning: "%{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers."
+        validate_and_save: "Validate and save"
       health:
         caption: "Health"
         checking_models: "Checking models…"
@@ -152,6 +154,9 @@ en:
         delete: "Delete"
         results: "Results"
         run_health_check: "Run health check"
+      new:
+        description: "Add another LLM server that AI features can use."
+        title: "New inference provider"
     semantic_indexes:
       activate:
         body_html: "Semantic search will use <b>%{title}</b> immediately."

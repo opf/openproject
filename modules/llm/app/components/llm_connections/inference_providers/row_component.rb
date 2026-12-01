@@ -120,8 +120,7 @@ module LlmConnections
         menu.with_item(
           label: I18n.t(:button_edit),
           tag: :a,
-          href: edit_dialog_inference_provider_path(inference_provider),
-          content_arguments: { data: { controller: "async-dialog" } }
+          href: edit_inference_provider_path(inference_provider)
         ) do |item|
           item.with_leading_visual_icon(icon: :pencil)
         end

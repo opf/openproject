@@ -33,14 +33,12 @@ Rails.application.routes.draw do
       post :setup
     end
 
-    resources :inference_providers, only: %i[create update destroy], controller: "admin/inference_providers" do
+    resources :inference_providers, only: %i[new create edit update destroy], controller: "admin/inference_providers" do
       collection do
-        get :new_dialog, defaults: { format: :turbo_stream }
         get :status, defaults: { format: :turbo_stream }
       end
 
       member do
-        get :edit_dialog, defaults: { format: :turbo_stream }
         get :deletion_dialog, defaults: { format: :turbo_stream }
       end
 

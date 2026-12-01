@@ -58,6 +58,16 @@ class InferenceProvider < ApplicationRecord
 
   def in_use? = models_in_use.exists?
 
+  def may_save_unverified? = persisted? && !in_use?
+
+  # Like deep_health_check, these describe one save and not the provider: the
+  # form sets save_unverified, the server probe sets probe_failed.
+  attr_accessor :save_unverified, :probe_failed
+
+  def save_unverified? = ActiveModel::Type::Boolean.new.cast(save_unverified).present?
+
+  def probe_failed? = probe_failed == true
+
   def uses
     models_in_use.flat_map do |llm_model|
       llm_model.uses.map { |use| I18n.t("admin.inference_providers.destroy.use", use:, model: llm_model.name) }

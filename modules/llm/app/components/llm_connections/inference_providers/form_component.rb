@@ -31,14 +31,17 @@ module LlmConnections
   module InferenceProviders
     class FormComponent < ApplicationComponent
       include OpPrimer::ComponentHelpers
+      include OpPrimer::FormHelpers
       include OpTurbo::Streamable
-
-      FORM_ID = "llm-inference-provider-form"
 
       private
 
       def wrapper_data
-        { controller: "llm--connection-form show-when-value-selected", test_selector: "llm-inference-provider--form" }
+        {
+          controller: "llm--connection-form show-when-value-selected",
+          "llm--connection-form-validate-label-value": I18n.t("admin.inference_providers.form.validate_and_save"),
+          test_selector: "llm-inference-provider--form"
+        }
       end
 
       def http_method

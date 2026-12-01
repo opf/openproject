@@ -37,10 +37,10 @@ module Admin
     before_action :require_feature
     before_action :require_admin
     before_action :require_features_enabled
-    before_action :find_inference_provider, except: %i[new_dialog create status]
+    before_action :find_inference_provider, except: %i[new create status]
 
-    def new_dialog
-      respond_with_dialog LlmConnections::InferenceProviders::DialogComponent.new(InferenceProvider.new)
+    def new
+      @inference_provider = InferenceProvider.new
     end
 
     def status
@@ -51,26 +51,22 @@ module Admin
       respond_with_turbo_streams
     end
 
-    def edit_dialog
-      respond_with_dialog LlmConnections::InferenceProviders::DialogComponent.new(@inference_provider)
-    end
+    def edit; end
 
     def create
       result = ::InferenceProviders::CreateService
                  .new(user: current_user)
                  .call(inference_provider_params(%i[title api_format base_url api_key]))
 
-      result.on_success { redirect_with(notice: t(:notice_successful_create)) }
-      result.on_failure { render_form_with_errors(result.result) }
+      respond_to_save(result, notice: t(:notice_successful_create), failure: :new)
     end
 
     def update
       result = ::InferenceProviders::UpdateService
                  .new(user: current_user, model: @inference_provider)
-                 .call(inference_provider_params(%i[title api_format api_key]))
+                 .call(inference_provider_params(%i[title api_format api_key save_unverified]))
 
-      result.on_success { redirect_with(notice: t(:notice_successful_update)) }
-      result.on_failure { render_form_with_errors(result.result) }
+      respond_to_save(result, notice: t(:notice_successful_update), failure: :edit)
     end
 
     def deletion_dialog
@@ -103,12 +99,22 @@ module Admin
       @inference_provider = InferenceProvider.find(params.expect(:id))
     end
 
-    def render_form_with_errors(provider)
-      update_via_turbo_stream(
-        component: LlmConnections::InferenceProviders::FormComponent.new(provider),
-        status: :unprocessable_content
-      )
-      respond_with_turbo_streams
+    def respond_to_save(result, notice:, failure:)
+      return redirect_with(notice:) if result.success?
+
+      @inference_provider = result.result
+      footer = LlmConnections::InferenceProviders::FormFooterComponent.new(@inference_provider)
+
+      if footer.save_anyway?
+        # Only the footer changes, so the fields keep what was typed, the key
+        # included, which no re-render could give back.
+        replace_via_turbo_stream(component: footer)
+        respond_with_turbo_streams(status: :unprocessable_content) do |format|
+          format.html { render failure, status: :unprocessable_content }
+        end
+      else
+        render failure, status: :unprocessable_content
+      end
     end
 
     def redirect_with(**flashes)
