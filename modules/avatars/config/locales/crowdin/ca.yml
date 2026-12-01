@@ -3,16 +3,37 @@ ca:
   are_you_sure_delete_avatar: Segur que vols eliminar el teu avatar?
   avatar_deleted: L'avatar s'ha eliminat correctament.
   avatars:
-    label_avatar: Avatar
+    background_color_hint: Deixeu-ho en blanc per a un color automàtic.
+    delete_image: Suprimeix la imatge
+    edit_avatar: Edita l'avatar
+    image_hint: Trieu un fitxer JPG, PNG o GIF. La imatge es desa quan seleccioneu Desa.
+    image_required: Trieu una imatge o seleccioneu una altra opció d'avatar.
+    label_avatar_text: Text de l'avatar
+    label_background_color: Color de fons
     label_gravatar: Gravatar
     label_local_avatar: Avatar personalitzat
+    label_option: Opció d'avatar
+    manage_gravatar: Gestiona la imatge a Gravatar
+    message_avatar_updated: L'avatar s'ha canviat correctament.
+    preview: Previsualització
+    randomize_color: Tria un color aleatori
     settings:
       enable_gravatars: Activa els Gravatars d'usuari
       enable_local_avatars: Activa els avatars d'usuari personalitzats
       gravatar_default: Imatge Gravatar predeterminada
-    text_avatar_gravatar_html: OpenProject uses your Gravatar if you registered one at %{gravatar_url}, or a default image or icon if one exists.
-    text_avatar_local: You can also upload a custom avatar that overrides the Gravatar by clicking the image. We recommend an image of 128 by 128 pixels.
-    text_avatar_local_only: Podeu pujar un avatar personalitzat fent clic a la imatge. Recomanem una imatge de 128 × 128 píxels.
+    text_avatar_text: Introduïu fins a dos caràcters. Deixeu-ho en blanc per fer servir les inicials del vostre nom.
+    text_invalid_error: Feu servir només caràcters visibles.
+    text_length_error: Introduïu fins a dos caràcters.
+    types:
+      gravatar:
+        description: La imatge registrada a Gravatar per a la vostra adreça electrònica
+        label: Gravatar
+      image:
+        description: Una imatge personalitzada que podeu pujar a aquesta instància
+        label: Imatge
+      initials:
+        description: Feu servir les inicials del vostre nom o substituïu-les per fins a dos caràcters.
+        label: Inicials
   empty_file_error: Si us plau, pugeu una imatge vàlida (jpg, png, gif)
   error_image_size: La imatge és massa gran.
   error_image_upload: Error guardant la imatge.
@@ -22,7 +43,7 @@ ca:
   label_current_avatar: Avatar actual
   message_avatar_uploaded: L'avatar s'ha canviat correctament.
   plugin_openproject_avatars:
-    description: This plugin allows OpenProject users to upload a picture to be used as an avatar or use registered images from Gravatar.
+    description: Aquest connector permet als usuaris d'OpenProject pujar una imatge per utilitzar-la com a avatar o fer servir imatges registrades a Gravatar.
     name: Avatars
   unable_to_delete_avatar: No s'ha pogut suprimir l'avatar.
   wrong_file_format: 'Els formats permesos són jpg, png, gif '

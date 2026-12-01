@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -345,10 +344,20 @@ RSpec.describe Users::UpdateContract do
           let(:user) { build_stubbed(:admin, attributes) }
 
           before do
+            allow(user).to receive(:check_password?).and_return(false)
+            allow(user).to receive(:check_password?).with("correct").and_return(true)
             user.mail = "a.new@email.address"
           end
 
-          it_behaves_like "contract is valid"
+          context "with the correct current password" do
+            before { user.current_password_input = "correct" }
+
+            it_behaves_like "contract is valid"
+          end
+
+          context "without the current password" do
+            it_behaves_like "contract is invalid", current_password: :invalid
+          end
         end
       end
 

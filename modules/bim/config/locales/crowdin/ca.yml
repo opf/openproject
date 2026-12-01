@@ -3,14 +3,14 @@ ca:
   activerecord:
     attributes:
       bim/bcf/issue:
-        bcf_comment: BCF comment
-        bim_snippet: BIM snippet
-        reference_links: Reference links
-        stage: Stage
-        status_id: Status
+        bcf_comment: Comentari BCF
+        bim_snippet: Fragment BIM
+        reference_links: Enllaços de referència
+        stage: Etapa
+        status_id: Estat
         viewpoint: Punt de vista
       bim/bcf/viewpoint:
-        status_id: Status
+        status_id: Estat
       bim/ifc_models/ifc_model:
         attachments: Fitxer IFC
         ifc_attachment: Fitxer IFC
@@ -41,17 +41,17 @@ ca:
               invalid_ifc_file: El fitxer aportat no es un IFC vàlid.
     models:
       bim/bcf/comment:
-        one: BCF comment
-        other: BCF comments
+        one: Comentari BCF
+        other: Comentaris BCF
       bim/bcf/issue:
-        one: BCF issue
-        other: BCF issues
+        one: Incidència BCF
+        other: Incidències BCF
       bim/bcf/viewpoint:
-        one: BCF viewpoint
-        other: BCF viewpoints
+        one: Punt de vista BCF
+        other: Punts de vista BCF
       bim/ifc_models/ifc_model:
-        one: IFC model
-        other: IFC models
+        one: Model IFC
+        other: Models IFC
   attributes:
     bcf_thumbnail: Instantània de BCF
   bcf:
@@ -102,7 +102,7 @@ ca:
       file_invalid: Fitxer BCF invàlid
     issues: Problemes
     label_bcf: BCF
-    label_bcf_issue_associated: BCF issue associated
+    label_bcf_issue_associated: Incidència BCF associada
     label_imported_failed: Importació de temes BCF no reeixida
     label_imported_successfully: S'ha importat els temes BCF correctament.
     new_badge: Nou
@@ -110,12 +110,12 @@ ca:
     not_recommended: no recomanat
     recommended: recomanat
     x_bcf_issues:
-      one: Un element BCF
+      one: "%{count} incidència BCF"
       other: "%{count} elements BCF"
       zero: Sense elements de BCF
   bim:
-    error_direct_upload_failed: Direct upload failed.
-    error_direct_upload_file_too_large: IFC model is too large (maximum size is %{size} Bytes).
+    error_direct_upload_failed: No s'ha pogut fer la pujada directa.
+    error_direct_upload_file_too_large: El model IFC és massa gran (la mida màxima és de %{size} bytes).
     label_bim: BIM
   export:
     format:
@@ -148,20 +148,22 @@ ca:
       processing_default: 'El següent model IFC per defecte encara està sent processat, per això encara no està disponible:'
   oauth:
     scopes:
-      bcf_v2_1: Accés complet a la API BCF v2.1
+      bcf_v2_1: Accés a l'API BCF v2.1
       bcf_v2_1_text: L'aplicació rebrà accés complet de lectura i escriptura a la API BCF v2.1 d'OpenProject per efectuar les accions en el teu nom.
+      explanations_admin:
+        bcf_v2_1: L'aplicació rebrà accés complet de lectura i escriptura a l'API BCF v2.1 d'OpenProject per fer accions en nom de l'usuari.
   permission_delete_bcf: Elimina els elements de BCF
   permission_manage_bcf: Importa i administra els elements de BCF
   permission_manage_bcf_explanation: |
-    Allows managing BCF issues, including bulk import and updates.
-    BCF import maps file metadata to project resources and can create or update work packages
-    and comments using author and timestamp values from the imported file, effectively acting on behalf of users.
+    Permet gestionar incidències BCF, incloses la importació i les actualitzacions en bloc.
+    La importació BCF assigna les metadades del fitxer als recursos del projecte i pot crear o actualitzar paquets de treball
+    i comentaris amb els valors d'autor i de marca de temps del fitxer importat, de manera que actua en nom dels usuaris.
   permission_manage_ifc_models: Importa i administra models IFC
   permission_view_ifc_models: Veure models IFC
   permission_view_linked_issues: Visualitza els elements de BCF
   plugin_openproject_bim:
-    description: This OpenProject plugin introduces BIM and BCF functionality.
-    name: OpenProject BIM and BCF functionality
+    description: Aquest connector d'OpenProject introdueix la funcionalitat BIM i BCF.
+    name: Funcionalitat BIM i BCF d'OpenProject
   project_module_bcf: BCF
   project_module_bim: BCF
   project_module_ifc_models: Models IFC

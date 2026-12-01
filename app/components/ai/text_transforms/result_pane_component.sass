@@ -1,0 +1,72 @@
+.op-ai-result-pane
+  top: calc(var(--header-height) + var(--base-size-8))
+  right: var(--base-size-8)
+  z-index: 600
+  width: min(calc(var(--split-screen-min-width) - 2 * var(--base-size-8)), calc(100vw - 2 * var(--base-size-8)))
+  min-width: 320px
+  max-width: calc(100vw - 2 * var(--base-size-8))
+  min-height: min(240px, calc(100vh - var(--header-height) - 2 * var(--base-size-8)))
+  max-height: calc(100vh - var(--header-height) - 2 * var(--base-size-8))
+
+  // The banner and the buttons below the result need room, so that the result does not shrink to nothing.
+  &:has(.op-ai-result-pane--error:not([hidden]))
+    min-height: min(360px, calc(100vh - var(--header-height) - var(--base-size-8) - var(--base-size-24)))
+
+  &[popover]
+    left: auto
+    bottom: auto
+    margin: 0
+    padding: 0
+    border: 0
+    overflow: visible
+    background: transparent
+    color: inherit
+
+  &--handle
+    cursor: grab
+    user-select: none
+    touch-action: none
+
+    &:active
+      cursor: grabbing
+
+  &--more-below::after
+    content: ""
+    display: block
+    position: sticky
+    bottom: 0
+    height: var(--base-size-8)
+    margin-top: calc(-1 * var(--base-size-8))
+    pointer-events: none
+    background: linear-gradient(to top, color-mix(in srgb, var(--borderColor-emphasis) 40%, transparent), transparent)
+
+  // The gradient may not show in forced colors, so a border marks more content below. It keeps one width, so that the cue never resizes the scroll area.
+  @media (forced-colors: active)
+    .Box-body
+      border-bottom: var(--base-size-4) solid Canvas
+
+      &.op-ai-result-pane--more-below
+        border-bottom-color: CanvasText
+
+  &--grip
+    display: inline-flex
+    line-height: 1
+
+  &--resize
+    position: absolute
+    display: flex
+    line-height: 0
+    touch-action: none
+
+    &_bottom-left,
+    &_bottom-right
+      bottom: 3px
+
+    &_bottom-right
+      right: 3px
+      cursor: nwse-resize
+
+    &_bottom-left
+      left: 3px
+      cursor: nesw-resize
+      transform: scaleX(-1)

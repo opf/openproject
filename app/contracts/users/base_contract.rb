@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -96,7 +95,7 @@ module Users
     end
 
     def validate_own_mail_change_confirmed
-      return unless model.mail_changed? && !user.admin? && can_change_own_mail?
+      return unless model.mail_changed? && can_change_self? && (user.admin? || Setting.user_can_change_email?)
       return unless OpenProject::Configuration.internal_password_confirmation?
       return if current_password_input_valid?
 

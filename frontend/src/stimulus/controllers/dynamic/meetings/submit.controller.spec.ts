@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -115,5 +114,98 @@ describe('Meetings submit controller', () => {
     await ctx.nextFrame();
 
     expect(request).not.toHaveBeenCalled();
+  });
+
+  describe('turbo:before-visit', () => {
+    let pageHasUnsavedChanges:boolean;
+    let confirm:Mock<typeof window.confirm>;
+
+    beforeEach(() => {
+      pageHasUnsavedChanges = false;
+      Object.defineProperties(window.OpenProject, {
+        pageHasUnsavedChanges: { get: () => pageHasUnsavedChanges, configurable: true },
+        pageWasEdited: { get: () => false, configurable: true },
+      });
+      confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    });
+
+    async function renderForm() {
+      await ctx.mount(`
+        <div data-controller="meetings--submit">
+          <input type="text" name="title" data-initial-value="Title" value="Title">
+        </div>
+      `);
+      return ctx.container.querySelector<HTMLInputElement>('input[name="title"]')!;
+    }
+
+    function visit():CustomEvent {
+      const event = new CustomEvent('turbo:before-visit', { cancelable: true });
+      document.dispatchEvent(event);
+      return event;
+    }
+
+    it('confirms when an agenda input changed and prevents the visit on dismiss', async () => {
+      const input = await renderForm();
+      input.value = 'Changed';
+
+      const event = visit();
+
+      expect(confirm).toHaveBeenCalledTimes(1);
+      expect(event.defaultPrevented).toBe(true);
+    });
+
+    it('lets the visit proceed when the user accepts', async () => {
+      const input = await renderForm();
+      input.value = 'Changed';
+      confirm.mockReturnValue(true);
+
+      const event = visit();
+
+      expect(confirm).toHaveBeenCalledTimes(1);
+      expect(event.defaultPrevented).toBe(false);
+    });
+
+    it('does not confirm for an unchanged edit form', async () => {
+      await renderForm();
+
+      const event = visit();
+
+      expect(confirm).not.toHaveBeenCalled();
+      expect(event.defaultPrevented).toBe(false);
+    });
+
+    it('does not confirm when the global guard will ask', async () => {
+      const input = await renderForm();
+      input.value = 'Changed';
+      pageHasUnsavedChanges = true;
+
+      const event = visit();
+
+      expect(confirm).not.toHaveBeenCalled();
+      expect(event.defaultPrevented).toBe(false);
+    });
+
+    it('ignores dirty inputs outside the controller element', async () => {
+      await renderForm();
+      const outside = document.createElement('input');
+      outside.type = 'text';
+      outside.value = 'typed';
+      ctx.container.append(outside);
+
+      visit();
+
+      expect(confirm).not.toHaveBeenCalled();
+    });
+
+    it('stops listening after disconnect', async () => {
+      const input = await renderForm();
+      input.value = 'Changed';
+      ctx.container.querySelector('[data-controller="meetings--submit"]')!.remove();
+      await ctx.nextFrame();
+
+      visit();
+
+      expect(confirm).not.toHaveBeenCalled();
+    });
   });
 });
