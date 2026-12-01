@@ -138,10 +138,54 @@ RSpec.describe "Resources derived from custom fields the user cannot see",
       expect(response).to have_http_status(:not_found)
     end
 
+    context "when the user may view project attributes" do
+      current_user do
+        create(:user, member_with_permissions: { project => %i[view_project view_project_attributes] })
+      end
+
+      it "is 404 for an option of an admin only project custom field" do
+        get api_v3_paths.custom_option(admin_only_project_option.id)
+
+        expect(response).to have_http_status(:not_found)
+        expect(response.body).not_to include(admin_only_project_option.value)
+      end
+    end
+
     it "is 404 for an option of an admin only work package custom field" do
       get api_v3_paths.custom_option(admin_only_wp_option.id)
 
       expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  describe "hierarchy items of an admin only project custom field", with_ee: [:custom_field_hierarchies] do
+    let!(:admin_only_hierarchy_cf) { create(:project_custom_field, :admin_only, :hierarchy, projects: [project]) }
+    let!(:hierarchy_item) do
+      create(:hierarchy_item, parent: admin_only_hierarchy_cf.hierarchy_root, label: "Secret item", short: "SI")
+    end
+
+    current_user do
+      create(:user, member_with_permissions: { project => %i[view_project view_project_attributes] })
+    end
+
+    it "is 404 for the item collection" do
+      get api_v3_paths.custom_field_items(admin_only_hierarchy_cf.id)
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "is 404 for a single item" do
+      get api_v3_paths.custom_field_item(hierarchy_item.id)
+
+      expect(response).to have_http_status(:not_found)
+      expect(response.body).not_to include(hierarchy_item.label)
+    end
+
+    it "is 404 for the branch of an item" do
+      get api_v3_paths.custom_field_item_branch(hierarchy_item.id)
+
+      expect(response).to have_http_status(:not_found)
+      expect(response.body).not_to include(hierarchy_item.label)
     end
   end
 

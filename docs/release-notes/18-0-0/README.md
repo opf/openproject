@@ -182,7 +182,7 @@ Each sprint now has its own report page, showing the sprint's status and dates, 
 
 The **burndown chart** has been reworked to make sprint progress easier to read. The new **burnup chart** additionally shows the sprint's scope as its own line, so you can see at a glance when work was added to or removed from a sprint. Scope changes are also reflected in the work package overview, including changes to story points.
 
-Under **Project settings → Backlogs**, you can choose the default unit for velocity, effort, and capacity: story points, work time estimate, or none. This setting affects both backlog cards and sprint report charts. If you select **None**, charts use the number of work packages instead, and some sprint report charts are not displayed.
+Under **Project settings → Backlogs**, you can choose the default unit for velocity, effort, and capacity: story points, estimated time, or none. This setting affects both backlog cards and sprint report charts. If you select **None**, charts use the number of work packages instead, and some sprint report charts are not displayed.
 
 > [!TIP]
 > **Reports are frozen once a sprint is completed.** Changing a work package's status, estimate, or sprint afterwards no longer affects the report. This keeps reports reliable for sprint reviews and for looking back over longer periods.
@@ -814,12 +814,12 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Bugfix: Sprint report automatically opens when we move a wp to a sprint if sprint report was previously opened \[[#80946](https://community.openproject.org/wp/80946)\]
 - Bugfix: Sprint report: reference dates are missing on View all link \[[#81170](https://community.openproject.org/wp/81170)\]
 - Bugfix: Remove grey background in project phase date input fields. \[[#81429](https://community.openproject.org/wp/81429)\]
-- Bugfix: Work Packages graph widget switches to decimal scale with a few work packages. \[[#82036](https://community.openproject.org/wp/82036)\]
+- Bugfix: Work packages graph widget switches to decimal scale with a few work packages. \[[#82036](https://community.openproject.org/wp/82036)\]
 - Bugfix: Velocity chart: information are incorrect when sprint is In planning mode \[[#82411](https://community.openproject.org/wp/82411)\]
 - Bugfix: Sprint report initially planned is incorrect when sprint finished with incomplete work packages. \[[#82432](https://community.openproject.org/wp/82432)\]
 - Bugfix: Velocity chart: story points are not bolded on two places \[[#82443](https://community.openproject.org/wp/82443)\]
 - Bugfix: Sprint reporting: when sprint is in planning and starts today, reports show wrong number of wps \[[#82480](https://community.openproject.org/wp/82480)\]
-- Bugfix: Velocity chart is hidden when the sprint doesn&#39;t have dates, unlike other reports that do show with blansklates \[[#82507](https://community.openproject.org/wp/82507)\]
+- Bugfix: Velocity chart is hidden when the sprint doesn&#39;t have dates, unlike other reports that do show with blankslates \[[#82507](https://community.openproject.org/wp/82507)\]
 - Bugfix: Fix description of tools so that LLM understand that filters can be an array of IDs \[[#75407](https://community.openproject.org/wp/75407)\]
 - Bugfix: Position of extra actions relative to the SubHeader \[[#80397](https://community.openproject.org/wp/80397)\]
 - Bugfix: Rename Text transform actions to Text actions in the administration \[[#80893](https://community.openproject.org/wp/80893)\]
@@ -845,7 +845,7 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Bugfix: &quot;Changes were retracted&quot; info should not have a &#39;edit&#39; option \[[#66118](https://community.openproject.org/wp/66118)\]
 - Bugfix: Updating a document title does not update the browser page title \[[#77618](https://community.openproject.org/wp/77618)\]
 - Bugfix: Searching for a project by its identifier in the project selector or filter should find the correct result \[[#78292](https://community.openproject.org/wp/78292)\]
-- Bugfix: Project identifier field does not autocapitalise input \[[#78435](https://community.openproject.org/wp/78435)\]
+- Bugfix: Project identifier field does not autocapitalize input \[[#78435](https://community.openproject.org/wp/78435)\]
 - Bugfix: Unable to add emoji reactions to/open the action menu for activity comments sometimes \[[#80079](https://community.openproject.org/wp/80079)\]
 - Bugfix: PDF export WorkPackages::ExportJob#perform : undefined method &#39;version&#39; for an instance of WorkPackage \[[#80056](https://community.openproject.org/wp/80056)\]
 - Bugfix: IntegerOutOf64BitRange on GET::API::V3::WorkPackages::WorkPackagesAPI#/work\_packages/ \[[#80938](https://community.openproject.org/wp/80938)\]
@@ -857,7 +857,7 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Bugfix: Cost report opens with preselected work package filter everywhere (once it was opened from Estimates and time section) \[[#51853](https://community.openproject.org/wp/51853)\]
 - Bugfix: Moving a WorkPackage from one Project to another does not update the user&#39;s hourly rate \[[#79968](https://community.openproject.org/wp/79968)\]
 - Bugfix: No hint when using a user in a budget and no rate is set up \[[#80065](https://community.openproject.org/wp/80065)\]
-- Bugfix: \[Accessibility\] Color blind users cannot distinguis the overview graph bars \[[#64237](https://community.openproject.org/wp/64237)\]
+- Bugfix: \[Accessibility\] Color blind users cannot distinguish the overview graph bars \[[#64237](https://community.openproject.org/wp/64237)\]
 - Bugfix: \[Accessibility\] Card should be saved when leaving focus \[[#64238](https://community.openproject.org/wp/64238)\]
 - Bugfix: Unnecessary loading indicator and success message on going from team planner to work packages list \[[#76534](https://community.openproject.org/wp/76534)\]
 - Bugfix: Updating the &#39;Custom touch icon&#39; actually update the &#39;Custom favicon&#39; \[[#79757](https://community.openproject.org/wp/79757)\]
