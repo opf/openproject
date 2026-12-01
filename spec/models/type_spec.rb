@@ -136,10 +136,12 @@ RSpec.describe Type do
     subject { type.default_variant.statuses }
 
     context "when new" do
-      subject { build(:type_variant).statuses }
+      subject { variant.statuses }
 
-      it "returns an empty relation" do
-        expect(subject).to be_empty
+      let(:variant) { build(:type_variant, workflow: build(:named_workflow, default_status: create(:status))) }
+
+      it "returns its workflow's default status" do
+        expect(subject).to contain_exactly(variant.workflow.default_status)
       end
     end
 
@@ -172,7 +174,7 @@ RSpec.describe Type do
       context "with default status" do
         let!(:default_status) { create(:default_status) }
 
-        subject { type.default_variant.statuses(include_default: true) }
+        subject { type.default_variant.statuses }
 
         it "returns the workflow and the default status" do
           expect(subject.pluck(:id)).to contain_exactly(default_status.id, statuses[0].id, statuses[1].id)

@@ -38,7 +38,6 @@ RSpec.describe Status do
 
       it "returns that one" do
         expect(described_class.default).to eq(status)
-        expect(described_class.where_default.pluck(:id)).to eq([status.id])
       end
 
       it "can not be set read only (Regression #33750)", with_ee: %i[readonly_work_packages] do

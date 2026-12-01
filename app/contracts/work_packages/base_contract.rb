@@ -201,7 +201,7 @@ module WorkPackages
                end
 
       statuses = new_statuses_allowed_from(status)
-      statuses = statuses.or(Status.where_default) if include_default
+      statuses = statuses.or(Status.where(id: model.default_status)) if include_default
       statuses.order_by_position
     end
 

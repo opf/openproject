@@ -399,6 +399,7 @@ RSpec.describe WorkPackages::SetAttributesService,
     end
 
     context "with a valid value that is part of the type.statuses for a new work package" do
+      let(:default_status) { create(:default_status) }
       let(:type) { create(:type) }
       let(:status) { create(:status, workflow_for_type: type) }
       let(:call_attributes) { { status:, type: } }
@@ -1964,6 +1965,22 @@ RSpec.describe WorkPackages::SetAttributesService,
 
             expect(work_package.changed_by_system["type_id"])
               .to eql [nil, other_type.id]
+          end
+        end
+
+        context "when the work package has no type set and the new project enables none" do
+          let(:work_package) do
+            build_stubbed(:work_package, project:, type: nil)
+          end
+
+          let(:new_types) { [] }
+          let(:global_default) { build_stubbed(:default_status) }
+          let(:statuses) { [build_stubbed(:status), global_default] }
+
+          before { allow(Status).to receive(:default).and_return(global_default) }
+
+          it "moves it to the default status rather than the first assignable one" do
+            expect { subject }.to change(work_package, :status).to(global_default)
           end
         end
 

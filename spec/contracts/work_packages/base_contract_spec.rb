@@ -1824,6 +1824,7 @@ RSpec.describe WorkPackages::BaseContract do
     end
 
     context "when the variant is linked to a source" do
+      let!(:default_status) { create(:default_status) }
       let(:role) { create(:project_role) }
       let(:source) { create(:type) }
       let(:type) { create(:type) }
