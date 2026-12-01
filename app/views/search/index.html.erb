@@ -74,11 +74,13 @@ See COPYRIGHT and LICENSE files for more details.
 %>
 
 <% if params[:filter] == "work_packages" %>
+  <%# TMP: search_mode=text forces the text search, for comparing %>
   <%= angular_component_tag "opce-global-search-work-packages",
                             inputs: {
                               searchTerm: @question,
                               scope: search_params[:scope],
-                              hybridSearchAvailable: Llm::WorkPackages::SemanticSearch.available?
+                              hybridSearchAvailable: search_params[:search_mode] != "text" &&
+                                Llm::WorkPackages::SemanticSearch.available?
                             } %>
 
 <% else %>
