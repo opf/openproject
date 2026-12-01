@@ -12,11 +12,11 @@ keywords: wiki faq
 
 Yes. Open the wiki page, select **Export** in its **More** (three dots) menu, and choose **Markdown**. Then create a new wiki page in the other project and paste the Markdown content into the editor. Images are not included in the Markdown export and need to be added again manually.
 
-To copy the complete wiki of a project, you can also [duplicate the project](../../projects/project-settings/project-information/#duplicate-a-project) and select the wiki to be copied.
+To copy the complete wiki of a project, [duplicate the project](../../projects/project-settings/project-information/#duplicate-a-project) and select the wiki to be copied. This always creates a new project. It is not possible to copy a complete wiki into an existing project. For an existing project, copy the wiki pages one by one as described above.
 
 ## Which image formats can be used to include them on a wiki page?
 
-Currently supported are PNG and JPEG.
+You can use JPEG, PNG, GIF, BMP and WebP images on wiki pages.
 
 ## Can I include wiki pages in the left menu bar? What does "Configure menu item" mean?
 
