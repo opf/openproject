@@ -40,16 +40,16 @@ fr:
         view: Un lien dynamique vers une vue, inséré à l'aide d'une macro.
         work_package: Un lien dynamique vers un lot de travaux inséré à l'aide d'une macro.
   account:
-    already_have_an_account: Avez-vous déjà un compte ?
+    already_have_an_account: Avez-vous déjà un compte ?
     auth_source_login_html: Veuillez vous connecter en tant que <em>%{login}</em> pour activer votre compte.
     continue_with_provider: Continuer avec %{name}
     delete: Supprimer le compte
     delete_confirmation: Voulez-vous vraiment supprimer le compte ?
     deletion_info:
       data_consequences:
-        other: Toutes les données spécifiques à l'utilisateur seront supprimées. L'activité de l'utilisateur dans les vues partagées telles que les lots de travaux et les réunions ne sera pas supprimée, mais sera associée à un « utilisateur supprimé » générique qui ne pourra pas être lié au compte d'origine.
-        self: Toutes les données spécifiques à l'utilisateur seront supprimées. Votre activité dans les vues partagées telles que les lots de travaux et les réunions ne sera pas supprimée, mais sera associée à un « utilisateur supprimé » générique qui ne pourra pas être lié à votre compte d'origine.
-      heading: Supprimez le compte de %{name} ?
+        other: Toutes les données spécifiques à l'utilisateur seront supprimées. L'activité de l'utilisateur dans les vues partagées telles que les lots de travaux et les réunions ne sera pas supprimée, mais sera associée à un « utilisateur supprimé » générique qui ne pourra pas être lié au compte d'origine.
+        self: Toutes les données spécifiques à l'utilisateur seront supprimées. Votre activité dans les vues partagées telles que les lots de travaux et les réunions ne sera pas supprimée, mais sera associée à un « utilisateur supprimé » générique qui ne pourra pas être lié à votre compte d'origine.
+      heading: Supprimez le compte de %{name} ?
       login_consequences:
         other: Ce compte sera immédiatement supprimé du système et l'utilisateur ne pourra plus se connecter avec ses informations d'identification.
         self: Votre compte sera immédiatement supprimé du système et vous ne pourrez plus vous connecter à l'aide de vos informations d'identification.
@@ -71,7 +71,7 @@ fr:
     login_with_external_account: Se connecter avec un compte externe
     no_account_yet: Vous n'avez pas encore de compte ?
     omniauth_direct_login_continue: Continuer pour vous connecter
-    omniauth_direct_login_redirecting: Redirection vers votre fournisseur d'identité…
+    omniauth_direct_login_redirecting: Redirection vers votre fournisseur d'identité...
     omniauth_login: Veuillez vous connecter pour activer votre compte.
     signup_title: Créer un compte sur %{app_title}
     signup_with_external_account: S'inscrire avec un compte externe
@@ -137,10 +137,10 @@ fr:
         commented: Commenté
       custom_field:
         admin_only: Administrateurs uniquement
+        allow_additional_project_values: Project admins can add project-specific values
         allow_non_open_versions: Autoriser les versions non ouvertes
         content_right_to_left: Contenu de droite à gauche
         default_value: Valeur par défaut
-        editable: Modifiable
         field_format: Format
         formula: Formule
         has_comment: Ajouter un champ de texte pour les commentaires
@@ -153,11 +153,18 @@ fr:
         min_value: Valeur minimale
         multi_value: Autoriser la sélection multiple
         possible_values: Valeurs possibles
-        project_specific_value_restriction: Valeurs spécifiques au projet
+        project_level_value_management: Project admins can manage values at a project level
+        project_specific_value_restriction: Valeurs propres au projet
         regexp: Expression régulière
         searchable: Recherchable
         semantic_key: Signification sémantique
+        user_self_editable: Modifiable
         visible_on_user_card: Afficher sur la fiche utilisateur
+      custom_field/hierarchy/item:
+        label: Label
+        parent: Parent
+        short: Short
+        weight: Weight
       custom_field/project_specific_value_restriction:
         restriction: Restriction
       custom_value:
@@ -200,7 +207,7 @@ fr:
         position: Position
       form_configuration_group:
         default_key: Groupe par défaut
-        kind: Nature
+        kind: Type
         label: Libellé
         query: Requête
       grids/grid:
@@ -223,9 +230,9 @@ fr:
         organizational_unit: Unité organisationnelle
         parent: Groupe parent
       import/jira:
-        auth_method: Méthode d’authentification
-        basic_auth_password: Mot de passe d'authentification basique
-        basic_auth_username: Nom d'utilisateur d'authentification basique
+        auth_method: Méthode d'authentification
+        basic_auth_password: Mot de passe d'authentification de base
+        basic_auth_username: Nom d'utilisateur d'authentification de base
         name: Nom de l'instance Jira
         personal_access_token: Jeton d'accès personnel
         url: URL de l'instance Jira
@@ -298,7 +305,7 @@ fr:
         project_creation_wizard_status_when_submitted: Statut lors de l'envoi
         project_creation_wizard_work_package_comment: Commentaire du lot de travaux
         project_creation_wizard_work_package_type: Type de lot de travaux
-        project_specific_values: Valeurs spécifiques au projet
+        project_specific_values: Valeurs propres au projet
         project_types: Types
         public_value:
           false: privé
@@ -342,6 +349,9 @@ fr:
         custom_field_section: Section
       project_type:
         variant: Variante
+      push_subscription:
+        endpoint: Endpoint
+        session_id: Session
       query:
         child_work_packages: Lots de travaux enfants
         column_names: Colonnes
@@ -460,7 +470,7 @@ fr:
         start_date: Date de début
       user_preference:
         auto_hide_popups: Masquer automatiquement les bannières de réussite
-        auto_hide_popups_caption: Lorsque cette option est activée, les bannières vertes de réussite disparaissent automatiquement après 5 secondes.
+        auto_hide_popups_caption: Lorsque cette option est activée, les bannières vertes de réussite disparaissent automatiquement après 5 secondes.
         avatar_color: Fallback color
         avatar_text: Texte de l'avatar
         avatar_type: Type d'avatar
@@ -480,11 +490,11 @@ fr:
         header_look_and_feel: Apparence et ergonomie
         impaired: Mode d'accessibilité
         increase_contrast: Augmenter le contraste
-        increase_contrast_caption: Active le mode de contraste élevé pour le mode de couleur choisi.
+        increase_contrast_caption: Active le mode de contraste élevé pour le mode des couleurs choisi.
         increase_theme_contrast: Augmenter le contraste du thème
         mode_guideline: Certains modes écrasent les couleurs des thèmes personnalisés pour des raisons d'accessibilité et de lisibilité. Veuillez sélectionner le mode Clair pour une prise en charge complète des thèmes personnalisés.
         require_double_click_for_inline_edit: Exiger un double-clic pour modifier les champs
-        require_double_click_for_inline_edit_caption: Lorsque cette option est activée, un simple clic n'ouvre plus le champ en mode édition. Cela facilite la sélection et la copie de texte, par exemple dans la description d'un lot de travail.
+        require_double_click_for_inline_edit_caption: Lorsque cette option est activée, un simple clic n'ouvre plus le champ en mode édition. Cela facilite la sélection et la copie de texte, par exemple dans la description d'un lot de travaux.
         theme: Mode de couleur
         time_format: Format d'heure
         time_zone: Fuseau horaire
@@ -532,6 +542,7 @@ fr:
         ancestor: Descendants de
         begin_deletion: Début de la suppression
         begin_insertion: Début de l'insertion
+        categories: Categories
         children: Sous-éléments
         derived_done_ratio: "% total réalisé"
         derived_remaining_hours: Travail total restant
@@ -584,7 +595,7 @@ fr:
       workflow:
         description: Description
         name: Nom
-        type_variants: Types et variantes utilisant ce formulaire
+        type_variants: Types et variantes utilisant ce flux de travail
     errors:
       messages:
         accepted: doi(ven)t être accepté(e)(s).
@@ -624,7 +635,7 @@ fr:
         greater_than_or_equal_to: doit être supérieur ou égal à %{count}.
         greater_than_or_equal_to_start_date: doit être supérieur ou égal à la date de début.
         greater_than_start_date: doit être postérieure à la date de début.
-        hexcode_invalid: n'est pas un code couleur hexadécimal valide à 6 chiffres.
+        hexcode_invalid: n'est pas un code couleur hexadécimal valide à 6 chiffres.
         inclusion: ne correspond à aucune des valeurs autorisées.
         inclusion_nested: ne correspond à aucune des valeurs autorisées dans le chemin « %{path} ».
         invalid: est invalide.
@@ -672,7 +683,7 @@ fr:
         unknown_property: n'est pas une propriété connue.
         unknown_property_nested: a le chemin inconnu« '%{path} ».
         unremovable: ne peut pas être supprimé.
-        url_list_invalid: Les lignes « %{invalid_lines} » ne constituent pas des URL HTTP ou HTTPS valides.
+        url_list_invalid: Les lignes %{invalid_lines} ne sont pas des URL HTTP ou HTTPS valides.
         url_not_secure_context: 'ne fournit pas de « Contexte sécurisé ». Utilisez soit HTTPS, soit une adresse de bouclage, comme localhost.
 
           '
@@ -714,21 +725,44 @@ fr:
               blank: La formule ne peut pas être vide.
               format: "%{message}"
               invalid: La formule n'est pas valide.
-              invalid_tokens: 'Sont uniquement autorisés : les valeurs numériques, les opérateurs, les fonctions, les mots-clés et les attributs de projet de type entier, nombre à virgule flottante, valeur calculée ou liste pondérée.'
+              invalid_tokens: 'Sont uniquement autorisés : les valeurs numériques, les opérateurs, les fonctions, les mots-clés et les attributs de projet de type entier, nombre à virgule flottante, valeur calculée ou liste pondérée.'
               multi_value_list_not_aggregated: Multi-select attributes (%{custom_fields}) can only be used within aggregate functions.
-              not_allowed_custom_fields_referenced: L'attribut %{custom_fields} ne peut pas être utilisé, car il conduit à une référence circulaire ; un attribut dépend de l'autre.
+              not_allowed_custom_fields_referenced: L'attribut %{custom_fields} ne peut pas être utilisé, car il conduit à une référence circulaire ; un attribut dépend de l'autre.
+            project_level_value_management:
+              not_available_for_all_values: is only available when values are restricted per project.
             project_specific_value_restriction:
-              not_supported: n'est disponible que pour les champs personnalisés des lots de travail présentant les formats « liste », « hiérarchie » et « liste pondérée ».
+              not_supported: is only available for work package custom fields of the formats list, hierarchy and weighted list.
             required:
               cannot_be_true: ne peut pas être défini comme vrai.
+            value:
+              parent_only_in_project: cannot be made available to all projects, as its parent is only available in this project.
+              required_by_project_values: cannot be disabled, as the project added values below it.
           previous_custom_field_recalculation_unprocessed: Le recalcul des modifications précédentes de ce champ personnalisé n'a pas encore été appliqué. Veuillez réessayer dans quelques minutes.
           referenced_in_other_fields_html:
             one: "%{name} est utilisé dans le calcul des attributs du projet %{links}."
-            other: "%{name} est utilisé dans les calculs des attributs du projet : %{links}."
+            other: "%{name} est utilisé dans les calculs des attributs du projet : %{links}."
+        custom_field/hierarchy/item:
+          attributes:
+            base:
+              root_item: The root of a hierarchy cannot be deleted.
+            label:
+              not_unique: must be unique within the same hierarchy level.
+            parent:
+              other_hierarchy: must belong to the same hierarchy.
+              other_project: must be a global value or belong to the same project.
+              own_descendant: cannot be the value itself or one of its descendants.
+            project_id:
+              additional_values_not_allowed: cannot add values to this custom field.
+            short:
+              not_unique: must be unique within the same hierarchy level.
         custom_fields_project:
           attributes:
             project_ids:
               blank: Veuillez sélectionner un projet.
+        custom_option:
+          attributes:
+            project_id:
+              additional_values_not_allowed: cannot add values to this custom field.
         doorkeeper/application:
           attributes:
             redirect_uri:
@@ -754,11 +788,11 @@ fr:
             attribute_groups:
               attribute_unknown: Un attribut de lot de travaux non valide est utilisé.
               attribute_unknown_name: 'Un attribut de lot de travaux non valide est utilisé : %{attribute}'
-              duplicate_group: Le nom de groupe « %{group} » est utilisé plus d'une fois. Les noms de groupe doivent être uniques.
+              duplicate_group: Le nom de groupe « %{group} » est utilisé plus d'une fois. Les noms de groupe doivent être uniques.
               group_without_name: Le nom du groupe ne peut pas être vide.
-              query_invalid: 'La requête intégrée « %{group} » est invalide : %{details}'
+              query_invalid: 'La requête intégrée « %{group} » est invalide : %{details}'
             base:
-              default_undeletable: Le formulaire par défaut ne peut pas être supprimé. Veuillez d'abord définir un autre formulaire comme formulaire par défaut.
+              default_undeletable: Le formulaire par défaut ne peut pas être supprimé. Veuillez d'abord définir un autre formulaire par défaut.
         grids/grid:
           end_before_start: la valeur finale doit être supérieure à la valeur de départ.
           outside: est hors de la grille.
@@ -774,20 +808,18 @@ fr:
             name:
               blank: est obligatoire. Veuillez sélectionner un nom.
               not_unique: est déjà utilisé. Veuillez choisir un autre nom.
-        jira:
-          invalid_protocol: Veuillez indiquer un protocole valide (http ou https)
         label:
           attributes:
             name:
               blank: Le nom ne peut pas être vide.
               format: "%{message}"
-              taken: Une étiquette portant ce nom existe déjà. Veuillez en choisir une autre.
-              too_long: Le nom est trop long (le nombre maximal de caractères est de %{count}).
+              taken: Une étiquette portant ce nom existe déjà. Veuillez choisir un autre nom.
+              too_long: Le nom est trop long (%{count} caractères maximum).
         ldap_auth_source:
           attributes:
             tls_certificate_string:
               format: "%{message}"
-              invalid_certificate: 'Le certificat SSL fourni est invalide : %{additional_message}'
+              invalid_certificate: 'Le certificat SSL fourni est invalide : %{additional_message}'
         meeting:
           error_conflict: Impossible d'enregistrer, car la réunion a été mise à jour par quelqu'un d'autre entre-temps. Veuillez recharger la page.
         member:
@@ -837,10 +869,10 @@ fr:
               no_special_characters: ne peut contenir que des lettres majuscules, des chiffres et des traits de soulignement
             types:
               cannot_assign_multiple_variants_of_parent: Une seule variante d'un type peut être activée dans le projet
-              cannot_assign_variant_and_parent: Impossible d'affecter à la fois une variante et son type parent
+              cannot_assign_variant_and_parent: 'Impossible d''affecter à la fois une variante et son type parent '
               in_use_by_work_packages: 'toujours en cours d''utilisation par les lots de travaux : %{types}'
-              switch_target_blank: Sélectionnez la variante à utiliser
-              switch_target_identical: Le type cible doit être différent du type actuellement utilisé par le projet
+              switch_target_blank: Choose a type or variant the project can use.
+              switch_target_identical: The project already uses this type or variant.
               switch_target_not_in_family: Vous ne pouvez passer qu'à un autre type appartenant à la même famille
           cannot_be_assigned_to_artefact_work_package: The chosen user is not allowed to be assigned to work packages.
           foreign_wps_reference_version: Les lots de travaux dans les projets non-descendants font référence aux versions du projet ou de ses descendants.
@@ -861,6 +893,10 @@ fr:
             variant:
               must_be_owned_by_the_project: ne doit pas s'agir d'une variante appartenant à un autre projet.
               must_belong_to_the_type: doit être une variante du type utilisé par le projet.
+        push_subscription:
+          attributes:
+            base:
+              too_many_push_subscriptions: Only %{count} devices can receive browser notifications at the same time.
         queries/filters/base:
           attributes:
             values:
@@ -888,9 +924,9 @@ fr:
               format: "%{message}"
               invalid: 'Impossible de trier par colonne : %{value}'
             timestamps:
-              forbidden: 'Les horodatages contiennent des valeurs interdites : %{values}'
+              forbidden: 'Les horodatages contiennent des valeurs interdites : %{values}'
               format: "%{message}"
-              invalid: 'Les horodatages contiennent des valeurs non valides : %{values}'
+              invalid: 'Les horodatages contiennent des valeurs non valides : %{values}'
           can_only_be_modified_by_owner: La requête ne peut être modifiée que par son propriétaire.
           filters:
             custom_fields:
@@ -920,6 +956,7 @@ fr:
           must_not_point_to_openproject_directory: ne doit pas pointer vers un répertoire de dépôt géré par OpenProject.
           no_directory: n'est pas un répertoire.
           not_available: Le fournisseur de gestion de contrôle de sources n'est pas disponible
+          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
           not_whitelisted: n'est pas autorisé par la configuration.
         role:
           attributes:
@@ -979,9 +1016,9 @@ fr:
                 confirm: Confirmez le nouveau mot de passe.
                 description: La confirmation du mot de passe doit correspondre à celui saisi dans le champ “Nouveau mot de passe”.
               numeric: numérique (e.g. « 1 »)
-              requirements_not_met: 'Doit comprendre des caractères des types suivants : %{rules}'
+              requirements_not_met: 'Doit comprendre des caractères des types suivants : %{rules}'
               reused:
-                one: a déjà été utilisé. Veuillez choisir un mot de passe différent des %{count} précédents.
+                one: a déjà été utilisé. Veuillez choisir un mot de passe différent des %{count} précédents.
                 other: has been used before. Please choose one that is different from your last %{count}.
               special: spécial (e.g. « % »)
               uppercase: majuscule (e.g. « A »)
@@ -1026,7 +1063,7 @@ fr:
               does_not_exist: La catégorie spécifiée n'existe pas.
               only_same_project_categories_allowed: La catégorie du lot de travaux doit faire partie du même projet que le lot de travaux.
             done_ratio:
-              cannot_be_set_when_work_is_zero: ne peut pas être défini lorsque le Travail est égal à 0 h
+              cannot_be_set_when_work_is_zero: ne peut pas être défini lorsque le Travail est égal à 0 h
               does_not_match_work_and_remaining_work: ne correspond pas au Travail et au Travail restant
               inclusion: doit être compris entre 0 et 100.
               must_be_set_when_remaining_work_is_set: requis lorsque le Travail restant est défini.
@@ -1042,14 +1079,14 @@ fr:
               smaller_than_dates: est plus petit que l'intervalle entre la date de début et la date de fin.
             estimated_hours:
               cant_be_inferior_to_remaining_work: ne peut être inférieur au Travail restant.
-              must_be_set_when_remaining_work_and_percent_complete_are_set: requis lorsque le Travail restant et le % réalisé sont définis.
+              must_be_set_when_remaining_work_and_percent_complete_are_set: requis lorsque le Travail restant et le % réalisé sont définis.
               not_a_number: n'est pas une durée valide.
             id:
               blank: L'ID ne peut pas être vide.
               cannot_add_child_because_of_lack_of_permission: Impossible d'ajouter un enfant, car vous n'avez pas les permissions pour modifier le lot de travaux sélectionné.
               format: "%{message}"
             identifier:
-              must_not_be_changed: 'ne doit pas être modifié manuellement. Les identifiants des lots de travaux sont attribués automatiquement et résolus via la table des alias ; les modifier manuellement rompt donc les liens et l''historique des identifiants. Si cette modification est intentionnelle, enregistrez avec save(context: %{context}) et veillez à la cohérence de la table work_package_semantic_aliases.'
+              must_not_be_changed: 'ne doit pas être modifié manuellement. Les identifiants des lots de travaux sont attribués automatiquement et résolus via la table des alias. Les modifier manuellement rompt donc les liens et l''historique des identifiants. Si cette modification est intentionnelle, enregistrez avec `save(context: :%{context})` et veillez à la cohérence de la table work_package_semantic_aliases.'
               semantic_identifier_incomplete: et sequence_number doivent être définis en même temps.
             labels:
               too_many: can't include more than %{count} new labels.
@@ -1062,17 +1099,19 @@ fr:
               not_a_valid_parent: est invalide.
             priority_id:
               only_active_priorities_allowed: doit être active.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: ne peut être supérieur au Travail.
-              must_be_empty_when_work_is_empty_and_percent_complete_is_100p: doit être vide lorsque le Travail est vide et que le % réalisé est de 100 %.
-              must_be_set_to_zero_hours_when_work_is_set_and_percent_complete_is_100p: ">- doit être égal à 0 h lorsque le travail est défini et que le % réalisé est de 100 %."
-              must_be_set_when_work_and_percent_complete_are_set: requis lorsque le Travail et le % réalisé sont définis.
+              must_be_empty_when_work_is_empty_and_percent_complete_is_100p: doit être vide lorsque le Travail est vide et que le % réalisé est de 100 %.
+              must_be_set_to_zero_hours_when_work_is_set_and_percent_complete_is_100p: ">- doit être égal à 0 h lorsque le travail est défini et que le % réalisé est de 100 %."
+              must_be_set_when_work_and_percent_complete_are_set: requis lorsque le Travail et le % réalisé sont définis.
               must_be_set_when_work_is_set: requis lorsque le Travail est défini.
               not_a_number: n'est pas une durée valide.
             schedule_manually:
               cannot_be_automatically_scheduled: ne peut pas être défini sur false (programmé automatiquement) car il n'a ni prédécesseurs ni enfants.
             sequence_number:
-              must_not_be_changed: 'ne doit pas être modifié manuellement. Il est attribué automatiquement avec l''identifiant. Si cette modification est intentionnelle, enregistrez avec save(context: %{context}).'
+              must_not_be_changed: 'ne doit pas être modifié manuellement. Il est attribué automatiquement avec l''identifiant. Si cette modification est intentionnelle, enregistrez avec `save(context: :%{context})`.'
             start_date:
               cannot_be_null: ne peut pas être définie à NULL car la date de fin et la durée sont connues.
               violates_relationships: peut uniquement valoir %{soonest_start} ou une date ultérieure afin de ne pas violer les relations du lot de travaux.
@@ -1086,6 +1125,8 @@ fr:
               error_readonly: cannot be set because you are not allowed to assign versions in this project.
             type:
               cannot_be_milestone_due_to_children: ne peut être un jalon car ce lot de travaux a des enfants.
+          categories_only_allow_single_value: Categories can only hold a single value.
+          category_and_categories_mutually_exclusive: Category and categories cannot be set to different values at the same time.
           is_not_a_valid_target_for_time_entries: 'Le lot de travaux #%{id} n''est pas une cible valide pour réaffecter les entrées de temps.'
           readonly_status: Le lot de travaux est en lecture seule, ses attributs ne peuvent donc pas être changés.
           target_versions_only_allow_single_value: Les versions cibles ne peuvent contenir qu'une seule valeur.
@@ -1159,8 +1200,8 @@ fr:
         one: Champ personnalisé
         other: Champs personnalisés
       custom_field/hierarchy/item:
-        one: Élément de hiérarchie
-        other: Éléments de hiérarchie
+        one: Hierarchy value
+        other: Hierarchy values
       custom_field_section:
         one: Section de champs personnalisés
         other: Sections de champs personnalisés
@@ -1424,8 +1465,8 @@ fr:
         internal_comment_confirmation:
           confirm_button_text: Rendre public
           description: Votre commentaire sera visible pour tous ceux qui peuvent accéder à ce lot de travaux. Voulez-vous continuer ?
-          heading: Rendre ce commentaire public ?
-          title: Rendre ce commentaire public ?
+          heading: Rendre ce commentaire public ?
+          title: Rendre ce commentaire public ?
         label_activity_hide_meetings: Masquer les mises à jour relatives aux réunions
         label_activity_show_all: Tout afficher
         label_activity_show_only_changes: Afficher uniquement les modifications
@@ -1436,9 +1477,9 @@ fr:
         label_submit_comment: Envoyer le commentaire
         label_type_to_comment: Ajoutez un commentaire. Saisissez @ pour informer les gens.
         label_who: Qui ?
-        no_results_description_text: Choisissez « Tout afficher » pour afficher toutes les activités et tous les commentaires
+        no_results_description_text: Choisissez « Tout afficher » pour afficher toutes les activités et tous les commentaires
         no_results_title_text: Aucune activité à afficher
-        unsaved_changes_confirmation_message: Voulez-vous vraiment supprimer votre commentaire ? Le contenu que vous avez rédigé sera perdu.
+        unsaved_changes_confirmation_message: Voulez-vous vraiment supprimer votre commentaire ? Le contenu que vous avez rédigé sera perdu.
   activity:
     filter:
       changeset: Révisions
@@ -1464,11 +1505,11 @@ fr:
       removed_on: supprimé le %{datetime}
       time_entry:
         hour:
-          one: "%{count} heure"
-          other: "%{count} heures"
+          one: "%{count} heure"
+          other: "%{count} heures"
         hour_html:
-          one: "<i>%{count} heure</i>"
-          other: "<i>%{count} heures</i>"
+          one: "<i>%{count} heure</i>"
+          other: "<i>%{count} heures</i>"
         logged_for: Consigné pour
         updated: modifié de %{old_value} à %{value}
       updated_by_on: mis à jour par %{user} le %{datetime}
@@ -1490,20 +1531,20 @@ fr:
       environment_configured_readonly: Ces valeurs sont configurées par des variables d'environnement et ne peuvent pas être modifiées ici.
     custom_fields:
       delete_dialog_component:
-        heading: Souhaitez-vous supprimer le champ personnalisé « %{name} » ?
-        title: Supprimer un champ personnalisé « %{name} »
+        heading: Souhaitez-vous supprimer le champ personnalisé « %{name} » ?
+        title: Supprimer le champ personnalisé « %{name} »
     custom_styles:
       branding:
         desktop:
-          description: Par défaut, ce sont les logos d'OpenProject qui sont utilisés, mais si vous importez de nouveaux logos, le thème passera automatiquement au thème « Personnalisé ». Pour un meilleur rendu, nous vous recommandons d'utiliser un logo transparent.
-          title: Logos personnalisés pour le bureau
+          description: Par défaut, ce sont les logos d'OpenProject qui sont utilisés, mais si vous téléversez de nouveaux logos, le thème passera automatiquement à « Thème personnalisé ». Pour un meilleur rendu, nous vous recommandons d'utiliser un logo transparent.
+          title: Logos personnalisés pour ordinateurs
         favicon:
           field: Favicon
           field_description: The image should be 32x32px in PNG format on transparent background.
           title: Favicon personnalisé
           title_description: This is the tiny icon that appears next to the page title in the browser. By default the OpenProject favicon is used, but if you upload a new favicon the theme will automatically be changed to Custom theme.
         mobile:
-          description: Par défaut, ce sont les logos OpenProject qui sont utilisés pour la version mobile accessible via un navigateur ; l'application mobile native ne sera pas concernée par cette modification. Pour un rendu optimal, nous vous recommandons d'utiliser un logo transparent.
+          description: Par défaut, ce sont les logos d'OpenProject qui sont utilisés pour la version mobile sur navigateur. Cette modification ne s'applique pas à l'application mobile native. Pour un meilleur rendu, nous vous recommandons d'utiliser un logo transparent.
           title: Logos personnalisés pour mobiles
         modes:
           dark:
@@ -1511,14 +1552,14 @@ fr:
             name: Logo du mode sombre
           light:
             description: Make sure to upload a logo that has enough contrast with the app header color selected.
-            name: Logo en mode clair
+            name: Logo du mode clair
           light_high_contrast:
-            description: L'en-tête de l'application sera noir. Nous vous recommandons d'utiliser un logo blanc sur fond transparent.
+            description: L'en-tête de l'application sera gris. Nous vous recommandons d'utiliser un logo noir sur fond transparent.
             name: High contrast mode logo
         touch_icon:
           field: Touch icon
           field_description: The image should be 180x180px in PNG format and color background to avoid contrast problems.
-          title: Icône de contact personnalisé
+          title: Icône d'écran d'accueil personnalisée
           title_description: This is the icon that appears when bookmark in the tablets or mobiles home. By default the OpenProject touch icon is used, but if you upload a new touch icon the theme will automatically be changed to Custom theme.
       color_groups:
         base_colors: Couleurs de base
@@ -1538,11 +1579,11 @@ fr:
         description: Définissez une palette de couleurs à utiliser ailleurs dans l'application. Elles seront disponibles, par exemple, lorsque vous choisirez une couleur pour représenter un statut ou un type.
       edit_color: Modifier %{color}
       export:
-        description: Importez et gérez les fichiers d'image personnalisées utilisés dans vos exportations au format PDF.
-        title: Export personnalisé
+        description: Téléversez et gérez les fichiers d'image personnalisés qui figurent dans vos exportations PDF.
+        title: Exportation personnalisée
       fonts:
         file_is_invalid: n'est pas un fichier de police TTF valide.
-        file_too_large: est trop volumineux (la taille maximale est de %{count} Mo).
+        file_too_large: est trop volumineux (la taille maximale est de %{count} Mo).
       instructions:
         accent-color: Couleur pour les liens et autres éléments correctement mis en évidence.
         export_cover_text_color: Couleur du texte sur le fond de la couverture afin d'assurer la lisibilité.
@@ -1556,9 +1597,9 @@ fr:
       tab_interface: Interface
       tab_pdf_export_styles: Styles d'exportation PDF
       theme_warning:
-        confirmation: Je comprends que cette suppression ne peut pas être annulée
-        description: Le changement de thème écrasera les styles et les couleurs personnalisés. Les paramètres de mise en page que vous avez créés seront perdus.
-        heading: Changer le thème de couleurs ?
+        confirmation: Je comprends que cette action ne peut pas être annulée
+        description: Le changement de thème écrasera les styles et les couleurs personnalisés. Les paramètres d'apparence que vous avez créés seront perdus.
+        heading: Changer le thème de couleurs ?
         title: Changer le thème de couleurs
     enterprise:
       add_token: Téléverser un jeton de support de l'édition Enterprise
@@ -1572,8 +1613,8 @@ fr:
         token_placeholder: Collez votre jeton d'assistance pour l'édition Enterprise ici
         type_token_text: Texte de votre jeton d'entreprise
       delete_dialog:
-        confirmation: Voulez-vous vraiment supprimer le jeton d'assistance de cette édition Enterprise ?
-        heading: Supprimer ce jeton Enterprise ?
+        confirmation: Voulez-vous vraiment supprimer le jeton d'assistance de cette édition Enterprise ?
+        heading: Supprimer ce jeton Enterprise ?
         title: Supprimer le jeton Enterprise
       enterprise_link: Pour plus d'informations, cliquez ici.
       get_quote: Obtenir un devis
@@ -1592,7 +1633,7 @@ fr:
     import:
       title: Importation
     info:
-      database_deprecation_html: 'À partir d''OpenProject 16.0, PostgreSQL 16 est nécessaire pour utiliser OpenProject. Votre installation restera fonctionnelle avec votre base de données actuelle, mais attendez-vous à des incompatibilités dans les prochaines versions. <br/> Nous avons préparé des [guides de mise à jour pour toutes les méthodes d''installation](upgrade_guide). Vous pouvez effectuer la mise à jour à tout moment avant la prochaine version en suivant les guides.
+      database_deprecation_html: 'À partir d''OpenProject 16.0, PostgreSQL 16 est nécessaire pour utiliser OpenProject. Votre installation restera fonctionnelle avec votre base de données actuelle, mais attendez-vous à des incompatibilités dans les prochaines versions. <br/> Nous avons préparé des [guides de mise à jour pour toutes les méthodes d''installation](upgrade_guide). Vous pouvez effectuer la mise à jour à tout moment avant la prochaine version en suivant les guides.
 
         '
     jemalloc_allocator: Allocateur de mémoire Jemalloc
@@ -1601,12 +1642,12 @@ fr:
         button_edit: Modifier la configuration
         button_open: Ouvrir les exécutions
       api_client:
-        unknown_auth_method: Méthode d'authentification inconnue. Veuillez utiliser « bearer » ou « basic ».
+        unknown_auth_method: Méthode d'authentification inconnue. Veuillez utiliser « bearer » ou « basic ».
       banner:
         contribution_callout: 'Aidez-nous à améliorer le Jira Migrator avec vos commentaires et vos dons de données privées. Vous pouvez [rejoindre la communauté de développement](link) du Jira Migrator.
 
           '
-        description: The Jira Migrator is currently in beta. We support Jira Server/Data Center versions 8.x, 9.x, 10.x and 11.x. Cloud instances are not supported at this time.
+        description: The Jira Migrator is currently in beta. We support Jira Server/Data Center versions 8.x, 9.x, 10.x and 11.x. Jira 8 requires basic auth. Cloud instances are not supported at this time.
         title: Version bêta disponible. Essayez-la !
       basic_auth_password_deleted: Le mot de passe d'authentification de base a été supprimé avec succès.
       blank:
@@ -1616,11 +1657,10 @@ fr:
         401_error: L'API Jira a renvoyé une erreur 401. Votre jeton d'authentification peut avoir expiré ou ne pas avoir les autorisations requises. Veuillez vous assurer que le jeton appartient à un administrateur Jira.
         429_error: L'API Jira a renvoyé une erreur 429. Cela signifie que le propriétaire du jeton est soumis à une limitation de débit par l'instance Jira. Veuillez désactiver la limitation de débit pour cet utilisateur.
         api_error: L'API Jira a renvoyé le statut d'erreur %{status}
-        connection_error: 'Échec de la connexion au serveur Jira : %{message}'
-        connection_timeout: 'La connexion au serveur Jira a expiré : %{message}'
-        parse_error: 'Échec de l''analyse de la réponse de l''API Jira : %{message}'
-        ssl_error: 'Erreur SSL lors de la connexion au serveur Jira : %{message}'
-        ssrf_block_doc_link: Veuillez consulter notre [documentation](docs_url).
+        connection_error: 'Échec de la connexion au serveur Jira : %{message}'
+        connection_timeout: 'La connexion au serveur Jira a expiré : %{message}'
+        parse_error: 'Échec de l''analyse de la réponse de l''API Jira : %{message}'
+        ssl_error: 'Erreur SSL lors de la connexion au serveur Jira : %{message}'
         ssrf_blocked: 'Connexion bloquée : l''hôte Jira se résout en une adresse IP privée. Si votre instance Jira fonctionne sur un réseau interne, autorisez son IP via la variable d''environnement OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
         unsupported_endpoint: L'API Jira ne comporte aucun point de terminaison à l'adresse %{path} (statut %{status})
       columns:
@@ -1633,23 +1673,70 @@ fr:
       configuration:
         new: Nouvelle configuration
         title: Configuration de Jira
+      connection_check:
+        authorization:
+          administrator: Jira administrator
+          credentials_accepted: Credentials accepted
+          header: Authorization
+        configuration:
+          credentials_present: Credentials
+          header: Configuration
+          url_valid: Jira URL
+        dialog:
+          button_continue: Continue anyway
+          button_fix: Fix configuration
+          failure:
+            description_html: The configuration is saved, but the check <strong>%{check}</strong> failed. You can continue, but fetching data will fail until this is fixed.
+            title: Connection check failed
+          warning:
+            description_html: The configuration is saved, but the check <strong>%{check}</strong> reported a warning. The import might not work as expected. Proceed at your own risk.
+            title: Connection check warning
+        errors:
+          api_error: Jira answered with HTTP status %{status}. Check the URL and that Jira is running.
+          basic_auth_password_missing: No password is entered for basic auth.
+          basic_auth_required: The Jira Migrator needs basic auth for Jira %{version}. Select basic auth and enter the username and password of a Jira administrator.
+          basic_auth_username_missing: No username is entered for basic auth.
+          credentials_rejected: Jira rejected the credentials. Check that they are correct and have not expired.
+          invalid_response: The server at this URL did not answer with JSON. Check the URL.
+          invalid_url: Enter a valid URL that starts with http:// or https://.
+          not_administrator: The Jira user behind these credentials is not a Jira administrator. Use the credentials of a Jira administrator.
+          not_found: The server at this URL has no Jira API. Check the URL.
+          not_jira: The server at this URL did not answer like Jira. Check the URL.
+          personal_access_token_missing: No personal access token is entered.
+          ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
+          ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
+          timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
+          unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
+          unknown_version: OpenProject could not determine the Jira version. The import might not work as expected. Proceed at your own risk.
+          unreachable: Jira could not be reached. Check the URL and that OpenProject can reach the Jira server.
+          unsupported_version: Jira %{version} is not a supported version. The import might not work as expected. Proceed at your own risk.
+        form_values_checked: Checked the values in the form. They are not saved yet.
+        last_check: 'Last check: %{datetime}'
+        not_checked: Not checked yet.
+        server:
+          auth_method_supported: Authentication method
+          header: Jira server
+          reachable: Server reachable
+          responds_as_jira: Responds as Jira
+          version_supported: Supported version
+        title: Connection check
       description: Utilisez cet outil pour importer des données à partir de votre instance Jira. Vous pouvez configurer plusieurs hôtes Jira et choisir les données à importer à chaque cycle d'importation.
       errors:
         cannot_delete_with_imports: Impossible de supprimer un hôte Jira avec des importations existantes
-        custom_field_creation_failed: 'Échec de la création du champ personnalisé « %{name} » : %{message}'
+        custom_field_creation_failed: 'Échec de la création du champ personnalisé « %{name} » : %{message}'
         semantic_identifiers_must_be_enabled:
           description: Jira utilise des identifiants de ticket composés d'une clé de projet et d'un numéro de séquence (PRJ-123). OpenProject le prend également en charge, mais cela doit être activé [ici](link).
           title: Les identifiants sémantiques basés sur les projets doivent être activés.
       form:
         auth_method:
           basic:
-            caption: Utilisez l'authentification de base si vous utilisez Jira Server version 8 ou si l'instance est configurée derrière un proxy.
+            caption: Choisissez l'authentification de base si vous utilisez Jira Server version 8 ou si l'instance est configurée derrière un proxy.
             label: Authentification de base
           bearer:
             caption: Nous vous recommandons d'utiliser cette méthode d'authentification.
-            label: Jeton personnel d'accès « PAT » (Personal Access Token)
+            label: Jeton d'accès personnel (PAT)
         button_add: Ajouter la configuration
-        button_delete_basic_auth_password: Supprimer le mot de passe de l'authentification de base
+        button_delete_basic_auth_password: Supprimer le mot de passe d'authentification de base
         button_delete_personal_access_token: Supprimer le PAT
         button_save: Enregistrer la configuration
         button_test_connection: Tester la connexion
@@ -1657,7 +1744,7 @@ fr:
           administrator: The user must be a Jira administrator.
           project_member: The user must be a member of every Jira project you want to migrate.
           title: Requirements for the Jira user behind the credentials
-        delete_basic_auth_password_confirm: Êtes-vous sûr de vouloir supprimer le mot de passe d'authentification de base ? Cela désactivera la connexion à Jira.
+        delete_basic_auth_password_confirm: Voulez-vous vraiment supprimer le mot de passe d'authentification de base ? Cela désactivera la connexion à Jira.
         delete_personal_access_token_confirm: Are you sure you want to delete the personal access token (PAT)? This will disable the Jira connection.
         exclude_resolution_fields_caption: You can exclude the resolution and resolution date fields from the import for this configuration.
         fields:
@@ -1665,7 +1752,7 @@ fr:
           basic_auth_username: Nom d'utilisateur
           exclude_resolution_fields: Exclude resolution fields for this configuration
           name: Nom
-          personal_access_token: Jeton personnel d'accès « PAT » (Personal Access Token)
+          personal_access_token: Jeton d'accès personnel (PAT)
           url: URL du Jira Server / Data Center
         label_testing: Test de la configuration...
         personal_access_token_caption: The token must belong to a Jira administrator.
@@ -1677,6 +1764,7 @@ fr:
         blank:
           description: Créez un cycle d'importation pour commencer à importer des informations à partir de cette instance Jira
           title: Aucun cycle d'importation n'a encore été configuré
+        connection_check_error: The connection check failed, so no data was fetched. Fix any failed checks shown in the side panel, then retry.
         history: Historique
         import_blocked_error: Un autre cycle d'importation Jira est actuellement en cours ou en attente de révision. Veuillez le terminer ou l'annuler avant de commencer une nouvelle importation.
         index:
@@ -1693,17 +1781,17 @@ fr:
           JiraCreateProjectJob:
             title: Create project '%{jira_project_name}'
           JiraCreateProjectRoleJob:
-            title: Créer un rôle de projet 'JiraMember'
+            title: Créer un rôle de projet « JiraMember »
           JiraCreateProjectTimeEntriesJob:
             title: Create time entries for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: Create versions for '%{jira_project_name}'
           JiraCreateProjectWorkPackagesJob:
-            title: Créer des lots de travail pour «%{jira_project_name}»
+            title: Créer des lots de travaux pour « %{jira_project_name} »
           JiraCreateRelationsJob:
             title: Create relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
-            title: Créer des sprints
+            title: Créer les sprints
           JiraCreateUsersJob:
             title: Créer les utilisateurs
           JiraDownloadProjectWorkPackageAttachmentsJob:
@@ -1717,9 +1805,9 @@ fr:
           JiraFetchProjectBoardsJob:
             title: Fetch boards for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
-            title: Récupérer les tickets du projet «%{jira_project_name}»
+            title: Récupérer les tickets du projet « %{jira_project_name} »
           JiraFetchProjectVersionsJob:
-            title: Récupérer les versions du projet '%{jira_project_name}'
+            title: Récupérer les versions du projet « %{jira_project_name} »
           JiraFetchProjectsJob:
             title: Récupérer les projets
           JiraFetchSprintsJob:
@@ -1729,15 +1817,12 @@ fr:
           JiraFetchUsersJob:
             title: Récupérer les utilisateurs
           JiraInstanceMetaDataJob:
-            title: Récupération des métadonnées d'une instance
+            title: Récupération des métadonnées de l'instance
           JiraProjectsMetaDataJob:
-            title: Récupération des métadonnées relatives aux projets sélectionnés
+            title: Récupération des métadonnées des projets sélectionnés
           JiraRevertImportJob:
-            title: Annulation de cette importation Jira
-        not_administrator_error:
-          basic: Jira configuration uses a basic auth user without administrator permissions. Migration needs a Jira administrator to run successfully. Please edit configuration with an administrator's credentials and try again.
-          bearer: Jira configuration uses a user Personal Access Token. Migration needs an admin Personal Access Token to run successfully. Please edit configuration with an admin token and try again.
-        project_identifier_taken: 'Vous essayez d''importer un projet avec un identifiant déjà utilisé : %{taken_identifier}. Veuillez mettre à jour l''identifiant du projet dans Jira, puis cliquez sur Réessayer.'
+            title: Annulation des modifications de cette exécution d'importation Jira
+        project_identifier_taken: 'Vous essayez d''importer un projet avec un identifiant déjà utilisé : %{taken_identifier}. Veuillez mettre à jour l''identifiant du projet dans Jira, puis cliquez sur Réessayer.'
         remove_error: Un cycle d'importation Jira ne peut pas être supprimé pendant son exécution
         side_panel:
           open_history: Ouvrir l'historique des exécutions
@@ -1774,7 +1859,7 @@ fr:
             confirm: Je comprends que cette action ne peut pas être annulée
             confirm_button: Compris
             description: Une fois approuvée, cette importation ne pourra plus être annulée. Toutes les données importées deviendront permanentes.
-            title: Approuver cette importation ?
+            title: Approuver cette importation ?
           full_trace: Trace complète
           groups:
             configuration:
@@ -1787,14 +1872,14 @@ fr:
             description: 'Les importations modifient la configuration d''OpenProject. Après l''importation, vous aurez la possibilité de revoir les changements. Pendant la révision, vous avez la possibilité de revenir en arrière ou d''approuver l''importation. Après l''approbation de l''importation, il ne sera plus possible de revenir en arrière. Par conséquent, assurez-vous d''avoir [une copie de sauvegarde de votre instance OpenProject](link) avant de continuer.
 
               '
-            title: Assurez-vous d'avoir une copie de sauvegarde !
+            title: Assurez-vous d'avoir une copie de sauvegarde !
           parts:
             issues:
               one: "%{count} issue"
               other: "%{count} tickets"
             jobs:
               one: "%{count} job"
-              other: "%{count} tâches"
+              other: "%{count} tâches"
             projects:
               one: "%{count} project"
               other: "%{count} projets"
@@ -1816,7 +1901,7 @@ fr:
           revert_dialog:
             confirm: Je comprends que cette réversion supprimera les données de façon permanente
             description: Cette opération supprime tous les objets importés (y compris les projets entiers).
-            title: Annuler définitivement cette importation ?
+            title: Annuler définitivement cette importation ?
           sections:
             confirm_import:
               button_importing: Importation des données
@@ -1907,7 +1992,7 @@ fr:
                 workflow_migration: Workflow migration
                 workflows: Flux de travail au niveau du projet
               label_coming_later: À venir
-              label_coming_soon: Arrive bientôt
+              label_coming_soon: À venir
               label_import: Sélectionnez les projets que vous souhaitez importer.
               label_info: Veuillez noter que cet outil d'importation est en version bêta et qu'il ne peut pas importer tous les types de données. Voici un résumé de ce que l'instance Jira hôte offre pour l'importation et de ce que cet outil est capable d'importer pour le moment.
               label_progress: Récupération des données
@@ -1924,7 +2009,7 @@ fr:
           stage_discarded_label: Erreur
           stage_in_progress_label: Progression
           stage_job_error: Erreur
-          stage_succeeded_label: Terminés
+          stage_succeeded_label: Terminé
           stages:
             '1':
               rest_line_text: ''
@@ -1951,31 +2036,21 @@ fr:
               rest_line_text: ''
               title: Créer les rôles et les champs personnalisés
             '6':
-              rest_line_text: Créer %{projects_number} autres projets
-              title: Créer des projets
+              rest_line_text: Création de %{projects_number} autres projets
+              title: Créer les projets
             '7':
               rest_line_text: Creating versions and sprints for %{projects_number} more projects
               title: Create project versions and sprints
             '8':
               rest_line_text: Creating work packages for %{projects_number} more projects
-              title: Créer des lots de travaux
+              title: Créer les lots de travaux
             '9':
               rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
               title: Create parent-child relations from subtasks
       test:
-        api_error: Jira API returned error status %{status}. Please check your Jira instance URL and credentials.
         basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
         basic_auth_username_invalid: Invalid basic auth username. Please check your credentials in the configuration.
-        connection_error: 'Erreur de connexion : %{message}'
-        error: Une erreur inattendue s'est produite lors du test de la connexion
-        failed: 'Échec de la connexion : impossible de récupérer les informations du serveur'
-        invalid_url: Veuillez fournir une URL valide
-        not_administrator:
-          basic: Basic auth user must be a Jira administrator.
-          bearer: Personal Access Token must be an admin token.
-        parse_error: Impossible d'analyser la réponse du serveur. Le serveur n'est peut-être pas une instance Jira valide.
         personal_access_token_invalid: Invalid personal access token (PAT). Please check your credentials in the configuration.
-        success: Connexion réussie à %{server} (version %{version})
       title: Jira Migrator
       user:
         unknown_name: Inconnu
@@ -1986,28 +2061,30 @@ fr:
     labels:
       delete_dialog_component:
         confirmation: Je comprends que cette action n'est pas réversible
-        description_html: Cela supprimera l'étiquette <strong>%{name}</strong> de tous les lots de travail de tous les projets.
-        heading: Supprimer ce libellé ?
-        title: Supprimer ce libellé ?
+        heading: Supprimer cette étiquette ?
+        title: Supprimer cette étiquette ?
+        usage_description_html:
+          one: This will remove the label <strong>%{name}</strong> from %{count} work package that currently uses it. Are you sure you want to delete it?
+          other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
-        create_title: Créer un label
-        rename_title: Renommer «%{name}»
+        create_title: Créer une étiquette
+        rename_label_title: Rename label
       index:
-        description: Tous les utilisateurs habilités à modifier les lots de travail peuvent librement attribuer à ces derniers des étiquettes existantes ou en créer de nouvelles instantanément. Cela inclut toutes les étiquettes créées par les utilisateurs, tous projets confondus.
+        description: Tous les utilisateurs habilités à modifier les lots de travaux peuvent librement attribuer à ces derniers des étiquettes existantes ou en créer de nouvelles instantanément. Cela inclut toutes les étiquettes créées par les utilisateurs, tous projets confondus.
       row_component:
         used_in_work_packages:
-          one: "%{count} lot de travaux"
-          other: Lots de travaux %{count}
+          one: "%{count} lot de travaux"
+          other: "%{count} lots de travaux"
       sub_header_component:
         button_add: Étiquette
-        label_add: Ajouter un libellé
+        label_add: Ajouter une étiquette
         search_placeholder: Tapez ici pour rechercher
       table_component:
         blank_slate:
           description: Labels created by users on work packages will appear here.
           title: No labels yet
         headers:
-          name: Libellé
+          name: Étiquette
           usage: Used in
         no_matches:
           description: Essayez un autre terme de recherche.
@@ -2081,7 +2158,7 @@ fr:
       title: Identifiants de projet réservés
     scim_clients:
       authentication_methods:
-        oauth2_client: Informations d'identification client OAuth 2.0
+        oauth2_client: Informations d'identification client OAuth 2.0
         oauth2_token: Jeton d'accès statique
         sso: JWT du fournisseur d'identité
       created_client_credentials_dialog_component:
@@ -2095,7 +2172,7 @@ fr:
         title: Jeton créé
       delete_scim_client_dialog_component:
         description: Les utilisateurs gérés par ce client SCIM ne peuvent plus être mis à jour par celui-ci.
-        heading: Voulez-vous vraiment supprimer ce client SCIM ?
+        heading: Voulez-vous vraiment supprimer ce client SCIM ?
         title: Supprimer le client SCIM
       edit:
         label_delete_scim_client: Supprimer le client SCIM
@@ -2113,7 +2190,7 @@ fr:
       revoke_static_token_dialog_component:
         confirm_button: Révoquer
         description: Le client SCIM qui utilise ce jeton ne pourra plus accéder à l'API SCIM du serveur OpenProject.
-        heading: Voulez-vous vraiment révoquer ce jeton ?
+        heading: Voulez-vous vraiment révoquer ce jeton ?
         title: Révoquer le jeton statique
       table_component:
         blank_slate:
@@ -2134,7 +2211,7 @@ fr:
         title: Tableau des jetons d'accès
     settings:
       new_project:
-        notification_text_default: "<p>Bonjour,</p> <p>Un nouveau projet a été créé : projectValue:name</p> <p>Merci</p>\n"
+        notification_text_default: "<p>Bonjour,</p> <p>Un nouveau projet a été créé : projectValue:name</p> <p>Merci</p>\n"
         project_creation: Création de projets
       project_custom_field_sections:
         destroy:
@@ -2143,6 +2220,37 @@ fr:
           error: La section n'a pas pu être réordonnée.
         move:
           error: La section n'a pas pu être réordonnée.
+      push_notifications:
+        checking: Checking…
+        description: Users can choose to install a progressive web app (PWA) version of OpenProject on modern web browsers. If they do so, they are also able to receive native OS-level notifications for activity in OpenProject.
+        hosts_intro: 'OpenProject sends pushes to whichever push service each user''s browser subscribes through. The check below contacts the push services of the major browsers and every service an existing subscription uses:'
+        http_status: HTTP %{code}
+        key_managed_by_environment: The push signing key is supplied through the OPENPROJECT_WEB__PUSH__VAPID__PRIVATE__KEY environment variable. To renew it, change the variable.
+        key_renewed: The push signing key was renewed. Every device has to turn browser notifications on again.
+        key_unreadable: The push signing key could not be read. Renew it to restore browser notifications; every device then has to turn browser notifications on again.
+        reachable: Reachable
+        reasons:
+          connection: The connection failed
+          filtered: The request was blocked by SSRF protection
+          invalid_host: The host name is not valid
+          private_address: The host resolved to a private address
+          sample_unresolved: Sample host could not be resolved; result inconclusive
+          timeout: No response within %{seconds} seconds
+          tls: The TLS handshake failed
+          unresolved: The host name could not be resolved
+        renew_key: Renew keys
+        renew_key_dialog:
+          confirm_button: Renew key
+          confirmation: I understand that every device has to turn browser notifications on again.
+          description:
+            one: 'OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: the one existing subscription is deleted, and every user has to turn browser notifications on again on each device.'
+            other: 'OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: %{count} subscriptions are deleted, and every user has to turn browser notifications on again on each device.'
+            zero: 'OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: no subscriptions exist yet, but every user has to turn browser notifications on again on each device.'
+          heading: Renew the push signing key?
+          title: Renew keys
+        unreachable: Unreachable
+        verify_reachability: Verify reachability
+        verify_reachability_description: To check for notifications, OpenProject sends a content-free wake-up push. The installed PWA then fetches the unread count over the user's session. The following push services see the subscription endpoint, this instance's address and public key and the time of each push.
       user_custom_field_sections:
         destroy:
           error: La section n'a pas pu être supprimée.
@@ -2173,13 +2281,13 @@ fr:
           heading: Versions cibles
           planned_changes:
             heading: Modifications prévues dans une prochaine version
-            renamed: Le champ « Version » sera renommé « Versions cibles ».
+            renamed: Le champ « Version » sera renommé « Versions cibles ».
             single_value: Ce champ n'accepte actuellement qu'une seule valeur. Il sera modifié pour permettre plusieurs valeurs.
           recent_changes:
             documentation_html: Pour plus d'informations sur cette modification et sur la manière de mettre à jour les clients API, veuillez consulter <a href="%{link}" target="_blank" rel="noopener">notre documentation</a>.
             heading: Modifications récentes
             multiple_values: Le champ « Versions cibles » autorise désormais plusieurs valeurs.
-            renamed: Le champ « Version » s'appelle désormais « Versions cibles ».
+            renamed: Le champ « Version » s'appelle désormais « Versions cibles ».
       work_packages_identifier:
         autofix_preview:
           error_does_not_start_with_letter: Doit commencer par une lettre majuscule
@@ -2188,14 +2296,14 @@ fr:
           error_numerical: Ne peut être purement numérique
           error_reserved_by_system: Réservé comme mot-clé du système
           error_special_characters: Caractères spéciaux non autorisés
-          error_too_long: Doit être composé de 10 caractères ou moins
+          error_too_long: Doit être composé de 10 caractères ou moins
           error_unknown: Nécessite une vérification manuelle
           error_used_in_past: Réservé par l'historique des alias d'un autre projet
           remaining_projects:
             one: "... %{count} more project"
             other: "... %{count} projets supplémentaires"
         banner:
-          existing_identifiers_notice: 'Les identifiants existants de %{project_count} projets ne répondent pas aux exigences des identifiants sémantiques basés sur les projets. OpenProject peut les mettre à jour automatiquement pour qu''ils soient valides, comme dans les exemples ci-dessous. Cliquez sur « Convertir les identifiants » pour mettre à jour de cette manière les identifiants de tous les projets et activer les identifiants sémantiques basés sur les projets.
+          existing_identifiers_notice: 'Les identifiants existants de %{project_count} projets ne répondent pas aux exigences des identifiants sémantiques basés sur les projets. OpenProject peut les mettre à jour automatiquement pour qu''ils soient valides, comme dans les exemples ci-dessous. Cliquez sur « Convertir les identifiants » pour mettre à jour de cette manière les identifiants de tous les projets et activer les identifiants sémantiques basés sur les projets.
 
             '
         box_header:
@@ -2291,7 +2399,7 @@ fr:
         title: Statuts
       statuses_removal_dialog:
         confirm: Retirer
-        description: Le retrait de ces statuts les rendra indisponibles pour ce type et supprimera les flux de travail existants. Voulez-vous vraiment continuer ?
+        description: Le retrait de ces statuts les rendra indisponibles pour ce type et supprimera les flux de travail existants. Voulez-vous vraiment continuer ?
         heading:
           one: Remove %{count} status?
           other: Retirer %{count} statuts ?
@@ -2312,6 +2420,7 @@ fr:
       errors:
         connection_failed: Impossible de joindre le service d'IA.
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: Le service d'IA n'a pas répondu à temps.
@@ -2319,7 +2428,7 @@ fr:
       pane:
         cancel: Annuler
         close: Fermer
-        copy: Copie
+        copy: Copier
         discard: Rejeter
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
@@ -2350,9 +2459,11 @@ fr:
     quarantined_message: Un virus a été détecté dans le fichier '%{filename}'. Il a été mis en quarantaine et ne peut être téléchargé.
   api_v3:
     attributes:
+      category:
+        deprecated: 'Deprecated: this single-valued field is being replaced by `categories`. Read and write `categories` instead. While multiple categories is not enabled, `categories` accepts at most one value and must not be written together with `category` in the same request.'
       property: Propriété
       version:
-        deprecated: 'Obsolète : ce champ à valeur unique est en cours de remplacement par `targetVersions`. Veuillez utiliser `targetVersions` pour la lecture et l''écriture. Tant que la prise en charge de plusieurs versions n''est pas activée, `targetVersions` n''accepte au maximum qu''une seule valeur et ne doit pas être utilisé conjointement avec `version` dans la même requête.'
+        deprecated: 'Obsolète : ce champ à valeur unique est en cours de remplacement par `targetVersions`. Veuillez utiliser `targetVersions` pour la lecture et l''écriture. Tant que la prise en charge de plusieurs versions n''est pas activée, `targetVersions` n''accepte au maximum qu''une seule valeur et ne doit pas être utilisé conjointement avec `version` dans la même requête.'
     errors:
       bad_request:
         emoji_reactions_activity_type_not_supported: Ce type d'activité ne prend pas en charge les réactions via émojis.
@@ -2377,7 +2488,7 @@ fr:
         invalid_json: 'est un json invalide : %{message}'
       expected:
         date: AAAA-MM-JJ (date ISO 8601 uniquement)
-        datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (n'importe quelle date heure compatible ISO 8601)
+        datetime: YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (n'importe quelle date heure compatible ISO 8601)
         duration: durée ISO 8601
       invalid_content_type: CONTENT-TYPE attendu «%{content_type} » , mais est à «%{actual} ».
       invalid_format: 'Format invalide pour la propriété "%{property}" : un format de type "%{expected_format}" est requis, mais la valeur invalide "%{actual}" a été reçue.'
@@ -2495,6 +2606,7 @@ fr:
     public: Public
     reason: Raison
     recipient: Destinataire
+    reporter: Reporter
     required: Obligatoire
     responsible: Responsable
     role: Rôle
@@ -2530,7 +2642,7 @@ fr:
     work_package_id: Lot de travaux
   authentication:
     instructions:
-      additional_form_action_urls: 'N''utilisez cette option que si la connexion échoue parce que le fournisseur d''identité redirige le navigateur vers d''autres serveurs. Saisissez une URL par ligne, par exemple l''adresse que la console du navigateur indique comme étant bloquée. Lors de la connexion, OpenProject autorise les redirections vers les serveurs correspondant à ces URL.
+      additional_form_action_urls: 'N''utilisez cette option que si la connexion échoue parce que le fournisseur d''identité redirige le navigateur vers d''autres serveurs. Saisissez une URL par ligne, par exemple l''adresse que la console du navigateur signale comme bloquée. Lors de la connexion, OpenProject autorise les redirections vers les serveurs correspondant à ces URL.
 
         '
     login_and_registration: Connexion et inscription
@@ -2538,7 +2650,7 @@ fr:
     actions:
       add: Ajouter une action
       assigned_to:
-        executing_user_value: "(assigner à l'utilisateur exécutant)"
+        executing_user_value: "(Assigner à l'utilisateur qui exécute l'automatisation)"
       name: Actions
     conditions: Conditions
     edit: Edit automation %{name}
@@ -2599,12 +2711,13 @@ fr:
   button_actions: Actions
   button_add: Ajouter
   button_add_comment: Ajouter un commentaire
-  button_add_item_above: Ajouter un élément ci-dessus
-  button_add_item_below: Ajouter un élément ci-dessous
+  button_add_item_above: Add value above
+  button_add_item_below: Add value below
   button_add_member: Ajouter un membre
   button_add_menu_entry: Ajouter un élément de menu
   button_add_non_working_time: Congés
   button_add_sub_item: Ajouter un sous-élément
+  button_add_sub_value: Add sub-value
   button_add_watcher: Ajouter observateur
   button_all_filters: Tous les filtres
   button_annotate: Annoter
@@ -2642,7 +2755,7 @@ fr:
   button_duplicate: Dupliquer
   button_duplicate_and_follow: Dupliquer et suivre
   button_edit: Éditer
-  button_edit_associated_wikipage: 'Modifier la page wiki associée : %{page_title}'
+  button_edit_associated_wikipage: 'Modifier la page wiki associée : %{page_title}'
   button_edit_non_working_time: Modifier les congés
   button_enable: Activer
   button_expand_all: Tout déplier
@@ -2702,9 +2815,9 @@ fr:
     error_dialog:
       title: Erreur concernant la valeur calculée
     errors:
-      disabled_value: L'attribut « %{custom_field_name} » est requis par cette valeur calculée, mais est désactivé pour le projet.
+      disabled_value: L'attribut « %{custom_field_name} » est requis par cette valeur calculée, mais est désactivé pour le projet.
       mathematical: La formule mathématique génère une erreur. Veuillez vérifier l'attribut de calcul du projet et réessayer.
-      missing_value: L'attribut « %{custom_field_name} » est requis par cette valeur calculée, mais il est vide.
+      missing_value: L'attribut « %{custom_field_name} » est requis par cette valeur calculée, mais il est vide.
       multi_value_list: The attribute "%{custom_field_name}" allows multiple values and can only be used within an aggregate function. Please review the formula for this Calculated value.
       unknown: Une erreur inconnue s'est produite. Veuillez vérifier la formule de cette valeur calculée.
   colors:
@@ -2735,7 +2848,7 @@ fr:
       no_results_title_text: Aucune couleur pour le moment.
     label_no_color: Aucune couleur
     label_properties: Propriétés
-    label_really_delete_color: 'Voulez-vous vraiment supprimer la couleur suivante ? Les types utilisant cette couleur ne seront pas supprimés.
+    label_really_delete_color: 'Voulez-vous vraiment supprimer la couleur suivante ? Les types utilisant cette couleur ne seront pas supprimés.
 
       '
     new:
@@ -2767,9 +2880,9 @@ fr:
     text:
       failed: Impossible de copier le projet "%{source_project_name}" vers "%{target_project_name}".
       succeeded: Le projet "%{source_project_name}" a été copié vers "%{target_project_name}".
-    title: Dupliquer le projet "%{source_project_name}"
+    title: Dupliquer le projet « %{source_project_name} »
     x_objects_of_this_type:
-      one: "%{count} objets de ce type"
+      one: "%{count} objet de ce type"
       other: "%{count} objets de ce type"
       zero: Aucun objet de ce type
   create_portfolio:
@@ -2809,52 +2922,77 @@ fr:
     admin:
       hierarchy:
         subitems:
-          one: "%{count} sous-éléments"
-          other: "%{count} sous-éléments"
-          zero: aucun sous-élément
+          one: "%{count} sub-value"
+          other: "%{count} sub-values"
+          zero: no sub-values
       items:
-        actions: Actions de l'élément
+        actions: Value actions
         blankslate:
           item:
-            description: Ajoutez des éléments à cette liste pour créer des sous-éléments dans une autre liste
-            title: Cet élément n'a pas de niveau hiérarchique inférieur
+            description: Add values to this list to create sub-values inside another one
+            title: This value doesn't have any hierarchy level below
+          project_item:
+            description: This value belongs to the project %{project}. It cannot have global sub-values. Sub-values can only be added in the [project administration](project_administration).
           root:
-            description: Commencez par ajouter des éléments au champ personnalisé de type hiérarchie. Chaque élément peut être utilisé pour créer une hiérarchie en dessous de lui. Pour naviguer et créer des sous-éléments à l'intérieur d'une hiérarchie, cliquez sur l'élément créé.
-            title: Votre liste d'éléments est vide
+            description: Start by adding values to the custom field of type hierarchy. Each value can be used to create a hierarchy below it. To navigate and create sub-values inside a hierarchy click on the created value.
+            title: Your list of values is empty
         delete_dialog:
-          description: Cette action supprimera de manière irréversible l'élément et tous ses sous-éléments. Toutes les valeurs attribuées seront définitivement supprimées. Si ce champ est obligatoire, la suppression d'éléments peut entraîner l'invalidité des lots de travaux existants.
-          heading: Supprimer l'élément de champ personnalisé ?
-          title: Supprimer l'élément de champ personnalisé
+          description: This action will irreversibly remove the value and all its sub-values. Any assigned values will be permanently deleted. If this field is required, removing values may cause existing work packages to become invalid.
+          heading: Delete custom field value?
+          title: Delete custom field value
         placeholder:
-          label: Étiquette de l'élément
+          label: Value label
           short: Nom abrégé
           weight: Poids
       notice:
-        remember_items_and_projects: N'oubliez pas de définir des éléments pour ce champ personnalisé, et de vous assurer qu'il est utilisé dans au moins un projet.
+        remember_items_and_projects: Remember to set values for this custom field, and to make sure it is used in at least one project.
       projects:
-        changes_heading: Changements importants
-        changes_text: 'À partir de la version 18.0, les champs personnalisés ne sont plus activés ou désactivés au niveau du projet. Ils sont intégrés dans des formulaires, qui sont ensuite utilisés dans différents types et variantes. La liste suivante répertorie les projets qui utilisent des types ou des variantes comportant des formulaires incluant ce champ personnalisé.
-
-          '
-        configure: Configurez les valeurs spécifiques au projet pour %{project}
+        additional_values_disabled_notice: Project admins can no longer add values to this custom field. Existing project-specific values stay available.
+        additional_values_disabled_project_notice: Project admins can no longer add values to this custom field. However, existing project-specific values stay available.
+        available_values: Available values
+        configure: Configurer les valeurs propres au projet %{project}
+        delete_value_dialog:
+          description: This action will irreversibly remove the value from %{project}. Any assigned values will be permanently deleted.
+          heading: Delete project-specific value?
+          title: Delete project-specific value
         disable_all: Désactiver tout
-        editing_values_notice: Vous modifiez actuellement la liste des valeurs visibles pour ce champ personnalisé dans le projet [%{project}](project_url).
+        edit_value: Edit value
+        editing_values_notice_html: You are editing the values of <strong>%{custom_field}</strong> in [%{project}](project_url).
+        editing_values_project_admins_notice: Project admins of this project can change these values too.
         empty_state:
-          description: Ajouter ce champ personnalisé au formulaire d'un type qui est utilisé dans un projet.
+          description: Ajoutez ce champ personnalisé au formulaire d'un type utilisé dans un projet.
           title: Aucun projet n'utilise ce champ personnalisé
         enable_all: Activer tout
         enabled_values:
-          all: Tout
-          none: Aucun
+          all: Toutes
+          none: Aucune
           some: "%{count} sur %{total}"
         filter: Filtrer par texte
         filter_no_results:
           description: Modifiez les filtres pour afficher davantage de projets.
           title: Aucun projet ne correspond à ce filtre
+        global_values_column: Global values
+        make_available_to_all_projects: Make available to all projects
+        make_available_to_all_projects_confirm: Make “%{value}” available to all projects?
+        new_value: Value
+        project_admins_manage_notice: Project admins can manage the values of this custom field in their projects. You can review and adjust any project below.
+        project_specific_values_column: Project-specific values
         quick_filter:
           all: Tous les projets
-          with_project_specific_values: Avec des valeurs spécifiques au projet
+          with_project_specific_values: Avec des valeurs propres au projet
+        required_value_notice: Cannot be disabled because a child project-specific value is enabled
         types_column: Affiché dans le type
+        value_actions: Value actions
+        value_dialog:
+          edit_title: Edit value
+          name: Name
+          name_caption_html: Only available in <strong>%{project}</strong>.
+          parent: Add to parent
+          short_caption: Optionally pick a shorter name or code for this value.
+          title: Add project-specific value
+          title_with_parent: Add project-specific value to “%{parent}”
+          top_level: Top level
+          weight_caption: Each value has a weight associated with it.
         values_empty_state:
           description: Ajoutez des valeurs à ce champ personnalisé afin de sélectionner celles qui seront disponibles dans ce projet.
           title: Ce champ personnalisé ne contient encore aucune valeur
@@ -2864,14 +3002,14 @@ fr:
           change: Changer
           changes:
             gain_and_lose_role: Perdra le rôle « %{old_role} » et se verra attribuer le rôle « %{new_role} »
-            gain_role: Obtiendra le rôle « %{new_role} »
-            lose_role: Perdra son rôle « %{old_role} »
+            gain_role: Obtiendra le rôle « %{new_role} »
+            lose_role: Perdra son rôle « %{old_role} »
             new_member: Deviendra membre
             no_change: Pas de changement
             remove_member: Ne sera plus membre
           title: Vue d'ensemble des utilisateurs et des autorisations
         review_button: Rôle de projet
-        review_hint: 'Il y a %{user_count} utilisateurs déjà affectés à cet attribut de projet dans différents projets. Ils peuvent obtenir des autorisations supplémentaires et être ajoutés à des projets auxquels ils n''avaient pas accès auparavant.
+        review_hint: 'Il y a %{user_count} utilisateurs déjà affectés à cet attribut de projet dans différents projets. Ils peuvent obtenir des autorisations supplémentaires et être ajoutés à des projets auxquels ils n''avaient pas accès auparavant.
 
           '
         role_field_caption: Ce rôle de projet sera automatiquement accordé à tout utilisateur affecté à cet attribut de projet
@@ -2886,14 +3024,12 @@ fr:
       admin_only:
         all: Cochez cette case pour que ce champ personnalisé ne soit visible que par les administrateurs. Les utilisateurs qui n'ont pas les droits d'administrateur ne pourront pas le voir ou le modifier.
         project: Cochez cette case pour que cet attribut ne soit visible que par les administrateurs. Les utilisateurs qui n'ont pas les droits d'administrateur ne pourront pas le voir ou le modifier.
-      editable:
-        all: Permettre aux utilisateurs de modifier eux-mêmes le champ.
       formula:
         project: Add numeric values or type / to search for an attribute, operator, function or other token. See the [formula syntax documentation](docs_url) for reference.
       has_comment:
         project: Permet à l'utilisateur d'ajouter un commentaire relatif à l'attribut du projet lorsqu'il sélectionne la valeur dans la vue d'ensemble du projet.
       is_filter:
-        all: 'Permet au champ personnalisé d''être utilisé dans un filtre dans les vues des lots de travaux. Notez que le champ personnalisé n''apparaîtra dans les vues globales que si l''option « Pour tous les projets » est sélectionnée.
+        all: 'Permet au champ personnalisé d''être utilisé dans un filtre dans les vues des lots de travaux. Notez que le champ personnalisé n''apparaîtra dans les vues globales que si l''option « Pour tous les projets » est sélectionnée.
 
           '
       is_for_all:
@@ -2901,7 +3037,7 @@ fr:
         project: Marquez l'attribut comme étant disponible dans tous les projets existants et nouveaux.
       is_required:
         all: Marquez le champ personnalisé comme obligatoire. Il sera alors obligatoire de remplir le champ lors de la création de nouvelles ressources. Les ressources existantes ne nécessiteront pas de valeur lors de leur mise à jour.
-        project: Les attributs obligatoires doivent être remplis par l'utilisateur lors de la création du projet si le champ est actif (« Pour tous les projets » défini ou copie d'un projet/modèle dans lequel le champ est actif). Les projets existants ne nécessitent pas de valeur lors de leur mise à jour.
+        project: Les attributs obligatoires doivent être remplis par l'utilisateur lors de la création du projet si le champ est actif (« Pour tous les projets » défini ou copie d'un projet/modèle dans lequel le champ est actif). Les projets existants ne nécessitent pas de valeur lors de leur mise à jour.
       min_max:
         all: 0 signifie aucune restriction
         project: 0 signifie aucune restriction
@@ -2912,20 +3048,22 @@ fr:
         all: Permet à l'utilisateur d'assigner plusieurs valeurs à ce champ personnalisé.
         project: Permet à l'utilisateur d'assigner plusieurs valeurs à cet attribut.
       regexp:
-        all: p. ex., ^[A-Z0-9]+$
-        project: p. ex., ^[A-Z0-9]+$
+        all: p. ex. ^[A-Z0-9]+$
+        project: p. ex. ^[A-Z0-9]+$
       searchable:
         all: Inclure les valeurs des champs lors de l'utilisation de la fonctionnalité de recherche globale.
         project: Cochez cette case pour que cet attribut soit disponible comme filtre dans les listes de projets.
+      user_self_editable:
+        all: Permettre aux utilisateurs de modifier eux-mêmes le champ.
       visible_on_user_card:
         all: Lorsque cette case est cochée, la valeur de ce champ s'affiche dans la fiche d'informations de l'utilisateur lorsque vous passez la souris sur un utilisateur, partout dans l'application.
     is_enabled_globally: Est activé globalement
     multi_value_more:
-      other: et %{count} autres
+      other: et %{count} autres
     no_results_title_text: Il n'y a actuellement aucun champ personnalisé.
     no_role_assigment: Aucune attribution de rôle
     overview:
-      description: 'Dans OpenProject, vous pouvez ajouter des champs personnalisés aux lots de travaux, aux profils des utilisateurs et même aux entrées de journal du temps. Ces paramètres ont été déplacés dans leurs sections respectives :'
+      description: 'Dans OpenProject, vous pouvez ajouter des champs personnalisés aux lots de travaux, aux profils des utilisateurs et même aux saisies de temps. Ces paramètres ont été déplacés dans leurs sections respectives :'
       heading: Paramètres déplacés
     placeholder_version_select: La sélection d'un lot de travaux ou d'un projet est requise en premier lieu
     project_specific_values:
@@ -2933,17 +3071,29 @@ fr:
         caption: Tous les projets afficheront la même liste de valeurs pour ce champ personnalisé
         label: Toutes les valeurs seront disponibles dans tous les projets
       allow:
-        caption_html: Par défaut, aucune valeur ne sera disponible pour aucun projet. Les projets utilisant ce champ personnalisé <strong>n'</strong> afficheront <strong>seulement</strong> les valeurs que vous activerez manuellement pour chacun d'entre eux dans l'onglet Projets.
+        caption_html: Par défaut, aucune valeur ne sera disponible pour aucun projet. Les projets utilisant ce champ personnalisé afficheront <strong>uniquement</strong> les valeurs que vous activerez manuellement pour chacun d'eux dans l'onglet Projets.
         label: 'Allow filter: Manually choose which values to activate for each project'
       block:
         caption: By default, all values will be available to all projects, but you can manually deactivate specific values for individual projects.
         label: 'Block filter: Manually choose which values to deactivate for each project'
+      label: Propre au projet
+      label_with_project: 'Project-specific: %{project}'
+      project_admins:
+        additional_values_caption: Added values are only available in the project they were created in. You can make them available to all projects later.
+        remaining_values_count:
+          one: "%{count} project-specific value"
+          other: "%{count} project-specific values"
+        remaining_values_warning:
+          one: "%{count} project already has %{values}. They remain available in that project but project admins can no longer add new ones unless ‘%{setting}’ is checked."
+          other: "%{count} projects already have %{values}. They remain available in those projects but project admins can no longer add new ones unless ‘%{setting}’ is checked."
+        value_management_caption: Project admins can enable or disable certain values for their project. All global values will be visible to them.
       switch_warning:
         all: All values will be available in all projects.
         allow: No values will be available to any project unless you manually activate them in each project individually.
         block: All values will be available in all projects unless you manually deactivate them in individual projects.
+      value_with_project: "%{value} (%{project})"
     reorder_alphabetical: Réorganiser les valeurs par ordre alphabétique
-    reorder_confirmation: 'Attention : l''ordre actuel des valeurs disponibles ainsi que toutes les valeurs non enregistrées seront perdus. Voulez-vous vraiment continuer ?'
+    reorder_confirmation: 'Attention : l''ordre actuel des valeurs disponibles ainsi que toutes les valeurs non enregistrées seront perdus. Voulez-vous vraiment continuer ?'
     semantic_keys:
       job_title: Intitulé du poste
       none: Aucun
@@ -3123,7 +3273,7 @@ fr:
     move_user_dialog:
       confirm: Déplacer l'utilisateur
       description: L'utilisateur %{user} est actuellement membre du service %{from_department}. Si vous le déplacez, il sera retiré de ce service.
-      heading: Déplacer l'utilisateur vers ce service ?
+      heading: Déplacer l'utilisateur vers ce service ?
       managed_description: "%{user} appartient à %{from_department}, qui est géré par synchronisation LDAP. L'appartenance à un service est contrôlée par LDAP et ne peut pas être modifiée ici."
       managed_heading: Cet utilisateur ne peut pas être déplacé
       managed_title: Utilisateur géré via LDAP
@@ -3225,7 +3375,7 @@ fr:
       team_planner_view: Vue du planificateur d'équipe
       text_assistant: Text assistant
       virus_scanning: Analyse antivirus
-      weighted_item_lists: Listes d'éléments pondérés
+      weighted_item_lists: Weighted lists
       work_package_query_relation_columns: Colonnes de relations dans les requêtes de lots de travaux
       work_package_sharing: Partager les lots de travaux avec des utilisateurs externes
       work_package_subject_generation: Génération de l'objet du lot de travaux
@@ -3239,10 +3389,10 @@ fr:
       already_retrieved: 'Votre jeton d''essai Enterprise a déjà été récupéré. Veuillez vérifier vos e-mails pour voir si le jeton s''y trouve. Veuillez contacter notre équipe d''assistance si vous avez besoin d''un nouveau jeton.
 
         '
-      confirmation_info: 'Nous vous avons envoyé un e-mail le %{date} à l''adresse %{email} avec toutes les informations pour commencer l''essai gratuit d''OpenProject Enterprise. Veuillez vérifier votre boîte de réception et cliquer sur le lien de confirmation fourni pour commencer votre essai gratuit de 14 jours.
+      confirmation_info: 'Nous vous avons envoyé un e-mail le %{date} à l''adresse %{email} avec toutes les informations pour commencer l''essai gratuit d''OpenProject Enterprise. Veuillez vérifier votre boîte de réception et cliquer sur le lien de confirmation fourni pour commencer votre essai gratuit de 14 jours.
 
         '
-      confirmation_subline: 'Veuillez consulter votre boîte de réception et suivre les étapes pour commencer votre essai gratuit de 14 jours.
+      confirmation_subline: 'Veuillez consulter votre boîte de réception et suivre les étapes pour commencer votre essai gratuit de 14 jours.
 
         '
       consent: J'accepte les [conditions d'utilisation](tos_url) et la [politique de confidentialité](privacy_url).
@@ -3257,13 +3407,13 @@ fr:
       welcome_description: Obtenez un aperçu rapide de la gestion de projets et de la collaboration en équipe avec l'édition OpenProject Enterprise.
       welcome_title: Aperçu rapide des fonctionnalités
     upsell:
-      already_have_token: 'Vous avez déjà un jeton ? Ajoutez-le en utilisant le bouton ci-dessous pour passer à l''abonnement Enterprise réservé.
+      already_have_token: 'Vous avez déjà un jeton ? Ajoutez-le en utilisant le bouton ci-dessous pour passer à l''abonnement Enterprise réservé.
 
         '
       baseline_comparison:
         description: Mettez en évidence les modifications apportées à cette liste depuis n'importe quelle date antérieure.
       benefits:
-        description: Quels sont les avantages de l'édition Enterprise sur site ?
+        description: Quels sont les avantages de l'édition Enterprise sur site ?
         high_security: Fonctionnalités de sécurité
         high_security_text: Authentification unique (SAML, OpenID Connect, CAS), groupes LDAP.
         installation: Assistance à l'installation
@@ -3278,8 +3428,8 @@ fr:
       capture_external_links:
         description: Prévenez les attaques d'ingénierie sociale en capturant les liens externes et en avertissant les utilisateurs avant qu'ils ne les consultent.
       custom_actions:
-        description: Les actions personnalisées sont des raccourcis en un clic vers un ensemble d'actions prédéfinies que vous pouvez rendre disponibles sur certains lots de travaux en fonction du statut, du rôle, du type ou du projet.
-        title: Actions personnalisées
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: Les champs personnalisés de type hiérarchie permettent d'organiser des structures hiérarchiques dans les lots de travaux et les projets en utilisant des listes de sélection à plusieurs niveaux.
       customize_life_cycle:
@@ -3344,7 +3494,7 @@ fr:
       virus_scanning:
         description: Assurez-vous que les fichiers téléversés dans OpenProject sont analysés pour détecter les virus avant d'être accessibles aux autres utilisateurs.
       weighted_item_lists:
-        description: Les listes d'éléments pondérés vous permettent de créer une liste à laquelle sont associées des valeurs numériques sous-jacentes.
+        description: Weighted lists allow you to create a list with underlying numeric values associated.
       work_package_sharing:
         description: Partagez les lots de travaux avec des utilisateurs qui ne sont pas membres du projet.
       work_package_subject_generation:
@@ -3374,7 +3524,7 @@ fr:
   error_can_not_delete_custom_field: Impossible de supprimer le champ personnalisé
   error_can_not_delete_entry: Impossible de supprimer l'élément
   error_can_not_delete_in_use_archived_undisclosed: Des lots de travaux sont également repris dans les projets archivés. Vous devez demander à un administrateur d'effectuer la suppression pour voir quels projets sont affectés.
-  error_can_not_delete_in_use_archived_work_packages: 'Il y a aussi des lots de travaux dans les projets archivés. Vous devez d''abord réactiver les projets suivants avant de pouvoir modifier l''attribut des lots de travaux respectifs : %{archived_projects_urls}'
+  error_can_not_delete_in_use_archived_work_packages: 'Il y a aussi des lots de travaux dans les projets archivés. Vous devez d''abord réactiver les projets suivants avant de pouvoir modifier l''attribut des lots de travaux respectifs : %{archived_projects_urls}'
   error_can_not_delete_type:
     explanation: Ce type contient des lots de travaux et ne peut pas être supprimé. Vous pouvez voir tous les lots de travaux concernés dans <a target="_blank" href="%{url}">cette vue</a>.
   error_can_not_find_all_resources: Impossible de trouver toutes les ressources liées à cette demande.
@@ -3391,7 +3541,7 @@ fr:
   error_enterprise_activation_user_limit: Votre compte n'a pas pu être activé (limite d'utilisateurs atteinte). Veuillez contacter votre administrateur pour obtenir l'accès.
   error_enterprise_plan_needed: Vous avez besoin de souscrire à l'abonnement Enterprise %{plan} pour effectuer cette action.
   error_enterprise_token_invalid_domain: L'édition Enterprise n'est pas active. Le domaine de votre jeton Enterprise (%{actual}) ne correspond pas au nom d'hôte du système (%{expected}).
-  error_external_authentication_failed_message: 'Une erreur s''est produite lors de l''authentification externe : %{message}'
+  error_external_authentication_failed_message: 'Une erreur s''est produite lors de l''authentification externe : %{message}'
   error_failed_to_delete_entry: Échec lors de la suppression de cette entrée.
   error_in_dependent: 'Erreur lors de la tentative de modification de l''objet dépendant : %{dependent_class} #%{related_id} - %{related_subject} : %{error}'
   error_in_new_dependent: 'Erreur lors de la tentative de création d''un objet dépendant : %{dependent_class} - %{related_subject} : %{error}'
@@ -3434,11 +3584,11 @@ fr:
       Ce champ n'est pas valide : %{full_errors}
       Veuillez saisir une valeur correcte.
     header_additional_invalid_fields:
-      one: 'De plus, une erreur s''est produite avec le champ suivant :'
-      other: 'De plus, des erreurs se sont produites avec les champs suivants :'
+      one: 'De plus, une erreur s''est produite avec le champ suivant :'
+      other: 'De plus, des erreurs se sont produites avec les champs suivants :'
     header_invalid_fields:
-      one: 'Une erreur s''est produite avec le champ suivant :'
-      other: 'Des erreurs se sont produites avec les champs suivants :'
+      one: 'Une erreur s''est produite avec le champ suivant :'
+      other: 'Des erreurs se sont produites avec les champs suivants :'
     messages:
       invalid_child_for_parent: n'est pas autorisé en tant que parent pour ce type de vue.
       invalid_input: La saisie n'est pas valide.
@@ -3533,7 +3683,7 @@ fr:
           label: Inclure les relations
     errors:
       embedded_table_with_too_many_columns: Ce tableau des lots de travaux ne tient pas sur la page. Veuillez réduire le nombre de colonnes.
-    failed: 'Une erreur s''est produite lors de l''exportation des lots de travaux : %{message}'
+    failed: 'Une erreur s''est produite lors de l''exportation des lots de travaux : %{message}'
     format:
       atom: Atom
       csv: CSV
@@ -3585,8 +3735,8 @@ fr:
         placeholder: Select a form…
       title: Change form
     default:
-      label: Défaut
-      mark: Marquer par défaut
+      label: Par défaut
+      mark: Définir par défaut
       marked: "%{name} is now the default form. New types use it."
       name: Default form
     form:
@@ -3598,19 +3748,20 @@ fr:
       description:
         caption: Add a short description about where and how will this form be used.
         label: Description
-      edit_title: Éditer un formulaire
+      edit_title: Modifier le formulaire
       name:
         caption: Pick a name that will let you identify this form later in other places.
         label: Nom du formulaire
       save_title: Save form
     index:
       actions:
-        edit: Éditer un formulaire
+        create: Form
+        edit: Modifier le formulaire
         menu: Actions for %{name}
         rename: Modifier le nom et la description
       blank_slate:
-        description: Créer un formulaire pour définir les groupes d'attributs qu'un type ou une variante montre sur ses lots de travaux.
-        filtered_description: Aucun formulaire ne correspond aux critères de sélection actuels.
+        description: Créez un formulaire pour définir les groupes d'attributs qu'un type ou une variante affiche sur ses lots de travaux.
+        filtered_description: Aucun formulaire ne correspond aux filtres actuels.
         filtered_title: Aucun formulaire correspondant
         title: Aucun formulaire
       columns:
@@ -3624,17 +3775,17 @@ fr:
         projects_placeholder: Filter projects…
       projects_count:
         one: "%{count} project"
-        other: "%{count} projets"
+        other: "%{count} projets"
       types_and_variants_count: "%{types} (including %{variants})"
       types_count:
         one: "%{count} type"
-        other: "%{count} types"
+        other: "%{count} types"
       variants_count:
         one: "%{count} variant"
-        other: "%{count} variantes"
+        other: "%{count} variantes"
     name:
       fallback: Formulaire
-      implicit: "%{name} formulaire"
+      implicit: Formulaire %{name}
     selector:
       default: "(Par défaut)"
       prefix: Formulaire
@@ -3660,12 +3811,12 @@ fr:
     usage:
       dialog:
         button: Afficher les types dépendants
-        caption_html: Le formulaire %{name} est utilisé dans les types et variantes suivants.
+        caption_html: Le formulaire %{name} est utilisé dans les types et les variantes suivants.
         title: Formulaire utilisé dans les types
         variant_of: Variante de %{type}
         variant_of_html: Variante de %{type}
         variants: Variantes
-      unused: Aucun type ni aucune variante n'utilise encore cette forme.
+      unused: Aucun type ni aucune variante n'utilise encore ce formulaire.
       used_by_types:
         one: This form is used by %{count} type. Changes apply to it.
         other: This form is used by %{count} types. Changes apply to all of them.
@@ -3782,12 +3933,12 @@ fr:
     common:
       checks:
         failures:
-          one: "%{count} vérification a échoué"
-          other: "%{count} vérifications ont échoué"
+          one: "%{count} vérification a échoué"
+          other: "%{count} vérifications ont échoué"
         success: Toutes les vérifications sont concluantes
         warnings:
-          one: "%{count} vérification a renvoyé un avertissement"
-          other: "%{count} vérifications ont renvoyé un avertissement"
+          one: "%{count} vérification a renvoyé un avertissement"
+          other: "%{count} vérifications ont renvoyé un avertissement"
       summary:
         failure: Certaines vérifications ont échoué et le système ne fonctionne pas comme prévu.
         success: Toutes les connexions et tous les systèmes fonctionnent comme prévu.
@@ -3802,7 +3953,7 @@ fr:
     views:
       favoured: Marquez cette vue comme favorite et ajoutez-la à la barre latérale des vues enregistrées, à gauche.
       project: "%{plural} sont toujours attachés à un projet. Vous ne pouvez sélectionner les projets ici que lorsque le module %{plural} est actif. Après avoir créé un %{singular} vous pouvez y ajouter des lots de travaux à partir d'autres projets.\n"
-      public: Publiez cette vue pour permettre à d'autres utilisateurs d'accéder à votre vue. Les utilisateurs ayant la permission « Gérer les vues publiques » peuvent modifier ou supprimer la requête publique. Cela n'affecte pas la visibilité des lots de travaux dans cette vue et les utilisateurs peuvent voir des résultats différents en fonction de leurs permissions.
+      public: Publiez cette vue pour permettre à d'autres utilisateurs d'accéder à votre vue. Les utilisateurs ayant la permission « Gérer les vues publiques » peuvent modifier ou supprimer la requête publique. Cela n'affecte pas la visibilité des lots de travaux dans cette vue et les utilisateurs peuvent voir des résultats différents en fonction de leurs permissions.
   homescreen:
     additional:
       favorite_projects:
@@ -3814,40 +3965,36 @@ fr:
     blocks:
       community: Communauté OpenProject
       new_features:
-        '17_9':
-          new_features_list:
-            line_0: Créer des lots de travaux directement dans Documents.
-            line_1: Rechercher et filtrer des lots de travaux dans Backlogs.
-            line_2: Choisir de conserver ou non les descendants lors de la suppression d'un lot de travaux.
-            line_3: Utiliser le serveur MCP pour suivre le temps, rechercher des lots de travaux par leur ID d'affichage et bien plus encore (formule Professional).
-            line_4: Saisir la charge de travail planifiée en heures, jours, semaines ou mois.
-            line_5: Voir l'avancement de l'importation avec Jira Migrator.
-            line_6: Utiliser les alertes de date dans l'édition Community.
-          new_features_title: 'Cette version contient diverses nouveautés et améliorations, notamment :
-
-            '
         '18_0':
           new_features_list:
             line_0:
-              description: À utiliser avec des flux de travail et des formulaires partagés ou spécifiques à un projet
+              description: Customize types with shared or project-specific workflows and forms.
               title: Type variants
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
             line_1:
-              description: Sprint reports, including many new charts
-              title: Agile Reporting
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
+              title: Agile reporting
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
             line_2:
-              description: Summarize text, change formats, base it on templates
-              title: AI Text Actions
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
+              title: AI Text Assistant
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
             line_3:
-              description: Create and reuse tags
-              title: Étiquettes
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Organize and find related work packages more easily.
+              title: Work package labels
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
             line_4:
-              description: Configure or delegate custom fields per project
-              title: Valeurs spécifiques au projet
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
+              title: Extended resource management
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+            line_5:
+              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
+              title: Enhanced accessibility
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
+            line_6:
+              description: Connect external AI assistants to OpenProject.
+              title: MCP Server released to Community
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
           new_features_title: 'Cette version contient diverses nouveautés et améliorations, notamment :
 
             '
@@ -3886,7 +4033,7 @@ fr:
   journals:
     cause_descriptions:
       budget_deleted: Le budget a été supprimé
-      forum_message_deleted: "(supprimée)"
+      forum_message_deleted: "(supprimé)"
       import:
         changed_with_diff: "%{field} modifié (%{link})"
         csv: from CSV
@@ -3909,7 +4056,7 @@ fr:
       progress_mode_changed_to_status_based: Le calcul de la progression est désormais basé sur le statut
       status_excluded_from_totals_set_to_false_message: désormais inclus dans les totaux de la hiérarchie
       status_excluded_from_totals_set_to_true_message: désormais exclus des totaux de la hiérarchie
-      status_percent_complete_changed: Le % réalisé a changé de %{old_value} % à %{new_value} %
+      status_percent_complete_changed: Le % réalisé a changé de %{old_value} % à %{new_value} %
       system_update:
         file_links_journal: 'À partir de maintenant, l''activité liée aux liens de fichiers (fichiers stockés sur des supports externes) apparaîtra ici dans l''onglet Activité. Les activités suivantes concernent des liens déjà existants :
 
@@ -3959,10 +4106,10 @@ fr:
       progress_mode_changed_to_status_based: Mise à jour du calcul de la progression
       status_changed: Statut « %{status_name} »
       system_update: 'Mise à jour du système OpenProject :'
-      total_percent_complete_mode_changed_to_simple_average: Le calcul des totaux de % réalisé est désormais basé sur une simple moyenne des seules valeurs de % réalisé.
-      total_percent_complete_mode_changed_to_work_weighted_average: Le calcul des totaux de % réalisé est désormais pondéré par le travail.
+      total_percent_complete_mode_changed_to_simple_average: Le calcul des totaux de % réalisé est désormais basé sur une simple moyenne des seules valeurs de % réalisé.
+      total_percent_complete_mode_changed_to_work_weighted_average: Le calcul des totaux de % réalisé est désormais pondéré par le travail.
       work_package_children_changed_values: Updated automatically
-      work_package_duplicate_closed: 'Doublon de lot de travaux mis à jour :'
+      work_package_duplicate_closed: 'Doublon de lot de travaux mis à jour :'
       work_package_parent_deleted: Parent retiré
     changes_retracted: Les modifications ont été retirées.
     non_visible:
@@ -4123,6 +4270,10 @@ fr:
   label_custom_field_default_type: Type défaut
   label_custom_field_new: Nouveau champ personnalisé
   label_custom_field_plural: Champs personnalisés
+  label_custom_field_values_all: All custom fields
+  label_custom_field_values_customizable: Customizable in this project
+  label_custom_field_values_customized: Customized in this project
+  label_custom_field_values_uniform: Same values in all projects
   label_custom_pdf_export_settings: Paramètres d'exportation PDF personnalisés
   label_custom_style: Apparence
   label_custom_style_description: Choisissez l'apparence d'OpenProject avec des thèmes, sélectionnez les couleurs par défaut à utiliser dans l'application et l'apparence des exportations.
@@ -4146,7 +4297,7 @@ fr:
   label_delete_user: Supprimer l'utilisateur
   label_deleted: supprimé
   label_deleted_custom_field: "(champs personnalisés supprimés)"
-  label_deleted_custom_item: "(élément supprimé)"
+  label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(option supprimée)"
   label_deleted_label: "(deleted label)"
   label_deleted_version: "(deleted version)"
@@ -4251,7 +4402,7 @@ fr:
   label_history: Historique
   label_home: Accueil
   label_i_am_member: Je suis membre
-  label_ical_access_key_description: Jeton iCalendar « %{token_name} » pour « %{calendar_name} » dans « %{project_name} »
+  label_ical_access_key_description: Jeton iCalendar « %{token_name} » pour « %{calendar_name} » dans « %{project_name} »
   label_ical_access_key_generation_hint: Généré automatiquement lors de l'abonnement à un calendrier.
   label_ical_access_key_latest: Dernier
   label_ical_access_key_not_present: Jeton(s) iCalendar absent(s).
@@ -4279,14 +4430,12 @@ fr:
   label_integrations: Intégrations
   label_interface: Interface
   label_interface_colors: Couleurs de l'interface
-  label_interface_colors_description: 'Ces couleurs contrôlent l''apparence de l''application. Si vous les modifiez, le thème sera automatiquement remplacé par le thème personnalisé, mais nous ne pouvons pas garantir la conformité aux normes minimales d''accessibilité (WCAG 2.1). '
+  label_interface_colors_description: 'Ces couleurs contrôlent l''apparence de l''application. Si vous les modifiez, le thème sera automatiquement remplacé par le thème personnalisé, mais nous ne pouvons pas garantir la conformité aux normes minimales d''accessibilité (WCAG 2.1). '
   label_internal: Interne
   label_introduction_video: Vidéo de démarrage
   label_invalid_file_type: This file type is not supported.
   label_invitation: Invitation
   label_invite_user: Inviter utilisateur
-  label_item: Élément
-  label_item_plural: Éléments
   label_jira_import: Jira Migrator
   label_journal: Journal
   label_journal_diff: Comparaison de description
@@ -4446,7 +4595,7 @@ fr:
   label_past: Passé
   label_path_encoding: Encodage du chemin d'accès
   label_people: Participants
-  label_per_page: 'Par page :'
+  label_per_page: 'Par page :'
   label_percent_complete: "% réalisé"
   label_permissions: Autorisations
   label_permissions_report: Rapport d'autorisations
@@ -4500,7 +4649,7 @@ fr:
   label_project_settings: Paramètres du projet
   label_project_show_details: Afficher les détails du projet
   label_project_storage_plural: Espaces de stockage de fichiers
-  label_project_storage_project_folder: 'Espaces de stockage des fichiers : dossiers du projet'
+  label_project_storage_project_folder: 'Espaces de stockage des fichiers : dossiers du projet'
   label_project_view_all: Afficher tous les projets
   label_projects_disk_usage_information: "%{count} projets utilisant %{used_disk_space} d'espace disque"
   label_projects_menu: Projets
@@ -4659,7 +4808,8 @@ fr:
   label_user_settings: Paramètres de l'utilisateur
   label_users_settings: Paramètres des utilisateurs
   label_value: Valeur
-  label_value_x: 'Valeur : %{x}'
+  label_value_plural: Values
+  label_value_x: 'Valeur : %{x}'
   label_version_custom_field_plural: Champs personnalisés de version
   label_version_edit: Modifier la version
   label_version_new: Nouvelle version
@@ -4675,10 +4825,10 @@ fr:
   label_view_diff: Afficher les différences
   label_view_mode_switcher: Changer la vue
   label_view_revisions: Afficher les révisions
-  label_view_x: 'Voir : %{x}'
+  label_view_x: 'Voir : %{x}'
   label_watched_work_packages: Lots de travaux suivis
   label_week: Semaine
-  label_weighted_item_list: Liste d'éléments pondérés
+  label_weighted_item_list: Weighted list
   label_what_is_this: Qu'est-ce que c'est?
   label_widget_new: Nouveau widget
   label_wiki_content_added: Page wiki ajoutée
@@ -4723,7 +4873,7 @@ fr:
   label_working_hours: Horaire de travail
   label_workweek: Semaine de travail
   label_x_closed_work_packages_abbr:
-    one: "%{count} fermés"
+    one: "%{count} fermé"
     other: "%{count} fermées"
     zero: 0 clôturé
   label_x_comments:
@@ -4752,7 +4902,7 @@ fr:
     one: "%{count} item selected"
     other: "%{count} éléments sélectionnés"
   label_x_open_work_packages_abbr:
-    one: "%{count} ouverts"
+    one: "%{count} ouvert"
     other: "%{count} ouverts"
     zero: 0 ouvert
   label_x_projects:
@@ -4764,7 +4914,7 @@ fr:
     other: "%{count} to-do"
     zero: 0 to-do
   label_x_work_packages:
-    one: "%{count} lot de travaux"
+    one: "%{count} lot de travaux"
     other: "%{count} lots de travaux"
     zero: Aucun lot de travaux
   label_x_working_days:
@@ -4803,10 +4953,10 @@ fr:
       system_user_password: Entrez le mot de passe de liaison de l'utilisateur système
     back_to_index: Cliquez ici pour revenir à la liste des connexions.
     connection_encryption: Chiffrement de la connexion
-    encryption_details: Options LDAPS / STARTTLS
+    encryption_details: Options LDAPS/STARTTLS
     ldap_auth_failed: Authentification impossible sur le serveur LDAP.
     ldap_details: Détails LDAP
-    ldap_error: 'Erreur LDAP : %{error_message}'
+    ldap_error: 'Erreur LDAP : %{error_message}'
     sync_failed: 'Échec de la synchronisation à partir de LDAP : %{message}.'
     system_account: Compte système
     system_account_legend: |
@@ -4828,7 +4978,7 @@ fr:
     tls_options:
       tls_certificate_description: If the LDAP server certificate is not in the trust sources of this system, you can add it manually here. Enter a PEM X509 certificate string.
       verify_peer: Vérifier le certificat SSL
-      verify_peer_description_html: 'Active la vérification SSL stricte de la chaîne de confiance du certificat. <br> <strong> Avertissement :</strong> décocher cette option désactive la vérification SSL du certificat de serveur LDAP. Cela expose votre connexion aux attaques de type « Man In The Middle ».
+      verify_peer_description_html: 'Active la vérification SSL stricte de la chaîne de confiance du certificat. <br> <strong> Avertissement :</strong> décocher cette option désactive la vérification SSL du certificat de serveur LDAP. Cela expose votre connexion aux attaques de type « Man In The Middle ».
 
         '
     user_settings: Mapping des attributs
@@ -4892,8 +5042,8 @@ fr:
       settings: Modifier les paramètres d'e-mail
     reminder_notifications:
       heading: Vous avez un nouveau rappel
-      note: 'Note : « %{note} »'
-      subject: 'Rappel : %{note}'
+      note: 'Note : « %{note} »'
+      subject: 'Rappel : %{note}'
     salutation: Bonjour %{user},
     salutation_full_name: Nom complet
     sharing:
@@ -4942,7 +5092,7 @@ fr:
       mentioned_by: "%{user} vous a mentionné dans un commentaire"
       more_to_see:
         one: There is %{count} more work package with notifications.
-        other: Il y a encore %{count} lots de travaux avec des notifications.
+        other: Il y a encore %{count} lots de travaux avec des notifications.
       open_in_browser: Ouvrir dans le navigateur
       reason:
         assigned: Assigné
@@ -5102,6 +5252,7 @@ fr:
       mail_notification: Notifications par e-mail
       mails_and_notifications: E-mails et notifications
       mcp_configurations: Protocole de contexte de modèle (MCP)
+      push_notifications: Browser notifications
       text_actions: Text assistant
     quick_add:
       label: Ajouter...
@@ -5128,12 +5279,12 @@ fr:
             one: "%{count} day (%{date})"
             other: "%{count} days (%{date})"
           name_label: Nom du jeton
-      failed_to_create_token: 'Impossible de créer le jeton d''accès : %{error}'
+      failed_to_create_token: 'Impossible de créer le jeton d''accès : %{error}'
       failed_to_reset_token: 'Impossible de réinitialiser le jeton d''accès : %{error}'
-      failed_to_revoke_token: 'Impossible de révoquer le jeton d''accès : %{error}'
+      failed_to_revoke_token: 'Impossible de révoquer le jeton d''accès : %{error}'
       no_results_title_text: Aucun jeton d'accès disponible pour le moment.
       notice_api_token_revoked: Le jeton d'API a été supprimé. Pour créer un nouveau jeton, veuillez utiliser le bouton dans la section API.
-      notice_ical_token_revoked: Le jeton iCalendar « %{token_name} » pour le calendrier « %{calendar_name} » du projet « %{project_name} » a été révoqué. L'URL iCalendar liée à ce jeton est maintenant invalide.
+      notice_ical_token_revoked: Le jeton iCalendar « %{token_name} » pour le calendrier « %{calendar_name} » du projet « %{project_name} » a été révoqué. L'URL iCalendar liée à ce jeton est maintenant invalide.
       notice_reset_token: 'Un nouveau jeton de %{type} a été généré. Votre jeton d''accès est :'
       notice_rss_token_revoked: Le jeton d'API a été supprimé. Pour créer un nouveau jeton, veuillez utiliser le lien dans la section RSS.
       token_value_warning: 'Note : Ceci est la seule fois où vous verrez ce jeton, veuillez le copier maintenant.'
@@ -5142,7 +5293,7 @@ fr:
       title: Confirmez votre mot de passe pour continuer
     timer:
       stop: Arrêter
-      tracking: Journal
+      tracking: Suivi du temps
     work:
       actions:
         assign_to_me: Assign work package to me
@@ -5193,7 +5344,7 @@ fr:
         text_hint: Les jetons clients OAuth permettent à cette instance d'OpenProject de se connecter à des applications externes, telles que des stockages de fichiers.
         title: OAuth
         unknown_integration: Inconnu
-      simple_revoke_confirmation: Voulez-vous vraiment révoquer ce jeton ?
+      simple_revoke_confirmation: Voulez-vous vraiment révoquer ce jeton ?
       storages:
         unknown_storage: Espace de stockage inconnu
       tabs:
@@ -5258,13 +5409,13 @@ fr:
         start_date: Date de début
         submit_button: Mettre à jour les alertes de date
         times:
-          one_day_after: 1 jour après
-          one_day_before: 1 jour avant
+          one_day_after: 1 jour après
+          one_day_before: 1 jour avant
           same_day: Le même jour
-          seven_days_after: 7 jours après
-          seven_days_before: 7 jours avant
-          three_days_after: 3 jours après
-          three_days_before: 3 jours avant
+          seven_days_after: 7 jours après
+          seven_days_before: 7 jours avant
+          three_days_after: 3 jours après
+          three_days_before: 3 jours avant
         title: Alertes de date
       non_participating:
         description: Vous pouvez également choisir d'être informé(e) de l'une des activités suivantes pour tous les projets.
@@ -5292,9 +5443,36 @@ fr:
         title: Notifications spécifiques au projet
     notifications_and_email:
       tabs:
+        browser_push: Browser notifications
         email_reminders: Rappels par e-mail
         notifications: Paramètres de notifications
       title: Notification et e-mail
+    push_notifications:
+      description: Get notified with native push notifications via this browser when you have unread notifications, even when OpenProject is not open. Your notification content stays in OpenProject and is not shared with the notification provider.
+      disable: Disable for this browser
+      enable: Enable for this browser
+      no_devices: No device receives browser notifications yet.
+      no_devices_description: Enable browser notifications on a device and it appears here.
+      revoke: Revoke
+      revoke_confirm: Stop sending browser notifications to %{device}?
+      revoke_device: Revoke %{device}
+      revoked: Browser notifications were disabled for that device.
+      signed_out: Signed out
+      signed_out_description: A device that is signed out keeps browser notifications suspended and resumes them when you sign in there again. Revoke the device to stop them for good.
+      status:
+        blocked: Notifications are blocked for this site in your browser settings.
+        disabled: Browser notifications are not enabled for this browser in the current session.
+        enabled: Browser notifications are enabled for this browser in the current session.
+        error: Browser notifications could not be changed. Please try again.
+        prompting: Waiting for you to allow notifications in the browser prompt…
+        subscribing: Registering this browser with its push service…
+        timeout: Your browser did not finish registering for push in time. Check your network connection and try again.
+        unsupported: Browser notifications are not available in this browser.
+      this_session: This session
+      title: Browser notifications
+      try_again: Try again
+      try_again_label: Try again to change browser notifications for this browser
+      unavailable: Browser notifications are temporarily unavailable on this instance.
   news:
     index:
       no_results_content_text: Ajouter une actualité
@@ -5357,7 +5535,7 @@ fr:
   notice_no_principals_found: Aucun résultat trouvé.
   notice_not_authorized: Vous n'êtes pas autorisé à accéder à cette page.
   notice_not_authorized_archived_project: Le projet auquel vous essayer d'accéder a été archivé.
-  notice_parent_item_not_found: L'élément parent est introuvable.
+  notice_parent_item_not_found: Parent value not found.
   notice_password_confirmation_failed: Le mot de passe saisi est incorrect.
   notice_principals_found_multiple: Il y a %{number} résultats trouvés. Tabulation pour sélectionner le premier résultat.
   notice_principals_found_single: Il y a un seul résultat. Tabulation pour le sélectionner.
@@ -5374,9 +5552,9 @@ fr:
     Il y a trop de résultats.
     Limitez la recherche en tapant le nom du nouveau membre (ou groupe).
   notice_unsuccessful_create: Échec de la création.
-  notice_unsuccessful_create_with_reason: 'Échec de la création : %{reason}'
+  notice_unsuccessful_create_with_reason: 'Échec de la création : %{reason}'
   notice_unsuccessful_update: Mise à jour échouée.
-  notice_unsuccessful_update_with_reason: 'Échec de la mise à jour : %{reason}'
+  notice_unsuccessful_update_with_reason: 'Échec de la mise à jour : %{reason}'
   notice_user_invitation_resent: Une invitation a été envoyée à %{email}.
   notice_user_missing_authentication_method: L'utilisateur n'a pas encore choisi de mot de passe ou un autre moyen de s'authentifier.
   notice_wont_delete_auth_source: La connexion LDAP ne peut pas être supprimée tant que des utilisateurs l'utilisent.
@@ -5411,7 +5589,7 @@ fr:
         watched: Vous surveillez %{work_package}
   number:
     format:
-      delimiter: " "
+      delimiter: " "
       precision: 3
       separator: ","
     human:
@@ -5490,14 +5668,14 @@ fr:
       api_v3_text: L'application recevra un accès complet en lecture et écriture à l'API v3 d'OpenProject pour effectuer des actions en votre nom.
       explanations_admin:
         api_v3: Application will receive full read & write access to the OpenProject API v3 to perform actions on the user's behalf.
-        mcp: L'application aura accès aux points de terminaison MCP d'OpenProject. Il s'agit d'un sous-ensemble limité de l'APIv3, adapté à une utilisation avec des agents d'IA.
+        mcp: L'application aura accès aux points de terminaison MCP d'OpenProject. Il s'agit d'un sous-ensemble limité de l'APIv3, conçu pour être utilisé par des agents d'IA.
       mcp: Access to Model Context Protocol
       mcp_text: L'application aura accès aux points de terminaison MCP d'OpenProject. Il s'agit d'un sous-ensemble limité de l'APIv3, adapté à une utilisation avec des agents d'IA.
   oauth_client:
     errors:
       oauth_authorization_code_grant_had_errors: Échec de l'octroi de l'autorisation OAuth2
       oauth_client_not_found: Client OAuth2 introuvable dans le point de terminaison « callback » (redirect_uri).
-      oauth_client_not_found_explanation: 'Cette erreur apparaît si vous mettez à jour client_id et client_secret dans OpenProject, sans actualiser le champ « URL » dans le fournisseur OAuth2.
+      oauth_client_not_found_explanation: 'Cette erreur apparaît si vous mettez à jour client_id et client_secret dans OpenProject, sans actualiser le champ « URL » dans le fournisseur OAuth2.
 
         '
       oauth_code_not_present: "« Code » OAuth2 introuvable dans le point de terminaison « callback » (redirect_uri)."
@@ -5560,31 +5738,18 @@ fr:
       eql?: doit être égal à %{left}.
       filled?: doit être rempli.
       format?: n'est pas dans un format valide.
-      greater_or_equal_zero: doit être supérieur ou égal à 0.
       gt?: must be greater than %{num}.
       gteq?: doit être supérieur ou égal à %{num}.
       hash?: doit être un hachage.
       included_in?:
         arg:
-          default: 'doit être l''un des éléments suivants : %{list}.'
-          range: 'doit être l''un des éléments suivants : %{list_left} - %{list_right}.'
+          default: 'doit être l''un des éléments suivants : %{list}.'
+          range: 'doit être l''un des éléments suivants : %{list_left} - %{list_right}.'
       int?: doit être un nombre entier.
       key?: est manquant.
       max_size?: must not be longer than %{num} characters.
       not_found: est introuvable.
       respond_to?: ne met pas en œuvre la méthode requise.
-      rules:
-        custom_field:
-          format_not_supported: Le format « %{field_format} » n'est pas pris en charge.
-        item:
-          not_persisted: doit être un élément déjà existant.
-          root_item: ne peut pas être un élément racine.
-        label:
-          not_unique: doit être unique au sein d'un même niveau hiérarchique.
-        parent:
-          not_descendant: doit être un descendant de la racine de la hiérarchie.
-        short:
-          not_unique: doit être unique au sein d'un même niveau hiérarchique.
       str?: doit être une chaîne de caractères.
       time?: doit être une heure.
       type?: 'doit être de type : %{type}.'
@@ -5596,7 +5761,7 @@ fr:
       blueprint: Modèle de plan
       depth: Profondeur
       enabled: Activé
-      item: Élément
+      item: Value
       label: Étiquette
       parent: Parent
       short: Nom abrégé
@@ -5606,7 +5771,7 @@ fr:
       drag_handle:
         label: Faire glisser
       menu:
-        label_actions: Actions du paquet de travail
+        label_actions: Actions du lot de travaux
       parent: Parent
       undisclosed: Non divulgué
   open_link_in_a_new_tab: Ouvrir le lien dans un nouvel onglet
@@ -5713,7 +5878,7 @@ fr:
   permission_edit_attribute_help_texts: Modifier les textes d'aide des attributs
   permission_edit_messages: Éditer des messages
   permission_edit_others_internal_comments: Modérer les commentaires internes
-  permission_edit_others_internal_comments_explanation: 'Attention : les utilisateurs ayant cette autorisation peuvent modifier les commentaires internes des autres utilisateurs.'
+  permission_edit_others_internal_comments_explanation: 'Attention : les utilisateurs ayant cette autorisation peuvent modifier les commentaires internes des autres utilisateurs.'
   permission_edit_own_internal_comments: Modifier ses propres commentaires internes
   permission_edit_own_messages: Éditer ses propres messages
   permission_edit_own_time_entries: Éditer mes propres enregistrements de temps
@@ -5770,6 +5935,10 @@ fr:
   permission_manage_user: Modifier les utilisateurs
   permission_manage_versions: Gérer les versions
   permission_manage_wiki: Gérer le wiki
+  permission_manage_work_package_custom_field_values: Manage work package custom field values
+  permission_manage_work_package_custom_field_values_explanation: 'Select which values of work package custom fields are available in the project and, if the custom field allows it, add values that are only available to that project.
+
+    '
   permission_manage_work_package_relations: Gérer les relations des lots de travaux
   permission_manage_working_times: Gérer les temps de travail de tous les utilisateurs
   permission_manage_working_times_explanation: 'Permet aux utilisateurs de gérer le temps de travail de tous les utilisateurs, y compris leurs jours de congé personnels.
@@ -5822,7 +5991,7 @@ fr:
       enable_caption: Décrivez le type d'utilisateur que cet utilisateur fictif représente afin de pouvoir lui suggérer des utilisateurs correspondants.
       matching_users: Utilisateurs répondant aux critères de filtrage
       no_matching_users: Aucun utilisateur ne répond à ces critères.
-      show_all_matching_users: Afficher les %{count} utilisateurs correspondants
+      show_all_matching_users: Afficher les %{count} utilisateurs correspondants
     delete_tooltip: Supprimer l'utilisateur fictif
     deletion_info:
       data_consequences: 'Toutes les occurrences de l''utilisateur fictif (par exemple, en tant que responsable ou autre valeur utilisateur) seront réaffectées à un compte appelé « Utilisateur supprimé ». Comme les données de chaque compte supprimé sont réaffectées à ce compte, il ne sera pas possible de distinguer les données que l''utilisateur a créées des données d''un autre compte supprimé.
@@ -5841,12 +6010,12 @@ fr:
     name: Plugins d'authentification OpenProject
   plugin_openproject_auth_saml:
     description: Ajoute le fournisseur SAML OmniAuth à OpenProject
-    name: OmniAuth SAML / authentification unique
+    name: OmniAuth SAML/authentification unique
   portfolio:
     count:
       one: "%{count} portfolio"
-      other: "%{count} portefeuilles"
-      zero: 0 portefeuille
+      other: "%{count} portefeuilles"
+      zero: 0 portefeuille
     filters:
       name: Fait partie du portefeuille
   portfolios:
@@ -5871,8 +6040,8 @@ fr:
   program:
     count:
       one: "%{count} program"
-      other: "%{count} programmes"
-      zero: 0 programme
+      other: "%{count} programmes"
+      zero: 0 programme
     filters:
       name: Fait partie du programme
   project:
@@ -5883,25 +6052,25 @@ fr:
       title: Archiver le projet
     count:
       one: "%{count} project"
-      other: "%{count} projets"
-      zero: 0 projet
+      other: "%{count} projets"
+      zero: 0 projet
     destroy:
       confirmation_message_for_subprojects_html:
-        one: 'Vous êtes sur le point de supprimer définitivement toutes les données relatives au projet <strong>%{name}</strong> et à ce sous-projet :
+        one: 'Vous êtes sur le point de supprimer définitivement toutes les données relatives au projet <strong>%{name}</strong> et à ce sous-projet :
 
           '
-        other: 'Vous êtes sur le point de supprimer définitivement toutes les données relatives au projet <strong>%{name}</strong> et à ces sous-projets :
+        other: 'Vous êtes sur le point de supprimer définitivement toutes les données relatives au projet <strong>%{name}</strong> et à ces sous-projets :
 
           '
         zero: 'Vous êtes sur le point de supprimer définitivement toutes les données relatives au projet <strong>%{name}</strong>.
 
           '
-      heading: Supprimer définitivement ce projet ?
+      heading: Supprimer définitivement ce projet ?
       title: Supprimer le projet
     filters:
-      project_phase: 'Phase du projet : %{phase}'
-      project_phase_any: 'Phase du projet : toutes'
-      project_phase_gate: 'Porte de phase du projet : %{gate}'
+      project_phase: 'Phase du projet : %{phase}'
+      project_phase_any: 'Phase du projet : toutes'
+      project_phase_gate: 'Porte de phase du projet : %{gate}'
     identifier:
       title: Modifier l'identifiant du projet
       warning_one: Les membres du projet devront déplacer les répertoires du projet.
@@ -5929,15 +6098,15 @@ fr:
       wiki_page_attachments: 'Pages wiki : pièces jointes'
       work_package_attachments: 'Lots de travaux : pièces jointes'
       work_package_categories: 'Lots de travaux : catégories'
-      work_package_file_links: 'Lots de travaux : liens vers des fichiers'
-      work_package_shares: 'Lots de travaux : partages'
+      work_package_file_links: 'Lots de travaux : liens vers des fichiers'
+      work_package_shares: 'Lots de travaux : partages'
     create:
       complete_wizard_link: Complétez %{artefact_name}
       notification_email_subject: Votre projet « %{project_name} » a été créé
     delete:
       completed: Suppression du projet « %{name} » terminée
       completed_text: La demande de suppression du projet '%{name}' a été terminée.
-      completed_text_children: 'De plus, les sous-projets suivants ont été supprimés :'
+      completed_text_children: 'De plus, les sous-projets suivants ont été supprimés :'
       failed: La suppression du projet « %{name} » a échoué
       failed_text: La demande de suppression du projet « %{name} » a échoué. Le projet est resté archivé.
       schedule_failed: 'Le projet ne peut pas être supprimé : %{errors}'
@@ -5953,7 +6122,7 @@ fr:
       active: Projets actifs
       archived: Projets archivés
       delete_modal:
-        heading: Supprimer cette liste de projets ?
+        heading: Supprimer cette liste de projets ?
         text: Cette action ne supprimera aucun projet contenu dans la liste. Voulez-vous vraiment supprimer cette liste de projets ?
         title: Supprimer la liste des projets
       favorited: Projets favoris
@@ -5968,7 +6137,7 @@ fr:
         in_progress: This will complete all previous phases and mark future phases as not started.
         open: This will mark all future phases as not started.
       title:
-        completed: Terminés
+        completed: Terminée
         in_progress: En cours
         open: Not started
     settings:
@@ -5986,7 +6155,7 @@ fr:
       change_identifier: Changer l'identifiant
       change_identifier_dialog_title: Modifier l'identifiant du projet
       change_identifier_format_hint_legacy: Uniquement des lettres minuscules (a-z), des chiffres, des tirets ou des traits de soulignement.
-      change_identifier_format_hint_semantic: Uniquement des lettres majuscules (A-Z), des chiffres ou des traits de soulignement. 10 caractères maximum. Doit commencer par une lettre.
+      change_identifier_format_hint_semantic: Uniquement des lettres majuscules (A-Z), des chiffres ou des traits de soulignement. 10 caractères maximum. Doit commencer par une lettre.
       change_identifier_warning: 'Cela modifiera de manière permanente les identifiants et les URL de tous les lots de travaux de ce projet. Les identifiants et URL précédents continueront néanmoins à fonctionner.
 
         '
@@ -6014,9 +6183,18 @@ fr:
         changes_text: 'Starting with version 18.0, custom fields are no longer enabled or disabled for each project. They are part of forms, which types and variants use. The list below shows the custom fields on the work packages of this project, and the variants that include them.
 
           '
+        column_format: Format
         column_name: Champ personnalisé
-        column_variants: Variantes
+        column_types: Displayed in type
         no_results_title_text: Il n'y a actuellement aucun champ personnalisé disponible.
+        project_specific_values_count:
+          one: "%{count} project-specific value"
+          other: "%{count} project-specific values"
+        search_label: Search custom fields
+        values_description: 'Choose which values of %{custom_field} your team can use in %{project}. Global values are shared with other projects and managed by administrators. Project-specific values are only available in this project.
+
+          '
+        values_filter: Values
       forums:
         no_results_content_text: Créer un nouveau forum
         no_results_title_text: Il n'y a actuellement aucun forum pour le projet.
@@ -6040,7 +6218,7 @@ fr:
         description: 'Le projet ne sera visible que par les membres du projet en fonction de leur rôle et des autorisations associées. Les sous-projets ne sont pas affectés et ont leurs propres paramètres.
 
           '
-        title: Rendre ce projet privé ?
+        title: Rendre ce projet privé ?
       project_custom_fields:
         actions:
           label_disable_single: Inactif dans ce projet, cliquez pour l'activer
@@ -6053,14 +6231,14 @@ fr:
           description_html: 'Ces attributs de projet seront affichés dans votre <a href=%{overview_url} target="_blank">page d''aperçu du projet</a> sous leurs sections respectives. Vous pouvez activer ou désactiver des attributs individuels. Les attributs et les sections du projet sont définis dans les <a href=%{admin_settings_url} target="_blank">paramètres d''administration</a> par l''administrateur de l''instance. '
           title: Attributs du projet
         is_for_all_blank_slate:
-          description: Cet attribut de projet est activé dans tous les projets, car l'option « Pour tous les projets » est cochée. Il ne peut pas être désactivé pour les projets individuels.
+          description: Cet attribut de projet est activé dans tous les projets, car l'option « Pour tous les projets » est cochée. Il ne peut pas être désactivé pour les projets individuels.
           heading: Pour tous les projets
       public_confirmation:
         checkbox: Je comprends que cela rendra public le contenu précédemment privé
         description: 'Quiconque a accès à cette instance sera en mesure de voir et d''interagir avec ce projet en fonction de son rôle et des paramètres d''authentification. Les sous-projets ne sont pas affectés et ont leurs propres paramètres.
 
           '
-        title: Rendre ce projet public ?
+        title: Rendre ce projet public ?
       public_warning: 'Ce projet est public. Quiconque a accès à cette instance sera en mesure de voir et d''interagir avec ce projet en fonction de son rôle et des autorisations associées. Les sous-projets ne sont pas affectés et ont leurs propres paramètres.
 
         '
@@ -6099,12 +6277,18 @@ fr:
           description: Ajoutez un type afin de permettre aux utilisateurs de créer des lots de travaux de ce type dans ce projet.
           title: Aucun type n'est actif dans ce projet
         form:
-          enable_type_in_project: Autorise le type « %{type} »
+          enable_type_in_project: Autorise le type « %{type} »
         no_results_title_text: Il n'y a actuellement aucun type disponible.
         project_specific_variant: Variante spécifique au projet
         remove_from_project: Retirer du projet
         switch:
-          apply: Appliquer
+          confirm_description: Switching to %{type} hides the fields it does not include. Their values are kept, but will no longer be visible.
+          confirm_submit: Switch
+          confirm_title: Switch type variant?
+          confirmation: I understand that fields the new variant does not include will be hidden, along with their values
+          identical:
+            one: The project already uses this type or variant.
+            other: The selected projects already use this type or variant.
           impact:
             hidden_description: The variant you have selected does not include these fields. Any values these fields previously had will no longer be visible.
             hidden_heading: Fields that will be removed
@@ -6123,8 +6307,17 @@ fr:
             work_packages:
               one: "%{count} work package will use the new configuration"
               other: "%{count} lots de travaux utiliseront la nouvelle configuration"
-          success: Le projet utilise désormais %{type}.
-          target_label: Variante
+          invalid_target:
+            one: Choose a type or variant the project can use.
+            other: Choose a type or variant every selected project can use.
+          listed_projects:
+            one: 'The following project will switch:'
+            other: 'The following projects will switch:'
+          submit: Apply
+          success:
+            one: The project now uses %{type}.
+            other: The selected projects now use %{type}.
+          target_label: New type or variant
           title: "%{type} : Changer de variante"
         type_not_found: Le type sélectionné est introuvable.
         use_in_project: Utiliser dans ce projet
@@ -6162,6 +6355,25 @@ fr:
       status_restored: Connection restored. Reloading…
       status_still: Still offline. We’ll try again in a moment.
       title: Offline
+    push:
+      all_read_title: No unread notifications
+      fallback_title: New activity in OpenProject
+      group_title:
+        one: "%{count} update"
+        other: "%{count} updates"
+      more_title:
+        one: "%{count} more work package"
+        other: "%{count} more work packages"
+      reasons:
+        assigned: "%{actor} assigned you"
+        commented: "%{actor} commented"
+        date_alert_due_date: Due date alert
+        date_alert_start_date: Start date alert
+        mentioned: "%{actor} mentioned you"
+        reminder: Reminder
+        responsible: "%{actor} made you accountable"
+        shared: "%{actor} shared a work package with you"
+        updated: "%{actor} updated"
   queries:
     apply_filter: Appliquer le filtre préconfiguré
     configure_view:
@@ -6245,10 +6457,10 @@ fr:
     create_successful: Le dépôt a été enregistré.
     delete_sucessful: Le dépôt a été supprimé.
     destroy_dialog:
-      description: Le dépôt « %{repository_type} » disponible à l'adresse %{path}, ainsi que l'ensemble de son contenu, seront définitivement supprimés.
+      description: Le dépôt « %{repository_type} » disponible à l'adresse %{path}, ainsi que l'ensemble de son contenu, seront définitivement supprimés.
       description_not_managed: Le dépôt %{repository_type} lié à l'adresse %{url} sera retiré du projet. Son contenu ne sera pas supprimé, car ce dépôt n'est pas géré par OpenProject.
-      heading: Supprimer le dépôt %{repository_type} ?
-      heading_not_managed: Supprimer le lien vers ce dépôt %{repository_type} ?
+      heading: Supprimer le dépôt %{repository_type} ?
+      heading_not_managed: Supprimer le lien vers ce dépôt %{repository_type} ?
       title: Supprimer le dépôt
       title_not_managed: Retirer le dépôt
     errors:
@@ -6300,7 +6512,7 @@ fr:
       not_available: La consommation d'espace disque n'est pas disponible pour ce dépôt.
       oauth_application_details_html: 'La clé secrète du client ne sera plus accessible après la fermeture de cette fenêtre. Veuillez copier ces valeurs dans les paramètres d''intégration Nextcloud OpenProject :'
       oauth_application_details_link_text: Aller à la page des paramètres
-      setup_documentation_details: 'Si vous avez besoin d''aide pour configurer un nouvel espace de stockage des fichiers, veuillez consulter la documentation : '
+      setup_documentation_details: 'Si vous avez besoin d''aide pour configurer un nouvel espace de stockage des fichiers, veuillez consulter la documentation : '
       setup_documentation_details_link_text: Configuration des espaces de stockage des fichiers
       show_warning_details: Pour utiliser ce stockage de fichiers, n'oubliez pas d'activer le module et le stockage spécifique dans les paramètres du projet de chaque projet souhaité.
       update_timeout: |-
@@ -6339,7 +6551,7 @@ fr:
         other: 'Ce rôle est encore attribué à %{count} membres :'
       heading_unused: Voulez-vous vraiment supprimer le rôle « %{name} » ?
       losing_project_access:
-        one: Parmi ces utilisateurs, %{count} perdront l'accès aux projets dans lesquels ce rôle était le seul qui leur était attribué. Voulez-vous vraiment supprimer ce rôle ?
+        one: Parmi ces utilisateurs, %{count} perdra l'accès aux projets dans lesquels ce rôle était le seul qui lui était attribué. Voulez-vous vraiment supprimer ce rôle ?
         other: Parmi ces utilisateurs, %{count} perdront l'accès aux projets dans lesquels ce rôle était le seul qui leur était attribué. Voulez-vous vraiment supprimer ce rôle ?
         zero: Aucun de ces utilisateurs ne perdra l'accès à ses projets. Voulez-vous vraiment supprimer ce rôle ?
       show_memberships: Afficher toutes les appartenances associées à ce rôle
@@ -6352,7 +6564,7 @@ fr:
         other: "%{count} utilisateurs"
       title: Supprimer le rôle
     edit:
-      default_for_new_projects_warning: 'Ce rôle est configuré comme le rôle par défaut attribué aux utilisateurs non administrateurs qui créent un projet. Ne supprimez pas les autorisations suivantes, sinon les créateurs de projets ne pourront pas terminer la configuration de leurs projets nouvellement créés :'
+      default_for_new_projects_warning: 'Ce rôle est configuré comme le rôle par défaut attribué aux utilisateurs non administrateurs qui créent un projet. Ne supprimez pas les autorisations suivantes, sinon les créateurs de projets ne pourront pas terminer la configuration de leurs projets nouvellement créés :'
     index:
       filter_label: Rechercher des rôles
       types:
@@ -6384,11 +6596,11 @@ fr:
   search_input_placeholder: Rechercher...
   setting_accessibility_mode_for_anonymous: Activer le mode d'accessibilité pour les utilisateurs anonymes
   setting_activity_days_default: Nombre des jours affichés dans l'activité du projet
-  setting_after_first_login_redirect_url: Redirection de première connexion
+  setting_after_first_login_redirect_url: Redirection après la première connexion
   setting_after_first_login_redirect_url_text_html: 'Définissez un chemin pour rediriger les utilisateurs après leur première connexion. S''il est vide, les utilisateurs seront redirigés vers la page d''accueil de la visite d''intégration. <br/> Exemple : <code>/my/page</code>
 
     '
-  setting_after_login_default_redirect_url: Après la redirection de connexion
+  setting_after_login_default_redirect_url: Redirection après la connexion
   setting_after_login_default_redirect_url_example_html: 'Définissez un chemin par défaut pour rediriger les utilisateurs après leur connexion, si aucun lien de retour n''est fourni. Les utilisateurs sont redirigés vers la page d''accueil si ce champ n''est pas défini. <br/> Exemple : %{example_code}
 
     '
@@ -6436,7 +6648,7 @@ fr:
   setting_attachment_max_size: Taille maximale de la pièce jointe
   setting_attachment_whitelist: Liste blanche d'importation des pièces jointes
   setting_autofetch_changesets: Rapatrier automatiquement les changements du dépôt
-  setting_autologin: Auto-connexion
+  setting_autologin: Rester connecté
   setting_available_languages: Langues disponibles
   setting_bcc_recipients: Destinataires en copie carbone invisible (Cci)
   setting_brute_force_block_after_failed_logins: Bloquer l'utilisateur après ce nombre de tentatives de connexion échouées
@@ -6492,12 +6704,12 @@ fr:
   setting_first_week_of_year: La première semaine de l'année contient
   setting_host_name: Nom d'hôte
   setting_hours_per_day: Heures par jour
-  setting_hours_per_day_explanation: Cela définit ce qui est considéré comme un « jour » lors de l'affichage de la durée en jours et en heures (par exemple, si un jour dure 8 heures, 32 heures représentent 4 jours).
+  setting_hours_per_day_explanation: Cela définit ce qui est considéré comme un « jour » lors de l'affichage de la durée en jours et en heures (par exemple, si un jour dure 8 heures, 32 heures représentent 4 jours).
   setting_ical_enabled: Activer les abonnements iCalendar
   setting_invitation_expiration_days: L'e-mail d'activation expire après
   setting_invitation_expiration_days_caption: Nombre de jours après l'expiration de l'e-mail d'activation.
   setting_journal_aggregation_time_minutes: Période d'agrégation
-  setting_log_requesting_user: Enregistrer le login utilisateur, nom et adresse e-mail pour toutes les requêtes
+  setting_log_requesting_user: Journaliser le nom d'utilisateur, le nom et l'adresse e-mail de l'utilisateur pour chaque requête
   setting_login_required: Authentification requise
   setting_login_required_caption: Lorsque cette case est cochée, toutes les requêtes envoyées à l'application doivent être authentifiées.
   setting_lost_password: Activer la réinitialisation du mot de passe
@@ -6531,8 +6743,8 @@ fr:
   setting_per_page_options: Options des objets par page
   setting_percent_complete_on_status_closed: "% réalisé lorsque le statut est fermé"
   setting_percent_complete_on_status_closed_no_change: Aucun changement
-  setting_percent_complete_on_status_closed_no_change_caption_html: La valeur du <i>% réalisé</i> ne changera pas même si un lot de travaux est clôturé.
-  setting_percent_complete_on_status_closed_set_100p: Réglé automatiquement à 100 %
+  setting_percent_complete_on_status_closed_no_change_caption_html: La valeur du <i>% réalisé</i> ne changera pas même si un lot de travaux est clôturé.
+  setting_percent_complete_on_status_closed_set_100p: Réglé automatiquement à 100 %
   setting_percent_complete_on_status_closed_set_100p_caption: Un lot de travaux clôturé est considéré comme terminé.
   setting_plain_text_mail: E-mail au format texte (pas de HTML)
   setting_project_gantt_query: Vue Gantt du portefeuille du projet
@@ -6575,7 +6787,7 @@ fr:
   setting_sendmail_arguments: Arguments pour sendmail
   setting_sendmail_location: Emplacement de l'exécutable sendmail
   setting_session_ttl: Délai d'expiration de la session après inactivité
-  setting_session_ttl_enabled: Session expirée
+  setting_session_ttl_enabled: Expiration de la session
   setting_session_ttl_hint: Une valeur inférieur à 5 désactive cette fonction
   setting_show_work_package_attachments: Afficher les pièces jointes dans l'onglet des fichiers par défaut
   setting_smtp_address: Serveur SMTP
@@ -6591,28 +6803,34 @@ fr:
   setting_sys_api_enabled: Activer le service web de gestion de dépôt
   setting_sys_api_key: Clé API
   setting_time_format: Heure
-  setting_total_percent_complete_mode: Calcul des totaux de la hiérarchie en % réalisé
+  setting_total_percent_complete_mode: Calcul des totaux de la hiérarchie en % réalisé
   setting_total_percent_complete_mode_simple_average: Moyenne simple
-  setting_total_percent_complete_mode_simple_average_caption_html: Le <i>travail</i> est ignoré et le <i>% réalisé total</i> sera une simple moyenne des valeurs de <i>% réalisé</i> des lots de travaux repris dans la hiérarchie.
+  setting_total_percent_complete_mode_simple_average_caption_html: Le <i>travail</i> est ignoré et le <i>% réalisé total</i> sera une simple moyenne des valeurs de <i>% réalisé</i> des lots de travaux repris dans la hiérarchie.
   setting_total_percent_complete_mode_work_weighted_average: Pondéré par le travail
-  setting_total_percent_complete_mode_work_weighted_average_caption_html: Le <i>% réalisé total</i> sera pondéré en fonction du <i>travail</i> de chaque lot de travaux repris dans la hiérarchie. Les lots de travaux sans <i>travail</i> seront ignorés.
+  setting_total_percent_complete_mode_work_weighted_average_caption_html: Le <i>% réalisé total</i> sera pondéré en fonction du <i>travail</i> de chaque lot de travaux repris dans la hiérarchie. Les lots de travaux sans <i>travail</i> seront ignorés.
   setting_use_wysiwyg_description: Sélectionnez cette option pour activer l'éditeur CKEditor5 WYSIWYG pour tous les utilisateurs par défaut. CKEditor a des fonctionnalités limitées pour GFM Markdown.
   setting_user_can_change_email: Autoriser les utilisateurs à modifier leur adresse e-mail
   setting_user_default_timezone: Fuseau horaire par défaut des utilisateurs
   setting_user_format: Format du nom d'utilisateur
   setting_users_deletable_by_admins: Comptes utilisateurs effaçables par admins
   setting_users_deletable_by_self: Utilisateurs autorisés à supprimer leur compte
+  setting_web_push_enabled: Browser notifications
+  setting_web_push_enabled_caption: Lets users who installed OpenProject as a progressive web app receive operating system notifications when they have unread notifications in OpenProject.
+  setting_web_push_enabled_false: Do not allow browser notifications
+  setting_web_push_enabled_false_caption: Users are not able to enable browser notifications in their account settings even if they have the PWA installed
+  setting_web_push_enabled_true: Allow browser notifications
+  setting_web_push_enabled_true_caption: Users can enable browser notifications in their account settings if they have the PWA installed
   setting_welcome_on_homescreen: Afficher le bloc de bienvenue sur l'écran d'accueil
   setting_welcome_text: Bloc de texte de bienvenue
   setting_welcome_title: Bloc de titre de bienvenue
   setting_work_package_done_ratio: Mode de calcul de l'avancement
-  setting_work_package_done_ratio_explanation_html: 'En mode <b>Basé sur le travail</b>, le % réalisé peut être librement défini sur n''importe quelle valeur. Si vous saisissez une valeur pour le travail, le travail restant sera automatiquement dérivé. En mode <b>Basé sur le statut</b>, chaque statut a une valeur de % réalisé associée. Le changement de statut changera la valeur de % réalisé.
+  setting_work_package_done_ratio_explanation_html: 'En mode <b>Basé sur le travail</b>, le % réalisé peut être librement défini sur n''importe quelle valeur. Si vous saisissez une valeur pour le travail, le travail restant sera automatiquement dérivé. En mode <b>Basé sur le statut</b>, chaque statut a une valeur de % réalisé associée. Le changement de statut changera la valeur de % réalisé.
 
     '
   setting_work_package_done_ratio_field: Basé sur le travail
-  setting_work_package_done_ratio_field_caption_html: Le <i>% réalisé</i> peut être fixé librement sur n'importe quelle valeur. Si vous saisissez une valeur facultative pour le <i>travail</i>, le <i>travail restant</i> sera automatiquement dérivé.
+  setting_work_package_done_ratio_field_caption_html: Le <i>% réalisé</i> peut être fixé librement sur n'importe quelle valeur. Si vous saisissez une valeur facultative pour le <i>travail</i>, le <i>travail restant</i> sera automatiquement dérivé.
   setting_work_package_done_ratio_status: Basé sur le statut
-  setting_work_package_done_ratio_status_caption_html: Chaque statut est associé à une valeur de <i>% réalisé</i>. Le changement de statut modifie le <i>% réalisé</i>.
+  setting_work_package_done_ratio_status_caption_html: Chaque statut est associé à une valeur de <i>% réalisé</i>. Le changement de statut modifie le <i>% réalisé</i>.
   setting_work_package_list_default_highlighted_attributes: Attributs en ligne mis en surbrillance par défaut
   setting_work_package_list_default_highlighting_mode: Mode de surbrillance par défaut
   setting_work_package_multiple_versions: Plusieurs versions cibles
@@ -6662,10 +6880,10 @@ fr:
         '
     authentication:
       login: Connexion
-      omniauth_direct_login_hint_html: 'Si cette option est activée, les demandes de connexion seront redirigées vers le fournisseur omniauth configuré. La liste déroulante de connexion et la page de connexion seront désactivées. <br/> <strong>Remarque :</strong> lorsque cette option est activée, les utilisateurs peuvent toujours se connecter en interne en visitant la page de connexion <code>%{internal_path}</code>, sauf si vous désactivez également les connexions par mot de passe.
+      omniauth_direct_login_hint_html: 'Si cette option est activée, les demandes de connexion seront redirigées vers le fournisseur omniauth configuré. La liste déroulante de connexion et la page de connexion seront désactivées. <br/> <strong>Remarque :</strong> lorsque cette option est activée, les utilisateurs peuvent toujours se connecter en interne en visitant la page de connexion <code>%{internal_path}</code>, sauf si vous désactivez également les connexions par mot de passe.
 
         '
-      password_login_bypass_principal_ids_hint: 'Même lorsque la connexion par mot de passe est désactivée, ces utilisateurs et groupes pourront utiliser leur mot de passe pour se connecter. Cela s’avère utile, par exemple, si le fournisseur d’identité devient indisponible. Si vous incluez un groupe, l’accès sera étendu à tous les utilisateurs de ce groupe.
+      password_login_bypass_principal_ids_hint: 'Même lorsque la connexion par mot de passe est désactivée, ces utilisateurs et groupes pourront utiliser leur mot de passe pour se connecter. Cela s''avère utile, par exemple, si le fournisseur d''identité devient indisponible. Si vous incluez un groupe, l''accès sera étendu à tous les utilisateurs de ce groupe.
 
         '
       password_login_configured_by_environment: 'Les paramètres suivants sont définis au niveau de l''environnement et ne peuvent pas être modifiés ici :
@@ -6681,18 +6899,18 @@ fr:
       sso: Authentification unique (SSO)
     brute_force_prevention: Blocage d'utilisateur automatique (pour éviter les pirates)
     date_format:
-      first_date_of_week_and_year_set: 'Si l''option « %{day_of_week_setting_name} » ou « %{first_week_setting_name} » est définie, l''autre option doit également être réglée pour éviter les incohérences dans le frontend.
+      first_date_of_week_and_year_set: 'Si l''option « %{day_of_week_setting_name} » ou « %{first_week_setting_name} » est définie, l''autre option doit également être réglée pour éviter les incohérences dans le frontend.
 
         '
       first_week_of_year_text_html: 'Sélectionnez la date de janvier contenue dans la première semaine de l''année. Cette valeur ainsi que le premier jour de la semaine détermine le nombre total de semaines dans une année. Pour en savoir plus, consultez notre <a href="%{link}" target="_blank">documentation</a> à ce sujet.
 
         '
     errors:
-      failed_to_update: 'Le paramètre « %{name} » n''a pas pu être mis à jour : %{message}'
+      failed_to_update: 'Le paramètre « %{name} » n''a pas pu être mis à jour : %{message}'
       not_writable: Ce paramètre n'est pas accessible en écriture et ne peut être modifié que par un administrateur système.
     experimental:
       feature_flags: Indicateurs de fonctionnalités
-      save_confirmation: Attention ! Risque de perte de données ! Activez les fonctionnalités expérimentales uniquement si vous pouvez vous permettre de perturber votre installation OpenProject et de perdre vos données.
+      save_confirmation: Attention ! Risque de perte de données ! Activez les fonctionnalités expérimentales uniquement si vous pouvez vous permettre de perturber votre installation OpenProject et de perdre vos données.
       warning_toast: Les indicateurs de fonctionnalités sont des paramètres qui permettent d'activer des fonctionnalités qui sont encore en cours de développement. Elles ne doivent être utilisées qu'à des fins de test. Elles ne seront jamais activées sur les installations OpenProject contenant des données importantes. Ces fonctionnalités vont très probablement corrompre vos données. Utilisez-les à vos propres risques.
     general: Général
     highlighting:
@@ -6703,7 +6921,7 @@ fr:
         status: Ligne entière par Statut
         type: Ligne entière par Type
     icalendar:
-      enable_subscriptions_text_html: Permet aux utilisateurs disposant des autorisations nécessaires de s'abonner aux calendriers OpenProject et d'accéder aux informations du lot de travaux par le biais d'un client de calendrier externe. <strong>Note :</strong> veuillez lire les abonnements à <a href="%{link}" target="_blank">iCalendar</a> pour comprendre les risques potentiels de sécurité avant de l'activer.
+      enable_subscriptions_text_html: Permet aux utilisateurs disposant des autorisations nécessaires de s'abonner aux calendriers OpenProject et d'accéder aux informations du lot de travaux par le biais d'un client de calendrier externe. <strong>Note :</strong> veuillez lire les abonnements à <a href="%{link}" target="_blank">iCalendar</a> pour comprendre les risques potentiels de sécurité avant de l'activer.
     language_name_being_default: "%{language_name} (par défaut)"
     notifications:
       delay_minutes_explanation: L'envoi d'e-mails peut être retardé pour permettre aux utilisateurs ayant des notifications configurées dans l'application de confirmer la notification dans l'application avant l'envoi. Les utilisateurs qui lisent une notification dans l'application ne recevront pas d'e-mail pour la notification déjà lue.
@@ -6729,7 +6947,7 @@ fr:
       sections:
         display_representation:
           overview:
-            label: 'Attribut du projet affiché dans :'
+            label: 'Attribut du projet affiché dans :'
             main_area:
               description: Ajoutez tous les attributs du projet en tant que widgets individuels dans la section principale de la vue d'ensemble du projet.
               label: Zone principale
@@ -6743,7 +6961,7 @@ fr:
       disable_dialog:
         checkbox_message: Je comprends que cette action n'est pas réversible
         confirmation_message: L'assistant de demande de lancement ne sera plus disponible pour les nouveaux projets basés sur ce modèle. Les chefs de projet et les propriétaires de projet devront configurer et remplir manuellement les informations pertinentes dans la vue d'ensemble du projet.
-        heading: Désactiver cette demande de lancement de projet ?
+        heading: Désactiver cette demande de lancement de projet ?
         title: Désactiver la demande de lancement de projet
       header_description: 'OpenProject can generate a step-by-step wizard to help project managers fill out a project initiation request. You can choose which project attributes should be included and create a PDF artefact as a result.
 
@@ -6829,7 +7047,7 @@ fr:
     user_custom_fields:
       header_component:
         attribute_filter:
-          label: Filtrer par nom d'attribut…
+          label: Filtrer par nom d'attribut...
         heading_description: Ces attributs d'utilisateur apparaissent dans les profils d'utilisateur et sur les fiches d'information. Vous pouvez ajouter de nouveaux attributs, les regrouper en sections et les réorganiser.
       heading: Attributs de l'utilisateur
       label_default_section: Attributs de l'utilisateur
@@ -6838,7 +7056,7 @@ fr:
       new:
         heading: Nouvel attribut
       semantic_keys:
-        description: 'Certains attributs ne se limitent pas au stockage d''informations : l''application les utilise pour alimenter des fonctionnalités spécifiques. Choisissez ci-dessous l''attribut à utiliser pour chaque usage. Chaque attribut ne peut être utilisé que pour un seul usage, et chaque usage ne peut être associé qu''à un seul attribut.'
+        description: 'Certains attributs ne se limitent pas au stockage d''informations : l''application les utilise pour alimenter des fonctionnalités spécifiques. Choisissez ci-dessous l''attribut à utiliser pour chaque usage. Chaque attribut ne peut être utilisé que pour un seul usage, et chaque usage ne peut être associé qu''à un seul attribut.'
         descriptions:
           job_title: Choisissez l'attribut qui contient l'intitulé de poste de chaque utilisateur. Il apparaît à côté de son nom à plusieurs endroits, par exemple sur les cartes d'utilisateur.
       tabs:
@@ -6857,9 +7075,9 @@ fr:
       section_work_week: Semaine de travail
   sharing:
     count:
-      one: "%{count} utilisateur"
-      other: "%{count} utilisateurs"
-      zero: 0 utilisateur
+      one: "%{count} utilisateur"
+      other: "%{count} utilisateurs"
+      zero: 0 utilisateur
     denied: Vous n'avez pas l'autorisation de partager %{entities}.
     filter:
       group: Groupe
@@ -6878,7 +7096,7 @@ fr:
       blank_state:
         private:
           description: Cette liste de projets n'a encore été partagée avec personne. Vous êtes la seule personne à pouvoir y accéder.
-          header: 'Non partagé : privé'
+          header: 'Non partagé : privé'
         public:
           description: Tout le monde peut consulter cette liste de projets. Vous pouvez également ajouter des utilisateurs individuels avec des autorisations supplémentaires.
           header: Partagé avec tout le monde
@@ -6910,7 +7128,7 @@ fr:
       additional_privileges_project: Peut avoir des privilèges supplémentaires (en tant que membre d'un projet)
       additional_privileges_project_or_group: Peut avoir des privilèges supplémentaires (en tant que membre d'un projet ou d'un groupe)
       invite_resent: L'Invitation a été renvoyée
-      invited: Invitation envoyée.
+      invited: 'Invitation envoyée. '
       locked: Utilisateur verrouillé
       not_project_group: Groupe (partagé avec tous les membres)
       not_project_member: Non membre du projet
@@ -6941,9 +7159,9 @@ fr:
       status_color_text: |
         Cliquez pour assigner ou modifier la couleur de ce statut.
         Elle peut être utilisée pour mettre en évidence les lots de travaux dans le tableau.
-      status_default_text: Les nouveaux lots de travaux sont définis par défaut sur ce type. Ils ne peuvent pas être en lecture seule.
+      status_default_text: New work packages are by default set to this status. They cannot be read-only.
       status_excluded_from_totals_text: Cochez cette option pour exclure les lots de travaux ayant ce statut des totaux de Travail, Travail restant et % réalisé dans une hiérarchie.
-      status_percent_complete_text_html: En [mode de calcul de la progression basé sur le statut](setting_url), le % réalisé d'un lot de travaux est automatiquement fixé sur cette valeur lorsque ce statut est sélectionné. Cette valeur est ignorée en mode basé sur le travail.
+      status_percent_complete_text_html: En [mode de calcul de la progression basé sur le statut](setting_url), le % réalisé d'un lot de travaux est automatiquement fixé sur cette valeur lorsque ce statut est sélectionné. Cette valeur est ignorée en mode basé sur le travail.
       status_readonly_html: |
         Cochez cette option pour marquer les lots de travaux avec ce statut en lecture seule.
         Aucun attribut ne peut être modifié à l'exception du statut.
@@ -6972,10 +7190,10 @@ fr:
   text_access_token_hint: Les jetons d'accès vous permettent d'octroyer aux applications externes un accès aux ressources dans OpenProject.
   text_analyze: 'Analyse suivante: %{subject}'
   text_are_you_sure: Êtes-vous sûr ?
-  text_are_you_sure_continue: Voulez-vous vraiment continuer ?
+  text_are_you_sure_continue: Voulez-vous vraiment continuer ?
   text_are_you_sure_with_children: Supprimer le lot de travaux et tous les lots de travaux enfants ?
   text_are_you_sure_with_project_custom_fields: Supprimer cet attribut supprimera également ses valeurs dans tous les projets. Voulez-vous vraiment continuer ?
-  text_are_you_sure_with_project_life_cycle_step: La suppression de cette phase entraînera également la suppression de son utilisation dans tous les projets. Voulez-vous vraiment continuer ?
+  text_are_you_sure_with_project_life_cycle_step: La suppression de cette phase entraînera également la suppression de son utilisation dans tous les projets. Voulez-vous vraiment continuer ?
   text_assign_to_project: Assigner le projet
   text_caracters_maximum: "%{count} caractères maximale."
   text_caracters_minimum: Doit contenir au moins %{count} caractères.
@@ -6996,13 +7214,13 @@ fr:
   text_custom_export_font_regular_instructions: 'Il s''agit du fichier de police pour le texte normal. Il doit être obligatoirement au format TTF.
 
     '
-  text_custom_export_footer_instructions: 'Les exportations PDF comprendront un élément graphique placé à gauche du pied de page. Cette image doit être un fichier PNG ou JPEG d''une largeur d''environ 200 pixels.
+  text_custom_export_footer_instructions: 'Les exportations PDF comprendront un élément graphique placé à gauche du pied de page. Cette image doit être un fichier PNG ou JPEG d''une largeur d''environ 200 pixels.
 
     '
   text_custom_export_logo_instructions: 'Il s''agit du logo qui apparaît dans vos exportations PDF. Il doit s''agir d''un fichier image PNG ou JPEG. Un logo noir ou coloré sur fond transparent ou blanc est recommandé.
 
     '
-  text_custom_favicon_instructions: 'Il s''agit de la petite icône qui apparaît dans la fenêtre/onglet de votre navigateur à côté du titre de la page. Il doit s''agir d''une image PNG carrée de 32 pixels x 32 pixels avec un fond transparent.
+  text_custom_favicon_instructions: 'Il s''agit de la petite icône qui apparaît dans la fenêtre/onglet de votre navigateur à côté du titre de la page. Il doit s''agir d''une image PNG carrée de 32 pixels x 32 pixels avec un fond transparent.
 
     '
   text_custom_field_hint_activate_per_project: 'Lorsque vous utilisez des champs personnalisés : n''oubliez pas que les champs personnalisés doivent être activés par projet également.
@@ -7012,7 +7230,7 @@ fr:
 
     '
   text_custom_field_possible_values_info: Une ligne pour chaque valeur
-  text_custom_touch_icon_instructions: 'Il s''agit de l''icône qui apparaît dans votre appareil mobile ou tablette lorsque vous placez un signet sur votre écran d''accueil. Il doit s''agir d''une image PNG carrée de 180 pixels x 180 pixels. Veuillez vous assurer que l''arrière-plan de l''image n''est pas transparent, sans quoi son apparence sera peu adaptée sur iOS.
+  text_custom_touch_icon_instructions: 'Il s''agit de l''icône qui apparaît dans votre appareil mobile ou tablette lorsque vous placez un signet sur votre écran d''accueil. Il doit s''agir d''une image PNG carrée de 180 pixels x 180 pixels. Veuillez vous assurer que l''arrière-plan de l''image n''est pas transparent, sans quoi son apparence sera peu adaptée sur iOS.
 
     '
   text_database_allows_tsv: La base de données permet TSVector (facultatif)
@@ -7020,7 +7238,7 @@ fr:
   text_default_encoding: 'Défaut: UTF-8'
   text_destroy: Supprimer
   text_destroy_what_to_do: Que voulez-vous faire?
-  text_destroy_with_associated: 'D''autres objets associés au(x) lot(s) de travaux doivent également être supprimés. Ces objets appartiennent aux types suivants :'
+  text_destroy_with_associated: 'D''autres objets associés au(x) lot(s) de travaux doivent également être supprimés. Ces objets appartiennent aux types suivants :'
   text_diff_truncated: "... Cette « diff » a été tronquée car elle dépasse la taille maximale d'affichage."
   text_email_delivery_letter_opener: Letter opener sert à générer les e-mails sous forme de fichiers dans le dossier tmp de votre application Rails. Les e-mails s'ouvriront automatiquement dans votre navigateur si celui-ci le prend en charge.
   text_email_delivery_not_configured: |-
@@ -7080,12 +7298,12 @@ fr:
   text_permanent_remove_confirmation_checkbox_label: Je comprends que ce retrait ne peut pas être annulé.
   text_plugin_assets_writable: Répertoire des « plugin assets » est accessible en écriture
   text_powered_by: Propulsé par %{link}
-  text_project_custom_field_html: 'L''édition Enterprise ajoutera ces add-ons supplémentaires pour les champs personnalisés des projets : <br> <ul> <li><b>Ajouter des champs personnalisés pour les projets à votre liste de projets afin de créer une vue de portefeuille de projets</b></li> </ul>
+  text_project_custom_field_html: 'L''édition Enterprise ajoutera ces add-ons supplémentaires pour les champs personnalisés des projets : <br> <ul> <li><b>Ajouter des champs personnalisés pour les projets à votre liste de projets afin de créer une vue de portefeuille de projets</b></li> </ul>
 
     '
-  text_project_identifier_description: L’identifiant du projet est ajouté au début de tous les identifiants de lots de travaux. Si l’identifiant est « PROJ », par exemple, l’identifiant du lot de travaux sera « PROJ-12 » ou « PROJ-246 ».
+  text_project_identifier_description: L'identifiant du projet est ajouté au début de tous les identifiants de lots de travaux. Si l'identifiant est « PROJ », par exemple, l'identifiant du lot de travaux sera « PROJ-12 » ou « PROJ-246 ».
   text_project_identifier_format: Doit commencer par une lettre minuscule. Seules les lettres minuscules (a-z), les chiffres, les tirets et les traits de soulignement sont autorisés.
-  text_project_identifier_handle_format: Doit commencer par une lettre et ne contenir que des lettres majuscules, des chiffres et des traits de soulignement (10 caractères au maximum).
+  text_project_identifier_handle_format: Doit commencer par une lettre et ne contenir que des lettres majuscules, des chiffres et des traits de soulignement (10 caractères au maximum).
   text_project_identifier_info: Seulement les lettres en minuscule (a-z), les nombres, les tirets et les underscores sont autorisés, il est obligatoire de commencer avec une lettre en minuscule.
   text_project_identifier_url_description: L'identifiant du projet est inclus dans l'URL du projet.
   text_reassign: 'Réaffecter au lot de travaux :'
@@ -7108,7 +7326,7 @@ fr:
   text_warn_on_leaving_unsaved: Le lot de travaux contient du texte non sauvegardé qui sera perdu si vous quittez cette page.
   text_wiki_destroy_confirmation: Voulez-vous vraiment supprimer ce wiki et tout son contenu?
   text_wiki_page_comment_caption: Ce commentaire ne sera visible que dans l'historique du wiki.
-  text_wiki_page_comment_placeholder: Vous avez apporté une modification ? Ajoutez un commentaire
+  text_wiki_page_comment_placeholder: Vous avez apporté une modification ? Ajoutez un commentaire
   text_wiki_page_destroy_children: Supprimer les pages enfants et toute leur descendance
   text_wiki_page_destroy_question: Cette page possède %{descendants} page(s) enfant et descendant(s). Que voulez vous faire?
   text_wiki_page_nullify_children: Garder les pages enfants en tant que pages d'origine
@@ -7243,6 +7461,7 @@ fr:
       placeholder_description: Cette étape sera bientôt disponible.
       progress_label: Étape %{number} sur %{total}
       start:
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
         next_heading: What happens next?
         submit: Commencer
         type:
@@ -7278,7 +7497,7 @@ fr:
         workflows: Flux de travail
       success: Création réussie.
     edit:
-      breadcrumb_variant: 'Variante : %{name}'
+      breadcrumb_variant: 'Variante : %{name}'
       defaults:
         automatically_generated_subjects:
           caption: Définissez un modèle utilisant des attributs référencés et du texte pour générer automatiquement les sujets des lots de travaux. Les utilisateurs ne pourront pas modifier les sujets manuellement.
@@ -7293,7 +7512,7 @@ fr:
           label: Sujets modifiables manuellement
         pattern:
           caption: Créez des modèles en ajoutant du texte ou saisissez « / » pour rechercher les [attributs pris en charge](attributes_url).
-          insert_as_text: 'Aucun attribut n''a été trouvé. Ajouter en tant que texte : « %{word} »'
+          insert_as_text: 'Aucun attribut n''a été trouvé. Ajouter en tant que texte : « %{word} »'
           label: Modèle de sujet
         tab: Valeurs par défaut
         token:
@@ -7344,7 +7563,7 @@ fr:
         add_query_group: Tableau des lots de travaux associés
         blankslate_description: Ajoutez des groupes à l'aide du bouton ci-dessus ou faites glisser des attributs depuis le panneau de gauche.
         blankslate_title: Aucun groupe pour le moment
-        confirm_delete_group: Voulez-vous vraiment supprimer cette section ? Cette action ne peut pas être annulée automatiquement.
+        confirm_delete_group: Voulez-vous vraiment supprimer cette section ? Cette action ne peut pas être annulée automatiquement.
         confirm_reset: Voulez-vous vraiment réinitialiser le formulaire ?
         custom_field: Champ personnalisé
         defaults_not_generated:
@@ -7423,12 +7642,23 @@ fr:
       project_specific_variant_suffix: "(Project-specific variant)"
       projects:
         actions:
-          confirm_remove: Retirer le type %{type} de %{project} ?
-          remove_from_project: Retirer du projet
+          remove_from_project: Remove type from this project
+          remove_from_projects: Remove type from these projects
           switch_variant: Changer de variante
         add_dialog:
           no_projects_selected: Veuillez sélectionner au moins un projet.
           search_placeholder: Rechercher des projets
+        bulk_remove:
+          confirmation:
+            one: I understand that this type will no longer be available in this project
+            other: I understand that this type will no longer be available in the selected projects
+          description:
+            one: This type will no longer be available in the following project, unless it still has work packages of this type.
+            other: This type will no longer be available in the following projects. Projects that still have work packages of this type keep it.
+          submit: Remove
+          title:
+            one: Remove type '%{type}' from this project?
+            other: Remove type '%{type}' from these projects?
         disable_all: Désactiver pour tous les projets
         empty_state:
           description: Ajouter un projet pour y utiliser cette configuration.
@@ -7445,7 +7675,7 @@ fr:
           confirm_dialog:
             check_box: Je comprends que cela remplacera les paramètres actuels
             description_html: En copiant les données depuis %{source_name}, vous écraserez les paramètres actuels et risquez d'altérer les informations existantes des lots de travaux de ce type.
-            title: Copier la configuration ?
+            title: Copier la configuration ?
           dialog:
             description: Copiez la configuration à partir d'un type source et utilisez-la comme base ponctuelle. La configuration reste manuelle et n'hérite pas des modifications ultérieures apportées à la source.
             source_label: Type source
@@ -7457,7 +7687,7 @@ fr:
         exclusions:
           not_inherited: Vu que cette configuration n'est pas héritée, il n'y a rien à exclure. Modifiez-la directement.
           required: A required custom field cannot be switched off.
-          unknown_aspect: Section de configuration inconnue « %{aspect} ».
+          unknown_aspect: Section de configuration inconnue « %{aspect} ».
         inherited:
           configure_manually: Configurer manuellement
           confirm_dialog:
@@ -7513,7 +7743,7 @@ fr:
             '
           title: Il n'existe aucune variante pour ce type
         created_by_migration_filter:
-          all: Tous
+          all: Toutes
           migrated: Migrated
         created_in_html: Créée dans %{project}
         delete:
@@ -7656,7 +7886,7 @@ fr:
       principal:
         create_new_placeholder: 'Créer un nouvel utilisateur fictif :'
         invite_to_project: Inviter à rejoindre %{project_name}
-        invite_user: 'Invité :'
+        invite_user: 'Invité :'
         no_results_group: Aucun groupe n'a été trouvé
         no_results_placeholder: Aucun utilisateur fictif n'a été trouvé
         no_results_user: Aucun utilisateur n'a été trouvé
@@ -7707,8 +7937,9 @@ fr:
     sessions:
       browser: Navigateur
       browser_session: "(Session du navigateur)"
+      browser_with_version: "%{name} (Version %{version})"
       current: Actuel (cet appareil)
-      deletion_warning: Voulez-vous vraiment révoquer cette session ? Vous serez déconnecté(e) sur cet appareil.
+      deletion_warning: Voulez-vous vraiment révoquer cette session ? Vous serez déconnecté(e) sur cet appareil.
       device: Dispositif/système d'exploitation
       expires: Expiration
       instructions: You are logged in to your account through the following devices. Revoke sessions that you do not recognize or from devices you do not control.
@@ -7849,17 +8080,17 @@ fr:
       derivation_hints:
         done_ratio:
           cleared_because_remaining_work_is_empty: Effacé parce que le travail restant est vide.
-          cleared_because_work_is_0h: Effacé parce que le travail est de 0 h.
+          cleared_because_work_is_0h: Effacé parce que le travail est de 0 h.
           derived: Dérivé du travail et du travail restant.
         estimated_hours:
           cleared_because_remaining_work_is_empty: Effacé parce que le travail restant est vide.
-          derived: Dérivé du travail restant et du % réalisé.
+          derived: Dérivé du travail restant et du % réalisé.
           same_as_remaining_work: Régler à la même valeur que le travail restant.
         remaining_hours:
-          cleared_because_percent_complete_is_empty: Effacé parce que le % réalisé est vide.
+          cleared_because_percent_complete_is_empty: Effacé parce que le % réalisé est vide.
           cleared_because_work_is_empty: Effacé parce que le travail est vide.
           decreased_by_delta_like_work: Diminué de %{delta}, correspondant à la réduction du travail.
-          derived: Dérivé du travail et du % réalisé.
+          derived: Dérivé du travail et du % réalisé.
           increased_by_delta_like_work: Augmenté de %{delta}, correspondant à l'augmentation du travail.
           same_as_work: Régler à la même valeur que le travail.
       label_note: 'Note :'
@@ -7870,7 +8101,7 @@ fr:
     reminders:
       create_success_message_html: Le rappel a été défini avec succès. Vous recevrez une notification pour ce lot de travaux %{reminder_time}.
       label_remind_at: Date
-      note_placeholder: Pourquoi définissez-vous ce rappel ?
+      note_placeholder: Pourquoi définissez-vous ce rappel ?
       success_deletion_message: Rappel supprimé avec succès.
       success_update_message: Rappel mis à jour avec succès.
   work_package_relations_tab:
@@ -7954,7 +8185,7 @@ fr:
       success: "%{work_package} is now assigned to you."
     bulk:
       copy_failed: Les lots de travaux n'ont pas pu être copiés.
-      could_not_be_deleted: 'Les lots de travaux suivants n''ont pas pu être supprimés :'
+      could_not_be_deleted: 'Les lots de travaux suivants n''ont pas pu être supprimés :'
       could_not_be_saved: 'Les lots de travaux suivants n''ont pas pu être sauvegardés :'
       deletion_successful:
         one: Successfully deleted %{count} work package.
@@ -7976,24 +8207,28 @@ fr:
         self_only_label: Supprimer uniquement les lots de travaux sélectionnés
         with_descendants_caption: Tous les lots de travaux enfants visibles pour vous seront supprimés. Vous pourrez consulter la liste complète à l'étape suivante.
         with_descendants_label: Supprimer les lots de travaux sélectionnés et leurs descendants
-      description: Voulez-vous vraiment supprimer les lots de travaux sélectionnés et toutes les données associées ?
-      description_with_all_descendants: Voulez-vous vraiment supprimer les lots de travaux sélectionnés ainsi que tous leurs descendants ?
-      description_with_descendants: Voulez-vous vraiment supprimer les lots de travaux sélectionnés ainsi que tous les descendants suivants ?
-      description_with_visible_descendants: Voulez-vous vraiment supprimer les lots de travaux sélectionnés et tous les descendants visibles ?
-      heading: Supprimer définitivement ces %{count} lots de travaux ?
+      description: Voulez-vous vraiment supprimer les lots de travaux sélectionnés et toutes les données associées ?
+      description_with_all_descendants: Voulez-vous vraiment supprimer les lots de travaux sélectionnés ainsi que tous leurs descendants ?
+      description_with_descendants: Voulez-vous vraiment supprimer les lots de travaux sélectionnés ainsi que tous les descendants suivants ?
+      description_with_visible_descendants: Voulez-vous vraiment supprimer les lots de travaux sélectionnés et tous les descendants visibles ?
+      heading: Supprimer définitivement ces %{count} lots de travaux ?
       hidden_descendants_only_warning:
         one: There is %{count} descendant that you cannot see. It will not be deleted but the relation will be removed.
         other: Il y a %{count} descendants que vous ne pouvez pas voir. Ils ne seront pas supprimés, mais toutes les relations hiérarchiques correspondantes seront retirées.
       hidden_descendants_warning:
         one: All visible descendants will be removed. However, there is %{count} descendant that you cannot see. It will not be deleted but the relation will be removed.
         other: Tous les descendants visibles seront supprimés. Cependant, il existe %{count} descendants que vous ne pouvez pas voir. Ceux-ci ne seront pas supprimés, mais toutes les relations hiérarchiques les concernant seront retirées.
-      title: Supprimer %{count} lots de travaux
+      title: Supprimer %{count} lots de travaux
       undeletable_descendants_warning:
         one: You are not able to delete %{count} descendant because you lack the necessary permissions. It will be preserved but the hierarchical relation will be removed.
         other: Vous ne pouvez pas supprimer %{count} descendants, car vous ne disposez pas des autorisations nécessaires. Ils seront conservés, mais toutes les relations hiérarchiques correspondantes seront retirées.
       undeletable_descendants_warning_html:
         one: You are not able to delete %{count} descendant because you lack the necessary permissions in %{projects}. It will be preserved but the hierarchical relation will be removed.
         other: Vous ne pouvez pas supprimer %{count} descendants, car vous ne disposez pas des autorisations nécessaires dans %{projects}. Ils seront conservés, mais toutes les relations hiérarchiques correspondantes seront retirées.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8047,8 +8282,8 @@ fr:
         self_only_label: Supprimer uniquement ce lot de travaux
         with_descendants_caption: Tous les lots de travaux enfants visibles pour vous seront supprimés. Vous pourrez consulter la liste complète à l'étape suivante.
         with_descendants_label: Supprimer ce lot de travaux et ses descendants
-      description: Voulez-vous vraiment supprimer « %{name} » ?
-      heading: Supprimer définitivement ce lot de travaux ?
+      description: Voulez-vous vraiment supprimer « %{name} » ?
+      heading: Supprimer définitivement ce lot de travaux ?
       hidden_descendants_only_warning:
         one: This work package has %{count} descendant that you cannot see. It will not be deleted but the hierarchical relation will be removed.
         other: Ce lot de travaux comporte %{count} descendants que vous ne pouvez pas voir. Ils ne seront pas supprimés, mais la relation hiérarchique sera retirée.
@@ -8207,6 +8442,18 @@ fr:
         '
       no_common_statuses_exists: Il n'y a pas de statut disponible pour tous les lots de travaux sélectionnés. Ce statut ne peut pas être changé.
       unsupported_for_multiple_projects: La fonction de déplacement/copie en bloc n'est pas prise en charge pour les lots de travaux provenant de plusieurs projets
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Configurez les flux de travail dans l'administration.
@@ -8230,7 +8477,7 @@ fr:
           no_results_title_text: Il n'y a actuellement aucune version disponible.
     x_descendants:
       one: "%{count} descendant work package"
-      other: "%{count} lots de travaux descendants"
+      other: "%{count} lots de travaux descendants"
   workflows:
     change:
       confirm:
@@ -8252,7 +8499,7 @@ fr:
         create:
           notice:
             one: Copie réussie du flux de travail dans le rôle « %{role_name} ».
-            other: Copie réussie du flux de travail vers les %{count} rôles.
+            other: Copie réussie du flux de travail vers les %{count} rôles.
     delete:
       body_in_use:
         one: This workflow is currently used by %{count} type or variant. Please select a new workflow to replace it with.
@@ -8310,7 +8557,7 @@ fr:
         projects_placeholder: Filter projects…
       projects_count:
         one: "%{count} project"
-        other: "%{count} projets"
+        other: "%{count} projets"
       roles_count:
         one: "%{count} role"
         other: "%{count} roles"
@@ -8319,10 +8566,10 @@ fr:
       types_and_variants_count: "%{types} (including %{variants})"
       types_count:
         one: "%{count} type"
-        other: "%{count} types"
+        other: "%{count} types"
       variants_count:
         one: "%{count} variant"
-        other: "%{count} variantes"
+        other: "%{count} variantes"
     name:
       fallback: Flux de travail
       implicit: "%{name} workflow"
@@ -8373,7 +8620,7 @@ fr:
       description: 'Modifier les jours de la semaine considérés comme ouvrés ou non ouvrés peut avoir une incidence sur les dates de début et de fin de tous les lots de travaux et cycles de vie dans tous les projets de cette instance.
 
         '
-      heading: Modifier les jours ouvrés ?
+      heading: Modifier les jours ouvrés ?
       removed_title: 'Vous supprimerez les jours suivants de la liste des jours non ouvrés :'
       title: Modifier les jours ouvrés
       warning: 'Les modifications peuvent prendre un certain temps avant de prendre effet. Vous recevrez une notification lorsque tous les lots de travaux et cycles de vie de projet concernés auront été mis à jour.

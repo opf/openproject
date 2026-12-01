@@ -36,7 +36,7 @@ export const en = {
       'filterBy': 'Filter the list',
       'allValues': "Todos",
       'favorites': "Favoritos",
-      'clear': "Despejar",
+      'clear': "Eliminar",
       'deselect': 'Remove selection',
       'removeValue': 'Remove {{value}}',
       'openOptions': "Mostrar opciones",
@@ -147,7 +147,7 @@ export const en = {
       },
       'dialog': {
         'title': 'Insert work package attribute',
-        'workPackage': "paquete de trabajo",
+        'workPackage': "Paquete de trabajo",
         'attribute': "Atributo",
         'attributePlaceholder': 'Select an attribute…',
         'attributeDisabled': 'Select a work package first',

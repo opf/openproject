@@ -177,6 +177,10 @@ pt-BR:
       remove_from_list: Remover cartão da lista
     chart:
       axis_criteria: Critérios do eixo
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Os dados para exibir o gráfico não puderam ser carregados. As permissões necessárias podem estar faltando.
       modal_title: Configuração do gráfico do pacote de trabalho
@@ -304,6 +308,7 @@ pt-BR:
         only_start: Desde %{from} no seu horário local.
         two_values: "%{from} - %{to} no seu horário local."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Configurações avançadas
       load_error_message: Ocorreu um erro ao carregar o formulário
@@ -750,7 +755,7 @@ pt-BR:
         label: Autocompletar projeto
       click_to_switch_to_project: 'Projeto: %{projectname}'
       context: Contexto do projeto
-      not_available: Projeto N/A
+      not_available: Projeto não aplicável
       required_outside_context: 'Por favor, escolha o projeto onde vai criar o pacote de trabalho para visualizar todos os atributos. Você pode selecionar somente projetos que possuam o tipo acima ativado.
 
         '
@@ -903,6 +908,23 @@ pt-BR:
       unselected_title: Pacote de trabalho
     two_factor_authentication:
       label_two_factor_authentication: Autenticação de dois fatores
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Project actions
+            other: Actions for %{count} selected projects
+        selection:
+          cleared: Selection cleared.
+          not_selectable: Selection unchanged. This project cannot be selected.
+          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          range_restarted:
+            one: Could not extend the range. %{count} project selected.
+            other: Could not extend the range. %{count} projects selected.
+          range_unavailable: Selection unchanged. Expand this list to select that range.
+          selected:
+            one: "%{count} project selected."
+            other: "%{count} projects selected."
     units:
       child_work_packages:
         one: "%{count} child work package"
@@ -963,6 +985,7 @@ pt-BR:
         edit: Edição em massa
         move: Mudança em massa de projeto
       button_clear: Limpar
+      button_edit_subject: Edit subject
       comment_added: O comentário foi adicionado com sucesso.
       comment_send_failed: Ocorreu um erro. Não foi possível enviar o comentário.
       comment_updated: O comentário foi atualizado com sucesso.

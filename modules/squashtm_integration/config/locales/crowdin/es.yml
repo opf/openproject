@@ -10,7 +10,7 @@ es:
         base_url: SquashTM URL
       squashtm_integration/work_package_link:
         squashtm_requirement: SquashTM requirement
-        work_package: paquete de trabajo
+        work_package: Paquete de trabajo
     errors:
       models:
         squashtm_integration/project_link:
@@ -84,15 +84,15 @@ es:
       blocked: Bloqueado
       cancelled: Cancelada
       error: Error
-      failure: Error
+      failure: Fallida
       not_executed: Not executed
       not_found: Not found
       not_run: Not run
       ready: Ready
       running: En ejecución
       settled: Settled
-      skipped: Omitido
-      success: Aprobado
+      skipped: Omitida
+      success: Aprobada
       untestable: Untestable
       warning: Alerta
     project_settings:
