@@ -260,7 +260,7 @@ gem "openproject-primer_view_components", "~> 0.97.0"
 gem "view_component", "~> 4.25.0"
 
 # Lookbook
-gem "lookbook", "2.3.15"
+gem "lookbook", "2.3.17"
 
 gem "inline_svg", "~> 1.10.0"
 
