@@ -3,7 +3,7 @@ ca:
   activerecord:
     models:
       grids/my_page:
-        one: My page
-        other: My pages
+        one: La meva pàgina
+        other: Les meves pàgines
   my_page:
     label: La meva pàgina

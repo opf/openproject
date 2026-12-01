@@ -45,6 +45,8 @@ import { QUERY_SORT_BY_ASC, QUERY_SORT_BY_DESC, QuerySortByResource } from 'core
 import { WorkPackageCollectionResource } from 'core-app/features/hal/resources/wp-collection-resource';
 import { HAL_NEW_RESOURCE_ID } from 'core-app/features/hal/helpers/is-new-resource';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
+import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
+import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.component';
 import { WorkPackageInlineCreateComponent } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.component';
 import { WorkPackageInlineCreateService } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.service';
 import { WorkPackageCreateService } from 'core-app/features/work-packages/components/wp-new/wp-create.service';
@@ -423,7 +425,7 @@ function configureTableModule():void {
   vi.spyOn(OpenprojectWorkPackagesModule, 'bootstrapAttributeGroups').mockImplementation(() => undefined);
   TestBed.overrideModule(OpenprojectWorkPackagesModule, {
     set: {
-      imports: [CommonModule, NoResultsComponent],
+      imports: [CommonModule, NoResultsComponent, PrimerButtonComponent, DynamicIconDirective],
       declarations: [WorkPackagesTableComponent, WorkPackageInlineCreateComponent, WorkPackageTableSumsRowController, SortHeaderDirective],
       exports: [WorkPackagesTableComponent],
       providers: [
@@ -821,22 +823,28 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       expect(within(headerRow()).getAllByRole('columnheader').at(-1)).toHaveAccessibleName('Configure view');
     });
 
-    it('draws the focus ring of the header row on its sticky cells', async () => {
-      await mount({});
-      const shadows = () => within(headerRow()).getAllByRole('columnheader').map((header) => getComputedStyle(header).boxShadow);
+    it('does not duplicate a column menu button name with a wrapping aria-label', async () => {
+      await mount({ columnMenuEnabled: true });
 
-      expect(shadows().every((shadow) => shadow === 'none')).toBe(true);
+      ['id', 'subject'].forEach((name) => {
+        const header = within(headerRow()).getByRole('columnheader', { name });
+        expect(header).not.toHaveAttribute('aria-label');
+      });
+    });
+
+    it('draws the focus ring on the sticky header row above its unpositioned cells', async () => {
+      await mount({});
+      const positions = () => within(headerRow()).getAllByRole('columnheader').map((header) => getComputedStyle(header).position);
+
+      expect(getComputedStyle(headerRow()).position).toBe('sticky');
+      expect(positions().every((position) => position === 'static')).toBe(true);
+      expect(getComputedStyle(headerRow()).outlineStyle).toBe('none');
 
       headerRow().focus();
 
-      expect(shadows().every((shadow) => shadow.includes('inset'))).toBe(true);
-      expect(shadows()[0]).toContain(' 2px 0px 0px 0px inset');
-      expect(shadows().at(-1)).toContain(' -2px 0px 0px 0px inset');
-
-      headerRow().closest('table')!.setAttribute('dir', 'rtl');
-
-      expect(shadows()[0]).toContain(' -2px 0px 0px 0px inset');
-      expect(shadows().at(-1)).toContain(' 2px 0px 0px 0px inset');
+      expect(getComputedStyle(headerRow()).outlineStyle).toBe('solid');
+      expect(parseFloat(getComputedStyle(headerRow()).outlineWidth)).toBeGreaterThan(0);
+      expect(positions().every((position) => position === 'static')).toBe(true);
     });
   });
 
@@ -868,12 +876,13 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
     });
 
     it('describes manual sorting', async () => {
-      await mount({});
+      await mount({ dragAndDropEnabled: true });
 
       sortBy(['manualSorting', QUERY_SORT_BY_ASC]);
 
-      expect(sortStates()).toEqual([null, null]);
+      expect(sortStates()).toEqual([null, null, null]);
       expect(screen.getByRole('treegrid')).toHaveAccessibleDescription('Sorted manually.');
+      expect(headerRow().querySelector('svg.octicon-op-sort-by path')).toBeInTheDocument();
     });
   });
 
@@ -998,6 +1007,20 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       expectExposed();
       expectStructuralRow(row);
       expect(within(row).getAllByRole('button')).toHaveLength(2);
+    });
+
+    it('renders the Create and reference buttons as Primer link buttons with octicons', async () => {
+      canReference.next(true);
+      await mount(inlineCreate);
+      const buttons = [
+        within(createSection()).getByRole('button', { name: 'Create new work package' }),
+        within(createSection()).getByRole('button', { name: 'Reference an existing work package' }),
+      ];
+
+      buttons.forEach((button) => {
+        expect(button).toHaveClass('Button', 'Button--link');
+        expect(button.querySelector('.Button-leadingVisual svg.octicon')).toBeInTheDocument();
+      });
     });
 
     it('opens and closes the create row through table mutations', async () => {

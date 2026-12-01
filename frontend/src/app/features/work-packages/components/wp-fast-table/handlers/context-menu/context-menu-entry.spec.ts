@@ -34,6 +34,7 @@ import { States } from 'core-app/core/states/states.service';
 import { WorkPackageViewOrderService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-order.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { WorkPackageViewHierarchiesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-hierarchy.service';
+import { WorkPackageViewHierarchyIdentationService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-hierarchy-indentation.service';
 import { WorkPackageContextMenuHelperService } from 'core-app/features/work-packages/components/wp-table/context-menu-helper/wp-context-menu-helper.service';
 import { QUERY_SORT_BY_DESC } from 'core-app/features/hal/resources/query-sort-by-resource';
 import { OpActionMenuService } from 'core-app/shared/components/op-context-menu/action-menu/op-action-menu.service';
@@ -120,6 +121,58 @@ describe('Context menu entry', () => {
       'Delete',
     ]);
     expect(items.filter((item) => item.scheme === 'danger').map((item) => item.linkText)).toEqual(['Delete']);
+  });
+
+  it('groups moving and duplicating apart from relations', () => {
+    vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions').mockReturnValue([
+      { key: 'change_project', text: 'Move to another project' },
+      { key: 'duplicate', text: 'Duplicate' },
+      { key: 'copy_to_other_project', text: 'Duplicate in another project' },
+      { key: 'relation-new-child', text: 'Create new child' },
+      { key: 'relation-precedes', text: 'Add predecessor' },
+      { key: 'relation-follows', text: 'Add successor' },
+      { key: 'hierarchy-outdent', text: 'Outdent hierarchy' },
+      { key: 'hierarchy-indent', text: 'Indent hierarchy' },
+      { key: 'relations', text: 'Show relations' },
+      { key: 'some_plugin_action', text: 'Plugin action' },
+    ]);
+
+    fireEvent.contextMenu(harness.row('1'));
+
+    const items = opened.mock.calls[0][0].locals.items;
+
+    expect(items.slice(3).map((item) => (item.divider ? '---' : item.linkText))).toEqual([
+      'Move to another project',
+      'Duplicate',
+      'Duplicate in another project',
+      '---',
+      'Create new child',
+      'Add predecessor',
+      'Add successor',
+      'Outdent hierarchy',
+      'Indent hierarchy',
+      'Show relations',
+      'Plugin action',
+    ]);
+  });
+
+  it('puts bulk edit in its own group outside manual sorting', () => {
+    vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions').mockReturnValue([
+      { key: 'edit', text: 'Bulk edit' },
+      { key: 'move', text: 'Bulk change of project' },
+      { key: 'copy', text: 'Bulk duplicate' },
+      { key: 'delete', text: 'Bulk delete' },
+    ]);
+    harness.click('1');
+    harness.click('2', { shiftKey: true });
+
+    fireEvent.contextMenu(harness.row('2'));
+
+    const items = opened.mock.calls[0][0].locals.items;
+
+    expect(items.map((item) => (item.divider ? '---' : item.linkText))).toEqual([
+      'Bulk edit', '---', 'Bulk change of project', 'Bulk duplicate', '---', 'Bulk delete',
+    ]);
   });
 
   it('uses the duplicate Octicon for the bulk copy action', () => {
@@ -280,6 +333,21 @@ describe('Context menu entry', () => {
       expect(moveItems().map((item) => item.disabled)).toEqual([false, false, false, false]);
     });
 
+    it('puts Move to position first in the move group', () => {
+      vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions').mockReturnValue([
+        { key: 'change_project', text: 'Move to another project' },
+        { key: 'relation-new-child', text: 'Create new child' },
+        { key: 'hierarchy-indent', text: 'Indent hierarchy' },
+      ]);
+
+      openFromKeyboard('2');
+
+      const labels = menuItems().map((item) => (item.divider ? '---' : item.linkText));
+      expect(labels.slice(labels.indexOf('---') + 1)).toEqual([
+        'Move to position', 'Move to another project', '---', 'Create new child', 'Indent hierarchy',
+      ]);
+    });
+
     it('disables the edge actions on the first row', () => {
       openFromKeyboard('1');
 
@@ -299,6 +367,23 @@ describe('Context menu entry', () => {
         ['Move up', false],
         ['Move down', true],
         ['Move to bottom', true],
+      ]);
+    });
+
+    it('orders the bulk menu as edit, then moves, then delete', () => {
+      vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions').mockReturnValue([
+        { key: 'edit', text: 'Bulk edit' },
+        { key: 'move', text: 'Bulk change of project' },
+        { key: 'copy', text: 'Bulk duplicate' },
+        { key: 'delete', text: 'Bulk delete' },
+      ]);
+      harness.click('1');
+      harness.click('2', { shiftKey: true });
+
+      openFromKeyboard('2');
+
+      expect(menuItems().map((item) => (item.divider ? '---' : item.linkText))).toEqual([
+        'Bulk edit', '---', 'Move to position', 'Bulk change of project', 'Bulk duplicate', '---', 'Bulk delete',
       ]);
     });
 
@@ -1212,5 +1297,93 @@ describe('Context menu focus return', () => {
 
       await waitFor(() => expect(harness.row('1')).toHaveFocus());
     });
+  });
+});
+
+describe('Context menu hierarchy actions', () => {
+  let harness:TableHarness;
+  let operation:{ resolve:() => void, reject:(reason:Error) => void };
+  let menu:WorkPackageTableContextMenu;
+  let container:HTMLElement;
+  let menuItem:HTMLButtonElement;
+  const indentation = { indent: vi.fn(), outdent: vi.fn() };
+  const rowPosition = { key: wpOccurrenceKey('1'), cell: null, desiredColumn: null };
+
+  beforeEach(async () => {
+    harness = buildTable({
+      workPackages: [{ id: '1' }, { id: '2' }],
+      productionMarkup: true,
+      configuration: { contextMenuEnabled: true },
+      providers: [{ provide: WorkPackageViewHierarchyIdentationService, useValue: indentation }],
+    });
+    await harness.render();
+    container = harness.table.scrollContainer;
+    harness.table.keyboardNavigation.focusPosition(rowPosition);
+    menu = new WorkPackageTableContextMenu(harness.injector, '1', harness.row('1'), {}, harness.table);
+    menuItem = document.body.appendChild(document.createElement('button'));
+    menuItem.focus();
+
+    // As in the app: the view makes the table inert for as long as the published operation runs,
+    // and the service hands its caller a promise that settles after that one.
+    const running = () => {
+      const published = new Promise<void>((resolve, reject) => {
+        operation = { resolve, reject };
+      });
+      const release = () => { container.inert = false; };
+      container.inert = true;
+      void published.then(release, release);
+      return published.then(() => undefined);
+    };
+    indentation.indent.mockImplementation(running);
+    indentation.outdent.mockImplementation(running);
+  });
+
+  afterEach(() => harness.destroy());
+
+  // Choosing an item runs its action and then closes the menu, which removes the focused item.
+  const choose = (key:string) => {
+    menu.triggerContextMenuAction({ key });
+    menu.onClose(true, 'action');
+    menuItem.remove();
+  };
+
+  it.each(['hierarchy-indent', 'hierarchy-outdent'])('returns focus to the row once %s has finished', async (key) => {
+    choose(key);
+    expect(harness.row('1')).not.toHaveFocus();
+
+    operation.resolve();
+
+    await waitFor(() => expect(harness.row('1')).toHaveFocus());
+  });
+
+  it('returns focus to the row when the change fails', async () => {
+    choose('hierarchy-indent');
+    expect(harness.row('1')).not.toHaveFocus();
+
+    operation.reject(new Error('conflict'));
+
+    await waitFor(() => expect(harness.row('1')).toHaveFocus());
+  });
+
+  it('leaves focus where the user moved it outside the table', async () => {
+    const elsewhere = document.body.appendChild(document.createElement('button'));
+    choose('hierarchy-indent');
+    elsewhere.focus();
+
+    operation.resolve();
+    await waitFor(() => expect(container.inert).toBe(false));
+
+    expect(elsewhere).toHaveFocus();
+    elsewhere.remove();
+  });
+
+  it('does nothing once the table is gone', async () => {
+    choose('hierarchy-indent');
+    await harness.destroy();
+
+    operation.resolve();
+    await waitFor(() => expect(container.inert).toBe(false));
+
+    expect(harness.row('1')).not.toHaveFocus();
   });
 });
