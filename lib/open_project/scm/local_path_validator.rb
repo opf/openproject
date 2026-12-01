@@ -36,7 +36,8 @@ module OpenProject
         path = local_path(value)
         return false if path.blank?
 
-        forbidden_roots.any? { |root| path_within_root?(path, root) }
+        resolved = resolve_symlinks(path)
+        forbidden_roots.any? { |root| path_within_root?(resolved, resolve_symlinks(root)) }
       end
 
       def local_path(value)
@@ -45,16 +46,16 @@ module OpenProject
         raw_path = begin
           parsed = URI.parse(value)
           case parsed.scheme&.downcase
-          when "file"
-            # Use the path component extracted by the URI library.
-            # file:////path gives parsed.path = "//path"; we normalize below.
-            parsed.path
           when nil
             # Bare absolute path or an authority-relative reference such as
             # ///path, which Ruby's URI library sometimes rejects as invalid.
             value
+          when "http", "https", "git", "svn", /\Asvn\+/
+            nil
+          else
+            # file:////path gives parsed.path = "//path"; we normalise below.
+            parsed.path
           end
-          # Any other scheme (http, https, git, svn, ssh) => nil => not local.
         rescue URI::Error
           # Malformed URI – treat as a raw string rather than silently ignoring
           # it, so that inputs like ///path cannot bypass the check.
@@ -62,7 +63,6 @@ module OpenProject
         end
 
         return if raw_path.blank?
-        return unless raw_path.start_with?("/")
 
         # Collapse any run of leading slashes down to exactly one.
         #
@@ -94,6 +94,14 @@ module OpenProject
 
       def path_within_root?(path, root)
         path == root || path.start_with?("#{root}/")
+      end
+
+      def resolve_symlinks(path)
+        pathname = Pathname(path)
+        existing = pathname.ascend.find(&:exist?)
+        (existing.realpath + pathname.relative_path_from(existing)).to_s
+      rescue SystemCallError
+        path
       end
     end
   end
