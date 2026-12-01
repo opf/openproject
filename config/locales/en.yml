@@ -98,6 +98,7 @@ en:
         injects_type_template: "Insert work package type template"
         label: "Label"
         prompt: "Prompt"
+        temperature: "Temperature"
         types: "Work package types"
         usage_scope: "Scope"
       ai/text_transform_run:
@@ -700,6 +701,13 @@ en:
         user_in_ldap_managed_department: "This user belongs to a department managed by LDAP synchronization and cannot be moved."
         wrong_length: "is the wrong length (should be %{count} characters)."
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              not_allowed: "cannot be set because the model does not allow a custom temperature."
+              out_of_range: "must be between %{min} and %{max}."
+              rejected: "is not accepted by the model."
+              unchecked: "could not be tested because %{reason}."
         ai/text_transform_run:
           attributes:
             base:
@@ -975,6 +983,12 @@ en:
           attributes:
             base:
               ai_text_assistant_model_not_offered: "The LLM server does not offer this model. Refresh the model list under LLM settings."
+              ai_text_assistant_temperature_negative: "The default temperature must not be negative."
+              ai_text_assistant_temperature_not_a_number: "The default temperature must be a number."
+              ai_text_assistant_temperature_not_allowed: "The model does not allow a custom temperature."
+              ai_text_assistant_temperature_out_of_range: "The default temperature must be between %{min} and %{max}."
+              ai_text_assistant_temperature_rejected: "The model does not accept this default temperature."
+              ai_text_assistant_temperature_unchecked: "The default temperature could not be tested because %{reason}."
               ai_text_assistant_thinking_rejected: "The model does not accept this thinking value."
               ai_text_assistant_thinking_unchecked: "The thinking value could not be tested because %{reason}."
               ai_text_assistant_unavailable: "The text assistant is not available."
@@ -2381,6 +2395,9 @@ en:
         injects_type_template_caption: "If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template."
         label_caption: "This is the name that will be visible to users in the editor."
         select_types: "Select types"
+        temperature_caption: "Overrides the default temperature for this action."
+        temperature_caption_free_text: "Overrides the default temperature for this action. Saving tests it with a short request."
+        temperature_unsupported: "The selected model does not allow a custom temperature."
         types_caption: "Add work package types for which this action should be available. All available variants will automatically be included."
         usage_scope_caption: "You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types."
       index:
@@ -6793,6 +6810,7 @@ en:
     <br/>
     Example: %{example_code}
 
+  setting_ai_text_assistant_temperature: "Default temperature"
   setting_ai_text_assistant_thinking: "Thinking effort"
   setting_allowed_link_protocols: "Allowed link protocols"
   setting_allowed_link_protocols_text_html: >-

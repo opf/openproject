@@ -47,6 +47,12 @@ module Settings
         format: :string,
         default: nil
       },
+      ai_text_assistant_temperature: {
+        description: "The temperature the text assistant sends for actions without a temperature of their own. " \
+                     "Blank sends no temperature, so the model uses its own.",
+        format: :string,
+        default: ""
+      },
       ai_text_assistant_thinking: {
         description: "How much the text assistant lets the model think before it answers. " \
                      "\"none\" turns thinking off where the model allows it, " \

@@ -128,6 +128,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_ADDITIONAL__HOST__NAMES` | `[]` | Additional allowed host names for the application. |
 | `OPENPROJECT_AFTER__FIRST__LOGIN__REDIRECT__URL` | `nil` | URL users logging in for the first time will be redirected to (e.g., a help screen) |
 | `OPENPROJECT_AFTER__LOGIN__DEFAULT__REDIRECT__URL` | `nil` | Override URL to which logged in users are redirected instead of the Home page |
+| `OPENPROJECT_AI__TEXT__ASSISTANT__TEMPERATURE` | `""` | The temperature the text assistant sends for actions without a temperature of their own. Blank sends no temperature, so the model uses its own. |
 | `OPENPROJECT_AI__TEXT__ASSISTANT__THINKING` | `"none"` | How much the text assistant lets the model think before it answers. "none" turns thinking off where the model allows it, any other value is sent to the model as its thinking effort. |
 | `OPENPROJECT_AI__TEXT__TRANSFORM__RUN__RETENTION__SECONDS` | `3600` | How long AI text transform runs and their events are kept before a cron job removes them. Applies to finished runs from their finish time and to unfinished runs from their creation time. |
 | `OPENPROJECT_ALLOW__TRACKING__START__AND__END__TIMES` | `false` | Allow start and finish times |
