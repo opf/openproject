@@ -56,7 +56,7 @@ module OpenProject
           end
 
           def authenticate!
-            user = user_id ? User.find(user_id) : User.anonymous
+            user = (user_id && User.active.find_by(id: user_id)) || User.anonymous
 
             success! user
           end
