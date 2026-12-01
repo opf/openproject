@@ -570,7 +570,7 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
     }
 
     const { x, y, left, width, height, edge } = this.resizeStart;
-    // The error banner or a smaller window can move the pane up while it is being resized.
+    // AA-254: the error banner can move the pane up while it is being resized.
     const { top } = this.paneTarget.getBoundingClientRect();
     const dx = event.clientX - x;
     const dy = event.clientY - y;
@@ -589,9 +589,14 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
       && Math.abs(dy) > Math.abs(dx) * VERTICAL_RESIZE_RATIO;
 
     if (this.resizeStart.vertical) {
-      style.height = `${clamp(height + dy, MIN_HEIGHT, window.innerHeight - top - EDGE_MARGIN)}px`;
+      style.height = `${clamp(height + dy, this.minHeight, window.innerHeight - top - EDGE_MARGIN)}px`;
       style.maxHeight = `calc(100vh - ${this.minTop + EDGE_MARGIN}px)`;
     }
+  }
+
+  private get minHeight():number {
+    // AA-254: the stylesheet raises the minimum height while the error banner shows.
+    return Math.max(MIN_HEIGHT, parseFloat(getComputedStyle(this.paneTarget).minHeight) || 0);
   }
 
   private get minTop():number {
@@ -603,9 +608,7 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
     const { width, height } = this.paneTarget.getBoundingClientRect();
     const { minTop } = this;
     const maxLeft = Math.max(EDGE_MARGIN, window.innerWidth - width - EDGE_MARGIN);
-    // The stylesheet raises the minimum height while the error banner shows.
-    const minHeight = Math.max(MIN_HEIGHT, parseFloat(getComputedStyle(this.paneTarget).minHeight) || 0);
-    const maxTop = Math.max(minTop, window.innerHeight - Math.min(height, minHeight) - EDGE_MARGIN);
+    const maxTop = Math.max(minTop, window.innerHeight - Math.min(height, this.minHeight) - EDGE_MARGIN);
 
     this.pin(clamp(left, EDGE_MARGIN, maxLeft), clamp(top, minTop, maxTop));
   }

@@ -343,9 +343,11 @@ describe('AiTextTransformPaneController', () => {
         expect(replace.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 8);
       });
 
+      const bannerMinHeight = () => parseFloat(getComputedStyle(pane()).minHeight);
+
       async function prepareErrorBanner():Promise<() => void> {
         pane().insertAdjacentHTML('beforeend', `
-          <style>[role="dialog"]:has([data-testid="error"]:not([hidden])) { min-height: 360px; }</style>
+          <style>[role="dialog"]:has([data-testid="error"]:not([hidden])) { min-height: min(360px, calc(100vh - 16px)); }</style>
           <div data-testid="error" data-ai-text-transform-pane-target="error" hidden>
             <span data-ai-text-transform-pane-target="errorMessage"></span>
           </div>
@@ -361,9 +363,21 @@ describe('AiTextTransformPaneController', () => {
         const failReplace = await prepareErrorBanner();
         failReplace();
 
-        expect(rect().top).toBe(window.innerHeight - 360 - 8);
+        expect(rect().top).toBe(window.innerHeight - bannerMinHeight() - 8);
         expect(rect().bottom).toBe(window.innerHeight - 8);
         expect(replace.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 8);
+      });
+
+      it('does not resize the pane below the minimum height of the error banner', async () => {
+        dragBy(byTestId('header'), 0, window.innerHeight);
+        growResult();
+        const failReplace = await prepareErrorBanner();
+        failReplace();
+        dragBy(byTestId('resize-bottom-right'), 0, -window.innerHeight);
+
+        expect(bannerMinHeight()).toBeGreaterThan(240);
+        expect(pane().style.height).toBe(`${bannerMinHeight()}px`);
+        expect(rect().height).toBe(bannerMinHeight());
       });
 
       it('stays moved up when the error banner shows while the pane is being resized', async () => {
@@ -377,7 +391,7 @@ describe('AiTextTransformPaneController', () => {
         fireEvent.pointerMove(window, { clientX: start.left - 10, clientY: start.top });
         fireEvent.pointerUp(window);
 
-        expect(rect().top).toBe(window.innerHeight - 360 - 8);
+        expect(rect().top).toBe(window.innerHeight - bannerMinHeight() - 8);
         expect(rect().bottom).toBe(window.innerHeight - 8);
       });
 
