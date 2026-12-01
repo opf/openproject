@@ -991,4 +991,4 @@ Last but not least, we are very grateful for our very engaged translation contri
 - [xeancat](https://crowdin.com/profile/xeancat) for translations into Catalan
 - [Amir Zalaghi](https://crowdin.com/profile/zalaghi) for translations into Persian
 
-Would you like to help out with translations yourself? Then take a look at our [translation guide](/docs/contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
+Would you like to help out with translations yourself? Then take a look at our [translation guide](../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
