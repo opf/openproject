@@ -613,6 +613,7 @@ en:
       work_package_version:
         kind: "Kind"
       workflow:
+        default_status: "Default status"
         description: "Description"
         name: "Name"
         type_variants: "Types and variants using this workflow"
@@ -1173,6 +1174,10 @@ en:
           is_not_a_valid_target_for_time_entries: "Work package #%{id} is not a valid target for reassigning the time entries."
           readonly_status: "The work package is in a readonly status so its attributes cannot be changed."
           target_versions_only_allow_single_value: "Target Versions can only hold a single value."
+        workflow:
+          attributes:
+            default_status:
+              readonly: "cannot be a read-only status."
       template:
         body: "Please check the following fields:"
         header:
