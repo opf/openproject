@@ -36,6 +36,7 @@ module ITSM
                      required: true)
 
         f.text_field(name: :password,
+                     type: :password,
                      label: IncomingMailbox.human_attribute_name(:password),
                      required: true)
 
