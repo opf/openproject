@@ -1706,6 +1706,8 @@ da:
             title: Opret sprints
           JiraCreateUsersJob:
             title: Opret brugere
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Hent vedhæftede filer til arbejdspakker for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
@@ -1738,6 +1740,7 @@ da:
           basic: Jira-konfigurationen bruger en basic auth-bruger uden administratortilladelser. Migreringen kræver en Jira-administrator for at kunne gennemføres. Rediger konfigurationen med en administrators legitimationsoplysninger, og prøv igen.
           bearer: Jira-konfigurationen bruger en almindelig brugers personlige adgangstoken. Migreringen kræver et personligt adgangstoken fra en administrator for at kunne gennemføres. Rediger konfigurationen med et administratortoken, og prøv igen.
         project_identifier_taken: 'Du forsøger at importere et projekt med et id, der allerede er i brug: %{taken_identifier}. Ret projektets id i Jira, og klik så på Prøv igen.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: En importkørsel fra Jira kan ikke fjernes, mens den kører
         side_panel:
           open_history: Åbn kørselshistorikken
@@ -1764,6 +1767,7 @@ da:
           reverting: Tilbagefører
         step_not_available: Handlingen er ikke tilgængelig i importkørslens nuværende tilstand.
         title: Importkørsel
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Afbryd

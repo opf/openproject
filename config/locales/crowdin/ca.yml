@@ -1706,6 +1706,8 @@ ca:
             title: Crear sprints
           JiraCreateUsersJob:
             title: Crea usuaris
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Baixa els fitxers adjunts dels paquets de treball de «%{jira_project_name}»
           JiraFetchCustomFieldJob:
@@ -1738,6 +1740,7 @@ ca:
           basic: La configuració de Jira utilitza un usuari d'autenticació bàsica sense permisos d'administrador. La migració necessita un administrador de Jira per executar-se correctament. Editeu la configuració amb les credencials d'un administrador i torneu-ho a provar.
           bearer: La configuració de Jira utilitza un token d'accés personal d'usuari. La migració necessita un token d'accés personal d'administrador per executar-se correctament. Editeu la configuració amb un token d'administrador i torneu-ho a provar.
         project_identifier_taken: 'Esteu intentant importar un projecte amb un identificador que ja s''utilitza: %{taken_identifier}. Actualitzeu l''identificador del projecte a Jira i feu clic a «Torna-ho a provar».'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: No es pot eliminar una execució d'importació de Jira mentre s'està executant
         side_panel:
           open_history: Obre l'historial d'execucions
@@ -1764,6 +1767,7 @@ ca:
           reverting: S'està revertint
         step_not_available: Aquesta acció no està disponible en l'estat actual de l'execució de la importació.
         title: Execució d'importació
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Traça de l'aplicació
           button_abort: Interromp

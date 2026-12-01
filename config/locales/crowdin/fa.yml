@@ -1704,6 +1704,8 @@ fa:
             title: Create sprints
           JiraCreateUsersJob:
             title: ایجاد کاربران
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: دریافت پیوست‌های بسته‌های کاری «%{jira_project_name}»
           JiraFetchCustomFieldJob:
@@ -1736,6 +1738,7 @@ fa:
           basic: پیکربندی Jira از کاربر احراز هویت پایه بدون مجوز مدیریتی استفاده می‌کند. برای مهاجرت موفق به مدیر Jira نیاز است. پیکربندی را با اطلاعات ورود مدیر اصلاح کنید و دوباره تلاش کنید.
           bearer: پیکربندی Jira از توکن دسترسی شخصی کاربر عادی استفاده می‌کند. برای مهاجرت موفق، توکن مدیر لازم است. پیکربندی را با توکن مدیر اصلاح کنید و دوباره تلاش کنید.
         project_identifier_taken: 'در حال واردکردن پروژه‌ای با شناسه از قبل استفاده‌شده هستید: %{taken_identifier}. لطفاً شناسه پروژه را در Jira به‌روزرسانی کرده و سپس روی تلاش مجدد کلیک کنید.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: اجرای Import از Jira در حال اجرا قابل حذف نیست
         side_panel:
           open_history: بازکردن تاریخچه اجرا
@@ -1762,6 +1765,7 @@ fa:
           reverting: در حال بازگردانی
         step_not_available: این عملیات در وضعیت فعلی فرایند واردسازی در دسترس نیست.
         title: اجرای Import
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: ردیابی اجرای برنامه
           button_abort: لغو

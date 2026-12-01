@@ -24,14 +24,14 @@ uk:
   activerecord:
     attributes:
       meeting:
-        agenda_sorting_mode: Sorting mode
+        agenda_sorting_mode: Режим сортування
         duration: Тривалість
         end_time: Час завершення
         location: Місцезнаходження
         notes: Примітки
         notify: Надсилання сповіщень
         participant:
-          one: "%{count} Participant"
+          one: "%{count} учасник"
           few: "%{count} учасники"
           many: "%{count} учасників"
           other: "%{count} учасника"
@@ -91,18 +91,18 @@ uk:
         invalid_time_format: 'не є допустимим часом. Необхідний формат: HH:MM'
       models:
         meeting_agenda_item:
-          meeting_closed: The meeting is closed. Its agenda items can no longer be moved.
-          meeting_is_template: Template agenda items cannot be moved to the next meeting.
-          not_in_recurring_series: The agenda item does not belong to a recurring meeting.
+          meeting_closed: Нараду закрито. Пункти її порядку денного більше не можна переміщувати.
+          meeting_is_template: Пункти порядку денного із шаблону не можна перемістити до наступної наради.
+          not_in_recurring_series: Цей пункт порядку денного не належить до серії нарад.
           section_not_belong_to_meeting: Розділ не належить до тієї самої наради.
           user_invalid: не є дійсним учасником.
-          vote_based_sorting_required: Voting requires vote-based agenda sorting.
+          vote_based_sorting_required: Щоб голосувати, потрібно ввімкнути сортування порядку денного за голосами.
         meeting_participant:
           user_invalid: не є дійсним учасником.
         recurring_meeting:
           must_cover_existing_meetings:
             format: "%{message}"
-            one: There is %{count} open meeting in the series that is not covered by the new schedule. Adjust the schedule to include all existing meetings.
+            one: У серії є %{count} відкрита нарада, якої не охоплює новий розклад. Змініть розклад, щоб він охоплював усі наявні наради.
             other: Кілька відкритих нарад (%{count}) у серії не входить у новий розклад. Налаштуйте розклад так, щоб він охоплював усі наявні наради.
         recurring_meeting_interim_response:
           not_an_occurrence: не є дійсним часом проведення цієї повторюваної наради
@@ -178,7 +178,7 @@ uk:
   journals:
     cause_descriptions:
       system_update:
-        meeting_journal_sync: Meeting history automatically synchronized with the current state of the meeting. Agenda sections and outcomes are part of the history from now on.
+        meeting_journal_sync: Історію наради автоматично синхронізовано з її поточним станом. Відтепер в історії також зберігаються розділи порядку денного й результати.
   label_add_work_package_to_meeting_dialog_button: Додати до наради
   label_add_work_package_to_meeting_dialog_title: Вибрати нараду
   label_add_work_package_to_meeting_section_label: Розділ
@@ -196,7 +196,7 @@ uk:
   label_agenda_item_duplicate: Дублювати
   label_agenda_item_duplicate_in_next: Дублювати в наступну нараду
   label_agenda_item_duplicate_in_next_title: Дублювати в наступну нараду?
-  label_agenda_item_include_outcomes: Include outcomes
+  label_agenda_item_include_outcomes: Включити результати
   label_agenda_item_move: Перемістити
   label_agenda_item_move_down: Перемістити вниз
   label_agenda_item_move_to_backlog: Перемістити в чергу завдань
@@ -260,10 +260,10 @@ uk:
   label_meeting_last_updated: Востаннє оновлено
   label_meeting_minutes: Хвилини
   label_meeting_more:
-    one: There is %{count} more meeting.
+    one: Є ще %{count} нарада.
     few: Є ще %{count} наради.
     many: Є ще %{count} нарад.
-    other: Є ще %{count} нарад.
+    other: Є ще %{count} наради.
   label_meeting_new: Нова зустріч
   label_meeting_new_dynamic: Нова одноразова нарада
   label_meeting_new_recurring: Нова повторювана нарада
@@ -347,24 +347,24 @@ uk:
   label_write_outcome: Записати результат
   meeting:
     agenda_sorting:
-      change: Change sorting mode
-      current_mode: Currently in %{mode} mode.
-      invalid_reaction: Only upvotes and downvotes are allowed on agenda items.
+      change: Змінити режим сортування
+      current_mode: 'Поточний режим: %{mode}.'
+      invalid_reaction: Для пунктів порядку денного доступні лише голоси «за» і «проти».
       manual: Вручну
-      manual_description: You can manually arrange agenda items in any order you like by dragging and dropping them up or down.
-      manual_order_disabled: Agenda items are ordered by votes. Switch to manual sorting to reorder them.
-      remove_thumbs_down: Remove downvote
-      remove_thumbs_up: Remove upvote
-      sidebar_title: Agenda sorting
-      sorted_by_votes: Agenda sorted by votes.
-      thumbs_down: Downvote
-      thumbs_up: Upvote
-      title: Sorting mode
-      vote_based: Vote-based
-      vote_based_description: 'Participants can vote agenda items up or down. Items with the most votes are put on top within each section. Sections remain manually sorted.
+      manual_description: Пункти порядку денного можна розташувати вручну в будь-якому порядку, перетягуючи їх угору або вниз.
+      manual_order_disabled: Пункти порядку денного відсортовано за голосами. Щоб змінити їхній порядок, перейдіть до ручного сортування.
+      remove_thumbs_down: Відкликати голос «проти»
+      remove_thumbs_up: Відкликати голос «за»
+      sidebar_title: Сортування порядку денного
+      sorted_by_votes: Порядок денний відсортовано за голосами.
+      thumbs_down: Проголосувати «проти»
+      thumbs_up: Проголосувати «за»
+      title: Режим сортування
+      vote_based: За голосами
+      vote_based_description: 'Учасники можуть голосувати «за» або «проти» пунктів порядку денного. У кожному розділі пункти з найбільшою кількістю голосів відображаються першими. Порядок самих розділів і далі визначається вручну.
 
         '
-      votes: 'Votes: %{count}'
+      votes: 'Голоси: %{count}'
     attachments:
       onetime_template: Ці прикріплені файли додаватимуться в усі наради, які буде створено із використанням цього шаблону в майбутньому.
       series_template: Ці прикріплені файли додаватимуться до всіх майбутніх нарад серії.
@@ -373,8 +373,8 @@ uk:
       desc: Створіть зустріч або змініть параметри фільтра
       title: Зустрічей не знайдено
     cancel:
-      reason_caption: This will be included in the cancellation email sent to participants when notifications are enabled.
-      reason_label: Reason for cancellation
+      reason_caption: Якщо сповіщення ввімкнено, цю причину буде зазначено в електронному листі про скасування, який надійде учасникам.
+      reason_label: Причина скасування
     copied: 'Скопійовано з наради #%{id} '
     copy:
       agenda: Копіювати порядок денний
@@ -418,7 +418,7 @@ uk:
         header: 'Скасовано: нарада «%{title}»'
         header_occurrence: 'Скасовано: нарада серії «%{title}»'
         header_series: 'Скасовано: серія нарад «%{title}»'
-        reason: Reason for cancellation
+        reason: Причина скасування
         summary: Нараду «%{title}» скасував(-ла) %{actor}, або вас видалено з учасників
         summary_occurrence: Нараду серії «%{title}» скасував(-ла) %{actor}, або вас видалено з учасників
         summary_series: Серію нарад «%{title}» скасував(-ла) %{actor}, або вас видалено з учасників
@@ -543,7 +543,7 @@ uk:
       no_items: Не має плану зустрічі
       no_items_flash: Не доданий план зустрічі.
       previous: Попереднє
-      slide_progress: Slide %{current}/%{total}
+      slide_progress: Слайд %{current}/%{total}
       title: Режим презентації
       total_items: "%{current} з %{total}"
     types:
@@ -620,15 +620,15 @@ uk:
     caption:
       ends_on: Як результат, серія закінчиться %{date}
       occurrences:
-        one: This results in %{count} upcoming occurrence
-        few: Як результат, буде %{count} майбутні наради
-        many: Як результат, буде %{count} майбутніх нарад
-        other: Як результат, буде %{count} майбутньої наради
+        one: За цим розкладом заплановано %{count} майбутню нараду
+        few: За цим розкладом заплановано %{count} майбутні наради
+        many: За цим розкладом заплановано %{count} майбутніх нарад
+        other: За цим розкладом заплановано %{count} майбутньої наради
       occurrences_capped: Як результат, кількість майбутніх нарад перевищує %{count}
     day_of_month_skipping_info: Місяці з меншою кількістю днів, ніж %{monthly_day}, буде пропущено
     delete_dialog:
       confirmation_message_html:
-        one: 'Deleting <strong>%{title}</strong> will also delete %{count} occurrence in this series. This action is not reversible. Please proceed with caution.
+        one: 'Якщо видалити <strong>%{title}</strong>, також буде видалено %{count} нараду цієї серії. Цю дію неможливо скасувати. Будьте обережні.
 
           '
         other: 'Якщо видалити <strong>%{title}</strong>, буде видалено всі наради (%{count}) у цій серії. Зверніть увагу: цю дію не можна відмінити.
@@ -699,7 +699,7 @@ uk:
       error_no_next: Це одноразова нарада.
       error_template_draft: Шаблон серії нарад усе ще в режимі чернетки.
       first_already_exists: Перша нарада із цієї серії вже відбулася.
-      first_created: 'The first meeting has been successfully created from template. All future meetings will be created automatically at the time of the previous occurrence.
+      first_created: 'Першу нараду створено за шаблоном. Кожну наступну нараду буде створено автоматично в час, на який заплановано попередню.
 
         '
       infoline: Ця нарада належить до серії повторюваних нарад.
@@ -761,10 +761,10 @@ uk:
   text_agenda_item_dialog_skipping_closed_many: кілька закритих нарад (%{count})
   text_agenda_item_dialog_skipping_closed_one: закрита нарада, запланована на %{date}
   text_agenda_item_dialog_skipping_note: 'Примітка: пропускається %{details}.'
-  text_agenda_item_duplicate_in_next_meeting: Are you sure you want to add a copy of this agenda item to the next meeting, on %{date} at %{time}?
+  text_agenda_item_duplicate_in_next_meeting: Скопіювати цей пункт порядку денного до наступної наради, запланованої на %{date} о %{time}?
   text_agenda_item_duplicated_in_next_meeting: Пункт порядку денного продубльовано в нову нараду, що відбудеться %{date}
   text_agenda_item_move_next_meeting: Цей пункт буде перенесено на наступну нараду, що відбудеться %{date} о %{time}.
-  text_agenda_item_moved_to_backlog: Agenda item moved to the backlog
+  text_agenda_item_moved_to_backlog: Пункт порядку денного переміщено до беклогу
   text_agenda_item_moved_to_next_meeting: Пункт порядку денного переміщено в нову нараду, що відбудеться %{date}
   text_agenda_item_no_available_occurrence: Немає майбутніх подій.
   text_agenda_item_no_notes: Примітки не надано

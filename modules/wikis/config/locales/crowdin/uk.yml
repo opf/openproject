@@ -196,10 +196,10 @@ uk:
         all: Усі сторінки Wiki
         main: Основні сторінки Wiki
       sub_pages_count:
-        one: "%{count} sub-page"
+        one: "%{count} підсторінка"
         few: "%{count} підсторінки"
         many: "%{count} підсторінок"
-        other: "%{count} підсторінок"
+        other: "%{count} підсторінки"
     inline_wiki_page_dialog:
       title_add: Додати наявну сторінку Wiki
       title_create: Створити нову сторінку Wiki

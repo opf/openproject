@@ -1706,6 +1706,8 @@ de:
             title: Sprints erstellen
           JiraCreateUsersJob:
             title: Benutzer erstellen
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Lade Anhänge des Arbeitspakets für '%{jira_project_name} ' herunter
           JiraFetchCustomFieldJob:
@@ -1738,6 +1740,7 @@ de:
           basic: Die Jira-Konfiguration verwendet einen Benutzer mit Basisauthentifizierung ohne Administratorrechte. Für eine erfolgreiche Migration ist ein Jira-Administrator erforderlich. Bitte bearbeiten Sie die Konfiguration mit den Anmeldedaten eines Administrators und versuchen Sie es erneut.
           bearer: Für die Jira-Konfiguration wird ein persönliches Zugriffstoken (PAT) eines Benutzers verwendet. Für eine erfolgreiche Migration ist ein persönliches Zugriffstoken eines Administrators erforderlich. Bitte passen Sie die Konfiguration mit einem Administrator-Token an und versuchen Sie es erneut.
         project_identifier_taken: 'Sie versuchen ein Projekt mit einem bereits verwendeten Identifikator zu importieren: %{taken_identifier}. Bitte aktualisieren Sie die Projektkennung in Jira und klicken Sie dann auf Wiederholen.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Ein Jira-Import kann nicht entfernt werden während er läuft
         side_panel:
           open_history: Importverlauf öffnen
@@ -1764,6 +1767,7 @@ de:
           reverting: Rückgängig machen
         step_not_available: Diese Aktion ist für den aktuellen Status des Importvorgangs nicht verfügbar.
         title: Importlauf
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Anwendungsablauf
           button_abort: Abbrechen
@@ -4659,7 +4663,7 @@ de:
   label_users_settings: Benutzereinstellungen
   label_value: Wert
   label_value_x: 'Wert: %{x}'
-  label_version_custom_field_plural: Benutzerdefinierte Felder
+  label_version_custom_field_plural: Benutzerdefinierte Versionsfelder
   label_version_edit: Version bearbeiten
   label_version_new: Neue Version
   label_version_plural: Versionen
