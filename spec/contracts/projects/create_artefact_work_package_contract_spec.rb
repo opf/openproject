@@ -181,6 +181,17 @@ RSpec.describe Projects::CreateArtefactWorkPackageContract, :check_errors_i18n d
 
       it_behaves_like "contract is valid"
     end
+
+    context "with the default status of the variant's workflow, which no transition uses" do
+      let(:variant_default) { create(:status, name: "Variant default") }
+
+      before do
+        variant.workflow.update!(default_status: variant_default)
+        project.update!(project_creation_wizard_status_when_submitted_id: variant_default.id)
+      end
+
+      it_behaves_like "contract is valid"
+    end
   end
 
   context "with 'Assignee when submitted' not set" do

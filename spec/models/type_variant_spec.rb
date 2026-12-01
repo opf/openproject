@@ -56,6 +56,47 @@ RSpec.describe TypeVariant do
     end
   end
 
+  describe "#statuses" do
+    subject(:statuses) { variant.statuses }
+
+    let!(:global_default) { create(:default_status) }
+    let(:workflow_default) { create(:status) }
+    let(:variant) { bug.default_variant }
+
+    before { variant.workflow.update!(default_status: workflow_default) }
+
+    it "includes the workflow's default status rather than the global one" do
+      expect(statuses).to include(workflow_default)
+      expect(statuses).not_to include(global_default)
+    end
+  end
+
+  describe "#default_status" do
+    subject(:default_status) { variant.default_status }
+
+    let(:variant) { bug.default_variant }
+
+    before { create(:default_status) }
+
+    context "with a workflow" do
+      let(:workflow_default) { create(:status) }
+
+      before { variant.workflow.update!(default_status: workflow_default) }
+
+      it "is the default status of the variant's workflow" do
+        expect(default_status).to eq(workflow_default)
+      end
+    end
+
+    context "without a workflow" do
+      before { variant.workflow = nil }
+
+      it "is none, leaving the fallback to its callers" do
+        expect(default_status).to be_nil
+      end
+    end
+  end
+
   describe "a named variant" do
     subject(:variant) { create(:type_variant, type: bug, variant_name: "Hardware") }
 

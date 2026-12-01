@@ -642,6 +642,15 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
       expect(work_package.reload.type).to eq(family_root)
       expect(work_package.status).to eq(default_status)
     end
+
+    context "with a default status on the variant's workflow" do
+      before { variant.workflow.update!(default_status: non_default_status) }
+
+      it "reassigns the status to it" do
+        expect(subject).to be_success
+        expect(work_package.reload.status).to eq(non_default_status)
+      end
+    end
   end
 
   describe "changing the type and the status together" do

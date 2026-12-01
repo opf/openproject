@@ -165,19 +165,20 @@ class TypeVariant < ApplicationRecord
     mappings.where.not(custom_field_id: excluded_ids)
   end
 
-  def statuses(include_default: false, role: nil, tab: nil)
+  def statuses(role: nil, tab: nil)
     return Status.none if workflow_id.nil?
 
-    scope = Workflow.statuses([workflow_id], role:, tab:)
-    include_default ? scope.or(Status.where_default) : scope
+    Workflow.statuses([workflow_id], role:, tab:).or(Status.where(id: default_status))
   end
 
   def status_after_change_from(status)
-    available_statuses = statuses(include_default: true)
+    available_statuses = statuses
     return status if available_statuses.include?(status)
 
-    available_statuses.detect(&:is_default) || available_statuses.first
+    default_status || available_statuses.first
   end
+
+  def default_status = workflow&.effective_default_status
 
   def replacement_pattern_defined_for?(attribute)
     enabled_patterns.key?(attribute)

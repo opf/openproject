@@ -172,7 +172,7 @@ RSpec.describe Type do
       context "with default status" do
         let!(:default_status) { create(:default_status) }
 
-        subject { type.default_variant.statuses(include_default: true) }
+        subject { type.default_variant.statuses }
 
         it "returns the workflow and the default status" do
           expect(subject.pluck(:id)).to contain_exactly(default_status.id, statuses[0].id, statuses[1].id)
