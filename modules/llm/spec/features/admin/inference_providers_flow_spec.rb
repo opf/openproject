@@ -93,10 +93,10 @@ RSpec.describe "Setting up several inference providers",
 
     expect(page).to be_axe_clean
 
-    # Further providers come through the dialog.
+    # Further providers get their own page.
     find_test_selector("llm-inference-provider--new-button").click
 
-    within_test_selector("llm-inference-provider-dialog") do
+    within_test_selector("llm-inference-provider--form") do
       fill_in "Display name", with: "Second"
       fill_in "Host URL", with: second_url
       find_test_selector("llm-inference-provider--submit").click

@@ -34,12 +34,14 @@ module LlmConnections
 
       TEST_SELECTOR = "llm-inference-provider--delete-api-key-dialog"
 
+      options back_url: nil
+
       alias_method :inference_provider, :model
 
       private
 
       def form_arguments
-        { action: api_key_inference_provider_path(inference_provider), method: :delete }
+        { action: api_key_inference_provider_path(inference_provider, back_url:), method: :delete }
       end
     end
   end

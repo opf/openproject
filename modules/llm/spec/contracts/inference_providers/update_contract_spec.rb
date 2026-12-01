@@ -43,18 +43,17 @@ RSpec.describe InferenceProviders::UpdateContract, :check_errors_i18n, :llm_serv
 
   it_behaves_like "contract is valid for active admins and invalid for regular users"
 
-  # Without the changed-attributes guard every unrelated save -- and every form
-  # render that builds a model through SetAttributesService -- would fire an
-  # outbound request at the LLM server.
+  # The key may have been removed since the last save, which no attribute of
+  # this save shows, so every save asks the server.
   context "with a new title" do
     before { provider.title = "Renamed" }
 
     include_examples "contract is valid"
 
-    it "does not contact the server" do
+    it "probes the server exactly once" do
       contract.validate
 
-      expect(models_request).not_to have_been_made
+      expect(models_request).to have_been_made.once
     end
   end
 
@@ -107,6 +106,30 @@ RSpec.describe InferenceProviders::UpdateContract, :check_errors_i18n, :llm_serv
       let!(:models_request) { mock_llm_models_response(base_url, timeout: true) }
 
       include_examples "contract is invalid", base_url: :request_timed_out
+
+      it "notes that the probe failed" do
+        contract.validate
+
+        expect(provider.probe_failed?).to be(true)
+      end
+
+      context "when asked to save anyway" do
+        before { provider.save_unverified = "1" }
+
+        include_examples "contract is valid"
+
+        it "does not contact the server" do
+          contract.validate
+
+          expect(models_request).not_to have_been_made
+        end
+
+        context "with a provider a feature uses" do
+          before { create(:llm_feature_binding, llm_model: create(:llm_model, inference_provider: provider)) }
+
+          include_examples "contract is invalid", base_url: :request_timed_out
+        end
+      end
     end
   end
 

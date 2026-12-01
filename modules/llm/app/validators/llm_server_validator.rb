@@ -31,14 +31,9 @@
 # accepts the configured credentials, by fetching its model list.
 #
 # Runs inside the contract so that a server which cannot be reached never gets
-# persisted. It is guarded on the attributes that identify the connection:
-# without that guard every unrelated save -- and every form render that builds a
-# model through SetAttributesService -- would fire an outbound HTTP request.
+# persisted. A stored provider that nothing uses is the exception: once the
+# administrator has seen the failure, save_unverified lets the save through.
 class LlmServerValidator < ActiveModel::EachValidator
-  # Changing any of these means talking to a different server, or to the same
-  # server in a different dialect, so the provider must be proven again.
-  CONNECTION_ATTRIBUTES = %w[base_url api_key api_format].freeze
-
   # Statuses that mean "this server has no model list here", as opposed to "this
   # server is broken". A gateway may route chat completions and nothing else.
   #
@@ -55,9 +50,9 @@ class LlmServerValidator < ActiveModel::EachValidator
   # the formats that have no catalogue here.
   def validate_each(contract, attribute, value)
     return if value.blank?
-    return unless connection_changed?(contract)
     return unless host_allowed?(contract, attribute, value)
     return unless queries_the_server?(contract)
+    return if saving_unverified?(contract)
 
     probe(contract, attribute, value)
   end
@@ -70,8 +65,8 @@ class LlmServerValidator < ActiveModel::EachValidator
     Llm::Adapters.live_discovery?(contract.model.api_format)
   end
 
-  def connection_changed?(contract)
-    contract.model.changed_attributes.keys.intersect?(CONNECTION_ATTRIBUTES)
+  def saving_unverified?(contract)
+    contract.model.save_unverified? && contract.model.may_save_unverified?
   end
 
   def host_allowed?(contract, attribute, value)
@@ -110,6 +105,7 @@ class LlmServerValidator < ActiveModel::EachValidator
   rescue Llm::Client::Error => e
     log(contract.model, e)
     add_error(contract, attribute, e)
+    contract.model.probe_failed = true
   end
 
   # Order matters: SsrfError, TimeoutError and SslError are all ConnectionError

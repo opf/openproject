@@ -31,19 +31,27 @@ import { Controller } from '@hotwired/stimulus';
 // gives the administrator feedback while that happens, and keeps the typed API
 // key out of Turbo's page cache.
 export default class extends Controller {
-  static targets = ['submitButton', 'progressBanner', 'secretInput'];
+  static targets = ['submitButton', 'progressBanner', 'secretInput', 'saveUnverified', 'unverifiedWarning'];
+  static values = { validateLabel: String };
 
   declare readonly submitButtonTargets:HTMLButtonElement[];
   declare readonly progressBannerTarget:HTMLElement;
   declare readonly secretInputTargets:HTMLInputElement[];
+  declare readonly saveUnverifiedTargets:HTMLInputElement[];
+  declare readonly unverifiedWarningTargets:HTMLElement[];
+  declare readonly validateLabelValue:string;
 
   connect():void {
     this.element.addEventListener('submit', this.showProgress);
+    this.element.addEventListener('turbo:submit-end', this.hideProgress);
+    this.element.addEventListener('input', this.requireValidation);
     document.addEventListener('turbo:before-cache', this.clearSecrets);
   }
 
   disconnect():void {
     this.element.removeEventListener('submit', this.showProgress);
+    this.element.removeEventListener('turbo:submit-end', this.hideProgress);
+    this.element.removeEventListener('input', this.requireValidation);
     document.removeEventListener('turbo:before-cache', this.clearSecrets);
   }
 
@@ -63,6 +71,31 @@ export default class extends Controller {
     // of the page. It also keeps the button in the submitted form data.
     this.submitButtonTargets.forEach((button:HTMLButtonElement) => {
       button.setAttribute('aria-disabled', 'true');
+    });
+  };
+
+  private hideProgress = ():void => {
+    this.progressBannerTarget.hidden = true;
+
+    this.submitButtonTargets.forEach((button:HTMLButtonElement) => {
+      button.removeAttribute('aria-disabled');
+    });
+  };
+
+  // "Save anyway" holds for the values the server has seen, not for new ones.
+  private requireValidation = ():void => {
+    const flags = this.saveUnverifiedTargets.filter((input:HTMLInputElement) => input.value === '1');
+    if (flags.length === 0) {
+      return;
+    }
+
+    flags.forEach((input:HTMLInputElement) => {
+      input.value = '0';
+    });
+    this.unverifiedWarningTargets.forEach((banner:HTMLElement) => banner.remove());
+    this.submitButtonTargets.forEach((button:HTMLButtonElement) => {
+      const label = button.querySelector('.Button-label') ?? button;
+      label.textContent = this.validateLabelValue;
     });
   };
 }

@@ -92,7 +92,9 @@ module InferenceProviders
         scheme: :danger,
         size: :medium,
         tag: :a,
-        href: url_helpers.delete_api_key_dialog_inference_provider_path(model),
+        href: url_helpers.delete_api_key_dialog_inference_provider_path(
+          model, back_url: url_helpers.edit_inference_provider_path(model)
+        ),
         "aria-label": I18n.t("admin.inference_providers.form.api_key_remove"),
         data: { controller: "async-dialog" },
         test_selector: "llm-inference-provider--remove-api-key"
