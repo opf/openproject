@@ -33,5 +33,18 @@ module Workflows
 
     attribute :name
     attribute :description
+    attribute :default_status_id
+
+    validate :validate_default_status
+
+    private
+
+    def validate_default_status
+      if model.default_status_id.nil?
+        errors.add(:default_status_id, :blank) if model.default_status_id_changed?
+      elsif model.default_status.nil?
+        errors.add(:default_status_id, :does_not_exist)
+      end
+    end
   end
 end
