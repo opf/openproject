@@ -53,3 +53,5 @@ VOLUME [ "/usr/local/bundle", "/home/${USER}/openproject", "/home/${USER}/openpr
 
 WORKDIR "/home/${USER}/openproject"
 
+USER 1000
+
