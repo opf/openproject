@@ -102,7 +102,7 @@ Press the **edit** button to make changes to a category. Press the **delete** bu
 
 ## Work package custom fields
 
-Which custom fields are available in the work packages of a project is determined by the [forms](../../../../system-admin-guide/manage-work-packages/work-package-forms/) of the work package types and variants used in the project. Custom fields are **not** activated or deactivated individually for each project.
+Which custom fields are available in the work packages of a project is determined by the [forms](../../../../system-admin-guide/manage-work-packages/work-package-forms/) of the work package types and variants used in the project. Custom fields are **no longer** individually activated or deactivated individually for each project. To achieve the same behavior, use a project-specific variant to deactivate certain fields for that project and type.
 
 <div class="glossary">
 
