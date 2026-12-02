@@ -82,10 +82,7 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
               editor.fill_in("During the outage.")
             end
 
-            editor.wait_for_autosave do
-              description = document.reload.description.to_s
-              description.include?("Before the outage.") && description.include?("During the outage.")
-            end
+            wait(5).for { document.reload.description }.to include("Before the outage.").and include("During the outage.")
           end
         end
       end
@@ -187,10 +184,7 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
 
           expect(page).to have_current_path(document_path(document))
           expect(page).to have_test_selector("blocknote-document-description")
-          editor.wait_for_autosave do
-            description = document.reload.description.to_s
-            description.include?("Confidential") && description.include?("Unsent edit")
-          end
+          wait(5).for { document.reload.description }.to include("Confidential").and include("Unsent edit")
         end
       end
     end
