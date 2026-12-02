@@ -225,6 +225,7 @@ describe('filter selection components', () => {
     const fixture = render(TestSearchableComponent, filter);
     fixture.componentInstance.setValues('');
     expect(filter.values).toEqual([]);
+    expect(fixture.componentInstance.selection.model()).toEqual([]);
   });
 
   it('wraps a toggled scalar', () => {
@@ -234,6 +235,7 @@ describe('filter selection components', () => {
     fixture.componentInstance.filterChanged.subscribe(changed);
     fixture.componentInstance.setValues('t');
     expect(filter.values).toEqual(['t']);
+    expect(fixture.componentInstance.selection.model()).toEqual(['t']);
     expect(changed).toHaveBeenCalledExactlyOnceWith(filter);
   });
 
