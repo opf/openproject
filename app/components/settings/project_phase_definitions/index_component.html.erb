@@ -80,7 +80,7 @@ See COPYRIGHT and LICENSE files for more details.
             data: list_data
           )
         ) do |list|
-          list.with_header(title: I18n.t("settings.project_phase_definitions.section_header"))
+          list.with_header(title: I18n.t("settings.project_phase_definitions.section_header"), title_tag: :h3)
 
           definitions.each do |definition|
             list.with_item(
