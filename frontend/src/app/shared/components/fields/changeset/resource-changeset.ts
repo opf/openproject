@@ -534,9 +534,21 @@ export class ResourceChangeset<T extends HalResource = HalResource> {
    * Set the default for the given attribute
    */
   protected setNewDefaultFor(key:string, val:unknown) {
-    if (!this.valueExists(key)) {
+    if (!this.valueExists(key) && !this.knownToPristineSchema(key)) {
       debugLog(`Taking over default value from form for ${key}`);
       this.setValue(key, val);
     }
+  }
+
+  // Persisted resources can lack properties the API excluded from a collection response.
+  // Only properties new to the form's schema (e.g. after a type change) are defaults.
+  private knownToPristineSchema(key:string):boolean {
+    if (isNewResource(this.pristineResource)) {
+      return false;
+    }
+
+    const schema = this.schemaCache.state(this.pristineResource).value;
+
+    return !!schema && !!this.schemaCache.proxied(this.pristineResource, schema).ofProperty(key);
   }
 }
