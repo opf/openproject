@@ -200,7 +200,9 @@ describe('createProjectSelectionAdapter', () => {
     expect(compareWith({ name: 'Apollo' }, { name: 'Apollo' })).toBe(false);
     expect(compareWith({ id: 7, href: '/api/v3/projects/7' }, { id: 7, href: '/api/v3/projects/8' })).toBe(false);
     expect(trackBy({ id: 0, href: null })).toBe(0);
-    expect(trackBy({ id: 7, href: '/api/v3/projects/7' })).toBe('/api/v3/projects/7');
+    expect(trackBy({ id: 7, href: '/api/v3/projects/7' })).toBe(7);
+    expect(trackBy({ href: '/api/v3/projects/7' })).toBe('/api/v3/projects/7');
+    expect(trackBy(7)).toBe(trackBy({ id: 7, href: '/api/v3/projects/7' }));
     expect(trackBy({ name: 'Apollo' })).toBeUndefined();
   });
 });

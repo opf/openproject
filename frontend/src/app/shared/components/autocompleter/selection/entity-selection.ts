@@ -91,7 +91,7 @@ export function compareByIdentity(a:unknown, b:unknown):boolean {
 
 export function trackByIdentity(raw:unknown):EntityId|undefined {
   const { href, id } = identityOf(raw);
-  return href ?? id;
+  return id ?? href;
 }
 
 export function entitySelectionToModel<T>(value:EntitySelection<T>|null):unknown {
