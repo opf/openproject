@@ -106,16 +106,22 @@ module Capybara
     def record_for(sequence, session_id, details)
       return unless details
 
-      message = details.dig("exception", "description") || details["text"]
       Record.new(
         sequence:,
         session_id:,
         exception_id: details["exceptionId"],
         class_name: details.dig("exception", "className"),
-        message: message.to_s.scrub("�")
+        message: message_for(details).scrub("�")
       )
     end
     private_class_method :record_for
+
+    # Thrown primitives such as `throw "boom"` have a value but no description.
+    def message_for(details)
+      details.dig("exception", "description") ||
+        [details["text"], details.dig("exception", "value")].compact.join(" ")
+    end
+    private_class_method :message_for
 
     def ignored?(record)
       IGNORED_MESSAGES.any? { |pattern| pattern.match?(record.message) }

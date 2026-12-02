@@ -76,6 +76,12 @@ RSpec.describe "Uncaught browser errors in feature specs", :js, type: :feature d
     CupriteCdpLogger.clear
   end
 
+  it "matches the value of a thrown primitive" do
+    expect_browser_errors(/Uncaught primitive boom/) do
+      page.execute_script("setTimeout(() => { throw 'primitive boom' })")
+    end
+  end
+
   it "ignores a rejection that is handled later" do
     cursor = CupriteCdpLogger.logger.cursor
 

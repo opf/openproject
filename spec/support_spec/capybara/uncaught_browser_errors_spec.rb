@@ -88,6 +88,17 @@ RSpec.describe Capybara::UncaughtBrowserErrors do
       expect(records.map(&:message)).to eq(["Error: main"])
     end
 
+    it "reads the value of a thrown primitive" do
+      text = incoming(
+        method: "Runtime.exceptionThrown",
+        params: {
+          exceptionDetails: { exceptionId: 1, text: "Uncaught (in promise)", exception: { type: "string", value: "boom" } }
+        }
+      )
+
+      expect(described_class.extract(entries(text)).first.message).to eq("Uncaught (in promise) boom")
+    end
+
     it "skips known errors of dependencies" do
       records = described_class.extract(entries(
                                           thrown("InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': " \
