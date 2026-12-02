@@ -28,36 +28,8 @@
 #++
 
 module Repositories
-  module GitlabProviders
-    class BaseContract < ::BaseContract
-      include RequiresAdminGuard
-
-      attribute :name
-      attribute :url
-      attribute :webhook_user_id
-      attribute :webhook_secret
-
-      validates :url, presence: true, length: { maximum: 255 }
-      validates :url, url: true, unless: -> { url.blank? || errors.include?(:url) }
-      validate :url_unique, unless: -> { url.blank? || errors.include?(:url) }
-      validate :webhook_user_exists, if: -> { webhook_user_id.present? }
-
-      private
-
-      def url_unique
-        normalized = normalize_url(url)
-        return if Repositories::GitlabProvider.where.not(id: model.id).none? { normalize_url(it.url) == normalized }
-
-        errors.add(:url, :taken)
-      end
-
-      def normalize_url(value) = value.to_s.chomp("/").downcase
-
-      def webhook_user_exists
-        return if ::User.exists?(id: webhook_user_id)
-
-        errors.add(:webhook_user_id, :does_not_exist)
-      end
+  module GithubProviders
+    class CreateContract < Providers::BaseContract
     end
   end
 end
