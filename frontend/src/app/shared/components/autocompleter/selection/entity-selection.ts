@@ -31,22 +31,18 @@ import { DecodeResult, EntitySelection } from './selection-adapter';
 
 export const invalidShape:DecodeResult<never> = { ok: false, issue: { code: 'invalid-shape' } };
 
-export function readProperty(raw:object, key:string):unknown {
-  return Reflect.get(raw, key) as unknown;
-}
-
 export function halNameOf(resource:HalResource):string|undefined {
-  return resource.name || (readProperty(resource.$source, 'name') === '' ? '' : undefined);
+  return resource.name || (resource.$source.name === '' ? '' : undefined);
 }
 
-export function decodeSingleEntity<F, T>(
+export function decodeSingleEntity<Fields, Option>(
   raw:unknown,
   decoders:{
-    fieldsOf:(raw:object) => F|null;
-    halFieldsOf:(resource:HalResource) => F|null;
-    classify:(fields:F) => DecodeResult<EntitySelection<T>|null>;
+    fieldsOf:(raw:object) => Fields|null;
+    halFieldsOf:(resource:HalResource) => Fields|null;
+    classify:(fields:Fields) => DecodeResult<EntitySelection<Option>|null>;
   },
-):DecodeResult<EntitySelection<T>|null> {
+):DecodeResult<EntitySelection<Option>|null> {
   if (raw == null) {
     return { ok: true, value: null };
   }
@@ -72,8 +68,8 @@ export function identityOf(raw:unknown):{ href?:string; id?:EntityId } {
     return {};
   }
 
-  const href = readProperty(raw, 'href');
-  const id = readProperty(raw, 'id');
+  const href = 'href' in raw ? raw.href : undefined;
+  const id = 'id' in raw ? raw.id : undefined;
   return {
     ...(typeof href === 'string' && href.length > 0 && { href }),
     ...(isEntityId(id) && { id }),
