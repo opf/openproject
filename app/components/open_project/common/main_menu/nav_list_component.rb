@@ -39,7 +39,8 @@ module OpenProject
           @entries = entries.reject(&:partial?)
           @project = project
           @descend_names = descend_names
-          @nav_list = SidebarNavList.build(heading:, selected_item_id:, **system_arguments)
+          @selected_item_id = selected_item_id
+          @nav_list = SidebarNavList.build(heading:, **system_arguments)
         end
 
         def render?
@@ -73,7 +74,7 @@ module OpenProject
           {
             label: node.caption(project),
             href: entry.href,
-            selected_by_ids: [node.name, *entry.descendant_names],
+            selected_by_ids: SidebarNavList.selected_by_ids(entry.selected_by?(@selected_item_id)),
             label_arguments: { lang: menu_item_locale(node) },
             content_arguments: content_arguments(node),
             data: { name: node.name },
