@@ -119,7 +119,7 @@ class ChartTooltip {
           side="outside-right"
           align="center"
           anchor-offset="spacious">
-          ${popoverMessage(html`<ul class="list-style-none ml-0">${this.items}</ul>`, this.caret)}
+          ${popoverMessage(html`<ul class="list-style-none">${this.items}</ul>`, this.caret)}
         </anchored-position>
       `,
       this.host,
