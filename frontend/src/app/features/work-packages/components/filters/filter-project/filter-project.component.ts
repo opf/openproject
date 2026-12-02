@@ -36,6 +36,7 @@ import { createProjectFilterSelectionAdapter } from '../filter-selection';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
 import { firstValueFrom } from 'rxjs';
+import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { IAPIFilter } from 'core-app/shared/components/autocompleter/op-autocompleter/typings';
 
 @Component({
@@ -53,6 +54,7 @@ export class FilterProjectComponent extends UntilDestroyedMixin implements OnIni
 
   @Input() public set filter(filter:QueryFilterInstanceResource) {
     this.currentFilter = filter;
+    this.latestLookup += 1;
     this.selection.bridge.load(filter.values);
   }
 
@@ -92,29 +94,40 @@ export class FilterProjectComponent extends UntilDestroyedMixin implements OnIni
     }
 
     const lookup = ++this.latestLookup;
+    const filter = this.filter;
 
     if (state.value.length === 0) {
-      this.filter.values.length = 0;
-      this.filterChanged.emit(this.filter);
+      filter.values.length = 0;
+      this.filterChanged.emit(filter);
       return;
     }
 
     // The project autocompleter does not return HalResources, but most filters want them.
     // Here we change from one to the other
-    const projects = await firstValueFrom(
-      this.apiV3Service.projects.list({
-        filters: [
-          ['id', '=', state.value.flatMap((reference) => queryFilterValueId(reference) ?? []).map(String)],
-        ],
-      }),
-    );
+    let projects:HalResource[];
+    try {
+      const collection = await firstValueFrom(
+        this.apiV3Service.projects.list({
+          filters: [
+            ['id', '=', state.value.flatMap((reference) => queryFilterValueId(reference) ?? []).map(String)],
+          ],
+        }),
+      );
+      projects = collection.elements;
+    } catch {
+      if (lookup === this.latestLookup) {
+        this.selection.bridge.load(filter.values);
+        window.ErrorReporter.captureMessage('query-filter-project:lookup-failed');
+      }
+      return;
+    }
 
     if (lookup !== this.latestLookup) {
       return;
     }
 
-    this.filter.values = projects.elements;
-    this.selection.bridge.load(projects.elements);
-    this.filterChanged.emit(this.filter);
+    filter.values = projects;
+    this.selection.bridge.load(projects);
+    this.filterChanged.emit(filter);
   }
 }
