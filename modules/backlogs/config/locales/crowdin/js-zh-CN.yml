@@ -25,12 +25,12 @@ zh-CN:
     backlogs:
       action_menu:
         menu_label:
-          other: Actions for %{count} selected work packages
+          other: 针对 %{count} 个所选工作包的操作
       announcements:
         batch_too_large: 无法一次性移动 %{count} 个工作包。选择的工作包数量不得超过 %{max} 个。
         fallback_item_label: 工作包
         fallback_list_name: 另一个列表
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving work packages.
+        menu_scope_changed: 菜单选择已更改。请重新打开菜单后再移动工作包。
         move_failed_check_position: 移动失败。请检查工作包的当前位置。
         move_failed_check_positions_batch:
           other: 移动失败。请检查工作包的当前位置。
@@ -56,30 +56,30 @@ zh-CN:
     burndown_chart:
       chart_label: 燃尽图
     burnup_chart:
-      chart_label: Burnup chart
+      chart_label: 燃起图
     created_resolved_chart:
-      chart_label: Created vs. resolved chart
+      chart_label: "“已创建与已解决工作包对比”图"
       work_packages: 工作包
     sprint_charts:
       column_with_unit: "%{label} (%{unit})"
-      description_summary: "%{label} data: %{from} – %{to}. %{values}."
-      description_value: "%{label}: %{value}"
+      description_summary: "%{label} 数据：%{from} – %{to}。%{values}。"
+      description_value: "%{label}：%{value}"
       non_working_day: 非工作日
       unit:
-        story_points: story points
+        story_points: 故事点
       value_with_unit:
         story_points:
-          other: "%{value} story points"
+          other: "%{value} 个故事点"
       y_axis_title:
         story_points: 故事点
         time: 估计时间
     sprint_work_package_graph:
-      chart_label: Work packages by status chart
-      count_column: Work packages
-      status_column: Status
+      chart_label: 按状态统计的工作包图
+      count_column: 工作包
+      status_column: 状态
     velocity_chart:
-      chart_label: Velocity chart
-      sprint_column: Sprint
+      chart_label: 速率图
+      sprint_column: 冲刺
     work_packages:
       properties:
         storyPoints: 故事点

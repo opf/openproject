@@ -1,6 +1,15 @@
+@import "../../global_styles/openproject/variables"
+
 .op-widget-box--header
   &.-editable
     margin-top: 0
+
+  &:has(.grid--area-drag-handle)
+    justify-content: space-between
+    padding-inline-start: 0
+
+    @media screen and (max-width: $breakpoint-sm)
+      padding-inline-start: 1rem
 
   &-title-wrapper
     font-size: var(--h4-size, 16px)

@@ -216,6 +216,19 @@ class Journal < ApplicationRecord
     end
   end
 
+  def attachments_deletable?(user = User.current)
+    return false if modification_blocked?
+
+    editable_by?(user)
+  end
+
+  def attachments_addable?(user = User.current)
+    return false if modification_blocked?
+    return super if new_record?
+
+    editable_by?(user)
+  end
+
   def visible?(user = User.current)
     if internal?
       journable.visible?(user) && user.allowed_in_project?(:view_internal_comments, project)

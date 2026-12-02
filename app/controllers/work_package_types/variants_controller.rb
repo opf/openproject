@@ -214,6 +214,7 @@ module WorkPackageTypes
     def project_variant_list_component(variant)
       ::Projects::Settings::WorkPackages::Types::ListComponent.new(
         project: variant_scope_project.reload,
+        query: params[:query],
         created_by_migration: params[:created_by_migration] == MigrationFilterComponent::MIGRATED,
         expanded_type_id: variant.type_id
       )

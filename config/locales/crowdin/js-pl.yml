@@ -47,8 +47,8 @@ pl:
       draggable_hint: 'Przeciągaj w polu edytora, aby wstawić obraz lub załącznik referencyjny. Zamknięte pola edytora zostaną otwarte podczas przeciągania.
 
         '
-      import_failed_hint: The file could not be imported. It is not available for download.
-      import_prepared_hint: The file is still being imported. It is not available for download yet.
+      import_failed_hint: Nie udało się zaimportować pliku. Plik nie jest dostępny do pobrania.
+      import_prepared_hint: Importowanie pliku nadal trwa. Plik nie jest jeszcze dostępny do pobrania.
       quarantined_hint: Plik został poddany kwarantannie, ponieważ wykryto w nim wirusa. Nie jest dostępny do pobrania.
     autocomplete_ng_select:
       add_tag: Dodaj element
@@ -63,7 +63,7 @@ pl:
         single: Wybierz %{name}
       remove: Usuń %{name}
     autocompleter:
-      create_label: Create label
+      create_label: Utwórz etykietę
       notFoundText: Nie znaleziono elementów
       placeholder: Wpisz szukaną frazę
       project:
@@ -109,7 +109,7 @@ pl:
         maintained_with_changes: Zachowano ze zmianami
         no_longer_meets_filter_criteria: Już nie spełnia kryteriów filtrowania
         now_meets_filter_criteria: Teraz spełnia kryteria filtrowania
-        state_at: State at
+        state_at: Stan na
       show_changes_since: Pokaż zmiany od
       time: Godzina
       time_description: 'W Twoim czasie lokalnym: %{datetime}'
@@ -167,7 +167,7 @@ pl:
     button_stop_timer: Zatrzymaj zegar
     button_uncheck_all: Odznacz wszystko
     button_update: Aktualizacja
-    button_view_markdown: View Markdown
+    button_view_markdown: Wyświetl Markdown
     caption_rate_history: Historia stawek
     card:
       add_new: Dodaj nową kartę
@@ -178,9 +178,9 @@ pl:
     chart:
       axis_criteria: Kryteria osi
       description:
-        caption: "%{label}: data"
-        date: Date
-        week: Week of
+        caption: "%{label}: dane"
+        date: Data
+        week: Tydzień od
       errors:
         could_not_load: Nie można załadować danych potrzebnych do wyświetlenia wykresu. Być może brakuje niezbędnych uprawnień.
       modal_title: Konfiguracja wykresu pakietów roboczych
@@ -212,10 +212,10 @@ pl:
     description_subwork_package: 'Otwórz zadanie-dziecko #%{id}'
     editor:
       ai_actions:
-        caption: Assistant
-        start_failed: The Assistant could not start. Please try again.
+        caption: Asystent
+        start_failed: Nie udało się uruchomić asystenta. Spróbuj ponownie.
       ckeditor_error: Wystąpił błąd w CKEditor
-      ckeditor_error_reload: The editor stopped working. Your text is still here, but you cannot change it. Copy any text you want to keep, then reload the page.
+      ckeditor_error_reload: Edytor przestał działać. Tekst jest nadal widoczny, ale nie można go zmienić. Skopiuj tekst, który chcesz zachować, a następnie załaduj ponownie stronę.
       error_saving_failed: 'Zapisywanie dokumentu nie powiodło się, błąd: %{error}'
       macro:
         attribute_reference:
@@ -356,8 +356,8 @@ pl:
       direct_hit_available: Znaleziono pakiet roboczy o dokładnym identyfikatorze. Aby go otworzyć, naciśnij klawisz Enter.
       items_available: 'Dostępne elementy: %{count}'
       recently_viewed: Ostatnio wyświetlane
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
+      search_by_meaning: Wyszukaj według znaczenia
+      search_mode: Tryb wyszukiwania
       search_placeholder_expanded: Wyszukuj pakiety robocze według tematu, projektu, typu, statusu lub identyfikatora
       title:
         all_projects: Wszystkie projekty
@@ -375,8 +375,8 @@ pl:
     ical_sharing_modal:
       copy_url_label: Kopiuj adres URL
       description: Możesz użyć adresu URL (iCalendar), aby subskrybować ten kalendarz w kliencie zewnętrznym i wyświetlać z niego aktualne informacje o pakietach roboczych.
-      ical_generation_error_text: An error occurred while generating the calendar URL.
-      inital_setup_error_message: An error occurred while fetching data.
+      ical_generation_error_text: Podczas generowania adresu URL kalendarza wystąpił błąd.
+      inital_setup_error_message: Podczas pobierania danych wystąpił błąd.
       success_message: Adres URL „%{name}” został skopiowany do schowka. Wklej go w kliencie kalendarza, aby dokonać subskrypcji.
       title: Subskrybuj kalendarz
       token_name_description_text: Jeśli subskrybujesz ten kalendarz na wielu urządzeniach, nazwa ta pomoże Ci rozróżnić je na liście <a href="%{myAccessTokensUrl}" target="_blank">tokenów dostępu</a>.
@@ -594,7 +594,7 @@ pl:
     label_sum_for: Suma dla
     label_this_week: ten tydzień
     label_time_entry_plural: Czas pracy
-    label_to_do_work_packages: to-do
+    label_to_do_work_packages: do zrobienia
     label_today: Dzisiaj
     label_total_amount: 'Łącznie: %{amount}'
     label_total_progress: "%{percent}% Całkowitego postępu"
@@ -649,10 +649,10 @@ pl:
     notifications:
       center:
         and_more_users:
-          one: and %{count} other
-          few: i %{count} inne
-          many: i %{count} inne
-          other: i %{count} innych
+          one: i %{count} inna osoba
+          few: i %{count} inne osoby
+          many: i %{count} innych osób
+          other: i %{count} innej osoby
         empty_state:
           no_notification: Wygląda na to, że jesteś już na bieżąco.
           no_notification_for_filter: Wygląda na to, że wszystko jest na bieżąco dla tego filtru.
@@ -748,7 +748,7 @@ pl:
     placeholders:
       default: "-"
       description: 'Opis: Kliknij, aby edytować...'
-      description_double_click: 'Description: Double click to edit...'
+      description_double_click: 'Opis: kliknij dwukrotnie, aby edytować...'
       relation_description: Kliknij, aby dodać opis do tej relacji
       selection: Proszę wybrać
       subject: Wpisz tutaj temat
@@ -780,10 +780,10 @@ pl:
       create_new: Utwórz nową
       group_by_relation_type: Grupuj wg typu relacji
       group_by_wp_type: Grupuj wg typu zadań
-      hierarchy_change_timed_out: The hierarchy could not be changed because the server did not respond. Please try again.
+      hierarchy_change_timed_out: Nie udało się zmienić hierarchii, ponieważ serwer nie odpowiedział. Spróbuj ponownie.
       hierarchy_indent: Wcinaj hierarchię
       hierarchy_outdent: Wsuwaj hierarchię
-      hierarchy_refresh_failed: The table could not be refreshed. Indenting and outdenting are unavailable until it has reloaded.
+      hierarchy_refresh_failed: Nie udało się odświeżyć tabeli. Do czasu jej ponownego załadowania nie można zwiększać ani zmniejszać wcięć.
       remove: Usuń relację
       remove_child: Usuń podrzędny
       remove_parent: Usuń nadrzędny
@@ -840,7 +840,7 @@ pl:
         batch_too_large: Nie można przenieść %{count} elementów naraz. Wybierz nie więcej niż %{max}.
         fallback_item_label: Element
         fallback_list_name: inna lista
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving items.
+        menu_scope_changed: Wybór menu się zmienił. Otwórz menu ponownie przed przeniesieniem elementów.
         move_failed_check_position: Przeniesienie nie powiodło się. Sprawdź bieżącą pozycję elementu.
         move_failed_check_positions_batch:
           other: Przeniesienie nie powiodło się. Sprawdź bieżące pozycje elementów.
@@ -858,13 +858,13 @@ pl:
         not_selectable: Wybór pozostaje bez zmian. Ten element nie ma wpływu na kolejność pozycji na tej liście.
         range_blocked: Wybór pozostaje bez zmian. Ten zakres zawiera element, który nie ma wpływu na kolejność pozycji na tej liście.
         range_restarted:
-          one: Could not extend the range. %{count} item selected.
+          one: Nie można rozszerzyć zakresu. Wybrano %{count} element.
           few: Nie można rozszerzyć zakresu. Wybrano %{count} elementy.
           many: Nie można rozszerzyć zakresu. Wybrano %{count} elementów.
           other: Nie można rozszerzyć zakresu. Wybrano %{count} elementu.
         range_unavailable: Wybór pozostaje bez zmian. Rozwiń tę listę, aby wybrać ten zakres.
         selected:
-          one: "%{count} item selected."
+          one: Wybrano %{count} element.
           few: Wybrano %{count} elementy.
           many: Wybrano %{count} elementów.
           other: Wybrano %{count} elementu.
@@ -918,33 +918,33 @@ pl:
       projects:
         action_menu:
           menu_label:
-            one: Project actions
-            few: Actions for %{count} selected projects
-            many: Actions for %{count} selected projects
-            other: Actions for %{count} selected projects
+            one: Działania projektu
+            few: Działania dotyczące %{count} zaznaczonych projektów
+            many: Działania dotyczące %{count} zaznaczonych projektów
+            other: Działania dotyczące %{count} zaznaczonego projektu
         selection:
-          cleared: Selection cleared.
-          not_selectable: Selection unchanged. This project cannot be selected.
-          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          cleared: Wyczyszczono wybór.
+          not_selectable: Wybór pozostaje niezmieniony. Nie można wybrać tego projektu.
+          range_blocked: Wybór pozostaje niezmieniony. Zakres zawiera projekt, którego nie można wybrać.
           range_restarted:
-            one: Could not extend the range. %{count} project selected.
-            few: Could not extend the range. %{count} projects selected.
-            many: Could not extend the range. %{count} projects selected.
-            other: Could not extend the range. %{count} projects selected.
-          range_unavailable: Selection unchanged. Expand this list to select that range.
+            one: Nie udało się rozszerzyć zakresu. Wybrano %{count} projekt.
+            few: Nie udało się rozszerzyć zakresu. Wybrano %{count} projekty.
+            many: Nie udało się rozszerzyć zakresu. Wybrano %{count} projektów.
+            other: Nie udało się rozszerzyć zakresu. Wybrano %{count} projektu.
+          range_unavailable: Wybór pozostaje bez zmian. Rozwiń tę listę, aby wybrać ten zakres.
           selected:
-            one: "%{count} project selected."
-            few: "%{count} projects selected."
-            many: "%{count} projects selected."
-            other: "%{count} projects selected."
+            one: Wybrano %{count} projekt.
+            few: Wybrano %{count} projekty.
+            many: Wybrano %{count} projektów.
+            other: Wybrano %{count} projektu.
     units:
       child_work_packages:
-        one: "%{count} child work package"
-        few: "%{count} potomnych pakietów roboczych"
-        many: "%{count} potomnych pakietów roboczych"
-        other: "%{count} potomnych pakietów roboczych"
+        one: "%{count} podrzędny pakiet roboczy"
+        few: "%{count} podrzędne pakiety robocze"
+        many: "%{count} podrzędnych pakietów roboczych"
+        other: "%{count} podrzędnego pakietu roboczego"
       day:
-        one: "%{count} day"
+        one: "%{count} dzień"
         other: "%{count} dni"
         zero: 0 dni
       hour:
@@ -953,10 +953,10 @@ pl:
         zero: 0 h
       hour_string: "%{hours}h"
       word:
-        one: "%{count} word"
+        one: "%{count} słowo"
         few: "%{count} słowa"
         many: "%{count} słów"
-        other: "%{count} słów"
+        other: "%{count} słowa"
       workPackage:
         one: pakiet roboczy
         few: pakiety robocze
@@ -1003,7 +1003,7 @@ pl:
         edit: Masowa edycja
         move: Masowa zmiana projektu
       button_clear: Wyczyść
-      button_edit_subject: Edit subject
+      button_edit_subject: Edytuj temat
       comment_added: Komentarz został dodany pomyślnie.
       comment_send_failed: Wystąpił błąd. Nie można zamieścić komentarza.
       comment_updated: Komentarz zaktualizowano pomyślnie.
@@ -1026,7 +1026,7 @@ pl:
         shared_with_me: Udostępnione dla mnie
         shared_with_users: Udostępnione użytkownikom
         summary: Podsumowanie
-        to_do: To-do
+        to_do: Do zrobienia
       description_enter_text: Wpisz tekst
       description_filter: Filtr
       description_options_hide: Ukryj opcje
@@ -1056,7 +1056,7 @@ pl:
         label_pagination: Kliknij tutaj, aby pominąć tablicę zadań i przejść do stronicowania
         pagination: Przejdź do stronicowania tabeli
       key_value: "%{key}: %{value}"
-      label_collapse_expand_groups: Collapse or expand groups
+      label_collapse_expand_groups: Zwiń lub rozwiń grupy
       label_column_multiselect: 'Łączone pole rozwijane: Wybierz za pomocą klawiszy strzałek, potwierdź wybór klawiszem enter, usuń klawiszem backspace'
       label_disable_multi_select: Wyłącz wybór wielokrotny
       label_enable_multi_select: Włącz wybór wielokrotny
@@ -1126,7 +1126,7 @@ pl:
           unretrievable_query: Nie można pobrać widoku z adresu URL
         filters: Filtry
         group_by: Grupuj wyniki
-        group_by_column: Group by %{column}
+        group_by_column: Grupuj według %{column}
         group_by_disabled_by_hierarchy: Przy aktywnym trybie hierarchii grupowanie jest wyłączone.
         hierarchy_disabled_by_group_by: Tryb hierarchii jest wyłączony z powodu grupowania wyników wg %{column}.
         move_column_left: Przenieść kolumnę w lewo
@@ -1157,13 +1157,13 @@ pl:
         is_switched_from_manual_to_automatic: Po przełączeniu planowania z ręcznego na automatyczne konieczne może być ponowne obliczenie dat tego pakietu roboczego ze względu na jego powiązania z innymi pakietami roboczymi.
       selection:
         all_selected:
-          one: All %{count} work package on this page selected.
-          few: All %{count} work packages on this page selected.
-          many: All %{count} work packages on this page selected.
-          other: All %{count} work packages on this page selected.
+          one: Wybrano wszystkie (%{count}) pakiety robocze na tej stronie.
+          few: Wybrano wszystkie (%{count}) pakiety robocze na tej stronie.
+          many: Wybrano wszystkie (%{count}) pakiety robocze na tej stronie.
+          other: Wybrano wszystkie (%{count}) pakiety robocze na tej stronie.
         cleared: Wyczyszczono wybór.
         selected:
-          one: "%{count} work package selected."
+          one: Wybrano %{count} pakiet roboczy.
           few: Wybrano %{count} pakiety robocze.
           many: Wybrano %{count} pakietów roboczych.
           other: Wybrano %{count} pakietu roboczego.
@@ -1173,12 +1173,12 @@ pl:
       table:
         configure_button: Konfiguruj tabelę pakietów roboczych
         grid_actions_header: Działania
-        grid_baseline_header: Comparison status
-        relations_button: Relations in %{column} for %{work_package}
-        sort_criterion_ascending: "%{column} ascending"
-        sort_criterion_descending: "%{column} descending"
-        sorted_by: Sorted by %{criteria}.
-        sorted_manually: Sorted manually.
+        grid_baseline_header: Status porównania
+        relations_button: Relacje w %{column} dla %{work_package}
+        sort_criterion_ascending: "%{column} rosnąco"
+        sort_criterion_descending: "%{column} malejąco"
+        sorted_by: 'Posortowano według: %{criteria}.'
+        sorted_manually: Posortowano ręcznie.
       table_configuration:
         button: Konfiguruj tę tabelę pakietów roboczych
         choose_display_mode: Wyświetlaj pakiety robocze jako

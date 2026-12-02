@@ -61,7 +61,7 @@ uk:
         item_2:
           name: Керівники BIM
         item_3:
-          name: BIM Modelers
+          name: Фахівці з BIM-моделювання
         item_4:
           name: Головні координатори BIM
         item_5:
@@ -510,17 +510,17 @@ uk:
               description: Цей тип належить до батьківських елементів ієрархії для типів &quot;Конфлікт&quot; і &quot;Запит&quot;, а отже, представляє загальну нотатку.
               children:
                 item_0:
-                  subject: Modeling initial BIM model
+                  subject: Моделювання початкової BIM-моделі
                   description: |-
-                    # Goal
+                    # Мета
 
-                    *   Modeling the initial BIM model
-                    *   Creating a BIM model for the whole project team
+                    *   Змоделювати початкову BIM-модель
+                    *   Створити BIM-модель для всієї команди проєкту
 
-                    # Description
+                    # Опис
 
-                    *   According to the gathered data from the customer, the initial model will be modeled
-                    *   The model shall be modeled according to the LOD Matrices and contain the information needed
+                    *   Початкову модель буде змодельовано на основі даних, отриманих від замовника
+                    *   Модель має відповідати матрицям LOD і містити необхідну інформацію
                     *   ...
                 item_1:
                   subject: Початкова перевірка й перегляд внутрішньої моделі
@@ -537,23 +537,23 @@ uk:
                   subject: Надсилання початкової моделі BIM
                   description: Цей тип належить до батьківських елементів ієрархії для типів &quot;Конфлікт&quot; і &quot;Запит&quot;, а отже, представляє загальну нотатку.
             item_4:
-              subject: Modeling, first cycle
+              subject: Моделювання, перший цикл
               description: Цей тип належить до батьківських елементів ієрархії для типів &quot;Конфлікт&quot; і &quot;Запит&quot;, а отже, представляє загальну нотатку.
               children:
                 item_0:
                   subject: Посилання на зовнішні моделі BIM
                   description: |-
-                    # Goal
+                    # Мета
 
-                    *   Having a foundation for developing the internal model/ offering answers
-                    *   Using the external model to develop the internal model
+                    *   Мати основу для розроблення внутрішньої моделі й надання відповідей
+                    *   Використати зовнішню модель для розроблення внутрішньої моделі
 
-                    # Description
+                    # Опис
 
-                    *   The external model will be referenced in the BIM platform, thus used for modeling the internal model
+                    *   На BIM-платформі буде додано посилання на зовнішню модель, щоб використати її для моделювання внутрішньої моделі
                     *   ...
                 item_1:
-                  subject: Modeling the BIM model
+                  subject: Створення BIM-моделі
                   description: |-
                     # Ціль
 
@@ -601,19 +601,19 @@ uk:
                   subject: Завершення координації, перший цикл
                   description: Цей тип належить до батьківських елементів ієрархії для типів &quot;Конфлікт&quot; і &quot;Запит&quot;, а отже, представляє загальну нотатку.
             item_6:
-              subject: Modeling & coordinating, second cycle
+              subject: Моделювання та координація, другий цикл
               description: "## Ціль\r\n\r\n*   ...\r\n\r\n## Опис\r\n\r\n* \\  ..."
             item_7:
-              subject: Modeling & coordinating, ... cycle
+              subject: Моделювання та координація, ... цикл
               description: Цей тип належить до батьківських елементів ієрархії для типів &quot;Конфлікт&quot; і &quot;Запит&quot;, а отже, представляє загальну нотатку.
             item_8:
-              subject: Modeling & coordinating, (n-th minus 1) cycle
+              subject: Моделювання та координація, (n − 1)-й цикл
               description: "## Ціль\r\n\r\n*   ...\r\n\r\n## Опис\r\n\r\n* \\  ..."
             item_9:
-              subject: Modeling & coordinating n-th cycle
+              subject: Моделювання та координація, n-й цикл
               description: Цей тип належить до батьківських елементів ієрархії для типів &quot;Конфлікт&quot; і &quot;Запит&quot;, а отже, представляє загальну нотатку.
             item_10:
-              subject: Finishing modeling & coordinating, n-th cycle
+              subject: Завершення моделювання та координації, n-й цикл
               description: Цей тип належить до батьківських елементів ієрархії для типів &quot;Конфлікт&quot; і &quot;Запит&quot;, а отже, представляє загальну нотатку.
             item_11:
               subject: Використання моделі на етапі будівництва

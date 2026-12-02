@@ -1794,6 +1794,8 @@ de:
             title: Sprints erstellen
           JiraCreateUsersJob:
             title: Benutzer erstellen
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Lade Anhänge des Arbeitspakets für '%{jira_project_name} ' herunter
           JiraFetchCustomFieldJob:
@@ -4810,7 +4812,7 @@ de:
   label_value: Wert
   label_value_plural: Elemente
   label_value_x: 'Wert: %{x}'
-  label_version_custom_field_plural: Benutzerdefinierte Felder
+  label_version_custom_field_plural: Benutzerdefinierte Versionsfelder
   label_version_edit: Version bearbeiten
   label_version_new: Neue Version
   label_version_plural: Versionen

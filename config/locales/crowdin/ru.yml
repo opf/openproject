@@ -2014,6 +2014,8 @@ ru:
             title: Create sprints
           JiraCreateUsersJob:
             title: Create users
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:

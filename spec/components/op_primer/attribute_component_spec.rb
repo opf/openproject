@@ -62,4 +62,21 @@ RSpec.describe OpPrimer::AttributeComponent, type: :component do
       expect(page).to have_css("#dialog-1[data-test-selector='attribute-dialog']", visible: :all)
     end
   end
+
+  describe "without formatting" do
+    let(:markup) { '<div><b id="injected">marker</b><style>html { color: red; }</style></div>' }
+
+    it "escapes the markup of a plain string" do
+      render_inline(described_class.new("dialog-1", "Comment", markup, format: false))
+
+      expect(page).to have_no_css("#injected, style", visible: :all)
+      expect(page).to have_text('<b id="injected">marker</b>')
+    end
+
+    it "keeps the markup of an already formatted string" do
+      render_inline(described_class.new("dialog-1", "Description", ActiveSupport::SafeBuffer.new(markup), format: false))
+
+      expect(page).to have_css("#injected", text: "marker")
+    end
+  end
 end

@@ -40,9 +40,9 @@ ko:
         view: 매크로를 사용하여 배치된 보기에 대한 동적 링크.
         work_package: 매크로를 사용하여 배치된 작업 패키지에 대한 동적 링크.
   account:
-    already_have_an_account: You already have an account?
+    already_have_an_account: 이미 계정이 있으신가요?
     auth_source_login_html: "<em>%{login}</em>(으)로 로그인하여 계정을 활성화하세요."
-    continue_with_provider: Continue with %{name}
+    continue_with_provider: "%{name} 계정으로 계속하기"
     delete: 계정 삭제
     delete_confirmation: 이 계정을 정말로 삭제합니까?
     deletion_info:
@@ -67,15 +67,15 @@ ko:
     error_self_registration_limited_provider: 'Single Sign-On 공급자 ''%{name}''에 대한 사용자 등록이 제한되어 있습니다. 관리자에게 계정을 활성화해 달라고 요청하거나 이 공급자에 대한 자체 등록 제한을 변경하세요.
 
       '
-    login_title: Sign in to %{app_title}
-    login_with_external_account: Sign in with an external account
-    no_account_yet: You don't have an account yet?
+    login_title: "%{app_title} 로그인"
+    login_with_external_account: 외부 계정으로 로그인
+    no_account_yet: 아직 계정이 없으신가요?
     omniauth_direct_login_continue: 로그인 계속하기
     omniauth_direct_login_redirecting: 해당 ID 공급자로 리디렉션 중…
     omniauth_login: 계정을 활성화하려면 로그인하시기 바랍니다.
     signup_title: "%{app_title}에서 계정 만들기"
     signup_with_external_account: 외부 계정으로 가입
-    username_or_email: Username or email
+    username_or_email: 사용자 이름 또는 이메일
   actionview_instancetag_blank_option: 선택하십시오
   activemodel:
     attributes:
@@ -84,12 +84,12 @@ ko:
   activerecord:
     attributes:
       ai/text_action:
-        active: Active
-        injects_type_template: Insert work package type template
-        label: Label
-        prompt: Prompt
-        types: Work package types
-        usage_scope: Scope
+        active: 활성
+        injects_type_template: 작업 패키지 유형 템플릿 삽입
+        label: 레이블
+        prompt: 프롬프트
+        types: 작업 패키지 유형
+        usage_scope: 범위
       ai/text_transform_run:
         action: 작업
         cancel_requested: 취소 요청됨
@@ -121,7 +121,7 @@ ko:
         caption: 캡션
         help_text: 도움말 텍스트
       auth_provider:
-        additional_form_action_urls: Additional allowed login redirect URLs
+        additional_form_action_urls: 추가로 허용된 로그인 리디렉션 URL
         scim_clients: SCIM 클라이언트
       automation:
         actions: 작업
@@ -137,7 +137,7 @@ ko:
         commented: 덧글을 달았습니다.
       custom_field:
         admin_only: 관리자 전용
-        allow_additional_project_values: Project admins can add project-specific values
+        allow_additional_project_values: 프로젝트 관리자가 프로젝트별 값을 추가할 수 있습니다
         allow_non_open_versions: 비공개 버전 허용
         content_right_to_left: 오른쪽에서 왼쪽 콘텐츠
         default_value: 기본값
@@ -153,20 +153,20 @@ ko:
         min_value: 최소값
         multi_value: 다중 선택 허용
         possible_values: 가능한 값
-        project_level_value_management: Project admins can manage values at a project level
-        project_specific_value_restriction: Project-specific values
+        project_level_value_management: 프로젝트 관리자가 프로젝트 수준에서 값을 관리할 수 있습니다
+        project_specific_value_restriction: 프로젝트별 값
         regexp: 정규 표현식
         searchable: 검색가능한
         semantic_key: 시맨틱 의미
         user_self_editable: 편집 가능
         visible_on_user_card: 사용자 카드에 표시
       custom_field/hierarchy/item:
-        label: Label
-        parent: Parent
-        short: Short
-        weight: Weight
+        label: 레이블
+        parent: 상위
+        short: 약칭
+        weight: 가중치
       custom_field/project_specific_value_restriction:
-        restriction: Restriction
+        restriction: 제한
       custom_value:
         value: 값
       design_color:
@@ -183,7 +183,7 @@ ko:
         uid: 고객 ID
       emoji_reaction:
         reactable: 반응
-        reaction: Reaction
+        reaction: 반응
       enterprise_token:
         active_user_count_restriction: 활성 사용자
         encoded_token: 엔터프라이즈 지원 토큰
@@ -199,14 +199,14 @@ ko:
         attribute_groups: 양식
         description: 설명
         name: 이름
-        type_variants: Types and variants using this form
+        type_variants: 이 양식을 사용하는 유형 및 변형
       form_configuration_attribute:
         attribute_key: 특성
         custom_field: 사용자 지정 필드
         group: 그룹
         position: 위치
       form_configuration_group:
-        default_key: Default group
+        default_key: 기본 그룹
         kind: 종류
         label: 레이블
         query: 쿼리
@@ -216,23 +216,23 @@ ko:
         row_count: 행 수
         widgets: 위젯
       group:
-        avatar_color: Fallback color
-        avatar_text: Avatar text
-        avatar_type: Avatar type
+        avatar_color: 대체 색상
+        avatar_text: 아바타 텍스트
+        avatar_type: 아바타 유형
         group_users: 그룹 사용자
         identity_url: ID URL
         organizational_unit: 조직 단위
         parent: 부모 그룹
       group_detail:
-        avatar_color: Fallback color
-        avatar_text: Avatar text
-        avatar_type: Avatar type
+        avatar_color: 대체 색상
+        avatar_text: 아바타 텍스트
+        avatar_type: 아바타 유형
         organizational_unit: 조직 단위
         parent: 부모 그룹
       import/jira:
-        auth_method: Auth method
-        basic_auth_password: Basic auth password
-        basic_auth_username: Basic auth username
+        auth_method: 인증 방법
+        basic_auth_password: 기본 인증 비밀번호
+        basic_auth_username: 기본 인증 사용자 이름
         name: Jira 인스턴스 이름
         personal_access_token: 개인 액세스 토큰
         url: Jira 인스턴스 URL
@@ -305,7 +305,7 @@ ko:
         project_creation_wizard_status_when_submitted: 제출 시 상태
         project_creation_wizard_work_package_comment: 작업 패키지 코멘트
         project_creation_wizard_work_package_type: 작업 패키지 유형
-        project_specific_values: Project-specific values
+        project_specific_values: 프로젝트별 값
         project_types: 유형
         public_value:
           false: 비공개
@@ -350,7 +350,7 @@ ko:
       project_type:
         variant: 변형
       push_subscription:
-        endpoint: Endpoint
+        endpoint: 엔드포인트
         session_id: 세션
       query:
         child_work_packages: 자식 작업 패키지
@@ -408,7 +408,7 @@ ko:
       status/category:
         closed: 닫음
         in_progress: 진행 중
-        to_do: To-do
+        to_do: 할 일
       subproject_template_assignment:
         workspace_type: 워크스페이스 유형
       time_entry:
@@ -418,7 +418,7 @@ ko:
         spent_on: 날짜
         type: 타입
       token/base:
-        expires_on: Expiration date
+        expires_on: 만료일
       token/ical:
         calendar: 달력
         ical_token_query_assignment: 쿼리 할당
@@ -448,7 +448,7 @@ ko:
       user:
         admin: 관리자
         auth_source: 인증 소스
-        avatar_type: Avatar type
+        avatar_type: 아바타 유형
         consented_at: '동의함:'
         current_password: 기존 비밀번호
         department: 부서
@@ -462,7 +462,7 @@ ko:
         last_name: 성
         ldap_auth_source: LDAP 연결
         new_password: 새로운 비밀번호
-        password_confirmation: Password confirmation
+        password_confirmation: 비밀번호 확인
       user_custom_field:
         custom_field_section: 섹션
       user_non_working_time:
@@ -471,9 +471,9 @@ ko:
       user_preference:
         auto_hide_popups: 성공 배너 자동으로 숨기기
         auto_hide_popups_caption: 활성화하면 녹색 성공 배너가 5초 후에 자동으로 사라집니다.
-        avatar_color: Fallback color
-        avatar_text: Avatar text
-        avatar_type: Avatar type
+        avatar_color: 대체 색상
+        avatar_text: 아바타 텍스트
+        avatar_type: 아바타 유형
         button_update_alerts: 업데이트 알림
         button_update_look_and_feel: 모양과 느낌 업데이트
         button_update_user_information: 프로필 업데이트
@@ -490,11 +490,11 @@ ko:
         header_look_and_feel: 모양 및 느낌
         impaired: 액세스 모드
         increase_contrast: 대비 증가
-        increase_contrast_caption: Enables high-contrast mode for the chosen color mode.
+        increase_contrast_caption: 선택한 색상 모드에 대한 고대비 모드를 활성화합니다.
         increase_theme_contrast: 테마 대비 증가
         mode_guideline: 일부 모드에서는 접근성과 가독성을 위해 사용자 지정 테마 색상을 덮어씁니다. 전체 사용자 지정 테마 지원을 위해서는 라이트 모드를 선택하세요.
-        require_double_click_for_inline_edit: Require double click to edit fields
-        require_double_click_for_inline_edit_caption: When enabled, a single click no longer opens a field for editing. This makes it easier to select and copy text, e.g. in a work package description.
+        require_double_click_for_inline_edit: 필드를 편집하려면 더블 클릭 필요
+        require_double_click_for_inline_edit_caption: 활성화하면 한 번 클릭하여 필드를 편집할 수 없게 됩니다. 이렇게 하면 작업 패키지 설명 등에서 텍스트를 선택하고 복사하기가 더 쉬워집니다.
         theme: 색상 모드
         time_format: 시간 형식
         time_zone: 표준 시간대
@@ -542,7 +542,7 @@ ko:
         ancestor: 하위 항목
         begin_deletion: 삭제 시작
         begin_insertion: 삽입 시작
-        categories: Categories
+        categories: 카테고리
         children: 하위 요소
         derived_done_ratio: 총 완료 %
         derived_remaining_hours: 총 남은 작업
@@ -562,10 +562,10 @@ ko:
         notify: 알림
         observed_in_versions: 다음 버전에서 확인됨
         origin: 원본
-        origin_host: Origin host
-        origin_id: Origin ID
-        origin_source: Origin source
-        origin_url: Origin URL
+        origin_host: 원본 호스트
+        origin_id: 원본 ID
+        origin_source: 원본 소스
+        origin_url: 원본 URL
         parent: 부모
         parent_issue: 부모
         parent_work_package: 부모
@@ -595,7 +595,7 @@ ko:
       workflow:
         description: 설명
         name: 이름
-        type_variants: Types and variants using this workflow
+        type_variants: 이 워크플로를 사용하는 유형 및 변형
     errors:
       messages:
         accepted: 허용 되어야 합니다.
@@ -667,8 +667,8 @@ ko:
         regex_invalid: 관련 정규 표현식으로 유효성을 확인할 수 없습니다.
         regex_list_invalid: "%{invalid_lines} 라인을 정규 표현식으로 구문 분석할 수 없습니다."
         regex_match_failed: "%{expression} 정규 표현식과 일치하지 않습니다."
-        replacement_workflow_invalid: The selected replacement must be another available workflow.
-        replacement_workflow_required: A replacement workflow must be selected before this workflow can be deleted.
+        replacement_workflow_invalid: 선택한 대체 항목은 사용 가능한 다른 워크플로여야 합니다.
+        replacement_workflow_required: 이 워크플로를 삭제하려면 먼저 대체 워크플로를 선택해야 합니다.
         smaller_than_or_equal_to_max_length: 은(는) 최대 길이보다 같거나 작아야 합니다.
         smaller_than_or_equal_to_max_value: "- 최대값보다 작거나 같아야 합니다."
         ssrf_filtered: "- 이 OpenProject 인스턴스의 SSRF 정책을 위반합니다."
@@ -683,7 +683,7 @@ ko:
         unknown_property: "- 알려진 속성이 아닙니다."
         unknown_property_nested: "- 알 수 없는 경로 '%{path}'이(가) 있습니다."
         unremovable: "- 제거할 수 없습니다."
-        url_list_invalid: Lines %{invalid_lines} are not valid HTTP or HTTPS URLs.
+        url_list_invalid: '다음 줄은 유효한 HTTP 또는 HTTPS URL이 아닙니다: %{invalid_lines}.'
         url_not_secure_context: '"보안 컨텍스트"를 제공하지 않습니다. HTTPS 또는 localhost 같은 루프백 주소를 사용하세요.
 
           '
@@ -694,7 +694,7 @@ ko:
         ai/text_transform_run:
           attributes:
             base:
-              not_available: This action is not available.
+              not_available: 이 작업은 사용할 수 없습니다.
         attachment:
           attributes:
             content_type:
@@ -720,40 +720,40 @@ ko:
           at_least_one_custom_option: 하나 이상의 옵션을 사용할 수 있어야 합니다.
           attributes:
             admin_only:
-              cannot_be_true: is not supported for this type of custom field.
+              cannot_be_true: "- 이 유형의 사용자 정의 필드에서는 지원되지 않습니다."
             formula:
               blank: 수식은 비워둘 수 없습니다.
               format: "%{message}"
               invalid: 수식이 유효하지 않습니다.
               invalid_tokens: 정수, 부동 소수점, 계산된 값 및 가중치 목록 유형의 숫자 값, 연산자, 함수, 키워드 및 프로젝트 특성만 허용됩니다.
-              multi_value_list_not_aggregated: Multi-select attributes (%{custom_fields}) can only be used within aggregate functions.
+              multi_value_list_not_aggregated: 다중 선택 속성(%{custom_fields})은 집계 함수 내에서만 사용할 수 있습니다.
               not_allowed_custom_fields_referenced: "%{custom_fields} 특성은 순환 참조로 이어지기 때문에 사용할 수 없습니다. 한 특성이 다른 특성에 종속됩니다."
             project_level_value_management:
-              not_available_for_all_values: is only available when values are restricted per project.
+              not_available_for_all_values: "- 값이 프로젝트별로 제한된 경우에만 사용할 수 있습니다."
             project_specific_value_restriction:
-              not_supported: is only available for work package custom fields of the formats list, hierarchy and weighted list.
+              not_supported: "- 목록, 계층 구조 및 가중치 적용 목록 형식의 작업 패키지 사용자 정의 필드에만 사용할 수 있습니다."
             required:
               cannot_be_true: "- true로 설정할 수 없습니다."
             value:
-              parent_only_in_project: cannot be made available to all projects, as its parent is only available in this project.
-              required_by_project_values: cannot be disabled, as the project added values below it.
+              parent_only_in_project: "- 상위 항목이 이 프로젝트에서만 사용 가능하므로 모든 프로젝트에서 사용 가능하도록 설정할 수 없습니다."
+              required_by_project_values: "- 프로젝트에서 그 아래에 값을 추가했으므로 비활성화할 수 없습니다."
           previous_custom_field_recalculation_unprocessed: 이 사용자 지정 필드에 대한 이전 변경 사항의 다시 계산이 아직 적용되지 않았습니다. 몇 분 후에 다시 시도하세요.
           referenced_in_other_fields_html:
             other: "%{name}은(는) 프로젝트 특성 계산에 사용됩니다: %{links}."
         custom_field/hierarchy/item:
           attributes:
             base:
-              root_item: The root of a hierarchy cannot be deleted.
+              root_item: 계층 구조의 루트는 삭제할 수 없습니다.
             label:
-              not_unique: must be unique within the same hierarchy level.
+              not_unique: "- 동일한 계층 구조 수준 내에서 고유해야 합니다."
             parent:
-              other_hierarchy: must belong to the same hierarchy.
-              other_project: must be a global value or belong to the same project.
-              own_descendant: cannot be the value itself or one of its descendants.
+              other_hierarchy: "- 동일한 계층 구조에 속해야 합니다."
+              other_project: "- 글로벌 값이거나 동일한 프로젝트에 속해야 합니다."
+              own_descendant: "- 값 자체이거나 그 하위 항목 중 하나일 수 없습니다."
             project_id:
-              additional_values_not_allowed: cannot add values to this custom field.
+              additional_values_not_allowed: "- 이 사용자 정의 필드에 값을 추가할 수 없습니다."
             short:
-              not_unique: must be unique within the same hierarchy level.
+              not_unique: "- 동일한 계층 구조 수준 내에서 고유해야 합니다."
         custom_fields_project:
           attributes:
             project_ids:
@@ -761,7 +761,7 @@ ko:
         custom_option:
           attributes:
             project_id:
-              additional_values_not_allowed: cannot add values to this custom field.
+              additional_values_not_allowed: "- 이 사용자 정의 필드에 값을 추가할 수 없습니다."
         doorkeeper/application:
           attributes:
             redirect_uri:
@@ -791,7 +791,7 @@ ko:
               group_without_name: 그룹 이름은 비워둘 수 없습니다.
               query_invalid: '포함된 쿼리 ''%{group}''이(가) 잘못되었습니다: %{details}'
             base:
-              default_undeletable: The default form cannot be deleted. Mark another form as default first.
+              default_undeletable: 기본 양식은 삭제할 수 없습니다. 먼저 다른 양식을 기본값으로 지정하세요.
         grids/grid:
           end_before_start: 종료 값은 시작 값보다 커야 합니다.
           outside: "- 그리드의 외부에 있습니다."
@@ -859,7 +859,7 @@ ko:
           attributes:
             base:
               archive_permission_missing_on_subprojects: 모든 하위 프로젝트를 보관하는 데 필요한 권한이 없습니다. 관리자에게 문의하세요.
-              project_initiation_request_disabled: Project initiation request is disabled. It must be enabled to create the artefact work package.
+              project_initiation_request_disabled: 프로젝트 시작 요청이 비활성화되어 있습니다. 아티팩트 작업 패키지를 생성하려면 활성화해야 합니다.
             enabled_modules:
               dependency_missing: "'%{module}' 모듈이 '%{dependency}' 모듈에 의존하므로 해당 모듈도 활성화되어 있어야 합니다."
               format: "%{message}"
@@ -870,10 +870,10 @@ ko:
               cannot_assign_multiple_variants_of_parent: 프로젝트에서는 유형의 단일 변형만 활성화할 수 있습니다
               cannot_assign_variant_and_parent: '변형 및 해당 부모를 할당할 수 없습니다 '
               in_use_by_work_packages: '아직 작업 패키지에 사용됨: %{types}'
-              switch_target_blank: Choose a type or variant the project can use.
-              switch_target_identical: The project already uses this type or variant.
+              switch_target_blank: 프로젝트에서 사용할 수 있는 유형 또는 변형을 선택하세요.
+              switch_target_identical: 프로젝트에서 이미 이 유형 또는 변형을 사용하고 있습니다.
               switch_target_not_in_family: 동일한 패밀리의 다른 유형으로만 전환할 수 있습니다
-          cannot_be_assigned_to_artefact_work_package: The chosen user is not allowed to be assigned to work packages.
+          cannot_be_assigned_to_artefact_work_package: 선택한 사용자는 작업 패키지에 할당할 수 없습니다.
           foreign_wps_reference_version: 하위가 아닌 프로젝트의 작업 패키지는 해당 프로젝트 또는 하위 프로젝트의 버전을 참조합니다.
         project/phase:
           attributes:
@@ -895,7 +895,7 @@ ko:
         push_subscription:
           attributes:
             base:
-              too_many_push_subscriptions: Only %{count} devices can receive browser notifications at the same time.
+              too_many_push_subscriptions: 동시에 브라우저 알림을 받을 수 있는 기기는 %{count}대뿐입니다.
         queries/filters/base:
           attributes:
             values:
@@ -1087,9 +1087,9 @@ ko:
               must_not_be_changed: "- 수동으로 변경해서는 안 됩니다. 작업 패키지 식별자는 자동으로 할당되며 별칭 테이블을 통해 확인되므로, 수동으로 변경하면 링크와 식별자 기록이 손상됩니다. 의도적으로 변경하는 경우, `save(context: :%{context})`를 사용하여 저장하고 work_package_semantic_aliases 테이블의 일관성을 유지하세요."
               semantic_identifier_incomplete: 및 sequence_number를 동시에 둘 다 설정해야 합니다.
             labels:
-              too_many: can't include more than %{count} new labels.
+              too_many: "- 새 레이블은 최대 %{count}개까지만 포함할 수 있습니다."
             observed_in_versions:
-              error_readonly: cannot be set because you are not allowed to assign versions in this project.
+              error_readonly: "- 이 프로젝트에서 버전을 배정할 권한이 없으므로 설정할 수 없습니다."
             parent:
               cannot_be_in_another_project: 다른 프로젝트에 포함될 수 없음
               cannot_be_milestone: 마일스톤에 포함될 수 없음
@@ -1120,11 +1120,11 @@ ko:
               status_invalid_in_type: "- 현재 상태가 이 유형에서 존재하지 않으므로 유효하지 않습니다."
               status_transition_invalid: 현재 사용자 역할이 새 상태로 바르게 전환될 수 없으므로 유효 하지 않음
             target_versions:
-              error_readonly: cannot be set because you are not allowed to assign versions in this project.
+              error_readonly: "- 이 프로젝트에서 버전을 배정할 권한이 없으므로 설정할 수 없습니다."
             type:
               cannot_be_milestone_due_to_children: "- 마일스톤일 수 없습니다. 이 작업 패키지에는 자식 항목이 있기 때문입니다."
-          categories_only_allow_single_value: Categories can only hold a single value.
-          category_and_categories_mutually_exclusive: Category and categories cannot be set to different values at the same time.
+          categories_only_allow_single_value: 카테고리에는 단일 값만 포함될 수 있습니다.
+          category_and_categories_mutually_exclusive: Category와 categories를 동시에 서로 다른 값으로 설정할 수 없습니다.
           is_not_a_valid_target_for_time_entries: '작업 패키지 #%{id}은(는) 시간 항목 재할당에 올바른 대상이 아닙니다.'
           readonly_status: 작업 패키지가 읽기 전용 상태이므로 해당 속성을 변경할 수 없습니다.
           target_versions_only_allow_single_value: 대상 버전은 단일 값만 가질 수 있습니다.
@@ -1136,7 +1136,7 @@ ko:
       action:
         other: 작업
       ai/text_action:
-        other: Text actions
+        other: 텍스트 액션
       ai/text_transform_run:
         other: 텍스트 변환 실행
       ai/text_transform_run_event:
@@ -1176,7 +1176,7 @@ ko:
       custom_field:
         other: 사용자 지정 필드
       custom_field/hierarchy/item:
-        other: Hierarchy values
+        other: 계층 구조 값
       custom_field_section:
         other: 사용자 지정 필드 섹션
       custom_option:
@@ -1204,7 +1204,7 @@ ko:
       export_setting:
         other: 내보내기 설정
       form_configuration:
-        other: Forms
+        other: 양식
       forum:
         other: 포럼
       global_role:
@@ -1415,42 +1415,42 @@ ko:
       phase_and_both_gates: "%{phase_message}. %{start_gate_message} 및 %{finish_gate_message}"
       phase_and_one_gate: "%{phase_message}. %{gate_message}"
       removed_date: 삭제된 날짜 %{date}
-      status_changed: phase changed from %{from} to %{to}
+      status_changed: 단계가 %{from}에서 %{to}(으)로 변경되었습니다
   admin:
     banners:
       environment_configured_readonly: 이러한 값은 환경 변수를 통해 구성되며 여기에서 편집할 수 없습니다.
     custom_fields:
       delete_dialog_component:
-        heading: Do you want to delete the custom field %{name}?
-        title: Delete custom field %{name}
+        heading: 사용자 정의 필드 %{name}을(를) 삭제하시겠습니까?
+        title: 사용자 정의 필드 %{name} 삭제
     custom_styles:
       branding:
         desktop:
-          description: By default the OpenProject logos are used, but if you upload new logos the theme will automatically be changed to Custom theme. For better results, we recommend a transparent logo.
-          title: Custom desktop logos
+          description: 기본적으로 OpenProject 로고가 사용되지만, 새 로고를 업로드하면 테마가 사용자 정의 테마로 자동 변경됩니다. 더 나은 결과를 위해 투명한 로고를 사용하는 것이 좋습니다.
+          title: 사용자 정의 데스크톱 로고
         favicon:
-          field: Favicon
-          field_description: The image should be 32x32px in PNG format on transparent background.
+          field: 파비콘
+          field_description: 이미지는 투명한 배경의 PNG 형식이며, 크기는 32x32px이어야 합니다.
           title: 사용자 지정 favicon
-          title_description: This is the tiny icon that appears next to the page title in the browser. By default the OpenProject favicon is used, but if you upload a new favicon the theme will automatically be changed to Custom theme.
+          title_description: 브라우저의 페이지 제목 옆에 표시되는 작은 아이콘입니다. 기본적으로 OpenProject 파비콘이 사용되지만, 새 파비콘을 업로드하면 테마가 사용자 정의 테마로 자동 변경됩니다.
         mobile:
-          description: By default the OpenProject logos are used for the mobile browser version, the native mobile app will not be updated by this change. For better results, we recommend a transparent logo.
-          title: Custom mobile logos
+          description: 모바일 브라우저 버전에는 기본적으로 OpenProject 로고가 사용되며, 네이티브 모바일 앱은 이 변경 사항으로 업데이트되지 않습니다. 더 나은 결과를 위해 투명한 로고를 사용하는 것이 좋습니다.
+          title: 사용자 정의 모바일 로고
         modes:
           dark:
-            description: The app header will be black. We recommend a white logo on transparent background.
-            name: Dark mode logo
+            description: 앱 헤더는 검은색으로 표시됩니다. 투명 배경의 흰색 로고를 사용하는 것이 좋습니다.
+            name: 다크 모드 로고
           light:
-            description: Make sure to upload a logo that has enough contrast with the app header color selected.
-            name: Light mode logo
+            description: 선택한 앱 헤더 색상과 충분히 대비되는 로고를 업로드하세요.
+            name: 라이트 모드 로고
           light_high_contrast:
-            description: The app header will be grey. We recommend a black logo on transparent background.
-            name: High contrast mode logo
+            description: 앱 헤더는 회색으로 표시됩니다. 투명 배경의 검은색 로고를 사용하는 것이 좋습니다.
+            name: 고대비 모드 로고
         touch_icon:
-          field: Touch icon
-          field_description: The image should be 180x180px in PNG format and color background to avoid contrast problems.
+          field: 터치 아이콘
+          field_description: 대비 문제 방지를 위해 이미지는 배경색이 적용된 180x180px 크기의 PNG 형식이어야 합니다.
           title: 사용자 지정 터치 아이콘
-          title_description: This is the icon that appears when bookmark in the tablets or mobiles home. By default the OpenProject touch icon is used, but if you upload a new touch icon the theme will automatically be changed to Custom theme.
+          title_description: 태블릿이나 모바일 홈 화면에 북마크할 때 표시되는 아이콘입니다. 기본적으로 OpenProject 터치 아이콘이 사용되지만, 새 터치 아이콘을 업로드하면 테마가 사용자 정의 테마로 자동 변경됩니다.
       color_groups:
         base_colors: 기본 색상
         main_menu: 기본 사이드 메뉴
@@ -1470,13 +1470,13 @@ ko:
       edit_color: "%{color} 편집"
       export:
         description: PDF 내보내기에 사용되는 사용자 지정 이미지 파일을 업로드하고 관리하세요.
-        title: Custom export
+        title: 사용자 정의 내보내기
       fonts:
         file_is_invalid: "- 유효한 TTF 글꼴 파일이 아닙니다."
         file_too_large: "- 너무 큽니다(최대 크기 %{count}MB)."
       instructions:
         accent-color: 링크 및 기타 적절하게 강조 표시된 요소의 색상을 지정하세요.
-        export_cover_text_color: Color of the text on top of the cover background to ensure readability.
+        export_cover_text_color: 가독성 확보를 위한 표지 배경 위의 텍스트 색상입니다.
         header-bg-color: 앱 헤더의 기본 배경색입니다.
         main-menu-bg-color: 왼쪽 메뉴의 배경색입니다.
         main-menu-bg-selected-background: 선택되었을 때 메뉴 항목의 배경색입니다.
@@ -1487,10 +1487,10 @@ ko:
       tab_interface: 인터페이스
       tab_pdf_export_styles: PDF 내보내기 스타일
       theme_warning:
-        confirmation: I understand that this action cannot be reversed
-        description: Changing the theme will overwrite the custom styles and colors. The created design values will be lost.
-        heading: Change color theme?
-        title: Change color theme
+        confirmation: 이 작업은 되돌릴 수 없음을 이해합니다
+        description: 테마를 변경하면 사용자 정의 스타일과 색상을 덮어씁니다. 생성된 디자인 값은 손실됩니다.
+        heading: 색상 테마를 변경하시겠습니까?
+        title: 색상 테마 변경
     enterprise:
       add_token: Enterprise edition 지원 토큰을 업로드하세요.
       book_now: 지금 예약
@@ -1523,7 +1523,7 @@ ko:
     import:
       title: 가져오기
     info:
-      database_deprecation_html: 'Starting with OpenProject 16.0, PostgreSQL 16 is required to use OpenProject. Your installation will remain functional with your current database, but anticipate incompatibility in future releases. <br/> We have prepared [upgrade guides for all installation methods](upgrade_guide). You can perform the upgrade ahead of the next release at any time by following the guides.
+      database_deprecation_html: 'OpenProject 16.0부터, OpenProject를 사용하려면 PostgreSQL 16이 필요합니다. 현재 데이터베이스에서 해당 설치가 계속 작동되지만, 향후 릴리스에서는 호환되지 않을 수 있습니다. <br/> [모든 설치 방법에 대한 업그레이드 가이드](upgrade_guide)를 준비했습니다. 이 가이드에 따라 다음 릴리스 전에 언제든지 업그레이드를 수행할 수 있습니다.
 
         '
     jemalloc_allocator: Jemalloc 메모리 할당기
@@ -1532,14 +1532,14 @@ ko:
         button_edit: 구성 편집
         button_open: 실행 열기
       api_client:
-        unknown_auth_method: Unknown authentication method. Please use 'bearer' or 'basic'.
+        unknown_auth_method: 알 수 없는 인증 방법입니다. 'bearer' 또는 'basic'을 사용하세요.
       banner:
         contribution_callout: '피드백 및 개인 데이터 기부를 통해 Jira Migator를 개선할 수 있도록 도와주세요. Jira Migator의 [개발 커뮤니티에 참여](link)할 수 있습니다.
 
           '
-        description: The Jira Migrator is currently in beta. We support Jira Server/Data Center versions 8.x, 9.x, 10.x and 11.x. Jira 8 requires basic auth. Cloud instances are not supported at this time.
+        description: Jira Migrator는 현재 베타 버전입니다. Jira Server/Data Center 버전 8.x, 9.x, 10.x 및 11.x가 지원됩니다. Jira 8을 사용하려면 기본 인증이 필요합니다. 현재는 클라우드 인스턴스가 지원되지 않습니다.
         title: 베타 - 사용해 보세요!
-      basic_auth_password_deleted: Basic auth password was successfully deleted.
+      basic_auth_password_deleted: 기본 인증 비밀번호가 삭제되었습니다.
       blank:
         description: Jira에서 이 OpenProject 인스턴스로 항목 가져오기를 시작하려면 Jira 호스트를 구성합니다.
         title: 아직 구성된 Jira 호스트 없음
@@ -1565,51 +1565,51 @@ ko:
         title: Jira 구성
       connection_check:
         authorization:
-          administrator: Jira administrator
-          credentials_accepted: Credentials accepted
-          header: Authorization
+          administrator: Jira 관리자
+          credentials_accepted: 자격 증명 수락됨
+          header: 인증
         configuration:
-          credentials_present: Credentials
-          header: Configuration
+          credentials_present: 자격 증명
+          header: 구성
           url_valid: Jira URL
         dialog:
-          button_continue: Continue anyway
-          button_fix: Fix configuration
+          button_continue: 그래도 계속하기
+          button_fix: 구성 수정
           failure:
-            description_html: The configuration is saved, but the check <strong>%{check}</strong> failed. You can continue, but fetching data will fail until this is fixed.
-            title: Connection check failed
+            description_html: 구성이 저장되었지만 <strong>%{check}</strong> 확인에 실패했습니다. 계속할 수는 있지만 이 문제가 해결될 때까지 데이터를 가져올 수 없습니다.
+            title: 연결 확인 실패
           warning:
-            description_html: The configuration is saved, but the check <strong>%{check}</strong> reported a warning. The import might not work as expected. Proceed at your own risk.
-            title: Connection check warning
+            description_html: 구성이 저장되었지만 <strong>%{check}</strong> 확인에서 경고가 보고되었습니다. 가져오기가 예상대로 작동하지 않을 수 있습니다. 모든 책임은 사용자 본인에게 있습니다.
+            title: 연결 확인 경고
         errors:
-          api_error: Jira answered with HTTP status %{status}. Check the URL and that Jira is running.
-          basic_auth_password_missing: No password is entered for basic auth.
-          basic_auth_required: The Jira Migrator needs basic auth for Jira %{version}. Select basic auth and enter the username and password of a Jira administrator.
-          basic_auth_username_missing: No username is entered for basic auth.
-          credentials_rejected: Jira rejected the credentials. Check that they are correct and have not expired.
-          invalid_response: The server at this URL did not answer with JSON. Check the URL.
-          invalid_url: Enter a valid URL that starts with http:// or https://.
-          not_administrator: The Jira user behind these credentials is not a Jira administrator. Use the credentials of a Jira administrator.
-          not_found: The server at this URL has no Jira API. Check the URL.
-          not_jira: The server at this URL did not answer like Jira. Check the URL.
-          personal_access_token_missing: No personal access token is entered.
-          ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
-          ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
-          timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
-          unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
-          unknown_version: OpenProject could not determine the Jira version. The import might not work as expected. Proceed at your own risk.
-          unreachable: Jira could not be reached. Check the URL and that OpenProject can reach the Jira server.
-          unsupported_version: Jira %{version} is not a supported version. The import might not work as expected. Proceed at your own risk.
-        form_values_checked: Checked the values in the form. They are not saved yet.
-        last_check: 'Last check: %{datetime}'
-        not_checked: Not checked yet.
+          api_error: Jira가 HTTP 상태 %{status}(으)로 응답했습니다. URL을 확인하고 Jira가 실행 중인지 확인하세요.
+          basic_auth_password_missing: 기본 인증용 비밀번호가 입력되지 않았습니다.
+          basic_auth_required: Jira Migrator에는 Jira %{version}에 대한 기본 인증이 필요합니다. 기본 인증을 선택하고 Jira 관리자의 사용자 이름과 비밀번호를 입력하세요.
+          basic_auth_username_missing: 기본 인증용 사용자 이름이 입력되지 않았습니다.
+          credentials_rejected: Jira에서 자격 증명을 거부했습니다. 자격 증명이 올바르고 만료되지 않았는지 확인하세요.
+          invalid_response: 이 URL의 서버가 JSON으로 응답하지 않았습니다. URL을 확인하세요.
+          invalid_url: http:// 또는 https://로 시작하는 올바른 URL을 입력하세요.
+          not_administrator: 이러한 자격 증명의 Jira 사용자는 Jira 관리자가 아닙니다. Jira 관리자의 자격 증명을 사용하세요.
+          not_found: 이 URL의 서버에 Jira API가 없습니다. URL을 확인하세요.
+          not_jira: 이 URL의 서버가 Jira처럼 응답하지 않았습니다. URL을 확인하세요.
+          personal_access_token_missing: 개인 액세스 토큰이 입력되지 않았습니다.
+          ssl_error: Jira에 대한 보안 연결에 실패했습니다. Jira 인증서가 유효하고 OpenProject에서 신뢰할 수 있는지 확인하세요.
+          ssrf_blocked: Jira 호스트가 사설 IP 주소로 확인되어, OpenProject에서 차단합니다. Jira가 내부 네트워크에서 실행되는 경우 해당 IP 주소를 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 환경 변수에 추가하고 OpenProject를 다시 시작하세요.
+          timeout: Jira가 제때 응답하지 않았습니다. URL을 확인하고 OpenProject가 Jira 서버에 연결할 수 있는지 확인하세요.
+          unexpected_error: Jira가 OpenProject에서 예상하지 못한 방식으로 응답했습니다. URL이 Jira를 가리키는지 확인하세요.
+          unknown_version: OpenProject에서 Jira 버전을 확인할 수 없습니다. 가져오기가 예상대로 작동하지 않을 수 있습니다. 모든 책임은 사용자 본인에게 있습니다.
+          unreachable: Jira에 연결할 수 없습니다. URL을 확인하고 OpenProject가 Jira 서버에 연결할 수 있는지 확인하세요.
+          unsupported_version: Jira %{version} 버전은 지원되지 않는 버전입니다. 가져오기가 예상대로 작동하지 않을 수 있습니다. 모든 책임은 사용자 본인에게 있습니다.
+        form_values_checked: 양식의 값을 확인했습니다. 아직 저장되지 않았습니다.
+        last_check: '마지막 확인: %{datetime}'
+        not_checked: 아직 확인하지 않았습니다.
         server:
-          auth_method_supported: Authentication method
-          header: Jira server
-          reachable: Server reachable
-          responds_as_jira: Responds as Jira
-          version_supported: Supported version
-        title: Connection check
+          auth_method_supported: 인증 방법
+          header: Jira 서버
+          reachable: 서버 연결 가능
+          responds_as_jira: Jira로 응답합니다
+          version_supported: 지원되는 버전
+        title: 연결 확인
       description: 이 도구를 사용하여 Jira 인스턴스에서 데이터를 가져옵니다. 여러 Jira 호스트를 구성하고 가져오기 실행 각각에서 가져올 항목을 선택할 수 있습니다.
       errors:
         cannot_delete_with_imports: 기존 가져오기가 있는 Jira 호스트는 삭제할 수 없습니다
@@ -1620,33 +1620,33 @@ ko:
       form:
         auth_method:
           basic:
-            caption: Use basic auth if you are using a Jira Server version 8 or the instance is configured behind a proxy.
-            label: Basic auth
+            caption: Jira Server 버전 8을 사용 중이거나 인스턴스가 프록시 뒤에 구성되어 있는 경우 기본 인증을 사용하세요.
+            label: 기본 인증
           bearer:
-            caption: We recommend using this authentication method.
-            label: Personal access token (PAT)
+            caption: 이 인증 방법을 사용하는 것이 좋습니다.
+            label: 개인 액세스 토큰(PAT)
         button_add: 구성 추가
-        button_delete_basic_auth_password: Delete basic auth password
-        button_delete_personal_access_token: Delete PAT
+        button_delete_basic_auth_password: 기본 인증 비밀번호 삭제
+        button_delete_personal_access_token: PAT 삭제
         button_save: 구성 저장
-        button_test_connection: Test Connection
+        button_test_connection: 연결 테스트
         credential_requirements:
-          administrator: The user must be a Jira administrator.
-          project_member: The user must be a member of every Jira project you want to migrate.
-          title: Requirements for the Jira user behind the credentials
-        delete_basic_auth_password_confirm: Are you sure you want to delete the basic auth password? This will disable the Jira connection.
-        delete_personal_access_token_confirm: Are you sure you want to delete the personal access token (PAT)? This will disable the Jira connection.
-        exclude_resolution_fields_caption: You can exclude the resolution and resolution date fields from the import for this configuration.
+          administrator: 해당 사용자는 Jira 관리자여야 합니다.
+          project_member: 해당 사용자는 마이그레이션하려는 모든 Jira 프로젝트의 멤버여야 합니다.
+          title: 자격 증명에 연결된 Jira 사용자에 대한 요구 사항
+        delete_basic_auth_password_confirm: 기본 인증 비밀번호를 삭제하시겠습니까? 이렇게 하면 Jira 연결이 비활성화됩니다.
+        delete_personal_access_token_confirm: 개인 액세스 토큰(PAT)을 삭제하시겠습니까? 이렇게 하면 Jira 연결이 비활성화됩니다.
+        exclude_resolution_fields_caption: 이 구성에 대한 가져오기에서 해결 및 해결 날짜 필드를 제외할 수 있습니다.
         fields:
           basic_auth_password: 암호
           basic_auth_username: 사용자 이름
-          exclude_resolution_fields: Exclude resolution fields for this configuration
+          exclude_resolution_fields: 이 구성에 대해 해결 필드 제외
           name: 이름
-          personal_access_token: Personal access token (PAT)
+          personal_access_token: 개인 액세스 토큰(PAT)
           url: Jira 서버/데이터 센터 URL
         label_testing: 구성 테스트 중...
-        personal_access_token_caption: The token must belong to a Jira administrator.
-      personal_access_token_deleted: Personal access token (PAT) was successfully deleted.
+        personal_access_token_caption: 토큰은 Jira 관리자의 소유여야 합니다.
+      personal_access_token_deleted: 개인 액세스 토큰(PAT)이 삭제되었습니다.
       run:
         actions:
           button_edit: 실행 편집
@@ -1654,7 +1654,7 @@ ko:
         blank:
           description: 가져오기 실행을 만들어서 이 Jira 인스턴스에서 정보 가져오기를 시작하세요
           title: 가져오기 실행이 아직 설정되지 않음
-        connection_check_error: The connection check failed, so no data was fetched. Fix any failed checks shown in the side panel, then retry.
+        connection_check_error: 연결 확인에 실패하여 데이터를 가져오지 못했습니다. 사이드 패널에 표시된 실패한 확인 항목을 수정한 후 다시 시도하세요.
         history: 기록
         import_blocked_error: 다른 Jira 가져오기 실행이 현재 진행 중이거나 검토를 기다리는 중입니다. 새 가져오기를 시작하기 전에 완료하거나 되돌리세요.
         index:
@@ -1663,55 +1663,57 @@ ko:
           description: 가져오기를 실행할 때마다 다른 데이터 세트를 가져올 수 있습니다. 검토 모드에서 가져오기 실행은 직후에 실행 취소할 수 있지만 마무리한 후에는 실행 취소할 수 없습니다.
         jobs:
           JiraCreateCustomFieldsJob:
-            title: Create custom fields
+            title: 사용자 정의 필드 생성
           JiraCreateLabelsJob:
-            title: Create labels
+            title: 레이블 생성
           JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Create parent-child relations for '%{jira_project_name}'
+            title: "'%{jira_project_name}' 프로젝트의 상위-하위 관계 생성"
           JiraCreateProjectJob:
-            title: Create project '%{jira_project_name}'
+            title: "'%{jira_project_name}' 프로젝트 생성"
           JiraCreateProjectRoleJob:
-            title: Create 'JiraMember' project role
+            title: "'JiraMember' 프로젝트 역할 생성"
           JiraCreateProjectTimeEntriesJob:
-            title: Create time entries for '%{jira_project_name}'
+            title: "'%{jira_project_name}'의 시간 항목 생성"
           JiraCreateProjectVersionsJob:
-            title: Create versions for '%{jira_project_name}'
+            title: "'%{jira_project_name}'의 버전 생성"
           JiraCreateProjectWorkPackagesJob:
-            title: Create work packages for '%{jira_project_name}'
+            title: "'%{jira_project_name}'의 작업 패키지 생성"
           JiraCreateRelationsJob:
-            title: Create relations for '%{jira_project_name}'
+            title: "'%{jira_project_name}'의 관계 생성"
           JiraCreateSprintsJob:
             title: 스프린트 만들기
           JiraCreateUsersJob:
             title: 사용자 만들기
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
-            title: Download work package attachments for '%{jira_project_name}'
+            title: "'%{jira_project_name}'의 작업 패키지 첨부 파일 다운로드"
           JiraFetchCustomFieldJob:
-            title: Fetch custom fields
+            title: 사용자 정의 필드 가져오기
           JiraFetchIssueTypesJob:
-            title: Fetch issue types
+            title: 이슈 유형 가져오기
           JiraFetchPrioritiesJob:
-            title: Fetch priorities
+            title: 우선순위 가져오기
           JiraFetchProjectBoardsJob:
-            title: Fetch boards for project '%{jira_project_name}'
+            title: "'%{jira_project_name}' 프로젝트의 보드 가져오기"
           JiraFetchProjectIssuesJob:
-            title: Fetch issues for project '%{jira_project_name}'
+            title: "'%{jira_project_name}' 프로젝트의 이슈 가져오기"
           JiraFetchProjectVersionsJob:
-            title: Fetch versions for project '%{jira_project_name}'
+            title: "'%{jira_project_name}' 프로젝트의 버전 가져오기"
           JiraFetchProjectsJob:
-            title: Fetch projects
+            title: 프로젝트 가져오기
           JiraFetchSprintsJob:
-            title: Fetch sprints
+            title: 스프린트 가져오기
           JiraFetchStatusesJob:
-            title: Fetch statuses
+            title: 상태 가져오기
           JiraFetchUsersJob:
-            title: Fetch users
+            title: 사용자 가져오기
           JiraInstanceMetaDataJob:
-            title: Fetching instance meta data
+            title: 인스턴스 메타데이터를 가져오는 중
           JiraProjectsMetaDataJob:
-            title: Fetching meta data about selected projects
+            title: 선택한 프로젝트에 대한 메타데이터를 가져오는 중
           JiraRevertImportJob:
-            title: Reverting this Jira import run
+            title: 이 Jira 가져오기 실행을 되돌리는 중
         project_identifier_taken: '이미 사용된 식별자가 있는 프로젝트를 가져오려고 합니다: %{taken_identifier}. Jira에서 프로젝트 식별자를 업데이트한 후에 ''다시 시도''를 클릭하세요.'
         remove_error: 실행되는 동안에는 Jira 가져오기 실행을 제거할 수 없습니다
         side_panel:
@@ -1740,17 +1742,17 @@ ko:
         step_not_available: 현재 상태의 가져오기 실행에서는 이 작업을 사용할 수 없습니다.
         title: 가져오기 실행
         wizard:
-          application_trace: Application trace
+          application_trace: 애플리케이션 추적
           button_abort: 중단
           button_retry: 다시 시도
-          copy_application_trace: Copy application trace
-          copy_full_trace: Copy full trace
+          copy_application_trace: 애플리케이션 추적 복사
+          copy_full_trace: 전체 추적 복사
           finalize_dialog:
             confirm: 이 작업을 취소할 수 없음을 이해합니다.
             confirm_button: 이해함
             description: 승인된 후에는 이 가져오기를 더 이상 되돌릴 수 없습니다. 가져온 모든 데이터는 영구적으로 저장됩니다.
             title: 이 가져오기를 승인하시겠습니까?
-          full_trace: Full trace
+          full_trace: 전체 추적
           groups:
             configuration:
               title: 가져오기 구성
@@ -1767,11 +1769,11 @@ ko:
             issues:
               other: "%{count}개 이슈"
             jobs:
-              other: "%{count} jobs"
+              other: 작업 %{count}개
             projects:
               other: "%{count}개 프로젝트"
             resolutions:
-              other: "%{count} resolutions"
+              other: 해결 방식 %{count}개
             statuses:
               other: "%{count}개 상태"
             types:
@@ -1797,8 +1799,8 @@ ko:
               label_available_data: 가져올 데이터
               label_import_data: 현재 가져오는 중
               label_progress: 가져오기 진행 중...
-              label_resolution_statuses_explanation: Additional statuses combining status and resolution (e.g. "Done - Fixed")
-              label_sprint_explanation: Sprints that contain at least one issue
+              label_resolution_statuses_explanation: '상태와 해결 방식을 결합한 추가 상태(예: "완료 - 해결됨")'
+              label_sprint_explanation: 이슈가 하나 이상 포함된 스프린트
               label_users_import_explanation: 선택한 프로젝트에 참여하는 사용자(그룹 멤버십 포함됨)
               title: 데이터 가져오기
             fetch_data:
@@ -1833,17 +1835,17 @@ ko:
                   subtitle: 범위로 선택함
                 sprints:
                   label: 스프린트
-                  subtitle: With goals and work package assignments
+                  subtitle: 목표 및 작업 패키지 배정 포함
                 title: 데이터 가져옴
                 users_and_groups:
                   label: 사용자 및 그룹
-                  subtitle: Involved in imported projects
+                  subtitle: 가져온 프로젝트에 참여함
                 versions:
                   label: 버전
-                  subtitle: Of the imported projects
+                  subtitle: 가져온 프로젝트 중
                 work_packages:
                   label: 작업 패키지
-                  subtitle: With attachments and logged time
+                  subtitle: 첨부 파일 및 기록된 시간 포함
               title: 가져오기 실행 결과
             import_scope:
               button_continue: 계속
@@ -1855,22 +1857,22 @@ ko:
                 other: 범위로 선택된 %{count}개 프로젝트
               description: 호스트 Jira 인스턴스에서 가져온 사용 가능한 데이터에서 가져올 데이터를 선택합니다.
               elements:
-                configuration_mapping: Configuration & Mapping options
+                configuration_mapping: 구성 및 매핑 옵션
                 custom_fields: 사용자 지정 필드의 하위 집합
-                issue_details: Issue identifiers, description, history, comments and attachments
+                issue_details: 이슈 식별자, 설명, 기록, 댓글 및 첨부 파일
                 issues: 이슈
-                logged_time: Logged time
+                logged_time: 기록된 시간
                 permissions: 권한
-                plugin_migration: Plug-in migration
-                project_details: Project identifiers, description and versions
-                project_specific_custom_fields: Project-specific custom fields
+                plugin_migration: 플러그인 마이그레이션
+                project_details: 프로젝트 식별자, 설명 및 버전
+                project_specific_custom_fields: 프로젝트별 사용자 정의 필드
                 projects: 프로젝트
                 relations: 이슈 간의 관계
                 schemes: 스키마
-                security_level: Security Level
-                sprints: Sprints and sprint assignments
+                security_level: 보안 수준
+                sprints: 스프린트 및 스프린트 배정
                 users: 참여 사용자 및 그룹
-                workflow_migration: Workflow migration
+                workflow_migration: 워크플로 마이그레이션
                 workflows: 프로젝트 수준 워크플로
               label_coming_later: 추후 제공 예정
               label_coming_soon: 곧 제공 예정
@@ -1894,44 +1896,44 @@ ko:
           stages:
             '1':
               rest_line_text: ''
-              title: Fetch Jira configuration
+              title: Jira 구성 가져오기
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
-              title: Create relations
+              rest_line_text: 추가 %{projects_number}개 프로젝트의 관계 생성
+              title: 관계 생성
             '11':
-              rest_line_text: Creating time entries for %{projects_number} more projects
-              title: Create time entries
+              rest_line_text: 추가 %{projects_number}개 프로젝트의 시간 항목 생성
+              title: 시간 항목 생성
             '12':
-              rest_line_text: Downloading attachments for %{projects_number} more projects
-              title: Download attachments
+              rest_line_text: 추가 %{projects_number}개 프로젝트의 첨부 파일 다운로드
+              title: 첨부 파일 다운로드
             '2':
-              rest_line_text: Fetching issues, boards and versions for %{projects_number} more projects
-              title: Fetch project issues, boards and versions
+              rest_line_text: 추가 %{projects_number}개 프로젝트의 이슈, 보드 및 버전 가져오기
+              title: 프로젝트 이슈, 보드 및 버전 가져오기
             '3':
               rest_line_text: ''
-              title: Fetch users, sprints and custom fields
+              title: 사용자, 스프린트 및 사용자 정의 필드 가져오기
             '4':
               rest_line_text: ''
-              title: Create users, groups and memberships
+              title: 사용자, 그룹 및 멤버십 생성
             '5':
               rest_line_text: ''
-              title: Create roles and custom fields
+              title: 역할 및 사용자 정의 필드 생성
             '6':
-              rest_line_text: Creating %{projects_number} more projects
+              rest_line_text: 추가 %{projects_number}개 프로젝트 생성
               title: 프로젝트 만들기
             '7':
-              rest_line_text: Creating versions and sprints for %{projects_number} more projects
-              title: Create project versions and sprints
+              rest_line_text: 추가 %{projects_number}개 프로젝트의 버전 및 스프린트 생성
+              title: 프로젝트 버전 및 스프린트 생성
             '8':
-              rest_line_text: Creating work packages for %{projects_number} more projects
-              title: Create work packages
+              rest_line_text: 추가 %{projects_number}개 프로젝트의 작업 패키지 생성
+              title: 작업 패키지 생성
             '9':
-              rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
-              title: Create parent-child relations from subtasks
+              rest_line_text: 추가 %{projects_number}개 프로젝트의 하위 태스크에서 상위-하위 관계 생성
+              title: 하위 태스크에서 상위-하위 관계 생성
       test:
-        basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
-        basic_auth_username_invalid: Invalid basic auth username. Please check your credentials in the configuration.
-        personal_access_token_invalid: Invalid personal access token (PAT). Please check your credentials in the configuration.
+        basic_auth_password_invalid: 기본 인증 비밀번호가 올바르지 않습니다. 구성에서 자격 증명을 확인하세요.
+        basic_auth_username_invalid: 기본 인증 사용자 이름이 올바르지 않습니다. 구성에서 자격 증명을 확인하세요.
+        personal_access_token_invalid: 개인 액세스 토큰(PAT)이 올바르지 않습니다. 구성에서 자격 증명을 확인하세요.
       title: Jira Migrator
       user:
         unknown_name: 알 수 없음
@@ -1945,7 +1947,7 @@ ko:
         heading: 이 레이블을 삭제하시겠습니까?
         title: 이 레이블을 삭제하시겠습니까?
         usage_description_html:
-          other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
+          other: 이렇게 하면 <strong>%{name}</strong> 레이블을 현재 사용하는 작업 패키지 %{count}개에서 이 레이블이 제거됩니다. 그래도 삭제하시겠습니까?
       dialog_component:
         create_title: 레이블 만들기
         rename_label_title: Rename label
@@ -2008,8 +2010,8 @@ ko:
         title: 멤버십
     placeholder_users:
       index:
-        blank_description: No placeholder user matches the current filter.
-        blank_title: No placeholder users
+        blank_description: 현재 필터와 일치하는 플레이스홀더 사용자가 없습니다.
+        blank_title: 플레이스홀더 사용자 없음
     plugins:
       no_results_content_text: 자세한 내용은 통합 및 플러그인 페이지를 참조하세요.
       no_results_title_text: 현재 설치된 플러그인이 없습니다.
@@ -2099,36 +2101,36 @@ ko:
         move:
           error: 해당 섹션의 순서를 변경할 수 없습니다.
       push_notifications:
-        checking: Checking…
-        description: Users can choose to install a progressive web app (PWA) version of OpenProject on modern web browsers. If they do so, they are also able to receive native OS-level notifications for activity in OpenProject.
-        hosts_intro: 'OpenProject sends pushes to whichever push service each user''s browser subscribes through. The check below contacts the push services of the major browsers and every service an existing subscription uses:'
+        checking: 확인 중…
+        description: 사용자는 최신 웹 브라우저에서 OpenProject의 프로그레시브 웹 앱(PWA) 버전을 설치하도록 선택할 수 있습니다. 설치하면 OpenProject에서의 활동에 대해 네이티브 OS 수준 알림을 받을 수 있습니다.
+        hosts_intro: 'OpenProject는 각 사용자의 브라우저가 구독하는 푸시 서비스를 통해 푸시 알림을 전송합니다. 아래 확인 기능은 주요 브라우저의 푸시 서비스 및 기존 구독이 사용하는 모든 서비스에 연결합니다:'
         http_status: HTTP %{code}
-        key_managed_by_environment: The push signing key is supplied through the OPENPROJECT_WEB__PUSH__VAPID__PRIVATE__KEY environment variable. To renew it, change the variable.
-        key_renewed: The push signing key was renewed. Every device has to turn browser notifications on again.
-        key_unreadable: The push signing key could not be read. Renew it to restore browser notifications; every device then has to turn browser notifications on again.
-        reachable: Reachable
+        key_managed_by_environment: 푸시 서명 키는 OPENPROJECT_WEB__PUSH__VAPID__PRIVATE__KEY 환경 변수를 통해 제공됩니다. 키를 갱신하려면 해당 변수를 변경하세요.
+        key_renewed: 푸시 서명 키가 갱신되었습니다. 모든 기기에서 브라우저 알림을 다시 켜야 합니다.
+        key_unreadable: 푸시 서명 키를 읽을 수 없습니다. 브라우저 알림을 복원하려면 키를 갱신하세요. 갱신 후에는 모든 기기에서 브라우저 알림을 다시 켜야 합니다.
+        reachable: 연결 가능
         reasons:
-          connection: The connection failed
-          filtered: The request was blocked by SSRF protection
-          invalid_host: The host name is not valid
-          private_address: The host resolved to a private address
-          sample_unresolved: Sample host could not be resolved; result inconclusive
-          timeout: No response within %{seconds} seconds
-          tls: The TLS handshake failed
-          unresolved: The host name could not be resolved
-        renew_key: Renew keys
+          connection: 연결에 실패했습니다
+          filtered: SSRF 보호 기능에 의해 요청이 차단되었습니다
+          invalid_host: 호스트 이름이 유효하지 않습니다
+          private_address: 호스트가 사설 주소로 확인되었습니다
+          sample_unresolved: 샘플 호스트를 확인할 수 없습니다. 결과가 불확실합니다
+          timeout: "%{seconds}초 내 응답 없음"
+          tls: TLS 핸드셰이크에 실패했습니다
+          unresolved: 호스트 이름을 확인할 수 없습니다
+        renew_key: 키 갱신
         renew_key_dialog:
-          confirm_button: Renew key
-          confirmation: I understand that every device has to turn browser notifications on again.
+          confirm_button: 키 갱신
+          confirmation: 모든 기기에서 브라우저 알림을 다시 켜야 함을 이해합니다.
           description:
             one: 'OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: the one existing subscription is deleted, and every user has to turn browser notifications on again on each device.'
-            other: 'OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: %{count} subscriptions are deleted, and every user has to turn browser notifications on again on each device.'
-            zero: 'OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: no subscriptions exist yet, but every user has to turn browser notifications on again on each device.'
-          heading: Renew the push signing key?
-          title: Renew keys
-        unreachable: Unreachable
-        verify_reachability: Verify reachability
-        verify_reachability_description: To check for notifications, OpenProject sends a content-free wake-up push. The installed PWA then fetches the unread count over the user's session. The following push services see the subscription endpoint, this instance's address and public key and the time of each push.
+            other: OpenProject는 모든 브라우저 알림을 이 키(VAPID)로 서명하여 모든 브라우저의 푸시 서비스가 신뢰할 수 있도록 합니다. 새 키를 생성하면 모든 기기의 연결이 끊어집니다. 구독 %{count}건이 삭제되며, 모든 사용자가 각 기기에서 브라우저 알림을 다시 켜야 합니다.
+            zero: OpenProject는 모든 브라우저 알림을 이 키(VAPID)로 서명하여 모든 브라우저의 푸시 서비스가 신뢰할 수 있도록 합니다. 새 키를 생성하면 모든 기기의 연결이 끊어집니다. 아직 구독이 없지만 모든 사용자가 각 기기에서 브라우저 알림을 다시 켜야 합니다.
+          heading: 푸시 서명 키를 갱신하시겠습니까?
+          title: 키 갱신
+        unreachable: 연결할 수 없음
+        verify_reachability: 연결 가능 여부 확인
+        verify_reachability_description: 알림을 확인하기 위해 OpenProject는 내용이 없는 웨이크업 푸시를 보냅니다. 그런 다음 설치된 PWA가 사용자 세션을 통해 읽지 않은 항목 수를 가져옵니다. 다음 푸시 서비스에 구독 엔드포인트, 이 인스턴스의 주소 및 공개 키, 각 푸시의 시간이 노출됩니다.
       user_custom_field_sections:
         destroy:
           error: 해당 섹션을 삭제할 수 없습니다.
@@ -2206,45 +2208,45 @@ ko:
         success_banner: 작업 패키지 식별자 형식을 업데이트했습니다.
     text_actions:
       delete_dialog_component:
-        description: Users will no longer be able to run this action in the rich text editor.
-        heading: Are you sure you want to delete the action "%{label}"?
-        title: Delete action
+        description: 사용자는 서식 있는 텍스트 편집기에서 이 작업을 더 이상 실행할 수 없습니다.
+        heading: 정말 "%{label}" 작업을 삭제하시겠습니까?
+        title: 작업 삭제
       form:
-        injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
-        label_caption: This is the name that will be visible to users in the editor.
-        select_types: Select types
-        types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
-        usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
+        injects_type_template_caption: 선택하면 작업 패키지 유형의 설명 템플릿이 프롬프트에 자동으로 추가됩니다. 프롬프트에는 템플릿을 처리하는 방법에 대한 지침이 포함되어야 합니다.
+        label_caption: 편집기에서 사용자에게 표시될 이름입니다.
+        select_types: 유형 선택
+        types_caption: 이 작업을 사용할 수 있는 작업 패키지 유형을 추가합니다. 사용 가능한 모든 변형이 자동으로 포함됩니다.
+        usage_scope_caption: 이 작업이 표시되는 위치를 모든 위치(댓글, 위키 및 사용자 정의 필드 포함), 모든 작업 패키지 유형 또는 특정 작업 패키지 유형으로 제한할 수 있습니다.
       index:
-        description: The text assistant gives users LLM-powered actions to help them write, organize and review their work package description text. Here, you can create new actions using your own prompts and instructions.
-        label_add_action: Action
-        label_aria_add_action: Add action
-        section_title: Actions
+        description: 텍스트 어시스턴트는 사용자가 작업 패키지 설명 텍스트를 작성, 정리 및 검토하는 데 도움이 되는 LLM 기반 작업을 제공합니다. 여기에서 직접 프롬프트와 지침을 사용하여 새 작업을 만들 수 있습니다.
+        label_add_action: 작업
+        label_aria_add_action: 작업 추가
+        section_title: 작업
       index_component:
         blank_slate:
-          description: Add an action to see it here
-          title: No actions configured yet
-        disabled_warning: All text actions are disabled. The text editor will not show the text action options at all.
-        label_disable_all: Disable all
-        label_enable_all: Enable all
-        title: Action
+          description: 여기에 표시할 작업을 추가하세요
+          title: 아직 구성된 작업이 없습니다
+        disabled_warning: 모든 텍스트 작업이 비활성화되었습니다. 텍스트 편집기에 텍스트 작업 옵션이 전혀 표시되지 않습니다.
+        label_disable_all: 모두 비활성화
+        label_enable_all: 모두 활성화
+        title: 작업
       new:
-        title: New text action
+        title: 새 텍스트 작업
       row_component:
-        label_actions: Action menu
-        label_toggle: Toggle %{label}
+        label_actions: 작업 메뉴
+        label_toggle: "%{label} 전환"
         scope_specific_work_package_types:
-          other: "%{count} work package types"
+          other: 작업 패키지 유형 %{count}개
       usage_scopes:
-        all_work_package_types: All work package types
-        everywhere: Everywhere
-        specific_work_package_types: Specific work package types
+        all_work_package_types: 모든 작업 패키지 유형
+        everywhere: 모든 위치
+        specific_work_package_types: 특정 작업 패키지 유형
     workflows:
       blankslate:
         description: 상태를 추가하여 이 역할에 대한 워크플로 구성을 시작합니다
         linked_description: 이 유형은 상태 전환이 구성되지 않은 연결된 소스 유형의 워크플로를 재사용합니다
-        readonly_description: Select other roles to view configured transitions
-        readonly_title: No status transitions configured for the selected roles
+        readonly_description: 구성된 전환을 보려면 다른 역할을 선택하세요
+        readonly_title: 선택한 역할에 대해 구성된 상태 전환이 없습니다
         title: 구성된 상태 전환 없음
       leave_confirmation:
         description: 이 페이지를 나가려고 하는데, 저장되지 않은 변경 사항이 있습니다. 저장한 후에 계속하시겠습니까?
@@ -2252,19 +2254,19 @@ ko:
         save: 변경 사항을 저장하고 계속하기
         title: 변경 사항을 저장한 후에 계속하시겠습니까?
       read_only:
-        edit_action: Edit this workflow
-        text_html: 'Starting version 18.0, workflows are reusable objects that can be used across multiple types and variants. They can no longer be edited directly within a type. To make changes, either edit the original workflow or click on <strong>+ %{action}</strong> above to create a new one.
+        edit_action: 이 워크플로 편집
+        text_html: '버전 18.0부터 워크플로는 여러 유형 및 변형에서 사용할 수 있는 재사용 가능한 개체입니다. 더 이상 유형 내에서 직접 편집할 수 없습니다. 변경하려면 원본 워크플로를 편집하거나 위의 <strong>+ %{action}</strong> 항목을 클릭하여 새 워크플로를 생성하세요.
 
           '
-        title: Important changes
+        title: 중요 변경 사항
       role_selector:
         label: '역할: %{role}'
         no_role: 역할 선택
         roles:
           other: "%{count}개 역할 선택됨"
         title: 역할 선택
-        with_transitions: With transitions
-        without_transitions: Without transitions
+        with_transitions: 전환 포함
+        without_transitions: 전환 제외
       status_button: 상태
       statuses_dialog:
         caption: 이 유형과 연결하려는 상태를 추가하거나 제거하세요. 상태를 제거하면 연결된 워크플로도 삭제됩니다.
@@ -2291,10 +2293,10 @@ ko:
     text_transform:
       errors:
         connection_failed: AI 서비스에 연결할 수 없습니다.
-        context_too_long: The text is too long for the AI model. Shorten it and try again.
+        context_too_long: 이 텍스트는 AI 모델이 처리하기에는 너무 깁니다. 텍스트를 줄이고 다시 시도하세요.
         interrupted: Generating the text was interrupted before it finished.
-        not_available: The text assistant is not available.
-        rate_limited: The AI service is busy. Try again in a moment.
+        not_available: 텍스트 어시스턴트를 사용할 수 없습니다.
+        rate_limited: AI 서비스 사용량이 많습니다. 잠시 후 다시 시도하세요.
         timeout: AI 서비스가 제때 응답하지 않았습니다.
         upstream_error: AI 서비스가 오류를 반환했습니다.
       pane:
@@ -2302,16 +2304,16 @@ ko:
         close: 닫기
         copy: 복사
         discard: 취소
-        editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
-        failed_title: Generation failed
-        generating: Generating…
-        mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        editor_gone: 편집기가 더 이상 열려 있지 않아 텍스트를 바꿀 수 없습니다. 복사는 가능합니다.
+        failed_title: 생성 실패
+        generating: 생성 중…
+        mentions_converted: 의도치 않게 알림이 전송되는 것을 방지하기 위해 AI 제안의 새 멘션이 일반 텍스트로 변경되었습니다. 바꾸기 후 편집기에서 다시 멘션할 수 있습니다.
         replace: 바꾸기
-        request_failed: The request failed. Close the result and try again.
-        selection_gone: The selected text is no longer there, so it cannot be replaced. You can still copy it.
-        stopped_description: The response was blocked before it finished, so the partial text was discarded.
-        stopped_title: Generation stopped
-        title: AI result
+        request_failed: 요청에 실패했습니다. 결과를 닫고 다시 시도하세요.
+        selection_gone: 선택한 텍스트가 더 이상 존재하지 않아 바꿀 수 없습니다. 복사는 가능합니다.
+        stopped_description: 완료되기 전에 응답이 차단되어 부분 텍스트가 삭제되었습니다.
+        stopped_title: 생성 중지됨
+        title: AI 결과
         try_again: 다시 시도
   announcements:
     content: 콘텐츠
@@ -2322,7 +2324,7 @@ ko:
     deleted_by_admin: 격리된 '%{filename}'  파일이 관리자에 의해 삭제되었습니다.
     deleted_message: "'%{filename}' 파일에서 바이러스가 발견되었습니다. 이 파일은 삭제되었습니다."
     not_processed_yet_message: 아직 파일의 바이러스 검사가 수행되지 않았으므로 다운로드가 차단되었습니다. 나중에 다시 시도하세요.
-    overridden_by_admin: The quarantine for file '%{filename}' has been removed by %{user}. The file can now be accessed.
+    overridden_by_admin: "%{user} 님이 '%{filename}' 파일의 격리를 해제했습니다. 이제 파일에 액세스할 수 있습니다."
     quarantined_attachments:
       container: 컨테이너
       delete: 격리된 파일 삭제
@@ -2332,7 +2334,7 @@ ko:
   api_v3:
     attributes:
       category:
-        deprecated: 'Deprecated: this single-valued field is being replaced by `categories`. Read and write `categories` instead. While multiple categories is not enabled, `categories` accepts at most one value and must not be written together with `category` in the same request.'
+        deprecated: '지원 중단됨: 이 단일 값 필드는 `categories`로 대체됩니다. 대신 `categories`를 읽고 쓰세요. 다중 카테고리가 활성화되지 않은 동안에는 `categories`에 최대 하나의 값만 입력할 수 있으며, 동일한 요청에서 `category`와 함께 작성해서는 안 됩니다.'
       property: 속성
       version:
         deprecated: '사용 중단됨: 이 단일 값 필드는 `targetVersions`로 대체되고 있습니다. 대신 `targetVersions`를 읽고 쓰세요. 여러 버전이 활성화되지 않은 상태에서는 `targetVersions`에 하나의 값만 지정할 수 있으며, 동일한 요청에서 `version`과 함께 작성해서는 안 됩니다.'
@@ -2341,8 +2343,8 @@ ko:
         emoji_reactions_activity_type_not_supported: 이 활동 유형은 이모티콘 반응을 지원하지 않습니다.
         invalid_link: "'%{key}' 키 아래의 링크가 유효하지 않습니다."
         links_not_an_object: _links는 JSON 개체여야 합니다.
-        pdf_export_no_template_enabled: No PDF export template is enabled for the type of this work package.
-        pdf_export_template_not_enabled: The PDF export template '%{template}' is not enabled for the type of this work package.
+        pdf_export_no_template_enabled: 이 작업 패키지의 유형에 활성화된 PDF 내보내기 템플릿이 없습니다.
+        pdf_export_template_not_enabled: 이 작업 패키지 유형에는 '%{template}' PDF 내보내기 템플릿이 활성화되어 있지 않습니다.
       code_400: '잘못된 요청: %{message}'
       code_401: 접근하기 위해서 인증해야 합니다.
       code_401_wrong_credentials: 올바른 자격 증명을 제공하지 않았습니다.
@@ -2392,7 +2394,7 @@ ko:
       schema: 스키마
     undisclosed:
       ancestor: 숨겨짐 - 권한이 없어 상위 항목을 볼 수 없습니다.
-      budget: Undisclosed - The budget is invisible because of lacking permissions.
+      budget: 비공개 - 권한이 없으므로 예산을 볼 수 없습니다.
       definingProject: 숨겨짐 - 권한이 없어 프로젝트를 볼 수 없습니다.
       definingWorkspace: 숨겨짐 - 권한이 없으므로 워크스페이스를 볼 수 없습니다.
       parent: 숨겨짐 - 권한이 없어 부모를 볼 수 없습니다.
@@ -2451,7 +2453,7 @@ ko:
     groups: 그룹
     hexcode: 16진수 코드
     id: ID
-    inexistent: Inexistent
+    inexistent: 존재하지 않음
     is_default: 기본값
     is_for_all: 모든 프로젝트용
     issue: 작업 패키지
@@ -2478,7 +2480,7 @@ ko:
     public: 공용
     reason: 이유
     recipient: 수신자
-    reporter: Reporter
+    reporter: 보고자
     required: 필수
     responsible: 담당
     role: 역할
@@ -2514,7 +2516,7 @@ ko:
     work_package_id: 작업 패키지
   authentication:
     instructions:
-      additional_form_action_urls: 'Use this only if the login fails because the identity provider redirects the browser to other servers. Enter one URL per line, for example the address that the browser console shows as blocked. During the login, OpenProject allows redirects to the hosts of these URLs.
+      additional_form_action_urls: 'ID 제공자가 브라우저를 다른 서버로 리디렉션하여 로그인에 실패하는 경우에만 이 옵션을 사용하세요. 브라우저 콘솔에서 차단된 것으로 표시되는 주소 등을 한 줄에 URL 하나씩 입력하세요. 로그인하는 동안 OpenProject는 이러한 URL의 호스트로의 리디렉션을 허용합니다.
 
         '
     login_and_registration: 로그인 및 등록
@@ -2525,22 +2527,22 @@ ko:
         executing_user_value: "(실행 사용자에게 할당)"
       name: 작업
     conditions: 조건
-    edit: Edit automation %{name}
-    new: New automation
+    edit: 자동화 %{name} 편집
+    new: 새 자동화
     plural: 자동화
     summary:
-      if: If
+      if: 만약
       none: 없음
-      then: Then
+      then: 그러면
       title: 요약
-      when: When
-    trigger: Trigger
+      when: 언제
+    trigger: 트리거
     triggers:
       button:
-        button_label: Button label
-        label: Button press
-      more_coming: OpenProject will add more trigger types soon.
-      name: Triggers
+        button_label: 버튼 레이블
+        label: 버튼 누르기
+      more_coming: OpenProject에 곧 더 많은 트리거 유형이 추가될 예정입니다.
+      name: 트리거
   background_jobs:
     status:
       cancelled_due_to: '오류로 인해 작업이 취소되었습니다: %{message}'
@@ -2585,13 +2587,13 @@ ko:
   button_actions: 작업
   button_add: 추가
   button_add_comment: 댓글 달기
-  button_add_item_above: Add value above
-  button_add_item_below: Add value below
+  button_add_item_above: 위에 값 추가
+  button_add_item_below: 아래에 값 추가
   button_add_member: 멤버 추가
   button_add_menu_entry: 메뉴 항목 추가
   button_add_non_working_time: 휴가
   button_add_sub_item: 하위 항목 추가
-  button_add_sub_value: Add sub-value
+  button_add_sub_value: 하위 값 추가
   button_add_watcher: 주시자 추가
   button_all_filters: 모든 필터
   button_annotate: 주석 달기
@@ -2692,24 +2694,24 @@ ko:
       disabled_value: '"%{custom_field_name}" 특성은 이 계산된 값에 필요하지만 해당 프로젝트에 대해 비활성화되어 있습니다.'
       mathematical: 수학 공식으로 인해 오류가 발생했습니다. 프로젝트 계산 특성을 검토한 후 다시 시도하세요.
       missing_value: '"%{custom_field_name}" 특성은 이 계산된 값에 필요하지만 비어 있습니다.'
-      multi_value_list: The attribute "%{custom_field_name}" allows multiple values and can only be used within an aggregate function. Please review the formula for this Calculated value.
+      multi_value_list: '"%{custom_field_name}" 속성은 다중 값을 허용하며 집계 함수 내에서만 사용할 수 있습니다. 이 계산된 값의 수식을 검토해 주세요.'
       unknown: 알 수 없는 오류가 발생했습니다. 이 계산된 값의 공식을 검토해 주세요.
   colors:
     contrast:
-      background: Background
-      caption: Based on the WCAG AA minimum contrast ratio of 4.5:1 for normal text.
-      dark: Dark mode
-      description: These colors highlight information such as work package types and statuses in tables and backlogs. The previews show how your color looks when used as text or as a background in the standard light and dark themes.
-      fail: Fail
-      foreground: Foreground
-      light: Light mode
-      pass: Pass
-      ratio: Contrast ratio
-      sample: Sample text
-      text: Text
-      title: Contrast preview
-      used_as_background: Used as background
-      used_as_foreground: Used as foreground
+      background: 배경
+      caption: 일반 텍스트에 대한 WCAG AA 최소 대비율 4.5:1을 기준으로 합니다.
+      dark: 다크 모드
+      description: 이러한 색상은 테이블 및 백로그에서 작업 패키지 유형 및 상태와 같은 정보를 강조 표시합니다. 미리보기를 통해 표준 라이트 및 다크 테마에서 해당 색상을 텍스트 또는 배경으로 사용할 때 어떻게 표시되는지 확인할 수 있습니다.
+      fail: 실패
+      foreground: 전경
+      light: 라이트 모드
+      pass: 통과
+      ratio: 대비율
+      sample: 예시 텍스트
+      text: 텍스트
+      title: 대비 미리보기
+      used_as_background: 배경으로 사용 시
+      used_as_foreground: 전경으로 사용 시
       wcag_rule: WCAG 1.4.3
     edit:
       label_edit_color: 색상 편집
@@ -2738,7 +2740,7 @@ ko:
     failure_message: 동의에 실패했습니다. 계속할 수 없습니다.
     not_yet_consented: 사용자가 [구성된 동의 정보 텍스트](consent_settings)에 아직 동의하지 않았습니다. 다음에 로그인할 때 알림이 표시됩니다.
     text_update_consent_time: 사용자에게 다시 동의하도록 요구하려면 이 확인란을 선택합니다. 위의 동의 정보에 대한 법적 내용을 변경하는 경우에 사용합니다.
-    title: User consent
+    title: 사용자 동의
     update_consent_last_time: '동의에 대한 마지막 업데이트: %{update_time}'
     user_has_consented: 사용자가 [구성된 동의 정보 텍스트](consent_settings)에 동의했습니다.
   copy_project:
@@ -2754,9 +2756,9 @@ ko:
     text:
       failed: 프로젝트 "%{source_project_name}"을(를) 프로젝트 "%{target_project_name}"에 복사할 수 없습니다.
       succeeded: 프로젝트 "%{source_project_name}"을(를) 프로젝트 "%{target_project_name}"에 복사했습니다.
-    title: Duplicate project "%{source_project_name}"
+    title: '"%{source_project_name}" 프로젝트 복제'
     x_objects_of_this_type:
-      one: "%{count} object of this type"
+      one: 이 유형의 객체가 %{count}개 있습니다
       other: 이 유형의 객체가 %{count}개 있습니다
       zero: 이 유형의 객체가 없습니다
   create_portfolio:
@@ -2796,80 +2798,80 @@ ko:
     admin:
       hierarchy:
         subitems:
-          one: "%{count} sub-value"
-          other: "%{count} sub-values"
-          zero: no sub-values
+          one: 하위 값 %{count}개
+          other: 하위 값 %{count}개
+          zero: 하위 값 없음
       items:
-        actions: Value actions
+        actions: 값 작업
         blankslate:
           item:
-            description: Add values to this list to create sub-values inside another one
-            title: This value doesn't have any hierarchy level below
+            description: 다른 값 내에 하위 값을 만들려면 이 목록에 값을 추가하세요
+            title: 이 값에는 하위 계층 구조 수준이 없습니다
           project_item:
-            description: This value belongs to the project %{project}. It cannot have global sub-values. Sub-values can only be added in the [project administration](project_administration).
+            description: 이 값은 %{project} 프로젝트에 속해 있습니다. 글로벌 하위 값을 가질 수 없습니다. 하위 값은 [프로젝트 관리](project_administration)에서만 추가할 수 있습니다.
           root:
-            description: Start by adding values to the custom field of type hierarchy. Each value can be used to create a hierarchy below it. To navigate and create sub-values inside a hierarchy click on the created value.
-            title: Your list of values is empty
+            description: 계층 구조 유형의 사용자 정의 필드에 값을 추가하여 시작하세요. 각 값을 사용하여 그 아래에 계층 구조를 만들 수 있습니다. 계층 구조 내에서 이동하고 하위 값을 만들려면 생성된 값을 클릭하세요.
+            title: 값 목록이 비어 있습니다
         delete_dialog:
-          description: This action will irreversibly remove the value and all its sub-values. Any assigned values will be permanently deleted. If this field is required, removing values may cause existing work packages to become invalid.
-          heading: Delete custom field value?
-          title: Delete custom field value
+          description: 이 작업을 수행하면 해당 값과 모든 하위 값이 제거되며 되돌릴 수 없습니다. 배정된 모든 값이 영구적으로 삭제됩니다. 이 필드가 필수인 경우 값을 제거하면 기존 작업 패키지가 무효하게 될 수 있습니다.
+          heading: 사용자 정의 필드 값을 삭제하시겠습니까?
+          title: 사용자 정의 필드 값 삭제
         placeholder:
-          label: Value label
+          label: 값 레이블
           short: 짧은 이름
           weight: 가중치
       notice:
-        remember_items_and_projects: Remember to set values for this custom field, and to make sure it is used in at least one project.
+        remember_items_and_projects: 이 사용자 정의 필드의 값을 설정하고, 하나 이상의 프로젝트에서 사용되는지 확인하세요.
       projects:
-        additional_values_disabled_notice: Project admins can no longer add values to this custom field. Existing project-specific values stay available.
-        additional_values_disabled_project_notice: Project admins can no longer add values to this custom field. However, existing project-specific values stay available.
-        available_values: Available values
-        configure: Configure project-specific values for %{project}
+        additional_values_disabled_notice: 프로젝트 관리자는 더 이상 이 사용자 정의 필드에 값을 추가할 수 없습니다. 기존의 프로젝트별 값은 계속 사용할 수 있습니다.
+        additional_values_disabled_project_notice: 프로젝트 관리자는 더 이상 이 사용자 정의 필드에 값을 추가할 수 없습니다. 하지만 기존의 프로젝트별 값은 계속 사용할 수 있습니다.
+        available_values: 사용 가능한 값
+        configure: "%{project}의 프로젝트별 값 구성"
         delete_value_dialog:
-          description: This action will irreversibly remove the value from %{project}. Any assigned values will be permanently deleted.
-          heading: Delete project-specific value?
-          title: Delete project-specific value
+          description: 이 작업은 %{project}에서 값을 제거하며 되돌릴 수 없습니다. 배정된 모든 값이 영구적으로 삭제됩니다.
+          heading: 프로젝트별 값을 삭제하시겠습니까?
+          title: 프로젝트별 값 삭제
         disable_all: 모두 비활성화
-        edit_value: Edit value
-        editing_values_notice_html: You are editing the values of <strong>%{custom_field}</strong> in [%{project}](project_url).
-        editing_values_project_admins_notice: Project admins of this project can change these values too.
+        edit_value: 값 편집
+        editing_values_notice_html: "[%{project}](project_url)에서 <strong>%{custom_field}</strong> 필드의 값을 편집하고 있습니다."
+        editing_values_project_admins_notice: 이 프로젝트의 프로젝트 관리자도 이러한 값을 변경할 수 있습니다.
         empty_state:
-          description: Add this custom field to the form of a type that is used in a project.
-          title: No project uses this custom field
+          description: 프로젝트에서 사용되는 유형의 양식에 이 사용자 정의 필드를 추가하세요.
+          title: 이 사용자 정의 필드를 사용하는 프로젝트 없음
         enable_all: 모두 활성화
         enabled_values:
           all: 모두
           none: 없음
-          some: "%{count} of %{total}"
+          some: "%{count}/%{total}"
         filter: 텍스트로 필터링
         filter_no_results:
-          description: Change the filters to see more projects.
-          title: No projects match this filter
-        global_values_column: Global values
-        make_available_to_all_projects: Make available to all projects
-        make_available_to_all_projects_confirm: Make “%{value}” available to all projects?
-        new_value: Value
-        project_admins_manage_notice: Project admins can manage the values of this custom field in their projects. You can review and adjust any project below.
-        project_specific_values_column: Project-specific values
+          description: 더 많은 프로젝트를 보려면 필터를 변경하세요.
+          title: 이 필터와 일치하는 프로젝트가 없습니다
+        global_values_column: 글로벌 값
+        make_available_to_all_projects: 모든 프로젝트에서 사용 가능하도록 설정
+        make_available_to_all_projects_confirm: 모든 프로젝트에서 “%{value}” 값을 사용할 수 있도록 설정하시겠습니까?
+        new_value: 값
+        project_admins_manage_notice: 프로젝트 관리자는 해당 프로젝트에서 이 사용자 정의 필드의 값을 관리할 수 있습니다. 아래에서 원하는 프로젝트를 검토하고 조정할 수 있습니다.
+        project_specific_values_column: 프로젝트별 값
         quick_filter:
           all: 모든 프로젝트
-          with_project_specific_values: With project-specific values
-        required_value_notice: Cannot be disabled because a child project-specific value is enabled
-        types_column: Displayed in type
-        value_actions: Value actions
+          with_project_specific_values: 프로젝트별 값 포함
+        required_value_notice: 하위 프로젝트별 값이 활성화되어 있어 비활성화할 수 없습니다
+        types_column: 표시되는 유형
+        value_actions: 값 작업
         value_dialog:
-          edit_title: Edit value
-          name: Name
-          name_caption_html: Only available in <strong>%{project}</strong>.
-          parent: Add to parent
-          short_caption: Optionally pick a shorter name or code for this value.
-          title: Add project-specific value
-          title_with_parent: Add project-specific value to “%{parent}”
-          top_level: Top level
-          weight_caption: Each value has a weight associated with it.
+          edit_title: 값 편집
+          name: 이름
+          name_caption_html: "<strong>%{project}</strong>에서만 사용할 수 있습니다."
+          parent: 상위 항목에 추가
+          short_caption: 선택적으로 이 값에 더 짧은 이름이나 코드를 지정할 수 있습니다.
+          title: 프로젝트별 값 추가
+          title_with_parent: "“%{parent}”에 프로젝트별 값 추가"
+          top_level: 최상위 수준
+          weight_caption: 각 값에는 연결된 가중치가 있습니다.
         values_empty_state:
-          description: Add values to this custom field to choose which of them are available in this project.
-          title: This custom field has no values yet
+          description: 이 프로젝트에서 사용할 수 있는 값을 선택하려면 이 사용자 정의 필드에 값을 추가하세요.
+          title: 이 사용자 정의 필드에 아직 값이 없습니다
       role_assignment:
         description: 이 프로젝트에서 해당 사용자의 원래 역할에 관계없이 이 프로젝트 특성에 할당된 모든 사용자에게 특정 프로젝트 역할을 자동으로 부여할 수 있습니다.
         dialog:
@@ -2892,14 +2894,14 @@ ko:
         warning: 아래에서 선택한 역할에 따라 이 프로젝트 특성에 할당된 사용자는 새 멤버를 추가하고 해당 역할을 승격하는 기능을 포함하여 이전보다 훨씬 더 많은 권한을 갖게 될 수 있습니다.
     calculated_field_not_editable: 편집할 수 없는 특성입니다. 이 값은 자동으로 계산됩니다.
     confirm_destroy_option: '옵션을 삭제하면 모든 해당 항목(예: 작업 패키지 내 모든 항목)이 삭제됩니다. 그래도 삭제하시겠습니까?'
-    contained_in: Contained in
+    contained_in: 포함 위치
     enabled_in_project: 프로젝트에 사용 가능함.
     instructions:
       admin_only:
         all: 이 사용자 지정 필드를 관리자에게만 표시하려면 선택합니다. 관리자 권한이 없는 사용자는 이 특성을 보거나 편집할 수 없습니다.
         project: 이 특성을 관리자에게만 표시하려면 선택합니다. 관리자 권한이 없는 사용자는 이 특성을 보거나 편집할 수 없습니다.
       formula:
-        project: Add numeric values or type / to search for an attribute, operator, function or other token. See the [formula syntax documentation](docs_url) for reference.
+        project: 숫자 값을 추가하거나 /를 입력하여 속성, 연산자, 함수 또는 기타 토큰을 검색하세요. 자세한 내용은 [수식 구문 문서](docs_url)를 참조하세요.
       has_comment:
         project: 사용자가 프로젝트 개요에서 값을 선택할 때 프로젝트 특성과 관련된 코멘트를 추가할 수 있습니다.
       is_filter:
@@ -2937,33 +2939,33 @@ ko:
     no_results_title_text: 사용자 필드가 없습니다.
     no_role_assigment: 역할 할당 없음
     overview:
-      description: 'In OpenProject, you can add custom fields to work packages, user profiles and even time log entries. These settings have been moved to their respective sections:'
-      heading: Settings moved
+      description: 'OpenProject에서는 작업 패키지, 사용자 프로필 및 시간 기록 항목에도 사용자 정의 필드를 추가할 수 있습니다. 해당 설정은 각각의 섹션으로 이동되었습니다:'
+      heading: 설정 이동됨
     placeholder_version_select: 먼저 작업 패키지 또는 프로젝트를 선택해야 합니다
     project_specific_values:
       all:
-        caption: All projects will show the same list of values for this custom field
-        label: All values will be available in all projects
+        caption: 모든 프로젝트에 이 사용자 정의 필드에 대한 동일한 값 목록이 표시됩니다
+        label: 모든 값을 모든 프로젝트에서 사용할 수 있습니다
       allow:
-        caption_html: By default, no values will be available to any project. Projects using this custom field will <strong>only</strong> show values you manually activate for each in the Projects tab.
-        label: 'Allow filter: Manually choose which values to activate for each project'
+        caption_html: 기본적으로 어떤 프로젝트에서도 값을 사용할 수 없습니다. 이 사용자 정의 필드를 사용하는 프로젝트는 사용자가 프로젝트 탭에서 각각 수동으로 활성화한 값<strong>만</strong> 표시합니다.
+        label: '필터 허용: 각 프로젝트별로 활성화할 값을 수동으로 선택'
       block:
-        caption: By default, all values will be available to all projects, but you can manually deactivate specific values for individual projects.
-        label: 'Block filter: Manually choose which values to deactivate for each project'
-      label: Project-specific
-      label_with_project: 'Project-specific: %{project}'
+        caption: 기본적으로 모든 값을 모든 프로젝트에서 사용할 수 있지만 개별 프로젝트에 대해 특정 값을 수동으로 비활성화할 수 있습니다.
+        label: '필터 차단: 각 프로젝트별로 비활성화할 값을 수동으로 선택'
+      label: 프로젝트별
+      label_with_project: '프로젝트별: %{project}'
       project_admins:
-        additional_values_caption: Added values are only available in the project they were created in. You can make them available to all projects later.
+        additional_values_caption: 추가된 값은 생성된 프로젝트에서만 사용할 수 있습니다. 나중에 모든 프로젝트에서 사용할 수 있도록 설정할 수 있습니다.
         remaining_values_count:
-          other: "%{count} project-specific values"
+          other: 프로젝트별 값 %{count}개
         remaining_values_warning:
-          other: "%{count} projects already have %{values}. They remain available in those projects but project admins can no longer add new ones unless ‘%{setting}’ is checked."
-        value_management_caption: Project admins can enable or disable certain values for their project. All global values will be visible to them.
+          other: 이미 %{count}개 프로젝트에 %{values} 값이 있습니다. 해당 프로젝트에서는 계속 사용할 수 있지만, ‘%{setting}’ 설정을 선택하지 않으면 프로젝트 관리자가 더 이상 새 값을 추가할 수 없습니다.
+        value_management_caption: 프로젝트 관리자는 해당 프로젝트에 대해 특정 값을 활성화하거나 비활성화할 수 있습니다. 모든 글로벌 값은 관리자에게 표시됩니다.
       switch_warning:
-        all: All values will be available in all projects.
-        allow: No values will be available to any project unless you manually activate them in each project individually.
-        block: All values will be available in all projects unless you manually deactivate them in individual projects.
-      value_with_project: "%{value} (%{project})"
+        all: 모든 프로젝트에서 모든 값을 사용할 수 있습니다.
+        allow: 각 프로젝트에서 개별적으로 직접 활성화하지 않는 한 어떤 프로젝트에서도 값을 사용할 수 없습니다.
+        block: 개별 프로젝트에서 직접 비활성화하지 않는 한 모든 프로젝트에서 모든 값을 사용할 수 있습니다.
+      value_with_project: "%{value}(%{project})"
     reorder_alphabetical: 알파벳순으로 값 재정렬
     reorder_confirmation: '경고: 사용 가능한 값의 현재 순서 및 저장되지 않은 모든 값이 손실됩니다. 계속하시겠습니까?'
     semantic_keys:
@@ -2972,24 +2974,24 @@ ko:
     show:
       columns:
         form: 양식
-        type_or_variant: Type or variant
+        type_or_variant: 유형 또는 변형
       forms:
         blank_slate:
-          description: This custom field is not part of any form yet.
-          filtered_description: No form matches the current filter.
-          filtered_title: No matching forms
-          title: No forms
-        filter_placeholder: Filter by form name or description…
+          description: 이 사용자 정의 필드는 아직 어떤 양식에도 포함되어 있지 않습니다.
+          filtered_description: 현재 필터와 일치하는 양식이 없습니다.
+          filtered_title: 일치하는 양식 없음
+          title: 양식 없음
+        filter_placeholder: 양식 이름 또는 설명으로 필터링…
       tabs:
-        forms: Forms
-        types_and_variants: Types and variants
+        forms: 양식
+        types_and_variants: 유형 및 변형
       types_and_variants:
         blank_slate:
-          description: No type or variant shows this custom field yet.
-          filtered_description: No type or variant matches the current filters.
-          filtered_title: No matching types or variants
-          title: No types or variants
-        filter_placeholder: Filter by type or variant name…
+          description: 이 사용자 정의 필드를 표시하는 유형 또는 변형이 아직 없습니다.
+          filtered_description: 현재 필터와 일치하는 유형 또는 변형이 없습니다.
+          filtered_title: 일치하는 유형 또는 변형 없음
+          title: 유형 또는 변형 없음
+        filter_placeholder: 유형 또는 변형 이름으로 필터링…
     text_add_new_custom_field: '프로젝트에 새 사용자 지정 필드를 추가하려면 먼저 해당 필드를 만들어야 합니다. 그래야 이 프로젝트에 해당 필드를 추가할 수 있습니다.
 
       '
@@ -3238,18 +3240,18 @@ ko:
       portfolio_management: 포트폴리오 관리
       project_creation_wizard: 프로젝트 시작 요청
       project_list_sharing: 프로젝트 목록 공유
-      project_specific_list_values: Project-specific values for custom fields
+      project_specific_list_values: 사용자 정의 필드의 프로젝트별 값
       readonly_work_packages: 읽기 전용 작업 패키지
       scim_api: SCIM 서버 API
       sso_auth_providers: Single Sign-On
       team_planner_view: 팀 플래너 보기
-      text_assistant: Text assistant
+      text_assistant: 텍스트 어시스턴트
       virus_scanning: 바이러스 백신 검사
-      weighted_item_lists: Weighted lists
+      weighted_item_lists: 가중치 적용 목록
       work_package_query_relation_columns: 작업 패키지 쿼리 관계 열
       work_package_sharing: 외부 사용자와 작업 패키지 공유
       work_package_subject_generation: 작업 패키지 제목 생성
-      xwiki_integration: XWiki Integration
+      xwiki_integration: XWiki 연동
     teaser:
       description_html: 모든 %{trial_plan} 기능에 액세스할 수 있습니다.
       title:
@@ -3345,7 +3347,7 @@ ko:
       project_list_sharing:
         description: 개별 사용자와 프로젝트 목록을 공유합니다.
       project_specific_list_values:
-        description: Select which values of a list should be visible in individual projects.
+        description: 개별 프로젝트에 표시할 목록 값을 선택합니다.
       readonly_work_packages:
         description: 특정 상태의 작업 패키지를 읽기 전용으로 표시합니다.
       scim_api:
@@ -3355,15 +3357,15 @@ ko:
         description: 기존 ID 시스템에서 원활하게 액세스하고 통합할 수 있도록 SAML 또는 OpenID Connect를 사용하여 외부 SSO 공급자를 통해 사용자가 로그인할 수 있게 합니다.
         title: SSO(Single Sign-On)
       text_actions:
-        description: Proofread, rewrite and structure text with AI, right where you write. Use the built-in actions or add your own.
-        title: Text assistant
+        description: 작성하는 위치에서 바로 AI를 통해 텍스트를 교정하고, 다시 작성하고, 구조화하세요. 기본 제공 작업을 사용하거나 직접 추가할 수 있습니다.
+        title: 텍스트 어시스턴트
       title: Enterprise 추가 기능
       trial_text: 이 기능은 활성 Enterprise 평가판에 포함되어 있습니다.
       unlimited: 무제한
       virus_scanning:
         description: OpenProject에서 업로드된 파일은 바이러스 검사를 수행한 후에 다른 사용자가 액세스해야 합니다.
       weighted_item_lists:
-        description: Weighted lists allow you to create a list with underlying numeric values associated.
+        description: 가중치 적용 목록을 사용하면 기본 숫자 값과 연결된 목록을 생성할 수 있습니다.
       work_package_sharing:
         description: 프로젝트 멤버가 아닌 사용자와 작업 패키지를 공유합니다.
       work_package_subject_generation:
@@ -3425,7 +3427,7 @@ ko:
   error_no_default_work_package_status: 기본 작업 패키지 상태가 정의되지 않았습니다. 구성을 확인하세요("관리 -> 작업 패키지 상태"로 이동).
   error_no_type_in_project: 이 프로젝트에 유형이 연결되어 있지 않습니다. 프로젝트 설정을 확인하세요.
   error_omniauth_invalid_auth: ID 공급자로부터 반환된 인증 정보가 잘못되었습니다. 관리자에게 문의하여 추가적인 도움을 받으세요.
-  error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
+  error_omniauth_provider_incomplete: 해당 로그인 방법이 완전히 설정되지 않아 지금은 %{provider} 계정으로 로그인할 수 없습니다. 관리자에게 문의해 주세요.
   error_omniauth_registration_timed_out: 외부 인증 공급자를 통한 등록이 시간 초과되었습니다. 다시 시도하세요.
   error_password_change_failed: 암호를 변경하려는 중에 오류가 발생했습니다.
   error_pdf_date_range_too_long: 선택한 작업 패키지 날짜 범위는 허용되는 PDF 내보내기 제한을 초과합니다. 범위를 최대 %{years}년으로 좁혀주세요.
@@ -3595,142 +3597,142 @@ ko:
     button: 양식
     change:
       select:
-        caption: The type shows its work packages with the attribute groups of the form you pick here.
+        caption: 해당 유형은 여기서 선택한 양식의 속성 그룹에 따라 작업 패키지를 표시합니다.
         label: 양식
-        placeholder: Select a form…
-      title: Change form
+        placeholder: 양식 선택…
+      title: 양식 변경
     default:
       label: 기본
       mark: 기본값으로 표시
-      marked: "%{name} is now the default form. New types use it."
-      name: Default form
+      marked: 이제 %{name} 양식이 기본 형식입니다. 새 유형에서는 이 형식을 사용합니다.
+      name: 기본 양식
     form:
       copy_from:
-        caption: The new form starts with a copy of that form's attribute groups.
-        label: Copy from
-        placeholder: Select a form…
-      copy_title: Copy form %{name}
+        caption: 새 양식은 해당 양식의 속성 그룹 복사본으로 시작됩니다.
+        label: 복사 원본
+        placeholder: 양식 선택…
+      copy_title: "%{name} 양식 복사"
       description:
-        caption: Add a short description about where and how will this form be used.
+        caption: 이 양식이 어디에서 어떻게 사용되는지에 대한 간단한 설명을 추가합니다.
         label: 설명
-      edit_title: Edit form
+      edit_title: 양식 편집
       name:
-        caption: Pick a name that will let you identify this form later in other places.
-        label: Form name
-      save_title: Save form
+        caption: 나중에 다른 위치에서도 이 양식을 알아볼 수 있는 이름을 선택하세요.
+        label: 양식 이름
+      save_title: 양식 저장
     index:
       actions:
-        create: Form
-        edit: Edit form
-        menu: Actions for %{name}
-        rename: Edit name and description
+        create: 양식
+        edit: 양식 편집
+        menu: "%{name} 관련 작업"
+        rename: 이름 및 설명 편집
       blank_slate:
-        description: Create a form to define the attribute groups a type or variant shows on its work packages.
-        filtered_description: No form matches the current filters.
-        filtered_title: No matching forms
-        title: No forms
+        description: 양식을 생성하여 유형 또는 변형이 작업 패키지에 표시하는 속성 그룹을 정의하세요.
+        filtered_description: 현재 필터와 일치하는 양식이 없습니다.
+        filtered_title: 일치하는 양식 없음
+        title: 양식 없음
       columns:
-        name: Form name
+        name: 양식 이름
         projects: 프로젝트
-        types_and_variants: Types and variants
-      description: Every named work package form in this instance, with the types and variants using it.
+        types_and_variants: 유형 및 변형
+      description: 이 인스턴스의 명명된 모든 작업 패키지 양식과 이 양식을 사용하는 유형 및 변형입니다.
       filters:
         name: 양식
-        name_placeholder: Filter by form name or description…
-        projects_placeholder: Filter projects…
+        name_placeholder: 양식 이름 또는 설명으로 필터링…
+        projects_placeholder: 프로젝트 필터링…
       projects_count:
         other: "%{count}개 프로젝트"
-      types_and_variants_count: "%{types} (including %{variants})"
+      types_and_variants_count: "%{types}(%{variants} 포함)"
       types_count:
         other: "%{count}개 유형"
       variants_count:
         other: "%{count}개 변형"
     name:
       fallback: 양식
-      implicit: "%{name} form"
+      implicit: "%{name} 양식"
     selector:
-      default: "(Default)"
+      default: "(기본값)"
       prefix: 양식
-      same_as_type: "(same as type)"
-      title: Select form
+      same_as_type: "(유형과 동일)"
+      title: 양식 선택
     start:
       copy:
-        caption: Start with an existing form, change it as you wish and save it as a new form.
-        label: Start with a copy of an existing form
-        missing: Select the form to copy, or start from scratch instead.
-      label: Starting point
+        caption: 기존 양식으로 시작하여 원하는 대로 변경한 후 새 양식으로 저장하세요.
+        label: 기존 양식의 복사본으로 시작
+        missing: 복사할 양식을 선택하거나 처음부터 새로 시작하세요.
+      label: 시작 지점
       scratch:
-        caption: Start with the default attribute groups and arrange them yourself.
-        label: Start from scratch
-      title: Configure a new form
+        caption: 기본 속성 그룹으로 시작하여 직접 정렬하세요.
+        label: 처음부터 시작
+      title: 새 양식 구성
     tab:
       read_only:
-        edit_action: Edit this form
-        text_html: 'Starting version 18.0, forms are reusable objects that can be used across multiple types and variants. They can no longer be edited directly within a type. To make changes, either edit the original form or click on <strong>+ Form</strong> above to create a new one.
+        edit_action: 이 양식 편집
+        text_html: '18.0 버전부터 양식은 여러 유형 및 변형에서 사용할 수 있는 재사용 가능한 개체입니다. 더 이상 유형 내에서 직접 편집할 수 없습니다. 변경하려면 원본 양식을 편집하거나 위의 <strong>+ 양식</strong>을 클릭하여 새 양식을 만드세요.
 
           '
-        title: Important changes
+        title: 중요 변경 사항
     usage:
       dialog:
         button: 종속 유형 보기
-        caption_html: The form %{name} is used in the following types and variants.
-        title: Form used in types
-        variant_of: Variant of %{type}
-        variant_of_html: Variant of %{type}
+        caption_html: "%{name} 양식이 다음 유형 및 변형에서 사용됩니다."
+        title: 유형에 사용된 양식
+        variant_of: "%{type}의 변형"
+        variant_of_html: "%{type}의 변형"
         variants: 변형
-      unused: No type or variant uses this form yet.
+      unused: 아직 이 양식을 사용하는 유형이나 변형이 없습니다.
       used_by_types:
-        other: This form is used by %{count} types. Changes apply to all of them.
+        other: 이 양식은 %{count}개 유형에서 사용 중입니다. 변경 사항은 모두에 적용됩니다.
       used_by_variants:
-        other: This form is used by %{count} types and variants. Changes apply to all of them.
+        other: 이 양식은 %{count}개 유형 및 변형에서 사용 중입니다. 변경 사항은 모두에 적용됩니다.
     wizard:
       choice:
         existing:
-          caption: Use an existing form for this type with a pre-defined set of attribute groups.
-          label: Use an existing form
+          caption: 미리 정의된 속성 그룹 세트가 있는 기존 양식을 이 유형에 사용합니다.
+          label: 기존 양식 사용
         new:
-          caption: Manually define a new set of sections and fields to display for this variant.
-          label: Configure a new form
+          caption: 이 변형에 표시할 새 섹션 및 필드 집합을 수동으로 정의합니다.
+          label: 새 양식 구성
   forums:
     index:
-      could_not_be_moved: Forum could not be moved.
-      forum_actions: Forum actions
-      no_results_title_text: There are currently no forums.
+      could_not_be_moved: 포럼을 이동할 수 없습니다.
+      forum_actions: 포럼 작업
+      no_results_title_text: 포럼이 현재 없습니다.
     show:
-      last_reply: Last reply
-      new_topic: New topic
-      no_results_title_text: No topics yet
+      last_reply: 최근 답글
+      new_topic: 새 주제
+      no_results_title_text: 아직 주제 없음
       sort:
-        fewest_replies: Fewest replies
-        most_replies: Most replies
-        newest: Newest
-        oldest: Oldest
-        oldest_activity: Oldest activity
-        recent_activity: Recent activity
-      topic: Topic
+        fewest_replies: 답글 적은 순
+        most_replies: 답글 많은 순
+        newest: 최신순
+        oldest: 오래된 순
+        oldest_activity: 오래된 활동 순
+        recent_activity: 최근 활동 순
+      topic: 주제
     topic:
-      accept_as_solution: Accept as solution
-      accepted_solution: Accepted solution
+      accept_as_solution: 해결 방법으로 채택
+      accepted_solution: 채택된 해결 방법
       accepted_solutions_banner:
-        other: 'Accepted solutions:'
+        other: '채택된 해결 방법:'
       add_work_package: 새 작업 패키지 추가
-      edit_message: Edit message
+      edit_message: 메시지 편집
       gap:
         load_previous:
-          other: Load previous %{count} replies
-        load_previous_page: Load previous %{count} replies (out of %{total})
-      message_actions: Message actions
+          other: 이전 답글 %{count}개 로드
+        load_previous_page: 이전 답글 %{count}개 로드(총 %{total}개 중)
+      message_actions: 메시지 작업
       participants:
-        other: "%{count} participants"
-      quote_message: Quote message
-      remove_as_solution: Remove as solution
+        other: 참여자 %{count}명
+      quote_message: 메시지 인용
+      remove_as_solution: 해결 방법 채택 취소
       replies:
         one: 1 reply
-        other: "%{count} replies"
-        zero: No replies yet
-      started_html: Started %{time}
-      view_work_package: View %{id}
-      with_accepted_solution: With accepted solution
+        other: 답글 %{count}개
+        zero: 아직 답글 없음
+      started_html: '시작 시간: %{time}'
+      view_work_package: "%{id} 보기"
+      with_accepted_solution: 해결 방법 채택됨
   general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
@@ -3756,7 +3758,7 @@ ko:
     edit:
       synchronized_groups: 동기화된 그룹
     form:
-      group_attributes: Group attributes
+      group_attributes: 그룹 속성
     index:
       description: 사용자를 그룹화하여 동일한 프로젝트에 멤버로 추가하거나 동일한 글로벌 역할을 할당할 수 있습니다.
     memberships:
@@ -3783,9 +3785,9 @@ ko:
       no_favorite_projects: 즐겨 찾는 프로젝트가 없습니다.
       title: 프로젝트
     whats_new:
-      title: What's new in %{version}
+      title: "%{version}의 새로운 기능"
       unread: 읽지 않음
-      view_release_video: View release video
+      view_release_video: 릴리스 동영상 보기
   health_reports:
     common:
       checks:
@@ -3797,7 +3799,7 @@ ko:
       summary:
         failure: 일부 검사가 실패했으며 시스템이 예상대로 작동되지 않습니다.
         success: 모든 연결과 시스템이 예상대로 작동 중입니다.
-        warning: Some checks returned a warning. This can lead to unexpected behavior.
+        warning: 일부 검사에서 경고가 반환되었습니다. 이로 인해 예기치 않은 동작이 발생할 수 있습니다.
     result_component:
       status:
         failed: 실패함
@@ -3823,32 +3825,32 @@ ko:
         '18_0':
           new_features_list:
             line_0:
-              description: Customize types with shared or project-specific workflows and forms.
-              title: Type variants
+              description: 공유 또는 프로젝트별 워크플로 및 양식으로 유형을 사용자 정의하세요.
+              title: 유형 변형
               url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
             line_1:
-              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
-              title: Agile reporting
+              description: 스프린트 진행률을 추적하고(Community 에디션), 생성 및 해결, 에픽 진행률 차트(Professional 플랜)를 통해 더 심층적인 인사이트를 얻으세요.
+              title: 애자일 보고
               url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
             line_2:
-              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
-              title: AI Text Assistant
+              description: OpenProject에서 직접 텍스트를 교정하고 다시 작성하며 구조화할 수 있습니다(Professional 플랜).
+              title: AI 텍스트 어시스턴트
               url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
             line_3:
-              description: Organize and find related work packages more easily.
-              title: Work package labels
+              description: 관련 작업 패키지를 더욱 쉽게 정리하고 찾을 수 있습니다.
+              title: 작업 패키지 레이블
               url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
             line_4:
-              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
-              title: Extended resource management
+              description: 여러 프로젝트에 걸쳐 플레이스홀더 사용자와 함께 리소스를 계획하고 작업 패키지 할당 및 개인 일일 계획을 관리할 수 있습니다(Premium 플랜).
+              title: 확장된 리소스 관리
               url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
             line_5:
-              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
-              title: Enhanced accessibility
+              description: 개선된 키보드 탐색, 스크린 리더 지원 및 색상 대비 확인 기능을 활용해 보세요.
+              title: 접근성 강화
               url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
             line_6:
-              description: Connect external AI assistants to OpenProject.
-              title: MCP Server released to Community
+              description: 외부 AI 어시스턴트를 OpenProject에 연결하세요.
+              title: MCP 서버 Community 에디션 출시
               url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
           new_features_title: '이 릴리스에는 다음과 같은 다양한 새로운 기능과 개선 사항이 포함되어 있습니다.
 
@@ -3891,7 +3893,7 @@ ko:
       forum_message_deleted: "(삭제됨)"
       import:
         changed_with_diff: "%{field} 변경됨(%{link})"
-        csv: from CSV
+        csv: CSV에서
         deleted_with_diff: "%{field} 삭제됨(%{link})"
         field_changed: "%{field}이(가) %{old_value}에서 %{new_value}(으)로 변경됨"
         field_removed: "%{field} 제거됨"
@@ -3901,7 +3903,7 @@ ko:
         migrated: Jira에서
         set_with_diff: "%{field} 설정됨(%{link})"
       label_deleted:
-        other: "%{label_names} were deleted"
+        other: "%{label_names} 레이블이 삭제되었습니다"
       meeting_cancelled: "(취소됨)"
       meeting_deleted: "(삭제됨)"
       meeting_series_backlog_html: 미팅 시리즈의 백로그 %{link}
@@ -3926,7 +3928,7 @@ ko:
       total_percent_complete_mode_changed_to_work_weighted_average: 작업이 없는 자식 작업 패키지는 무시됩니다.
       unaccessable_work_package_changed: 관련 작업 패키지에 대한 변경 사항 기준
       work_package_children_changed_times: 자식 %{link}에 대한 변경 사항 기준
-      work_package_children_changed_values: by changing values within child work package %{link}
+      work_package_children_changed_values: 하위 작업 패키지 %{link} 내 값 변경을 통해
       work_package_duplicate_closed: 중복 작업 패키지에 의해 자동으로 상태가 업데이트되었습니다(%{link})
       work_package_parent_changed_times: 부모 %{link}에 대한 변경 사항 기준
       work_package_parent_deleted: 상위 작업 패키지가 삭제되었기 때문에
@@ -3942,13 +3944,13 @@ ko:
           working: "%{day}은(는) 이제 근무일입니다."
     caused_changes:
       budget_deleted: 예산이 삭제되었습니다
-      comment_retracted: Comment retracted
+      comment_retracted: 댓글 철회됨
       dates_changed: 변경된 날짜
       default_attribute_written: 읽기 전용 특성 작성됨
-      email_html: "<strong>Via email</strong> from %{sender}"
-      forum_message_html: "<strong>Created from forum message</strong> %{message_information}"
+      email_html: "<strong>이메일 경유</strong> (보낸 사람: %{sender})"
+      forum_message_html: "<strong>포럼 메시지에서 생성됨:</strong> %{message_information}"
       import: 가져옴
-      label_deleted: 'Label removed:'
+      label_deleted: '레이블 제거됨:'
       meeting_agenda_item_added_html: "<strong>미팅에 추가됨:</strong> %{meeting_title_information}"
       meeting_agenda_item_added_template_html: "<strong>다음에 추가됨:</strong> %{meeting_title_information}"
       meeting_agenda_item_discussed_html: "<strong>미팅에서 논의됨</strong> %{meeting_title_information}"
@@ -3962,7 +3964,7 @@ ko:
       system_update: 'OpenProject 시스템 업데이트:'
       total_percent_complete_mode_changed_to_simple_average: 이제 완료 % 합계 계산은 완료 % 값의 단순 평균만을 기반으로 합니다.
       total_percent_complete_mode_changed_to_work_weighted_average: 이제 완료 % 합계 계산에는 작업별로 가중치가 적용됩니다.
-      work_package_children_changed_values: Updated automatically
+      work_package_children_changed_values: 자동으로 업데이트됨
       work_package_duplicate_closed: '중복 작업 패키지가 업데이트되었습니다:'
       work_package_parent_deleted: 부모 제거됨
     changes_retracted: 변경 사항이 취소되었습니다.
@@ -3999,7 +4001,7 @@ ko:
   label_additional_workflow_transitions_for_author: 사용자가 작성자일 때 허용되는 추가 전환
   label_administration: 관리
   label_age: 기간
-  label_aggregate_function_plural: Aggregate functions
+  label_aggregate_function_plural: 집계 함수
   label_ago: 일 전
   label_all: 모두
   label_all_open_wps: 모두 열림
@@ -4089,7 +4091,7 @@ ko:
   label_completed: 완료
   label_configuration: 구성
   label_confirmation: 확인
-  label_consent_settings: User consent
+  label_consent_settings: 사용자 동의
   label_constant_plural: 상수
   label_contains: 포함
   label_content: 내용
@@ -4109,35 +4111,35 @@ ko:
   label_current_status: 현재 상태
   label_current_version: 현재 버전
   label_custom_comment: "%{name} 코멘트"
-  label_custom_export_cover: Cover background
-  label_custom_export_cover_text_color: Text color for cover background
-  label_custom_export_font: Custom Font
+  label_custom_export_cover: 표지 배경
+  label_custom_export_cover_text_color: 표지 배경의 텍스트 색상
+  label_custom_export_font: 사용자 정의 글꼴
   label_custom_export_font_bold: 굵게
   label_custom_export_font_bold_italic: 굵은 기울임꼴
-  label_custom_export_font_colors: Custom font colors
+  label_custom_export_font_colors: 사용자 정의 글꼴 색상
   label_custom_export_font_italic: 기울임꼴
   label_custom_export_font_regular: 일반
-  label_custom_export_footer: Footer image
+  label_custom_export_footer: 푸터 이미지
   label_custom_export_logo: 로고
   label_custom_favicon: 사용자 지정 favicon
-  label_custom_field_add_no_form: Add this field to a form
+  label_custom_field_add_no_form: 이 필드를 양식에 추가
   label_custom_field_default_type: 빈 유형
   label_custom_field_new: 새 사용자 지정 필드
   label_custom_field_plural: 사용자 정의 필드
-  label_custom_field_values_all: All custom fields
-  label_custom_field_values_customizable: Customizable in this project
-  label_custom_field_values_customized: Customized in this project
-  label_custom_field_values_uniform: Same values in all projects
+  label_custom_field_values_all: 모든 사용자 정의 필드
+  label_custom_field_values_customizable: 이 프로젝트에서 사용자 정의 가능
+  label_custom_field_values_customized: 이 프로젝트에서 사용자 정의됨
+  label_custom_field_values_uniform: 모든 프로젝트에서 동일한 값
   label_custom_pdf_export_settings: 사용자 지정 PDF 내보내기 설정
   label_custom_style: 디자인
   label_custom_style_description: 테마를 사용하여 OpenProject의 모양을 선택하고, 앱에서 사용할 기본 색상 및 내보내기의 모양을 선택하세요.
   label_custom_touch_icon: 사용자 지정 터치 아이콘
-  label_custom_value_no_longer_available: "(Value no longer available)"
+  label_custom_value_no_longer_available: "(더 이상 사용할 수 없는 값)"
   label_dashboard: 대시보드
   label_database_version: PostgreSQL 버전
   label_date: 날짜
   label_date_and_time: 날짜 및 시간
-  label_date_and_time_formats: Date and time formats
+  label_date_and_time_formats: 날짜 및 시간 형식
   label_date_from: 시작
   label_date_from_to: "%{start}부터 %{end}까지"
   label_date_to: 끝
@@ -4151,10 +4153,10 @@ ko:
   label_delete_user: 사용자 삭제
   label_deleted: 삭제됨
   label_deleted_custom_field: "(삭제된 사용자 지정 필드)"
-  label_deleted_custom_item: "(deleted value)"
+  label_deleted_custom_item: "(삭제된 값)"
   label_deleted_custom_option: "(삭제된 옵션)"
-  label_deleted_label: "(deleted label)"
-  label_deleted_version: "(deleted version)"
+  label_deleted_label: "(삭제된 레이블)"
+  label_deleted_version: "(삭제된 버전)"
   label_departments: 조직
   label_departments_description_html: '계층적 방식으로 부서와 하위 부서를 만들어 회사 구조를 정의하세요. 이렇게 하면 OpenProject 내에서 보고 라인을 반영하고 조직에 대한 명확하고 구조화된 개요를 유지할 수 있습니다. [LDAP 부서 동기화](ldap_docs_article)를 통해 기존 조직 구조를 가져올 수도 있습니다.
 
@@ -4218,13 +4220,13 @@ ko:
   label_filter: 필터
   label_filter_add: 필터 추가
   label_filter_any_name_attribute: 이름 특성
-  label_filter_by_column: Filter by %{column}
+  label_filter_by_column: "%{column} 기준으로 필터링"
   label_filter_plural: 필터
   label_filters_toggle: 필터 표시/숨기기
   label_float: 부동
   label_folder: 폴더
   label_follows: 팔로우
-  label_form_configuration_plural: Forms
+  label_form_configuration_plural: 양식
   label_formula: 공식
   label_forum_new: 새 포럼
   label_forum_plural: 포럼
@@ -4243,7 +4245,7 @@ ko:
   label_go_forward: "%{module} 하위 메뉴 열기"
   label_greater_or_equal: ">="
   label_group: 그룹
-  label_group_attributes_plural: Group attributes
+  label_group_attributes_plural: 그룹 속성
   label_group_by: 그룹화 기준
   label_group_named: 그룹 %{name}
   label_group_new: 새 그룹
@@ -4269,7 +4271,7 @@ ko:
   label_in: "-"
   label_in_less_than: 보다 작음
   label_in_more_than: 보다 큼
-  label_in_progress_work_packages: in progress
+  label_in_progress_work_packages: 진행 중
   label_inactive: 비활성화
   label_include_sub_projects: 하위 프로젝트 포함
   label_includes: 포함
@@ -4287,7 +4289,7 @@ ko:
   label_interface_colors_description: '이러한 색상은 애플리케이션의 모양을 제어합니다. 색상을 수정하면 테마가 자동으로 사용자 지정 테마로 변경되지만, 접근성 대비 최소값(WCAG 2.1)을 준수하는지 확인할 수 없습니다. '
   label_internal: 내부
   label_introduction_video: 시작하기 동영상
-  label_invalid_file_type: This file type is not supported.
+  label_invalid_file_type: 이 파일 형식은 지원되지 않습니다.
   label_invitation: 초대
   label_invite_user: 사용자 초대
   label_jira_import: Jira Migrator
@@ -4318,7 +4320,7 @@ ko:
   label_list: 목록
   label_loading: 로드 중...
   label_locale: 언어 및 지역
-  label_locale_based: Use default for user locale
+  label_locale_based: 사용자 로케일에 기본값 사용
   label_lock_user: 사용자 잠금
   label_locked: 잠김
   label_logged_as: '로그인한 계정:'
@@ -4330,7 +4332,7 @@ ko:
   label_managed_by_ldap: LDAP 동기화를 통해 관리됨
   label_managed_repositories_vendor: 관리 되는 %{vendor} 저장소
   label_mapping_for: '매핑 대상: %{attribute}'
-  label_markdown_version: Markdown version
+  label_markdown_version: Markdown 버전
   label_max_size: 최대 크기
   label_me: 나
   label_member_all_admin: "(관리 상태에 따른 모든 역할)"
@@ -4374,7 +4376,7 @@ ko:
   label_my_avatar: 내 아바타
   label_my_queries: 내 사용자 지정 쿼리
   label_my_security: 보안
-  label_my_time: My time
+  label_my_time: 내 시간
   label_name: 이름
   label_never: 사용 안 함
   label_new: 새로 만들기
@@ -4419,7 +4421,7 @@ ko:
   label_on: 에
   label_open: 열기
   label_open_menu: 메뉴 열기
-  label_open_work_packages: open (to-do + in progress)
+  label_open_work_packages: 미완료(할 일 + 진행 중)
   label_open_work_packages_plural: 열기
   label_openproject_website: OpenProject 웹사이트
   label_operator_all: 비어 있지 않음
@@ -4589,7 +4591,7 @@ ko:
   label_sort_lowest: 맨 아래로 이동
   label_sorted_by: "%{value}(으)로 정렬됨"
   label_spent_time: 소비한 시간
-  label_stack: Stack
+  label_stack: 스택
   label_start_to_end: 시작 - 끝
   label_start_to_start: 시작 - 시작
   label_starts_with: 다음으로 시작
@@ -4609,7 +4611,7 @@ ko:
   label_subtask_plural: 하위 작업
   label_summary: 요약
   label_system: 시스템
-  label_system_or_language_default: Use system or language based default
+  label_system_or_language_default: 시스템 또는 언어 기반 기본값 사용
   label_system_settings: 시스템 설정
   label_system_storage: 저장 공간 정보
   label_table_of_contents: 목차
@@ -4626,7 +4628,7 @@ ko:
   label_time_entry_plural: 소비한 시간
   label_timer_since: "%{time}에 시작됨"
   label_title: 제목
-  label_to_do_work_packages: to-do
+  label_to_do_work_packages: 할 일
   label_today: 오늘
   label_today_as_date: 오늘을 날짜로 선택하세요.
   label_today_as_due_date: 오늘을 완료 날짜로 선택하세요.
@@ -4662,7 +4664,7 @@ ko:
   label_user_settings: 사용자 설정
   label_users_settings: 사용자 설정
   label_value: 값
-  label_value_plural: Values
+  label_value_plural: 값
   label_value_x: '값: %{x}'
   label_version_custom_field_plural: 버전 사용자 지정 필드
   label_version_edit: 버전 편집
@@ -4682,7 +4684,7 @@ ko:
   label_view_x: '보기: %{x}'
   label_watched_work_packages: 주시하는 작업 패키지
   label_week: 주
-  label_weighted_item_list: Weighted list
+  label_weighted_item_list: 가중치 적용 목록
   label_what_is_this: 이게 뭐예요?
   label_widget_new: 새 위젯
   label_wiki_content_added: 위키 페이지 추가됨
@@ -4731,23 +4733,23 @@ ko:
     other: "%{count}개 닫힘"
     zero: 0개 닫힘
   label_x_comments:
-    one: "%{count} comment"
+    one: "%{count}개 코멘트"
     other: "%{count}개 코멘트"
     zero: 코멘트 없음
   label_x_days:
     other: "%{count}일"
   label_x_files:
-    one: "%{count} file"
+    one: 파일 %{count}개
     other: 파일 %{count}개
     zero: 파일 없음
   label_x_forms:
-    other: "%{count} forms"
+    other: 양식 %{count}개
   label_x_in_progress_work_packages_abbr:
     one: 1 in progress
-    other: "%{count} in progress"
-    zero: 0 in progress
+    other: 진행 중 %{count}개
+    zero: 진행 중 0개
   label_x_items:
-    one: "%{count} item"
+    one: "%{count}개 항목"
     other: "%{count}개 항목"
     zero: 항목 없음
   label_x_items_selected:
@@ -4757,13 +4759,13 @@ ko:
     other: "%{count}개 열림"
     zero: 0개 열림
   label_x_projects:
-    one: "%{count} project"
+    one: "%{count}개 프로젝트"
     other: "%{count}개 프로젝트"
     zero: 프로젝트 없음
   label_x_to_do_work_packages_abbr:
     one: 1 to-do
-    other: "%{count} to-do"
-    zero: 0 to-do
+    other: 할 일 %{count}개
+    zero: 할 일 0개
   label_x_work_packages:
     one: "%{count}개 작업 패키지"
     other: 작업 패키지 %{count}개
@@ -4825,7 +4827,7 @@ ko:
       start_tls: STARTTLS
       start_tls_description: 표준 LDAP 포트에 연결한 후 STARTTLS 명령을 보냅니다. 암호화된 연결에 권장됩니다.
     tls_options:
-      tls_certificate_description: If the LDAP server certificate is not in the trust sources of this system, you can add it manually here. Enter a PEM X509 certificate string.
+      tls_certificate_description: LDAP 서버 인증서가 이 시스템의 신뢰할 수 있는 소스에 없는 경우, 여기에서 수동으로 추가할 수 있습니다. PEM X509 인증서 문자열을 입력하세요.
       verify_peer: SSL 인증서 확인
       verify_peer_description_html: '인증서 신뢰 체인의 엄격한 SSL 인증을 활성화합니다. <br> <strong>경고:</strong> 이 옵션을 선택 취소하면 LDAP 서버 인증서의 SSL 인증이 비활성화됩니다. 이렇게 하면 사용자의 연결이 중간자 공격에 노출됩니다.
 
@@ -4882,8 +4884,8 @@ ko:
       you_have: 회원님은
     logo_alt_text: 로고
     mention:
-      message_body: "%{user_name} mentioned you:"
-      message_subject: "%{user_name} mentioned you in %{subject}"
+      message_body: "%{user_name} 님이 회원님을 멘션했습니다:"
+      message_subject: "%{user_name} 님이 %{subject}에서 회원님을 멘션했습니다"
       subject: "%{user_name} 님이 %{id} - %{subject}에서 귀하를 멘션했습니다"
     notification:
       center: 알림 센터로
@@ -5094,8 +5096,8 @@ ko:
       mail_notification: 이메일 알림
       mails_and_notifications: 이메일 및 알림
       mcp_configurations: 모델 컨텍스트 프로토콜(MCP)
-      push_notifications: Browser notifications
-      text_actions: Text assistant
+      push_notifications: 브라우저 알림
+      text_actions: 텍스트 어시스턴트
     quick_add:
       label: 추가…
   more_actions: 추가 기능
@@ -5113,12 +5115,12 @@ ko:
           create_button: 만들기
           dialog_body: 이 토큰을 사용하면 타사 애플리케이션이 해당 인스턴스와 통신할 수 있습니다. 새 API 토큰을 구별하려면 이름을 지정하세요.
           dialog_title: 새 API 토큰 만들기
-          expires_on_caption: The token stays valid until the end of the selected day.
-          expiry_custom: Custom date
-          expiry_label: Expiration
-          expiry_never: No expiration
+          expires_on_caption: 토큰은 선택한 날짜가 끝날 때까지 유효합니다.
+          expiry_custom: 사용자 정의 날짜
+          expiry_label: 만료
+          expiry_never: 만료 없음
           expiry_preset:
-            other: "%{count} days (%{date})"
+            other: "%{count}일(%{date})"
           name_label: 토큰 이름
       failed_to_create_token: '액세스 토큰을 만들지 못했습니다: %{error}'
       failed_to_reset_token: '액세스 토큰을 재설정하지 못함: %{error}'
@@ -5137,16 +5139,16 @@ ko:
       tracking: 시간 추적
     work:
       actions:
-        assign_to_me: Assign work package to me
-        delete_time_entry: Delete time entry
-        edit_time_entry: Edit time entry
-        log_time_from_allocation: Log time from allocation
-        open_project: Open project
+        assign_to_me: 나에게 작업 패키지 배정
+        delete_time_entry: 시간 항목 삭제
+        edit_time_entry: 시간 항목 편집
+        log_time_from_allocation: 할당에서 시간 기록
+        open_project: 프로젝트 열기
         open_work_package: 작업 패키지 열기
       entries_filter:
-        all: All entries
-        allocated: Allocations only
-        logged: Logged time only
+        all: 모든 항목
+        allocated: 할당만
+        logged: 기록된 시간만
   my_account:
     access_tokens:
       access_tokens: 액세스 토큰
@@ -5284,36 +5286,36 @@ ko:
         title: 프로젝트별 알림
     notifications_and_email:
       tabs:
-        browser_push: Browser notifications
+        browser_push: 브라우저 알림
         email_reminders: 이메일 미리 알림
         notifications: 알림 설정
       title: 알림 및 이메일
     push_notifications:
-      description: Get notified with native push notifications via this browser when you have unread notifications, even when OpenProject is not open. Your notification content stays in OpenProject and is not shared with the notification provider.
-      disable: Disable for this browser
-      enable: Enable for this browser
-      no_devices: No device receives browser notifications yet.
-      no_devices_description: Enable browser notifications on a device and it appears here.
-      revoke: Revoke
-      revoke_confirm: Stop sending browser notifications to %{device}?
-      revoke_device: Revoke %{device}
-      revoked: Browser notifications were disabled for that device.
-      signed_out: Signed out
-      signed_out_description: A device that is signed out keeps browser notifications suspended and resumes them when you sign in there again. Revoke the device to stop them for good.
+      description: OpenProject가 열려 있지 않을 때도 읽지 않은 알림이 있으면 이 브라우저를 통해 네이티브 푸시 알림을 받을 수 있습니다. 알림 내용은 OpenProject 내에 유지되며 알림 공급자와 공유되지 않습니다.
+      disable: 이 브라우저에서 비활성화
+      enable: 이 브라우저에서 활성화
+      no_devices: 아직 브라우저 알림을 받는 기기가 없습니다.
+      no_devices_description: 기기에서 브라우저 알림을 활성화하면 여기에 표시됩니다.
+      revoke: 취소
+      revoke_confirm: "%{device} 기기로 브라우저 알림 전송을 중지하시겠습니까?"
+      revoke_device: "%{device} 취소"
+      revoked: 해당 기기에 대한 브라우저 알림이 비활성화되었습니다.
+      signed_out: 로그아웃됨
+      signed_out_description: 로그아웃된 기기에서는 브라우저 알림이 일시 중지된 상태로 유지되며, 해당 기기에서 다시 로그인하면 알림이 재개됩니다. 알림을 완전히 중지하려면 기기 연결을 해제하세요.
       status:
-        blocked: Notifications are blocked for this site in your browser settings.
-        disabled: Browser notifications are not enabled for this browser in the current session.
-        enabled: Browser notifications are enabled for this browser in the current session.
-        error: Browser notifications could not be changed. Please try again.
-        prompting: Waiting for you to allow notifications in the browser prompt…
-        subscribing: Registering this browser with its push service…
-        timeout: Your browser did not finish registering for push in time. Check your network connection and try again.
-        unsupported: Browser notifications are not available in this browser.
-      this_session: This session
-      title: Browser notifications
-      try_again: Try again
-      try_again_label: Try again to change browser notifications for this browser
-      unavailable: Browser notifications are temporarily unavailable on this instance.
+        blocked: 브라우저 설정에서 이 사이트의 알림이 차단되어 있습니다.
+        disabled: 현재 세션의 이 브라우저에서는 브라우저 알림이 활성화되어 있지 않습니다.
+        enabled: 현재 세션의 이 브라우저에서 브라우저 알림이 활성화되어 있습니다.
+        error: 브라우저 알림을 변경할 수 없습니다. 다시 시도해 주세요.
+        prompting: 브라우저 프롬프트에서 알림 허용을 기다리는 중…
+        subscribing: 푸시 서비스에 이 브라우저를 등록하는 중…
+        timeout: 브라우저에서 푸시 등록을 제시간에 완료하지 못했습니다. 네트워크 연결을 확인하고 다시 시도해 주세요.
+        unsupported: 이 브라우저에서는 브라우저 알림을 사용할 수 없습니다.
+      this_session: 이 세션
+      title: 브라우저 알림
+      try_again: 다시 시도
+      try_again_label: 이 브라우저에 대한 브라우저 알림을 변경하려면 다시 시도하세요
+      unavailable: 이 인스턴스에서는 브라우저 알림을 일시적으로 사용할 수 없습니다.
   news:
     index:
       no_results_content_text: 소식 항목 추가
@@ -5376,7 +5378,7 @@ ko:
   notice_no_principals_found: 결과가 없습니다.
   notice_not_authorized: 이 페이지에 액세스할 권한이 없습니다.
   notice_not_authorized_archived_project: 액세스하려는 프로젝트는 이미 보관되어 있습니다.
-  notice_parent_item_not_found: Parent value not found.
+  notice_parent_item_not_found: 상위 값을 찾을 수 없습니다.
   notice_password_confirmation_failed: 입력한 암호가 올바르지 않습니다.
   notice_principals_found_multiple: |-
     %{number} 개의 결과가 발견되었습니다.
@@ -5457,15 +5459,15 @@ ko:
       client_credentials: 클라이언트 자격 증명
       confidential: 기밀
       instructions:
-        client_credential_user_id: Optional user ID to impersonate when clients use the client credentials flow to obtain an access token. Leave empty to only allow authorization code flow.
-        confidential: Check if the application is able to keep a client secret confidential. Native mobile apps and Single Page Apps are usually not able to do this, but web applications can.
-        enabled: Enable this application, allowing it to obtain access tokens.
-        name: The name of your application. This will be displayed to users upon authorization.
-        page_description: OAuth allows other applications to integrate with OpenProject and obtain access tokens on behalf of your users.
-        redirect_uri_html: 'The allowed URLs authorized users can be redirected to. One entry per line. If your application does not need a redirect URL, use the following URL:
+        client_credential_user_id: 클라이언트가 클라이언트 자격 증명 흐름을 사용하여 액세스 토큰을 가져올 때 가장할 선택적 사용자 ID입니다. 인증 코드 흐름만 허용하려면 비워 두세요.
+        confidential: 애플리케이션이 클라이언트 시크릿을 기밀로 유지할 수 있는지 확인하세요. 네이티브 모바일 앱과 단일 페이지 앱(SPA)은 일반적으로 기밀로 유지할 수 없지만, 웹 애플리케이션은 가능합니다.
+        enabled: 이 애플리케이션을 활성화하여 액세스 토큰을 가져올 수 있도록 허용합니다.
+        name: 애플리케이션의 이름입니다. 인증 시 사용자에게 표시됩니다.
+        page_description: OAuth를 사용하면 다른 애플리케이션이 OpenProject와 통합되어 사용자를 대신해 액세스 토큰을 가져올 수 있습니다.
+        redirect_uri_html: '승인된 사용자가 리디렉션될 수 있는 허용된 URL입니다. 라인당 하나씩 입력하세요. 애플리케이션에 리디렉션 URL이 필요하지 않은 경우 다음 URL을 사용하세요:
 
           '
-        scopes: Select the scopes you want to allow for the application. If no scope is checked, api_v3 is assumed.
+        scopes: 애플리케이션에 허용할 범위를 선택하세요. 선택된 범위가 없으면 api_v3으로 간주됩니다.
       named: OAuth 애플리케이션 '%{name}'
       new: 새로운 OAuth 애플리케이션
       non_confidential: 기밀 아님
@@ -5482,7 +5484,7 @@ ko:
         '
     authorization_error: 권한 부여 오류가 발생했습니다.
     client_credentials: 클라이언트 자격 증명에 사용된 사용자
-    client_credentials_impersonation: 'By default, OpenProject provides OAuth 2.0 authorization via [authorization code flow](authorization_code). You can optionally enable [client credentials flow](client_credentials), but you must provide a user on whose behalf requests will be performed.
+    client_credentials_impersonation: '기본적으로 OpenProject는 [인증 코드 흐름](authorization_code)을 통해 OAuth 2.0 인증을 제공합니다. 선택적으로 [클라이언트 자격 증명 흐름](client_credentials)을 활성화할 수 있지만, 요청을 대신 수행할 사용자를 제공해야 합니다.
 
       '
     client_credentials_impersonation_set_to: '클라이언트 자격 증명 사용자 설정:'
@@ -5507,12 +5509,12 @@ ko:
       other_applications: 기타 OAuth 애플리케이션
     my_registered_applications: 등록된 OAuth 애플리케이션
     scopes:
-      api_v3: Access to APIv3
+      api_v3: APIv3에 대한 액세스
       api_v3_text: 애플리케이션은 사용자를 대신하여 작업을 수행하기 위해 OpenProject API v3에 대한 전체 읽기 및 쓰기 액세스 권한을 받습니다.
       explanations_admin:
-        api_v3: Application will receive full read & write access to the OpenProject API v3 to perform actions on the user's behalf.
+        api_v3: 애플리케이션이 사용자를 대신하여 작업을 수행할 수 있도록 OpenProject API v3에 대한 전체 읽기 및 쓰기 권한을 받게 됩니다.
         mcp: 애플리케이션은 OpenProject MCP 엔드포인트에 대한 액세스 권한을 받게 됩니다. 이러한 엔드포인트는 APIv3의 제한된 하위 집합이며, AI 에이전트와 함께 사용하도록 맞춤화되었습니다.
-      mcp: Access to Model Context Protocol
+      mcp: Model Context Protocol에 대한 액세스
       mcp_text: 애플리케이션은 OpenProject MCP 엔드포인트에 대한 액세스 권한을 받게 됩니다. 이러한 엔드포인트는 APIv3의 제한된 하위 집합이며, AI 에이전트와 함께 사용하도록 맞춤화되었습니다.
   oauth_client:
     errors:
@@ -5568,18 +5570,18 @@ ko:
       ai_text_transform_pane:
         rules:
           project_id:
-            with_work_package: must not be combined with a work package.
+            with_work_package: "- 작업 패키지와 함께 사용할 수 없습니다."
           retry_of:
-            with_action: must not be combined with an action or input.
+            with_action: "- 작업 또는 입력과 함께 사용할 수 없습니다."
           type_id:
-            without_project: must be given together with a project.
+            without_project: "- 프로젝트와 함께 지정해야 합니다."
       array?: "- 배열이어야 합니다."
       decimal?: "- 소수여야 합니다."
       defined: "- 정의해서는 안 됩니다."
       eql?: "- %{left}과(와) 같아야 합니다."
       filled?: "- 입력해야 합니다."
       format?: "- 형식이 잘못되었습니다."
-      gt?: must be greater than %{num}.
+      gt?: "- %{num}보다 커야 합니다."
       gteq?: "- %{num}보다 크거나 같아야 합니다."
       hash?: "- 해시여야 합니다."
       included_in?:
@@ -5588,7 +5590,7 @@ ko:
           range: "- 다음 중 하나여야 합니다: %{list_left} - %{list_right}."
       int?: "- 정수여야 합니다."
       key?: "- 누락되었습니다."
-      max_size?: must not be longer than %{num} characters.
+      max_size?: "- %{num}자 이하여야 합니다."
       not_found: "- 찾을 수 없습니다."
       respond_to?: "- 필수 메서드를 구현하지 않습니다."
       str?: "- 문자열이어야 합니다."
@@ -5596,13 +5598,13 @@ ko:
       type?: "- %{type}이어야(여야) 합니다."
       unexpected_key: "- 허용되지 않습니다."
       uri?: "- 올바른 URI가 아닙니다."
-      uuid_v4?: must be a UUID (version 4).
+      uuid_v4?: "- UUID(버전 4)여야 합니다."
     or: 또는
     rules:
       blueprint: 패턴 청사진
       depth: 깊이
       enabled: 활성화됨
-      item: Value
+      item: 값
       label: 레이블
       parent: 부모
       short: 짧은 이름
@@ -5669,18 +5671,18 @@ ko:
         caption: 섹션 헤더를 색인화하는 목차 페이지를 추가하세요.
         label: 목차
       wiki_pages:
-        add: Add wiki pages
-        caption: You can add one or more wiki pages that will be included at the end of the exported PDF.
-        dialog_subtitle: Select the wiki page you would like to add
+        add: 위키 페이지 추가
+        caption: 내보낸 PDF 끝에 포함할 위키 페이지를 하나 이상 추가할 수 있습니다.
+        dialog_subtitle: 추가할 위키 페이지를 선택하세요
         dialog_title: 기존 위키 페이지 추가
-        manage_label: Manage and reorder wiki pages
-        placeholder: Select a wiki page
-        unavailable: Unavailable wiki page (%{reference})
-        visibility_warning: Adding a wiki page makes its content visible to everyone who can export this artefact, even if they cannot access the wiki page itself.
+        manage_label: 위키 페이지 관리 및 순서 변경
+        placeholder: 위키 페이지 선택
+        unavailable: 사용할 수 없는 위키 페이지(%{reference})
+        visibility_warning: 위키 페이지를 추가하면 해당 위키 페이지 자체에 액세스할 수 없는 사용자라도 이 아티팩트를 내보낼 수 있는 모든 사용자에게 콘텐츠가 표시됩니다.
     page_nr_footer: "%{page}/%{total}페이지"
     template_artefact:
-      caption: Work package details rendered as a PMflex Artefact.
-      label: PMflex Artefact
+      caption: PMflex 아티팩트로 렌더링된 작업 패키지 세부 정보입니다.
+      label: PMflex 아티팩트
     template_attributes:
       caption: 기본 템플릿을 사용하는 현재 양식에 있는 모든 특성입니다.
       label: 특성 및 설명
@@ -5705,8 +5707,8 @@ ko:
   permission_change_work_package_status_explanation: 작업 패키지 편집 권한 없이 상태 변경을 허용합니다
   permission_comment_news: 뉴스에 코멘트 달기
   permission_commit_access: 리포지토리(커밋)에 대한 읽기/쓰기 액세스
-  permission_copy_projects: Duplicate projects
-  permission_copy_projects_explanation: Allows copying all project data, including content and attachments the user cannot view in the source project. The role can effectively grant access to all copied data depending on the role in the new project. It also allows creating projects from templates.
+  permission_copy_projects: 프로젝트 복제
+  permission_copy_projects_explanation: 사용자가 원본 프로젝트에서 볼 수 없는 콘텐츠 및 첨부 파일을 포함하여 모든 프로젝트 데이터를 복사할 수 있도록 허용합니다. 이 역할은 새 프로젝트에서의 역할에 따라 복사된 모든 데이터에 대한 액세스를 실질적으로 부여할 수 있습니다. 또한 템플릿에서 프로젝트를 생성할 수 있습니다.
   permission_copy_work_packages: 작업 패키지 복제
   permission_create_backup: 백업 만들기
   permission_create_user: 사용자 만들기
@@ -5738,7 +5740,7 @@ ko:
   permission_export_projects: 프로젝트 내보내기
   permission_export_work_packages: 작업 패키지 내보내기
   permission_header_for_project_module_work_package_tracking: 작업 패키지 및 Gantt 차트
-  permission_import_work_packages: Import work packages
+  permission_import_work_packages: 작업 패키지 가져오기
   permission_invite_members_by_email: 이메일로 멤버 초대
   permission_invite_members_by_email_explanation: '사용자가 이메일로 새로운 멤버를 초대할 수 있습니다. 초대된 사용자는 암호를 설정하고 계정을 활성화하는 링크가 포함된 이메일을 받게 됩니다. 멤버를 관리하는 권한에 따라 다릅니다
 
@@ -5749,7 +5751,7 @@ ko:
   permission_manage_dashboards: 대시보드 관리
   permission_manage_forums: 포럼 관리
   permission_manage_members: 멤버 관리
-  permission_manage_members_explanation: 'Caution: Users with this permission can assign any project role to any member, including roles with permissions that they themselves don''t have. This includes changing their own roles, allowing users to give themselves more permissions on the project.
+  permission_manage_members_explanation: '주의: 이 권한을 가진 사용자는 자신이 보유하지 않은 권한이 있는 역할을 비롯하여 모든 프로젝트 역할을 모든 구성원에게 배정할 수 있습니다. 여기에는 자신의 역할을 변경하여 프로젝트에서 스스로에게 더 많은 권한을 부여하는 것도 포함됩니다.
 
     '
   permission_manage_news: 뉴스 관리
@@ -5760,8 +5762,8 @@ ko:
     '
   permission_manage_placeholder_user: 플레이스홀더 사용자 생성, 수정, 제거
   permission_manage_project_activities: 프로젝트 작업 관리
-  permission_manage_project_variants: Manage type variants
-  permission_manage_project_variants_explanation: 'Select which variant the project uses and, if the type allows it, create project-specific variants that are only available to that project.
+  permission_manage_project_variants: 유형 변형 관리
+  permission_manage_project_variants_explanation: '프로젝트에서 사용하는 변형을 선택하고, 유형에서 허용하는 경우 해당 프로젝트에서만 사용할 수 있는 프로젝트별 변형을 생성합니다.
 
     '
   permission_manage_public_bcf_queries: 공용 BCF 쿼리 관리
@@ -5773,14 +5775,14 @@ ko:
 
     This guide is an evolving description of the steps taken from collecting requirements all the way to implementation and release. The goal is to provide a single source of truth and provide a guideline for team members, community contributors and interested customers. As such this document will continuously be updated.
   permission_manage_types: 유형 선택
-  permission_manage_types_explanation: 'Select which work package types are available in the project.
+  permission_manage_types_explanation: '프로젝트에서 사용할 수 있는 작업 패키지 유형을 선택합니다.
 
     '
   permission_manage_user: 사용자 편집
   permission_manage_versions: 버전 관리
   permission_manage_wiki: 위키 관리
-  permission_manage_work_package_custom_field_values: Manage work package custom field values
-  permission_manage_work_package_custom_field_values_explanation: 'Select which values of work package custom fields are available in the project and, if the custom field allows it, add values that are only available to that project.
+  permission_manage_work_package_custom_field_values: 작업 패키지 사용자 정의 필드 값 관리
+  permission_manage_work_package_custom_field_values_explanation: '프로젝트에서 사용할 수 있는 작업 패키지 사용자 정의 필드 값을 선택하고, 사용자 정의 필드에서 허용하는 경우 해당 프로젝트에서만 사용할 수 있는 값을 추가합니다.
 
     '
   permission_manage_work_package_relations: 작업 패키지 관계 관리
@@ -5857,7 +5859,7 @@ ko:
     name: OmniAuth SAML/Single-Sign On
   portfolio:
     count:
-      one: "%{count} portfolio"
+      one: "%{count}개 포트폴리오"
       other: "%{count}개 포트폴리오"
       zero: 0개 포트폴리오
     filters:
@@ -5882,7 +5884,7 @@ ko:
         테이블에서 작업 패키지를 강조 표시하는 데 사용할 수 있습니다.
   program:
     count:
-      one: "%{count} program"
+      one: "%{count}개 프로그램"
       other: "%{count}개 프로그램"
       zero: 0개 프로그램
     filters:
@@ -5894,7 +5896,7 @@ ko:
       confirmation_message: 이 프로젝트를 보관하면, 이 프로젝트와 모든 해당 하위 항목은 이 인스턴스의 모든 사용자가 사용할 수 없게 됩니다. 보관된 프로젝트는 복원할 수 있습니다.
       title: 프로젝트 보관
     count:
-      one: "%{count} project"
+      one: "%{count}개 프로젝트"
       other: "%{count}개 프로젝트"
       zero: 0개 프로젝트
     destroy:
@@ -5924,7 +5926,7 @@ ko:
   project_module_activity: 활동
   project_module_forums: 포럼
   project_module_news: 뉴스
-  project_module_repository: SVN/Git Repository (deprecated)
+  project_module_repository: SVN/Git 저장소(지원 중단됨)
   project_module_wiki: 위키
   project_module_work_package_tracking: 작업 패키지
   projects:
@@ -5970,13 +5972,13 @@ ko:
       shared: 공유된 프로젝트 목록
     phase_status:
       description:
-        completed: This will also mark all previous phases as complete.
-        in_progress: This will complete all previous phases and mark future phases as not started.
-        open: This will mark all future phases as not started.
+        completed: 또한 이전의 모든 단계를 완료로 표시합니다.
+        in_progress: 이전의 모든 단계를 완료하고 향후 단계를 시작 전으로 표시합니다.
+        open: 향후의 모든 단계를 시작 전으로 표시합니다.
       title:
         completed: 완료됨
         in_progress: 진행 중
-        open: Not started
+        open: 시작 전
     settings:
       actions:
         label_disable_all: 모두 비활성화
@@ -6002,11 +6004,11 @@ ko:
           no_status_when_submitted: 작업 패키지 유형 %{type}에는 연결된 상태가 하나 이상 필요하므로 프로젝트 시작 요청을 활성화하지 못했습니다. 이 작업 패키지 유형에 대한 상태 워크플로를 하나 이상 활성화하세요.
           no_work_package_type: 프로젝트 시작 요청을 사용하려면 활성 작업 패키지 유형이 하나 이상 필요하지만 이 프로젝트에는 하나도 없기 때문에 프로젝트 시작 요청을 활성화하지 못했습니다. 이 프로젝트에 작업 패키지 유형을 하나 이상 추가하세요.
         export:
-          description_attachment_export: The generated artefact will be saved as a PDF attachment to the artefact work package.
-          description_file_link_export: The artefact work package will have a file link to a PDF stored in an external file storage. Requires a working file storage with automatically-managed project folders for this project. At the moment only Nextcloud file storages are supported.
+          description_attachment_export: 생성된 아티팩트는 아티팩트 작업 패키지에 PDF 첨부 파일로 저장됩니다.
+          description_file_link_export: 아티팩트 작업 패키지에는 외부 파일 저장소에 저장된 PDF로 연결되는 파일 링크가 포함됩니다. 이 프로젝트에 대해 자동으로 관리되는 프로젝트 폴더가 있는 작동 가능한 파일 저장소가 필요합니다. 현재는 Nextcloud 파일 저장소만 지원됩니다.
           description_file_storage_selection: 구성된 외부 파일 저장소 중 어떤 저장소를 사용할지 선택합니다.
           external_file_storage: 외부 파일 저장소
-          label_artefact_export: Artefact export
+          label_artefact_export: 아티팩트 내보내기
           label_attachment_export: 작업 패키지 첨부 파일로 저장
           label_file_link_export: 외부 파일 저장소에 파일을 업로드하고 작업 패키지에 파일 링크 추가
           pdf_file_storage: PDF 파일 저장소
@@ -6016,21 +6018,21 @@ ko:
 
           '
       custom_fields:
-        changes_heading: Important changes
-        changes_text: 'Starting with version 18.0, custom fields are no longer enabled or disabled for each project. They are part of forms, which types and variants use. The list below shows the custom fields on the work packages of this project, and the variants that include them.
+        changes_heading: 중요 변경 사항
+        changes_text: '버전 18.0부터는 프로젝트별로 사용자 정의 필드를 더 이상 활성화하거나 비활성화할 수 없습니다. 사용자 정의 필드는 유형 및 변형에서 사용하는 양식에 포함됩니다. 아래 목록에는 이 프로젝트의 작업 패키지에 있는 사용자 정의 필드와 해당 필드가 포함된 변형이 표시됩니다.
 
           '
-        column_format: Format
+        column_format: 형식
         column_name: 사용자 지정 필드
-        column_types: Displayed in type
+        column_types: 유형에 표시됨
         no_results_title_text: 사용 가능한 사용자 필드가 없습니다.
         project_specific_values_count:
-          other: "%{count} project-specific values"
-        search_label: Search custom fields
-        values_description: 'Choose which values of %{custom_field} your team can use in %{project}. Global values are shared with other projects and managed by administrators. Project-specific values are only available in this project.
+          other: 프로젝트별 값 %{count}개
+        search_label: 사용자 정의 필드 검색
+        values_description: '팀이 %{project}에서 사용할 수 있는 %{custom_field}의 값을 선택하세요. 글로벌 값은 다른 프로젝트와 공유되며 관리자가 관리합니다. 프로젝트별 값은 이 프로젝트에서만 사용할 수 있습니다.
 
           '
-        values_filter: Values
+        values_filter: 값
       forums:
         no_results_content_text: 새로운 포럼 만들기
         no_results_title_text: 프로젝트에 대한 포럼이 현재 없습니다.
@@ -6118,19 +6120,19 @@ ko:
         project_specific_variant: 프로젝트별 변형
         remove_from_project: 프로젝트에서 제거
         switch:
-          confirm_description: Switching to %{type} hides the fields it does not include. Their values are kept, but will no longer be visible.
-          confirm_submit: Switch
-          confirm_title: Switch type variant?
-          confirmation: I understand that fields the new variant does not include will be hidden, along with their values
+          confirm_description: "%{type} 유형으로 전환하면 포함되지 않은 필드가 숨겨집니다. 해당 필드의 값은 유지되지만 더 이상 표시되지 않습니다."
+          confirm_submit: 전환
+          confirm_title: 유형 변형을 전환하시겠습니까?
+          confirmation: 새 변형에 포함되지 않는 필드와 해당 값이 숨겨진다는 점을 이해합니다
           identical:
-            other: The selected projects already use this type or variant.
+            other: 선택한 프로젝트에서 이미 이 유형 또는 변형을 사용하고 있습니다.
           impact:
-            hidden_description: The variant you have selected does not include these fields. Any values these fields previously had will no longer be visible.
-            hidden_heading: Fields that will be removed
-            missing_statuses_description: The workflow you have selected has no transitions out of the following statuses. Users will not be able to transition to a new status.
-            missing_statuses_heading: Work packages without transitions
-            new_description: The variant you have selected has these additional fields. They will be added to all relevant work packages with an empty value.
-            new_heading: Fields that will be added
+            hidden_description: 선택한 변형에는 이러한 필드가 포함되어 있지 않습니다. 이전에 이러한 필드에 있던 모든 값이 더 이상 표시되지 않습니다.
+            hidden_heading: 제거될 필드
+            missing_statuses_description: 선택한 워크플로에는 다음 상태로부터의 전환이 없습니다. 사용자가 새 상태로 전환할 수 없게 됩니다.
+            missing_statuses_heading: 전환이 없는 작업 패키지
+            new_description: 선택한 변형에는 다음과 같은 추가 필드가 있습니다. 이러한 필드는 값이 비어 있는 상태로 모든 관련 작업 패키지에 추가됩니다.
+            new_heading: 추가될 필드
             nothing_affected: 영향을 받는 필드나 상태가 없습니다.
             status_count:
               other: "%{count}개 작업 패키지"
@@ -6140,13 +6142,13 @@ ko:
             work_packages:
               other: "%{count}개 작업 패키지가 새로운 구성을 사용할 것입니다"
           invalid_target:
-            other: Choose a type or variant every selected project can use.
+            other: 선택한 모든 프로젝트에서 사용할 수 있는 유형 또는 변형을 선택하세요.
           listed_projects:
-            other: 'The following projects will switch:'
-          submit: Apply
+            other: '다음 프로젝트가 전환됩니다:'
+          submit: 적용
           success:
-            other: The selected projects now use %{type}.
-          target_label: New type or variant
+            other: 선택한 프로젝트에서 이제 %{type} 유형을 사용합니다.
+          target_label: 새 유형 또는 변형
           title: "%{type}: 변형 전환"
         type_not_found: 선택한 유형을 찾을 수 없습니다.
         use_in_project: 이 프로젝트에서 사용
@@ -6163,44 +6165,44 @@ ko:
     status:
       button_edit: 상태 편집
     wizard:
-      create_artefact_storage_error: Failed to store artefact in file storage
-      create_artefact_work_package_error: Failed to create artefact work package
+      create_artefact_storage_error: 파일 저장소에 아티팩트를 저장하지 못했습니다
+      create_artefact_work_package_error: 아티팩트 작업 패키지를 생성하지 못했습니다
       no_custom_fields_html: 이 프로젝트에는 마법사에 대해 활성화된 프로젝트 특성이 없습니다. <a href="%{link}">프로젝트 설정</a>에서 하나 이상의 특성을 활성화하세요.
       no_help_text: 이 특성에는 정의된 도움말 텍스트가 없습니다.
       progress_label: "%{current}/%{total}"
       sections: 섹션
       sidebar_content_title: 콘텐츠
-      success: Project attributes saved and artefact work package created successfully.
+      success: 프로젝트 속성을 저장하고 아티팩트 작업 패키지를 성공적으로 생성했습니다.
       title: 프로젝트 시작 요청
   pwa:
     offline:
-      body: "%{app_title} reloads automatically as soon as your connection returns."
-      headline: You’re offline
-      headline_online: You’re back online
-      reloading: Reloading…
+      body: 연결이 복구되는 즉시 %{app_title} 앱이 자동으로 다시 로드됩니다.
+      headline: 오프라인 상태입니다
+      headline_online: 다시 온라인 상태가 되었습니다
+      reloading: 다시 로드 중…
       retry: 다시 시도
-      retrying: Retrying…
-      status_checking: Checking your connection…
-      status_restored: Connection restored. Reloading…
-      status_still: Still offline. We’ll try again in a moment.
-      title: Offline
+      retrying: 다시 시도 중…
+      status_checking: 연결 확인 중…
+      status_restored: 연결이 복원되었습니다. 다시 로드 중…
+      status_still: 여전히 오프라인 상태입니다. 잠시 후 다시 시도합니다.
+      title: 오프라인
     push:
-      all_read_title: No unread notifications
-      fallback_title: New activity in OpenProject
+      all_read_title: 읽지 않은 알림 없음
+      fallback_title: OpenProject의 새로운 활동
       group_title:
-        other: "%{count} updates"
+        other: 업데이트 %{count}개
       more_title:
-        other: "%{count} more work packages"
+        other: 추가 작업 패키지 %{count}개
       reasons:
-        assigned: "%{actor} assigned you"
-        commented: "%{actor} commented"
-        date_alert_due_date: Due date alert
-        date_alert_start_date: Start date alert
-        mentioned: "%{actor} mentioned you"
-        reminder: Reminder
-        responsible: "%{actor} made you accountable"
-        shared: "%{actor} shared a work package with you"
-        updated: "%{actor} updated"
+        assigned: "%{actor} 님이 회원님을 배정했습니다"
+        commented: "%{actor} 님이 댓글을 작성했습니다"
+        date_alert_due_date: 기한 알림
+        date_alert_start_date: 시작일 알림
+        mentioned: "%{actor} 님이 회원님을 멘션했습니다"
+        reminder: 미리 알림
+        responsible: "%{actor} 님이 회원님을 책임자로 지정했습니다"
+        shared: "%{actor} 님이 작업 패키지를 회원님과 공유했습니다"
+        updated: "%{actor} 님이 업데이트했습니다"
   queries:
     apply_filter: 미리 구성된 필터 적용
     configure_view:
@@ -6214,19 +6216,19 @@ ko:
           description: 하나 이상의 정렬 기준에 따라 %{plural}을(를) 정렬합니다. 이전 정렬은 손실됩니다.
           heading: 자동
     filter_summary:
-      between: "%{field} %{operator} %{lower} and %{upper}"
-      current_work_package: current work package
-      from: "%{field} is on or after %{date}"
+      between: "%{field} %{operator} %{lower} 및 %{upper}"
+      current_work_package: 현재 작업 패키지
+      from: "%{field} 날짜: %{date} 당일 또는 이후"
       relative:
-        ago: "%{field} is %{duration} ago"
-        in: "%{field} is in %{duration}"
-        in_less_than: "%{field} is in less than %{duration}"
-        in_more_than: "%{field} is in more than %{duration}"
-        less_than_ago: "%{field} is less than %{duration} ago"
-        more_than_ago: "%{field} is more than %{duration} ago"
-      unavailable_filter: Unavailable filter
-      unavailable_value: Unavailable value
-      until: "%{field} is on or before %{date}"
+        ago: "%{field} 시점: %{duration} 전"
+        in: "%{field} 시점: %{duration} 후"
+        in_less_than: "%{field} 시점: %{duration} 미만 후"
+        in_more_than: "%{field} 시점: %{duration} 초과 후"
+        less_than_ago: "%{field} 시점: %{duration} 미만 전"
+        more_than_ago: "%{field} 시점: %{duration} 초과 전"
+      unavailable_filter: 사용할 수 없는 필터
+      unavailable_value: 사용할 수 없는 값
+      until: "%{field} 날짜: %{date} 당일 또는 이전"
       with_values: "%{field} %{operator} %{values}"
       without_values: "%{field} %{operator}"
   query:
@@ -6502,7 +6504,7 @@ ko:
   setting_default_projects_wiki: 기본적으로 새 프로젝트에 대해 위키 기능을 활성화합니다.
   setting_diff_max_lines_displayed: 표시되는 최대 차이점 줄 수
   setting_disable_password_login: 암호 인증 비활성화
-  setting_display_subprojects_work_packages: Display subprojects work packages in main projects by default
+  setting_display_subprojects_work_packages: 기본적으로 기본 프로젝트에 하위 프로젝트 작업 패키지 표시
   setting_duration_format: 기간 형식
   setting_duration_format_days_and_hours: 일 및 시간
   setting_duration_format_hours_only: 시간만
@@ -6630,12 +6632,12 @@ ko:
   setting_user_format: 사용자 이름 형식
   setting_users_deletable_by_admins: 관리자가 삭제 가능한 사용자 계정
   setting_users_deletable_by_self: 자신의 계정을 삭제하도록 허용된 사용자
-  setting_web_push_enabled: Browser notifications
-  setting_web_push_enabled_caption: Lets users who installed OpenProject as a progressive web app receive operating system notifications when they have unread notifications in OpenProject.
-  setting_web_push_enabled_false: Do not allow browser notifications
-  setting_web_push_enabled_false_caption: Users are not able to enable browser notifications in their account settings even if they have the PWA installed
-  setting_web_push_enabled_true: Allow browser notifications
-  setting_web_push_enabled_true_caption: Users can enable browser notifications in their account settings if they have the PWA installed
+  setting_web_push_enabled: 브라우저 알림
+  setting_web_push_enabled_caption: OpenProject를 프로그레시브 웹 앱으로 설치한 사용자가 OpenProject에 읽지 않은 알림이 있을 때 운영 체제 알림을 받을 수 있도록 합니다.
+  setting_web_push_enabled_false: 브라우저 알림 허용 안 함
+  setting_web_push_enabled_false_caption: 사용자는 PWA를 설치했더라도 계정 설정에서 브라우저 알림을 활성화할 수 없습니다
+  setting_web_push_enabled_true: 브라우저 알림 허용
+  setting_web_push_enabled_true_caption: 사용자는 PWA를 설치한 경우 계정 설정에서 브라우저 알림을 활성화할 수 있습니다
   setting_welcome_on_homescreen: 홈 화면에 환영 블록 표시
   setting_welcome_text: 환영 블록 텍스트
   setting_welcome_title: 환영 블록 제목
@@ -6674,7 +6676,7 @@ ko:
         description_html: '바이러스 백신 스캐너 통합이 작동되어야 하는 모드를 선택하세요. <br/> <ul> <li><strong>%{disabled_option}</strong>: 업로드된 파일은 바이러스 검사를 받지 않습니다.</li> <li><strong>%{socket_option}</strong>: OpenProject와 동일한 서버에서 ClamAV를 설정했으며 스캔 데몬 clamd가 백그라운드에서 실행 중입니다.</li> <li><strong>%{host_option}</strong>: 외부 바이러스 스캔 호스트에 파일을 스트리밍하고 있습니다.</li> </ul>
 
           '
-      remaining_quarantined_files_html: 'Virus scanning has been disabled. %{file_count} remain in quarantine. To review quarantined files, please visit this link: %{link}
+      remaining_quarantined_files_html: '바이러스 검사가 비활성화되었습니다. 격리 상태인 파일이 %{file_count}개 남아 있습니다. 격리된 파일을 검토하려면 다음 링크를 방문하세요: %{link}
 
         '
       remaining_rescanned_files: '바이러스 검사가 활성화되었습니다. 이전에 업로드되었지만 아직 검사해야 하는 %{file_count}개가 있습니다. 이 프로세스는 백그라운드에서 예약되었습니다. 검사하는 동안 파일에 계속 액세스할 수 있습니다.
@@ -6685,7 +6687,7 @@ ko:
         '
       title: 바이러스 검사
     attachments:
-      attachment_max_size_env_caption: This value is set via environment variables and cannot be changed here. Edit environment variables directly to change it.
+      attachment_max_size_env_caption: 이 값은 환경 변수를 통해 설정되었으며 여기에서 변경할 수 없습니다. 변경하려면 환경 변수를 직접 편집하세요.
       show_work_package_attachments: '이 옵션을 비활성화하면 새 프로젝트의 작업 패키지 파일 탭에서 첨부 파일 목록이 숨겨집니다. 작업 패키지 설명에 첨부된 파일은 내부 첨부 파일 저장소에 계속 업로드됩니다.
 
         '
@@ -6777,12 +6779,12 @@ ko:
         confirmation_message: 이 템플릿을 기반으로 하는 새 프로젝트에는 시작 요청 마법사를 더 이상 사용할 수 없습니다. 프로젝트 관리자와 프로젝트 소유자는 프로젝트 개요에서 관련 정보를 수동으로 구성하고 작성해야 합니다.
         heading: 이 프로젝트 시작 요청을 비활성화하시겠습니까?
         title: 프로젝트 시작 요청 비활성화
-      header_description: 'OpenProject can generate a step-by-step wizard to help project managers fill out a project initiation request. You can choose which project attributes should be included and create a PDF artefact as a result.
+      header_description: 'OpenProject는 프로젝트 관리자가 프로젝트 개시 요청을 작성하는 데 도움이 되도록 단계별 마법사를 생성할 수 있습니다. 포함할 프로젝트 속성을 선택하고 결과로 PDF 아티팩트를 생성할 수 있습니다.
 
         '
       name:
-        artefact_name: Artefact name
-        artefact_name_caption: Choose the name for this artefact that your project management framework recommends.
+        artefact_name: 아티팩트 이름
+        artefact_name_caption: 프로젝트 관리 프레임워크에서 권장하는 이 아티팩트의 이름을 선택하세요.
         options:
           project_creation_wizard: 프로젝트 생성 마법사
           project_initiation_request: 프로젝트 시작 요청
@@ -6802,8 +6804,8 @@ ko:
           **%{project_name}**에 대한 프로젝트 시작 요청을 제출하셨습니다. 이제 검토를 기다리고 있습니다.
           요청이 포함된 작업 패키지에 액세스하려면 아래 링크를 클릭하세요.
         confirmation_email_text: 확인 이메일 텍스트
-        description: When a user submits a project initiation request, a new work package will be created with the request artefact attached as a PDF file. The settings below define the type, status and assignee for this new work package.
-        description_template: "**This work package was automatically created upon completion of the %{wizard_name} workflow.** A PDF artefact containing all submitted information has been generated and attached to this work package for reference and audit purposes. If you need to update or re-run the initiation steps, you can reopen the wizard at any time by using the link below:\n"
+        description: 사용자가 프로젝트 개시 요청을 제출하면 요청 아티팩트가 PDF 파일로 첨부된 새 작업 패키지가 생성됩니다. 아래 설정은 이 새 작업 패키지의 유형, 상태 및 담당자를 정의합니다.
+        description_template: "**이 작업 패키지는 %{wizard_name} 워크플로 완료 시 자동으로 생성되었습니다.** 제출된 모든 정보가 포함된 PDF 아티팩트가 생성되어 참조 및 감사 목적으로 이 작업 패키지에 첨부되었습니다. 개시 단계를 업데이트하거나 다시 실행해야 하는 경우 언제든지 아래 링크를 사용하여 마법사를 다시 열 수 있습니다:\n"
         send_confirmation_email: 프로젝트 시작 요청을 제출한 사용자에게 확인 이메일 보내기
         status_when_submitted: 제출 시 상태
         status_when_submitted_caption: 요청이 제출되면 생성된 작업 패키지가 전환되는 상태입니다.
@@ -6811,7 +6813,7 @@ ko:
         work_package_comment_caption: 위에서 선택한 담당자가 코멘트에서 자동으로 @멘션됩니다.
         work_package_comment_default: "%{project_name}**에 대한 프로젝트 시작 요청이 제출되어 검토를 기다리고 있습니다."
         work_package_type: 작업 패키지 유형
-        work_package_type_caption: The work package type that should be used to store the completed artefact.
+        work_package_type_caption: 완료된 아티팩트를 저장하는 데 사용할 작업 패키지 유형입니다.
       wizard_status_button:
         project_creation_wizard: 프로젝트 생성 마법사 열기
         project_initiation_request: 프로젝트 시작 요청 열기
@@ -6852,7 +6854,7 @@ ko:
         label_built_in_attribute_actions: 내장된 특성 액션
       custom_field_row_component:
         label_user_custom_field_actions: 사용자 특성 액션
-      label_move_to_section: Move to %{name}
+      label_move_to_section: "%{name} 섹션으로 이동"
       show_component:
         label_add_attribute: 사용자 특성 추가
         label_edit_section: 제목 편집
@@ -6889,7 +6891,7 @@ ko:
       section_work_week: 근무 주
   sharing:
     count:
-      one: "%{count} user"
+      one: 사용자 %{count}명
       other: 사용자 %{count}명
       zero: 사용자 0명
     denied: "%{entities} 공유를 할 수 있는 권한이 없습니다."
@@ -6967,13 +6969,13 @@ ko:
     edit:
       captions:
         category:
-          closed: Work that has been completed.
-          in_progress: Work that is actively being worked on.
-          to_do: Work that has not yet started.
+          closed: 완료된 작업입니다.
+          in_progress: 현재 활발히 진행 중인 작업입니다.
+          to_do: 아직 시작되지 않은 작업입니다.
       status_color_text: |
         이 상태 색상을 할당하거나 변경하려면 클릭하세요.
         상태 버튼에 표시되고 테이블의 작업 패키지를 강조 표시하는 데 사용할 수 있습니다.
-      status_default_text: New work packages are by default set to this status. They cannot be read-only.
+      status_default_text: 새 작업 패키지는 기본적으로 이 상태로 설정됩니다. 읽기 전용으로 설정할 수 없습니다.
       status_excluded_from_totals_text: |-
         계층의 총 작업, 남은 작업 및 완료 %에서 이 상태의 작업 패키지를
         제외하려면 이 옵션을 선택하세요.
@@ -6987,8 +6989,8 @@ ko:
         <br>
         <strong>참고</strong>: 상속된 값(예: 자식 또는 관계의 값)은 계속 적용됩니다.
       used_by_workflows:
-        other: This status is used by %{count} workflows.
-      view_workflows_button: View workflows
+        other: 이 상태는 %{count}개 워크플로에서 사용됩니다.
+      view_workflows_button: 워크플로 보기
     index:
       could_not_be_moved: 상태를 이동할 수 없습니다.
       headers:
@@ -6999,7 +7001,7 @@ ko:
       no_results_title_text: 작업 패키지 상태가 없습니다.
       status_actions: 상태 작업
       workflows_count:
-        other: "%{count} workflows"
+        other: 워크플로 %{count}개
   support:
     array:
       sentence_connector: 그리고
@@ -7069,7 +7071,7 @@ ko:
     '
   text_form_configuration_required_attribute: 특성이 필수로 나타나므로 항상 표시됩니다.
   text_formatting:
-    image_link: 'Image: %{name}'
+    image_link: '이미지: %{name}'
     markdown: Markdown
     plain: 일반 텍스트
   text_git_repo_example: '기본 및 로컬 리포지토리(예: /gitrepo, c:\gitrepo)'
@@ -7097,7 +7099,7 @@ ko:
   text_length_between: "%{min} ~ %{max}자 사이의 길이"
   text_line_separated: 여러 값이 허용됩니다(각 값에 대해 한 줄).
   text_load_default_configuration: 기본 구성 로드
-  text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
+  text_markdown_login_required: 이 문서를 읽으려면 로그인하거나 X-OpenProject-API-Key 헤더를 전송하세요.
   text_no_access_tokens_configurable: 구성할 수 있는 액세스 토큰이 없습니다.
   text_no_configuration_data: |-
     역할, 유형, 작업 패키지 상태 및 워크플로가 아직 구성되지 않았습니다.
@@ -7173,8 +7175,8 @@ ko:
       short: "%d %b %H:%M"
       time: "%I:%M %p"
     pm: 오후
-    relative_ago: "%{time} ago"
-    relative_at: "%{relative} at %{time}"
+    relative_ago: "%{time} 전"
+    relative_at: "%{relative} %{time}"
     with_utc_offset: "%{time} (UTC%{offset})"
   timeframe:
     end: 끝
@@ -7208,25 +7210,25 @@ ko:
   types:
     aspect_descriptions:
       defaults:
-        type: Set the template description text for this type and choose whether subjects are written by users or generated automatically.
-        variant: Set the template description text for this variant and choose whether subjects are written by users or generated automatically.
+        type: 이 유형의 템플릿 설명 텍스트를 설정하고 제목을 사용자가 작성할지 또는 자동으로 생성할지 선택합니다.
+        variant: 이 변형의 템플릿 설명 텍스트를 설정하고 제목을 사용자가 작성할지 또는 자동으로 생성할지 선택합니다.
       details:
-        type: Set the basic properties of this type, like its name, color and how it appears in projects. Project members always see this name, even when their project uses a variant.
-        variant: Name this variant so admins can tell it apart from other variants. Project members don't see this name, they see the name of the parent type.
+        type: 이름, 색상, 프로젝트에서 표시되는 방식 등 이 유형의 기본 속성을 설정합니다. 프로젝트 구성원은 프로젝트에서 변형을 사용하는 경우에도 항상 이 이름을 보게 됩니다.
+        variant: 관리자가 다른 변형과 구별할 수 있도록 이 변형의 이름을 지정합니다. 프로젝트 구성원에게는 이 이름이 표시되지 않으며 상위 유형의 이름이 표시됩니다.
       form_configuration:
         existing:
-          type: These are the fields project members see when creating or editing a work package of this type. You can choose to deactivate fields you would like to hide.
-          variant: These are the fields project members see when creating or editing a work package of this variant. You can choose to deactivate fields you would like to hide.
+          type: 이 유형의 작업 패키지를 생성하거나 편집할 때 프로젝트 구성원에게 표시되는 필드입니다. 숨기려는 필드를 비활성화하도록 선택할 수 있습니다.
+          variant: 이 변형의 작업 패키지를 생성하거나 편집할 때 프로젝트 구성원에게 표시되는 필드입니다. 숨기려는 필드를 비활성화하도록 선택할 수 있습니다.
         new:
-          type: These are the fields that a project member sees when creating or editing a work package of this type. You can choose to deactivate fields you would like to hide.
-          variant: These are the fields that a project member sees when creating or editing a work package of this variant. You can choose to deactivate fields you would like to hide.
-      pdf: Choose which PDF templates are available when generating the PDF of work packages that use these settings. Each template defines the layout and which attributes appear in the PDF. The first template in the list is the default.
-      project_attributes: Choose which project attributes appear in work packages. Project members with permission can view and edit them in the work package's Project attributes tab.
+          type: 프로젝트 멤버가 이 유형의 작업 패키지를 생성하거나 편집할 때 보게 되는 필드입니다. 숨기려는 필드는 비활성화하도록 선택할 수 있습니다.
+          variant: 프로젝트 멤버가 이 변형의 작업 패키지를 생성하거나 편집할 때 보게 되는 필드입니다. 숨기려는 필드는 비활성화하도록 선택할 수 있습니다.
+      pdf: 이러한 설정을 사용하는 작업 패키지의 PDF를 생성할 때 사용할 수 있는 PDF 템플릿을 선택합니다. 각 템플릿은 레이아웃과 PDF에 표시되는 속성을 정의합니다. 목록의 첫 번째 템플릿이 기본값입니다.
+      project_attributes: 작업 패키지에 표시할 프로젝트 속성을 선택합니다. 권한이 있는 프로젝트 구성원은 작업 패키지의 프로젝트 속성 탭에서 해당 속성을 확인하고 편집할 수 있습니다.
       projects:
-        type: Choose the projects in which this type should be available.
-        variant: Choose the projects in which this variant should be available. In these projects, the variant's settings replace those of its parent type.
-      variants: See all variants of this type, including those created by project admins within their projects.
-      workflows: Define which status changes each role can make in work packages of this type. Workflows can be shared across types and variants.
+        type: 이 유형을 사용할 수 있는 프로젝트를 선택합니다.
+        variant: 이 변형을 사용할 수 있는 프로젝트를 선택합니다. 해당 프로젝트에서는 변형 설정이 상위 유형 설정을 대체합니다.
+      variants: 프로젝트 관리자가 프로젝트 내에서 생성한 변형을 포함하여 이 유형의 모든 변형을 확인합니다.
+      workflows: 이 유형의 작업 패키지에서 각 역할이 수행할 수 있는 상태 변경을 정의합니다. 워크플로는 여러 유형 및 변형 간에 공유할 수 있습니다.
     comparison:
       action: 변형 비교
       blankslate:
@@ -7278,30 +7280,30 @@ ko:
       progress_label: "%{number}/%{total}단계"
       start:
         more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
-        next_heading: What happens next?
+        next_heading: 다음 진행 단계는?
         submit: 시작
         type:
           heading: 새 타입 생성
-          lead_html: You are about to create a new work package type in your instance. A type is a kind of work package, such as a Bug, Task or Milestone, with its own form, workflow and settings.
-          next_steps: You will configure your type in the next steps, choosing the settings that best fit your needs. Once the type exists, you can create variants of it to adapt individual settings without creating another type.
-          objects_description: Form and workflows are standalone objects that can be shared across multiple types and variants. You can select an existing one, create a new one from a copy, or start from scratch.
-          objects_title: Objects
-          options_heading: Settings and objects
-          options_intro: A type is made up of two kinds of building blocks.
-          settings_description: Details, defaults, project attributes, projects and PDF export belong to the type itself. You configure them directly for this type.
+          lead_html: 인스턴스에서 새 작업 패키지 유형을 생성하려고 합니다. 유형은 버그, 태스크 또는 마일스톤과 같은 작업 패키지의 종류로, 고유한 양식, 워크플로 및 설정이 포함되어 있습니다.
+          next_steps: 다음 단계에서 요구 사항에 가장 적합한 설정을 선택하여 유형을 구성합니다. 유형이 생성되면 다른 유형을 새로 만들지 않고도 개별 설정을 조정하도록 해당 유형의 변형을 생성할 수 있습니다.
+          objects_description: 양식과 워크플로는 여러 유형 및 변형 간에 공유할 수 있는 독립 실행형 개체입니다. 기존 개체를 선택하거나 복사본에서 새로 생성하거나 처음부터 시작할 수 있습니다.
+          objects_title: 개체
+          options_heading: 설정 및 개체
+          options_intro: 유형은 두 가지 유형의 빌딩 블록으로 구성됩니다.
+          settings_description: 세부 정보, 기본값, 프로젝트 속성, 프로젝트 및 PDF 내보내기는 유형 자체에 속합니다. 이 유형에 맞게 직접 구성합니다.
           settings_title: 설정
         variant:
-          heading: Create a new variant
-          inherit_description: The variant uses the parent type's settings. Any changes to the parent type are automatically reflected in the variant.
-          inherit_title: Use the same settings as the type
-          lead_html: You are about to create a new variant of <b>%{type_name}</b> in your instance. A variant is an alternative version of a work package type. It starts with the configuration of the original type and lets you adapt individual settings without creating an entirely new type.
-          manual_description: Start with a copy of the parent type's current settings and customize them independently, or start from scratch. Changes to the parent type will not affect this configuration.
+          heading: 새 변형 생성
+          inherit_description: 이 변형은 상위 유형의 설정을 사용합니다. 상위 유형이 변경되면 변형에 자동으로 반영됩니다.
+          inherit_title: 유형과 동일한 설정 사용
+          lead_html: 인스턴스에서 <b>%{type_name}</b>의 새 변형을 생성하려고 합니다. 변형은 작업 패키지 유형의 대체 버전입니다. 원래 유형의 구성에서 시작하여 완전히 새로운 유형을 만들지 않고도 개별 설정을 조정할 수 있습니다.
+          manual_description: 상위 유형의 현재 설정 복사본으로 시작하여 독립적으로 사용자 정의하거나 처음부터 시작할 수 있습니다. 상위 유형이 변경되어도 이 구성에는 영향을 미치지 않습니다.
           manual_title: 수동 구성
-          next_steps: You will configure your variant in the next steps, choosing the settings that best fit your needs.
-          objects_description: Workflows and forms are standalone objects that can be shared across multiple types and variants. You can select an existing workflow or form, create a new one from a copy, or start from scratch.
-          objects_heading: Reuse workflow and form objects
-          options_heading: Reuse or customize settings
-          options_intro: For most settings, you can choose whether to use the parent type's configuration or configure it independently. Form and workflows are handled separately below.
+          next_steps: 다음 단계에서 요구 사항에 가장 적합한 설정을 선택하여 변형을 구성합니다.
+          objects_description: 워크플로와 양식은 여러 유형 및 변형 간에 공유할 수 있는 독립 실행형 개체입니다. 기존 워크플로 또는 양식을 선택하거나 복사본에서 새로 생성하거나 처음부터 시작할 수 있습니다.
+          objects_heading: 워크플로 및 양식 개체 재사용
+          options_heading: 설정 재사용 또는 사용자 정의
+          options_intro: 대부분의 설정에서는 상위 유형의 구성을 사용할지 또는 독립적으로 구성할지 선택할 수 있습니다. 양식과 워크플로는 아래에서 별도로 처리됩니다.
       steps:
         defaults: 기본값
         details: 세부 정보
@@ -7320,9 +7322,9 @@ ko:
           label: 자동으로 생성되는 제목
         description:
           caption:
-            type: This text is included by default in the description of every new work package of this type.
-            variant: This text is included by default in the description of every new work package of this variant.
-          label: Description template
+            type: 이 텍스트는 해당 유형의 모든 새 작업 패키지 설명에 기본적으로 포함됩니다.
+            variant: 이 텍스트는 해당 변형의 모든 새 작업 패키지 설명에 기본적으로 포함됩니다.
+          label: 설명 템플릿
         manually_editable_subjects:
           caption: 사용자가 제한 없이 작업 패키지 제목을 수동으로 입력하고 편집할 수 있습니다.
           label: 수동으로 편집 가능한 제목
@@ -7339,7 +7341,7 @@ ko:
           label_with_context: "%{attribute_context}: %{attribute_label}"
       details:
         allow_project_variants_caption: 변형 관리 권한이 있는 프로젝트 관리자는 프로젝트 내에서 이 유형을 확장하거나 수정할 수 있습니다.
-        description_caption: Add context or hints. Shown to administrators in the types and variants list.
+        description_caption: 컨텍스트나 힌트를 추가합니다. 유형 및 변형 목록에서 관리자에게 표시됩니다.
         inherited_from_type_html: 유형 <b>%{type}</b>에서 상속되었습니다.
         tab: 세부 정보
         type_color_text: 선택한 색상은 Gantt 차트 또는 작업 패키지 테이블에서 다양한 유형을 구분합니다. 따라서 진한 색상을 사용하는 것이 좋습니다.
@@ -7352,13 +7354,13 @@ ko:
           file_link:
             caption: 생성된 PDF는 프로젝트의 자동 관리 Nextcloud 저장소에 업로드되며, 작업 패키지에서 연결됩니다. 해당 저장소가 없는 프로젝트의 작업 패키지는 건너뜁니다.
             label: 외부 파일 저장소에 파일을 업로드하고 작업 패키지에 파일 링크 추가
-          intro: Automatically generate a PDF artefact of a work package of this type whenever its status changes.
-          invalid_mode: Invalid artefact export mode.
-          label: Automatic artefact export
+          intro: 이 유형의 작업 패키지 상태가 변경될 때마다 해당 작업 패키지의 PDF 아티팩트를 자동으로 생성합니다.
+          invalid_mode: 잘못된 아티팩트 내보내기 모드입니다.
+          label: 자동 아티팩트 내보내기
           off_mode:
             caption: PDF가 자동으로 생성되지 않습니다.
             label: 끄기
-          section_title: Automatic artefact export
+          section_title: 자동 아티팩트 내보내기
           unavailable: 사용할 수 없습니다. 자동 관리되는 Nextcloud 저장소가 구성되어 있지 않습니다
         pdf_export_templates:
           actions:
@@ -7383,11 +7385,11 @@ ko:
         confirm_reset: 양식을 재설정하시겠습니까?
         custom_field: 사용자 지정 필드
         defaults_not_generated:
-          already_configured: This form already has groups or attributes.
+          already_configured: 이 양식에는 이미 그룹 또는 속성이 있습니다.
         delete_group: 섹션 삭제
         drag_to_activate: 여기에서 필드를 드래그하여 활성화
         drag_to_reorder: 드래그하여 재정렬
-        edit_custom_field: Edit custom field
+        edit_custom_field: 사용자 정의 필드 편집
         edit_query: 쿼리 편집
         empty_group_hint: 속성을 여기로 드래그하세요
         exclusions:
@@ -7400,44 +7402,44 @@ ko:
         invalid_attribute_groups: 양식 페이로드가 유효하지 않습니다.
         invalid_query: 포함된 쿼리 구성이 유효하지 않습니다.
         label_group: 섹션
-        move_failed: The move could not be saved. Please reload the page and try again.
+        move_failed: 이동을 저장할 수 없습니다. 페이지를 새로 고친 후 다시 시도하세요.
         no_inactive_attributes: 비활성 특성 없음
         not_found: 요청한 양식 항목을 찾을 수 없습니다.
         query_group_label: 관련 작업 패키지 테이블
         query_summary:
           baseline:
-            between: Changes between %{from} and %{to}
-            since: Changes since %{time}
-          unavailable: Configuration unavailable
+            between: "%{from} ~ %{to} 변경 사항"
+            since: "%{time} 이후 변경 사항"
+          unavailable: 구성을 사용할 수 없음
         remove_attribute: 섹션에서 제거
         rename_group: 섹션 이름 바꾸기
         required:
           already_required_globally: 이 사용자 지정 필드는 모든 유형에서 필수입니다.
-          excluded: Switch this custom field on before requiring it for this type.
-          for_variant: Required for this type
+          excluded: 이 유형에 필수로 지정하기 전에 이 사용자 정의 필드를 활성화하세요.
+          for_variant: 이 유형에 필수
           globally: 필수
           globally_hint: 사용자 지정 필드에서 이 항목을 변경하세요
-          mark: Require for this type
+          mark: 이 유형에 필수로 지정
           not_a_custom_field: 단일 유형에 대해서는 사용자 지정 필드만 필수로 지정할 수 있습니다.
-          unmark: Do not require for this type
+          unmark: 이 유형에 필수로 지정 안 함
         reset_description: '이렇게 하면 특성이 해당 기본 그룹으로 재설정되고 모든 사용자 지정 필드가 비활성화됩니다.
 
           '
         reset_title: 양식 재설정
         reset_to_defaults: 양식 재설정
         row_actions: 행 작업
-        save_failed: The change could not be saved. Please reload the page and try again.
+        save_failed: 변경 사항을 저장할 수 없습니다. 페이지를 새로 고친 후 다시 시도하세요.
         tab: 양식
         untitled_group: 제목이 없는 그룹
       overview:
-        caption: Variants can either use settings from the original type or you can manually configure them to be different. This table shows you where the configuration for each setting comes from.
+        caption: 변형은 원래 유형의 설정을 사용하거나 다르게 수동으로 구성할 수 있습니다. 이 표에는 각 설정의 구성 출처가 표시됩니다.
         configuration_mode: 구성 모드
         mode:
           always_manual: 항상 수동
-          inheriting_from_html: Using the same as type (%{source_name})
+          inheriting_from_html: 유형(%{source_name})과 동일하게 사용
           manual: 수동으로 구성됨
-          using_form_html: Using form %{name}
-          using_workflow_html: Using workflow %{name}
+          using_form_html: "%{name} 양식 사용"
+          using_workflow_html: "%{name} 워크플로 사용"
         settings: 설정
         tab: 개요
       project_attributes:
@@ -7455,34 +7457,34 @@ ko:
           attribute_label: "%{attribute} 상속"
         filter: 섹션 또는 이름으로 검색
         tab: 프로젝트 특성
-      project_specific_variant_suffix: "(Project-specific variant)"
+      project_specific_variant_suffix: "(프로젝트별 변형)"
       projects:
         actions:
-          remove_from_project: Remove type from this project
-          remove_from_projects: Remove type from these projects
+          remove_from_project: 이 프로젝트에서 유형 제거
+          remove_from_projects: 이러한 프로젝트에서 유형 제거
           switch_variant: 변형 전환
         add_dialog:
           no_projects_selected: 프로젝트를 하나 이상 선택하세요.
           search_placeholder: 프로젝트 검색
         bulk_remove:
           confirmation:
-            other: I understand that this type will no longer be available in the selected projects
+            other: 선택한 프로젝트에서 이 유형을 더 이상 사용할 수 없음을 이해합니다
           description:
-            other: This type will no longer be available in the following projects. Projects that still have work packages of this type keep it.
-          submit: Remove
+            other: 다음 프로젝트에서는 이 유형을 더 이상 사용할 수 없습니다. 이 유형의 작업 패키지가 아직 남아 있는 프로젝트에서는 계속 유지됩니다.
+          submit: 제거
           title:
-            other: Remove type '%{type}' from these projects?
+            other: 이 프로젝트에서 '%{type}' 유형을 제거하시겠습니까?
         disable_all: 모든 프로젝트에 대해 비활성화
         empty_state:
           description: 이 구성을 사용하려면 프로젝트를 추가하세요.
           no_results: 일치하는 프로젝트가 없습니다.
-          title: Not used in any project yet
+          title: 아직 어떤 프로젝트에서도 사용되지 않음
         enable_all: 모든 프로젝트에 대해 활성화
         switch_dialog:
-          description: The following projects already use other variants for %{type}. Are you sure you want to replace them with "%{variant}"? This will affect forms and workflows in all of these projects.
-          title: Replace variants?
+          description: 다음 프로젝트에서 이미 %{type} 유형에 대해 다른 변형을 사용하고 있습니다. "%{variant}" 변형으로 대체하시겠습니까? 이렇게 하면 해당 프로젝트 전체의 양식과 워크플로에 영향을 미칩니다.
+          title: 변형을 바꾸시겠습니까?
         tab: 프로젝트
-        variant_column: Variant or type
+        variant_column: 변형 또는 유형
       reuse_mode:
         copy:
           confirm_dialog:
@@ -7499,7 +7501,7 @@ ko:
           success: 구성이 복사되었습니다.
         exclusions:
           not_inherited: 이 구성은 상속되지 않으므로, 제외할 항목이 없습니다. 대신 구성을 직접 편집하세요.
-          required: A required custom field cannot be switched off.
+          required: 필수 사용자 정의 필드는 비활성화할 수 없습니다.
           unknown_aspect: 알 수 없는 구성 섹션 "%{aspect}"입니다.
         inherited:
           configure_manually: 수동으로 구성
@@ -7516,9 +7518,9 @@ ko:
             submit: 전환
             title: 다른 유형에서 상속
           invalid_source: 선택한 유형에서 이 구성을 상속할 수 없습니다. 다른 소스 유형을 선택하세요.
-          mode_description: This variant will use the same settings as the type ([%{source_name}](source_url)). Any changes there will automatically reflect here.
-          mode_description_unlinked: This variant will use the same settings as the type. Any changes there will automatically reflect here.
-          mode_label: Use the same settings as the type
+          mode_description: 이 변형은 유형([%{source_name}](source_url))과 동일한 설정을 사용합니다. 변경되면 여기에 자동으로 반영됩니다.
+          mode_description_unlinked: 이 변형은 유형과 동일한 설정을 사용합니다. 변경되면 여기에 자동으로 반영됩니다.
+          mode_label: 유형과 동일한 설정 사용
           success: 구성 모드가 전환되었습니다.
           title: 상속된 구성
         manual:
@@ -7531,24 +7533,24 @@ ko:
           dialog:
             submit: 전환
             title: 수동으로 구성
-          inherit_from_type: Inherit from parent
+          inherit_from_type: 상위 항목에서 상속
           invalid_mode: 선택한 모드는 이 구성에 사용할 수 없습니다. 다른 모드를 선택하세요.
-          mode_description: Manually configure this page. Changes to the parent type will no longer affect it.
-          mode_label: Configure this page manually
+          mode_description: 이 페이지를 수동으로 구성합니다. 상위 유형이 변경되어도 더 이상 영향을 받지 않습니다.
+          mode_label: 이 페이지를 수동으로 구성
           modes:
             copy:
-              caption: Start with a one-time copy of the settings of the parent type.
-              label: Copy existing settings
+              caption: 상위 유형의 설정을 한 번만 복사하여 시작합니다.
+              label: 기존 설정 복사
             default:
               caption: 새로운 유형에는 기본 설정을 사용하세요.
               label: 기본 설정
             empty:
               caption: 빈 구성에서 시작하여 처음부터 모든 것을 설정하세요.
-              label: Start from scratch
+              label: 처음부터 시작
           success: 구성 모드가 전환되었습니다.
           title: 수동 구성
         parent_suffix: " (부모)"
-      variant_suffix: "(Variant)"
+      variant_suffix: "(변형)"
       variants:
         blankslate:
           description_html: '이 유형의 버전을 여러 프로젝트에 제공하기 위해 변형을 만들 수 있습니다.<br> 각 변형은 기본 템플릿, 사용자 지정 필드, 워크플로 및 기본 설정을 상속, 복사하거나 자체 사용자 지정 구성을 가질 수 있습니다.
@@ -7557,15 +7559,15 @@ ko:
           title: 이 유형에 대한 변형이 없습니다.
         created_by_migration_filter:
           all: 모두
-          migrated: Migrated
+          migrated: 마이그레이션됨
         created_in_html: "%{project}에서 생성됨"
         delete:
           description: 이 변형을 사용하는 프로젝트는 해당 변형이 삭제되기 전에 아래에서 사용자가 선택하는 변형으로 전환됩니다.
           title: "%{name} 삭제"
           unused:
-            description: The variant will be deleted permanently. This action cannot be undone.
-            heading: Delete variant '%{name}'?
-            title: Delete variant
+            description: 변형이 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다.
+            heading: 변형 '%{name}' 삭제하시겠습니까?
+            title: 변형 삭제
         filter: 텍스트로 필터링
         filter_no_results: 이 필터에 해당하는 변형이 없습니다.
         global_section:
@@ -7590,7 +7592,7 @@ ko:
         confirm: 변환
         text: 이 이름의 글로벌 변형이 이미 있습니다. 다른 이름을 선택해 주세요.
         title: 이 변형에 대한 다른 이름 지정
-      created_by_migration: Migrated
+      created_by_migration: 마이그레이션됨
       delete:
         description: 해당 유형이 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.
         description_with_variants: 해당 유형과 모든 변형이 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.
@@ -7598,18 +7600,18 @@ ko:
         projects:
           other: '다음 유형이 %{count}개 프로젝트에서 제거됩니다:'
         title: 유형 삭제
-      description: 'Create and configure different work package types. Each type has its own default template and a set of custom fields, a workflow and other settings. If you need project-specific configurations, you can also create slightly different variants for each type according to the needs of each project.
+      description: '다양한 작업 패키지 유형을 생성하고 구성합니다. 각 유형에는 고유한 기본 템플릿과 사용자 정의 필드 세트, 워크플로 및 기타 설정이 있습니다. 프로젝트별 구성이 필요한 경우 각 프로젝트의 요구 사항에 따라 유형별로 조금씩 다른 변형을 만들 수도 있습니다.
 
         '
       duplicate_name: "%{name}의 사본"
       duplicate_notice: "%{name}이(가) 중복되었습니다."
       enabled_in_new_projects: 새로운 프로젝트에서 활성 상태
-      filter: Filter by name
-      filter_no_results: No types match this filter
+      filter: 이름으로 필터링
+      filter_no_results: 이 필터와 일치하는 유형이 없습니다
       make_default: 새로운 프로젝트에서 활성화
       make_default_notice: "%{name}이(가) 이제 새 프로젝트에서 활성화되었습니다."
       migrated_variants_banner:
-        text: 'Some variants were automatically created during migration to preserve project-specific custom field configurations, as part of 18.0. They are marked as "%{label}". To remove them, make the affected projects use a different variant or type, then delete the migrated variant. [Learn more about variants](docs_url).
+        text: '18.0 버전의 일환으로 프로젝트별 사용자 정의 필드 구성을 보존하기 위해 마이그레이션 중에 일부 변형이 자동으로 생성되었습니다. 해당 변형에는 "%{label}" 레이블이 지정되어 있습니다. 이를 제거하려면 영향을 받는 프로젝트에서 다른 변형 또는 유형을 사용하도록 한 다음 마이그레이션된 변형을 삭제하세요. [변형에 대해 자세히 알아보기](docs_url).
 
           '
       no_results_content_text: 새 타입 생성
@@ -7621,17 +7623,17 @@ ko:
       type_label: 유형
       variant_label: 변형
     migration:
-      variant_name: "%{type} without %{fields}"
+      variant_name: "%{fields} 제외 %{type}"
       variant_name_truncated:
-        other: "%{type} without %{fields} and %{count} more fields"
+        other: "%{fields} 외 %{count}개 필드 제외 %{type}"
     milestone_indicator: 마일스톤
     patterns:
       formats:
-        hierarchy_default: Default (label and short)
-        hierarchy_label: Label only
-        hierarchy_short: Short only
-        weighted_item_list_default: Default (label and weight)
-        weighted_item_list_weight: Weight only
+        hierarchy_default: 기본값(레이블 및 약칭)
+        hierarchy_label: 레이블만
+        hierarchy_short: 약칭만
+        weighted_item_list_default: 기본값(레이블 및 가중치)
+        weighted_item_list_weight: 가중치만
   unsupported_browser:
     close_warning: 이 경고를 무시하십시오.
     message: 이 페이지에서 오류가 발생하고 기능이 저하될 수 있습니다.
@@ -7746,12 +7748,12 @@ ko:
     sessions:
       browser: 브라우저
       browser_session: "(브라우저 세션)"
-      browser_with_version: "%{name} (Version %{version})"
+      browser_with_version: "%{name}(버전 %{version})"
       current: 현재(이 장치)
       deletion_warning: 이 세션을 취소하시겠습니까? 이 장치에서 로그아웃됩니다.
       device: 장치/OS
       expires: 만료
-      instructions: You are logged in to your account through the following devices. Revoke sessions that you do not recognize or from devices you do not control.
+      instructions: 다음 기기를 통해 계정에 로그인되어 있습니다. 알 수 없거나 직접 제어하지 않는 기기의 세션은 취소하세요.
       last_connection: 마지막 연결
       may_not_delete_current: 현재 세션을 삭제할 수 없습니다.
       session_name: "%{os_name}의 %{browser_name} %{browser_version}"
@@ -7990,7 +7992,7 @@ ko:
       requires_description: 관련 작업 패키지를 이 패키지에 대한 요구 사항으로 표시합니다
   work_packages:
     assign_to_me:
-      success: "%{work_package} is now assigned to you."
+      success: 이제 %{work_package}이(가) 회원님에게 배정되었습니다.
     bulk:
       copy_failed: 작업 패키지를 복사할 수 없습니다.
       could_not_be_deleted: '다음 작업 패키지를 삭제할 수 없습니다:'
@@ -8097,136 +8099,136 @@ ko:
       undeletable_descendants_warning_html:
         other: "%{projects}에서 필요한 권한이 없으므로 %{count}개 하위 항목을 삭제할 수 없습니다. 이러한 하위 항목은 유지되지만, 계층적 관계는 모두 제거됩니다."
     import:
-      check_file: Check file
-      checking_file: Checking %{filename}
+      check_file: 파일 확인
+      checking_file: "%{filename} 확인"
       clear: 지우기
       csv:
         file:
-          empty: This file is empty.
-          expired: This file is no longer available. Upload it again.
-          expired_named: "%{filename} is no longer available. A checked file is kept for a few hours, so this one has to be uploaded again. It is checked once more before anything is created."
-          invalid_encoding: Line %{line} contains bytes that are not valid UTF-8 or UTF-16. Save the file again as CSV (UTF-8/UTF-16) and upload that file instead.
-          malformed: This file could not be read as CSV. Line %{line} opens a quote that is never closed.
-          missing: Choose a CSV file to upload.
-          no_rows: This file has column headers but no lines underneath them.
-          too_large: This file is %{size}. The largest file this instance accepts is %{limit}. Split the lines across several files, or ask an administrator to raise the limit.
-          too_large_before_upload: This file is larger than the %{limit} this instance accepts. Split the lines across several files, or ask an administrator to raise the limit.
-          too_many_rows: This file has more lines than can be imported at once. The most is %{limit}.
+          empty: 이 파일은 비어 있습니다.
+          expired: 이 파일은 더 이상 사용할 수 없습니다. 다시 업로드하세요.
+          expired_named: "%{filename} 파일을 더 이상 사용할 수 없습니다. 확인된 파일은 몇 시간 동안만 보관되므로 이 파일을 다시 업로드해야 합니다. 항목이 생성되기 전에 한 번 더 확인됩니다."
+          invalid_encoding: 라인 %{line}에 유효한 UTF-8 또는 UTF-16이 아닌 바이트가 포함되어 있습니다. 파일을 CSV(UTF-8/UTF-16) 형식으로 다시 저장한 후 해당 파일을 대신 업로드하세요.
+          malformed: 이 파일을 CSV로 읽을 수 없습니다. 라인 %{line}에서 열린 따옴표가 닫히지 않았습니다.
+          missing: 업로드할 CSV 파일을 선택하세요.
+          no_rows: 이 파일에는 열 헤더가 있지만 그 아래에 라인이 없습니다.
+          too_large: 이 파일의 크기는 %{size}입니다. 해당 인스턴스에서 허용하는 최대 파일 크기는 %{limit}입니다. 라인을 여러 파일로 분할하거나 관리자에게 제한을 늘려달라고 요청하세요.
+          too_large_before_upload: 이 파일은 해당 인스턴스에서 허용하는 %{limit} 제한을 초과합니다. 라인을 여러 파일로 분할하거나 관리자에게 제한을 늘려달라고 요청하세요.
+          too_many_rows: 한 번에 가져올 수 있는 라인 수를 초과했습니다. 최대 허용치는 %{limit}개입니다.
         format:
-          unknown: This is not a UTF-8/UTF-16 CSV file. If it came from a spreadsheet, save it again as CSV (UTF-8/UTF-16) and upload that file instead.
-          wrong_encoding: This file is %{encoding} encoded, not UTF-8 or UTF-16. Choose the CSV UTF-8/UTF-16 format when saving, then upload it again.
+          unknown: UTF-8/UTF-16 CSV 파일이 아닙니다. 스프레드시트에서 생성한 경우 CSV(UTF-8/UTF-16) 형식으로 다시 저장한 후 해당 파일을 업로드하세요.
+          wrong_encoding: 이 파일은 UTF-8 또는 UTF-16이 아닌 %{encoding} 형식으로 인코딩되었습니다. 저장할 때 CSV UTF-8/UTF-16 형식을 선택한 후 다시 업로드하세요.
         header:
-          ambiguous: and %{other} both mean %{attribute}. Keep one of them.
-          duplicate: appears more than once. Keep one of them.
-          status_based: cannot be imported while progress is calculated from the status. An administrator changes this under Administration, Work packages, Progress tracking.
-          unknown: cannot be imported.
-          unknown_with_suggestion: cannot be imported. Did you mean %{suggestion}?
-          unnamed: This column has no name. Name it or remove the column.
+          ambiguous: 및 %{other} 항목 둘 다는 %{attribute} 속성을 의미합니다. 둘 중 하나만 유지하세요.
+          duplicate: "- 두 번 이상 나타납니다. 둘 중 하나만 유지하세요."
+          status_based: "- 상태를 기준으로 진행률이 계산되는 동안에는 가져올 수 없습니다. 관리자는 관리, 작업 패키지, 진행률 추적에서 이 설정을 변경할 수 있습니다."
+          unknown: "- 가져올 수 없습니다."
+          unknown_with_suggestion: "- 가져올 수 없습니다. %{suggestion}을(를) 의미하셨나요?"
+          unnamed: 이 열에는 이름이 없습니다. 이름을 지정하거나 열을 삭제하세요.
         job:
-          checking: Checking the file
-          importing: Importing the file
+          checking: 파일 확인
+          importing: 파일 가져오기
         row:
-          created_after_updated: must not be later than the value in Updated on.
-          fractional_percentage: must be a whole number of percent, for example 50.
-          future_timestamp: must not be in the future.
-          invalid_date: must be a date written as YYYY-MM-DD.
-          invalid_timestamp: must be a date and time written as YYYY-MM-DDTHH:MM:SSZ.
-          not_created: could not be created, and no reason was reported.
-          too_many_cells: has %{count} cells but the header has %{expected}. A value containing the separator has to be quoted.
+          created_after_updated: "- 업데이트 날짜의 값보다 이후일 수 없습니다."
+          fractional_percentage: "- 정수인 백분율이어야 합니다(예: 50)."
+          future_timestamp: "- 미래 시점일 수 없습니다."
+          invalid_date: "- YYYY-MM-DD 형식으로 작성된 날짜여야 합니다."
+          invalid_timestamp: "- YYYY-MM-DDTHH:MM:SSZ 형식으로 작성된 날짜 및 시간이어야 합니다."
+          not_created: "- 생성할 수 없으며, 보고된 이유가 없습니다."
+          too_many_cells: "- 셀 수는 %{count}개이지만 헤더 수는 %{expected}개입니다. 구분 기호가 포함된 값은 따옴표로 묶어야 합니다."
           unknown: 존재하지 않음
-          unknown_in_project: does not exist in this project.
-          unknown_user: does not match a user. Use the email address the user signs in with.
+          unknown_in_project: "- 이 프로젝트에 존재하지 않습니다."
+          unknown_user: "- 사용자와 일치하지 않습니다. 해당 사용자가 로그인할 때 사용하는 이메일 주소를 입력하세요."
         template:
           example_category: 문서
           example_version: '1.0'
           examples:
             one:
-              description: Explain what the new page has to do.
-              subject: Write the documentation
+              description: 새 페이지에서 수행해야 할 작업을 설명합니다.
+              subject: 문서 작성
             two:
-              description: The error appears after a failed password reset.
-              subject: Fix the login error
-        view_name: CSV import on %{datetime}
-      download_template: Download the template
-      drop_or_click: Drop a CSV file here or click to select one.
-      dry_run_caption: Every line is validated and reported, but nothing is created. Recommended for a file you have not imported before.
-      dry_run_label: Check the file first, without importing
-      file_label: CSV file
+              description: 비밀번호 재설정에 실패한 후 오류가 표시됩니다.
+              subject: 로그인 오류 수정
+        view_name: "%{datetime}의 CSV 가져오기"
+      download_template: 템플릿 다운로드
+      drop_or_click: 여기에 CSV 파일을 끌어다 놓거나 클릭하여 선택하세요.
+      dry_run_caption: 모든 라인의 유효성을 검사하고 보고하지만 아무것도 생성되지 않습니다. 이전에 가져온 적이 없는 파일에 권장됩니다.
+      dry_run_label: 가져오지 않고 먼저 파일 검사
+      file_label: CSV 파일
       guidance:
-        column_reference: Find more here
-        columns_html: "%{link} containing the correct column headers needed for the import to succeed and fill it with the work package data."
-        limits_html: The CSV file imported must be exported in UTF-8/UTF-16 with a limit of %{lines} lines and a size of %{size}.
-        names_html: The column headers and values inside each work package attribute must match existing values. User attributes must match an existing email address. %{link}
-        title: Before you start
-      import_file: Import file
-      importing_file: Importing %{filename}
-      intro: Create many work packages at once from a CSV file. Existing work packages are not changed.
-      menu_title: Work packages importer
+        column_reference: 여기에서 자세한 정보 확인
+        columns_html: "%{link}: 가져오기에 필요한 올바른 열 헤더가 포함되어 있습니다. 작업 패키지 데이터를 입력하세요."
+        limits_html: 가져온 CSV 파일은 UTF-8/UTF-16으로 내보내야 하며, 라인 수는 %{lines}개, 크기는 %{size}(으)로 제한됩니다.
+        names_html: 각 작업 패키지 속성의 열 헤더와 값은 기존 값과 일치해야 합니다. 사용자 속성은 기존 이메일 주소와 일치해야 합니다. %{link}
+        title: 시작하기 전에
+      import_file: 파일 가져오기
+      importing_file: "%{filename} 가져오기"
+      intro: CSV 파일에서 여러 작업 패키지를 한 번에 생성합니다. 기존 작업 패키지는 변경되지 않습니다.
+      menu_title: 작업 패키지 가져오기 도구
       report:
         announcement:
-          checked: The file has been checked. The report is below.
-          file_rejected: The file was not imported. The report says what is wrong with its column headers.
-          imported: The import has finished. The report is below.
-          rows_rejected: Nothing was imported. The report lists the problems.
+          checked: 파일 검사가 완료되었습니다. 보고서는 아래에 있습니다.
+          file_rejected: 파일을 가져오지 못했습니다. 열 헤더에 어떤 문제가 있는지 보고서에 표시됩니다.
+          imported: 가져오기가 완료되었습니다. 보고서는 아래에 있습니다.
+          rows_rejected: 가져온 항목이 없습니다. 보고서에 문제가 나열됩니다.
         checked:
-          heading: Ready to import
-          import: Import %{work_packages}
-          kept: The checked file is kept for a few hours, so importing it does not need a second upload.
-          text: Nothing has been created yet. Review the summary below, then import.
+          heading: 가져올 준비 완료
+          import: "%{work_packages} 가져오기"
+          kept: 검사된 파일은 몇 시간 동안 보관되므로 가져올 때 다시 업로드할 필요가 없습니다.
+          text: 아직 생성된 항목이 없습니다. 아래 요약을 검토한 후 가져오세요.
           title:
-            other: "%{count} lines checked, no problems found"
-        download_problems: Download as CSV
+            other: "%{count}개 라인 검사 완료, 문제 없음"
+        download_problems: CSV로 다운로드
         file_rejected:
-          heading: Header line
-          line: line 1 of %{filename}
-          nothing: Nothing was imported. Correct the file and upload it again.
-          text: Correct the headers in the file and upload it again.
-          title: The column headers could not be read
+          heading: 헤더 라인
+          line: "%{filename}의 라인 1"
+          nothing: 가져온 항목이 없습니다. 파일을 수정한 후 다시 업로드하세요.
+          text: 파일의 헤더를 수정한 후 다시 업로드하세요.
+          title: 열 헤더를 읽을 수 없습니다
         headline:
           accounts:
-            label: Accounts
-            subtitle: assignee, accountable and author
+            label: 계정
+            subtitle: 담당자, 책임자 및 작성자
           dated:
-            label: Lines with dates
-            subtitle: a start or finish date
+            label: 날짜가 있는 라인
+            subtitle: 시작일 또는 완료일
           types:
             label: 유형
-            subtitle: used in this file
+            subtitle: 이 파일에서 사용됨
           work_packages:
             label: 작업 패키지
-            subtitle: one for every line
+            subtitle: 각 라인마다 하나씩
         imported:
-          again: Import another file
-          heading: Import summary
+          again: 다른 파일 가져오기
+          heading: 가져오기 요약
           link:
-            other: View the %{count} imported work packages
-          notifications: Notifications were not sent for these work packages.
-          text_html: Imported from %{filename} on %{date} at %{time}.
-          title: "%{work_packages} created"
+            other: 가져온 작업 패키지 %{count}개 보기
+          notifications: 이러한 작업 패키지에 대한 알림이 전송되지 않았습니다.
+          text_html: "%{date} %{time}에 %{filename}에서 가져왔습니다."
+          title: "%{work_packages} 생성됨"
         problems:
           all:
-            other: "%{count} problems, all shown."
-          capped: "%{count} problems, the first %{shown} shown. Download the list for all of them."
-          heading: Problems
+            other: 문제 %{count}개, 모두 표시됩니다.
+          capped: 문제 %{count}개 중 처음 %{shown}개가 표시됩니다. 전체 목록을 보려면 다운로드하세요.
+          heading: 문제
         rows_rejected:
-          text: Everything was rolled back. Correct the lines below and upload the file again.
-          title: 'Nothing was imported: %{problems} in %{lines}'
+          text: 모든 항목이 롤백되었습니다. 아래 라인을 수정한 후 파일을 다시 업로드하세요.
+          title: '가져온 항목 없음: %{lines}의 %{problems}'
         table:
-          attribute: Column
-          available: Available values
-          column: Column
-          empty: empty
-          header: Header
-          message: Problem
+          attribute: 열
+          available: 사용 가능한 값
+          column: 열
+          empty: 비어 있음
+          header: 헤더
+          message: 문제
           row: 라인
           value: 값
         x_lines:
-          other: "%{count} lines"
+          other: 라인 %{count}개
         x_problems:
-          other: "%{count} problems"
-      run_failed: This run did not finish, and nothing was created. Upload the file again.
-      running_note: This runs in the background. Please do not close the page.
-      title: Import work packages
+          other: 문제 %{count}개
+      run_failed: 이 실행이 완료되지 않았으며, 아무것도 생성되지 않았습니다. 파일을 다시 업로드하세요.
+      running_note: 백그라운드에서 실행 중입니다. 페이지를 닫지 마세요.
+      title: 작업 패키지 가져오기
     move:
       bulk_current_type_not_available_in_target_project: '작업 패키지 또는 해당 하위 항목의 유형이 대상 프로젝트에서 활성화되어 있지 않습니다. 유형을 변경하지 않으려면 대상 프로젝트에서 누락된 유형을 활성화하세요. 그렇지 않으면 목록에서 대상 프로젝트의 사용 가능한 유형을 선택하세요.
 
@@ -8274,16 +8276,16 @@ ko:
   workflows:
     change:
       confirm:
-        consequence: Existing work packages with these statuses will not be affected. They will remain in the current status but transitions to these statuses will no longer be possible.
-        description: 'The following statuses don’t exist in the workflow you have selected ("%{name}"):'
-        description_blank: The new workflow has no transitions. All status transitions of %{type} will be removed.
-        description_empty: The workflow you have selected ("%{name}") has no transitions. All status transitions of %{type} will be removed.
-        title: Use a different workflow for %{name}?
+        consequence: 해당 상태의 기존 작업 패키지는 영향을 받지 않습니다. 현재 상태로 유지되지만, 해당 상태로의 전환은 더 이상 불가능합니다.
+        description: '선택한 워크플로("%{name}")에 다음 상태가 존재하지 않습니다:'
+        description_blank: 새 워크플로에 전환이 없습니다. %{type}의 모든 상태 전환이 제거됩니다.
+        description_empty: 선택한 워크플로("%{name}")에 전환이 없습니다. %{type}의 모든 상태 전환이 제거됩니다.
+        title: "%{name}에 다른 워크플로를 사용하시겠습니까?"
       select:
-        caption: The type uses the status transitions of the workflow you pick here.
+        caption: 이 유형은 여기서 선택한 워크플로의 상태 전환을 사용합니다.
         label: 워크플로
-        placeholder: Select a workflow…
-      title: Change workflow
+        placeholder: 워크플로 선택…
+      title: 워크플로 변경
     copies:
       form:
         target_role_ids:
@@ -8294,25 +8296,25 @@ ko:
             other: 워크플로를 %{count}개 역할에 복사했습니다.
     delete:
       body_in_use:
-        other: This workflow is currently used by %{count} types and variants. Please select a new workflow to replace it with.
-      body_not_in_use: This workflow will be permanently deleted. This action is not reversible.
-      button: Delete workflow
+        other: 이 워크플로는 %{count}개 유형 또는 변형에서 현재 사용합니다. 이를 대체할 새 워크플로를 선택하세요.
+      body_not_in_use: 이 워크플로는 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.
+      button: 워크플로 삭제
       confirmation_checkbox_label: 이 작업은 되돌릴 수 없음을 이해합니다.
-      no_replacement: This workflow is in use and cannot be deleted because there is no other workflow to replace it with.
-      replace_caption: The selected workflow will be applied to all types and variants listed above.
-      replace_label: Replace with workflow
-      replace_placeholder: Select a workflow
-      title: Delete workflow %{name}?
+      no_replacement: 이 워크플로는 사용 중이며, 대체할 다른 워크플로가 없으므로 삭제할 수 없습니다.
+      replace_caption: 선택한 워크플로가 위에 나열된 모든 유형 및 변형에 적용됩니다.
+      replace_label: 워크플로로 교체
+      replace_placeholder: 워크플로 선택
+      title: "%{name} 워크플로를 삭제하시겠습니까?"
     form:
       copy_from:
-        caption: The new workflow starts with a copy of that workflow's status transitions.
-        label: Copy from
-        placeholder: Select a workflow…
-      copy_title: Copy workflow %{name}
+        caption: 새 워크플로는 해당 워크플로의 상태 전환 복사본으로 시작됩니다.
+        label: 복사 원본
+        placeholder: 워크플로 선택…
+      copy_title: "%{name} 워크플로 복사"
       description:
-        caption: Add a short description about where and how will this workflow be used.
+        caption: 이 워크플로가 어디서 어떻게 사용되는지에 대한 간단한 설명을 추가하세요.
         label: 설명
-      edit_title: Edit workflow
+      edit_title: 워크플로 편집
       matrix_caption: 워크플로 매트릭스
       matrix_caption_assignee: 담당자에 대한 워크플로 매트릭스
       matrix_caption_author: 작성자에 대한 워크플로 매트릭스
@@ -8322,82 +8324,82 @@ ko:
       matrix_checkbox_label: "%{old_status}에서 %{new_status}(으)로 전환 허용"
       matrix_uncheck_all_label: 모든 전환 허용 안 함
       name:
-        caption: Pick a name that will let you identify this workflow later in other places.
-        label: Workflow name
-      save_title: Save workflow
+        caption: 나중에 다른 곳에서 이 워크플로를 식별할 수 있는 이름을 선택하세요.
+        label: 워크플로 이름
+      save_title: 워크플로 저장
     index:
       actions:
         create: 워크플로
-        edit: Edit transitions
-        menu: Actions for %{name}
-        rename: Edit name and description
+        edit: 전환 편집
+        menu: "%{name} 관련 작업"
+        rename: 이름 및 설명 편집
       blank_slate:
-        description: Create a workflow to define the status transitions a type or variant may use.
-        filtered_description: No workflow matches the current filters.
-        filtered_title: No matching workflows
-        title: No workflows
+        description: 유형 또는 변형에서 사용할 수 있는 상태 전환을 정의하려면 워크플로를 생성하세요.
+        filtered_description: 현재 필터와 일치하는 워크플로가 없습니다.
+        filtered_title: 일치하는 워크플로 없음
+        title: 워크플로 없음
       columns:
-        name: Workflow name
+        name: 워크플로 이름
         projects: 프로젝트
         roles: 역할
-        types_and_variants: Types and variants
-      description: Every named set of status transitions in this instance, with the types and variants using it.
+        types_and_variants: 유형 및 변형
+      description: 이 인스턴스에서 명명된 모든 상태 전환 세트와 이 세트를 사용하는 유형 및 변형입니다.
       filters:
         name: 워크플로
-        name_placeholder: Filter by workflow name or description…
-        projects_placeholder: Filter projects…
+        name_placeholder: 워크플로 이름 또는 설명으로 필터링…
+        projects_placeholder: 프로젝트 필터링…
       projects_count:
         other: "%{count}개 프로젝트"
       roles_count:
-        other: "%{count} roles"
+        other: 역할 %{count}개
       type_filter:
         label: 유형 이름으로 필터링…
-      types_and_variants_count: "%{types} (including %{variants})"
+      types_and_variants_count: "%{types}(%{variants} 포함)"
       types_count:
         other: "%{count}개 유형"
       variants_count:
         other: "%{count}개 변형"
     name:
       fallback: 워크플로
-      implicit: "%{name} workflow"
+      implicit: "%{name} 워크플로"
     page_headers:
       index_component:
         description: 각 작업 패키지 유형에 대한 상태 전환을 구성합니다.
     selector:
       prefix: 워크플로
-      same_as_type: "(same as type)"
-      title: Select workflow
+      same_as_type: "(유형과 동일)"
+      title: 워크플로 선택
     start:
       copy:
-        caption: Start with an existing workflow, change it as you wish and save it as a new workflow.
-        label: Start with a copy of an existing workflow
-        missing: Select the workflow to copy, or start from scratch instead.
-      label: Starting point
+        caption: 기존 워크플로로 시작하여 원하는 대로 변경한 후 새 워크플로로 저장하세요.
+        label: 기존 워크플로의 복사본으로 시작
+        missing: 복사할 워크플로를 선택하거나 처음부터 새로 시작하세요.
+      label: 시작 지점
       scratch:
-        caption: Start with a blank workflow and build it manually.
-        label: Start from scratch
-      title: New workflow
+        caption: 빈 워크플로에서 시작하여 직접 구성합니다.
+        label: 처음부터 시작
+      title: 새 워크플로
     usage:
       dialog:
         button: 종속 유형 보기
-        caption_html: The workflow %{name} is used in the following types and variants.
-        title: Workflow used in types
-        variant_of: Variant of %{type}
-        variant_of_html: Variant of %{type}
+        caption_html: "%{name} 워크플로는 다음 유형 및 변형에서 사용됩니다."
+        title: 유형에서 사용되는 워크플로
+        variant_of: "%{type}의 변형"
+        variant_of_html: "%{type}의 변형"
         variants: 변형
-      unused: No type or variant uses this workflow yet.
+      unused: 아직 이 워크플로를 사용하는 유형이나 변형이 없습니다.
       used_by_types:
-        other: This workflow is used by %{count} types. Changes apply to all of them.
+        other: 이 워크플로는 %{count}개 유형에서 사용 중입니다. 변경 사항은 모두에 적용됩니다.
       used_by_variants:
-        other: This workflow is used by %{count} types and variants. Changes apply to all of them.
+        other: 이 워크플로는 %{count}개 유형 및 변형에서 사용 중입니다. 변경 사항은 모두에 적용됩니다.
     wizard:
       choice:
         existing:
-          caption: Use an existing workflow for this type with a pre-defined set of status transitions for a set of roles.
-          label: Use an existing workflow
+          caption: 일련의 역할에 대해 미리 정의된 상태 전환 세트가 있는 이 유형의 기존 워크플로를 사용합니다.
+          label: 기존 워크플로 사용
         new:
-          caption: Manually define a new workflow for this type by choosing which status transitions are allowed for which roles.
-          label: Configure a new workflow
+          caption: 어떤 역할에 어떤 상태 전환을 허용할지 선택하여 이 유형의 새 워크플로를 직접 정의합니다.
+          label: 새 워크플로 구성
   working_days:
     change_button: 근무일 변경
     dialog:

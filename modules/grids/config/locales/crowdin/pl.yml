@@ -37,9 +37,9 @@ pl:
         title: Członkowie
         view_all_members: Zobacz wszystkich członków
         x_more:
-          one: and %{count} more member.
+          one: i jeszcze %{count} członek.
           few: i jeszcze %{count} członków.
-          many: i jeszcze %{count} członka.
+          many: i jeszcze %{count} członków.
           other: i jeszcze %{count} członka.
       news:
         no_results: Utwórz nowy raport.

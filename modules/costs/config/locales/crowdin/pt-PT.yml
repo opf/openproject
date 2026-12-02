@@ -79,7 +79,7 @@ pt-PT:
         time_entry:
           attributes:
             base:
-              cannot_edit_time_entry: You don't have permissions to edit this time entry.
+              cannot_edit_time_entry: Não tem permissões para editar este registo de tempo.
               cannot_log_for_this_work_package: Não tem autorizações para registar o tempo neste pacote de trabalho.
             entity:
               blank: O campo "Registado para" não pode ficar em branco.
@@ -98,7 +98,7 @@ pt-PT:
               invalid_time: Hora inválida. A hora deve estar compreendida entre as 00:00 e as 23:59.
             user_id:
               format: "%{message}"
-              no_access_to_entity: The selected user doesn't have access to this work package.
+              no_access_to_entity: O utilizador selecionado não tem acesso a este pacote de trabalho.
           duplicate_ongoing: Já existe outro temporizador em funcionamento. Apenas um temporizador pode estar ativo de cada vez.
         work_package:
           is_not_a_valid_target_for_cost_entries: 'Pacote de trabalho #%{id} não é um destino válido para reatribuir os registos de custo.'
@@ -182,13 +182,13 @@ pt-PT:
       cost_types:
         for_all_projects_hint: Este tipo de custo está ativado em todos os projetos.
         heading: Tipos de custos
-        hint: Select which cost types are displayed in your project when members log their costs.
+        hint: Selecione os tipos de custos apresentados no seu projeto quando os membros registam os seus custos.
         in_use_hint: Este tipo de custo não pode ser desativado, uma vez que já foram registados custos relativos a ele neste projeto.
         none_active: Nenhum tipo de custo está ativo neste projeto.
       time_and_costs: Tempo e custos
       time_entry_activities:
         heading: Controlo do tempo
-        hint: Select which time tracking activities are displayed in your project when members log their time.
+        hint: Selecione as atividades de controlo do tempo apresentadas no seu projeto quando os membros registam o seu tempo.
   costs:
     widgets:
       actual_costs:

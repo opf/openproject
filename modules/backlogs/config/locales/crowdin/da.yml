@@ -238,7 +238,7 @@ da:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: Burndown-diagrammet vises her, når sprinten indeholder åbne arbejdspakker med estimeret arbejdstid.
+              description: Burndown-diagrammet vises her, når sprinten indeholder åbne arbejdspakker med anslået tid.
               heading: Der er intet arbejde at vise
             no_story_points:
               description: Burndown-diagrammet vises her, når sprinten indeholder åbne arbejdspakker med estimerede story points.
@@ -247,7 +247,7 @@ da:
               description: Burndown-diagrammet vises her, når sprinten er startet.
               heading: Der er intet arbejde at vise
             not_started_without_estimated_hours:
-              description: Burndown-diagrammet vises her, når sprinten er startet og indeholder åbne arbejdspakker med estimeret arbejdstid.
+              description: Burndown-diagrammet vises her, når sprinten er startet og indeholder åbne arbejdspakker med anslået tid.
               heading: Der er intet arbejde at vise
             not_started_without_story_points:
               description: Burndown-diagrammet vises her, når sprinten er startet og indeholder åbne arbejdspakker med estimerede story points.
@@ -267,7 +267,7 @@ da:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: Burnup-diagrammet vises her, når sprinten indeholder arbejdspakker med estimeret arbejdstid.
+              description: Burnup-diagrammet vises her, når sprinten indeholder arbejdspakker med anslået tid.
               heading: Der er intet arbejde at vise
             no_story_points:
               description: Burnup-diagrammet vises her, når sprinten indeholder arbejdspakker med estimerede story points.
@@ -276,7 +276,7 @@ da:
               description: Burnup-diagrammet vises her, når sprinten er startet.
               heading: Der er intet arbejde at vise
             not_started_without_estimated_hours:
-              description: Burnup-diagrammet vises her, når sprinten er startet og indeholder arbejdspakker med estimeret arbejdstid.
+              description: Burnup-diagrammet vises her, når sprinten er startet og indeholder arbejdspakker med anslået tid.
               heading: Der er intet arbejde at vise
             not_started_without_story_points:
               description: Burnup-diagrammet vises her, når sprinten er startet og indeholder arbejdspakker med estimerede story points.
@@ -547,8 +547,8 @@ da:
             caption: Kortene og diagrammerne viser story points.
             label: Story points
           time:
-            caption: Kortene og diagrammerne viser estimeret arbejdstid.
-            label: Estimeret arbejdstid
+            caption: Kortene og diagrammerne viser anslået tid.
+            label: Anslået tid
       backlog_sharing:
         options:
           no_sharing:

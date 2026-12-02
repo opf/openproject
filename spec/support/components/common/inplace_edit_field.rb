@@ -53,11 +53,11 @@ module Components
         within_field do
           display_field = find(".op-inplace-edit--display-field[data-controller~='inplace-edit']")
           page.document.synchronize(20) do
-            controller = page.evaluate_script(
-              "window.Stimulus?.getControllerForElementAndIdentifier(arguments[0], 'inplace-edit')",
+            connected = page.evaluate_script(
+              "window.Stimulus?.getControllerForElementAndIdentifier(arguments[0], 'inplace-edit') != null",
               display_field
             )
-            raise Capybara::ExpectationNotMet, "inplace-edit controller is not connected" unless controller
+            raise Capybara::ExpectationNotMet, "inplace-edit controller is not connected" unless connected
           end
 
           page.execute_script("window.getSelection()?.removeAllRanges(); arguments[0].click()", display_field)
