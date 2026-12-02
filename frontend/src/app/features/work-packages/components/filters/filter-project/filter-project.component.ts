@@ -87,16 +87,15 @@ export class FilterProjectComponent extends UntilDestroyedMixin implements OnIni
       return;
     }
 
-    this.selection.bridge.accept(val, control);
-    const state = this.selection.state();
-    if (state.kind !== 'ready') {
+    const result = this.selection.bridge.accept(val, control);
+    if (!result.ok) {
       return;
     }
 
     const lookup = ++this.latestLookup;
     const filter = this.filter;
 
-    if (state.value.length === 0) {
+    if (result.value.length === 0) {
       filter.values.length = 0;
       this.filterChanged.emit(filter);
       return;
@@ -109,7 +108,7 @@ export class FilterProjectComponent extends UntilDestroyedMixin implements OnIni
       const collection = await firstValueFrom(
         this.apiV3Service.projects.list({
           filters: [
-            ['id', '=', state.value.flatMap((reference) => queryFilterValueId(reference) ?? []).map(String)],
+            ['id', '=', result.value.flatMap((reference) => queryFilterValueId(reference) ?? []).map(String)],
           ],
         }),
       );

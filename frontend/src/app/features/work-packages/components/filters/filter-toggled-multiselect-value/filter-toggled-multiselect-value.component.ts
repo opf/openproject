@@ -96,11 +96,10 @@ export class FilterToggledMultiselectValueComponent implements OnInit, AfterView
   public setValues(val:unknown, control?:SelectionControl):void {
     if (val === undefined) { return; }
 
-    this.selection.bridge.accept(val, control);
-    const state = this.selection.state();
-    if (state.kind === 'ready') {
-      this.selection.setValue(state.value);
-      this.filter.values = state.value;
+    const result = this.selection.bridge.accept(val, control);
+    if (result.ok) {
+      this.selection.setValue(result.value);
+      this.filter.values = result.value;
       this.filterChanged.emit(this.filter);
     }
     this.cdRef.detectChanges();

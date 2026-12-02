@@ -26,7 +26,7 @@
 //++
 
 import {
-  ChangeDetectionStrategy, Component, OnInit, computed, inject,
+  ChangeDetectionStrategy, Component, computed, inject,
 } from '@angular/core';
 import {
   AutocompleterEditFieldComponent,
@@ -35,6 +35,7 @@ import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
+import { SelectionControl } from 'core-app/shared/components/autocompleter/selection/selection-adapter';
 import { CurrentUserService } from 'core-app/core/current-user/current-user.service';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { distinctUntilChanged, switchMap } from 'rxjs/operators';
@@ -53,7 +54,7 @@ const noLabels:unknown[] = [];
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
 })
-export class LabelsEditFieldComponent extends AutocompleterEditFieldComponent implements OnInit {
+export class LabelsEditFieldComponent extends AutocompleterEditFieldComponent {
   readonly apiV3Service = inject(ApiV3Service);
   readonly halResourceService = inject(HalResourceService);
   readonly currentUserService = inject(CurrentUserService);
@@ -93,14 +94,6 @@ export class LabelsEditFieldComponent extends AutocompleterEditFieldComponent im
     cancel: this.I18n.t('js.inplace.button_cancel', { attribute: this.schema.name }),
   };
 
-  ngOnInit():void {
-    this.selection.changes$
-      .pipe(this.untilDestroyed())
-      .subscribe((values) => this.onSelectionChange(values));
-
-    super.ngOnInit();
-  }
-
   initialize():void {
     const link = this.schema.allowedValues as CallableHalLink|undefined;
     if (link) {
@@ -112,6 +105,13 @@ export class LabelsEditFieldComponent extends AutocompleterEditFieldComponent im
     if (!this.writing && this.value !== this.loadedValue) {
       this.loadedValue = this.value;
       this.selection.bridge.load(this.value);
+    }
+  }
+
+  onChange(raw:unknown, control?:SelectionControl):void {
+    const result = this.selection.bridge.accept(raw, control);
+    if (result.ok) {
+      this.onSelectionChange(result.value);
     }
   }
 

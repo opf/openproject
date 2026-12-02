@@ -34,6 +34,7 @@ import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
+import { SelectionControl } from 'core-app/shared/components/autocompleter/selection/selection-adapter';
 import {
   UserSelection,
   createUserSelectionAdapter,
@@ -60,14 +61,6 @@ export class UserEditFieldComponent extends AutocompleterEditFieldComponent impl
 
   private loadedValue:unknown = unloaded;
 
-  ngOnInit():void {
-    this.selection.changes$
-      .pipe(this.untilDestroyed())
-      .subscribe((value) => this.onSelectionChange(value));
-
-    super.ngOnInit();
-  }
-
   initialize():void {
     const link = this.schema.allowedValues as CallableHalLink|undefined;
     if (link) {
@@ -77,6 +70,13 @@ export class UserEditFieldComponent extends AutocompleterEditFieldComponent impl
     if (this.value !== this.loadedValue) {
       this.loadedValue = this.value;
       this.selection.bridge.load(this.value);
+    }
+  }
+
+  onChange(raw:unknown, control?:SelectionControl):void {
+    const result = this.selection.bridge.accept(raw, control);
+    if (result.ok) {
+      this.onSelectionChange(result.value);
     }
   }
 

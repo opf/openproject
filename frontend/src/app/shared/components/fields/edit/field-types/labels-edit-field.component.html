@@ -14,7 +14,7 @@
     [compareWith]="selection.bridge.compareWith"
     [trackByFn]="selection.bridge.trackBy"
     [id]="handler.htmlId"
-    (change)="selection.bridge.accept($event, labelsAutocompleter)"
+    (change)="onChange($event, labelsAutocompleter)"
     (keydown)="handler.handleUserKeydown($event, true)"
     (cancel)="handler.handleUserCancel()"
     (remove)="labelsAutocompleter.repositionDropdown()"

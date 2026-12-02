@@ -176,15 +176,11 @@ describe('createProjectSelectionAdapter', () => {
     vi.unstubAllGlobals();
   });
 
-  it('starts empty and keeps an invalid change from emitting', () => {
+  it('starts empty and rejects an invalid change', () => {
     const adapter = createProjectSelectionAdapter();
-    const emitted = vi.fn();
-    adapter.changes$.subscribe(emitted);
 
-    adapter.bridge.accept({ id: '7', name: 7 });
-
+    expect(adapter.bridge.accept({ id: '7', name: 7 })).toEqual({ ok: false, issue: { code: 'invalid-shape' } });
     expect(adapter.state()).toEqual({ kind: 'invalid', issue: { code: 'invalid-shape' }, lastAccepted: null });
-    expect(emitted).not.toHaveBeenCalled();
   });
 
   it('displays a typed value through its raw model', () => {
