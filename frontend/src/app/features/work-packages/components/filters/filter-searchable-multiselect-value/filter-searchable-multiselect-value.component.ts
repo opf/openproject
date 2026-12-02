@@ -212,6 +212,7 @@ export class FilterSearchableMultiselectValueComponent extends UntilDestroyedMix
     this.selection.bridge.accept(val, control);
     const state = this.selection.state();
     if (state.kind === 'ready') {
+      this.selection.setValue(state.value);
       this.filter.values = state.value;
       this.filterChanged.emit(this.filter);
     }
