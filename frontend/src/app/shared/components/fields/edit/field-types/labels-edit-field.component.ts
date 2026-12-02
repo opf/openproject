@@ -87,8 +87,6 @@ export class LabelsEditFieldComponent extends AutocompleterEditFieldComponent {
 
   private loadedValue:unknown = unloaded;
 
-  private writing = false;
-
   public text = {
     save: this.I18n.t('js.inplace.button_save', { attribute: this.schema.name }),
     cancel: this.I18n.t('js.inplace.button_cancel', { attribute: this.schema.name }),
@@ -102,7 +100,7 @@ export class LabelsEditFieldComponent extends AutocompleterEditFieldComponent {
 
     this.projectId$.next(this.projectId);
 
-    if (!this.writing && this.value !== this.loadedValue) {
+    if (this.value !== this.loadedValue) {
       this.loadedValue = this.value;
       this.selection.bridge.load(this.value);
     }
@@ -116,15 +114,10 @@ export class LabelsEditFieldComponent extends AutocompleterEditFieldComponent {
   }
 
   onSelectionChange(values:LabelSelection[]):void {
-    this.writing = true;
-    try {
-      this.value = labelSelectionToResources(values, {
-        halResourceService: this.halResourceService,
-        apiV3Service: this.apiV3Service,
-      });
-    } finally {
-      this.writing = false;
-    }
+    this.value = labelSelectionToResources(values, {
+      halResourceService: this.halResourceService,
+      apiV3Service: this.apiV3Service,
+    });
     this.loadedValue = this.value;
   }
 }

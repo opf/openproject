@@ -332,27 +332,6 @@ describe('LabelsEditFieldComponent', () => {
     });
   });
 
-  describe('when writing the value re-emits the changeset', () => {
-    it('does not reload the selection from its own write', async () => {
-      await configure([]);
-      const load = vi.spyOn(fixture.componentInstance.selection.bridge, 'load');
-      const stored = { labels: resource.labels };
-      Object.defineProperty(resource, 'labels', {
-        configurable: true,
-        get: () => stored.labels,
-        set: (value) => {
-          stored.labels = value;
-          values$.next(changeset());
-        },
-      });
-
-      await createTag('Needs triage');
-
-      expect(load).not.toHaveBeenCalled();
-      expect(stored.labels).toHaveLength(1);
-    });
-  });
-
   describe('with malformed initial data', () => {
     it('marks the selection invalid without rendering the payload', async () => {
       await configure([{ id: '5', name: 5 }]);
