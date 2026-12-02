@@ -72,14 +72,14 @@ RSpec.describe Repositories::GitlabProviders::BaseContract do
   context "with a webhook user" do
     let(:user) { create(:user) }
 
-    before { provider.gitlab_user_id = user.id }
+    before { provider.webhook_user_id = user.id }
 
     it_behaves_like "contract is valid"
   end
 
   context "with a webhook user that does not exist" do
-    before { provider.gitlab_user_id = 0 }
+    before { provider.webhook_user_id = 0 }
 
-    it_behaves_like "contract is invalid", gitlab_user_id: :does_not_exist
+    it_behaves_like "contract is invalid", webhook_user_id: :does_not_exist
   end
 end
