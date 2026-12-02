@@ -30,9 +30,10 @@ import { useEffect, useRef } from 'react';
 interface ConnectionEventsState {
   offlineMode:boolean;
   blockingOffline:boolean;
+  sessionEnded:boolean;
 }
 
-function useConnectionEvents({ offlineMode, blockingOffline }:ConnectionEventsState) {
+function useConnectionEvents({ offlineMode, blockingOffline, sessionEnded }:ConnectionEventsState) {
   const hadErrorRef = useRef(false);
 
   // Declared before the blocking effect so that the error event precedes the
@@ -48,9 +49,10 @@ function useConnectionEvents({ offlineMode, blockingOffline }:ConnectionEventsSt
 
   useEffect(() => {
     if (blockingOffline) {
-      window.dispatchEvent(new CustomEvent('documents:editor-blocked'));
+      const reason = sessionEnded ? 'session_ended' : 'unavailable';
+      window.dispatchEvent(new CustomEvent('documents:editor-blocked', { detail: { reason } }));
     }
-  }, [blockingOffline]);
+  }, [blockingOffline, sessionEnded]);
 }
 
 export { useConnectionEvents };

@@ -28,18 +28,30 @@
 import { Controller } from '@hotwired/stimulus';
 
 export default class EditorConnectionController extends Controller {
-  static targets = ['error', 'editor'];
+  static targets = ['error', 'sessionEnded', 'editor'];
 
   declare readonly errorTarget:HTMLElement;
+  declare readonly sessionEndedTarget:HTMLElement;
   declare readonly editorTarget:HTMLElement;
 
-  showError():void {
-    this.errorTarget.hidden = false;
+  showBlocked(event:CustomEvent<{ reason?:string }|null>):void {
+    if (this.sessionEndedShown) return;
+
+    const sessionEnded = event.detail?.reason === 'session_ended';
+
+    this.errorTarget.hidden = sessionEnded;
+    this.sessionEndedTarget.hidden = !sessionEnded;
     this.editorTarget.hidden = true;
   }
 
   showEditor():void {
+    if (this.sessionEndedShown) return;
+
     this.errorTarget.hidden = true;
     this.editorTarget.hidden = false;
+  }
+
+  private get sessionEndedShown():boolean {
+    return !this.sessionEndedTarget.hidden;
   }
 }

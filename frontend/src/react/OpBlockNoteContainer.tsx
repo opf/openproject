@@ -55,9 +55,9 @@ export default function OpBlockNoteContainer({
   hocuspocusProvider,
 }:OpBlockNoteContainerProps) {
   const doc:Y.Doc = hocuspocusProvider.document;
-  const { isLoading, offlineMode, blockingOffline } = useCollaboration(hocuspocusProvider);
+  const { isLoading, offlineMode, blockingOffline, sessionEnded } = useCollaboration(hocuspocusProvider);
 
-  useConnectionEvents({ offlineMode, blockingOffline });
+  useConnectionEvents({ offlineMode, blockingOffline, sessionEnded });
 
   if (isLoading) {
     return <DocumentLoadingSkeleton />;

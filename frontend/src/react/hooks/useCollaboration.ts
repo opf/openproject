@@ -116,6 +116,8 @@ function useProviderAuthError(onAuthError:(kind:ProviderAuthErrorKind) => void) 
   }, [onAuthError]);
 }
 
+type Refusal = Extract<ProviderAuthErrorKind, 'access_denied' | 'session_ended'>;
+
 /** A fresh Y.Doc encodes to a single byte; anything more is content from the local cache or an earlier sync. */
 function hasVerifiedContent(provider:HocuspocusProvider) {
   return provider.synced || Y.encodeStateVector(provider.document).byteLength > 1;
@@ -129,9 +131,12 @@ function hasVerifiedContent(provider:HocuspocusProvider) {
  * - `isLoading`       - true until the editor may be mounted or blocked.
  * - `offlineMode`     - true when the connection is lost, timed out or rejected.
  * - `blockingOffline` - true when offline and the content cannot be trusted
- *                       (never synced and not cached, or access was denied).
+ *                       (never synced and not cached, or the server refused
+ *                       the user: access denied or session ended).
  *                       The editor must not be rendered. Otherwise offline
  *                       is soft: the editor stays usable.
+ * - `sessionEnded`    - true when the refusal is an ended session, which
+ *                       needs a new login rather than a retry.
  *
  * The editor is never mounted on unverified content: loading only ends on
  * a disconnect when the content is verified.
@@ -139,10 +144,10 @@ function hasVerifiedContent(provider:HocuspocusProvider) {
 function useCollaboration(provider:HocuspocusProvider) {
   const [isLoading, setIsLoading] = useState(true);
   const [offlineMode, setOfflineMode] = useState(false);
-  const [accessDenied, setAccessDenied] = useState(false);
+  const [refusal, setRefusal] = useState<Refusal|null>(null);
   const disconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const verifiedRef = useRef<boolean | null>(null);
-  const accessDeniedRef = useRef(false);
+  const refusedRef = useRef(false);
 
   verifiedRef.current ??= hasVerifiedContent(provider);
 
@@ -154,7 +159,7 @@ function useCollaboration(provider:HocuspocusProvider) {
   }, []);
 
   const handleSynced = useCallback(() => {
-    if (accessDeniedRef.current) {
+    if (refusedRef.current) {
       return;
     }
 
@@ -190,9 +195,9 @@ function useCollaboration(provider:HocuspocusProvider) {
   }, []);
 
   const handleAuthError = useCallback((kind:ProviderAuthErrorKind) => {
-    if (kind === 'access_denied') {
-      accessDeniedRef.current = true;
-      setAccessDenied(true);
+    if (kind === 'access_denied' || kind === 'session_ended') {
+      refusedRef.current = true;
+      setRefusal((prev) => prev ?? kind);
     }
 
     clearDisconnectTimer();
@@ -207,9 +212,10 @@ function useCollaboration(provider:HocuspocusProvider) {
   useCollaborationProvider(provider, handleSynced, handleDisconnect);
   useProviderAuthError(handleAuthError);
 
-  const blockingOffline = offlineMode && (!verifiedRef.current || accessDenied);
+  const blockingOffline = offlineMode && (!verifiedRef.current || refusal !== null);
+  const sessionEnded = refusal === 'session_ended';
 
-  return { isLoading, offlineMode, blockingOffline } as const;
+  return { isLoading, offlineMode, blockingOffline, sessionEnded } as const;
 }
 
 export { useCollaboration };

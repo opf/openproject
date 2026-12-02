@@ -33,21 +33,29 @@ const EVENTS = ['documents:connection-error', 'documents:editor-blocked', 'docum
 interface ConnectionState {
   offlineMode:boolean;
   blockingOffline:boolean;
+  sessionEnded?:boolean;
 }
 
 describe('useConnectionEvents', () => {
   let dispatched:string[];
 
+  let blockedReasons:string[];
+
   const record = (event:Event) => {
     dispatched.push(event.type);
+
+    if (event.type === 'documents:editor-blocked') {
+      blockedReasons.push((event as CustomEvent<{ reason:string }>).detail.reason);
+    }
   };
 
   const render = (initial:ConnectionState) => {
-    return renderHook((state:ConnectionState) => useConnectionEvents(state), { initialProps: initial });
+    return renderHook((state:ConnectionState) => useConnectionEvents({ sessionEnded: false, ...state }), { initialProps: initial });
   };
 
   beforeEach(() => {
     dispatched = [];
+    blockedReasons = [];
     EVENTS.forEach((type) => window.addEventListener(type, record));
   });
 
@@ -90,5 +98,30 @@ describe('useConnectionEvents', () => {
     rerender({ offlineMode: true, blockingOffline: true });
 
     expect(dispatched).toEqual(['documents:connection-error', 'documents:editor-blocked']);
+  });
+
+  it('reports an unavailable server as the reason for a block', () => {
+    const { rerender } = render({ offlineMode: false, blockingOffline: false });
+
+    rerender({ offlineMode: true, blockingOffline: true });
+
+    expect(blockedReasons).toEqual(['unavailable']);
+  });
+
+  it('reports an ended session as the reason for a block', () => {
+    const { rerender } = render({ offlineMode: false, blockingOffline: false });
+
+    rerender({ offlineMode: true, blockingOffline: true, sessionEnded: true });
+
+    expect(blockedReasons).toEqual(['session_ended']);
+  });
+
+  it('reports the ended session when it ends while the editor is already blocked', () => {
+    const { rerender } = render({ offlineMode: false, blockingOffline: false });
+
+    rerender({ offlineMode: true, blockingOffline: true });
+    rerender({ offlineMode: true, blockingOffline: true, sessionEnded: true });
+
+    expect(blockedReasons).toEqual(['unavailable', 'session_ended']);
   });
 });

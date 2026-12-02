@@ -155,6 +155,44 @@ describe('useCollaboration', () => {
     expect(result.current.offlineMode).toBe(true);
   });
 
+  it('blocks permanently when the session has ended, even after a later sync', () => {
+    const { result } = render();
+
+    act(() => provider.emit('synced'));
+    act(() => dispatchAuthError('session_ended'));
+
+    expect(result.current.blockingOffline).toBe(true);
+    expect(result.current.sessionEnded).toBe(true);
+
+    act(() => provider.emit('disconnect'));
+    act(() => provider.emit('synced'));
+    act(() => { vi.advanceTimersByTime(5_000); });
+
+    expect(result.current.blockingOffline).toBe(true);
+    expect(result.current.sessionEnded).toBe(true);
+    expect(result.current.offlineMode).toBe(true);
+  });
+
+  it('keeps reporting an ended session when access is denied afterwards', () => {
+    const { result } = render();
+
+    act(() => provider.emit('synced'));
+    act(() => dispatchAuthError('session_ended'));
+    act(() => dispatchAuthError('access_denied'));
+
+    expect(result.current.sessionEnded).toBe(true);
+  });
+
+  it('does not report an ended session when access is denied', () => {
+    const { result } = render();
+
+    act(() => provider.emit('synced'));
+    act(() => dispatchAuthError('access_denied'));
+
+    expect(result.current.blockingOffline).toBe(true);
+    expect(result.current.sessionEnded).toBe(false);
+  });
+
   it('goes soft offline at once on a non-terminal auth error and recovers on sync', () => {
     const { result } = render();
 
