@@ -1095,7 +1095,7 @@ GEM
       prawn (>= 1.3.0, < 3.0.0)
     prettyprint (0.2.1)
     prism (1.9.0)
-    process_executer (4.1.1)
+    process_executer (4.1.3)
       track_open_instances (~> 0.1)
     prometheus-client-mmap (1.7.2)
       base64
@@ -2146,7 +2146,7 @@ CHECKSUMS
   prawn-table (0.2.2) sha256=336d46e39e003f77bf973337a958af6a68300b941c85cb22288872dc2b36addb
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
   prism (1.9.0) sha256=7b530c6a9f92c24300014919c9dcbc055bf4cdf51ec30aed099b06cd6674ef85
-  process_executer (4.1.1) sha256=02e93624eb984c94282a892084781d8343d39198b983a25753c862c228f1786e
+  process_executer (4.1.3) sha256=57f4b179fbb6e947676e179187ea6ec64a35d7125eaa31e2b9a1fe91ff18abf0
   prometheus-client-mmap (1.7.2) sha256=88bfb6d2548297b31a97365b054b366805056bd76078f37b8b3c3013c3923e0a
   prometheus-client-mmap (1.7.2-aarch64-linux-gnu) sha256=de25731ba85dc9089e1f2cd798431688e55302b4d76eb7d6ee90b3c490613468
   prometheus-client-mmap (1.7.2-aarch64-linux-musl) sha256=5e522ce00a02955e3436ec96aa96405a39711782b4f113f37804825e1ece5d33
