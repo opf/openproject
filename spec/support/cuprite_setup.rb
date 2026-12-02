@@ -76,6 +76,18 @@ module CupriteCdpLogger
       logger.drain
       nil
     end
+
+    # Ferrum logs every incoming message before it returns a command's
+    # response, so a round trip to each page logs what Chrome sent before.
+    def flush
+      Capybara.send(:session_pool).each_value do |session|
+        next unless session.driver.is_a?(Capybara::Cuprite::Driver)
+
+        session.driver.browser.page.command("Runtime.evaluate", expression: "0", timeout: 1)
+      rescue Ferrum::Error
+        nil
+      end
+    end
   end
 end
 

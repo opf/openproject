@@ -164,6 +164,7 @@ RSpec.configure do |config|
   # reverse order of definition, and the blocker is required above. Their own
   # browser noise is not attributed to this example.
   config.after(type: :feature) do |example|
+    CupriteCdpLogger.flush
     entries = CupriteCdpLogger.logger.drain
     browser_errors = Capybara::UncaughtBrowserErrors.unexpected(Capybara::UncaughtBrowserErrors.extract(entries))
 
