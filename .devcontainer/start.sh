@@ -2,6 +2,7 @@
 
 set -euo pipefail
 
+DEVCONTAINER_DIR="$( cd -- $( dirname -- "${BASH_SOURCE[0]}") && pwd)"
 
 OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST=""
 for NAME in traefik keycloak hocuspocus squashtm s3 s3console; do
@@ -35,9 +36,13 @@ else
   export OPENPROJECT_HOST__NAME="openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
 fi
 
-screen -dmS backend bundle exec rails server -u puma -b 0.0.0.0
-screen -dmS frontend npm run serve
-screen -dmS worker bundle exec good_job start
+if [ -f "${DEVCONTAINER_DIR}/start.user.sh" ]; then
+  ${DEVCONTAINER_DIR}/start.user.sh
+fi
+mkdir -p "${DEVCONTAINER_DIR}/logs"
+screen -L -Logfile "${DEVCONTAINER_DIR}/logs/backend.log" -dmS backend bundle exec rails server -u puma -b 0.0.0.0
+screen -L -Logfile "${DEVCONTAINER_DIR}/logs/frontend.log" -dmS frontend npm run serve
+screen -L -Logfile "${DEVCONTAINER_DIR}/logs/worker.log" -dmS worker bundle exec good_job start
 
 cat <<EOF
 

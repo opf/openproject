@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+DEVCONTAINER_DIR="$( cd -- $( dirname -- "${BASH_SOURCE[0]}") && pwd)"
+
 sudo mkdir -p "/home/${USER}/openproject/tmp"
 sudo chown "${USER}:${USER}" "/home/${USER}/openproject/tmp"
 sudo chmod 0777 "/home/${USER}/openproject/tmp"
@@ -31,6 +33,10 @@ bundle exec rake assets:export_locales
 
 rm -rf "/home/${USER}/openproject/tmp/*"
 
-cd frontend # TODO this is location-dependent
+cd "${DEVCONTAINER_DIR}/../frontend"
 npm i
+cd ${DEVCONTAINER_DIR}/../
 
+if [ -f "${DEVCONTAINER_DIR}/update.user.sh" ]; then
+  ${DEVCONTAINER_DIR}/update.user.sh
+fi

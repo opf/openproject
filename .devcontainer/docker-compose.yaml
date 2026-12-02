@@ -68,7 +68,7 @@ services:
       OPENPROJECT_OPENID__CONNECT_KEYCLOAK_USERINFO__ENDPOINT: /realms/master/protocol/openid-connect/userinfo
       OPENPROJECT_OPENID__CONNECT_KEYCLOAK_END__SESSION__ENDPOINT: https://keycloak.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}/realms/master/protocol/openid-connect/logout
   postgresql:
-    image: postgres:17.11
+    image: pgvector/pgvector:pg19-trixie
     restart: always
     shm_size: 128mb
     profiles:
@@ -82,7 +82,9 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - postgresql-data:/var/lib/postgresql/data:Z
+      - postgresql-data:/var/lib/postgresql:Z
+        # Note: do not change this to /var/lib/postgresql/data!
+        # pgvector refuses to start if that specific directory is mounted!
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s

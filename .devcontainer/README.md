@@ -5,7 +5,11 @@ if you don't have one, check out the [Dev Container CLI](https://github.com/devc
 
 ## Tools
 
-### RubyMine (or other Jetbrains alternatives)
+> [!NOTE]
+> All of these tools need the [Docker Engine](https://docs.docker.com/engine/) and likely won't work with Podman. The
+> Docker Engine is fully open source (as opposed to Docker Desktop, which is a commercial software).
+
+### RubyMine (or other JetBrains alternatives)
 
 Go do `Tools` &rarr; `Services` &rarr; `Dev containers` to manage dev containers. Alternatively, you can open the
 `devcontainer.json` files of the edition you want to start and click on the blue cube next to the first line of the
@@ -81,7 +85,7 @@ This brings up all features:
 
 - OpenProject ( https://openproject.localhost ; login with admin:admin )
 - Hocuspocus ( https://hocuspocus.localhost )
-- KeyCloak ( https://keycloak.localhost ; login with admin:admin )
+- Keycloak ( https://keycloak.localhost ; login with admin:admin )
 - RustFS as an S3 backend ( https://s3.localhost and https://s3console.localhost ; login with admin:openproject )
 - SquashTM ( https://squashtm.localhost/squash/ ; login with admin:admin )
 
@@ -120,3 +124,24 @@ Now you need to wait a few minutes for the dev server to be available at http://
 
 If you need a more complete setup with TLS, add the `traefik` profile to your setup. OpenProject will be available at
 https://openproject.localhost with a custom certificate.
+
+## Debugging
+
+The frontend, backend and worker are running inside screens. You can access each of the screens with the following
+commands:
+
+```
+screen -x frontend
+screen -x backend
+screen -x worker
+```
+
+You can also find the full logs in `.devcontainer/logs` after they have started.
+
+## Customizing the start and update script
+
+The `update.sh` script updates the container after the start. You can create an `update.user.sh` script that runs
+automatically at the end of `update.sh`.
+
+Similarly, you can create a `start.user.sh` script that runs just before the frontend, backend and worker screens are
+started. You can set or unset environment variables as needed here.
