@@ -216,4 +216,60 @@ describe('document cache', () => {
     expect(await DocumentCache.open(documentName, new Y.Doc())).toBeNull();
     expect(await cachedDatabaseNames()).toHaveLength(0);
   });
+
+  describe('when a stale copy meets a document that changed on the server', () => {
+    function syncBothWays(a:Y.Doc, b:Y.Doc) {
+      Y.applyUpdate(a, Y.encodeStateAsUpdate(b, Y.encodeStateVector(a)));
+      Y.applyUpdate(b, Y.encodeStateAsUpdate(a, Y.encodeStateVector(b)));
+    }
+
+    function editElsewhere(server:Y.Doc) {
+      const otherClient = new Y.Doc();
+      Y.applyUpdate(otherClient, Y.encodeStateAsUpdate(server));
+      const text = otherClient.getText('t');
+      text.delete(6, 5);
+      text.insert(6, 'everyone');
+      Y.applyUpdate(server, Y.encodeStateAsUpdate(otherClient));
+    }
+
+    async function saveCopyThenCloseTab(extraOfflineEdit?:(doc:Y.Doc) => void) {
+      const original = new Y.Doc();
+      const cache = await track(original);
+      original.getText('t').insert(0, 'Hello world');
+
+      const server = new Y.Doc();
+      Y.applyUpdate(server, Y.encodeStateAsUpdate(original));
+
+      extraOfflineEdit?.(original);
+      cache.close();
+
+      return server;
+    }
+
+    it('does not undo edits other users made after this copy was saved', async () => {
+      const server = await saveCopyThenCloseTab();
+      editElsewhere(server);
+
+      const reopened = new Y.Doc();
+      await track(reopened);
+      expect(textOf(reopened)).toBe('Hello world');
+      syncBothWays(reopened, server);
+
+      expect(textOf(server)).toBe('Hello everyone');
+      expect(textOf(reopened)).toBe('Hello everyone');
+    });
+
+    it('keeps edits that were never sent, next to the changes made on the server', async () => {
+      const server = await saveCopyThenCloseTab((doc) => doc.getText('t').insert(11, '!'));
+      editElsewhere(server);
+
+      const reopened = new Y.Doc();
+      await track(reopened);
+      expect(textOf(reopened)).toBe('Hello world!');
+      syncBothWays(reopened, server);
+
+      expect(textOf(reopened)).toBe(textOf(server));
+      expect(textOf(server)).toMatch(/^Hello (everyone!|!everyone)$/);
+    });
+  });
 });
