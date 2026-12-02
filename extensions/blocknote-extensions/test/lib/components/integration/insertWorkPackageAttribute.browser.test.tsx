@@ -8,7 +8,7 @@ import { openProjectWorkPackageAttributeInlineSpec } from '../../../../lib';
 import { openEditorAndType, openWorkPackageAttributeDialog, SEARCH_PLACEHOLDER } from '../../../helpers/editorHelpers';
 import { worker } from '../../../mocks/browser';
 import { requestedWorkPackageIds } from '../../../mocks/handlers';
-import { mockAttributeWorkPackage, mockMilestoneWorkPackage } from '../../../mocks/workPackageAttributes';
+import { mockAttributeWorkPackage, mockMilestoneWorkPackage, mockSpentUnits, SPENT_UNITS_HREF } from '../../../mocks/workPackageAttributes';
 import { loadServerErrorWorkPackages, requestsDuring } from '../../../helpers/requestHelpers';
 import { recordFrames, untilStill } from '../../../helpers/animationHelpers';
 
@@ -290,6 +290,37 @@ describe('Insert work package attribute', () => {
     await userEvent.click(insertButton());
 
     await expect.element(page.getByRole('button', { name: '1 Work phone, 2.5 Car kilometers' })).toBeVisible();
+  });
+
+  it('previews the spent units as loading until they arrive', async () => {
+    let answer:() => void = () => {};
+    const answered = new Promise<void>((resolve) => { answer = resolve; });
+    worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, async () => {
+      await answered;
+      return HttpResponse.json(mockSpentUnits);
+    }));
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+    await pickAttribute('Spent units');
+
+    await expect.element(preview()).toHaveTextContent('Spent units…');
+    answer();
+    await expect.element(preview()).toHaveTextContent('1 Work phone, 2.5 Car kilometers');
+  });
+
+  it('previews spent units that cannot be loaded as unavailable, and still inserts them', async () => {
+    worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, () => new HttpResponse(null, { status: 500 })));
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+    await pickAttribute('Spent units');
+
+    await expect.element(preview()).toHaveTextContent('Unavailable: error');
+    await expect.element(preview()).not.toHaveTextContent('Choose a work package and an attribute');
+    await expect.element(insertButton()).toBeEnabled();
+    await userEvent.click(insertButton());
+
+    await vi.waitFor(() => expect(attributeProps()[0]).toMatchObject({ attribute: 'costsByType' }));
+    await expect.element(page.getByRole('button', { name: 'Unavailable: error' })).toBeVisible();
   });
 
   it('leaves nothing behind when cancelled', async () => {
