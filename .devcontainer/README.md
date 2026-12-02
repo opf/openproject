@@ -89,6 +89,10 @@ This brings up all features:
 - RustFS as an S3 backend ( https://s3.localhost and https://s3console.localhost ; login with admin:openproject )
 - SquashTM ( https://squashtm.localhost/squash/ ; login with admin:admin )
 
+> [!WARNING]
+> S3 is currently not pre-configured in OpenProject due to [OP-20889](https://community.openproject.org/projects/OP/work_packages/OP-20889/activity).
+> See [#27494](https://github.com/opf/openproject/pull/27494) for the automatic configuration of S3.
+
 ## Manual start
 
 > [!WARNING]
