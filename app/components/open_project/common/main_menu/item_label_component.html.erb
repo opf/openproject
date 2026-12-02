@@ -1,4 +1,4 @@
-<%= caption -%>
+<%= tag.span(caption, lang: menu_item_locale(node)) -%>
 <%- if node.enterprise_feature_missing? -%>
 <%= render(Primer::Beta::Octicon.new(icon: :"op-enterprise-addons", ml: 2, aria: { label: t(:label_enterprise_edition) }, classes: "upsell-colored")) -%>
 <%- end -%>

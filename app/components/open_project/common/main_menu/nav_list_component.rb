@@ -31,7 +31,6 @@ module OpenProject
   module Common
     module MainMenu
       class NavListComponent < ApplicationComponent
-        include AccessibilityHelper
         include OpPrimer::AttributesHelper
 
         def initialize(entries:, project:, selected_item_id:, heading:, descend_names: [], **system_arguments)
@@ -75,7 +74,6 @@ module OpenProject
           {
             href: entry.href,
             selected_by_ids: SidebarNavList.selected_by_ids(entry.selected_by?(@selected_item_id)),
-            label_arguments: { lang: menu_item_locale(node) },
             content_arguments: content_arguments(node),
             data: { name: node.name },
             **registered_id(node)

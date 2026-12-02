@@ -155,6 +155,20 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
     end
   end
 
+  context "with an English-only caption, a badge and a missing enterprise feature in another locale" do
+    let(:entries) do
+      [entry(menu_item(:untranslated_thing, caption: "Thing", badge: :label_new, enterprise_feature: :board_view))]
+    end
+
+    around { |example| I18n.with_locale(:de) { example.run } }
+
+    it "marks only the caption as English" do
+      expect(rendered_component).to have_element(lang: "en", text: "Thing", exact_text: true)
+      expect(rendered_component).to have_no_element(lang: "en", text: I18n.t(:label_new, locale: :de))
+      expect(rendered_component).to have_no_css("[lang='en'] svg")
+    end
+  end
+
   context "with a badge" do
     let(:entries) { [entry(menu_item(:bcf, caption: "BCF", badge: :label_new))] }
 

@@ -31,6 +31,8 @@ module OpenProject
   module Common
     module MainMenu
       class ItemLabelComponent < ApplicationComponent
+        include AccessibilityHelper
+
         def initialize(node:, project:)
           super()
           @node = node
