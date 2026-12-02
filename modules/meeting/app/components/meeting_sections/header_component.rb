@@ -55,7 +55,7 @@ module MeetingSections
     end
 
     def editable?
-      @meeting_section.editable? && User.current.allowed_in_project?(:manage_agendas, @meeting_section.project)
+      @meeting_section.agenda_editable?
     end
 
     def first?
