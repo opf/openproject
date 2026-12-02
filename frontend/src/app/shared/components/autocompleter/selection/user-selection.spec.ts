@@ -60,8 +60,12 @@ describe('decodeUserSelection', () => {
     expect(decodeUserSelection(raw)).toEqual({ ok: true, value: null });
   });
 
-  it.each([0, 7, '7'])('decodes the scalar ID %o as a reference', (id) => {
+  it.each([7, '7'])('decodes the scalar ID %o as a reference', (id) => {
     expect(decodeUserSelection(id)).toEqual({ ok: true, value: { kind: 'reference', reference: { id } } });
+  });
+
+  it.each([0, -1, 1.5, ''])('rejects the scalar %o as an invalid shape', (id) => {
+    expect(decodeUserSelection(id)).toEqual({ ok: false, issue: { code: 'invalid-shape' } });
   });
 
   it('decodes a complete DTO as an option', () => {
@@ -207,10 +211,10 @@ describe('createUserSelectionAdapter', () => {
     const { compareWith, trackBy } = createUserSelectionAdapter().bridge;
 
     expect(compareWith({ href: '/api/v3/users/7', name: 'A' }, { href: '/api/v3/users/7', name: 'B' })).toBe(true);
-    expect(compareWith({ id: 0, href: null }, { id: '0' })).toBe(true);
+    expect(compareWith({ id: 5, href: null }, { id: '5' })).toBe(true);
     expect(compareWith({ name: 'Ada' }, { name: 'Ada' })).toBe(false);
     expect(compareWith({ id: 7, href: '/api/v3/users/7' }, { id: 7, href: '/api/v3/users/8' })).toBe(false);
-    expect(trackBy({ id: 0, href: null })).toBe(0);
+    expect(trackBy({ id: 5, href: null })).toBe(5);
     expect(trackBy({ id: 7, href: '/api/v3/users/7' })).toBe(7);
     expect(trackBy({ href: '/api/v3/users/7' })).toBe('/api/v3/users/7');
     expect(trackBy(7)).toBe(trackBy({ id: 7, href: '/api/v3/users/7' }));

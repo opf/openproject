@@ -59,11 +59,15 @@ describe('decodeLabelSelections', () => {
     expect(decodeLabelSelections({ href: null }, 'change')).toEqual({ ok: false, issue: { code: 'wrong-cardinality' } });
   });
 
-  it.each([0, 7, '7'])('decodes the scalar %o as one reference on load', (id) => {
+  it.each([7, '7'])('decodes the scalar %o as one reference on load', (id) => {
     expect(decodeLabelSelections(id, 'load')).toEqual({
       ok: true,
       value: [{ kind: 'reference', reference: { id } }],
     });
+  });
+
+  it.each([0, -1, 1.5, ''])('rejects the scalar %o as an invalid shape on load', (id) => {
+    expect(decodeLabelSelections(id, 'load')).toEqual({ ok: false, issue: { code: 'invalid-shape' } });
   });
 
   it('rejects a scalar change as the wrong cardinality', () => {
@@ -87,12 +91,12 @@ describe('decodeLabelSelections', () => {
     });
   });
 
-  it('preserves duplicates and ID 0', () => {
-    expect(decodeLabelSelections([0, 0], 'change')).toEqual({
+  it('preserves duplicates', () => {
+    expect(decodeLabelSelections([5, 5], 'change')).toEqual({
       ok: true,
       value: [
-        { kind: 'reference', reference: { id: 0 } },
-        { kind: 'reference', reference: { id: 0 } },
+        { kind: 'reference', reference: { id: 5 } },
+        { kind: 'reference', reference: { id: 5 } },
       ],
     });
   });
@@ -120,9 +124,9 @@ describe('decodeLabelSelections', () => {
   });
 
   it('never treats an entry with an ID as a draft', () => {
-    expect(decodeLabelSelections([{ id: 0, href: null, name: 'New' }], 'change')).toEqual({
+    expect(decodeLabelSelections([{ id: 5, href: null, name: 'New' }], 'change')).toEqual({
       ok: true,
-      value: [{ kind: 'option', option: { id: 0, name: 'New', href: null } }],
+      value: [{ kind: 'option', option: { id: 5, name: 'New', href: null } }],
     });
   });
 

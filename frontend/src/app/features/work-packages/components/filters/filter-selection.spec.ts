@@ -131,8 +131,8 @@ describe('createProjectFilterSelectionAdapter', () => {
   it('decodes project DTOs to references', () => {
     const adapter = createProjectFilterSelectionAdapter();
     const dto = { id: 3, name: 'Project', href: '/api/v3/projects/3' };
-    adapter.bridge.accept([dto, { id: 0 }]);
-    expect(adapter.state()).toEqual({ kind: 'ready', value: [dto, { id: 0 }] });
+    adapter.bridge.accept([dto, { id: 4 }]);
+    expect(adapter.state()).toEqual({ kind: 'ready', value: [dto, { id: 4 }] });
   });
 
   it('rejects an entry that has no resolvable identity with its index', () => {
@@ -321,9 +321,9 @@ describe('filter selection components', () => {
       const changed = vi.fn();
       fixture.componentInstance.filterChanged.subscribe(changed);
 
-      await fixture.componentInstance.onChange([{ id: 3, name: 'P', href: '/api/v3/projects/3' }, { id: 0 }]);
+      await fixture.componentInstance.onChange([{ id: 3, name: 'P', href: '/api/v3/projects/3' }, { id: 4 }]);
 
-      expect(list).toHaveBeenCalledExactlyOnceWith({ filters: [['id', '=', ['3', '0']]] });
+      expect(list).toHaveBeenCalledExactlyOnceWith({ filters: [['id', '=', ['3', '4']]] });
       expect(filter.values).toEqual([project]);
     });
 

@@ -31,7 +31,6 @@ import {
   decodeEntityReference,
   EntityId,
   EntityReference,
-  isEntityId,
 } from 'core-app/shared/types/entity-reference';
 
 export type QueryFilterValue = HalResource|string|number|EntityReference;
@@ -40,8 +39,12 @@ export type FilterParamResult =
   | { ok:true; param:string }
   | { ok:false; code:'missing-identity' };
 
+function isFilterScalar(value:unknown):value is string|number {
+  return typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value));
+}
+
 export function isQueryFilterValue(value:unknown):value is QueryFilterValue {
-  return isEntityId(value) || value instanceof HalResource || decodeEntityReference(value) !== null;
+  return isFilterScalar(value) || value instanceof HalResource || decodeEntityReference(value) !== null;
 }
 
 export function queryFilterValueId(value:QueryFilterValue):EntityId|null {
