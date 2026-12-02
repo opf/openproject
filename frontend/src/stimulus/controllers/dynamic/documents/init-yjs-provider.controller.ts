@@ -38,6 +38,13 @@ import {
 } from 'core-stimulus/services/documents/token-refresh.service';
 import * as Y from 'yjs';
 
+type RefusalKind = Extract<ProviderAuthErrorKind, 'access_denied' | 'session_ended'>;
+
+const REFUSAL_MESSAGES:Record<RefusalKind, string> = {
+  access_denied: 'Access to the document was revoked',
+  session_ended: 'The session has ended',
+};
+
 export default class extends Controller {
   static services:ServiceKey[] = ['pathHelperService'];
 
@@ -62,7 +69,7 @@ export default class extends Controller {
   private cache:DocumentCache | null = null;
   private currentToken = '';
   private canUseCachedToken = true;
-  private accessDenied = false;
+  private refusal:RefusalKind | null = null;
   private run:AbortController | null = null;
 
   initialize():void {
@@ -150,7 +157,7 @@ export default class extends Controller {
     const refreshService = this.createTokenRefreshService(provider, signInPath);
 
     this.cache = cache;
-    this.accessDenied = false;
+    this.refusal = null;
     this.currentToken = this.tokenPayloadValue;
     this.canUseCachedToken = true;
     this.tokenRefreshService = refreshService;
@@ -170,7 +177,7 @@ export default class extends Controller {
       token: () => this.getToken(signal),
       document: doc,
       onAuthenticationFailed: ({ reason }) => {
-        if (this.accessDenied || signal.aborted) return;
+        if (this.refusal || signal.aborted) return;
 
         this.dispatchAuthError('authentication', reason);
       },
@@ -187,8 +194,8 @@ export default class extends Controller {
       throw new RefreshError('unavailable', 'Collaboration session ended');
     }
 
-    if (this.accessDenied) {
-      throw new RefreshError('access_denied', 'Access to the document was revoked');
+    if (this.refusal) {
+      throw new RefreshError(this.refusal, REFUSAL_MESSAGES[this.refusal]);
     }
 
     if (this.canUseCachedToken) {
@@ -201,8 +208,8 @@ export default class extends Controller {
       this.currentToken = data.encrypted_token;
       return this.currentToken;
     } catch (error) {
-      if (error instanceof RefreshError && error.isAccessDenied && !signal.aborted) {
-        this.handleAccessDenied();
+      if (error instanceof RefreshError && !signal.aborted) {
+        this.handleRefusal(error);
       }
       throw error;
     }
@@ -222,28 +229,31 @@ export default class extends Controller {
   }
 
   private handleRefreshFailure(error:RefreshError):void {
-    if (error.isAccessDenied) {
-      this.handleAccessDenied();
-      return;
-    }
+    if (this.handleRefusal(error)) return;
 
     this.dispatchAuthError('token_refresh', error.message);
   }
 
   /**
-   * The web server refused the token: the session ended or access was revoked. The offline copy
-   * must not outlive that, and unsynced edits must not be pushed later. The provider and
-   * document stay alive because the editor still references them.
+   * The web server refused the token. Access loss deletes the offline copy and keeps unsynced
+   * edits from being pushed later. An ended session keeps the copy, so the same user can sign in
+   * again and sync. The provider and document stay alive because the editor still references them.
+   *
+   * Returns whether the error was a refusal.
    */
-  private handleAccessDenied():void {
-    if (this.accessDenied) return;
-    this.accessDenied = true;
+  private handleRefusal(error:RefreshError):boolean {
+    if (!error.isAccessDenied && !error.isSessionEnded) return false;
+    if (this.refusal) return true;
+
+    const kind:RefusalKind = error.isAccessDenied ? 'access_denied' : 'session_ended';
+    this.refusal = kind;
 
     this.tokenRefreshService?.destroy();
     this.stopSocket();
-    void this.evictCache();
+    if (kind === 'access_denied') void this.evictCache();
 
-    this.dispatchAuthError('access_denied', 'Access to the document was revoked');
+    this.dispatchAuthError(kind, REFUSAL_MESSAGES[kind]);
+    return true;
   }
 
   private stopSocket():void {

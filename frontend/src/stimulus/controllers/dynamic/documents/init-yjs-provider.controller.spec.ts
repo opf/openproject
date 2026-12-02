@@ -102,6 +102,41 @@ describe('InitYjsProviderController token denial', () => {
     expect(authErrors).toHaveLength(1);
   });
 
+  it('keeps the offline copy, stops the refresh and the socket, and announces an ended session once when the periodic refresh is refused', async () => {
+    const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
+    const disconnectSocket = vi.spyOn(HocuspocusProviderWebsocket.prototype, 'disconnect');
+
+    await vi.advanceTimersByTimeAsync(8000);
+
+    expect(authErrors.map((event) => event.detail.kind)).toEqual(['session_ended']);
+    expect(cache.evict).not.toHaveBeenCalled();
+    expect(cache.close).not.toHaveBeenCalled();
+    expect(disconnectSocket).toHaveBeenCalledOnce();
+
+    await vi.advanceTimersByTimeAsync(60_000);
+
+    expect(fetchToken).toHaveBeenCalledOnce();
+  });
+
+  it('rejects the reconnect token request with the ended session, keeps the offline copy and makes no further request', async () => {
+    const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
+    const disconnectSocket = vi.spyOn(HocuspocusProviderWebsocket.prototype, 'disconnect');
+    const requestToken = provider.configuration.token as () => Promise<string>;
+
+    await expect(requestToken()).resolves.toBe('initial-token');
+    await expect(requestToken()).rejects.toMatchObject({ kind: 'session_ended' });
+
+    expect(authErrors.map((event) => event.detail.kind)).toEqual(['session_ended']);
+    expect(cache.evict).not.toHaveBeenCalled();
+    expect(disconnectSocket).toHaveBeenCalledOnce();
+
+    await expect(requestToken()).rejects.toMatchObject({ kind: 'session_ended' });
+    await vi.advanceTimersByTimeAsync(60_000);
+
+    expect(fetchToken).toHaveBeenCalledOnce();
+    expect(authErrors).toHaveLength(1);
+  });
+
   it('opens nothing while waiting for the app services, so a disconnect cannot leave the offline copy open', async () => {
     const resolveContext = stubPendingPluginContext();
     const open = vi.spyOn(DocumentCache, 'open').mockClear();
