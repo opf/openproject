@@ -40,6 +40,8 @@ module OpenProject
         class Session < ::Warden::Strategies::Base
           include ::OpenProject::Authentication::SessionExpiration
 
+          STALE_SESSION_KEY = "openproject.authentication.stale_session"
+
           def valid?
             # A session must exist and valid
             return false if session.nil? || session_ttl_expired?
@@ -56,9 +58,10 @@ module OpenProject
           end
 
           def authenticate!
-            user = (user_id && User.active.find_by(id: user_id)) || User.anonymous
+            user = user_id && User.active.find_by(id: user_id)
+            env[STALE_SESSION_KEY] = true if user_id && user.nil?
 
-            success! user
+            success!(user || User.anonymous)
           end
 
           def xml_request_header_set?
