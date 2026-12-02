@@ -29,10 +29,10 @@
 
 module Documents
   class RefreshTokensController < ApplicationController
+    before_action :reject_stale_page_user
     before_action :find_project_by_project_id
     before_action :find_document
     before_action :authorize
-    before_action :reject_stale_page_user
 
     def create
       token_result = Documents::OAuth::TokenWithMetadataService.new(

@@ -87,6 +87,16 @@ RSpec.describe "Document token refresh",
     end
   end
 
+  context "with a valid session and the id of a different user" do
+    it "responds with 401" do
+      other_user = create(:user)
+
+      request_token(csrf_token: sign_in_through_login_form, user_id: other_user.id)
+
+      expect(response).to have_http_status(:unauthorized)
+    end
+  end
+
   context "when the user is no longer a member of the private project" do
     it "responds with 404" do
       csrf_token = sign_in_through_login_form
@@ -119,7 +129,7 @@ RSpec.describe "Document token refresh",
   end
 
   context "when the session was ended on the server and login is required", with_settings: { login_required: true } do
-    it "fails authentication with 401 rather than failing validation with 422" do
+    it "responds with 401" do
       csrf_token = sign_in_through_login_form
       end_session_on_server
 
@@ -129,15 +139,24 @@ RSpec.describe "Document token refresh",
     end
   end
 
-  context "when the session was ended on the server, login is not required and the project is private",
+  context "when the session ended on a private project and login is not required",
           with_settings: { login_required: false } do
-    it "responds with 404 rather than failing validation with 422" do
+    it "responds with 404 without the id of the user the page was rendered for" do
       csrf_token = sign_in_through_login_form
       end_session_on_server
 
       request_token(csrf_token:)
 
       expect(response).to have_http_status(:not_found)
+    end
+
+    it "responds with 401 with the id of the user the page was rendered for" do
+      csrf_token = sign_in_through_login_form
+      end_session_on_server
+
+      request_token(csrf_token:, user_id: user.id)
+
+      expect(response).to have_http_status(:unauthorized)
     end
   end
 
@@ -167,7 +186,7 @@ RSpec.describe "Document token refresh",
   end
 
   context "when the request carries no valid CSRF token" do
-    it "fails authentication with 401 rather than failing validation with 422" do
+    it "responds with 401" do
       sign_in_through_login_form
 
       request_token(csrf_token: nil)
