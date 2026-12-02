@@ -169,4 +169,12 @@ RSpec.describe OpenProject::Common::SubmenuComponent, type: :component do
       expect(rendered).to have_no_css(".op-sidebar-nav-list", visible: :all)
     end
   end
+
+  context "without an item list" do
+    subject(:rendered) { render_inline(described_class.new) }
+
+    it "renders nothing" do
+      expect(rendered.text).to be_blank
+    end
+  end
 end

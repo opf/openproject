@@ -34,7 +34,7 @@ module OpenProject
 
       def initialize(sidebar_menu_items: nil, searchable: false, create_btn_options: nil)
         super()
-        @sidebar_menu_items = sidebar_menu_items
+        @sidebar_menu_items = sidebar_menu_items || []
         @searchable = searchable
         @create_btn_options = create_btn_options
         @nav_list = SidebarNavList.build(
