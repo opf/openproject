@@ -34,7 +34,8 @@ module McpTools
                         "Parameters not passed are ignored. Results are limited to a maximum " \
                         "of #{page_size} work packages. To get the rest of the results, call the tool again with a " \
                         "page number of 2 or higher. Names of custom fields should be resolved through the corresponding tool " \
-                        "before showing them to the user. They should not be rendered as 'customFieldN'."
+                        "before showing them to the user. They should not be rendered as 'customFieldN'. " \
+                        "Date filters take dates in the format YYYY-MM-DD and include the given day."
 
     name "search_work_packages"
     annotations read_only: true, idempotent: true, destructive: false
@@ -48,6 +49,13 @@ module McpTools
       version_id.nil? ? wps.without_target_version : wps.with_target_version(version_id)
     }
 
+    DATE_FILTERS = {
+      created: :created_at,
+      updated: :updated_at,
+      start_date: :start_date,
+      due_date: :due_date
+    }.freeze
+
     # We can't use subclasses of WorkPackageFilter as filter_class, because they overwrite apply_to badly and rely on using
     # an instantiated Query to be used.
     filter :assigned_to_id
@@ -60,6 +68,11 @@ module McpTools
     filter :target_version_id, filter_proc: FILTER_ON_TARGET_VERSIONS
     filter :label_id, filter_proc: ->(wps, label_id) { label_id.nil? ? wps.without_labels : wps.labeled_with(label_id) }
     filter :subject, filter_proc: ->(wps, v) { wps.where("subject ILIKE '%#{OpenProject::SqlSanitization.quoted_sanitized_sql_like(v)}%'") }
+
+    DATE_FILTERS.each do |prefix, column|
+      filter :"#{prefix}_since", filter_proc: ->(wps, from) { wps.where(column => from..) }
+      filter :"#{prefix}_until", filter_proc: ->(wps, to) { wps.where(column => ..to) }
+    end
 
     input_schema(
       additionalProperties: false,
@@ -98,6 +111,46 @@ module McpTools
           type: %w[number null],
           description: "The ID of a label. Matches work packages carrying this label. " \
                        "Pass null to search for work packages without any label."
+        },
+        created_since: {
+          type: :string,
+          format: :date,
+          description: "Only work packages created on or after this date (YYYY-MM-DD)"
+        },
+        created_until: {
+          type: :string,
+          format: :date,
+          description: "Only work packages created on or before this date (YYYY-MM-DD)"
+        },
+        updated_since: {
+          type: :string,
+          format: :date,
+          description: "Only work packages last updated on or after this date (YYYY-MM-DD)"
+        },
+        updated_until: {
+          type: :string,
+          format: :date,
+          description: "Only work packages last updated on or before this date (YYYY-MM-DD)"
+        },
+        start_date_since: {
+          type: :string,
+          format: :date,
+          description: "Only work packages with a start date on or after this date (YYYY-MM-DD). "
+        },
+        start_date_until: {
+          type: :string,
+          format: :date,
+          description: "Only work packages with a start date on or before this date (YYYY-MM-DD). "
+        },
+        due_date_since: {
+          type: :string,
+          format: :date,
+          description: "Only work packages with a finish date on or after this date (YYYY-MM-DD). "
+        },
+        due_date_until: {
+          type: :string,
+          format: :date,
+          description: "Only work packages with a finish date on or before this date (YYYY-MM-DD). "
         }
       }
     )
@@ -138,6 +191,46 @@ module McpTools
         author
         assignee
       ].to_set
+    end
+
+    private
+
+    def call(**params)
+      parse_date_filters(params).bind { |parsed_params| super(**parsed_params) }
+    end
+
+    def parse_date_filters(params)
+      DATE_FILTERS.reduce(Success(params)) do |result, (prefix, column)|
+        result.bind { |parsed_params| parse_date_range(parsed_params, prefix, column) }
+      end
+    end
+
+    def parse_date_range(params, prefix, column)
+      since_key = :"#{prefix}_since"
+      until_key = :"#{prefix}_until"
+      from = parse_date(params[since_key], since_key)
+      to = parse_date(params[until_key], until_key)
+      return Failure("#{since_key} must not be after #{until_key}.") if from && to && from > to
+
+      Success(params.merge({ since_key => lower_bound(from, column), until_key => upper_bound(to, column) }.compact))
+    rescue API::Errors::PropertyFormatError => e
+      Failure(e.message)
+    end
+
+    def parse_date(value, key)
+      API::V3::Utilities::DateTimeFormatter.parse_date(value, key.to_s, allow_nil: true)
+    end
+
+    def lower_bound(date, column)
+      timestamp_column?(column) ? date&.in_time_zone(current_user.time_zone) : date
+    end
+
+    def upper_bound(date, column)
+      timestamp_column?(column) ? date&.in_time_zone(current_user.time_zone)&.end_of_day : date
+    end
+
+    def timestamp_column?(column)
+      WorkPackage.type_for_attribute(column).type == :datetime
     end
   end
 end
