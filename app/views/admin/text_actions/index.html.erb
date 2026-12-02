@@ -46,6 +46,20 @@ See COPYRIGHT and LICENSE files for more details.
       variant: :large,
       video: "enterprise/text_assistant.mp4"
     ) do %>
+  <% if @llm_disabled %>
+    <%= render(
+          Primer::Alpha::Banner.new(
+            scheme: :warning,
+            dismiss_scheme: :remove,
+            mb: 3,
+            test_selector: "text-assistant-llm-disabled-banner"
+          )
+        ) do |banner| %>
+      <% banner.with_action_button(tag: :a, href: ai_landing_path) { t(".llm_disabled_button") } %>
+      <%= link_translate("admin.text_actions.index.llm_disabled_warning", links: { llm_settings_url: ai_landing_path }) %>
+    <% end %>
+  <% end %>
+
   <%=
     render(Primer::Beta::Subhead.new) do |subhead|
       subhead.with_heading(tag: :h2, size: :medium) { t(".section_title") }
