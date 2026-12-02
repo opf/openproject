@@ -120,7 +120,7 @@ gem "bcrypt", "~> 3.1.22"
 
 gem "multi_json", "~> 1.21.2"
 
-gem "good_job", "~> 4.20.0" # update should be done manually in sync with saas-openproject version.
+gem "good_job", "~> 4.24.0" # update should be done manually in sync with saas-openproject version.
 
 gem "rack-protection", "~> 4.2.2"
 
