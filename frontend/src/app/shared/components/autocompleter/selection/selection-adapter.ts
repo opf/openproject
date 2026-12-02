@@ -51,7 +51,6 @@ export interface SelectionControl {
 }
 
 export interface SelectionBridge {
-  readonly rejected:unknown;
   load(raw:unknown):void;
   accept(raw:unknown, control?:SelectionControl):void;
   readonly compareWith:(a:unknown, b:unknown) => boolean;
@@ -88,8 +87,6 @@ export class SelectionAdapter<S> {
 
   readonly model:Signal<unknown>;
 
-  private rejected:unknown;
-
   private readonly changesSubject = new Subject<S>();
 
   constructor(
@@ -105,9 +102,7 @@ export class SelectionAdapter<S> {
     this.state = this.stateSignal.asReadonly();
     this.changes$ = this.changesSubject.asObservable();
 
-    const readRejected = ():unknown => this.rejected;
     this.bridge = {
-      get rejected() { return readRejected(); },
       load: (raw) => this.load(raw),
       accept: (raw, control) => this.accept(raw, control),
       compareWith,
@@ -116,7 +111,6 @@ export class SelectionAdapter<S> {
   }
 
   setValue(value:S):void {
-    this.rejected = undefined;
     this.modelSignal.set(this.toModel(value));
     this.stateSignal.set({ kind: 'ready', value });
   }
@@ -125,24 +119,21 @@ export class SelectionAdapter<S> {
     const result = this.decode(raw, 'load');
 
     if (result.ok) {
-      this.rejected = undefined;
       this.modelSignal.set(raw);
     } else {
-      this.reject(raw, result.issue, this.emptyModel);
+      this.reject(result.issue, this.emptyModel);
     }
     this.stateSignal.set(this.stateFor(result));
   }
 
   private accept(raw:unknown, control?:SelectionControl):void {
     const result = this.decode(raw, 'change');
-
     const lastAccepted = this.lastAccepted();
 
     if (result.ok) {
-      this.rejected = undefined;
       this.modelSignal.set(raw);
     } else {
-      this.reject(raw, result.issue, lastAccepted === undefined ? this.emptyModel : this.toModel(lastAccepted));
+      this.reject(result.issue, lastAccepted === undefined ? this.emptyModel : this.toModel(lastAccepted));
       control?.writeValue(this.modelSignal());
     }
     this.stateSignal.set(this.stateFor(result, lastAccepted));
@@ -152,8 +143,7 @@ export class SelectionAdapter<S> {
     }
   }
 
-  private reject(raw:unknown, issue:SelectionIssue, model:unknown):void {
-    this.rejected = raw;
+  private reject(issue:SelectionIssue, model:unknown):void {
     this.modelSignal.set(model);
     window.ErrorReporter.captureMessage(`selection:${issue.code}`);
   }

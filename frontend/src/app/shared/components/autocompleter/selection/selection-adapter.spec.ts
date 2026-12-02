@@ -83,7 +83,7 @@ describe('SelectionAdapter', () => {
     expect(adapter.model()).toBe(2);
   });
 
-  it('accept of an invalid value displays the last accepted value and keeps the payload as rejected', () => {
+  it('accept of an invalid value displays the last accepted value and reports the issue', () => {
     const adapter = createAdapter();
     const emitted:number[] = [];
     adapter.changes$.subscribe((value) => emitted.push(value));
@@ -93,7 +93,7 @@ describe('SelectionAdapter', () => {
 
     expect(adapter.state()).toEqual({ kind: 'invalid', issue: { code: 'invalid-shape' }, lastAccepted: 1 });
     expect(adapter.model()).toBe(1);
-    expect(adapter.bridge.rejected).toBe('x');
+    expect(captureMessage).toHaveBeenCalledExactlyOnceWith('selection:invalid-shape');
     expect(emitted).toEqual([]);
   });
 
@@ -103,7 +103,6 @@ describe('SelectionAdapter', () => {
     adapter.bridge.accept('x');
 
     expect(adapter.model()).toBe('empty');
-    expect(adapter.bridge.rejected).toBe('x');
   });
 
   it('resets the control to the restored model only on an invalid accept', () => {
@@ -122,13 +121,13 @@ describe('SelectionAdapter', () => {
     ['a valid accept', (adapter:SelectionAdapter<number>) => adapter.bridge.accept(2)],
     ['a valid load', (adapter:SelectionAdapter<number>) => adapter.bridge.load(2)],
     ['setValue', (adapter:SelectionAdapter<number>) => adapter.setValue(2)],
-  ])('clears the rejected payload on %s', (_name, recover) => {
+  ])('recovers from an invalid value on %s', (_name, recover) => {
     const adapter = createAdapter();
     adapter.bridge.accept('x');
 
     recover(adapter);
 
-    expect(adapter.bridge.rejected).toBeUndefined();
+    expect(adapter.state()).toEqual({ kind: 'ready', value: 2 });
     expect(adapter.model()).toBe(2);
   });
 

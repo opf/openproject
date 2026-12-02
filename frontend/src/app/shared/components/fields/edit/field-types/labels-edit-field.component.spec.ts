@@ -45,7 +45,6 @@ import { OpenprojectAutocompleterModule } from 'core-app/shared/components/autoc
 import {
   LabelsAutocompleterComponent,
 } from 'core-app/shared/components/autocompleter/labels-autocompleter/labels-autocompleter.component';
-import { SelectionErrorComponent, SelectionInputAttrsPipe } from 'core-app/shared/components/autocompleter/selection/selection-error.component';
 import {
   OpEditingPortalChangesetToken,
   OpEditingPortalHandlerToken,
@@ -59,12 +58,11 @@ expectTypeOf<LabelsEditFieldComponent['onSelectionChange']>().parameter(0).toEqu
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'edit-field-controls',
-  template: '<button type="button" [disabled]="invalid()" (click)="onSave.emit()">{{ saveTitle() }}</button>',
+  template: '<button type="button" (click)="onSave.emit()">{{ saveTitle() }}</button>',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class EditFieldControlsStubComponent {
   readonly fieldController = input<unknown>();
-  readonly invalid = input(false);
   readonly saveTitle = input('');
   readonly cancelTitle = input('');
   // eslint-disable-next-line @angular-eslint/no-output-on-prefix
@@ -77,8 +75,8 @@ class EditFieldControlsStubComponent {
   imports: [
     AsyncPipe,
     OpenprojectAutocompleterModule,
-    SelectionErrorComponent,
-    SelectionInputAttrsPipe,
+    
+    
     EditFieldControlsStubComponent,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -230,18 +228,16 @@ describe('LabelsEditFieldComponent', () => {
       expect(labels[0].href).toBeNull();
     });
 
-    it('disables Save while the selection is invalid and recovers on a valid one', async () => {
+    it('keeps the stored labels for an invalid selection and recovers on a valid one', async () => {
       autocompleter().changed([{ id: '99', name: 99 }]);
       fixture.detectChanges();
 
-      expect((saveButton() as HTMLButtonElement).disabled).toBe(true);
-      expect(screen.getByRole('alert').textContent).toContain('js.autocompleter.invalid_selection');
+      expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
       expect(resource.labels).toEqual([]);
 
       await createTag('Fresh');
 
-      expect(screen.queryByRole('alert')).toBeNull();
-      expect((saveButton() as HTMLButtonElement).disabled).toBe(false);
+      expect(fixture.componentInstance.selection.state().kind).toBe('ready');
     });
   });
 
@@ -327,7 +323,7 @@ describe('LabelsEditFieldComponent', () => {
       const model = autocompleter().model;
 
       expect(model).toEqual(expectedModel);
-      expect(screen.queryByRole('alert')).toBeNull();
+      expect(fixture.componentInstance.selection.state().kind).toBe('ready');
 
       fixture.componentInstance.cdRef.markForCheck();
       fixture.detectChanges();
@@ -358,11 +354,11 @@ describe('LabelsEditFieldComponent', () => {
   });
 
   describe('with malformed initial data', () => {
-    it('shows an error without rendering the payload', async () => {
+    it('marks the selection invalid without rendering the payload', async () => {
       await configure([{ id: '5', name: 5 }]);
 
-      expect(screen.getByRole('alert')).toBeTruthy();
-      expect((saveButton() as HTMLButtonElement).disabled).toBe(true);
+      expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
+      expect(screen.queryByText('5')).toBeNull();
     });
 
     it('clears a further malformed change from the autocompleter', async () => {
@@ -372,7 +368,7 @@ describe('LabelsEditFieldComponent', () => {
       await fixture.whenStable();
 
       expect(screen.queryByText('Rejected')).toBeNull();
-      expect(screen.getByRole('alert')).toBeTruthy();
+      expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
     });
   });
 });
