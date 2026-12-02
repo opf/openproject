@@ -137,7 +137,8 @@ describe('serializeQueryFilterValue', () => {
 
 describe('decodeEntityReference', () => {
   it.each([
-    ['a zero ID', { id: 0 }],
+    ['a numeric ID', { id: 7 }],
+    ['a string ID', { id: 'DREAM-1061' }],
     ['a link reference', { href: '/api/v3/work_packages/{id}' }],
   ])('accepts %s', (_label, value) => {
     expect(decodeEntityReference(value)).toEqual(value);
@@ -149,6 +150,10 @@ describe('decodeEntityReference', () => {
     ['a blank link', { href: '' }],
     ['a boolean ID', { id: false }],
     ['a non-finite ID', { id: Number.NaN }],
+    ['a zero ID', { id: 0 }],
+    ['a negative ID', { id: -1 }],
+    ['a fractional ID', { id: 1.5 }],
+    ['an empty string ID', { id: '' }],
     ['a non-string name', { id: 1, name: 1 }],
     ['an array', []],
     ['a date', new Date()],
@@ -161,7 +166,7 @@ describe('isQueryFilterValue', () => {
   it.each([
     ['a scalar ID', '7'],
     ['a zero ID', 0],
-    ['an ID reference', { id: 0, name: 'Zero' }],
+    ['an ID reference', { id: 7, name: 'Seven' }],
     ['a link reference', { href: '/api/v3/work_packages/{id}' }],
   ])('accepts %s', (_label, value) => {
     expect(isQueryFilterValue(value)).toBe(true);

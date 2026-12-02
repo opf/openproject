@@ -32,7 +32,8 @@ export type EntityReference =
   | { id?:EntityId|null; href:string; name?:string };
 
 export function isEntityId(value:unknown):value is EntityId {
-  return typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value));
+  return (typeof value === 'string' && value.length > 0)
+    || (Number.isSafeInteger(value) && (value as number) > 0);
 }
 
 export function decodeEntityReference(value:unknown):EntityReference|null {
