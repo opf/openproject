@@ -34,23 +34,10 @@ module API::V3::WorkPackages
     included do
       property :_meta,
                if: ->(*) {
-                 timestamps_active?
+                 meta_properties.present?
                },
                getter: ->(*) {
-                 {
-                   # This meta property states whether the work package exists at time.
-                   # https://github.com/opf/openproject/pull/11783#issuecomment-1374897874
-                   exists: represented.exists_at_timestamp?,
-
-                   # This meta property holds the timestamp of the data of the work package.
-                   #
-                   timestamp: timestamps.last.to_s,
-
-                   # This meta property states whether the attributes of the work package at the
-                   # timestamp match the filters of the query.
-                   # https://github.com/opf/openproject/pull/11783
-                   matchesFilters: represented.with_query? ? represented.matches_filters_at_timestamp? : nil
-                 }.compact
+                 meta_properties
                },
                uncacheable: true,
                exec_context: :decorator
@@ -73,6 +60,27 @@ module API::V3::WorkPackages
       def timestamps_active?
         timestamps.any?(&:historic?)
       end
+    end
+
+    def meta_properties
+      return super unless timestamps_active?
+
+      super.merge(
+        {
+          # This meta property states whether the work package exists at time.
+          # https://github.com/opf/openproject/pull/11783#issuecomment-1374897874
+          exists: represented.exists_at_timestamp?,
+
+          # This meta property holds the timestamp of the data of the work package.
+          #
+          timestamp: timestamps.last.to_s,
+
+          # This meta property states whether the attributes of the work package at the
+          # timestamp match the filters of the query.
+          # https://github.com/opf/openproject/pull/11783
+          matchesFilters: represented.with_query? ? represented.matches_filters_at_timestamp? : nil
+        }.compact
+      )
     end
   end
 end
