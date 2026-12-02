@@ -38,6 +38,8 @@ module ITSM
 
       def content = part.decoded
 
+      def digest = Digest::MD5.hexdigest(content)
+
       private
 
       attr_reader :part

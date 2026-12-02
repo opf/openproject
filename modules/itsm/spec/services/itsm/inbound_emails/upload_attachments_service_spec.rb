@@ -62,6 +62,19 @@ RSpec.describe ITSM::InboundEmails::UploadAttachmentsService do
     end
   end
 
+  context "with the same file twice" do
+    let(:raw) do
+      Mail.new(from: "jane@customer.example", body: "See attached.").tap do |mail|
+        mail.add_file(filename: "image001.png", content: "A logo.")
+        mail.add_file(filename: "image002.png", content: "A logo.")
+      end.to_s
+    end
+
+    it "saves it once" do
+      expect(uploads.attachments.map(&:filename)).to eq(["image001.png"])
+    end
+  end
+
   context "with a file larger than allowed", with_settings: { attachment_max_size: 1 } do
     let(:files) { { "report.txt" => "The report.", "video.mp4" => "x" * 2.kilobytes } }
 
@@ -121,6 +134,22 @@ RSpec.describe ITSM::InboundEmails::UploadAttachmentsService do
     end
   end
 
+  context "with a file the work package already has" do
+    let(:work_package) { create(:work_package, project:) }
+    let(:permissions) { %i[view_work_packages add_work_package_attachments] }
+    let(:files) { { "report.txt" => "The report.", "image002.png" => "A logo." } }
+
+    before do
+      create(:attachment, container: work_package,
+                          file: FileHelpers.mock_uploaded_file(name: "image001.png", content: "A logo.", binary: true))
+    end
+
+    it "skips it without a note" do
+      expect(uploads.attachments.map(&:filename)).to eq(["report.txt"])
+      expect(uploads.with_note("The text")).to eq("The text")
+    end
+  end
+
   context "when the user may not add attachments to the work package" do
     let(:work_package) { create(:work_package, project:) }
     let(:permissions) { %i[view_work_packages add_work_package_comments] }
@@ -130,6 +159,20 @@ RSpec.describe ITSM::InboundEmails::UploadAttachmentsService do
       expect(Attachment.count).to eq(0)
       expect(uploads.with_note(""))
         .to eq("Not attached: `report.txt` (attachments not allowed on this work package)")
+    end
+
+    context "with a file the work package already has" do
+      let(:files) { { "report.txt" => "The report.", "image002.png" => "A logo." } }
+
+      before do
+        create(:attachment, container: work_package,
+                            file: FileHelpers.mock_uploaded_file(name: "image001.png", content: "A logo.", binary: true))
+      end
+
+      it "leaves it out of the note" do
+        expect(uploads.with_note(""))
+          .to eq("Not attached: `report.txt` (attachments not allowed on this work package)")
+      end
     end
   end
 

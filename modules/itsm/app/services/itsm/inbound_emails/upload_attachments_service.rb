@@ -59,13 +59,16 @@ module ITSM
 
       def perform
         email, work_package = params.values_at(:email, :work_package)
+        @known_digests = work_package ? work_package.attachments.pluck(:digest).to_set : Set.new
 
         ServiceResult.success(result: uploads_of(outcomes(email.attachments.reject { ignored?(it) }, work_package)))
       end
 
       private
 
-      attr_reader :user
+      attr_reader :user, :known_digests
+
+      def new?(file) = known_digests.add?(file.digest)
 
       def ignored?(file) = ignored_filenames.any? { file.filename.include?(it) }
 
@@ -74,11 +77,11 @@ module ITSM
       end
 
       def outcomes(files, work_package)
-        return files.map { [it, :not_allowed] } if work_package && !work_package.attachments_addable?(user)
+        return files.select { new?(it) }.map { [it, :not_allowed] } if work_package && !work_package.attachments_addable?(user)
 
         User.execute_as(user) do
           files.each_with_object([]) do |file, outcomes|
-            outcomes << [file, upload(file)]
+            outcomes << [file, upload(file)] if new?(file)
           rescue StandardError
             uploads_of(outcomes).remove_unclaimed
             raise
