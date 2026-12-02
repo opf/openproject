@@ -13,6 +13,13 @@ Stay up to date and get an overview of the new features included in the releases
 <!--- New release notes are generated below. Do not remove comment. -->
 <!--- RELEASE MARKER -->
 
+## 17.9.9
+
+Release date: 2026-12-02
+
+[Release Notes](17-9-9/)
+
+
 ## 17.8.3
 
 Release date: 2026-11-19
