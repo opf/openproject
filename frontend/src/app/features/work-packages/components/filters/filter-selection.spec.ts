@@ -31,7 +31,7 @@ import { By } from '@angular/platform-browser';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { OpAutocompleterComponent } from 'core-app/shared/components/autocompleter/op-autocompleter/op-autocompleter.component';
-import { of, Subject } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { screen } from '@testing-library/dom';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
@@ -377,6 +377,42 @@ describe('filter selection components', () => {
       expect(filter.values).toEqual(resolved);
       expect(screen.getByText('Alpha')).toBeTruthy();
       expect(screen.getByText('Beta')).toBeTruthy();
+    });
+
+    it('ignores a lookup that resolves after the filter was replaced', async () => {
+      const lookup = new Subject<{ elements:HalResource[] }>();
+      list.mockReturnValueOnce(lookup);
+      const fixture = render(TestProjectComponent, filterWith([]));
+      const changed = vi.fn();
+      fixture.componentInstance.filterChanged.subscribe(changed);
+
+      const pending = fixture.componentInstance.onChange([{ id: 1, name: 'Stale', href: '/api/v3/projects/1' }]);
+      const replacement = filterWith([{ id: 2, name: 'New', href: '/api/v3/projects/2' }]);
+      fixture.componentRef.setInput('filter', replacement);
+      lookup.next({ elements: [createHal()] });
+      await pending;
+      await fixture.whenStable();
+
+      expect(replacement.values).toEqual([{ id: 2, name: 'New', href: '/api/v3/projects/2' }]);
+      expect(changed).not.toHaveBeenCalled();
+      expect(screen.getByText('New')).toBeTruthy();
+    });
+
+    it('restores the applied projects and reports a failed lookup', async () => {
+      list.mockReturnValueOnce(throwError(() => new Error('offline')));
+      const filter = filterWith([{ id: 1, name: 'Old', href: '/api/v3/projects/1' }]);
+      const fixture = render(TestProjectComponent, filter);
+      const changed = vi.fn();
+      fixture.componentInstance.filterChanged.subscribe(changed);
+
+      await fixture.componentInstance.onChange([{ id: 3, name: 'Chosen', href: '/api/v3/projects/3' }]);
+      await fixture.whenStable();
+
+      expect(filter.values).toEqual([{ id: 1, name: 'Old', href: '/api/v3/projects/1' }]);
+      expect(changed).not.toHaveBeenCalled();
+      expect(captureMessage).toHaveBeenCalledExactlyOnceWith('query-filter-project:lookup-failed');
+      expect(screen.getByText('Old')).toBeTruthy();
+      expect(screen.queryByText('Chosen')).toBeNull();
     });
 
     it('shows a replacement project filter with the same name', async () => {
