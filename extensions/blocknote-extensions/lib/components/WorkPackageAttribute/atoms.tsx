@@ -177,6 +177,13 @@ export const SelectedWorkPackage = styled.span<{ $actions:number }>`
   pointer-events: none;
   font-size: 14px;
   color: var(--op-create-wp-text);
+  container-type: inline-size;
+
+  /*  A percentage would resolve against the text, which is only as wide as its
+      content, and so cut the type short however much room the field has.  */
+  ${WorkPackageReference} {
+    max-width: 40cqi;
+  }
 `;
 
 // Marked like selected text while focused: typing replaces it.

@@ -171,6 +171,28 @@ describe('Insert work package attribute', () => {
     await expect.element(workPackageField()).not.toHaveAttribute('title');
   });
 
+  it('shows the whole type and subject of the chosen work package when they fit', async () => {
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+
+    for (const text of ['Feature', 'Redesign onboarding flow']) {
+      const element = selectedWorkPackage().getByText(text, { exact: true }).element();
+      expect(element.scrollWidth).toBeLessThanOrEqual(element.clientWidth);
+    }
+  });
+
+  it('shows the whole type and subject of a result when they fit', async () => {
+    await openWorkPackageAttributeDialog();
+    await userEvent.type(page.getByPlaceholder(SEARCH_PLACEHOLDER), 'Redesign');
+    const option = page.getByRole('option', { name: /Redesign onboarding flow/ });
+    await expect.element(option).toBeVisible();
+
+    for (const text of ['Feature', 'Redesign onboarding flow']) {
+      const element = option.getByText(text, { exact: true }).element();
+      expect(element.scrollWidth).toBeLessThanOrEqual(element.clientWidth);
+    }
+  });
+
   describe('with a long type', () => {
     const type = 'Very'.repeat(30);
     const subject = 'Test'.repeat(40);
