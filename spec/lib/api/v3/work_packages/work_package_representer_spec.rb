@@ -1947,6 +1947,15 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter do
               .not_to have_json_path("_meta/matchesFilters")
           end
         end
+
+        context "with excluded properties" do
+          let(:excludes) { { "description" => {} } }
+
+          it "signals the excluded properties next to the timestamp meta" do
+            expect(subject).to be_json_eql(%w[description].to_json).at_path("_meta/excluded")
+            expect(subject).to be_json_eql(timestamps.last.to_s.to_json).at_path("_meta/timestamp")
+          end
+        end
       end
 
       describe "update links" do
@@ -2234,14 +2243,22 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter do
         expect(subject).to have_json_path("description")
         expect(subject).to have_json_path("hasProjectAttributes")
       end
+
+      it "signals no excluded properties" do
+        expect(subject).not_to have_json_path("_meta")
+      end
     end
 
     context "with exclusion defined" do
-      let(:excludes) { { "description" => {}, "spent_time" => {} } }
+      let(:excludes) { { "description" => {}, "spent_time" => {}, "not_a_property" => {} } }
 
       it "has no description nor hasProjectAttributes property" do
         expect(subject).not_to have_json_path("description")
         expect(subject).not_to have_json_path("spentTime")
+      end
+
+      it "signals the excluded properties by their API names" do
+        expect(subject).to be_json_eql(%w[description spentTime].to_json).at_path("_meta/excluded")
       end
     end
 
@@ -2250,6 +2267,10 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter do
 
       it "has no formattable properties" do
         expect(subject).not_to have_json_path("description")
+      end
+
+      it "signals the excluded formattable properties" do
+        expect(subject).to be_json_eql(%w[description].to_json).at_path("_meta/excluded")
       end
     end
 

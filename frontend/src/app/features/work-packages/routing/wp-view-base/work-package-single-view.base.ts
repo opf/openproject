@@ -134,7 +134,7 @@ export abstract class WorkPackageSingleViewBase extends UntilDestroyedMixin {
       .apiV3Service
       .work_packages
       .id(this.workPackageId)
-      .requireAndStream()
+      .requireCompleteAndStream()
       .pipe(this.untilDestroyed())
       .subscribe({
         next: (wp:WorkPackageResource) => {

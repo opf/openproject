@@ -151,3 +151,82 @@ describe('WorkPackageChangeset labels', () => {
     expect(payload).not.toHaveProperty('labels');
   });
 });
+
+describe('WorkPackageChangeset form defaults', () => {
+  let halResourceService:HalResourceService;
+  let schemaCache:SchemaCacheService;
+
+  const setNewDefaultFor = (changeset:WorkPackageChangeset, key:string, val:unknown) => {
+    (changeset as unknown as { setNewDefaultFor:(key:string, val:unknown) => void }).setNewDefaultFor(key, val);
+  };
+
+  const buildWorkPackage = (id:string) => halResourceService.createHalResourceOfClass(WorkPackageResource, {
+    _type: 'WorkPackage',
+    id,
+    lockVersion: 3,
+    _links: {
+      self: { href: `/api/v3/work_packages/${id}` },
+      schema: { href: '/api/v3/work_packages/schemas/1-1' },
+    },
+  }) as unknown as WorkPackageResource;
+
+  beforeEach(() => {
+    void TestBed.configureTestingModule({
+      providers: [
+        I18nService,
+        States,
+        TimezoneService,
+        PathHelperService,
+        ConfigurationService,
+        HalResourceService,
+        SchemaCacheService,
+        WorkPackagesActivityService,
+        { provide: WeekdayService, useValue: { loadWeekdays: () => of(true) } },
+        { provide: HalResourceNotificationService, useValue: { handleRawError: () => false } },
+        { provide: WorkPackageNotificationService, useValue: {} },
+        { provide: WorkPackageCreateService, useValue: {} },
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
+      ],
+    }).compileComponents();
+
+    halResourceService = TestBed.inject(HalResourceService);
+    schemaCache = TestBed.inject(SchemaCacheService);
+  });
+
+  const cacheSchema = (workPackage:WorkPackageResource) => {
+    schemaCache.update(workPackage, halResourceService.createHalResourceOfClass(SchemaResource, {
+      _type: 'Schema',
+      customField1: { name: 'Notes', type: 'Formattable', writable: true },
+    }));
+  };
+
+  it('does not take over a property the resource lacks but its schema knows', () => {
+    const workPackage = buildWorkPackage('1');
+    cacheSchema(workPackage);
+    const changeset = new WorkPackageChangeset(workPackage);
+
+    setNewDefaultFor(changeset, 'customField1', { raw: 'Some notes' });
+
+    expect(changeset.isEmpty()).toBe(true);
+  });
+
+  it('takes over a property unknown to the resource schema', () => {
+    const workPackage = buildWorkPackage('1');
+    cacheSchema(workPackage);
+    const changeset = new WorkPackageChangeset(workPackage);
+
+    setNewDefaultFor(changeset, 'customField2', 'default');
+
+    expect(changeset.changes).toEqual({ customField2: 'default' });
+  });
+
+  it('takes over a property the schema knows for a new resource', () => {
+    const workPackage = buildWorkPackage('new');
+    cacheSchema(workPackage);
+    const changeset = new WorkPackageChangeset(workPackage);
+
+    setNewDefaultFor(changeset, 'customField1', { raw: 'Some notes' });
+
+    expect(changeset.changes).toEqual({ customField1: { raw: 'Some notes' } });
+  });
+});

@@ -64,6 +64,16 @@ module API
           self.class.expand_exclusions(@excludes&.keys)&.map(&:to_sym) || []
         end
       end
+
+      def meta_properties
+        excluded = expanded_exclusions
+                     .select { |name| representable_attrs[name.to_s] }
+                     .map { |name| self.class.as_strategy.call(name.to_s) }
+
+        return super if excluded.empty?
+
+        super.merge(excluded:)
+      end
     end
   end
 end
