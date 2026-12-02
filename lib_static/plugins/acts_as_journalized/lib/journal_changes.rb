@@ -229,7 +229,7 @@ module JournalChanges
   end
 
   def suppress_category_change(changes)
-    changes.delete("category_id") if journable.respond_to?(:work_package_categories)
+    changes.delete("category_id")
 
     changes
   end
