@@ -73,8 +73,7 @@ module Capybara
         count > 1 ? "#{count}× #{message}" : message
       end
 
-      raise UncaughtError,
-            "#{records.size} uncaught JavaScript error(s) in the browser:\n\n#{messages.join("\n\n")}"
+      raise UncaughtError, "#{records.size} uncaught JavaScript error(s) in the browser:\n\n#{messages.join("\n\n")}"
     end
 
     def expected_sequences
@@ -155,8 +154,8 @@ module Capybara
           return records.select { |record| patterns.any? { it.match?(record.message) } } if missing.empty?
 
           if Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
-            raise RSpec::Expectations::ExpectationNotMetError,
-                  "Expected JavaScript error(s) that did not occur in the browser:\n\n#{missing.map(&:inspect).join("\n")}"
+            message = "Expected JavaScript error(s) that did not occur in the browser:\n\n#{missing.map(&:inspect).join("\n")}"
+            raise RSpec::Expectations::ExpectationNotMetError, message
           end
 
           sleep 0.05

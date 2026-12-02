@@ -30,10 +30,12 @@
 require "spec_helper"
 
 RSpec.describe Capybara::UncaughtBrowserErrors do
-  def entries(*messages)
-    messages.each_with_index.map do |(connection, text), index|
+  def extract(*messages)
+    entries = messages.each_with_index.map do |(connection, text), index|
       CupriteCdpMessages::Sink::Entry.new(sequence: index + 1, connection:, text:)
     end
+
+    described_class.extract(entries)
   end
 
   def incoming(message, connection: 1)
@@ -41,107 +43,97 @@ RSpec.describe Capybara::UncaughtBrowserErrors do
   end
 
   def thrown(description, exception_id: 1, text: "Uncaught", session_id: "main", connection: 1)
-    incoming(
-      {
-        method: "Runtime.exceptionThrown",
-        params: { exceptionDetails: { exceptionId: exception_id, text:, exception: { className: "TypeError", description: } } },
-        sessionId: session_id
-      },
-      connection:
-    )
+    details = { exceptionId: exception_id, text:, exception: { className: "TypeError", description: } }
+
+    incoming({ method: "Runtime.exceptionThrown", params: { exceptionDetails: details }, sessionId: session_id }, connection:)
   end
 
   def revoked(exception_id, session_id: "main", connection: 1)
-    incoming({ method: "Runtime.exceptionRevoked", params: { reason: "Handler added", exceptionId: exception_id },
-               sessionId: session_id }, connection:)
+    params = { reason: "Handler added", exceptionId: exception_id }
+
+    incoming({ method: "Runtime.exceptionRevoked", params:, sessionId: session_id }, connection:)
   end
 
   after { described_class.expected_sequences.clear }
 
   describe ".extract" do
     it "returns the uncaught exceptions of the incoming CDP messages" do
-      records = described_class.extract(entries(
-                                          incoming({ id: 7, result: {} }),
-                                          incoming({ method: "Runtime.consoleAPICalled", params: { type: "error", args: [] } }),
-                                          thrown("TypeError: boom\n    at onOpen (main.js:1:2)")
-                                        ))
+      records = extract(
+        incoming({ id: 7, result: {} }),
+        incoming({ method: "Runtime.consoleAPICalled", params: { type: "error", args: [] } }),
+        thrown("TypeError: boom\n    at onOpen (main.js:1:2)")
+      )
 
       expect(records).to contain_exactly(
-        have_attributes(sequence: 3, exception_id: 1, class_name: "TypeError",
-                        message: "TypeError: boom\n    at onOpen (main.js:1:2)")
+        have_attributes(
+          sequence: 3,
+          exception_id: 1,
+          class_name: "TypeError",
+          message: "TypeError: boom\n    at onOpen (main.js:1:2)"
+        )
       )
     end
 
     it "drops a rejection that Chrome revoked once it was handled" do
-      records = described_class.extract(entries(
-                                          thrown("Error: late", exception_id: 4, text: "Uncaught (in promise)"),
-                                          thrown("Error: kept", exception_id: 5),
-                                          revoked(4)
-                                        ))
+      records = extract(
+        thrown("Error: late", exception_id: 4, text: "Uncaught (in promise)"),
+        thrown("Error: kept", exception_id: 5),
+        revoked(4)
+      )
 
       expect(records.map(&:message)).to eq(["Error: kept"])
     end
 
     it "keeps an error of another session with the same exception id" do
-      records = described_class.extract(entries(
-                                          thrown("Error: other", exception_id: 1, text: "Uncaught (in promise)",
-                                                                 session_id: "other"),
-                                          thrown("Error: main", exception_id: 1),
-                                          revoked(1, session_id: "other")
-                                        ))
+      records = extract(
+        thrown("Error: other", text: "Uncaught (in promise)", session_id: "other"),
+        thrown("Error: main"),
+        revoked(1, session_id: "other")
+      )
 
       expect(records.map(&:message)).to eq(["Error: main"])
     end
 
     it "keeps an error of another connection with the same exception id" do
-      records = described_class.extract(entries(
-                                          thrown("Error: other", text: "Uncaught (in promise)", session_id: nil,
-                                                                 connection: 2),
-                                          thrown("Error: main", session_id: nil),
-                                          revoked(1, session_id: nil, connection: 2)
-                                        ))
+      records = extract(
+        thrown("Error: other", text: "Uncaught (in promise)", session_id: nil, connection: 2),
+        thrown("Error: main", session_id: nil),
+        revoked(1, session_id: nil, connection: 2)
+      )
 
       expect(records.map(&:message)).to eq(["Error: main"])
     end
 
     it "reads the value of a thrown primitive" do
-      message = incoming(
-        {
-          method: "Runtime.exceptionThrown",
-          params: {
-            exceptionDetails: { exceptionId: 1, text: "Uncaught (in promise)", exception: { type: "string", value: "boom" } }
-          }
-        }
-      )
+      details = { exceptionId: 1, text: "Uncaught (in promise)", exception: { type: "string", value: "boom" } }
+      records = extract(incoming({ method: "Runtime.exceptionThrown", params: { exceptionDetails: details } }))
 
-      expect(described_class.extract(entries(message)).first.message).to eq("Uncaught (in promise) boom")
+      expect(records.first.message).to eq("Uncaught (in promise) boom")
     end
 
     it "skips known errors of dependencies" do
-      records = described_class.extract(entries(
-                                          thrown("InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': " \
-                                                 "Invalid to show a popover during another show operation"),
-                                          thrown("TypeError: boom")
-                                        ))
+      popover = "InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': " \
+                "Invalid to show a popover during another show operation"
+      records = extract(thrown(popover), thrown("TypeError: boom"))
 
       expect(records.map(&:message)).to eq(["TypeError: boom"])
     end
 
     it "reads a message with a lone surrogate" do
       connection, text = thrown("Error: ok")
-      broken = [connection, text.sub("Error: ok", "Error: \\ud800 broken")]
+      records = extract([connection, text.sub("Error: ok", "Error: \\ud800 broken")])
 
-      expect(described_class.extract(entries(broken)).first.message).to eq("Error: � broken")
+      expect(records.first.message).to eq("Error: � broken")
     end
 
     it "skips messages that are not valid JSON" do
-      expect(described_class.extract(entries([1, '{"method":"Runtime.exceptionThrown"']))).to be_empty
+      expect(extract([1, '{"method":"Runtime.exceptionThrown"'])).to be_empty
     end
   end
 
   describe ".unexpected" do
     it "leaves out the errors an example expected" do
-      records = described_class.extract(entries(thrown("Error: expected"), thrown("Error: stray", exception_id: 2)))
+      records = extract(thrown("Error: expected"), thrown("Error: stray", exception_id: 2))
       described_class.expected_sequences << 1
 
       expect(described_class.unexpected(records).map(&:message)).to eq(["Error: stray"])
@@ -154,12 +146,14 @@ RSpec.describe Capybara::UncaughtBrowserErrors do
     end
 
     it "raises with each distinct message once, counting repeats" do
-      records = described_class.extract(entries(thrown("TypeError: boom"), thrown("TypeError: boom", exception_id: 2),
-                                                thrown("RangeError: deep", exception_id: 3)))
+      records = extract(
+        thrown("TypeError: boom"),
+        thrown("TypeError: boom", exception_id: 2),
+        thrown("RangeError: deep", exception_id: 3)
+      )
+      message = "3 uncaught JavaScript error(s) in the browser:\n\n2× TypeError: boom\n\nRangeError: deep"
 
-      expect { described_class.raise_if_any!(records) }
-        .to raise_error(described_class::UncaughtError,
-                        "3 uncaught JavaScript error(s) in the browser:\n\n2× TypeError: boom\n\nRangeError: deep")
+      expect { described_class.raise_if_any!(records) }.to raise_error(described_class::UncaughtError, message)
     end
   end
 end
