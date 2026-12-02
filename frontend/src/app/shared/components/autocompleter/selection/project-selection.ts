@@ -31,12 +31,14 @@ import { HalResourceService } from 'core-app/features/hal/services/hal-resource.
 import {
   IProjectAutocompleterData,
 } from 'core-app/shared/components/autocompleter/project-autocompleter/project-autocompleter.component';
-import { EntityId, decodeEntityReference, isEntityId } from 'core-app/shared/types/entity-reference';
+import { decodeEntityReference } from 'core-app/shared/types/entity-reference';
 import {
+  EntityFields,
   compareByIdentity,
   decodeSingleEntity,
+  entityFieldsOf,
   entitySelectionToModel,
-  halNameOf,
+  halEntityFieldsOf,
   invalidShape,
   referenceSource,
   trackByIdentity,
@@ -45,33 +47,7 @@ import { DecodeResult, EntitySelection, SelectionAdapter } from './selection-ada
 
 export type ProjectSelection = EntitySelection<IProjectAutocompleterData>|null;
 
-interface ProjectFields {
-  id:EntityId|null|undefined;
-  name:string|undefined;
-  href:string|null|undefined;
-}
-
-function fieldsOf(raw:object):ProjectFields|null {
-  const id = 'id' in raw ? raw.id : undefined;
-  const name = 'name' in raw ? raw.name : undefined;
-  const href = 'href' in raw ? raw.href : undefined;
-
-  if (!(id == null || isEntityId(id))) { return null; }
-  if (!(name === undefined || typeof name === 'string')) { return null; }
-  if (!(href == null || (typeof href === 'string' && href.length > 0))) { return null; }
-
-  return { id, name, href };
-}
-
-function halFieldsOf(resource:HalResource):ProjectFields|null {
-  return fieldsOf({
-    id: resource.id ?? undefined,
-    name: halNameOf(resource),
-    href: resource.href,
-  });
-}
-
-function classify({ id, name, href }:ProjectFields):DecodeResult<ProjectSelection> {
+function classify({ id, name, href }:EntityFields):DecodeResult<ProjectSelection> {
   if (id == null && !href) {
     if (name !== undefined) {
       return { ok: false, issue: { code: 'unsupported-selection' } };
@@ -92,7 +68,11 @@ function classify({ id, name, href }:ProjectFields):DecodeResult<ProjectSelectio
 }
 
 export function decodeProjectSelection(raw:unknown):DecodeResult<ProjectSelection> {
-  return decodeSingleEntity<ProjectFields, IProjectAutocompleterData>(raw, { fieldsOf, halFieldsOf, classify });
+  return decodeSingleEntity<EntityFields, IProjectAutocompleterData>(raw, {
+    fieldsOf: entityFieldsOf,
+    halFieldsOf: halEntityFieldsOf,
+    classify,
+  });
 }
 
 export function createProjectSelectionAdapter():SelectionAdapter<ProjectSelection> {
