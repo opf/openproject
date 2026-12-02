@@ -1117,7 +1117,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
               wp_with_environment = WorkPackage.find("DPPP-6")
               wp_without_environment = WorkPackage.find("DPPP-7")
 
-              expect(wp_without_environment.type.default_variant.custom_field_ids).to include(environment_cf.id)
+              expect(wp_without_environment.type_variant.custom_field_ids).to include(environment_cf.id)
               expect(wp_without_environment.send(environment_cf.attribute_getter)).to be_blank
               expect(wp_with_environment.send(environment_cf.attribute_getter)).to be_present
             end
@@ -1129,7 +1129,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
             it "ignores the environment field" do
               create_work_packages
               work_package = WorkPackage.find("DPPP-6")
-              expect(work_package.type.default_variant.custom_field_ids).not_to include(environment_cf.id)
+              expect(work_package.type_variant.custom_field_ids).not_to include(environment_cf.id)
             end
           end
 
@@ -1139,7 +1139,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
             it "still imports the environment" do
               create_work_packages
               work_package = WorkPackage.find("DPPP-6")
-              expect(work_package.type.default_variant.custom_field_ids).to include(environment_cf.id)
+              expect(work_package.type_variant.custom_field_ids).to include(environment_cf.id)
               expect(work_package.send(environment_cf.attribute_getter)).to be_present
             end
           end
@@ -1153,14 +1153,14 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
           it "does not add an environment field" do
             create_work_packages
             work_package = WorkPackage.find("DPPP-6")
-            expect(work_package.type.default_variant.custom_field_ids).not_to include(environment_cf.id)
+            expect(work_package.type_variant.custom_field_ids).not_to include(environment_cf.id)
           end
         end
 
         it "does not add an environment field when no issue has the field set" do
           create_work_packages
           work_package = WorkPackage.find("DPPP-6")
-          expect(work_package.type.default_variant.custom_field_ids).not_to include(environment_cf.id)
+          expect(work_package.type_variant.custom_field_ids).not_to include(environment_cf.id)
         end
       end
 
@@ -1176,7 +1176,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
           create_work_packages
           work_package = WorkPackage.find("DPPP-6")
 
-          expect(work_package.type.default_variant.custom_field_ids)
+          expect(work_package.type_variant.custom_field_ids)
             .to include(resolution_date_cf.id, environment_cf.id)
           expect(work_package.send(resolution_date_cf.attribute_getter)).to eq(Time.utc(2026, 9, 12, 12, 18, 5))
           expect(work_package.send(environment_cf.attribute_getter)).to eq("**Browser:** Firefox 140")
