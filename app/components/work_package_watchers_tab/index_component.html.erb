@@ -1,0 +1,49 @@
+<%= component_wrapper(tag: "turbo-frame") do %>
+  <% if allowed_to_view? %>
+    <%=
+      flex_layout do |flex|
+        flex.with_row(mb: 4) do
+          render(
+            OpPrimer::BorderBoxListComponent.new(container: "op-watchers-list", padding: :condensed, test_selector: "op-watchers-list")
+          ) do |list|
+            list.with_header(title: I18n.t("work_package_watchers_tab.currently_watching"), title_tag: :h3) do |header|
+              if allowed_to_add?
+                header.with_action_button(
+                  tag: :a,
+                  href: new_work_package_watcher_path(work_package),
+                  data: { controller: "async-dialog" },
+                  test_selector: "op-add-watcher-dialog-trigger"
+                ) do |button|
+                  button.with_leading_visual_icon(icon: :plus)
+                  t("activerecord.attributes.work_package.watcher")
+                end
+              end
+            end
+
+            list.with_empty_state(
+              title: I18n.t("work_package_watchers_tab.empty_state.title"),
+              description: I18n.t("work_package_watchers_tab.empty_state.description"),
+              icon: "eye-closed"
+            )
+
+            watchers.each do |watcher|
+              list.with_item(test_selector: row_test_selector(watcher)) do
+                render(
+                  WorkPackageWatchersTab::WatcherRowComponent.new(
+                    work_package:,
+                    watcher:,
+                    removable: allowed_to_remove?
+                  )
+                )
+              end
+            end
+          end
+        end
+      end
+    %>
+  <% else %>
+    <%= render(Primer::Beta::Blankslate.new(border: true, data: { test_selector: "watchers-error-blankslate" })) do |component| %>
+      <% component.with_heading(tag: :h3).with_content(t("work_package_watchers_tab.empty_state.not_allowed")) %>
+    <% end %>
+  <% end %>
+<% end %>

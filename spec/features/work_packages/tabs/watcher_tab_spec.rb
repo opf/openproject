@@ -53,6 +53,43 @@ RSpec.describe "Watcher tab", :js do
 
   let(:watchers_tab) { find(".op-tab-row--link_selected", text: "WATCHERS") }
 
+  def open_add_watcher_dialog
+    return if page.has_css?(test_selector("op-watchers-add-autocompleter"), wait: 0)
+
+    page.find_test_selector("op-add-watcher-dialog-trigger").click
+  end
+
+  def watcher_autocompleter
+    open_add_watcher_dialog
+    page.find_test_selector("op-watchers-add-autocompleter")
+  end
+
+  def select_watcher(target_user)
+    autocomplete = watcher_autocompleter
+    select_autocomplete autocomplete,
+                        query: target_user.firstname,
+                        select_text: target_user.name,
+                        results_selector: "body"
+  end
+
+  def add_watcher(target_user)
+    select_watcher(target_user)
+
+    wait_for_turbo_stream { click_on "Add" }
+  end
+
+  def add_watchers(*target_users)
+    target_users.each { |target_user| select_watcher(target_user) }
+
+    wait_for_turbo_stream { click_on "Add" }
+  end
+
+  def remove_watcher(target_user)
+    page.find_test_selector("op-watcher-row-#{target_user.id}-remove-button").click
+
+    wait_for_network_idle if using_cuprite?
+  end
+
   def toggle_watching(watched:)
     current_button = watched ? "#watch-button" : "#unwatch-button"
     expected_button = watched ? "#unwatch-button" : "#watch-button"
@@ -78,17 +115,17 @@ RSpec.describe "Watcher tab", :js do
     it "watching the WP modifies the watcher list" do
       # Expect WP watch button is in not-watched state
       expect_button_is_not_watching
-      expect(page).not_to have_test_selector("op-wp-watcher-name")
+      expect(page).not_to have_test_selector("op-watcher-row-#{user.id}")
       toggle_watching(watched: true)
 
       # Expect WP watch button causes watcher list to add user
       expect_button_is_watching
-      expect(page).to have_test_selector("op-wp-watcher-name", count: 1, text: user.name)
+      expect(page).to have_test_selector("op-watcher-row-#{user.id}", count: 1, text: user.name)
 
       # Expect WP unwatch button causes watcher list to remove user
       toggle_watching(watched: false)
       expect_button_is_not_watching
-      expect(page).not_to have_test_selector("op-wp-watcher-name")
+      expect(page).not_to have_test_selector("op-watcher-row-#{user.id}")
     end
   end
 
@@ -98,34 +135,38 @@ RSpec.describe "Watcher tab", :js do
       wp_page.visit_tab! :watchers
       expect_angular_frontend_initialized
       wp_page.expect_tab "Watchers"
+      wait_for_network_idle
     end
 
     it "modifying the watcher list modifies the watch button" do
       # Add user as watcher
-      autocomplete = find(".wp-watcher--autocomplete ng-select")
-      select_autocomplete autocomplete,
-                          query: user.firstname,
-                          select_text: user.name,
-                          results_selector: "body"
+      add_watcher(user)
 
       # Expect the addition of the user to toggle WP watch button
-      expect(page).to have_test_selector("op-wp-watcher-name", count: 1, text: user.name)
+      expect(page).to have_test_selector("op-watcher-row-#{user.id}", count: 1, text: user.name)
       expect_button_is_watching
 
       # Expect watchers counter to increase
       tabs.expect_counter(watchers_tab, 1)
-      expect(page).to be_axe_clean.within("op-wp-watcher-entry")
+      expect(page).to be_axe_clean.within("[data-test-selector='op-watchers-list']")
 
       # Remove watcher from list
-      page.find_test_selector("op-wp-watcher-name", text: user.name).hover
-      click_on accessible_name: "Remove watcher #{user.name}"
+      remove_watcher(user)
 
       # Watchers counter should not be displayed
       tabs.expect_no_counter(watchers_tab)
 
       # Expect the removal of the user to toggle WP watch button
-      expect(page).not_to have_test_selector("op-wp-watcher-name")
+      expect(page).not_to have_test_selector("op-watcher-row-#{user.id}")
       expect_button_is_not_watching
+    end
+
+    it "adds multiple watchers in a single submission" do
+      add_watchers(user, other_user)
+
+      expect(page).to have_test_selector("op-watcher-row-#{user.id}", count: 1, text: user.name)
+      expect(page).to have_test_selector("op-watcher-row-#{other_user.id}", count: 1, text: other_user.name)
+      tabs.expect_counter(watchers_tab, 2)
     end
 
     context "with a user with arbitrary characters" do
@@ -137,7 +178,7 @@ RSpec.describe "Watcher tab", :js do
       end
 
       it "escapes the user name" do
-        autocomplete = find(".wp-watcher--autocomplete ng-select")
+        autocomplete = watcher_autocompleter
         target_dropdown = search_autocomplete autocomplete,
                                               query: "foo",
                                               results_selector: "body"
@@ -145,6 +186,16 @@ RSpec.describe "Watcher tab", :js do
         expect(target_dropdown).to have_css(".ng-option", text: html_user.firstname)
         expect(target_dropdown).to have_no_css(".ng-option em")
       end
+    end
+
+    it "filters the results on the server as the query changes" do
+      autocomplete = watcher_autocompleter
+      target_dropdown = search_autocomplete autocomplete,
+                                            query: other_user.firstname,
+                                            results_selector: "body"
+
+      expect(target_dropdown).to have_css(".ng-option", text: other_user.name)
+      expect(target_dropdown).to have_no_css(".ng-option", text: user.name)
     end
 
     context "with all permissions" do
@@ -155,11 +206,15 @@ RSpec.describe "Watcher tab", :js do
       let(:permissions) { %i(view_work_packages view_work_package_watchers) }
 
       it_behaves_like "watch and unwatch with button"
+
+      it "does not show the add watcher dialog trigger or remove buttons" do
+        expect(page).to have_no_test_selector("op-add-watcher-dialog-trigger")
+      end
     end
 
     context "when auto completing users" do
       it "shows only the email address of the current user by default" do
-        autocomplete = find(".wp-watcher--autocomplete ng-select")
+        autocomplete = watcher_autocompleter
         target_dropdown = search_autocomplete autocomplete,
                                               query: "",
                                               results_selector: "body"
@@ -177,7 +232,7 @@ RSpec.describe "Watcher tab", :js do
         let!(:standard_global_role) { create(:standard_global_role) }
 
         it "shows the email address of all users" do
-          autocomplete = find(".wp-watcher--autocomplete ng-select")
+          autocomplete = watcher_autocompleter
           target_dropdown = search_autocomplete autocomplete,
                                                 query: "",
                                                 results_selector: "body"
@@ -200,6 +255,23 @@ RSpec.describe "Watcher tab", :js do
     let(:watchers_tab) { "watchers" }
 
     it_behaves_like "watchers tab"
+
+    context "without view_work_package_watchers permission" do
+      let(:permissions) { %i(view_work_packages) }
+
+      before do
+        login_as(user)
+        wp_page.visit_tab! :watchers
+        expect_angular_frontend_initialized
+        wp_page.expect_tab "Watchers"
+        wait_for_network_idle
+      end
+
+      it "shows an error state instead of the watcher list" do
+        expect(page).to have_test_selector("watchers-error-blankslate")
+        expect(page).to have_text(I18n.t("work_package_watchers_tab.empty_state.not_allowed"))
+      end
+    end
   end
 
   context "within a full screen" do
@@ -232,10 +304,11 @@ RSpec.describe "Watcher tab", :js do
     before do
       login_as(user)
       wp_page.visit_tab! :watchers
+      wait_for_network_idle
     end
 
     it "does not show the placeholder user as an option" do
-      autocomplete = find(".wp-watcher--autocomplete ng-select")
+      autocomplete = watcher_autocompleter
       target_dropdown = search_autocomplete autocomplete,
                                             query: "",
                                             results_selector: "body"
