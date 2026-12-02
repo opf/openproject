@@ -29,13 +29,17 @@
 
 require "capybara/cuprite"
 
-# Every Cuprite driver and session in the process logs its CDP traffic into
-# one sink, so examples that open named sessions are checked as well.
-module CupriteCdpLogger
-  # Ferrum writes from its WebSocket threads while examples read from the main
+# Every Cuprite browser in the process records the CDP messages it receives
+# into one sink, so examples that open named sessions are checked as well.
+# Ferrum's own log is left alone: its format and filters are settings for
+# debugging.
+module CupriteCdpMessages
+  # Ferrum's WebSocket threads record while examples read from the main
   # thread, so every access goes through the mutex.
   class Sink
-    Entry = Data.define(:sequence, :text)
+    # `connection` tells apart the WebSockets of a browser that does not
+    # flatten its sessions, whose messages come without a `sessionId`.
+    Entry = Data.define(:sequence, :connection, :text)
 
     def initialize
       @mutex = Mutex.new
@@ -43,9 +47,9 @@ module CupriteCdpLogger
       @last_sequence = 0
     end
 
-    def puts(*lines)
+    def record(connection, text)
       @mutex.synchronize do
-        lines.each { |line| @entries << Entry.new(sequence: @last_sequence += 1, text: line.to_s) }
+        @entries << Entry.new(sequence: @last_sequence += 1, connection:, text:)
       end
       nil
     end
@@ -68,17 +72,17 @@ module CupriteCdpLogger
   end
 
   class << self
-    def logger
-      @logger ||= Sink.new
+    def sink
+      @sink ||= Sink.new
     end
 
     def clear
-      logger.drain
+      sink.drain
       nil
     end
 
-    # Ferrum logs every incoming message before it returns a command's
-    # response, so a round trip to each page logs what Chrome sent before.
+    # Messages are recorded before Ferrum hands them on, so a round trip to
+    # each page records what Chrome sent before the response.
     def flush
       Capybara.send(:session_pool).each_value do |session|
         next unless session.driver.is_a?(Capybara::Cuprite::Driver)
@@ -90,6 +94,13 @@ module CupriteCdpLogger
     end
   end
 end
+
+Ferrum::Client::WebSocket.prepend(Module.new do
+  def on_message(event)
+    CupriteCdpMessages.sink.record(object_id, event.data)
+    super
+  end
+end)
 
 def headful_mode?
   ActiveRecord::Type::Boolean.new.cast(ENV.fetch("OPENPROJECT_TESTING_NO_HEADLESS", nil))
@@ -135,8 +146,6 @@ def register_better_cuprite(language, name: :"better_cuprite_#{language}")
     end
 
     options = configure_remote_chrome(options)
-
-    options = options.merge(logger: CupriteCdpLogger.logger)
 
     browser_options = {
       "disable-dev-shm-usage": nil,

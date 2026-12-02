@@ -30,25 +30,30 @@
 require "spec_helper"
 
 RSpec.describe Capybara::UncaughtBrowserErrors do
-  def entries(*texts)
-    texts.each_with_index.map { |text, index| CupriteCdpLogger::Sink::Entry.new(sequence: index + 1, text:) }
+  def entries(*messages)
+    messages.each_with_index.map do |(connection, text), index|
+      CupriteCdpMessages::Sink::Entry.new(sequence: index + 1, connection:, text:)
+    end
   end
 
-  def incoming(message)
-    "    ◀ 0.123 #{message.to_json}"
+  def incoming(message, connection: 1)
+    [connection, message.compact.to_json]
   end
 
-  def thrown(description, exception_id: 1, text: "Uncaught", session_id: "main")
+  def thrown(description, exception_id: 1, text: "Uncaught", session_id: "main", connection: 1)
     incoming(
-      method: "Runtime.exceptionThrown",
-      params: { exceptionDetails: { exceptionId: exception_id, text:, exception: { className: "TypeError", description: } } },
-      sessionId: session_id
+      {
+        method: "Runtime.exceptionThrown",
+        params: { exceptionDetails: { exceptionId: exception_id, text:, exception: { className: "TypeError", description: } } },
+        sessionId: session_id
+      },
+      connection:
     )
   end
 
-  def revoked(exception_id, session_id: "main")
-    incoming(method: "Runtime.exceptionRevoked", params: { reason: "Handler added", exceptionId: exception_id },
-             sessionId: session_id)
+  def revoked(exception_id, session_id: "main", connection: 1)
+    incoming({ method: "Runtime.exceptionRevoked", params: { reason: "Handler added", exceptionId: exception_id },
+               sessionId: session_id }, connection:)
   end
 
   after { described_class.expected_sequences.clear }
@@ -56,8 +61,8 @@ RSpec.describe Capybara::UncaughtBrowserErrors do
   describe ".extract" do
     it "returns the uncaught exceptions of the incoming CDP messages" do
       records = described_class.extract(entries(
-                                          "\n\n▶ 0.100 #{{ method: 'Runtime.evaluate' }.to_json}",
-                                          incoming(method: "Runtime.consoleAPICalled", params: { type: "error", args: [] }),
+                                          incoming({ id: 7, result: {} }),
+                                          incoming({ method: "Runtime.consoleAPICalled", params: { type: "error", args: [] } }),
                                           thrown("TypeError: boom\n    at onOpen (main.js:1:2)")
                                         ))
 
@@ -89,14 +94,16 @@ RSpec.describe Capybara::UncaughtBrowserErrors do
     end
 
     it "reads the value of a thrown primitive" do
-      text = incoming(
-        method: "Runtime.exceptionThrown",
-        params: {
-          exceptionDetails: { exceptionId: 1, text: "Uncaught (in promise)", exception: { type: "string", value: "boom" } }
+      message = incoming(
+        {
+          method: "Runtime.exceptionThrown",
+          params: {
+            exceptionDetails: { exceptionId: 1, text: "Uncaught (in promise)", exception: { type: "string", value: "boom" } }
+          }
         }
       )
 
-      expect(described_class.extract(entries(text)).first.message).to eq("Uncaught (in promise) boom")
+      expect(described_class.extract(entries(message)).first.message).to eq("Uncaught (in promise) boom")
     end
 
     it "skips known errors of dependencies" do
@@ -110,13 +117,14 @@ RSpec.describe Capybara::UncaughtBrowserErrors do
     end
 
     it "reads a message with a lone surrogate" do
-      text = thrown("Error: ok").sub("Error: ok", "Error: \\ud800 broken")
+      connection, text = thrown("Error: ok")
+      broken = [connection, text.sub("Error: ok", "Error: \\ud800 broken")]
 
-      expect(described_class.extract(entries(text)).first.message).to eq("Error: � broken")
+      expect(described_class.extract(entries(broken)).first.message).to eq("Error: � broken")
     end
 
-    it "skips lines that are not valid JSON" do
-      expect(described_class.extract(entries("    ◀ 0.123 {not json"))).to be_empty
+    it "skips messages that are not valid JSON" do
+      expect(described_class.extract(entries([1, '{"method":"Runtime.exceptionThrown"']))).to be_empty
     end
   end
 

@@ -28,8 +28,8 @@
 #++
 
 module Capybara
-  # Collects uncaught browser exceptions from the Cuprite CDP log, so a feature
-  # example fails with them once it has run.
+  # Collects uncaught browser exceptions from the CDP messages Cuprite
+  # browsers receive, so a feature example fails with them once it has run.
   #
   # Ferrum's own `js_errors` option raises them with `Thread.main.raise`, which
   # can interrupt the main thread anywhere, including database rollbacks and
@@ -49,11 +49,11 @@ module Capybara
 
     module_function
 
-    # Exceptions in the given CDP log entries, without the rejections Chrome
-    # revoked because they were handled after all.
+    # Exceptions in the given CDP message entries, without the rejections
+    # Chrome revoked because they were handled after all.
     def extract(entries)
       entries.each_with_object([]) do |entry, records|
-        data = incoming_message(entry.text)
+        data = exception_message(entry.text)
         case data&.dig("method")
         when "Runtime.exceptionThrown"
           record = record_for(entry.sequence, data["sessionId"], data.dig("params", "exceptionDetails"))
@@ -85,11 +85,8 @@ module Capybara
       records.reject { expected_sequences.include?(it.sequence) }
     end
 
-    def incoming_message(text)
-      match = text.match(BrowserLogs::Capture::CDP_INCOMING_MESSAGE_PATTERN)
-      return unless match
-
-      parse_json(match[1])
+    def exception_message(text)
+      parse_json(text) if text.include?('"Runtime.exception')
     end
 
     def parse_json(json)
@@ -141,7 +138,7 @@ module Capybara
           raise ArgumentError, "expect_browser_errors only works with Cuprite"
         end
 
-        cursor = CupriteCdpLogger.logger.cursor
+        cursor = CupriteCdpMessages.sink.cursor
         result = yield
         UncaughtBrowserErrors.expected_sequences.merge(await_browser_errors(patterns, cursor).map(&:sequence))
         result
@@ -153,7 +150,7 @@ module Capybara
         deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + Capybara.default_max_wait_time
 
         loop do
-          records = UncaughtBrowserErrors.unexpected(UncaughtBrowserErrors.extract(CupriteCdpLogger.logger.since(cursor)))
+          records = UncaughtBrowserErrors.unexpected(UncaughtBrowserErrors.extract(CupriteCdpMessages.sink.since(cursor)))
           missing = patterns.reject { |pattern| records.any? { pattern.match?(it.message) } }
           return records.select { |record| patterns.any? { it.match?(record.message) } } if missing.empty?
 

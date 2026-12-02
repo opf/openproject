@@ -37,7 +37,7 @@ RSpec.describe "Uncaught browser errors in feature specs", :js, type: :feature d
   end
 
   def errors_since(cursor)
-    collector.unexpected(collector.extract(CupriteCdpLogger.logger.since(cursor)))
+    collector.unexpected(collector.extract(CupriteCdpMessages.sink.since(cursor)))
   end
 
   # A blank page: on application pages, Angular's global listener rewraps errors
@@ -67,13 +67,13 @@ RSpec.describe "Uncaught browser errors in feature specs", :js, type: :feature d
   end
 
   it "counts an error outside the block" do
-    cursor = CupriteCdpLogger.logger.cursor
+    cursor = CupriteCdpMessages.sink.cursor
 
     expect_browser_errors(/inside/) { throw_later("inside") }
     throw_later("outside")
 
     wait_for { errors_since(cursor).map(&:message) }.to include(a_string_including("outside"))
-    CupriteCdpLogger.clear
+    CupriteCdpMessages.clear
   end
 
   it "matches the value of a thrown primitive" do
@@ -83,14 +83,14 @@ RSpec.describe "Uncaught browser errors in feature specs", :js, type: :feature d
   end
 
   it "ignores a rejection that is handled later" do
-    cursor = CupriteCdpLogger.logger.cursor
+    cursor = CupriteCdpMessages.sink.cursor
 
     page.execute_script(<<~JS)
       const rejected = Promise.reject(new Error("handled later"));
       setTimeout(() => rejected.catch(() => {}), 50);
     JS
 
-    wait_for { CupriteCdpLogger.logger.since(cursor).map(&:text).join }.to include("Runtime.exceptionRevoked")
+    wait_for { CupriteCdpMessages.sink.since(cursor).map(&:text).join }.to include("Runtime.exceptionRevoked")
     expect(errors_since(cursor)).to be_empty
   end
 end

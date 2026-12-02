@@ -33,9 +33,6 @@ module Capybara::BrowserLogs
   # Capture browser logs on failed examples and output them in Progress and
   # Documentation formatters.
   class Capture
-    # Regex matching Ferrum's incoming CDP message format: "  ◀ 0.123 {json}"
-    CDP_INCOMING_MESSAGE_PATTERN = /^\s+◀\s+[\d.]+\s+(.+)$/
-
     class << self
       def after_failed_example(example, entries: [], failing: false)
         return if ENV["SKIP_CAPYBARA_BROWSER_LOGS"] == "true"
@@ -73,10 +70,7 @@ module Capybara::BrowserLogs
 
       def extract_cuprite_logs(entries)
         entries.filter_map do |entry|
-          match = entry.text.match(CDP_INCOMING_MESSAGE_PATTERN)
-          next unless match
-
-          parse_console_api_called(match[1])
+          parse_console_api_called(entry.text) if entry.text.include?('"Runtime.consoleAPICalled"')
         end
       end
 
@@ -156,7 +150,7 @@ RSpec.configure do |config|
   # Drops what the browser logged while the previous example was reset, so its
   # teardown errors do not fail this one.
   config.before(type: :feature) do
-    CupriteCdpLogger.clear
+    CupriteCdpMessages.clear
     Capybara::UncaughtBrowserErrors.expected_sequences.clear
   end
 
@@ -164,8 +158,8 @@ RSpec.configure do |config|
   # reverse order of definition, and the blocker is required above. Their own
   # browser noise is not attributed to this example.
   config.after(type: :feature) do |example|
-    CupriteCdpLogger.flush
-    entries = CupriteCdpLogger.logger.drain
+    CupriteCdpMessages.flush
+    entries = CupriteCdpMessages.sink.drain
     browser_errors = Capybara::UncaughtBrowserErrors.unexpected(Capybara::UncaughtBrowserErrors.extract(entries))
 
     Capybara::BrowserLogs::Capture.after_failed_example(example, entries:, failing: browser_errors.any?)
