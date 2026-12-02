@@ -112,12 +112,31 @@ export class WorkPackageTableEditingContext {
     if (handler.overlays.size > 0) return false;
     if (!(handler instanceof HalResourceEditFieldHandler)) return false;
 
+    if (this.savedElsewhere(form)) return false;
+
     const componentClass = this.editFieldService.getSpecificClassFor(
       this.change(form.resource)?.pristineResource._type ?? form.resource._type,
       handler.fieldName,
       handler.schema.type,
     );
     return componentClass.survivesRender;
+  }
+
+  public closeFieldsSavedElsewhere(workPackageId:string):void {
+    const form = this.forms[workPackageId];
+    if (!form || !this.savedElsewhere(form)) return;
+
+    Object.values(form.activeFields).forEach((handler) => handler.deactivate(false));
+    this.retireIfEmpty(workPackageId);
+  }
+
+  private savedElsewhere(form:TableEditForm):boolean {
+    const change = this.change(form.resource);
+    // A save from this form publishes the saved work package before it resets its changeset
+    if (!change || change.inFlight) return false;
+
+    const latest = this.table.states.workPackages.get(form.workPackageId).value;
+    return !!latest && change.pristineResource.lockVersion < latest.lockVersion;
   }
 
   public closeUnretainedFields():void {

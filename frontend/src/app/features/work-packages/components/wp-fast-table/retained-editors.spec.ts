@@ -42,7 +42,7 @@ import {
   buildQuery, buildTable, TableHarness, TableHarnessOptions,
 } from './testing/table-harness';
 import { navigableCells } from './handlers/state/keyboard/roving-tabindex';
-import { buildGroup } from './testing/work-package-fixture';
+import { buildGroup, buildWorkPackage } from './testing/work-package-fixture';
 import { wpOccurrenceKey } from './rendered-occurrence-ledger';
 
 describe('Retaining table editors across renders', () => {
@@ -884,6 +884,66 @@ describe('Retaining table editors across renders', () => {
       expect(table.table.editing.forms['1']).toBeUndefined();
       expect(within(table.row('1')).queryByRole('textbox')).not.toBeInTheDocument();
       expect(drafts.value('1', 'subject')).toBe('Draft subject');
+    });
+
+    it('closes the editor when its work package was saved elsewhere, keeping the draft', async () => {
+      const table = await mount({ workPackages: [{ id: '1', attributes: { lockVersion: 1 } }, { id: '2' }] });
+      const drafts = holdDrafts(table);
+      await openEditor(table, '1', 'subject', 1);
+      drafts.set('1', 'subject', 'Draft subject');
+
+      await table.render([{ id: '1', attributes: { lockVersion: 2 } }, { id: '2' }]);
+
+      expect(table.table.editing.forms['1']).toBeUndefined();
+      expect(within(table.row('1')).queryByRole('textbox')).not.toBeInTheDocument();
+      expect(drafts.value('1', 'subject')).toBe('Draft subject');
+    });
+
+    describe('when a single row refreshes', () => {
+      const saveElsewhere = (table:TableHarness) => {
+        const saved = buildWorkPackage({ id: '1', attributes: { lockVersion: 2 } });
+        table.injector.get(States).workPackages.get('1').putValue(saved);
+        table.table.refreshRows(saved);
+      };
+
+      it('closes the editor when its work package was saved elsewhere, keeping the draft', async () => {
+        const table = await mount({ workPackages: [{ id: '1', attributes: { lockVersion: 1 } }, { id: '2' }] });
+        const drafts = holdDrafts(table);
+        await openEditor(table, '1', 'subject', 1);
+        drafts.set('1', 'subject', 'Draft subject');
+
+        saveElsewhere(table);
+
+        expect(table.table.editing.forms['1']).toBeUndefined();
+        expect(within(table.row('1')).queryByRole('textbox')).not.toBeInTheDocument();
+        expect(drafts.value('1', 'subject')).toBe('Draft subject');
+      });
+
+      it('keeps the editor while its own save is in flight', async () => {
+        const table = await mount({ workPackages: [{ id: '1', attributes: { lockVersion: 1 } }, { id: '2' }] });
+        const drafts = holdDrafts(table);
+        await openEditor(table, '1', 'subject', 1);
+        drafts.set('1', 'subject', 'Draft subject');
+        table.table.editing.change(resource(table, '1'))!.inFlight = true;
+
+        saveElsewhere(table);
+
+        expect(table.table.editing.forms['1'].activeFields.subject).toBeDefined();
+        expect(textbox(table)).toBeInTheDocument();
+      });
+    });
+
+    it('keeps the editor when its work package reloads unchanged', async () => {
+      const workPackages = [{ id: '1', attributes: { lockVersion: 1 } }, { id: '2' }];
+      const table = await mount({ workPackages });
+      const drafts = holdDrafts(table);
+      await openEditor(table, '1', 'subject', 1);
+      drafts.set('1', 'subject', 'Draft subject');
+
+      await table.render(workPackages);
+
+      expect(table.table.editing.forms['1'].activeFields.subject).toBeDefined();
+      expect(textbox(table)).toBeInTheDocument();
     });
 
     it('closes the editor of a row that is gone and focuses the row that took its place', async () => {

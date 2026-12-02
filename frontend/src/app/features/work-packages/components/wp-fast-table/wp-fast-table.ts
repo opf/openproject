@@ -321,6 +321,7 @@ export class WorkPackageTable {
   public refreshRows(workPackage:WorkPackageResource) {
     if (this.destroyed) return;
     const id = workPackage.id!;
+    this.editing.closeFieldsSavedElsewhere(id);
     if (this.hasPendingRender || this.ledger.keysOf(id).size > 0) this.refreshed.set(id, workPackage);
     // While the next query loads its rows, the committed ones are on their way out
     if (this.querySpace.tableRendered.hasValue()) this.refreshCommitted([[id, workPackage]]);
