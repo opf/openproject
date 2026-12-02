@@ -6,6 +6,9 @@ workflows:
     '.github/workflows/ai-involvement-check.yml':
         - 'actions/checkout@v7.0.1'
         - 'marocchino/sticky-pull-request-comment@v3.0.5'
+    '.github/workflows/anonymize-sql-dump-check.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'ruby/setup-ruby@v1.343.0'
     '.github/workflows/blocknote-extensions-publish.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'

@@ -1,0 +1,429 @@
+#!/bin/bash
+
+set -euo pipefail
+
+DATA_WARNING="Only for dumps without customer data: this check skips the bastion check of script/anonymize-sql-dump and prints rows of the dump."
+USAGE="Usage: script/anonymize-sql-dump-check [--mode public|default|all] [--expect-failure 'MODE: ASSERTION']... dump.sql
+--expect-failure marks one assertion of a mode that runs as a known failure (XFAIL). The check fails if that
+assertion passes (XPASS) or does not run, so the option can only narrow what is tolerated.
+$DATA_WARNING"
+
+EXPLAINED=0
+
+usage_error() {
+  [ -z "${1:-}" ] || echo "Error: $1" >&2
+  echo "$USAGE" >&2
+  EXPLAINED=1
+  exit 2
+}
+
+MODE=all
+DUMPFILE=""
+EXPECTED_FAILURES=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --mode)
+      [[ $# -ge 2 ]] || usage_error
+      MODE="$2"; shift 2 ;;
+    --mode=*) MODE="${1#--mode=}"; shift ;;
+    --expect-failure)
+      [[ $# -ge 2 ]] || usage_error
+      EXPECTED_FAILURES+=("$2"); shift 2 ;;
+    --expect-failure=*) EXPECTED_FAILURES+=("${1#--expect-failure=}"); shift ;;
+    -*) usage_error "unknown option $1" ;;
+    *) DUMPFILE="$1"; shift ;;
+  esac
+done
+
+case "$MODE" in
+  public) MODES="public" ;;
+  default) MODES="default" ;;
+  all) MODES="public default" ;;
+  *) usage_error ;;
+esac
+
+for expected in ${EXPECTED_FAILURES[@]+"${EXPECTED_FAILURES[@]}"}; do
+  case "$expected" in
+    *": expected failure ran: "*) usage_error "--expect-failure '$expected' names a generated assertion" ;;
+    ?*": "?*) ;;
+    *) usage_error "--expect-failure '$expected' is not in the form 'MODE: ASSERTION'" ;;
+  esac
+  expected_mode_runs=0
+  for mode in $MODES; do
+    [ "$mode" != "${expected%%: *}" ] || expected_mode_runs=1
+  done
+  [ "$expected_mode_runs" = 1 ] || usage_error "--expect-failure '$expected' names a mode that does not run"
+done
+
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+MAIN_SCRIPT="$SCRIPT_DIR/anonymize-sql-dump"
+CANARIES="$SCRIPT_DIR/anonymize-sql-dump-check.d/canaries.sql"
+POSTGRES_IMAGE=openproject/postgres:17
+CONTAINER_PREFIX="anonymize-sql-dump-check-$$"
+ERROR_PATTERN='^(psql:[^ ]+ )?(ERROR|FATAL|PANIC)|^psql: error'
+
+WORKDIR=""
+CONTAINERS=()
+RESULTS=()
+CHECKED_EXPECTATIONS=()
+FAILED=0
+REPORTED=0
+
+# shellcheck disable=SC2317,SC2329
+cleanup() {
+  local status=$? name
+  for name in ${CONTAINERS[@]+"${CONTAINERS[@]}"}; do
+    docker rm --force --volumes "$name" >/dev/null 2>&1 || true
+  done
+  [ -z "$WORKDIR" ] || rm -rf "$WORKDIR"
+  if [ "$REPORTED" = 0 ] && [ "$EXPLAINED" = 0 ] && [ "$status" != 130 ] && [ "$status" != 143 ]; then
+    echo "Setup problem: aborted unexpectedly (status $status)" >&2
+    exit 2
+  fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+setup_error() {
+  echo "Setup problem: $*" >&2
+  EXPLAINED=1
+  exit 2
+}
+
+is_complete_dump() {
+  tail -n 20 "$1" | grep -a -q -e '^-- PostgreSQL database dump complete'
+}
+
+psql_in() {
+  local name="$1"
+  shift
+  docker exec -i "$name" psql --username postgres --dbname openproject --quiet "$@"
+}
+
+start_postgres() {
+  local name="$1" waited=0
+  CONTAINERS+=("$name")
+  docker run --detach --rm --name "$name" --network none \
+    --env POSTGRES_PASSWORD=postgres "$POSTGRES_IMAGE" >/dev/null || return 1
+  until docker exec "$name" pg_isready --host 127.0.0.1 --username postgres >/dev/null 2>&1; do
+    waited=$((waited + 1))
+    [ "$waited" -le 60 ] || return 1
+    sleep 1
+  done
+  docker exec "$name" createdb --username postgres openproject || return 1
+  psql_in "$name" --command "CREATE EXTENSION IF NOT EXISTS btree_gist WITH SCHEMA pg_catalog;" || return 1
+  psql_in "$name" --command "CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA pg_catalog;" || return 1
+}
+
+stop_postgres() {
+  docker rm --force --volumes "$1" >/dev/null 2>&1 || true
+}
+
+foreign_keys() {
+  psql_in "$1" --tuples-only --no-align --set ON_ERROR_STOP=1 <<'SQL'
+SELECT count(*) || ' ' || coalesce(md5(string_agg(
+  concat_ws(' ', conrelid::regclass, conname, pg_get_constraintdef(oid), convalidated), E'\n'
+  ORDER BY conrelid::regclass::text, conname)), 'none')
+FROM pg_constraint
+WHERE contype = 'f';
+SQL
+}
+
+first_lines() {
+  awk -v max="${1:-5}" 'NR <= max { print substr($0, 1, 400) }'
+}
+
+error_lines() {
+  grep -a -E -e "$ERROR_PATTERN" "$1" || true
+}
+
+error_context() {
+  grep -a -E -B 2 -A 3 -e "$ERROR_PATTERN" "$1" | first_lines 20 || true
+}
+
+has_marker() {
+  grep -a -q -E -e "$1([^A-Z_]|\$)" "$2"
+}
+
+markers_in() {
+  grep -a -o -E -e "$1[A-Z_]+" "$2" | sort | uniq -c || true
+}
+
+listed() {
+  local wanted="$1" entry
+  shift
+  for entry in "$@"; do
+    [ "$entry" != "$wanted" ] || return 0
+  done
+  return 1
+}
+
+record() {
+  local mode="$1" status="$2" assertion="$3" detail="${4:-}" report="failures.txt"
+  if [ "$status" != SKIP ] && listed "$mode: $assertion" ${EXPECTED_FAILURES[@]+"${EXPECTED_FAILURES[@]}"}; then
+    CHECKED_EXPECTATIONS+=("$mode: $assertion")
+    if [ "$status" = FAIL ]; then
+      status=XFAIL
+      report="expected-failures.txt"
+    else
+      status=XPASS
+      detail="Expected to fail, but passed. Remove --expect-failure '$mode: $assertion'."
+    fi
+  fi
+  RESULTS+=("$mode|$status|$assertion")
+  case "$status" in
+    FAIL | XPASS) FAILED=1 ;;
+    XFAIL) ;;
+    *) return 0 ;;
+  esac
+  {
+    echo "[$mode] $assertion"
+    [ -z "$detail" ] || echo "$detail" | awk '{ print "    " $0 }'
+  } >> "$WORKDIR/$report"
+}
+
+check_expectations() {
+  local expected
+  for expected in ${EXPECTED_FAILURES[@]+"${EXPECTED_FAILURES[@]}"}; do
+    listed "$expected" ${CHECKED_EXPECTATIONS[@]+"${CHECKED_EXPECTATIONS[@]}"} && continue
+    record "${expected%%: *}" FAIL "expected failure ran: ${expected#*: }" \
+      "No assertion with this name ran in ${expected%%: *} mode, so --expect-failure '$expected' tolerates nothing."
+  done
+}
+
+plant_canaries() {
+  local name="$CONTAINER_PREFIX-seed" status=0 errors missing="" marker
+
+  start_postgres "$name" || setup_error "the database container did not start"
+  if grep -a -q -E '^CREATE SCHEMA ' "$DUMPFILE"; then
+    psql_in "$name" --command "DROP SCHEMA public;"
+  fi
+  psql_in "$name" < "$DUMPFILE" > "$WORKDIR/seed-import.log" 2>&1 || status=$?
+  errors=$(error_lines "$WORKDIR/seed-import.log")
+  if [ "$status" != 0 ] || [ -n "$errors" ]; then
+    echo "$errors" | first_lines 10 >&2
+    setup_error "$DUMPFILE did not load cleanly (psql status $status). The check needs a dump that loads without errors."
+  fi
+
+  if ! psql_in "$name" --single-transaction --set ON_ERROR_STOP=1 < "$CANARIES" > "$WORKDIR/canaries.log" 2>&1; then
+    cat "$WORKDIR/canaries.log" >&2
+    setup_error "the canaries do not apply to this dump. Update $CANARIES for the current schema."
+  fi
+
+  docker exec "$name" pg_dump --username postgres --no-owner --format=plain openproject > "$WORKDIR/seeded.sql" \
+    || setup_error "could not dump the database with canaries"
+  for marker in $ALL_MARKERS; do
+    has_marker "$marker" "$WORKDIR/seeded.sql" || missing="$missing $marker"
+  done
+  [ -z "$missing" ] || setup_error "markers of $CANARIES that did not reach the seeded dump:$missing"
+
+  HASHED_MARKER_MD5=$(psql_in "$name" --tuples-only --no-align --command "SELECT md5('$HASHED_MARKER');") \
+    || setup_error "could not hash $HASHED_MARKER"
+  [[ "$HASHED_MARKER_MD5" =~ ^[0-9a-f]{32}$ ]] || setup_error "unexpected md5 of $HASHED_MARKER: '$HASHED_MARKER_MD5'"
+  SOURCE_FOREIGN_KEYS=$(foreign_keys "$name") || setup_error "could not read the foreign keys of the source"
+  FOREIGN_KEYS_ASSERTION="foreign keys match the source (${SOURCE_FOREIGN_KEYS%% *})"
+  stop_postgres "$name"
+}
+
+check_reload() {
+  local mode="$1" result="$2" dir="$3" name="$CONTAINER_PREFIX-reload-$1" status=0 errors reloaded
+
+  if is_complete_dump "$result"; then
+    record "$mode" PASS "result ends with the pg_dump trailer"
+  else
+    record "$mode" FAIL "result ends with the pg_dump trailer" "$(tail -n 3 "$result" | first_lines 3)"
+  fi
+
+  start_postgres "$name" || setup_error "the database container for the reload did not start"
+  psql_in "$name" < "$result" > "$dir/reload.log" 2>&1 || status=$?
+  errors=$(error_lines "$dir/reload.log")
+  reloaded=$(foreign_keys "$name" 2>&1) || reloaded="unreadable: $reloaded"
+  stop_postgres "$name"
+
+  if [ "$status" = 0 ] && [ -z "$errors" ]; then
+    record "$mode" PASS "result reloads without errors"
+  else
+    record "$mode" FAIL "result reloads without errors" \
+      "$(echo "psql status $status"; echo "$errors" | first_lines 10)"
+  fi
+  if [ "$reloaded" = "$SOURCE_FOREIGN_KEYS" ]; then
+    record "$mode" PASS "$FOREIGN_KEYS_ASSERTION"
+  else
+    record "$mode" FAIL "$FOREIGN_KEYS_ASSERTION" \
+      "$(echo "Count and digest of the definitions"; echo "source: $SOURCE_FOREIGN_KEYS"; echo "result: $reloaded")"
+  fi
+}
+
+check_mode() {
+  local mode="$1" dir="$WORKDIR/$1" status=0 result="" errors context missing marker
+  local arguments=(--skip-bastion-check)
+  [ "$mode" != public ] || arguments+=(--public-projects-only)
+
+  mkdir "$dir"
+  (cd "$dir" && "$MAIN_SCRIPT" "${arguments[@]}" "$WORKDIR/seeded.sql") > "$dir/run.log" 2>&1 || status=$?
+
+  awk '/^-- IMPORTING DUMP FILE / { imported = 1; next }
+       imported && /^-- [A-Z]/ { after = 1 }
+       after' "$dir/run.log" > "$dir/after-import.log"
+  errors=$(error_lines "$dir/after-import.log")
+
+  if [ "$status" = 0 ]; then
+    record "$mode" PASS "exit status 0"
+  else
+    context=$(error_context "$dir/after-import.log")
+    [ -n "$context" ] || context=$(tail -n 10 "$dir/run.log" | first_lines 10)
+    record "$mode" FAIL "exit status 0" "$(echo "Exit status $status"; echo "$context")"
+  fi
+
+  if [ ! -s "$dir/after-import.log" ]; then
+    record "$mode" FAIL "no ERROR after the import" "The output has no section after the import."
+  elif [ -z "$errors" ]; then
+    record "$mode" PASS "no ERROR after the import"
+  else
+    record "$mode" FAIL "no ERROR after the import" "$(echo "$errors" | first_lines 10)"
+  fi
+
+  if [ -f "$dir/tmp.dump.sql" ]; then
+    result="$dir/tmp.dump.sql"
+    record "$mode" PASS "result written and not rejected"
+  elif [ -f "$dir/tmp.dump.sql.rejected" ]; then
+    result="$dir/tmp.dump.sql.rejected"
+    record "$mode" FAIL "result written and not rejected" \
+      "$(awk '/^Matches outside of user-written content/ { found = 1 } found' "$dir/run.log" | first_lines 20)"
+  else
+    record "$mode" FAIL "result written and not rejected" "The script wrote no tmp.dump.sql."
+  fi
+
+  if [ -z "$result" ]; then
+    record "$mode" SKIP "markers in the result"
+    record "$mode" SKIP "result reloads without errors"
+    record "$mode" SKIP "$FOREIGN_KEYS_ASSERTION"
+    return 0
+  fi
+
+  if [ "$mode" = public ]; then
+    if grep -a -q -e 'CANARY_PRIVATE_' "$result"; then
+      record "$mode" FAIL "no CANARY_PRIVATE_ marker in the result" "$(markers_in 'CANARY_PRIVATE_' "$result")"
+    else
+      record "$mode" PASS "no CANARY_PRIVATE_ marker in the result"
+    fi
+
+    missing=""
+    for marker in $PUBLIC_MARKERS; do
+      has_marker "$marker" "$result" || missing="$missing$marker"$'\n'
+    done
+    if [ -z "$missing" ]; then
+      record "$mode" PASS "every CANARY_PUBLIC_ marker in the result"
+    else
+      record "$mode" FAIL "every CANARY_PUBLIC_ marker in the result" "$(printf 'Missing:\n%s' "$missing")"
+    fi
+
+    if has_marker "$HASHED_MARKER" "$result"; then
+      record "$mode" PASS "$HASHED_MARKER of a remaining work package in the result"
+    else
+      record "$mode" FAIL "$HASHED_MARKER of a remaining work package in the result"
+    fi
+  else
+    if has_marker "$HASHED_MARKER" "$result"; then
+      record "$mode" FAIL "$HASHED_MARKER not in clear text" \
+        "$(grep -a -e "$HASHED_MARKER" "$result" | first_lines)"
+    else
+      record "$mode" PASS "$HASHED_MARKER not in clear text"
+    fi
+    if grep -a -q -F -e "$HASHED_MARKER_MD5" "$result"; then
+      record "$mode" PASS "md5 of $HASHED_MARKER in the result"
+    else
+      record "$mode" FAIL "md5 of $HASHED_MARKER in the result" "Expected $HASHED_MARKER_MD5."
+    fi
+  fi
+
+  if grep -a -q -e 'CANARY_PRIVATE_SECRET_' "$result"; then
+    record "$mode" FAIL "no CANARY_PRIVATE_SECRET_ marker in the result" \
+      "$(markers_in 'CANARY_PRIVATE_SECRET_' "$result")"
+  else
+    record "$mode" PASS "no CANARY_PRIVATE_SECRET_ marker in the result"
+  fi
+
+  check_reload "$mode" "$result" "$dir"
+}
+
+print_report() {
+  local entry mode status assertion
+
+  echo
+  printf '%-8s %-6s %s\n' MODE RESULT ASSERTION
+  for entry in "${RESULTS[@]}"; do
+    IFS='|' read -r mode status assertion <<< "$entry"
+    printf '%-8s %-6s %s\n' "$mode" "$status" "$assertion"
+  done
+  if [ -f "$WORKDIR/expected-failures.txt" ]; then
+    echo
+    echo "Expected failures:"
+    cat "$WORKDIR/expected-failures.txt"
+  fi
+  if [ -f "$WORKDIR/failures.txt" ]; then
+    echo
+    echo "Failures:"
+    cat "$WORKDIR/failures.txt"
+  fi
+
+  [ -n "${GITHUB_STEP_SUMMARY:-}" ] || return 0
+  {
+    echo "### anonymize-sql-dump check"
+    echo
+    echo "| Mode | Result | Assertion |"
+    echo "| --- | --- | --- |"
+    for entry in "${RESULTS[@]}"; do
+      IFS='|' read -r mode status assertion <<< "$entry"
+      echo "| $mode | $status | $assertion |"
+    done
+    if [ -f "$WORKDIR/expected-failures.txt" ]; then
+      echo
+      echo "Expected failures:"
+      echo '````'
+      cat "$WORKDIR/expected-failures.txt"
+      echo '````'
+    fi
+    if [ -f "$WORKDIR/failures.txt" ]; then
+      echo
+      echo "Failures:"
+      echo '````'
+      cat "$WORKDIR/failures.txt"
+      echo '````'
+    fi
+  } >> "$GITHUB_STEP_SUMMARY"
+}
+
+[ -n "$DUMPFILE" ] || usage_error
+[ -f "$DUMPFILE" ] || setup_error "dump file $DUMPFILE does not exist"
+is_complete_dump "$DUMPFILE" \
+  || setup_error "$DUMPFILE is truncated or not a plain pg_dump: its end lacks '-- PostgreSQL database dump complete'"
+[ -x "$MAIN_SCRIPT" ] || setup_error "$MAIN_SCRIPT is missing or not executable"
+[ -f "$CANARIES" ] || setup_error "$CANARIES is missing"
+command -v docker >/dev/null || setup_error "this check needs docker"
+docker info >/dev/null 2>&1 || setup_error "the docker daemon does not respond"
+docker image inspect "$POSTGRES_IMAGE" >/dev/null 2>&1 || docker pull "$POSTGRES_IMAGE" >/dev/null \
+  || setup_error "could not pull $POSTGRES_IMAGE"
+
+ALL_MARKERS=$(grep -v -E '^[[:space:]]*--' "$CANARIES" | grep -o -E 'CANARY_[A-Z_]+' | sort -u || true)
+PUBLIC_MARKERS=$(echo "$ALL_MARKERS" | grep -E '^CANARY_PUBLIC_' || true)
+HASHED_MARKER=$(echo "$ALL_MARKERS" | grep -E '^CANARY_HASHED_' || true)
+[ -n "$PUBLIC_MARKERS" ] || setup_error "$CANARIES has no CANARY_PUBLIC_ marker"
+[[ "$HASHED_MARKER" =~ ^CANARY_HASHED_[A-Z_]+$ ]] || setup_error "$CANARIES needs exactly one CANARY_HASHED_ marker"
+
+WORKDIR=$(mktemp -d "${TMPDIR:-/tmp}/anonymize-sql-dump-check.XXXXXX")
+
+echo "$DATA_WARNING"
+echo "Planting canaries into a copy of $DUMPFILE"
+plant_canaries
+
+for mode in $MODES; do
+  echo "Running script/anonymize-sql-dump in $mode mode"
+  check_mode "$mode"
+done
+check_expectations
+
+print_report
+REPORTED=1
+exit "$FAILED"
