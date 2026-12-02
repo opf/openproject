@@ -34,6 +34,7 @@
   border-width: 1px
 
 .main-menu
+  --main-menu-list-indent: calc(var(--control-medium-paddingInline-normal) + var(--borderWidth-thin) - var(--control-medium-paddingInline-condensed))
   width: var(--main-menu-width)
   min-width: var(--main-menu-width)
   overflow-x: hidden
@@ -62,7 +63,7 @@
 
 .op-sidebar-nav-list
   > nav-list > .ActionListWrap
-    padding-inline-start: calc(var(--control-medium-paddingInline-normal) + var(--borderWidth-thin) - var(--control-medium-paddingInline-condensed))
+    padding-inline-start: var(--main-menu-list-indent)
 
   .ActionListContent
     color: var(--main-menu-font-color)
@@ -103,7 +104,13 @@
   position: sticky
   top: 0
   z-index: 1
+  display: flex
+  align-items: center
+  gap: var(--base-size-8)
   background: var(--main-menu-bg-color)
+
+  > .Button
+    margin-inline-start: calc(var(--main-menu-list-indent) + var(--control-medium-paddingInline-condensed) + (var(--base-size-16) - var(--control-small-size)) / 2)
 
   .main-menu--parent-node
     color: var(--main-menu-font-color)

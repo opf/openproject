@@ -1,5 +1,5 @@
 <%= render(Primer::BaseComponent.new(**@system_arguments)) do %>
-  <%= render(Primer::Box.new(display: :flex, align_items: :center, pt: 2, pb: 3, classes: "main-menu--children-menu-header")) do %>
+  <%= render(Primer::Box.new(pt: 2, pb: 3, classes: "main-menu--children-menu-header")) do %>
     <%= render(
           Primer::Beta::IconButton.new(
             icon: :"arrow-left",
