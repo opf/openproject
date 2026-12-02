@@ -241,7 +241,7 @@ describe('createLabelSelectionAdapter', () => {
   it('tracks by identity, falling back to the name', () => {
     const { trackBy } = createLabelSelectionAdapter().bridge;
 
-    expect(trackBy({ id: 1, href: '/1', name: 'A' })).toBe('/1');
+    expect(trackBy({ id: 1, href: '/1', name: 'A' })).toBe(1);
     expect(trackBy({ id: null, href: null, name: 'New' })).toBe('New');
     expect(trackBy({})).toBeUndefined();
     expect(trackBy(false)).toBeUndefined();
