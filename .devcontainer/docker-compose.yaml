@@ -68,7 +68,7 @@ services:
       OPENPROJECT_OPENID__CONNECT_KEYCLOAK_USERINFO__ENDPOINT: /realms/master/protocol/openid-connect/userinfo
       OPENPROJECT_OPENID__CONNECT_KEYCLOAK_END__SESSION__ENDPOINT: https://keycloak.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}/realms/master/protocol/openid-connect/logout
   postgresql:
-    image: pgvector/pgvector:pg19-trixie
+    image: pgvector/pgvector:pg17-trixie
     restart: always
     shm_size: 128mb
     profiles:

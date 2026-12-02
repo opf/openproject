@@ -129,6 +129,19 @@ Now you need to wait a few minutes for the dev server to be available at http://
 If you need a more complete setup with TLS, add the `traefik` profile to your setup. OpenProject will be available at
 https://openproject.localhost with a custom certificate.
 
+Should you need to completely reset your dev environment, use the following command:
+
+```bash
+docker compose \
+       --profile base \
+       --profile traefik \
+       --profile keycloak \
+       --profile s3 \
+       --profile hocuspocus \
+       --profile squashtm \
+       down --volumes --remove-orphans
+```
+
 ## Debugging
 
 The frontend, backend and worker are running inside screens. You can access each of the screens with the following
