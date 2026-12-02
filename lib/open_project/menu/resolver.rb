@@ -131,9 +131,12 @@ module OpenProject
       end
 
       def child_menu_entries(node, href)
-        return [] if node.child_menus.nil? || user.nil?
+        return [] if node.child_menus.nil?
 
-        child_menu_items(node)
+        items = child_menu_items(node)
+        return [] if user.nil?
+
+        items
           .select { candidate?(it) }
           .select { user.allowed_in_project?(it.url(project), project) }
           .map { build_entry(node: it, target: it, children: [], href:) }

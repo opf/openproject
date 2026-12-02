@@ -228,6 +228,15 @@ RSpec.describe OpenProject::Menu::Resolver do
           expect { entries }.to raise_error(Redmine::MenuManager::MenuError)
         end
       end
+
+      context "when the child menus are not an array and there is no user" do
+        let(:resolver) { described_class.new(menu: :test_menu, nodes: root_node.children) }
+        let(:child_menus) { proc { menu_item(:extra, "/allowed") } }
+
+        it "raises a menu error" do
+          expect { entries }.to raise_error(Redmine::MenuManager::MenuError)
+        end
+      end
     end
 
     context "with a denied deeplinkable parent whose first child menu items are ineligible",
