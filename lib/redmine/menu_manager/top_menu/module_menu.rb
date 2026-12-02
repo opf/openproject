@@ -29,7 +29,7 @@
 
 module Redmine::MenuManager::TopMenu::ModuleMenu
   def render_module_top_menu_node(item_groups = module_top_menu_item_groups)
-    unless item_groups.empty?
+    unless item_groups.empty? && module_top_menu_partial_entries.empty?
       render Primer::Alpha::Dialog.new(classes: "op-app-menu--item",
                                        title: I18n.t("label_global_modules"),
                                        visually_hide_title: true,

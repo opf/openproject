@@ -88,6 +88,20 @@ RSpec.describe Redmine::MenuManager::TopMenuHelper, type: :helper do
     end
   end
 
+  describe "#render_module_top_menu_node with only a partial item" do
+    subject(:rendered) { Capybara.string(helper.render_module_top_menu_node) }
+
+    before do
+      stub_menu(:top_menu, nil,
+                menu_item(:widget, "/my/page", caption: "Widget", partial: "test/widget"))
+      controller.prepend_view_path(ActionView::FixtureResolver.new("test/_widget.html.erb" => "<p>widget partial</p>"))
+    end
+
+    it "renders the partial" do
+      expect(rendered).to have_text(:all, "widget partial")
+    end
+  end
+
   describe "#render_module_top_menu_node without visible items" do
     before { stub_menu(:top_menu, nil) }
 
