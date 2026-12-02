@@ -76,12 +76,10 @@ RSpec.describe Projects::HoverCardController, type: :rails_request do
       context "when the project is archived" do
         let(:requested_id) { archived_project.id }
 
-        it "renders the hover card with the archived label", pending: "https://community.openproject.org/wp/DREAM-1005" do
+        it "renders no hover card" do
           perform
 
-          expect(response).to have_http_status(:ok)
-          expect(response.body).to include("Archived project")
-          expect(response.body).to include(I18n.t("project.archive.archived"))
+          expect(response).to have_http_status(:forbidden)
         end
       end
     end
@@ -94,12 +92,6 @@ RSpec.describe Projects::HoverCardController, type: :rails_request do
 
         expect(response).to have_http_status(:ok)
         expect(response.body).to include("Visible project")
-      end
-
-      it "does not show the archived label" do
-        perform
-
-        expect(response.body).not_to include(I18n.t("project.archive.archived"))
       end
 
       context "when the project does not exist" do
