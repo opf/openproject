@@ -36,8 +36,17 @@ else
   export OPENPROJECT_HOST__NAME="openproject.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}"
 fi
 
+set +e
+# Look up the "clamav" container so we can connect it directly.
+CLAMAV_HOST=$(getent hosts clamav 2>/dev/null | cut -f 1 -d ' ')
+set -e
+if [ -n "${CLAMAV_HOST}" ]; then
+  export OPENPROJECT_ANTIVIRUS__SCAN__MODE=clamav_host
+  export OPENPROJECT_ANTIVIRUS__SCAN__TARGET="clamav:3310"
+fi
+
 if [ -f "${DEVCONTAINER_DIR}/start.user.sh" ]; then
-  ${DEVCONTAINER_DIR}/start.user.sh
+  source "${DEVCONTAINER_DIR}/start.user.sh"
 fi
 mkdir -p "${DEVCONTAINER_DIR}/logs"
 screen -L -Logfile "${DEVCONTAINER_DIR}/logs/backend.log" -dmS backend bundle exec rails server -u puma -b 0.0.0.0

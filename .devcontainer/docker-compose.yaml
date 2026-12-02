@@ -5,6 +5,7 @@ include:
   - ./services/traefik/docker-compose.yaml
   - ./services/squashtm/docker-compose.yaml
   - ./services/s3/docker-compose.yaml
+  - ./services/clamav/docker-compose.yaml
 volumes:
   postgresql-data: {}
 networks:

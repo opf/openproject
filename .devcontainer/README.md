@@ -79,6 +79,24 @@ certificate temporarily.
 
 You can log in to SquashTM with admin:admin.
 
+### ClamAV (`/.devcontainer/clamav/devcontainer.json`)
+
+This setup brings up a [ClamAV](https://www.clamav.net/) daemon for testing the virus scanning of attachments. When
+`start.sh` can resolve the `clamav` container, it configures OpenProject to use the `ClamAV (Host)` mode with
+`clamav:3310` as the target. The connection goes directly to the container, not through Traefik. Because these settings come from environment variables, they cannot be changed
+under _Administration > Files > Attachments > Virus scanning_.
+
+Virus scanning is an Enterprise add-on, so you need to configure OpenProject with an enterprise token before uploaded
+files are scanned.
+
+> [!NOTE]
+> ClamAV needs about 2-3 GB of RAM. On the first start, it downloads the virus signatures, which are kept in the
+> `clamav-db` volume. It can take a few minutes until the daemon accepts connections. Until then, scans fail and are
+> retried. You can check the status with `docker compose ps clamav`.
+
+To test the detection, upload the [EICAR test file](https://www.eicar.org/download-anti-malware-testfile/). It is
+harmless, but your local virus scanner may quarantine it.
+
 ### Everything (`/.devcontainer/all/devcontainer.json`)
 
 This brings up all features:
@@ -88,6 +106,7 @@ This brings up all features:
 - Keycloak ( https://keycloak.localhost ; login with admin:admin )
 - RustFS as an S3 backend ( https://s3.localhost and https://s3console.localhost ; login with admin:openproject )
 - SquashTM ( https://squashtm.localhost/squash/ ; login with admin:admin )
+- ClamAV ( `clamav:3310` from within the OpenProject container )
 
 > [!WARNING]
 > S3 is currently not pre-configured in OpenProject due to [OP-20889](https://community.openproject.org/projects/OP/work_packages/OP-20889/activity).
@@ -129,6 +148,8 @@ Now you need to wait a few minutes for the dev server to be available at http://
 If you need a more complete setup with TLS, add the `traefik` profile to your setup. OpenProject will be available at
 https://openproject.localhost with a custom certificate.
 
+To add ClamAV for virus scanning, add the `clamav` profile.
+
 Should you need to completely reset your dev environment, use the following command:
 
 ```bash
@@ -139,6 +160,7 @@ docker compose \
        --profile s3 \
        --profile hocuspocus \
        --profile squashtm \
+       --profile clamav \
        down --volumes --remove-orphans
 ```
 

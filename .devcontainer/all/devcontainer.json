@@ -4,8 +4,18 @@
     "../docker-compose.yaml"
   ],
   "containerEnv": {
-    "PROFILES": "squashtm keycloak traefik"
+    "PROFILES": "squashtm keycloak traefik clamav"
   },
+  "runServices": [
+    "step", "ca-bundle",
+    "traefik",
+    "keycloak-db", "keycloak", "keycloak_client_setup",
+    "squashtm", "squashtm-db", "squashtm-seed",
+    "hocuspocus",
+    "rustfs", "rustfs-setup",
+    "clamav",
+    "postgresql", "openproject"
+  ],
   "service": "openproject",
   "workspaceFolder": "/home/dev/openproject",
   "containerUser": "dev",
