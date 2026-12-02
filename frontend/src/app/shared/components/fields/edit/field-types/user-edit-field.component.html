@@ -9,8 +9,8 @@
     [compareWith]="selection.bridge.compareWith"
     [trackByFn]="selection.bridge.trackBy"
     [id]="handler.htmlId"
-    (change)="selection.bridge.accept($event, userAutocompleter)"
+    (change)="onChange($event, userAutocompleter)"
     (cancel)="handler.handleUserCancel()"
-    (userInvited)="selection.bridge.accept($event, userAutocompleter)"
+    (userInvited)="onChange($event, userAutocompleter)"
    />
 }

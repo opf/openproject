@@ -59,42 +59,32 @@ const createAdapter = () => new SelectionAdapter<number>(
 );
 
 describe('SelectionAdapter', () => {
-  it('load sets a ready state and the raw model without emitting', () => {
+  it('load sets a ready state and the raw model', () => {
     const adapter = createAdapter();
-    const emitted:number[] = [];
-    adapter.changes$.subscribe((value) => emitted.push(value));
 
     adapter.bridge.load(1);
 
     expect(adapter.state()).toEqual({ kind: 'ready', value: 1 });
     expect(adapter.model()).toBe(1);
-    expect(emitted).toEqual([]);
   });
 
-  it('accept of a valid value emits once and updates the state', () => {
+  it('accept of a valid value returns it and updates the state', () => {
     const adapter = createAdapter();
-    const emitted:number[] = [];
-    adapter.changes$.subscribe((value) => emitted.push(value));
 
-    adapter.bridge.accept(2);
-
-    expect(emitted).toEqual([2]);
+    expect(adapter.bridge.accept(2)).toEqual({ ok: true, value: 2 });
     expect(adapter.state()).toEqual({ kind: 'ready', value: 2 });
     expect(adapter.model()).toBe(2);
   });
 
   it('accept of an invalid value displays the last accepted value and reports the issue', () => {
     const adapter = createAdapter();
-    const emitted:number[] = [];
-    adapter.changes$.subscribe((value) => emitted.push(value));
     adapter.bridge.load(1);
 
-    adapter.bridge.accept('x');
+    expect(adapter.bridge.accept('x')).toEqual({ ok: false, issue: { code: 'invalid-shape' } });
 
     expect(adapter.state()).toEqual({ kind: 'invalid', issue: { code: 'invalid-shape' }, lastAccepted: 1 });
     expect(adapter.model()).toBe(1);
     expect(captureMessage).toHaveBeenCalledExactlyOnceWith('selection:invalid-shape');
-    expect(emitted).toEqual([]);
   });
 
   it('accept of an invalid value without a last accepted value displays the empty model', () => {
@@ -160,16 +150,13 @@ describe('SelectionAdapter', () => {
     expect(adapter.model()).toBeNull();
   });
 
-  it('setValue updates state and derives the model via toModel, without emitting', () => {
+  it('setValue updates state and derives the model via toModel', () => {
     const adapter = new SelectionAdapter<number>(decodeNumber, null, (value) => ({ id: value }), () => true, () => undefined);
-    const emitted:number[] = [];
-    adapter.changes$.subscribe((value) => emitted.push(value));
 
     adapter.setValue(5);
 
     expect(adapter.state()).toEqual({ kind: 'ready', value: 5 });
     expect(adapter.model()).toEqual({ id: 5 });
-    expect(emitted).toEqual([]);
   });
 
   it('keeps bridge callbacks stable and detached from the bridge receiver', () => {

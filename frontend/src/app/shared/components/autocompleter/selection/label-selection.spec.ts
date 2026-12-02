@@ -213,11 +213,8 @@ describe('createLabelSelectionAdapter', () => {
     expect(loaded.state()).toEqual({ kind: 'ready', value: [{ kind: 'reference', reference: { id: '7' } }] });
 
     const changed = createLabelSelectionAdapter();
-    const emitted = vi.fn();
-    changed.changes$.subscribe(emitted);
-    changed.bridge.accept('7');
+    expect(changed.bridge.accept('7')).toEqual({ ok: false, issue: { code: 'wrong-cardinality' } });
     expect(changed.state()).toEqual({ kind: 'invalid', issue: { code: 'wrong-cardinality' }, lastAccepted: [] });
-    expect(emitted).not.toHaveBeenCalled();
   });
 
   it('keeps the last accepted selection after an invalid change', () => {
@@ -231,14 +228,11 @@ describe('createLabelSelectionAdapter', () => {
     expect(adapter.model()).toEqual([draft]);
   });
 
-  it('emits typed selections for a valid change', () => {
+  it('returns typed selections for a valid change', () => {
     const adapter = createLabelSelectionAdapter();
-    const emitted = vi.fn();
-    adapter.changes$.subscribe(emitted);
 
-    adapter.bridge.accept([{ id: null, href: null, name: 'New' }]);
-
-    expect(emitted).toHaveBeenCalledExactlyOnceWith([{ kind: 'draft', draft: { name: 'New' } }]);
+    expect(adapter.bridge.accept([{ id: null, href: null, name: 'New' }]))
+      .toEqual({ ok: true, value: [{ kind: 'draft', draft: { name: 'New' } }] });
   });
 
   it('tracks by identity, falling back to the name', () => {

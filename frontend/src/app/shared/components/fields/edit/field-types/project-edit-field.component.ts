@@ -37,6 +37,7 @@ import { take, tap } from 'rxjs/operators';
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 import idFromLink from 'core-app/features/hal/helpers/id-from-link';
 import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
+import { SelectionControl } from 'core-app/shared/components/autocompleter/selection/selection-adapter';
 import { IAPIFilter } from 'core-app/shared/components/autocompleter/op-autocompleter/typings';
 import { FilterOperator } from 'core-app/shared/helpers/api-v3/api-v3-filter-builder';
 import {
@@ -67,14 +68,6 @@ export class ProjectEditFieldComponent extends AutocompleterEditFieldComponent i
 
   private loadedValue:unknown = unloaded;
 
-  ngOnInit():void {
-    this.selection.changes$
-      .pipe(this.untilDestroyed())
-      .subscribe((value) => this.onSelectionChange(value));
-
-    super.ngOnInit();
-  }
-
   initialize():void {
     if (this.value !== this.loadedValue) {
       this.loadedValue = this.value;
@@ -85,6 +78,13 @@ export class ProjectEditFieldComponent extends AutocompleterEditFieldComponent i
       this.setUrl();
     } else {
       this.loadFormAndSetUrl();
+    }
+  }
+
+  onChange(raw:unknown, control?:SelectionControl):void {
+    const result = this.selection.bridge.accept(raw, control);
+    if (result.ok) {
+      this.onSelectionChange(result.value);
     }
   }
 

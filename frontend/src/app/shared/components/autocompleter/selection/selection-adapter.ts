@@ -26,7 +26,6 @@
 //++
 
 import { Signal, WritableSignal, signal } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
 import { EntityReference } from 'core-app/shared/types/entity-reference';
 
 export interface SelectionIssue {
@@ -50,9 +49,9 @@ export interface SelectionControl {
   writeValue(value:unknown):void;
 }
 
-export interface SelectionBridge {
+export interface SelectionBridge<S> {
   load(raw:unknown):void;
-  accept(raw:unknown, control?:SelectionControl):void;
+  accept(raw:unknown, control?:SelectionControl):DecodeResult<S>;
   readonly compareWith:(a:unknown, b:unknown) => boolean;
   readonly trackBy:(v:unknown) => string|number|undefined;
 }
@@ -75,9 +74,7 @@ export function decodeAll<T>(
 }
 
 export class SelectionAdapter<S> {
-  readonly bridge:SelectionBridge;
-
-  readonly changes$:Observable<S>;
+  readonly bridge:SelectionBridge<S>;
 
   private readonly stateSignal:WritableSignal<SelectionState<S>>;
 
@@ -86,8 +83,6 @@ export class SelectionAdapter<S> {
   readonly state:Signal<SelectionState<S>>;
 
   readonly model:Signal<unknown>;
-
-  private readonly changesSubject = new Subject<S>();
 
   constructor(
     private readonly decode:Decoder<S>,
@@ -100,7 +95,6 @@ export class SelectionAdapter<S> {
     this.stateSignal = signal<SelectionState<S>>(this.stateFor(this.decode(emptyModel, 'load')));
     this.model = this.modelSignal.asReadonly();
     this.state = this.stateSignal.asReadonly();
-    this.changes$ = this.changesSubject.asObservable();
 
     this.bridge = {
       load: (raw) => this.load(raw),
@@ -126,7 +120,7 @@ export class SelectionAdapter<S> {
     this.stateSignal.set(this.stateFor(result));
   }
 
-  private accept(raw:unknown, control?:SelectionControl):void {
+  private accept(raw:unknown, control?:SelectionControl):DecodeResult<S> {
     const result = this.decode(raw, 'change');
     const lastAccepted = this.lastAccepted();
 
@@ -137,10 +131,7 @@ export class SelectionAdapter<S> {
       control?.writeValue(this.modelSignal());
     }
     this.stateSignal.set(this.stateFor(result, lastAccepted));
-
-    if (result.ok) {
-      this.changesSubject.next(result.value);
-    }
+    return result;
   }
 
   private reject(issue:SelectionIssue, model:unknown):void {

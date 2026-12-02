@@ -9,7 +9,7 @@
     [openDirectly]="!isNew"
     [isInlineContext]="true"
     appendTo=".op-wide-autocomplete-wrapper"
-    (change)="selection.bridge.accept($event, projectAutocompleter)"
+    (change)="onChange($event, projectAutocompleter)"
     (cancel)="handler.handleUserCancel()"
    />
 } @else {
