@@ -96,7 +96,9 @@ RSpec.describe "Query menu items", :js do
 
       notification.expect_success("Successful update")
       wait_for_network_idle
-      expect(page).to have_css(".op-submenu--item", text: query.name)
+      within(:role, "group", accessible_name: "Submenu") do
+        expect(page).to have_link(query.name)
+      end
     end
   end
 
@@ -138,7 +140,7 @@ RSpec.describe "Query menu items", :js do
     it "is renaming and reordering the list" do
       # Renaming the query should also reorder the queries.  As it is renamed
       # from zzzz to aaaa, it should now be the first query menu item.
-      expect(page).to have_css(".op-submenu--items li:first-child", text: new_name)
+      expect(page).to have_css("[data-test-selector='op-submenu--item-action']:first-child", text: new_name)
     end
   end
 end

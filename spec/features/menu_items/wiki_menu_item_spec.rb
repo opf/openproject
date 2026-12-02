@@ -96,13 +96,15 @@ RSpec.describe "Wiki menu items", :js do
 
     wait_for_turbo { click_link_or_button "Save" }
 
-    expect(page)
-      .to have_css(".main-menu--children-menu-header", text: wiki_page.title)
+    within("#menu-sidebar section") do
+      expect(page).to have_link(wiki_page.title, exact: true)
+    end
 
-    find(".main-menu--arrow-left-to-project").click
+    find(:button, accessible_name: "Go back one menu level").click
 
-    expect(page)
-      .to have_css(".main-item-wrapper", text: wiki_page.title)
+    within(:navigation, "Side Menu") do
+      expect(page).to have_link(wiki_page.title)
+    end
 
     # clicking the menu item leads to the page
     find(".wiki-menu--main-item", text: wiki_page.title).click
@@ -121,15 +123,17 @@ RSpec.describe "Wiki menu items", :js do
     wait_for_turbo { click_link_or_button "Save" }
 
     # the custom name is used as the main heading
-    expect(page)
-      .to have_css(".main-menu--children-menu-header", text: "Custom page name")
+    within("#menu-sidebar section") do
+      expect(page).to have_link("Custom page name", exact: true)
+    end
 
     # the item is visible on top level
     visit(project_wiki_path(project, wiki_page))
-    find(".main-menu--arrow-left-to-project").click
+    find(:button, accessible_name: "Go back one menu level").click
 
-    expect(page)
-      .to have_css(".main-item-wrapper", text: "Custom page name")
+    within(:navigation, "Side Menu") do
+      expect(page).to have_link("Custom page name")
+    end
 
     # deleting the page will remove the menu item
     visit project_wiki_path(project, wiki_page)
@@ -164,7 +168,7 @@ RSpec.describe "Wiki menu items", :js do
 
     wait_for_network_idle
 
-    expect(page).to have_css(".main-menu--children-menu-header", text: another_wiki_page.title, visible: :all)
-    expect(page).to have_no_css(".main-menu--children-menu-header", text: other_wiki_page.title, visible: :all)
+    expect(page).to have_css("#menu-sidebar section a", exact_text: another_wiki_page.title, visible: :all)
+    expect(page).to have_no_css("#menu-sidebar section a", exact_text: other_wiki_page.title, visible: :all)
   end
 end

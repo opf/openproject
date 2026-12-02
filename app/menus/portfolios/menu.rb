@@ -43,7 +43,7 @@ module Portfolios
 
     def menu_items
       [
-        OpenProject::Menu::MenuGroup.new(header: nil, children: main_static_filters)
+        OpenProject::Menu::SubmenuGroup.new(header: nil, children: main_static_filters)
       ]
     end
 

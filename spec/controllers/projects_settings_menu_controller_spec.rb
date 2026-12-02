@@ -56,7 +56,7 @@ RSpec.describe Projects::Settings::ModulesController, "menu" do
     it do
       get("show", params:)
 
-      expect(response.body).to have_selector selector
+      expect(response.body).to have_selector selector, visible: :all
     end
   end
 
@@ -66,7 +66,7 @@ RSpec.describe Projects::Settings::ModulesController, "menu" do
     it do
       get("show", params:)
 
-      expect(response.body).to have_no_selector selector
+      expect(response.body).to have_no_selector selector, visible: :all
     end
   end
 
