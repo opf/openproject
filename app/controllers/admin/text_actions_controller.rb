@@ -50,6 +50,7 @@ module Admin
 
     def index
       @text_actions = ordered_text_actions
+      @llm_disabled = llm_disabled?(AI::TextTransforms::Gateway.build)
     end
 
     def new
@@ -148,6 +149,11 @@ module Admin
 
     def ordered_text_actions
       AI::TextAction.ordered.includes(:types)
+    end
+
+    def llm_disabled?(gateway)
+      OpenProject::FeatureDecisions.llm_connection_active? &&
+        gateway.readiness.reason.in?(%i[no_connection feature_disabled])
     end
 
     def text_action_params

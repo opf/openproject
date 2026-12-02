@@ -39,6 +39,38 @@ RSpec.describe "Admin text actions", :skip_csrf,
 
   current_user { admin }
 
+  describe "GET /admin/text_actions with the LLM connection feature",
+           with_flag: { ai_text_actions: true, llm_connection: true } do
+    let(:gateway) { instance_double(AI::TextTransforms::NullGateway) }
+
+    before do
+      allow(AI::TextTransforms::Gateway).to receive(:build).and_return(gateway)
+      allow(gateway).to receive(:readiness).and_return(readiness)
+    end
+
+    context "when the LLM settings are disabled" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :no_connection) }
+
+      it "shows a dismissible warning that links to the LLM settings" do
+        get admin_text_actions_path
+
+        expect(page).to have_test_selector("text-assistant-llm-disabled-banner", text: "are disabled")
+        expect(page).to have_link(I18n.t("admin.text_actions.index.llm_disabled_button"), href: llm_connection_path)
+        expect(page).to have_link("LLM settings", href: llm_connection_path)
+      end
+    end
+
+    context "when the model is ready" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(true, nil) }
+
+      it "shows no warning" do
+        get admin_text_actions_path
+
+        expect(page).to have_no_test_selector("text-assistant-llm-disabled-banner")
+      end
+    end
+  end
+
   describe "GET /admin/text_actions" do
     let!(:action) { create(:ai_text_action, label: "Fix grammar") }
 
