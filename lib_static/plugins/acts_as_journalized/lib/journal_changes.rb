@@ -28,13 +28,17 @@
 #++
 
 module JournalChanges
+  # Deprecated columns, kept only as a short-lived bridge; their changes are
+  # journaled and rendered through target_versions and categories instead.
+  DEPRECATED_SINGLE_VALUE_COLUMNS = %w[version_id category_id].freeze
+
   def get_changes
     return @changes if @changes
     return {} if data.nil?
 
     merged = all_changes.compact.reduce({}.with_indifferent_access, :merge!)
 
-    @changes = suppress_category_change(suppress_version_change(merged))
+    @changes = merged.except(*DEPRECATED_SINGLE_VALUE_COLUMNS)
   end
 
   def all_changes
@@ -218,21 +222,6 @@ module JournalChanges
   end
 
   private
-
-  # The version_id column is no longer written, so a diff on it never reflects a real
-  # change. target_versions is the journaled representation, and historical journals
-  # render from it too, since every versioned journal has a backfilled target snapshot.
-  def suppress_version_change(changes)
-    changes.delete("version_id")
-
-    changes
-  end
-
-  def suppress_category_change(changes)
-    changes.delete("category_id")
-
-    changes
-  end
 
   def joined_target_version_ids(journal)
     journal.target_version_journals.map(&:version_id).sort.join(",").presence
