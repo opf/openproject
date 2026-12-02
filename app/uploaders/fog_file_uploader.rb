@@ -32,6 +32,7 @@ require "carrierwave/storage/fog"
 
 class FogFileUploader < CarrierWave::Uploader::Base
   include FileUploader
+
   storage :fog
 
   # Delete cache and old rack file after store
@@ -94,12 +95,13 @@ class FogFileUploader < CarrierWave::Uploader::Base
   def local_file
     return super if cached?
 
-    @local_file ||= download
+    @download_path ||= download
+    File.open(@download_path, "rb") if @download_path
   end
 
   def discard_download
     FileUtils.rm_rf(@download_dir) if @download_dir
-    @local_file = @download_dir = nil
+    @download_path = @download_dir = nil
   end
 
   ##
@@ -164,7 +166,7 @@ class FogFileUploader < CarrierWave::Uploader::Base
     stored_file = File.open(path, "wb") { |local| stream_to(local) }
 
     if stored_file
-      File.open(path, "rb")
+      path
     else
       discard_download
       nil

@@ -59,9 +59,8 @@ RSpec.describe FogFileUploader,
     it "writes the remote object's content to the given IO without buffering it as a whole" do
       # CarrierWave::SanitizedFile#read is what buffers a whole remote file into memory
       # (see CarrierWave::Storage::Fog::File#read); #stream_to must not go through it.
-      # rubocop:disable RSpec/AnyInstance
+      # rubocop:disable-next RSpec/AnyInstance
       expect_any_instance_of(CarrierWave::SanitizedFile).not_to receive(:read)
-      # rubocop:enable RSpec/AnyInstance
 
       io = StringIO.new
       uploader.stream_to(io)
@@ -76,6 +75,12 @@ RSpec.describe FogFileUploader,
 
       expect(File.basename(file.path)).to eq("test.bin")
       expect(file.read).to eq(content)
+    end
+
+    it "returns the whole content on every call" do
+      uploader.local_file.read
+
+      expect(uploader.local_file.read).to eq(content)
     end
 
     context "when the stored file is empty" do
