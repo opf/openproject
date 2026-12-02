@@ -210,6 +210,7 @@ module API
                           as:)
         end
 
+        # rubocop:disable-next Naming/MethodParameterName
         def schema_property(property,
                             getter:,
                             show_if:,
@@ -261,7 +262,10 @@ module API
 
       include InstanceMethods
 
-      def self.create(represented, current_user:, self_link: nil, form_embedded: false)
+      # rubocop:disable-next Lint/UnusedMethodArgument
+      # NOTE: excludes is currently only used by WorkPackageSchemaRepresenter, but since .create is
+      # called dynamically it must at least accept excludes:
+      def self.create(represented, current_user:, self_link: nil, form_embedded: false, excludes: {})
         new(represented,
             self_link:,
             current_user:,
