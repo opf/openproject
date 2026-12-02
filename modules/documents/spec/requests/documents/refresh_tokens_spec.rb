@@ -60,7 +60,7 @@ RSpec.describe "Document token refresh",
     page_csrf_token
   end
 
-  def request_token(csrf_token:, user_id: nil)
+  def request_token(csrf_token:, user_id: user.id)
     headers = { "ACCEPT" => "application/json", "CONTENT_TYPE" => "application/json" }
     headers["X-CSRF-Token"] = csrf_token if csrf_token
     post user_id ? "#{path}?user_id=#{user_id}" : path, headers:
@@ -77,13 +77,20 @@ RSpec.describe "Document token refresh",
       expect(response).to have_http_status(:ok)
       expect(response.parsed_body).to include("encrypted_token", "expires_in_seconds")
     end
+
+    it "responds with 200 with the token refresh marker" do
+      request_token(csrf_token: sign_in_through_login_form)
+
+      expect(response.headers["X-OpenProject-Token-Refresh"]).to eq("1")
+    end
   end
 
-  context "with a valid session and the id of the user the page was rendered for" do
-    it "responds with 200" do
-      request_token(csrf_token: sign_in_through_login_form, user_id: user.id)
+  context "with a valid session and without the id of the user the page was rendered for" do
+    it "responds with 401" do
+      request_token(csrf_token: sign_in_through_login_form, user_id: nil)
 
-      expect(response).to have_http_status(:ok)
+      expect(response).to have_http_status(:unauthorized)
+      expect(response.headers["X-OpenProject-Token-Refresh"]).to eq("1")
     end
   end
 
@@ -94,37 +101,41 @@ RSpec.describe "Document token refresh",
       request_token(csrf_token: sign_in_through_login_form, user_id: other_user.id)
 
       expect(response).to have_http_status(:unauthorized)
+      expect(response.headers["X-OpenProject-Token-Refresh"]).to eq("1")
     end
   end
 
   context "when the user is no longer a member of the private project" do
-    it "responds with 404" do
+    it "responds with 404 with the token refresh marker" do
       csrf_token = sign_in_through_login_form
       Member.where(user_id: user.id).destroy_all
 
       request_token(csrf_token:)
 
       expect(response).to have_http_status(:not_found)
+      expect(response.headers["X-OpenProject-Token-Refresh"]).to eq("1")
     end
   end
 
   context "when the member's role lacks view_documents" do
     let(:role) { create(:project_role, permissions: %i[view_project]) }
 
-    it "responds with 403" do
+    it "responds with 403 with the token refresh marker" do
       request_token(csrf_token: sign_in_through_login_form)
 
       expect(response).to have_http_status(:forbidden)
+      expect(response.headers["X-OpenProject-Token-Refresh"]).to eq("1")
     end
   end
 
   context "when the document does not exist" do
     let(:path) { "/projects/#{project.id}/documents/999999/refresh_token" }
 
-    it "responds with 404" do
+    it "responds with 404 with the token refresh marker" do
       request_token(csrf_token: sign_in_through_login_form)
 
       expect(response).to have_http_status(:not_found)
+      expect(response.headers["X-OpenProject-Token-Refresh"]).to eq("1")
     end
   end
 
@@ -141,20 +152,11 @@ RSpec.describe "Document token refresh",
 
   context "when the session ended on a private project and login is not required",
           with_settings: { login_required: false } do
-    it "responds with 404 without the id of the user the page was rendered for" do
+    it "responds with 401" do
       csrf_token = sign_in_through_login_form
       end_session_on_server
 
       request_token(csrf_token:)
-
-      expect(response).to have_http_status(:not_found)
-    end
-
-    it "responds with 401 with the id of the user the page was rendered for" do
-      csrf_token = sign_in_through_login_form
-      end_session_on_server
-
-      request_token(csrf_token:, user_id: user.id)
 
       expect(response).to have_http_status(:unauthorized)
     end
@@ -170,7 +172,7 @@ RSpec.describe "Document token refresh",
       csrf_token = sign_in_through_login_form
       end_session_on_server
 
-      request_token(csrf_token:, user_id: user.id)
+      request_token(csrf_token:)
 
       expect(response).to have_http_status(:unauthorized)
     end

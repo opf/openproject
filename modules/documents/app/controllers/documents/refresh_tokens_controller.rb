@@ -29,6 +29,9 @@
 
 module Documents
   class RefreshTokensController < ApplicationController
+    TOKEN_REFRESH_HEADER = "X-OpenProject-Token-Refresh"
+
+    before_action :mark_response_as_token_refresh
     before_action :reject_stale_page_user
     before_action :find_project_by_project_id
     before_action :find_document
@@ -49,9 +52,13 @@ module Documents
 
     private
 
-    def reject_stale_page_user
-      return if params[:user_id].blank?
+    # The browser deletes its offline copy on a 403 or 404 only when this header is present. That guards
+    # against an accidental 403 or 404 from something in front of the web server. It is not an authenticity check.
+    def mark_response_as_token_refresh
+      response.set_header(TOKEN_REFRESH_HEADER, "1")
+    end
 
+    def reject_stale_page_user
       head :unauthorized unless params[:user_id].to_s == current_user.id.to_s
     end
 

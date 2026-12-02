@@ -58,6 +58,7 @@ export class RefreshError extends Error {
   }
 }
 
+const TOKEN_REFRESH_HEADER = 'X-OpenProject-Token-Refresh';
 const REFRESH_THRESHOLD = 0.8; // 80% of the token lifetime
 const RETRY_DELAY_MS = 5000;
 const MAX_RETRIES = 3;
@@ -91,8 +92,9 @@ export const PROVIDER_AUTH_ERROR_EVENT = 'op:provider-auth-error';
  *   │                                      │                                   │
  *   │  [401 or redirect to sign-in]        │                                   │
  *   │  stop - session ended                │                                   │
- *   │  [403/404] stop - access denied      │                                   │
- *   │  [4xx] stop - non-retryable          │                                   │
+ *   │  [403/404 marked by OpenProject]     │                                   │
+ *   │  stop - access denied                │                                   │
+ *   │  [other 4xx] stop - non-retryable    │                                   │
  * ```
  */
 export class TokenRefreshService {
@@ -149,7 +151,7 @@ export class TokenRefreshService {
       throw new RefreshError('unavailable', error instanceof Error ? error.message : 'Network error');
     }
 
-    if (response.redirected && new URL(response.url).pathname === signInPath) {
+    if (response.redirected && TokenRefreshService.isSignInPage(response.url, signInPath)) {
       throw new RefreshError('session_ended', 'Redirected to sign-in', response.status);
     }
 
@@ -157,7 +159,10 @@ export class TokenRefreshService {
       throw new RefreshError('session_ended', 'HTTP 401', response.status);
     }
 
-    if (response.status === 403 || response.status === 404) {
+    // The marker guards against an accidental 403 or 404 from something in front of the web server.
+    // It is not an authenticity check.
+    const marked = response.headers.get(TOKEN_REFRESH_HEADER) === '1';
+    if ((response.status === 403 || response.status === 404) && marked) {
       throw new RefreshError('access_denied', `HTTP ${response.status}`, response.status);
     }
 
@@ -184,6 +189,11 @@ export class TokenRefreshService {
     }
 
     return { encrypted_token: token, expires_in_seconds: expiresIn };
+  }
+
+  private static isSignInPage(url:string, signInPath:string):boolean {
+    const target = new URL(url);
+    return target.origin === window.location.origin && target.pathname === signInPath;
   }
 
   async performRefresh():Promise<void> {
