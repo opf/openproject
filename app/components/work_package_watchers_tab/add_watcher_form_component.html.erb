@@ -1,0 +1,44 @@
+<%= component_wrapper do %>
+  <%=
+    primer_form_with(
+      id: FORM_ID,
+      url: work_package_watchers_path(work_package),
+      method: :post,
+      data: { turbo_stream: true, update_work_package: true }
+    ) do |f|
+      flex_layout(mb: 3) do |flex|
+        flex.with_row do
+          if errors&.any?
+            render(Primer::Alpha::Banner.new(mb: 3, icon: :stop, scheme: :danger)) { errors.join("\n") }
+          end
+        end
+
+        flex.with_row do
+          # work_package is not available inside the render_inline_form block, so captured here.
+          available_watchers_url = ::API::V3::Utilities::PathHelper::ApiV3Path.available_watchers(work_package.id)
+
+          render_inline_form(f) do |form|
+            form.autocompleter(
+              name: :user_ids,
+              label: User.model_name.human,
+              visually_hide_label: true,
+              autocomplete_options: {
+                resource: "principals",
+                component: "opce-user-autocompleter",
+                url: available_watchers_url,
+                searchKey: "any_name_attribute",
+                placeholder: I18n.t("js.watchers.typeahead_placeholder"),
+                multiple: true,
+                hideSelected: true,
+                closeOnSelect: false,
+                inputName: "user_ids",
+                appendTo: "##{WorkPackageWatchersTab::AddWatcherDialogComponent::DIALOG_ID}",
+                data: { test_selector: "op-watchers-add-autocompleter" }
+              }
+            )
+          end
+        end
+      end
+    end
+  %>
+<% end %>

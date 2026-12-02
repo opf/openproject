@@ -152,9 +152,6 @@ import {
   WorkPackageWatchersTabComponent,
 } from 'core-app/features/work-packages/components/wp-single-view-tabs/watchers-tab/watchers-tab.component';
 import {
-  WorkPackageWatcherEntryComponent,
-} from 'core-app/features/work-packages/components/wp-single-view-tabs/watchers-tab/wp-watcher-entry.component';
-import {
   WorkPackageNewSplitViewComponent,
 } from 'core-app/features/work-packages/components/wp-new/wp-new-split-view.component';
 import {
@@ -579,7 +576,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
 
     // Watchers wp-tab-wrapper
     WorkPackageWatchersTabComponent,
-    WorkPackageWatcherEntryComponent,
 
     // Relations
     WorkPackageRelationsTabComponent,

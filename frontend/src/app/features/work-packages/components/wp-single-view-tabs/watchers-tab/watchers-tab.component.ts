@@ -25,23 +25,25 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Input, OnInit, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  Input,
+  OnDestroy,
+  OnInit,
+} from '@angular/core';
+import { skip } from 'rxjs/operators';
+import { renderStreamMessage, type TurboSubmitEndEvent } from '@hotwired/turbo';
+
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
-import { UserResource } from 'core-app/features/hal/resources/user-resource';
-import { ErrorResource } from 'core-app/features/hal/resources/error-resource';
-import { LoadingIndicatorService } from 'core-app/core/loading-indicator/loading-indicator.service';
-import { I18nService } from 'core-app/core/i18n/i18n.service';
+import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
+import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
+import { TurboRequestsService } from 'core-app/core/turbo/turbo-requests.service';
+import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 import {
   WorkPackageWatchersService,
 } from 'core-app/features/work-packages/components/wp-single-view-tabs/watchers-tab/wp-watchers.service';
-import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
-import {
-  WorkPackageNotificationService,
-} from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
-import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
-import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
-import { TurboRequestsService } from 'core-app/core/turbo/turbo-requests.service';
-import { isRecord } from 'core-app/shared/helpers/type-guards';
 
 @Component({
   templateUrl: './watchers-tab.html',
@@ -50,135 +52,71 @@ import { isRecord } from 'core-app/shared/helpers/type-guards';
   selector: 'wp-watchers-tab',
   standalone: false,
 })
-export class WorkPackageWatchersTabComponent extends UntilDestroyedMixin implements OnInit {
-  readonly I18n = inject(I18nService);
-  readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
-  readonly wpWatchersService = inject(WorkPackageWatchersService);
-  readonly notificationService = inject(WorkPackageNotificationService);
-  readonly loadingIndicator = inject(LoadingIndicatorService);
-  readonly cdRef = inject(ChangeDetectorRef);
+export class WorkPackageWatchersTabComponent extends UntilDestroyedMixin implements OnInit, OnDestroy {
   readonly pathHelper = inject(PathHelperService);
   readonly apiV3Service = inject(ApiV3Service);
+  readonly wpWatchersService = inject(WorkPackageWatchersService);
   readonly turboRequests = inject(TurboRequestsService);
+
+  public turboFrameSrc:string;
+  public workPackageId:string;
 
   @Input() public workPackage:WorkPackageResource;
 
-  public workPackageId:string;
+  // Refreshes the HAL resource so the angular components (watch/unwatch button
+  // and the full-view tab badge) stay in sync with the rails part.
+  private readonly submitEndListener:EventListener = (event) => this.updateFrontendData(event as TurboSubmitEndEvent);
 
-  public error = false;
-
-  public noResults = false;
-
-  public allowedToView = false;
-
-  public allowedToAdd = false;
-
-  public allowedToRemove = false;
-
-  public availableWatchersPath:string;
-
-  private element:HTMLElement;
-
-  public watching:UserResource[] = [];
-
-  public text = {
-    loading: this.I18n.t('js.watchers.label_loading'),
-    loadingError: this.I18n.t('js.watchers.label_error_loading'),
-    autocomplete: {
-      placeholder: this.I18n.t('js.watchers.typeahead_placeholder'),
-    },
-  };
-
-  public ngOnInit() {
-    this.element = this.elementRef.nativeElement;
+  ngOnInit() {
     this.workPackageId = this.workPackage.id!;
+    this.turboFrameSrc = this.buildTurboFrameSrc();
 
+    document.addEventListener('turbo:submit-end', this.submitEndListener);
+
+    // wp-watcher-button toggles watch/unwatch outside of this frame entirely,
+    // so reload whenever the work package resource changes.
     this
       .apiV3Service
       .work_packages
       .id(this.workPackageId)
       .requireAndStream()
       .pipe(
+        skip(1),
         this.untilDestroyed(),
       )
-      .subscribe((wp:WorkPackageResource) => {
-        this.workPackage = wp;
-        this.loadCurrentWatchers();
-      });
-
-    this.availableWatchersPath = this.apiV3Service.work_packages.id(this.workPackageId).available_watchers.path;
+      .subscribe(() => this.updateWatchersTabAndCounter());
   }
 
-  public loadCurrentWatchers() {
-    this.error = false;
-    this.allowedToView = !!this.workPackage.watchers;
-    this.allowedToAdd = !!this.workPackage.addWatcher;
-    this.allowedToRemove = !!this.workPackage.removeWatcher;
+  ngOnDestroy() {
+    super.ngOnDestroy();
 
-    if (!this.allowedToView) {
-      this.error = true;
+    document.removeEventListener('turbo:submit-end', this.submitEndListener);
+  }
+
+  protected buildTurboFrameSrc():string {
+    const baseUrl = window.location.origin;
+    const url = new URL(`${this.pathHelper.staticBase}/work_packages/${this.workPackageId}/watchers_tab`, baseUrl);
+
+    return url.toString();
+  }
+
+  private updateFrontendData(event:TurboSubmitEndEvent):void {
+    const form = event.detail.formSubmission.formElement;
+    if (!form.dataset?.updateWorkPackage || !event.detail.success) {
       return;
     }
 
-    this.wpWatchersService.require(this.workPackage)
-      .then((watchers) => {
-        this.watching = watchers as UserResource[];
-        this.cdRef.detectChanges();
-      })
-      .catch((error:ErrorResource) => {
-        this.notificationService.showError(error, this.workPackage);
-      });
+    void this.apiV3Service.work_packages.id(this.workPackageId).refresh();
+    void this.wpWatchersService.require(this.workPackage, true);
   }
 
-  public set loadingPromise(promise:Promise<unknown>) {
-    this.loadingIndicator.wpDetails.promise = promise;
-  }
+  private updateWatchersTabAndCounter():void {
+    void this
+      .turboRequests
+      .requestStream(this.turboFrameSrc)
+      .then((result) => renderStreamMessage(result.html));
 
-  public addWatcher(user:unknown) {
-    if (!isRecord(user) || typeof user.href !== 'string') { return; }
-    this.loadingPromise = this.workPackage.addWatcher.$link.$fetch({ user: { href: user.href } })
-      .then(() => {
-        // Forcefully reload the resource to update the watch/unwatch links
-        // should the current user have been added
-        this.wpWatchersService.require(this.workPackage, true);
-        this
-          .apiV3Service
-          .work_packages
-          .id(this.workPackage)
-          .refresh();
-
-        this.updateCounter();
-
-        this.cdRef.detectChanges();
-      })
-      .catch((error:ErrorResource) => this.notificationService.showError(error, this.workPackage));
-  }
-
-  public removeWatcher(watcher:UserResource) {
-    this.workPackage.removeWatcher.$link.$prepare({ user_id: watcher.id! })()
-      .then(() => {
-        this.watching = this.watching.filter((other) => other.href !== watcher.href);
-
-        // Forcefully reload the resource to update the watch/unwatch links
-        // should the current user have been removed
-        this.wpWatchersService.require(this.workPackage, true);
-        this
-          .apiV3Service
-          .work_packages
-          .id(this.workPackage)
-          .refresh();
-
-        this.updateCounter();
-
-        this.cdRef.detectChanges();
-      })
-      .catch((error:ErrorResource) => this.notificationService.showError(error, this.workPackage));
-  }
-
-  public updateCounter() {
-    if (this.workPackageId !== undefined) {
-      const url = this.pathHelper.workPackageUpdateCounterPath(this.workPackageId, 'watchers');
-      void this.turboRequests.request(url);
-    }
+    const url = this.pathHelper.workPackageUpdateCounterPath(this.workPackageId, 'watchers');
+    void this.turboRequests.request(url);
   }
 }
