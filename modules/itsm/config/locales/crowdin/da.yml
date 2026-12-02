@@ -117,27 +117,27 @@ da:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
+          email_caption: 'Postkassens e-mailadresse bruges i headeren `reply_to` i udgående e-mails.
 
             '
-          incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+          incoming_email: Indgående e-mail
+          incoming_email_description: 'Konfigurer en IMAP-postkasse til indgående e-mail. Bemærk, at OpenProject lader e-mails, der ikke kan behandles, blive i indbakken, og at det er projektadministratorernes ansvar at behandle de resterende e-mails.
 
             '
         outgoing_mail_configuration_form_component:
-          outgoing_email: Outgoing email
-          outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
+          outgoing_email: Udgående e-mail
+          outgoing_email_description: Konfigurer oplysningerne om en SMTP-server til udgående e-mail.
+          sender_email_caption: 'Postkassens e-mailadresse vises som afsenderadresse i udgående e-mails.
 
             '
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+        helpdesk_disabled: 'Helpdesk-funktionen er slået fra for hele installationen. Kontakt din systemadministrator.
 
           '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
+        mail_server_configuration_missing: 'Konfigurationen af IMAP- og SMTP-mailservere er ufuldstændig eller mangler. Kontakt din systemadministrator.
 
           '
-        mailbox_configuration: Mailbox configuration
+        mailbox_configuration: Konfiguration af postkasser
       incoming_mail_configuration_component:
         description: Konfigurer en IMAP-postkasse til indgående e-mails.
         edit: Rediger konfigurationen af indgående e-mail
