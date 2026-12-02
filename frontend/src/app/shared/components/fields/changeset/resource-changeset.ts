@@ -40,6 +40,7 @@ import { SchemaCacheService } from 'core-app/core/schemas/schema-cache.service';
 import { ISchemaProxy, SchemaProxy } from 'core-app/features/hal/schemas/schema-proxy';
 import { IHalOptionalTitledLink } from 'core-app/core/state/hal-resource';
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
+import { missingExcludedProperties } from 'core-app/features/hal/helpers/excluded-properties';
 import { firstValueFrom } from 'rxjs';
 import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
 
@@ -534,21 +535,9 @@ export class ResourceChangeset<T extends HalResource = HalResource> {
    * Set the default for the given attribute
    */
   protected setNewDefaultFor(key:string, val:unknown) {
-    if (!this.valueExists(key) && !this.knownToPristineSchema(key)) {
+    if (!this.valueExists(key) && !missingExcludedProperties(this.pristineResource).includes(key)) {
       debugLog(`Taking over default value from form for ${key}`);
       this.setValue(key, val);
     }
-  }
-
-  // Persisted resources can lack properties the API excluded from a collection response.
-  // Only properties new to the form's schema (e.g. after a type change) are defaults.
-  private knownToPristineSchema(key:string):boolean {
-    if (isNewResource(this.pristineResource)) {
-      return false;
-    }
-
-    const schema = this.schemaCache.state(this.pristineResource).value;
-
-    return !!schema && !!this.schemaCache.proxied(this.pristineResource, schema).ofProperty(key);
   }
 }
