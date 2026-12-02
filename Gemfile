@@ -286,7 +286,7 @@ group :test do
   gem "rspec", "~> 3.13.2"
   gem "simplecov", "~> 1.3.2", require: false
   # also add to development group, so 'spec' rake task gets loaded
-  gem "rspec-rails", "~> 8.0.4", group: :development
+  gem "rspec-rails", "~> 8.1.0", group: :development
 
   # Retry failures within the same environment
   gem "retriable", "~> 4.2.0"
