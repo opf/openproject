@@ -2404,6 +2404,8 @@ en:
         description: "The text assistant gives users LLM-powered actions to help them write, organize and review their work package description text. Here, you can create new actions using your own prompts and instructions."
         label_add_action: "Action"
         label_aria_add_action: "Add action"
+        llm_disabled_button: "Go to LLM settings"
+        llm_disabled_warning: "The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works."
         section_title: "Actions"
       index_component:
         blank_slate:
