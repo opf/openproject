@@ -78,7 +78,7 @@ module API
             authorize_logged_in
 
             context = context_from_params
-            action = ::AI::TextTransformAction.find_by(id: params[:actionId])
+            action = ::AI::TextAction.find_by(id: params[:actionId])
             call = ::AI::TextTransforms::CreateRun
                      .new(user: current_user, action:, context:, content: params[:content])
                      .call
@@ -99,6 +99,7 @@ module API
               optional :after, type: Integer, default: 0, values: ->(value) { value >= 0 }
             end
             get do
+              @run.fail_if_stalled!
               run_representer(@run, after: params[:after])
             end
 

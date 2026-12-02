@@ -49,7 +49,7 @@ RSpec.describe "Login with 2FA remember cookie",
   let!(:device) { create(:two_factor_authentication_device_sms, user:, active: true, default: true) }
 
   def login_with_cookie
-    page.driver.clear_cookies
+    page.driver.browser.cookies.clear
 
     sms_token = nil
     allow_any_instance_of(OpenProject::TwoFactorAuthentication::TokenStrategy::Developer)
@@ -59,7 +59,7 @@ RSpec.describe "Login with 2FA remember cookie",
 
     first_login_step
 
-    expect(page).to have_css("input#remember_me")
+    expect(page).to have_field("remember_me")
     SeleniumHubWaiter.wait
     check "remember_me"
 
@@ -70,7 +70,7 @@ RSpec.describe "Login with 2FA remember cookie",
   def expect_no_autologin
     first_login_step
 
-    expect(page).to have_css("input#otp")
+    expect(page).to have_field("otp")
     expect_not_logged_in
   end
 
@@ -83,7 +83,7 @@ RSpec.describe "Login with 2FA remember cookie",
           } do
     it "does not show the save form" do
       first_login_step
-      expect(page).to have_no_css("input#remember_me")
+      expect(page).to have_no_field("remember_me")
     end
   end
 

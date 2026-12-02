@@ -65,6 +65,7 @@ class Journal < ApplicationRecord
   register_journal_formatter OpenProject::JournalFormatter::ProjectPhaseActive
   register_journal_formatter OpenProject::JournalFormatter::ProjectPhaseDates
   register_journal_formatter OpenProject::JournalFormatter::ProjectPhaseDefinition
+  register_journal_formatter OpenProject::JournalFormatter::ProjectPhaseStatus
   register_journal_formatter OpenProject::JournalFormatter::ProjectStatusCode
   register_journal_formatter OpenProject::JournalFormatter::PublicNamedAssociation
   register_journal_formatter OpenProject::JournalFormatter::ScheduleManually
@@ -89,9 +90,13 @@ class Journal < ApplicationRecord
                    status_name
                    status_id
                    status_changes
+                   label_ids
+                   label_names
                    meeting_id
                    source_meeting_id
+                   outcome_id
                    message_id
+                   sender_address
                  ],
                  prefix: true
 
@@ -103,11 +108,18 @@ class Journal < ApplicationRecord
     meeting_outcome_recorded
   ].freeze
 
+  SQUASHTM_CAUSE_TYPES = %w[
+    squashtm_requirement_linked
+    squashtm_requirement_unlinked
+  ].freeze
+
   VALID_CAUSE_TYPES = (%w[
     comment_retracted
     default_attribute_written
+    email
     forum_message
     import
+    label_deleted
     progress_mode_changed_to_status_based
     status_changed
     system_update
@@ -120,7 +132,7 @@ class Journal < ApplicationRecord
     work_package_related_changed_times
     work_package_duplicate_closed
     working_days_changed
-  ] + MEETING_CAUSE_TYPES).freeze
+  ] + MEETING_CAUSE_TYPES + SQUASHTM_CAUSE_TYPES).freeze
 
   # Make sure each journaled model instance only has unique version ids
   validates :version, uniqueness: { scope: %i[journable_id journable_type] }
@@ -202,6 +214,19 @@ class Journal < ApplicationRecord
     else
       journable.attachments_visible?(user)
     end
+  end
+
+  def attachments_deletable?(user = User.current)
+    return false if modification_blocked?
+
+    editable_by?(user)
+  end
+
+  def attachments_addable?(user = User.current)
+    return false if modification_blocked?
+    return super if new_record?
+
+    editable_by?(user)
   end
 
   def visible?(user = User.current)

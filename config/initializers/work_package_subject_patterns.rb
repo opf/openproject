@@ -34,13 +34,12 @@ Rails.application.config.to_prepare do
     add(:accountable, ->(wp) { wp.responsible }, label: :responsible)
     add(:assignee, ->(wp) { wp.assigned_to }, label: :assigned_to)
     add(:author, ->(wp) { wp.author }, label: :author)
-    add(:category, ->(wp) { wp.category }, label: :category)
+    add(:category, ->(wp) { wp.categories }, ns::Formatters::ArrayFormatter, label: -> { WorkPackage.human_attribute_name(Setting::WorkPackageMultipleCategories.active? ? :categories : :category) }) # rubocop:disable Layout/LineLength
     add(:creation_date, ->(wp) { wp.created_at }, ns::Formatters::DateFormatter, label: :created_at)
     add(:estimated_time, ->(wp) { wp.estimated_hours }, ns::Formatters::DurationFormatter, label: :estimated_hours)
     add(:remaining_time, ->(wp) { wp.remaining_hours }, ns::Formatters::DurationFormatter, label: :remaining_hours)
     add(:finish_date, ->(wp) { wp.due_date }, ns::Formatters::DateFormatter, label: :due_date)
-    add(:labels, ->(wp) { wp.labels }, ns::Formatters::ArrayFormatter,
-        label: :labels, enabled_fn: -> { OpenProject::FeatureDecisions.work_package_labels_active? })
+    add(:labels, ->(wp) { wp.labels }, ns::Formatters::ArrayFormatter, label: :labels)
     add(:observed_in_versions, ->(wp) { wp.observed_in_versions }, ns::Formatters::ArrayFormatter, label: :observed_in_versions)
     add(:priority, ->(wp) { wp.priority }, label: :priority)
     add(:start_date, ->(wp) { wp.start_date }, ns::Formatters::DateFormatter, label: :start_date)
@@ -53,13 +52,12 @@ Rails.application.config.to_prepare do
     add(:parent_id, ->(parent) { parent.id }, label: :id)
     add(:parent_assignee, ->(parent) { parent.assigned_to }, label: :assigned_to)
     add(:parent_author, ->(parent) { parent.author }, label: :author)
-    add(:parent_category, ->(parent) { parent.category }, label: :category)
+    add(:parent_category, ->(parent) { parent.categories }, ns::Formatters::ArrayFormatter, label: -> { WorkPackage.human_attribute_name(Setting::WorkPackageMultipleCategories.active? ? :categories : :category) }) # rubocop:disable Layout/LineLength
     add(:parent_creation_date, ->(parent) { parent.created_at }, ns::Formatters::DateFormatter, label: :created_at)
     add(:parent_estimated_time, ->(parent) { parent.estimated_hours }, ns::Formatters::DurationFormatter, label: :estimated_hours)
     add(:parent_remaining_time, ->(parent) { parent.remaining_hours }, ns::Formatters::DurationFormatter, label: :remaining_hours)
     add(:parent_finish_date, ->(parent) { parent.due_date }, ns::Formatters::DateFormatter, label: :due_date)
-    add(:parent_labels, ->(parent) { parent.labels }, ns::Formatters::ArrayFormatter,
-        label: :labels, enabled_fn: -> { OpenProject::FeatureDecisions.work_package_labels_active? })
+    add(:parent_labels, ->(parent) { parent.labels }, ns::Formatters::ArrayFormatter, label: :labels)
     add(:parent_observed_in_versions,
         ->(parent) { parent.observed_in_versions },
         ns::Formatters::ArrayFormatter,

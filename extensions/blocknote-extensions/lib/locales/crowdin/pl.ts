@@ -1,126 +1,167 @@
 export const en = {
   translation: {
     'slashMenu': {
-      'title': 'Link existing work package',
-      'subtext': 'Add a dynamic link to a single work package',
+      'title': "Wstaw link do istniejącego pakietu roboczego",
+      'subtext': "Dodaj dynamiczny link do jednego pakietu roboczego",
       'create': {
-        'title': 'Create new work package',
-        'subtext': 'Create a work package and link it here'
+        'title': "Utwórz nowy pakiet roboczy",
+        'subtext': "Utwórz pakiet roboczy i wstaw tutaj link do niego"
       },
       'aliases': {
-        'workpackage': 'workpackage',
-        'work package': 'work package',
-        'wp': 'wp',
+        'workpackage': "pakiet roboczy",
+        'work package': "pakiet roboczy",
+        'wp': "pr",
         'link': 'link',
-        'create': 'create'
+        'create': "utworzenie",
+        'attribute': "atrybut"
+      },
+      'attribute': {
+        'title': "Atrybut pakietu roboczego",
+        'subtext': "Wstaw czynny atrybut lub pole niestandardowe"
       }
     },
     'formattingToolbar': {
-      'createWorkPackage': 'Create work package'
+      'createWorkPackage': "Utwórz pakiet roboczy"
     },
     'createWorkPackage': {
-      'title': 'Create new work package',
-      'close': 'Close',
-      'cancel': 'Cancel',
-      'create': 'Create',
-      'creating': 'Creating…',
-      'selectPlaceholder': 'Please select…',
-      'searchPlaceholder': 'Type to search…',
-      'loading': 'Loading…',
-      'noResults': 'No results',
-      'filterBy': 'Filter the list',
-      'allValues': 'All',
-      'favorites': 'Favorites',
-      'clear': 'Clear',
-      'deselect': 'Remove selection',
-      'removeValue': 'Remove {{value}}',
-      'openOptions': 'Show options',
-      'closeOptions': 'Hide options',
-      'subjectPlaceholder': 'Enter subject here',
-      'subjectClipped': 'The selected text was too long and has been shortened to the first {{limit}} characters.',
-      'projectPlaceholder': 'Select a project…',
-      'loadFailed': 'The work package form could not be loaded: {{message}}',
-      'notAllowed': 'You are not allowed to create work packages.',
-      'validationFailed': 'Please correct the highlighted fields below.',
-      'requiredField': 'This field is required.',
-      'notANumber': 'Please enter a number.',
-      'notAWholeNumber': 'Please enter a whole number, without a decimal separator.',
-      'unsupportedField': '"{{field}}" cannot be set here.',
-      'unsupportedRequired': 'This work package requires a field that cannot be set here.',
-      'createInOpenProject': 'Create it in OpenProject'
+      'title': "Utwórz nowy pakiet roboczy",
+      'close': "Zamknij",
+      'cancel': "Anuluj",
+      'create': "Utwórz",
+      'creating': "Tworzenie…",
+      'selectPlaceholder': "Wybierz…",
+      'searchPlaceholder': "Zacznij pisać, aby wyszukać…",
+      'loading': "Ładowanie…",
+      'noResults': "Brak wyników",
+      'filterBy': "Filtruj listę",
+      'allValues': "Wszystkie",
+      'favorites': "Ulubione",
+      'clear': "Wyczyść",
+      'deselect': "Usuń wybór",
+      'removeValue': "Usuń {{value}}",
+      'openOptions': "Pokaż opcje",
+      'closeOptions': "Ukryj opcje",
+      'subjectPlaceholder': "Wpisz tutaj temat",
+      'subjectClipped': "Zaznaczony tekst był za długi, więc skrócono go do pierwszych {{limit}} znaków.",
+      'projectPlaceholder': "Wybierz projekt…",
+      'loadFailed': "Nie udało się załadować formularza pakietu roboczego: {{message}}",
+      'notAllowed': "Nie masz uprawnień do tworzenia pakietów roboczych.",
+      'validationFailed': "Popraw wyróżnione poniżej pola.",
+      'requiredField': "To pole jest wymagane.",
+      'notANumber': "Wprowadź liczbę.",
+      'notAWholeNumber': "Wprowadź liczbę całkowitą bez separatora dziesiętnego.",
+      'unsupportedField': "Nie można tutaj ustawić wartości pola „{{field}}”.",
+      'unsupportedRequired': "Ten pakiet roboczy wymaga pola, którego nie można tutaj ustawić.",
+      'createInOpenProject': "Utwórz go w OpenProject"
     },
     'search': {
-      'label': 'Link existing work package',
-      'placeholder': 'Search by work package ID or subject',
-      'dropdownAriaLabel': 'Work package search results',
-      'noResults': 'No results',
-      'error': 'Error. Unable to load content.',
-      'createWorkPackage': 'Create new work package'
+      'label': "Wstaw link do istniejącego pakietu roboczego",
+      'placeholder': "Wyszukaj według identyfikatora pakietu roboczego lub tematu",
+      'dropdownAriaLabel': "Wyniki wyszukiwania pakietów roboczych",
+      'noResults': "Brak wyników",
+      'error': "Błąd. Nie udało się załadować treści.",
+      'createWorkPackage': "Utwórz nowy pakiet roboczy"
     },
     'unavailableWorkPackage': {
       'loading': {
-        'header': 'Loading',
-        'message': 'Please wait'
+        'header': "Ładowanie",
+        'message': "Zaczekaj"
       },
       'unauthorized': {
-        'header': 'Linked work package unavailable',
-        'message': 'You do not have permission to see this',
-        'short_message': 'Work package unavailable: no permission'
+        'header': "Powiązany linkiem pakiet roboczy jest niedostępny",
+        'message': "Nie masz uprawnień do wyświetlania tych danych",
+        'short_message': "Pakiet roboczy niedostępny: brak uprawnień"
       },
       'error': {
-        'header': 'Error',
-        'message': 'Could not load work package',
-        'short_message': 'Unavailable: error'
+        'header': "Błąd",
+        'message': "Nie udało się załadować pakietu roboczego",
+        'short_message': "Niedostępny: błąd"
       }
     },
     'options': {
-      'openInNewTab': 'Open in new tab',
-      'open': 'Open',
-      'changeSize': 'Change size',
-      'changeSizeAriaLabel': 'Change size: {{size}}',
-      'menuAriaLabel': 'Options for work package {{id}}',
-      'selectedAnnouncement': '{{description}}. Press Enter to open its options.',
-      'remove': 'Remove',
-      'removeAriaLabel': 'Remove work package',
-      'openAriaLabel': 'Open work package {{id}} in new tab',
-      'inlineSizeLabel': 'Inline size',
-      'blockSizeLabel': 'Block size',
-      'chipAriaLabel': 'Work package {{id}}'
+      'openInNewTab': "Otwórz w nowej karcie",
+      'openWorkPackage': "Otwórz {{id}}",
+      'changeSize': "Zmień rozmiar",
+      'changeSizeAriaLabel': "Zmień rozmiar: {{size}}",
+      'menuAriaLabel': "Opcje pakietu roboczego {{id}}",
+      'selectedAnnouncement': "{{description}}. Naciśnij klawisz Enter, aby otworzyć opcje tego elementu.",
+      'remove': "Usuń",
+      'removeAriaLabel': "Usuń pakiet roboczy",
+      'openAriaLabel': "Otwórz pakiet roboczy {{id}} w nowej karcie",
+      'inlineSizeLabel': "Rozmiar kodu w treści",
+      'blockSizeLabel': "Rozmiar bloku",
+      'chipAriaLabel': "Pakiet roboczy {{id}}",
+      'idDash': "myślnik"
     },
     'preview': {
-      'showAriaLabel': 'Show details of work package {{id}}'
+      'showAriaLabel': "Pokaż szczegóły pakietu roboczego {{id}}"
     },
     'sizes': {
       'xxs': {
-        'label': 'Tiny',
-        'desc': 'Identifier'
+        'label': "Bardzo mały",
+        'desc': "Identyfikator"
       },
       'xs': {
-        'label': 'Compact',
-        'desc': 'Type, Identifier, Subject'
+        'label': "Kompaktowy",
+        'desc': "Typ, identyfikator, temat"
       },
       's': {
-        'label': 'Regular',
-        'desc': 'Status, Type, Identifier, Subject'
+        'label': "Zwykła",
+        'desc': "Status, typ, identyfikator, temat"
       },
       'm': {
-        'label': 'Compact card',
-        'desc': 'Status, Type, Identifier, Subject'
+        'label': "Karta kompaktowa",
+        'desc': "Status, typ, identyfikator, temat"
       },
       'l': {
-        'label': 'Regular card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project'
+        'label': "Karta standardowa",
+        'desc': "Identyfikator, temat, typ, status, element nadrzędny, projekt"
       },
       'xl': {
-        'label': 'Full card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project, Description'
+        'label': "Pełna karta",
+        'desc': "Identyfikator, temat, typ, status, element nadrzędny, projekt, opis"
       }
     },
     'hashMenu': {
-      'typeToSearch': 'Type to search work packages…'
+      'typeToSearch': "Zacznij pisać, aby wyszukać pakiety robocze…"
     },
     'spinner': {
-      'ariaLabel': 'Loading'
+      'ariaLabel': "Ładowanie"
+    },
+    'workPackageAttribute': {
+      'missing': "Atrybut {{attribute}} jest niedostępny",
+      'yes': "Tak",
+      'no': "Nie",
+      'days_one': "{{count}} dzień",
+      'days_other': "{{count}} dni",
+      'display': {
+        'label': "Etykieta",
+        'value': "Wartość",
+        'both': "Etykieta + wartość"
+      },
+      'options': {
+        'menuAriaLabel': "Opcje atrybutu {{attribute}} w pakiecie roboczym {{id}}",
+        'removeAriaLabel': "Usuń atrybut pakietu roboczego",
+        'selectedDescription': "{{attribute}} w pakiecie roboczym {{id}}",
+        'selectedValueDescription': "{{attribute}} w pakiecie roboczym {{id}}: {{value}}"
+      },
+      'dialog': {
+        'title': "Wstaw atrybut pakietu roboczego",
+        'workPackage': "Zadanie",
+        'attribute': "Atrybut",
+        'attributePlaceholder': "Wybierz atrybut…",
+        'attributeDisabled': "Najpierw wybierz pakiet roboczy",
+        'attributeLoading': "Ładowanie atrybutów…",
+        'attributeUnavailable': "Atrybuty niedostępne",
+        'loadFailed': "Nie udało się załadować atrybutów pakietu roboczego {{id}}.",
+        'retry': "Spróbuj ponownie",
+        'prefilled': "Wstępnie uzupełniono na podstawie ostatniego wyboru",
+        'notAvailable': "Atrybut „{{attribute}}” jest niedostępny w pakiecie roboczym {{id}}. Wybierz inny atrybut.",
+        'show': "Pokaż",
+        'preview': "Podgląd",
+        'previewEmpty': "Wybierz pakiet roboczy i atrybut",
+        'insert': "Wstaw"
+      }
     }
   }
 };

@@ -12,7 +12,12 @@ export const en = {
         'work package': "пакет робіт",
         'wp': "пр",
         'link': "посилання",
-        'create': "створити"
+        'create': "створити",
+        'attribute': "атрибут"
+      },
+      'attribute': {
+        'title': "Атрибут пакета робіт",
+        'subtext': "Вставити атрибут або користувацьке поле з автоматичним оновленням значення"
       }
     },
     'formattingToolbar': {
@@ -75,17 +80,18 @@ export const en = {
     },
     'options': {
       'openInNewTab': "Відкрити у новій вкладці",
-      'open': "Відкрити",
+      'openWorkPackage': "Відкрити {{id}}",
       'changeSize': "Змінити розмір",
-      'changeSizeAriaLabel': 'Change size: {{size}}',
-      'menuAriaLabel': 'Options for work package {{id}}',
-      'selectedAnnouncement': '{{description}}. Press Enter to open its options.',
+      'changeSizeAriaLabel': "Змінити розмір: {{size}}",
+      'menuAriaLabel': "Параметри пакета робіт {{id}}",
+      'selectedAnnouncement': "{{description}}. Натисніть Enter, щоб відкрити параметри.",
       'remove': "Видалити",
       'removeAriaLabel': "Видалити робочий пакет",
       'openAriaLabel': "Відкрити робочий пакет {{id}} у новій вкладці",
       'inlineSizeLabel': "Вбудований розмір",
       'blockSizeLabel': "Розмір блоку",
-      'chipAriaLabel': "Робочий пакет {{id}}"
+      'chipAriaLabel': "Робочий пакет {{id}}",
+      'idDash': "дефіс"
     },
     'preview': {
       'showAriaLabel': "Показати деталі для робочого пакету {{id}}"
@@ -121,6 +127,41 @@ export const en = {
     },
     'spinner': {
       'ariaLabel': "Завантаження…"
+    },
+    'workPackageAttribute': {
+      'missing': "Атрибут «{{attribute}}» недоступний",
+      'yes': "Так",
+      'no': "Ні",
+      'days_one': "{{count}} день",
+      'days_other': "{{count}} дн.",
+      'display': {
+        'label': "Мітка",
+        'value': "Значення",
+        'both': "Назва + значення"
+      },
+      'options': {
+        'menuAriaLabel': "Параметри атрибута «{{attribute}}» пакета робіт {{id}}",
+        'removeAriaLabel': "Вилучити атрибут пакета робіт",
+        'selectedDescription': "{{attribute}} пакета робіт {{id}}",
+        'selectedValueDescription': "{{attribute}} пакета робіт {{id}}: {{value}}"
+      },
+      'dialog': {
+        'title': "Вставити атрибут пакета робіт",
+        'workPackage': "Робочий пакет",
+        'attribute': "Атрибут",
+        'attributePlaceholder': "Вибрати атрибут…",
+        'attributeDisabled': "Спочатку виберіть пакет робіт",
+        'attributeLoading': "Завантаження атрибутів…",
+        'attributeUnavailable': "Атрибути недоступні",
+        'loadFailed': "Не вдалося завантажити атрибути пакета робіт {{id}}.",
+        'retry': "Спробуйте знову",
+        'prefilled': "Заповнено на основі попереднього вибору",
+        'notAvailable': "Атрибут «{{attribute}}» недоступний для пакета робіт {{id}}. Виберіть інший атрибут.",
+        'show': "Показати",
+        'preview': "Переглянути знову",
+        'previewEmpty': "Виберіть пакет робіт і атрибут",
+        'insert': "Вставити"
+      }
     }
   }
 };

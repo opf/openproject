@@ -30,7 +30,7 @@
 require "rails_helper"
 
 RSpec.describe AI::TextTransforms::ResultPaneComponent::Body, type: :component do
-  let(:action) { build(:ai_text_transform_action, label: "Fix grammar") }
+  let(:action) { build(:ai_text_action, label: "Fix grammar") }
   let(:run) { build(:ai_text_transform_run, action:, status:) }
   let(:status) { "running" }
   let(:scope) { "document" }
@@ -50,9 +50,7 @@ RSpec.describe AI::TextTransforms::ResultPaneComponent::Body, type: :component d
       expect(subject).to have_css(".op-uc-container strong", text: "works")
     end
 
-    it "has no raw text, apply message or banners" do
-      expect(subject).to have_no_css("template", visible: :all)
-      expect(subject).to have_no_test_selector("ai-text-transform-pane-apply-failed", visible: :all)
+    it "has no visible banners" do
       expect(subject).to have_no_css(".Banner")
     end
   end
@@ -64,14 +62,8 @@ RSpec.describe AI::TextTransforms::ResultPaneComponent::Body, type: :component d
       expect(subject).to have_css(".op-uc-container strong", text: "works")
     end
 
-    it "keeps the raw markdown in a template for copying" do
-      subject
-      expect(rendered_content)
-        .to include("<template>Login **works** again</template>")
-    end
-
-    it "prepares a hidden message for a failed replace" do
-      expect(subject).to have_test_selector("ai-text-transform-pane-apply-failed", visible: :hidden)
+    it "keeps no second copy of the raw markdown" do
+      expect(subject).to have_no_css("template", visible: :all)
     end
   end
 

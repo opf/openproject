@@ -26,12 +26,12 @@ de:
         select: Dateien auswählen
         select_all: Alle auswählen
         selection:
-          none: Select files to link
-          one: Link %{count} file
-          other: Link %{count} files
+          none: Dateien zum Verlinken auswählen
+          one: "%{count} Datei verknüpfen"
+          other: "%{count} Dateien verknüpfen"
         success_create:
-          one: Successfully created %{count} file link.
-          other: Successfully created %{count} file links.
+          one: "%{count} Dateiverknüpfung erfolgreich erstellt."
+          other: "%{count} Dateiverknüpfungen erfolgreich erstellt."
         tooltip:
           not_found: Diese Datei ist nicht verfügbar.
           not_logged_in: Bitte melden Sie sich im Speicher an, um auf diese Datei zuzugreifen.

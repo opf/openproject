@@ -25,24 +25,30 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import '@openproject/primer-view-components/app/components/primer/alpha/tool_tip.js';
+import type { MockInstance } from 'vitest';
 import { fireEvent, waitFor, within } from '@testing-library/dom';
+import type AnchoredPositionElement from '@openproject/primer-view-components/app/components/primer/anchored_position';
+import { userEvent } from 'vitest/browser';
 import { States } from 'core-app/core/states/states.service';
+import { WorkPackageViewOrderService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-order.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { WorkPackageViewHierarchiesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-hierarchy.service';
+import { WorkPackageViewHierarchyIdentationService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-hierarchy-indentation.service';
 import { WorkPackageContextMenuHelperService } from 'core-app/features/work-packages/components/wp-table/context-menu-helper/wp-context-menu-helper.service';
-import { OPContextMenuService } from 'core-app/shared/components/op-context-menu/op-context-menu.service';
+import { QUERY_SORT_BY_DESC } from 'core-app/features/hal/resources/query-sort-by-resource';
+import { OpActionMenuService } from 'core-app/shared/components/op-context-menu/action-menu/op-action-menu.service';
 import { WorkPackageTableContextMenu } from 'core-app/shared/components/op-context-menu/wp-context-menu/wp-table-context-menu.directive';
-import { registerContextMenu } from 'core-app/shared/components/op-context-menu/testing/register-context-menu';
 import { buildTable, TableHarness, type TableHarnessOptions } from '../../testing/table-harness';
 import { wpOccurrenceKey } from '../../rendered-occurrence-ledger';
-import { headerRowKey, totalsRowKey } from '../state/keyboard/navigable-rows';
+import { headerRowKey, totalsRowKey } from '../../row-keys';
 import { navigableCells } from '../state/keyboard/roving-tabindex';
 import { uiStateLinkClass } from '../../builders/ui-state-link-builder';
 
 describe('Context menu entry', () => {
   let harness:TableHarness;
   let menuTargets:string[][];
-  let opened:ReturnType<typeof vi.spyOn>;
+  let opened:MockInstance<OpActionMenuService['show']>;
 
   const mount = async (options:Partial<TableHarnessOptions> = {}, expanded:[string, string][] = []) => {
     harness = buildTable({
@@ -59,7 +65,7 @@ describe('Context menu entry', () => {
         menuTargets.push(workPackages.map((wp) => wp.id!));
         return [];
       });
-    opened = vi.spyOn(harness.injector.get(OPContextMenuService), 'show');
+    opened = vi.spyOn(harness.injector.get(OpActionMenuService), 'show').mockImplementation(() => undefined);
   };
 
   beforeEach(() => mount());
@@ -71,6 +77,117 @@ describe('Context menu entry', () => {
     { key: 'F10', shiftKey: true, altKey: true },
   );
 
+  it('renders known table actions as Octicons and preserves custom visuals', () => {
+    vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions').mockReturnValue([
+      { key: 'delete' },
+      { key: 'log_costs', icon: 'icon-budget' },
+      { key: 'relation-precedes' },
+      { key: 'custom', icon: 'icon-custom' },
+    ]);
+
+    fireEvent.contextMenu(harness.row('1'));
+
+    expect(opened.mock.calls[0][0].locals.items).toEqual(expect.arrayContaining([
+      expect.objectContaining({ octicon: 'op-view-split' }),
+      expect.objectContaining({ octicon: 'trash' }),
+      expect.objectContaining({ octicon: 'op-budget' }),
+      expect.objectContaining({ octicon: 'package-dependents' }),
+      expect.objectContaining({ icon: 'icon-custom', octicon: undefined }),
+    ]));
+  });
+
+  it('separates the action groups with dividers and marks deletion as dangerous', () => {
+    vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions').mockReturnValue([
+      { key: 'copy_link_to_clipboard', text: 'Copy link to clipboard' },
+      { key: 'log_time', text: 'Log time' },
+      { key: 'change_project', text: 'Move to another project' },
+      { key: 'generate_pdf', text: 'Generate PDF' },
+      { key: 'delete', text: 'Delete' },
+    ]);
+
+    fireEvent.contextMenu(harness.row('1'));
+
+    const items = opened.mock.calls[0][0].locals.items;
+
+    expect(items.slice(2).map((item) => (item.divider ? '---' : item.linkText))).toEqual([
+      'Copy link to clipboard',
+      '---',
+      'Log time',
+      '---',
+      'Move to another project',
+      '---',
+      'Generate PDF',
+      '---',
+      'Delete',
+    ]);
+    expect(items.filter((item) => item.scheme === 'danger').map((item) => item.linkText)).toEqual(['Delete']);
+  });
+
+  it('groups moving and duplicating apart from relations', () => {
+    vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions').mockReturnValue([
+      { key: 'change_project', text: 'Move to another project' },
+      { key: 'duplicate', text: 'Duplicate' },
+      { key: 'copy_to_other_project', text: 'Duplicate in another project' },
+      { key: 'relation-new-child', text: 'Create new child' },
+      { key: 'relation-precedes', text: 'Add predecessor' },
+      { key: 'relation-follows', text: 'Add successor' },
+      { key: 'hierarchy-outdent', text: 'Outdent hierarchy' },
+      { key: 'hierarchy-indent', text: 'Indent hierarchy' },
+      { key: 'relations', text: 'Show relations' },
+      { key: 'some_plugin_action', text: 'Plugin action' },
+    ]);
+
+    fireEvent.contextMenu(harness.row('1'));
+
+    const items = opened.mock.calls[0][0].locals.items;
+
+    expect(items.slice(3).map((item) => (item.divider ? '---' : item.linkText))).toEqual([
+      'Move to another project',
+      'Duplicate',
+      'Duplicate in another project',
+      '---',
+      'Create new child',
+      'Add predecessor',
+      'Add successor',
+      'Outdent hierarchy',
+      'Indent hierarchy',
+      'Show relations',
+      'Plugin action',
+    ]);
+  });
+
+  it('puts bulk edit in its own group outside manual sorting', () => {
+    vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions').mockReturnValue([
+      { key: 'edit', text: 'Bulk edit' },
+      { key: 'move', text: 'Bulk change of project' },
+      { key: 'copy', text: 'Bulk duplicate' },
+      { key: 'delete', text: 'Bulk delete' },
+    ]);
+    harness.click('1');
+    harness.click('2', { shiftKey: true });
+
+    fireEvent.contextMenu(harness.row('2'));
+
+    const items = opened.mock.calls[0][0].locals.items;
+
+    expect(items.map((item) => (item.divider ? '---' : item.linkText))).toEqual([
+      'Bulk edit', '---', 'Bulk change of project', 'Bulk duplicate', '---', 'Bulk delete',
+    ]);
+  });
+
+  it('uses the duplicate Octicon for the bulk copy action', () => {
+    vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions')
+      .mockReturnValue([{ key: 'copy', text: 'Bulk duplicate' }]);
+    harness.click('1');
+    harness.click('2', { shiftKey: true });
+
+    fireEvent.contextMenu(harness.row('2'));
+
+    expect(opened.mock.calls[0][0].locals.items).toContainEqual(
+      expect.objectContaining({ linkText: 'Bulk duplicate', octicon: 'duplicate' }),
+    );
+  });
+
   it('selects an unselected row and opens the menu for it alone', () => {
     harness.click('2');
 
@@ -79,6 +196,52 @@ describe('Context menu entry', () => {
     expect(harness.selection.getSelectedWorkPackageIds()).toEqual(['1']);
     expect(harness.focus.focusedWorkPackage).toBe('2');
     expect(opened).toHaveBeenCalledTimes(1);
+    expect(menuTargets).toEqual([['1']]);
+  });
+
+  it.each(['touch', 'pen'])('leaves a held %s context menu native through release', (pointerType) => {
+    harness.click('2');
+    const row = harness.row('1');
+    fireEvent.pointerDown(row, { pointerType, buttons: 1 });
+
+    expect(fireEvent.contextMenu(row, { buttons: 0 })).toBe(true);
+    expect(opened).not.toHaveBeenCalled();
+
+    fireEvent.pointerUp(row, { pointerType, buttons: 0 });
+
+    expect(opened).not.toHaveBeenCalled();
+    expect(harness.selection.getSelectedWorkPackageIds()).toEqual(['2']);
+  });
+
+  it('still opens by keyboard after touch input and consumes its companion event', () => {
+    const row = harness.row('1');
+    fireEvent.pointerDown(row, { pointerType: 'touch', buttons: 1 });
+    fireEvent.pointerUp(row, { pointerType: 'touch', buttons: 0 });
+
+    openFromKeyboard('1');
+
+    expect(opened).toHaveBeenCalledTimes(1);
+    expect(fireEvent.contextMenu(row)).toBe(false);
+    expect(opened).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens a mouse context menu after touch input', () => {
+    const row = harness.row('1');
+    fireEvent.pointerDown(row, { pointerType: 'touch', buttons: 1 });
+    fireEvent.pointerUp(row, { pointerType: 'touch', buttons: 0 });
+    fireEvent.pointerDown(row, { pointerType: 'mouse', buttons: 2 });
+
+    expect(fireEvent.contextMenu(row, { buttons: 2 })).toBe(false);
+    expect(opened).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens the menu for the row without selecting it when selection is disabled', async () => {
+    await harness.destroy();
+    await mount({ configuration: { contextMenuEnabled: true, selectionEnabled: false } });
+
+    expect(fireEvent.contextMenu(harness.row('1'))).toBe(false);
+
+    expect(harness.selection.getSelectedWorkPackageIds()).toEqual([]);
     expect(menuTargets).toEqual([['1']]);
   });
 
@@ -134,6 +297,162 @@ describe('Context menu entry', () => {
     expect(harness.selection.getSelectedWorkPackageIds()).toEqual(['2']);
   });
 
+  describe('Move actions', () => {
+    const menuItems = () => {
+      const call = opened.mock.lastCall;
+      if (!call) throw new Error('No menu was opened');
+      return call[0].locals.items;
+    };
+    const moveMenu = () => menuItems().find((item) => item.children && item.linkText === 'Move to position');
+    const moveItems = () => moveMenu()?.children ?? [];
+    const hasMoveSubmenu = () => moveMenu() !== undefined;
+
+    const dragAndDropTable = { contextMenuEnabled: true, dragAndDropEnabled: true };
+
+    beforeEach(async () => {
+      window.I18n.store({
+        en: {
+          js: {
+            button_move_to_position: 'Move to position',
+            label_sort_highest: 'Move to top',
+            label_sort_higher: 'Move up',
+            label_sort_lower: 'Move down',
+            label_sort_lowest: 'Move to bottom',
+          },
+        },
+      });
+      await harness.destroy();
+      await mount({ manualSort: true, configuration: dragAndDropTable });
+    });
+
+    it('offers the move group for one work package', () => {
+      openFromKeyboard('2');
+
+      expect(hasMoveSubmenu()).toBe(true);
+      expect(moveItems().map((item) => item.linkText)).toEqual(['Move to top', 'Move up', 'Move down', 'Move to bottom']);
+      expect(moveItems().map((item) => item.disabled)).toEqual([false, false, false, false]);
+    });
+
+    it('puts Move to position first in the move group', () => {
+      vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions').mockReturnValue([
+        { key: 'change_project', text: 'Move to another project' },
+        { key: 'relation-new-child', text: 'Create new child' },
+        { key: 'hierarchy-indent', text: 'Indent hierarchy' },
+      ]);
+
+      openFromKeyboard('2');
+
+      const labels = menuItems().map((item) => (item.divider ? '---' : item.linkText));
+      expect(labels.slice(labels.indexOf('---') + 1)).toEqual([
+        'Move to position', 'Move to another project', '---', 'Create new child', 'Indent hierarchy',
+      ]);
+    });
+
+    it('disables the edge actions on the first row', () => {
+      openFromKeyboard('1');
+
+      expect(moveItems().map((item) => [item.linkText, item.disabled])).toEqual([
+        ['Move to top', true],
+        ['Move up', true],
+        ['Move down', false],
+        ['Move to bottom', false],
+      ]);
+    });
+
+    it('also offers the group from a right click', () => {
+      fireEvent.contextMenu(harness.row('3'));
+
+      expect(moveItems().map((item) => [item.linkText, item.disabled])).toEqual([
+        ['Move to top', false],
+        ['Move up', false],
+        ['Move down', true],
+        ['Move to bottom', true],
+      ]);
+    });
+
+    it('orders the bulk menu as edit, then moves, then delete', () => {
+      vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions').mockReturnValue([
+        { key: 'edit', text: 'Bulk edit' },
+        { key: 'move', text: 'Bulk change of project' },
+        { key: 'copy', text: 'Bulk duplicate' },
+        { key: 'delete', text: 'Bulk delete' },
+      ]);
+      harness.click('1');
+      harness.click('2', { shiftKey: true });
+
+      openFromKeyboard('2');
+
+      expect(menuItems().map((item) => (item.divider ? '---' : item.linkText))).toEqual([
+        'Bulk edit', '---', 'Move to position', 'Bulk change of project', 'Bulk duplicate', '---', 'Bulk delete',
+      ]);
+    });
+
+    it('offers the bulk move submenu with selection-wide edges', () => {
+      harness.click('1');
+      harness.click('2', { shiftKey: true });
+
+      openFromKeyboard('2');
+
+      expect(moveItems().map((item) => item.disabled)).toEqual([true, true, false, false]);
+    });
+
+    it('offers no move group outside manual sorting', async () => {
+      await harness.destroy();
+      await mount({ manualSort: false, configuration: dragAndDropTable });
+
+      openFromKeyboard('2');
+
+      expect(hasMoveSubmenu()).toBe(false);
+    });
+
+    it('offers no move group in a descending manual sort', async () => {
+      await harness.destroy();
+      await mount({ manualSort: true, manualSortDirection: QUERY_SORT_BY_DESC, configuration: dragAndDropTable });
+
+      openFromKeyboard('2');
+
+      expect(hasMoveSubmenu()).toBe(false);
+    });
+
+    it('offers no move group when the table has drag and drop disabled', async () => {
+      await harness.destroy();
+      await mount({ manualSort: true, configuration: { contextMenuEnabled: true } });
+
+      openFromKeyboard('2');
+
+      expect(hasMoveSubmenu()).toBe(false);
+      expect(moveItems()).toEqual([]);
+    });
+
+    it('moves the row from the menu', async () => {
+      openFromKeyboard('2');
+
+      expect(moveItems()[2].onClick!(new MouseEvent('click'))).toBe(true);
+
+      await vi.waitFor(() => expect(harness.table.rowMover!.movableDirections(['2'])).toEqual(new Set(['top', 'up'])));
+    });
+
+    it('disables every move while a move is pending', async () => {
+      const service = harness.injector.get(WorkPackageViewOrderService);
+      let release!:() => void;
+      const gate = new Promise<void>((resolve) => { release = resolve; });
+      const original = service.prepareMove.bind(service);
+      const prepareMove = vi.spyOn(service, 'prepareMove').mockImplementation(async (...args) => {
+        const prepared = await original(...args);
+        return { ...prepared, persist: async () => { await gate; await prepared.persist(); } };
+      });
+      harness.table.rowMover!.move(['1'], 'down');
+      await vi.waitFor(() => expect(prepareMove).toHaveBeenCalled());
+
+      openFromKeyboard('2');
+
+      expect(moveItems().map((item) => item.disabled)).toEqual([true, true, true, true]);
+      const rendered = harness.nextRender();
+      release();
+      await rendered;
+    });
+  });
+
   describe('with a relation row', () => {
     beforeEach(async () => {
       await harness.destroy();
@@ -154,10 +473,35 @@ describe('Context menu entry', () => {
   });
 });
 
+describe('Context menu origin during a row-control walk', () => {
+  it('returns Escape to the walk origin row', async () => {
+    const harness = buildTable({
+      workPackages: [{ id: '1' }],
+      productionMarkup: true,
+      configuration: { contextMenuEnabled: true },
+    });
+    await harness.render();
+    const link = document.createElement('a');
+    link.href = '#';
+    navigableCells(harness.row('1'))[0].append(link);
+    harness.table.keyboardNavigation.focusPosition({ key: wpOccurrenceKey('1'), cell: null, desiredColumn: null });
+    await userEvent.tab();
+    const menu = new WorkPackageTableContextMenu(harness.injector, '1', link, {}, harness.table);
+    const menuButton = document.body.appendChild(document.createElement('button'));
+    menuButton.focus();
+    menuButton.remove();
+
+    menu.onClose(true, 'escape');
+
+    expect(harness.row('1')).toHaveFocus();
+    await harness.destroy();
+  });
+});
+
 describe('Context menu entry from the actions column button', () => {
   let harness:TableHarness;
   let menuTargets:string[][];
-  let opened:ReturnType<typeof vi.spyOn>;
+  let opened:MockInstance<OpActionMenuService['show']>;
 
   beforeEach(async () => {
     harness = buildTable({
@@ -172,13 +516,13 @@ describe('Context menu entry from the actions column button', () => {
         menuTargets.push(workPackages.map((wp) => wp.id!));
         return [];
       });
-    opened = vi.spyOn(harness.injector.get(OPContextMenuService), 'show');
+    opened = vi.spyOn(harness.injector.get(OpActionMenuService), 'show').mockImplementation(() => undefined);
   });
 
   afterEach(() => harness.destroy());
 
   const menuButton = (workPackageId:string) => within(harness.row(workPackageId))
-    .getByRole('link', { name: 'js.label_open_context_menu' });
+    .getByRole('button', { name: 'js.label_open_context_menu' });
 
   it('selects an unselected row and opens the menu for it alone', () => {
     harness.click('2');
@@ -199,17 +543,30 @@ describe('Context menu entry from the actions column button', () => {
     expect(harness.selection.getSelectedWorkPackageIds()).toEqual(['1', '2']);
     expect(menuTargets).toEqual([['1', '2']]);
   });
+
+  it('hides the focused button tooltip before the menu takes focus', async () => {
+    const button = menuButton('1');
+    const tooltip = within(harness.row('1')).getByRole('tooltip', { hidden: true });
+
+    button.focus();
+    await waitFor(() => expect(tooltip.matches(':popover-open')).toBe(true));
+
+    fireEvent.click(button);
+
+    expect(tooltip.matches(':popover-open')).toBe(false);
+    expect(opened).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('Context menu entry on the inline-create row', () => {
   let harness:TableHarness;
   let inlineCreateRow:HTMLTableRowElement;
-  let opened:ReturnType<typeof vi.spyOn>;
+  let opened:MockInstance<OpActionMenuService['show']>;
 
   const menuShortcut = { key: 'F10', shiftKey: true, altKey: true };
 
   const openSubjectEditor = async () => {
-    fireEvent.click(inlineCreateRow.querySelector<HTMLElement>('td.subject .inline-edit--display-field')!);
+    fireEvent.click(inlineCreateRow.querySelector<HTMLElement>(':scope > .wp-table--cell-td.subject .inline-edit--display-field')!);
     await waitFor(() => expect(within(inlineCreateRow).getByRole('textbox')).toHaveFocus());
 
     return within(inlineCreateRow).getByRole('textbox');
@@ -225,13 +582,13 @@ describe('Context menu entry on the inline-create row', () => {
     inlineCreateRow = harness.addInlineCreateRow();
     harness.click('2');
 
-    opened = vi.spyOn(harness.injector.get(OPContextMenuService), 'show');
+    opened = vi.spyOn(harness.injector.get(OpActionMenuService), 'show').mockImplementation(() => undefined);
   });
 
   afterEach(() => harness.destroy());
 
   it('opens no menu and keeps the selection on right-click of a cell', () => {
-    fireEvent.contextMenu(inlineCreateRow.querySelector('td.subject')!);
+    fireEvent.contextMenu(inlineCreateRow.querySelector(':scope > .wp-table--cell-td.subject')!);
 
     expect(opened).not.toHaveBeenCalled();
     expect(harness.selection.getSelectedWorkPackageIds()).toEqual(['2']);
@@ -271,7 +628,7 @@ describe('Context menu entry on the inline-create row', () => {
 describe('Context menu keyboard chords', () => {
   let harness:TableHarness;
   let menuTargets:string[][];
-  let opened:ReturnType<typeof vi.spyOn>;
+  let opened:MockInstance<OpActionMenuService['show']>;
   let clock:number;
 
   const newStatus = { href: '/api/v3/statuses/1' };
@@ -288,7 +645,7 @@ describe('Context menu keyboard chords', () => {
       workPackages: [{ id: '1' }, { id: '2' }, { id: '3' }],
       productionMarkup: true,
       ...options,
-      configuration: { contextMenuEnabled: true, keyboardNavigationEnabled: true, ...options.configuration },
+      configuration: { contextMenuEnabled: true, ...options.configuration },
     });
     await harness.render();
 
@@ -298,10 +655,10 @@ describe('Context menu keyboard chords', () => {
         menuTargets.push(workPackages.map((wp) => wp.id!));
         return [];
       });
-    opened = vi.spyOn(harness.injector.get(OPContextMenuService), 'show');
+    opened = vi.spyOn(harness.injector.get(OpActionMenuService), 'show').mockImplementation(() => undefined);
   };
 
-  const focusKey = (key:string) => harness.table.keyboardNavigation!
+  const focusKey = (key:string) => harness.table.keyboardNavigation
     .focusPosition({ key, cell: null, desiredColumn: null });
 
   const press = (chord:string, element:HTMLElement) => fireEvent.keyDown(element, chords[chord]);
@@ -330,7 +687,7 @@ describe('Context menu keyboard chords', () => {
 
     it('opens for the row of the focused cell', () => {
       focusKey(wpOccurrenceKey('2'));
-      const cell = harness.row('2').querySelector<HTMLElement>('td.subject')!;
+      const cell = harness.row('2').querySelector<HTMLElement>(':scope > .wp-table--cell-td.subject')!;
       cell.focus();
 
       press(chord, cell);
@@ -400,7 +757,7 @@ describe('Context menu keyboard chords', () => {
       const link = document.createElement('a');
       link.className = uiStateLinkClass;
       link.href = '#';
-      harness.row('1').querySelector('td.subject')!.append(link);
+      harness.row('1').querySelector(':scope > .wp-table--cell-td.subject')!.append(link);
       link.focus();
 
       Object.keys(chords).forEach((chord) => expect(press(chord, link)).toBe(true));
@@ -454,7 +811,7 @@ describe('Context menu keyboard chords', () => {
       fireEvent.contextMenu(harness.row('1'));
       expect(opened).toHaveBeenCalledTimes(1);
 
-      const cell = harness.row('2').querySelector<HTMLElement>('td.subject')!;
+      const cell = harness.row('2').querySelector<HTMLElement>(':scope > .wp-table--cell-td.subject')!;
       cell.focus();
       fireEvent.contextMenu(cell);
       expect(opened).toHaveBeenCalledTimes(2);
@@ -501,7 +858,7 @@ describe('Context menu keyboard chords', () => {
     beforeEach(() => mount({ editing: {} }));
 
     const openSubjectEditor = () => {
-      fireEvent.click(harness.row('1').querySelector<HTMLElement>('td.subject .inline-edit--display-field')!);
+      fireEvent.click(harness.row('1').querySelector<HTMLElement>(':scope > .wp-table--cell-td.subject .inline-edit--display-field')!);
       return within(harness.row('1')).findByRole('textbox');
     };
 
@@ -524,7 +881,7 @@ describe('Context menu keyboard chords', () => {
     it('still opens on right-click of a display cell', async () => {
       await openSubjectEditor();
 
-      fireEvent.contextMenu(harness.row('2').querySelector('td.subject')!);
+      fireEvent.contextMenu(harness.row('2').querySelector(':scope > .wp-table--cell-td.subject')!);
 
       expect(opened).toHaveBeenCalledTimes(1);
       expect(menuTargets).toEqual([['2']]);
@@ -538,67 +895,13 @@ describe('Context menu keyboard chords', () => {
       const element = document.createElement('span');
       element.contentEditable = 'false';
       element.tabIndex = -1;
-      harness.row('1').querySelector('td.subject')!.append(element);
+      harness.row('1').querySelector(':scope > .wp-table--cell-td.subject')!.append(element);
       element.focus();
 
       expect(press('Shift+F10', element)).toBe(false);
-      expect(fireEvent.contextMenu(harness.row('2').querySelector('td.subject')!.appendChild(element))).toBe(false);
+      expect(fireEvent.contextMenu(harness.row('2').querySelector(':scope > .wp-table--cell-td.subject')!.appendChild(element))).toBe(false);
 
       expect(menuTargets).toEqual([['1'], ['2']]);
-    });
-  });
-
-  describe('on a capability-off table', () => {
-    beforeEach(() => mount({ editing: {}, configuration: { keyboardNavigationEnabled: false } }));
-
-    const openSubjectEditor = () => {
-      fireEvent.click(harness.row('1').querySelector<HTMLElement>('td.subject .inline-edit--display-field')!);
-      return within(harness.row('1')).findByRole('textbox');
-    };
-
-    it('leaves Shift+F10 and Menu unhandled', () => {
-      harness.row('2').focus();
-
-      expect(press('Shift+F10', harness.row('2'))).toBe(true);
-      expect(press('Menu', harness.row('2'))).toBe(true);
-
-      expect(opened).not.toHaveBeenCalled();
-    });
-
-    it('opens on Shift+Alt+F10', () => {
-      harness.row('2').focus();
-
-      expect(press('Shift+Alt+F10', harness.row('2'))).toBe(false);
-
-      expect(menuTargets).toEqual([['2']]);
-    });
-
-    it('opens the row menu on Shift+Alt+F10 on the id link', () => {
-      const link = document.createElement('a');
-      link.className = uiStateLinkClass;
-      link.href = '#';
-      harness.row('1').querySelector('td.subject')!.append(link);
-      link.focus();
-
-      expect(press('Shift+Alt+F10', link)).toBe(false);
-
-      expect(menuTargets).toEqual([['1']]);
-    });
-
-    it('opens the row menu on Shift+Alt+F10 inside an open editor', async () => {
-      const input = await openSubjectEditor();
-
-      expect(press('Shift+Alt+F10', input)).toBe(false);
-
-      expect(menuTargets).toEqual([['1']]);
-    });
-
-    it('opens the row menu on right-click inside an open editor', async () => {
-      const input = await openSubjectEditor();
-
-      expect(fireEvent.contextMenu(input)).toBe(false);
-
-      expect(menuTargets).toEqual([['1']]);
     });
   });
 
@@ -627,10 +930,12 @@ describe('Context menu keyboard chords', () => {
   });
 });
 
+const menuElement = () => within(document.body).getAllByRole('menu', { hidden: true })[0];
+const firstMenuItem = () => within(menuElement()).getAllByRole('menuitem')[0];
+
 describe('Context menu focus return', () => {
   let harness:TableHarness;
-  let menu:OPContextMenuService;
-  let unregister:() => void;
+  let menu:OpActionMenuService;
   let action:() => void;
   let page:HTMLElement;
 
@@ -641,9 +946,8 @@ describe('Context menu focus return', () => {
       workPackages: [{ id: '1' }, { id: '2' }, { id: '3' }],
       columns: ['id', 'subject', 'status'],
       productionMarkup: true,
-      providers: [OPContextMenuService],
       ...options,
-      configuration: { contextMenuEnabled: true, keyboardNavigationEnabled: true, ...options.configuration },
+      configuration: { contextMenuEnabled: true, ...options.configuration },
     });
     await harness.render();
 
@@ -651,8 +955,7 @@ describe('Context menu focus return', () => {
     page.id = 'wrapper';
     page.textContent = 'Blank page';
     document.body.append(page);
-    menu = harness.injector.get(OPContextMenuService);
-    unregister = registerContextMenu(menu);
+    menu = harness.injector.get(OpActionMenuService);
     action = () => undefined;
     vi.spyOn(harness.injector.get(WorkPackageContextMenuHelperService), 'getPermittedActions')
       .mockReturnValue([{ key: 'test-action', text: 'Test action', link: '#' }]);
@@ -667,19 +970,19 @@ describe('Context menu focus return', () => {
     target.focus();
     fireEvent.keyDown(target, { key: 'F10', shiftKey: true });
     return waitFor(() => {
-      const item = document.querySelector<HTMLElement>('.op-context-menu--overlay .menu-item')!;
+      const item = firstMenuItem();
       expect(item).toHaveFocus();
       return item;
     });
   };
 
   const openOnCell = (workPackageId:string, index:number) => {
-    harness.table.keyboardNavigation!.focusPosition({ key: wpOccurrenceKey(workPackageId), cell: index, desiredColumn: index });
+    harness.table.keyboardNavigation.focusPosition({ key: wpOccurrenceKey(workPackageId), cell: index, desiredColumn: index });
     return openFromKeyboard(cellOf(workPackageId, index));
   };
 
   const clickAction = async () => {
-    const item = await waitFor(() => within(document.querySelector<HTMLElement>('.op-context-menu--overlay')!)
+    const item = await waitFor(() => within(menuElement())
       .getByRole('menuitem', { name: 'Test action' }));
     fireEvent.click(item);
   };
@@ -689,14 +992,86 @@ describe('Context menu focus return', () => {
     await nextFrame();
     await nextFrame();
     menu.close();
-    unregister();
     page.remove();
     vi.restoreAllMocks();
     await harness.destroy();
   });
 
-  describe('on a capability-on table', () => {
+  describe('after direct actions-link focus', () => {
+    beforeEach(() => mount({ configuration: { actionsColumnEnabled: true } }));
+
+    it.each([false, true])('keyboard activation and Escape return to the actions cell (row walk: %s)', async (walk) => {
+      harness.row('1').focus();
+      if (walk) {
+        await userEvent.tab();
+      }
+      const initialFocus = walk
+        ? within(harness.row('1')).getByRole('button', { name: 'js.label_open_context_menu' })
+        : harness.row('1');
+      expect(initialFocus).toHaveFocus();
+      const link = within(harness.row('2')).getByRole('button', { name: 'js.label_open_context_menu' });
+      const navigation = harness.table.keyboardNavigation;
+      const origin = navigation.positionOfCell(link)!;
+      link.focus();
+      expect(link).toHaveFocus();
+
+      await userEvent.keyboard('{Enter}');
+      await waitFor(() => expect(firstMenuItem()).toHaveFocus());
+      await userEvent.keyboard('{Escape}');
+
+      expect(menu.active).toBeNull();
+      expect(navigation.elementAt(origin)).toHaveFocus();
+    });
+
+    it('opens end-aligned on the actions button and marks it expanded', async () => {
+      const button = within(harness.row('2')).getByRole('button', { name: 'js.label_open_context_menu' });
+
+      fireEvent.click(button);
+      await waitFor(() => expect(firstMenuItem()).toHaveFocus());
+
+      const overlay = menuElement().closest<AnchoredPositionElement>('anchored-position')!;
+      expect(overlay.anchorElement).toBe(button);
+      expect(overlay).toHaveAttribute('align', 'end');
+      expect(button).toHaveAttribute('aria-expanded', 'true');
+    });
+
+    it('anchors a Shift+F10 menu to the focused actions cell, start-aligned', async () => {
+      const cell = navigableCells(harness.row('2')).at(-1)!;
+      const navigation = harness.table.keyboardNavigation;
+      navigation.focusPosition(navigation.positionOfCell(cell)!);
+      expect(cell).toHaveFocus();
+
+      fireEvent.keyDown(cell, { key: 'F10', shiftKey: true });
+      await waitFor(() => expect(firstMenuItem()).toHaveFocus());
+
+      const overlay = menuElement().closest<AnchoredPositionElement>('anchored-position')!;
+      expect(overlay.anchorElement).toBe(cell);
+      expect(overlay).toHaveAttribute('align', 'start');
+
+      fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+      await waitFor(() => expect(cell).toHaveFocus());
+    });
+  });
+
+  describe('in a flat list', () => {
     beforeEach(() => mount());
+
+    it('swallows the contextmenu event Shift+F10 sends to the focused menu item', async () => {
+      const item = await openFromKeyboard(harness.row('2'));
+
+      expect(fireEvent.contextMenu(item)).toBe(false);
+      expect(menu.active).not.toBeNull();
+    });
+
+    it('opens a pointer menu from an icon inside a cell', async () => {
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      cellOf('2', 1).append(icon);
+
+      fireEvent.contextMenu(icon, { clientX: 10, clientY: 10 });
+
+      const item = await waitFor(() => within(menuElement()).getByRole('menuitem', { name: 'Test action' }));
+      expect(item).toBeInTheDocument();
+    });
 
     it('row menu: an action that re-renders the row returns focus to the origin cell, not the body', async () => {
       action = () => harness.table.refreshRows(resource('2'));
@@ -709,7 +1084,7 @@ describe('Context menu focus return', () => {
     });
 
     it('Escape close returns to a row origin', async () => {
-      harness.table.keyboardNavigation!.focusPosition({ key: wpOccurrenceKey('2'), cell: null, desiredColumn: null });
+      harness.table.keyboardNavigation.focusPosition({ key: wpOccurrenceKey('2'), cell: null, desiredColumn: null });
       await openFromKeyboard(harness.row('2'));
 
       fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
@@ -726,9 +1101,19 @@ describe('Context menu focus return', () => {
       expect(cellOf('2', 1)).toHaveFocus();
     });
 
+    it('a scroll-away close returns to the cell origin without scrolling it back into view', async () => {
+      await openOnCell('2', 1);
+      const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView');
+
+      menu.close('scroll');
+
+      expect(cellOf('2', 1)).toHaveFocus();
+      expect(scrollIntoView).not.toHaveBeenCalled();
+    });
+
     it('Escape immediately after opening closes the menu, returns focus and keeps the selection', async () => {
       harness.click('2');
-      harness.table.keyboardNavigation!.focusPosition({ key: wpOccurrenceKey('2'), cell: 1, desiredColumn: 1 });
+      harness.table.keyboardNavigation.focusPosition({ key: wpOccurrenceKey('2'), cell: 1, desiredColumn: 1 });
       fireEvent.keyDown(cellOf('2', 1), { key: 'F10', shiftKey: true });
 
       fireEvent.keyDown(cellOf('2', 1), { key: 'Escape' });
@@ -737,30 +1122,28 @@ describe('Context menu focus return', () => {
       await nextFrame();
       await nextFrame();
       await nextFrame();
-      expect(document.querySelector('.op-context-menu--overlay .menu-item')).toBeNull();
+      expect(within(document.body).queryByRole('menu', { hidden: true })).toBeNull();
       expect(cellOf('2', 1)).toHaveFocus();
       expect(harness.selection.getSelectedWorkPackageIds()).toEqual(['2']);
     });
 
     it('a click outside closes a right-click menu without pulling focus into the table', async () => {
       fireEvent.contextMenu(cellOf('2', 1));
-      await waitFor(() => expect(document.querySelector('.op-context-menu--overlay .menu-item')).toHaveFocus());
+      await waitFor(() => expect(firstMenuItem()).toHaveFocus());
 
-      fireEvent.click(page);
+      fireEvent.pointerDown(page);
 
       expect(menu.active).toBeNull();
       expect(document.body).toHaveFocus();
     });
 
-    it('a scroll closes a keyboard-opened menu without moving focus or scrolling', async () => {
-      await openOnCell('2', 1);
-      const scrolled = vi.spyOn(Element.prototype, 'scrollIntoView');
+    it('a scroll keeps a keyboard-opened menu open with focus inside it', async () => {
+      const item = await openOnCell('2', 1);
 
       fireEvent.scroll(page);
 
-      expect(menu.active).toBeNull();
-      expect(document.body).toHaveFocus();
-      expect(scrolled).not.toHaveBeenCalled();
+      expect(menu.active).not.toBeNull();
+      expect(item).toHaveFocus();
     });
 
     it('origin row removed by the action: focus lands on the reconciled neighbor', async () => {
@@ -807,7 +1190,7 @@ describe('Context menu focus return', () => {
 
       await harness.destroy();
 
-      expect(() => menu.close(true)).not.toThrow();
+      expect(() => menu.close()).not.toThrow();
       expect(menu.active).toBeNull();
       expect(document.body).toHaveFocus();
     });
@@ -823,15 +1206,15 @@ describe('Context menu focus return', () => {
         window.addEventListener('error', collect);
         const shown = vi.spyOn(menu, 'show');
         try {
-          harness.table.keyboardNavigation!.focusPosition({ key: wpOccurrenceKey('2'), cell: 1, desiredColumn: 1 });
+          harness.table.keyboardNavigation.focusPosition({ key: wpOccurrenceKey('2'), cell: 1, desiredColumn: 1 });
           cellOf('2', 1).focus();
 
           fireEvent.keyDown(cellOf('2', 1), chord);
           fireEvent.keyDown(cellOf('2', 1), { ...chord, repeat: true });
 
-          await waitFor(() => expect(document.querySelector('.op-context-menu--overlay .menu-item')).toHaveFocus());
+          await waitFor(() => expect(firstMenuItem()).toHaveFocus());
           expect(shown).toHaveBeenCalledTimes(1);
-          expect(document.querySelectorAll('.op-context-menu--overlay .dropdown')).toHaveLength(1);
+          expect(document.querySelectorAll('op-action-menu')).toHaveLength(1);
           expect(errors).toEqual([]);
         } finally {
           window.removeEventListener('error', collect);
@@ -855,7 +1238,7 @@ describe('Context menu focus return', () => {
       };
 
       it('opens a bare same-row contextmenu after an Escape close', async () => {
-        harness.table.keyboardNavigation!.focusPosition({ key: wpOccurrenceKey('2'), cell: null, desiredColumn: null });
+        harness.table.keyboardNavigation.focusPosition({ key: wpOccurrenceKey('2'), cell: null, desiredColumn: null });
         await openFromKeyboard(harness.row('2'));
         fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
 
@@ -866,7 +1249,7 @@ describe('Context menu focus return', () => {
       });
 
       it('opens a bare same-row contextmenu after an action close', async () => {
-        harness.table.keyboardNavigation!.focusPosition({ key: wpOccurrenceKey('2'), cell: null, desiredColumn: null });
+        harness.table.keyboardNavigation.focusPosition({ key: wpOccurrenceKey('2'), cell: null, desiredColumn: null });
         await openFromKeyboard(harness.row('2'));
         await clickAction();
 
@@ -878,7 +1261,7 @@ describe('Context menu focus return', () => {
 
       it('still swallows the companion of a keyboard open that replaces an open menu', async () => {
         fireEvent.contextMenu(cellOf('1', 1));
-        await waitFor(() => expect(document.querySelector('.op-context-menu--overlay .menu-item')).toHaveFocus());
+        await waitFor(() => expect(firstMenuItem()).toHaveFocus());
 
         fireEvent.keyDown(harness.row('2'), { key: 'F10', shiftKey: true });
 
@@ -915,26 +1298,92 @@ describe('Context menu focus return', () => {
       await waitFor(() => expect(harness.row('1')).toHaveFocus());
     });
   });
+});
 
-  describe('on a capability-off table', () => {
-    beforeEach(() => mount({ productionMarkup: false, configuration: { keyboardNavigationEnabled: false } }));
+describe('Context menu hierarchy actions', () => {
+  let harness:TableHarness;
+  let operation:{ resolve:() => void, reject:(reason:Error) => void };
+  let menu:WorkPackageTableContextMenu;
+  let container:HTMLElement;
+  let menuItem:HTMLButtonElement;
+  const indentation = { indent: vi.fn(), outdent: vi.fn() };
+  const rowPosition = { key: wpOccurrenceKey('1'), cell: null, desiredColumn: null };
 
-    it('menu close behaves as before: an action leaves focus alone, Escape focuses the trigger', async () => {
-      const openByRightClick = () => {
-        fireEvent.contextMenu(harness.row('2'));
-        return waitFor(() => expect(document.querySelector('.op-context-menu--overlay .menu-item')).toHaveFocus());
-      };
-      await openByRightClick();
-      await clickAction();
-
-      expect(document.body).toHaveFocus();
-
-      await openByRightClick();
-      fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
-
-      expect(harness.table.keyboardNavigation).toBeNull();
-      expect(menu.active).toBeNull();
-      expect(harness.row('2')).toHaveFocus();
+  beforeEach(async () => {
+    harness = buildTable({
+      workPackages: [{ id: '1' }, { id: '2' }],
+      productionMarkup: true,
+      configuration: { contextMenuEnabled: true },
+      providers: [{ provide: WorkPackageViewHierarchyIdentationService, useValue: indentation }],
     });
+    await harness.render();
+    container = harness.table.scrollContainer;
+    harness.table.keyboardNavigation.focusPosition(rowPosition);
+    menu = new WorkPackageTableContextMenu(harness.injector, '1', harness.row('1'), {}, harness.table);
+    menuItem = document.body.appendChild(document.createElement('button'));
+    menuItem.focus();
+
+    // As in the app: the view makes the table inert for as long as the published operation runs,
+    // and the service hands its caller a promise that settles after that one.
+    const running = () => {
+      const published = new Promise<void>((resolve, reject) => {
+        operation = { resolve, reject };
+      });
+      const release = () => { container.inert = false; };
+      container.inert = true;
+      void published.then(release, release);
+      return published.then(() => undefined);
+    };
+    indentation.indent.mockImplementation(running);
+    indentation.outdent.mockImplementation(running);
+  });
+
+  afterEach(() => harness.destroy());
+
+  // Choosing an item runs its action and then closes the menu, which removes the focused item.
+  const choose = (key:string) => {
+    menu.triggerContextMenuAction({ key });
+    menu.onClose(true, 'action');
+    menuItem.remove();
+  };
+
+  it.each(['hierarchy-indent', 'hierarchy-outdent'])('returns focus to the row once %s has finished', async (key) => {
+    choose(key);
+    expect(harness.row('1')).not.toHaveFocus();
+
+    operation.resolve();
+
+    await waitFor(() => expect(harness.row('1')).toHaveFocus());
+  });
+
+  it('returns focus to the row when the change fails', async () => {
+    choose('hierarchy-indent');
+    expect(harness.row('1')).not.toHaveFocus();
+
+    operation.reject(new Error('conflict'));
+
+    await waitFor(() => expect(harness.row('1')).toHaveFocus());
+  });
+
+  it('leaves focus where the user moved it outside the table', async () => {
+    const elsewhere = document.body.appendChild(document.createElement('button'));
+    choose('hierarchy-indent');
+    elsewhere.focus();
+
+    operation.resolve();
+    await waitFor(() => expect(container.inert).toBe(false));
+
+    expect(elsewhere).toHaveFocus();
+    elsewhere.remove();
+  });
+
+  it('does nothing once the table is gone', async () => {
+    choose('hierarchy-indent');
+    await harness.destroy();
+
+    operation.resolve();
+    await waitFor(() => expect(container.inert).toBe(false));
+
+    expect(harness.row('1')).not.toHaveFocus();
   });
 });

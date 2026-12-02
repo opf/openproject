@@ -46,7 +46,7 @@ ko:
   documents:
     active_editors: 활성 편집자
     active_editors_count:
-      other: "%{count} active editors"
+      other: 활성 편집자 %{count}명
     admin:
       collaboration_settings:
         banner:
@@ -78,6 +78,12 @@ ko:
         primary_action: 실시간 공동 작업 활성화
         success: 실시간 공동 작업이 활성화되었습니다.
     button_add_type: 유형
+    collaboration_token:
+      errors:
+        collaboration_disabled: 실시간 협업이 활성화되어 있지 않습니다.
+        collaboration_token_not_allowed: 협업 토큰으로 인증된 요청은 협업 토큰을 요청할 수 없습니다.
+        invalid_previous_token: 이전 협업 토큰이 유효하지 않거나, 이미 철회되었거나, 이 문서 및 사용자에 속하지 않습니다.
+        not_collaborative: 이 문서는 실시간 협업을 지원하지 않습니다.
     delete_dialog:
       confirmation_message_html: 이렇게 하면 이 문서와 모든 첨부 파일이 영구적으로 삭제됩니다. 계속하시겠습니까?
       heading: 이 문서를 삭제하시겠습니까?

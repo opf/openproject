@@ -1,4 +1,4 @@
-import type { BlockNoteEditor, SideMenuExtension } from '@blocknote/core';
+import type { BlockNoteEditor } from '@blocknote/core';
 import { useSelectedBlocks } from '@blocknote/react';
 import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
@@ -13,12 +13,14 @@ import { BlockCard } from './BlockCard';
 import { UnavailableCard } from '../WorkPackage/UnavailableCard';
 import { WpOptionsPopover } from '../WorkPackage/OptionsPopover';
 import { PendingWorkPackagePopover } from '../WorkPackage/PendingWorkPackagePopover';
-import { defaultWpVariables, nonSelectableStyles } from '../WorkPackage/atoms';
+import { defaultWpVariables, hideBlockNoteSelectionOverlay, nonSelectableStyles } from '../WorkPackage/atoms';
 import { CHIP_STYLES } from '../WorkPackage/tokens';
 import { moveCursorAfterBlock } from '../../utils/cursor';
-import { hideSafariPhantomSelection, selectBlockNode } from '../../utils/selection';
+import { hideSafariPhantomSelection, isGapCursor, selectBlockNode } from '../../utils/selection';
 import { pendingBlockRegistry } from './pendingBlockRegistry';
 import { useSuppressFormattingToolbar } from '../../hooks/useSuppressFormattingToolbar';
+import { usePressOutside } from '../../hooks/usePressOutside';
+import { blockDragProps } from '../../utils/blockDrag';
 import { useTapActivation } from '../../utils/tapActivation';
 import { useOptionsHost } from '../../utils/optionsHost';
 import { isKeyboardClick, menuButtonProps } from '../../utils/a11y';
@@ -32,8 +34,9 @@ const Block = styled.div.attrs({ className: 'op-bn-extensions', 'data-testid': '
   background-color: ${({ $pending }) => ($pending ? 'transparent' : 'var(--op-chip-bg)')};
   ${nonSelectableStyles}
   border-radius: var(--bn-border-radius);
-  box-shadow: ${({ $selected }) => ($selected ? CHIP_STYLES.focusShadow : 'none')};
+  box-shadow: ${({ $selected, $pending }) => ($selected && !$pending ? CHIP_STYLES.focusShadow : 'none')};
   ${({ $pending }) => $pending && 'position: relative;'}
+  ${hideBlockNoteSelectionOverlay}
 `;
 
 const BlockCardWrapper = styled.div`
@@ -45,8 +48,6 @@ const UnavailableCardWrapper = styled(BlockCardWrapper)`
   display: block;
   cursor: pointer;
 `;
-
-type SideMenuInstance = NonNullable<ReturnType<ReturnType<typeof SideMenuExtension>>>;
 
 interface BlockProps {
   id:string;
@@ -68,12 +69,12 @@ export const BlockWorkPackageComponent = ({
   // The hook handles triggering re-renders when data arrives.
   useColors();
 
-  // BlockNote applies ProseMirror-selectednode (and its built-in outline CSS) only when ProseMirror creates a NodeSelection.
+  // BlockNote applies ProseMirror-selectednode (and its built-in highlight CSS) only when ProseMirror creates a NodeSelection.
   // When the cursor is in a paragraph above the WP block and the user clicks the block, ProseMirror resolves the click
   // as a TextSelection at the end of that paragraph rather than a NodeSelection on the block. The class is never applied
-  // and the outline never appears. So we set the outline ourselves.
+  // and the highlight never appears. So we draw the border ourselves and hide BlockNote's highlight on the block.
   const selectedBlocks = useSelectedBlocks(editor);
-  const isBlockSelected = selectedBlocks.some((b) => b.id === block.id);
+  const isBlockSelected = !isGapCursor(editor) && selectedBlocks.some((b) => b.id === block.id);
   const options = useOptionsMenu();
 
   useEffect(() => {
@@ -149,32 +150,7 @@ export const BlockWorkPackageComponent = ({
     if (restored?.id) editor.setTextCursorPosition(restored.id, 'end');
   };
 
-  // Delegate the drag to the same mechanism the side menu uses internally,
-  // so dragging the block directly behaves identically to dragging via the handle.
-  const handleBlockDragStart = (e:React.DragEvent) => {
-    const sideMenu = editor.extensions.get('sideMenu') as SideMenuInstance | undefined;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument
-    sideMenu?.blockDragStart(e.nativeEvent, block as any);
-  };
-
-  // Touch is listened for in its own right: a tap another element answers
-  // never becomes a mousedown.
-  const { isOpen: isOptionsOpen, close: closeOptions } = options;
-  useEffect(() => {
-    if (!isOptionsOpen) return;
-    const handlePressOutside = (e:Event) => {
-      const path = e.composedPath();
-      if (cardRef.current && !path.includes(cardRef.current)) {
-        closeOptions();
-      }
-    };
-    document.addEventListener('mousedown', handlePressOutside);
-    document.addEventListener('touchstart', handlePressOutside);
-    return () => {
-      document.removeEventListener('mousedown', handlePressOutside);
-      document.removeEventListener('touchstart', handlePressOutside);
-    };
-  }, [isOptionsOpen, closeOptions]);
+  usePressOutside(cardRef, options.isOpen, options.close);
 
   const handleConvertToInline = (size:InlineWpSize) => {
     if (!block.props.wpid) return;
@@ -215,7 +191,7 @@ export const BlockWorkPackageComponent = ({
   );
 
   return (
-    <Block ref={trackBlockElement} $pending={pendingMode !== undefined} $selected={isBlockSelected} data-selected={isBlockSelected || undefined} draggable="true" onDragStart={handleBlockDragStart}>
+    <Block ref={trackBlockElement} $pending={pendingMode !== undefined} $selected={isBlockSelected && Boolean(block.props.wpid)} data-selected={isBlockSelected || undefined} {...blockDragProps(editor, block.id)}>
       <div contentEditable={false}>
         {pendingMode && blockEl && (
           <PendingWorkPackagePopover

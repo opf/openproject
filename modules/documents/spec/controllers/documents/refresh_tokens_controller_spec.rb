@@ -29,7 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Documents::RefreshTokensController do
+RSpec.describe Documents::RefreshTokensController, with_settings: { real_time_text_collaboration_enabled: true } do
   let(:project) { create(:project) }
   let(:document) { create(:document, project:) }
   let(:user) { create(:user) }
@@ -101,6 +101,24 @@ RSpec.describe Documents::RefreshTokensController do
       end
     end
 
+    context "when the document is not collaborative" do
+      let(:document) { create(:document, project:, kind: :classic) }
+
+      before do
+        login_as(user)
+        create(:member, project:, user:, roles: [role])
+      end
+
+      it "returns unprocessable entity without creating a token" do
+        expect do
+          post :create, params: { project_id: project.id, document_id: document.id }
+        end.not_to change(Doorkeeper::AccessToken, :count)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.parsed_body["error"]).to eq(I18n.t("documents.collaboration_token.errors.not_collaborative"))
+      end
+    end
+
     context "when token generation fails" do
       before do
         login_as(user)
@@ -114,7 +132,7 @@ RSpec.describe Documents::RefreshTokensController do
       it "returns unprocessable entity" do
         post :create, params: { project_id: project.id, document_id: document.id }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         json = response.parsed_body
         expect(json).to have_key("error")
       end

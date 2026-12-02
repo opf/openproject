@@ -45,7 +45,8 @@ RSpec.describe "API v3 Time Entries resource",
     create(:user, member_with_permissions: { project => permissions }, preferences: { time_zone: "Europe/Berlin" })
   end
   let(:japanese_user) do
-    create(:user, member_with_permissions: { project => [:view_project] }, preferences: { time_zone: "Asia/Tokyo" })
+    create(:user, member_with_permissions: { project => %i[view_project view_work_packages] },
+                  preferences: { time_zone: "Asia/Tokyo" })
   end
 
   let(:path) { api_v3_paths.time_entries }
@@ -174,7 +175,7 @@ RSpec.describe "API v3 Time Entries resource",
         expect { post path, parameters.to_json }
           .not_to change(TimeEntry, :count)
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body)
           .to be_json_eql("is invalid.".to_json)
           .at_path("message")
@@ -201,7 +202,7 @@ RSpec.describe "API v3 Time Entries resource",
         expect { post path, parameters.to_json }
           .not_to change(TimeEntry, :count)
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body)
           .to be_json_eql("urn:openproject-org:api:v3:errors:ResourceTypeMismatch".to_json)
           .at_path("errorIdentifier")
@@ -234,7 +235,7 @@ RSpec.describe "API v3 Time Entries resource",
           it "responds with 422 and explains the custom field error" do
             post path, parameters.to_json
 
-            expect(response).to have_http_status(:unprocessable_entity)
+            expect(response).to have_http_status(:unprocessable_content)
 
             expect(response.body)
               .to be_json_eql("Department can't be blank.".to_json)
@@ -252,7 +253,7 @@ RSpec.describe "API v3 Time Entries resource",
           it "responds with 422 and explains the custom field error" do
             post path, parameters.to_json
 
-            expect(response).to have_http_status(:unprocessable_entity)
+            expect(response).to have_http_status(:unprocessable_content)
 
             expect(response.body)
               .to be_json_eql("Department can't be blank.".to_json)

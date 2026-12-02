@@ -35,8 +35,6 @@ module AI
       include ResultPaneHelpers
 
       RESIZE_HANDLES = {
-        "left" => :"op-resizer-vertical-lines",
-        "right" => :"op-resizer-vertical-lines",
         "bottom-left" => :"op-resizer-bottom-right",
         "bottom-right" => :"op-resizer-bottom-right"
       }.freeze
@@ -50,12 +48,35 @@ module AI
 
       attr_reader :pane
 
+      def error_banner
+        return unless pane.run
+
+        render(Primer::BaseComponent.new(tag: :div, hidden: true, mb: 3, role: :alert, classes: "op-ai-result-pane--error",
+                                         test_selector: "ai-text-transform-pane-error",
+                                         data: target(:error))) do
+          render(Primer::Alpha::Banner.new(scheme: :danger)) do
+            render(Primer::Beta::Text.new(tag: :span, data: target(:errorMessage)))
+          end
+        end
+      end
+
       def wrapper_data
         {
           test_selector: "ai-text-transform-result",
           controller: STIMULUS_CONTROLLER,
+          keep_open_on_submit: true,
           ai_text_transform_pane_close_form_value: CLOSE_FORM_ID,
-          **action(close: "keydown.esc", keepInViewport: "resize@window", closeSubmitted: "turbo:submit-end")
+          ai_text_transform_pane_editor_gone_value: label(:editor_gone),
+          ai_text_transform_pane_selection_gone_value: label(:selection_gone),
+          ai_text_transform_pane_request_failed_value: label(:request_failed),
+          **action(close: "keydown.esc",
+                   keepInViewport: "resize@window",
+                   submitStarted: "turbo:submit-start",
+                   submitEnded: "turbo:submit-end",
+                   rememberFocus: "turbo:before-stream-render@document",
+                   accepted: "#{AI::TextTransformPanesController::ACCEPTED_EVENT}@document",
+                   applied: "#{APPLIED_EVENT}@window",
+                   abandon: "pagehide@window")
         }
       end
     end

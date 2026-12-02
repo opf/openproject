@@ -72,8 +72,8 @@ RSpec.shared_context "with jira project import data" do
     Import::JiraCreateProjectWorkPackagesJob.perform_now(jira_import.id, jira_project.id)
   end
 
-  def create_work_package_attachments
-    Import::JiraCreateProjectWorkPackageAttachmentsJob.perform_now(jira_import.id, jira_project.id)
+  def download_work_package_attachments
+    Import::JiraDownloadProjectWorkPackageAttachmentsJob.perform_now(jira_import.id, jira_project.id)
   end
 
   def create_parent_child_relations
@@ -84,6 +84,10 @@ RSpec.shared_context "with jira project import data" do
     Import::JiraCreateProjectTimeEntriesJob.perform_now(jira_import.id, jira_project.id)
   end
 
+  def create_relations
+    Import::JiraCreateRelationsJob.perform_now(jira_import.id, jira_project.id)
+  end
+
   # Runs every per-project stage of the import in the order Import::JiraStagedImportJob enqueues them.
   def import_project
     create_project_role
@@ -91,8 +95,21 @@ RSpec.shared_context "with jira project import data" do
     create_project
     create_work_packages
     create_parent_child_relations
-    create_work_package_attachments
+    create_relations
+    download_work_package_attachments
     create_time_entries
+  end
+
+  def with_query_cache(&) = ActiveRecord::Base.cache(&)
+
+  # Runs the block right before this job takes the lock, as if another job did it concurrently
+  # through its own database connection.
+  def as_concurrent_job(locked_class, &)
+    allow(OpenProject::Mutex).to receive(:with_advisory_lock)
+      .and_wrap_original do |original, resource_class, *args, **options, &block|
+      ActiveRecord::Base.uncached(dirties: false, &) if resource_class == locked_class
+      original.call(resource_class, *args, **options, &block)
+    end
   end
 end
 

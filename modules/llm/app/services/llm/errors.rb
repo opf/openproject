@@ -102,8 +102,12 @@ module Llm
       case error
       when Llm::Errors::Error
         error
+      when RubyLLM::ConnectionError
+        from_transport(error.cause || error)
       when RubyLLM::Error, RubyLLM::ConfigurationError, RubyLLM::ModelNotFoundError
         from_ruby_llm(error)
+      when ->(e) { e.cause.is_a?(RubyLLM::Error) }
+        from_ruby_llm(error.cause)
       else
         from_transport(error)
       end
@@ -132,6 +136,8 @@ module Llm
 
     def from_transport(error)
       case error
+      when HTTPX::ServerSideRequestForgeryError
+        SsrfError.new("Host resolves to a blocked address")
       when Faraday::TimeoutError, Timeout::Error, Errno::ETIMEDOUT
         TimeoutError.new("Request timed out")
       when Faraday::SSLError, OpenSSL::SSL::SSLError

@@ -27,7 +27,7 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-# Wrapper for Cuprite's `page.driver.wait_for_network_idle`
+# Wrapper for Ferrum's `page.driver.browser.network.wait_for_idle`
 # Used to wait for Network traffic to become idle, helping
 # in specs where AJAX requests are performed by angular components.
 # This is especially helpful as it doesn't depend on DOM elements
@@ -35,7 +35,7 @@
 # requested data is done being fetched.
 def wait_for_network_idle(...)
   if using_cuprite?
-    page.driver.wait_for_network_idle(...)
+    page.driver.browser.network.wait_for_idle(...)
   else
     warn_about_cuprite_helper_misuse(:wait_for_network_idle)
   end
@@ -45,7 +45,7 @@ end
 # for the page to be reloaded after some triggering action.
 def wait_for_reload(...)
   if using_cuprite?
-    page.driver.wait_for_reload(...)
+    page.driver.browser.wait_for_reload(...)
   else
     warn_about_cuprite_helper_misuse(:wait_for_reload)
   end
@@ -58,6 +58,33 @@ def warn_about_cuprite_helper_misuse(method_name)
   stack = caller(2)
   cause = [stack[0], stack.find { |line| line["_spec.rb:"] }].uniq.join(" … ")
   warn "#{method_name} used in spec not using cuprite (#{cause})"
+end
+
+# Holds the first browser request to `path` until the block continues it.
+# Yields a queue; `held.pop(timeout: ...)` returns the Ferrum request, and
+# `request.continue` releases it. Requests still queued when the block
+# ends are continued.
+def hold_requests(path)
+  held = Queue.new
+  holding = Concurrent::AtomicBoolean.new(true)
+  begin
+    browser = page.driver.browser
+    browser.network.intercept
+    browser.on(:request) { |request| hold_or_continue(request, path, holding, held) }
+    yield held
+  ensure
+    holding.make_false
+    held.pop(true).continue until held.empty?
+  end
+end
+
+def hold_or_continue(request, path, holding, held)
+  if holding.true? && URI(request.url).path == path
+    holding.make_false
+    held << request
+  else
+    request.continue
+  end
 end
 
 # Ferrum is yet support `fill_options` as a Hash
@@ -85,11 +112,11 @@ end
 def wait_for_request(url_pattern, method: "GET", wait: Capybara.default_max_wait_time)
   return yield unless using_cuprite?
 
-  page.driver.clear_network_traffic
+  page.driver.browser.network.clear(:traffic)
   result = yield
 
   page.document.synchronize(wait) do
-    requested = page.driver.network_traffic.any? do |exchange|
+    requested = page.driver.browser.network.traffic.any? do |exchange|
       exchange.finished? && exchange.request&.method == method && exchange.request.url.match?(url_pattern)
     end
     raise Capybara::ExpectationNotMet, "Expected a finished #{method} request to #{url_pattern.inspect}" unless requested

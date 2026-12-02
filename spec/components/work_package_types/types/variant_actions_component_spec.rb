@@ -92,29 +92,20 @@ RSpec.describe WorkPackageTypes::Types::VariantActionsComponent, type: :componen
     end
 
     describe "deleting" do
-      context "when no project applies the variant" do
-        it "deletes it directly, behind a confirmation" do
-          rendered_component
+      it "opens the deletion dialog instead of deleting straight away", :aggregate_failures do
+        rendered_component
+        link = page.find_link("Delete")
 
-          expect(page).to have_css(
-            "form[action='#{type_variant_path(type_id: root_type.id, id: variant.id)}'][data-turbo-confirm]"
-          )
-        end
+        expect(link[:href]).to eq deletion_dialog_type_variant_path(type_id: root_type.id, id: variant.id)
+        expect(link["data-controller"]).to eq("async-dialog")
       end
 
-      context "when projects apply the variant" do
-        before do
-          project = create(:project, types: [root_type])
-          project.project_types.find_by(type: root_type).update!(variant:)
-        end
+      it "forwards the list params to the deletion link, so the morph repaints the right list" do
+        render_inline(described_class.new(variant:, list_params: { list_context: "variants_tab", query: "hardware" }))
 
-        it "opens the migration dialog instead of deleting straight away", :aggregate_failures do
-          rendered_component
-          link = page.find_link(I18n.t(:button_delete))
-
-          expect(link[:href]).to eq deletion_dialog_type_variant_path(type_id: root_type.id, id: variant.id)
-          expect(link["data-controller"]).to eq("async-dialog")
-        end
+        expect(page.find_link("Delete")[:href])
+          .to eq deletion_dialog_type_variant_path(type_id: root_type.id, id: variant.id,
+                                                   list_context: "variants_tab", query: "hardware")
       end
     end
   end

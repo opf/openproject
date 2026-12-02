@@ -33,6 +33,8 @@ RSpec.describe "Notification center uses displayId when navigating to the work p
                :js,
                :with_cuprite,
                with_settings: { work_packages_identifier: "semantic" } do
+  include_context "with axe on Cuprite"
+
   # Classic mode is a behavioral no-op: the URL helpers and the
   # resolveRoutingId bridge both collapse to the numeric id when semantic
   # mode is off. Covering semantic-only where the bug actually manifests.
@@ -51,6 +53,7 @@ RSpec.describe "Notification center uses displayId when navigating to the work p
 
   let(:center) { Pages::Notifications::Center.new }
   let(:split_screen) { Pages::PrimerizedSplitWorkPackage.new(work_package) }
+  let(:html_title) { Components::HtmlTitle.new }
 
   current_user { recipient }
 
@@ -82,5 +85,24 @@ RSpec.describe "Notification center uses displayId when navigating to the work p
 
     expect(link[:href]).to include("/work_packages/#{semantic_id}")
     expect(link[:href]).not_to include("/work_packages/#{work_package.id}")
+  end
+
+  it "names the work package link by its identifier" do
+    semantic_id = work_package.reload.identifier
+    visit notifications_path
+
+    expect(page).to have_link(semantic_id, exact: true)
+    expect(page).to be_axe_clean.within(".op-ian-item--top-line")
+  end
+
+  it "shows the same html title as in classic mode when opening the split view" do
+    visit notifications_path
+    html_title.expect_first_segment "Notifications"
+
+    center.click_item(notification)
+    split_screen.expect_open
+    wait_for_network_idle
+
+    html_title.expect_first_segment work_package.to_fs(:caption)
   end
 end

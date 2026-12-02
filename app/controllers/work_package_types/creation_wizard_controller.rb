@@ -34,17 +34,32 @@ module WorkPackageTypes
     include ::WorkPackageTypes::ConfiguredInScope
     include ::WorkPackageTypes::VariantRoutes
     include OpTurbo::ComponentStream
+    include ::WorkPackageTypes::ProjectsTab::TableRefresh
+    include ::FormConfigurations::EditorRecords
 
     layout "no_menu"
 
     helper_method :adding_variant?
-    before_action :find_type, only: %i[show update]
-    before_action :find_variant, only: %i[show update]
+    before_action :find_type, only: %i[show update projects]
+    before_action :find_variant, only: %i[show update projects]
     before_action :set_current_step, only: %i[show update]
     before_action :set_back_url
-    before_action :set_started_form_configuration_id
+    before_action :set_started_ids
 
-    def show; end
+    def show
+      load_query if @current_step == :projects
+      reconcile_editor_records(wizard_variant.form_configuration) if editing_started_form?
+    end
+
+    # The projects step's filters ask for its table here rather than from the step's own address,
+    # which a Turbo form submission redirects to with the same turbo-stream Accept header.
+    def projects
+      return render_404 unless Wizard::Steps.available?(:projects, @variant)
+
+      load_query
+      update_via_turbo_stream(component: projects_table_component)
+      respond_with_turbo_streams
+    end
 
     def new # rubocop:disable Metrics/AbcSize
       if params[:type_id]
@@ -93,7 +108,7 @@ module WorkPackageTypes
         redirect_to_step Wizard::Steps.next_after(Wizard::Steps::FIRST_EDITABLE, @variant)
       else
         @current_step = Wizard::Steps::FIRST_EDITABLE
-        render :show, status: :unprocessable_entity
+        render :show, status: :unprocessable_content
       end
     end
 
@@ -123,6 +138,12 @@ module WorkPackageTypes
       ::FormConfiguration.find(started_id).destroy!
     end
 
+    def editing_started_form?
+      @current_step == :form_configuration &&
+        @started_form_configuration_id.present? &&
+        wizard_variant.form_configuration_id == @started_form_configuration_id
+    end
+
     def create_variant
       @type = ::Type.find(params.expect(:type_id))
       service_call = WorkPackageTypes::CreateVariantService
@@ -134,7 +155,7 @@ module WorkPackageTypes
         redirect_to_step Wizard::Steps.next_after(Wizard::Steps::FIRST_EDITABLE, @variant)
       else
         @current_step = Wizard::Steps::FIRST_EDITABLE
-        render :show, status: :unprocessable_entity
+        render :show, status: :unprocessable_content
       end
     end
 
@@ -148,7 +169,7 @@ module WorkPackageTypes
       if service_call.success?
         advance
       else
-        render :show, status: :unprocessable_entity
+        render :show, status: :unprocessable_content
       end
     end
 
@@ -160,7 +181,7 @@ module WorkPackageTypes
       if service_call.success?
         advance
       else
-        render :show, status: :unprocessable_entity
+        render :show, status: :unprocessable_content
       end
     end
 
@@ -178,13 +199,14 @@ module WorkPackageTypes
       if service_call.success?
         advance
       else
-        render :show, status: :unprocessable_entity
+        render :show, status: :unprocessable_content
       end
     end
 
     def update_form_configuration
       return advance if @variant.project_owned?
 
+      discard_abandoned(::FormConfiguration, @started_form_configuration_id)
       form = @variant.form_configuration
       return name_reference(form, ::FormConfigurations::UpdateService) if params[:form_configuration].present?
       return advance unless form&.used_by_one_variant?
@@ -195,12 +217,17 @@ module WorkPackageTypes
     def update_workflows
       return advance if @variant.project_owned?
 
+      discard_abandoned(::Workflow, @started_workflow_id)
       workflow = @variant.workflow
       return name_reference(workflow, ::Workflows::UpdateService) if params[:workflow].present?
       return advance unless workflow&.used_by_one_variant?
-      return render :show, status: :unprocessable_entity unless update_matrix.success?
+      return render :show, status: :unprocessable_content unless update_matrix.success?
 
       ask_for_name(workflow)
+    end
+
+    def discard_abandoned(model_class, started_id)
+      NamedReferences::DiscardStartedService.new(model_class:).call(started_id)
     end
 
     def ask_for_name(record)
@@ -211,7 +238,7 @@ module WorkPackageTypes
       service_call = service_class.new(user: current_user, model: record).call(**naming_params(record))
       return advance if service_call.success?
 
-      respond_with_dialog naming_dialog(service_call.result), status: :unprocessable_entity
+      respond_with_dialog naming_dialog(service_call.result), status: :unprocessable_content
     end
 
     def naming_dialog(record)
@@ -220,6 +247,7 @@ module WorkPackageTypes
       NamedReferences::NameDialogComponent.new(record:,
                                                model_class: record.class,
                                                ask_copy_source: false,
+                                               creating: true,
                                                url:)
     end
 
@@ -236,7 +264,8 @@ module WorkPackageTypes
       context = ::Workflows::MatrixContext.new(workflow: @variant.workflow,
                                                variant: @variant,
                                                tab: params[:tab],
-                                               role_ids: params[:role_ids])
+                                               role_ids: params[:role_ids],
+                                               wizard: true)
 
       ::Workflows::MatrixUpdateService
         .new(context:)
@@ -263,10 +292,17 @@ module WorkPackageTypes
       @back_url = RedirectPolicy.new(params[:back_url], hostname: request.host, default: nil).redirect_url
     end
 
-    def carried_params = { back_url: @back_url, started_form_configuration_id: @started_form_configuration_id }.compact
+    def carried_params
+      {
+        back_url: @back_url,
+        started_form_configuration_id: @started_form_configuration_id,
+        started_workflow_id: @started_workflow_id
+      }.compact
+    end
 
-    def set_started_form_configuration_id
-      @started_form_configuration_id = params[:started_form_configuration_id].presence&.to_i
+    def set_started_ids
+      @started_form_configuration_id = NamedReferences::DiscardStartedService.id_in(params, ::FormConfiguration)
+      @started_workflow_id = NamedReferences::DiscardStartedService.id_in(params, ::Workflow)
     end
 
     # @variant is the type itself while a type is being created until there is a variant to be used
@@ -275,6 +311,8 @@ module WorkPackageTypes
     end
 
     def adding_variant? = @variant.is_a?(TypeVariant) && !@variant.is_default_variant?
+
+    def wizard? = true
 
     def find_type
       @type = ::Type.find(params.expect(:type_id))
@@ -293,11 +331,11 @@ module WorkPackageTypes
     end
 
     def details_params
-      params.expect(type: %i[name color_id is_milestone is_in_roadmap allow_project_variants])
+      params.expect(type: %i[name description color_id is_milestone is_in_roadmap allow_project_variants])
     end
 
     def variant_details_params
-      params.expect(type_variant: [:variant_name])
+      params.expect(type_variant: %i[variant_name description])
     end
 
     # The owner is the project this was routed through, merged last so that it wins over anything

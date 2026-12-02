@@ -40,6 +40,10 @@ export class PathHelperService {
     return this.appBasePath;
   }
 
+  public aiTextTransformPanesPath() {
+    return `${this.staticBase}/ai/text_transform_panes`;
+  }
+
   public attachmentDownloadPath(attachmentIdentifier:string, slug:string|undefined) {
     const path = `${this.staticBase}/attachments/${attachmentIdentifier}`;
 
@@ -405,6 +409,12 @@ export class PathHelperService {
 
   public workPackagesBulkDuplicatePath() {
     return `${this.workPackagesBulkMovePath()}?copy=true`;
+  }
+
+  public workPackagesMoveDialogPath(ids:string[], backUrl?:string) {
+    const params = ids.map((id) => `ids[]=${encodeURIComponent(id)}`).join('&');
+    const backParam = backUrl ? `&back_url=${encodeURIComponent(backUrl)}` : '';
+    return `${this.workPackagesPath(null)}/move/dialog?${params}${backParam}`;
   }
 
   public workPackagesBulkDeletePath() {

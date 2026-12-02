@@ -30,6 +30,7 @@ import { States } from 'core-app/core/states/states.service';
 import { within } from '@testing-library/dom';
 import { buildTable, TableHarness } from '../../testing/table-harness';
 import { buildWorkPackage } from '../../testing/work-package-fixture';
+import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 
 describe('RelationsRenderPass', () => {
   let harness:TableHarness;
@@ -118,7 +119,6 @@ describe('RelationsRenderPass', () => {
         relations,
         columns,
         translations,
-        configuration: { keyboardNavigationEnabled: true },
       });
       harness.expand('1', 'follows');
 
@@ -135,7 +135,6 @@ describe('RelationsRenderPass', () => {
         relations,
         columns,
         translations,
-        configuration: { keyboardNavigationEnabled: true },
       });
       harness.expand('1', 'follows');
       await harness.render();
@@ -158,7 +157,6 @@ describe('RelationsRenderPass', () => {
         ],
         columns: ['id', 'subject', { id: 'follows', relationType: 'follows' }],
         translations,
-        configuration: { keyboardNavigationEnabled: true },
       });
       harness.expand('1', 'follows');
       harness.expand('2', 'follows');
@@ -177,7 +175,6 @@ describe('RelationsRenderPass', () => {
         relations: [{ from: '1', to: '2', type: 'follows', reverseType: 'precedes' }],
         columns: ['id', 'subject', { id: 'follows', relationType: 'follows' }, { id: 'blocks', relationType: 'blocks' }],
         translations,
-        configuration: { keyboardNavigationEnabled: true },
       });
       harness.expand('1', 'follows');
 
@@ -198,7 +195,6 @@ describe('RelationsRenderPass', () => {
         columns: ['id', 'subject', { id: 'follows', relationType: 'follows' }],
         showHierarchies: true,
         translations,
-        configuration: { keyboardNavigationEnabled: true },
       });
       harness.injector.get(WorkPackageViewHierarchiesService).collapse('1');
       harness.expand('1', 'follows');
@@ -209,19 +205,27 @@ describe('RelationsRenderPass', () => {
       expect(harness.row('1')).toHaveAttribute('aria-expanded', 'false');
     });
 
-    it('keeps the span indicator when keyboard navigation is off', async () => {
+    it('requests child targets again after a failed load', async () => {
+      const requireAll = vi.fn<(ids:string[]) => Promise<WorkPackageResource[]>>()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockImplementation(() => new Promise(() => undefined));
       harness = buildTable({
-        workPackages: [{ id: '1' }, { id: '2' }],
-        relations: [{ from: '1', to: '2', type: 'follows', reverseType: 'precedes' }],
-        columns: ['id', 'subject', { id: 'follows', relationType: 'follows' }],
+        workPackages: [{ id: '1', children: [{ id: '3' }] }],
+        columns: ['id', 'subject', { id: 'children', children: true }],
+        loadChildren: false,
         translations,
+        requireAll,
       });
-
+      harness.expand('1', 'children');
       await harness.render();
+      await new Promise((resolve) => { setTimeout(resolve, 0); });
 
-      const indicator = harness.row('1').querySelector('.wp-table--relation-indicator')!;
-      expect(indicator.tagName).toBe('SPAN');
-      expect(indicator).toHaveAttribute('aria-hidden', 'true');
+      const redrawn = harness.nextRender();
+      harness.table.redrawTable();
+      await redrawn;
+
+      expect(requireAll).toHaveBeenCalledTimes(2);
+      expect(requireAll).toHaveBeenNthCalledWith(2, ['3']);
     });
 
     it('redraws the expanded state once asynchronous child loading completes', async () => {
@@ -232,7 +236,6 @@ describe('RelationsRenderPass', () => {
         columns: ['id', 'subject', { id: 'children', children: true }],
         loadChildren: false,
         translations,
-        configuration: { keyboardNavigationEnabled: true },
         requireAll: async (ids) => {
           await loaded;
           return ids.map((id) => {

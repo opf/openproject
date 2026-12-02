@@ -50,8 +50,7 @@ RSpec.shared_examples "2FA forced registry" do
     expect(User.current).not_to eq(user)
   end
 
-  it "sets authenticated user" do
-    expect(session[:authenticated_user_force_2fa]).to be_truthy
+  it "keeps the authenticated user pending" do
     expect(session[:authenticated_user_id]).to eq user.id
   end
 

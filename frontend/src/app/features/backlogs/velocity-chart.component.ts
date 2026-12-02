@@ -29,19 +29,22 @@ import { ChangeDetectionStrategy, Component, Signal, computed, inject, input } f
 import { Chart, ChartData, ChartOptions, LegendItem, Plugin } from 'chart.js';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
-import { uniqueId } from 'lodash-es';
+import { TimezoneService } from 'core-app/core/datetime/timezone.service';
+import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2-charts';
+import { ChartDescriptionDirective } from 'core-app/shared/components/charts/description/chart-description.directive';
+import { ChartDescription } from 'core-app/shared/components/charts/description/chart-description';
 import AverageLinePlugin, { AVERAGE_LINE_DASH, isAverageLineVisible, toggleAverageLine } from './plugin.average-line';
 import { getCSSVariable } from 'core-app/shared/helpers/dom-helpers';
 
 interface VelocityChartData {
+  unit:'story_points'|'time';
   labels:string[];
   datasets:{ label:string, data:number[] }[];
   average:number|null;
   averageLabel:string;
   yAxisTitle:string;
   summary:string;
-  sprintColumnTitle:string;
 }
 
 const MAX_LABEL_LENGTH = 15;
@@ -56,20 +59,37 @@ function truncate(label:string):string {
 @Component({
   selector: 'op-velocity-chart',
   templateUrl: './velocity-chart.component.html',
-  imports: [BaseChartDirective],
+  imports: [BaseChartDirective, ChartDescriptionDirective],
   providers: [provideCharts(withDefaultRegisterables())],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VelocityChartComponent {
   readonly i18n = inject(I18nService);
+  readonly timezoneService = inject(TimezoneService);
+  readonly configurationService = inject(ConfigurationService);
   readonly chartData = input.required<string>();
 
   readonly plugins:Plugin<'bar'>[] = [ChartDataLabels, AverageLinePlugin];
 
-  readonly summaryId = uniqueId('op-velocity-chart-summary-');
-  readonly tableId = uniqueId('op-velocity-chart-table-');
-
   readonly parsedData:Signal<VelocityChartData> = computed(() => JSON.parse(this.chartData()) as VelocityChartData);
+
+  protected readonly description = computed<ChartDescription>(() => {
+    const { labels, datasets, summary } = this.parsedData();
+    const label = this.i18n.t('js.velocity_chart.chart_label');
+
+    return {
+      label,
+      summary,
+      table: {
+        caption: this.i18n.t('js.chart.description.caption', { label }),
+        columns: [this.i18n.t('js.velocity_chart.sprint_column'), ...datasets.map((dataset) => this.columnHeader(dataset.label))],
+        rows: labels.map((sprint, index) => ({
+          header: sprint,
+          cells: datasets.map((dataset) => this.formatValue(dataset.data[index])),
+        })),
+      },
+    };
+  });
 
   readonly barChartData:Signal<ChartData<'bar'>> = computed<ChartData<'bar'>>(() => {
     const { labels, datasets } = this.parsedData();
@@ -86,7 +106,7 @@ export class VelocityChartComponent {
   });
 
   readonly barChartOptions:Signal<ChartOptions<'bar'>> = computed<ChartOptions<'bar'>>(() => {
-    const { average, averageLabel, yAxisTitle } = this.parsedData();
+    const { unit, average, averageLabel, yAxisTitle } = this.parsedData();
     const fontColor = getCSSVariable('--body-font-color');
     const gridColor = getCSSVariable('--borderColor-muted');
     const averageColor = getCSSVariable('--fgColor-muted');
@@ -118,7 +138,12 @@ export class VelocityChartComponent {
           beginAtZero: true,
           grace: '10%',
           grid: { color: gridColor },
-          ticks: { color: fontColor, maxTicksLimit: 3 },
+          ticks: {
+            color: fontColor,
+            maxTicksLimit: 3,
+            stepSize: unit === 'time' ? this.configurationService.hoursPerDay() : undefined,
+            callback: (value) => this.formatValue(Number(value)),
+          },
           title: { display: true, text: yAxisTitle, color: fontColor },
         },
       },
@@ -152,14 +177,38 @@ export class VelocityChartComponent {
           },
           color: fontColor,
           font: { weight: 'bold' },
+          formatter: (value:number) => this.formatValue(value),
+        },
+        tooltip: {
+          callbacks: {
+            label: ({ dataset, parsed }) => `${dataset.label}: ${this.formatValue(parsed.y ?? 0)}`,
+          },
         },
         averageLine: average === null ? {} : {
           value: average,
-          label: average.toLocaleString(this.i18n.locale, { maximumFractionDigits: 1 }),
+          label: this.formatValue(average),
           color: averageColor,
           labelColor: fontColor,
         },
       },
     };
   });
+
+  private columnHeader(label:string):string {
+    if (this.parsedData().unit !== 'story_points') {
+      return label;
+    }
+
+    const unit = this.i18n.t('js.sprint_charts.unit.story_points');
+
+    return this.i18n.t('js.sprint_charts.column_with_unit', { label, unit });
+  }
+
+  formatValue(value:number):string {
+    if (this.parsedData().unit === 'time') {
+      return this.timezoneService.formattedChronicDurationFromHours(value);
+    }
+
+    return new Intl.NumberFormat(this.i18n.locale, { maximumFractionDigits: 2 }).format(value);
+  }
 }

@@ -124,18 +124,20 @@ RSpec.describe "authorization for BCF api",
     # While being logged in, the api can be accessed with the session
     visit("/api/bcf/2.1/projects/#{project.id}")
     expect(page)
-      .to have_content(JSON.dump({ project_id: project.id, name: project.name }))
+      .to have_text(JSON.dump({ project_id: project.id, name: project.name }))
 
     logout
 
-    page.driver.basic_authorize("foo", "bar")
+    page.driver.browser.network.authorize(user: "foo", password: "bar") do |request, _index, _total|
+      request.continue
+    end
 
     # While not being logged in and without a token, the api cannot be accessed
     visit("/api/bcf/2.1/projects/#{project.id}")
 
     # Cancel button of basic auth should have been chosen now
     expect(page)
-      .to have_content(JSON.dump({ message: "You need to be authenticated to access this resource." }))
+      .to have_text(JSON.dump({ message: "You need to be authenticated to access this resource." }))
 
     ## Without the access token, access is denied
     api_session = ActionDispatch::Integration::Session.new(Rails.application)

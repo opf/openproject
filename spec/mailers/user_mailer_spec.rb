@@ -295,7 +295,7 @@ RSpec.describe UserMailer do
     it_behaves_like "mail is sent" do
       it "includes the password" do
         expect(html_body)
-          .to have_content(pwd)
+          .to have_text(pwd)
       end
     end
   end
@@ -430,6 +430,16 @@ RSpec.describe UserMailer do
                         href: url)
       end
     end
+
+    context "with a translation containing quotes",
+            with_settings: { available_languages: %w[en fr] } do
+      let(:token) { build_stubbed(:invitation_token, user: build_stubbed(:invited_user, language: "fr")) }
+
+      it "keeps them as plain text in the text part" do
+        expect(deliveries.first.text_part.body.decoded)
+          .to include("N'hésitez pas")
+      end
+    end
   end
 
   describe "#news_added rendering a description that references a work package" do
@@ -474,7 +484,7 @@ RSpec.describe UserMailer do
   describe "layout rendering Setting.localized_emails_header through the static-HTML pipeline",
            with_settings: { work_packages_identifier: "semantic" } do
     shared_let(:persisted_project) { create(:project, identifier: "demo") }
-    shared_let(:persisted_recipient) { create(:admin) }
+    shared_let(:persisted_recipient) { create(:user) }
     shared_let(:referenced_wp) do
       create(:work_package, project: persisted_project, subject: "header-target").tap do |wp|
         wp.update_columns(identifier: "DEMO-1", sequence_number: 1)

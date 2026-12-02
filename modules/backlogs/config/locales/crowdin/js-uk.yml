@@ -23,10 +23,17 @@
 uk:
   js:
     backlogs:
+      action_menu:
+        menu_label:
+          one: Дії з пакетом робіт
+          few: Дії для %{count} вибраних пакетів робіт
+          many: Дії для %{count} вибраних пакетів робіт
+          other: Дії для %{count} вибраного пакета робіт
       announcements:
         batch_too_large: Неможливо перемістити всі пакети робіт (%{count}) одночасно. Максимальна кількість — %{max}.
         fallback_item_label: Пакет робіт
         fallback_list_name: інший список
+        menu_scope_changed: Набір вибраних пакетів робіт змінився. Відкрийте меню знову, перш ніж переміщувати пакети робіт.
         move_failed_check_position: Не вдалося перемістити. Перегляньте поточну позицію пакета робіт.
         move_failed_check_positions_batch:
           other: Не вдалося перемістити. Перегляньте поточні позиції пакетів робіт.
@@ -45,26 +52,46 @@ uk:
         not_selectable: Вибір залишився незмінним. Цей пакет робіт не впливає на порядок у цьому списку.
         range_blocked: Вибір залишився незмінним. Діапазон містить пакет робіт, що не впливає на порядок у цьому списку.
         range_restarted:
-          one: Could not extend the range. %{count} work package selected.
-          few: Could not extend the range. %{count} work packages selected.
-          many: Could not extend the range. %{count} work packages selected.
-          other: Could not extend the range. %{count} work packages selected.
+          one: Не вдалося розширити діапазон вибору. Вибрано %{count} пакет робіт.
+          few: Не вдалося розширити діапазон вибору. Вибрано %{count} пакети робіт.
+          many: Не вдалося розширити діапазон вибору. Вибрано %{count} пакетів робіт.
+          other: Не вдалося розширити діапазон вибору. Вибрано %{count} пакета робіт.
         range_unavailable: Вибір залишився незмінним. Щоб вибрати потрібний діапазон, розгорніть цей список.
         selected:
-          one: "%{count} work package selected."
-          few: "%{count} work packages selected."
-          many: "%{count} work packages selected."
-          other: "%{count} work packages selected."
+          one: Вибрано %{count} пакет робіт.
+          few: Вибрано %{count} пакети робіт.
+          many: Вибрано %{count} пакетів робіт.
+          other: Вибрано %{count} пакета робіт.
     burndown_chart:
-      chart_day: 'Day %{day}: %{values}'
-      chart_label: Burndown chart
-      chart_summary: 'Burndown chart data: %{days}.'
-      chart_value: "%{label}: %{value}"
-      story_points: Story points
+      chart_label: Діаграма згорання завдань
+    burnup_chart:
+      chart_label: Діаграма виконаного й загального обсягу робіт
     created_resolved_chart:
-      work_packages: Work packages
+      chart_label: Діаграма створених і закритих пакетів робіт
+      work_packages: Пакети робіт
     sprint_charts:
-      non_working_day: Non-working day
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: 'Дані (%{label}): %{from} – %{to}. %{values}.'
+      description_value: "%{label}: %{value}"
+      non_working_day: Неробочий день
+      unit:
+        story_points: сторі-поінти
+      value_with_unit:
+        story_points:
+          one: "%{value} сторі-поінт"
+          few: "%{value} сторі-поінти"
+          many: "%{value} сторі-поінтів"
+          other: "%{value} сторі-поінта"
+      y_axis_title:
+        story_points: Сторі-поінти
+        time: Приблизний час
+    sprint_work_package_graph:
+      chart_label: Діаграма розподілу пакетів робіт за статусами
+      count_column: Пакети робіт
+      status_column: Статус
+    velocity_chart:
+      chart_label: Діаграма швидкості команди
+      sprint_column: Спринт
     work_packages:
       properties:
         storyPoints: Сторі-поінти

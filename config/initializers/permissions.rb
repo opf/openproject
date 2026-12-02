@@ -118,7 +118,10 @@ Rails.application.reloader.to_prepare do
                      require: :loggedin
 
       map.permission :view_project,
-                     { projects: %i[show list_row_menu] },
+                     {
+                       projects: %i[show list_row_menu],
+                       "projects/hover_card": %i[show]
+                     },
                      permissible_on: :project,
                      public: true
 
@@ -135,7 +138,7 @@ Rails.application.reloader.to_prepare do
                        "projects/settings/work_packages/internal_comments": %i[show update],
                        "projects/settings/creation_wizard": %i[show disable_dialog toggle refresh_submission_form
                                                                update_name_settings update_submission_settings
-                                                               update_artifact_export_settings
+                                                               update_artefact_export_settings
                                                                toggle_project_custom_field
                                                                disable_all_of_section enable_all_of_section],
                        "projects/settings/subitems": %i[show update],
@@ -191,7 +194,7 @@ Rails.application.reloader.to_prepare do
                      dependencies: :view_project
 
       map.permission :edit_project_phases,
-                     {},
+                     { "project_phases/status": :update },
                      permissible_on: :project,
                      require: :member,
                      dependencies: :view_project_phases,
@@ -417,7 +420,7 @@ Rails.application.reloader.to_prepare do
                      {
                        "projects/settings/work_packages": %i[show],
                        "projects/settings/work_packages/types": %i[index new create destroy],
-                       "projects/settings/work_packages/custom_fields": %i[show]
+                       "projects/settings/work_packages/custom_fields": %i[index]
                      },
                      permissible_on: :project,
                      require: :member
@@ -428,9 +431,10 @@ Rails.application.reloader.to_prepare do
                      {
                        "projects/settings/work_packages": %i[show],
                        "projects/settings/work_packages/types": %i[index],
-                       "projects/settings/work_packages/custom_fields": %i[show],
+                       "projects/settings/work_packages/custom_fields": %i[index],
                        "projects/settings/work_packages/types/switches": %i[new create],
                        "projects/settings/work_packages/types/switches/impacts": %i[create],
+                       "projects/settings/work_packages/types/switches/confirmations": %i[new],
                        "work_package_types/settings_tab": %i[index],
                        "work_package_types/variants": %i[destroy menu],
                        "work_package_types/creation_wizard": %i[new create show update],
@@ -448,6 +452,17 @@ Rails.application.reloader.to_prepare do
                        "work_package_types/configuration_independence": %i[dialog confirm switch],
                        "work_package_types/configuration_copies": %i[dialog confirm copy],
                        "workflows/matrix": %i[show]
+                     },
+                     permissible_on: :project,
+                     require: :member
+
+      wpt.permission :manage_work_package_custom_field_values,
+                     {
+                       "projects/settings/work_packages": %i[show],
+                       "projects/settings/work_packages/custom_fields": %i[index],
+                       "projects/settings/work_packages/custom_fields/values": %i[index new create edit update destroy
+                                                                                  toggle make_global deletion_dialog
+                                                                                  enable_all disable_all]
                      },
                      permissible_on: :project,
                      require: :member

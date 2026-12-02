@@ -5,7 +5,7 @@ import {
   metaTextColor,
   typeTextColor,
 } from '../../services/colors';
-import { linkToWorkPackage } from '../../services/openProjectApi';
+import { linkToWorkPackage } from '../../services/openProjectApi/workPackages';
 
 /* lets a line break between two meta parts that are each kept unbroken  */
 export const WRAP_OPPORTUNITY = '\u200B';
@@ -48,6 +48,15 @@ export const menuItemFocusStyles = css`
   }
 `;
 
+export const colorDotStyles = (size:string) => css<{ $color:string }>`
+  ${({ $color }) => defaultColorStyles($color)}
+  width: ${size};
+  height: ${size};
+  border-radius: 50%;
+  background: ${typeTextColor};
+  pointer-events: none;
+`;
+
 // The -webkit- prefix is not redundant: Safari (including iOS) implements only the prefixed
 // property and styled-components v6 no longer auto-prefixes, so unprefixed alone leaves the
 // chip text selectable there. Belongs on the container only: `user-select` is not inherited,
@@ -56,6 +65,14 @@ export const nonSelectableStyles = css`
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+`;
+
+// BlockNote's node selection overlay would show up as a second ring inside our own.
+export const hideBlockNoteSelectionOverlay = css`
+  .ProseMirror-selectednode > .bn-block-content > &::after,
+  .ProseMirror-selectednode:has(> .bn-inline-content-section > &)::after {
+    content: none;
+  }
 `;
 
 export const WorkPackageId = styled.span.attrs({

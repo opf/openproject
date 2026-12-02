@@ -61,7 +61,7 @@ zh-CN:
         item_2:
           name: BIM管理器
         item_3:
-          name: BIM Modelers
+          name: BIM 建模器
         item_4:
           name: 导入BIM协调器
         item_5:
@@ -519,17 +519,17 @@ zh-CN:
               description: 此类型在层次结构上是“冲突”和“请求”类型的父项，因此表示一般注释。
               children:
                 item_0:
-                  subject: Modeling initial BIM model
+                  subject: 构建初始 BIM 模型
                   description: |-
-                    # Goal
+                    #目标
 
-                    *   Modeling the initial BIM model
-                    *   Creating a BIM model for the whole project team
+                    *   构建初始 BIM 模型
+                    *   为整个项目团队创建 BIM 模型
 
-                    # Description
+                    ### 描述
 
-                    *   According to the gathered data from the customer, the initial model will be modeled
-                    *   The model shall be modeled according to the LOD Matrices and contain the information needed
+                    *   根据从客户收集的数据，将构建初始模型
+                    *   模型应根据 LOD 矩阵进行构建，并包含所需信息
                     *   ...
                 item_1:
                   subject: 初始、内部模型检查和修改
@@ -546,23 +546,23 @@ zh-CN:
                   subject: 提交初始 BIM 模型
                   description: 此类型在层次结构上是“冲突”和“请求”类型的父项，因此表示一般注释。
             item_4:
-              subject: Modeling, first cycle
+              subject: 建模，第一周期
               description: 此类型在层次结构上是“冲突”和“请求”类型的父项，因此表示一般注释。
               children:
                 item_0:
                   subject: 引用外部 BIM 模型
                   description: |-
-                    # Goal
+                    # 目标
 
-                    *   Having a foundation for developing the internal model/ offering answers
-                    *   Using the external model to develop the internal model
+                    *   为开发内部模型/提供解答奠定基础
+                    *   使用外部模型来开发内部模型
 
-                    # Description
+                    # 描述
 
-                    *   The external model will be referenced in the BIM platform, thus used for modeling the internal model
+                    *   将在 BIM 平台中引用外部模型，从而用于构建内部模型
                     *   ...
                 item_1:
-                  subject: Modeling the BIM model
+                  subject: 构建 BIM 模型
                   description: |-
                     # 目标
 
@@ -610,19 +610,19 @@ zh-CN:
                   subject: 完成协调，第一轮
                   description: 此类型在层次结构上是“冲突”和“请求”类型的父项，因此表示一般注释。
             item_6:
-              subject: Modeling & coordinating, second cycle
+              subject: 建模与协调，第二周期
               description: "## 目标\r\n\r\n*   …\r\n\r\n## 说明\r\n\r\n* \\  …"
             item_7:
-              subject: Modeling & coordinating, ... cycle
+              subject: 建模与协调，第 … 周期
               description: 此类型在层次结构上是“冲突”和“请求”类型的父项，因此表示一般注释。
             item_8:
-              subject: Modeling & coordinating, (n-th minus 1) cycle
+              subject: 建模与协调，第 (n-1) 周期
               description: "## 目标\r\n\r\n*   …\r\n\r\n## 说明\r\n\r\n* \\  …"
             item_9:
-              subject: Modeling & coordinating n-th cycle
+              subject: 建模与协调，第 n 周期
               description: 此类型在层次结构上是“冲突”和“请求”类型的父项，因此表示一般注释。
             item_10:
-              subject: Finishing modeling & coordinating, n-th cycle
+              subject: 完成建模与协调，第 n 周期
               description: 此类型在层次结构上是“冲突”和“请求”类型的父项，因此表示一般注释。
             item_11:
               subject: 在施工阶段使用模型

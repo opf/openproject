@@ -36,14 +36,13 @@ module Documents
     def create
       token_result = Documents::OAuth::TokenWithMetadataService.new(
         user: current_user,
-        document: @document,
-        project: @project
+        document: @document
       ).call
 
       if token_result.success?
         render json: token_result.result.slice(:encrypted_token, :expires_in_seconds), status: :ok
       else
-        render json: { error: token_result.message }, status: :unprocessable_entity
+        render json: { error: token_result.message }, status: :unprocessable_content
       end
     end
 

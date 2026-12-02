@@ -12,7 +12,12 @@ export const en = {
         'work package': "Arbeitspaket",
         'wp': "ap",
         'link': "verlinken",
-        'create': "erstellen"
+        'create': "erstellen",
+        'attribute': "Attribut"
+      },
+      'attribute': {
+        'title': "Arbeitspaket-Attribut einfügen",
+        'subtext': "Ein Attribut oder benutzerdefiniertes Feld eines Arbeitspakets einfügen"
       }
     },
     'formattingToolbar': {
@@ -75,20 +80,21 @@ export const en = {
     },
     'options': {
       'openInNewTab': "In neuer Registerkarte öffnen",
-      'open': "Öffnen",
+      'openWorkPackage': "{{id}} öffnen",
       'changeSize': "Größe ändern",
-      'changeSizeAriaLabel': 'Change size: {{size}}',
-      'menuAriaLabel': 'Options for work package {{id}}',
-      'selectedAnnouncement': '{{description}}. Press Enter to open its options.',
+      'changeSizeAriaLabel': "Größe ändern: {{size}}",
+      'menuAriaLabel': "Optionen für Arbeitspaket {{id}}",
+      'selectedAnnouncement': "{{description}}. Drücken Sie Enter um die Menüoptionen zu öffnen.",
       'remove': "Entfernen",
       'removeAriaLabel': "Arbeitspaket entfernen",
       'openAriaLabel': "Öffnen Sie das Arbeitspaket {{id}} in einer neuen Registerkarte",
       'inlineSizeLabel': "Inline Größe",
       'blockSizeLabel': "Blockgröße",
-      'chipAriaLabel': "Arbeitspaket {{id}}"
+      'chipAriaLabel': "Arbeitspaket {{id}}",
+      'idDash': "Bindestrich"
     },
     'preview': {
-      'showAriaLabel': 'Show details of work package {{id}}'
+      'showAriaLabel': "Details zum Arbeitspaket {{id}} anzeigen"
     },
     'sizes': {
       'xxs': {
@@ -121,6 +127,41 @@ export const en = {
     },
     'spinner': {
       'ariaLabel': "Lädt"
+    },
+    'workPackageAttribute': {
+      'missing': "{{attribute}} nicht verfügbar",
+      'yes': "Ja",
+      'no': "Nein",
+      'days_one': "{{count}} Tag",
+      'days_other': "{{count}} Tagen",
+      'display': {
+        'label': "Bezeichnung",
+        'value': "Wert",
+        'both': "Bezeichnung + Wert"
+      },
+      'options': {
+        'menuAriaLabel': "Optionen für {{attribute}} des Arbeitspakets {{id}}",
+        'removeAriaLabel': "Arbeitspaket-Attribut entfernen",
+        'selectedDescription': "{{attribute}} des Arbeitspakets {{id}}",
+        'selectedValueDescription': "{{attribute}} des Arbeitspakets {{id}}: {{value}}"
+      },
+      'dialog': {
+        'title': "Arbeitspaket-Attribut einfügen",
+        'workPackage': "Arbeitspaket",
+        'attribute': "Attribut",
+        'attributePlaceholder': "Wählen Sie ein Attribut…",
+        'attributeDisabled': "Wählen Sie zuerst ein Arbeitspaket",
+        'attributeLoading': "Attribute werden geladen…",
+        'attributeUnavailable': "Attribute nicht verfügbar",
+        'loadFailed': "Die Attribute von {{id}} konnten nicht geladen werden.",
+        'retry': "Bitte versuchen Sie es erneut",
+        'prefilled': "Mit Ihrer letzten Auswahl vorausgefüllt",
+        'notAvailable': "{{attribute}} ist nicht verfügbar für {{id}}. Bitte wählen Sie ein anderes Attribut.",
+        'show': "Ausgabe",
+        'preview': "Vorschau",
+        'previewEmpty': "Arbeitspaket und Attribut auswählen",
+        'insert': "Einfügen"
+      }
     }
   }
 };

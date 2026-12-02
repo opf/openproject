@@ -35,13 +35,14 @@ module ResourceAllocations
 
     main_column :resource, :work_package
 
-    attr_reader :project, :visible_work_package_ids
+    attr_reader :project, :visible_work_package_ids, :editable_ids
 
-    def initialize(project:, visible_work_package_ids: Set.new, **)
+    def initialize(project:, visible_work_package_ids:, editable_ids:, **)
       super(**)
 
       @project = project
       @visible_work_package_ids = visible_work_package_ids
+      @editable_ids = editable_ids
     end
 
     # The base derives the row class from the namespace; ours lives at the
@@ -56,9 +57,7 @@ module ResourceAllocations
 
     def has_actions? = true
 
-    # Scopes this table's column sizing (see assignment_table_component.sass)
-    # without touching the shared border-box grid defaults used by other tables.
-    def container_class = "op-staffing-list mb-4"
+    def container_class = "mb-4"
 
     def mobile_title
       I18n.t("resource_management.staffing.title")

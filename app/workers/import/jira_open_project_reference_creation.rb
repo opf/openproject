@@ -32,7 +32,7 @@ module Import
     private
 
     def create_reference!(op_leg:, jira_leg:, jira_import:, uses_existing:)
-      Import::JiraOpenProjectReference.upsert_all(
+      Import::JiraOpenProjectReference.insert_all(
         [
           { op_entity_id: op_leg.id,
             op_entity_class: op_leg.class.to_s,

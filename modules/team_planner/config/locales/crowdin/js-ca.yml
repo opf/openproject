@@ -2,17 +2,17 @@
 ca:
   js:
     team_planner:
-      add_assignee: Assignat a
+      add_assignee: Persona assignada
       add_existing: Afegir existent
       add_existing_title: Afegir paquets de treball existents
-      cannot_drag_here: Cannot move the work package due to permissions or editing restrictions.
+      cannot_drag_here: No es pot moure el paquet de treball a causa dels permisos o de restriccions d'edició.
       cannot_drag_to_non_working_day: Aquest paquet de treball no pot començar o acabar en un dia no laborable.
       create_label: Planificador d'equips
       create_title: Crea un nou planificador d'equips
       drag_here_to_remove: Arrossega aquí per eliminar l'usuari assignat i les dates d'inici i final.
-      eight_weeks: 8-week
-      four_weeks: 4-week
-      label_team_planner_plural: Planificadors d'equips
+      eight_weeks: 8 setmanes
+      four_weeks: 4 setmanes
+      label_team_planner_plural: Planificadors d'equip
       modify:
         errors:
           fallback: Aquest paquet de treball no pot ser editat.
