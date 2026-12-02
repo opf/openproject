@@ -27,7 +27,7 @@ Take a look at our release video showing the most important features introduced 
 
 OpenProject introduces a configurable wizard for project initiation requests. The wizard can be enabled per template project.
 
-[See our documentation to learn how to use the automated project initiation request with OpenProject](../../user-guide/projects/project-initiation-request/).
+[See our documentation to learn how to use the automated project initiation request with OpenProject](../../../user-guide/projects/project-initiation-request/).
 
 #### Configurable project initiation wizard
 
@@ -94,7 +94,7 @@ The Attribute highlighting feature, previously available only as an Enterprise a
 
 Users can configure attribute highlighting in work package table views by opening the table configuration and selecting the **Highlighting** tab. Attributes such as Status, Priority, and Finish date can be highlighted inline or applied as full-row highlights based on attribute values. This makes key attributes visually distinguishable directly in the work package list without opening individual items.
 
-[Read more about attribute highlighting in our documentation](../../user-guide/work-packages/work-package-table-configuration/#attribute-highlighting).
+[Read more about attribute highlighting in our documentation](../../../user-guide/work-packages/work-package-table-configuration/#attribute-highlighting).
 
 Here's an example of highlighting work packages by priority:
 
@@ -108,7 +108,7 @@ With 17.1 OpenProject introduces an option to add a warning when accessing exter
 
 When users click on an external link, a confirmation dialog is displayed indicating that the link leads outside of OpenProject. This applies to links added by users, for example in descriptions, comments, or other text fields. In SaaS trial environments, external link handling is enforced to ensure that warnings for user-provided external links cannot be bypassed.
 
-[Read more about this warning on external links in our documentation](../../system-admin-guide/system-settings/external-links/).
+[Read more about this warning on external links in our documentation](../../../system-admin-guide/system-settings/external-links/).
 
 ![Warning in OpenProject: "You are about to leave OpenProject and visit an external website. Please be aware that external websites are not under our control and may have different privacy and security policies. Are you sure you want to proceed to the following external link?" with button "continue to external website"](openproject-17-1-warning-external-link.png)
 
@@ -124,7 +124,7 @@ This information is displayed in:
 - The tree view selector while selecting a value (work packages and projects).
 - The admin Items tab when editing the field, including the tree overview.
 
-[Read more about custom fields in OpenProject](../../system-admin-guide/custom-fields/).
+[Read more about custom fields in OpenProject](../../../system-admin-guide/custom-fields/).
 
 ![OpenProject administration for custom fields, example of "Bending factor" for different materials, each one displayed with a specific value in brackets, e.g. "Aluminium (0.4)".](openproject-17-1-custom-fields-values.jpg)
 
@@ -248,4 +248,4 @@ Last but not least, we are very grateful for our very engaged translation contri
 - [Haura Nabila Rinaldi](https://crowdin.com/profile/hauranblr), for a great number of translations into Indonesian.
 - [arnegronkjaer](https://crowdin.com/profile/arnegronkjaer), for a great number of translations into Danish.
 
-Would you like to help out with translations yourself? Then take a look at our [translation guide](../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
+Would you like to help out with translations yourself? Then take a look at our [translation guide](../../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!

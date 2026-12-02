@@ -57,11 +57,11 @@ Remaining work can be moved to the backlog or reassigned to another sprint, help
 
 ---
 
-[See our documentation to learn more about backlog and sprints with OpenProject](../../user-guide/backlogs-scrum/).
+[See our documentation to learn more about backlog and sprints with OpenProject](../../../user-guide/backlogs-scrum/).
 
 ### Action boards available in the Community edition
 
-With the improvements to agile planning features such as sprints and backlogs, boards play a central role in organizing and tracking work. To support this, [all action board types](../../user-guide/agile-boards/#choose-between-board-types) are now available in the Community edition.
+With the improvements to agile planning features such as sprints and backlogs, boards play a central role in organizing and tracking work. To support this, [all action board types](../../../user-guide/agile-boards/#choose-between-board-types) are now available in the Community edition.
 
 This extends the existing board functionality in the Community edition and allows teams to use a wider range of board configurations, such as Kanban or parent-child boards, without requiring an Enterprise plan.
 
@@ -69,7 +69,7 @@ This extends the existing board functionality in the Community edition and allow
 
 ### In-place editing of project attributes on the project overview page
 
-Project attributes on the project overview page ([Project home](../../user-guide/projects/project-home/)) can now be edited directly in place, without opening a separate dialog. This allows users to update project information more quickly and with fewer interruptions.
+Project attributes on the project overview page ([Project home](../../../user-guide/projects/project-home/)) can now be edited directly in place, without opening a separate dialog. This allows users to update project information more quickly and with fewer interruptions.
 
 Depending on the attribute type, changes can be applied immediately or confirmed within the field, providing a more streamlined and consistent editing experience.
 
@@ -79,11 +79,11 @@ Depending on the attribute type, changes can be applied immediately or confirmed
 
 [feature: meeting_templates ]
 
-Meeting templates, [introduced as an Enterprise add-on in OpenProject 17.2](../../release-notes/17-2-0/#reusable-meeting-templates-enterprise-add-on), can now be shared across projects, making it easier to reuse standardized agendas and structures. Depending on the configuration, templates can be made available within a project, across subprojects, or throughout the entire instance.
+Meeting templates, [introduced as an Enterprise add-on in OpenProject 17.2](../17-2-0/#reusable-meeting-templates-enterprise-add-on), can now be shared across projects, making it easier to reuse standardized agendas and structures. Depending on the configuration, templates can be made available within a project, across subprojects, or throughout the entire instance.
 
 ![Meeting template in OpenProject 17.3 with the option to share – With only this project, with subprojects or with all projects](17-3-meeting-templates-share-highlighted.png)
 
-For more details, please refer to the [Meetings documentation](../../user-guide/meetings/meeting-features/meeting-templates/).
+For more details, please refer to the [Meetings documentation](../../../user-guide/meetings/meeting-features/meeting-templates/).
 
 ### Improved workflow configuration for administrators
 
@@ -95,11 +95,11 @@ When editing workflows, only relevant statuses are displayed, and role selection
 
 ![Example workflow for work package type task](17-3-workflows.png)
 
-[Read more about workflow management in our system admin guide](../../system-admin-guide/manage-work-packages/work-package-workflows).
+[Read more about workflow management in our system admin guide](../../../system-admin-guide/manage-work-packages/work-package-workflows).
 
 ### Improved handling of project identifiers
 
-[Project identifiers](../../glossary/#project-identifier) can now be easily changed without invalidating existing links. Previous identifiers remain valid and continue to redirect to the project.
+[Project identifiers](../../../glossary/#project-identifier) can now be easily changed without invalidating existing links. Previous identifiers remain valid and continue to redirect to the project.
 
 In addition, identifier handling has been improved when creating or copying projects, including automatic suggestions and updated validation. These improvements also apply to API-based project creation.
 
@@ -283,4 +283,4 @@ Last but not least, we are very grateful for our very engaged translation contri
 - [Mehmet Coşkun](https://crowdin.com/profile/mmehmet.ccoskun), for a great number of translations into Turkish.
 - [Liangzdz](https://crowdin.com/profile/Liangzdz), for a great number of translations into Chinese Simplified.
 
-Would you like to help out with translations yourself? Then take a look at our [translation guide](../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
+Would you like to help out with translations yourself? Then take a look at our [translation guide](../../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!

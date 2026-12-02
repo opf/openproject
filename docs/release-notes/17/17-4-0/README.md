@@ -36,7 +36,7 @@ We will continue to expand support for additional custom field types in future r
 
 ![Work package in OpenProject with imported custom fields from Jira](openproject-17-4-jira-migrator-custom-fields-work-package.png)
 
-See our documentation to learn more about [the OpenProject Jira Migrator](../../installation-and-operations/jira-migration/).
+See our documentation to learn more about [the OpenProject Jira Migrator](../../../installation-and-operations/jira-migration/).
 
 ### Backlog buckets in "Backlog and sprints" view
 
@@ -46,7 +46,7 @@ Work packages can be moved between buckets, sorted within each bucket, and adjus
 
 ![Overlay to create a new backlog bucket in OpenProject, user can enter backlog bucket name](openproject-17-4-backlog-bucket-create.png)
 
-[Learn more about Backlog and sprints with OpenProject](../../user-guide/backlogs-scrum/).
+[Learn more about Backlog and sprints with OpenProject](../../../user-guide/backlogs-scrum/).
 
 ### Backlog card draggable + one-click for side panel
 
@@ -69,7 +69,7 @@ You can now copy workflow settings from one role to other roles, using a dedicat
 
 ![Overlay in the OpenProject workflow settings: Copy workflow of "Task" to other roles, user can select multiple roles](openproject-17-4-workflow-copy-to-roles.png)
 
-[See our system admin guide to learn about work package workflows in OpenProject](../../system-admin-guide/manage-work-packages/work-package-workflows).
+[See our system admin guide to learn about work package workflows in OpenProject](../../../system-admin-guide/manage-work-packages/work-package-workflows).
 
 ### New widget for upcoming meetings on Project Overview and Home page
 
@@ -125,7 +125,7 @@ Guides to setting this for your installation method:
 
 - Docker-compose: Add `SECRET_KEY_BASE=<your-secret-key-base>` to your .env file. See [docker-compose](https://www.openproject.org/docs/installation-and-operations/installation/docker-compose/) for more information.
 
-- Docker All-in-One: Add `SECRET_KEY_BASE=<your-secret-key-base>` to your docker run call. See [docker](../../installation-and-operations/installation/docker/) for more information.
+- Docker All-in-One: Add `SECRET_KEY_BASE=<your-secret-key-base>` to your docker run call. See [docker](../../../installation-and-operations/installation/docker/) for more information.
 
 - Helm-charts: [Version 13.5.4](https://github.com/opf/helm-charts/releases/) and higher of the helm chart will automatically create a kubernetes secret using a random string.
 
@@ -302,4 +302,4 @@ Last but not least, we are very grateful for our very engaged translation contri
 - [NCAA](https://crowdin.com/profile/ncaa), for a great number of translations into Danish.
 - [Christophe Gesché](https://crowdin.com/profile/Moosh-be), for a great number of translations into French.
 
-Would you like to help out with translations yourself? Then take a look at our [translation guide](../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
+Would you like to help out with translations yourself? Then take a look at our [translation guide](../../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!

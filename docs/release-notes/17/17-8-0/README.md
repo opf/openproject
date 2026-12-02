@@ -28,7 +28,7 @@ Take a look at our release video showing the most important features introduced 
 
 ![AI assistant creating a work package in OpenProject with the MCP Server](openproject_ai_mcp_wp.gif)
 
-OpenProject 17.8 significantly extends the capabilities of the [MCP Server](../../system-admin-guide/ai/mcp-server/). AI assistants can now **create and update work packages directly in OpenProject**, instead of being limited to searching and reading project information.
+OpenProject 17.8 significantly extends the capabilities of the [MCP Server](../../../system-admin-guide/ai/mcp-server/). AI assistants can now **create and update work packages directly in OpenProject**, instead of being limited to searching and reading project information.
 
 The new `create_work_package` and `update_work_package` MCP tools follow the same permissions and business rules as the regular OpenProject UI and API. This includes required fields and `lock_version` checks for updates.
 
@@ -45,7 +45,7 @@ Internally, MCP tools and resources are now registered through a registry patter
 
 ### Display relations in the work package table now available in the Community edition
 
-**Displaying [work package relations](../../user-guide/work-packages/work-package-relations-hierarchies/) in the work package table is now available to all OpenProject users in the free Community edition**.
+**Displaying [work package relations](../../../user-guide/work-packages/work-package-relations-hierarchies/) in the work package table is now available to all OpenProject users in the free Community edition**.
 
 Displaying relations as columns in the work package table makes it easier to see how work packages are connected without having to open individual work packages.
 
@@ -68,7 +68,7 @@ Existing functionality such as roadmaps, version boards, bulk editing, project c
 
 For API clients, a new `targetVersions` property replaces the single-value `version` field. Integrations that manage version assignments should migrate to `targetVersions` BEFORE enabling multiple versions on the OpenProject instance.
 
-For more information about the change, migration options, and API compatibility, see the [multiple target versions documentation](../../system-admin-guide/manage-work-packages/versions-and-categories/#multiple-target-versions).
+For more information about the change, migration options, and API compatibility, see the [multiple target versions documentation](../../../system-admin-guide/manage-work-packages/versions-and-categories/#multiple-target-versions).
 
 OpenProject 17.8 also extends CKEditor's attribute value macros with a `singleline` and `multiline` layout argument. This allows multi-value attributes to be displayed either as a comma-separated line within a sentence or as a list.
 
@@ -92,12 +92,12 @@ All validations are disabled by default, so existing OpenProject behavior remain
 
 Project-specific overrides are not yet included and are planned as a future enhancement.
 
-For more information about recording time in OpenProject, see the [time tracking documentation](../../user-guide/time-and-costs/time-tracking/).
+For more information about recording time in OpenProject, see the [time tracking documentation](../../../user-guide/time-and-costs/time-tracking/).
 
 
 ### Backlogs and agile improvements
 
-OpenProject 17.8 brings several improvements to [Backlogs and sprints](../../user-guide/backlogs-scrum/).
+OpenProject 17.8 brings several improvements to [Backlogs and sprints](../../../user-guide/backlogs-scrum/).
 
 Users can now change **sprints and backlog buckets using bulk edit**, making it easier to reorganize multiple work packages at once.
 
@@ -112,7 +112,7 @@ When creating a new Scrum demo project, the default **Epic** and **User story** 
 
 ### Wiki improvements
 
-OpenProject 17.8 brings further improvements to [project wikis](../../user-guide/wiki/).
+OpenProject 17.8 brings further improvements to [project wikis](../../../user-guide/wiki/).
 
 The term **internal wiki** has been replaced with **project wiki** throughout the interface, making the distinction from external wiki integrations such as XWiki clearer. The project wiki provider is called OpenProject.
 
@@ -124,7 +124,7 @@ The **project wiki sidebar now makes it easier to navigate the wiki hierarchy**.
 
 
 
-The [create and edit page](../../user-guide/wiki/create-edit-wiki/) has been updated with a modernized user interface.
+The [create and edit page](../../../user-guide/wiki/create-edit-wiki/) has been updated with a modernized user interface.
 
 ![Creating a project wiki page with the updated interface](openproject_release_notes_17.8_wiki_create_page.png)
 
@@ -136,7 +136,7 @@ Finally, wiki link and creation macros, such as **Existing wiki page** and **New
 
 ### Milestones and sprints are displayed in the project timeline widget
 
-The **[Project timeline](../../user-guide/projects/project-home/)** widget on the project overview now provides a more complete picture of important project dates by displaying **milestones and sprints alongside project phases**.
+The **[Project timeline](../../../user-guide/projects/project-home/)** widget on the project overview now provides a more complete picture of important project dates by displaying **milestones and sprints alongside project phases**.
 
 ![Milestones and sprints displayed in the project timeline widget](openproject_release_notes_17.8_project_timeline_milestones_sprints.png)
 
@@ -161,7 +161,7 @@ The BlockNote editor extensions additionally support a separate `proxyUrl` along
 
 ### Meeting activity visible directly in work packages
 
-The connection between [meetings](../../user-guide/meetings/) and work packages is more visible.
+The connection between [meetings](../../../user-guide/meetings/) and work packages is more visible.
 
 The **Activity** tab of a work package now shows when the work package was **added to a meeting, removed from a meeting, moved between meetings, or discussed in a meeting**. This also applies to meeting templates and meeting series.
 
@@ -181,9 +181,9 @@ The **More actions** menus on the project Overview and under *Project settings �
 
 The authentication setting controlling who can create projects now includes a note explaining that users may be able to see project identifiers.
 
-The page for creating a new two-factor authentication device during an enforced 2FA login has also been updated to the modern Primer-based interface. For more information, see the [two-factor authentication (2FA) documentation](../../system-admin-guide/authentication/two-factor-authentication/).
+The page for creating a new two-factor authentication device during an enforced 2FA login has also been updated to the modern Primer-based interface. For more information, see the [two-factor authentication (2FA) documentation](../../../system-admin-guide/authentication/two-factor-authentication/).
 
-[Workflow configuration](../../system-admin-guide/manage-work-packages/work-package-workflows/) has moved directly into the work package type settings under **Administration → Work packages → Types → Workflows**, bringing type-specific configuration together in one place. The workflow interface has been updated as well: **Default transitions**, **User is author**, and **User is assignee** can now be selected from a dropdown alongside the role selection.
+[Workflow configuration](../../../system-admin-guide/manage-work-packages/work-package-workflows/) has moved directly into the work package type settings under **Administration → Work packages → Types → Workflows**, bringing type-specific configuration together in one place. The workflow interface has been updated as well: **Default transitions**, **User is author**, and **User is assignee** can now be selected from a dropdown alongside the role selection.
 
 ## Important updates and breaking changes
 
@@ -313,4 +313,4 @@ Last but not least, we are very grateful for our very engaged translation contri
 - [Narek Selvinazyan](https://crowdin.com/profile/narek.selvinazyan), for translations into Armenian,
 - [Amir Zalaghi](https://crowdin.com/profile/zalaghi) for translations to Persian.
 
-Would you like to help out with translations yourself? Then take a look at our [translation guide](../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
+Would you like to help out with translations yourself? Then take a look at our [translation guide](../../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!

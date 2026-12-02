@@ -19,7 +19,7 @@ In these Release Notes, we will give an overview of important feature changes. A
 
 OpenProject 17.9 makes it easier to turn ideas and planning documents into actionable work: **work packages can now be created directly from the Documents module**, either with a slash command or from selected text.
 
-With this release, **we are adding the [date alerts](../../user-guide/notifications/notification-settings/#date-alerts) to the Community edition**. All users can receive notifications about approaching start and finish dates and overdue work packages, making it easier for teams to keep track of important deadlines and act before work falls behind.
+With this release, **we are adding the [date alerts](../../../user-guide/notifications/notification-settings/#date-alerts) to the Community edition**. All users can receive notifications about approaching start and finish dates and overdue work packages, making it easier for teams to keep track of important deadlines and act before work falls behind.
 
 The release also introduces **filters for Backlogs**, extends the **MCP Server with time tracking and improved work package search**, adds the new **Observed in versions** field, and provides more control when deleting work packages with descendants. Administrators benefit from more flexible PDF export defaults and SSO settings, while the Jira Migrator now provides faster imports with real-time progress.
 
@@ -32,7 +32,7 @@ Take a look at our release video showing the most important features introduced 
 
 OpenProject 17.9 makes it easier to turn planning content into actionable work without interrupting the flow of writing and collaboration.
 
-Work packages can now be created **directly from the [Documents module](../../user-guide/documents/)**, either using a slash command or from selected text. When creating a work package from selected text, the selection is automatically used as its subject.
+Work packages can now be created **directly from the [Documents module](../../../user-guide/documents/)**, either using a slash command or from selected text. When creating a work package from selected text, the selection is automatically used as its subject.
 
 ![Creating a new work package directly from an OpenProject document](openproject_release_notes_17.9_document_create_work_package.png)
 
@@ -40,7 +40,7 @@ The newly created work package is linked directly in the document, keeping requi
 
 ### Filter work packages in Backlogs
 
-OpenProject 17.9 introduces the first iteration of **filters in the [Backlogs view](../../user-guide/backlogs-scrum/)**, making it easier to focus on the work packages that matter.
+OpenProject 17.9 introduces the first iteration of **filters in the [Backlogs view](../../../user-guide/backlogs-scrum/)**, making it easier to focus on the work packages that matter.
 
 The filters familiar from pages like the work package table or boards can be used by the team to reduce a larger set of work packages in the backlog and sprints. Users can simply search for work packages by subject or construct a complex filter set. Filters apply across sprints, backlog buckets, and the backlog inbox, with counters and story points reflecting the currently visible work packages.
 
@@ -71,7 +71,7 @@ The field supports multiple versions, including closed versions, and is enabled 
 
 ### More MCP capabilities for AI assistants
 
-OpenProject 17.9 further extends the capabilities of the [MCP Server](../../system-admin-guide/ai/mcp-server/), making it easier and more efficient for AI assistants to work with OpenProject:
+OpenProject 17.9 further extends the capabilities of the [MCP Server](../../../system-admin-guide/ai/mcp-server/), making it easier and more efficient for AI assistants to work with OpenProject:
 
 - **Track time through MCP:** AI assistants can now find, create, update, and delete time entries.
 - **Use work package display IDs with semantic identifiers:** When using semantic identifiers, AI assistants can now work with the familiar work package IDs shown in OpenProject, just as they already could with classic IDs.
@@ -81,17 +81,17 @@ OpenProject 17.9 further extends the capabilities of the [MCP Server](../../syst
 
 OpenProject 17.9 brings several improvements to PDF exports, providing more complete project information and making it easier to create consistent exports.
 
-- **More comprehensive [PMflex artefact exports](../../user-guide/work-packages/exporting/work-package-pdf/):** Project lifecycle information and **project budgets** can now optionally be included in the PDF. Budgets are presented as a cost breakdown, including unit and labor costs and their subtotals. This provides a more complete view of project planning, progress, and costs in a single artefact.
+- **More comprehensive [PMflex artefact exports](../../../user-guide/work-packages/exporting/work-package-pdf/):** Project lifecycle information and **project budgets** can now optionally be included in the PDF. Budgets are presented as a cost breakdown, including unit and labor costs and their subtotals. This provides a more complete view of project planning, progress, and costs in a single artefact.
 
   ![Project lifecycle and budget information in a PMflex artefact PDF export](openproject_release_notes_17.9_pmflex_pdf_export.png)
 
-- **[Default PDF export settings per work package type](../../system-admin-guide/manage-work-packages/work-package-types/pdf-export/):** Administrators can now define default settings for **Attributes, Contract, and PMflex artefact exports** for each work package type. Depending on the template, defaults can include options such as footer text, page orientation, table of contents, and hyphenation. These defaults are automatically applied when starting an export, reducing repetitive configuration and helping teams create more consistent PDFs.
+- **[Default PDF export settings per work package type](../../../system-admin-guide/manage-work-packages/work-package-types/pdf-export/):** Administrators can now define default settings for **Attributes, Contract, and PMflex artefact exports** for each work package type. Depending on the template, defaults can include options such as footer text, page orientation, table of contents, and hyphenation. These defaults are automatically applied when starting an export, reducing repetitive configuration and helping teams create more consistent PDFs.
 
 ![Default PDF export settings for a work package type](openproject_release_notes_17.9_pdf_export_defaults.png)
 
 ### Faster Jira migrations with real-time progress
 
-OpenProject 17.9 improves the performance and transparency of **[migrations from Jira to OpenProject](../../installation-and-operations/jira-migration/)**.
+OpenProject 17.9 improves the performance and transparency of **[migrations from Jira to OpenProject](../../../installation-and-operations/jira-migration/)**.
 
 Project data can now be imported using **concurrent jobs**, allowing the Jira Migrator to process work in parallel. The migration interface displays progress in real time, including concurrent jobs, so administrators can see that a longer-running migration is actively progressing.
 
@@ -104,7 +104,7 @@ The final approval and revert stage cannot be aborted. At this stage, administra
 
 ### Meetings improvements
 
-OpenProject 17.9 brings several improvements to [meetings](../../user-guide/meetings/), making it quicker to create meetings and easier to find them through the API.
+OpenProject 17.9 brings several improvements to [meetings](../../../user-guide/meetings/), making it quicker to create meetings and easier to find them through the API.
 
 New meetings and recurring meetings now default to **today**, with the start time set to the current time rounded up to the next half hour. This better supports creating an agenda for an ad-hoc meeting that is about to start or is already in progress.
 
@@ -114,7 +114,7 @@ Existing meeting visibility and permission rules continue to apply.
 
 ### Cleaner project overview
 
-The **[Subitems](../../user-guide/projects/project-home/project-widgets/)** widget on project overview pages is now shown only where it adds value. For projects, the widget is hidden when there are no subprojects. Users who have permission to create subitems can still do so through a new action in the page header.
+The **[Subitems](../../../user-guide/projects/project-home/project-widgets/)** widget on project overview pages is now shown only where it adds value. For projects, the widget is hidden when there are no subprojects. Users who have permission to create subitems can still do so through a new action in the page header.
 
 ![Creating a subitem from the project page header](openproject_release_notes_17.9_project_subitems_action.png)
 
@@ -122,7 +122,7 @@ For programs and portfolios, the Subitems widget remains visible even when it is
 
 ### Allow planned labor to be entered in hours, days, weeks, or months
 
-When adding **planned labor costs to a [budget](../../user-guide/budgets/)**, planned labor can now be entered in **hours, days, weeks, or months**. This makes it easier to estimate planned labor using the unit that best fits the work.
+When adding **planned labor costs to a [budget](../../../user-guide/budgets/)**, planned labor can now be entered in **hours, days, weeks, or months**. This makes it easier to estimate planned labor using the unit that best fits the work.
 
 The user selector for planned labor costs has also been improved with an autocompleter, making it easier to find and select project members.
 
@@ -130,7 +130,7 @@ The user selector for planned labor costs has also been improved with an autocom
 
 ### Improved wiki page selection for wikis
 
-XWiki users can now **[browse the wiki hierarchy directly](../../user-guide/work-packages/edit-work-package/#link-an-existing-wiki-page)** when selecting a page, making it easier to find content without knowing the page title in advance.
+XWiki users can now **[browse the wiki hierarchy directly](../../../user-guide/work-packages/edit-work-package/#link-an-existing-wiki-page)** when selecting a page, making it easier to find content without knowing the page title in advance.
 
 The hierarchy can be expanded to browse nested pages, while search remains available for quickly finding a specific page.
 
@@ -140,15 +140,15 @@ The hierarchy can be expanded to browse nested pages, while search remains avail
 
 OpenProject 17.9 continues the modernization of administration pages with Primer UI components.
 
-The **[Roles and permissions](../../system-admin-guide/users-permissions/roles-permissions/)** table has been updated and now includes quick filters. Administrators can search for roles and switch between **Global roles**, **Project roles**, and **All roles**.
+The **[Roles and permissions](../../../system-admin-guide/users-permissions/roles-permissions/)** table has been updated and now includes quick filters. Administrators can search for roles and switch between **Global roles**, **Project roles**, and **All roles**.
 
 ![Filters on the Roles and permissions  page in OpenProject administration](openproject_release_notes_17.9_role_administration.png)
 
-The **[Administration → Design → Interface](../../system-admin-guide/design/)** page has also been rebuilt using Primer components for a more consistent administration experience.
+The **[Administration → Design → Interface](../../../system-admin-guide/design/)** page has also been rebuilt using Primer components for a more consistent administration experience.
 
 ### Number custom fields now use minimum and maximum values
 
-Configuration for [integer and floating-point custom fields](../../system-admin-guide/custom-fields/) has been updated to reflect the actual meaning of their validation settings.
+Configuration for [integer and floating-point custom fields](../../../system-admin-guide/custom-fields/) has been updated to reflect the actual meaning of their validation settings.
 
 Instead of **Min length** and **Max length**, administrators now configure:
 
@@ -163,7 +163,7 @@ If you have used this feature in the past, please double-check your configuratio
 
 ### Configurable SAML clock drift
 
-[SAML](../../system-admin-guide/authentication/saml/) administrators can now configure an **allowed clock drift** between the SAML Identity Provider and OpenProject.
+[SAML](../../../system-admin-guide/authentication/saml/) administrators can now configure an **allowed clock drift** between the SAML Identity Provider and OpenProject.
 
 This can help authentication continue to work in environments where the timestamps of the identity provider and OpenProject cannot be synchronized perfectly.
 
@@ -173,7 +173,7 @@ The `allowed_clock_drift` value can be configured as part of the SAML configurat
 
 ### Restrict password login for SSO users
 
-OpenProject 17.9 gives administrators using [Single Sign-On](../../system-admin-guide/authentication/) more control over **password-based authentication**.
+OpenProject 17.9 gives administrators using [Single Sign-On](../../../system-admin-guide/authentication/) more control over **password-based authentication**.
 
 A new password login policy allows administrators to:
 
@@ -343,4 +343,4 @@ Last but not least, we are very grateful for our very engaged translation contri
 - [Jonatan Nyberg](https://crowdin.com/profile/nickwick), for translations into Swedish,
 - [BigSeung](https://crowdin.com/profile/BigSeung) for translations into Korean.
 
-Would you like to help out with translations yourself? Then take a look at our [translation guide](../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
+Would you like to help out with translations yourself? Then take a look at our [translation guide](../../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!

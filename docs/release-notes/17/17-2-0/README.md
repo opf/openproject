@@ -30,7 +30,7 @@ Included in this release are administrative UI support for configuring the MCP S
 
 ![Model context protocol settings in OpenProject administration](openproject_system_guide_new_mcp.png)
 
-See the [**MCP Server documentation**](../../system-admin-guide/ai/mcp-server/) for setup and examples.  
+See the [**MCP Server documentation**](../../../system-admin-guide/ai/mcp-server/) for setup and examples.  
 
 ### Reusable meeting templates (Enterprise add-on)
 
@@ -44,7 +44,7 @@ When creating a new one-time meeting, users can choose from the available templa
 
 ![Meetings templates listed in an OpenProject project](openproject_release_notes_17-2-0_meetings_template.png)
 
-For more details, please refer to the [Meetings documentation](../../user-guide/meetings/meeting-features/meeting-templates/).
+For more details, please refer to the [Meetings documentation](../../../user-guide/meetings/meeting-features/meeting-templates/).
 
 ### Allow requiring to be logged in to open external links (Enterprise add-on)
 
@@ -56,7 +56,7 @@ Administrators can now require users to be logged in before following external l
 
 ![A setting to require users to be logged in before following an external link from OpenProject](openproject_release_notes_17-2-0_external_links_log_in.png)
 
-Read more about [capturing external links in OpenProject](../../system-admin-guide/system-settings/external-links/).
+Read more about [capturing external links in OpenProject](../../../system-admin-guide/system-settings/external-links/).
 
 ### Project Overview page improvements
 
@@ -70,7 +70,7 @@ These widgets help teams better understand financial status and trends directly 
 
 ![An example of project budget widget on a project home page in OpenProject](openproject_release_notes_17-2-0_budget_widget.png)
 
-Read more about [budget widgets](../../user-guide/projects/project-home/project-widgets/#budgets-widgets).
+Read more about [budget widgets](../../../user-guide/projects/project-home/project-widgets/#budgets-widgets).
 
 #### Editable project description and project status widgets on a Project view tab
 
@@ -94,7 +94,7 @@ Comments are displayed and edited alongside the respective attribute on the Proj
 
 ![Setting to add a comment text field to a project attribute in OpenProject administration](openproject_release_notes_17-2-0_project_attributes_comment.png)
 
-Read more about [project attributes in OpenProject](../../user-guide/projects/project-home/project-attributes/).
+Read more about [project attributes in OpenProject](../../../user-guide/projects/project-home/project-attributes/).
 
 ### PDF export improvements
 
@@ -106,7 +106,7 @@ In addition, PDF exports now support WebP images embedded in work package descri
 
 ![Example of a PDF export in OpenProject, showing a work package that includes children and a webp image](openproject_system_guide_pdf_export.png)
 
-Read more about [PDF exports in OpenProject](../../user-guide/work-packages/exporting/#pdf-export).
+Read more about [PDF exports in OpenProject](../../../user-guide/work-packages/exporting/#pdf-export).
 
 ### UX/UI updates with the Primer design system
 
@@ -118,7 +118,7 @@ The Backlogs module has been updated using Primer components. This resulted in a
 
 ![New UX/UI updates for the OpenProject Backlogs module](openproject_system_guide_new_backlog.png)
 
-Read more about [Backlogs](../../user-guide/backlogs-scrum/).
+Read more about [Backlogs](../../../user-guide/backlogs-scrum/).
 
 #### Improvements in administration interface
 
@@ -158,7 +158,7 @@ Newly generated API tokens can directly be used as Bearer tokens and do not need
 
 ### CVE-2026-30234 - OpenProject BIM BCF XML Import: {Snapshot} Path Traversal Leads to Arbitrary Local File Read (AFR)
 
-An authenticated project member with BCF import permissions can upload a crafted `.bcf` archive where the `<Snapshot>` value in `markup.bcf` is manipulated to contain an absolute or traversal local path (for example: `/etc/passwd` or `../../../../etc/passwd`).
+An authenticated project member with BCF import permissions can upload a crafted `.bcf` archive where the `<Snapshot>` value in `markup.bcf` is manipulated to contain an absolute or traversal local path (for example: `/etc/passwd` or `../../../../../../etc/passwd`).
 
 During import, this untrusted `<Snapshot>` value is used as `file.path` during attachment processing.
 
@@ -319,4 +319,4 @@ Last but not least, we are very grateful for our very engaged translation contri
 - [Mehmet Coşkun](https://crowdin.com/profile/mmehmet.ccoskun), for a great number of translations into Turkish.
 - [Liangzdz](https://crowdin.com/profile/liangzdz), for a great number of translations into Chinese Simplified.
 
-Would you like to help out with translations yourself? Then take a look at our [translation guide](../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
+Would you like to help out with translations yourself? Then take a look at our [translation guide](../../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!

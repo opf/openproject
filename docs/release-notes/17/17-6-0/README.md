@@ -28,7 +28,7 @@ Take a look at our release video showing the most important features introduced 
 
 OpenProject 17.6 introduces a new integration with XWiki, enabling teams to connect project work and documentation more closely. Together, OpenProject and XWiki provide an **integrated open source solution** for organizations looking to manage both projects and documentation on their own infrastructure. This makes the integration a natural choice for existing XWiki users and for organizations looking to replace proprietary combinations such as Jira and Confluence with a sovereign open source solution. [Learn more about the motivation behind the integration and our collaboration with XWiki in our dedicated blog article](https://www.openproject.org/blog/x-wiki-integration).
 
-To use the XWiki integration, system administrators first need to configure an external wiki as a **Wiki provider** in the OpenProject administration settings. [See our system admin guide for more information](../../system-admin-guide/wikis/wiki-providers).
+To use the XWiki integration, system administrators first need to configure an external wiki as a **Wiki provider** in the OpenProject administration settings. [See our system admin guide for more information](../../../system-admin-guide/wikis/wiki-providers).
 
 ![OpenProject XWiki integration: Wiki providers overview with listed XWiki](openproject_system_administration_wiki_providers.png)
 
@@ -43,7 +43,7 @@ The integration also supports **references between OpenProject and XWiki**. User
 
 ### Internal wiki improvements
 
-OpenProject's built-in Wiki module is also improved with OpenProject 17.6. It can be used through the new integration as internal provider. System administrators can [activate this](../../system-admin-guide/wikis/#project-wikis) under Administration → Wikis → Internal wiki.
+OpenProject's built-in Wiki module is also improved with OpenProject 17.6. It can be used through the new integration as internal provider. System administrators can [activate this](../../../system-admin-guide/wikis/#project-wikis) under Administration → Wikis → Internal wiki.
 
 Users can link to all activated wikis, including internal ones, from the new **Wikis** tab in work packages. If disabled, the internal wiki is still available as a project module.
 
@@ -61,7 +61,7 @@ The sprint goal is then displayed on the sprint header, making it visible to eve
 
 ### All sprints overview
 
-OpenProject 17.6 introduces a new [All sprints](../../user-guide/backlogs-scrum/#all-sprints) view in the Backlogs module. The new page provides an overview of all sprints in a project.
+OpenProject 17.6 introduces a new [All sprints](../../../user-guide/backlogs-scrum/#all-sprints) view in the Backlogs module. The new page provides an overview of all sprints in a project.
 
 For each sprint, the overview displays key information such as its status, start and finish dates, and the number of assigned work packages.
 
@@ -111,7 +111,7 @@ Administrators can now unreserve old project-based (semantic) identifiers and ma
 
 ### Convert meeting agenda items into work packages
 
-OpenProject 17.6 adds a new [Convert to work package](../../user-guide/meetings/meeting-features/meeting-agenda/#convert-agenda-items-to-work-packages) action for meeting agenda items. This allows users to turn agenda items directly into work packages without leaving the meeting.
+OpenProject 17.6 adds a new [Convert to work package](../../../user-guide/meetings/meeting-features/meeting-agenda/#convert-agenda-items-to-work-packages) action for meeting agenda items. This allows users to turn agenda items directly into work packages without leaving the meeting.
 
 The newly created work package remains linked to the agenda item, helping teams connect meeting discussions with follow-up work.
 
@@ -129,7 +129,7 @@ To support this, project settings now include a new Time and costs section with 
 
 ### Escape control characters in CSV exports
 
-OpenProject 17.6 improves [CSV export](../../system-admin-guide/system-settings/exports/ ) security by escaping control characters in exported data. This helps prevent spreadsheet applications from interpreting exported values in unintended ways.
+OpenProject 17.6 improves [CSV export](../../../system-admin-guide/system-settings/exports/ ) security by escaping control characters in exported data. This helps prevent spreadsheet applications from interpreting exported values in unintended ways.
 
 If you need to escape unmodified machine-readable CSV exports, you can disable this flag on the new Exports page Administration → System settings → Exports.
 
@@ -141,7 +141,7 @@ This change was originally reported as [a security advisory on GitHub](https://g
 
 OpenProject 17.6 extends LDAP group synchronization with support for group member attributes. Administrators can now configure synchronization based on attributes such as `member` or `uniqueMember` on LDAP groups, in addition to the existing `memberOf` lookup on user entries.
 
-This improves compatibility with LDAP servers that do not maintain the `memberOf` attribute. Read more about [synchronizing LDAP and OpenProject groups (Enterprise add-on)](../../system-admin-guide/authentication/ldap-connections/ldap-group-synchronization)
+This improves compatibility with LDAP servers that do not maintain the `memberOf` attribute. Read more about [synchronizing LDAP and OpenProject groups (Enterprise add-on)](../../../system-admin-guide/authentication/ldap-connections/ldap-group-synchronization)
 
 ### Integrations (e.g. Nextcloud and XWiki) respect global SSRF filters
 
@@ -397,4 +397,4 @@ Also a big thanks to our Community members for reporting bugs and helping us ide
 
 Last but not least, we are very grateful for our very engaged translation contributors on Crowdin, who translated quite a few OpenProject strings! This release we would like to particularly thank [Maximiliano Spaccesi](https://crowdin.com/profile/maximiliano.spaccesi) for translating our FAQ in the documentation into Spanish.
 
-Would you like to help out with translations yourself? Then take a look at our [translation guide](../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
+Would you like to help out with translations yourself? Then take a look at our [translation guide](../../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!

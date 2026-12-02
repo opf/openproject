@@ -51,7 +51,7 @@ When real-time editing is enabled, Documents support:
 
 ![OpenProject Documents module showing a document "Planning of the year 2026" with 3 active editors](openproject-documents-collaboration-1.png)
 
-See our system admin guide for [detailed information on real time collaboration with OpenProject](../../system-admin-guide/documents/#real-time-collaboration-in-documents).
+See our system admin guide for [detailed information on real time collaboration with OpenProject](../../../system-admin-guide/documents/#real-time-collaboration-in-documents).
 
 ### Programs and portfolios for strategic structuring (Enterprise add-on)
 
@@ -69,7 +69,7 @@ Creating workspaces also becomes more consistent: administrators can define defa
 
 A dedicated global permission now controls who may create programs and portfolios, ensuring that the new hierarchy can be introduced in a controlled way.
 
-This update lays the foundation for future portfolio-level and program-level capabilities in OpenProject. [See our user guide to learn more about the portfolio module (Enterprise add-on) in OpenProject](../../user-guide/portfolios/).
+This update lays the foundation for future portfolio-level and program-level capabilities in OpenProject. [See our user guide to learn more about the portfolio module (Enterprise add-on) in OpenProject](../../../user-guide/portfolios/).
 
 >[!NOTE]
 > This new hierarchy is especially valuable for organizations working with structured project management frameworks such as **PM²** or **PMflex**, where programs and portfolios play a central role.
@@ -88,7 +88,7 @@ A banner clearly indicates draft mode, and invitations are only sent once the me
 
 ![OpenProject meeting draft mode, indicated by a "Draft" status and a banner explaining draft mode. There is a green button "Open meeting in the upper right corner".](openproject-17-0-meeting-draft-mode.png)
 
-See our user guide to [learn more about meeting draft mode in OpenProject](../../user-guide/meetings/meeting-features/meeting-modes/#meeting-draft-mode).
+See our user guide to [learn more about meeting draft mode in OpenProject](../../../user-guide/meetings/meeting-features/meeting-modes/#meeting-draft-mode).
 
 #### Full-screen presentation mode
 
@@ -99,7 +99,7 @@ The new **presentation mode** offers a distraction-free, full-screen view that f
 
 Unlike the standard view, changes made by participants are reflected **live** in presentation mode, so moderators and attendees always see the current state of the agenda without additional pop-ups. Keyboard navigation using arrow keys is possible.
 
-See our user guide to [learn how to present a meeting in OpenProject](../../user-guide/meetings/meeting-features/meeting-modes/#present-a-meeting).
+See our user guide to [learn how to present a meeting in OpenProject](../../../user-guide/meetings/meeting-features/meeting-modes/#present-a-meeting).
 
 #### Multiple text-based outcomes per agenda item
 
@@ -113,7 +113,7 @@ To avoid duplicate or confusing calendar invites, **users can now subscribe to a
 
 ![My meetings page: Clicking on the More menu on the upper right corner opens a clickable option to "Subscribe to calendar"](openproject-17-0-meeting-subscribe-calendar.png)
 
-See our user guide to [learn how to subscribe to OpenProject meetings](../../user-guide/meetings/#create-a-subscription).
+See our user guide to [learn how to subscribe to OpenProject meetings](../../../user-guide/meetings/#create-a-subscription).
 
 ### Updated SharePoint integration with more restrictive permissions (Enterprise add-on)
 
@@ -132,7 +132,7 @@ When configuring SharePoint storage, administrators now benefit from:
 
 OpenProject continues to support both the legacy permission model and the new _Sites.Selected_ approach, allowing administrators to choose whichever fits their security standards.
 
-See our system admin guide to learn more about the [SharePoint integration](../../user-guide/file-management/sharepoint-integration/) and now separate [OneDrive integration](../../user-guide/file-management/one-drive-integration/) for OpenProject.
+See our system admin guide to learn more about the [SharePoint integration](../../../user-guide/file-management/sharepoint-integration/) and now separate [OneDrive integration](../../../user-guide/file-management/one-drive-integration/) for OpenProject.
 
 ### Redesigned project overview with new tabs, configurable widgets, and an improved layout
 
@@ -147,7 +147,7 @@ The redesign also introduces a **new widget for Subitems** and improves existing
 
 ![OpenProject Project home showing both the Overview tab and the Dashboard tab](openproject-17-0-home-dashboard-overview.jpg)
 
-[Learn more about the project home page in our user guide](../../user-guide/projects/project-home/).
+[Learn more about the project home page in our user guide](../../../user-guide/projects/project-home/).
 
 ### Improved project creation flow with better template selection
 
@@ -157,7 +157,7 @@ When using blank projects, required custom fields are shown in a separate final 
 
 ![OpenProject "New project" creation showing several pre-created templates to choose from, including a selected "Blank project". Below are buttons to "Cancel" and "Continue"](openproject-17-0-templates.png)
 
-See our user guide to [learn more about project templates in OpenProject](../../user-guide/projects/project-templates/).
+See our user guide to [learn more about project templates in OpenProject](../../../user-guide/projects/project-templates/).
 
 ### Option to guard the privacy of users not working in the same project more strictly
 
@@ -204,7 +204,7 @@ OpenProject 17.0 continues the accessibility initiative with several enhancement
 - Charts on the project overview include improved color contrast and descriptive summaries to support assistive technologies.
 - The Gantt chart is now hidden from screen readers to avoid confusing non-informational output.
 
-These improvements make OpenProject easier to navigate for users relying on screen readers or high-contrast environments. If you're interested in accessibility topics for OpenProject, please see this [accessibility checklist](../../development/accessibility-checklist/). 
+These improvements make OpenProject easier to navigate for users relying on screen readers or high-contrast environments. If you're interested in accessibility topics for OpenProject, please see this [accessibility checklist](../../../development/accessibility-checklist/). 
 
 ### Enhanced project attribute help texts with captions and direct editing
 
@@ -266,11 +266,11 @@ To reflect usage patterns, the tab order in the work package view has been updat
 
 Our packaged-installations were previously being fetched from `dl.packager.io`, hosted by our package provider. Starting with 17.0, the package source has been changed to `packages.openproject.com`. This new package source includes previous releases of 16.X.
 
-To update your local package sources, please remove the package repositories from your file-system and re-add them, following the "Major upgrades" section of [our upgrading installation guide](../../installation-and-operations/operation/upgrading/). This does not affect the actual upgrade of the OpenProject application.
+To update your local package sources, please remove the package repositories from your file-system and re-add them, following the "Major upgrades" section of [our upgrading installation guide](../../../installation-and-operations/operation/upgrading/). This does not affect the actual upgrade of the OpenProject application.
 
 ### PostgreSQL update to 17.0
 
-The docker and packaged installations are now using PostgreSQL 17.0 by default. Note that there is no automatic upgrade for your cluster if you are running older versions of PostgreSQL. Please see [our database migration guide](../../installation-and-operations/misc/migration-to-postgresql17/) on how to upgrade to newer versions of PostgreSQL.
+The docker and packaged installations are now using PostgreSQL 17.0 by default. Note that there is no automatic upgrade for your cluster if you are running older versions of PostgreSQL. Please see [our database migration guide](../../../installation-and-operations/misc/migration-to-postgresql17/) on how to upgrade to newer versions of PostgreSQL.
 
 For packaged installations using SLES 12 and 15, automatic installation of PostgreSQL has been removed due to incompatible repositories being used. Please [follow the official documentation](https://www.postgresql.org/about/news/installing-postgresql-on-sles-15-just-got-easier-and-better-2814/) on how to upgrade your database for these distributions.
 
@@ -479,4 +479,4 @@ Last but not least, we are very grateful for our very engaged translation contri
 - [natalianikolaieva1803](https://crowdin.com/profile/natalianikolaieva1803), for a great number of translations into Ukrainian.
 - [Sharmin](https://crowdin.com/profile/sh.shokri.software.engineer), for a great number of translations into Persian.
 
-Would you like to help out with translations yourself? Then take a look at our [translation guide](../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
+Would you like to help out with translations yourself? Then take a look at our [translation guide](../../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!

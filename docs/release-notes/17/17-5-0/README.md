@@ -47,7 +47,7 @@ Existing integrations such as GitHub and GitLab already support the new identifi
 > [!NOTE]
 > Project-based work package identifiers are still in Beta. While the feature is supported across important areas of OpenProject, **some areas may continue to display numerical identifiers until support for project-based identifiers is fully implemented**. In these cases, numerical identifiers remain fully functional and continue to resolve to the same work packages.
 
-[See our system admin guide for detailed information on how to manage work package identifiers](../../system-admin-guide/manage-work-packages/work-package-identifiers/).
+[See our system admin guide for detailed information on how to manage work package identifiers](../../../system-admin-guide/manage-work-packages/work-package-identifiers/).
 
 #### Releasing unused project identifiers
 
@@ -64,7 +64,7 @@ OpenProject 17.5 further improves the Jira Migrator that was [introduced in Beta
 
 This helps organizations maintain existing references, naming conventions, and established workflows when transitioning from Jira to OpenProject.
 
-In addition to Jira identifiers, OpenProject 17.5 also adds support for migrating due dates, estimated hours, and remaining hours. [Read more about the Jira Migrator in our documentation](../../installation-and-operations/jira-migration/).
+In addition to Jira identifiers, OpenProject 17.5 also adds support for migrating due dates, estimated hours, and remaining hours. [Read more about the Jira Migrator in our documentation](../../../installation-and-operations/jira-migration/).
 
 ### Option to exclude work package types from Backlogs
 
@@ -76,7 +76,7 @@ For example, higher-level planning items such as Epics or Milestones can now be 
 
 OpenProject 17.5 also extends project-specific "done" status configuration to the Backlogs module. Work packages with statuses configured as done are now handled consistently across backlog views and sprint completion. For example, teams can treat development work as complete once testing is finished, even if documentation tasks remain open, allowing sprints to be completed without carrying over already finished development work.
 
-[Read more about the OpenProject Backlogs module](../../system-admin-guide/backlogs/).
+[Read more about the OpenProject Backlogs module](../../../system-admin-guide/backlogs/).
 
 ### Redesigned sprint views and work package cards
 
@@ -94,7 +94,7 @@ This allows teams to create more readable and structured documentation while sti
 
 ![OpenProject Documents with an example how to link work packages and display them in-line, using different sizes](openproject-17-5-documents-work-package-linking.png)
 
-[Read more about OpenProject's Documents module](../../user-guide/documents/).
+[Read more about OpenProject's Documents module](../../../user-guide/documents/).
 
 ### Expanded work package mentions in CKEditor
 
@@ -120,7 +120,7 @@ OpenProject 17.5 improves meeting-related email behavior by reducing unnecessary
 
 Instead of sending an email for every small change, OpenProject now consolidates multiple meeting updates into fewer emails. Emails are only sent after no further changes have been made for one minute. This helps reduce inbox noise during collaborative meeting preparation and editing.
 
-[Read more about OpenProject's Meetings module](../../user-guide/meetings/).
+[Read more about OpenProject's Meetings module](../../../user-guide/meetings/).
 
 ### Allow multi-selection of roles in workflow
 
@@ -320,4 +320,4 @@ Last but not least, we are very grateful for our very engaged translation contri
 - [Đorđe Dželebdžić](https://crowdin.com/profile/djordje.dzelebdzic), for an outstanding number of translations into Serbian (Cyrillic).
 - [tuananhhurc](https://crowdin.com/profile/ncaa), for a great number of translations into Vietnamese.
 
-Would you like to help out with translations yourself? Then take a look at our [translation guide](../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
+Would you like to help out with translations yourself? Then take a look at our [translation guide](../../../contributions-guide/translate-openproject/) and find out exactly how you can contribute. It is very much appreciated!
