@@ -66,12 +66,23 @@ describe('TokenRefreshService', () => {
   });
 
   describe('fetchToken', () => {
-    it.each([401, 404])('treats %i as access denied and not retryable', async (status) => {
+    it.each([403, 404])('treats %i as access denied and not retryable', async (status) => {
       fetchSpy.mockResolvedValue(new Response('', { status }));
 
       const error = await classify();
 
+      expect(error.kind).toBe('access_denied');
       expect(error.isAccessDenied).toBe(true);
+      expect(error.isRetryable).toBe(false);
+    });
+
+    it('treats 401 as an ended session and not retryable', async () => {
+      fetchSpy.mockResolvedValue(new Response('', { status: 401 }));
+
+      const error = await classify();
+
+      expect(error.kind).toBe('session_ended');
+      expect(error.isAccessDenied).toBe(false);
       expect(error.isRetryable).toBe(false);
     });
 
@@ -134,14 +145,14 @@ describe('TokenRefreshService', () => {
         return response;
       };
 
-      it('treats landing on the sign-in page as access denied, whatever its status', async () => {
+      it('treats landing on the sign-in page as an ended session, whatever its status', async () => {
         fetchSpy.mockResolvedValue(
           redirectedTo('https://example.test/op/login?back_url=%2Fop%2Fdocuments%2F1', 410, ''),
         );
 
         const error = await classify();
 
-        expect(error.isAccessDenied).toBe(true);
+        expect(error.kind).toBe('session_ended');
         expect(error.isRetryable).toBe(false);
         expect(error.status).toBe(410);
       });
@@ -206,6 +217,17 @@ describe('TokenRefreshService', () => {
       expect(fetchSpy).toHaveBeenCalledTimes(1);
       expect(onFailure).toHaveBeenCalledOnce();
       expect(onFailure.mock.calls[0][0].isAccessDenied).toBe(true);
+    });
+
+    it('reports an ended session once and does not retry', async () => {
+      fetchSpy.mockResolvedValue(fakeResponse(401));
+      service.scheduleRefresh(10);
+
+      await vi.advanceTimersByTimeAsync(FIRST_REFRESH_MS + 60000);
+
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+      expect(onFailure).toHaveBeenCalledOnce();
+      expect(onFailure.mock.calls[0][0].kind).toBe('session_ended');
     });
 
     it('retries transient failures, then reports once and stops', async () => {
@@ -287,9 +309,10 @@ describe('TokenRefreshService', () => {
       });
 
       it.each([
-        [401, true],
-        [422, false],
-      ])('rejects at once without retrying on %i', async (status, isAccessDenied) => {
+        [401, 'session_ended'],
+        [403, 'access_denied'],
+        [422, 'rejected'],
+      ])('rejects at once without retrying on %i as %s', async (status, kind) => {
         fetchSpy.mockResolvedValue(fakeResponse(status));
 
         const outcome = service.acquireToken().catch((error:RefreshError) => error);
@@ -297,7 +320,7 @@ describe('TokenRefreshService', () => {
 
         const error = await outcome;
         expect(error).toBeInstanceOf(RefreshError);
-        expect((error as RefreshError).isAccessDenied).toBe(isAccessDenied);
+        expect((error as RefreshError).kind).toBe(kind);
         expect(fetchSpy).toHaveBeenCalledTimes(1);
       });
 

@@ -33,7 +33,7 @@ export interface TokenResponse {
   expires_in_seconds:number;
 }
 
-export type RefreshErrorKind = 'access_denied' | 'unavailable' | 'rejected';
+export type RefreshErrorKind = 'access_denied' | 'session_ended' | 'unavailable' | 'rejected';
 
 export class RefreshError extends Error {
   constructor(
@@ -47,6 +47,10 @@ export class RefreshError extends Error {
 
   get isAccessDenied():boolean {
     return this.kind === 'access_denied';
+  }
+
+  get isSessionEnded():boolean {
+    return this.kind === 'session_ended';
   }
 
   get isRetryable():boolean {
@@ -63,7 +67,7 @@ const ACQUIRE_MAX_DELAY_MS = 30000;
 
 const destroyedError = ():RefreshError => new RefreshError('unavailable', 'Token service destroyed');
 
-export type ProviderAuthErrorKind = 'token_refresh' | 'authentication' | 'access_denied';
+export type ProviderAuthErrorKind = 'token_refresh' | 'authentication' | 'access_denied' | 'session_ended';
 export const PROVIDER_AUTH_ERROR_EVENT = 'op:provider-auth-error';
 
 /**
@@ -85,8 +89,9 @@ export const PROVIDER_AUTH_ERROR_EVENT = 'op:provider-auth-error';
  *   │  [5xx error] retry up to 3x          │                                   │
  *   │── POST /refresh_token ──────────────►│                                   │
  *   │                                      │                                   │
- *   │  [401/403/404 or redirect to sign-in]│                                   │
- *   │  stop - access denied                │                                   │
+ *   │  [401 or redirect to sign-in]        │                                   │
+ *   │  stop - session ended                │                                   │
+ *   │  [403/404] stop - access denied      │                                   │
  *   │  [4xx] stop - non-retryable          │                                   │
  * ```
  */
@@ -145,10 +150,14 @@ export class TokenRefreshService {
     }
 
     if (response.redirected && new URL(response.url).pathname === signInPath) {
-      throw new RefreshError('access_denied', 'Redirected to sign-in', response.status);
+      throw new RefreshError('session_ended', 'Redirected to sign-in', response.status);
     }
 
-    if (response.status === 401 || response.status === 403 || response.status === 404) {
+    if (response.status === 401) {
+      throw new RefreshError('session_ended', 'HTTP 401', response.status);
+    }
+
+    if (response.status === 403 || response.status === 404) {
       throw new RefreshError('access_denied', `HTTP ${response.status}`, response.status);
     }
 
