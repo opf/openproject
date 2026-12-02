@@ -27,7 +27,7 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Repositories::Gitlab
+module Repositories::Providers
   class SetupWizard < ::Wizard
     step :general_information,
          completed_if: ->(provider) { provider.persisted? }
@@ -45,7 +45,7 @@ module Repositories::Gitlab
 
     def generate_webhook_secret(provider)
       ::Repositories::Providers::UpdateService
-        .new(user:, model: provider, contract_class: ::Repositories::GitlabProviders::UpdateContract)
+        .new(user:, model: provider, contract_class: provider.registry_entry("contracts.update"))
         .call(webhook_secret: provider.class.generate_webhook_secret)
     end
   end

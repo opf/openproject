@@ -34,7 +34,7 @@ See COPYRIGHT and LICENSE files for more details.
       end
 
       rows.with_row do
-        render(Primer::Beta::Text.new(color: :subtle)) { t("repositories.admin.steps.webhook.form_description") }
+        render(Primer::Beta::Text.new(color: :subtle)) { t("repositories.provider_types.#{provider.registry_prefix}.webhook_description") }
       end
 
       rows.with_row(mt: 3) do
@@ -55,7 +55,7 @@ See COPYRIGHT and LICENSE files for more details.
         render(Primer::OpenProject::InputGroup.new(input_width: :xlarge)) do |input_group|
           input_group.with_text_input(
             name: :webhook_secret,
-            label: t("repositories.admin.steps.webhook.secret"),
+            label: provider.class.human_attribute_name(:webhook_secret),
             visually_hide_label: false,
             value: provider.webhook_secret,
             readonly: true,
@@ -65,7 +65,7 @@ See COPYRIGHT and LICENSE files for more details.
             value: provider.webhook_secret.to_s,
             aria: { label: t(:button_copy_to_clipboard) }
           )
-          input_group.with_caption { t("repositories.admin.steps.webhook.secret_caption") }
+          input_group.with_caption { t("repositories.provider_types.#{provider.registry_prefix}.webhook_secret_caption") }
         end
       end
 

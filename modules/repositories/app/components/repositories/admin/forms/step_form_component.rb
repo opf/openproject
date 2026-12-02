@@ -39,7 +39,7 @@ module Repositories::Admin::Forms
         query[:continue_wizard] = provider.id if in_wizard
         url_helpers.admin_settings_repository_provider_path(provider, query)
       else
-        url_helpers.admin_settings_repository_providers_path(provider_type: provider.to_s)
+        url_helpers.admin_settings_repository_providers_path(provider_type: provider.registry_prefix)
       end
     end
 

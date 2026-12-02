@@ -33,7 +33,7 @@ See COPYRIGHT and LICENSE files for more details.
     <% header.with_title do %>
       <%= @provider.name %>
       <%= render(Primer::Beta::Text.new(tag: :span, font_weight: :light, color: :muted)) do %>
-        (<%= t("repositories.provider_types.#{@provider}.name") %>)
+        (<%= t("repositories.provider_types.#{@provider.registry_prefix}.name") %>)
       <% end %>
     <% end %>
 
