@@ -65,8 +65,12 @@
     color: var(--main-menu-font-color)
 
   .ActionListItem-label,
-  .ActionListItem-visual
+  .ActionListItem-visual,
+  .ActionListItem-visual .Label
     color: inherit
+
+  .ActionListItem-visual .Label
+    border-color: currentColor
 
   .ActionListItem--navActive
     --borderColor-accent-emphasis: var(--main-menu-bg-selected-background)
