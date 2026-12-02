@@ -41,6 +41,7 @@ interface CapturedField extends ActiveTableField {
 }
 
 interface RetainedField extends CapturedField {
+  readonly cell:HTMLTableCellElement;
   readonly move:PositionMove|null;
 }
 
@@ -121,7 +122,7 @@ export class RetainedEditors {
     field.host.style.width = host.style.width;
     baselineLayoutClassNames.forEach((name) => field.host.classList.toggle(name, host.classList.contains(name)));
     host.replaceWith(field.host);
-    return { ...field, move };
+    return { ...field, cell, move };
   }
 
   private release({ form, handler }:CapturedField):void {
@@ -139,8 +140,7 @@ export class RetainedEditors {
 
     const navigation = this.table.keyboardNavigation;
     const focused = retained.find(({ host }) => this.focusedIn(host));
-    const focusedAt = focused ? focused.move?.current ?? navigation.positionOfCell(focused.host) : null;
-    navigation.followRetained(moves, focusedAt);
+    navigation.followRetained(moves, focused ? navigation.positionOfCell(focused.cell) : null);
   }
 
   private refocus({ host }:CapturedField):void {
