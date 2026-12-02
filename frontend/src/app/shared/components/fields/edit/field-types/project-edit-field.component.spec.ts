@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { expectTypeOf, type Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
@@ -55,7 +55,6 @@ expectTypeOf<ProjectEditFieldComponent['onSelectionChange']>().parameter(0).toEq
   imports: [OpenprojectAutocompleterModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './project-edit-field.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class TestProjectEditFieldComponent extends ProjectEditFieldComponent {}
 
@@ -236,7 +235,6 @@ describe('ProjectEditFieldComponent', () => {
       refresh();
 
       expect(fixture.componentInstance.selection.state()).toEqual({ kind: 'ready', value: null });
-      expect(fixture.componentInstance.selection.state().kind).toBe('ready');
     });
 
     it('keeps the active filter only for an existing resource', () => {

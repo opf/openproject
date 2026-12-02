@@ -11,7 +11,6 @@
     [openDirectly]="!(handler.inEditMode || isNew)"
     appendTo="body"
     [model]="displayModel()"
-    [compareWith]="selection.bridge.compareWith"
     [trackByFn]="selection.bridge.trackBy"
     [id]="handler.htmlId"
     (change)="onChange($event, labelsAutocompleter)"

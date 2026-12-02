@@ -120,7 +120,7 @@ export function trackByIdentity(raw:unknown):EntityId|undefined {
   return id ?? href;
 }
 
-export function entitySelectionToModel<T>(value:EntitySelection<T>|null):unknown {
+export function entitySelectionToModel<T>(value:EntitySelection<T>|null):T|EntityReference|null {
   if (value === null) {
     return null;
   }
@@ -134,7 +134,10 @@ function referenceHref(reference:EntityReference, pathFor:(id:EntityId) => strin
   return reference.id != null ? pathFor(reference.id) : null;
 }
 
-export function referenceSource(reference:EntityReference, pathFor:(id:EntityId) => string) {
+export function referenceSource(
+  reference:EntityReference,
+  pathFor:(id:EntityId) => string,
+):{ id?:EntityId; href:string|null; name?:string } {
   return {
     ...(reference.id != null && { id: reference.id }),
     href: referenceHref(reference, pathFor),

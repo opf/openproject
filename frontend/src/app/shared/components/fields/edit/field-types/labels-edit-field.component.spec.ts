@@ -26,7 +26,7 @@
 //++
 
 import {
-  ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, input, output,
+  Component, CUSTOM_ELEMENTS_SCHEMA, input, output,
 } from '@angular/core';
 import { expectTypeOf, type Mock } from 'vitest';
 import { AsyncPipe } from '@angular/common';
@@ -59,7 +59,6 @@ expectTypeOf<LabelsEditFieldComponent['onSelectionChange']>().parameter(0).toEqu
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'edit-field-controls',
   template: '<button type="button" (click)="onSave.emit()">{{ saveTitle() }}</button>',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class EditFieldControlsStubComponent {
   readonly fieldController = input<unknown>();
@@ -81,7 +80,6 @@ class EditFieldControlsStubComponent {
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './labels-edit-field.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class TestLabelsEditFieldComponent extends LabelsEditFieldComponent {}
 
