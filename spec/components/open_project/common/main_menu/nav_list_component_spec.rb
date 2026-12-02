@@ -102,9 +102,9 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
       expect(rendered_component).to have_no_button(accessible_name: "Open Overview sub-menu")
     end
 
-    it "opens the descend tooltip towards the sidebar" do
+    it "opens the descend tooltip beside the arrow" do
       expect(rendered_component).to have_element "tool-tip", text: "Open Work packages sub-menu",
-                                                             "data-direction": "se", visible: :all
+                                                             "data-direction": "e", visible: :all
     end
   end
 
