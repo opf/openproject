@@ -29,12 +29,14 @@
 
 module CustomFields
   class DeleteService < ::BaseServices::Delete
+    PROJECTS_PER_JOB = 1_000
+
     protected
 
     def persist(service_result)
       project_ids = project_ids_with_values
 
-      super.tap { |result| journalize_projects(project_ids) if result.success? }
+      super.tap { |result| enqueue_journalization(project_ids) if result.success? }
     end
 
     private
@@ -49,11 +51,9 @@ module CustomFields
            .pluck(:customized_id)
     end
 
-    def journalize_projects(project_ids)
-      Project.where(id: project_ids).find_each do |project|
-        OpenProject::Mutex.with_advisory_lock_transaction(project) do
-          Journals::CreateService.new(project, user).call
-        end
+    def enqueue_journalization(project_ids)
+      project_ids.each_slice(PROJECTS_PER_JOB) do |slice|
+        CustomFields::JournalizeProjectDeletionJob.perform_later(project_ids: slice, user_id: user.id)
       end
     end
   end

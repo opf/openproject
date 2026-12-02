@@ -48,38 +48,74 @@ RSpec.describe CustomFields::DeleteService, with_settings: { journal_aggregation
     end
   end
 
-  it "journals the removed value on the projects that had one, credited to the deleting user" do
-    expect(project.last_journal.user).to eq(editor)
-
-    expect { service_call }.to change { project.journals.count }.by(1)
-
-    expect(project.last_journal.user).to eq(admin)
-    expect(project.last_journal.details).to include(custom_field_key => ["10", nil])
-  end
-
-  it "journals each project while holding the project's lock" do
-    allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_call_original
-
+  it "enqueues journalizing the projects that had a value, credited to the deleting user" do
     service_call
 
-    expect(OpenProject::Mutex).to have_received(:with_advisory_lock_transaction).with(project)
+    expect(CustomFields::JournalizeProjectDeletionJob)
+      .to have_been_enqueued.with(project_ids: [project.id], user_id: admin.id)
   end
 
-  it "does not journal projects without a value for the field" do
-    expect { service_call }.not_to change { project_without_value.journals.count }
-  end
-
-  it "does not lock projects whose value for the field is empty" do
+  it "leaves out projects whose value for the field is empty" do
     create(:custom_value, customized: project_without_value, custom_field:, value: "")
-    allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_call_original
 
     service_call
 
-    expect(OpenProject::Mutex).not_to have_received(:with_advisory_lock_transaction).with(project_without_value)
+    expect(CustomFields::JournalizeProjectDeletionJob)
+      .to have_been_enqueued.with(project_ids: [project.id], user_id: admin.id)
+  end
+
+  it "enqueues one job per slice of projects" do
+    stub_const("#{described_class}::PROJECTS_PER_JOB", 1)
+    User.execute_as(editor) do
+      Project.find(project_without_value.id).update!(custom_field_values: { custom_field.id => "20" })
+    end
+
+    service_call
+
+    expect(CustomFields::JournalizeProjectDeletionJob).to have_been_enqueued.twice
+  end
+
+  context "when no project has a value for the field" do
+    let(:custom_field) { create(:string_project_custom_field, projects: [project_without_value]) }
+
+    before { CustomValue.where(custom_field:).delete_all }
+
+    it "enqueues nothing" do
+      service_call
+
+      expect(CustomFields::JournalizeProjectDeletionJob).not_to have_been_enqueued
+    end
+  end
+
+  context "when the custom field cannot be destroyed" do
+    before { allow(custom_field).to receive(:destroy).and_return(false) }
+
+    it "fails and enqueues nothing" do
+      expect(service_call).to be_failure
+      expect(CustomFields::JournalizeProjectDeletionJob).not_to have_been_enqueued
+    end
+  end
+
+  context "for a custom field that is not a project custom field" do
+    let(:custom_field) { create(:user_custom_field) }
+
+    before do
+      Project.find(project.id).custom_values.delete_all
+      create(:custom_value, customized: editor, custom_field:, value: "30")
+    end
+
+    it "enqueues nothing" do
+      service_call
+
+      expect(CustomFields::JournalizeProjectDeletionJob).not_to have_been_enqueued
+    end
   end
 
   it "does not attribute the removal to the next change of the project" do
-    service_call
+    perform_enqueued_jobs { service_call }
+
+    expect(project.last_journal.user).to eq(admin)
+    expect(project.last_journal.details).to include(custom_field_key => ["10", nil])
 
     User.execute_as(editor) do
       Project.find(project.id).update!(name: "Renamed")
