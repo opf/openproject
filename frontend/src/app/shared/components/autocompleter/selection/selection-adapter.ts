@@ -46,7 +46,7 @@ export type DecodeResult<S> = { ok:true; value:S } | { ok:false; issue:Selection
 export type Decoder<S> = (raw:unknown, phase:'load'|'change') => DecodeResult<S>;
 
 export interface SelectionControl {
-  writeValue(value:unknown):void;
+  restoreSelection(value:unknown):void;
 }
 
 export interface SelectionBridge<S> {
@@ -128,7 +128,7 @@ export class SelectionAdapter<S> {
       this.modelSignal.set(raw);
     } else {
       this.reject(result.issue, lastAccepted === undefined ? this.emptyModel : this.toModel(lastAccepted));
-      control?.writeValue(this.modelSignal());
+      control?.restoreSelection(this.modelSignal());
     }
     this.stateSignal.set(this.stateFor(result, lastAccepted));
     return result;

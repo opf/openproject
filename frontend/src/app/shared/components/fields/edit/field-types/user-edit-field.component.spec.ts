@@ -214,6 +214,28 @@ describe('UserEditFieldComponent', () => {
     expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
   });
 
+  it('clears a malformed option chosen in the dropdown', async () => {
+    fixture.destroy();
+    fixture = TestBed.createComponent(TestUserEditFieldComponent);
+    fixture.detectChanges();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      http.match(() => true).forEach((request) => request.flush({
+        _embedded: {
+          elements: [{ id: {}, name: 'Broken', _links: { self: { href: '/api/v3/users/8' } } }],
+        },
+      }));
+      fixture.detectChanges();
+      expect(screen.getByRole('option', { name: /Broken/ })).toBeTruthy();
+    });
+
+    screen.getByRole('option', { name: /Broken/ }).click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('.ng-value')).toBeNull();
+    expect(handler.handleUserSubmit).not.toHaveBeenCalled();
+  });
 
   it('recovers by choosing the option a malformed change shares its identity with', async () => {
     const autocompleter = fixture.debugElement.query(By.directive(UserAutocompleterComponent))

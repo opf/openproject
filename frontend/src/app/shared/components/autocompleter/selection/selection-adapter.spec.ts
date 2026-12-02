@@ -97,14 +97,14 @@ describe('SelectionAdapter', () => {
 
   it('resets the control to the restored model only on an invalid accept', () => {
     const adapter = createAdapter();
-    const control = { writeValue: vi.fn() };
+    const control = { restoreSelection: vi.fn() };
     adapter.bridge.load(1);
 
     adapter.bridge.accept(2, control);
-    expect(control.writeValue).not.toHaveBeenCalled();
+    expect(control.restoreSelection).not.toHaveBeenCalled();
 
     adapter.bridge.accept('x', control);
-    expect(control.writeValue).toHaveBeenCalledExactlyOnceWith(2);
+    expect(control.restoreSelection).toHaveBeenCalledExactlyOnceWith(2);
   });
 
   it.each([
