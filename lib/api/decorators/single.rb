@@ -127,6 +127,12 @@ module API
       def expanded_exclusions
         []
       end
+
+      # Contents of the _meta property for representers rendering one. Concerns
+      # contributing to it merge their part into the result of super.
+      def meta_properties
+        {}
+      end
     end
   end
 end
