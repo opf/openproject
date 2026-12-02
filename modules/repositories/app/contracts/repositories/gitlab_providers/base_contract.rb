@@ -34,13 +34,13 @@ module Repositories
 
       attribute :name
       attribute :url
-      attribute :gitlab_user_id
+      attribute :webhook_user_id
       attribute :webhook_secret
 
       validates :url, presence: true, length: { maximum: 255 }
       validates :url, url: true, unless: -> { url.blank? || errors.include?(:url) }
       validate :url_unique, unless: -> { url.blank? || errors.include?(:url) }
-      validate :webhook_user_exists, if: -> { gitlab_user_id.present? }
+      validate :webhook_user_exists, if: -> { webhook_user_id.present? }
 
       private
 
@@ -54,9 +54,9 @@ module Repositories
       def normalize_url(value) = value.to_s.chomp("/").downcase
 
       def webhook_user_exists
-        return if ::User.exists?(id: gitlab_user_id)
+        return if ::User.exists?(id: webhook_user_id)
 
-        errors.add(:gitlab_user_id, :does_not_exist)
+        errors.add(:webhook_user_id, :does_not_exist)
       end
     end
   end

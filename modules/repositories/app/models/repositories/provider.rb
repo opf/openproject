@@ -39,11 +39,26 @@ module Repositories
     has_many :pipelines, dependent: :destroy
     has_many :users, dependent: :destroy
 
+    store_attribute :options, :webhook_user_id, :integer
+
     validates :name, presence: true, uniqueness: true, length: { maximum: 255 }
 
     class << self
       def registry_prefix = raise SubclassResponsibilityError
       def icon = nil
+    end
+
+    # The webhook user is optional. Storing the key even for a blank user records that an admin chose
+    # not to restrict the user, which the setup wizard uses to tell a skipped step from a pending one.
+    def webhook_user_id=(value)
+      super
+      options["webhook_user_id"] = webhook_user_id
+    end
+
+    def webhook_user_configured? = options.key?("webhook_user_id")
+
+    def webhook_user
+      ::User.find_by(id: webhook_user_id) if webhook_user_id
     end
 
     def to_s = self.class.registry_prefix
