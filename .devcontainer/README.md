@@ -1,13 +1,46 @@
 # OpenProject devcontainers
 
 Hi there! These are the development containers for OpenProject. You can use them from your IDE (RubyMine, VSCode) or
-if you don't have one, check out [DevPod](https://devpod.sh).
+if you don't have one, check out the [Dev Container CLI](https://github.com/devcontainers/cli) or [DevPod](https://devpod.sh).
 
-For VS Code on macOS, you'll need the [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension. If starting the dev container fails right away, you may have run into a known permission clash between `docker buildx` and the current Dev Containers extension: it generates files in system temp, which the Docker tooling then promptly fails to process because they are outside the build context. Until that's fixed upstream, temporarily disable file systems entitlements by starting VS Code like so: `BUILDX_BAKE_ENTITLEMENTS_FS=0 code .`
+## Tools
 
-We have the following environments for your convenience:
+### RubyMine (or other Jetbrains alternatives)
 
-## Minimal (`/.devcontainer/devcontainer.json`)
+Go do `Tools` &rarr; `Services` &rarr; `Dev containers` to manage dev containers. Alternatively, you can open the
+`devcontainer.json` files of the edition you want to start and click on the blue cube next to the first line of the
+file to create a development container.
+
+See the [JetBrains documentation](https://www.jetbrains.com/help/ruby/connect-to-devcontainer.html) for details.
+
+### VS Code
+
+For VS Code, you will need the
+[Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension.
+
+See the [Microsoft documentation](https://code.visualstudio.com/docs/devcontainers/containers) for details.
+
+> [!TIP]
+> If starting the dev container fails right away, you may have run into a known permission clash between `docker buildx`
+> and the current Dev Containers extension. It generates files in system temp, which the Docker tooling then promptly
+> fails to process because they are outside the build context. Until this bug is fixed upstream, temporarily disable
+> file systems entitlements by starting VS Code with the following options: `BUILDX_BAKE_ENTITLEMENTS_FS=0 code .`
+
+### Dev Container CLI
+
+The [Dev Container CLI](https://github.com/devcontainers/cli) lets you run development containers without an IDE.
+The tooling relies on installing NodeJS on your host machine.
+
+See the [DevContainers CLI readme](https://github.com/devcontainers/cli) for installation instructions.
+
+### DevPod
+
+[DevPod](https://devpod.sh/) is a standalone GUI and CLI that can create devcontainers. See the
+[documentation](https://devpod.sh/docs/developing-in-workspaces/devcontainer-json) for details.
+
+## Editions
+
+### Minimal (`/.devcontainer/devcontainer.json`)
 
 This setup pulls up an OpenProject with a PostgreSQL backend. The setup starts the backend and the frontend as separate
 processes in a `screen` each, which you can reconnect using `screen -x frontend|backend|worker`.
@@ -17,13 +50,13 @@ You can access OpenProject at http://openproject.localhost:3000. You can log in 
 All setups also create an `openproject_test` database. The container defaults to `RAILS_ENV=development`, so run
 specs with `RAILS_ENV=test bundle exec rspec ...`.
 
-## Hocuspocus (`/.devcontainer/hocuspocus-traefik/devcontainer.json`)
+### Hocuspocus (`/.devcontainer/hocuspocus-traefik/devcontainer.json`)
 
 This setup brings up a Traefik reverse proxy alongside the Hocuspocus collaboration server. In contrast to the minimal
 setup, OpenProject will now be visible at https://openproject.localhost with a custom CA certificate. Also be sure to
 visit https://hocuspocus.localhost in your browser to trust the custom CA certificate temporarily.
 
-## Keycloak (`/.devcontainer/keycloak-traefik/devcontainer.json`)
+### Keycloak (`/.devcontainer/keycloak-traefik/devcontainer.json`)
 
 This setup brings up a Traefik reverse proxy alongside KeyCloak as an authentication source, already configured.
 In contrast to the minimal setup, OpenProject will now be visible at https://openproject.localhost with a custom CA
@@ -33,7 +66,7 @@ temporarily.
 Once you configure OpenProject with an enterprise token, the SSO login will start working. You can log in to KeyCloak
 with admin:admin.
 
-## SquashTM  (`/.devcontainer/squashtm-traefik/devcontainer.json`)
+### SquashTM  (`/.devcontainer/squashtm-traefik/devcontainer.json`)
 
 This setup brings up a Traefik reverse proxy alongside SquashTM for integration testing.
 In contrast to the minimal setup, OpenProject will now be visible at https://openproject.localhost with a custom CA
@@ -42,7 +75,7 @@ certificate temporarily.
 
 You can log in to SquashTM with admin:admin.
 
-## Everything (`/.devcontainer/all/devcontainer.json`)
+### Everything (`/.devcontainer/all/devcontainer.json`)
 
 This brings up all features:
 
@@ -53,6 +86,10 @@ This brings up all features:
 - SquashTM ( https://squashtm.localhost/squash/ ; login with admin:admin )
 
 ## Manual start
+
+> [!WARNING]
+> This mechanism is intended as a fallback if you don't want to install additional tools. For an easier setup, use one
+> of the tools mentioned above.
 
 You can also use the docker-compose files to start the development container manually. To start a basic development
 environment, run the following command:
