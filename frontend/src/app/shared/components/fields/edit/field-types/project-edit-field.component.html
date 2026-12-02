@@ -1,5 +1,5 @@
 @if (url) {
-  <op-project-autocompleter #projectAutocompleter [ngClass]="'inline-edit--field ' + handler.fieldName"
+  <op-project-autocompleter #projectAutocompleter class="inline-edit--field {{ handler.fieldName }}"
     [model]="selection.model()"
     [compareWith]="selection.bridge.compareWith"
     [trackByFn]="selection.bridge.trackBy"

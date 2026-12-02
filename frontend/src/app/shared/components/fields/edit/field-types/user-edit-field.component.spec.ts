@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { expectTypeOf, type Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
@@ -56,7 +56,6 @@ expectTypeOf<UserEditFieldComponent['onSelectionChange']>().parameter(0).toEqual
 @Component({
   imports: [OpenprojectAutocompleterModule],
   templateUrl: './user-edit-field.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: PrincipalRendererService, useValue: { render: () => undefined } }],
 })
 class TestUserEditFieldComponent extends UserEditFieldComponent {}

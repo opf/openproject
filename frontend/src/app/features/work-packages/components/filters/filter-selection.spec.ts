@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, Type } from '@angular/core';
+import { Component, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideHttpClient } from '@angular/common/http';
@@ -156,21 +156,18 @@ describe('createProjectFilterSelectionAdapter', () => {
 @Component({
   imports: [OpenprojectAutocompleterModule],
   templateUrl: './filter-toggled-multiselect-value/filter-toggled-multiselect-value.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class TestToggledComponent extends FilterToggledMultiselectValueComponent {}
 
 @Component({
   imports: [OpenprojectAutocompleterModule],
   templateUrl: './filter-searchable-multiselect-value/filter-searchable-multiselect-value.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class TestSearchableComponent extends FilterSearchableMultiselectValueComponent {}
 
 @Component({
   imports: [OpenprojectAutocompleterModule],
   templateUrl: './filter-project/filter-project.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class TestProjectComponent extends FilterProjectComponent {}
 
