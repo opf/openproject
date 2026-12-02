@@ -111,29 +111,8 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
     end
   end
 
-  context "when the user loses access to a document that is open", with_settings: { login_required: true } do
+  context "with an offline copy of an open document", with_settings: { login_required: true } do
     include_context "with hocuspocus"
-
-    shared_examples "a removed offline copy" do
-      it "deletes the cached document and blocks the editor" do
-        sign_in
-        tracking_websockets do
-          visit document_path(document)
-          expect(page).to have_test_selector("blocknote-document-description")
-
-          editor.fill_in("Confidential")
-          wait_for { document.reload.content_binary }.to be_present
-          wait_for { cached_document_databases }.not_to be_empty
-
-          revoke_access
-          close_tracked_websockets
-
-          expect(page).to have_test_selector("connection-error-notice", wait: 5)
-          expect(page).to have_no_test_selector("blocknote-document-description", wait: 0)
-          wait_for { cached_document_databases }.to be_empty
-        end
-      end
-    end
 
     let(:project) { create(:project, public: false) }
     let(:editor_role) { create(:existing_project_role, permissions: %i[view_documents manage_documents]) }
@@ -153,19 +132,61 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
     end
 
     context "when the membership is removed" do
-      def sign_in = login_as(user)
+      before { login_as(user) }
 
-      def revoke_access = user.memberships.destroy_all
+      it "deletes the cached document and blocks the editor" do
+        tracking_websockets do
+          visit document_path(document)
+          expect(page).to have_test_selector("blocknote-document-description")
 
-      it_behaves_like "a removed offline copy"
+          editor.fill_in("Confidential")
+          wait_for { document.reload.content_binary }.to be_present
+          wait_for { cached_document_databases }.not_to be_empty
+
+          user.memberships.destroy_all
+          close_tracked_websockets
+
+          expect(page).to have_test_selector("connection-error-notice", wait: 5)
+          expect(page).to have_no_test_selector("blocknote-document-description", wait: 0)
+          wait_for { cached_document_databases }.to be_empty
+        end
+      end
     end
 
     context "when the session is ended" do
-      def sign_in = login_with(user.login, "adminADMIN!")
+      before { login_with(user.login, "adminADMIN!") }
 
-      def revoke_access = Sessions::UserSession.for_user(user).delete_all
+      it "keeps unsent edits in the cached document and syncs them after logging in" do
+        tracking_websockets do
+          visit document_path(document)
+          expect(page).to have_test_selector("blocknote-document-description")
 
-      it_behaves_like "a removed offline copy"
+          editor.fill_in("Confidential")
+          wait_for { document.reload.description }.to include("Confidential")
+          wait_for { cached_document_databases }.not_to be_empty
+
+          with_capped_timers do
+            while_network_cut do
+              expect(page).to have_test_selector("document-info-line", text: "You are currently offline.", wait: 5)
+
+              editor.fill_in("Unsent edit")
+              Sessions::UserSession.for_user(user).delete_all
+            end
+
+            expect(page).to have_test_selector("session-ended-notice", wait: 5)
+          end
+          expect(page).to have_no_test_selector("blocknote-document-description", wait: 0)
+          expect(page).to have_no_test_selector("connection-error-notice", wait: 0)
+          expect(cached_document_databases).not_to be_empty
+
+          within_test_selector("session-ended-notice") { click_link "Log in" }
+          login_with(user.login, "adminADMIN!", visit_signin_path: false)
+
+          expect(page).to have_current_path(document_path(document))
+          expect(page).to have_test_selector("blocknote-document-description")
+          wait(5).for { document.reload.description }.to include("Confidential").and include("Unsent edit")
+        end
+      end
     end
   end
 
