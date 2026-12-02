@@ -71,7 +71,7 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
           visit document_path(document)
           expect(page).to have_test_selector("blocknote-document-description")
           editor.fill_in("Before the outage.")
-          wait_for { document.reload.description }.to include("Before the outage.")
+          editor.wait_for_autosave { document.reload.description&.include?("Before the outage.") }
 
           with_capped_timers do
             while_network_cut do
@@ -82,7 +82,10 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
               editor.fill_in("During the outage.")
             end
 
-            wait(5).for { document.reload.description }.to include("Before the outage.").and include("During the outage.")
+            editor.wait_for_autosave do
+              description = document.reload.description.to_s
+              description.include?("Before the outage.") && description.include?("During the outage.")
+            end
           end
         end
       end
@@ -140,7 +143,7 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
           expect(page).to have_test_selector("blocknote-document-description")
 
           editor.fill_in("Confidential")
-          wait_for { document.reload.content_binary }.to be_present
+          editor.wait_for_autosave { document.reload.content_binary.present? }
           wait_for { cached_document_databases }.not_to be_empty
 
           user.memberships.destroy_all
@@ -162,7 +165,7 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
           expect(page).to have_test_selector("blocknote-document-description")
 
           editor.fill_in("Confidential")
-          wait_for { document.reload.description }.to include("Confidential")
+          editor.wait_for_autosave { document.reload.description&.include?("Confidential") }
           wait_for { cached_document_databases }.not_to be_empty
 
           with_capped_timers do
@@ -184,7 +187,10 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
 
           expect(page).to have_current_path(document_path(document))
           expect(page).to have_test_selector("blocknote-document-description")
-          wait(5).for { document.reload.description }.to include("Confidential").and include("Unsent edit")
+          editor.wait_for_autosave do
+            description = document.reload.description.to_s
+            description.include?("Confidential") && description.include?("Unsent edit")
+          end
         end
       end
     end
