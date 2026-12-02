@@ -31,12 +31,14 @@ import { HalResourceService } from 'core-app/features/hal/services/hal-resource.
 import {
   IUserAutocompleteItem,
 } from 'core-app/shared/components/autocompleter/user-autocompleter/user-autocompleter.component';
-import { EntityId, decodeEntityReference, isEntityId } from 'core-app/shared/types/entity-reference';
+import { EntityId, decodeEntityReference } from 'core-app/shared/types/entity-reference';
 import {
+  EntityFields,
   compareByIdentity,
   decodeSingleEntity,
+  entityFieldsOf,
   entitySelectionToModel,
-  halNameOf,
+  halEntityFieldsOf,
   invalidShape,
   referenceSource,
   trackByIdentity,
@@ -45,10 +47,7 @@ import { DecodeResult, EntitySelection, SelectionAdapter } from './selection-ada
 
 export type UserSelection = EntitySelection<IUserAutocompleteItem>|null;
 
-interface UserFields {
-  id:EntityId|null|undefined;
-  name:string|undefined;
-  href:string|null|undefined;
+interface UserFields extends EntityFields {
   email:string|null|undefined;
   avatar:string|null|undefined;
 }
@@ -57,29 +56,21 @@ function isOptionalText(value:unknown):value is string|null|undefined {
   return value == null || typeof value === 'string';
 }
 
+function withContact(entity:EntityFields|null, email:unknown, avatar:unknown):UserFields|null {
+  if (!entity || !isOptionalText(email) || !isOptionalText(avatar)) { return null; }
+  return { ...entity, email, avatar };
+}
+
 function fieldsOf(raw:object):UserFields|null {
-  const id = 'id' in raw ? raw.id : undefined;
-  const name = 'name' in raw ? raw.name : undefined;
-  const href = 'href' in raw ? raw.href : undefined;
-  const email = 'email' in raw ? raw.email : undefined;
-  const avatar = 'avatar' in raw ? raw.avatar : undefined;
-
-  if (!(id == null || isEntityId(id))) { return null; }
-  if (!(name === undefined || typeof name === 'string')) { return null; }
-  if (!(href == null || (typeof href === 'string' && href.length > 0))) { return null; }
-  if (!isOptionalText(email) || !isOptionalText(avatar)) { return null; }
-
-  return { id, name, href, email, avatar };
+  return withContact(
+    entityFieldsOf(raw),
+    'email' in raw ? raw.email : undefined,
+    'avatar' in raw ? raw.avatar : undefined,
+  );
 }
 
 function halFieldsOf(resource:HalResource):UserFields|null {
-  return fieldsOf({
-    id: resource.id ?? undefined,
-    name: halNameOf(resource),
-    href: resource.href,
-    email: resource.email,
-    avatar: resource.avatar,
-  });
+  return withContact(halEntityFieldsOf(resource), resource.email, resource.avatar);
 }
 
 function classify(fields:UserFields):DecodeResult<UserSelection> {

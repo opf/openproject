@@ -33,8 +33,10 @@ import type {
 } from 'core-app/shared/components/autocompleter/labels-autocompleter/labels-autocompleter.component';
 import { EntityId, decodeEntityReference, isEntityId } from 'core-app/shared/types/entity-reference';
 import {
+  EntityFields,
   compareByIdentity,
-  halNameOf,
+  entityFieldsOf,
+  halEntityFieldsOf,
   identityOf,
   invalidShape,
   referenceSource,
@@ -54,33 +56,7 @@ export type LabelSelection =
   | EntitySelection<ExistingLabel>
   | { kind:'draft'; draft:LabelDraft };
 
-interface LabelFields {
-  id:EntityId|null|undefined;
-  name:string|undefined;
-  href:string|null|undefined;
-}
-
-function fieldsOf(raw:object):LabelFields|null {
-  const id = 'id' in raw ? raw.id : undefined;
-  const name = 'name' in raw ? raw.name : undefined;
-  const href = 'href' in raw ? raw.href : undefined;
-
-  if (!(id == null || isEntityId(id))) { return null; }
-  if (!(name === undefined || typeof name === 'string')) { return null; }
-  if (!(href == null || (typeof href === 'string' && href.length > 0))) { return null; }
-
-  return { id, name, href };
-}
-
-function halFieldsOf(resource:HalResource):LabelFields|null {
-  return fieldsOf({
-    id: resource.id ?? undefined,
-    name: halNameOf(resource),
-    href: resource.href,
-  });
-}
-
-function classify({ id, name, href }:LabelFields):DecodeResult<LabelSelection> {
+function classify({ id, name, href }:EntityFields):DecodeResult<LabelSelection> {
   if (id == null && !href) {
     const draftName = name?.trim();
     return draftName ? { ok: true, value: { kind: 'draft', draft: { name: draftName } } } : invalidShape;
@@ -106,7 +82,7 @@ function decodeLabel(raw:unknown):DecodeResult<LabelSelection> {
     return invalidShape;
   }
 
-  const fields = raw instanceof HalResource ? halFieldsOf(raw) : fieldsOf(raw);
+  const fields = raw instanceof HalResource ? halEntityFieldsOf(raw) : entityFieldsOf(raw);
   return fields ? classify(fields) : invalidShape;
 }
 

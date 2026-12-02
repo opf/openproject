@@ -35,6 +35,32 @@ export function halNameOf(resource:HalResource):string|undefined {
   return resource.name || (resource.$source.name === '' ? '' : undefined);
 }
 
+export interface EntityFields {
+  id:EntityId|null|undefined;
+  name:string|undefined;
+  href:string|null|undefined;
+}
+
+export function entityFieldsOf(raw:object):EntityFields|null {
+  const id = 'id' in raw ? raw.id : undefined;
+  const name = 'name' in raw ? raw.name : undefined;
+  const href = 'href' in raw ? raw.href : undefined;
+
+  if (!(id == null || isEntityId(id))) { return null; }
+  if (!(name === undefined || typeof name === 'string')) { return null; }
+  if (!(href == null || (typeof href === 'string' && href.length > 0))) { return null; }
+
+  return { id, name, href };
+}
+
+export function halEntityFieldsOf(resource:HalResource):EntityFields|null {
+  return entityFieldsOf({
+    id: resource.id ?? undefined,
+    name: halNameOf(resource),
+    href: resource.href,
+  });
+}
+
 export function decodeSingleEntity<Fields, Option>(
   raw:unknown,
   decoders:{
