@@ -407,7 +407,7 @@ end
 
 group :danger do
   gem "danger", "~> 9.6.1", require: false
-  gem "git", "~> 5.7.1", require: false
+  gem "git", "~> 6.0.0", require: false
 end
 
 # API gems
