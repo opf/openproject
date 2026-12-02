@@ -1696,6 +1696,7 @@ en:
         projects: "Projects"
         server_url: "Server URL"
       configuration:
+        edit: "Edit configuration"
         new: "New configuration"
         title: "Jira configuration"
       connection_check:
