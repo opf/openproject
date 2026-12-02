@@ -203,13 +203,14 @@ describe('BCF attribute group save integration', () => {
       return halResources.createHalResource<WorkPackageResource>({ _type: 'WorkPackage', id: '42' });
     }
 
-    it('sets the BCF topic without viewpoints to save', () => {
+    it('sets and resets the BCF topic without viewpoints to save', () => {
       const created = watchCreation([]);
 
       newWorkPackage$.next(created);
 
       expect(setBcfTopic$).toHaveBeenCalledExactlyOnceWith(created);
       expect(saveViewpoint$).not.toHaveBeenCalled();
+      expect(resetBcfTopic).toHaveBeenCalledOnce();
     });
 
     it('saves the unsaved viewpoints once the BCF topic is set', () => {

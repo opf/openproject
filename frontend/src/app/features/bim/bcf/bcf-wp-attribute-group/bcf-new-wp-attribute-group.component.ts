@@ -31,7 +31,7 @@ import {
   BcfWpAttributeGroupComponent,
   GalleryActionOptions,
 } from 'core-app/features/bim/bcf/bcf-wp-attribute-group/bcf-wp-attribute-group.component';
-import { switchMap, take } from 'rxjs/operators';
+import { defaultIfEmpty, switchMap, take } from 'rxjs/operators';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { forkJoin } from 'rxjs';
 import { BcfViewpointItem } from 'core-app/features/bim/bcf/api/viewpoints/bcf-viewpoint-item.interface';
@@ -75,7 +75,7 @@ export class BcfNewWpAttributeGroupComponent extends BcfWpAttributeGroupComponen
               this.galleryViewpoints
                 .filter((viewPointItem) => !viewPointItem.href && viewPointItem.viewpoint)
                 .map((viewPointItem) => this.viewpointsService.saveViewpoint$(wp, viewPointItem.viewpoint)),
-            )),
+            ).pipe(defaultIfEmpty([]))),
           );
         }),
       )
