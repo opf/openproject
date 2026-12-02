@@ -366,14 +366,17 @@ module WorkPackages
       return unless status_changed? && status_exists?
 
       if model.type_id_changed?
-        errors.add :status, :changed_together_with_type if model.persisted? && !status_follows_type_change?
+        validate_status_follows_type_change
       elsif !status_transition_exists?
         errors.add :status, :status_transition_invalid
       end
     end
 
-    def status_follows_type_change?
-      model.status == model.type_variant&.status_after_change_from(Status.find_by(id: model.status_id_was))
+    def validate_status_follows_type_change
+      return if model.new_record? || type_inexistent?
+      return if model.status == model.type_variant&.status_after_change_from(Status.find_by(id: model.status_id_was))
+
+      errors.add :status, :changed_together_with_type
     end
 
     def validate_active_priority

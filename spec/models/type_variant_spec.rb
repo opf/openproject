@@ -220,7 +220,7 @@ RSpec.describe TypeVariant, with_flag: { type_variants: true } do
     let(:in_workflow) { create(:status) }
     let(:outside_workflow) { create(:status) }
 
-    before { create(:workflow, type: variant, old_status: in_workflow, new_status: in_workflow) }
+    before { create(:workflow, type: bug, old_status: in_workflow, new_status: in_workflow) }
 
     context "with a default status" do
       let!(:default_status) { create(:default_status) }

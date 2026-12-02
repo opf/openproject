@@ -317,18 +317,19 @@ RSpec.describe WorkPackages::BaseContract do
       context "when the type changed as well" do
         let(:valid_transition_result) { false }
         let(:status_after_type_change) { new_status }
-        let(:persisted) { true }
+        let(:new_type) { build_stubbed(:type) }
+        let(:new_record) { false }
         let(:status_change) do
           old_status = work_package.status
-          new_type_variant = instance_double(TypeVariant)
+          new_type_variant = build_stubbed(:type_variant)
           allow(new_type_variant)
             .to receive(:status_after_change_from)
             .with(old_status)
             .and_return(status_after_type_change)
 
           work_package.status = new_status
-          work_package.type = build_stubbed(:type)
-          allow(work_package).to receive_messages(type_variant: new_type_variant, persisted?: persisted)
+          work_package.type = new_type
+          allow(work_package).to receive_messages(type_variant: new_type_variant, new_record?: new_record)
         end
 
         context "and the status is the one the type change leads to" do
@@ -349,9 +350,19 @@ RSpec.describe WorkPackages::BaseContract do
 
         context "and the work package is new" do
           let(:status_after_type_change) { build_stubbed(:status) }
-          let(:persisted) { false }
+          let(:new_record) { true }
 
           it "is valid" do
+            expect(subject.errors.symbols_for(:status))
+              .to be_empty
+          end
+        end
+
+        context "and the type does not exist" do
+          let(:status_after_type_change) { build_stubbed(:status) }
+          let(:new_type) { Type::InexistentType.new }
+
+          it "leaves the error to the type" do
             expect(subject.errors.symbols_for(:status))
               .to be_empty
           end
