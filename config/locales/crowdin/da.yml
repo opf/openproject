@@ -1795,7 +1795,7 @@ da:
           JiraCreateUsersJob:
             title: Opret brugere
           JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
+            title: Opret arbejdsgangsovergange for 'JiraMember'
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Hent vedhæftede filer til arbejdspakker for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
