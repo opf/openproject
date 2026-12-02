@@ -29,9 +29,30 @@
 
 module Repositories::Github
   Registry = Dry::Core::Container::Namespace.new("github") do
+    register(:provider, Repositories::GithubProvider)
+
+    namespace("components") do
+      register(:setup_wizard, Repositories::Providers::SetupWizard)
+
+      register(:general_information, Repositories::Admin::GeneralInfoComponent)
+      register(:webhook_user, Repositories::Admin::WebhookUserInfoComponent)
+      register(:webhook, Repositories::Admin::WebhookInfoComponent)
+
+      namespace("forms") do
+        register(:general_information, Repositories::Admin::Forms::GeneralInfoFormComponent)
+        register(:webhook_user, Repositories::Admin::Forms::WebhookUserFormComponent)
+        register(:webhook, Repositories::Admin::Forms::WebhookFormComponent)
+      end
+    end
+
     namespace("contracts") do
       register(:create, Repositories::GithubProviders::CreateContract)
       register(:update, Repositories::GithubProviders::UpdateContract)
+    end
+
+    namespace("urls") do
+      register(:default, "https://github.com")
+      register(:example, "https://github.com")
     end
   end
 end

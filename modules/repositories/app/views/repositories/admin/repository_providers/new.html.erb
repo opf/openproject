@@ -26,7 +26,7 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<% page_title = t("repositories.admin.label_new_provider", provider_type: t("repositories.provider_types.#{@provider}.name")) %>
+<% page_title = t("repositories.admin.label_new_provider", provider_type: t("repositories.provider_types.#{@provider.registry_prefix}.name")) %>
 <% html_title t(:label_administration), t("repositories.admin.menu"), page_title %>
 
 <%= turbo_frame_tag "repository-provider", data: { turbo_action: "advance" } do %>

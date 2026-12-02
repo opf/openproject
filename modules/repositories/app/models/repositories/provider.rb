@@ -66,9 +66,11 @@ module Repositories
       ::User.find_by(id: webhook_user_id) if webhook_user_id
     end
 
-    def to_s = self.class.registry_prefix
+    delegate :registry_prefix, to: :class
 
-    def registry_entry(registry_path) = Adapters::Registry["#{self.class.registry_prefix}.#{registry_path}"]
+    def to_s = registry_prefix
+
+    def registry_entry(registry_path) = Adapters::Registry.resolve("#{registry_prefix}.#{registry_path}")
 
     def resolve(registry_path, **init_options) = registry_entry(registry_path).new(model: self, **init_options)
   end

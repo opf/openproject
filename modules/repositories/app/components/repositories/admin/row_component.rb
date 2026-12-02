@@ -40,7 +40,7 @@ module Repositories::Admin
     end
 
     def provider_type
-      I18n.t("repositories.provider_types.#{provider}.name")
+      I18n.t("repositories.provider_types.#{provider.registry_prefix}.name")
     end
 
     def created_at

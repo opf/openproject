@@ -66,6 +66,14 @@ RSpec.describe Repositories::Admin::RepositoryProvidersController do
       expect(assigns(:target_step)).to eq(:general_information)
     end
 
+    it "prefills the URL of a new GitHub provider" do
+      get :new, params: { provider_type: "github" }
+
+      expect(response).to be_successful
+      expect(assigns(:provider)).to be_a(Repositories::GithubProvider).and(be_new_record)
+      expect(response.body).to include('value="https://github.com"')
+    end
+
     it "responds with not found for unknown provider types" do
       get :new, params: { provider_type: "svn" }
 
