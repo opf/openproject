@@ -29,7 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Repositories::Gitlab::SetupWizard do
+RSpec.describe Repositories::Providers::SetupWizard do
   subject(:wizard) { described_class.new(model: provider, user: create(:admin)) }
 
   context "with a new provider" do

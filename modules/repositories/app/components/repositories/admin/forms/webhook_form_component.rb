@@ -33,7 +33,7 @@ module Repositories::Admin::Forms
     def self.step_name = :webhook
 
     def webhook_url
-      "#{URI.join(helpers.root_url, "webhooks/#{provider}")}?key=#{API_KEY_PLACEHOLDER}"
+      "#{URI.join(helpers.root_url, "webhooks/#{provider.registry_prefix}")}?key=#{API_KEY_PLACEHOLDER}"
     end
 
     def regenerate_path
