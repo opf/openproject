@@ -30,7 +30,7 @@
 require "spec_helper"
 require "contracts/shared/model_contract_shared_context"
 
-RSpec.describe Repositories::GitlabProviders::BaseContract do
+RSpec.describe Repositories::Providers::BaseContract do
   include_context "ModelContract shared context"
 
   let(:current_user) { build_stubbed(:admin) }
@@ -59,6 +59,12 @@ RSpec.describe Repositories::GitlabProviders::BaseContract do
 
   context "with the URL of another provider differing only in case and trailing slash" do
     before { create(:repository_provider, url: "https://GitLab.example.com/") }
+
+    it_behaves_like "contract is invalid", url: :taken
+  end
+
+  context "with the URL of a provider of another type" do
+    before { Repositories::GithubProvider.create!(name: "GitHub", url: "https://gitlab.example.com") }
 
     it_behaves_like "contract is invalid", url: :taken
   end
