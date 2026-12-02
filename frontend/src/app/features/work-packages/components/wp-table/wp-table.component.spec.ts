@@ -1078,7 +1078,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       it('moves the Create button into the blankslate', async () => {
         await mount(inlineCreate, []);
 
-        expect(blankslateAction()).toHaveClass('Button', 'Button--link', 'hide-when-print');
+        expect(blankslateAction()).toHaveClass('Button', 'Button--secondary', 'hide-when-print');
         expect(blankslateAction().closest('.blankslate-action')).toBeInTheDocument();
         expect(blankslateAction().querySelector('.Button-leadingVisual')).not.toBeInTheDocument();
         expect(blankslateAction()).not.toHaveAttribute('tabindex', '-1');
