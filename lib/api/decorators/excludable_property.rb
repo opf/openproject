@@ -40,7 +40,7 @@ module API
             case name.to_s
             when "@formattable"
               representable_attrs.each_with_object([]) do |definition, result|
-                result << definition.name if definition[:formattable]
+                result << definition.name.to_sym if definition[:formattable]
               end
             else
               name.to_sym

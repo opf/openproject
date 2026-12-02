@@ -175,7 +175,8 @@ module API
 
           Schema::WorkPackageSchemaCollectionRepresenter.new(schemas,
                                                              self_link: schemas_path,
-                                                             current_user:)
+                                                             current_user:,
+                                                             excludes: @excludes["elements"])
         end
 
         def schemas_path
