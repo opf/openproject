@@ -38,11 +38,17 @@ RSpec.describe Capybara::UncaughtBrowserErrors do
     "    ◀ 0.123 #{message.to_json}"
   end
 
-  def thrown(description, exception_id: 1, text: "Uncaught")
+  def thrown(description, exception_id: 1, text: "Uncaught", session_id: "main")
     incoming(
       method: "Runtime.exceptionThrown",
-      params: { exceptionDetails: { exceptionId: exception_id, text:, exception: { className: "TypeError", description: } } }
+      params: { exceptionDetails: { exceptionId: exception_id, text:, exception: { className: "TypeError", description: } } },
+      sessionId: session_id
     )
+  end
+
+  def revoked(exception_id, session_id: "main")
+    incoming(method: "Runtime.exceptionRevoked", params: { reason: "Handler added", exceptionId: exception_id },
+             sessionId: session_id)
   end
 
   after { described_class.expected_sequences.clear }
@@ -62,14 +68,24 @@ RSpec.describe Capybara::UncaughtBrowserErrors do
     end
 
     it "drops a rejection that Chrome revoked once it was handled" do
-      revoked = incoming(method: "Runtime.exceptionRevoked", params: { reason: "Handler added", exceptionId: 4 })
       records = described_class.extract(entries(
                                           thrown("Error: late", exception_id: 4, text: "Uncaught (in promise)"),
                                           thrown("Error: kept", exception_id: 5),
-                                          revoked
+                                          revoked(4)
                                         ))
 
       expect(records.map(&:message)).to eq(["Error: kept"])
+    end
+
+    it "keeps an error of another session with the same exception id" do
+      records = described_class.extract(entries(
+                                          thrown("Error: other", exception_id: 1, text: "Uncaught (in promise)",
+                                                                 session_id: "other"),
+                                          thrown("Error: main", exception_id: 1),
+                                          revoked(1, session_id: "other")
+                                        ))
+
+      expect(records.map(&:message)).to eq(["Error: main"])
     end
 
     it "skips known errors of dependencies" do

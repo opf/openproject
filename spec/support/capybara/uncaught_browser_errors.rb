@@ -37,7 +37,7 @@ module Capybara
   module UncaughtBrowserErrors
     class UncaughtError < StandardError; end
 
-    Record = Data.define(:sequence, :exception_id, :class_name, :message)
+    Record = Data.define(:sequence, :session_id, :exception_id, :class_name, :message)
 
     # Known errors from dependencies, each until the linked fix is released.
     IGNORED_MESSAGES = [
@@ -56,10 +56,11 @@ module Capybara
         data = incoming_message(entry.text)
         case data&.dig("method")
         when "Runtime.exceptionThrown"
-          record = record_for(entry.sequence, data.dig("params", "exceptionDetails"))
+          record = record_for(entry.sequence, data["sessionId"], data.dig("params", "exceptionDetails"))
           records << record if record && !ignored?(record)
         when "Runtime.exceptionRevoked"
-          revoked = records.rindex { it.exception_id == data.dig("params", "exceptionId") }
+          key = [data["sessionId"], data.dig("params", "exceptionId")]
+          revoked = records.rindex { [it.session_id, it.exception_id] == key }
           records.delete_at(revoked) if revoked
         end
       end
@@ -102,12 +103,13 @@ module Capybara
     end
     private_class_method :parse_json
 
-    def record_for(sequence, details)
+    def record_for(sequence, session_id, details)
       return unless details
 
       message = details.dig("exception", "description") || details["text"]
       Record.new(
         sequence:,
+        session_id:,
         exception_id: details["exceptionId"],
         class_name: details.dig("exception", "className"),
         message: message.to_s.scrub("�")
