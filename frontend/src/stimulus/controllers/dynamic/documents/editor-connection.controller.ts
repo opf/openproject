@@ -26,6 +26,8 @@
 //++
 
 import { Controller } from '@hotwired/stimulus';
+import { announce } from '@primer/live-region-element';
+import { LIVE_REGION_ANNOUNCEMENT_DELAY } from '../../flash.controller';
 
 export default class EditorConnectionController extends Controller {
   static targets = ['error', 'sessionEnded', 'editor'];
@@ -34,14 +36,22 @@ export default class EditorConnectionController extends Controller {
   declare readonly sessionEndedTarget:HTMLElement;
   declare readonly editorTarget:HTMLElement;
 
+  private announcedNotice:HTMLElement|null = null;
+
   showBlocked(event:CustomEvent<{ reason?:string }|null>):void {
     if (this.sessionEndedShown) return;
 
     const sessionEnded = event.detail?.reason === 'session_ended';
 
+    const notice = sessionEnded ? this.sessionEndedTarget : this.errorTarget;
+    const editorHadFocus = this.editorTarget.contains(document.activeElement);
+
     this.errorTarget.hidden = sessionEnded;
     this.sessionEndedTarget.hidden = !sessionEnded;
     this.editorTarget.hidden = true;
+
+    if (editorHadFocus) notice.querySelector('a')?.focus();
+    this.announceOnce(notice);
   }
 
   showEditor():void {
@@ -49,6 +59,19 @@ export default class EditorConnectionController extends Controller {
 
     this.errorTarget.hidden = true;
     this.editorTarget.hidden = false;
+    this.announcedNotice = null;
+  }
+
+  private announceOnce(notice:HTMLElement):void {
+    if (this.announcedNotice === notice) return;
+
+    this.announcedNotice = notice;
+    const message = notice.textContent.replace(/\s+/g, ' ').trim();
+
+    // Assertive announcements cannot use the library's delay option, so the pause is applied here.
+    window.setTimeout(() => {
+      if (notice.isConnected && !notice.hidden) void announce(message, { politeness: 'assertive', from: notice });
+    }, LIVE_REGION_ANNOUNCEMENT_DELAY);
   }
 
   private get sessionEndedShown():boolean {

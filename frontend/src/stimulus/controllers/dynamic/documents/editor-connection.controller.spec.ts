@@ -25,11 +25,15 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { LiveRegionElement } from '@primer/live-region-element';
+import type { MockInstance } from 'vitest';
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
+import { LIVE_REGION_ANNOUNCEMENT_DELAY } from '../../flash.controller';
 import EditorConnectionController from './editor-connection.controller';
 
 describe('EditorConnectionController', () => {
   let ctx:StimulusTestContext;
+  let announceSpy:MockInstance<typeof LiveRegionElement.prototype.announce>;
 
   const dispatch = (type:string, detail?:{ reason:string }) => {
     window.dispatchEvent(new CustomEvent(type, { detail }));
@@ -37,22 +41,38 @@ describe('EditorConnectionController', () => {
 
   const isHidden = (name:string) => ctx.container.querySelector<HTMLElement>(`[data-test="${name}"]`)!.hidden;
 
+  const notice = (name:string) => ctx.container.querySelector<HTMLElement>(`[data-test="${name}"]`)!;
+
   beforeEach(async () => {
+    document.body.appendChild(document.createElement('live-region'));
+    announceSpy = vi.spyOn(LiveRegionElement.prototype, 'announce');
     ctx = await setupStimulusTest({ controllers: { 'documents--editor-connection': EditorConnectionController } });
     await ctx.mount(`
       <div
         data-controller="documents--editor-connection"
         data-action="documents:editor-blocked@window->documents--editor-connection#showBlocked documents:connection-recovery@window->documents--editor-connection#showEditor"
       >
-        <div data-test="error" data-documents--editor-connection-target="error" hidden></div>
-        <div data-test="session-ended" data-documents--editor-connection-target="sessionEnded" hidden></div>
-        <div data-test="editor" data-documents--editor-connection-target="editor"></div>
+        <div data-test="error" data-documents--editor-connection-target="error" hidden>
+          Server unreachable.
+          <a href="/documents/1">Try again</a>
+        </div>
+        <div data-test="session-ended" data-documents--editor-connection-target="sessionEnded" hidden>
+          Session   has ended.
+          <a href="/login">Log in</a>
+        </div>
+        <div data-test="editor" data-documents--editor-connection-target="editor">
+          <div data-test="editor-host"></div>
+        </div>
+        <button data-test="outside">Outside</button>
       </div>
     `);
   });
 
   afterEach(() => {
     ctx.dispose();
+    document.body.querySelector('live-region')?.remove();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   it('hides the editor and shows the connection error when the server is unavailable', () => {
@@ -110,5 +130,79 @@ describe('EditorConnectionController', () => {
 
     expect(isHidden('session-ended')).toBe(false);
     expect(isHidden('editor')).toBe(true);
+  });
+
+  describe('announcements and focus', () => {
+    const fakeTimers = () => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+
+    const assertive = (from:HTMLElement) => expect.objectContaining({ politeness: 'assertive', from });
+
+    it('announces the connection error text when the server is unavailable', async () => {
+      dispatch('documents:editor-blocked', { reason: 'unavailable' });
+
+      await vi.waitFor(() => expect(announceSpy).toHaveBeenCalledWith('Server unreachable. Try again', assertive(notice('error'))));
+    });
+
+    it('announces the session ended text when the session has ended', async () => {
+      dispatch('documents:editor-blocked', { reason: 'session_ended' });
+
+      await vi.waitFor(() => expect(announceSpy).toHaveBeenCalledWith('Session has ended. Log in', assertive(notice('session-ended'))));
+    });
+
+    it('announces once when the same notice is already shown', () => {
+      fakeTimers();
+
+      dispatch('documents:editor-blocked', { reason: 'unavailable' });
+      vi.advanceTimersByTime(LIVE_REGION_ANNOUNCEMENT_DELAY);
+      dispatch('documents:editor-blocked', { reason: 'unavailable' });
+      vi.advanceTimersByTime(LIVE_REGION_ANNOUNCEMENT_DELAY);
+
+      expect(announceSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it('announces nothing when the editor returns before the announcement is due', () => {
+      fakeTimers();
+
+      dispatch('documents:editor-blocked', { reason: 'unavailable' });
+      dispatch('documents:connection-recovery');
+      vi.advanceTimersByTime(LIVE_REGION_ANNOUNCEMENT_DELAY);
+
+      expect(announceSpy).not.toHaveBeenCalled();
+    });
+
+    it('announces again when the editor is blocked again after a recovery', () => {
+      fakeTimers();
+
+      dispatch('documents:editor-blocked', { reason: 'unavailable' });
+      vi.advanceTimersByTime(LIVE_REGION_ANNOUNCEMENT_DELAY);
+      dispatch('documents:connection-recovery');
+      dispatch('documents:editor-blocked', { reason: 'unavailable' });
+      vi.advanceTimersByTime(LIVE_REGION_ANNOUNCEMENT_DELAY);
+
+      expect(announceSpy).toHaveBeenCalledTimes(2);
+    });
+
+    it('moves focus to the notice link when focus was inside the editor shadow root', () => {
+      const host = notice('editor-host');
+      const inner = host.attachShadow({ mode: 'open' });
+      const input = document.createElement('div');
+      input.tabIndex = 0;
+      inner.appendChild(input);
+      input.focus();
+
+      expect(document.activeElement).toBe(host);
+
+      dispatch('documents:editor-blocked', { reason: 'session_ended' });
+
+      expect(document.activeElement).toBe(notice('session-ended').querySelector('a'));
+    });
+
+    it('leaves focus where it is when focus was outside the editor', () => {
+      notice('outside').focus();
+
+      dispatch('documents:editor-blocked', { reason: 'session_ended' });
+
+      expect(document.activeElement).toBe(notice('outside'));
+    });
   });
 });
