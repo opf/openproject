@@ -100,6 +100,7 @@ RSpec.describe FogFileUploader,
     end
 
     context "when the file is missing from the storage" do
+      # This test artificially deletes only the stored object, the uploader still references it.
       before do
         uploader.file.delete
       end
