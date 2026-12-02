@@ -35,13 +35,22 @@ module Workflows
 
     def default_contract_class = CreateContract
 
-    def set_attributes_params(params) = super.except(:copy_from_id)
+    def set_attributes_params(params)
+      { default_status_id: copy_source&.default_status_id }.compact.merge(super.except(:copy_from_id))
+    end
 
     def after_perform(service_call)
-      source = Workflow.find_by(id: params[:copy_from_id])
-      Workflows::StatusTransition.copy(source, nil, service_call.result, nil) if source
+      Workflows::StatusTransition.copy(copy_source, nil, service_call.result, nil) if copy_source
 
       service_call
+    end
+
+    private
+
+    def copy_source
+      return @copy_source if defined?(@copy_source)
+
+      @copy_source = Workflow.find_by(id: params[:copy_from_id])
     end
   end
 end
