@@ -19,22 +19,23 @@ so the fields do not appear in other projects using the same type.
 
 The following Jira custom field types are imported:
 
-| Jira field type              | OpenProject field type | 
+| Jira field type              | OpenProject field type |
 |------------------------------|------------------------|
-| Single select                | List                   | 
-| Radio buttons                | List                   | 
-| Multi-select                 | List                   | 
-| Checkboxes                   | Boolean or List        |  
-| Text field                   | Text (short)           | 
-| Text area                    | Text (long)            | 
-| Date picker                  | Date                   | 
+| Single select                | List                   |
+| Radio buttons                | List                   |
+| Multi-select                 | List                   |
+| Checkboxes                   | Boolean or List        |
+| Text field                   | Text (short)           |
+| Text area                    | Text (long)            |
+| Date picker                  | Date                   |
 | Date Time Picker             | Date and time          |
-| Number                       | Float                  |  
-| URL                          | Link (URL)             |  
+| Number                       | Float                  |
+| URL                          | Link (URL)             |
 | User picker                  | User                   |
-| Multi-user picker            | User                   |               
-| Cascading select             | Hierarchy or List      | 
-| Labels                       | List                   | 
+| Multi-user picker            | User                   |
+| Cascading select             | Hierarchy or List      |
+| Labels                       | List                   |
+| Epic Name                    | Text (short)           | 
 
 Read more about [OpenProject custom field formats](../../../system-admin-guide/custom-fields/#custom-field-formats) and 
 the [Hierarchy format](../../../system-admin-guide/custom-fields/#hierarchy-custom-field-enterprise-add-on) in particular in the system administration guide.
@@ -44,7 +45,6 @@ the [Hierarchy format](../../../system-admin-guide/custom-fields/#hierarchy-cust
 Jira custom field types not listed above are skipped. This includes, but is not limited to, the following fields. (See [JIM-55](https://community.openproject.org/projects/JIM/work_packages/JIM-55/activity) for details):
 
 - Version fields
-- Epic links
 - Third-party plugin fields, with the possible exception of a ScriptRunner scripted field reporting a datetime
   return type — see [Date Time Picker](#date-time-picker) below
 

@@ -310,14 +310,14 @@ RSpec.describe Import::JiraStagedImportJob, with_good_job_batches: [Import::Jira
       it "enqueues one create parent-child relations job per selected project and one create workflow transitions job" do
         run_callback
 
-        expect(GoodJob::Job.where(job_class: "Import::JiraCreateParentChildRelationsFromSubtasksJob").count).to eq(1)
+        expect(GoodJob::Job.where(job_class: "Import::JiraCreateParentChildRelationsJob").count).to eq(1)
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateWorkflowTransitionsJob").count).to eq(1)
       end
 
       it "labels enqueued jobs with stage_9" do
         run_callback
 
-        expect(GoodJob::Job.where(job_class: "Import::JiraCreateParentChildRelationsFromSubtasksJob").last.labels)
+        expect(GoodJob::Job.where(job_class: "Import::JiraCreateParentChildRelationsJob").last.labels)
           .to include("stage_9")
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateWorkflowTransitionsJob").last.labels).to include("stage_9")
       end
