@@ -441,7 +441,9 @@ export default class FiltersFormController extends Controller {
   };
 
   focusFilterValueIfPossible(element:undefined|HTMLElement) {
-    const filterName = element?.getAttribute('data-filter-name');
+    if (!element) return;
+
+    const filterName = element.getAttribute('data-filter-name');
     if (!filterName) return;
 
     const operator = this.findTargetByName(filterName, this.operatorTargets);
@@ -468,6 +470,7 @@ export default class FiltersFormController extends Controller {
     if (target) {
       const destination = target;
       window.setTimeout(() => {
+        if (element.contains(document.activeElement)) return;
         if (canFocus(destination)) destination.focus();
       }, 250);
     }
