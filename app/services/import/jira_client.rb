@@ -415,6 +415,16 @@ module Import
       get_supported("/rest/agile/1.0/sprint/#{sprint_id}", unsupported_statuses: AGILE_UNSUPPORTED_ENDPOINT_STATUSES)
     end
 
+    def epic_issues(epic_id_or_key, start_at: 0, max_results: AGILE_PAGE_SIZE)
+      get_supported("/rest/agile/1.0/epic/#{epic_id_or_key}/issue",
+                    params: { startAt: start_at, maxResults: max_results },
+                    unsupported_statuses: AGILE_UNSUPPORTED_ENDPOINT_STATUSES)
+    end
+
+    def epic_issue_pages(epic_id_or_key)
+      agile_pages(data_key: "issues") { |start_at| epic_issues(epic_id_or_key, start_at:) }
+    end
+
     ##
     # Downloads a file from the given URL and saves it to a temporary file.
     #
@@ -439,18 +449,26 @@ module Import
 
     private
 
-    def agile_pages(start_at: 0)
+    def agile_pages(start_at: 0, data_key: "values")
       Enumerator.new do |pages|
         limit_reached = AGILE_PAGE_LIMIT.times do
           response = yield(start_at)
-          values = Array(response["values"])
-          break if values.empty?
+          items = Array(response[data_key])
+          break if items.empty?
 
-          start_at += values.size
-          pages << [values, response, start_at]
-          break if response["isLast"]
+          start_at += items.size
+          pages << [items, response, start_at]
+          break if pagination_complete?(response, start_at)
         end
         Rails.logger.warn "Stopped paging the Jira Agile API after #{AGILE_PAGE_LIMIT} pages" if limit_reached
+      end
+    end
+
+    def pagination_complete?(response, start_at)
+      if response.key?("isLast")
+        response["isLast"]
+      else
+        start_at >= response["total"].to_i
       end
     end
 
