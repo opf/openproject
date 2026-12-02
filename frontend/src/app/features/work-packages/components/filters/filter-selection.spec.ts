@@ -279,6 +279,20 @@ describe('filter selection components', () => {
     expect(filter.values).toEqual([]);
   });
 
+  it('clears an invalid option selected in the toggled ng-select', async () => {
+    const filter = filterWith([]);
+    const fixture = render(TestToggledComponent, filter);
+    const autocompleter = fixture.debugElement.query(By.directive(OpAutocompleterComponent))
+      .componentInstance as OpAutocompleterComponent;
+    const ngSelect = autocompleter.ngSelectInstance;
+    ngSelect.select(ngSelect.itemsList.mapItem({ name: 'Broken' }, 0));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('.ng-value')).toBeNull();
+    expect(filter.values).toEqual([]);
+  });
+
   it.each(multiselects)('shows and edits a replacement %s filter with the same name', async (_, component) => {
     const fixture = render(component, filterWith([{ id: 1, name: 'Old', href: '/api/v3/statuses/1' }]));
     const replacement = filterWith([{ id: 2, name: 'New', href: '/api/v3/statuses/2' }]);
