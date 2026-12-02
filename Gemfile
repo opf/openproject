@@ -199,7 +199,7 @@ gem "web-push", "~> 3.1"
 
 gem "aws-sdk-core", "~> 3.269"
 # File upload via fog + screenshots on travis
-gem "aws-sdk-s3", "~> 1.243"
+gem "aws-sdk-s3", "~> 1.244"
 
 gem "openproject-token", "~> 8.17.0"
 
