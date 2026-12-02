@@ -93,6 +93,17 @@ RSpec.describe Capybara::UncaughtBrowserErrors do
       expect(records.map(&:message)).to eq(["Error: main"])
     end
 
+    it "keeps an error of another connection with the same exception id" do
+      records = described_class.extract(entries(
+                                          thrown("Error: other", text: "Uncaught (in promise)", session_id: nil,
+                                                                 connection: 2),
+                                          thrown("Error: main", session_id: nil),
+                                          revoked(1, session_id: nil, connection: 2)
+                                        ))
+
+      expect(records.map(&:message)).to eq(["Error: main"])
+    end
+
     it "reads the value of a thrown primitive" do
       message = incoming(
         {
