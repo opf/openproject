@@ -35,6 +35,8 @@ class MeetingSection < ApplicationRecord
   has_many :agenda_items, dependent: :destroy, class_name: "MeetingAgendaItem"
   has_one :project, through: :meeting
 
+  delegate :agenda_editable?, to: :meeting, allow_nil: true
+
   acts_as_list scope: [:meeting_id, { backlog: false }]
 
   default_scope { order(:position) }
