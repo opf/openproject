@@ -30,8 +30,9 @@ module API
     module Schemas
       class SchemaCollectionRepresenter <
         ::API::Decorators::UnpaginatedCollection
-        def initialize(represented, self_link:, current_user:, form_embedded: false)
+        def initialize(represented, self_link:, current_user:, form_embedded: false, excludes: {})
           self.form_embedded = form_embedded
+          @excludes = excludes || {}
 
           super(represented, self_link:, current_user:)
         end
@@ -44,7 +45,8 @@ module API
                        element_decorator.create(model,
                                                 self_link:,
                                                 current_user:,
-                                                form_embedded:)
+                                                form_embedded:,
+                                                excludes: @excludes)
                      end
                    },
                    exec_context: :decorator,
