@@ -113,14 +113,6 @@ module OpenProject
       rescue SystemCallError
         path
       end
-
-      def resolve_symlinks(path)
-        pathname = Pathname(path)
-        existing = pathname.ascend.find(&:exist?)
-        (existing.realpath + pathname.relative_path_from(existing)).to_s
-      rescue SystemCallError
-        path
-      end
     end
   end
 end
