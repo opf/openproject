@@ -177,6 +177,10 @@ zh-CN:
       remove_from_list: 从列表中移除卡
     chart:
       axis_criteria: 轴条件
+      description:
+        caption: "%{label}：数据"
+        date: 日期
+        week: 所属周
       errors:
         could_not_load: 无法加载用于显示图表的数据。可能缺少必要的权限。
       modal_title: 工作包图配置
@@ -304,6 +308,7 @@ zh-CN:
         only_start: 从您的当地时间 %{from} 开始。
         two_values: "%{from} - %{to}（以您的当地时间为基准）。"
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: 高级设置
       load_error_message: 加载表单时出错
@@ -900,6 +905,20 @@ zh-CN:
       unselected_title: 工作包
     two_factor_authentication:
       label_two_factor_authentication: 双因子认证
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            other: 针对 %{count} 个所选项目的操作
+        selection:
+          cleared: 选择已清除。
+          not_selectable: 选择未更改。无法选择此项目。
+          range_blocked: 选择未更改。该范围包含无法选择的项目。
+          range_restarted:
+            other: 无法扩展范围。已选择 %{count} 个项目。
+          range_unavailable: 选择未更改。展开此列表以选择该范围。
+          selected:
+            other: 已选择 %{count} 个项目。
     units:
       child_work_packages:
         other: "%{count} 子工作包"

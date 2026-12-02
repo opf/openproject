@@ -177,6 +177,10 @@ fr:
       remove_from_list: Supprimer la carte de la liste
     chart:
       axis_criteria: Critères de l'axe
+      description:
+        caption: "%{label} : données"
+        date: Date
+        week: Semaine du
       errors:
         could_not_load: Les données pour afficher le graphique n'ont pas pu être chargées. Les permissions nécessaires peuvent être manquantes.
       modal_title: Configuration du graphique des lots de travaux
@@ -304,6 +308,7 @@ fr:
         only_start: À partir de %{from} dans votre heure locale.
         two_values: "%{from} - %{to} dans votre heure locale."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Paramètres avancés
       load_error_message: Une erreur s'est produite lors du chargement du formulaire
@@ -903,6 +908,23 @@ fr:
       unselected_title: Lot de travaux
     two_factor_authentication:
       label_two_factor_authentication: Authentification à deux facteurs
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Actions du projet
+            other: Actions pour les %{count} projets sélectionnés
+        selection:
+          cleared: Sélection effacée.
+          not_selectable: Sélection inchangée. Ce projet ne peut pas être sélectionné.
+          range_blocked: Sélection inchangée. Cette plage contient un projet qui ne peut pas être sélectionné.
+          range_restarted:
+            one: Impossible d'étendre la plage. %{count} projet sélectionné.
+            other: Impossible d'étendre la plage. %{count} projets sélectionnés.
+          range_unavailable: Sélection inchangée. Dépliez cette liste pour sélectionner cette plage.
+          selected:
+            one: "%{count} projet sélectionné."
+            other: "%{count} projets sélectionnés."
     units:
       child_work_packages:
         one: "%{count} lot de travaux enfant"
