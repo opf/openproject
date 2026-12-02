@@ -30,6 +30,8 @@
 require "spec_helper"
 
 RSpec.describe "OAuth applications management", :js do
+  include_context "with axe on Cuprite"
+
   shared_let(:admin) { create(:admin) }
 
   before do
@@ -95,6 +97,13 @@ RSpec.describe "OAuth applications management", :js do
   context "with a seeded application", with_flag: { built_in_oauth_applications: true } do
     before do
       OAuthApplicationsSeeder.new.seed_data!
+    end
+
+    it "is accessible" do
+      visit oauth_applications_path
+
+      expect(page).to have_test_selector("op-admin-oauth--application", count: 1)
+      expect(page).to be_axe_clean.within(".Box-header")
     end
 
     it "does not allow editing or deleting the seeded application" do
