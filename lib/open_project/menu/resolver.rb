@@ -84,9 +84,7 @@ module OpenProject
       end
 
       def entries_for(nodes, href, shallow: false)
-        nodes
-          .select { candidate?(it) }
-          .filter_map { entry_for(it, href, shallow:) }
+        nodes.filter_map { entry_for(it, href, shallow:) if candidate?(it) }
       end
 
       def candidate?(node)
@@ -136,10 +134,11 @@ module OpenProject
         items = child_menu_items(node)
         return [] if user.nil?
 
-        items
-          .select { candidate?(it) }
-          .select { user.allowed_in_project?(it.url(project), project) }
-          .map { build_entry(node: it, target: it, children: [], href:) }
+        items.filter_map do |item|
+          next unless candidate?(item) && user.allowed_in_project?(item.url(project), project)
+
+          build_entry(node: item, target: item, children: [], href:)
+        end
       end
 
       def child_menu_items(node)
