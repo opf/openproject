@@ -1,0 +1,7 @@
+<%= caption -%>
+<%- if node.enterprise_feature_missing? -%>
+<%= render(Primer::Beta::Octicon.new(icon: :"op-enterprise-addons", ml: 2, aria: { label: t(:label_enterprise_edition) }, classes: "upsell-colored")) -%>
+<%- end -%>
+<%- if badge.present? -%>
+<%= render(Primer::Beta::Label.new(scheme: :accent, ml: 2)) { t(badge) } -%>
+<%- end -%>

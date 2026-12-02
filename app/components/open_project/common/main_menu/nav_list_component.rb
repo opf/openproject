@@ -65,6 +65,7 @@ module OpenProject
             add_leading_visual(item, node)
             add_trailing_visual(item, node)
             add_descend_action(item, node) if @descend_names.include?(node.name)
+            render(ItemLabelComponent.new(node:, project:))
           end
         end
 
@@ -72,7 +73,6 @@ module OpenProject
           node = entry.node
 
           {
-            label: node.caption(project),
             href: entry.href,
             selected_by_ids: SidebarNavList.selected_by_ids(entry.selected_by?(@selected_item_id)),
             label_arguments: { lang: menu_item_locale(node) },
@@ -112,13 +112,7 @@ module OpenProject
         end
 
         def add_trailing_visual(item, node)
-          if node.enterprise_feature_missing?
-            item.with_trailing_visual_icon(icon: :"op-enterprise-addons", classes: "upsell-colored")
-          elsif node.icon_after.present?
-            item.with_trailing_visual_icon(icon: node.icon_after)
-          elsif (badge = node.badge(project:)).present?
-            item.with_trailing_visual_label(scheme: :accent) { I18n.t(badge) }
-          end
+          item.with_trailing_visual_icon(icon: node.icon_after) if node.icon_after.present?
         end
 
         def add_descend_action(item, node)

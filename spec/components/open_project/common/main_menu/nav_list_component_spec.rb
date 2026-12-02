@@ -146,8 +146,23 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
   context "with a missing enterprise feature" do
     let(:entries) { [entry(menu_item(:boards, caption: "Boards", enterprise_feature: :board_view))] }
 
-    it "renders the enterprise icon" do
-      expect(rendered_component).to have_octicon(:"op-enterprise-addons")
+    it "renders the enterprise icon right after the label text" do
+      expect(rendered_component).to have_link("Boards")
+      expect(rendered_component).to have_css(".ActionListItem-label", text: "Boards") { |label|
+        label.has_selector?(:octicon, :"op-enterprise-addons")
+      }
+      expect(rendered_component).to have_no_css(".ActionListItem-visual--trailing")
+    end
+  end
+
+  context "with a badge" do
+    let(:entries) { [entry(menu_item(:bcf, caption: "BCF", badge: :label_new))] }
+
+    it "renders the badge right after the label text" do
+      expect(rendered_component).to have_css(".ActionListItem-label", text: "BCF") { |label|
+        label.has_css?(".Label", text: I18n.t(:label_new))
+      }
+      expect(rendered_component).to have_no_css(".ActionListItem-visual--trailing")
     end
   end
 
