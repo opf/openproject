@@ -84,7 +84,7 @@ export class DatePicker {
       .weekdaysService
       .loadWeekdays()
       .pipe(observeOn(asapScheduler))
-      .subscribe(() => this.datepickerInstance.redraw());
+      .subscribe(() => this.datepickerInstance?.redraw());
   }
 
   public async isNonWorkingDay(day:Date):Promise<boolean> {
