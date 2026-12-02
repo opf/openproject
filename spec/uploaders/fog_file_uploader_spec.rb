@@ -94,17 +94,18 @@ RSpec.describe FogFileUploader,
       end
     end
 
-    context "when the stored file does not exist" do
+    context "when the file is missing from the storage" do
       before do
         uploader.file.delete
       end
 
-      it "returns nil" do
-        expect(uploader.local_file).to be_nil
+      it "returns nil and removes the download directory" do
+        expect { expect(uploader.local_file).to be_nil }
+          .not_to change { Dir.glob(File.join(described_class.cache_dir, "*")) }
       end
     end
 
-    context "without a file" do
+    context "when the uploader has no file" do
       before do
         uploader.remove!
       end
@@ -137,6 +138,18 @@ RSpec.describe FogFileUploader,
       path = Rails.application.executor.wrap { cached_uploader.local_file.path }
 
       expect(File).to exist(path)
+    end
+
+    it "keeps the remote file when the downloaded file is stored again" do
+      Rails.application.executor.wrap do
+        uploader.local_file
+        uploader.store!
+      end
+
+      stored_uploader = described_class.new(model, :file)
+      stored_uploader.retrieve_from_store!("test.bin")
+
+      expect(stored_uploader.file).to exist
     end
   end
 end
