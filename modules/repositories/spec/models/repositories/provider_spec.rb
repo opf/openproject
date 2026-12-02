@@ -30,6 +30,36 @@
 require "spec_helper"
 
 RSpec.describe Repositories::Provider do
+  describe ".for_web_url" do
+    let!(:provider) { create(:repository_provider, url: "https://gitlab.example.com") }
+    let!(:other_provider) { create(:repository_provider, url: "https://gitlab.example.com:8443/gitlab") }
+
+    it "finds the provider hosting the resource" do
+      expect(described_class.for_web_url("https://gitlab.example.com/group/project/-/merge_requests/4"))
+        .to eq(provider)
+    end
+
+    it "considers the port and the path of the provider URL" do
+      expect(described_class.for_web_url("https://gitlab.example.com:8443/gitlab/group/project"))
+        .to eq(other_provider)
+    end
+
+    it "returns nil when no provider hosts the resource" do
+      expect(described_class.for_web_url("https://gitlab.com/group/project")).to be_nil
+    end
+
+    it "returns nil for a blank or invalid URL" do
+      expect(described_class.for_web_url(nil)).to be_nil
+      expect(described_class.for_web_url("https://exa mple.com")).to be_nil
+    end
+
+    it "only finds providers of the type it is called on" do
+      url = "https://gitlab.example.com/group/project/-/merge_requests/4"
+
+      expect(Repositories::GithubProvider.for_web_url(url)).to be_nil
+    end
+  end
+
   describe "#webhook_user_configured?" do
     let(:provider) { create(:repository_provider) }
 

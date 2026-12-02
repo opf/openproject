@@ -30,17 +30,12 @@
 
 module Repositories
   class GitlabProvider < Provider
-    store_attribute :options, :url, :string
     store_attribute :options, :webhook_secret, :string
 
     class << self
       def registry_prefix = "gitlab"
       def icon = :"op-logo-gitlab"
       def generate_webhook_secret = SecureRandom.hex(32)
-
-      def for_web_url(url)
-        all.find { UrlTools.same_base_path?(base: it.url, url: url) }
-      end
     end
   end
 end

@@ -39,6 +39,7 @@ module Repositories
     has_many :pipelines, dependent: :destroy
     has_many :users, dependent: :destroy
 
+    store_attribute :options, :url, :string
     store_attribute :options, :webhook_user_id, :integer
 
     validates :name, presence: true, uniqueness: true, length: { maximum: 255 }
@@ -46,6 +47,10 @@ module Repositories
     class << self
       def registry_prefix = raise SubclassResponsibilityError
       def icon = nil
+
+      def for_web_url(url)
+        all.find { UrlTools.same_base_path?(base: it.url, url: url) }
+      end
     end
 
     # The webhook user is optional. Storing the key even for a blank user records that an admin chose
