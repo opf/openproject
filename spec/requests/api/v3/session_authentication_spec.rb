@@ -39,8 +39,41 @@ RSpec.describe "API v3 authentication with a browser session", :skip_2fa_stage, 
     JSON.parse(response.body) # rubocop:disable Rails/ResponseParsedBody
   end
 
+  let(:cookie_name) { OpenProject::Configuration["session_cookie_name"] }
+  let(:browser_session_ids) { Sessions::UserSession.for_user(user).pluck(:id) }
+
   before do
     post "/login", params: { username: user.login, password: }
+    browser_session_ids
+  end
+
+  shared_examples "invalidates the stale session" do |status_after_reset:|
+    it "resets the stale session and clears the site data only once" do
+      expect(browser_session_ids).to be_one
+
+      expect { get "/api/v3/users/me", headers: request_headers }
+        .to change { cookies[cookie_name] }
+        .and change(Sessions::UserSession.non_user, :count).by(1)
+
+      expect(response.headers["Clear-Site-Data"]).to eq('"storage"')
+      expect(Sessions::UserSession.where(id: browser_session_ids)).not_to exist
+
+      expect { get "/api/v3/users/me", headers: request_headers }
+        .not_to change(Sessions::UserSession, :count)
+
+      expect(response).to have_http_status(status_after_reset)
+      expect(response.headers).not_to have_key("Clear-Site-Data")
+    end
+
+    context "with a relative URL root", with_config: { rails_relative_url_root: "/openproject" } do
+      it "resets the stale session without clearing the site data" do
+        expect { get "/api/v3/users/me", headers: request_headers }
+          .to change(Sessions::UserSession.non_user, :count).by(1)
+
+        expect(response.headers).not_to have_key("Clear-Site-Data")
+        expect(Sessions::UserSession.where(id: browser_session_ids)).not_to exist
+      end
+    end
   end
 
   shared_examples "treats the request as anonymous" do
@@ -51,6 +84,8 @@ RSpec.describe "API v3 authentication with a browser session", :skip_2fa_stage, 
         expect(response).to have_http_status(:ok)
         expect(parsed_response["id"]).to eq(User.anonymous.id)
       end
+
+      it_behaves_like "invalidates the stale session", status_after_reset: :ok
     end
 
     context "when login is required", with_settings: { login_required: true } do
@@ -60,14 +95,19 @@ RSpec.describe "API v3 authentication with a browser session", :skip_2fa_stage, 
         expect(response).to have_http_status(:unauthorized)
         expect(parsed_response["errorIdentifier"]).to eq("urn:openproject-org:api:v3:errors:Unauthenticated")
       end
+
+      it_behaves_like "invalidates the stale session", status_after_reset: :unauthorized
     end
   end
 
   context "with an active user" do
-    it "authenticates the session user" do
-      get "/api/v3/users/me", headers: request_headers
+    it "authenticates the session user without clearing the site data" do
+      expect { get "/api/v3/users/me", headers: request_headers }
+        .not_to change(Sessions::UserSession, :count)
 
       expect(response).to have_http_status(:ok)
+      expect(response.headers).not_to have_key("Clear-Site-Data")
+      expect(response.headers).not_to have_key("Set-Cookie")
       expect(parsed_response["id"]).to eq(user.id)
     end
   end

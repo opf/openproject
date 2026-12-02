@@ -45,6 +45,7 @@ RSpec.describe OpenProject::Authentication::Strategies::Warden::Session do
     it "authenticates the user" do
       expect(strategy.result).to eq(:success)
       expect(strategy.user).to eq(user)
+      expect(environment).not_to have_key(described_class::STALE_SESSION_KEY)
     end
   end
 
@@ -54,6 +55,7 @@ RSpec.describe OpenProject::Authentication::Strategies::Warden::Session do
     it "authenticates the anonymous user" do
       expect(strategy.result).to eq(:success)
       expect(strategy.user).to eq(User.anonymous)
+      expect(environment).not_to have_key(described_class::STALE_SESSION_KEY)
     end
   end
 
@@ -61,18 +63,20 @@ RSpec.describe OpenProject::Authentication::Strategies::Warden::Session do
     let(:user) { create(:user, :locked) }
     let(:user_id) { user.id }
 
-    it "authenticates the anonymous user" do
+    it "authenticates the anonymous user and marks the session as stale" do
       expect(strategy.result).to eq(:success)
       expect(strategy.user).to eq(User.anonymous)
+      expect(environment[described_class::STALE_SESSION_KEY]).to be(true)
     end
   end
 
   context "with a deleted user" do
     let(:user_id) { create(:user).tap(&:destroy!).id }
 
-    it "authenticates the anonymous user" do
+    it "authenticates the anonymous user and marks the session as stale" do
       expect(strategy.result).to eq(:success)
       expect(strategy.user).to eq(User.anonymous)
+      expect(environment[described_class::STALE_SESSION_KEY]).to be(true)
     end
   end
 end
