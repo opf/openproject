@@ -66,7 +66,7 @@ export class GridResizeService {
     this.layout.writeAreaChangesToWidgets();
     this.layout.cleanupUnusedAreas();
 
-    return this.layout.rebuildAndPersist();
+    return this.layout.persist();
   }
 
   public abort() {

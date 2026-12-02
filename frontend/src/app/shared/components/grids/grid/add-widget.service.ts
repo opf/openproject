@@ -171,7 +171,7 @@ export class GridAddWidgetService implements OnDestroy {
     area.writeAreaChangeToWidget();
     this.layout.addWidget(area);
 
-    return this.layout.rebuildAndPersist();
+    return this.layout.persist();
   }
 
   public get isAllowed() {

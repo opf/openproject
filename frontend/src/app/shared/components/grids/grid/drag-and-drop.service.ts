@@ -148,7 +148,7 @@ export class GridDragAndDropService implements OnDestroy {
     if (!this.draggedArea.unchangedSize) {
       this.layout.writeAreaChangesToWidgets();
       this.layout.cleanupUnusedAreas();
-      void this.layout.rebuildAndPersist().catch(() => undefined);
+      void this.layout.persist().catch(() => undefined);
     }
 
     this.draggedAreaState.set(null);

@@ -169,10 +169,6 @@ export class GridAreaService {
     this.publishGeometry();
   }
 
-  public rebuildAndPersist():Promise<GridResource> {
-    return this.persist();
-  }
-
   public persist() {
     this.rowCount.set((this.widgetAreas().map((area) => area.endRow).sort((a, b) => a - b).pop() ?? 2) - 1);
     this.resource.rowCount = this.numRows();
@@ -509,7 +505,7 @@ export class GridAreaService {
     this.resource.widgets = this.resource.widgets.filter((widget) => widget !== removedWidget && (!removedWidget.id || widget.id !== removedWidget.id));
     this.widgets.update((areas) => areas.filter((area) => area.widget !== removedWidget && (!removedWidget.id || area.widget.id !== removedWidget.id)));
     this.cleanupUnusedAreas();
-    return this.rebuildAndPersist();
+    return this.persist();
   }
 
   private rowWidgets(row:number) {

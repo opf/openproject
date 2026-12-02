@@ -164,7 +164,7 @@ describe('Grid rendering', () => {
     added.startRow = 3;
     added.endRow = 4;
     layout.addWidget(new GridWidgetArea(added));
-    const saving = layout.rebuildAndPersist();
+    const saving = layout.persist();
     await fixture.whenStable();
     expect(fixture.nativeElement as HTMLElement).toHaveTextContent('Added');
     const elements = (fixture.nativeElement as HTMLElement).querySelectorAll('.grid--area.-widgeted');
