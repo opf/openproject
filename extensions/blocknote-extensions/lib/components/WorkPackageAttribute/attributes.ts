@@ -122,16 +122,22 @@ export function linkedCollectionHref(workPackage:WorkPackage, attribute:WorkPack
   return nonEmptyString(singleLink(linksOfWorkPackage(workPackage)?.[attribute.key])?.href);
 }
 
-function formatElement(attribute:WorkPackageAttribute, element:HalElement, locale:string):string | undefined {
+const DOUBLE_SIGNIFICANT_DIGITS = 15;
+
+function formatUnits(units:number, locale:string):string {
+  return new Intl.NumberFormat(locale, { maximumSignificantDigits: DOUBLE_SIGNIFICANT_DIGITS }).format(units);
+}
+
+function formatElement(element:HalElement, locale:string):string | undefined {
   const { spentUnits, name, _links: links } = element;
   const costType = nonEmptyString(singleLink(links?.costType)?.title);
-  if (typeof spentUnits === 'number' && costType) return `${formatNumber(attribute, spentUnits, locale)} ${costType}`;
+  if (typeof spentUnits === 'number' && costType) return `${formatUnits(spentUnits, locale)} ${costType}`;
 
   return nonEmptyString(singleLink(links?.self)?.title) ?? nonEmptyString(name);
 }
 
-function formatCollection(attribute:WorkPackageAttribute, elements:readonly HalElement[], locale:string):string {
-  const parts = elements.map((element) => formatElement(attribute, element, locale)).filter((part) => part !== undefined);
+function formatCollection(elements:readonly HalElement[], locale:string):string {
+  const parts = elements.map((element) => formatElement(element, locale)).filter((part) => part !== undefined);
   return parts.length > 0 ? parts.join(', ') : EMPTY_VALUE;
 }
 
@@ -178,7 +184,7 @@ export function formatAttributeValue(
   options:FormatOptions,
   linkedCollection:readonly HalElement[] = [],
 ):string {
-  if (isLinkedCollection(attribute)) return formatCollection(attribute, linkedCollection, options.locale);
+  if (isLinkedCollection(attribute)) return formatCollection(linkedCollection, options.locale);
 
   const links = linksOf(workPackage, attribute);
   if (links) return links.length > 0 ? links.map((link) => link.title).join(', ') : EMPTY_VALUE;

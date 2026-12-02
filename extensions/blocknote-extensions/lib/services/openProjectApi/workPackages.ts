@@ -1,5 +1,5 @@
 import type { HalCollection, HalElement, WorkPackage, WorkPackageSchema } from '../../openProjectTypes';
-import { get, instancePathOf, instanceUrl } from './client';
+import { get, instancePathOf, instancePathOfLink, instanceUrl } from './client';
 import { OpenProjectApiError } from './errors';
 import { typeaheadFilter } from './filters';
 
@@ -111,7 +111,10 @@ export async function fetchWorkPackages(ids:readonly number[]):Promise<WorkPacka
 }
 
 export async function fetchLinkedCollection(href:string):Promise<HalElement[]> {
-  const data = await get<HalCollection<HalElement>>(href);
+  const endpoint = instancePathOfLink(href);
+  if (endpoint === null) throw new OpenProjectApiError(`Unexpected linked collection href: ${href}`);
+
+  const data = await get<HalCollection<HalElement>>(endpoint);
   return data._embedded?.elements ?? [];
 }
 

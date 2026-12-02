@@ -113,7 +113,7 @@ export const InsertAttributeModal = ({ anchorEl, prefill, offersLongText, onInse
   );
   const found = schema && attribute ? findAttribute(schema, attribute) : undefined;
   const selected = found && isOffered(found, offersLongText) ? found : undefined;
-  const value = useAttributeValue(workPackage, selected);
+  const value = useAttributeValue(workPackage, selected, display);
   const preview:ResolvedAttribute | undefined = workPackage && selected
     ? (value.state === 'ready' ? { state: 'ready', workPackage, attribute: selected, value: value.value } : value)
     : undefined;

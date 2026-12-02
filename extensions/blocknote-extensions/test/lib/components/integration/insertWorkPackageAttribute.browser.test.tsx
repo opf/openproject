@@ -323,6 +323,22 @@ describe('Insert work package attribute', () => {
     await expect.element(page.getByRole('button', { name: 'Unavailable: error' })).toBeVisible();
   });
 
+  it('previews only the label of the spent units without loading them, until their value is asked for', async () => {
+    worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, () => new HttpResponse(null, { status: 500 })));
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+
+    const requests = await requestsDuring(SPENT_UNITS_HREF, async () => {
+      await userEvent.click(page.getByRole('radio', { name: 'Label', exact: true }));
+      await pickAttribute('Spent units');
+      await expect.element(preview().getByText('Spent units', { exact: true })).toBeVisible();
+    });
+    expect(requests).toEqual([]);
+
+    await userEvent.click(page.getByRole('radio', { name: 'Value', exact: true }));
+    await expect.element(preview()).toHaveTextContent('Unavailable: error');
+  });
+
   it('leaves nothing behind when cancelled', async () => {
     await openWorkPackageAttributeDialog();
     await userEvent.click(page.getByRole('button', { name: 'Cancel' }));

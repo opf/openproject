@@ -154,6 +154,17 @@ describe('Inline work package attribute', () => {
     await vi.waitFor(() => expect(chip().textContent).toBe('Unavailable: error'));
   });
 
+  it('shows only the label of the spent units without loading them', async () => {
+    worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, () => new HttpResponse(null, { status: 500 })));
+
+    const requests = await requestsDuring(SPENT_UNITS_HREF, async () => {
+      renderAttribute('Spent units', 'label');
+      await vi.waitFor(() => expect(chip().textContent).toBe('Spent units'));
+    });
+
+    expect(requests).toEqual([]);
+  });
+
   it('is recreated from its external HTML', async () => {
     let editor:any;
     renderEditor({ onEditor: (e) => { editor = e; } });

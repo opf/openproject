@@ -13,6 +13,7 @@ import {
   type FormatOptions,
   type WorkPackageAttribute,
 } from './attributes';
+import { normalizeDisplay } from './display';
 
 export interface ReadyAttribute {
   state:'ready';
@@ -48,9 +49,11 @@ function useAttributeFormatOptions(attribute:WorkPackageAttribute | undefined):F
 export function useAttributeValue(
   workPackage:WorkPackage | null | undefined,
   attribute:WorkPackageAttribute | undefined,
+  display:string | undefined,
 ):AttributeValue {
   const formatOptions = useAttributeFormatOptions(attribute);
-  const linkedHref = workPackage && attribute ? linkedCollectionHref(workPackage, attribute) : undefined;
+  const showsValue = normalizeDisplay(display) !== 'label';
+  const linkedHref = showsValue && workPackage && attribute ? linkedCollectionHref(workPackage, attribute) : undefined;
   const linked = useLinkedCollection(linkedHref);
   const linkedElements = linked.state === 'ready' ? linked.elements : undefined;
 
@@ -62,12 +65,12 @@ export function useAttributeValue(
   }, [workPackage, attribute, formatOptions, linked.state, linkedElements]);
 }
 
-export function useWorkPackageAttribute(wpid:string, reference:string):ResolvedAttribute {
+export function useWorkPackageAttribute(wpid:string, reference:string, display:string | undefined):ResolvedAttribute {
   const numericId = /^\d+$/.test(wpid) ? Number(wpid) : undefined;
   const { workPackage, loading, unauthorized, error } = useWorkPackage(numericId);
   const schema = workPackage ? cachedWorkPackageSchema(workPackage) : undefined;
   const attribute = useMemo(() => (schema ? findAttribute(schema, reference) : undefined), [schema, reference]);
-  const value = useAttributeValue(workPackage, attribute);
+  const value = useAttributeValue(workPackage, attribute, display);
 
   return useMemo(() => {
     if (unauthorized) return { state: 'unauthorized' };

@@ -22,7 +22,7 @@ interface WorkPackageAttributeBlockProps {
 
 export function WorkPackageAttributeBlock({ blockId, content, editor, onDisplayChange }:WorkPackageAttributeBlockProps) {
   const { wpid, displayId, attribute, display } = content;
-  const resolved = useWorkPackageAttribute(wpid, attribute);
+  const resolved = useWorkPackageAttribute(wpid, attribute, display);
   const { setElementRef, options, active, pick, toggleProps } = useAttributeOptions({
     editor,
     content,

@@ -237,6 +237,16 @@ describe('formatAttributeValue', () => {
         .toBe('1 Work phone, 2,5 Car kilometers');
     });
 
+    it('keeps every digit of the units, without the noise of summing floats', () => {
+      const units = (spentUnits:number) => [{ spentUnits, _links: { costType: { href: '/api/v3/cost_types/2', title: 'Car kilometers' } } }];
+
+      expect(formatAttributeValue(workPackage, spentUnits, options, units(0.0004))).toBe('0.0004 Car kilometers');
+      expect(formatAttributeValue(workPackage, spentUnits, options, units(1.23456))).toBe('1.23456 Car kilometers');
+      expect(formatAttributeValue(workPackage, spentUnits, { ...options, locale: 'de' }, units(1234.5678)))
+        .toBe('1.234,5678 Car kilometers');
+      expect(formatAttributeValue(workPackage, spentUnits, options, units(0.1 + 0.2))).toBe('0.3 Car kilometers');
+    });
+
     it('shows elements of another kind by their title', () => {
       const titled = [{ _links: { self: { href: '/api/v3/things/1', title: 'Thing' } } }, { name: 'Other' }];
 
