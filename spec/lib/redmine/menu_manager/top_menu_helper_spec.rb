@@ -68,6 +68,14 @@ RSpec.describe Redmine::MenuManager::TopMenuHelper, type: :helper do
         expect(rendered).to have_text(:all, "Plugin heading")
         expect(rendered).to have_css("li.ActionList-sectionDivider", count: 1, visible: :all)
       end
+
+      it "keeps every group inside the one list the menu button controls" do
+        menu_button = rendered.find(:button, accessible_name: "Global modules", visible: :all)
+
+        expect(rendered).to have_element(id: menu_button["aria-controls"], count: 1, visible: :all) { |list|
+          list.has_link?("Plain", visible: :all) && list.has_link?("After heading", visible: :all)
+        }
+      end
     end
   end
 
@@ -97,8 +105,10 @@ RSpec.describe Redmine::MenuManager::TopMenuHelper, type: :helper do
       controller.prepend_view_path(ActionView::FixtureResolver.new("test/_widget.html.erb" => "<p>widget partial</p>"))
     end
 
-    it "renders the partial" do
-      expect(rendered).to have_text(:all, "widget partial")
+    it "renders the partial inside the list the menu button controls" do
+      menu_button = rendered.find(:button, accessible_name: "Global modules", visible: :all)
+
+      expect(rendered).to have_element(id: menu_button["aria-controls"], count: 1, visible: :all, text: "widget partial")
     end
   end
 
