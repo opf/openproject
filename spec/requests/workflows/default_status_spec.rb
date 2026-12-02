@@ -38,85 +38,159 @@ RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request d
 
   def streamed = Capybara.string(response.body[%r{<template>(.*)</template>}m, 1].to_s)
 
-  it "is chosen when creating a workflow" do
-    post workflows_path, params: { workflow: { name: "Release flow", default_status_id: in_progress.id } }
+  describe "POST /workflows" do
+    subject(:create_workflow) { post workflows_path, params: { workflow: workflow_params } }
 
-    expect(Workflow.find_by(name: "Release flow").default_status).to eq(in_progress)
+    def created_default = Workflow.find_by(name: "Release flow")&.default_status
+
+    context "with a chosen default status" do
+      let(:workflow_params) { { name: "Release flow", default_status_id: in_progress.id } }
+
+      it "keeps it" do
+        expect { create_workflow }.to change { created_default }.from(nil).to(in_progress)
+      end
+    end
+
+    context "when copying a workflow without choosing one" do
+      let(:source) { create(:named_workflow, default_status: in_progress) }
+      let(:workflow_params) { { name: "Release flow", copy_from_id: source.id } }
+
+      it "takes the source's" do
+        expect { create_workflow }.to change { created_default }.from(nil).to(in_progress)
+      end
+    end
   end
 
-  it "is changed when editing a workflow" do
-    workflow = create(:named_workflow)
+  describe "PATCH /workflows/:id" do
+    subject(:update_workflow) do
+      patch workflow_path(workflow), params: { workflow: { name: workflow.name, default_status_id: } }, as: :turbo_stream
+    end
 
-    patch workflow_path(workflow), params: { workflow: { name: workflow.name, default_status_id: in_progress.id } }
+    let(:workflow) { create(:named_workflow, default_status: global_default) }
 
-    expect(workflow.reload.default_status).to eq(in_progress)
+    context "with another status" do
+      let(:default_status_id) { in_progress.id }
+
+      it "changes it" do
+        expect { update_workflow }.to change { workflow.reload.default_status }.from(global_default).to(in_progress)
+      end
+    end
+
+    context "with a status that does not exist" do
+      let(:default_status_id) { 0 }
+
+      it "refuses it" do
+        expect { update_workflow }.not_to change { workflow.reload.default_status }.from(global_default)
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+    end
+
+    context "with a blank status" do
+      let(:default_status_id) { "" }
+
+      it "refuses to clear it" do
+        expect { update_workflow }.not_to change { workflow.reload.default_status }.from(global_default)
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+    end
   end
 
-  it "refuses a status that does not exist" do
-    workflow = create(:named_workflow, default_status: in_progress)
+  describe "GET /workflows/:id/edit_dialog" do
+    subject(:dialog) do
+      get edit_dialog_workflow_path(workflow), as: :turbo_stream
+      streamed
+    end
 
-    patch workflow_path(workflow), params: { workflow: { name: workflow.name, default_status_id: 0 } }, as: :turbo_stream
+    let(:workflow) { create(:named_workflow, default_status: in_progress) }
 
-    expect(response).to have_http_status(:unprocessable_content)
-    expect(workflow.reload.default_status).to eq(in_progress)
+    def offered = dialog.find_field("Default status").all("option").map(&:text)
+
+    it "offers it, preselected" do
+      expect(dialog).to have_select("Default status", selected: "In progress")
+    end
+
+    context "with statuses ordered differently than they were created" do
+      before { in_progress.move_to_top }
+
+      it "offers the statuses in their configured order" do
+        expect(offered).to eq(["In progress", "New"])
+      end
+    end
+
+    context "with a read-only status", with_ee: %i[readonly_work_packages] do
+      before { create(:status, name: "Locked", is_readonly: true) }
+
+      it "does not offer it" do
+        expect(offered).not_to include("Locked")
+      end
+    end
+
+    context "with a status flagged read only while read-only statuses are an unavailable Enterprise feature",
+            with_ee: false do
+      before { create(:status, name: "Locked").update_column(:is_readonly, true) }
+
+      it "offers it" do
+        expect(offered).to include("Locked")
+      end
+    end
   end
 
-  it "cannot be cleared" do
-    workflow = create(:named_workflow, default_status: in_progress)
+  describe "GET /workflows/:id/matrix/status_dialog" do
+    subject(:dialog) do
+      get status_dialog_workflow_matrix_path(workflow), as: :turbo_stream
+      streamed
+    end
 
-    patch workflow_path(workflow), params: { workflow: { name: workflow.name, default_status_id: "" } }, as: :turbo_stream
+    let(:workflow) { create(:named_workflow, default_status: in_progress) }
 
-    expect(response).to have_http_status(:unprocessable_content)
-    expect(workflow.reload.default_status).to eq(in_progress)
+    def offered = JSON.parse(dialog.find("[data-items]", visible: :all)["data-items"]).pluck("name")
+
+    it "says it is always included" do
+      expect(dialog).to have_text("The default status In progress is always included.")
+    end
+
+    it "does not offer to remove it" do
+      expect(offered).to include("New")
+      expect(offered).not_to include("In progress")
+    end
   end
 
-  it "offers the statuses in their configured order" do
-    in_progress.move_to_top
+  describe "POST /workflows/configure" do
+    subject(:dialog) do
+      post configure_workflows_path, params: { start: "copy", copy_from_id: source.id }, as: :turbo_stream
+      streamed
+    end
 
-    get edit_dialog_workflow_path(create(:named_workflow)), as: :turbo_stream
+    let(:source) { create(:named_workflow, default_status: in_progress) }
 
-    expect(streamed.find_field("Default status").all("option").map(&:text)).to eq(["In progress", "New"])
+    it "preselects the source's when copying" do
+      expect(dialog).to have_select("Default status", selected: "In progress")
+    end
   end
 
-  it "offers a status flagged read only while read-only statuses are an unavailable Enterprise feature", with_ee: false do
-    create(:status, name: "Locked").update_column(:is_readonly, true)
+  describe "POST /types/:type_id/workflow/configure" do
+    subject(:dialog) do
+      post configure_type_workflow_path(type_id: create(:type).id),
+           params: { start: "copy", copy_from_id: source.id, confirmed: "true" }, as: :turbo_stream
+      streamed
+    end
 
-    get edit_dialog_workflow_path(create(:named_workflow)), as: :turbo_stream
+    let(:source) { create(:named_workflow, default_status: in_progress) }
 
-    expect(streamed).to have_select("Default status", with_options: ["Locked"])
+    it "preselects the source's when copying" do
+      expect(dialog).to have_select("Default status", selected: "In progress")
+    end
   end
 
-  it "does not offer a read-only status", with_ee: %i[readonly_work_packages] do
-    create(:status, name: "Locked", is_readonly: true)
+  describe "GET /form_configurations/:id/edit_dialog" do
+    subject(:dialog) do
+      get edit_dialog_form_configuration_path(create(:form_configuration)), as: :turbo_stream
+      streamed
+    end
 
-    get edit_dialog_workflow_path(create(:named_workflow)), as: :turbo_stream
-
-    expect(streamed.find_field("Default status").all("option").map(&:text)).not_to include("Locked")
-  end
-
-  it "is offered in the workflow's dialog, preselected" do
-    workflow = create(:named_workflow, default_status: in_progress)
-
-    get edit_dialog_workflow_path(workflow), as: :turbo_stream
-
-    expect(streamed).to have_select("Default status", selected: "In progress")
-  end
-
-  it "cannot be removed through the matrix's status dialog" do
-    workflow = create(:named_workflow, default_status: in_progress)
-
-    get status_dialog_workflow_matrix_path(workflow), as: :turbo_stream
-
-    expect(streamed).to have_text("The default status In progress is always included.")
-    offered = JSON.parse(streamed.find("[data-items]", visible: :all)["data-items"]).pluck("name")
-    expect(offered).to include("New")
-    expect(offered).not_to include("In progress")
-  end
-
-  it "is not offered for a form configuration" do
-    get edit_dialog_form_configuration_path(create(:form_configuration)), as: :turbo_stream
-
-    expect(streamed).to have_field("Form name")
-    expect(streamed).to have_no_select("Default status")
+    it "does not offer a default status" do
+      expect(dialog).to have_field("Form name")
+      expect(dialog).to have_no_select("Default status")
+    end
   end
 end

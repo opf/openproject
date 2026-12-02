@@ -81,6 +81,16 @@ RSpec.describe WorkPackageTypes::DuplicateService do
     expect(copy_variant.workflow.status_transitions).to be_present
   end
 
+  context "with a default status on the source's workflow" do
+    let(:in_progress) { create(:status) }
+
+    before { source.default_variant.workflow.update!(default_status: in_progress) }
+
+    it "starts the copy's workflow in it" do
+      expect(service_call.result.reload.default_variant.workflow.default_status).to eq(in_progress)
+    end
+  end
+
   context "when a copy with the default name already exists" do
     before { create(:type, name: "Copy of Bug") }
 

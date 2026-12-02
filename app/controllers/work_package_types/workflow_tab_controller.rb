@@ -62,14 +62,14 @@ module WorkPackageTypes
       respond_with_dialog start_dialog_component(url: configure_variant_workflow_path(@variant, **dialog_params))
     end
 
-    def configure
+    def configure # rubocop:disable Metrics/AbcSize
       if copying_without_a_source?
         return reject_missing_copy_source(configure_variant_workflow_path(@variant, **dialog_params))
       end
       return confirm_new_workflow if new_workflow_needs_confirmation?
 
       close_dialog_via_turbo_stream(confirm_dialog_id) if params[:confirmed]
-      respond_with_dialog naming_dialog(Workflow.new(name: provisional_name),
+      respond_with_dialog naming_dialog(Workflow.new(name: provisional_name, default_status: copy_source&.default_status),
                                         copy_from_id: chosen_copy_from_id)
     end
 
