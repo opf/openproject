@@ -38,7 +38,6 @@ import {
   entitySelectionToModel,
   halNameOf,
   invalidShape,
-  readProperty,
   referenceSource,
   trackByIdentity,
 } from './entity-selection';
@@ -59,11 +58,11 @@ function isOptionalText(value:unknown):value is string|null|undefined {
 }
 
 function fieldsOf(raw:object):UserFields|null {
-  const id = readProperty(raw, 'id');
-  const name = readProperty(raw, 'name');
-  const href = readProperty(raw, 'href');
-  const email = readProperty(raw, 'email');
-  const avatar = readProperty(raw, 'avatar');
+  const id = 'id' in raw ? raw.id : undefined;
+  const name = 'name' in raw ? raw.name : undefined;
+  const href = 'href' in raw ? raw.href : undefined;
+  const email = 'email' in raw ? raw.email : undefined;
+  const avatar = 'avatar' in raw ? raw.avatar : undefined;
 
   if (!(id == null || isEntityId(id))) { return null; }
   if (!(name === undefined || typeof name === 'string')) { return null; }
@@ -78,8 +77,8 @@ function halFieldsOf(resource:HalResource):UserFields|null {
     id: resource.id ?? undefined,
     name: halNameOf(resource),
     href: resource.href,
-    email: readProperty(resource, 'email'),
-    avatar: readProperty(resource, 'avatar'),
+    email: resource.email,
+    avatar: resource.avatar,
   });
 }
 

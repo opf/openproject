@@ -29,7 +29,6 @@ import { isQueryFilterValue, queryFilterValueId, QueryFilterValue } from 'core-a
 import {
   compareByIdentity,
   invalidShape,
-  readProperty,
 } from 'core-app/shared/components/autocompleter/selection/entity-selection';
 import {
   DecodeResult,
@@ -75,7 +74,9 @@ function trackFilterValue(profile:QueryFilterProfile):(raw:unknown) => string|nu
       return undefined;
     }
 
-    const [href, id, name] = ['href', 'id', 'name'].map((key) => readProperty(raw, key));
+    const href = 'href' in raw ? raw.href : undefined;
+    const id = 'id' in raw ? raw.id : undefined;
+    const name = 'name' in raw ? raw.name : undefined;
     return profile === 'toggled'
       ? truthy(href) ?? truthy(id) ?? trackable(name)
       : trackable(href) ?? trackable(id) ?? trackable(name);

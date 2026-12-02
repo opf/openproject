@@ -37,7 +37,6 @@ import {
   halNameOf,
   identityOf,
   invalidShape,
-  readProperty,
   referenceSource,
   trackByIdentity,
 } from './entity-selection';
@@ -62,9 +61,9 @@ interface LabelFields {
 }
 
 function fieldsOf(raw:object):LabelFields|null {
-  const id = readProperty(raw, 'id');
-  const name = readProperty(raw, 'name');
-  const href = readProperty(raw, 'href');
+  const id = 'id' in raw ? raw.id : undefined;
+  const name = 'name' in raw ? raw.name : undefined;
+  const href = 'href' in raw ? raw.href : undefined;
 
   if (!(id == null || isEntityId(id))) { return null; }
   if (!(name === undefined || typeof name === 'string')) { return null; }
@@ -113,7 +112,7 @@ function decodeLabel(raw:unknown):DecodeResult<LabelSelection> {
 
 function isEmptyRelationship(raw:unknown):boolean {
   return typeof raw === 'object' && raw !== null && !Array.isArray(raw)
-    && Object.keys(raw).length === 1 && readProperty(raw, 'href') === null;
+    && Object.keys(raw).length === 1 && 'href' in raw && raw.href === null;
 }
 
 export function decodeLabelSelections(raw:unknown, phase:'load'|'change'):DecodeResult<LabelSelection[]> {
@@ -142,10 +141,10 @@ function nameOfCompleteLabel(raw:unknown):string|undefined {
     return undefined;
   }
 
-  const name = readProperty(raw, 'name');
+  const name = 'name' in raw ? raw.name : undefined;
   const complete = typeof name === 'string'
-    && readProperty(raw, 'id') !== undefined
-    && readProperty(raw, 'href') !== undefined;
+    && 'id' in raw && raw.id !== undefined
+    && 'href' in raw && raw.href !== undefined;
   return complete ? name : undefined;
 }
 
@@ -170,7 +169,7 @@ function trackLabel(raw:unknown):EntityId|undefined {
     return identity;
   }
 
-  const name = readProperty(raw, 'name');
+  const name = 'name' in raw ? raw.name : undefined;
   return typeof name === 'string' ? name : undefined;
 }
 

@@ -38,7 +38,6 @@ import {
   entitySelectionToModel,
   halNameOf,
   invalidShape,
-  readProperty,
   referenceSource,
   trackByIdentity,
 } from './entity-selection';
@@ -53,9 +52,9 @@ interface ProjectFields {
 }
 
 function fieldsOf(raw:object):ProjectFields|null {
-  const id = readProperty(raw, 'id');
-  const name = readProperty(raw, 'name');
-  const href = readProperty(raw, 'href');
+  const id = 'id' in raw ? raw.id : undefined;
+  const name = 'name' in raw ? raw.name : undefined;
+  const href = 'href' in raw ? raw.href : undefined;
 
   if (!(id == null || isEntityId(id))) { return null; }
   if (!(name === undefined || typeof name === 'string')) { return null; }
