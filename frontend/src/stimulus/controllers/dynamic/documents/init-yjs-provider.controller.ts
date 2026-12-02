@@ -91,11 +91,7 @@ export default class extends Controller {
     this.run?.abort();
     this.run = null;
 
-    this.tokenRefreshService?.destroy();
-    this.tokenRefreshService = null;
-
-    this.cache?.close();
-    this.cache = null;
+    this.releaseSessionResources();
 
     // Only destroy if we still own the active provider. During Turbo navigation,
     // a new controller may have already replaced it — see destroyIfOwner().
@@ -103,6 +99,14 @@ export default class extends Controller {
       LiveCollaborationManager.destroyIfOwner(this.ownedProvider);
       this.ownedProvider = null;
     }
+  }
+
+  private releaseSessionResources():void {
+    this.tokenRefreshService?.destroy();
+    this.tokenRefreshService = null;
+
+    this.cache?.close();
+    this.cache = null;
   }
 
   private hasLiveSession():boolean {
@@ -153,6 +157,8 @@ export default class extends Controller {
   }
 
   private startSession(doc:Y.Doc, cache:DocumentCache | null, signInPath:string, signal:AbortSignal):void {
+    this.releaseSessionResources();
+
     const provider = this.createProvider(doc, signal);
     const refreshService = this.createTokenRefreshService(provider, signInPath);
 

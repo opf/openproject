@@ -161,4 +161,23 @@ describe('InitYjsProviderController token denial', () => {
     expect(open).not.toHaveBeenCalled();
     expect(initialize).not.toHaveBeenCalled();
   });
+
+  it('releases the first offline copy and refresh timer when a second session starts without a disconnect', async () => {
+    const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken')
+      .mockResolvedValue({ encrypted_token: 'refreshed-token', expires_in_seconds: 1000 });
+    const secondCache = { evict: vi.fn().mockResolvedValue(undefined), close: vi.fn() };
+    vi.spyOn(DocumentCache, 'open').mockResolvedValue(secondCache as unknown as DocumentCache);
+
+    LiveCollaborationManager.destroyIfOwner(provider);
+    ctx.getController<InitYjsProviderController>('init-yjs-provider').connect();
+    await ctx.nextFrame();
+
+    expect(cache.close).toHaveBeenCalledOnce();
+    expect(cache.evict).not.toHaveBeenCalled();
+    expect(secondCache.close).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(8000);
+
+    expect(fetchToken).toHaveBeenCalledOnce();
+  });
 });
