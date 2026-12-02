@@ -127,26 +127,28 @@ export class SelectionAdapter<S> {
     if (result.ok) {
       this.rejected = undefined;
       this.modelSignal.set(raw);
-      this.stateSignal.set({ kind: 'ready', value: result.value });
     } else {
       this.reject(raw, result.issue, this.emptyModel);
-      this.stateSignal.set({ kind: 'invalid', issue: result.issue });
     }
+    this.stateSignal.set(this.stateFor(result));
   }
 
   private accept(raw:unknown, control?:SelectionControl):void {
     const result = this.decode(raw, 'change');
 
+    const lastAccepted = this.lastAccepted();
+
     if (result.ok) {
       this.rejected = undefined;
       this.modelSignal.set(raw);
-      this.stateSignal.set({ kind: 'ready', value: result.value });
-      this.changesSubject.next(result.value);
     } else {
-      const lastAccepted = this.lastAccepted();
       this.reject(raw, result.issue, lastAccepted === undefined ? this.emptyModel : this.toModel(lastAccepted));
       control?.writeValue(this.modelSignal());
-      this.stateSignal.set({ kind: 'invalid', issue: result.issue, lastAccepted });
+    }
+    this.stateSignal.set(this.stateFor(result, lastAccepted));
+
+    if (result.ok) {
+      this.changesSubject.next(result.value);
     }
   }
 
@@ -156,8 +158,13 @@ export class SelectionAdapter<S> {
     window.ErrorReporter.captureMessage(`selection:${issue.code}`);
   }
 
-  private stateFor(result:DecodeResult<S>):SelectionState<S> {
-    return result.ok ? { kind: 'ready', value: result.value } : { kind: 'invalid', issue: result.issue };
+  private stateFor(result:DecodeResult<S>, lastAccepted?:S):SelectionState<S> {
+    if (result.ok) {
+      return { kind: 'ready', value: result.value };
+    }
+    return lastAccepted === undefined
+      ? { kind: 'invalid', issue: result.issue }
+      : { kind: 'invalid', issue: result.issue, lastAccepted };
   }
 
   private lastAccepted():S|undefined {

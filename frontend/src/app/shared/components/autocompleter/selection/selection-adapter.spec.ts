@@ -150,6 +150,17 @@ describe('SelectionAdapter', () => {
     expect(adapter.model()).toBeNull();
   });
 
+  it('drops the last accepted value when an invalid value is loaded from outside', () => {
+    const adapter = createAdapter();
+    adapter.bridge.load(1);
+    adapter.bridge.accept(2);
+
+    adapter.bridge.load('x');
+
+    expect(adapter.state()).toEqual({ kind: 'invalid', issue: { code: 'invalid-shape' } });
+    expect(adapter.model()).toBeNull();
+  });
+
   it('setValue updates state and derives the model via toModel, without emitting', () => {
     const adapter = new SelectionAdapter<number>(decodeNumber, null, (value) => ({ id: value }), () => true, () => undefined);
     const emitted:number[] = [];
