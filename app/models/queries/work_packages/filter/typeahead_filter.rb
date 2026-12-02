@@ -29,6 +29,8 @@
 
 class Queries::WorkPackages::Filter::TypeaheadFilter <
   Queries::WorkPackages::Filter::WorkPackageFilter
+  MAX_TERMS = 10
+
   def type
     :search
   end
@@ -38,7 +40,7 @@ class Queries::WorkPackages::Filter::TypeaheadFilter <
   end
 
   def where
-    parts = values.map(&:split).flatten
+    parts = values.flat_map(&:split).uniq(&:downcase).first(MAX_TERMS)
 
     parts.map { |part| "(#{conditions_for(part).join(' OR ')})" }.join(" AND ")
   end

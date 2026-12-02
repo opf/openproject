@@ -190,6 +190,32 @@ RSpec.describe Queries::WorkPackages::Filter::TypeaheadFilter do
       end
     end
 
+    context "when searching for more terms than the limit" do
+      let(:values) { ["gorilla epic work package ething phoenix new eth pack gor nonexistent"] }
+
+      it "ignores the terms beyond the limit" do
+        expect(subject).to include(epic_work_package)
+        expect(subject).not_to include(bug_work_package, task_work_package)
+      end
+    end
+
+    context "when searching for a long text" do
+      let(:values) { [(%w[gorilla epic] + Array.new(60) { |i| "word#{i}" }).join(" ")] }
+
+      it "builds conditions for no more than the limit of terms" do
+        expect(instance.where.scan(") AND (").size + 1).to eq(described_class::MAX_TERMS)
+      end
+    end
+
+    context "when searching for repeated terms in differing case" do
+      let(:values) { [(Array.new(10) { |i| i.even? ? "Gorilla" : "gORILLA" } + ["epic"]).join(" ")] }
+
+      it "counts each term once towards the limit" do
+        expect(subject).to include(epic_work_package)
+        expect(subject).not_to include(bug_work_package, task_work_package)
+      end
+    end
+
     context "when searching for uppercase type name" do
       let(:values) { ["EPIC"] }
 
