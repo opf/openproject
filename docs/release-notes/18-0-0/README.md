@@ -557,6 +557,15 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 
 <!-- BEGIN SECURITY FIXES AUTOMATED SECTION -->
 
+## Security fixes
+
+
+
+This release contains 26 important security fixes. We strongly recommend that you update immediately.
+
+We will publish the details later.
+
+
 <!-- END SECURITY FIXES AUTOMATED SECTION -->
 <!--more-->
 
