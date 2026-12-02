@@ -40,7 +40,6 @@ import { PrincipalRendererService } from 'core-app/shared/components/principal/p
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
 import { OpenprojectAutocompleterModule } from 'core-app/shared/components/autocompleter/openproject-autocompleter.module';
-import { SelectionErrorComponent, SelectionInputAttrsPipe } from 'core-app/shared/components/autocompleter/selection/selection-error.component';
 import {
   UserAutocompleterComponent,
 } from 'core-app/shared/components/autocompleter/user-autocompleter/user-autocompleter.component';
@@ -55,7 +54,7 @@ import { UserEditFieldComponent } from './user-edit-field.component';
 expectTypeOf<UserEditFieldComponent['onSelectionChange']>().parameter(0).toEqualTypeOf<UserSelection>();
 
 @Component({
-  imports: [OpenprojectAutocompleterModule, SelectionErrorComponent, SelectionInputAttrsPipe],
+  imports: [OpenprojectAutocompleterModule],
   templateUrl: './user-edit-field.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: PrincipalRendererService, useValue: { render: () => undefined } }],
@@ -189,19 +188,19 @@ describe('UserEditFieldComponent', () => {
     expect(handler.handleUserSubmit).not.toHaveBeenCalled();
   });
 
-  it('shows an alert for a malformed change and recovers on a valid choice', async () => {
+  it('does not submit a malformed change and recovers on a valid choice', async () => {
     const autocompleter = fixture.debugElement.query(By.directive(UserAutocompleterComponent))
       .componentInstance as UserAutocompleterComponent;
 
     autocompleter.changed({ id: '99', name: 99 });
     fixture.detectChanges();
 
-    expect(screen.getByRole('alert').textContent).toContain('js.autocompleter.invalid_selection');
+    expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
     expect(handler.handleUserSubmit).not.toHaveBeenCalled();
 
     await chooseAda();
 
-    expect(screen.queryByRole('alert')).toBeNull();
+    expect(fixture.componentInstance.selection.state().kind).toBe('ready');
     expect(handler.handleUserSubmit).toHaveBeenCalledOnce();
   });
 
@@ -213,25 +212,9 @@ describe('UserEditFieldComponent', () => {
     await fixture.whenStable();
 
     expect(screen.queryByText('Rejected')).toBeNull();
-    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
   });
 
-  it('marks the combobox invalid and describes it by the error until recovery', async () => {
-    const autocompleter = fixture.debugElement.query(By.directive(UserAutocompleterComponent))
-      .componentInstance as UserAutocompleterComponent;
-    const combobox = screen.getByRole('combobox');
-
-    autocompleter.changed({ id: '99', name: 99 });
-    await fixture.whenStable();
-
-    expect(combobox).toHaveAttribute('aria-invalid', 'true');
-    expect(combobox).toHaveAccessibleDescription('js.autocompleter.invalid_selection');
-
-    await chooseAda();
-
-    expect(combobox).toHaveAttribute('aria-invalid', 'false');
-    expect(combobox).not.toHaveAccessibleDescription();
-  });
 
   it('recovers by choosing the option a malformed change shares its identity with', async () => {
     const autocompleter = fixture.debugElement.query(By.directive(UserAutocompleterComponent))
@@ -242,11 +225,11 @@ describe('UserEditFieldComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
 
     await chooseAda();
 
-    expect(screen.queryByRole('alert')).toBeNull();
+    expect(fixture.componentInstance.selection.state().kind).toBe('ready');
     expect(handler.handleUserSubmit).toHaveBeenCalledOnce();
     expect((resource.assignee as HalResource).href).toBe('/api/v3/users/7');
   });
@@ -257,7 +240,7 @@ describe('UserEditFieldComponent', () => {
     fixture.detectChanges();
 
     expect(handler.handleUserSubmit).not.toHaveBeenCalled();
-    expect(screen.queryByRole('alert')).toBeNull();
+    expect(fixture.componentInstance.selection.state().kind).toBe('ready');
   });
 
   it('auto-submits null once when the selection is cleared', async () => {

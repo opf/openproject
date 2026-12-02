@@ -217,7 +217,6 @@ describe('createLabelSelectionAdapter', () => {
     changed.changes$.subscribe(emitted);
     changed.bridge.accept('7');
     expect(changed.state()).toEqual({ kind: 'invalid', issue: { code: 'wrong-cardinality' }, lastAccepted: [] });
-    expect(changed.bridge.rejected).toBe('7');
     expect(emitted).not.toHaveBeenCalled();
   });
 

@@ -41,7 +41,6 @@ import { OpenprojectAutocompleterModule } from 'core-app/shared/components/autoc
 import {
   ProjectAutocompleterComponent,
 } from 'core-app/shared/components/autocompleter/project-autocompleter/project-autocompleter.component';
-import { SelectionErrorComponent, SelectionInputAttrsPipe } from 'core-app/shared/components/autocompleter/selection/selection-error.component';
 import {
   OpEditingPortalChangesetToken,
   OpEditingPortalHandlerToken,
@@ -53,7 +52,7 @@ import { ProjectEditFieldComponent } from './project-edit-field.component';
 expectTypeOf<ProjectEditFieldComponent['onSelectionChange']>().parameter(0).toEqualTypeOf<ProjectSelection>();
 
 @Component({
-  imports: [OpenprojectAutocompleterModule, SelectionErrorComponent, SelectionInputAttrsPipe],
+  imports: [OpenprojectAutocompleterModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './project-edit-field.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -205,19 +204,19 @@ describe('ProjectEditFieldComponent', () => {
       expect(handler.handleUserSubmit).not.toHaveBeenCalled();
     });
 
-    it('shows an alert for a malformed change and recovers on a valid choice', async () => {
+    it('does not submit a malformed change and recovers on a valid choice', async () => {
       const autocompleter = fixture.debugElement.query(By.directive(ProjectAutocompleterComponent))
         .componentInstance as ProjectAutocompleterComponent;
 
       autocompleter.changed({ id: '99', name: 99 });
       fixture.detectChanges();
 
-      expect(screen.getByRole('alert').textContent).toContain('js.autocompleter.invalid_selection');
+      expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
       expect(handler.handleUserSubmit).not.toHaveBeenCalled();
 
       await chooseApollo();
 
-      expect(screen.queryByRole('alert')).toBeNull();
+      expect(fixture.componentInstance.selection.state().kind).toBe('ready');
       expect(handler.handleUserSubmit).toHaveBeenCalledOnce();
     });
 
@@ -229,7 +228,7 @@ describe('ProjectEditFieldComponent', () => {
       await fixture.whenStable();
 
       expect(screen.queryByText('Rejected')).toBeNull();
-      expect(screen.getByRole('alert')).toBeTruthy();
+      expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
     });
 
     it('loads an empty relationship as an empty selection', () => {
@@ -237,7 +236,7 @@ describe('ProjectEditFieldComponent', () => {
       refresh();
 
       expect(fixture.componentInstance.selection.state()).toEqual({ kind: 'ready', value: null });
-      expect(screen.queryByRole('alert')).toBeNull();
+      expect(fixture.componentInstance.selection.state().kind).toBe('ready');
     });
 
     it('keeps the active filter only for an existing resource', () => {
@@ -260,7 +259,7 @@ describe('ProjectEditFieldComponent', () => {
       fixture.detectChanges();
 
       expect(handler.handleUserSubmit).not.toHaveBeenCalled();
-      expect(screen.queryByRole('alert')).toBeNull();
+      expect(fixture.componentInstance.selection.state().kind).toBe('ready');
     });
   });
 

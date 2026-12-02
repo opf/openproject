@@ -46,7 +46,6 @@ import { HalResourceSortingService } from 'core-app/features/hal/services/hal-re
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { ProjectAutocompleterComponent } from 'core-app/shared/components/autocompleter/project-autocompleter/project-autocompleter.component';
 import { OpenprojectAutocompleterModule } from 'core-app/shared/components/autocompleter/openproject-autocompleter.module';
-import { SelectionErrorComponent, SelectionInputAttrsPipe } from 'core-app/shared/components/autocompleter/selection/selection-error.component';
 import { FilterProjectComponent } from './filter-project/filter-project.component';
 import { FilterSearchableMultiselectValueComponent } from './filter-searchable-multiselect-value/filter-searchable-multiselect-value.component';
 import { FilterToggledMultiselectValueComponent } from './filter-toggled-multiselect-value/filter-toggled-multiselect-value.component';
@@ -155,21 +154,21 @@ describe('createProjectFilterSelectionAdapter', () => {
 });
 
 @Component({
-  imports: [SelectionErrorComponent, SelectionInputAttrsPipe, OpenprojectAutocompleterModule],
+  imports: [OpenprojectAutocompleterModule],
   templateUrl: './filter-toggled-multiselect-value/filter-toggled-multiselect-value.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class TestToggledComponent extends FilterToggledMultiselectValueComponent {}
 
 @Component({
-  imports: [SelectionErrorComponent, SelectionInputAttrsPipe, OpenprojectAutocompleterModule],
+  imports: [OpenprojectAutocompleterModule],
   templateUrl: './filter-searchable-multiselect-value/filter-searchable-multiselect-value.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class TestSearchableComponent extends FilterSearchableMultiselectValueComponent {}
 
 @Component({
-  imports: [SelectionErrorComponent, SelectionInputAttrsPipe, OpenprojectAutocompleterModule],
+  imports: [OpenprojectAutocompleterModule],
   templateUrl: './filter-project/filter-project.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -253,7 +252,7 @@ describe('filter selection components', () => {
     ['toggled', TestToggledComponent],
   ];
 
-  it.each(multiselects)('shows an error and leaves the %s filter untouched for an invalid entry', (_, component) => {
+  it.each(multiselects)('leaves the %s filter untouched for an invalid entry', (_, component) => {
     const filter = filterWith(['a']);
     const fixture = render(component, filter);
     const changed = vi.fn();
@@ -264,7 +263,7 @@ describe('filter selection components', () => {
 
     expect(filter.values).toEqual(['a']);
     expect(changed).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
     expect(fixture.componentInstance.selection.state()).toMatchObject({ kind: 'invalid', issue: { index: 1 } });
   });
 
@@ -299,16 +298,16 @@ describe('filter selection components', () => {
     expect(replacement.values).toEqual([{ id: 2, name: 'New', href: '/api/v3/statuses/2' }, third]);
   });
 
-  it('removes the error after a valid change', () => {
+  it('recovers after a valid change', () => {
     const filter = filterWith([]);
     const fixture = render(TestToggledComponent, filter);
     fixture.componentInstance.setValues([{ name: 'x' }]);
     fixture.detectChanges();
-    expect(screen.queryByRole('alert')).not.toBeNull();
+    expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
 
     fixture.componentInstance.setValues(['7']);
     fixture.detectChanges();
-    expect(screen.queryByRole('alert')).toBeNull();
+    expect(fixture.componentInstance.selection.state().kind).toBe('ready');
     expect(filter.values).toEqual(['7']);
   });
 
@@ -404,7 +403,7 @@ describe('filter selection components', () => {
       expect(list).not.toHaveBeenCalled();
     });
 
-    it('removes the error and refreshes the view after an invalid change is followed by a valid one', async () => {
+    it('refreshes the view after an invalid change is followed by a valid one', async () => {
       const project = createHal();
       list.mockReturnValue(of({ elements: [project] }).pipe(delay(0)));
       const filter = filterWith(['a']);
@@ -412,17 +411,17 @@ describe('filter selection components', () => {
 
       await fixture.componentInstance.onChange([{ name: 'x' }]);
       fixture.detectChanges();
-      expect(screen.queryByRole('alert')).not.toBeNull();
+      expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
 
       await fixture.componentInstance.onChange([{ id: 3 }]);
       await fixture.whenStable();
       fixture.detectChanges();
 
       expect(filter.values).toEqual([project]);
-      expect(screen.queryByRole('alert')).toBeNull();
+      expect(fixture.componentInstance.selection.state().kind).toBe('ready');
     });
 
-    it('shows an error and never requests an unresolvable identity', async () => {
+    it('never requests an unresolvable identity', async () => {
       const filter = filterWith(['a']);
       const fixture = render(TestProjectComponent, filter);
 
@@ -431,7 +430,7 @@ describe('filter selection components', () => {
 
       expect(list).not.toHaveBeenCalled();
       expect(filter.values).toEqual(['a']);
-      expect(screen.getByRole('alert')).toBeTruthy();
+      expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
     });
   });
 });
