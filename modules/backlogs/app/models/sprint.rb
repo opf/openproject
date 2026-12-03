@@ -55,12 +55,8 @@ class Sprint < ApplicationRecord
 
   STATUSES = %w[in_planning active completed].index_with(&:itself).with_indifferent_access.freeze
 
-  scopes :active,
-         :assignable,
-         :completed,
+  scopes :assignable,
          :for_project,
-         :in_planning,
-         :not_completed,
          :order_by_activity,
          :order_by_date,
          :preceding,
@@ -78,7 +74,11 @@ class Sprint < ApplicationRecord
 
   def self.statuses = STATUSES
 
-  # Keep in sync with the in_planning, active and completed scopes.
+  scope :in_planning, -> { where(started_at: nil) }
+  scope :active, -> { where.not(started_at: nil).where(completed_at: nil) }
+  scope :completed, -> { where.not(completed_at: nil) }
+  scope :not_completed, -> { where(completed_at: nil) }
+
   def in_planning? = !started_at?
   def active? = started_at? && !completed_at?
   def completed? = completed_at?
