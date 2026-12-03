@@ -34,8 +34,7 @@ RSpec.describe Import::JiraCreateRelationsJob,
   include_context "with a jira demo issue"
 
   before do
-    create_project_role
-    create_project
+    set_up_project_for_work_packages
     create_work_packages
   end
 

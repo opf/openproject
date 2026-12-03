@@ -46,8 +46,7 @@ RSpec.describe Import::JiraDownloadProjectWorkPackageAttachmentsJob,
     stub_request(:get, download_attachment_url)
       .to_return(status: 200, body: attachment_content, headers: { "Content-Type" => "image/jpg" })
 
-    create_project_role
-    create_project
+    set_up_project_for_work_packages
     create_work_packages
   end
 

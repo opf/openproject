@@ -83,6 +83,9 @@ module Import
             Import::JiraCreateProjectRoleJob.set(good_job_labels: ["stage_5"]).perform_later(jira_import.id)
             Import::JiraCreateCustomFieldsJob.set(good_job_labels: ["stage_5"]).perform_later(jira_import.id)
             Import::JiraCreateLabelsJob.set(good_job_labels: ["stage_5"]).perform_later(jira_import.id)
+            Import::JiraCreateTypesJob.set(good_job_labels: ["stage_5"]).perform_later(jira_import.id)
+            Import::JiraCreateStatusesJob.set(good_job_labels: ["stage_5"]).perform_later(jira_import.id)
+            Import::JiraCreatePrioritiesJob.set(good_job_labels: ["stage_5"]).perform_later(jira_import.id)
           end
         elsif batch.properties[:stage] == 5
           start_stage(batch, 6) do

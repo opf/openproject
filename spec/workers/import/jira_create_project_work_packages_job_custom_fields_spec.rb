@@ -1336,8 +1336,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
     before do
       jira_import.update!(projects: [{ "id" => jira_project_id, "key" => jira_project_key, "name" => jira_project_name },
                                      { "id" => "10013", "key" => "SECOND", "name" => "Second project" }])
-      create_project_role
-      create_project
+      set_up_project_for_work_packages
       Import::JiraCreateProjectJob.perform_now(jira_import.id, second_jira_project.id)
     end
 

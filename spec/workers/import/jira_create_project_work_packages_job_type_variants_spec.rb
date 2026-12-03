@@ -39,17 +39,16 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
     jira_import.update!(system_field_custom_fields: { "resolutiondate" => resolution_date_cf.id })
   end
 
-  before do
-    create_project_role
-    create_project
-    stage_5_resolution_date_cf
-  end
-
   context "when the issue type matches an existing one" do
     let!(:bug_type) { create(:type, name: "Bug") }
     let(:default_form) { bug_type.default_variant.form_configuration }
     let(:default_workflow) { bug_type.default_variant.workflow }
     let(:jira_issue_payload) { super().tap { it["fields"]["resolutiondate"] = "2026-09-12T12:18:05.851+0000" } }
+
+    before do
+      set_up_project_for_work_packages
+      stage_5_resolution_date_cf
+    end
 
     it "adds the custom fields to a project-specific variant only" do
       expect { create_work_packages }.to change(TypeVariant, :count).by(1)

@@ -64,6 +64,18 @@ RSpec.shared_context "with jira project import data" do
     Import::JiraCreateLabelsJob.perform_now(jira_import.id)
   end
 
+  def create_types
+    Import::JiraCreateTypesJob.perform_now(jira_import.id)
+  end
+
+  def create_statuses
+    Import::JiraCreateStatusesJob.perform_now(jira_import.id)
+  end
+
+  def create_priorities
+    Import::JiraCreatePrioritiesJob.perform_now(jira_import.id)
+  end
+
   def create_project
     Import::JiraCreateProjectJob.perform_now(jira_import.id, jira_project.id)
   end
@@ -88,11 +100,19 @@ RSpec.shared_context "with jira project import data" do
     Import::JiraCreateRelationsJob.perform_now(jira_import.id, jira_project.id)
   end
 
+  # Runs the stages the work package stage builds on, in the order Import::JiraStagedImportJob enqueues them.
+  def set_up_project_for_work_packages
+    create_project_role
+    create_types
+    create_statuses
+    create_priorities
+    create_project
+  end
+
   # Runs every per-project stage of the import in the order Import::JiraStagedImportJob enqueues them.
   def import_project
-    create_project_role
     create_labels
-    create_project
+    set_up_project_for_work_packages
     create_work_packages
     create_parent_child_relations
     create_relations

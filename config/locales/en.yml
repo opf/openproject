@@ -1806,6 +1806,8 @@ en:
             title: "Create labels"
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: "Create parent-child relations for '%{jira_project_name}'"
+          JiraCreatePrioritiesJob:
+            title: "Create priorities"
           JiraCreateProjectJob:
             title: "Create project '%{jira_project_name}'"
           JiraCreateProjectRoleJob:
@@ -1820,6 +1822,10 @@ en:
             title: "Create relations for '%{jira_project_name}'"
           JiraCreateSprintsJob:
             title: "Create sprints"
+          JiraCreateStatusesJob:
+            title: "Create statuses"
+          JiraCreateTypesJob:
+            title: "Create types"
           JiraCreateUsersJob:
             title: "Create users"
           JiraCreateWorkflowTransitionsJob:
@@ -2066,8 +2072,8 @@ en:
               rest_line_text: ""
               title: "Create users, groups and memberships"
             "5":
-              rest_line_text: ""
-              title: "Create roles and custom fields"
+              rest_line_text: "%{jobs_number} more jobs"
+              title: "Create roles, custom fields, types, statuses and priorities"
             "6":
               rest_line_text: "Creating %{projects_number} more projects"
               title: "Create projects"
