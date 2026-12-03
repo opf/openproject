@@ -78,12 +78,7 @@ module MeetingAgendaItems
     end
 
     def perform_drop
-      moved = MeetingSection.transaction do
-        lock_sections
-        move_to_target_section if section_changed?
-        move_after_anchor || raise(ActiveRecord::Rollback)
-      end
-
+      moved = MeetingSection.transaction { move_under_lock || raise(ActiveRecord::Rollback) }
       return failure(I18n.t(:error_invalid_list_move_anchor)) unless moved
 
       ServiceResult.success(result: { section_changed: section_changed?,
@@ -93,8 +88,22 @@ module MeetingAgendaItems
       failure(e.record.errors.full_messages.to_sentence)
     end
 
+    def move_under_lock
+      return false unless lock_sections && item_still_in_old_section?
+
+      move_to_target_section if section_changed?
+      move_after_anchor
+    end
+
+    # A concurrent move may have deleted a default section or moved the item
+    # between validation and the lock.
     def lock_sections
-      MeetingSection.where(id: [@old_section.id, target_section.id]).order(:id).lock.load
+      ids = [@old_section.id, target_section.id].uniq
+      MeetingSection.where(id: ids).reorder(:id).lock.load.size == ids.size
+    end
+
+    def item_still_in_old_section?
+      @meeting_agenda_item.reload.meeting_section_id == @old_section.id
     end
 
     def move_to_target_section
