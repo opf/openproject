@@ -61,7 +61,9 @@ module Exports::PDF::Components::WpTable
   end
 
   def group_sums_key(group)
-    group.is_a?(Array) ? group.map(&:to_s).sort : group
+    return group.map(&:to_s).compact_blank.sort.presence if group.is_a?(Array)
+
+    group == "" ? nil : group
   end
 
   # -- start workaround
@@ -112,6 +114,8 @@ module Exports::PDF::Components::WpTable
       transform_list_custom_field_keys(custom_field, groups)
     elsif custom_field.hierarchical_list?
       transform_hierarchy_custom_field_keys(custom_field, groups)
+    elsif custom_field.field_format.in?(CustomField::RECORD_FIELD_FORMATS)
+      transform_record_custom_field_keys(custom_field, groups)
     else
       transform_single_custom_field_keys(custom_field, groups)
     end
@@ -119,6 +123,16 @@ module Exports::PDF::Components::WpTable
 
   def transform_single_custom_field_keys(custom_field, groups)
     groups.transform_keys { |key| custom_field.cast_value(key) }
+  end
+
+  def transform_record_custom_field_keys(custom_field, groups)
+    groups.transform_keys do |key|
+      if custom_field.multi_value?
+        key.map(&:to_s).presence
+      else
+        key&.to_s
+      end
+    end
   end
 
   def transform_list_custom_field_keys(custom_field, groups)

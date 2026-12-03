@@ -91,9 +91,30 @@ module ::Query::Results::GroupBy
       transform_list_custom_field_keys(custom_field, groups)
     elsif custom_field.hierarchical_list?
       transform_hierarchy_custom_field_keys(custom_field, groups)
+    elsif custom_field.field_format.in?(CustomField::RECORD_FIELD_FORMATS)
+      transform_record_custom_field_keys(custom_field, groups)
     else
       transform_single_custom_field_keys(custom_field, groups)
     end
+  end
+
+  def transform_record_custom_field_keys(custom_field, groups)
+    records = records_for_keys(custom_field, groups)
+
+    groups.transform_keys do |key|
+      if custom_field.multi_value?
+        Array(key&.split(".")).filter_map { |id| records[id] }
+      else
+        records[key]
+      end
+    end
+  end
+
+  def records_for_keys(custom_field, groups)
+    klass = custom_field.field_format == "user" ? Principal : Version
+    ids = groups.keys.compact.flat_map { |key| key.split(".") }.uniq
+
+    klass.where(id: ids).index_by { |record| record.id.to_s }
   end
 
   def transform_hierarchy_custom_field_keys(custom_field, groups)
