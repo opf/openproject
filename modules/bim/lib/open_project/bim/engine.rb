@@ -136,8 +136,6 @@ module OpenProject::Bim
 
     class_inflection_override("v2_1" => "V2_1")
 
-    assets %w(bim/logo_openproject_bim_big.png bim/logo_openproject_bim_big_coloured.png)
-
     patches %i[Attachment WorkPackage TypeVariant Journal RootSeeder Project FogFileUploader]
 
     patch_with_namespace :OpenProject, :CustomStyles, :ColorThemes
@@ -231,6 +229,18 @@ module OpenProject::Bim
 
     config.to_prepare do
       OpenProject::Bim::Hooks::Hook
+    end
+
+    initializer "bim.event_subscriptions" do
+      Rails.application.config.after_initialize do
+        OpenProject::Notifications.subscribe(OpenProject::Events::ATTACHMENT_FILE_AVAILABLE) do |payload|
+          attachment = payload[:attachment]
+          # Rescans of existing files also make them available, so converted models are skipped.
+          next unless attachment.ifc_file? && attachment.container.pending?
+
+          ::Bim::IfcModels::IfcConversionJob.perform_later(attachment.container)
+        end
+      end
     end
 
     initializer "bim.bcf.register_mimetypes" do

@@ -27,7 +27,7 @@ zh-CN:
         select_all: 全选
         selection:
           none: 选择文件以链接
-          one: Link %{count} file
+          one: 关联 %{count} 个文件
           other: 链接 %{count} 个文件
         success_create:
           other: 您成功地创建了 %{count} 个文件链接。

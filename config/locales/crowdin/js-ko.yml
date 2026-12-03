@@ -47,8 +47,8 @@ ko:
       draggable_hint: '인라인 이미지 또는 참조 첨부 파일로 편집기 필드를 드래그하세요. 드래그하는 동안에는 닫힌 편집기 필드가 열립니다.
 
         '
-      import_failed_hint: The file could not be imported. It is not available for download.
-      import_prepared_hint: The file is still being imported. It is not available for download yet.
+      import_failed_hint: 파일을 가져올 수 없습니다. 다운로드할 수 없습니다.
+      import_prepared_hint: 파일을 아직 가져오는 중입니다. 아직 다운로드할 수 없습니다.
       quarantined_hint: 바이러스가 발견되어 파일이 격리되었습니다. 다운로드할 수 없습니다.
     autocomplete_ng_select:
       add_tag: 항목 추가
@@ -109,6 +109,7 @@ ko:
         maintained_with_changes: 변경 사항으로 유지됨
         no_longer_meets_filter_criteria: 더 이상 필터 기준을 충족하지 않습니다
         now_meets_filter_criteria: 이제 필터 기준을 충족합니다
+        state_at: 기준 시점 상태
       show_changes_since: 다음 이후 변경 사항 표시
       time: 시간
       time_description: '내 현지 시간: %{datetime}'
@@ -166,7 +167,7 @@ ko:
     button_stop_timer: 타이머 중지
     button_uncheck_all: 모두 선택 취소
     button_update: 업데이트
-    button_view_markdown: View Markdown
+    button_view_markdown: Markdown 보기
     caption_rate_history: 요금 기록
     card:
       add_new: 새로운 카드를 추가하다
@@ -176,6 +177,10 @@ ko:
       remove_from_list: 목록에서 카드 제거
     chart:
       axis_criteria: 축 기준
+      description:
+        caption: "%{label}: 데이터"
+        date: 날짜
+        week: 주간
       errors:
         could_not_load: 그래프를 표시하기 위한 데이터를 로드할 수 없습니다. 필요한 권한이 부족할 수 있습니다.
       modal_title: 작업 패키지 그래프 구성
@@ -207,10 +212,10 @@ ko:
     description_subwork_package: '작업 패키지 #%{id}의 자식'
     editor:
       ai_actions:
-        caption: Assistant
-        start_failed: The Assistant could not start. Please try again.
+        caption: 어시스턴트
+        start_failed: 어시스턴트를 시작할 수 없습니다. 다시 시도해 주세요.
       ckeditor_error: CKEditor에서 오류가 발생했습니다
-      ckeditor_error_reload: The editor stopped working. Your text is still here, but you cannot change it. Copy any text you want to keep, then reload the page.
+      ckeditor_error_reload: 편집기가 작동을 멈췄습니다. 작성한 텍스트는 남아 있지만 변경할 수 없습니다. 유지하려는 텍스트를 복사한 다음 페이지를 다시 로드하세요.
       error_saving_failed: '다음 오류로 인해 문서를 저장하지 못했습니다: %{error}'
       macro:
         attribute_reference:
@@ -303,6 +308,7 @@ ko:
         only_start: 현지 시간으로 %{from} 에서
         two_values: 현지 시간으로 %{from} - %{to}
       value_spacer: "-"
+      value_with_project: "%{value}(%{project})"
     forms:
       advanced_settings: 고급 설정
       load_error_message: 양식을 불러오는 중 오류가 발생했습니다
@@ -350,8 +356,8 @@ ko:
       direct_hit_available: 정확한 ID를 가진 작업 패키지를 찾았습니다. Enter 키를 눌러 여세요.
       items_available: "%{count}개 항목 사용 가능"
       recently_viewed: 최근에 조회됨
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
+      search_by_meaning: 의미로 검색
+      search_mode: 검색 모드
       search_placeholder_expanded: 제목, 프로젝트, 유형, 상태 또는 ID로 작업 패키지 검색
       title:
         all_projects: 모든 프로젝트
@@ -369,8 +375,8 @@ ko:
     ical_sharing_modal:
       copy_url_label: URL 복사
       description: URL(iCalendar)을 사용하여 외부 클라이언트에서 이 캘린더를 구독하고 여기에서 최신 작업 패키지 정보를 볼 수 있습니다.
-      ical_generation_error_text: An error occurred while generating the calendar URL.
-      inital_setup_error_message: An error occurred while fetching data.
+      ical_generation_error_text: 캘린더 URL을 생성하는 중에 오류가 발생했습니다.
+      inital_setup_error_message: 데이터를 가져오는 중에 오류가 발생했습니다.
       success_message: '"%{name}" URL이 클립보드에 복사되었습니다. 구독을 완료하려면 캘린더 클라이언트에 붙여넣으세요.'
       title: 캘린더 구독
       token_name_description_text: 여러 장치에서 이 캘린더를 구독하는 경우 이 이름은 <a href="%{myAccessTokensUrl}" target="_blank">액세스 토큰</a> 목록에서 장치를 구분하는 데 도움이 됩니다.
@@ -505,7 +511,7 @@ ko:
     label_in: "-"
     label_in_less_than: 보다 작음
     label_in_more_than: 보다 큼
-    label_in_progress_work_packages: in progress
+    label_in_progress_work_packages: 진행 중
     label_incoming_emails: 들어오는 이메일
     label_infinity: 무한대
     label_information_plural: 정보
@@ -588,7 +594,7 @@ ko:
     label_sum_for: '합계 '
     label_this_week: 이번 주
     label_time_entry_plural: 소비한 시간
-    label_to_do_work_packages: to-do
+    label_to_do_work_packages: 할 일
     label_today: 오늘
     label_total_amount: '합계: %{amount}'
     label_total_progress: "%{percent}% 진행"
@@ -739,7 +745,7 @@ ko:
     placeholders:
       default: "-"
       description: '설명: 클릭하여 편집...'
-      description_double_click: 'Description: Double click to edit...'
+      description_double_click: '설명: 두 번 클릭하여 편집...'
       relation_description: 이 관계에 대한 설명을 추가하려면 클릭
       selection: 선택하십시오
       subject: 여기에 제목 입력
@@ -771,8 +777,10 @@ ko:
       create_new: 새로 만들기
       group_by_relation_type: 관계 유형별 그룹화
       group_by_wp_type: 작업 패키지 유형별 그룹화
+      hierarchy_change_timed_out: 서버가 응답하지 않아 계층 구조를 변경할 수 없습니다. 다시 시도해 주세요.
       hierarchy_indent: 계층 들여쓰기
       hierarchy_outdent: 계층 내어쓰기
+      hierarchy_refresh_failed: 테이블을 새로 고칠 수 없습니다. 다시 로드될 때까지 들여쓰기 및 내어쓰기를 사용할 수 없습니다.
       remove: 관계 제거
       remove_child: 자식 제거
       remove_parent: 부모 제거
@@ -829,7 +837,7 @@ ko:
         batch_too_large: "%{count}개 항목을 한 번에 이동할 수 없습니다. %{max}개까지만 선택하세요."
         fallback_item_label: 항목
         fallback_list_name: 다른 목록
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving items.
+        menu_scope_changed: 메뉴 선택 항목이 변경되었습니다. 항목을 이동하기 전에 메뉴를 다시 여세요.
         move_failed_check_position: 이동하지 못했습니다. 항목의 현재 위치를 확인하세요.
         move_failed_check_positions_batch:
           other: 이동하지 못했습니다. 항목의 현재 위치를 확인하세요.
@@ -897,11 +905,25 @@ ko:
       unselected_title: 작업 패키지
     two_factor_authentication:
       label_two_factor_authentication: 2단계 인증
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            other: 선택한 프로젝트 %{count}개 관련 작업
+        selection:
+          cleared: 선택이 해제되었습니다.
+          not_selectable: 선택이 변경되지 않았습니다. 이 프로젝트는 선택할 수 없습니다.
+          range_blocked: 선택이 변경되지 않았습니다. 해당 범위에 선택할 수 없는 프로젝트가 포함되어 있습니다.
+          range_restarted:
+            other: 범위를 확장할 수 없습니다. %{count}개 프로젝트가 선택되었습니다.
+          range_unavailable: 선택이 변경되지 않았습니다. 이 목록을 확장하여 해당 범위를 선택하세요.
+          selected:
+            other: "%{count}개 프로젝트가 선택되었습니다."
     units:
       child_work_packages:
         other: "%{count}개의 작업 패키지 자식"
       day:
-        one: "%{count} day"
+        one: "%{count}일"
         other: "%{count}일"
         zero: 0일
       hour:
@@ -954,6 +976,7 @@ ko:
         edit: 대량 편집
         move: 프로젝트의 일괄 변경
       button_clear: 선택 취소
+      button_edit_subject: 제목 편집
       comment_added: 코멘트가 성공적으로 추가 되었습니다.
       comment_send_failed: 오류가 발생했습니다. 코멘트를 제출할 수 없습니다.
       comment_updated: 코멘트가 성곡적으로 갱신되었습니다.
@@ -976,7 +999,7 @@ ko:
         shared_with_me: 나와 공유됨
         shared_with_users: 사용자와 공유됨
         summary: 요약
-        to_do: To-do
+        to_do: 할 일
       description_enter_text: 텍스트 입력
       description_filter: 필터
       description_options_hide: 옵션 숨기기
@@ -1006,6 +1029,7 @@ ko:
         label_pagination: 여기를 클릭하여 작업 패키지 테이블로 건너뛰고 페이지 매김으로 이동
         pagination: 테이블 페이지 매김으로 이동
       key_value: "%{key}: %{value}"
+      label_collapse_expand_groups: 그룹 축소 또는 확장
       label_column_multiselect: '결합된 드롭다운 필드: 화살표 키로 선택, Enter로 선택 확인, 백스페이스로 삭제'
       label_disable_multi_select: 다중 선택 사용 안 함
       label_enable_multi_select: 다중 선택 사용
@@ -1075,7 +1099,7 @@ ko:
           unretrievable_query: URL에서 보기를 검색할 수 없음
         filters: 필터
         group_by: 그룹 결과
-        group_by_column: Group by %{column}
+        group_by_column: "%{column} 기준으로 그룹화"
         group_by_disabled_by_hierarchy: 계층 모드가 활성화되어서 그룹화가 불가능합니다.
         hierarchy_disabled_by_group_by: 결과가 %{column} 에 의해 그룹화되어서 계층 모드가 불가능합니다.
         move_column_left: 왼쪽으로 열 이동
@@ -1106,7 +1130,7 @@ ko:
         is_switched_from_manual_to_automatic: 다른 작업 패키지와의 관계로 인해 수동 스케줄링에서 자동 스케줄링으로 전환한 후 이 작업 패키지의 날짜를 다시 계산해야 할 수 있습니다.
       selection:
         all_selected:
-          other: All %{count} work packages on this page selected.
+          other: 이 페이지의 %{count}개 작업 패키지가 모두 선택되었습니다.
         cleared: 선택 항목이 지워졌습니다.
         selected:
           other: "%{count}개 작업 패키지가 선택되었습니다."
@@ -1116,12 +1140,12 @@ ko:
       table:
         configure_button: 작업 패키지 테이블 구성
         grid_actions_header: 작업
-        grid_baseline_header: Comparison status
-        relations_button: Relations in %{column} for %{work_package}
-        sort_criterion_ascending: "%{column} ascending"
-        sort_criterion_descending: "%{column} descending"
-        sorted_by: Sorted by %{criteria}.
-        sorted_manually: Sorted manually.
+        grid_baseline_header: 비교 상태
+        relations_button: "%{work_package} 관련 %{column}의 관계"
+        sort_criterion_ascending: "%{column} 오름차순"
+        sort_criterion_descending: "%{column} 내림차순"
+        sorted_by: "%{criteria} 기준으로 정렬되었습니다."
+        sorted_manually: 수동으로 정렬되었습니다.
       table_configuration:
         button: 이 작업 패키지 테이블 구성
         choose_display_mode: 다음으로 작업 패키지 표시

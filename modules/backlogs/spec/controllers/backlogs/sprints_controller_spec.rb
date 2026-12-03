@@ -479,8 +479,28 @@ RSpec.describe Backlogs::SprintsController do
         end
       end
 
+      context "when sprint start fails because of dependent services" do
+        let(:invalid_query) { Query.new.tap { it.errors.add(:name, :blank) } }
+        let(:service_result) do
+          ServiceResult.failure.tap do |result|
+            2.times do
+              result.add_dependent!(ServiceResult.failure(result: invalid_query, errors: invalid_query.errors))
+            end
+          end
+        end
+
+        it "redirects back with the dependent errors as the reason", :aggregate_failures do
+          post :start, params: request_params
+
+          expect(response).to redirect_to(project_backlogs_backlog_path(project))
+          expect(flash[:alert]).to eq(
+            I18n.t(:notice_unsuccessful_start_with_reason, reason: invalid_query.errors.full_messages.join(" "))
+          )
+        end
+      end
+
       context "when another sprint is already active" do
-        let!(:active_sprint) { create(:sprint, project:, status: "active") }
+        let!(:active_sprint) { create(:sprint, :active, project:) }
         let(:service_result) do
           ServiceResult.failure(
             result: sprint,
@@ -509,7 +529,7 @@ RSpec.describe Backlogs::SprintsController do
       end
 
       context "when the sprint is already active" do
-        let!(:sprint) { create(:sprint, project:, status: "active") }
+        let!(:sprint) { create(:sprint, :active, project:) }
         let(:service_result) { ServiceResult.failure }
 
         it "redirects back with the default start failure message", :aggregate_failures do
@@ -523,7 +543,7 @@ RSpec.describe Backlogs::SprintsController do
     end
 
     describe "POST #finish" do
-      let!(:sprint) { create(:sprint, project:, status: "active") }
+      let!(:sprint) { create(:sprint, :active, project:) }
       let(:request_params) { { project_id: project.id, sprint_id: sprint.id } }
       let(:service_result) do
         ServiceResult.success(
@@ -542,7 +562,7 @@ RSpec.describe Backlogs::SprintsController do
       context "when the sprint is rendered in a receiving project" do
         let(:source_project) { create(:project, sprint_sharing: "share_all_projects") }
         let(:project) { create(:project, sprint_sharing: "receive_shared") }
-        let!(:sprint) { create(:sprint, project: source_project, status: "active") }
+        let!(:sprint) { create(:sprint, :active, project: source_project) }
         let(:source_permissions) { %i[view_sprints start_complete_sprint] }
 
         before do
@@ -615,6 +635,25 @@ RSpec.describe Backlogs::SprintsController do
         end
       end
 
+      context "when finishing fails because of dependent services" do
+        let(:invalid_work_package) { WorkPackage.new.tap { it.errors.add(:sprint, :invalid) } }
+        let(:service_result) do
+          ServiceResult.failure.tap do |result|
+            result.add_dependent!(ServiceResult.success)
+            result.add_dependent!(ServiceResult.failure(result: invalid_work_package, errors: invalid_work_package.errors))
+          end
+        end
+
+        it "redirects back with the dependent errors as the reason", :aggregate_failures do
+          post :finish, params: request_params
+
+          expect(response).to redirect_to(project_backlogs_backlog_path(project))
+          expect(flash[:alert]).to eq(
+            I18n.t(:notice_unsuccessful_finish_with_reason, reason: invalid_work_package.errors.full_messages.join(" "))
+          )
+        end
+      end
+
       context "without the 'start_complete_sprint' permission" do
         let(:permissions) { all_permissions - [:start_complete_sprint] }
 
@@ -627,7 +666,7 @@ RSpec.describe Backlogs::SprintsController do
       end
 
       context "when the sprint is already completed" do
-        let!(:sprint) { create(:sprint, project:, status: "completed") }
+        let!(:sprint) { create(:sprint, :completed, project:) }
         let(:service_result) { ServiceResult.failure }
 
         it "redirects back with the default finish failure message", :aggregate_failures do

@@ -61,7 +61,7 @@ it:
         item_2:
           name: Gestori BIM
         item_3:
-          name: BIM Modelers
+          name: Gruppo di modellazione BIM
         item_4:
           name: Capi coordinatori BIM
         item_5:
@@ -499,17 +499,17 @@ it:
               description: Questo tipo è gerarchicamente un genitore dei tipi "Scontro" e "Richiesta", quindi rappresenta una nota generale.
               children:
                 item_0:
-                  subject: Modeling initial BIM model
+                  subject: Modellazione del modello BIM iniziale
                   description: |-
-                    # Goal
+                    # Obiettivo
 
-                    *   Modeling the initial BIM model
-                    *   Creating a BIM model for the whole project team
+                    *   Elaborare il modello BIM iniziale
+                    *   Creare un modello BIM per tutto il team di progetto
 
-                    # Description
+                    # Descrizione
 
-                    *   According to the gathered data from the customer, the initial model will be modeled
-                    *   The model shall be modeled according to the LOD Matrices and contain the information needed
+                    *   Il modello iniziale sarà elaborato sulla base dei dati raccolti dalla committenza
+                    *   Il modello dovrà rispettare le matrici LOD e contenere le informazioni necessarie
                     *   ...
                 item_1:
                   subject: Verifica e revisione iniziale del modello interno
@@ -526,23 +526,23 @@ it:
                   subject: Invio del modello BIM iniziale
                   description: Questo tipo è gerarchicamente un genitore dei tipi "Scontro" e "Richiesta", quindi rappresenta una nota generale.
             item_4:
-              subject: Modeling, first cycle
+              subject: Modellazione, primo ciclo
               description: Questo tipo è gerarchicamente un genitore dei tipi "Scontro" e "Richiesta", quindi rappresenta una nota generale.
               children:
                 item_0:
                   subject: Riferimento a modelli BIM esterni
                   description: |-
-                    # Goal
+                    # Obiettivo
 
-                    *   Having a foundation for developing the internal model/ offering answers
-                    *   Using the external model to develop the internal model
+                    *   Disporre di una base per sviluppare il modello interno e fornire risposte
+                    *   Usare il modello esterno per sviluppare il modello interno
 
-                    # Description
+                    # Descrizione
 
-                    *   The external model will be referenced in the BIM platform, thus used for modeling the internal model
+                    *   Il modello esterno sarà inserito come riferimento nella piattaforma BIM e servirà per elaborare il modello interno
                     *   ...
                 item_1:
-                  subject: Modeling the BIM model
+                  subject: Modellazione del modello BIM
                   description: |-
                     # Obiettivo
 
@@ -590,19 +590,19 @@ it:
                   subject: Coordinamento finale, primo ciclo
                   description: Questo tipo è gerarchicamente un genitore dei tipi "Scontro" e "Richiesta", quindi rappresenta una nota generale.
             item_6:
-              subject: Modeling & coordinating, second cycle
+              subject: Modellazione e coordinamento, secondo ciclo
               description: "## Obiettivo\r\n\r\n*   ...\r\n\r\n## Descrizione\r\n\r\n* \\  ..."
             item_7:
-              subject: Modeling & coordinating, ... cycle
+              subject: Modellazione e coordinamento, ciclo ...
               description: Questo tipo è gerarchicamente un genitore dei tipi "Scontro" e "Richiesta", quindi rappresenta una nota generale.
             item_8:
-              subject: Modeling & coordinating, (n-th minus 1) cycle
+              subject: Modellazione e coordinamento, ciclo (n − 1)
               description: "## Obiettivo\r\n\r\n*   ...\r\n\r\n## Descrizione\r\n\r\n* \\  ..."
             item_9:
-              subject: Modeling & coordinating n-th cycle
+              subject: Modellazione e coordinamento, n-esimo ciclo
               description: Questo tipo è gerarchicamente un genitore dei tipi "Scontro" e "Richiesta", quindi rappresenta una nota generale.
             item_10:
-              subject: Finishing modeling & coordinating, n-th cycle
+              subject: Completamento della modellazione e del coordinamento, n-esimo ciclo
               description: Questo tipo è gerarchicamente un genitore dei tipi "Scontro" e "Richiesta", quindi rappresenta una nota generale.
             item_11:
               subject: Uso del modello per la fase di costruzione

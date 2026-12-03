@@ -1,11 +1,11 @@
 export const en = {
   translation: {
     'slashMenu': {
-      'title': "Lien vers un lot de travaux existant",
-      'subtext': "Ajouter un lien dynamique à un lot de travaux unique",
+      'title': "Lier un lot de travaux existant",
+      'subtext': "Ajouter un lien dynamique vers un seul lot de travaux",
       'create': {
         'title': "Créer un nouveau lot de travaux",
-        'subtext': 'Create a work package and link it here'
+        'subtext': "Créer un lot de travaux et le lier ici"
       },
       'aliases': {
         'workpackage': "lotdetravaux",
@@ -16,8 +16,8 @@ export const en = {
         'attribute': "attribut"
       },
       'attribute': {
-        'title': 'Work package attribute',
-        'subtext': 'Insert a live attribute or custom field'
+        'title': "Attribut de lot de travaux",
+        'subtext': "Insérer un attribut dynamique ou un champ personnalisé"
       }
     },
     'formattingToolbar': {
@@ -28,131 +28,138 @@ export const en = {
       'close': "Fermer",
       'cancel': "Annuler",
       'create': "Créer",
-      'creating': 'Creating…',
-      'selectPlaceholder': 'Please select…',
-      'searchPlaceholder': 'Type to search…',
+      'creating': "Création en cours...",
+      'selectPlaceholder': "Veuillez sélectionner...",
+      'searchPlaceholder': "Saisir pour rechercher...",
       'loading': "Chargement...",
       'noResults': "Aucun résultat",
-      'filterBy': 'Filter the list',
+      'filterBy': "Filtrer la liste",
       'allValues': "Tous",
       'favorites': "Favoris",
       'clear': "Effacer",
-      'deselect': 'Remove selection',
-      'removeValue': 'Remove {{value}}',
+      'deselect': "Retirer la sélection",
+      'removeValue': "Retirer {{value}}",
       'openOptions': "Afficher les options",
       'closeOptions': "Masquer les options",
       'subjectPlaceholder': "Saisir l'objet ici",
-      'subjectClipped': 'The selected text was too long and has been shortened to the first {{limit}} characters.',
-      'projectPlaceholder': 'Select a project…',
-      'loadFailed': 'The work package form could not be loaded: {{message}}',
-      'notAllowed': 'You are not allowed to create work packages.',
-      'validationFailed': 'Please correct the highlighted fields below.',
-      'requiredField': 'This field is required.',
-      'notANumber': 'Please enter a number.',
-      'notAWholeNumber': 'Please enter a whole number, without a decimal separator.',
-      'unsupportedField': '"{{field}}" cannot be set here.',
-      'unsupportedRequired': 'This work package requires a field that cannot be set here.',
-      'createInOpenProject': 'Create it in OpenProject'
+      'subjectClipped': "Le texte sélectionné était trop long et a été raccourci aux {{limit}} premiers caractères.",
+      'projectPlaceholder': "Sélectionner un projet...",
+      'loadFailed': "Le formulaire du lot de travaux n'a pas pu être chargé : {{message}}",
+      'notAllowed': "Vous n'avez pas l'autorisation de créer des lots de travaux.",
+      'validationFailed': "Veuillez corriger les champs en surbrillance ci-dessous.",
+      'requiredField': "Ce champ est obligatoire.",
+      'notANumber': "Veuillez saisir un nombre.",
+      'notAWholeNumber': "Veuillez saisir un nombre entier, sans séparateur décimal.",
+      'unsupportedField': "Le champ « {{field}} » ne peut pas être défini ici.",
+      'unsupportedRequired': "Ce lot de travaux nécessite un champ qui ne peut pas être défini ici.",
+      'createInOpenProject': "Le créer dans OpenProject"
     },
     'search': {
-      'label': "Lien vers un lot de travaux existant",
-      'placeholder': "Rechercher l'ID ou le sujet du lot de travaux",
+      'label': "Lier un lot de travaux existant",
+      'placeholder': "Rechercher un lot de travaux par ID ou par objet",
       'dropdownAriaLabel': "Résultats de la recherche de lots de travaux",
       'noResults': "Aucun résultat",
-      'error': 'Error. Unable to load content.',
+      'error': "Erreur. Impossible de charger le contenu.",
       'createWorkPackage': "Créer un nouveau lot de travaux"
     },
     'unavailableWorkPackage': {
       'loading': {
-        'header': "Сhargement",
+        'header': "Chargement",
         'message': "Veuillez patienter"
       },
       'unauthorized': {
         'header': "Le lot de travaux lié n'est pas disponible",
         'message': "Vous n'avez pas l'autorisation de voir ce contenu",
-        'short_message': 'Work package unavailable: no permission'
+        'short_message': "Lot de travaux indisponible : autorisation manquante"
       },
       'error': {
         'header': "Erreur",
         'message': "Impossible de charger le lot de travaux",
-        'short_message': 'Unavailable: error'
+        'short_message': "Indisponible : erreur"
       }
     },
     'options': {
-      'openInNewTab': 'Open in new tab',
-      'open': "Ouverte",
-      'changeSize': 'Change size',
-      'changeSizeAriaLabel': 'Change size: {{size}}',
-      'menuAriaLabel': 'Options for work package {{id}}',
-      'selectedAnnouncement': '{{description}}. Press Enter to open its options.',
+      'openInNewTab': "Ouvrir dans un nouvel onglet",
+      'openWorkPackage': "Ouvrir {{id}}",
+      'changeSize': "Modifier la taille",
+      'changeSizeAriaLabel': "Modifier la taille : {{size}}",
+      'menuAriaLabel': "Options du lot de travaux {{id}}",
+      'selectedAnnouncement': "{{description}}. Appuyez sur Entrée pour ouvrir ses options.",
       'remove': "Retirer",
       'removeAriaLabel': "Retirer le lot de travaux",
-      'openAriaLabel': 'Open work package {{id}} in new tab',
-      'inlineSizeLabel': 'Inline size',
-      'blockSizeLabel': 'Block size',
-      'chipAriaLabel': 'Work package {{id}}'
+      'openAriaLabel': "Ouvrir le lot de travaux {{id}} dans un nouvel onglet",
+      'inlineSizeLabel': "Taille en ligne",
+      'blockSizeLabel': "Taille de bloc",
+      'chipAriaLabel': "Lot de travaux {{id}}",
+      'idDash': "tiret"
     },
     'preview': {
-      'showAriaLabel': 'Show details of work package {{id}}'
+      'showAriaLabel': "Afficher les détails du lot de travaux {{id}}"
     },
     'sizes': {
       'xxs': {
-        'label': 'Tiny',
+        'label': "Très petit",
         'desc': "Identifiant"
       },
       'xs': {
         'label': 'Compact',
-        'desc': 'Type, Identifier, Subject'
+        'desc': "Type, identifiant, objet"
       },
       's': {
         'label': "Normale",
-        'desc': 'Status, Type, Identifier, Subject'
+        'desc': "Statut, type, identifiant, objet"
       },
       'm': {
-        'label': 'Compact card',
-        'desc': 'Status, Type, Identifier, Subject'
+        'label': "Carte compacte",
+        'desc': "Statut, type, identifiant, objet"
       },
       'l': {
-        'label': 'Regular card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project'
+        'label': "Carte standard",
+        'desc': "Identifiant, objet, type, statut, parent, projet"
       },
       'xl': {
-        'label': 'Full card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project, Description'
+        'label': "Carte complète",
+        'desc': "Identifiant, objet, type, statut, parent, projet, description"
       }
     },
     'hashMenu': {
-      'typeToSearch': 'Type to search work packages…'
+      'typeToSearch': "Saisir pour rechercher des lots de travaux..."
     },
     'spinner': {
-      'ariaLabel': "Сhargement"
+      'ariaLabel': "Chargement"
     },
     'workPackageAttribute': {
-      'missing': '{{attribute}} unavailable',
+      'missing': "{{attribute}} indisponible",
       'yes': "Oui",
       'no': "Non",
-      'days_one': '{{count}} day',
-      'days_other': '{{count}} days',
+      'days_one': "{{count}} jour",
+      'days_other': "{{count}} jours",
       'display': {
         'label': "Libellé",
         'value': "Valeur",
-        'both': 'Label + value'
+        'both': "Libellé + valeur"
+      },
+      'options': {
+        'menuAriaLabel': "Options de l'attribut {{attribute}} du lot de travaux {{id}}",
+        'removeAriaLabel': "Retirer l'attribut du lot de travaux",
+        'selectedDescription': "{{attribute}} du lot de travaux {{id}}",
+        'selectedValueDescription': "{{attribute}} du lot de travaux {{id}} : {{value}}"
       },
       'dialog': {
-        'title': 'Insert work package attribute',
+        'title': "Insérer un attribut de lot de travaux",
         'workPackage': "Lot de travaux",
         'attribute': "Attribut",
-        'attributePlaceholder': 'Select an attribute…',
-        'attributeDisabled': 'Select a work package first',
-        'attributeLoading': 'Loading attributes…',
-        'attributeUnavailable': 'Attributes unavailable',
-        'loadFailed': 'The attributes of {{id}} could not be loaded.',
+        'attributePlaceholder': "Sélectionner un attribut...",
+        'attributeDisabled': "Sélectionnez d'abord un lot de travaux",
+        'attributeLoading': "Chargement des attributs...",
+        'attributeUnavailable': "Attributs indisponibles",
+        'loadFailed': "Les attributs de {{id}} n'ont pas pu être chargés.",
         'retry': "Réessayer",
-        'prefilled': 'Prefilled with your last selection',
-        'notAvailable': '"{{attribute}}" is not available on {{id}}. Choose another attribute.',
+        'prefilled': "Prérempli avec votre dernière sélection",
+        'notAvailable': "L'attribut « {{attribute}} » n'est pas disponible pour {{id}}. Choisissez un autre attribut.",
         'show': "Afficher",
         'preview': "Aperçu",
-        'previewEmpty': 'Choose a work package and an attribute',
+        'previewEmpty': "Choisissez un lot de travaux et un attribut",
         'insert': "Insérer"
       }
     }

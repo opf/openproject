@@ -1,5 +1,5 @@
 @if (canAdd() || canReference()) {
-  @if (mode() === 'inactive') {
+  @if (mode() === 'inactive' && (!emptyStateShown() || awaitingResults())) {
     <tr
       class="wp-inline-create-button-row hide-when-print"
       >
@@ -9,32 +9,29 @@
         >
         @if (canAdd()) {
           <button
-            type="button"
-            class="spot-link"
+            primerButton
+            scheme="link"
+            leadingIcon="plus"
             [class.wp-inline-create--split-link]="hasReferenceClass"
             [opAutofocus]="focus && focusTarget === 'create'"
+            opAutofocusOnlyWhenFocusLost
             (click)="handleAddRowClick()"
-            [attr.aria-label]="text.create"
             aria-haspopup="true"
             data-test-selector="op-wp-inline-create"
-            >
-            <svg plus-icon size="small" />
-            <span [textContent]="text.create"></span>
-          </button>
+            >{{ text.create }}</button>
         }
         @if (canReference()) {
           <button
-            type="button"
-            class="spot-link wp-inline-create--split-link"
+            primerButton
+            scheme="link"
+            leadingIcon="link"
+            class="wp-inline-create--split-link"
             [opAutofocus]="focus && focusTarget === 'reference'"
+            opAutofocusOnlyWhenFocusLost
             (click)="handleReferenceClick()"
-            [attr.aria-label]="text.reference"
             aria-haspopup="true"
             data-test-selector="op-wp-inline-create-reference"
-            >
-            <svg link-icon size="small"></svg>
-            <span [textContent]="text.reference"></span>
-          </button>
+            >{{ text.reference }}</button>
         }
       </td>
     </tr>

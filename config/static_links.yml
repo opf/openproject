@@ -54,8 +54,6 @@ enterprise_features:
     href: https://www.openproject.org/docs/system-admin-guide/custom-fields/#hierarchy-custom-field-enterprise-add-on
   custom_field_multiselect:
     href: https://www.openproject.org/docs/system-admin-guide/custom-fields/#create-a-multi-select-custom-field
-  custom_field_projects:
-    href: https://www.openproject.org/docs/system-admin-guide/custom-fields/#add-a-custom-field-to-one-or-multiple-projects
   customize_life_cycle:
     href: https://www.openproject.org/docs/system-admin-guide/projects/project-life-cycle/
   default:
@@ -71,7 +69,7 @@ enterprise_features:
   project_specific_list_values:
     href: https://www.openproject.org/docs/system-admin-guide/custom-fields/
   readonly_work_packages:
-    href: https://www.openproject.org/docs/system-admin-guide/manage-work-packages/work-package-status/#create-a-new-work-package-status
+    href: https://www.openproject.org/docs/system-admin-guide/manage-work-packages/work-package-statuses/#create-a-new-work-package-status
   work_package_subject_generation:
     href: https://www.openproject.org/docs/system-admin-guide/manage-work-packages/work-package-types/automatic-subjects/
 enterprise_guide:
@@ -141,6 +139,8 @@ postgres_13_upgrade:
   href: https://www.openproject.org/docs/installation-and-operations/misc/migration-to-postgresql13/
 postgres_17_upgrade:
   href: https://www.openproject.org/docs/installation-and-operations/misc/migration-to-postgresql17/
+postgres_18_upgrade:
+  href: https://www.openproject.org/docs/installation-and-operations/misc/migration-to-postgresql18/
 postgres_migration:
   href: https://www.openproject.org/docs/installation-and-operations/misc/packaged-postgresql-migration/
   label: :homescreen.links.postgres_migration
@@ -207,9 +207,9 @@ sysadmin_docs:
   ldap_group_sync:
     href: https://www.openproject.org/docs/system-admin-guide/authentication/ldap-connections/ldap-group-synchronization/
   mcp_resources:
-    href: https://www.openproject.org/docs/system-admin-guide/integrations/mcp-server/#resources
+    href: https://www.openproject.org/docs/system-admin-guide/ai/mcp-server/#resources
   mcp_tools:
-    href: https://www.openproject.org/docs/system-admin-guide/integrations/mcp-server/#tools
+    href: https://www.openproject.org/docs/system-admin-guide/ai/mcp-server/#tools
   oidc:
     href: https://www.openproject.org/docs/system-admin-guide/authentication/openid-providers/
   oidc_acr_values:
@@ -237,6 +237,8 @@ terms_of_service:
 text_formatting:
   href: https://www.openproject.org/docs/user-guide/wysiwyg/
   label: :setting_text_formatting
+type_variants_tutorial_video:
+  href: https://www.openproject.org/videos/Tutorial_Project-specific_workflows_and_forms_through_type_variants/
 upgrade_guides:
   href: https://www.openproject.org/docs/installation-and-operations/operation/upgrading/
   label: :label_upgrade_guides
@@ -277,6 +279,9 @@ webinar_videos:
 website:
   href: https://www.openproject.org
   label: label_openproject_website
+jira_migration_docs:
+  connection_check:
+    href: https://www.openproject.org/docs/installation-and-operations/jira-migration/#connection-check
 jira_migrator_project:
   href: https://community.openproject.org/projects/jira-migration/dashboard
 backup_guide:

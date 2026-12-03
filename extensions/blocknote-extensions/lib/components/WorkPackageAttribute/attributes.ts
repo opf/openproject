@@ -1,4 +1,5 @@
-import type { WorkPackage, WorkPackageSchema } from '../../openProjectTypes';
+import type { HalElement, WorkPackage, WorkPackageSchema } from '../../openProjectTypes';
+import { formatDate, formatDateTime, type DateTimeSettings } from '../../utils/dateTime';
 
 export interface WorkPackageAttribute {
   key:string;
@@ -57,6 +58,15 @@ export function listAttributes(schema:WorkPackageSchema):WorkPackageAttribute[] 
   return attributes;
 }
 
+export function sortByLabel(attributes:WorkPackageAttribute[], locale:string):WorkPackageAttribute[] {
+  const collator = new Intl.Collator(locale, { sensitivity: 'base', numeric: true });
+  const startsWithSymbol = (label:string) => !/^[\p{L}\p{N}]/u.test(label);
+  return [...attributes].sort((first, second) => (
+    Number(startsWithSymbol(first.label)) - Number(startsWithSymbol(second.label))
+    || collator.compare(first.label, second.label)
+  ));
+}
+
 // As in the attribute macros, so a reference survives the deprecation of
 // `version` and a change of the type to a milestone.
 const KEY_ALIASES:Record<string, string> = {
@@ -76,8 +86,10 @@ export function findAttribute(schema:WorkPackageSchema, reference:string):WorkPa
 
 export const EMPTY_VALUE = '–';
 
-export interface FormatOptions {
-  locale:string;
+export const usesDateTimeSettings = (attribute:WorkPackageAttribute):boolean =>
+  attribute.type === 'Date' || attribute.type === 'DateTime';
+
+export interface FormatOptions extends DateTimeSettings {
   yes:string;
   no:string;
   days:(count:number) => string;
@@ -86,12 +98,51 @@ export interface FormatOptions {
 interface LinkValue { title?:string | null; href?:string | null }
 type TitledLink = LinkValue & { title:string };
 
+const nonEmptyString = (value:unknown):string | undefined => (typeof value === 'string' && value !== '' ? value : undefined);
+
+type Links = Record<string, LinkValue | LinkValue[] | null | undefined>;
+
+const linksOfWorkPackage = (workPackage:WorkPackage) => workPackage._links as Links | null | undefined;
+
 /** The links an attribute holds, or undefined when it is no link at all. */
 function linksOf(workPackage:WorkPackage, attribute:WorkPackageAttribute):TitledLink[] | undefined {
-  const links = workPackage._links as Record<string, LinkValue | LinkValue[] | null | undefined> | null | undefined;
+  const links = linksOfWorkPackage(workPackage);
   if (!links || !(attribute.key in links)) return undefined;
   const link = links[attribute.key];
   return (Array.isArray(link) ? link : link ? [link] : []).filter((entry):entry is TitledLink => Boolean(entry.title));
+}
+
+const isLinkedCollection = (attribute:WorkPackageAttribute) => attribute.type === 'Collection';
+
+const singleLink = (link:Links[string]) => (link && !Array.isArray(link) ? link : undefined);
+
+// The collection endpoint embeds none of these, so they are loaded on their own.
+export function linkedCollectionHref(workPackage:WorkPackage, attribute:WorkPackageAttribute):string | undefined {
+  if (!isLinkedCollection(attribute)) return undefined;
+  return nonEmptyString(singleLink(linksOfWorkPackage(workPackage)?.[attribute.key])?.href);
+}
+
+// Intl.NumberFormat rounds to 3 fraction digits by default, which would cut off
+// units entered with more precision. 15 significant digits is the most a double
+// keeps exactly, so the entered value is shown in full without floating-point
+// noise like 0.30000000000000004.
+const DOUBLE_SIGNIFICANT_DIGITS = 15;
+
+function formatUnits(units:number, locale:string):string {
+  return new Intl.NumberFormat(locale, { maximumSignificantDigits: DOUBLE_SIGNIFICANT_DIGITS }).format(units);
+}
+
+function formatElement(element:HalElement, locale:string):string | undefined {
+  const { spentUnits, name, _links: links } = element;
+  const costType = nonEmptyString(singleLink(links?.costType)?.title);
+  if (typeof spentUnits === 'number' && costType) return `${formatUnits(spentUnits, locale)} ${costType}`;
+
+  return nonEmptyString(singleLink(links?.self)?.title) ?? nonEmptyString(name);
+}
+
+function formatCollection(elements:readonly HalElement[], locale:string):string {
+  const parts = elements.map((element) => formatElement(element, locale)).filter((part) => part !== undefined);
+  return parts.length > 0 ? parts.join(', ') : EMPTY_VALUE;
 }
 
 const ISO_DURATION = /^P(?:(\d+(?:\.\d+)?)D)?(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?)?$/;
@@ -119,30 +170,14 @@ function formatNumber(attribute:WorkPackageAttribute, value:number, locale:strin
   return attribute.key === 'percentageDone' ? `${formatted}%` : formatted;
 }
 
-function formatDate(value:string, locale:string):string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-  if (!match) return value;
-
-  // Built from parts so the date does not shift with the time zone.
-  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date);
-}
-
-function formatDateTime(value:string, locale:string):string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
-}
-
 function formatScalar(attribute:WorkPackageAttribute, value:unknown, options:FormatOptions):string {
   if (typeof value === 'boolean') return value ? options.yes : options.no;
   if (typeof value === 'number') return formatNumber(attribute, value, options.locale);
   if (typeof value !== 'string') return EMPTY_VALUE;
 
   if (attribute.type === 'Duration') return formatDuration(attribute, value, options);
-  if (attribute.type === 'Date') return formatDate(value, options.locale);
-  if (attribute.type === 'DateTime') return formatDateTime(value, options.locale);
+  if (attribute.type === 'Date') return formatDate(value, options) || value;
+  if (attribute.type === 'DateTime') return formatDateTime(value, options) || value;
 
   return value;
 }
@@ -151,7 +186,10 @@ export function formatAttributeValue(
   workPackage:WorkPackage,
   attribute:WorkPackageAttribute,
   options:FormatOptions,
+  linkedCollection:readonly HalElement[] = [],
 ):string {
+  if (isLinkedCollection(attribute)) return formatCollection(linkedCollection, options.locale);
+
   const links = linksOf(workPackage, attribute);
   if (links) return links.length > 0 ? links.map((link) => link.title).join(', ') : EMPTY_VALUE;
 

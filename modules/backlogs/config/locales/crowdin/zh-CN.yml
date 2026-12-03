@@ -35,10 +35,10 @@ zh-CN:
         goal: 冲刺目标
         name: 冲刺名称
         origin: 来源
-        origin_host: Origin host
-        origin_id: Origin ID
-        origin_source: Origin source
-        origin_url: Origin URL
+        origin_host: 源主机
+        origin_id: 源 ID
+        origin_source: 源来源
+        origin_url: 源 URL
         sharing: 共享中
         statuses:
           active: 激活
@@ -58,6 +58,7 @@ zh-CN:
       messages:
         cannot_start_while_receiving_shared_sprints: 无法启动，因为项目正在接收共享冲刺。
         dates_required: 必须设置开始和结束日期才能开始冲刺。
+        finish_date_in_past: 无法开始，因为计划完成日期已过。
         must_be_in_planning: 必须处于规划中状态才能开始。
         only_one_active_sprint_allowed: 每个项目只允许有一个有效冲刺。
       models:
@@ -137,8 +138,8 @@ zh-CN:
       title: 是否删除积压工作存储桶？
     created_resolved_chart:
       series:
-        created: Created
-        resolved: Resolved
+        created: 已创建
+        resolved: 已解决
     estimation_unit: 单位
     excluded_work_package_types_caption: '选择要从积压工作中隐藏的工作包类型。所选类型的项目不会自动出现在积压工作中，从而聚焦于对您团队真正重要的工作。例如，可以隐藏长篇故事或里程碑等在更高级别管理的类型，使积压工作聚焦于可执行的项目。
 
@@ -185,7 +186,7 @@ zh-CN:
     remaining_hours: 剩余工时
     selected_work_packages_component:
       label:
-        other: "%{count} selected work packages"
+        other: "%{count} 个所选工作包"
     sharing: 冲刺共享
     sprint_component:
       action_menu:
@@ -199,6 +200,7 @@ zh-CN:
       label_complete_sprint: 完成冲刺
       label_start_sprint: 开始冲刺
       start_sprint_disabled_reason_active_sprint: 另一次冲刺已经开始。
+      start_sprint_disabled_reason_finish_date_in_past: 计划完成日期已过。请先更正冲刺日期。
       start_sprint_disabled_reason_missing_dates: 必须设置开始和结束日期才能开始冲刺。
       start_sprint_disabled_reason_receiving_shared_sprints: 此项目正在接收共享冲刺，无法启动自己的冲刺。
       start_sprint_disabled_reason_shared_sprint: 此冲刺来自另一个项目，该项目不支持多个处于有效状态的冲刺。
@@ -210,125 +212,141 @@ zh-CN:
       shared_sprint_warning_banner: 这是共享冲刺。您没有编辑该冲刺的必要权限。
     sprint_reports:
       header_infoline_component:
-        planned_html: 'Planned: %{range}'
-      missing_dates_blankslate_component:
-        description: Sprint start and finish dates are necessary for the report to show.
-        heading: Missing sprint dates
+        planned_html: 已规划：%{range}
+        started_at: 开始时间：
       navigation_component:
         next: 下一步
         previous: 上一页
       page_header_component:
         breadcrumb: 报告
         title: "%{sprint}报告"
+      report_unavailable_blankslate_component:
+        missing_dates:
+          description: 必须设置冲刺的开始和结束日期才能显示报告。
+          heading: 缺少冲刺日期
+        planned_dates_in_past:
+          description: 该冲刺已规划，但从未执行。要查看冲刺报告，请将规划的开始和结束日期更改为未来的时间。
+          heading: 规划的冲刺日期为过去的日期
       widgets:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint has an open work package with work time estimate.
-              heading: No work to display
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              heading: 没有可显示的工作
             no_story_points:
-              description: The burndown chart will appear here once the sprint has an open work package with estimated story points.
-              heading: No work to display
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              heading: 没有可显示的工作
             not_started:
-              description: The burndown chart will appear here after the sprint starts.
+              description: 冲刺开始后，燃尽图将显示在此处。
+              heading: 没有可显示的工作
+            not_started_without_estimated_hours:
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
+              heading: No work to display
+            not_started_without_story_points:
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
               heading: No work to display
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the burndown chart's timespan.
-              heading: No chart to display
+              description: 冲刺持续时间超过了燃尽图 1 年的时间跨度限制。
+              heading: 没有可显示的图表
           series:
-            guideline: Guideline
+            guideline: 基准线
             projection:
-              story_points: Remaining story points (projection)
-              time: Remaining estimated time (projection)
+              story_points: 剩余故事点（预测）
+              time: 剩余预估时间（预测）
             remaining:
-              story_points: Remaining story points
-              time: Remaining estimated time
-          title: Burndown chart
+              story_points: 剩余故事点
+              time: 剩余预估时间
+          title: 燃尽图
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint has received a work package with work time estimate.
-              heading: No work to display
+              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              heading: 没有可显示的工作
             no_story_points:
-              description: The burnup chart will appear here once the sprint has received a work package with estimated story points.
-              heading: No work to display
+              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              heading: 没有可显示的工作
             not_started:
-              description: The burnup chart will appear here after the sprint starts.
+              description: 冲刺开始后，燃起图将显示在此处。
+              heading: 没有可显示的工作
+            not_started_without_estimated_hours:
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
+              heading: No work to display
+            not_started_without_story_points:
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
               heading: No work to display
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the burnup chart's timespan.
-              heading: No chart to display
+              description: 冲刺持续时间超过了燃起图 1 年的时间跨度限制。
+              heading: 没有可显示的图表
           series:
-            completed: Completed work
-            guideline: Guideline
-            projection: Total work scope (projection)
-            scope: Total work scope
-          title: Burnup chart
+            completed: 已完成的工作
+            guideline: 基准线
+            projection: 总工作范围（预测）
+            scope: 总工作范围
+          title: 燃起图
         created_resolved_chart:
           blankslate:
             no_work:
-              description: The created vs resolved chart will appear here once a work package has been created or resolved within the sprint.
-              heading: No work to display
+              description: 一旦在冲刺中创建或解决了工作包，“已创建与已解决工作包对比”图将显示在此处。
+              heading: 没有可显示的工作
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the created vs resolved chart's timespan.
-              heading: No chart to display
-          title: Created vs resolved work packages
+              description: 冲刺持续时间超过了“已创建与已解决工作包对比”图 1 年的时间跨度限制。
+              heading: 没有可显示的图表
+          title: 已创建与已解决的工作包对比
         epic_progress:
           blankslate:
             no_epics:
-              description: The epic progress chart will appear here once the sprint has received a work package tied to an epic.
-              heading: No epics to display
-            no_work:
-              description: The epic progress chart will appear here once the sprint has received a work package tied to an epic.
-              heading: No work to display
+              description: 一旦冲刺包含关联到史诗的工作包，史诗进度图表将显示在此处。
+              heading: 没有可显示的长篇故事
           card:
             progress:
               story_points:
-                other: "%{resolved} / %{count} story points"
-              time: "%{resolved} / %{count}"
+                other: 已解决 %{resolved} 个故事点（共 %{count} 个）
+              time: 已解决 %{resolved} 个（共 %{count} 个）
               work_packages:
-                other: "%{resolved} / %{count} work packages"
+                other: 已解决 %{resolved} 个工作包（共 %{count} 个）
             progress_label:
               story_points:
-                other: "%{epic}: %{resolved} of %{count} story points completed"
-              time: "%{epic}: %{resolved} of %{count} completed"
+                other: "%{epic}：已完成 %{resolved} 个故事点（共 %{count} 个）"
+              time: "%{epic}：已完成 %{resolved} 个（共 %{count} 个）"
               work_packages:
-                other: "%{epic}: %{resolved} of %{count} work packages completed"
+                other: "%{epic}：已完成 %{resolved} 个工作包（共 %{count} 个）"
             work_package_completed: "(%{percentage})"
-          title: Epic progress
+          title: 史诗进度
         velocity_chart:
           average:
-            other: 'Average of previous %{count} sprints:'
-          average_legend: Average
-          committed: Committed
+            other: 前 %{count} 个冲刺的平均值：
+          average_legend: 平均值
+          committed: 已提交
           completed: 已完成
           story_points: "%{value} SP"
           summary:
             story_points:
-              other: Bar chart of committed and completed story points of the last %{count} sprints.
+              other: 最近 %{count} 个冲刺的已提交和已完成故事点的条形图。
             time:
-              other: Bar chart of committed and completed estimated time of the last %{count} sprints.
-          summary_average: 'Average velocity: %{average}.'
-          title: Velocity chart
-          velocity: "%{sprint}:"
+              other: 最近 %{count} 个冲刺的已提交和已完成预估时间的条形图。
+          summary_average: 平均速率：%{average}。
+          summary_story_points:
+            other: "%{value} 个故事点"
+          title: 速率图
+          velocity: "%{sprint}："
           y_axis_title:
             story_points: 故事点
             time: 估计时间
         work_package_graph:
           blankslate:
             no_work:
-              description: The work package graph will appear here once the sprint has received a work package.
-              heading: No work to display
+              description: 一旦冲刺收到工作包，工作包图将显示在此处。
+              heading: 没有可显示的工作
           summary:
-            completed: 'Bar chart of the work packages in the sprint when it was completed, by status: %{description}.'
-            current: 'Bar chart of the work packages currently in the sprint, by status: %{description}.'
+            completed: 冲刺完成时其中工作包的条形图（按状态划分）：%{description}。
+            current: 当前冲刺中工作包的条形图（按状态划分）：%{description}。
           title: 工作包图表
         work_package_overview:
           blocks:
             changed_after_start:
               change_html: "+%{added} %{divider} -%{removed}"
               heading: 范围更改
-              story_points_change_html: "+%{added} %{divider} -%{removed} story points"
+              story_points_change_html: "+%{added} %{divider} -%{removed} 故事点"
             completed:
               heading: 已完成
             initially_planned:
@@ -338,52 +356,52 @@ zh-CN:
           breakdown_block:
             blocks:
               show_all: 查看全部
-              show_all_label: 'View all: %{heading}'
+              show_all_label: 查看全部：%{heading}
           closed_work_packages: 已关闭的工作包
-          completed_estimated_time: Completed estimated time
-          completed_story_points: Completed story points
+          completed_estimated_time: 已完成的预估时间
+          completed_story_points: 已完成的故事点
           progress_summary:
             story_points:
-              other: "%{percentage} (%{resolved} of %{count} story points)"
-            time: "%{percentage} (%{resolved} of %{count})"
+              other: "%{percentage}（已解决 %{resolved} 个故事点，共 %{count} 个）"
+            time: "%{percentage}（已解决 %{resolved} 个，共 %{count} 个）"
             work_packages:
-              other: "%{percentage} (%{resolved} of %{count} work packages)"
-          title: Work packages within the sprint
+              other: "%{percentage}（已解决 %{resolved} 个工作包，共 %{count} 个）"
+          title: 冲刺中的工作包
         work_package_table:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint start date will appear here.
+                description: Work packages that were added after the sprint starts will appear here.
               not_started:
-                description: Added work packages will appear here after the sprint starts.
-            title: Scope increase after sprint start
+                description: 冲刺开始后，添加的工作包将显示在此处。
+            title: 冲刺开始后范围增大
           blankslate:
             heading: 没有可显示的工作包
           completed:
             blankslate:
               empty:
-                description: Work packages that were completed in the sprint will appear here.
+                description: 在冲刺中完成的工作包将显示在此处。
               not_started:
-                description: Completed work packages will appear here after the sprint starts.
-            title: Completed work
+                description: 冲刺开始后，已完成的工作包将显示在此处。
+            title: 已完成的工作
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint start date will appear here.
+                description: Work packages that were removed after the sprint starts will appear here.
               not_started:
-                description: Removed work packages will appear here after the sprint starts.
-            title: Scope decrease after sprint start
+                description: 在冲刺开始后移除的工作包将显示在此处。
+            title: 冲刺开始后范围缩小
           unfinished:
             blankslate:
               empty:
-                description: All work packages in this sprint are completed.
-                heading: Wow, all done!
+                description: 此冲刺中的所有工作包均已完成。
+                heading: 哇，全部完成了！
               not_started:
-                description: Unfinished work packages will appear here after the sprint starts.
-            title: Unfinished work
+                description: 在冲刺开始后未完成的工作包将显示在此处。
+            title: 未完成的工作
     sprints:
       date_cell_component:
-        planned: "(planned)"
+        planned: "（已规划）"
       row_component:
         action_menu:
           edit_sprint: 编辑冲刺
@@ -416,8 +434,8 @@ zh-CN:
         move_to_backlog_bucket: 移至积压工作存储桶
         move_to_inbox: 移至积压工作收件箱
         move_to_sprint: 移至冲刺
-        no_batch_actions: No actions available for the selected work packages.
-        stale_selection: The selection has changed. Refresh it before moving work packages.
+        no_batch_actions: 所选工作包没有可用的操作。
+        stale_selection: 所选内容已更改。请在移动工作包之前刷新。
     work_package_is_closed: 工作包已完成，当
     work_packages:
       add_existing_dialog:
@@ -431,10 +449,6 @@ zh-CN:
         unexpected_failure: 无法移动工作包。请重试。
       move:
         moved_announcement: "%{label} 已移至 %{list}，位置 %{position}，总计 %{total}"
-      move_to_bucket_dialog:
-        no_available_destinations: There are no available backlog buckets for these work packages.
-      move_to_sprint_dialog:
-        no_available_destinations: There are no available sprints for these work packages.
       move_collection:
         invalid_ids: 要移动的工作包列表无效。
         member_failed: "%{work_package}：%{reason}"
@@ -442,19 +456,23 @@ zh-CN:
           other: "%{count} 个工作包已被移至 %{list} 的位置 %{first} 到 %{last}，总计 %{total}"
         too_many_work_packages: 一次移动的工作包数量不能超过 %{max} 个。
         work_packages_not_found: 至少有一个工作包在此项目中无法找到。
+      move_to_bucket_dialog:
+        no_available_destinations: 这些工作包没有可用的积压工作存储桶。
+      move_to_sprint_dialog:
+        no_available_destinations: 这些工作包没有可用的冲刺。
       update_service:
         invalid_target_type: list_type 必须是下列一项：带有 list_id 的 backlog_bucket、带有 list_id 的 sprint，或者不带 list_id 的 inbox。
         missing_target: list_type 或 list_id 必须存在。
   ee:
     features:
       multiple_active_sprints: 多个处于有效状态的冲刺
-      sprint_report_pro_widgets: Full sprint report
+      sprint_report_pro_widgets: 完整的冲刺报告
       sprint_sharing: 冲刺共享
     upsell:
       multiple_active_sprints:
         description: 为项目中的不同团队并行运行多个冲刺，以获得更大的控制力和灵活性。
       sprint_report_pro_widgets:
-        description: Add more charts, customize your report and access in-depth data about planning your team’s work.
+        description: 添加更多图表、自定义您的报告，并访问有关规划团队工作的深入数据。
       sprint_sharing:
         description: 跨项目共享冲刺，以便在规模化敏捷设置 (SAFe) 中调整团队和协调工作。
   label_all_sprints: 所有冲刺
@@ -478,10 +496,10 @@ zh-CN:
   notice_unsuccessful_start: 无法开始该冲刺。
   notice_unsuccessful_start_with_reason: 无法开始该冲刺：%{reason}
   notice_work_package_invisible_after_move:
-    other: "%{count} work packages were moved to %{backlog} but are not visible because their type or status is excluded from the backlog.\n"
+    other: "%{count} 工作包已移动至 %{backlog}，但它们不可见，因为其类型或状态已被排除在积压工作之外。\n"
   permission_create_sprints: 创建冲刺
-  permission_manage_backlogs_configuration: Manage backlogs configuration
-  permission_manage_backlogs_configuration_explanation: 'Allows configuring the backlogs module including: choosing which work package types to hide from the backlog, defining which statuses represent a closed or finished state in the project''s workflow and selecting the unit for velocity.
+  permission_manage_backlogs_configuration: 管理积压工作配置
+  permission_manage_backlogs_configuration_explanation: '允许配置积压工作模块，包括：选择在积压工作中隐藏哪些工作包类型、定义项目工作流中哪些状态代表已关闭或已完成状态，以及选择速率单位。
 
     '
   permission_manage_sprint_items: 管理冲刺条目
@@ -501,14 +519,14 @@ zh-CN:
         estimation_unit: 单位
         options:
           none:
-            caption: The number of work packages will be used as the default unit in charts. Some sprint report charts won't be displayed.
+            caption: 工作包数量将用作图表中的默认单位。某些冲刺报告图表将不会显示。
             label: 无
           story_points:
-            caption: The cards and charts will display story points.
+            caption: 卡片和图表将显示故事点。
             label: 故事点
           time:
-            caption: The cards and charts will display work time estimates.
-            label: Work time estimate
+            caption: The cards and charts will display estimated time.
+            label: Estimated time
       backlog_sharing:
         options:
           no_sharing:
@@ -530,8 +548,8 @@ zh-CN:
         sprint_sharing: 共享冲刺
       backlogs:
         estimation_unit_form_component:
-          description: Select the default unit of measuring effort, velocity and capacity that matches the workflow of your agile team. They will be shown in the backlog and sprint reports.
-          heading: Default unit of velocity, effort and capacity
+          description: 选择与您的敏捷团队工作流相匹配的用于衡量工作量、速率和产能的默认计量单位。它们将显示在积压工作和冲刺报告中。
+          heading: 速率、工作量和产能的默认单位
         multiple_active_sprints:
           description: 默认情况下，每个项目中一次只能有一个冲刺处于有效状态。您可以更改此设置，使此项目中能够同时有多个冲刺处于有效状态。
           heading: 有效冲刺的数量

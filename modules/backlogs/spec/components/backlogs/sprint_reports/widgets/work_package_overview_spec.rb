@@ -34,8 +34,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::WorkPackageOverview, type: :com
   let(:sprint) do
     build_stubbed(:sprint, :active, project:,
                                     start_date: 1.week.ago.to_date,
-                                    finish_date: 1.week.from_now.to_date,
-                                    started_at: 1.week.ago)
+                                    finish_date: 1.week.from_now.to_date)
   end
 
   let(:breakdown) { Sprints::WorkPackageBreakdown.new(sprint:, project:) }
@@ -106,8 +105,26 @@ RSpec.describe Backlogs::SprintReports::Widgets::WorkPackageOverview, type: :com
         it "links each block to the work packages table filtered to the sprint" do
           expect(query_props).not_to be_empty
           expect(query_props).to all(include("f" => include(include("n" => "sprintId"))))
-          expect(query_props).to all(include("ts"))
           expect(query_props).to all(include("is" => false))
+        end
+
+        it "adds only historic reference dates to the links" do
+          freeze_time do
+            sprint_start = Timestamp.new(sprint.started_at).to_s
+            now = Timestamp.new(Time.current).to_s
+
+            expect(query_props.pluck("ts")).to eq [sprint_start, "#{sprint_start},#{now}", nil, nil]
+          end
+        end
+
+        context "when the sprint is completed" do
+          let(:reference_finish) { Timestamp.new(1.day.ago) }
+
+          before { allow(breakdown).to receive(:reference_finish).and_return(reference_finish) }
+
+          it "adds the reference finish to the completed and unfinished links" do
+            expect(query_props.pluck("ts").last(2)).to eq [reference_finish.to_s, reference_finish.to_s]
+          end
         end
 
         it "includes the story points column" do
@@ -308,10 +325,9 @@ RSpec.describe Backlogs::SprintReports::Widgets::WorkPackageOverview, type: :com
     let(:type_feature) { create(:type_feature) }
     let(:issue_open) { create(:status, name: "Open", is_default: true) }
     let(:sprint) do
-      create(:sprint, project:,
-                      start_date: Time.zone.today - 5.days,
-                      finish_date: Time.zone.today + 5.days,
-                      started_at: 5.days.ago)
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 5.days,
+                               finish_date: Time.zone.today + 5.days)
     end
 
     let!(:work_package) do

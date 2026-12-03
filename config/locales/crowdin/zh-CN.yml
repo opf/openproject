@@ -40,9 +40,9 @@ zh-CN:
         view: 通过宏放置的指向某个视图的动态链接。
         work_package: 通过宏放置的指向某个工作包的动态链接。
   account:
-    already_have_an_account: You already have an account?
+    already_have_an_account: 您已有帐户？
     auth_source_login_html: 请以 <em>%{login}</em> 身份登录，以激活您的帐户。
-    continue_with_provider: Continue with %{name}
+    continue_with_provider: 使用 %{name} 继续
     delete: 删除帐户
     delete_confirmation: 您确认想要删除您的账户？
     deletion_info:
@@ -67,15 +67,15 @@ zh-CN:
     error_self_registration_limited_provider: '用户注册在''%{name}''单点登录提供商上受限。请向管理员请求激活您的账户，或者更改该提供商的自主注册限制。
 
       '
-    login_title: Sign in to %{app_title}
-    login_with_external_account: Sign in with an external account
-    no_account_yet: You don't have an account yet?
+    login_title: 登录 %{app_title}
+    login_with_external_account: 使用外部帐户登录
+    no_account_yet: 您还没有帐户？
     omniauth_direct_login_continue: 继续登录
     omniauth_direct_login_redirecting: 正在将您重定向到您的身份提供商…
     omniauth_login: 请登录以激活您的帐户。
     signup_title: 在 %{app_title} 中创建帐户
     signup_with_external_account: 使用外部帐户注册
-    username_or_email: Username or email
+    username_or_email: 用户名或电子邮件地址
   actionview_instancetag_blank_option: 请选择
   activemodel:
     attributes:
@@ -84,12 +84,12 @@ zh-CN:
   activerecord:
     attributes:
       ai/text_action:
-        active: Active
-        injects_type_template: Insert work package type template
-        label: Label
-        prompt: Prompt
-        types: Work package types
-        usage_scope: Scope
+        active: 启用
+        injects_type_template: 插入工作包类型模板
+        label: 标签
+        prompt: 提示词
+        types: 工作包类型
+        usage_scope: 范围
       ai/text_transform_run:
         action: 操作
         cancel_requested: 已请求取消
@@ -121,7 +121,7 @@ zh-CN:
         caption: 标题
         help_text: 帮助文本
       auth_provider:
-        additional_form_action_urls: Additional allowed login redirect URLs
+        additional_form_action_urls: 其他允许的登录重定向 URL
         scim_clients: SCIM 客户端
       automation:
         actions: 操作
@@ -137,7 +137,7 @@ zh-CN:
         commented: 评论
       custom_field:
         admin_only: 仅管理员
-        allow_additional_project_values: Project admins can add project-specific values
+        allow_additional_project_values: 项目管理员可以添加项目特定值
         allow_non_open_versions: 允许非打开版本
         content_right_to_left: 内容从右到左
         default_value: 默认值
@@ -153,15 +153,20 @@ zh-CN:
         min_value: 最小值
         multi_value: 允许多选
         possible_values: 可能的值
-        project_level_value_management: Project admins can manage values at a project level
-        project_specific_value_restriction: Project-specific values
+        project_level_value_management: 项目管理员可以在项目级别管理值
+        project_specific_value_restriction: 项目特定值
         regexp: 正则表达式
         searchable: 可搜索
         semantic_key: 语义
         user_self_editable: 可编辑
         visible_on_user_card: 在用户卡上显示
+      custom_field/hierarchy/item:
+        label: 标签
+        parent: 父级
+        short: 简写
+        weight: 权重
       custom_field/project_specific_value_restriction:
-        restriction: Restriction
+        restriction: 限制
       custom_value:
         value: 值
       design_color:
@@ -178,7 +183,7 @@ zh-CN:
         uid: 客户端 ID
       emoji_reaction:
         reactable: 作用于
-        reaction: Reaction
+        reaction: 回应
       enterprise_token:
         active_user_count_restriction: 活跃用户
         encoded_token: 企业版支持令牌
@@ -194,14 +199,14 @@ zh-CN:
         attribute_groups: 表单
         description: 描述
         name: 姓名
-        type_variants: Types and variants using this form
+        type_variants: 使用此表单的类型和变体
       form_configuration_attribute:
         attribute_key: 属性
         custom_field: 自定义字段
         group: 组
         position: 位置
       form_configuration_group:
-        default_key: Default group
+        default_key: 默认群组
         kind: 种类
         label: 标签
         query: 查询
@@ -211,23 +216,23 @@ zh-CN:
         row_count: 行数
         widgets: 小部件
       group:
-        avatar_color: Fallback color
-        avatar_text: Avatar text
-        avatar_type: Avatar type
+        avatar_color: 备用颜色
+        avatar_text: 头像文本
+        avatar_type: 头像类型
         group_users: 用户组
         identity_url: 身份 URL
         organizational_unit: 组织单元
         parent: 父群组
       group_detail:
-        avatar_color: Fallback color
-        avatar_text: Avatar text
-        avatar_type: Avatar type
+        avatar_color: 备用颜色
+        avatar_text: 头像文本
+        avatar_type: 头像类型
         organizational_unit: 组织单元
         parent: 父群组
       import/jira:
-        auth_method: Auth method
-        basic_auth_password: Basic auth password
-        basic_auth_username: Basic auth username
+        auth_method: 身份验证方式
+        basic_auth_password: 基本身份验证密码
+        basic_auth_username: 基本身份验证用户名
         name: Jira 实例名称
         personal_access_token: 个人访问令牌
         url: Jira 实例 URL
@@ -300,7 +305,7 @@ zh-CN:
         project_creation_wizard_status_when_submitted: 提交时的状态
         project_creation_wizard_work_package_comment: 工作包备注
         project_creation_wizard_work_package_type: 工作包类型
-        project_specific_values: Project-specific values
+        project_specific_values: 项目特定值
         project_types: 类型
         public_value:
           false: 私有
@@ -345,8 +350,7 @@ zh-CN:
       project_type:
         variant: 变体
       push_subscription:
-        created_at: 已添加
-        endpoint: Endpoint
+        endpoint: 端点
         session_id: 会话
       query:
         child_work_packages: 子级工作包
@@ -404,7 +408,7 @@ zh-CN:
       status/category:
         closed: 已关闭
         in_progress: 进行中
-        to_do: To-do
+        to_do: 待办
       subproject_template_assignment:
         workspace_type: 工作空间类型
       time_entry:
@@ -414,7 +418,7 @@ zh-CN:
         spent_on: 日期
         type: 类型
       token/base:
-        expires_on: Expiration date
+        expires_on: 到期日期
       token/ical:
         calendar: 日历
         ical_token_query_assignment: 查询任务
@@ -444,7 +448,7 @@ zh-CN:
       user:
         admin: 管理员
         auth_source: 身份验证源
-        avatar_type: Avatar type
+        avatar_type: 头像类型
         consented_at: 同意在
         current_password: 当前密码：
         department: 部门
@@ -458,7 +462,7 @@ zh-CN:
         last_name: 姓氏
         ldap_auth_source: LDAP 连接
         new_password: 新密码
-        password_confirmation: Password confirmation
+        password_confirmation: 密码确认
       user_custom_field:
         custom_field_section: 分区
       user_non_working_time:
@@ -467,9 +471,9 @@ zh-CN:
       user_preference:
         auto_hide_popups: 自动隐藏成功横幅
         auto_hide_popups_caption: 启用后，绿色成功横幅将在 5 秒后自动消失。
-        avatar_color: Fallback color
-        avatar_text: Avatar text
-        avatar_type: Avatar type
+        avatar_color: 备用颜色
+        avatar_text: 头像文本
+        avatar_type: 头像类型
         button_update_alerts: 更新提醒
         button_update_look_and_feel: 更新外观和风格
         button_update_user_information: 更新配置文件
@@ -486,11 +490,11 @@ zh-CN:
         header_look_and_feel: 外观和风格
         impaired: 辅助功能模式
         increase_contrast: 增加对比度
-        increase_contrast_caption: Enables high-contrast mode for the chosen color mode.
+        increase_contrast_caption: 为所选颜色模式启用高对比度模式。
         increase_theme_contrast: 增加主题对比度
         mode_guideline: 某些模式将覆盖自定义主题颜色，以提升无障碍性和可读性。请选择“浅色”模式，以实现对自定义主题的全面支持。
-        require_double_click_for_inline_edit: Require double click to edit fields
-        require_double_click_for_inline_edit_caption: When enabled, a single click no longer opens a field for editing. This makes it easier to select and copy text, e.g. in a work package description.
+        require_double_click_for_inline_edit: 需要双击才能编辑字段
+        require_double_click_for_inline_edit_caption: 启用后，单击将不会再打开字段进行编辑。这样可以更轻松地在工作包描述等位置选择和复制文本。
         theme: 颜色模式
         time_format: 时间格式
         time_zone: 时区
@@ -538,6 +542,7 @@ zh-CN:
         ancestor: 子级
         begin_deletion: 开始删除
         begin_insertion: 开始插入
+        categories: 类别
         children: 子元素
         derived_done_ratio: 总完成度%
         derived_remaining_hours: 总剩余工时
@@ -557,10 +562,10 @@ zh-CN:
         notify: 通知
         observed_in_versions: 在版本中发现
         origin: 来源
-        origin_host: Origin host
-        origin_id: Origin ID
-        origin_source: Origin source
-        origin_url: Origin URL
+        origin_host: 源主机
+        origin_id: 源 ID
+        origin_source: 源来源
+        origin_url: 源 URL
         parent: 父级
         parent_issue: 父级
         parent_work_package: 父级
@@ -590,7 +595,7 @@ zh-CN:
       workflow:
         description: 描述
         name: 姓名
-        type_variants: Types and variants using this workflow
+        type_variants: 使用此工作流的类型和变体
     errors:
       messages:
         accepted: 必须接受。
@@ -662,8 +667,8 @@ zh-CN:
         regex_invalid: 无法与关联的正则表达式进行验证。
         regex_list_invalid: 行 %{invalid_lines} 无法解析为正则表达式。
         regex_match_failed: 与正则表达式 %{expression}不匹配。
-        replacement_workflow_invalid: The selected replacement must be another available workflow.
-        replacement_workflow_required: A replacement workflow must be selected before this workflow can be deleted.
+        replacement_workflow_invalid: 所选替换项必须是另一个可用的工作流。
+        replacement_workflow_required: 必须先选择一个替换工作流，然后才能删除此工作流。
         smaller_than_or_equal_to_max_length: 必须小于或等于最大长度。
         smaller_than_or_equal_to_max_value: 必须小于或等于最大值。
         ssrf_filtered: 违反了此 OpenProject 实例的 SSRF 政策。
@@ -678,7 +683,7 @@ zh-CN:
         unknown_property: 不是已知属性。
         unknown_property_nested: 具有未知路径“%{path}”。
         unremovable: 不能删除。
-        url_list_invalid: Lines %{invalid_lines} are not valid HTTP or HTTPS URLs.
+        url_list_invalid: 第 %{invalid_lines} 行不是有效的 HTTP 或 HTTPS URL。
         url_not_secure_context: '未提供“安全上下文”。使用 HTTPS 或环回地址，例如 localhost。
 
           '
@@ -689,7 +694,7 @@ zh-CN:
         ai/text_transform_run:
           attributes:
             base:
-              not_available: This action is not available.
+              not_available: 此操作不可用。
         attachment:
           attributes:
             content_type:
@@ -714,22 +719,41 @@ zh-CN:
         custom_field:
           at_least_one_custom_option: 至少有需要一个可用选项。
           attributes:
+            admin_only:
+              cannot_be_true: 不支持用于此类型的自定义字段。
             formula:
               blank: 公式不能为空。
               format: "%{message}"
               invalid: 公式无效。
               invalid_tokens: 仅允许使用数值、运算符、函数、关键字以及整数、浮点数、计算值和加权列表类型的项目特性。
-              multi_value_list_not_aggregated: Multi-select attributes (%{custom_fields}) can only be used within aggregate functions.
+              multi_value_list_not_aggregated: 多选特性 (%{custom_fields}) 只能在聚合函数中使用。
               not_allowed_custom_fields_referenced: 属性 %{custom_fields} 无法使用，因为存在循环引用：一个属性依赖于另一个属性。
             project_level_value_management:
-              not_available_for_all_values: is only available when values are restricted per project.
+              not_available_for_all_values: 仅在按项目限制值时可用。
             project_specific_value_restriction:
-              not_supported: is only available for work package custom fields of the formats list, hierarchy and weighted list.
+              not_supported: 仅可用于格式为列表、层次结构和加权列表的工作包自定义字段。
             required:
               cannot_be_true: 无法设置为 true。
+            value:
+              parent_only_in_project: 不能对所有项目可用，因为其父级仅在此项目中可用。
+              required_by_project_values: 无法禁用，因为该项目在其下方添加了值。
           previous_custom_field_recalculation_unprocessed: 尚未对此自定义字段的先前更改进行重新计算，请几分钟后再试。
           referenced_in_other_fields_html:
             other: "%{name} 用于项目特性计算中：%{links}。"
+        custom_field/hierarchy/item:
+          attributes:
+            base:
+              root_item: 无法删除层次结构的根。
+            label:
+              not_unique: 在同一层次结构级别内必须唯一。
+            parent:
+              other_hierarchy: 必须属于同一层次结构。
+              other_project: 必须是全局值或属于同一项目。
+              own_descendant: 不能是该值本身或其子项之一。
+            project_id:
+              additional_values_not_allowed: 无法向此自定义字段添加值。
+            short:
+              not_unique: 在同一层次结构级别内必须唯一。
         custom_fields_project:
           attributes:
             project_ids:
@@ -737,7 +761,7 @@ zh-CN:
         custom_option:
           attributes:
             project_id:
-              additional_values_not_allowed: cannot add values to this custom field.
+              additional_values_not_allowed: 无法向此自定义字段添加值。
         doorkeeper/application:
           attributes:
             redirect_uri:
@@ -767,7 +791,7 @@ zh-CN:
               group_without_name: 群组名称不能为空。
               query_invalid: 嵌入式查询 '%{group}' 无效：%{details}
             base:
-              default_undeletable: The default form cannot be deleted. Mark another form as default first.
+              default_undeletable: 无法删除默认表单。请先将另一个表单标记为默认表单。
         grids/grid:
           end_before_start: 结束值需要大于起始值。
           outside: 不在网格内。
@@ -783,8 +807,6 @@ zh-CN:
             name:
               blank: 是强制性的。请选择一个名称。
               not_unique: 已被使用。请另选一个名称。
-        jira:
-          invalid_protocol: 请提供有效的协议（http 或 https）
         label:
           attributes:
             name:
@@ -837,7 +859,7 @@ zh-CN:
           attributes:
             base:
               archive_permission_missing_on_subprojects: 您没有归档所有子项目所需的权限。请联系管理员。
-              project_initiation_request_disabled: Project initiation request is disabled. It must be enabled to create the artefact work package.
+              project_initiation_request_disabled: 项目启动请求已禁用。必须先启用才能创建工件工作包。
             enabled_modules:
               dependency_missing: 还需要启用模块“%{dependency}”，因为模块“%{module}”依赖于该模块。
               format: "%{message}"
@@ -848,10 +870,10 @@ zh-CN:
               cannot_assign_multiple_variants_of_parent: 只能在项目上启用一个类型的单个变体
               cannot_assign_variant_and_parent: 无法指定变体及其父项
               in_use_by_work_packages: '仍在使用的工作包: %{types}'
-              switch_target_blank: 选择要切换到的变体
-              switch_target_identical: 目标类型必须不同于项目现在使用的类型
+              switch_target_blank: 选择该项目可以使用的类型或变体。
+              switch_target_identical: 该项目已使用此类型或变体。
               switch_target_not_in_family: 只能切换到同一品类的其他类型
-          cannot_be_assigned_to_artefact_work_package: The chosen user is not allowed to be assigned to work packages.
+          cannot_be_assigned_to_artefact_work_package: 所选用户不允许分配到工作包。
           foreign_wps_reference_version: 非子级项目中的工作包会引用此项目或其子级的版本。
         project/phase:
           attributes:
@@ -873,7 +895,7 @@ zh-CN:
         push_subscription:
           attributes:
             base:
-              too_many_push_subscriptions: Only %{count} devices can receive browser push notifications at the same time.
+              too_many_push_subscriptions: 最多只能有 %{count} 台设备同时接收浏览器通知。
         queries/filters/base:
           attributes:
             values:
@@ -933,6 +955,7 @@ zh-CN:
           must_not_point_to_openproject_directory: 不得指向 OpenProject 管理的仓库目录。
           no_directory: 不是一个目录。
           not_available: SCM提供商不可用
+          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
           not_whitelisted: 配置所不允许的。
         role:
           attributes:
@@ -1064,9 +1087,9 @@ zh-CN:
               must_not_be_changed: '不得手动更改。工作包标识符是自动分配并通过别名表解析的，因此手动更改它们会破坏链接和标识符历史记录。如果此更改是有意操作，请使用 `save(context: :%{context})` 进行保存，并确保 work_package_semantic_aliases 表的一致性。'
               semantic_identifier_incomplete: 并且必须同时设置 sequence_number。
             labels:
-              too_many: can't include more than %{count} new labels.
+              too_many: 包含的新标签数不能超过 %{count} 个。
             observed_in_versions:
-              error_readonly: cannot be set because you are not allowed to assign versions in this project.
+              error_readonly: 无法设置，因为您无权在此项目中指定版本。
             parent:
               cannot_be_in_another_project: 不能在另一个项目中。
               cannot_be_milestone: 不能是一个里程碑。
@@ -1074,6 +1097,8 @@ zh-CN:
               not_a_valid_parent: 是无效的。
             priority_id:
               only_active_priorities_allowed: 需要被激活。
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: 不能高于工时。
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: 当“工时”为空，且“完成%”为 100% 时，必须为空。
@@ -1095,9 +1120,11 @@ zh-CN:
               status_invalid_in_type: 无效，因为此类型中不存在当前状态。
               status_transition_invalid: 是无效的，因为在当前用户的角色下，没有从旧到新的状态有效的过渡存在。
             target_versions:
-              error_readonly: cannot be set because you are not allowed to assign versions in this project.
+              error_readonly: 无法设置，因为您无权在此项目中指定版本。
             type:
               cannot_be_milestone_due_to_children: 无法成为里程碑，因为此工作包具有子级。
+          categories_only_allow_single_value: 类别只能包含单个值。
+          category_and_categories_mutually_exclusive: 类别和多个类别不能同时设置为不同的值。
           is_not_a_valid_target_for_time_entries: '工作包 #%{id} 不是重新分配时间条目的有效目标。'
           readonly_status: 工作包处于只读状态，因此无法更改其属性。
           target_versions_only_allow_single_value: 目标版本只能保存一个值。
@@ -1109,7 +1136,7 @@ zh-CN:
       action:
         other: 操作
       ai/text_action:
-        other: Text actions
+        other: 文本操作
       ai/text_transform_run:
         other: 文本转换运行
       ai/text_transform_run_event:
@@ -1149,7 +1176,7 @@ zh-CN:
       custom_field:
         other: 自定义字段
       custom_field/hierarchy/item:
-        other: Hierarchy values
+        other: 层次结构值
       custom_field_section:
         other: 自定义字段分区
       custom_option:
@@ -1177,7 +1204,7 @@ zh-CN:
       export_setting:
         other: 导出设置
       form_configuration:
-        other: Forms
+        other: 表单
       forum:
         other: 论坛
       global_role:
@@ -1332,7 +1359,6 @@ zh-CN:
           description: 您的评论将对任何能够访问此工作包的人可见。您确定要这样做吗？
           heading: 公开此评论吗？
           title: 公开此评论吗？
-        internal_journal: 内部评论仅对有限的成员组可见。
         label_activity_hide_meetings: 隐藏会议动态
         label_activity_show_all: 显示所有
         label_activity_show_only_changes: 仅显示更改
@@ -1389,42 +1415,42 @@ zh-CN:
       phase_and_both_gates: "%{phase_message}。%{start_gate_message}，和%{finish_gate_message}"
       phase_and_one_gate: "%{phase_message}。%{gate_message}"
       removed_date: 删除日期%{date}
-      status_changed: phase changed from %{from} to %{to}
+      status_changed: 阶段从“%{from}”更改为“%{to}”
   admin:
     banners:
       environment_configured_readonly: 这些值通过环境变量配置，无法在此处编辑。
     custom_fields:
       delete_dialog_component:
-        heading: Do you want to delete the custom field %{name}?
-        title: Delete custom field %{name}
+        heading: 是否要删除自定义字段“%{name}”？
+        title: 删除自定义字段“%{name}”
     custom_styles:
       branding:
         desktop:
-          description: By default the OpenProject logos are used, but if you upload new logos the theme will automatically be changed to Custom theme. For better results, we recommend a transparent logo.
-          title: Custom desktop logos
+          description: 默认情况下使用 OpenProject 徽标，但如果您上传新徽标，主题将自动更改为自定义主题。为了获得更好的效果，建议使用透明徽标。
+          title: 自定义桌面版徽标
         favicon:
-          field: Favicon
-          field_description: The image should be 32x32px in PNG format on transparent background.
+          field: 网站图标
+          field_description: 图像应为透明背景的 32x32px PNG 格式。
           title: 自定义图标
-          title_description: This is the tiny icon that appears next to the page title in the browser. By default the OpenProject favicon is used, but if you upload a new favicon the theme will automatically be changed to Custom theme.
+          title_description: 这是浏览器中页面标题旁边显示的小图标。默认情况下使用 OpenProject 网站图标，但如果您上传新的网站图标，主题将自动更改为自定义主题。
         mobile:
-          description: By default the OpenProject logos are used for the mobile browser version, the native mobile app will not be updated by this change. For better results, we recommend a transparent logo.
-          title: Custom mobile logos
+          description: 默认情况下，移动浏览器版本使用 OpenProject 徽标，原生移动应用不会因该更改而更新。为了获得更好的效果，建议使用透明徽标。
+          title: 自定义移动版徽标
         modes:
           dark:
-            description: The app header will be black. We recommend a white logo on transparent background.
-            name: Dark mode logo
+            description: 应用标题将为黑色。建议使用透明背景的白色徽标。
+            name: 深色模式徽标
           light:
-            description: Make sure to upload a logo that has enough contrast with the app header color selected.
-            name: Light mode logo
+            description: 请确保上传的徽标与所选应用标题颜色具有足够的对比度。
+            name: 浅色模式徽标
           light_high_contrast:
-            description: The app header will be grey. We recommend a black logo on transparent background.
-            name: High contrast mode logo
+            description: 应用标题将为灰色。建议使用透明背景的黑色徽标。
+            name: 高对比度模式徽标
         touch_icon:
-          field: Touch icon
-          field_description: The image should be 180x180px in PNG format and color background to avoid contrast problems.
+          field: 触摸图标
+          field_description: 图像应为 180x180px 的 PNG 格式，并带有彩色背景，以免出现对比度问题。
           title: 自定义触摸图标
-          title_description: This is the icon that appears when bookmark in the tablets or mobiles home. By default the OpenProject touch icon is used, but if you upload a new touch icon the theme will automatically be changed to Custom theme.
+          title_description: 这是在平板电脑或手机主屏幕上添加书签时显示的图标。默认情况下使用 OpenProject 触摸图标，但如果您上传新的触摸图标，主题将自动更改为自定义主题。
       color_groups:
         base_colors: 基本色
         main_menu: 主侧边菜单
@@ -1444,13 +1470,13 @@ zh-CN:
       edit_color: 编辑%{color}
       export:
         description: 上传并管理在您 PDF 导出中使用的自定义图像文件。
-        title: Custom export
+        title: 自定义导出
       fonts:
         file_is_invalid: 不是有效的 TTF 字体文件。
         file_too_large: 太大（大小上限为 %{count} MB）。
       instructions:
         accent-color: 链接和其他适当突出元素的颜色。
-        export_cover_text_color: Color of the text on top of the cover background to ensure readability.
+        export_cover_text_color: 封面背景上方文本的颜色，以确保可读性。
         header-bg-color: 应用标题的默认背景颜色。
         main-menu-bg-color: 左菜单的背景色。
         main-menu-bg-selected-background: 菜单项被选中时的背景颜色。
@@ -1461,10 +1487,10 @@ zh-CN:
       tab_interface: 界面
       tab_pdf_export_styles: PDF 导出样式
       theme_warning:
-        confirmation: I understand that this action cannot be reversed
-        description: Changing the theme will overwrite the custom styles and colors. The created design values will be lost.
-        heading: Change color theme?
-        title: Change color theme
+        confirmation: 我了解此操作无法撤消
+        description: 更改主题将覆盖自定义样式和颜色。已创建的设计值将会丢失。
+        heading: 是否更改颜色主题？
+        title: 更改颜色主题
     enterprise:
       add_token: 上传企业版支持令牌
       book_now: 立即预订
@@ -1497,7 +1523,7 @@ zh-CN:
     import:
       title: 导入
     info:
-      database_deprecation_html: 'Starting with OpenProject 16.0, PostgreSQL 16 is required to use OpenProject. Your installation will remain functional with your current database, but anticipate incompatibility in future releases. <br/> We have prepared [upgrade guides for all installation methods](upgrade_guide). You can perform the upgrade ahead of the next release at any time by following the guides.
+      database_deprecation_html: '从 OpenProject 16.0 开始，使用 OpenProject 需要 PostgreSQL 16。您的安装仍可在当前数据库下正常运行，但预计在未来的版本中会出现不兼容情况。<br/>我们已准备好[所有安装方式的升级指南](upgrade_guide)。您可以随时按照指南在下一次发布之前执行升级。
 
         '
     jemalloc_allocator: 使用 jemalloc 内存分配器
@@ -1506,14 +1532,14 @@ zh-CN:
         button_edit: 编辑配置
         button_open: 打开运行
       api_client:
-        unknown_auth_method: Unknown authentication method. Please use 'bearer' or 'basic'.
+        unknown_auth_method: 未知的身份验证方式。请使用 'bearer' 或 'basic'。
       banner:
         contribution_callout: '请通过提供您的反馈和捐赠您的私有数据，帮助我们改进 Jira Migrator。您可以[加入 Jira Migrator 的开发社区](link)。
 
           '
-        description: 此 Jira Migrator 目前处于测试阶段。我们目前仅支持 Jira Server/Data Center 版本 10.x 和 11.x。目前不支持云实例。
+        description: Jira Migrator 目前处于测试阶段。我们支持 Jira Server/Data Center 版本 8.x、9.x、10.x 和 11.x。Jira 8 需要基本身份验证。目前不支持云实例。
         title: 测试版 - 试试吧！
-      basic_auth_password_deleted: Basic auth password was successfully deleted.
+      basic_auth_password_deleted: 已成功删除基本身份验证密码。
       blank:
         description: 配置 Jira 主机，以开始将 Jira 中的条目导入此 OpenProject 实例。
         title: 尚未配置 Jira 主机
@@ -1525,7 +1551,6 @@ zh-CN:
         connection_timeout: 与 Jira 服务器的连接超时：%{message}
         parse_error: 无法解析 Jira API 响应：%{message}
         ssl_error: 连接到 Jira 服务器时发生 SSL 错误：%{message}
-        ssrf_block_doc_link: 请参阅我们的[文档](docs_url)。
         ssrf_blocked: 连接被阻止：Jira 主机解析到一个私有 IP 地址。如果 Jira 实例在内部网络上运行，请通过 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 环境变量允许其 IP。
         unsupported_endpoint: Jira API 在 %{path} 处没有端点（状态 %{status}）
       columns:
@@ -1536,8 +1561,56 @@ zh-CN:
         projects: 项目
         server_url: 服务器 URL
       configuration:
+        edit: Edit configuration
         new: 新配置
         title: Jira 配置
+      connection_check:
+        authorization:
+          administrator: Jira 管理员
+          credentials_accepted: 已接受凭据
+          header: 授权
+        configuration:
+          credentials_present: 凭据
+          header: 配置
+          url_valid: Jira URL
+        dialog:
+          button_continue: 仍然继续
+          button_fix: 修正配置
+          failure:
+            description_html: 配置已保存，但检查 <strong>%{check}</strong> 失败。您可以继续，但在修正此问题之前，获取数据将会失败。
+            title: 连接检查失败
+          warning:
+            description_html: 配置已保存，但检查 <strong>%{check}</strong> 报告了警告。导入可能无法按预期运行。继续操作需自行承担风险。
+            title: 连接检查警告
+        errors:
+          api_error: Jira 响应了 HTTP 状态 %{status}。请检查 URL 并确认 Jira 正在运行。
+          basic_auth_password_missing: 未输入基本身份验证的密码。
+          basic_auth_required: Jira Migrator 需要针对 Jira %{version} 进行基本身份验证。请选择基本身份验证，并输入 Jira 管理员的用户名和密码。
+          basic_auth_username_missing: 未输入基本身份验证的用户名。
+          credentials_rejected: Jira 拒绝了凭据。请检查凭据是否正确且未过期。
+          invalid_response: 此 URL 对应的服务器未以 JSON 格式响应。请检查 URL。
+          invalid_url: 请输入以 http:// 或 https:// 开头的有效 URL。
+          not_administrator: 这些凭据对应的 Jira 用户不是 Jira 管理员。请使用 Jira 管理员的凭据。
+          not_found: 此 URL 对应的服务器没有 Jira API。请检查 URL。
+          not_jira: 此 URL 对应的服务器未按 Jira 的方式响应。请检查 URL。
+          personal_access_token_missing: 未输入个人访问令牌。
+          ssl_error: 与 Jira 的安全连接失败。请检查 Jira 证书是否有效且受 OpenProject 信任。
+          ssrf_blocked: Jira 主机解析为私有 IP 地址，OpenProject 会阻止该地址。如果 Jira 在内部网络中运行，请将其 IP 地址添加到 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 环境变量中，然后重启 OpenProject。
+          timeout: Jira 未及时响应。请检查 URL 并确认 OpenProject 可以访问 Jira 服务器。
+          unexpected_error: Jira 的响应方式不符合 OpenProject 的预期。请检查 URL 是否指向 Jira。
+          unknown_version: OpenProject 无法确定 Jira 版本。导入可能无法按预期运行。继续操作需自行承担风险。
+          unreachable: 无法访问 Jira。请检查 URL 并确认 OpenProject 可以访问 Jira 服务器。
+          unsupported_version: Jira %{version} 不是受支持的版本。导入可能无法按预期运行。继续操作需自行承担风险。
+        form_values_checked: 已检查表单中的值。这些值尚未保存。
+        last_check: 上次检查时间：%{datetime}
+        not_checked: 尚未检查。
+        server:
+          auth_method_supported: 身份验证方式
+          header: Jira 服务器
+          reachable: 服务器可访问
+          responds_as_jira: 作为 Jira 响应
+          version_supported: 受支持的版本
+        title: 连接检查
       description: 使用此工具从您的 Jira 实例中导入数据。您可以配置多个 Jira 主机，并选择每次导入运行要导入的内容。
       errors:
         cannot_delete_with_imports: 无法删除具有现有导入的 Jira 主机
@@ -1548,33 +1621,33 @@ zh-CN:
       form:
         auth_method:
           basic:
-            caption: Use basic auth if you are using a Jira Server version 8 or the instance is configured behind a proxy.
-            label: Basic auth
+            caption: 如果您使用的是 Jira Server 版本 8，或者实例配置在代理之后，请使用基本身份验证。
+            label: 基本身份验证
           bearer:
-            caption: We recommend using this authentication method.
-            label: Personal access token (PAT)
+            caption: 建议使用此身份验证方式。
+            label: 个人访问令牌 (PAT)
         button_add: 添加配置
-        button_delete_basic_auth_password: Delete basic auth password
-        button_delete_personal_access_token: Delete PAT
+        button_delete_basic_auth_password: 删除基本身份验证密码
+        button_delete_personal_access_token: 删除 PAT
         button_save: 保存配置
-        button_test_connection: Test Connection
+        button_test_connection: 测试连接
         credential_requirements:
-          administrator: The user must be a Jira administrator.
-          project_member: The user must be a member of every Jira project you want to migrate.
-          title: Requirements for the Jira user behind the credentials
-        delete_basic_auth_password_confirm: Are you sure you want to delete the basic auth password? This will disable the Jira connection.
-        delete_personal_access_token_confirm: Are you sure you want to delete the personal access token (PAT)? This will disable the Jira connection.
-        exclude_resolution_fields_caption: You can exclude the resolution and resolution date fields from the import for this configuration.
+          administrator: 该用户必须是 Jira 管理员。
+          project_member: 该用户必须是您想要迁移的每个 Jira 项目的成员。
+          title: 凭据所属 Jira 用户的要求
+        delete_basic_auth_password_confirm: 确定要删除基本身份验证密码吗？此操作将禁用 Jira 连接。
+        delete_personal_access_token_confirm: 确定要删除个人访问令牌 (PAT) 吗？此操作将禁用 Jira 连接。
+        exclude_resolution_fields_caption: 您可以针对此配置从导入中排除解决结果和解决日期字段。
         fields:
           basic_auth_password: 密码
           basic_auth_username: 用户名
-          exclude_resolution_fields: Exclude resolution fields for this configuration
+          exclude_resolution_fields: 针对此配置排除解决结果字段
           name: 名称
-          personal_access_token: Personal access token (PAT)
+          personal_access_token: 个人访问令牌 (PAT)
           url: Jira 服务器/数据中心 URL
         label_testing: 正在测试配置…
-        personal_access_token_caption: The token must belong to a Jira administrator.
-      personal_access_token_deleted: Personal access token (PAT) was successfully deleted.
+        personal_access_token_caption: 该令牌必须属于 Jira 管理员。
+      personal_access_token_deleted: 已成功删除个人访问令牌 (PAT)。
       run:
         actions:
           button_edit: 编辑运行
@@ -1582,67 +1655,67 @@ zh-CN:
         blank:
           description: 创建导入运行，开始从此 Jira 实例中导入信息
           title: 尚未设置导入运行
+        connection_check_error: 连接检查失败，因此未获取任何数据。请修正侧面板中显示的任何失败检查，然后重试。
         history: 历史记录
         import_blocked_error: 另一个 Jira 导入运行当前正在执行或等待审核。请先完成或撤消当前运行，然后再开始新的导入。
         index:
-          button_edit_configuration: 编辑配置
           button_import_run: 导入运行
           description: 每次导入运行都可以导入不同的数据集。可以在审核模式后立即撤消导入运行，但不能在完成后撤消。
         jobs:
           JiraCreateCustomFieldsJob:
-            title: Create custom fields
+            title: 创建自定义字段
           JiraCreateLabelsJob:
-            title: Create labels
+            title: 创建标签
           JiraCreateParentChildRelationsFromSubtasksJob:
-            title: Create parent-child relations for '%{jira_project_name}'
+            title: 为 '%{jira_project_name}' 创建父子关系
           JiraCreateProjectJob:
-            title: Create project '%{jira_project_name}'
+            title: 创建项目 '%{jira_project_name}'
           JiraCreateProjectRoleJob:
-            title: Create 'JiraMember' project role
+            title: 创建 'JiraMember' 项目角色
           JiraCreateProjectTimeEntriesJob:
-            title: Create time entries for '%{jira_project_name}'
+            title: 为 '%{jira_project_name}' 创建时间条目
           JiraCreateProjectVersionsJob:
-            title: Create versions for '%{jira_project_name}'
+            title: 为 '%{jira_project_name}' 创建版本
           JiraCreateProjectWorkPackagesJob:
-            title: Create work packages for '%{jira_project_name}'
+            title: 为 '%{jira_project_name}' 创建工作包
           JiraCreateRelationsJob:
-            title: Create relations for '%{jira_project_name}'
+            title: 为 '%{jira_project_name}' 创建关系
           JiraCreateSprintsJob:
             title: 创建冲刺
           JiraCreateUsersJob:
             title: 创建用户
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
-            title: Download work package attachments for '%{jira_project_name}'
+            title: 下载 '%{jira_project_name}' 的工作包附件
           JiraFetchCustomFieldJob:
-            title: Fetch custom fields
+            title: 获取自定义字段
           JiraFetchIssueTypesJob:
-            title: Fetch issue types
+            title: 获取问题类型
           JiraFetchPrioritiesJob:
-            title: Fetch priorities
+            title: 获取优先级
           JiraFetchProjectBoardsJob:
-            title: Fetch boards for project '%{jira_project_name}'
+            title: 获取项目 '%{jira_project_name}' 的面板
           JiraFetchProjectIssuesJob:
-            title: Fetch issues for project '%{jira_project_name}'
+            title: 获取项目 '%{jira_project_name}' 的问题
           JiraFetchProjectVersionsJob:
-            title: Fetch versions for project '%{jira_project_name}'
+            title: 获取项目 '%{jira_project_name}' 的版本
           JiraFetchProjectsJob:
-            title: Fetch projects
+            title: 获取项目
           JiraFetchSprintsJob:
-            title: Fetch sprints
+            title: 获取冲刺
           JiraFetchStatusesJob:
-            title: Fetch statuses
+            title: 获取状态
           JiraFetchUsersJob:
-            title: Fetch users
+            title: 获取用户
           JiraInstanceMetaDataJob:
-            title: Fetching instance meta data
+            title: 正在获取实例元数据
           JiraProjectsMetaDataJob:
-            title: Fetching meta data about selected projects
+            title: 正在获取有关所选项目的元数据
           JiraRevertImportJob:
-            title: Reverting this Jira import run
-        not_administrator_error:
-          basic: Jira configuration uses a basic auth user without administrator permissions. Migration needs a Jira administrator to run successfully. Please edit configuration with an administrator's credentials and try again.
-          bearer: Jira configuration uses a user Personal Access Token. Migration needs an admin Personal Access Token to run successfully. Please edit configuration with an admin token and try again.
+            title: 正在撤消此次 Jira 导入运行
         project_identifier_taken: 您尝试导入的项目所使用的标识符 %{taken_identifier} 已经用过。请在 Jira 中更新项目标识符，然后点击“重试”。
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: 无法移除正在运行的 Jira 导入运行
         side_panel:
           open_history: 打开运行历史记录
@@ -1669,18 +1742,19 @@ zh-CN:
           reverting: 正在撤消
         step_not_available: 此操作对导入运行的当前状态不可用。
         title: 导入运行
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
-          application_trace: Application trace
+          application_trace: 应用程序跟踪
           button_abort: 中止
           button_retry: 重试
-          copy_application_trace: Copy application trace
-          copy_full_trace: Copy full trace
+          copy_application_trace: 复制应用程序跟踪
+          copy_full_trace: 复制完整跟踪
           finalize_dialog:
             confirm: 我明白此操作无法撤消
             confirm_button: 明白了
             description: 一旦批准，此次导入将不再可逆。所有导入的数据将成为永久数据。
             title: 批准这次导入？
-          full_trace: Full trace
+          full_trace: 完整跟踪
           groups:
             configuration:
               title: 配置导入
@@ -1697,11 +1771,11 @@ zh-CN:
             issues:
               other: "%{count} 个问题"
             jobs:
-              other: "%{count} jobs"
+              other: "%{count} 个作业"
             projects:
               other: "%{count} 个项目"
             resolutions:
-              other: "%{count} resolutions"
+              other: "%{count} 个解决方案"
             statuses:
               other: "%{count} 种状态"
             types:
@@ -1723,11 +1797,12 @@ zh-CN:
               caption_done: 已完成
               caption_done_info: 所有数据均已导入
               description: 您即将使用以下设置开始导入运行。
-              info_importing: 导入正在进行中。关闭此选项卡不会停止导入，您可以随时打开该运行来查看导入状态。
+              info_importing: 导入正在进行中。关闭此标签页不会停止导入，您可以随时打开该运行来查看导入状态。
               label_available_data: 要导入的数据
               label_import_data: 当前正在导入
               label_progress: 正在导入…
-              label_resolution_statuses_explanation: Additional statuses combining status and resolution (e.g. "Done - Fixed")
+              label_resolution_statuses_explanation: 结合状态和解决方案的附加状态（例如“已完成 - 已修复”）
+              label_sprint_explanation: 包含至少一个问题的冲刺
               label_users_import_explanation: 参与所选项目的用户（包括群组成员资格）
               title: 导入数据
             fetch_data:
@@ -1762,17 +1837,17 @@ zh-CN:
                   subtitle: 已选作范围
                 sprints:
                   label: 冲刺
-                  subtitle: With goals and work package assignments
+                  subtitle: 包含目标和工作包分配
                 title: 数据已导入
                 users_and_groups:
                   label: 用户和群组
-                  subtitle: Involved in imported projects
+                  subtitle: 参与导入的项目
                 versions:
                   label: 版本
-                  subtitle: Of the imported projects
+                  subtitle: 属于导入的项目
                 work_packages:
                   label: 工作包
-                  subtitle: With attachments and logged time
+                  subtitle: 包含附件和记录的时间
               title: 导入运行结果
             import_scope:
               button_continue: 继续
@@ -1784,17 +1859,22 @@ zh-CN:
                 other: "%{count} 个项目被选作范围"
               description: 在从主机 Jira 实例获取的可用数据中选择要导入的数据。
               elements:
+                configuration_mapping: 配置和映射选项
                 custom_fields: 自定义字段的子集
-                issue_details: Issue identifiers, description, history, comments and attachments
+                issue_details: 问题标识符、描述、历史记录、评论和附件
                 issues: 问题
-                logged_time: Logged time
+                logged_time: 记录的时间
                 permissions: 权限
-                project_details: Project identifiers, description and versions
+                plugin_migration: 插件迁移
+                project_details: 项目标识符、描述和版本
+                project_specific_custom_fields: 项目专属自定义字段
                 projects: 项目
                 relations: 问题之间的关系
                 schemes: 方案
-                sprints: Sprints and sprint assignments
+                security_level: 安全级别
+                sprints: 冲刺和冲刺指派
                 users: 参与的用户和组
+                workflow_migration: 工作流迁移
                 workflows: 项目级工作流
               label_coming_later: 稍后推出
               label_coming_soon: 临近
@@ -1818,54 +1898,44 @@ zh-CN:
           stages:
             '1':
               rest_line_text: ''
-              title: Fetch Jira configuration
+              title: 获取 Jira 配置
             '10':
-              rest_line_text: Creating relations for %{projects_number} more projects
-              title: Create relations
+              rest_line_text: 正在为其他 %{projects_number} 个项目创建关系
+              title: 创建关系
             '11':
-              rest_line_text: Creating time entries for %{projects_number} more projects
-              title: Create time entries
+              rest_line_text: 正在为其他 %{projects_number} 个项目创建时间条目
+              title: 创建时间条目
             '12':
-              rest_line_text: Downloading attachments for %{projects_number} more projects
-              title: Download attachments
+              rest_line_text: 正在为其他 %{projects_number} 个项目下载附件
+              title: 下载附件
             '2':
-              rest_line_text: Fetching issues, boards and versions for %{projects_number} more projects
-              title: Fetch project issues, boards and versions
+              rest_line_text: 正在为其他 %{projects_number} 个项目获取问题、面板和版本
+              title: 获取项目问题、面板和版本
             '3':
               rest_line_text: ''
-              title: Fetch users, sprints and custom fields
+              title: 获取用户、冲刺和自定义字段
             '4':
               rest_line_text: ''
-              title: Create users, groups and memberships
+              title: 创建用户、群组和成员资格
             '5':
               rest_line_text: ''
-              title: Create roles and custom fields
+              title: 创建角色和自定义字段
             '6':
-              rest_line_text: Creating %{projects_number} more projects
+              rest_line_text: 正在创建其他 %{projects_number} 个项目
               title: 创建项目
             '7':
-              rest_line_text: Creating versions and sprints for %{projects_number} more projects
-              title: Create project versions and sprints
+              rest_line_text: 正在为其他 %{projects_number} 个项目创建版本和冲刺
+              title: 创建项目版本和冲刺
             '8':
-              rest_line_text: Creating work packages for %{projects_number} more projects
+              rest_line_text: 正在为其他 %{projects_number} 个项目创建工作包
               title: 创建工作包
             '9':
-              rest_line_text: Creating parent-child relations from subtasks for %{projects_number} more projects
-              title: Create parent-child relations from subtasks
+              rest_line_text: 正在为其他 %{projects_number} 个项目基于子任务创建父子关系
+              title: 基于子任务创建父子关系
       test:
-        api_error: Jira API returned error status %{status}. Please check your Jira instance URL and credentials.
-        basic_auth_password_invalid: Invalid basic auth password. Please check your credentials in the configuration.
-        basic_auth_username_invalid: Invalid basic auth username. Please check your credentials in the configuration.
-        connection_error: 连接错误：%{message}
-        error: 测试连接时发生意外错误
-        failed: 连接失败：无法检索服务器信息
-        invalid_url: 请提供有效的 URL
-        not_administrator:
-          basic: Basic auth user must be a Jira administrator.
-          bearer: Personal Access Token must be an admin token.
-        parse_error: 服务器响应解析失败。服务器可能不是有效的 Jira 实例。
-        personal_access_token_invalid: Invalid personal access token (PAT). Please check your credentials in the configuration.
-        success: 成功连接到 %{server}（版本 %{version}）
+        basic_auth_password_invalid: 基本身份验证密码无效。请检查配置中的凭据。
+        basic_auth_username_invalid: 基本身份验证用户名无效。请检查配置中的凭据。
+        personal_access_token_invalid: 个人访问令牌 (PAT) 无效。请检查配置中的凭据。
       title: Jira Migrator
       user:
         unknown_name: 未知
@@ -1876,12 +1946,13 @@ zh-CN:
     labels:
       delete_dialog_component:
         confirmation: 我明白此操作无法撤消
-        description_html: 此操作将从所有项目中的所有工作包中移除标签 <strong>%{name}</strong>。
         heading: 删除此标签？
         title: 删除此标签？
+        usage_description_html:
+          other: 此操作将从当前使用标签 <strong>%{name}</strong> 的 %{count} 个工作包中移除该标签。确定要将其删除吗？
       dialog_component:
         create_title: 创建标签
-        rename_title: 重命名“%{name}”
+        rename_label_title: Rename label
       index:
         description: 所有能够编辑工作包的用户都可以自由地使用现有标签对工作包进行标记，或即时创建新标签。这包括用户在所有项目中创建的所有标签。
       row_component:
@@ -1941,8 +2012,8 @@ zh-CN:
         title: 成员资格
     placeholder_users:
       index:
-        blank_description: No placeholder user matches the current filter.
-        blank_title: No placeholder users
+        blank_description: 没有与当前筛选条件匹配的占位符用户。
+        blank_title: 无占位符用户
     plugins:
       no_results_content_text: 更多信息，请参阅我们的集成和插件页面。
       no_results_title_text: 目前没有安装插件。
@@ -2032,36 +2103,41 @@ zh-CN:
         move:
           error: 此分区无法重新排序。
       push_notifications:
-        checking: Checking…
-        description: Users can choose to install a progressive web app (PWA) version of OpenProject on modern web browsers. If they do so, they are also able to receive native OS-level notifications for activity in OpenProject.
-        hosts_intro: 'OpenProject sends pushes to whichever push service each user''s browser subscribes through. The check below contacts the push services of the major browsers and every service an existing subscription uses:'
+        checking: 正在检查…
+        description: 用户可以选择在现代网页浏览器上安装渐进式 Web 应用 (PWA) 版本的 OpenProject。如果进行安装，用户还可以收到针对 OpenProject 中活动的原生操作系统级通知。
+        hosts_intro: OpenProject 会向每位用户的浏览器所订阅的推送服务发送推送。下方的检查会联系主流浏览器的推送服务，以及现有订阅所使用的每一项服务：
         http_status: HTTP %{code}
-        key_managed_by_environment: The push signing key is supplied through the OPENPROJECT_WEB__PUSH__VAPID__PRIVATE__KEY environment variable. To renew it, change the variable.
-        key_renewed: The push signing key was renewed. Every device has to turn browser notifications on again.
-        key_unreadable: The push signing key could not be read. Renew it to restore browser notifications; every device then has to turn browser notifications on again.
-        reachable: Reachable
+        key_managed_by_environment: 推送签名密钥通过 OPENPROJECT_WEB__PUSH__VAPID__PRIVATE__KEY 环境变量提供。要续订，请更改该变量。
+        key_renewed: 推送签名密钥已续订。每台设备都必须重新开启浏览器通知。
+        key_unreadable: 无法读取推送签名密钥。请续订密钥以恢复浏览器通知；随后每台设备都必须重新开启浏览器通知。
+        reachable: 可访问
         reasons:
-          connection: The connection failed
-          filtered: The request was blocked by SSRF protection
-          invalid_host: The host name is not valid
-          private_address: The host resolved to a private address
-          sample_unresolved: Sample host could not be resolved; result inconclusive
-          timeout: No response within %{seconds} seconds
-          tls: The TLS handshake failed
-          unresolved: The host name could not be resolved
-        renew_key: Renew keys
+          connection: 连接失败
+          filtered: 请求被 SSRF 保护阻止
+          invalid_host: 主机名称无效
+          private_address: 主机解析为私有地址
+          sample_unresolved: 无法解析示例主机；结果不确定
+          timeout: 在 %{seconds} 秒内无响应
+          tls: TLS 握手失败
+          unresolved: 无法解析主机名称
+        renew_key: 续订密钥
         renew_key_dialog:
-          confirm_button: Renew key
-          confirmation: I understand that every device has to turn browser notifications on again.
+          confirm_button: 续订密钥
+          confirmation: 我了解每台设备都必须重新开启浏览器通知。
           description:
             one: 'OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: the one existing subscription is deleted, and every user has to turn browser notifications on again on each device.'
-            other: 'OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: %{count} subscriptions are deleted, and every user has to turn browser notifications on again on each device.'
-            zero: 'OpenProject signs every browser notification with this key (VAPID) so the push service of every browser can trust it. A new key disconnects every device: no subscriptions exist yet, but every user has to turn browser notifications on again on each device.'
-          heading: Renew the push signing key?
-          title: Renew keys
-        unreachable: Unreachable
-        verify_reachability: Verify reachability
-        verify_reachability_description: To check for notifications, OpenProject sends a content-free wake-up push. The installed PWA then fetches the unread count over the user's session. The following push services see the subscription endpoint, this instance's address and public key and the time of each push.
+            other: |-
+              One
+              OpenProject 使用此密钥 (VAPID) 签署每条浏览器通知，以便各个浏览器的推送服务能够信任该通知。新密钥会断开每台设备的连接：会删除一个现有订阅，且每位用户都必须在每台设备上重新开启浏览器通知。
+
+              Other
+              OpenProject 使用此密钥 (VAPID) 签署每条浏览器通知，以便各个浏览器的推送服务能够信任该通知。新密钥会断开每台设备的连接：会删除 %{count} 个订阅，且每位用户都必须在每台设备上重新开启浏览器通知。
+            zero: OpenProject 使用此密钥 (VAPID) 签署每条浏览器通知，以便各个浏览器的推送服务能够信任该通知。新密钥会断开每台设备的连接：目前尚无订阅，但每位用户都必须在每台设备上重新开启浏览器通知。
+          heading: 是否续订推送签署密钥？
+          title: 续订密钥
+        unreachable: 无法访问
+        verify_reachability: 验证可访问性
+        verify_reachability_description: 为了检查通知，OpenProject 会发送不含内容的唤醒推送。随后，已安装的 PWA 会通过用户的会话获取未读数量。以下推送服务可以查看订阅端点、此实例的地址，以及公钥和每次推送的时间。
       user_custom_field_sections:
         destroy:
           error: 此分区无法删除。
@@ -2139,45 +2215,45 @@ zh-CN:
         success_banner: 已成功更新工作包标识符格式。
     text_actions:
       delete_dialog_component:
-        description: Users will no longer be able to run this action in the rich text editor.
-        heading: Are you sure you want to delete the action "%{label}"?
-        title: Delete action
+        description: 用户将无法再在富文本编辑器中运行此操作。
+        heading: 您确定要删除操作“%{label}”吗？
+        title: 删除操作
       form:
-        injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
-        label_caption: This is the name that will be visible to users in the editor.
-        select_types: Select types
-        types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
-        usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
+        injects_type_template_caption: 如果勾选，工作包类型的描述模板会自动添加到提示词中。提示词应包含有关如何处理该模板的说明。
+        label_caption: 这是用户在编辑器中看到的名称。
+        select_types: 选择类型
+        types_caption: 添加可使用此操作的工作包类型。所有可用的变体都将自动包含在内。
+        usage_scope_caption: 您可以限制此操作的可见位置：所有位置（包括评论、Wiki 和自定义字段）、所有工作包类型或特定工作包类型。
       index:
-        description: The text assistant gives users LLM-powered actions to help them write, organize and review their work package description text. Here, you can create new actions using your own prompts and instructions.
-        label_add_action: Action
-        label_aria_add_action: Add action
-        section_title: Actions
+        description: 文本助手为用户提供由大语言模型（LLM）驱动的操作，帮助撰写、整理和审查工作包描述文本。您可以在此处使用自己的提示词和说明创建新操作。
+        label_add_action: 操作
+        label_aria_add_action: 添加操作
+        section_title: 操作
       index_component:
         blank_slate:
-          description: Add an action to see it here
-          title: No actions configured yet
-        disabled_warning: All text actions are disabled. The text editor will not show the text action options at all.
-        label_disable_all: Disable all
-        label_enable_all: Enable all
-        title: Action
+          description: 添加一个操作以在此处查看
+          title: 尚未配置任何操作
+        disabled_warning: 所有文本操作均已禁用。文本编辑器将完全不显示文本操作选项。
+        label_disable_all: 全部禁用
+        label_enable_all: 全部启用
+        title: 操作
       new:
-        title: New text action
+        title: 新建文本操作
       row_component:
-        label_actions: Action menu
-        label_toggle: Toggle %{label}
+        label_actions: 操作菜单
+        label_toggle: 切换 %{label} 状态
         scope_specific_work_package_types:
-          other: "%{count} work package types"
+          other: "%{count} 种工作包类型"
       usage_scopes:
-        all_work_package_types: All work package types
-        everywhere: Everywhere
-        specific_work_package_types: Specific work package types
+        all_work_package_types: 所有工作包类型
+        everywhere: 所有位置
+        specific_work_package_types: 特定工作包类型
     workflows:
       blankslate:
         description: 添加状态，以开始为此角色配置工作流
         linked_description: 此类型会重复使用其关联的源类型的工作流，而该工作流未配置任何状态过渡
-        readonly_description: Select other roles to view configured transitions
-        readonly_title: No status transitions configured for the selected roles
+        readonly_description: 选择其他角色以查看已配置的转换
+        readonly_title: 未针对所选角色配置状态转换
         title: 未配置状态过渡
       leave_confirmation:
         description: 您即将离开本页面，但您有未保存的更改。是否要保存更改后再继续？
@@ -2185,11 +2261,11 @@ zh-CN:
         save: 保存更改并继续
         title: 保存更改后再继续？
       read_only:
-        edit_action: Edit this workflow
-        text_html: 'Starting version 18.0, workflows are reusable objects that can be used across multiple types and variants. They can no longer be edited directly within a type. To make changes, either edit the original workflow or click on <strong>+ %{action}</strong> above to create a new one.
+        edit_action: 编辑此工作流
+        text_html: '从版本 18.0 开始，工作流成为可在多个类型和变体之间重复使用的对象。不再支持直接在类型内编辑工作流。要进行更改，请编辑原始工作流，或点击上方的 <strong>+ %{action}</strong> 新建工作流。
 
           '
-        title: Important changes
+        title: 重要变更
       role_selector:
         label: 角色：%{role}
         no_role: 选择角色
@@ -2200,8 +2276,8 @@ zh-CN:
             Other
             已选择 %{count} 个角色
         title: 选择角色
-        with_transitions: With transitions
-        without_transitions: Without transitions
+        with_transitions: 有转换
+        without_transitions: 无转换
       status_button: 状态
       statuses_dialog:
         caption: 添加或移除您想要关联到此类型的状态。移除状态也会删除与之关联的工作流。
@@ -2228,9 +2304,10 @@ zh-CN:
     text_transform:
       errors:
         connection_failed: 无法访问 AI 服务。
-        context_too_long: The text is too long for the AI model. Shorten it and try again.
-        not_available: The text assistant is not available.
-        rate_limited: The AI service is busy. Try again in a moment.
+        context_too_long: 文本对于 AI 模型而言过长。请缩短文本后重试。
+        interrupted: Generating the text was interrupted before it finished.
+        not_available: 文本助手不可用。
+        rate_limited: AI 服务繁忙。请稍后再试。
         timeout: AI 服务未及时响应。
         upstream_error: AI 服务返回错误。
       pane:
@@ -2238,16 +2315,16 @@ zh-CN:
         close: 已关闭
         copy: 复制
         discard: 放弃
-        editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
-        failed_title: Generation failed
-        generating: Generating…
-        mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        editor_gone: 编辑器已关闭，因此无法替换文本。您仍然可以复制文本。
+        failed_title: 生成失败
+        generating: 正在生成…
+        mentions_converted: AI 建议中新增的提及已转换为纯文本，以免无意中通知到任何人。替换后，您可以在编辑器中再次提及相关人员。
         replace: 替换
-        request_failed: The request failed. Close the result and try again.
-        selection_gone: The selected text is no longer there, so it cannot be replaced. You can still copy it.
-        stopped_description: The response was blocked before it finished, so the partial text was discarded.
-        stopped_title: Generation stopped
-        title: AI result
+        request_failed: 请求失败。请关闭结果后重试。
+        selection_gone: 所选文本已不存在，因此无法替换。您仍然可以复制文本。
+        stopped_description: 响应在完成前被阻止，因此部分文本被丢弃。
+        stopped_title: 生成已停止
+        title: AI 结果
         try_again: 重试
   announcements:
     content: 目录
@@ -2258,7 +2335,7 @@ zh-CN:
     deleted_by_admin: 管理员已删除被隔离的文件 "%{filename}"。
     deleted_message: 在文件 "%{filename}"中检测到病毒。该文件已被删除。
     not_processed_yet_message: 下载被阻止，因为尚未对文件进行病毒扫描。请稍后再试。
-    overridden_by_admin: The quarantine for file '%{filename}' has been removed by %{user}. The file can now be accessed.
+    overridden_by_admin: "%{user} 已解除对文件 '%{filename}' 的隔离。现在可以访问该文件。"
     quarantined_attachments:
       container: 容器
       delete: 删除被隔离的文件
@@ -2267,6 +2344,8 @@ zh-CN:
     quarantined_message: 在文件 "%{filename}"中检测到病毒。该文件已被隔离，无法下载。
   api_v3:
     attributes:
+      category:
+        deprecated: 已弃用：此单值字段正被 'categories' 取代。请改为读写 'categories'。在未启用多类别的情况下，'categories' 最多接受一个值，且不得在同一请求中与 'category' 一起写入。
       property: 属性
       version:
         deprecated: 已弃用：此单值字段将被 `targetVersions` 取代。请改为读写 `targetVersions`。虽然未启用多版本，但 `targetVersions` 最多接受一个值，并且不得在同一请求中与 `version` 一起写入。
@@ -2275,8 +2354,8 @@ zh-CN:
         emoji_reactions_activity_type_not_supported: 此活动类型不支持表情符号回应。
         invalid_link: 密钥 '%{key}' 下的链接无效。
         links_not_an_object: _links 必须为 JSON 对象。
-        pdf_export_no_template_enabled: No PDF export template is enabled for the type of this work package.
-        pdf_export_template_not_enabled: The PDF export template '%{template}' is not enabled for the type of this work package.
+        pdf_export_no_template_enabled: 此工作包的类型未启用任何 PDF 导出模板。
+        pdf_export_template_not_enabled: 此工作包的类型未启用 PDF 导出模板“%{template}”。
       code_400: 错误的请求：%{message}
       code_401: 你需要被授权访问该资源。
       code_401_wrong_credentials: 你没有提供正确的凭据。
@@ -2326,7 +2405,7 @@ zh-CN:
       schema: 方案
     undisclosed:
       ancestor: 未公开 - 由于缺少权限，上级不可见。
-      budget: Undisclosed - The budget is invisible because of lacking permissions.
+      budget: 未公开 - 由于缺乏权限，预算不可见。
       definingProject: 未公开 - 由于缺少权限，项目不可见。
       definingWorkspace: 未公开 - 由于缺少权限，工作空间不可见。
       parent: 未公开 - 由于缺少权限，父项不可见。
@@ -2385,7 +2464,7 @@ zh-CN:
     groups: 组
     hexcode: 十六进制代码
     id: ID
-    inexistent: Inexistent
+    inexistent: 不存在
     is_default: 默认值
     is_for_all: 应用到所有项目
     issue: 工作包
@@ -2412,6 +2491,7 @@ zh-CN:
     public: 公开
     reason: 原因
     recipient: 收件人
+    reporter: 报告人
     required: 必填
     responsible: 负责人
     role: 角色
@@ -2447,7 +2527,7 @@ zh-CN:
     work_package_id: 工作包
   authentication:
     instructions:
-      additional_form_action_urls: 'Use this only if the login fails because the identity provider redirects the browser to other servers. Enter one URL per line, for example the address that the browser console shows as blocked. During the login, OpenProject allows redirects to the hosts of these URLs.
+      additional_form_action_urls: '仅当登录因身份提供商将浏览器重定向到其他服务器而失败时，才使用此项。每行输入一个 URL，例如浏览器控制台显示为已阻止的地址。在登录期间，OpenProject 允许重定向到这些 URL 的主机。
 
         '
     login_and_registration: 登录和注册
@@ -2458,22 +2538,22 @@ zh-CN:
         executing_user_value: "（分配给执行用户）"
       name: 操作
     conditions: 条件
-    edit: Edit automation %{name}
-    new: New automation
+    edit: 编辑自动化 %{name}
+    new: 新建自动化
     plural: 自动化
     summary:
-      if: If
+      if: 如果
       none: 无
-      then: Then
+      then: 则
       title: 摘要
-      when: When
-    trigger: Trigger
+      when: 当
+    trigger: 触发器
     triggers:
       button:
-        button_label: Button label
-        label: Button press
-      more_coming: OpenProject will add more trigger types soon.
-      name: Triggers
+        button_label: 按钮标签
+        label: 按下按钮
+      more_coming: OpenProject 很快将添加更多触发器类型。
+      name: 触发器
   background_jobs:
     status:
       cancelled_due_to: 由于错误，作业已被取消：%{message}
@@ -2516,13 +2596,13 @@ zh-CN:
   button_actions: 操作
   button_add: 添加
   button_add_comment: 添加评论
-  button_add_item_above: Add value above
-  button_add_item_below: Add value below
+  button_add_item_above: 在上方添加值
+  button_add_item_below: 在下方添加值
   button_add_member: 添加成员
   button_add_menu_entry: 添加菜单项
   button_add_non_working_time: 休息时间
   button_add_sub_item: 添加子项目
-  button_add_sub_value: Add sub-value
+  button_add_sub_value: 添加子值
   button_add_watcher: 添加关注者
   button_all_filters: 所有筛选器
   button_annotate: 批注
@@ -2623,24 +2703,24 @@ zh-CN:
       disabled_value: 属性“%{custom_field_name}”为此计算值的必填项，但在项目中已停用。
       mathematical: 数学公式导致错误。请检查项目计算属性并重试。
       missing_value: 属性“%{custom_field_name}”为此计算值的必填项，但当前为空。
-      multi_value_list: The attribute "%{custom_field_name}" allows multiple values and can only be used within an aggregate function. Please review the formula for this Calculated value.
+      multi_value_list: 特性“%{custom_field_name}”允许使用多个值，且只能在聚合函数中使用。请检查此计算值的公式。
       unknown: 发生未知错误。请检查此计算值的公式。
   colors:
     contrast:
-      background: Background
-      caption: Based on the WCAG AA minimum contrast ratio of 4.5:1 for normal text.
-      dark: Dark mode
-      description: These colors highlight information such as work package types and statuses in tables and backlogs. The previews show how your color looks when used as text or as a background in the standard light and dark themes.
-      fail: Fail
-      foreground: Foreground
-      light: Light mode
-      pass: Pass
-      ratio: Contrast ratio
-      sample: Sample text
-      text: Text
-      title: Contrast preview
-      used_as_background: Used as background
-      used_as_foreground: Used as foreground
+      background: 背景
+      caption: 基于 WCAG AA 普通文本 4.5:1 的最低对比度标准。
+      dark: 深色模式
+      description: 这些颜色用于在表格和待办列表中突出显示工作包类型和状态等信息。预览展示了所选颜色在标准浅色和深色主题中用作文本或背景时的效果。
+      fail: 未通过
+      foreground: 前景
+      light: 浅色模式
+      pass: 通过
+      ratio: 对比度
+      sample: 示例文本
+      text: 文本
+      title: 对比度预览
+      used_as_background: 用作背景
+      used_as_foreground: 用作前景
       wcag_rule: WCAG 1.4.3
     edit:
       label_edit_color: 编辑颜色
@@ -2669,7 +2749,7 @@ zh-CN:
     failure_message: 同意失败, 无法继续。
     not_yet_consented: 用户尚未同意[配置的同意信息](同意设置)。他们下次登录时会被提醒。
     text_update_consent_time: 选中此框可强制用户再次同意。在更改上述同意信息的法律方面时启用。
-    title: User consent
+    title: 用户同意
     update_consent_last_time: '同意的最后更新: %{update_time}'
     user_has_consented: 用户同意您的 [配置的同意信息文本](同意设置)。
   copy_project:
@@ -2685,9 +2765,9 @@ zh-CN:
     text:
       failed: 无法将项目"%{source_project_name}"复制到项目"%{target_project_name}"。
       succeeded: 已复制项目"%{source_project_name}"到"%{target_project_name}"。
-    title: Duplicate project "%{source_project_name}"
+    title: 复制项目“%{source_project_name}”
     x_objects_of_this_type:
-      one: "%{count} object of this type"
+      one: 有 %{count} 个此类型的对象
       other: 有 %{count} 个此类型的对象
       zero: 没有此类型的对象
   create_portfolio:
@@ -2727,57 +2807,80 @@ zh-CN:
     admin:
       hierarchy:
         subitems:
-          one: "%{count} sub-value"
-          other: "%{count} sub-values"
-          zero: no sub-values
+          one: "%{count} 个子值"
+          other: "%{count} 个子值"
+          zero: 无子值
       items:
-        actions: Value actions
+        actions: 值操作
         blankslate:
           item:
-            description: Add values to this list to create sub-values inside another one
-            title: This value doesn't have any hierarchy level below
+            description: 向此列表添加值，以在另一个值内创建子值
+            title: 此值下方没有任何层次结构级别
           project_item:
-            description: This value belongs to the project %{project}. It cannot have global sub-values. Sub-values can only be added in the [project administration](project_administration).
+            description: 此值属于项目 %{project}。它不能有全局子值。只能在[项目管理](project_administration)中添加子值。
           root:
-            description: Start by adding values to the custom field of type hierarchy. Each value can be used to create a hierarchy below it. To navigate and create sub-values inside a hierarchy click on the created value.
-            title: Your list of values is empty
+            description: 首先向层次结构类型的自定义字段添加值。每个值都可用于在其下方创建层次结构。要在层次结构内导航并创建子值，请点击已创建的值。
+            title: 您的值列表为空
         delete_dialog:
-          description: This action will irreversibly remove the value and all its sub-values. Any assigned values will be permanently deleted. If this field is required, removing values may cause existing work packages to become invalid.
-          heading: Delete custom field value?
-          title: Delete custom field value
+          description: 此操作将移除该值及其所有子值，且不可撤消。任何已指定的值都将被永久删除。如果此字段为必填项，移除值可能会导致现有工作包变为无效状态。
+          heading: 是否删除自定义字段值？
+          title: 删除自定义字段值
         placeholder:
-          label: Value label
+          label: 值标签
           short: 短名
           weight: 重量
       notice:
-        remember_items_and_projects: Remember to set values for this custom field, and to make sure it is used in at least one project.
+        remember_items_and_projects: 请务必为此自定义字段设置值，并确保至少在一个项目中使用它。
       projects:
-        changes_heading: Important changes
-        changes_text: 'Starting version 18.0, custom fields are no longer enabled or disabled at a project level. They are included in forms, which are then used in different types and variants. The following list shows projects that use types or variants using forms including this custom field.
-
-          '
-        configure: Configure project-specific values for %{project}
+        additional_values_disabled_notice: 项目管理员无法再向此自定义字段添加值。现有的项目特定值保持可用。
+        additional_values_disabled_project_notice: 项目管理员无法再向此自定义字段添加值。不过，现有的项目特定值保持可用。
+        available_values: 可用值
+        configure: 为 %{project} 配置项目特定值
+        delete_value_dialog:
+          description: 此操作将从 %{project} 中移除该值。任何已指定的值都将被永久删除。
+          heading: 是否删除项目特定值？
+          title: 删除项目特定值
         disable_all: 全部禁用
-        editing_values_notice: You are currently editing the list of values visible for this custom field in the project [%{project}](project_url).
+        edit_value: 编辑值
+        editing_values_notice_html: 您正在编辑 [%{project}](project_url) 中 <strong>%{custom_field}</strong> 的值。
+        editing_values_project_admins_notice: 此项目的项目管理员也可以更改这些值。
         empty_state:
-          description: Add this custom field to the form of a type that is used in a project.
-          title: No project uses this custom field
+          description: 将此自定义字段添加到项目中所使用的类型的表单中。
+          title: 没有项目使用此自定义字段
         enable_all: 全部启用
         enabled_values:
           all: 所有
           none: 无
-          some: "%{count} of %{total}"
+          some: "%{count}/%{total}"
         filter: 按文本筛选
         filter_no_results:
-          description: Change the filters to see more projects.
-          title: No projects match this filter
+          description: 更改筛选条件以查看更多项目。
+          title: 没有与此筛选条件匹配的项目
+        global_values_column: 全局值
+        make_available_to_all_projects: 设为对所有项目可用
+        make_available_to_all_projects_confirm: 是否使“%{value}”对所有项目可用？
+        new_value: 值
+        project_admins_manage_notice: 项目管理员可以在各自项目中管理此自定义字段的值。您可以在下方查看并调整任何项目。
+        project_specific_values_column: 项目特定值
         quick_filter:
           all: 所有项目
-          with_project_specific_values: With project-specific values
-        types_column: Displayed in type
+          with_project_specific_values: 有项目特定值
+        required_value_notice: 无法禁用，因为已启用子级项目特定值
+        types_column: 在类型中显示
+        value_actions: 值操作
+        value_dialog:
+          edit_title: 编辑值
+          name: 名称
+          name_caption_html: 仅在 <strong>%{project}</strong> 中可用。
+          parent: 添加到父级
+          short_caption: 可选择为此值挑选较短的名称或代码。
+          title: 添加项目特定值
+          title_with_parent: 向“%{parent}”添加项目特定值
+          top_level: 顶级
+          weight_caption: 每个值都有一个与之关联的权重。
         values_empty_state:
-          description: Add values to this custom field to choose which of them are available in this project.
-          title: This custom field has no values yet
+          description: 向此自定义字段添加值，以选择哪些值在此项目中可用。
+          title: 此自定义字段还没有值
       role_assignment:
         description: 您可以自动将某个项目角色授予任何被指定至此项目特性的用户，而不管该用户在该项目中的原始角色是什么。
         dialog:
@@ -2800,14 +2903,14 @@ zh-CN:
         warning: 根据下面选择的角色，被指定至此项目特性的用户可能会获得比以前更多的权限，包括添加新成员和提升其角色。
     calculated_field_not_editable: 不可编辑属性。此值是自动计算的。
     confirm_destroy_option: 删除某个选项将会删除其所有实例 (例如, 在工作包中)。确定要删除？
-    contained_in: Contained in
+    contained_in: 包含于
     enabled_in_project: 已在项目中启用
     instructions:
       admin_only:
         all: 选中可使此自定义字段仅对管理员可见。没有管理员权限的用户将无法查看或编辑该字段。
         project: 选中可使此特性仅对管理员可见。没有管理员权限的用户将无法查看或编辑该特性。
       formula:
-        project: Add numeric values or type / to search for an attribute, operator, function or other token. See the [formula syntax documentation](docs_url) for reference.
+        project: 添加数值或输入/以搜索特性、运算符、函数或其他令牌。请参阅[公式语法文档](docs_url)以供参考。
       has_comment:
         project: 允许用户在项目概览中选择值时添加与项目特性相关的注释。
       is_filter:
@@ -2845,28 +2948,33 @@ zh-CN:
     no_results_title_text: 目前没有自定义字段。
     no_role_assigment: 无角色指定
     overview:
-      description: 'In OpenProject, you can add custom fields to work packages, user profiles and even time log entries. These settings have been moved to their respective sections:'
-      heading: Settings moved
+      description: 在 OpenProject 中，您可以向工作包、用户个人资料甚至时间日志条目添加自定义字段。这些设置已移至各自的分区：
+      heading: 设置已移动
     placeholder_version_select: 需要先选择工作包或项目
     project_specific_values:
       all:
-        caption: All projects will show the same list of values for this custom field
-        label: All values will be available in all projects
+        caption: 所有项目将为此自定义字段显示相同的值列表
+        label: 所有值将在所有项目中可用
       allow:
-        caption_html: By default, no values will be available to any project. Projects using this custom field will <strong>only</strong> show values you manually activate for each in the Projects tab.
-        label: 'Allow filter: Manually choose which values to activate for each project'
+        caption_html: 默认情况下，不会有任何值对任何项目可用。使用此自定义字段的项目将<strong>仅</strong>显示您在“项目”标签页中为各个项目手动激活的值。
+        label: 允许筛选条件：手动选择要为每个项目激活的值
       block:
-        caption: By default, all values will be available to all projects, but you can manually deactivate specific values for individual projects.
-        label: 'Block filter: Manually choose which values to deactivate for each project'
-      label: Project-specific
-      label_with_project: 'Project-specific: %{project}'
+        caption: 默认情况下，所有值都将对所有项目可用，但您可以为单个项目手动停用特定值。
+        label: 阻止筛选条件：手动选择要为每个项目停用的值
+      label: 项目特定
+      label_with_project: 项目特定：%{project}
       project_admins:
-        additional_values_caption: Added values are only available in the project they were created in. You can make them available to all projects later.
-        value_management_caption: Project admins can enable or disable certain values for their project. All global values will be visible to them.
+        additional_values_caption: 添加的值仅在创建它们的项目中可用。您稍后可以使它们对所有项目可用。
+        remaining_values_count:
+          other: "%{count} 个项目特定值"
+        remaining_values_warning:
+          other: "%{count} 个项目已有 %{values}。这些值在这些项目中仍然可用，但除非勾选“%{setting}”，否则项目管理员无法再添加新值。"
+        value_management_caption: 项目管理员可以为其项目启用或禁用某些值。所有全局值都将对他们可见。
       switch_warning:
-        all: All values will be available in all projects.
-        allow: No values will be available to any project unless you manually activate them in each project individually.
-        block: All values will be available in all projects unless you manually deactivate them in individual projects.
+        all: 所有值将在所有项目中可用。
+        allow: 除非您在每个项目中单独手动激活，否则不会有任何值对任何项目可用。
+        block: 除非您在单个项目中手动停用，否则所有值都将在所有项目中可用。
+      value_with_project: "%{value} (%{project})"
     reorder_alphabetical: 按字母顺序重新排序
     reorder_confirmation: 警告：当前的可用值顺序以及所有未保存的值都将丢失。确定要继续吗？
     semantic_keys:
@@ -2875,24 +2983,24 @@ zh-CN:
     show:
       columns:
         form: 表单
-        type_or_variant: Type or variant
+        type_or_variant: 类型或变体
       forms:
         blank_slate:
-          description: This custom field is not part of any form yet.
-          filtered_description: No form matches the current filter.
-          filtered_title: No matching forms
-          title: No forms
-        filter_placeholder: Filter by form name or description…
+          description: 此自定义字段尚不属于任何表单。
+          filtered_description: 没有与当前筛选条件匹配的表单。
+          filtered_title: 无匹配的表单
+          title: 无表单
+        filter_placeholder: 按表单名称或描述筛选…
       tabs:
-        forms: Forms
-        types_and_variants: Types and variants
+        forms: 表单
+        types_and_variants: 类型和变体
       types_and_variants:
         blank_slate:
-          description: No type or variant shows this custom field yet.
-          filtered_description: No type or variant matches the current filters.
-          filtered_title: No matching types or variants
-          title: No types or variants
-        filter_placeholder: Filter by type or variant name…
+          description: 尚无类型或变体显示此自定义字段。
+          filtered_description: 没有与当前筛选条件匹配的类型或变体。
+          filtered_title: 无匹配的类型或变体
+          title: 无类型或变体
+        filter_placeholder: 按类型或变体名称筛选…
     text_add_new_custom_field: '要向项目添加新的自定义字段，您需要先创建字段，然后才能将其添加到此项目中。
 
       '
@@ -3123,17 +3231,18 @@ zh-CN:
       portfolio_management: 项目组合管理
       project_creation_wizard: 项目启动请求
       project_list_sharing: 项目列表共享
-      project_specific_list_values: Project-specific values for custom fields
+      project_specific_list_values: 自定义字段的项目特定值
       readonly_work_packages: 只读工作包
       scim_api: SCIM 服务器 API
       sso_auth_providers: 单点登录
       team_planner_view: 工作组规划器视图
-      text_assistant: Text assistant
+      text_assistant: 文本助手
       virus_scanning: 反病毒扫描
-      weighted_item_lists: Weighted lists
+      weighted_item_lists: 加权列表
       work_package_query_relation_columns: 工作包查询关系列
       work_package_sharing: 与外部用户共享工作包
       work_package_subject_generation: 工作包主题生成
+      xwiki_integration: XWiki 集成
     teaser:
       description_html: 您可以访问 %{trial_plan} 的所有功能。
       title:
@@ -3181,8 +3290,8 @@ zh-CN:
       capture_external_links:
         description: 在用户访问外部链接前捕获链接并发出警告，以防范社会工程攻击。
       custom_actions:
-        description: 自定义操作是一键快捷方式，指向一组预定义的操作，您可以根据状态、角色、类型或项目在某些工作包上使用这些操作。
-        title: 自定义操作
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: 层级自定义字段通过使用多级选择列表，支持在工作包和项目中构建层级结构。
       customize_life_cycle:
@@ -3229,7 +3338,7 @@ zh-CN:
       project_list_sharing:
         description: 与个人用户共享项目列表。
       project_specific_list_values:
-        description: Select which values of a list should be visible in individual projects.
+        description: 选择列表中应在各个项目中可见的值。
       readonly_work_packages:
         description: 标记工作包为只读的特定状态。
       scim_api:
@@ -3239,15 +3348,15 @@ zh-CN:
         description: 允许用户使用 SAML 或 OpenID Connect 通过外部 SSO 提供商登录，以实现无缝访问，并与现有身份系统集成。
         title: 单点登录（SSO）
       text_actions:
-        description: Proofread, rewrite and structure text with AI, right where you write. Use the built-in actions or add your own.
-        title: Text assistant
+        description: 在撰写文本的同时，利用 AI 校对、改写和组织文本结构。既可使用内置操作，也可添加自定义操作。
+        title: 文本助手
       title: 企业附加组件
       trial_text: 此功能包含在您的有效 Enterprise 试用版中。
       unlimited: 无限制
       virus_scanning:
         description: 确保在 OpenProject 中上传的文件在被其他用户访问之前进行病毒扫描。
       weighted_item_lists:
-        description: Weighted lists allow you to create a list with underlying numeric values associated.
+        description: 加权列表允许您创建关联底层数值的列表。
       work_package_sharing:
         description: 与非此项目成员的用户共享工作包。
       work_package_subject_generation:
@@ -3309,7 +3418,7 @@ zh-CN:
   error_no_default_work_package_status: 没有定义默认的工作包状态。请检查您的配置 （转到"管理-> 工作包状态"）。
   error_no_type_in_project: 没有类型与此项目关联。请检查的项目设置。
   error_omniauth_invalid_auth: 从身份提供程序返回的身份验证信息无效。请联系您的管理员获取更多帮助。
-  error_omniauth_provider_incomplete: You cannot log in with %{provider} at this time, because this login method is not set up completely. Please contact your administrator.
+  error_omniauth_provider_incomplete: 您目前无法使用 %{provider} 登录，因为此登录方式尚未完成设置。请联系您的管理员。
   error_omniauth_registration_timed_out: 通过外部身份验证提供程序注册超时。请再试一次。
   error_password_change_failed: 试图更改密码时发生错误。
   error_pdf_date_range_too_long: 所选工作包日期范围超出允许的 PDF 导出限制。请将范围缩减至最多 %{years} 年。
@@ -3318,7 +3427,7 @@ zh-CN:
   error_reminder_not_found: 未找到提醒或已收到相关提醒的通知。
   error_scm_command_failed: '当试图访问该存储库时出错: %{value}'
   error_scm_not_found: 在存储库中未找到的条目或修正版本。
-  error_token_authenticity: 无法验证跨站请求伪造令牌。您是否曾尝试在多个浏览器或选项卡上提交数据？请关闭所有选项卡并重试。
+  error_token_authenticity: 无法验证跨站请求伪造令牌。您是否曾尝试在多个浏览器或标签页上提交数据？请关闭所有标签页并重试。
   error_type_could_not_be_saved: 无法保存类型
   error_unable_delete_default_status: 无法删除默认工作包的状态。请删除当前之前选择另一个默认工作包状态。
   error_unable_delete_status: 不能删除工作包的状态，因为它由至少一个工作包使用。
@@ -3481,141 +3590,142 @@ zh-CN:
     button: 表单
     change:
       select:
-        caption: The type shows its work packages with the attribute groups of the form you pick here.
+        caption: 该类型会使用您在此处选择的表单特性群组来显示其工作包。
         label: 表单
-        placeholder: Select a form…
-      title: Change form
+        placeholder: 选择表单…
+      title: 更改表单
     default:
       label: 基本
       mark: 标记为默认
-      marked: "%{name} is now the default form. New types use it."
-      name: Default form
+      marked: "%{name} 现已设为默认表单。新类型将使用该表单。"
+      name: 默认表单
     form:
       copy_from:
-        caption: The new form starts with a copy of that form's attribute groups.
-        label: Copy from
-        placeholder: Select a form…
-      copy_title: Copy form %{name}
+        caption: 新表单从所选表单特性群组的副本开始。
+        label: 复制自
+        placeholder: 选择表单…
+      copy_title: 复制表单 %{name}
       description:
-        caption: Add a short description about where and how will this form be used.
+        caption: 添加关于此表单的使用位置和使用方式的简短描述。
         label: 描述
-      edit_title: Edit form
+      edit_title: 编辑表单
       name:
-        caption: Pick a name that will let you identify this form later in other places.
-        label: Form name
-      save_title: Save form
+        caption: 选择一个名称，以便日后在其他位置识别此表单。
+        label: 表单名称
+      save_title: 保存表单
     index:
       actions:
-        edit: Edit form
-        menu: Actions for %{name}
-        rename: Edit name and description
+        create: 表单
+        edit: 编辑表单
+        menu: "%{name} 的操作"
+        rename: 编辑名称和描述
       blank_slate:
-        description: Create a form to define the attribute groups a type or variant shows on its work packages.
-        filtered_description: No form matches the current filters.
-        filtered_title: No matching forms
-        title: No forms
+        description: 创建表单，以定义类型或变体在其工作包中显示的特性群组。
+        filtered_description: 没有与当前筛选条件匹配的表单。
+        filtered_title: 无匹配的表单
+        title: 无表单
       columns:
-        name: Form name
+        name: 表单名称
         projects: 项目
-        types_and_variants: Types and variants
-      description: Every named work package form in this instance, with the types and variants using it.
+        types_and_variants: 类型和变体
+      description: 此实例中每个已命名的工作包表单，以及使用该表单的类型和变体。
       filters:
         name: 表单
-        name_placeholder: Filter by form name or description…
-        projects_placeholder: Filter projects…
+        name_placeholder: 按表单名称或描述筛选…
+        projects_placeholder: 筛选项目…
       projects_count:
         other: "%{count} 个项目"
-      types_and_variants_count: "%{types} (including %{variants})"
+      types_and_variants_count: "%{types}（包含 %{variants}）"
       types_count:
         other: "%{count} 种类型"
       variants_count:
         other: "%{count} 个变体"
     name:
       fallback: 表单
-      implicit: "%{name} form"
+      implicit: "%{name} 表单"
     selector:
-      default: "(Default)"
+      default: "（默认）"
       prefix: 表单
-      same_as_type: "(same as type)"
-      title: Select form
+      same_as_type: "（与类型相同）"
+      title: 选择表单
     start:
       copy:
-        caption: Start with an existing form, change it as you wish and save it as a new form.
-        label: Start with a copy of an existing form
-        missing: Select the form to copy, or start from scratch instead.
-      label: Starting point
+        caption: 从现有表单开始，按需更改并另存为新表单。
+        label: 从现有表单的副本开始
+        missing: 选择要复制的表单，或从头开始构建表单。
+      label: 起点
       scratch:
-        caption: Start with the default attribute groups and arrange them yourself.
-        label: Start from scratch
-      title: Configure a new form
+        caption: 从默认特性群组开始，并自行排列。
+        label: 从头开始构建
+      title: 配置新表单
     tab:
       read_only:
-        edit_action: Edit this form
-        text_html: 'Starting version 18.0, forms are reusable objects that can be used across multiple types and variants. They can no longer be edited directly within a type. To make changes, either edit the original form or click on <strong>+ Form</strong> above to create a new one.
+        edit_action: 编辑此表单
+        text_html: '从版本 18.0 开始，表单成为可在多个类型和变体之间重复使用的对象。不再支持直接在类型内编辑。要进行更改，请编辑原始表单，或点击上方的 <strong>+ 表单</strong>创建新表单。
 
           '
-        title: Important changes
+        title: 重要变更
     usage:
       dialog:
         button: 查看依赖项类型
-        caption_html: The form %{name} is used in the following types and variants.
-        title: Form used in types
-        variant_of: Variant of %{type}
-        variant_of_html: Variant of %{type}
+        caption_html: 表单 %{name} 用于以下类型和变体。
+        title: 类型中使用的表单
+        variant_of: "“%{type}”的变体"
+        variant_of_html: "“%{type}”的变体"
         variants: 变体
-      unused: No type or variant uses this form yet.
+      unused: 尚无类型或变体使用此表单。
       used_by_types:
-        other: This form is used by %{count} types. Changes apply to all of them.
+        other: 此表单已用于 %{count} 个类型。所做更改将应用于所有这些类型。
       used_by_variants:
-        other: This form is used by %{count} types and variants. Changes apply to all of them.
+        other: 此表单已用于 %{count} 个类型和变体。所做更改将应用于所有这些类型和变体。
     wizard:
       choice:
         existing:
-          caption: Use an existing form for this type with a pre-defined set of attribute groups.
-          label: Use an existing form
+          caption: 为此类型使用包含预定义特性群组集合的现有表单。
+          label: 使用现有表单
         new:
-          caption: Arrange the attribute groups of a new form for this type.
-          label: Configure a new form
+          caption: 手动定义要为此变体显示的一组新分区和字段。
+          label: 配置新表单
   forums:
     index:
-      could_not_be_moved: Forum could not be moved.
-      forum_actions: Forum actions
-      no_results_title_text: There are currently no forums.
+      could_not_be_moved: 无法移动论坛。
+      forum_actions: 论坛操作
+      no_results_title_text: 当前没有论坛。
     show:
-      last_reply: Last reply
-      new_topic: New topic
-      no_results_title_text: No topics yet
+      last_reply: 最新回复
+      new_topic: 新话题
+      no_results_title_text: 尚无话题
       sort:
-        fewest_replies: Fewest replies
-        most_replies: Most replies
-        newest: Newest
-        oldest: Oldest
-        oldest_activity: Oldest activity
-        recent_activity: Recent activity
+        fewest_replies: 回复最少
+        most_replies: 回复最多
+        newest: 最新
+        oldest: 最早
+        oldest_activity: 最早活动
+        recent_activity: 最近活动
       topic: 主题
     topic:
-      accept_as_solution: Accept as solution
-      accepted_solution: Accepted solution
+      accept_as_solution: 采纳为解决方案
+      accepted_solution: 已采纳的解决方案
       accepted_solutions_banner:
-        other: 'Accepted solutions:'
+        other: 已采纳的解决方案：
       add_work_package: 添加新工作包
-      edit_message: Edit message
+      edit_message: 编辑消息
       gap:
         load_previous:
-          other: Load previous %{count} replies
-        load_previous_page: Load previous %{count} replies (out of %{total})
-      message_actions: Message actions
+          other: 加载前 %{count} 条回复
+        load_previous_page: 加载前 %{count} 条回复（共 %{total} 条）
+      message_actions: 消息操作
       participants:
-        other: "%{count} participants"
-      quote_message: Quote message
-      remove_as_solution: Remove as solution
+        other: "%{count} 位参与者"
+      quote_message: 引用消息
+      remove_as_solution: 取消作为解决方案
       replies:
         one: 1 reply
-        other: "%{count} replies"
-        zero: No replies yet
-      started_html: Started %{time}
-      view_work_package: View %{id}
-      with_accepted_solution: With accepted solution
+        other: "%{count} 条回复"
+        zero: 尚无回复
+      started_html: "%{time}开始"
+      view_work_package: 查看 %{id}
+      with_accepted_solution: 包含已采纳的解决方案
   general_csv_decimal_separator: "."
   general_csv_encoding: UTF-8
   general_csv_separator: ","
@@ -3641,7 +3751,7 @@ zh-CN:
     edit:
       synchronized_groups: 同步的群组
     form:
-      group_attributes: Group attributes
+      group_attributes: 群组特性
     index:
       description: 通过将用户分组到一起，您可以将他们添加为同一项目的成员，也可以将相同的全局角色分配给他们。
     memberships:
@@ -3668,9 +3778,9 @@ zh-CN:
       no_favorite_projects: 您没有收藏的项目。
       title: 项目
     whats_new:
-      title: What's new in %{version}
+      title: "%{version} 最新变化"
       unread: 未读
-      view_release_video: View release video
+      view_release_video: 观看发布视频
   health_reports:
     common:
       checks:
@@ -3682,7 +3792,7 @@ zh-CN:
       summary:
         failure: 某些检查失败，系统无法按预期运行。
         success: 所有连接和系统均按预期运行。
-        warning: Some checks returned a warning. This can lead to unexpected behavior.
+        warning: 某些检查返回了警告。这可能会导致意外行为。
     result_component:
       status:
         failed: 失败
@@ -3705,40 +3815,36 @@ zh-CN:
     blocks:
       community: OpenProject 社区
       new_features:
-        '17_9':
-          new_features_list:
-            line_0: 直接在文档中创建工作包。
-            line_1: 在积压工作中搜索并筛选工作包。
-            line_2: 选择删除工作包时是否保留其子项。
-            line_3: 使用 MCP 服务器跟踪时间、按显示 ID 搜索工作包等（专业方案）。
-            line_4: 以小时、天、周或月为单位输入计划人工成本。
-            line_5: 使用 Jira Migrator 时查看导入进度。
-            line_6: 在社区版本中使用日期提醒。
-          new_features_title: '此版本包含各种新功能和改进，例如：
-
-            '
         '18_0':
           new_features_list:
             line_0:
-              description: Use with shared and project-specific workflows and forms
-              title: Type variants
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: 使用共享或项目特定的工作流和表单自定义类型。
+              title: 类型变体
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
             line_1:
-              description: Sprint reports, including many new charts
-              title: Agile Reporting
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: 跟踪冲刺进度（社区版），并通过“已创建与已解决工作包对比”图和“长篇故事进度”图获取更深入的洞察（专业版方案）。
+              title: 敏捷报告
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
             line_2:
-              description: Summarize text, change formats, base it on templates
-              title: AI Text Actions
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: 直接在 OpenProject 中审校、重写和组织文本结构（专业版方案）。
+              title: AI 文本助手
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
             line_3:
-              description: Create and reuse tags
-              title: 标签
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: 更轻松地组织和查找相关工作包。
+              title: 工作包标签
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
             line_4:
-              description: Configure or delegate custom fields per project
-              title: Project-specific values
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: 跨项目并使用占位符用户规划资源，管理工作包分配和个人日程规划（高级版方案）。
+              title: 扩展资源管理
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+            line_5:
+              description: 受益于改进的键盘导航、屏幕阅读器支持和颜色对比度检查。
+              title: 增强的无障碍功能
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
+            line_6:
+              description: 将外部 AI 助手关联到 OpenProject。
+              title: 面向社区发布的 MCP 服务器
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
           new_features_title: '此版本包含多项新功能和改进，例如：
 
             '
@@ -3780,7 +3886,7 @@ zh-CN:
       forum_message_deleted: "（已删除）"
       import:
         changed_with_diff: "“%{field}”已更改 (%{link})"
-        csv: from CSV
+        csv: 来自 CSV
         deleted_with_diff: "“%{field}”已删除 (%{link})"
         field_changed: "“%{field}”已从 %{old_value} 更改为 %{new_value}"
         field_removed: "“%{field}”已移除"
@@ -3790,7 +3896,7 @@ zh-CN:
         migrated: 从 Jira
         set_with_diff: "“%{field}”已设置 (%{link})"
       label_deleted:
-        other: "%{label_names} were deleted"
+        other: "%{label_names} 已被删除"
       meeting_cancelled: "（已取消）"
       meeting_deleted: "（已删除）"
       meeting_series_backlog_html: 系列会议 %{link} 的积压工作
@@ -3801,7 +3907,7 @@ zh-CN:
       status_excluded_from_totals_set_to_true_message: 现在不包含在层次结构总计中
       status_percent_complete_changed: 完成% 从 %{old_value}% 变为 %{new_value}%
       system_update:
-        file_links_journal: '从现在开始，与文件链接（存储在外部存储器中的文件）相关的活动将出现在“活动”选项卡中。以下是与已经存在的链接相关的活动的表示：
+        file_links_journal: '从现在开始，与文件链接（存储在外部存储器中的文件）相关的活动将出现在“活动”标签页中。以下是与已经存在的链接相关的活动的表示：
 
           '
         progress_calculation_adjusted: 进度计算自动<a href="%{href}" target="_blank">设置为基于工时的模式，并随版本更新而调整</a>。
@@ -3815,7 +3921,7 @@ zh-CN:
       total_percent_complete_mode_changed_to_work_weighted_average: 无工时的子工作包被忽略。
       unaccessable_work_package_changed: 通过对相关工作包的更改
       work_package_children_changed_times: 通过对子级的更改 %{link}
-      work_package_children_changed_values: by changing values within child work package %{link}
+      work_package_children_changed_values: 通过更改子工作包 %{link} 中的值
       work_package_duplicate_closed: 重复的工作包自动更新了状态 %{link}
       work_package_parent_changed_times: 通过对父级的更改 %{link}
       work_package_parent_deleted: 因为父工作包已被删除
@@ -3831,13 +3937,13 @@ zh-CN:
           working: "%{day}现在是工作日"
     caused_changes:
       budget_deleted: 预算已删除
-      comment_retracted: Comment retracted
+      comment_retracted: 评论已撤回
       dates_changed: 日期已更改
       default_attribute_written: 已写入只读属性
-      email_html: "<strong>Via email</strong> from %{sender}"
-      forum_message_html: "<strong>Created from forum message</strong> %{message_information}"
+      email_html: "<strong>通过电子邮件</strong>来自 %{sender} "
+      forum_message_html: "<strong>基于论坛消息创建</strong> %{message_information}"
       import: 已导入
-      label_deleted: 'Label removed:'
+      label_deleted: 标签已移除：
       meeting_agenda_item_added_html: "<strong>已添加到会议</strong> %{meeting_title_information}"
       meeting_agenda_item_added_template_html: "<strong>已添加到</strong> %{meeting_title_information}"
       meeting_agenda_item_discussed_html: 已在会议 %{meeting_title_information} 中<strong>讨论</strong>
@@ -3851,7 +3957,7 @@ zh-CN:
       system_update: OpenProject 系统更新：
       total_percent_complete_mode_changed_to_simple_average: 完成% 总数的计算现在仅基于完成% 值的简单平均值。
       total_percent_complete_mode_changed_to_work_weighted_average: 现在按工作加权计算的 完成% 总数。
-      work_package_children_changed_values: Updated automatically
+      work_package_children_changed_values: 已自动更新
       work_package_duplicate_closed: 重复的工作包已更新：
       work_package_parent_deleted: 父项已移除
     changes_retracted: 更改已撤回。
@@ -3888,7 +3994,7 @@ zh-CN:
   label_additional_workflow_transitions_for_author: 当用户是作者时允许额外转移
   label_administration: 管理
   label_age: 年龄
-  label_aggregate_function_plural: Aggregate functions
+  label_aggregate_function_plural: 聚合函数
   label_ago: 天前
   label_all: 所有
   label_all_open_wps: 全部打开
@@ -3978,7 +4084,7 @@ zh-CN:
   label_completed: 已完成
   label_configuration: 配置
   label_confirmation: 确认
-  label_consent_settings: User consent
+  label_consent_settings: 用户同意
   label_constant_plural: 常量
   label_contains: 包含
   label_content: 内容
@@ -3998,31 +4104,35 @@ zh-CN:
   label_current_status: 当前状态
   label_current_version: 当前版本
   label_custom_comment: "%{name}注释"
-  label_custom_export_cover: Cover background
-  label_custom_export_cover_text_color: Text color for cover background
-  label_custom_export_font: Custom Font
+  label_custom_export_cover: 封面背景
+  label_custom_export_cover_text_color: 封面背景文字颜色
+  label_custom_export_font: 自定义字体
   label_custom_export_font_bold: 粗体
   label_custom_export_font_bold_italic: 斜体加粗
-  label_custom_export_font_colors: Custom font colors
+  label_custom_export_font_colors: 自定义字体颜色
   label_custom_export_font_italic: 斜体
   label_custom_export_font_regular: 常规
-  label_custom_export_footer: Footer image
+  label_custom_export_footer: 页脚图像
   label_custom_export_logo: 徽标
   label_custom_favicon: 自定义图标
-  label_custom_field_add_no_form: Add this field to a form
+  label_custom_field_add_no_form: 将此字段添加到表单
   label_custom_field_default_type: 空类型
   label_custom_field_new: 新的自定义字段
   label_custom_field_plural: 自定义字段
+  label_custom_field_values_all: 所有自定义字段
+  label_custom_field_values_customizable: 在此项目中可自定义
+  label_custom_field_values_customized: 已在此项目中自定义
+  label_custom_field_values_uniform: 所有项目中使用相同的值
   label_custom_pdf_export_settings: 自定义 PDF 导出设置
   label_custom_style: 设计
   label_custom_style_description: 选择主题来定制OpenProject的外观，选择应用中的默认颜色以及导出的样式。
   label_custom_touch_icon: 自定义触摸图标
-  label_custom_value_no_longer_available: "(Value no longer available)"
+  label_custom_value_no_longer_available: "（值不再可用）"
   label_dashboard: 仪表板
   label_database_version: PostgreSQL 版本
   label_date: 日期
   label_date_and_time: 日期和时间
-  label_date_and_time_formats: Date and time formats
+  label_date_and_time_formats: 日期和时间格式
   label_date_from: 从
   label_date_from_to: 从 %{start} 到 %{end}
   label_date_to: 到
@@ -4036,10 +4146,10 @@ zh-CN:
   label_delete_user: 删除用户
   label_deleted: 已删除
   label_deleted_custom_field: "（删除自定义字段）"
-  label_deleted_custom_item: "(deleted value)"
+  label_deleted_custom_item: "（已删除的值）"
   label_deleted_custom_option: "（删除的选项）"
-  label_deleted_label: "(deleted label)"
-  label_deleted_version: "(deleted version)"
+  label_deleted_label: "（已删除的标签）"
+  label_deleted_version: "（已删除的版本）"
   label_departments: 组织
   label_departments_description_html: '通过按层级创建部门和子部门来定义公司结构。这样可以反映汇报关系，并在 OpenProject 中保持清晰、结构分明的组织概览。您还可以通过 [LDAP 部门同步](ldap_docs_article)导入现有组织结构。
 
@@ -4103,13 +4213,13 @@ zh-CN:
   label_filter: 筛选器
   label_filter_add: 添加筛选器
   label_filter_any_name_attribute: 名称属性
-  label_filter_by_column: Filter by %{column}
+  label_filter_by_column: 按 %{column} 筛选
   label_filter_plural: 筛选器
   label_filters_toggle: 显示/隐藏筛选器
   label_float: 浮点数
   label_folder: 文件夹
   label_follows: 跟踪
-  label_form_configuration_plural: Forms
+  label_form_configuration_plural: 表单
   label_formula: 公式
   label_forum_new: 新论坛
   label_forum_plural: 论坛
@@ -4128,7 +4238,7 @@ zh-CN:
   label_go_forward: 打开 %{module} 子菜单
   label_greater_or_equal: ">="
   label_group: 组
-  label_group_attributes_plural: Group attributes
+  label_group_attributes_plural: 群组特性
   label_group_by: 分组依据
   label_group_named: 组 %{name}
   label_group_new: 新的组
@@ -4172,7 +4282,7 @@ zh-CN:
   label_interface_colors_description: '这些颜色控制应用程序的外观。 如果您修改了它们，主题将自动变为自定义主题， 但我们无法确保无障碍对比最小值(WCAG 2)。 。 '
   label_internal: 内部
   label_introduction_video: 入门指南视频
-  label_invalid_file_type: This file type is not supported.
+  label_invalid_file_type: 不支持此文件类型。
   label_invitation: 邀请
   label_invite_user: 邀请用户
   label_jira_import: Jira Migrator
@@ -4203,7 +4313,7 @@ zh-CN:
   label_list: 列表
   label_loading: 正在加载...
   label_locale: 语言和地区
-  label_locale_based: Use default for user locale
+  label_locale_based: 使用用户语言区域的默认设置
   label_lock_user: 锁定用户
   label_locked: 已锁定
   label_logged_as: 登录用户名
@@ -4215,7 +4325,7 @@ zh-CN:
   label_managed_by_ldap: 通过 LDAP 同步进行管理
   label_managed_repositories_vendor: 托管的 %{vendor} 存储库
   label_mapping_for: 映射： %{attribute}
-  label_markdown_version: Markdown version
+  label_markdown_version: Markdown 版本
   label_max_size: 最大
   label_me: 我
   label_member_all_admin: "（所有角色都由管理员状态决定）"
@@ -4259,7 +4369,7 @@ zh-CN:
   label_my_avatar: 我的头像
   label_my_queries: 我的自定义查询
   label_my_security: 安全性
-  label_my_time: My time
+  label_my_time: 我的时间
   label_name: 名称
   label_never: 永不
   label_new: 新增
@@ -4304,7 +4414,7 @@ zh-CN:
   label_on: 于
   label_open: 打开
   label_open_menu: 打开菜单
-  label_open_work_packages: open (to-do + in progress)
+  label_open_work_packages: 未完成（待办 + 进行中）
   label_open_work_packages_plural: 打开
   label_openproject_website: OpenProject 网站
   label_operator_all: 不为空
@@ -4474,7 +4584,7 @@ zh-CN:
   label_sort_lowest: 移至底部
   label_sorted_by: 排序按 %{value}
   label_spent_time: 已耗工时
-  label_stack: Stack
+  label_stack: 堆叠
   label_start_to_end: 开始结束
   label_start_to_start: 开始开始
   label_starts_with: 开始为
@@ -4494,7 +4604,7 @@ zh-CN:
   label_subtask_plural: 子任务
   label_summary: 摘要
   label_system: 系统
-  label_system_or_language_default: Use system or language based default
+  label_system_or_language_default: 使用基于系统或语言的默认设置
   label_system_settings: 系统设置
   label_system_storage: 存储信息
   label_table_of_contents: 目录
@@ -4511,7 +4621,7 @@ zh-CN:
   label_time_entry_plural: 已耗工时
   label_timer_since: "%{time} 开始"
   label_title: 标题
-  label_to_do_work_packages: to-do
+  label_to_do_work_packages: 待办
   label_today: 今天
   label_today_as_date: 选择今天为日期。
   label_today_as_due_date: 选择今天为结束日期。
@@ -4547,7 +4657,7 @@ zh-CN:
   label_user_settings: 用户设置
   label_users_settings: 用户设置
   label_value: 值
-  label_value_plural: Values
+  label_value_plural: 值
   label_value_x: '值: %{x}'
   label_version_custom_field_plural: 版本自定义字段
   label_version_edit: 编辑版本
@@ -4567,7 +4677,7 @@ zh-CN:
   label_view_x: 查看：%{x}
   label_watched_work_packages: 受关注的工作包
   label_week: 周
-  label_weighted_item_list: Weighted list
+  label_weighted_item_list: 加权列表
   label_what_is_this: 这是什么?
   label_widget_new: 添加微件
   label_wiki_content_added: 添加维基页面
@@ -4616,21 +4726,21 @@ zh-CN:
     other: "%{count} 个已关闭"
     zero: 0 个已关闭
   label_x_comments:
-    one: "%{count} comment"
+    one: "%{count} 条评论"
     other: "%{count} 条评论"
     zero: 没有注释
   label_x_days:
     other: "%{count} 天"
   label_x_files:
-    one: "%{count} file"
+    one: "%{count} 个文件"
     other: "%{count} 个文件"
     zero: 无文件
   label_x_forms:
-    other: "%{count} forms"
+    other: "%{count} 个表单"
   label_x_in_progress_work_packages_abbr:
     one: 1 in progress
-    other: "%{count} in progress"
-    zero: 0 in progress
+    other: "%{count} 个进行中"
+    zero: 0 个进行中
   label_x_items:
     one: "%{count} item"
     other: "%{count} 个项目"
@@ -4642,13 +4752,13 @@ zh-CN:
     other: "%{count} 个打开"
     zero: 0 个已打开
   label_x_projects:
-    one: "%{count} project"
+    one: "%{count} 个项目"
     other: "%{count} 个项目"
     zero: 没有项目
   label_x_to_do_work_packages_abbr:
     one: 1 to-do
-    other: "%{count} to-do"
-    zero: 0 to-do
+    other: "%{count} 个待办"
+    zero: 0 个待办
   label_x_work_packages:
     one: "%{count} 个工作包"
     other: "%{count} 个工作包"
@@ -4709,7 +4819,7 @@ zh-CN:
       start_tls: STARTTLS
       start_tls_description: 连接到标准LDAP端口后发送STARTTLS命令。推荐用于加密连接。
     tls_options:
-      tls_certificate_description: If the LDAP server certificate is not in the trust sources of this system, you can add it manually here. Enter a PEM X509 certificate string.
+      tls_certificate_description: 如果 LDAP 服务器证书不在此系统的信任源中，您可以在此处手动添加。请输入 PEM X509 证书字符串。
       verify_peer: 验证SSL证书
       verify_peer_description_html: '允许严格的 SSL 验证证书信任链。 <br> <strong>警告:</strong> 取消选中此选项将禁用 SSL 验证 LDAP 服务器证书。这会使您的连接暴露于中间人攻击之下。
 
@@ -4766,8 +4876,8 @@ zh-CN:
       you_have: 您有
     logo_alt_text: 徽标
     mention:
-      message_body: "%{user_name} mentioned you:"
-      message_subject: "%{user_name} mentioned you in %{subject}"
+      message_body: "%{user_name} 提到了您："
+      message_subject: "%{user_name} 在 %{subject} 中提到了您"
       subject: "%{user_name} 在 %{id} - %{subject} 中提及了您"
     notification:
       center: 前往通知中心
@@ -4975,8 +5085,8 @@ zh-CN:
       mail_notification: 电子邮件通知
       mails_and_notifications: 电子邮件和通知
       mcp_configurations: Model Context Protocol (MCP)
-      push_notifications: Browser notifications
-      text_actions: Text assistant
+      push_notifications: 浏览器通知
+      text_actions: 文本助手
     quick_add:
       label: 添加…
   more_actions: 更多功能
@@ -4994,12 +5104,12 @@ zh-CN:
           create_button: 创建
           dialog_body: 此令牌将允许第三方应用程序与您的实例通信。为了区分新的 API 令牌，请为其命名。
           dialog_title: 创建新的 API 令牌
-          expires_on_caption: The token stays valid until the end of the selected day.
-          expiry_custom: Custom date
-          expiry_label: Expiration
-          expiry_never: No expiration
+          expires_on_caption: 令牌在所选日期结束前保持有效。
+          expiry_custom: 自定义日期
+          expiry_label: 到期时间
+          expiry_never: 永不到期
           expiry_preset:
-            other: "%{count} days (%{date})"
+            other: "%{count} 天（%{date}）"
           name_label: 令牌名称
       failed_to_create_token: 创建访问令牌失败： %{error}
       failed_to_reset_token: '无法重置访问令牌: %{error}'
@@ -5018,16 +5128,16 @@ zh-CN:
       tracking: 时间跟踪
     work:
       actions:
-        assign_to_me: Assign work package to me
-        delete_time_entry: Delete time entry
-        edit_time_entry: Edit time entry
-        log_time_from_allocation: Log time from allocation
-        open_project: Open project
+        assign_to_me: 将工作包指定给我
+        delete_time_entry: 删除时间条目
+        edit_time_entry: 编辑时间条目
+        log_time_from_allocation: 根据分配记录时间
+        open_project: 打开项目
         open_work_package: 打开工作包
       entries_filter:
-        all: All entries
-        allocated: Allocations only
-        logged: Logged time only
+        all: 所有条目
+        allocated: 仅分配
+        logged: 仅记录的时间
   my_account:
     access_tokens:
       access_tokens: 访问令牌
@@ -5165,9 +5275,36 @@ zh-CN:
         title: 项目特定通知
     notifications_and_email:
       tabs:
+        browser_push: 浏览器通知
         email_reminders: 电子邮件提醒
         notifications: 通知设置
       title: 通知和电子邮件
+    push_notifications:
+      description: 当您有未读通知时，即使 OpenProject 未打开，也可以通过此浏览器接收原生推送通知。您的通知内容保留在 OpenProject 中，不会与通知提供商共享。
+      disable: 对此浏览器禁用
+      enable: 对此浏览器启用
+      no_devices: 尚无设备接收浏览器通知。
+      no_devices_description: 在设备上启用浏览器通知后，该设备会显示在此处。
+      revoke: 撤消
+      revoke_confirm: 是否停止向 %{device} 发送浏览器通知？
+      revoke_device: 撤消 %{device}
+      revoked: 已对该设备禁用浏览器通知。
+      signed_out: 已退出登录
+      signed_out_description: 已退出登录的设备会暂停接收浏览器通知，并在您再次登录该设备时恢复接收。撤消该设备即可永久停止接收通知。
+      status:
+        blocked: 在您的浏览器设置中，已阻止此站点的通知。
+        disabled: 当前会话中未对此浏览器启用浏览器通知。
+        enabled: 当前会话中已对此浏览器启用浏览器通知。
+        error: 无法更改浏览器通知。请重试。
+        prompting: 正在等待您在浏览器提示中允许通知…
+        subscribing: 正在向推送服务注册此浏览器…
+        timeout: 您的浏览器未能及时完成推送注册。请检查网络连接并重试。
+        unsupported: 此浏览器不支持浏览器通知。
+      this_session: 当前会话
+      title: 浏览器通知
+      try_again: 重试
+      try_again_label: 重试以更改此浏览器的浏览器通知
+      unavailable: 此实例上暂不支持浏览器通知。
   news:
     index:
       no_results_content_text: 添加新闻项
@@ -5230,7 +5367,7 @@ zh-CN:
   notice_no_principals_found: 没有找到结果。
   notice_not_authorized: 您无权访问此页。
   notice_not_authorized_archived_project: 您尝试访问的项目已存档。
-  notice_parent_item_not_found: Parent value not found.
+  notice_parent_item_not_found: 未找到父值。
   notice_password_confirmation_failed: 输入的密码不正确。
   notice_principals_found_multiple: |-
     找到 %{number} 条结果。
@@ -5311,15 +5448,15 @@ zh-CN:
       client_credentials: 客户端凭据
       confidential: 机密
       instructions:
-        client_credential_user_id: Optional user ID to impersonate when clients use the client credentials flow to obtain an access token. Leave empty to only allow authorization code flow.
-        confidential: Check if the application is able to keep a client secret confidential. Native mobile apps and Single Page Apps are usually not able to do this, but web applications can.
-        enabled: Enable this application, allowing it to obtain access tokens.
-        name: The name of your application. This will be displayed to users upon authorization.
-        page_description: OAuth allows other applications to integrate with OpenProject and obtain access tokens on behalf of your users.
-        redirect_uri_html: 'The allowed URLs authorized users can be redirected to. One entry per line. If your application does not need a redirect URL, use the following URL:
+        client_credential_user_id: 当客户端使用客户端凭据流获取访问令牌时要模拟的可选用户 ID。留空则仅允许授权码流。
+        confidential: 检查应用程序是否能够对客户端密钥保密。原生移动应用和单页应用通常无法做到这一点，而 Web 应用程序可以。
+        enabled: 启用此应用程序，允许其获取访问令牌。
+        name: 应用程序的名称。此名称将在授权时显示给用户。
+        page_description: OAuth 允许其他应用程序与 OpenProject 集成，并代表您的用户获取访问令牌。
+        redirect_uri_html: '授权用户可重定向到的允许 URL。每行一个条目。如果您的应用程序不需要重定向 URL，请使用以下 URL：
 
           '
-        scopes: Select the scopes you want to allow for the application. If no scope is checked, api_v3 is assumed.
+        scopes: 选择要允许该应用程序使用的作用域。如果未勾选任何作用域，则默认使用 api_v3。
       named: OAuth 应用程序“%{name}”
       new: 新的 OAuth 应用程序
       non_confidential: 非机密
@@ -5336,7 +5473,7 @@ zh-CN:
         '
     authorization_error: 发生了验证错误。
     client_credentials: 用于客户端凭据的用户
-    client_credentials_impersonation: 'By default, OpenProject provides OAuth 2.0 authorization via [authorization code flow](authorization_code). You can optionally enable [client credentials flow](client_credentials), but you must provide a user on whose behalf requests will be performed.
+    client_credentials_impersonation: '默认情况下，OpenProject 通过[授权码流](authorization_code)提供 OAuth 2.0 授权。您可以选择启用[客户端凭据流](client_credentials)，但必须提供一个用户，将代表该用户执行请求。
 
       '
     client_credentials_impersonation_set_to: 设置的目标客户端凭据用户
@@ -5361,12 +5498,12 @@ zh-CN:
       other_applications: 其他 OAuth 应用程序
     my_registered_applications: 已注册的 OAuth 应用程序
     scopes:
-      api_v3: Access to APIv3
+      api_v3: 访问 APIv3
       api_v3_text: 应用程序将获得 OpenProject API v3 的完全读写访问权限来代表您执行操作。
       explanations_admin:
-        api_v3: Application will receive full read & write access to the OpenProject API v3 to perform actions on the user's behalf.
+        api_v3: 应用程序将获得对 OpenProject API v3 的完全读写访问权限，以代表用户执行操作。
         mcp: 应用程序将获得 OpenProject MCP 端点的访问权限。它们是 APIv3 的一个有限子集，专为与 AI 智能体配合使用而设计。
-      mcp: Access to Model Context Protocol
+      mcp: 访问 Model Context Protocol
       mcp_text: 应用程序将获得 OpenProject MCP 端点的访问权限。它们是 APIv3 的一个有限子集，专为与 AI 智能体配合使用而设计。
   oauth_client:
     errors:
@@ -5422,19 +5559,18 @@ zh-CN:
       ai_text_transform_pane:
         rules:
           project_id:
-            with_work_package: must not be combined with a work package.
+            with_work_package: 不得与工作包组合使用。
           retry_of:
-            with_action: must not be combined with an action or input.
+            with_action: 不得与操作或输入组合使用。
           type_id:
-            without_project: must be given together with a project.
+            without_project: 必须与项目一起提供。
       array?: 必须为一个数组。
       decimal?: 必须为小数。
       defined: 不得定义。
       eql?: 必须等于 %{left}。
       filled?: 必须填写
       format?: 格式无效。
-      greater_or_equal_zero: 必须大于或等于 0
-      gt?: must be greater than %{num}.
+      gt?: 必须大于 %{num}。
       gteq?: 必须大于或等于 %{num}。
       hash?: 必须是一个哈希值。
       included_in?:
@@ -5443,36 +5579,21 @@ zh-CN:
           range: 必须是其中之一： %{list_left} - %{list_right}。
       int?: 必须为整数。
       key?: 缺失。
-      max_size?: must not be longer than %{num} characters.
+      max_size?: 长度不得超过 %{num} 个字符。
       not_found: 未找到。
       respond_to?: 不实现所需方法。
-      rules:
-        custom_field:
-          format_not_supported: 格式 '%{field_format}' 不受支持。
-        item:
-          not_persisted: must be an already existing value.
-          root_item: cannot be a root value.
-        label:
-          not_unique: 在同一层级内必须是唯一的。
-        parent:
-          not_descendant: 必须是层级根节点的后代。
-          other_project: must be a global value or belong to the same project.
-        project:
-          additional_values_not_allowed: cannot add values to this custom field.
-        short:
-          not_unique: 必须在同一层级级别中保持唯一。
       str?: 必须是一个字符串。
       time?: 必须为时间。
       type?: 必须是 %{type}。
       unexpected_key: 不允许使用。
       uri?: 不是有效的 URI。
-      uuid_v4?: must be a UUID (version 4).
+      uuid_v4?: 必须是 UUID（版本 4）。
     or: 或
     rules:
       blueprint: 图案蓝图
       depth: 深
       enabled: 已启用
-      item: Value
+      item: 值
       label: 标签
       parent: 父级
       short: 简称
@@ -5539,18 +5660,18 @@ zh-CN:
         caption: 添加索引章节标题的目录页。
         label: 目录
       wiki_pages:
-        add: Add wiki pages
-        caption: You can add one or more wiki pages that will be included at the end of the exported PDF.
-        dialog_subtitle: Select the wiki page you would like to add
+        add: 添加 Wiki 页面
+        caption: 您可以添加一个或多个 Wiki 页面，这些页面将包含在导出 PDF 的末尾。
+        dialog_subtitle: 选择您想要添加的 Wiki 页面
         dialog_title: 添加现有 Wiki 页面
-        manage_label: Manage and reorder wiki pages
-        placeholder: Select a wiki page
-        unavailable: Unavailable wiki page (%{reference})
-        visibility_warning: Adding a wiki page makes its content visible to everyone who can export this artefact, even if they cannot access the wiki page itself.
+        manage_label: 管理并重新排列 Wiki 页面
+        placeholder: 选择一个 Wiki 页面
+        unavailable: 不可用的 Wiki 页面 (%{reference})
+        visibility_warning: 添加 Wiki 页面后，所有可以导出此工件的人都能看到其内容，即使在他们无法访问该 Wiki 页面本身的情况下也是如此。
     page_nr_footer: 第 %{page} 页，共%{total} 页
     template_artefact:
-      caption: Work package details rendered as a PMflex Artefact.
-      label: PMflex Artefact
+      caption: 以 PMflex 制品形式渲染的工作包详情。
+      label: PMflex 制品
     template_attributes:
       caption: 当前表单中使用默认模板的所有特性。
       label: 属性和描述
@@ -5575,8 +5696,8 @@ zh-CN:
   permission_change_work_package_status_explanation: 允许在不编辑工作包权限的情况下更改状态
   permission_comment_news: 评论新闻
   permission_commit_access: 读/写访问存储库 (提交)
-  permission_copy_projects: Duplicate projects
-  permission_copy_projects_explanation: Allows copying all project data, including content and attachments the user cannot view in the source project. The role can effectively grant access to all copied data depending on the role in the new project. It also allows creating projects from templates.
+  permission_copy_projects: 复制项目
+  permission_copy_projects_explanation: 允许复制所有项目数据，包括用户在源项目中无法查看的内容和附件。根据在新项目中的角色，该角色实际上可以授予对所有已复制数据的访问权限。它还允许从模板创建项目。
   permission_copy_work_packages: 复制工作包
   permission_create_backup: 创建备份
   permission_create_user: 创建用户
@@ -5608,7 +5729,7 @@ zh-CN:
   permission_export_projects: 导出项目
   permission_export_work_packages: 导出工作包
   permission_header_for_project_module_work_package_tracking: 工作包和甘特图
-  permission_import_work_packages: Import work packages
+  permission_import_work_packages: 导入工作包
   permission_invite_members_by_email: 通过电子邮件邀请成员
   permission_invite_members_by_email_explanation: '允许用户通过电子邮件邀请新会员。邀请用户将收到一封包含链接的电子邮件来设置密码并激活他们的帐户。 依赖于管理会员的权限
 
@@ -5619,7 +5740,7 @@ zh-CN:
   permission_manage_dashboards: 管理仪表板
   permission_manage_forums: 管理论坛
   permission_manage_members: 管理成员
-  permission_manage_members_explanation: 'Caution: Users with this permission can assign any project role to any member, including roles with permissions that they themselves don''t have. This includes changing their own roles, allowing users to give themselves more permissions on the project.
+  permission_manage_members_explanation: '注意：拥有此权限的用户可以将任何项目角色指定给任何成员，包括那些他们自己并不具备其权限的角色。这也包括更改他们自己的角色，从而允许用户为自己分配项目的更多权限。
 
     '
   permission_manage_news: 管理新闻
@@ -5630,8 +5751,8 @@ zh-CN:
     '
   permission_manage_placeholder_user: 创建、编辑和删除占位符用户
   permission_manage_project_activities: 管理项目活动
-  permission_manage_project_variants: Manage type variants
-  permission_manage_project_variants_explanation: 'Select which variant the project uses and, if the type allows it, create project-specific variants that are only available to that project.
+  permission_manage_project_variants: 管理类型变体
+  permission_manage_project_variants_explanation: '选择项目使用的变体，并在类型允许的情况下，创建仅对该项目可用的项目特定变体。
 
     '
   permission_manage_public_bcf_queries: 管理公开的 BCF 查询
@@ -5640,12 +5761,16 @@ zh-CN:
   permission_manage_repository: 托管存储库
   permission_manage_subtasks: 管理工作包层次结构
   permission_manage_types: 选择类型
-  permission_manage_types_explanation: 'Select which work package types are available in the project.
+  permission_manage_types_explanation: '选择项目中可用的工作包类型。
 
     '
   permission_manage_user: 编辑用户
   permission_manage_versions: 管理版本
   permission_manage_wiki: 管理维基
+  permission_manage_work_package_custom_field_values: 管理工作包自定义字段值
+  permission_manage_work_package_custom_field_values_explanation: '选择工作包自定义字段的哪些值在项目中可用，如果自定义字段允许，还可以添加仅对该项目可用的值。
+
+    '
   permission_manage_work_package_relations: 管理工作包的关系
   permission_manage_working_times: 管理所有用户的工作时间
   permission_manage_working_times_explanation: '允许用户管理所有用户的工作时间，包括个人非工作日。
@@ -5720,7 +5845,7 @@ zh-CN:
     name: OmniAuth SAML / SSO单点登录
   portfolio:
     count:
-      one: "%{count} portfolio"
+      one: "%{count} 个项目组合"
       other: "%{count} 个项目组合"
       zero: 0 个项目组合
     filters:
@@ -5745,7 +5870,7 @@ zh-CN:
         颜色可用于高亮显示表中的工作包。
   program:
     count:
-      one: "%{count} program"
+      one: "%{count} 个计划"
       other: "%{count} 个计划"
       zero: 0 个计划
     filters:
@@ -5757,7 +5882,7 @@ zh-CN:
       confirmation_message: 将此项目归档后，此实例的所有用户将无法再使用此项目及其所有后代。可以对已归档的项目进行恢复。
       title: 归档项目
     count:
-      one: "%{count} project"
+      one: "%{count} 个项目"
       other: "%{count} 个项目"
       zero: 0 个项目
     destroy:
@@ -5793,7 +5918,7 @@ zh-CN:
   project_module_activity: 活动
   project_module_forums: 论坛
   project_module_news: 新闻
-  project_module_repository: SVN/Git Repository (deprecated)
+  project_module_repository: SVN/Git 仓库（已弃用）
   project_module_wiki: 维基
   project_module_work_package_tracking: 工作包
   projects:
@@ -5839,13 +5964,13 @@ zh-CN:
       shared: 共享项目列表
     phase_status:
       description:
-        completed: Marking a phase as complete will complete all previous phases.
-        in_progress: Marking a phase as complete will complete all previous phases.
-        open: Re-opening a phase will also open all future phases.
+        completed: 这也将把之前的所有阶段标记为完成。
+        in_progress: 这将完成之前的所有阶段，并将未来的阶段标记为未开始。
+        open: 这将把未来的所有阶段标记为未开始。
       title:
         completed: 已完成
         in_progress: 进行中
-        open: 打开
+        open: 未开始
     settings:
       actions:
         label_disable_all: 全部禁用
@@ -5871,11 +5996,11 @@ zh-CN:
           no_status_when_submitted: 无法启用项目启动请求，因为工作包类型“%{type}” 至少需要一个与之相关的状态。请为此工作包类型至少启用一个状态工作流。
           no_work_package_type: 无法启用项目启动请求，因为它至少需要一个有效工作包类型，但此项目没有。请为此项目至少添加一种工作包类型。
         export:
-          description_attachment_export: The generated artefact will be saved as a PDF attachment to the artefact work package.
-          description_file_link_export: The artefact work package will have a file link to a PDF stored in an external file storage. Requires a working file storage with automatically-managed project folders for this project. At the moment only Nextcloud file storages are supported.
+          description_attachment_export: 生成的制品将作为 PDF 附件保存到制品工作包中。
+          description_file_link_export: 制品工作包将包含指向外部文件存储中 PDF 的文件链接。需要为此项目配备具有自动管理项目文件夹且运行正常的文件存储。目前仅支持 Nextcloud 文件存储。
           description_file_storage_selection: 选择应使用哪个配置的外部文件存储空间。
           external_file_storage: 外部文件存储空间
-          label_artefact_export: Artefact export
+          label_artefact_export: 制品导出
           label_attachment_export: 保存为工作包文件附件
           label_file_link_export: 将文件上传到外部文件存储空间，并将文件链接添加到工作包
           pdf_file_storage: PDF 文件存储空间
@@ -5885,13 +6010,21 @@ zh-CN:
 
           '
       custom_fields:
-        changes_heading: Important changes
-        changes_text: 'Starting with version 18.0, custom fields are no longer enabled or disabled for each project. They are part of forms, which types and variants use. The list below shows the custom fields on the work packages of this project, and the variants that include them.
+        changes_heading: 重要变更
+        changes_text: '从版本 18.0 开始，不再针对每个项目单独启用或禁用自定义字段。它们属于由类型和变体使用的表单的一部分。下表列出了此项目工作包上的自定义字段，以及包含这些字段的变体。
 
           '
+        column_format: 格式
         column_name: 自定义字段
-        column_variants: 变体
+        column_types: 在类型中显示
         no_results_title_text: 目前没有可用的自定义字段。
+        project_specific_values_count:
+          other: "%{count} 个项目特定值"
+        search_label: 搜索自定义字段
+        values_description: '选择您的团队可以在 %{project} 中使用 %{custom_field} 的哪些值。全局值会与其他项目共享，并由管理员管理。项目特定值仅在此项目中可用。
+
+          '
+        values_filter: 值
       forums:
         no_results_content_text: 创建新论坛
         no_results_title_text: 此项目当前无论坛。
@@ -5979,14 +6112,19 @@ zh-CN:
         project_specific_variant: 项目特定变体
         remove_from_project: 从项目中移除
         switch:
-          apply: 应用
+          confirm_description: 切换到“%{type}”会隐藏其不包含的字段。这些字段的值会保留，但将不再可见。
+          confirm_submit: 切换
+          confirm_title: 是否切换类型变体？
+          confirmation: 我了解新变体不包含的字段及其值将被隐藏
+          identical:
+            other: 所选项目已在使用此类型或变体。
           impact:
-            hidden_description: The variant you have selected does not include these fields. Any values these fields previously had will no longer be visible.
-            hidden_heading: Fields that will be removed
-            missing_statuses_description: The workflow you have selected has no transitions out of the following statuses. Users will not be able to transition to a new status.
-            missing_statuses_heading: Work packages without transitions
-            new_description: The variant you have selected has these additional fields. They will be added to all relevant work packages with an empty value.
-            new_heading: Fields that will be added
+            hidden_description: 您选择的变体不包含这些字段。这些字段之前的任何值都将不再可见。
+            hidden_heading: 将移除的字段
+            missing_statuses_description: 您选择的工作流没有从以下状态转出的转换。用户将无法转换到新状态。
+            missing_statuses_heading: 无状态转换的工作包
+            new_description: 您选择的变体包含这些附加字段。它们将添加到所有相关工作包中，且值为空。
+            new_heading: 将添加的字段
             nothing_affected: 没有任何字段或状态受到影响。
             status_count:
               other: "%{count} 个工作包"
@@ -5995,8 +6133,14 @@ zh-CN:
               other: "%{count} 个工作包具有值"
             work_packages:
               other: "%{count} 个工作包将使用新配置"
-          success: 项目现在使用 %{type}。
-          target_label: 变体
+          invalid_target:
+            other: 选择每个所选项目可以使用的类型或变体。
+          listed_projects:
+            other: 以下项目将进行切换：
+          submit: 应用
+          success:
+            other: 所选项目现在使用 %{type}。
+          target_label: 新类型或变体
           title: "%{type}：切换变体"
         type_not_found: 找不到所选类型。
         use_in_project: 在此项目中使用
@@ -6013,27 +6157,44 @@ zh-CN:
     status:
       button_edit: 编辑状态
     wizard:
-      create_artefact_storage_error: Failed to store artefact in file storage
-      create_artefact_work_package_error: Failed to create artefact work package
+      create_artefact_storage_error: 无法在文件存储中存储制品
+      create_artefact_work_package_error: 无法创建制品工作包
       no_custom_fields_html: 此项目没有为向导启用任何项目特性。请在<a href="%{link}">项目设置</a>中至少启用一个属性。
       no_help_text: 此特性未定义帮助文本。
       progress_label: "%{current}/%{total}"
       sections: 分区
       sidebar_content_title: 目录
-      success: Project attributes saved and artefact work package created successfully.
+      success: 已成功保存项目属性并创建制品工作包。
       title: 项目启动请求
   pwa:
     offline:
-      body: "%{app_title} reloads automatically as soon as your connection returns."
-      headline: You’re offline
-      headline_online: You’re back online
-      reloading: Reloading…
+      body: 连接恢复后，%{app_title} 会自动重新加载。
+      headline: 您当前处于离线状态
+      headline_online: 您已恢复在线状态
+      reloading: 正在重新加载…
       retry: 重试
-      retrying: Retrying…
-      status_checking: Checking your connection…
-      status_restored: Connection restored. Reloading…
-      status_still: Still offline. We’ll try again in a moment.
-      title: Offline
+      retrying: 正在重试…
+      status_checking: 正在检查您的连接…
+      status_restored: 连接已恢复。正在重新加载…
+      status_still: 仍处于离线状态。我们稍后将重试。
+      title: 离线
+    push:
+      all_read_title: 无未读通知
+      fallback_title: OpenProject 中的新活动
+      group_title:
+        other: "%{count} 条更新"
+      more_title:
+        other: 其他 %{count} 个工作包
+      reasons:
+        assigned: "%{actor} 指定了您"
+        commented: "%{actor} 发表了评论"
+        date_alert_due_date: 截止日期提醒
+        date_alert_start_date: 开始日期提醒
+        mentioned: "%{actor} 提到了您"
+        reminder: 提醒
+        responsible: "%{actor} 将您设为负责人"
+        shared: "%{actor} 与您共享了一个工作包"
+        updated: "%{actor} 进行了更新"
   queries:
     apply_filter: 应用预配置筛选器
     configure_view:
@@ -6047,21 +6208,21 @@ zh-CN:
           description: 按一个或多个排序标准对 %{plural} 进行排序。您将失去之前的排序。
           heading: 自动
     filter_summary:
-      between: "%{field} %{operator} %{lower} and %{upper}"
-      current_work_package: current work package
-      from: "%{field} is on or after %{date}"
+      between: "%{field} %{operator} %{lower} 和 %{upper} 之间"
+      current_work_package: 当前工作包
+      from: "%{field} 是在 %{date} 当天或之后"
       relative:
-        ago: "%{field} is %{duration} ago"
-        in: "%{field} is in %{duration}"
-        in_less_than: "%{field} is in less than %{duration}"
-        in_more_than: "%{field} is in more than %{duration}"
-        less_than_ago: "%{field} is less than %{duration} ago"
-        more_than_ago: "%{field} is more than %{duration} ago"
-      unavailable_filter: Unavailable filter
-      unavailable_value: Unavailable value
-      until: "%{field} is on or before %{date}"
-      with_values: "%{field} %{operator} %{values}"
-      without_values: "%{field} %{operator}"
+        ago: "%{field} 是在 %{duration}前"
+        in: "%{field} 是在 %{duration}后"
+        in_less_than: "%{field} 是在不到 %{duration}后"
+        in_more_than: "%{field} 是在超过 %{duration}后"
+        less_than_ago: "%{field} 是在不到 %{duration}前"
+        more_than_ago: "%{field} 是在超过 %{duration}前"
+      unavailable_filter: 不可用的筛选器
+      unavailable_value: 不可用的值
+      until: "%{field} 是在 %{date} 当天或之前"
+      with_values: "%{field} %{operator} %{values} "
+      without_values: "%{field} %{operator} "
   query:
     attribute_and_direction: "%{attribute} (%{direction})"
   query_fields:
@@ -6192,9 +6353,9 @@ zh-CN:
     delete_dialog:
       confirm: 确定要删除此角色吗？
       entry_projects:
-        other: "(Projects: %{projects})"
+        other: "（项目：%{projects}）"
       entry_projects_truncated:
-        other: "(Projects: %{projects} and %{count} others)"
+        other: "（项目：%{projects} 和其他 %{count} 个项目）"
       heading:
         other: 此角色仍指定给 %{count} 个成员：
       heading_unused: 确定要删除角色“%{name}”吗？
@@ -6331,7 +6492,7 @@ zh-CN:
   setting_default_projects_wiki: 默认为新项目启用 wiki 功能
   setting_diff_max_lines_displayed: 最大差异显示行数
   setting_disable_password_login: 禁用密码验证
-  setting_display_subprojects_work_packages: Display subprojects work packages in main projects by default
+  setting_display_subprojects_work_packages: 默认在主项目中显示子项目的工作包
   setting_duration_format: 持续时间格式
   setting_duration_format_days_and_hours: 天数和小时数
   setting_duration_format_hours_only: 仅限小时
@@ -6434,7 +6595,7 @@ zh-CN:
   setting_session_ttl: ''
   setting_session_ttl_enabled: 会话过期
   setting_session_ttl_hint: 当设置的值低于5时，其作用类似于禁用。
-  setting_show_work_package_attachments: 默认在文件选项卡中显示附件
+  setting_show_work_package_attachments: 默认在文件标签页中显示附件
   setting_smtp_address: SMTP 服务器
   setting_smtp_authentication: SMTP 身份验证
   setting_smtp_domain: SMTP HELO 域
@@ -6459,12 +6620,12 @@ zh-CN:
   setting_user_format: 用户名格式
   setting_users_deletable_by_admins: 可由管理员删除用户帐户
   setting_users_deletable_by_self: 允许用户删除其帐户
-  setting_web_push_enabled: Browser notifications
-  setting_web_push_enabled_caption: Lets users who installed OpenProject as a progressive web app receive operating system notifications when they have unread notifications in OpenProject.
-  setting_web_push_enabled_false: Do not allow browser notifications
-  setting_web_push_enabled_false_caption: Users are not able to enable browser notifications in their account settings even if they have the PWA installed
-  setting_web_push_enabled_true: Allow browser notifications
-  setting_web_push_enabled_true_caption: Users can enable browser notifications in their account settings if they have the PWA installed
+  setting_web_push_enabled: 浏览器通知
+  setting_web_push_enabled_caption: 让将 OpenProject 安装为渐进式 Web 应用的用户在 OpenProject 中有未读通知时接收操作系统通知。
+  setting_web_push_enabled_false: 不允许浏览器通知
+  setting_web_push_enabled_false_caption: 即使用户安装了 PWA，也无法在其帐户设置中启用浏览器通知
+  setting_web_push_enabled_true: 允许浏览器通知
+  setting_web_push_enabled_true_caption: 如果用户安装了 PWA，则可以在其帐户设置中启用浏览器通知
   setting_welcome_on_homescreen: 在主屏幕上显示欢迎信息
   setting_welcome_text: 欢迎块文本
   setting_welcome_title: 欢迎块标题
@@ -6505,7 +6666,7 @@ zh-CN:
         description_html: '选择防病毒扫描程序集成的运行模式。<br/> <ul> <li><strong>%{disabled_option}</strong>：不对上传的文件进行病毒扫描。</li> <li><strong>%{socket_option}</strong>：您已经在与 OpenProject 相同的服务器上设置了 ClamAV，并且扫描守护程序 clamd 正在后台运行。</li> <li><strong>%{host_option}</strong>：您正在将文件流式传输到外部病毒扫描主机。</li> </ul>
 
           '
-      remaining_quarantined_files_html: 'Virus scanning has been disabled. %{file_count} remain in quarantine. To review quarantined files, please visit this link: %{link}
+      remaining_quarantined_files_html: '病毒扫描已禁用。仍有 %{file_count} 个文件处于隔离中。要审查隔离的文件，请访问此链接：%{link}
 
         '
       remaining_rescanned_files: '病毒扫描已成功启用。之前上传的 %{file_count} 仍需扫描。此过程已在后台安排。扫描期间，文件仍可访问。
@@ -6516,7 +6677,7 @@ zh-CN:
         '
       title: 病毒扫描
     attachments:
-      attachment_max_size_env_caption: This value is set via environment variables and cannot be changed here. Edit environment variables directly to change it.
+      attachment_max_size_env_caption: 此值通过环境变量设置，无法在此处更改。请直接编辑环境变量以进行更改。
       show_work_package_attachments: '禁用此选项将会为新项目隐藏工作包文件标签上的附件列表。 工作包描述中的文件仍将上传到内部附件存储。
 
         '
@@ -6608,12 +6769,12 @@ zh-CN:
         confirmation_message: 基于此模板的新项目将无法再使用启动请求向导。项目经理和项目所有者需要在项目概览中手动配置和填写相关信息。
         heading: 是否禁用此项目启动请求？
         title: 禁用项目启动请求
-      header_description: 'OpenProject can generate a step-by-step wizard to help project managers fill out a project initiation request. You can choose which project attributes should be included and create a PDF artefact as a result.
+      header_description: 'OpenProject 可以生成分步向导，帮助项目经理填写项目启动请求。您可以选择应包含哪些项目属性，并最终生成 PDF 制品。
 
         '
       name:
-        artefact_name: Artefact name
-        artefact_name_caption: Choose the name for this artefact that your project management framework recommends.
+        artefact_name: 制品名称
+        artefact_name_caption: 为此制品选择您的项目管理框架推荐的名称。
         options:
           project_creation_wizard: 项目创建向导
           project_initiation_request: 项目启动请求
@@ -6633,8 +6794,8 @@ zh-CN:
           您提交了 **%{project_name}** 的项目启动请求。目前正在等待审查。
           请点击下方链接访问工作包以及您的请求。
         confirmation_email_text: 确认电子邮件文本
-        description: When a user submits a project initiation request, a new work package will be created with the request artefact attached as a PDF file. The settings below define the type, status and assignee for this new work package.
-        description_template: "**This work package was automatically created upon completion of the %{wizard_name} workflow.** A PDF artefact containing all submitted information has been generated and attached to this work package for reference and audit purposes. If you need to update or re-run the initiation steps, you can reopen the wizard at any time by using the link below:\n"
+        description: 当用户提交项目启动请求时，将创建一个新的工作包，并将请求制品作为 PDF 文件附加。以下设置定义了此新工作包的类型、状态和受让人。
+        description_template: "**此工作包是在完成 %{wizard_name} 工作流程后自动创建的。** 系统已生成包含所有已提交信息的 PDF 制品，并将其附加到此工作包以供参考和审计。 如果您需要更新或重新运行启动步骤，可以随时使用以下链接重新打开向导：\n"
         send_confirmation_email: 向提交项目启动请求的用户发送确认电子邮件
         status_when_submitted: 提交时的状态
         status_when_submitted_caption: 提交请求后，生成的工作包将转入的状态。
@@ -6642,7 +6803,7 @@ zh-CN:
         work_package_comment_caption: 在上方选择的受理人将在备注中被自动提及。
         work_package_comment_default: "**%{project_name}** 的项目启动请求已提交，正在等待审查。"
         work_package_type: 工作包类型
-        work_package_type_caption: The work package type that should be used to store the completed artefact.
+        work_package_type_caption: 应用于存储已完成制品的工作包类型。
       wizard_status_button:
         project_creation_wizard: 打开项目创建向导
         project_initiation_request: 打开项目启动请求
@@ -6683,7 +6844,7 @@ zh-CN:
         label_built_in_attribute_actions: 内置特性操作
       custom_field_row_component:
         label_user_custom_field_actions: 用户特性操作
-      label_move_to_section: Move to %{name}
+      label_move_to_section: 移至 %{name}
       show_component:
         label_add_attribute: 添加用户特性
         label_edit_section: 编辑标题
@@ -6720,7 +6881,7 @@ zh-CN:
       section_work_week: 工作周
   sharing:
     count:
-      one: "%{count} user"
+      one: "%{count} 个用户"
       other: "%{count} 个用户"
       zero: 0 个用户
     denied: 您没有权限共享 %{entities}。
@@ -6798,13 +6959,13 @@ zh-CN:
     edit:
       captions:
         category:
-          closed: Work that has been completed.
-          in_progress: Work that is actively being worked on.
-          to_do: Work that has not yet started.
+          closed: 已完成的工作。
+          in_progress: 正在进行中的工作。
+          to_do: 尚未开始的工作。
       status_color_text: |
         单击可以分配或更改此状态的颜色。
         颜色显示在状态按钮中，可用于突出显示表中的工作包。
-      status_default_text: 新工作包默认状态不能为只读。
+      status_default_text: 新建工作包默认设为此状态。它们不能为只读状态。
       status_excluded_from_totals_text: |-
         选中此选项可将具有此状态的工作包排除在层次结构中的 "工时"、
         "剩余工时 "和 "完成百分比 "总数之外。
@@ -6817,8 +6978,8 @@ zh-CN:
         <br>
         <strong>注</strong>：继承值（例如，来自子级或关系的值）仍然适用。
       used_by_workflows:
-        other: This status is used by %{count} workflows.
-      view_workflows_button: View workflows
+        other: 此状态被 %{count} 个工作流程使用。
+      view_workflows_button: 查看工作流程
     index:
       could_not_be_moved: 无法移动状态。
       headers:
@@ -6829,7 +6990,7 @@ zh-CN:
       no_results_title_text: 目前没有工作包状态。
       status_actions: 状态操作
       workflows_count:
-        other: "%{count} workflows"
+        other: "%{count} 个工作流程"
   support:
     array:
       sentence_connector: 和
@@ -6867,7 +7028,7 @@ zh-CN:
   text_custom_export_logo_instructions: '这是在 PDF 导出文件中显示的徽标。它需要为 PNG 或 JPEG 图像文件。建议使用带有透明或白色背景的黑色或彩色徽标。
 
     '
-  text_custom_favicon_instructions: '这是显示在浏览器窗口/选项卡中页面标题旁边的小图标。它是具有透明背景，大小为 32x32 像素的正方形 PNG 图像文件。
+  text_custom_favicon_instructions: '这是显示在浏览器窗口/标签页中页面标题旁边的小图标。它是具有透明背景，大小为 32x32 像素的正方形 PNG 图像文件。
 
     '
   text_custom_field_hint_activate_per_project: '使用自定义字段时：请记住，还需要按项目激活自定义字段。
@@ -6899,7 +7060,7 @@ zh-CN:
     '
   text_form_configuration_required_attribute: 属性是非常需要的，因此一直都会显示。
   text_formatting:
-    image_link: 'Image: %{name}'
+    image_link: 图像：%{name}
     markdown: Markdown
     plain: 纯文本
   text_git_repo_example: 一个裸的和本地的存储库例如： /gitrepo, c:\gitrepo)
@@ -6927,7 +7088,7 @@ zh-CN:
   text_length_between: 长度介于 %{min} 和 %{max} 个字符。
   text_line_separated: 允许有多个值 （每行一个值）。
   text_load_default_configuration: 加载默认配置
-  text_markdown_login_required: Log in or send an X-OpenProject-API-Key header to read this document.
+  text_markdown_login_required: 请登录或发送 X-OpenProject-API-Key 标头以阅读此文档。
   text_no_access_tokens_configurable: 没有可配置的访问令牌。
   text_no_configuration_data: |-
     角色、类型、工作包状态和工作流尚未配置。
@@ -7003,8 +7164,8 @@ zh-CN:
       short: "%d %b %H:%M"
       time: "%I:%M %p"
     pm: 下午
-    relative_ago: "%{time} ago"
-    relative_at: "%{relative} at %{time}"
+    relative_ago: "%{time}前"
+    relative_at: "%{relative} %{time} "
     with_utc_offset: "%{time} (UTC%{offset})"
   timeframe:
     end: 到
@@ -7038,25 +7199,25 @@ zh-CN:
   types:
     aspect_descriptions:
       defaults:
-        type: Set the template description text for this type and choose whether subjects are written by users or generated automatically.
-        variant: Set the template description text for this variant and choose whether subjects are written by users or generated automatically.
+        type: 设置此类型的模板描述文本，并选择主题是由用户编写还是自动生成。
+        variant: 设置此变体的模板描述文本，并选择主题是由用户编写还是自动生成。
       details:
-        type: Set the basic properties of this type, like its name, color and how it appears in projects. Project members always see this name, even when their project uses a variant.
-        variant: Name this variant so admins can tell it apart from other variants. Project members don't see this name, they see the name of the parent type.
+        type: 设置此类型的基本属性，如名称、颜色以及在项目中的显示方式。项目成员始终会看到此名称，即使其项目使用变体也是如此。
+        variant: 为此变体命名，以便管理员将其与其他变体区分开来。项目成员不会看到此名称，他们看到的是父类型的名称。
       form_configuration:
         existing:
-          type: These are the fields project members see when creating or editing a work package of this type. You can choose to deactivate fields you would like to hide.
-          variant: These are the fields project members see when creating or editing a work package of this variant. You can choose to deactivate fields you would like to hide.
+          type: 这些是项目成员在创建或编辑此类型的工作包时看到的字段。您可以选择停用想要隐藏的字段。
+          variant: 这些是项目成员在创建或编辑此变体的工作包时看到的字段。您可以选择停用想要隐藏的字段。
         new:
-          type: These are the fields project members see when creating or editing a work package of this type. Arrange and group them in any order you like.
-          variant: These are the fields project members see when creating or editing a work package of this variant. Arrange and group them in any order you like.
-      pdf: Choose which PDF templates are available when generating the PDF of work packages that use these settings. Each template defines the layout and which attributes appear in the PDF. The first template in the list is the default.
-      project_attributes: Choose which project attributes appear in work packages. Project members with permission can view and edit them in the work package's Project attributes tab.
+          type: 这些是项目成员在创建或编辑此类型工作包时看到的字段。您可以选择停用想要隐藏的字段。
+          variant: 这些是项目成员在创建或编辑此变体工作包时看到的字段。您可以选择停用想要隐藏的字段。
+      pdf: 选择生成使用这些设置的工作包的 PDF 时可用的 PDF 模板。每个模板定义了布局以及在 PDF 中显示的特性。列表中的第一个模板为默认模板。
+      project_attributes: 选择在工作包中显示的项目特性。有权限的项目成员可以在工作包的“项目特性”标签页中查看和编辑这些特性。
       projects:
-        type: Choose the projects in which this type should be available.
-        variant: Choose the projects in which this variant should be available. In these projects, the variant's settings replace those of its parent type.
-      variants: See all variants of this type, including those created by project admins within their projects.
-      workflows: Define which status changes each role can make in work packages of this type. Workflows can be shared across types and variants.
+        type: 选择此类型适用的项目。
+        variant: 选择此变体适用的项目。在这些项目中，变体的设置将替换其父类型的设置。
+      variants: 查看此类型的所有变体，包括项目管理员在其项目内创建的变体。
+      workflows: 定义每个角色在此类型的工作包中可以进行的状态更改。工作流可以在类型和变体之间共享。
     comparison:
       action: 比较变体
       blankslate:
@@ -7067,7 +7228,7 @@ zh-CN:
         duplicate: 可能重复
         duplicate_of: 配置方式与 %{names} 完全相同
         duplicate_of_more:
-          other: "%{names} and %{count} more"
+          other: "%{names} 和其他 %{count} 个"
         parent_type: 父类型
         same_as_type: 与父类型相同
       rows:
@@ -7107,30 +7268,31 @@ zh-CN:
       placeholder_description: 此步骤即将推出。
       progress_label: 第 %{number} 步，共 %{total} 步
       start:
-        next_heading: What happens next?
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
+        next_heading: 接下来会发生什么？
         submit: 开始
         type:
           heading: 创建新的类型
-          lead_html: You are about to create a new work package type in your instance. A type is a kind of work package, such as a Bug, Task or Milestone, with its own form, workflow and settings.
-          next_steps: You will configure your type in the next steps, choosing the settings that best fit your needs. Once the type exists, you can create variants of it to adapt individual settings without creating another type.
-          objects_description: Form and workflows are standalone objects that can be shared across multiple types and variants. You can select an existing one, create a new one from a copy, or start from scratch.
-          objects_title: Objects
-          options_heading: Settings and objects
-          options_intro: A type is made up of two kinds of building blocks.
-          settings_description: Details, defaults, project attributes, projects and PDF export belong to the type itself. You configure them directly for this type.
+          lead_html: 您即将在您的实例中创建一个新的工作包类型。类型是工作包的一种分类（例如，Bug、任务或里程碑），拥有自己的表单、工作流和设置。
+          next_steps: 在接下来的步骤中，您将配置您的类型，选择最符合您需求的设置。类型创建后，您可以创建它的变体以调整个别设置，而无需创建另一个类型。
+          objects_description: 表单和工作流是独立的对象，可以在多个类型和变体之间共享。您可以选择现有的表单和工作流、基于副本新建，也可以从头开始构建。
+          objects_title: 对象
+          options_heading: 设置和对象
+          options_intro: 类型由两种基本要素组成。
+          settings_description: 详细信息、默认设置、项目特性、项目和 PDF 导出属于类型本身。您可以直接为此类型进行这些配置。
           settings_title: 设置
         variant:
-          heading: Create a new variant
-          inherit_description: The variant uses the parent type's settings. Any changes to the parent type are automatically reflected in the variant.
-          inherit_title: Use the same settings as the type
-          lead_html: You are about to create a new variant of <b>%{type_name}</b> in your instance. A variant is an alternative version of a work package type. It starts with the configuration of the original type and lets you adapt individual settings without creating an entirely new type.
-          manual_description: Start with a copy of the parent type's current settings and customize them independently, or start from scratch. Changes to the parent type will not affect this configuration.
+          heading: 创建新变体
+          inherit_description: 变体使用父类型的设置。对父类型进行的任何更改都会自动反映在变体中。
+          inherit_title: 使用与类型相同的设置
+          lead_html: 您即将在您的实例中创建 <b>%{type_name}</b> 的新变体。变体是工作包类型的替代版本。它从原始类型的配置开始，您可以调整个别设置，而无需创建全新的类型。
+          manual_description: 从父类型当前设置的副本开始，并单独进行自定义，或者从头开始构建。对父类型进行的更改不会影响此配置。
           manual_title: 手动配置
-          next_steps: You will configure your variant in the next steps, choosing the settings that best fit your needs.
-          objects_description: Workflows and forms are standalone objects that can be shared across multiple types and variants. You can select an existing workflow or form, create a new one from a copy, or start from scratch.
-          objects_heading: Reuse workflow and form objects
-          options_heading: Reuse or customize settings
-          options_intro: For most settings, you can choose whether to use the parent type's configuration or configure it independently. Form and workflows are handled separately below.
+          next_steps: 在接下来的步骤中，您将配置您的变体，选择最符合您需求的设置。
+          objects_description: 工作流和表单是独立的对象，可以在多个类型和变体之间共享。您可以选择现有的工作流或表单、基于副本新建，也可以从头开始构建。
+          objects_heading: 重复使用工作流和表单对象
+          options_heading: 重复使用或自定义设置
+          options_intro: 对于大多数设置，您可以选择使用父类型的配置或单独进行配置。表单和工作流在下方单独处理。
       steps:
         defaults: 默认值
         details: 详细信息
@@ -7149,9 +7311,9 @@ zh-CN:
           label: 自动生成的主题
         description:
           caption:
-            type: This text is included by default in the description of every new work package of this type.
-            variant: This text is included by default in the description of every new work package of this variant.
-          label: Description template
+            type: 此文本默认包含在此类型的每个新工作包的描述中。
+            variant: 此文本默认包含在此变体的每个新工作包的描述中。
+          label: 描述模板
         manually_editable_subjects:
           caption: 用户可以不受限制地手动输入和编辑工作包主题。
           label: 可手动编辑的主题
@@ -7168,7 +7330,7 @@ zh-CN:
           label_with_context: "%{attribute_context}：%{attribute_label}"
       details:
         allow_project_variants_caption: 对于拥有变体管理权限的项目管理员，可以在项目内扩展或修改此类型。
-        description_caption: Add context or hints. Shown to administrators in the types and variants list.
+        description_caption: 添加上下文或提示。以类型和变体列表形式向管理员显示。
         inherited_from_type_html: 继承自类型 <b>%{type}</b>。
         tab: 详细信息
         type_color_text: 所选颜色可用于在甘特图或工作包表中区分不同类型。因此，建议使用浓烈的颜色。
@@ -7181,13 +7343,13 @@ zh-CN:
           file_link:
             caption: 生成的 PDF 会上传至项目的自动管理的 Nextcloud 存储空间，并与该工作包相关联。没有此类存储空间的项目中的工作包将被跳过。
             label: 将文件上传到外部文件存储空间，并将文件链接添加到工作包
-          intro: Automatically generate a PDF artefact of a work package of this type whenever its status changes.
-          invalid_mode: Invalid artefact export mode.
-          label: Automatic artefact export
+          intro: 每当此类型工作包的状态发生更改时，自动生成其 PDF 工件。
+          invalid_mode: 工件导出模式无效。
+          label: 自动导出工件
           off_mode:
             caption: 不会自动生成 PDF。
             label: 关闭
-          section_title: Automatic artefact export
+          section_title: 自动导出工件
           unavailable: 不可用，未配置自动管理的 Nextcloud 存储空间
         pdf_export_templates:
           actions:
@@ -7212,10 +7374,11 @@ zh-CN:
         confirm_reset: 确定要重置表单吗？
         custom_field: 自定义字段
         defaults_not_generated:
-          already_configured: This form already has groups or attributes.
+          already_configured: 此表单已包含组或特性。
         delete_group: 删除小节
         drag_to_activate: 从此处拖动字段，以将其激活
         drag_to_reorder: 拖动以重新排序
+        edit_custom_field: 编辑自定义字段
         edit_query: 编辑查询
         empty_group_hint: 将特性拖动到此处
         exclusions:
@@ -7228,43 +7391,44 @@ zh-CN:
         invalid_attribute_groups: 表单有效负载无效。
         invalid_query: 嵌入式查询配置无效。
         label_group: 小节
-        move_failed: The move could not be saved. Please reload the page and try again.
+        move_failed: 无法保存移动操作。请重新加载页面并重试。
         no_inactive_attributes: 没有停用的特性
         not_found: 找不到请求的表单条目。
         query_group_label: 相关的工作包表
         query_summary:
           baseline:
-            between: Changes between %{from} and %{to}
-            since: Changes since %{time}
-          unavailable: Configuration unavailable
+            between: "%{from} 与 %{to} 之间的更改"
+            since: 自 %{time} 以来的更改
+          unavailable: 配置不可用
         remove_attribute: 从小节中移除
         rename_group: 重命名小节
         required:
           already_required_globally: 此自定义字段对所有类型为必选项。
-          for_variant: Required for this type
+          excluded: 在将此自定义字段设为此类型的必填项之前，请先将其启用。
+          for_variant: 此类型的必填项
           globally: 必选
           globally_hint: 在自定义字段上更改此项
-          mark: Require for this type
+          mark: 此类型必填
           not_a_custom_field: 对于单一类型，仅可将自定义字段设为必选。
-          unmark: Do not require for this type
+          unmark: 非此类型必填
         reset_description: '此操作会将特性重置为其默认群组，并禁用所有自定义字段。
 
           '
         reset_title: 重置表单
         reset_to_defaults: 重置表单
         row_actions: 行操作
-        save_failed: The change could not be saved. Please reload the page and try again.
+        save_failed: 无法保存更改。请重新加载页面并重试。
         tab: 表单
         untitled_group: 无标题群组
       overview:
-        caption: Variants can either use settings from the original type or you can manually configure them to be different. This table shows you where the configuration for each setting comes from.
+        caption: 变体可以使用原始类型的设置，您也可以将其手动配置为其他设置。此表向您显示每项设置的配置来源。
         configuration_mode: 配置模式
         mode:
           always_manual: 始终手动
-          inheriting_from_html: Using the same as type (%{source_name})
+          inheriting_from_html: 使用与类型 (%{source_name}) 相同的设置
           manual: 手动配置
-          using_form_html: Using form %{name}
-          using_workflow_html: Using workflow %{name}
+          using_form_html: 正在使用表单 %{name}
+          using_workflow_html: 正在使用工作流 %{name}
         settings: 设置
         tab: 概览
       project_attributes:
@@ -7282,26 +7446,34 @@ zh-CN:
           attribute_label: 继承 %{attribute}
         filter: 按分区或名称搜索
         tab: 项目特性
-      project_specific_variant_suffix: "(Project-specific variant)"
+      project_specific_variant_suffix: "（项目特定变体）"
       projects:
         actions:
-          confirm_remove: 是否从 %{project} 中移除类型“%{type}”？
-          remove_from_project: 从项目中移除
+          remove_from_project: 从此项目中移除类型
+          remove_from_projects: 从这些项目中移除类型
           switch_variant: 切换变体
         add_dialog:
           no_projects_selected: 请至少选择一个项目。
           search_placeholder: 搜索项目
+        bulk_remove:
+          confirmation:
+            other: 我了解此类型在所选项目中将不再可用
+          description:
+            other: 此类型在以下项目中将不再可用，仍包含此类型工作包的项目将保留该类型。
+          submit: 移除
+          title:
+            other: 从这些项目中移除类型 '%{type}'？
         disable_all: 对所有项目禁用
         empty_state:
           description: 添加一个项目以在其中使用此配置。
           no_results: 没有匹配的项目。
-          title: Not used in any project yet
+          title: 尚未在任何项目中使用
         enable_all: 对所有项目启用
         switch_dialog:
-          description: The following projects already use other variants for %{type}. Are you sure you want to replace them with "%{variant}"? This will affect forms and workflows in all of these projects.
-          title: Replace variants?
+          description: 以下项目已为“%{type}”使用其他变体。确定要将它们替换为“%{variant}”吗？这将影响所有这些项目中的表单和工作流。
+          title: 是否替换变体？
         tab: 项目
-        variant_column: Variant or type
+        variant_column: 变体或类型
       reuse_mode:
         copy:
           confirm_dialog:
@@ -7318,6 +7490,7 @@ zh-CN:
           success: 配置已复制。
         exclusions:
           not_inherited: 此配置不是继承而来，因此无需排除任何内容。请直接编辑该配置。
+          required: 必填自定义字段无法关闭。
           unknown_aspect: 未知的配置分区“%{aspect}”。
         inherited:
           configure_manually: 手动配置
@@ -7334,9 +7507,9 @@ zh-CN:
             submit: 切换
             title: 继承自其他类型
           invalid_source: 无法从所选类型继承该配置。请选择其他源类型。
-          mode_description: This variant will use the same settings as the type ([%{source_name}](source_url)). Any changes there will automatically reflect here.
-          mode_description_unlinked: This variant will use the same settings as the type. Any changes there will automatically reflect here.
-          mode_label: Use the same settings as the type
+          mode_description: 此变体将使用与类型 ([%{source_name}](source_url)) 相同的设置。在该处进行的任何更改都会自动反映在此处。
+          mode_description_unlinked: 此变体将使用与类型相同的设置。在该处进行的任何更改都会自动反映在此处。
+          mode_label: 使用与类型相同的设置
           success: 配置模式已切换。
           title: 已继承配置
         manual:
@@ -7349,24 +7522,24 @@ zh-CN:
           dialog:
             submit: 切换
             title: 手动配置
-          inherit_from_type: Inherit from parent
+          inherit_from_type: 从父级继承
           invalid_mode: 所选模式对此配置不可用。请选择其他模式。
-          mode_description: Manually configure this page. Changes to the parent type will no longer affect it.
-          mode_label: Configure this page manually
+          mode_description: 手动配置此页面。对父类型进行的更改将不再影响此页面。
+          mode_label: 手动配置此页面
           modes:
             copy:
-              caption: Start with a one-time copy of the settings of the parent type.
-              label: Copy existing settings
+              caption: 从父类型设置的一次性副本开始。
+              label: 复制现有设置
             default:
               caption: 对新类型使用默认设置。
               label: 默认设置
             empty:
               caption: 以空白配置为起点，从头开始设置所有内容。
-              label: Start from scratch
+              label: 从头开始构建
           success: 配置模式已切换。
           title: 手动配置
         parent_suffix: "（父项）"
-      variant_suffix: "(Variant)"
+      variant_suffix: "（变体）"
       variants:
         blankslate:
           description_html: '您可以创建变体，为不同项目提供此类型的不同版本。<br>每个变体均可以针对默认模板、自定义字段、工作流和偏好设置执行继承、复制操作，也可以拥有自己的自定义配置。
@@ -7375,15 +7548,15 @@ zh-CN:
           title: 此类型不存在变体
         created_by_migration_filter:
           all: 所有
-          migrated: Migrated
+          migrated: 已迁移
         created_in_html: 在 %{project} 中创建
         delete:
           description: ‌在删除此变体前，使用此变体的所有项目将切换至您在下方选择的变体。
           title: 删除 %{name}
           unused:
-            description: The variant will be deleted permanently. This action cannot be undone.
-            heading: Delete variant '%{name}'?
-            title: Delete variant
+            description: 该变体将被永久删除。此操作无法撤销。
+            heading: 删除变体“%{name}”？
+            title: 删除变体
         filter: 按文本筛选
         filter_no_results: 没有任何变体匹配此筛选条件
         global_section:
@@ -7408,7 +7581,7 @@ zh-CN:
         confirm: 转换
         text: 使用此名称的全局变体已存在。请使用其他名称。
         title: 为此变体选择其他名称
-      created_by_migration: Migrated
+      created_by_migration: 已迁移
       delete:
         description: 此类型将永久删除。此操作无法撤消。
         description_with_variants: 此类型及其所有变体将永久删除。此操作无法撤消。
@@ -7416,18 +7589,18 @@ zh-CN:
         projects:
           other: 此类型将从 %{count} 个项目中移除：
         title: 删除类型
-      description: 'Create and configure different work package types. Each type has its own default template and a set of custom fields, a workflow and other settings. If you need project-specific configurations, you can also create slightly different variants for each type according to the needs of each project.
+      description: '创建并配置不同的工作包类型。每种类型都有自己的默认模板、一组自定义字段、工作流和其他设置。如果您需要项目特定的配置，还可以根据每个项目的需求为每种类型创建略有不同的变体。
 
         '
       duplicate_name: "%{name} 的副本"
       duplicate_notice: "%{name} 重复。"
       enabled_in_new_projects: 在新项目中有效
-      filter: Filter by name
-      filter_no_results: No types match this filter
+      filter: 按名称筛选
+      filter_no_results: 没有与此筛选条件匹配的类型
       make_default: 在新项目中激活
       make_default_notice: "%{name} 现已在新项目中激活。"
       migrated_variants_banner:
-        text: 'Some variants were automatically created during migration to preserve project-specific custom field configurations, as part of 18.0. They are marked as "%{label}". To remove them, make the affected projects use a different variant or type, then delete the migrated variant. [Learn more about variants](docs_url).
+        text: '在迁移期间自动创建了一些变体，以保留项目特定的自定义字段配置，它们是版本 18.0 的一部分。这些配置被标记为“%{label}”。要移除它们，请让受影响的项目使用其他变体或类型，然后删除已迁移的变体。[详细了解变体](docs_url)。
 
           '
       no_results_content_text: 创建新的类型
@@ -7439,17 +7612,17 @@ zh-CN:
       type_label: 类型
       variant_label: 变体
     migration:
-      variant_name: "%{type} without %{fields}"
+      variant_name: 不含 %{fields} 的“%{type}”
       variant_name_truncated:
-        other: "%{type} without %{fields} and %{count} more fields"
+        other: 不含 %{fields} 和其他 %{count} 个字段的“%{type}”
     milestone_indicator: 里程碑
     patterns:
       formats:
-        hierarchy_default: Default (label and short)
-        hierarchy_label: Label only
-        hierarchy_short: Short only
-        weighted_item_list_default: Default (label and weight)
-        weighted_item_list_weight: Weight only
+        hierarchy_default: 默认（标签和简称）
+        hierarchy_label: 仅标签
+        hierarchy_short: 仅简称
+        weighted_item_list_default: 默认（标签和权重）
+        weighted_item_list_weight: 仅权重
   unsupported_browser:
     close_warning: 请忽略这个警告。
     message: 此页面可能会发生运行错误和不良用户体验。
@@ -7564,11 +7737,12 @@ zh-CN:
     sessions:
       browser: 浏览器
       browser_session: "(浏览器会话）"
+      browser_with_version: "%{name}（版本 %{version}）"
       current: 当前（本设备）
       deletion_warning: 确定要撤销此会话吗？您将在此设备上退出登录。
       device: 设备 / 操作系统
       expires: 过期
-      instructions: You are logged in to your account through the following devices. Revoke sessions that you do not recognize or from devices you do not control.
+      instructions: 您已通过以下设备登录您的帐户。请撤消您无法识别的会话或来自不受您控制的设备的会话。
       last_connection: 最后连接
       may_not_delete_current: 您不能删除当前会话。
       session_name: "%{os_name} 上的 %{browser_name} %{browser_version}"
@@ -7807,7 +7981,7 @@ zh-CN:
       requires_description: 将相关工作包标记为该工作包的需求
   work_packages:
     assign_to_me:
-      success: "%{work_package} is now assigned to you."
+      success: "%{work_package} 现已指派给您。"
     bulk:
       copy_failed: 无法复制工作包。
       could_not_be_deleted: 以下工作包无法删除：
@@ -7845,6 +8019,10 @@ zh-CN:
         other: 由于缺乏必要的权限，您无法删除 %{count} 个后代。这些后代将被保留，但其中的任何层级关系都将被移除。
       undeletable_descendants_warning_html:
         other: 由于在 %{projects} 中缺乏必要的权限，您无法删除 %{count} 个后代。这些后代将被保留，但其中的任何层级关系都将被移除。
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -7910,136 +8088,136 @@ zh-CN:
       undeletable_descendants_warning_html:
         other: 由于在 %{projects} 中缺乏必要的权限，您无法删除 %{count} 个后代。这些后代将被保留，但其中的任何层级关系都将被移除。
     import:
-      check_file: Check file
-      checking_file: Checking %{filename}
+      check_file: 检查文件
+      checking_file: 正在检查 %{filename}
       clear: 清除
       csv:
         file:
-          empty: This file is empty.
-          expired: This file is no longer available. Upload it again.
-          expired_named: "%{filename} is no longer available. A checked file is kept for a few hours, so this one has to be uploaded again. It is checked once more before anything is created."
-          invalid_encoding: Line %{line} contains bytes that are not valid UTF-8 or UTF-16. Save the file again as CSV (UTF-8/UTF-16) and upload that file instead.
-          malformed: This file could not be read as CSV. Line %{line} opens a quote that is never closed.
-          missing: Choose a CSV file to upload.
-          no_rows: This file has column headers but no lines underneath them.
-          too_large: This file is %{size}. The largest file this instance accepts is %{limit}. Split the lines across several files, or ask an administrator to raise the limit.
-          too_large_before_upload: This file is larger than the %{limit} this instance accepts. Split the lines across several files, or ask an administrator to raise the limit.
-          too_many_rows: This file has more lines than can be imported at once. The most is %{limit}.
+          empty: 此文件为空。
+          expired: 此文件已不再可用。请重新上传。
+          expired_named: "%{filename} 已不再可用。已检查的文件仅保留几个小时，因此必须重新上传此文件。在创建任何内容之前，系统会再次对其进行检查。"
+          invalid_encoding: 第 %{line} 行包含无效的 UTF-8 或 UTF-16 字节。请将文件重新保存为 CSV (UTF-8/UTF-16)，然后改为上传该文件。
+          malformed: 此文件无法作为 CSV 读取。第 %{line} 行有一个未闭合的引号。
+          missing: 选择要上传的 CSV 文件。
+          no_rows: 此文件只有列标题，下方没有数据行。
+          too_large: 此文件大小为 %{size}。此实例接受的最大文件大小为 %{limit}。请将各行拆分到多个文件中，或请管理员提高上限。
+          too_large_before_upload: 此文件大于此实例接受的 %{limit} 的上限。请将各行拆分到多个文件中，或请管理员提高上限。
+          too_many_rows: 此文件包含的行数超过了单次可导入的数量。最多可导入 %{limit} 行。
         format:
-          unknown: This is not a UTF-8/UTF-16 CSV file. If it came from a spreadsheet, save it again as CSV (UTF-8/UTF-16) and upload that file instead.
-          wrong_encoding: This file is %{encoding} encoded, not UTF-8 or UTF-16. Choose the CSV UTF-8/UTF-16 format when saving, then upload it again.
+          unknown: 这不是 UTF-8/UTF-16 编码的 CSV 文件。如果它来自电子表格，请将其重新保存为 CSV (UTF-8/UTF-16)，然后改为上传该文件。
+          wrong_encoding: 此文件采用 %{encoding} 编码，而非 UTF-8 或 UTF-16。保存时请选择 CSV UTF-8/UTF-16 格式，然后重新上传。
         header:
-          ambiguous: and %{other} both mean %{attribute}. Keep one of them.
-          duplicate: appears more than once. Keep one of them.
-          status_based: cannot be imported while progress is calculated from the status. An administrator changes this under Administration, Work packages, Progress tracking.
-          unknown: cannot be imported.
-          unknown_with_suggestion: cannot be imported. Did you mean %{suggestion}?
-          unnamed: This column has no name. Name it or remove the column.
+          ambiguous: 和 %{other} 均表示 %{attribute}。请仅保留其中一个。
+          duplicate: 出现了不止一次。请保留其中一个。
+          status_based: 在根据状态计算进度时无法导入。管理员可以在“管理 -> 工作包 -> 进度跟踪”下更改此设置。
+          unknown: 无法导入。
+          unknown_with_suggestion: 无法导入。您是指“%{suggestion}”吗？
+          unnamed: 此列没有名称。请为其命名或移除该列。
         job:
-          checking: Checking the file
-          importing: Importing the file
+          checking: 正在检查文件
+          importing: 正在导入文件
         row:
-          created_after_updated: must not be later than the value in Updated on.
-          fractional_percentage: must be a whole number of percent, for example 50.
-          future_timestamp: must not be in the future.
-          invalid_date: must be a date written as YYYY-MM-DD.
-          invalid_timestamp: must be a date and time written as YYYY-MM-DDTHH:MM:SSZ.
-          not_created: could not be created, and no reason was reported.
-          too_many_cells: has %{count} cells but the header has %{expected}. A value containing the separator has to be quoted.
+          created_after_updated: 不得晚于“更新日期”中的值。
+          fractional_percentage: 必须是整数百分比，例如 50。
+          future_timestamp: 不得是未来的时间。
+          invalid_date: 必须是格式为 YYYY-MM-DD 的日期。
+          invalid_timestamp: 必须是格式为 YYYY-MM-DDTHH:MM:SSZ 的日期和时间。
+          not_created: 无法创建，且未报告原因。
+          too_many_cells: 有 %{count} 个单元格，但标题有 %{expected} 个。包含分隔符的值必须用引号括起来。
           unknown: 不存在。
-          unknown_in_project: does not exist in this project.
-          unknown_user: does not match a user. Use the email address the user signs in with.
+          unknown_in_project: 在此项目中不存在。
+          unknown_user: 不与任何用户匹配。请使用该用户登录时使用的电子邮件地址。
         template:
           example_category: 文档
           example_version: '1.0'
           examples:
             one:
-              description: Explain what the new page has to do.
-              subject: Write the documentation
+              description: 解释新页面必须执行的操作。
+              subject: 编写文档
             two:
-              description: The error appears after a failed password reset.
-              subject: Fix the login error
-        view_name: CSV import on %{datetime}
-      download_template: Download the template
-      drop_or_click: Drop a CSV file here or click to select one.
-      dry_run_caption: Every line is validated and reported, but nothing is created. Recommended for a file you have not imported before.
-      dry_run_label: Check the file first, without importing
-      file_label: CSV file
+              description: 密码重置失败后出现该错误。
+              subject: 修正登录错误
+        view_name: "%{datetime} 导入 CSV"
+      download_template: 下载模板
+      drop_or_click: 将 CSV 文件拖放到此处，或点击以选择一个文件。
+      dry_run_caption: 每一行都会经过验证并生成报告，但不会创建任何内容。建议为以前未导入过的文件使用此选项。
+      dry_run_label: 先检查文件，暂不导入
+      file_label: CSV 文件
       guidance:
-        column_reference: Find more here
-        columns_html: "%{link} containing the correct column headers needed for the import to succeed and fill it with the work package data."
-        limits_html: The CSV file imported must be exported in UTF-8/UTF-16 with a limit of %{lines} lines and a size of %{size}.
-        names_html: The column headers and values inside each work package attribute must match existing values. User attributes must match an existing email address. %{link}
-        title: Before you start
-      import_file: Import file
-      importing_file: Importing %{filename}
-      intro: Create many work packages at once from a CSV file. Existing work packages are not changed.
-      menu_title: Work packages importer
+        column_reference: 点击此处了解更多
+        columns_html: "%{link}，其中包含成功导入所需的正确列标题，并在其中填入工作包数据。"
+        limits_html: 导入的 CSV 文件必须以 UTF-8/UTF-16 格式导出，行数上限为 %{lines}，大小不得超过 %{size}。
+        names_html: 列标题和每个工作包特性内的值必须与现有值匹配。用户特性必须与现有的电子邮件地址匹配。%{link}
+        title: 开始之前
+      import_file: 导入文件
+      importing_file: 正在导入 %{filename}
+      intro: 基于 CSV 文件一次性创建多个工作包。现有工作包不会更改。
+      menu_title: 工作包导入器
       report:
         announcement:
-          checked: The file has been checked. The report is below.
-          file_rejected: The file was not imported. The report says what is wrong with its column headers.
-          imported: The import has finished. The report is below.
-          rows_rejected: Nothing was imported. The report lists the problems.
+          checked: 文件已检查完毕。报告如下。
+          file_rejected: 文件未导入。报告指出了其列标题存在的问题。
+          imported: 导入已完成。报告如下。
+          rows_rejected: 未导入任何内容。报告列出了存在的问题。
         checked:
-          heading: Ready to import
-          import: Import %{work_packages}
-          kept: The checked file is kept for a few hours, so importing it does not need a second upload.
-          text: Nothing has been created yet. Review the summary below, then import.
+          heading: 准备导入
+          import: 导入 %{work_packages}
+          kept: 已检查的文件会保留几个小时，因此导入时无需再次上传。
+          text: 尚未创建任何内容。请查看下方的摘要，然后进行导入。
           title:
-            other: "%{count} lines checked, no problems found"
-        download_problems: Download as CSV
+            other: 已检查 %{count} 行，未发现问题
+        download_problems: 下载为 CSV
         file_rejected:
-          heading: Header line
-          line: line 1 of %{filename}
-          nothing: Nothing was imported. Correct the file and upload it again.
-          text: Correct the headers in the file and upload it again.
-          title: The column headers could not be read
+          heading: 标题行
+          line: "%{filename} 的第 1 行"
+          nothing: 未导入任何内容。请更正文件并重新上传。
+          text: 请更正文件中的标题并重新上传。
+          title: 无法读取列标题
         headline:
           accounts:
-            label: Accounts
-            subtitle: assignee, accountable and author
+            label: 帐户
+            subtitle: 被指定人、负责人和作者
           dated:
-            label: Lines with dates
-            subtitle: a start or finish date
+            label: 包含日期的行
+            subtitle: 开始日期或结束日期
           types:
             label: 类型
-            subtitle: used in this file
+            subtitle: 在此文件中使用
           work_packages:
             label: 工作包
-            subtitle: one for every line
+            subtitle: 每行对应一个
         imported:
-          again: Import another file
-          heading: Import summary
+          again: 导入另一个文件
+          heading: 导入摘要
           link:
-            other: View the %{count} imported work packages
-          notifications: Notifications were not sent for these work packages.
-          text_html: Imported from %{filename} on %{date} at %{time}.
-          title: "%{work_packages} created"
+            other: 查看导入的 %{count} 个工作包
+          notifications: 未针对这些工作包发送通知。
+          text_html: "%{date} %{time} 从 %{filename} 导入。"
+          title: "%{work_packages} 已创建"
         problems:
           all:
-            other: "%{count} problems, all shown."
-          capped: "%{count} problems, the first %{shown} shown. Download the list for all of them."
-          heading: Problems
+            other: 共 %{count} 个问题，已全部显示。
+          capped: 共 %{count} 个问题，已显示前 %{shown} 个。请下载列表以查看全部问题。
+          heading: 问题
         rows_rejected:
-          text: Everything was rolled back. Correct the lines below and upload the file again.
-          title: 'Nothing was imported: %{problems} in %{lines}'
+          text: 所有内容均已回滚。请更正下方的行并重新上传文件。
+          title: 未导入任何内容：%{lines} 中的 %{problems}
         table:
-          attribute: Column
-          available: Available values
-          column: Column
+          attribute: 列
+          available: 可用值
+          column: 列
           empty: 空
-          header: Header
-          message: Problem
+          header: 标题
+          message: 问题
           row: 线图
           value: 值
         x_lines:
-          other: "%{count} lines"
+          other: "%{count} 行"
         x_problems:
-          other: "%{count} problems"
-      run_failed: This run did not finish, and nothing was created. Upload the file again.
-      running_note: This runs in the background. Please do not close the page.
-      title: Import work packages
+          other: "%{count} 个问题"
+      run_failed: 此次运行未完成，且未创建任何内容。请重新上传文件。
+      running_note: 此操作在后台运行。请勿关闭页面。
+      title: 导入工作包
     move:
       bulk_current_type_not_available_in_target_project: '目标项目中未启用这些工作包或其后代的类型。如果您希望工作包类型保持不变，请在目标项目中启用缺少的类型。否则，请从列表中选择目标项目中的可用类型。
 
@@ -8049,6 +8227,18 @@ zh-CN:
         '
       no_common_statuses_exists: 所有选中的工作包都没有可用的状态，因此无法更改其状态。
       unsupported_for_multiple_projects: 不支持多个项目工作包的大批量移动/复制
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: 在管理中配置工作流。
@@ -8075,16 +8265,16 @@ zh-CN:
   workflows:
     change:
       confirm:
-        consequence: Existing work packages with these statuses will not be affected. They will remain in the current status but transitions to these statuses will no longer be possible.
-        description: 'The following statuses don’t exist in the workflow you have selected ("%{name}"):'
-        description_blank: The new workflow has no transitions. All status transitions of %{type} will be removed.
-        description_empty: The workflow you have selected ("%{name}") has no transitions. All status transitions of %{type} will be removed.
-        title: Use a different workflow for %{name}?
+        consequence: 具有这些状态的现有工作包将不受影响。它们将保持当前状态，但将无法再转换到这些状态。
+        description: 您选择的工作流（“%{name}”）中不存在以下状态：
+        description_blank: 新工作流没有状态转换。“%{type}”的所有状态转换都将被移除。
+        description_empty: 您选择的工作流（“%{name}”）没有状态转换。“%{type}”的所有状态转换都将被移除。
+        title: 为 %{name} 使用其他工作流？
       select:
-        caption: The type uses the status transitions of the workflow you pick here.
+        caption: 该类型使用您在此处选择的工作流的状态转换。
         label: 工作流
-        placeholder: Select a workflow…
-      title: Change workflow
+        placeholder: 选择工作流…
+      title: 更改工作流
     copies:
       form:
         target_role_ids:
@@ -8095,25 +8285,25 @@ zh-CN:
             other: 已成功将工作流复制到 %{count} 个角色。
     delete:
       body_in_use:
-        other: This workflow is currently used by %{count} types and variants. Please select a new workflow to replace it with.
-      body_not_in_use: This workflow will be permanently deleted. This action is not reversible.
-      button: Delete workflow
+        other: 此工作流当前正被 %{count} 个类型和变体使用。请选择一个新的工作流来替换它。
+      body_not_in_use: 此工作流将永久删除。此操作不可撤消。
+      button: 删除工作流
       confirmation_checkbox_label: 我明白此操作无法撤消。
-      no_replacement: This workflow is in use and cannot be deleted because there is no other workflow to replace it with.
-      replace_caption: The selected workflow will be applied to all types and variants listed above.
-      replace_label: Replace with workflow
-      replace_placeholder: Select a workflow
-      title: Delete workflow %{name}?
+      no_replacement: 此工作流正在使用中且无法删除，因为没有其他工作流可以替换它。
+      replace_caption: 所选工作流将应用于上方列出的所有类型和变体。
+      replace_label: 替换为工作流
+      replace_placeholder: 选择工作流
+      title: 是否删除工作流 %{name}？
     form:
       copy_from:
-        caption: The new workflow starts with a copy of that workflow's status transitions.
-        label: Copy from
-        placeholder: Select a workflow…
-      copy_title: Copy workflow %{name}
+        caption: 新工作流将从该工作流的状态转换副本开始。
+        label: 复制自
+        placeholder: 选择工作流…
+      copy_title: 复制工作流 %{name}
       description:
-        caption: Add a short description about where and how will this workflow be used.
+        caption: 添加关于此工作流的使用位置和使用方式的简短描述。
         label: 描述
-      edit_title: Edit workflow
+      edit_title: 编辑工作流
       matrix_caption: 工作流矩阵
       matrix_caption_assignee: 受理人的工作流矩阵
       matrix_caption_author: 作者的工作流矩阵
@@ -8123,82 +8313,82 @@ zh-CN:
       matrix_checkbox_label: 允许从“%{old_status}”转换为“%{new_status}”
       matrix_uncheck_all_label: 禁止所有转换
       name:
-        caption: Pick a name that will let you identify this workflow later in other places.
-        label: Workflow name
-      save_title: Save workflow
+        caption: 选择一个名称，以便日后在其他位置识别此工作流。
+        label: 工作流名称
+      save_title: 保存工作流
     index:
       actions:
         create: 工作流
-        edit: Edit transitions
-        menu: Actions for %{name}
-        rename: Edit name and description
+        edit: 编辑状态转换
+        menu: "%{name} 的操作"
+        rename: 编辑名称和描述
       blank_slate:
-        description: Create a workflow to define the status transitions a type or variant may use.
-        filtered_description: No workflow matches the current filters.
-        filtered_title: No matching workflows
-        title: No workflows
+        description: 创建工作流，以定义类型或变体可使用的状态转换。
+        filtered_description: 没有与当前筛选条件匹配的工作流。
+        filtered_title: 没有匹配的工作流
+        title: 无工作流
       columns:
-        name: Workflow name
+        name: 工作流名称
         projects: 项目
         roles: 角色
-        types_and_variants: Types and variants
-      description: Every named set of status transitions in this instance, with the types and variants using it.
+        types_and_variants: 类型和变体
+      description: 此实例中每个已命名的状态转换集合，以及使用该集合的类型和变体。
       filters:
         name: 工作流
-        name_placeholder: Filter by workflow name or description…
-        projects_placeholder: Filter projects…
+        name_placeholder: 按工作流名称或描述筛选…
+        projects_placeholder: 筛选项目…
       projects_count:
         other: "%{count} 个项目"
       roles_count:
-        other: "%{count} roles"
+        other: "%{count} 个角色"
       type_filter:
         label: 按类型名称筛选…
-      types_and_variants_count: "%{types} (including %{variants})"
+      types_and_variants_count: "%{types}（包含 %{variants}）"
       types_count:
         other: "%{count} 种类型"
       variants_count:
         other: "%{count} 个变体"
     name:
       fallback: 工作流
-      implicit: "%{name} workflow"
+      implicit: "%{name} 工作流"
     page_headers:
       index_component:
         description: 为每个工作包类型配置状态过渡。
     selector:
       prefix: 工作流
-      same_as_type: "(same as type)"
-      title: Select workflow
+      same_as_type: "（与类型相同）"
+      title: 选择工作流
     start:
       copy:
-        caption: Start with an existing workflow, change it as you wish and save it as a new workflow.
-        label: Start with a copy of an existing workflow
-        missing: Select the workflow to copy, or start from scratch instead.
-      label: Starting point
+        caption: 从现有工作流开始，按需更改并另存为新工作流。
+        label: 从现有工作流的副本开始
+        missing: 选择要复制的工作流，或改为从头开始构建
+      label: 起点
       scratch:
-        caption: Start with a blank workflow and build it manually.
-        label: Start from scratch
-      title: New workflow
+        caption: 从空白工作流开始，并手动构建该工作流。
+        label: 从头开始构建
+      title: 新建工作流
     usage:
       dialog:
         button: 查看依赖项类型
-        caption_html: The workflow %{name} is used in the following types and variants.
-        title: Workflow used in types
-        variant_of: Variant of %{type}
-        variant_of_html: Variant of %{type}
+        caption_html: 工作流 %{name} 用于以下类型和变体。
+        title: 类型中使用的工作流
+        variant_of: "“%{type}”的变体"
+        variant_of_html: "“%{type}”的变体"
         variants: 变体
-      unused: No type or variant uses this workflow yet.
+      unused: 尚无类型或变体使用此工作流。
       used_by_types:
-        other: This workflow is used by %{count} types. Changes apply to all of them.
+        other: 此工作流被 %{count} 个类型使用。更改将应用于所有这些类型。
       used_by_variants:
-        other: This workflow is used by %{count} types and variants. Changes apply to all of them.
+        other: 此工作流被 %{count} 个类型和变体使用。更改将应用于所有这些类型和变体。
     wizard:
       choice:
         existing:
-          caption: Use an existing workflow for this type with a pre-defined set of status transitions for a set of roles.
-          label: Use an existing workflow
+          caption: 为此类型使用现有的工作流，其中包含针对一组角色预定义的状态转换集合。
+          label: 使用现有工作流
         new:
-          caption: Manually define a new workflow for this type by choosing which status transitions are allowed for which roles.
-          label: Configure a new workflow
+          caption: 通过选择允许哪些角色进行哪些状态转换，手动为此类型定义新工作流。
+          label: 配置新工作流
   working_days:
     change_button: 更改工作日
     dialog:

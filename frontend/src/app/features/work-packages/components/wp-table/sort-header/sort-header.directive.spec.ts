@@ -68,7 +68,7 @@ describe('SortHeaderDirective', () => {
   const tables:TableHarness[] = [];
   const subject = { id: 'subject', name: 'Subject', href: '/api/v3/queries/columns/subject', _type: queryColumnTypes.PROPERTY } as QueryColumn;
   const status = { id: 'status', name: 'Status', href: '/api/v3/queries/columns/status', _type: queryColumnTypes.PROPERTY } as QueryColumn;
-  const category = { id: 'category', name: 'Category', href: '/api/v3/queries/columns/category', _type: queryColumnTypes.PROPERTY } as QueryColumn;
+  const updatedAt = { id: 'updatedAt', name: 'Updated on', href: '/api/v3/queries/columns/updatedAt', _type: queryColumnTypes.PROPERTY } as QueryColumn;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -167,7 +167,7 @@ describe('SortHeaderDirective', () => {
     });
 
     it('repaints the baseline warning when baseline mode changes', async () => {
-      const { mounted, host } = mount(category);
+      const { mounted, host } = mount(updatedAt);
       const baseline = mounted.debugElement.injector.get(WorkPackageViewBaselineService);
       const warning = () => host.querySelector('.generic-table--sort-header--error-indicator');
       expect(warning()).toBeNull();
@@ -500,7 +500,7 @@ describe('SortHeaderDirective column menu', () => {
   const menu = (name:string) => within(harness.headerRow()).getByRole('menu', { name, hidden: true });
   const overlay = (name:string) => menu(name).closest<HTMLElement>('anchored-position')!;
   const indicator = (index:number) => header(index).querySelector<SVGElement>('.wp-table--column-menu-indicator')!;
-  const focusHeader = (index:number) => harness.table.keyboardNavigation.focusPosition({ key: headerRowKey, cell: index, desiredColumn: index });
+  const focusHeader = (index:number|null) => harness.table.keyboardNavigation.focusPosition({ key: headerRowKey, cell: index, desiredColumn: index });
   // Primer focuses the first item a frame after the toggle task, which Firefox
   // may run after a settle; a key sent before then never reaches the menu.
   const open = async (name:string) => {
@@ -577,7 +577,7 @@ describe('SortHeaderDirective column menu', () => {
     expect(subject).toHaveAttribute('aria-expanded', 'false');
     expect(subject).toHaveAttribute('aria-controls', menu('subject').id);
     expect(within(header(1)).queryByRole('link')).toBeNull();
-    expect(getComputedStyle(indicator(1)).visibility).toBe('hidden');
+    expect(indicator(1)).not.toBeVisible();
   });
 
   it('marks the sort direction on the menu button', async () => {
@@ -595,7 +595,16 @@ describe('SortHeaderDirective column menu', () => {
     focusHeader(1);
 
     expect(header(1)).toHaveFocus();
-    expect(getComputedStyle(indicator(1)).visibility).toBe('visible');
+    expect(indicator(1)).toBeVisible();
+  });
+
+  it('keeps the menu indicators hidden while the header row has keyboard focus', () => {
+    focusHeader(null);
+
+    expect(harness.headerRow()).toHaveFocus();
+    columns().getColumns().forEach((_, index) => {
+      expect(indicator(index)).not.toBeVisible();
+    });
   });
 
   it('opens the menu flush with the header cell\'s bottom and right edges', async () => {

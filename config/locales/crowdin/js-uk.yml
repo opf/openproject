@@ -47,8 +47,8 @@ uk:
       draggable_hint: 'Перетягніть поле редактора, щоб вбудувати зображення або вкладені посилання. Закриті поля редактора будуть відкриті, коли ви продовжуватимете перетягувати.
 
         '
-      import_failed_hint: The file could not be imported. It is not available for download.
-      import_prepared_hint: The file is still being imported. It is not available for download yet.
+      import_failed_hint: Не вдалося імпортувати файл. Він недоступний для завантаження.
+      import_prepared_hint: Імпорт файлу ще триває. Файл поки недоступний для завантаження.
       quarantined_hint: Цей файл перенесено в карантин, оскільки в ньому знайдено вірус. Його не можна завантажити.
     autocomplete_ng_select:
       add_tag: Додати елемент
@@ -109,6 +109,7 @@ uk:
         maintained_with_changes: Збережено зі змінами
         no_longer_meets_filter_criteria: Більше не відповідає критеріям фільтра
         now_meets_filter_criteria: Тепер відповідає критеріям фільтра
+        state_at: Стан на
       show_changes_since: Показувати зміни з
       time: Час
       time_description: 'За вашим місцевим часом: %{datetime}'
@@ -166,7 +167,7 @@ uk:
     button_stop_timer: Зупинити таймер
     button_uncheck_all: Зняти усі відмітки
     button_update: Оновити
-    button_view_markdown: View Markdown
+    button_view_markdown: Переглянути Markdown
     caption_rate_history: Історія рейтингу
     card:
       add_new: Додати нову картку
@@ -176,6 +177,10 @@ uk:
       remove_from_list: Вилучити зі списку
     chart:
       axis_criteria: Умови осі
+      description:
+        caption: "%{label}: дані"
+        date: Дата
+        week: Тиждень від
       errors:
         could_not_load: Не вдалося завантажити дані для діаграми. Необхідні дозволи можуть бути відсутні.
       modal_title: Конфігурація діаграми пакетів робіт
@@ -207,8 +212,8 @@ uk:
     description_subwork_package: 'Нащадок пакету робіт #%{id}'
     editor:
       ai_actions:
-        caption: Assistant
-        start_failed: The Assistant could not start. Please try again.
+        caption: Асистент
+        start_failed: Не вдалося запустити асистента. Спробуйте ще раз.
       ckeditor_error: У CKEditor сталася помилка
       ckeditor_error_reload: Редактор перестав працювати. Ваш текст ще тут, але його не можна змінювати. Скопіюйте будь-який текст, який ви хочете зберегти, і перезавантажте сторінку.
       error_saving_failed: 'Не вдалося зберегти документ із такою помилкою: %{error}'
@@ -303,6 +308,7 @@ uk:
         only_start: From %{from} у місцевий час.
         two_values: "%{from} - %{to} у місцевий час."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Розширені налаштування
       load_error_message: Сталася помилка під час завантаження форми
@@ -350,8 +356,8 @@ uk:
       direct_hit_available: Знайдено пакет робіт із точним ідентифікатором. Натисніть Enter, щоб відкрити його.
       items_available: 'Доступно стільки елементів: %{count}'
       recently_viewed: Нещодавно переглянуті
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
+      search_by_meaning: Шукати за змістом
+      search_mode: Режим пошуку
       search_placeholder_expanded: Шукайте пакети робіт за темою, проєктом, типом, статусом або ідентифікатором
       title:
         all_projects: всі проекти
@@ -369,8 +375,8 @@ uk:
     ical_sharing_modal:
       copy_url_label: Копіювати URL
       description: За допомогою URL-адреси (iCalendar) ви можете підписатися на цей календар у зовнішньому клієнті й переглядати звідти актуальну інформацію про пакети робіт.
-      ical_generation_error_text: An error occurred while generating the calendar URL.
-      inital_setup_error_message: An error occurred while fetching data.
+      ical_generation_error_text: Під час створення URL-адреси календаря сталася помилка.
+      inital_setup_error_message: Під час отримання даних сталася помилка.
       success_message: URL-адресу «%{name}» скопійовано в буфер обміну. Вставте її в клієнт свого календаря, що завершити створення підписки.
       title: Підписатися на календар
       token_name_description_text: Якщо ви підписані на цей календар на кількох пристроях, це ім’я допоможе вам розрізняти їх у списку <a href="%{myAccessTokensUrl}" target="_blank">маркерів доступу</a>.
@@ -588,7 +594,7 @@ uk:
     label_sum_for: Сума для
     label_this_week: цього тижня
     label_time_entry_plural: Витрачений час
-    label_to_do_work_packages: to-do
+    label_to_do_work_packages: до виконання
     label_today: Сьогодні
     label_total_amount: 'Всього: %{amount}'
     label_total_progress: "%{percent}% загального прогресу"
@@ -643,10 +649,10 @@ uk:
     notifications:
       center:
         and_more_users:
-          one: and %{count} other
-          few: і ще %{count}
-          many: і ще %{count}
-          other: і ще %{count}
+          one: і ще %{count} особа
+          few: і ще %{count} особи
+          many: і ще %{count} осіб
+          other: і ще %{count} особи
         empty_state:
           no_notification: Схоже, ви все переглянули.
           no_notification_for_filter: Схоже, ви переглянули всі сповіщення за цим фільтром.
@@ -774,8 +780,10 @@ uk:
       create_new: Створити новий
       group_by_relation_type: Група за типом відношення
       group_by_wp_type: Група за типом робочого пакета
+      hierarchy_change_timed_out: Не вдалося змінити ієрархію, оскільки сервер не відповів. Спробуйте ще раз.
       hierarchy_indent: Змістити ієрархію праворуч
       hierarchy_outdent: Змістити ієрархію ліворуч
+      hierarchy_refresh_failed: Не вдалося оновити таблицю. Змінити рівень вкладеності можна буде після повторного завантаження таблиці.
       remove: Видалити зв'язок
       remove_child: Видалити дочірній елемент
       remove_parent: Видалити джерела
@@ -832,7 +840,7 @@ uk:
         batch_too_large: Неможливо перемістити всі елементи (%{count}) одночасно. Максимальна кількість — %{max}.
         fallback_item_label: Об’єкт
         fallback_list_name: інший список
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving items.
+        menu_scope_changed: Вибір у меню змінився. Перш ніж переміщувати елементи, відкрийте меню знову.
         move_failed_check_position: Не вдалося перемістити. Перегляньте поточну позицію об’єкта.
         move_failed_check_positions_batch:
           other: Не вдалося перемістити. Перегляньте поточні позиції елементів.
@@ -850,13 +858,13 @@ uk:
         not_selectable: Вибір залишився незмінним. Цей елемент не впливає на порядок у цьому списку.
         range_blocked: Вибір залишився незмінним. Діапазон містить елемент, що не впливає на порядок у цьому списку.
         range_restarted:
-          one: Could not extend the range. %{count} item selected.
+          one: Не вдалося розширити діапазон. Вибрано %{count} елемент.
           few: Не вдалося розширити діапазон. Вибрано %{count} елементи.
           many: Не вдалося розширити діапазон. Вибрано %{count} елементів.
           other: Не вдалося розширити діапазон. Вибрано %{count} елемента.
         range_unavailable: Вибір залишився незмінним. Щоб вибрати потрібний діапазон, розгорніть цей список.
         selected:
-          one: "%{count} item selected."
+          one: Вибрано %{count} елемент.
           few: Вибрано %{count} елементи.
           many: Вибрано %{count} елементів.
           other: Вибрано %{count} елемента.
@@ -906,14 +914,37 @@ uk:
       unselected_title: Робочий пакет
     two_factor_authentication:
       label_two_factor_authentication: Двофакторна аутентифікація
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Дії з проєктом
+            few: Дії для %{count} вибраних проєктів
+            many: Дії для %{count} вибраних проєктів
+            other: Дії для %{count} вибраного проєкту
+        selection:
+          cleared: Вибір скасовано.
+          not_selectable: Вибір не змінився. Цей проєкт не можна вибрати.
+          range_blocked: Вибір не змінився. У цьому діапазоні є проєкт, який не можна вибрати.
+          range_restarted:
+            one: Не вдалося розширити діапазон. Вибрано %{count} проєкт.
+            few: Не вдалося розширити діапазон. Вибрано %{count} проєкти.
+            many: Не вдалося розширити діапазон. Вибрано %{count} проєктів.
+            other: Не вдалося розширити діапазон. Вибрано %{count} проєкту.
+          range_unavailable: Вибір не змінився. Розгорніть цей список, щоб вибрати цей діапазон.
+          selected:
+            one: Вибрано %{count} проєкт.
+            few: Вибрано %{count} проєкти.
+            many: Вибрано %{count} проєктів.
+            other: Вибрано %{count} проєкту.
     units:
       child_work_packages:
-        one: "%{count} child work package"
-        few: "%{count} робочий пакет дітей"
-        many: "%{count} робочий пакет дітей"
-        other: "%{count} робочий пакет дітей"
+        one: "%{count} дочірній пакет робіт"
+        few: "%{count} дочірні пакети робіт"
+        many: "%{count} дочірніх пакетів робіт"
+        other: "%{count} дочірнього пакета робіт"
       day:
-        one: "%{count} day"
+        one: "%{count} день"
         other: "%{count} д."
         zero: 0 днів
       hour:
@@ -922,10 +953,10 @@ uk:
         zero: 0 год
       hour_string: "%{hours} год"
       word:
-        one: "%{count} word"
+        one: "%{count} слово"
         few: "%{count} слова"
         many: "%{count} слів"
-        other: "%{count} слів"
+        other: "%{count} слова"
       workPackage:
         one: Робочий пакет
         few: робочі пакети.
@@ -972,6 +1003,7 @@ uk:
         edit: Масове редагування
         move: Групова зміна проєкту
       button_clear: Очистити
+      button_edit_subject: Редагувати тему
       comment_added: Коментар успішно додано.
       comment_send_failed: Сталася помилка. Не вдалося додати коментар.
       comment_updated: Коментар успішно оновлено.
@@ -994,7 +1026,7 @@ uk:
         shared_with_me: Доступ надано мені
         shared_with_users: Надано доступ користувачам
         summary: Резюме
-        to_do: To-do
+        to_do: До виконання
       description_enter_text: Введіть текст
       description_filter: Фільтр
       description_options_hide: Сховати опції
@@ -1024,6 +1056,7 @@ uk:
         label_pagination: Клацніть тут, щоб пропустити пакунки робіт і перейти до розбивки на сторінки
         pagination: Перейти до розбиття таблиці на сторінки
       key_value: "%{key}: %{value}"
+      label_collapse_expand_groups: Згорнути або розгорнути групи
       label_column_multiselect: 'Поле комбінованого випадаючого списку: виділіть за допомогою клавіш зі стрілками, підтвердьте вибір з Enter, видаліть з Backspace'
       label_disable_multi_select: Не дозволяти мультивибір
       label_enable_multi_select: Дозволити мультивибір
@@ -1093,7 +1126,7 @@ uk:
           unretrievable_query: Неможливо отримати перегляд з URL-адреси
         filters: Фільтри
         group_by: 'Групування результатів:'
-        group_by_column: Group by %{column}
+        group_by_column: Групувати за %{column}
         group_by_disabled_by_hierarchy: У режимі ієрархії угруповання відключена.
         hierarchy_disabled_by_group_by: Режим ієрархії вимкнено через групування результатів %{column}.
         move_column_left: Перемістити стовпець ліворуч
@@ -1124,13 +1157,13 @@ uk:
         is_switched_from_manual_to_automatic: Можливо, дати цього пакета робіт знадобиться перерахувати після переходу з ручного на автоматичне планування через зв’язок з іншими пакетами робіт.
       selection:
         all_selected:
-          one: All %{count} work package on this page selected.
-          few: All %{count} work packages on this page selected.
-          many: All %{count} work packages on this page selected.
-          other: All %{count} work packages on this page selected.
+          one: На цій сторінці вибрано всі пакети робіт (%{count}).
+          few: На цій сторінці вибрано всі %{count} пакети робіт.
+          many: На цій сторінці вибрано всі %{count} пакетів робіт.
+          other: На цій сторінці вибрано всі %{count} пакета робіт.
         cleared: Вибір скасовано.
         selected:
-          one: "%{count} work package selected."
+          one: Вибрано %{count} пакет робіт.
           few: Вибрано %{count} пакети робіт.
           many: Вибрано %{count} пакетів робіт.
           other: Вибрано %{count} пакета робіт.
@@ -1140,12 +1173,12 @@ uk:
       table:
         configure_button: Налаштуйте таблицю робочих пакетів
         grid_actions_header: Дії
-        grid_baseline_header: Comparison status
-        relations_button: Relations in %{column} for %{work_package}
-        sort_criterion_ascending: "%{column} ascending"
-        sort_criterion_descending: "%{column} descending"
-        sorted_by: Sorted by %{criteria}.
-        sorted_manually: Sorted manually.
+        grid_baseline_header: Статус порівняння
+        relations_button: Зв’язки для %{work_package} у стовпці %{column}
+        sort_criterion_ascending: "%{column} за зростанням"
+        sort_criterion_descending: "%{column} за спаданням"
+        sorted_by: Відсортовано за %{criteria}.
+        sorted_manually: Відсортовано вручну.
       table_configuration:
         button: Налаштуйте цю таблицю робочих пакетів
         choose_display_mode: Display work packages as

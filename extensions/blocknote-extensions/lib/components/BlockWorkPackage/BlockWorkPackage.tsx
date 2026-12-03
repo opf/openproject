@@ -13,13 +13,14 @@ import { BlockCard } from './BlockCard';
 import { UnavailableCard } from '../WorkPackage/UnavailableCard';
 import { WpOptionsPopover } from '../WorkPackage/OptionsPopover';
 import { PendingWorkPackagePopover } from '../WorkPackage/PendingWorkPackagePopover';
-import { defaultWpVariables, nonSelectableStyles } from '../WorkPackage/atoms';
+import { defaultWpVariables, hideBlockNoteSelectionOverlay, nonSelectableStyles } from '../WorkPackage/atoms';
 import { CHIP_STYLES } from '../WorkPackage/tokens';
 import { moveCursorAfterBlock } from '../../utils/cursor';
-import { hideSafariPhantomSelection, selectBlockNode } from '../../utils/selection';
+import { hideSafariPhantomSelection, isGapCursor, selectBlockNode } from '../../utils/selection';
 import { pendingBlockRegistry } from './pendingBlockRegistry';
 import { useSuppressFormattingToolbar } from '../../hooks/useSuppressFormattingToolbar';
 import { usePressOutside } from '../../hooks/usePressOutside';
+import { useCloseOptionsOnDeselect } from '../../hooks/useCloseOptionsOnDeselect';
 import { blockDragProps } from '../../utils/blockDrag';
 import { useTapActivation } from '../../utils/tapActivation';
 import { useOptionsHost } from '../../utils/optionsHost';
@@ -34,8 +35,9 @@ const Block = styled.div.attrs({ className: 'op-bn-extensions', 'data-testid': '
   background-color: ${({ $pending }) => ($pending ? 'transparent' : 'var(--op-chip-bg)')};
   ${nonSelectableStyles}
   border-radius: var(--bn-border-radius);
-  box-shadow: ${({ $selected }) => ($selected ? CHIP_STYLES.focusShadow : 'none')};
+  box-shadow: ${({ $selected, $pending }) => ($selected && !$pending ? CHIP_STYLES.focusShadow : 'none')};
   ${({ $pending }) => $pending && 'position: relative;'}
+  ${hideBlockNoteSelectionOverlay}
 `;
 
 const BlockCardWrapper = styled.div`
@@ -68,13 +70,14 @@ export const BlockWorkPackageComponent = ({
   // The hook handles triggering re-renders when data arrives.
   useColors();
 
-  // BlockNote applies ProseMirror-selectednode (and its built-in outline CSS) only when ProseMirror creates a NodeSelection.
+  // BlockNote applies ProseMirror-selectednode (and its built-in highlight CSS) only when ProseMirror creates a NodeSelection.
   // When the cursor is in a paragraph above the WP block and the user clicks the block, ProseMirror resolves the click
   // as a TextSelection at the end of that paragraph rather than a NodeSelection on the block. The class is never applied
-  // and the outline never appears. So we set the outline ourselves.
+  // and the highlight never appears. So we draw the border ourselves and hide BlockNote's highlight on the block.
   const selectedBlocks = useSelectedBlocks(editor);
-  const isBlockSelected = selectedBlocks.some((b) => b.id === block.id);
+  const isBlockSelected = !isGapCursor(editor) && selectedBlocks.some((b) => b.id === block.id);
   const options = useOptionsMenu();
+  useCloseOptionsOnDeselect(isBlockSelected, options);
 
   useEffect(() => {
     if (!isBlockSelected) return;
@@ -190,7 +193,7 @@ export const BlockWorkPackageComponent = ({
   );
 
   return (
-    <Block ref={trackBlockElement} $pending={pendingMode !== undefined} $selected={isBlockSelected} data-selected={isBlockSelected || undefined} {...blockDragProps(editor, block.id)}>
+    <Block ref={trackBlockElement} $pending={pendingMode !== undefined} $selected={isBlockSelected && Boolean(block.props.wpid)} data-selected={isBlockSelected || undefined} {...blockDragProps(editor, block.id)}>
       <div contentEditable={false}>
         {pendingMode && blockEl && (
           <PendingWorkPackagePopover

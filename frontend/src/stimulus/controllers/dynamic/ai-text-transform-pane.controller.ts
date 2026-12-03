@@ -33,6 +33,8 @@ import { getMetaContent } from 'core-app/core/setup/globals/global-helpers';
 const EDGE_MARGIN = 8;
 const MIN_WIDTH = 320;
 const MIN_HEIGHT = 240;
+const VERTICAL_RESIZE_THRESHOLD = 6;
+const VERTICAL_RESIZE_RATIO = 1 / 3;
 const GEOMETRY_PROPERTIES = ['left', 'top', 'right', 'bottom', 'width', 'height', 'maxWidth', 'maxHeight'] as const;
 const POLL_MIN = 400;
 const POLL_MAX = 1000;
@@ -41,6 +43,8 @@ const POLL_HIDDEN = 5000;
 const POLL_RETRIES = 5;
 const RETRY_MIN = 1000;
 const APPLY_TIMEOUT = 300;
+const BOTTOM_TOLERANCE = 4;
+const MORE_BELOW_CLASS = 'op-ai-result-pane--more-below';
 
 type Geometry = Partial<Record<typeof GEOMETRY_PROPERTIES[number], string>>;
 
@@ -64,6 +68,7 @@ interface ResizeStart {
   width:number;
   height:number;
   edge:string;
+  vertical:boolean;
 }
 
 // A new run replaces the whole pane element, so the place the user moved it to outlives the controller.
@@ -72,7 +77,7 @@ let rememberedGeometry:Geometry|null = null;
 const clamp = (value:number, min:number, max:number) => Math.min(Math.max(min, value), max);
 
 export default class AiTextTransformPaneController extends Controller<HTMLElement> {
-  static targets = ['pane', 'state', 'error', 'errorMessage'];
+  static targets = ['pane', 'scroll', 'state', 'error', 'errorMessage', 'notice'];
 
   static values = {
     closeForm: String,
@@ -83,6 +88,8 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
 
 
   declare readonly paneTarget:HTMLElement;
+  declare readonly scrollTarget:HTMLElement;
+  declare readonly hasScrollTarget:boolean;
   declare readonly errorTarget:HTMLElement;
   declare readonly errorMessageTarget:HTMLElement;
   declare readonly hasErrorTarget:boolean;
@@ -94,6 +101,11 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
   private dragOffset:{ x:number; y:number }|null = null;
   private resizeStart:ResizeStart|null = null;
   private pointerListeners:AbortController|null = null;
+  private scrollWatch:{ element:HTMLElement; mutations:MutationObserver; resizes:ResizeObserver; listeners:AbortController }|null = null;
+  private followsOutput = true;
+  private knownScroll = { top: 0, height: 0, viewport: 0 };
+
+  private viewportHeight = 0;
 
   private run = { state: '', seq: '0', requestId: '', pollUrl: '' };
   private pollTimer:ReturnType<typeof setTimeout>|null = null;
@@ -105,8 +117,20 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
   private closing = false;
   private abandoned = false;
   private focusToRestore:{ form:string }|null = null;
+  private dialogListeners:AbortController|null = null;
+  private moving = false;
 
   connect():void {
+    const dialog = this.hostDialog();
+    if (dialog && !dialog.contains(this.element)) {
+      this.moveInto(dialog);
+      return;
+    }
+    this.moving = false;
+    if (dialog) {
+      this.liftAbove(dialog);
+    }
+
     if (rememberedGeometry) {
       Object.assign(this.paneTarget.style, rememberedGeometry);
       this.keepInViewport();
@@ -115,12 +139,55 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
   }
 
   disconnect():void {
+    this.dialogListeners?.abort();
+    this.dialogListeners = null;
     this.endPointerAction();
+    this.unwatchScroll();
     this.stopPolling();
     this.clearApplyTimer();
-    rememberedGeometry = this.pinned ? this.geometry() : null;
+    if (!this.moving) {
+      rememberedGeometry = this.pinned ? this.geometry() : null;
+    }
     if (!this.element.isConnected) {
       this.abandon();
+    }
+  }
+
+  scrollTargetConnected(element:HTMLElement):void {
+    this.unwatchScroll();
+    const listeners = new AbortController();
+    const resizes = new ResizeObserver((entries) => this.scrollAreaResized(
+      entries.some((entry) => entry.target === element) && this.viewportShrank(element),
+    ));
+    const mutations = new MutationObserver((records) => {
+      this.observeContentResizes(resizes, element, records);
+      this.outputChanged();
+    });
+    mutations.observe(element, { childList: true, characterData: true, subtree: true });
+    resizes.observe(element);
+    Array.from(element.children).forEach((child) => resizes.observe(child));
+    element.addEventListener('scroll', () => this.scrolled(), { passive: true, signal: listeners.signal });
+    this.scrollWatch = { element, mutations, resizes, listeners };
+    this.viewportHeight = element.clientHeight;
+    this.followsOutput = this.scrolledToEnd;
+    this.rememberScrollPosition();
+    this.showMoreBelow();
+  }
+
+  scrollTargetDisconnected(element:HTMLElement):void {
+    if (this.scrollWatch?.element === element) {
+      this.unwatchScroll();
+    }
+  }
+
+  noticeTargetConnected(element:HTMLElement):void {
+    if (!this.hasScrollTarget) {
+      return;
+    }
+
+    this.catchUpWithUnseenScroll();
+    if (this.followsOutput) {
+      this.reveal(element);
     }
   }
 
@@ -246,6 +313,7 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
       width: rect.width,
       height: rect.height,
       edge: (event.currentTarget as HTMLElement).dataset.edge ?? 'bottom-right',
+      vertical: false,
     };
     this.pin(rect.left, rect.top);
     this.listen((move) => this.resize(move));
@@ -254,13 +322,15 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
 
   keepInViewport():void {
     if (this.pinned) {
-      const rect = this.paneTarget.getBoundingClientRect();
-      this.pinInViewport(rect.left, rect.top);
+      const { left, top } = this.paneTarget.getBoundingClientRect();
+      this.pinInViewport(left, top);
     }
   }
 
   close(event?:Event):void {
     event?.stopPropagation();
+    // AA-244: an Escape keydown that is not canceled also closes the modal dialog the pane is in.
+    event?.preventDefault();
     const form = document.getElementById(this.closeFormValue);
     if (form instanceof HTMLFormElement) {
       form.requestSubmit();
@@ -269,8 +339,124 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
     }
   }
 
+  // AA-244: everything outside the topmost modal dialog is inert, so only the dialog the action was started in can host the pane.
+  private hostDialog():HTMLDialogElement|null {
+    const focused = document.activeElement?.closest<HTMLDialogElement>('dialog:modal');
+    const modals = document.querySelectorAll<HTMLDialogElement>('dialog:modal');
+    return focused ?? modals[modals.length - 1] ?? null;
+  }
+
+  // AA-244: Turbo only replaces an older pane with the same id among the direct children of body.
+  private moveInto(dialog:HTMLDialogElement):void {
+    if (this.element.id) {
+      document.querySelectorAll(`#${CSS.escape(this.element.id)}`).forEach((pane) => {
+        if (pane !== this.element) {
+          pane.remove();
+        }
+      });
+    }
+    this.moving = true;
+    dialog.append(this.element);
+  }
+
+  private liftAbove(dialog:HTMLDialogElement):void {
+    if (typeof this.paneTarget.showPopover === 'function') {
+      this.paneTarget.popover = 'manual';
+      this.paneTarget.showPopover();
+    }
+
+    this.dialogListeners = new AbortController();
+    dialog.addEventListener('close', () => this.hostDialogClosed(), { signal: this.dialogListeners.signal });
+  }
+
+  private hostDialogClosed():void {
+    if (this.paneTarget.matches(':popover-open')) {
+      this.paneTarget.hidePopover();
+    }
+    this.close();
+  }
+
   private get pinned():boolean {
     return this.paneTarget.style.left !== '';
+  }
+
+  private get scrolledToEnd():boolean {
+    const { scrollHeight, scrollTop, clientHeight } = this.scrollTarget;
+    return scrollHeight - scrollTop - clientHeight <= BOTTOM_TOLERANCE;
+  }
+
+  // Scroll events arrive with the next frame, after output or the pane may have changed, so only a move tells what the user did.
+  // The user aimed at the layout they saw before that change, and the browser may have clamped the position to the new one.
+  private catchUpWithUnseenScroll():void {
+    const { scrollTop } = this.scrollTarget;
+    const { top, height, viewport } = this.knownScroll;
+    const atEnd = this.scrolledToEnd || height - scrollTop - viewport <= BOTTOM_TOLERANCE;
+    if (scrollTop < top && !atEnd) {
+      this.followsOutput = false;
+    } else if (scrollTop > top && atEnd) {
+      this.followsOutput = true;
+    }
+  }
+
+  private rememberScrollPosition():void {
+    const { scrollTop, scrollHeight, clientHeight } = this.scrollTarget;
+    this.knownScroll = { top: scrollTop, height: scrollHeight, viewport: clientHeight };
+  }
+
+  private scrolled():void {
+    this.catchUpWithUnseenScroll();
+    this.rememberScrollPosition();
+    this.showMoreBelow();
+  }
+
+  private outputChanged():void {
+    this.catchUpWithUnseenScroll();
+    if (this.followsOutput) {
+      this.scrollTarget.scrollTop = this.scrollTarget.scrollHeight;
+    }
+    this.rememberScrollPosition();
+    this.showMoreBelow();
+  }
+
+  private reveal(element:HTMLElement):void {
+    this.followsOutput = false;
+    element.scrollIntoView({ block: 'nearest' });
+  }
+
+  // Scroll events arrive before resize observations, so only this keeps the height the last observation saw.
+  private viewportShrank(element:HTMLElement):boolean {
+    const shrank = element.clientHeight < this.viewportHeight;
+    this.viewportHeight = element.clientHeight;
+    return shrank;
+  }
+
+  private scrollAreaResized(viewportShrank:boolean):void {
+    if (viewportShrank || this.run.state === 'generating') {
+      this.outputChanged();
+    } else {
+      this.scrolled();
+    }
+    this.followsOutput = this.scrolledToEnd;
+  }
+
+  private observeContentResizes(resizes:ResizeObserver, scrollArea:HTMLElement, records:MutationRecord[]):void {
+    records
+      .filter((record) => record.target === scrollArea)
+      .forEach((record) => {
+        record.removedNodes.forEach((node) => node instanceof Element && resizes.unobserve(node));
+        record.addedNodes.forEach((node) => node instanceof Element && resizes.observe(node));
+      });
+  }
+
+  private showMoreBelow():void {
+    this.scrollTarget.classList.toggle(MORE_BELOW_CLASS, !this.scrolledToEnd);
+  }
+
+  private unwatchScroll():void {
+    this.scrollWatch?.mutations.disconnect();
+    this.scrollWatch?.resizes.disconnect();
+    this.scrollWatch?.listeners.abort();
+    this.scrollWatch = null;
   }
 
   private schedulePoll():void {
@@ -346,7 +532,7 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
   }
 
   private buttonsOf(formId:string):HTMLButtonElement[] {
-    return Array.from(this.element.querySelectorAll<HTMLButtonElement>(`button[form="${formId}"]`));
+    return Array.from(this.element.querySelectorAll<HTMLButtonElement>(`button[form="${CSS.escape(formId)}"]`));
   }
 
   private setButtonsDisabled(formId:string, disabled:boolean):void {
@@ -357,6 +543,7 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
     if (this.hasErrorTarget) {
       this.errorMessageTarget.textContent = message;
       this.errorTarget.hidden = false;
+      this.keepInViewport();
     }
   }
 
@@ -385,33 +572,50 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
     }
 
     const { x, y, left, top, width, height, edge } = this.resizeStart;
+    const dx = event.clientX - x;
+    const dy = event.clientY - y;
     const { style } = this.paneTarget;
     style.maxWidth = `calc(100vw - ${2 * EDGE_MARGIN}px)`;
 
     if (edge.endsWith('left')) {
-      const newWidth = clamp(width - (event.clientX - x), MIN_WIDTH, left + width - EDGE_MARGIN);
+      const newWidth = clamp(width - dx, MIN_WIDTH, left + width - EDGE_MARGIN);
       this.pin(left + width - newWidth, top);
       style.width = `${newWidth}px`;
     } else {
-      style.width = `${clamp(width + (event.clientX - x), MIN_WIDTH, window.innerWidth - left - EDGE_MARGIN)}px`;
+      style.width = `${clamp(width + dx, MIN_WIDTH, window.innerWidth - left - EDGE_MARGIN)}px`;
     }
 
-    if (edge.startsWith('bottom')) {
-      style.height = `${clamp(height + (event.clientY - y), MIN_HEIGHT, window.innerHeight - top - EDGE_MARGIN)}px`;
-      style.maxHeight = `calc(100vh - ${2 * EDGE_MARGIN}px)`;
+    this.resizeStart.vertical ||= Math.abs(dy) > VERTICAL_RESIZE_THRESHOLD
+      && Math.abs(dy) > Math.abs(dx) * VERTICAL_RESIZE_RATIO;
+
+    if (this.resizeStart.vertical) {
+      style.height = `${clamp(height + dy, MIN_HEIGHT, window.innerHeight - top - EDGE_MARGIN)}px`;
+      style.maxHeight = `calc(100vh - ${this.minTop + EDGE_MARGIN}px)`;
     }
+  }
+
+  private get minTop():number {
+    const header = document.querySelector('.op-app-header');
+    return Math.max(0, header?.getBoundingClientRect().bottom ?? 0) + EDGE_MARGIN;
   }
 
   private pinInViewport(left:number, top:number):void {
     const { width, height } = this.paneTarget.getBoundingClientRect();
+    const { minTop } = this;
     const maxLeft = Math.max(EDGE_MARGIN, window.innerWidth - width - EDGE_MARGIN);
-    const maxTop = Math.max(EDGE_MARGIN, window.innerHeight - height - EDGE_MARGIN);
+    const maxTop = Math.max(minTop, window.innerHeight - Math.min(height, MIN_HEIGHT) - EDGE_MARGIN);
 
-    this.pin(clamp(left, EDGE_MARGIN, maxLeft), clamp(top, EDGE_MARGIN, maxTop));
+    this.pin(clamp(left, EDGE_MARGIN, maxLeft), clamp(top, minTop, maxTop));
   }
 
   private pin(left:number, top:number):void {
-    Object.assign(this.paneTarget.style, { left: `${left}px`, top: `${top}px`, right: 'auto', bottom: 'auto' });
+    Object.assign(this.paneTarget.style, {
+      left: `${left}px`,
+      top: `${top}px`,
+      right: 'auto',
+      bottom: 'auto',
+      maxHeight: `${window.innerHeight - top - EDGE_MARGIN}px`,
+    });
   }
 
   private geometry():Geometry {

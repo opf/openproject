@@ -1,159 +1,166 @@
 export const en = {
   translation: {
     'slashMenu': {
-      'title': 'Link existing work package',
-      'subtext': 'Add a dynamic link to a single work package',
+      'title': "Enllaça un paquet de treball existent",
+      'subtext': "Afegeix un enllaç dinàmic a un sol paquet de treball",
       'create': {
-        'title': 'Create new work package',
-        'subtext': 'Create a work package and link it here'
+        'title': "Crea un paquet de treball nou",
+        'subtext': "Crea un paquet de treball i enllaça'l aquí"
       },
       'aliases': {
-        'workpackage': 'workpackage',
-        'work package': 'work package',
+        'workpackage': "paquetdetreball",
+        'work package': "paquet de treball",
         'wp': 'wp',
-        'link': 'link',
-        'create': 'create',
-        'attribute': 'attribute'
+        'link': "enllaç",
+        'create': "crea",
+        'attribute': "atribut"
       },
       'attribute': {
-        'title': 'Work package attribute',
-        'subtext': 'Insert a live attribute or custom field'
+        'title': "Atribut del paquet de treball",
+        'subtext': "Insereix un atribut en directe o un camp personalitzat"
       }
     },
     'formattingToolbar': {
-      'createWorkPackage': 'Create work package'
+      'createWorkPackage': "Crea un paquet de treball"
     },
     'createWorkPackage': {
-      'title': 'Create new work package',
-      'close': 'Close',
-      'cancel': 'Cancel',
-      'create': 'Create',
-      'creating': 'Creating…',
-      'selectPlaceholder': 'Please select…',
-      'searchPlaceholder': 'Type to search…',
-      'loading': 'Loading…',
-      'noResults': 'No results',
-      'filterBy': 'Filter the list',
-      'allValues': 'All',
-      'favorites': 'Favorites',
-      'clear': 'Clear',
-      'deselect': 'Remove selection',
-      'removeValue': 'Remove {{value}}',
-      'openOptions': 'Show options',
-      'closeOptions': 'Hide options',
-      'subjectPlaceholder': 'Enter subject here',
-      'subjectClipped': 'The selected text was too long and has been shortened to the first {{limit}} characters.',
-      'projectPlaceholder': 'Select a project…',
-      'loadFailed': 'The work package form could not be loaded: {{message}}',
-      'notAllowed': 'You are not allowed to create work packages.',
-      'validationFailed': 'Please correct the highlighted fields below.',
-      'requiredField': 'This field is required.',
-      'notANumber': 'Please enter a number.',
-      'notAWholeNumber': 'Please enter a whole number, without a decimal separator.',
-      'unsupportedField': '"{{field}}" cannot be set here.',
-      'unsupportedRequired': 'This work package requires a field that cannot be set here.',
-      'createInOpenProject': 'Create it in OpenProject'
+      'title': "Crea un paquet de treball nou",
+      'close': "Tanca",
+      'cancel': "Cancel·la",
+      'create': "Crea",
+      'creating': "S'està creant…",
+      'selectPlaceholder': "Seleccioneu…",
+      'searchPlaceholder': "Escriviu per cercar…",
+      'loading': "S'està carregant…",
+      'noResults': "Cap resultat",
+      'filterBy': "Filtra la llista",
+      'allValues': "Tots",
+      'favorites': "Preferits",
+      'clear': "Esborra",
+      'deselect': "Elimina la selecció",
+      'removeValue': "Elimina {{value}}",
+      'openOptions': "Mostra les opcions",
+      'closeOptions': "Amaga les opcions",
+      'subjectPlaceholder': "Introduïu aquí l'assumpte",
+      'subjectClipped': "El text seleccionat era massa llarg i s'ha escurçat als primers {{limit}} caràcters.",
+      'projectPlaceholder': "Seleccioneu un projecte…",
+      'loadFailed': "No s'ha pogut carregar el formulari del paquet de treball: {{message}}",
+      'notAllowed': "No teniu permís per crear paquets de treball.",
+      'validationFailed': "Corregiu els camps destacats a continuació.",
+      'requiredField': "Aquest camp és obligatori.",
+      'notANumber': "Introduïu un número.",
+      'notAWholeNumber': "Introduïu un nombre enter, sense separador decimal.",
+      'unsupportedField': "«{{field}}» no es pot establir aquí.",
+      'unsupportedRequired': "Aquest paquet de treball requereix un camp que no es pot establir aquí.",
+      'createInOpenProject': "Crea'l a OpenProject"
     },
     'search': {
-      'label': 'Link existing work package',
-      'placeholder': 'Search by work package ID or subject',
-      'dropdownAriaLabel': 'Work package search results',
-      'noResults': 'No results',
-      'error': 'Error. Unable to load content.',
-      'createWorkPackage': 'Create new work package'
+      'label': "Enllaça un paquet de treball existent",
+      'placeholder': "Cerqueu per ID o assumpte del paquet de treball",
+      'dropdownAriaLabel': "Resultats de la cerca de paquets de treball",
+      'noResults': "Cap resultat",
+      'error': "Error. No s'ha pogut carregar el contingut.",
+      'createWorkPackage': "Crea un paquet de treball nou"
     },
     'unavailableWorkPackage': {
       'loading': {
-        'header': 'Loading',
-        'message': 'Please wait'
+        'header': "S'està carregant",
+        'message': "Espereu"
       },
       'unauthorized': {
-        'header': 'Linked work package unavailable',
-        'message': 'You do not have permission to see this',
-        'short_message': 'Work package unavailable: no permission'
+        'header': "El paquet de treball enllaçat no està disponible",
+        'message': "No teniu permís per veure-ho",
+        'short_message': "Paquet de treball no disponible: sense permís"
       },
       'error': {
         'header': 'Error',
-        'message': 'Could not load work package',
-        'short_message': 'Unavailable: error'
+        'message': "No s'ha pogut carregar el paquet de treball",
+        'short_message': "No disponible: error"
       }
     },
     'options': {
-      'openInNewTab': 'Open in new tab',
-      'open': 'Open',
-      'changeSize': 'Change size',
-      'changeSizeAriaLabel': 'Change size: {{size}}',
-      'menuAriaLabel': 'Options for work package {{id}}',
-      'selectedAnnouncement': '{{description}}. Press Enter to open its options.',
-      'remove': 'Remove',
-      'removeAriaLabel': 'Remove work package',
-      'openAriaLabel': 'Open work package {{id}} in new tab',
-      'inlineSizeLabel': 'Inline size',
-      'blockSizeLabel': 'Block size',
-      'chipAriaLabel': 'Work package {{id}}'
+      'openInNewTab': "Obre en una pestanya nova",
+      'openWorkPackage': "Obre {{id}}",
+      'changeSize': "Canvia la mida",
+      'changeSizeAriaLabel': "Canvia la mida: {{size}}",
+      'menuAriaLabel': "Opcions del paquet de treball {{id}}",
+      'selectedAnnouncement': "{{description}}. Premeu Retorn per obrir-ne les opcions.",
+      'remove': "Elimina",
+      'removeAriaLabel': "Elimina el paquet de treball",
+      'openAriaLabel': "Obre el paquet de treball {{id}} en una pestanya nova",
+      'inlineSizeLabel': "Mida en línia",
+      'blockSizeLabel': "Mida de bloc",
+      'chipAriaLabel': "Paquet de treball {{id}}",
+      'idDash': "guió"
     },
     'preview': {
-      'showAriaLabel': 'Show details of work package {{id}}'
+      'showAriaLabel': "Mostra els detalls del paquet de treball {{id}}"
     },
     'sizes': {
       'xxs': {
-        'label': 'Tiny',
-        'desc': 'Identifier'
+        'label': "Diminuta",
+        'desc': "Identificador"
       },
       'xs': {
-        'label': 'Compact',
-        'desc': 'Type, Identifier, Subject'
+        'label': "Compacta",
+        'desc': "Tipus, identificador, assumpte"
       },
       's': {
-        'label': 'Regular',
-        'desc': 'Status, Type, Identifier, Subject'
+        'label': "Normal",
+        'desc': "Estat, tipus, identificador, assumpte"
       },
       'm': {
-        'label': 'Compact card',
-        'desc': 'Status, Type, Identifier, Subject'
+        'label': "Targeta compacta",
+        'desc': "Estat, tipus, identificador, assumpte"
       },
       'l': {
-        'label': 'Regular card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project'
+        'label': "Targeta normal",
+        'desc': "Identificador, assumpte, tipus, estat, pare, projecte"
       },
       'xl': {
-        'label': 'Full card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project, Description'
+        'label': "Targeta completa",
+        'desc': "Identificador, assumpte, tipus, estat, pare, projecte, descripció"
       }
     },
     'hashMenu': {
-      'typeToSearch': 'Type to search work packages…'
+      'typeToSearch': "Escriviu per cercar paquets de treball…"
     },
     'spinner': {
-      'ariaLabel': 'Loading'
+      'ariaLabel': "S'està carregant"
     },
     'workPackageAttribute': {
-      'missing': '{{attribute}} unavailable',
-      'yes': 'Yes',
+      'missing': "{{attribute}} no disponible",
+      'yes': "Sí",
       'no': 'No',
-      'days_one': '{{count}} day',
-      'days_other': '{{count}} days',
+      'days_one': "{{count}} dia",
+      'days_other': "{{count}} dies",
       'display': {
-        'label': 'Label',
-        'value': 'Value',
-        'both': 'Label + value'
+        'label': "Etiqueta",
+        'value': "Valor",
+        'both': "Etiqueta + valor"
+      },
+      'options': {
+        'menuAriaLabel': "Opcions de {{attribute}} del paquet de treball {{id}}",
+        'removeAriaLabel': "Elimina l'atribut del paquet de treball",
+        'selectedDescription': "{{attribute}} del paquet de treball {{id}}",
+        'selectedValueDescription': "{{attribute}} del paquet de treball {{id}}: {{value}}"
       },
       'dialog': {
-        'title': 'Insert work package attribute',
-        'workPackage': 'Work package',
-        'attribute': 'Attribute',
-        'attributePlaceholder': 'Select an attribute…',
-        'attributeDisabled': 'Select a work package first',
-        'attributeLoading': 'Loading attributes…',
-        'attributeUnavailable': 'Attributes unavailable',
-        'loadFailed': 'The attributes of {{id}} could not be loaded.',
-        'retry': 'Try again',
-        'prefilled': 'Prefilled with your last selection',
-        'notAvailable': '"{{attribute}}" is not available on {{id}}. Choose another attribute.',
-        'show': 'Show',
-        'preview': 'Preview',
-        'previewEmpty': 'Choose a work package and an attribute',
-        'insert': 'Insert'
+        'title': "Insereix un atribut del paquet de treball",
+        'workPackage': "Paquet de treball",
+        'attribute': "Atribut",
+        'attributePlaceholder': "Seleccioneu un atribut…",
+        'attributeDisabled': "Primer seleccioneu un paquet de treball",
+        'attributeLoading': "S'estan carregant els atributs…",
+        'attributeUnavailable': "Atributs no disponibles",
+        'loadFailed': "No s'han pogut carregar els atributs de {{id}}.",
+        'retry': "Torna-ho a provar",
+        'prefilled': "Emplenat amb la vostra última selecció",
+        'notAvailable': "«{{attribute}}» no està disponible a {{id}}. Trieu un altre atribut.",
+        'show': "Mostra",
+        'preview': "Previsualització",
+        'previewEmpty': "Trieu un paquet de treball i un atribut",
+        'insert': "Insereix"
       }
     }
   }

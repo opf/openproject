@@ -36,9 +36,10 @@ RSpec.shared_context "with a sprint report work package table" do
 
   let(:start_date) { 7.days.ago }
   let(:finish_date) { 7.days.from_now }
+  let(:sprint_status) { :active }
   let(:started_at) { 5.days.ago }
   let(:completed_at) { nil }
-  let(:sprint) { build_stubbed(:sprint, project:, start_date:, finish_date:, started_at:, completed_at:) }
+  let(:sprint) { build_stubbed(:sprint, sprint_status, project:, start_date:, finish_date:, started_at:, completed_at:) }
   let(:breakdown) do
     Sprints::WorkPackageBreakdown.new(sprint:, project:).tap do |breakdown|
       allow(breakdown).to receive_messages(breakdown_stubs)
@@ -69,7 +70,7 @@ RSpec.shared_context "with a sprint report work package table" do
     it "renders a blankslate", :aggregate_failures do
       expect(rendered_component).to have_no_css("opce-embedded-work-package-table")
       expect(rendered_component).to have_octicon(icon)
-      expect(rendered_component).to have_heading(heading, level: 3)
+      expect(rendered_component).to have_heading(heading, level: 4)
       expect(rendered_component).to have_text(description)
     end
   end

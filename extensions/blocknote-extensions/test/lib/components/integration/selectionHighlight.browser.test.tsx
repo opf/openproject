@@ -1,10 +1,12 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { NodeSelection } from 'prosemirror-state';
+import type { Locator } from 'vitest/browser';
+import { NodeSelection, TextSelection } from 'prosemirror-state';
 import { renderEditor } from '../../../helpers/renderEditor';
 import {
   insertBlockWorkPackageViaSlashMenu,
   insertInlineWorkPackageViaSlashMenu,
+  openBlockWorkPackageSearch,
   openInlineWorkPackagePopover,
 } from '../../../helpers/editorHelpers';
 import { hideSafariPhantomSelection } from '../../../../lib/utils/selection';
@@ -41,6 +43,122 @@ describe('Block WP – blue border on focus (BNE-95)', () => {
     await userEvent.click(page.getByTestId('block-wp-wrapper'));
     await expect.poll(blockIsSelected).toBe(true);
   });
+
+  it('does not mark the card below the gap cursor between two cards as selected', async () => {
+    const card = { type: 'openProjectWorkPackageBlock', props: { wpid: 123 } };
+    renderEditor({ initialContent: [{ type: 'paragraph', content: 'above' }, card, card] });
+    await expect.poll(() => document.querySelectorAll('[data-testid="block-card"]').length).toBe(2);
+
+    await userEvent.click(page.getByText('above'));
+    await userEvent.keyboard('{End}{ArrowDown}{ArrowDown}');
+    await expect.poll(() => document.querySelector('.ProseMirror-gapcursor')).not.toBeNull();
+
+    const selectedFlags = [...document.querySelectorAll('[data-testid="block-wp-wrapper"]')]
+      .map((wrapper) => wrapper.hasAttribute('data-selected'));
+    expect(selectedFlags).toEqual([false, false]);
+  });
+});
+
+const inlineWorkPackage = { type: 'openProjectWorkPackageInline', props: { wpid: '123', size: 's', displayId: '123' } };
+const inlineAttribute = {
+  type: 'openProjectWorkPackageAttributeInline',
+  props: { wpid: '321', displayId: 'PROJ-321', attribute: 'status', display: 'value' },
+};
+
+async function renderAndWaitFor(initialContent:unknown[], ownElement:string) {
+  let editor:AnyEditor | undefined;
+  renderEditor({ initialContent, onEditor: (created) => { editor = created; } });
+  await expect.poll(() => document.querySelector(ownElement)).not.toBeNull();
+  return editor!;
+}
+
+async function selectInlineWithArrowKey(initialContent:unknown[], ownElement:string) {
+  const editor = await renderAndWaitFor(initialContent, ownElement);
+  const view = editor.prosemirrorView;
+  let positionAfter = -1;
+  view.state.doc.descendants((node, position) => {
+    if (node.isInline && !node.isText) positionAfter = position + node.nodeSize;
+  });
+  editor.focus();
+  view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, positionAfter)));
+
+  await userEvent.keyboard('{ArrowLeft}');
+}
+
+async function selectBlockWithArrowKey(block:object, ownElement:string) {
+  const editor = await renderAndWaitFor([{ type: 'paragraph', content: 'above' }, block], ownElement);
+  editor.focus();
+  editor.setTextCursorPosition(editor.document[0], 'end');
+
+  await userEvent.keyboard('{ArrowDown}');
+}
+
+async function selectionOverlaysAround(ownElement:string) {
+  const element = document.querySelector(ownElement)!;
+  await expect.poll(() => element.closest('.ProseMirror-selectednode')).not.toBeNull();
+  const selectedNode = element.closest('.ProseMirror-selectednode')!;
+  return [element, selectedNode].map((candidate) => getComputedStyle(candidate, '::after').content);
+}
+
+const noOverlays = ['none', 'none'];
+
+describe('Work package elements - only their own selection ring (BNE-180)', () => {
+  it('shows no BlockNote overlay on a block work package', async () => {
+    await selectBlockWithArrowKey(
+      { type: 'openProjectWorkPackageBlock', props: { wpid: 123, size: 'm', displayId: '123' } },
+      '[data-testid="block-wp-wrapper"]',
+    );
+
+    expect(await selectionOverlaysAround('[data-testid="block-wp-wrapper"]')).toEqual(noOverlays);
+    expect(blockIsSelected()).toBe(true);
+  });
+
+  it('shows no BlockNote overlay on a work package attribute block', async () => {
+    await selectBlockWithArrowKey(
+      {
+        type: 'openProjectWorkPackageAttributeBlock',
+        props: { wpid: '321', displayId: 'PROJ-321', attribute: 'description', display: 'value' },
+      },
+      '.op-bn-wp-attribute-block',
+    );
+
+    expect(await selectionOverlaysAround('.op-bn-wp-attribute-block')).toEqual(noOverlays);
+  });
+
+  it('shows no BlockNote overlay on an inline work package', async () => {
+    await selectInlineWithArrowKey([{ type: 'paragraph', content: ['before ', inlineWorkPackage] }], '.op-bn-inline-wp');
+
+    expect(await selectionOverlaysAround('.op-bn-inline-wp')).toEqual(noOverlays);
+  });
+
+  it('shows no BlockNote overlay on an inline work package attribute', async () => {
+    await selectInlineWithArrowKey([{ type: 'paragraph', content: ['before ', inlineAttribute] }], '.op-bn-wp-attribute');
+
+    expect(await selectionOverlaysAround('.op-bn-wp-attribute')).toEqual(noOverlays);
+  });
+
+  it('shows no BlockNote overlay on an inline work package inside a table', async () => {
+    const table = {
+      type: 'table',
+      content: { type: 'tableContent', rows: [{ cells: [['before ', inlineWorkPackage]] }] },
+    };
+    await selectInlineWithArrowKey([table], '.op-bn-inline-wp');
+
+    expect(await selectionOverlaysAround('.op-bn-inline-wp')).toEqual(noOverlays);
+  });
+});
+
+const blockSelectionRing = () =>
+  getComputedStyle(document.querySelector('[data-testid="block-wp-wrapper"]')!).boxShadow;
+
+describe('Block WP – no selection ring without a card (BNE-181)', () => {
+  it('draws no ring while the own search is still open', async () => {
+    renderEditor();
+    await openBlockWorkPackageSearch();
+
+    await expect.poll(blockIsSelected).toBe(true);
+    expect(blockSelectionRing()).toBe('none');
+  });
 });
 
 const SAFARI_USER_AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.5 Safari/605.1.15';
@@ -59,7 +177,7 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     vi.restoreAllMocks();
   });
 
-  it('collapses the phantom selection when an inline chip is clicked', async () => {
+  it('collapses the phantom selection when an inline chip is clicked', { tags: ['webkit'] }, async () => {
     renderEditor();
     await insertInlineWorkPackageViaSlashMenu();
     pretendToBeSafari();
@@ -69,7 +187,7 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     await expect.poll(nativeSelectionIsCollapsed).toBe(true);
   });
 
-  it('collapses the phantom selection when the card is clicked', async () => {
+  it('collapses the phantom selection when the card is clicked', { tags: ['webkit'] }, async () => {
     renderEditor();
     await insertBlockWorkPackageViaSlashMenu();
     await expect.element(page.getByTestId('block-wp-wrapper')).toBeVisible();
@@ -81,7 +199,7 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     await expect.poll(nativeSelectionIsCollapsed).toBe(true);
   });
 
-  it('collapses the phantom selection when a selection already spanned the card', async () => {
+  it('collapses the phantom selection when a selection already spanned the card', { tags: ['webkit'] }, async () => {
     renderEditor();
     const editorEl = page.getByRole('textbox');
     await userEvent.click(editorEl);
@@ -103,7 +221,7 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     await expect.poll(nativeSelectionIsCollapsed).toBe(true);
   });
 
-  it('leaves a text selection spanning the card alone', async () => {
+  it('leaves a text selection spanning the card alone', { tags: ['webkit'] }, async () => {
     renderEditor();
     const editorEl = page.getByRole('textbox');
     await userEvent.click(editorEl);
@@ -144,7 +262,7 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     expect(nativeSelectionIsCollapsed()).toBe(false);
   });
 
-  it('does nothing outside Safari', async () => {
+  it('does nothing outside Safari', { tags: ['webkit'] }, async () => {
     renderEditor();
     await insertBlockWorkPackageViaSlashMenu();
     await expect.element(page.getByTestId('block-wp-wrapper')).toBeVisible();
@@ -155,5 +273,81 @@ describe('Work package selection - no phantom text selection (BNE-125)', () => {
     await expect.poll(blockIsSelected).toBe(true);
     await afterCollapseFrame();
     expect(nativeSelectionIsCollapsed()).toBe(false);
+  });
+});
+
+const selectionRing = (ringElement:string) => getComputedStyle(document.querySelector(ringElement)!).boxShadow;
+
+interface ClickedElement {
+  initialContent:unknown[];
+  ringElement:string;
+  clickTarget:() => Locator;
+  arrowKey:string;
+}
+
+async function arrowAwayFromClickedElement({ initialContent, ringElement, clickTarget, arrowKey }:ClickedElement) {
+  const editor = await renderAndWaitFor([...initialContent, { type: 'paragraph', content: 'last line' }], ringElement);
+  await expect.element(clickTarget()).toBeVisible();
+  editor.focus();
+  editor.setTextCursorPosition(editor.document[editor.document.length - 1], 'end');
+  await afterCollapseFrame();
+  const unselectedRing = selectionRing(ringElement);
+
+  await userEvent.click(clickTarget());
+  await expect.element(page.getByRole('menu')).toBeVisible();
+  expect(selectionRing(ringElement)).not.toBe(unselectedRing);
+
+  await userEvent.keyboard(`{${arrowKey}}`);
+
+  await expect.element(page.getByRole('menu')).not.toBeInTheDocument();
+  return { unselectedRing, ringAfterArrowKey: selectionRing(ringElement) };
+}
+
+describe('Work package elements - the arrow keys move the selection ring away (BNE-202)', () => {
+  it('removes it from a clicked inline work package', async () => {
+    const { unselectedRing, ringAfterArrowKey } = await arrowAwayFromClickedElement({
+      initialContent: [{ type: 'paragraph', content: ['before ', inlineWorkPackage, ' after'] }],
+      ringElement: '.op-bn-inline-wp-base',
+      clickTarget: () => page.getByText('#123'),
+      arrowKey: 'ArrowRight',
+    });
+
+    expect(ringAfterArrowKey).toBe(unselectedRing);
+  });
+
+  it('removes it from a clicked inline work package attribute', async () => {
+    const { unselectedRing, ringAfterArrowKey } = await arrowAwayFromClickedElement({
+      initialContent: [{ type: 'paragraph', content: ['before ', inlineAttribute, ' after'] }],
+      ringElement: '.op-bn-wp-attribute',
+      clickTarget: () => page.getByRole('button', { name: /Status|In progress/ }),
+      arrowKey: 'ArrowRight',
+    });
+
+    expect(ringAfterArrowKey).toBe(unselectedRing);
+  });
+
+  it('removes it from a clicked work package attribute block', async () => {
+    const { unselectedRing, ringAfterArrowKey } = await arrowAwayFromClickedElement({
+      initialContent: [{
+        type: 'openProjectWorkPackageAttributeBlock',
+        props: { wpid: '321', displayId: 'PROJ-321', attribute: 'description', display: 'value' },
+      }],
+      ringElement: '.op-bn-wp-attribute-block',
+      clickTarget: () => page.getByTitle(/PROJ-321/),
+      arrowKey: 'ArrowDown',
+    });
+
+    expect(ringAfterArrowKey).toBe(unselectedRing);
+  });
+
+  it('removes it from a clicked block work package', async () => {
+    const { unselectedRing, ringAfterArrowKey } = await arrowAwayFromClickedElement({
+      initialContent: [{ type: 'openProjectWorkPackageBlock', props: { wpid: 123, size: 'm', displayId: '123' } }],
+      ringElement: '[data-testid="block-wp-wrapper"]',
+      clickTarget: () => page.getByTestId('op-bn-work-package--type'),
+      arrowKey: 'ArrowDown',
+    });
+
+    expect(ringAfterArrowKey).toBe(unselectedRing);
   });
 });

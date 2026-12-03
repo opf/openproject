@@ -47,8 +47,8 @@ zh-CN:
       draggable_hint: '将图片或附件拖到编辑区内即可添加。鼠标在关闭的编辑区上停留将打开这个编辑区。
 
         '
-      import_failed_hint: The file could not be imported. It is not available for download.
-      import_prepared_hint: The file is still being imported. It is not available for download yet.
+      import_failed_hint: 文件无法导入。该文件暂不可下载。
+      import_prepared_hint: 文件仍在导入中。该文件暂不可下载。
       quarantined_hint: 该文件由于发现了病毒已被隔离。该文件不可下载。
     autocomplete_ng_select:
       add_tag: 添加项目
@@ -109,6 +109,7 @@ zh-CN:
         maintained_with_changes: 保持更改
         no_longer_meets_filter_criteria: 不再符合过滤条件
         now_meets_filter_criteria: 现在符合过滤条件
+        state_at: 状态于
       show_changes_since: 显示更改自
       time: 时间
       time_description: '在您的本地时间: %{datetime}'
@@ -166,7 +167,7 @@ zh-CN:
     button_stop_timer: 停止计时器
     button_uncheck_all: 全部不选
     button_update: 更新
-    button_view_markdown: View Markdown
+    button_view_markdown: 查看 Markdown
     caption_rate_history: 费率历史记录
     card:
       add_new: 添加新卡
@@ -176,6 +177,10 @@ zh-CN:
       remove_from_list: 从列表中移除卡
     chart:
       axis_criteria: 轴条件
+      description:
+        caption: "%{label}：数据"
+        date: 日期
+        week: 所属周
       errors:
         could_not_load: 无法加载用于显示图表的数据。可能缺少必要的权限。
       modal_title: 工作包图配置
@@ -207,10 +212,10 @@ zh-CN:
     description_subwork_package: '子工作包 #%{id}'
     editor:
       ai_actions:
-        caption: Assistant
-        start_failed: The Assistant could not start. Please try again.
+        caption: 助手
+        start_failed: 助手无法启动。请重试。
       ckeditor_error: CKEditor 发生错误
-      ckeditor_error_reload: The editor stopped working. Your text is still here, but you cannot change it. Copy any text you want to keep, then reload the page.
+      ckeditor_error_reload: 编辑器已停止工作。您的文本仍在其中，但无法进行更改。请复制需要保留的文本，然后重新加载页面。
       error_saving_failed: 保存文档失败，出现以下错误：%{error}
       macro:
         attribute_reference:
@@ -303,6 +308,7 @@ zh-CN:
         only_start: 从您的当地时间 %{from} 开始。
         two_values: "%{from} - %{to}（以您的当地时间为基准）。"
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: 高级设置
       load_error_message: 加载表单时出错
@@ -350,8 +356,8 @@ zh-CN:
       direct_hit_available: 找到与 ID 完全匹配的工作包。按 Enter 可打开。
       items_available: "%{count} 个可用条目"
       recently_viewed: 最近浏览
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
+      search_by_meaning: 按含义搜索
+      search_mode: 搜索模式
       search_placeholder_expanded: 按主题、项目、类型、状态或 ID 搜索工作包
       title:
         all_projects: 所有项目
@@ -369,8 +375,8 @@ zh-CN:
     ical_sharing_modal:
       copy_url_label: 复制链接
       description: 您可以使用 URL (iCalendar) 在外部客户端中订阅此日历，并从外部客户端查看最新工作包信息。
-      ical_generation_error_text: An error occurred while generating the calendar URL.
-      inital_setup_error_message: An error occurred while fetching data.
+      ical_generation_error_text: 生成日历 URL 时出错。
+      inital_setup_error_message: 获取数据时出错。
       success_message: URL“%{name}”已成功复制到剪贴板。请将其粘贴到日历客户端中以完成订阅。
       title: 订阅日历
       token_name_description_text: 如果您从多个设备订阅此日历，此名称将有助于在<a href="%{myAccessTokensUrl}" target="_blank">访问令牌</a>列表中区分它们。
@@ -588,7 +594,7 @@ zh-CN:
     label_sum_for: 总和
     label_this_week: 这一周
     label_time_entry_plural: 已耗工时
-    label_to_do_work_packages: to-do
+    label_to_do_work_packages: 待办
     label_today: 今天
     label_total_amount: '总计: %{amount}'
     label_total_progress: "%{percent} %总进度"
@@ -614,7 +620,7 @@ zh-CN:
     label_watcher_deleted_successfully: 已成功删除关注者！
     label_work_package: 工作包
     label_work_package_context_menu: 工作包上下文菜单
-    label_work_package_details_you_are_here: 您位于%{type}%{subject}的“%{tab}”选项卡上。
+    label_work_package_details_you_are_here: 您位于%{type}%{subject}的“%{tab}”标签页上。
     label_work_package_parent: 父工作包
     label_work_package_plural: 工作包
     label_work_package_upload_notification: '正在为 #%{id}: %{subject} 工作包上传文件'
@@ -739,7 +745,7 @@ zh-CN:
     placeholders:
       default: "-"
       description: 描述：点击以编辑…
-      description_double_click: 'Description: Double click to edit...'
+      description_double_click: 描述：双击以编辑…
       relation_description: 点击为此关系添加描述
       selection: 请选择
       subject: 在此处输入标题
@@ -771,8 +777,10 @@ zh-CN:
       create_new: 新建
       group_by_relation_type: 按关系类型分组
       group_by_wp_type: 按工作包类型分组
+      hierarchy_change_timed_out: 由于服务器未响应，无法更改层级结构。请重试。
       hierarchy_indent: 缩进层次结构
       hierarchy_outdent: 减少缩进层次结构
+      hierarchy_refresh_failed: 该表无法刷新。在重新加载之前，缩进和取消缩进功能不可用。
       remove: 删除关系
       remove_child: 删除子任务
       remove_parent: 删除父级
@@ -829,7 +837,7 @@ zh-CN:
         batch_too_large: 无法一次性移动 %{count} 个条目。选择的条目数量不得超过 %{max} 个。
         fallback_item_label: 条目
         fallback_list_name: 另一个列表
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving items.
+        menu_scope_changed: 菜单选择已更改。请重新打开菜单后再移动条目。
         move_failed_check_position: 移动失败。请检查该条目的当前位置。
         move_failed_check_positions_batch:
           other: 移动失败。请检查条目的当前位置。
@@ -897,11 +905,25 @@ zh-CN:
       unselected_title: 工作包
     two_factor_authentication:
       label_two_factor_authentication: 双因子认证
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            other: 针对 %{count} 个所选项目的操作
+        selection:
+          cleared: 选择已清除。
+          not_selectable: 选择未更改。无法选择此项目。
+          range_blocked: 选择未更改。该范围包含无法选择的项目。
+          range_restarted:
+            other: 无法扩展范围。已选择 %{count} 个项目。
+          range_unavailable: 选择未更改。展开此列表以选择该范围。
+          selected:
+            other: 已选择 %{count} 个项目。
     units:
       child_work_packages:
         other: "%{count} 子工作包"
       day:
-        one: "%{count} day"
+        one: "%{count} 天"
         other: "%{count} 天"
         zero: 0 天
       hour:
@@ -954,6 +976,7 @@ zh-CN:
         edit: 批量编辑
         move: 批量更改项目
       button_clear: 清除
+      button_edit_subject: 编辑主题
       comment_added: 注释已成功添加。
       comment_send_failed: 出错。无法提交评论。
       comment_updated: 注释已成功更新。
@@ -976,7 +999,7 @@ zh-CN:
         shared_with_me: 与我分享
         shared_with_users: 与用户共享
         summary: 摘要
-        to_do: To-do
+        to_do: 待办
       description_enter_text: 输入文本
       description_filter: 筛选器
       description_options_hide: 隐藏选项
@@ -1006,6 +1029,7 @@ zh-CN:
         label_pagination: 单击此处跳过工作包表格并转到分页
         pagination: 跳转到表格分页
       key_value: "%{key}: %{value}"
+      label_collapse_expand_groups: 收起或展开群组
       label_column_multiselect: '组合式的下拉字段: 使用箭头键选择，用 enter 键确认选择，用退格键删除'
       label_disable_multi_select: 禁用多选
       label_enable_multi_select: 启用多选
@@ -1075,7 +1099,7 @@ zh-CN:
           unretrievable_query: 无法从 URL 检索视图
         filters: 筛选器
         group_by: 汇总结果根据
-        group_by_column: Group by %{column}
+        group_by_column: 按 %{column} 分组
         group_by_disabled_by_hierarchy: 分组依据已禁用，因为层次结构模式处于有效状态。
         hierarchy_disabled_by_group_by: 层次结构模式已禁用，因为结果依据 %{column} 分组。
         move_column_left: 左移列
@@ -1106,7 +1130,7 @@ zh-CN:
         is_switched_from_manual_to_automatic: 由于与其他工作包的关系，在从手动计划切换为自动计划后，此工作包的日期可能需要重新计算。
       selection:
         all_selected:
-          other: All %{count} work packages on this page selected.
+          other: 已选择此页面上的全部 %{count} 个工作包。
         cleared: 选择已清除。
         selected:
           other: 已选择 %{count} 个工作包。
@@ -1116,12 +1140,12 @@ zh-CN:
       table:
         configure_button: 配置工作包表
         grid_actions_header: 操作
-        grid_baseline_header: Comparison status
-        relations_button: Relations in %{column} for %{work_package}
-        sort_criterion_ascending: "%{column} ascending"
-        sort_criterion_descending: "%{column} descending"
-        sorted_by: Sorted by %{criteria}.
-        sorted_manually: Sorted manually.
+        grid_baseline_header: 比较状态
+        relations_button: "%{work_package} 在 %{column} 中的关联"
+        sort_criterion_ascending: "%{column} 升序"
+        sort_criterion_descending: "%{column} 降序"
+        sorted_by: 按%{criteria}排序。
+        sorted_manually: 手动排序。
       table_configuration:
         button: 配置当前工作包表
         choose_display_mode: 将工作包显示为

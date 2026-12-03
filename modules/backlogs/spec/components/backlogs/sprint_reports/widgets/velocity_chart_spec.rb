@@ -90,11 +90,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::VelocityChart, type: :component
 
   it "passes an accessible summary of the chart" do
     expect(chart_data["summary"])
-      .to eq "Bar chart of committed and completed story points of the last 2 sprints. Average velocity: 14.3 SP."
-  end
-
-  it "passes the title of the sprint column for the accessible data table" do
-    expect(chart_data["sprintColumnTitle"]).to eq "Sprint"
+      .to eq "Bar chart of committed and completed story points of the last 2 sprints. Average velocity: 14.3 story points."
   end
 
   it "summarizes the velocity of the viewed sprint" do
@@ -151,7 +147,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::VelocityChart, type: :component
   end
 
   context "when the sprint was never started" do
-    let(:sprint) { build_stubbed(:sprint, project:, status: "in_planning", start_date: nil, finish_date: nil) }
+    let(:sprint) { build_stubbed(:sprint, :in_planning, project:, start_date: nil, finish_date: nil) }
 
     it "renders nothing" do
       expect(rendered_component.to_s).to be_empty
@@ -160,8 +156,8 @@ RSpec.describe Backlogs::SprintReports::Widgets::VelocityChart, type: :component
 
   context "when the completed sprint has no dates" do
     let(:sprint) do
-      build_stubbed(:sprint, project:, status: "completed", start_date: nil, finish_date: nil,
-                             started_at: nil, completed_at: nil)
+      build_stubbed(:sprint, :completed, project:, start_date: nil, finish_date: nil,
+                                         started_at: 2.weeks.ago, completed_at: 1.day.ago)
     end
 
     it "renders nothing" do

@@ -26,7 +26,7 @@
 //++
 
 import { CommonModule } from '@angular/common';
-import { headerRowKey, inlineCreateRowKey, totalsRowKey } from 'core-app/features/work-packages/components/wp-fast-table/row-keys';
+import { emptyResultsRowKey, headerRowKey, inlineCreateRowKey, totalsRowKey } from 'core-app/features/work-packages/components/wp-fast-table/row-keys';
 import type { PaintScope } from 'core-app/features/work-packages/components/wp-fast-table/row-mutations';
 import { ChangeDetectorRef, Component, Injector, NgModule, NO_ERRORS_SCHEMA, signal } from '@angular/core';
 import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
@@ -45,6 +45,8 @@ import { QUERY_SORT_BY_ASC, QUERY_SORT_BY_DESC, QuerySortByResource } from 'core
 import { WorkPackageCollectionResource } from 'core-app/features/hal/resources/wp-collection-resource';
 import { HAL_NEW_RESOURCE_ID } from 'core-app/features/hal/helpers/is-new-resource';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
+import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
+import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.component';
 import { WorkPackageInlineCreateComponent } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.component';
 import { WorkPackageInlineCreateService } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.service';
 import { WorkPackageCreateService } from 'core-app/features/work-packages/components/wp-new/wp-create.service';
@@ -63,7 +65,9 @@ import { tableRefreshRequest } from 'core-app/features/work-packages/routing/wp-
 import { DisplayFieldService } from 'core-app/shared/components/fields/display/display-field.service';
 import { IntegerDisplayField } from 'core-app/shared/components/fields/display/field-types/integer-display-field.module';
 import { TextDisplayField } from 'core-app/shared/components/fields/display/field-types/text-display-field.module';
-import { NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
+import { FocusHelperService } from 'core-app/shared/directives/focus/focus-helper';
+import { AutofocusDirective } from 'core-app/shared/directives/focus/autofocus.directive';
+import { NoResultsActionDirective, NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
 import { nextFrame, nextTask } from 'core-common/testing/timing';
 import {
   buildColumn, buildQuery, FakeDragAndDropService, harnessProviders, initializeViewServices,
@@ -423,8 +427,8 @@ function configureTableModule():void {
   vi.spyOn(OpenprojectWorkPackagesModule, 'bootstrapAttributeGroups').mockImplementation(() => undefined);
   TestBed.overrideModule(OpenprojectWorkPackagesModule, {
     set: {
-      imports: [CommonModule, NoResultsComponent],
-      declarations: [WorkPackagesTableComponent, WorkPackageInlineCreateComponent, WorkPackageTableSumsRowController, SortHeaderDirective],
+      imports: [CommonModule, NoResultsComponent, NoResultsActionDirective, PrimerButtonComponent, DynamicIconDirective],
+      declarations: [WorkPackagesTableComponent, WorkPackageInlineCreateComponent, WorkPackageTableSumsRowController, SortHeaderDirective, AutofocusDirective],
       exports: [WorkPackagesTableComponent],
       providers: [
         { provide: OpModalService, useValue: {} },
@@ -457,6 +461,10 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
   let querySpace:IsolatedQuerySpace;
   let states:States;
   let fixture:ComponentFixture<ListViewStandInComponent|TwoTablesStandInComponent>;
+
+  const emptySection = () => document.querySelector<HTMLTableSectionElement>('tbody.work-package--empty-tbody');
+  const inlineCreateInstance = ():WorkPackageInlineCreateComponent => fixture.debugElement
+    .query(By.directive(WorkPackageInlineCreateComponent)).componentInstance as WorkPackageInlineCreateComponent;
 
   beforeEach(async () => {
     baselineActive = false;
@@ -821,22 +829,28 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       expect(within(headerRow()).getAllByRole('columnheader').at(-1)).toHaveAccessibleName('Configure view');
     });
 
-    it('draws the focus ring of the header row on its sticky cells', async () => {
-      await mount({});
-      const shadows = () => within(headerRow()).getAllByRole('columnheader').map((header) => getComputedStyle(header).boxShadow);
+    it('does not duplicate a column menu button name with a wrapping aria-label', async () => {
+      await mount({ columnMenuEnabled: true });
 
-      expect(shadows().every((shadow) => shadow === 'none')).toBe(true);
+      ['id', 'subject'].forEach((name) => {
+        const header = within(headerRow()).getByRole('columnheader', { name });
+        expect(header).not.toHaveAttribute('aria-label');
+      });
+    });
+
+    it('draws the focus ring on the sticky header row above its unpositioned cells', async () => {
+      await mount({});
+      const positions = () => within(headerRow()).getAllByRole('columnheader').map((header) => getComputedStyle(header).position);
+
+      expect(getComputedStyle(headerRow()).position).toBe('sticky');
+      expect(positions().every((position) => position === 'static')).toBe(true);
+      expect(getComputedStyle(headerRow()).outlineStyle).toBe('none');
 
       headerRow().focus();
 
-      expect(shadows().every((shadow) => shadow.includes('inset'))).toBe(true);
-      expect(shadows()[0]).toContain(' 2px 0px 0px 0px inset');
-      expect(shadows().at(-1)).toContain(' -2px 0px 0px 0px inset');
-
-      headerRow().closest('table')!.setAttribute('dir', 'rtl');
-
-      expect(shadows()[0]).toContain(' -2px 0px 0px 0px inset');
-      expect(shadows().at(-1)).toContain(' 2px 0px 0px 0px inset');
+      expect(getComputedStyle(headerRow()).outlineStyle).toBe('solid');
+      expect(parseFloat(getComputedStyle(headerRow()).outlineWidth)).toBeGreaterThan(0);
+      expect(positions().every((position) => position === 'static')).toBe(true);
     });
   });
 
@@ -868,12 +882,13 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
     });
 
     it('describes manual sorting', async () => {
-      await mount({});
+      await mount({ dragAndDropEnabled: true });
 
       sortBy(['manualSorting', QUERY_SORT_BY_ASC]);
 
-      expect(sortStates()).toEqual([null, null]);
+      expect(sortStates()).toEqual([null, null, null]);
       expect(screen.getByRole('treegrid')).toHaveAccessibleDescription('Sorted manually.');
+      expect(headerRow().querySelector('svg.octicon-op-sort-by path')).toBeInTheDocument();
     });
   });
 
@@ -915,7 +930,6 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
   });
 
   describe('empty results', () => {
-    const emptySection = () => document.querySelector<HTMLTableSectionElement>('tbody.work-package--empty-tbody');
     const resultsSection = () => document.querySelector<HTMLTableSectionElement>('tbody.work-package--results-tbody')!;
 
     function expectEmpty() {
@@ -958,6 +972,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       const cell = within(emptySection()!).getByRole('gridcell');
       expect(within(cell).getByRole('heading', { name: 'js.work_packages.no_results.title' })).toBeInTheDocument();
       expect(within(cell).getByText('js.work_packages.no_results.description')).toHaveClass('blankslate-description');
+      expect(cell.querySelector('.blankslate')).toHaveClass('blankslate-spacious');
     });
   });
 
@@ -1000,6 +1015,20 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       expect(within(row).getAllByRole('button')).toHaveLength(2);
     });
 
+    it('renders the Create and reference buttons as Primer link buttons with octicons', async () => {
+      canReference.next(true);
+      await mount(inlineCreate);
+      const buttons = [
+        within(createSection()).getByRole('button', { name: 'Create new work package' }),
+        within(createSection()).getByRole('button', { name: 'Reference an existing work package' }),
+      ];
+
+      buttons.forEach((button) => {
+        expect(button).toHaveClass('Button', 'Button--link');
+        expect(button.querySelector('.Button-leadingVisual svg.octicon')).toBeInTheDocument();
+      });
+    });
+
     it('opens and closes the create row through table mutations', async () => {
       const component = await mount(inlineCreate);
       const scopes:PaintScope[] = [];
@@ -1012,6 +1041,221 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       scopes.length = 0;
       fireEvent.keyDown(within(row).getByRole('textbox'), { key: 'Escape' });
       await waitFor(() => expect(scopes).toContainEqual(new Set([inlineCreateRowKey])));
+    });
+
+    it.each([
+      ['populated', {}, [{ id: '1' }]],
+      ['embedded', { isEmbedded: true }, []],
+    ])('leaves the empty results row alone while the create row opens and closes in %s tables', async (_kind, extra, fixtures) => {
+      const component = await mount({ ...inlineCreate, ...extra }, fixtures);
+      const scopes:PaintScope[] = [];
+      vi.spyOn(component.workPackageTable.keyboardNavigation, 'rowsChanged').mockImplementation(({ scope }) => { scopes.push(scope); });
+
+      const row = await openCreateRow();
+      fireEvent.keyDown(within(row).getByRole('textbox'), { key: 'Escape' });
+      await waitFor(() => expect(createSection().querySelector('.wp-inline-create-button-row')).toBeInTheDocument());
+
+      expect(scopes).not.toContainEqual(new Set([emptyResultsRowKey]));
+    });
+
+    describe('with no results', () => {
+      const blankslateAction = () => within(emptySection()!).getByRole('button', { name: 'Create new work package' });
+
+      it('never paints the blankslate and the create row together', async () => {
+        await mount(inlineCreate, []);
+        const overlaps:boolean[] = [];
+        const observer = new MutationObserver(() => overlaps.push(!!emptySection() && !!createRow()));
+        observer.observe(screen.getByRole('treegrid'), { childList: true, subtree: true });
+
+        fireEvent.click(blankslateAction());
+        await waitFor(() => expect(within(createRow()!).getByRole('textbox')).toBeInTheDocument());
+        await waitFor(() => expect(emptySection()).not.toBeInTheDocument());
+        observer.disconnect();
+
+        expect(overlaps).not.toContain(true);
+      });
+
+      it('moves the Create button into the blankslate', async () => {
+        await mount(inlineCreate, []);
+
+        expect(blankslateAction()).toHaveClass('Button', 'Button--secondary', 'hide-when-print');
+        expect(blankslateAction().closest('.blankslate-action')).toBeInTheDocument();
+        expect(blankslateAction().querySelector('.Button-leadingVisual')).not.toBeInTheDocument();
+        expect(blankslateAction()).not.toHaveAttribute('tabindex', '-1');
+        expect(createSection().querySelector('.wp-inline-create-button-row')).not.toBeInTheDocument();
+        expect(screen.getByRole('treegrid')).toHaveAttribute('aria-rowcount', '2');
+      });
+
+      it('omits the blankslate action without add permission', async () => {
+        canAdd.next(false);
+        await mount(inlineCreate, []);
+
+        expect(within(emptySection()!).queryByRole('button')).not.toBeInTheDocument();
+      });
+
+      it('hides the blankslate while the create row is open and refocuses its action on cancel', async () => {
+        await mount(inlineCreate, []);
+        const table = screen.getByRole('treegrid');
+
+        fireEvent.click(blankslateAction());
+        await waitFor(() => expect(within(createRow()!).getByRole('textbox')).toBeInTheDocument());
+        await waitFor(() => expect(emptySection()).not.toBeInTheDocument());
+        expect(table).toHaveAttribute('aria-rowcount', '2');
+        expect(createRow()).toHaveAttribute('aria-rowindex', '2');
+
+        fireEvent.keyDown(within(createRow()!).getByRole('textbox'), { key: 'Escape' });
+        await waitFor(() => expect(blankslateAction()).toHaveFocus());
+        expect(createSection().querySelector('.wp-inline-create-button-row')).not.toBeInTheDocument();
+        expect(table).toHaveAttribute('aria-rowcount', '2');
+      });
+
+      it('leaves focus where the user moved it while the create row was closing', async () => {
+        await mount(inlineCreate, []);
+        fireEvent.click(blankslateAction());
+        await waitFor(() => expect(within(createRow()!).getByRole('textbox')).toBeInTheDocument());
+        await waitFor(() => expect(emptySection()).not.toBeInTheDocument());
+
+        fireEvent.keyDown(within(createRow()!).getByRole('textbox'), { key: 'Escape' });
+        const elsewhere = document.createElement('button');
+        document.body.append(elsewhere);
+        elsewhere.focus();
+        await waitFor(() => expect(emptySection()).toBeInTheDocument());
+
+        expect(elsewhere).toHaveFocus();
+        elsewhere.remove();
+      });
+
+      it('moves focus to the blankslate action when the last result goes while Create has focus', async () => {
+        await mount(inlineCreate, [{ id: '1' }]);
+        within(createSection()).getByRole('button', { name: 'Create new work package' }).focus();
+
+        await render([]);
+
+        await waitFor(() => expect(blankslateAction()).toHaveFocus());
+      });
+
+      it('leaves focus alone when the last result goes while Create lacks focus', async () => {
+        await mount(inlineCreate, [{ id: '1' }]);
+
+        await render([]);
+
+        await waitFor(() => expect(emptySection()).toBeInTheDocument());
+        expect(blankslateAction()).not.toHaveFocus();
+      });
+
+      it.each([
+        ['hands focus to the Create button row', true, 1],
+        ['leaves focus alone', false, 0],
+      ])('%s when results replace a blankslate whose action has focus: %s', async (_verb, focused, calls) => {
+        await mount(inlineCreate, []);
+        const inlineCreateComponent = inlineCreateInstance();
+        const handoff = vi.spyOn(inlineCreateComponent, 'focusCreateTrigger');
+        if (focused) blankslateAction().focus();
+
+        await render([{ id: '1' }]);
+
+        expect(handoff).toHaveBeenCalledTimes(calls);
+      });
+
+      async function saveFromBlankslate() {
+        const blankslateSeen:boolean[] = [];
+        const observer = new MutationObserver(() => blankslateSeen.push(!!emptySection()));
+        fireEvent.click(blankslateAction());
+        await waitFor(() => expect(within(createRow()!).getByRole('textbox')).toBeInTheDocument());
+        await waitFor(() => expect(emptySection()).not.toBeInTheDocument());
+        observer.observe(screen.getByRole('treegrid'), { childList: true, subtree: true });
+        created.next(Object.assign(buildWorkPackage({ id: '3' }), { __initialized_at: 1 }));
+        await waitFor(() => expect(createRow()).not.toBeInTheDocument());
+        await new Promise((resolve) => { setTimeout(resolve, 100); });
+        return { blankslateSeen, observer };
+      }
+
+      it('keeps the blankslate away after a save and focuses Create once results arrive', async () => {
+        await mount(inlineCreate, []);
+        const focus = vi.spyOn(TestBed.inject(FocusHelperService), 'focus');
+        const { blankslateSeen, observer } = await saveFromBlankslate();
+
+        await render([{ id: '3' }]);
+        observer.disconnect();
+
+        expect(blankslateSeen).not.toContain(true);
+        await waitFor(() => expect(focus).toHaveBeenCalledExactlyOnceWith(
+          within(createSection()).getByRole('button', { name: 'Create new work package' }),
+          { onlyWhenFocusLost: true },
+        ));
+      });
+
+      it('keeps waiting for fresh results when the view re-emits the empty ones after a save', async () => {
+        await mount(inlineCreate, []);
+        const focus = vi.spyOn(TestBed.inject(FocusHelperService), 'focus');
+        const { blankslateSeen, observer } = await saveFromBlankslate();
+
+        sortBy(['subject', QUERY_SORT_BY_DESC]);
+        await new Promise((resolve) => { setTimeout(resolve, 50); });
+        expect(emptySection()).not.toBeInTheDocument();
+
+        await render([{ id: '3' }]);
+        observer.disconnect();
+
+        expect(blankslateSeen).not.toContain(true);
+        await waitFor(() => expect(focus).toHaveBeenCalledExactlyOnceWith(
+          within(createSection()).getByRole('button', { name: 'Create new work package' }),
+          { onlyWhenFocusLost: true },
+        ));
+      });
+
+      it('keeps the blankslate away when the filtered-out save refreshes before another create row activates', async () => {
+        await mount(inlineCreate, []);
+        const { observer } = await saveFromBlankslate();
+        observer.disconnect();
+        const inline = inlineCreateInstance();
+        const activation = vi.spyOn(inline, 'hideRow').mockImplementation(() => undefined);
+
+        fireEvent.click(within(createSection()).getByRole('button', { name: 'Create new work package' }));
+        await waitFor(() => expect(within(createRow()!).getByRole('textbox')).toBeInTheDocument());
+        await render([]);
+        activation.mockRestore();
+        inline.hideRow();
+
+        expect(emptySection()).not.toBeInTheDocument();
+        expect(within(createRow()!).getByRole('textbox')).toBeInTheDocument();
+      });
+
+      it('brings the blankslate back and focuses its action when the saved work package is filtered out', async () => {
+        await mount(inlineCreate, []);
+        const { blankslateSeen, observer } = await saveFromBlankslate();
+        expect(blankslateSeen).not.toContain(true);
+        observer.disconnect();
+        within(createSection()).getByRole('button', { name: 'Create new work package' }).focus();
+
+        await render([]);
+
+        await waitFor(() => expect(blankslateAction()).toHaveFocus());
+      });
+
+      it('focuses the blankslate action at once when asked while the blankslate already shows', async () => {
+        await mount(inlineCreate, []);
+        const inlineCreateComponent = inlineCreateInstance();
+
+        inlineCreateComponent.emptyStateDisplacementChanged.emit({ displaces: false, returnFocus: true });
+
+        expect(blankslateAction()).toHaveFocus();
+      });
+
+      it('restores the Create button row once results return', async () => {
+        await mount(inlineCreate, []);
+
+        await render([{ id: '1' }]);
+
+        await waitFor(() => expect(within(createSection()).getByRole('button', { name: 'Create new work package' })).toBeInTheDocument());
+      });
+
+      it('keeps the Create button row in embedded tables', async () => {
+        await mount({ ...inlineCreate, isEmbedded: true }, []);
+
+        expect(emptySection()).not.toBeInTheDocument();
+        expect(within(createSection()).getByRole('button', { name: 'Create new work package' })).toBeInTheDocument();
+      });
     });
 
     it('preserves the active editor when reference permission changes', async () => {
@@ -1191,12 +1435,23 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       expectStructuralRow(row);
     });
 
-    it('keeps the Cancel link in a gridcell when no trailing column renders', async () => {
+    it('keeps the Cancel button in a gridcell when no trailing column renders', async () => {
       await mount({ inlineCreateEnabled: true });
       const row = await openCreateRow();
 
-      expect(within(row).getByRole('link', { name: 'Cancel' }).closest('td')).toHaveAttribute('role', 'gridcell');
+      expect(within(row).getByRole('button', { name: 'Cancel' }).closest('td')).toHaveAttribute('role', 'gridcell');
       expectStructuralRow(row);
+    });
+
+    it('restores the button row when the Cancel button is clicked', async () => {
+      await mount(inlineCreate);
+      const row = await openCreateRow();
+
+      fireEvent.click(within(row).getByRole('button', { name: 'Cancel' }));
+
+      expect(createRow()).not.toBeInTheDocument();
+      await waitFor(() => expectExposed());
+      expectStructuralRow(within(createSection()).getByRole('row'));
     });
 
     it('restores the button row after cancelling, hiding the section in between', async () => {
@@ -1251,8 +1506,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
 
     it('emits showing only when visibility changes', async () => {
       await mount(inlineCreate);
-      const component = fixture.debugElement.query(By.directive(WorkPackageInlineCreateComponent))
-        .componentInstance as WorkPackageInlineCreateComponent;
+      const component = inlineCreateInstance();
       const showing = vi.fn();
       component.showing.subscribe(showing);
 
@@ -1322,10 +1576,31 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
       expect(mutate).not.toHaveBeenCalled();
     });
 
+    it('restores the blankslate when the view loses its query with an open row in an empty table', async () => {
+      const component = await mount(inlineCreate, []);
+      const query = querySpace.query.value!;
+      fireEvent.click(within(emptySection()!).getByRole('button', { name: 'Create new work package' }));
+      await waitFor(() => expect(emptySection()).not.toBeInTheDocument());
+
+      querySpace.query.clear();
+      putResults([]);
+      await waitFor(() => expect(document.querySelector('tbody[wpInlineCreate]')).toBeNull());
+      await fixture.whenStable();
+
+      querySpace.query.putValue(query);
+      putResults([]);
+      fixture.detectChanges();
+      const timelineBody = document.createElement('div');
+      document.querySelector('.work-packages-tabletimeline--timeline-side')!.appendChild(timelineBody);
+      component.registerTimeline({} as WorkPackageTimelineTableController, timelineBody);
+      await render([]);
+
+      expect(within(emptySection()!).getByRole('button', { name: 'Create new work package' })).toBeInTheDocument();
+    });
+
     it('inserts one create row when the form emits again before activation', async () => {
       const component = await mount(inlineCreate);
-      const inline = fixture.debugElement.query(By.directive(WorkPackageInlineCreateComponent))
-        .componentInstance as WorkPackageInlineCreateComponent;
+      const inline = inlineCreateInstance();
       const service = TestBed.inject(WorkPackageCreateService);
       const forms = new Subject<{ schema:object }>();
       const change = { ...await service.createOrContinueWorkPackage(undefined), state: { values$: () => forms } } as unknown as WorkPackageChangeset;
@@ -1362,8 +1637,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
 
     it('activates the create row when Create is clicked again before activation', async () => {
       await mount(inlineCreate);
-      const inline = fixture.debugElement.query(By.directive(WorkPackageInlineCreateComponent))
-        .componentInstance as WorkPackageInlineCreateComponent;
+      const inline = inlineCreateInstance();
       const service = TestBed.inject(WorkPackageCreateService);
       const forms = new Subject<{ schema:object }>();
       const change = { ...await service.createOrContinueWorkPackage(undefined), state: { values$: () => forms } } as unknown as WorkPackageChangeset;

@@ -57,6 +57,23 @@ RSpec.describe "Project settings work package types", :js do
     settings_page.expect_type_row(bug.default_variant)
   end
 
+  it "searches enabled types and their available variants by name" do
+    settings_page.filter_by_name("pic")
+
+    settings_page.expect_no_type_row(bug.default_variant)
+    expect(page).to have_text(blueprint.variant_name)
+    expect(page).to have_text(design.variant_name)
+
+    settings_page.filter_by_name("BLUE")
+
+    expect(page).to have_no_text(design.variant_name)
+    expect(page).to have_text(blueprint.variant_name)
+
+    settings_page.filter_by_name("")
+
+    settings_page.expect_type_row(bug.default_variant)
+  end
+
   it "activates a type through the dialog" do
     add_type("Milestone")
 
@@ -143,6 +160,18 @@ because it's still in use by work packages)
       end
     end
 
+    it "combines the name search with the migration filter" do
+      filter_migrated
+      expect(page).to have_no_text(design.variant_name)
+
+      settings_page.filter_by_name("Design")
+      expect(page).to have_text(I18n.t("types.index.filter_no_results"))
+
+      settings_page.filter_by_name("Epic")
+      expect(page).to have_text(converted.variant_name)
+      expect(page).to have_no_text(design.variant_name)
+    end
+
     it "filters the list down to them and back out again" do
       filter_migrated
 
@@ -189,7 +218,7 @@ because it's still in use by work packages)
 
     within(settings_page.switch_dialog) do
       expect(page).to have_text("Epic: Switch variant")
-      expect(page).to have_select("Variant", selected: "Epic")
+      expect(page).to have_select("New type or variant", selected: "Epic")
     end
     settings_page.expect_switch_impact("No fields or statuses are affected.")
   end
@@ -202,8 +231,8 @@ because it's still in use by work packages)
     settings_page.apply_switch
 
     within(settings_page.switch_dialog) do
-      expect(page).to have_text("The target type must be different from the type the project uses now")
-      expect(page).to have_select("Variant", selected: "Epic: Design")
+      expect(page).to have_text("The project already uses this type or variant.")
+      expect(page).to have_select("New type or variant", selected: "Epic: Design")
     end
     expect(project.reload.project_types.find_by(type: epic).variant).to eq(design)
   end
@@ -253,6 +282,62 @@ because it's still in use by work packages)
       settings_page.expect_switch_impact("Work packages without transitions")
       expect(settings_page.switch_dialog).to have_text("Blocked")
       expect(settings_page.switch_dialog).to have_no_text("Assignee")
+    end
+  end
+
+  describe "deleting a variant the project owns" do
+    let!(:owned) { create(:project_owned_type_variant, type: epic, project:, variant_name: "Ours") }
+
+    before { settings_page.visit! }
+
+    it "keeps the name filter applied after deletion" do
+      settings_page.filter_by_name("Ours")
+      expect(page).to have_no_text("Design")
+
+      settings_page.delete_project_variant(owned)
+
+      expect_flash(message: I18n.t(:notice_successful_delete))
+      expect(page).to have_text(I18n.t("types.index.filter_no_results"))
+    end
+
+    it "stays on the page with the type still expanded" do
+      expect(page).to have_text("Ours")
+
+      settings_page.delete_project_variant(owned)
+
+      expect_flash(message: I18n.t(:notice_successful_delete))
+      expect(page).to have_current_path(settings_page.path, ignore_query: true)
+      expect(page).to have_no_text("Ours")
+      expect(page).to have_text("Design")
+      expect(TypeVariant).not_to exist(owned.id)
+    end
+  end
+
+  describe "deleting a variant while the migration filter is on" do
+    let!(:migrated) do
+      create(:project_owned_type_variant, type: epic, project:, variant_name: "Imported", created_by_migration: true)
+    end
+    let!(:kept) do
+      create(:project_owned_type_variant, type: epic, project:, variant_name: "Imported too", created_by_migration: true)
+    end
+
+    before { settings_page.visit! }
+
+    it "keeps the migration filter applied after the deletion" do
+      within_test_selector("project-types-migration-filter") do
+        click_on I18n.t("types.edit.variants.created_by_migration_filter.migrated")
+      end
+      expect(page).to have_text("Imported")
+      expect(page).to have_no_text("Design")
+
+      settings_page.delete_project_variant(migrated)
+
+      expect(page).to have_no_css("[data-test-selector='project-types-variant-#{migrated.id}']")
+      expect(page).to have_css(".SegmentedControl-item--selected",
+                               text: I18n.t("types.edit.variants.created_by_migration_filter.migrated"))
+      expect(page).to have_text("Imported too")
+      expect(page).to have_no_text("Design")
+      expect(TypeVariant).not_to exist(migrated.id)
     end
   end
 

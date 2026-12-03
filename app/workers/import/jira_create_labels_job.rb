@@ -30,24 +30,20 @@
 module Import
   class JiraCreateLabelsJob < ApplicationJob
     include Import::JiraOpenProjectReferenceCreation
-    include Import::JiraJobUtils
+    include Import::JiraJobLogging
 
-    DISTINCT_LABEL_NAMES = Arel.sql("DISTINCT jsonb_array_elements_text(payload -> 'fields' -> 'labels')")
+    self.jira_object_type = "label"
 
     def text
       I18n.t(:"admin.jira.run.jobs.#{self.class.to_s.demodulize}.title")
     end
 
     def perform(jira_import_id)
-      tagged_log("jira_import_id:#{jira_import_id}", "jira_object_type:label") do
-        Rails.logger.debug "Creating labels started"
-        @jira_import = Import::JiraImport.find(jira_import_id)
-        @system_user = User.system
+      @jira_import = Import::JiraImport.find(jira_import_id)
+      @system_user = User.system
 
-        jira_label_names.each do |name|
-          Rails.logger.tagged("jira_object_id_or_name:#{name}") { create_label(name) }
-        end
-        Rails.logger.debug "Creating labels finished"
+      jira_label_names.each do |name|
+        with_log_context(jira_object_id_or_name: name) { create_label(name) }
       end
     end
 
@@ -57,9 +53,22 @@ module Import
       Import::JiraIssue
         .where(jira_import_id: @jira_import.id)
         .where("jsonb_typeof(payload -> 'fields' -> 'labels') = 'array'")
-        .pluck(DISTINCT_LABEL_NAMES)
+        .joins("CROSS JOIN LATERAL jsonb_array_elements_text(payload -> 'fields' -> 'labels') AS jira_label(name)")
+        .group("jira_label.name")
+        .order(Arel.sql("COUNT(*) DESC, jira_label.name"))
+        .pluck("jira_label.name")
         .filter_map { it.to_s.squish.presence }
-        .uniq(&:downcase)
+        .uniq
+        .group_by(&:downcase)
+        .map { |_, variants| merge_case_variants(variants) }
+    end
+
+    def merge_case_variants(variants)
+      kept, *merged = variants
+      if merged.any?
+        Rails.logger.warn "Merging jira labels differing only in case into \"#{kept}\": #{merged.join(', ')}"
+      end
+      kept
     end
 
     def create_label(name)
@@ -68,10 +77,7 @@ module Import
         service_call = Labels::CreateService.new(user: @system_user).call(name:)
         next reference_existing_label(name) if name_taken?(service_call)
 
-        if service_call.failure?
-          Rails.logger.error service_call.message
-          raise service_call.message
-        end
+        raise service_call.message if service_call.failure?
 
         create_reference!(op_leg: service_call.result, jira_leg: nil, jira_import: @jira_import, uses_existing: false)
       end
@@ -84,6 +90,10 @@ module Import
     def reference_existing_label(name)
       Rails.logger.debug "Found existing label"
       label = Label.named(name).first!
+      if label.name != name
+        Rails.logger.warn "Merging jira label \"#{name}\" into existing OpenProject label \"#{label.name}\" " \
+                          "differing only in case"
+      end
       create_reference!(op_leg: label, jira_leg: nil, jira_import: @jira_import, uses_existing: true)
     end
   end
