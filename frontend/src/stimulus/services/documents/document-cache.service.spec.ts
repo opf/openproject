@@ -122,6 +122,24 @@ describe('document cache', () => {
     expect(await cachedDatabaseNames()).toHaveLength(0);
   });
 
+  it('saves edits of a document opened right after a synchronous eviction, without the evicted content', async () => {
+    const doc = new Y.Doc();
+    const cache = await track(doc);
+    doc.getText('t').insert(0, 'before eviction');
+
+    cache.evictNow();
+    const reopenedDoc = new Y.Doc();
+    const reopened = await track(reopenedDoc);
+    expect(textOf(reopenedDoc)).toBe('');
+
+    reopenedDoc.getText('t').insert(0, 'after eviction');
+    reopened.close();
+
+    const restored = new Y.Doc();
+    await track(restored);
+    expect(textOf(restored)).toBe('after eviction');
+  });
+
   it('keeps other update listeners running when another handle evicts the database', async () => {
     const evictingCache = await track(new Y.Doc());
     const second = new Y.Doc();

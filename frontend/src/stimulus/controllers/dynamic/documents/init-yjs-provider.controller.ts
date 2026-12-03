@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { HocuspocusProvider } from '@hocuspocus/provider';
+import { HocuspocusProvider, WebSocketStatus } from '@hocuspocus/provider';
 import { Controller } from '@hotwired/stimulus';
 import { LiveCollaborationManager } from 'core-stimulus/helpers/live-collaboration-helpers';
 import { useAngularServices, type PickedServices, type ServiceKey } from 'core-stimulus/mixins/use-angular-services';
@@ -67,6 +67,7 @@ export default class extends Controller {
   private tokenRefreshService:TokenRefreshService | null = null;
   private ownedProvider:HocuspocusProvider | null = null;
   private cache:DocumentCache | null = null;
+  private cacheProvider:HocuspocusProvider | null = null;
   private currentToken = '';
   private canUseCachedToken = true;
   private refusal:RefusalKind | null = null;
@@ -77,6 +78,8 @@ export default class extends Controller {
   }
 
   connect():void {
+    window.addEventListener('pagehide', this.onPageHide);
+
     if (this.hasLiveSession()) {
       this.adoptLiveSession();
       return;
@@ -88,9 +91,11 @@ export default class extends Controller {
   }
 
   disconnect():void {
+    window.removeEventListener('pagehide', this.onPageHide);
     this.run?.abort();
     this.run = null;
 
+    this.deleteCacheWhenFullySynced();
     this.releaseSessionResources();
 
     // Only destroy if we still own the active provider. During Turbo navigation,
@@ -101,12 +106,31 @@ export default class extends Controller {
     }
   }
 
+  private readonly onPageHide = (event:PageTransitionEvent):void => {
+    if (!event.persisted) this.deleteCacheWhenFullySynced();
+  };
+
+  private deleteCacheWhenFullySynced():void {
+    const provider = this.cacheProvider;
+    if (!this.cache || !provider || provider !== this.ownedProvider || this.refusal) return;
+
+    const synced = provider.configuration.websocketProvider.status === WebSocketStatus.Connected
+      && provider.isSynced
+      && !provider.hasUnsyncedChanges;
+    if (!synced) return;
+
+    this.cache.evictNow();
+    this.cache = null;
+    this.cacheProvider = null;
+  }
+
   private releaseSessionResources():void {
     this.tokenRefreshService?.destroy();
     this.tokenRefreshService = null;
 
     this.cache?.close();
     this.cache = null;
+    this.cacheProvider = null;
   }
 
   private hasLiveSession():boolean {
@@ -163,6 +187,7 @@ export default class extends Controller {
     const refreshService = this.createTokenRefreshService(provider, signInPath);
 
     this.cache = cache;
+    this.cacheProvider = provider;
     this.refusal = null;
     this.currentToken = this.tokenPayloadValue;
     this.canUseCachedToken = true;
@@ -269,6 +294,7 @@ export default class extends Controller {
   private evictCache():Promise<void> {
     const { cache } = this;
     this.cache = null;
+    this.cacheProvider = null;
 
     if (cache) {
       return cache.evict();

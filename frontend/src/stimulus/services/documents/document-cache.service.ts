@@ -103,6 +103,13 @@ export class DocumentCache {
     void DocumentCache.detach(this.persistence);
   }
 
+  /** Starts the deletion synchronously, for a page that is being left. */
+  evictNow():void {
+    void DocumentCache.detach(this.persistence);
+    this.persistence.db?.close();
+    void DocumentCache.deleteDatabase(this.name);
+  }
+
   async evict():Promise<void> {
     const { db } = this.persistence;
     // Listeners are removed synchronously by destroy, and the clear transaction is created in the
