@@ -60,14 +60,16 @@ module OpenProject
       # @param caption [String]
       # @param sortable [Boolean]
       # @param order [Symbol] select [none, asc, desc]
-      def playground(caption: "Name", sortable: true, order: :none)
+      # @param highlight_on_hover [Boolean]
+      def playground(caption: "Name", sortable: true, order: :none, highlight_on_hover: true)
         render_with_template(
           template: "open_project/common/sort_header_component_preview/table",
           locals: {
             headers: [
               SortHeaderComponent.new(caption:,
                                       href: sortable ? "#" : nil,
-                                      order: order.to_sym == :none ? nil : order)
+                                      order: order.to_sym == :none ? nil : order,
+                                      highlight_on_hover:)
             ]
           }
         )
