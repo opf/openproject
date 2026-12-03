@@ -61,7 +61,7 @@ class RemoveStatusFromSprints < ActiveRecord::Migration[8.1]
 
     execute <<~SQL.squish
       UPDATE sprints
-      SET completed_at = COALESCE((finish_date + 1)::timestamptz - interval '1 microsecond', updated_at)
+      SET completed_at = COALESCE(finish_date::timestamptz, updated_at)
       WHERE status = 'completed'
         AND completed_at IS NULL
     SQL

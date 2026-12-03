@@ -74,14 +74,14 @@ RSpec.describe RemoveStatusFromSprints, type: :model do
                                                completed_at: nil)
   end
 
-  it "backfills completed_at with the end of finish_date for a completed sprint" do
+  it "backfills completed_at with the beginning of finish_date for a completed sprint" do
     id = insert_sprint(status: "completed", start_date: Date.new(2026, 2, 1), finish_date: Date.new(2026, 2, 14))
     migrate
 
     sprint = Sprint.find(id)
     expect(sprint.status).to eq("completed")
     expect(sprint.started_at).to eq(Time.zone.parse("2026-02-01 00:00:00 UTC"))
-    expect(sprint.completed_at).to eq(Time.zone.parse("2026-02-14 23:59:59.999999 UTC"))
+    expect(sprint.completed_at).to eq(Time.zone.parse("2026-02-14 00:00:00 UTC"))
   end
 
   it "falls back to created_at and updated_at for a completed sprint without dates" do
