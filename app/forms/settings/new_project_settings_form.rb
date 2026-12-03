@@ -52,7 +52,7 @@ module Settings
 
           check_box_group.check_box(
             value: m.to_s,
-            label: I18n.t("project_module_#{m}", default: m.to_s.humanize),
+            label: helpers.project_module_label(m),
             checked: Setting.default_projects_modules.include?(m.to_s) || required_by.any?,
             caption: required_by_caption(required_by)
           )
@@ -81,7 +81,7 @@ module Settings
 
       I18n.t("projects.settings.modules.required_by",
              count: required_by.size,
-             modules: required_by.map { I18n.t("project_module_#{it}", default: it.humanize) }.to_sentence)
+             modules: required_by.map { helpers.project_module_label(it) }.to_sentence)
     end
 
     # Adds the role options to the new_project_user_role_id select. Roles that pass the

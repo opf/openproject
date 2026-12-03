@@ -44,7 +44,7 @@ module Projects
         private
 
         def module_label
-          I18n.t("project_module_#{@name}", default: @name.humanize)
+          helpers.project_module_label(@name)
         end
 
         def toggle_path
@@ -58,7 +58,7 @@ module Projects
         def required_by_text
           I18n.t("projects.settings.modules.required_by",
                  count: @required_by.size,
-                 modules: @required_by.map { I18n.t("project_module_#{it}", default: it.humanize) }.to_sentence)
+                 modules: @required_by.map { helpers.project_module_label(it) }.to_sentence)
         end
 
         def enterprise_upsell?

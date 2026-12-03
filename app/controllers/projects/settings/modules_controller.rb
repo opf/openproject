@@ -81,11 +81,7 @@ class Projects::Settings::ModulesController < Projects::SettingsController
 
     I18n.t("projects.settings.modules.dependencies_enabled",
            count: dependencies.size,
-           dependencies: dependencies.map { module_label(it) }.to_sentence,
-           module: module_label(toggled_module_name))
-  end
-
-  def module_label(name)
-    I18n.t("project_module_#{name}", default: name.humanize)
+           dependencies: dependencies.map { helpers.project_module_label(it) }.to_sentence,
+           module: helpers.project_module_label(toggled_module_name))
   end
 end
