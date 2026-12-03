@@ -1825,6 +1825,7 @@ it:
           JiraRevertImportJob:
             title: Annullamento di questa importazione da Jira
         project_identifier_taken: 'Stai tentando di importare un progetto con un identificatore già utilizzato: %{taken_identifier}. Aggiorna l''identificatore del progetto in Jira e poi fai clic su Riprova.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Un'importazione di Jira non può essere rimossa mentre è in esecuzione
         side_panel:
           open_history: Apri la cronologia delle esecuzioni
@@ -1851,6 +1852,7 @@ it:
           reverting: Ripristino
         step_not_available: Questa azione non è disponibile nello stato attuale dell'esecuzione dell'importazione.
         title: Importa esecuzione
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Traccia dell'applicazione
           button_abort: Interrompi

@@ -2049,6 +2049,7 @@ uk:
           JiraRevertImportJob:
             title: Скасування цього імпорту з Jira
         project_identifier_taken: 'Ви намагаєтесь імпортувати проєкт з ідентифікатором, який уже використовується: %{taken_identifier}. Будь ласка, оновіть ідентифікатор проєкту в Jira, а потім натисніть на кнопку «Повторити спробу».'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Цикл імпорту Jira не можна видалити, поки він виконується
         side_panel:
           open_history: Відкрити історію циклів
@@ -2075,6 +2076,7 @@ uk:
           reverting: Скасування внесених змін
         step_not_available: Ця дія недоступна для поточного статусу процесу імпорту.
         title: Цикл імпорту
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Трасування застосунку
           button_abort: Перервати

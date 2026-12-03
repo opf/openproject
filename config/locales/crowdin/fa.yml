@@ -1823,6 +1823,7 @@ fa:
           JiraRevertImportJob:
             title: بازگرداندن تغییرات این اجرای واردسازی از Jira
         project_identifier_taken: 'در حال واردکردن پروژه‌ای با شناسه از قبل استفاده‌شده هستید: %{taken_identifier}. لطفاً شناسه پروژه را در Jira به‌روزرسانی کرده و سپس روی تلاش مجدد کلیک کنید.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: اجرای Import از Jira در حال اجرا قابل حذف نیست
         side_panel:
           open_history: بازکردن تاریخچه اجرا
@@ -1849,6 +1850,7 @@ fa:
           reverting: در حال بازگردانی
         step_not_available: این عملیات در وضعیت فعلی فرایند واردسازی در دسترس نیست.
         title: اجرای Import
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: ردیابی اجرای برنامه
           button_abort: لغو

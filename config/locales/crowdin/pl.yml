@@ -2045,6 +2045,7 @@ pl:
           JiraRevertImportJob:
             title: Cofanie tego importu z Jira
         project_identifier_taken: 'Próbujesz zaimportować projekt z już używanym identyfikatorem: %{taken_identifier}. Zaktualizuj identyfikator projektu w Jira, a następnie kliknij przycisk Ponów próbę.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Importu Jira nie można usunąć, gdy jest uruchomiony
         side_panel:
           open_history: Otwórz historię uruchamiania
@@ -2071,6 +2072,7 @@ pl:
           reverting: Cofanie
         step_not_available: To działanie jest niedostępne w bieżącym stanie wykonania importu.
         title: Uruchomienie importu
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Ślad stosu aplikacji
           button_abort: Przerwij

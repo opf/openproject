@@ -1825,6 +1825,7 @@ fr:
           JiraRevertImportJob:
             title: Annulation des modifications de cette exécution d'importation Jira
         project_identifier_taken: 'Vous essayez d''importer un projet avec un identifiant déjà utilisé : %{taken_identifier}. Veuillez mettre à jour l''identifiant du projet dans Jira, puis cliquez sur Réessayer.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Un cycle d'importation Jira ne peut pas être supprimé pendant son exécution
         side_panel:
           open_history: Ouvrir l'historique des exécutions
@@ -1851,6 +1852,7 @@ fr:
           reverting: Rétablissement en cours
         step_not_available: Cette action n'est pas disponible dans l'état actuel de l'exécution de l'importation.
         title: Cycle d'importation
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Trace de l'application
           button_abort: Interrompre
@@ -4532,7 +4534,7 @@ fr:
   label_news_comment_added: Commentaire ajouté à une actualité
   label_news_edit: Éditer les actualités
   label_news_latest: Dernière actualité
-  label_news_new: Ajouter actualité
+  label_news_new: Ajouter une actualité
   label_news_plural: Actualités
   label_news_singular: Actualités
   label_news_view_all: Afficher toutes les actualités

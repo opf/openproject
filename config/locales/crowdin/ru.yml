@@ -2045,6 +2045,7 @@ ru:
           JiraRevertImportJob:
             title: Reverting this Jira import run
         project_identifier_taken: 'Вы пытаетесь импортировать проект с уже использованным идентификатором: %{taken_identifier}. Пожалуйста, обновите идентификатор проекта в Jira, затем нажмите «Повторить».'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Запуск импорта Jira не может быть удалён, пока он запущен
         side_panel:
           open_history: Открыть историю запуска
@@ -2071,6 +2072,7 @@ ru:
           reverting: Возврат в исходное состояние
         step_not_available: Это действие недоступно для текущего состояния импорта.
         title: Выполнение импорта
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Прервать

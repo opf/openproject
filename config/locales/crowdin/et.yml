@@ -1825,6 +1825,7 @@ et:
           JiraRevertImportJob:
             title: Reverting this Jira import run
         project_identifier_taken: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please update the project identifier in Jira then click on Retry.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: A Jira import run cannot be removed while it is running
         side_panel:
           open_history: Open the run history
@@ -1851,6 +1852,7 @@ et:
           reverting: Reverting
         step_not_available: This action is not available for the current state of the import run.
         title: Import run
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Abort

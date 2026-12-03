@@ -1825,6 +1825,7 @@ de:
           JiraRevertImportJob:
             title: Import wird rückgängig gemacht
         project_identifier_taken: 'Sie versuchen ein Projekt mit einem bereits verwendeten Identifikator zu importieren: %{taken_identifier}. Bitte aktualisieren Sie die Projektkennung in Jira und klicken Sie dann auf Wiederholen.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Ein Jira-Import kann nicht entfernt werden während er läuft
         side_panel:
           open_history: Importverlauf öffnen
@@ -1851,6 +1852,7 @@ de:
           reverting: Rückgängig machen
         step_not_available: Diese Aktion ist für den aktuellen Status des Importvorgangs nicht verfügbar.
         title: Importlauf
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Anwendungsablauf
           button_abort: Abbrechen
@@ -5165,7 +5167,7 @@ de:
     title: Passwortänderung nicht möglich
   mail_subject_account_activation_request: Antrag auf %{value} Kontoaktivierung
   mail_subject_backup_ready: Ihr Backup steht bereit
-  mail_subject_backup_token_reset: Backup-Token zurücksetzen
+  mail_subject_backup_token_reset: Backup-Token zurückgesetzt
   mail_subject_incoming_email_error: Eine E-Mail, die Sie an OpenProject gesendet haben, konnte nicht verarbeitet werden
   mail_subject_lost_password: Ihr %{value} Kennwort
   mail_subject_register: Ihre %{value} Kontoaktivierung

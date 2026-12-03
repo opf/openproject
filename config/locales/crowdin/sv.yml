@@ -1825,6 +1825,7 @@ sv:
           JiraRevertImportJob:
             title: Reverting this Jira import run
         project_identifier_taken: 'Du försöker importera ett projekt med en identifierare som redan används: %{taken_identifier}. Uppdatera projektidentifieraren i Jira och klicka sedan på Försök igen.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: En Jira-importkörning kan inte tas bort medan den körs
         side_panel:
           open_history: Öppna körningshistoriken
@@ -1851,6 +1852,7 @@ sv:
           reverting: Återställer
         step_not_available: Den här åtgärden är inte tillgänglig i importkörningens aktuella tillstånd.
         title: Importkörning
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Avbryt

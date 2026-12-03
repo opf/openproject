@@ -1825,6 +1825,7 @@ da:
           JiraRevertImportJob:
             title: Tilbagefører denne importkørsel fra Jira
         project_identifier_taken: 'Du forsøger at importere et projekt med et id, der allerede er i brug: %{taken_identifier}. Ret projektets id i Jira, og klik så på Prøv igen.'
+        project_variants_not_allowed: Typen "%{type}" tillader ikke projektspecifikke varianter. Tillad dem i typens indstillinger, og prøv importen igen.
         remove_error: En importkørsel fra Jira kan ikke fjernes, mens den kører
         side_panel:
           open_history: Åbn kørselshistorikken
@@ -1851,6 +1852,7 @@ da:
           reverting: Tilbagefører
         step_not_available: Handlingen er ikke tilgængelig i importkørslens nuværende tilstand.
         title: Importkørsel
+        type_variant_description: Importeret fra Jira-projektet %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Afbryd

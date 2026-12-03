@@ -1715,6 +1715,7 @@ zh-CN:
           JiraRevertImportJob:
             title: 正在撤消此次 Jira 导入运行
         project_identifier_taken: 您尝试导入的项目所使用的标识符 %{taken_identifier} 已经用过。请在 Jira 中更新项目标识符，然后点击“重试”。
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: 无法移除正在运行的 Jira 导入运行
         side_panel:
           open_history: 打开运行历史记录
@@ -1741,6 +1742,7 @@ zh-CN:
           reverting: 正在撤消
         step_not_available: 此操作对导入运行的当前状态不可用。
         title: 导入运行
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: 应用程序跟踪
           button_abort: 中止
