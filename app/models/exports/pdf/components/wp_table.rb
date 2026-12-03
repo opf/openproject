@@ -116,24 +116,15 @@ module Exports::PDF::Components::WpTable
       transform_list_custom_field_keys(custom_field, groups)
     elsif custom_field.hierarchical_list?
       transform_hierarchy_custom_field_keys(custom_field, groups)
-    elsif custom_field.field_format.in?(CustomField::RECORD_FIELD_FORMATS)
-      transform_record_custom_field_keys(custom_field, groups)
     else
       transform_single_custom_field_keys(custom_field, groups)
     end
   end
 
   def transform_single_custom_field_keys(custom_field, groups)
-    groups.transform_keys { |key| custom_field.cast_value(key) }
-  end
-
-  def transform_record_custom_field_keys(custom_field, groups)
-    groups.transform_keys do |key|
-      if custom_field.multi_value?
-        key.map(&:to_s).presence
-      else
-        key&.to_s
-      end
+    case custom_field.field_format
+    when *CustomField::RECORD_FIELD_FORMATS then groups.transform_keys { |key| key.is_a?(Array) ? key : key&.to_s }
+    else groups.transform_keys { |key| custom_field.cast_value(key) }
     end
   end
 
