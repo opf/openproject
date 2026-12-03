@@ -233,6 +233,20 @@ en:
       dangling: "%{model} is no longer offered by the LLM server. This feature will not run until another model is selected."
       form:
         model_caption_ruled_out: "Models known to lack a capability this feature needs are not offered."
+        thinking:
+          caption: "Balance answer quality against speed and cost. Off turns thinking off where the model allows it."
+          caption_free_text: "The value your model expects, e.g. \"low\", or \"none\" for off. Leave empty to send nothing. Saving tests it with a short request."
+          unavailable: "Save a model the LLM server offers to set the thinking effort."
+          unsupported: "The selected model does not allow a custom thinking effort."
+        thinking_levels:
+          high: "High"
+          low: "Low"
+          max: "Maximum"
+          medium: "Medium"
+          minimal: "Minimal"
+          "off": "Off"
+          "on": "On"
+          xhigh: "Extra high"
       inherit_with_default: "Use the default (%{model})"
       inherit_without_default: "Use the default (none set)"
       option_unqualified: "%{model} (no longer eligible for this feature)"

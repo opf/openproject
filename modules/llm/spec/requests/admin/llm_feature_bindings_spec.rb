@@ -416,4 +416,194 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
       expect(response).to have_http_status(:not_found)
     end
   end
+
+  describe "the settings of the text assistant",
+           with_ee: %i[text_assistant],
+           with_flag: { llm_connection: true, semantic_search: true, ai_text_actions: true } do
+    let!(:provider) { create(:inference_provider, :with_models, base_url:) }
+    let(:connection) { LlmConnection.current }
+    let(:gateway) { instance_double(AI::TextTransforms::NullGateway) }
+    let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :select, choices: ["", "low", "high"]) }
+    let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :accepted, reason: nil) }
+    let(:qwen_id) { provider.models.find_by!(external_id: "qwen3.6-27b").id }
+
+    def setting_error(key) = I18n.t(key, scope: "activerecord.errors.models.setting.attributes.base")
+
+    before do
+      login_as admin
+      allow(AI::TextTransforms::Gateway).to receive(:build).and_return(gateway)
+      allow(gateway).to receive_messages(thinking_options:, check_thinking: check)
+    end
+
+    it "shows the thinking effort with the model of the text assistant only" do
+      get llm_feature_bindings_path
+
+      expect(page).to have_select("llm_feature_binding[ai_text_assistant_thinking]", options: %w[Off Low High], count: 1)
+      expect(page).to have_css("form[action='#{llm_feature_binding_path('description_assistant')}'] " \
+                               "select[name='llm_feature_binding[ai_text_assistant_thinking]']")
+    end
+
+    context "when the stored value is not one the model offers", with_settings: { ai_text_assistant_thinking: "on" } do
+      it "shows off" do
+        get llm_feature_bindings_path
+
+        expect(page).to have_select("llm_feature_binding[ai_text_assistant_thinking]", selected: "Off")
+      end
+    end
+
+    context "when the model is unknown to the registry" do
+      let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :free_text, choices: []) }
+
+      it "renders a text field" do
+        get llm_feature_bindings_path
+
+        expect(page).to have_field("llm_feature_binding[ai_text_assistant_thinking]", type: "text", with: "none")
+      end
+    end
+
+    context "when the model cannot think" do
+      let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :unsupported, choices: []) }
+
+      it "disables the setting and says why" do
+        get llm_feature_bindings_path
+
+        expect(page).to have_select("llm_feature_binding[ai_text_assistant_thinking]", disabled: true)
+        expect(page).to have_text(I18n.t("admin.llm_feature_bindings.form.thinking.unsupported"))
+      end
+    end
+
+    context "without the text assistant enterprise feature", with_ee: false do
+      it "does not show the setting" do
+        get llm_feature_bindings_path
+
+        expect(page).to have_no_field("llm_feature_binding[ai_text_assistant_thinking]")
+      end
+    end
+
+    it "stores the model and the thinking effort" do
+      patch llm_feature_binding_path("description_assistant"),
+            params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "high" } }
+
+      expect(response).to have_http_status(:see_other)
+      expect(connection.feature_bindings.find_by(feature_key: "description_assistant").llm_model_id).to eq(qwen_id)
+      expect(Setting.ai_text_assistant_thinking).to eq("high")
+      expect(flash[:notice]).to be_present
+    end
+
+    context "when the model refuses the value" do
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
+
+      it "keeps the model, does not store the value and says why" do
+        patch llm_feature_binding_path("description_assistant"),
+              params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "bogus" } }
+
+        expect(connection.feature_bindings.find_by(feature_key: "description_assistant").llm_model_id).to eq(qwen_id)
+        expect(Setting.ai_text_assistant_thinking).to eq("none")
+        expect(flash[:error]).to include(setting_error(:ai_text_assistant_thinking_rejected))
+        expect(flash[:notice]).to be_nil
+      end
+    end
+
+    context "when the form is sent by Turbo and the model refuses the value" do
+      let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :free_text, choices: []) }
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
+
+      it "renders the card again with the entered value and the error on the field" do
+        patch llm_feature_binding_path("description_assistant"),
+              params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "bogus" } },
+              headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include('target="llm-connections-feature-binding-form-component-description_assistant"')
+        expect(response.body).to include(setting_error(:ai_text_assistant_thinking_rejected))
+        expect(response.body).to include('value="bogus"')
+        expect(Setting.ai_text_assistant_thinking).to eq("none")
+      end
+    end
+
+    context "when the form is sent by Turbo with a model the server does not offer" do
+      it "renders the card again with the error on the model" do
+        withdrawn = create(:llm_model, :withdrawn, inference_provider: provider, external_id: "no-such-model")
+
+        patch llm_feature_binding_path("description_assistant"),
+              params: { llm_feature_binding: { llm_model_id: withdrawn.id } },
+              headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include("is not offered by any inference provider")
+        expect(response.body).not_to include(I18n.t("admin.llm_feature_bindings.dangling", model: "no-such-model"))
+      end
+    end
+
+    context "when the server does not offer the model" do
+      let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :free_text, choices: []) }
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :inconclusive, reason: "http_404") }
+
+      it "shows the error on the model, not on the thinking effort" do
+        patch llm_feature_binding_path("description_assistant"),
+              params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "lowx" } },
+              headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body.scan(setting_error(:ai_text_assistant_model_not_offered)).size).to eq(1)
+        expect(response.body).not_to include("thinking value could not be tested")
+        expect(response.body).not_to include(setting_error(:ai_text_assistant_thinking_rejected))
+      end
+    end
+
+    context "when the model changes and the stored thinking effort is kept",
+            with_settings: { ai_text_assistant_thinking: "low" } do
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
+
+      it "tests the stored value against the new model" do
+        patch llm_feature_binding_path("description_assistant"),
+              params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "low" } }
+
+        expect(gateway).to have_received(:check_thinking).with("low").once
+        expect(flash[:error]).to include(setting_error(:ai_text_assistant_thinking_rejected))
+      end
+    end
+
+    context "when the model changes and the stored thinking effort is sent with spaces around it",
+            with_settings: { ai_text_assistant_thinking: "low" } do
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
+
+      it "still tests it against the new model" do
+        patch llm_feature_binding_path("description_assistant"),
+              params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: " low " } }
+
+        expect(gateway).to have_received(:check_thinking).with("low").once
+        expect(flash[:error]).to include(setting_error(:ai_text_assistant_thinking_rejected))
+      end
+    end
+
+    context "when neither the model nor the thinking effort changes", with_settings: { ai_text_assistant_thinking: "low" } do
+      it "does not test the value again" do
+        patch llm_feature_binding_path("description_assistant"),
+              params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_thinking: "low" } }
+
+        expect(gateway).not_to have_received(:check_thinking)
+        expect(flash[:notice]).to be_present
+      end
+    end
+
+    context "when the test request gives no answer" do
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :inconclusive, reason: "timeout_error") }
+
+      it "does not store the value" do
+        patch llm_feature_binding_path("description_assistant"),
+              params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_thinking: "low" } }
+
+        expect(Setting.ai_text_assistant_thinking).to eq("none")
+        expect(flash[:error]).to include("could not be tested because the LLM server did not answer in time")
+      end
+    end
+
+    it "ignores the setting sent with another feature" do
+      patch llm_feature_binding_path("semantic_search"),
+            params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_thinking: "high" } }
+
+      expect(Setting.ai_text_assistant_thinking).to eq("none")
+    end
+  end
 end
