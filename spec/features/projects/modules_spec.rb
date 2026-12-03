@@ -67,7 +67,12 @@ RSpec.describe "Projects module administration", :js do
              dependencies: I18n.t("project_module_work_package_tracking"),
              module: I18n.t("project_module_calendar_view"))
 
-    modules_settings_page.expect_module_enabled("work_package_tracking")
+    modules_settings_page.expect_module_required(
+      "work_package_tracking",
+      I18n.t("projects.settings.modules.required_by",
+             count: 1,
+             modules: I18n.t("project_module_calendar_view"))
+    )
 
     expect(project.reload).to be_module_enabled("calendar_view")
     expect(project).to be_module_enabled("work_package_tracking")
@@ -80,6 +85,7 @@ RSpec.describe "Projects module administration", :js do
     modules_settings_page.toggle_module("calendar_view")
 
     modules_settings_page.expect_module_enabled("calendar_view", enabled: false)
+    modules_settings_page.expect_module_toggleable("work_package_tracking")
 
     expect(project.reload).not_to be_module_enabled("calendar_view")
     expect(project).to be_module_enabled("work_package_tracking")

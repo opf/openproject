@@ -15,8 +15,17 @@
     end
 
     # py: 1 quick fix: prevents the row from bouncing as the toggle switch currently changes height while toggling
-    row.with_column(py: 1, mr: 2) do
-      concat(
+    row.with_column(py: 1, mr: 2, flex: 1, display: :flex, justify_content: :flex_end) do
+      if required?
+        render(Primer::Box.new(classes: "op-project-module--control")) do
+          render(
+            Primer::OpenProject::InlineMessage.new(
+              scheme: :unavailable,
+              data: { test_selector: "project-module-required-#{@name}" }
+            )
+          ) { required_by_text }
+        end
+      else
         # buggy currently:
         # small variant + status_label_position: :start leads to a small bounce while toggling
         # quick fix: don't display loading indicator which is causing the bounce
@@ -24,27 +33,13 @@
           Primer::Alpha::ToggleSwitch.new(
             src: toggle_path,
             csrf_token: form_authenticity_token,
-            data: toggle_data_attributes,
+            data: { test_selector: "toggle-project-module-#{@name}" },
             checked: toggle_checked?,
-            enabled: toggle_enabled?,
             turbo: true,
             size: :small,
             status_label_position: :start,
             classes: "op-primer-adjustments__toggle-switch--hidden-loading-indicator"
           )
-        )
-      )
-
-      # As a courtesy to users, we show a hover card explaining why the toggle is disabled.
-      if toggle_disabled?
-        concat(
-          content_tag(:template, id: unique_hovercard_id) do
-            flex_layout(classes: "op-project-module--popover") do |hover_card|
-              hover_card.with_column do
-                render(Primer::Beta::Text.new) { required_by_text }
-              end
-            end
-          end
         )
       end
     end

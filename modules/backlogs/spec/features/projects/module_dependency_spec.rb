@@ -48,8 +48,12 @@ RSpec.describe "Backlogs project module dependencies", :js do
              dependencies: I18n.t("project_module_board_view"),
              module: I18n.t("project_module_backlogs"))
 
-    modules_settings_page.expect_module_enabled("board_view")
-    modules_settings_page.expect_module_locked("board_view")
+    modules_settings_page.expect_module_required(
+      "board_view",
+      I18n.t("projects.settings.modules.required_by",
+             count: 1,
+             modules: I18n.t("project_module_backlogs"))
+    )
 
     expect(project.reload).to be_module_enabled("backlogs")
     expect(project).to be_module_enabled("board_view")
@@ -70,27 +74,36 @@ RSpec.describe "Backlogs project module dependencies", :js do
                               I18n.t("project_module_board_view")].to_sentence,
                module: I18n.t("project_module_backlogs"))
 
-      modules_settings_page.expect_module_locked("work_package_tracking")
-      modules_settings_page.expect_lock_reason("work_package_tracking")
+      modules_settings_page.expect_module_required(
+        "work_package_tracking",
+        I18n.t("projects.settings.modules.required_by",
+               count: 2,
+               modules: [I18n.t("project_module_backlogs"),
+                         I18n.t("project_module_board_view")].to_sentence)
+      )
     end
   end
 
   context "with both modules already enabled" do
     let!(:project) { create(:project, enabled_module_names: %w[work_package_tracking backlogs board_view]) }
 
-    it "locks the Boards toggle and explains why" do
+    it "replaces the Boards toggle with the reason it is required" do
       modules_settings_page.visit!
 
-      modules_settings_page.expect_module_locked("board_view")
-      modules_settings_page.expect_lock_reason("board_view")
+      modules_settings_page.expect_module_required(
+        "board_view",
+        I18n.t("projects.settings.modules.required_by",
+               count: 1,
+               modules: I18n.t("project_module_backlogs"))
+      )
     end
 
-    it "releases the Boards toggle once Backlogs is disabled" do
+    it "gives the Boards toggle back once Backlogs is disabled" do
       modules_settings_page.visit!
 
       modules_settings_page.toggle_module("backlogs")
 
-      modules_settings_page.expect_module_unlocked("board_view")
+      modules_settings_page.expect_module_toggleable("board_view")
       modules_settings_page.expect_no_flash
 
       expect(project.reload).not_to be_module_enabled("backlogs")
