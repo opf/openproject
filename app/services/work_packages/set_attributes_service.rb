@@ -318,7 +318,7 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
 
     model.change_by_system do
       clear_unassignable_versions
-      reassign_category
+      reassign_categories
       set_parent_to_nil
       clear_semantic_identifier
 
@@ -446,14 +446,23 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     end
   end
 
-  def reassign_category
-    # work_package is moved to another project
-    # reassign to the category with same name if any
-    if work_package.category.present?
-      category = work_package.project.categories.find_by(name: work_package.category.name)
+  def reassign_categories
+    current_ids = current_category_ids
+    return if current_ids.empty?
 
-      work_package.category = category
-    end
+    names = Category.where(id: current_ids).select(:name)
+    new_ids = work_package.project.categories.where(name: names).order(:id).pluck(:id)
+
+    work_package.category_ids_replacements = new_ids
+    # TODO: remove on FND-288
+    work_package.category_id = work_package.first_category_id_of(new_ids)
+  end
+
+  def current_category_ids
+    return work_package.category_ids_replacements if work_package.override_categories?
+    return work_package.category_ids if Setting::WorkPackageMultipleCategories.active? && !work_package.category_id_changed?
+
+    Array(work_package.category_id)
   end
 
   def assign_default_type
