@@ -128,6 +128,7 @@ get:
       headers: {}
   tags:
     - Query Filter Instance Schema
+    - Workspaces
   description: Returns the list of QueryFilterInstanceSchemas defined for a query
     of the specified workspace.
   operationId: list_query_filter_instance_schemas_for_workspace

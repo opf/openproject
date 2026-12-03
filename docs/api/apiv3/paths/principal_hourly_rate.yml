@@ -4,7 +4,7 @@ get:
   summary: View an hourly rate
   operationId: get_principal_hourly_rate
   tags:
-    - Hourly rates
+    - Hourly Rates
   description: |-
     Returns a single hourly rate of the given principal.
 
@@ -52,7 +52,7 @@ patch:
   summary: Update an hourly rate
   operationId: update_principal_hourly_rate
   tags:
-    - Hourly rates
+    - Hourly Rates
   description: |-
     Updates `validFrom` or `rate` of the given hourly rate.
 
@@ -143,7 +143,7 @@ delete:
   summary: Delete an hourly rate
   operationId: delete_principal_hourly_rate
   tags:
-    - Hourly rates
+    - Hourly Rates
   description: |-
     Deletes the given hourly rate. The costs of time entries and budgets booked in the period the
     rate covered are recalculated with the rate that takes over.

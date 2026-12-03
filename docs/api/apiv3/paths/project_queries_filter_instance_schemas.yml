@@ -128,6 +128,7 @@ get:
       headers: {}
   tags:
     - Query Filter Instance Schema
+    - Projects
   description: |-
     Returns the list of QueryFilterInstanceSchemas defined for a query
     of the specified project.

@@ -3,7 +3,7 @@
 delete:
   summary: Delete time entry
   tags:
-    - Time entries
+    - Time Entries
   description: Permanently deletes the specified time entry.
   operationId: delete_time_entry
   parameters:
@@ -48,7 +48,7 @@ delete:
 get:
   summary: Get time entry
   tags:
-    - Time entries
+    - Time Entries
   description: Retrieves a single time entry identified by the given id.
   operationId: get_time_entry
   parameters:

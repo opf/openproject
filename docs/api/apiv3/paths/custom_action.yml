@@ -3,7 +3,7 @@
 get:
   summary: Get a custom action
   tags:
-    - Custom actions
+    - Custom Actions
   description: Retrieves a custom action by id.
   operationId: get_custom_action
   parameters:

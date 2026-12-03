@@ -5,6 +5,7 @@ post:
   operationId: validate_workspace_work_package_create_form
   tags:
     - Work Packages
+    - Workspaces
   description: |-
     This endpoint allows you to validation a new work package creation body in a specific workspace. It works similarly
     to the `/api/v3/work_packages/form` endpoint, but already specifies the work package's workspace in the path, so that

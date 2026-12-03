@@ -18,4 +18,4 @@ description: |-
   | attribute          | Attribute name              | String               |             | READ                 |
   | attributeCaption   | Attribute caption           | String               |             | READ                 |
   | helpText           | Help text content           | Formattable          |             | READ                 |
-name: Help texts
+name: Help Texts

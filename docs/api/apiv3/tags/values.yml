@@ -20,4 +20,4 @@ description: |-
   | property         | The pairs' key name                                    | String       | not null       | READ                 |                              |
   | value            | The pairs' value                                       | Polymorphic  |                | READ                 |                              |
 
-name: Values::Property
+name: Values

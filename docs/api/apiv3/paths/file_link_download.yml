@@ -4,7 +4,7 @@ get:
   summary: Creates a download uri of the linked file.
   operationId: download_file_link
   tags:
-    - File links
+    - File Links
   description: |-
     Creates a uri to download the origin file linked by the given file link. This uri depends on the storage type and
     is always located on the origin storage itself.

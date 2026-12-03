@@ -5,7 +5,7 @@ post:
   operationId: create_work_package_file_link
   tags:
     - Work Packages
-    - File links
+    - File Links
   description: |-
     Creates file links on a work package.
 
@@ -112,7 +112,7 @@ get:
   operationId: list_work_package_file_links
   tags:
     - Work Packages
-    - File links
+    - File Links
   description: |-
     Gets all file links of a work package.
 

@@ -23,4 +23,4 @@ description: |-
   | id               | Custom action id                                         | Integer               | x > 0        | READ                 |
   | name             | The user selected name of the custom action              | String                |              | READ                 |
   | description      | A text describing the custom action                      | String                |              | READ                 |
-name: Custom actions
+name: Custom Actions

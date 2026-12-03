@@ -80,6 +80,7 @@ get:
       headers: {}
   tags:
     - Work Packages
+    - Activities
   description: ''
   operationId: list_work_package_activities
   summary: List work package activities
@@ -145,6 +146,7 @@ post:
       headers: {}
   tags:
     - Work Packages
+    - Activities
   description: |-
     Creates an activity for the selected work package and, on success, returns the
     updated activity.

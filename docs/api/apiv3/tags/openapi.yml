@@ -1,0 +1,4 @@
+---
+description: |-
+  Endpoints returning this OpenAPI specification of the APIv3, in JSON or YAML format.
+name: OpenAPI

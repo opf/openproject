@@ -6,6 +6,7 @@ get:
   operationId: get_project_work_package_collection
   tags:
     - Work Packages
+    - Projects
   description: Returns the collection of work packages that are related to the given project.
 
     This endpoint is deprecated and replaced by [`/api/v3/workspaces/{id}/work_packages`](https://www.openproject.org/docs/api/endpoints/work-packages/#get-work-packages-of-workspace)
@@ -120,6 +121,7 @@ post:
   operationId: create_project_work_package
   tags:
     - Work Packages
+    - Projects
   description: |-
     When calling this endpoint the client provides a single object, containing at least the properties and links that
     are required, in the body. The required fields of a WorkPackage can be found in its schema, which is embedded in
