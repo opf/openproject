@@ -43,7 +43,7 @@ module Settings
         label: I18n.t(:setting_default_projects_modules)
       ) do |check_box_group|
         OpenProject::AccessControl.available_project_modules(sorted: true).each do |m|
-          required_by = modules_required_by[m.to_s]
+          required_by = modules_required_by.fetch(m.to_s, [])
 
           check_box_group.check_box(
             value: m.to_s,

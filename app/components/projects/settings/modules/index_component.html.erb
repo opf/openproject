@@ -11,7 +11,7 @@
             Projects::Settings::Modules::RowComponent.new(
               project: @project,
               name:,
-              required_by: required_by[name]
+              required_by: required_by.fetch(name, [])
             )
           )
         end

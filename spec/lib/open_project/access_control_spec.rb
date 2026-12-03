@@ -321,6 +321,18 @@ RSpec.describe OpenProject::AccessControl do
     it "omits modules nothing depends on" do
       expect(described_class.modules_required_by(%w[standalone_module])).to be_empty
     end
+
+    it "accepts symbols without a module requiring itself" do
+      expect(described_class.modules_required_by([:top_module]))
+        .to eq("middle_module" => %w[top_module], "base_module" => %w[top_module])
+    end
+
+    it "does not gain entries from being read" do
+      required_by = described_class.modules_required_by(%w[standalone_module])
+      required_by.fetch("standalone_module", [])
+
+      expect(required_by).to be_empty
+    end
   end
 
   describe ".work_package_permissions" do
