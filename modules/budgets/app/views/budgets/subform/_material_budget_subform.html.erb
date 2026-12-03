@@ -57,11 +57,11 @@ See COPYRIGHT and LICENSE files for more details.
             </colgroup>
             <thead>
               <tr>
-                <%= render SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:units), class: "cost_units") %>
-                <%= render SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:cost_type)) %>
-                <%= render SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:comment)) %>
+                <%= render OpPrimer::SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:units), class: "cost_units") %>
+                <%= render OpPrimer::SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:cost_type)) %>
+                <%= render OpPrimer::SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:comment)) %>
                 <% if User.current.allowed_in_project?(:view_cost_rates, @project) %>
-                  <%= render SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:budget), class: "currency", id: "material_budget_items_price") %>
+                  <%= render OpPrimer::SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:budget), class: "currency", id: "material_budget_items_price") %>
                 <% end %>
                 <th></th>
               </tr>

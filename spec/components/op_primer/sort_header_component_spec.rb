@@ -29,7 +29,7 @@
 
 require "rails_helper"
 
-RSpec.describe SortHeaderComponent, type: :component do
+RSpec.describe OpPrimer::SortHeaderComponent, type: :component do
   let(:arguments) { { caption: "Name" } }
   let(:content) { nil }
 
@@ -55,6 +55,27 @@ RSpec.describe SortHeaderComponent, type: :component do
       expect(rendered).to have_css("a > .generic-table--sort-header", exact_text: "Name", normalize_ws: true)
       expect(rendered).to have_no_css("div.generic-table--sort-header-outer")
     end
+
+    context "with link arguments for the component's own attributes" do
+      let(:arguments) do
+        { caption: "Name", href: "/projects?sort=name",
+          link_arguments: { href: "/elsewhere", class: "extra", target: "_self" } }
+      end
+
+      it "keeps the sort href and outer class, and lets the other attributes through" do
+        expect(rendered).to have_css(
+          "th > a.generic-table--sort-header-outer.extra[href='/projects?sort=name'][target='_self']"
+        )
+      end
+    end
+
+    context "with content" do
+      let(:content) { "Custom content" }
+
+      it "raises an error, as the content could nest interactive elements in the link" do
+        expect { rendered }.to raise_error(ArgumentError)
+      end
+    end
   end
 
   context "without a href" do
@@ -66,9 +87,10 @@ RSpec.describe SortHeaderComponent, type: :component do
   end
 
   context "when not sorted by the column" do
-    it "renders neither a sort class nor a sort indicator" do
+    it "renders neither a sort class, a sort indicator nor aria-sort" do
       expect(rendered).to have_no_css(".sort")
       expect(rendered).to have_no_css(".generic-table--sort-indicator")
+      expect(rendered).to have_no_css("th[aria-sort]")
     end
   end
 
@@ -76,9 +98,10 @@ RSpec.describe SortHeaderComponent, type: :component do
     context "when sorted #{order} by the column" do
       let(:arguments) { { caption: "Name", href: "/projects", order: } }
 
-      it "adds the sort class and the sort indicator" do
+      it "adds the sort class, the sort indicator and aria-sort" do
         expect(rendered).to have_css(".generic-table--sort-header.sort.#{order}", text: "Name")
         expect(rendered).to have_octicon(:"sort-#{order}")
+        expect(rendered).to have_css("th[aria-sort='#{order == :asc ? 'ascending' : 'descending'}']")
       end
     end
   end
@@ -124,11 +147,21 @@ RSpec.describe SortHeaderComponent, type: :component do
     end
   end
 
-  context "with outer_classes" do
-    let(:arguments) { { caption: "Name", outer_classes: "-no-border" } }
+  context "with padded: false" do
+    let(:arguments) { { caption: "Name", padded: false } }
 
-    it "adds them to the outer element" do
-      expect(rendered).to have_css(".generic-table--sort-header-outer.-no-border")
+    it "removes the outer element's padding without the other icon only classes" do
+      expect(rendered).to have_css(".generic-table--sort-header-outer.generic-table--header_no-padding")
+      expect(rendered).to have_no_css(".generic-table--header_centered")
+    end
+  end
+
+  context "with icon_only and padded: true" do
+    let(:arguments) { { caption: "Favorite", icon_only: true, padded: true } }
+
+    it "keeps the outer element's padding" do
+      expect(rendered).to have_no_css(".generic-table--header_no-padding")
+      expect(rendered).to have_css(".generic-table--header_centered")
     end
   end
 
@@ -143,11 +176,26 @@ RSpec.describe SortHeaderComponent, type: :component do
     end
   end
 
-  context "with additional arguments" do
-    let(:arguments) { { caption: "Name", title: "Sort by name", "aria-label": "Name", class: "-max" } }
+  context "with a caption" do
+    it "uses it as the th tag's accessible name" do
+      expect(rendered).to have_css("th[aria-label='Name']")
+    end
+  end
 
-    it "passes them to the th tag" do
-      expect(rendered).to have_css("th.-max[title='Sort by name'][aria-label='Name']")
+  context "without a caption" do
+    let(:arguments) { {} }
+    let(:content) { "#" }
+
+    it "leaves the th tag's accessible name to its content" do
+      expect(rendered).to have_no_css("th[aria-label]")
+    end
+  end
+
+  context "with additional arguments" do
+    let(:arguments) { { caption: "Name", title: "Sort by name", "aria-label": "Role name", class: "-max" } }
+
+    it "passes them to the th tag, overriding the default accessible name" do
+      expect(rendered).to have_css("th.-max[title='Sort by name'][aria-label='Role name']")
     end
   end
 end

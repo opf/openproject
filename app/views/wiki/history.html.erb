@@ -56,7 +56,7 @@ See COPYRIGHT and LICENSE files for more details.
         </caption>
         <thead>
           <tr>
-            <%= render SortHeaderComponent.new do %>
+            <%= render OpPrimer::SortHeaderComponent.new do %>
               <span aria-describedby="wiki-id--description">
                 #
               </span>
@@ -82,9 +82,9 @@ See COPYRIGHT and LICENSE files for more details.
                 </div>
               </div>
             </th>
-            <%= render SortHeaderComponent.new(caption: Journal.human_attribute_name(:updated_at)) %>
-            <%= render SortHeaderComponent.new(caption: Journal.human_attribute_name(:author)) %>
-            <%= render SortHeaderComponent.new(caption: Journal.human_attribute_name(:comments)) %>
+            <%= render OpPrimer::SortHeaderComponent.new(caption: Journal.human_attribute_name(:updated_at)) %>
+            <%= render OpPrimer::SortHeaderComponent.new(caption: Journal.human_attribute_name(:author)) %>
+            <%= render OpPrimer::SortHeaderComponent.new(caption: Journal.human_attribute_name(:comments)) %>
             <th><div class="generic-table--empty-header"></div></th>
           </tr>
         </thead>

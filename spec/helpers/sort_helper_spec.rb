@@ -131,6 +131,9 @@ RSpec.describe SortHelper do
                       first_asc?: sort_asc,
                       to_param: "sort_criteria_params").as_null_object
     end
+    let(:html) { Nokogiri::HTML(output) }
+    let(:header) { html.at_css("th") }
+    let(:link) { header.at_css("a") }
 
     before do
       # helper relies on this instance var
@@ -142,30 +145,21 @@ RSpec.describe SortHelper do
         .and_return(url_options.merge(controller: "work_packages", action: "index"))
     end
 
-    it "renders a th with a sort link" do
-      expect(output).to be_html_eql(<<-HTML)
-        <th title="Sort by &quot;Id&quot;" aria-label="Id">
-          <a class="generic-table--sort-header-outer"
-             href="/work_packages?sort=sort_criteria_params"
-             rel="nofollow"
-             target="_top"
-             title="Sort by &quot;Id&quot;">
-            <div class="generic-table--sort-header">
-              Id
-            </div>
-          </a>
-        </th>
-      HTML
+    it "renders a header named by its caption, with a link sorting by the column" do
+      expect(header["aria-label"]).to eq("Id")
+      expect(header["title"]).to eq('Sort by "Id"')
+      expect(header["aria-sort"]).to be_nil
+      expect(link["href"]).to eq("/work_packages?sort=sort_criteria_params")
+      expect(link["title"]).to eq('Sort by "Id"')
+      expect(link.text.strip).to eq("Id")
     end
 
     context "when sorting by the column" do
       let(:sort_key) { "id" }
 
-      it "adds the sort class and the sort direction icon" do
-        header = Nokogiri::HTML(output).at_css("th[title='Ascending sorted by \"Id\"'] > a.generic-table--sort-header-outer")
-
-        expect(header).to have_css(".generic-table--sort-header.sort.asc", text: "Id")
-        expect(header).to have_octicon(:"sort-asc")
+      it "describes the ascending sort order" do
+        expect(header["title"]).to eq('Ascending sorted by "Id"')
+        expect(header["aria-sort"]).to eq("ascending")
       end
     end
 
@@ -173,11 +167,9 @@ RSpec.describe SortHelper do
       let(:sort_key) { "id" }
       let(:sort_asc) { false }
 
-      it "adds the sort class and the sort direction icon" do
-        header = Nokogiri::HTML(output).at_css("th[title='Descending sorted by \"Id\"'] > a.generic-table--sort-header-outer")
-
-        expect(header).to have_css(".generic-table--sort-header.sort.desc", text: "Id")
-        expect(header).to have_octicon(:"sort-desc")
+      it "describes the descending sort order" do
+        expect(header["title"]).to eq('Descending sorted by "Id"')
+        expect(header["aria-sort"]).to eq("descending")
       end
     end
 
@@ -196,19 +188,8 @@ RSpec.describe SortHelper do
 
       context "when not given allowed parameters" do
         it "copies default ones to the link" do
-          expect(output).to be_html_eql(<<-HTML)
-            <th title="Sort by &quot;Id&quot;" aria-label="Id">
-              <a class="generic-table--sort-header-outer"
-                 href="/work_packages?columns=a%2Cb%2Cc&amp;expand=nope&amp;filters=xyz&amp;per_page=42&amp;sort=sort_criteria_params"
-                 rel="nofollow"
-                 target="_top"
-                 title="Sort by &quot;Id&quot;">
-                <div class="generic-table--sort-header">
-                  Id
-                </div>
-              </a>
-            </th>
-          HTML
+          expect(link["href"])
+            .to eq("/work_packages?columns=a%2Cb%2Cc&expand=nope&filters=xyz&per_page=42&sort=sort_criteria_params")
         end
       end
 
@@ -216,19 +197,7 @@ RSpec.describe SortHelper do
         let(:options) { { allowed_params: %w[foo baz lol] } }
 
         it "copies them to the link" do
-          expect(output).to be_html_eql(<<-HTML)
-            <th title="Sort by &quot;Id&quot;" aria-label="Id">
-              <a class="generic-table--sort-header-outer"
-                 href="/work_packages?baz=foo&amp;foo=bar&amp;sort=sort_criteria_params"
-                 rel="nofollow"
-                 target="_top"
-                 title="Sort by &quot;Id&quot;">
-                <div class="generic-table--sort-header">
-                  Id
-                </div>
-              </a>
-            </th>
-          HTML
+          expect(link["href"]).to eq("/work_packages?baz=foo&foo=bar&sort=sort_criteria_params")
         end
       end
     end
@@ -237,20 +206,7 @@ RSpec.describe SortHelper do
       let(:options) { { data: { "turbo-stream": true } } }
 
       it "includes the passed data param in the link" do
-        expect(output).to be_html_eql(<<~HTML)
-          <th title="Sort by &quot;Id&quot;" aria-label="Id">
-            <a class="generic-table--sort-header-outer"
-               title="Sort by &quot;Id&quot;"
-               data-turbo-stream="true"
-               rel="nofollow"
-               target="_top"
-               href="/work_packages?sort=sort_criteria_params">
-              <div class="generic-table--sort-header">
-                Id
-              </div>
-            </a>
-          </th>
-        HTML
+        expect(link["data-turbo-stream"]).to eq("true")
       end
     end
   end
@@ -283,6 +239,38 @@ RSpec.describe SortHelper do
 
     it "renders an action-menu button as column header" do
       expect(action_menu.at_css("button#menu-id-button .Button-content .Button-label").text).to eq("Id")
+    end
+
+    it "names the header cell by its caption and does not leak the sortable option as an attribute" do
+      header = Nokogiri::HTML(output).at_css("th")
+
+      expect(header["aria-label"]).to eq("Id")
+      expect(header["sortable"]).to be_nil
+      expect(header["aria-sort"]).to be_nil
+    end
+
+    context "when sorted by the column" do
+      before { sort_criteria.add!("id", true) }
+
+      it "marks the header as sorted and shows the sort indicator in the menu button" do
+        html = Nokogiri::HTML(output)
+
+        expect(html.at_css("th")["aria-sort"]).to eq("ascending")
+        expect(html).to have_css("th .generic-table--sort-header.sort.asc")
+        expect(html).to have_css("button#menu-id-button .generic-table--sort-indicator")
+      end
+    end
+
+    context "with the favorited column" do
+      let(:id_column) { Queries::Projects::Selects::Favorited.new(:favorited) }
+      let(:options) { { param: :json, sortable: true, caption: "Favorite" } }
+
+      it "renders an icon only header" do
+        html = Nokogiri::HTML(output)
+
+        expect(html).to have_css("th > .generic-table--sort-header-outer.generic-table--header_no-padding")
+        expect(html).to have_css(".generic-table--sort-header.generic-table--header_centered")
+      end
     end
 
     it "does not render an icon by default" do

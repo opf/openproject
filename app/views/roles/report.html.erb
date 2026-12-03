@@ -89,9 +89,9 @@ See COPYRIGHT and LICENSE files for more details.
               </colgroup>
               <thead>
                 <tr>
-                  <%= render SortHeaderComponent.new(caption: t(:label_permissions)) %>
+                  <%= render OpPrimer::SortHeaderComponent.new(caption: t(:label_permissions)) %>
                   <% @roles.each do |role| %>
-                    <%= render SortHeaderComponent.new(outer_classes: "p-0") do %>
+                    <%= render OpPrimer::SortHeaderComponent.new(padded: false) do %>
                       <%=
                         render(
                           Primer::BaseComponent.new(

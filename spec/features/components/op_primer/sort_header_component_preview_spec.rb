@@ -28,28 +28,21 @@
 #++
 
 require "rails_helper"
-require Rails.root.join("lookbook/previews/open_project/common/sort_header_component_preview").to_s
+require Rails.root.join("lookbook/previews/op_primer/sort_header_component_preview").to_s
 
-RSpec.describe OpenProject::Common::SortHeaderComponentPreview, :component_preview, :js do
-  it "renders sortable, sorted and static headers in the default preview" do
+RSpec.describe OpPrimer::SortHeaderComponentPreview, :component_preview, :js do
+  it "makes the whole sortable header cell clickable, not just its caption" do
     visit_preview(:default, from: described_class)
 
-    expect(page).to have_css("th > a.generic-table--sort-header-outer > .generic-table--sort-header.sort.asc", text: "NAME")
-    expect(page).to have_css("th > a.generic-table--sort-header-outer", text: "STATUS")
-    expect(page).to have_css("th > div.generic-table--sort-header-outer", text: "DESCRIPTION")
-  end
+    element_in_padding = page.evaluate_script(<<~JS)
+      (() => {
+        const th = [...document.querySelectorAll("th")].find((cell) => cell.textContent.includes("Status"));
+        const rect = th.getBoundingClientRect();
+        const element = document.elementFromPoint(rect.right - 3, rect.bottom - 3);
+        return element.closest("a")?.className;
+      })()
+    JS
 
-  it "renders the custom content in the with_custom_content preview" do
-    visit_preview(:with_custom_content, from: described_class)
-
-    expect(page).to have_css("th > div.generic-table--header_no-padding .octicon-star-fill")
-    expect(page).to have_button("Name")
-  end
-
-  it "renders the playground preview with the given params" do
-    visit_preview(:playground, from: described_class, params: { caption: "Version", sortable: false, order: :desc })
-
-    expect(page).to have_css("th > div.generic-table--sort-header-outer > .generic-table--sort-header.sort.desc", text: "VERSION")
-    expect(page).to have_no_link
+    expect(element_in_padding).to eq("generic-table--sort-header-outer")
   end
 end

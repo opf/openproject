@@ -12,10 +12,10 @@
           </colgroup>
           <thead>
           <tr>
-            <%= render SortHeaderComponent.new(caption: TimeEntry.human_attribute_name(:work_package)) %>
-            <%= render SortHeaderComponent.new(caption: TimeEntry.human_attribute_name(:hours)) %>
-            <%= render SortHeaderComponent.new(caption: TimeEntry.human_attribute_name(:user)) %>
-            <%= render SortHeaderComponent.new(caption: TimeEntry.human_attribute_name(:costs), class: "currency") %>
+            <%= render OpPrimer::SortHeaderComponent.new(caption: TimeEntry.human_attribute_name(:work_package)) %>
+            <%= render OpPrimer::SortHeaderComponent.new(caption: TimeEntry.human_attribute_name(:hours)) %>
+            <%= render OpPrimer::SortHeaderComponent.new(caption: TimeEntry.human_attribute_name(:user)) %>
+            <%= render OpPrimer::SortHeaderComponent.new(caption: TimeEntry.human_attribute_name(:costs), class: "currency") %>
           </tr>
           </thead>
           <tbody>

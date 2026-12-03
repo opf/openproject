@@ -39,13 +39,13 @@ See COPYRIGHT and LICENSE files for more details.
       </colgroup>
       <thead>
         <tr id="root">
-          <%= render SortHeaderComponent.new(caption: Attachment.human_attribute_name(:filename)) %>
-          <%= render SortHeaderComponent.new(caption: I18n.t("js.tl_toolbar.outlines"), class: "sr-only") %>
-          <%= render SortHeaderComponent.new(caption: Attachment.human_attribute_name(:filesize)) %>
-          <%= render SortHeaderComponent.new(caption: t(:label_revision)) %>
-          <%= render SortHeaderComponent.new(caption: t(:label_age)) %>
-          <%= render SortHeaderComponent.new(caption: Changeset.human_attribute_name(:author)) %>
-          <%= render SortHeaderComponent.new(caption: Changeset.human_attribute_name(:comments)) %>
+          <%= render OpPrimer::SortHeaderComponent.new(caption: Attachment.human_attribute_name(:filename)) %>
+          <%= render OpPrimer::SortHeaderComponent.new(caption: I18n.t("js.tl_toolbar.outlines"), class: "sr-only") %>
+          <%= render OpPrimer::SortHeaderComponent.new(caption: Attachment.human_attribute_name(:filesize)) %>
+          <%= render OpPrimer::SortHeaderComponent.new(caption: t(:label_revision)) %>
+          <%= render OpPrimer::SortHeaderComponent.new(caption: t(:label_age)) %>
+          <%= render OpPrimer::SortHeaderComponent.new(caption: Changeset.human_attribute_name(:author)) %>
+          <%= render OpPrimer::SortHeaderComponent.new(caption: Changeset.human_attribute_name(:comments)) %>
         </tr>
       </thead>
       <tbody>

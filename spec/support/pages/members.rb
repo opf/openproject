@@ -233,11 +233,11 @@ module Pages
     end
 
     def sort_by(column)
-      find("a.generic-table--sort-header-outer", text: column.upcase).click
+      find(:columnheader, text: column.upcase).click_link
     end
 
     def expect_sorted_by(column, desc: false)
-      expect(page).to have_css(".generic-table--sort-header.sort.#{desc ? 'desc' : 'asc'}", text: column.upcase)
+      expect(page).to have_selector(:columnheader, text: column.upcase, aria: { sort: desc ? "descending" : "ascending" })
     end
 
     ##

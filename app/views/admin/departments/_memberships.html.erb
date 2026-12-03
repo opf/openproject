@@ -42,8 +42,8 @@ See COPYRIGHT and LICENSE files for more details.
             </colgroup>
             <thead>
             <tr>
-              <%= render SortHeaderComponent.new(caption: Project.model_name.human) %>
-              <%= render SortHeaderComponent.new(caption: t(:label_role_plural)) %>
+              <%= render OpPrimer::SortHeaderComponent.new(caption: Project.model_name.human) %>
+              <%= render OpPrimer::SortHeaderComponent.new(caption: t(:label_role_plural)) %>
               <th>
                 <div class="generic-table--empty-header"></div>
               </th>

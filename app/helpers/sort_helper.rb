@@ -281,7 +281,7 @@ module SortHelper
   end
 
   # Returns a table header <th> tag with a sort link for the named column
-  # attribute, rendered by the SortHeaderComponent.
+  # attribute, rendered by the OpPrimer::SortHeaderComponent.
   #
   # Options:
   #   :caption     The displayed link name (defaults to titleized column name).
@@ -294,10 +294,10 @@ module SortHelper
   #   <%= sort_header_tag('id', title: 'Sort by contact ID') %>
   #
   #   Generates (for the users controller and if the table is sorted by the column)
-  #     <th>
+  #     <th aria-label="Id" aria-sort="ascending" title="Ascending sorted by &quot;Id&quot;">
   #       <a class="generic-table--sort-header-outer" href="/users?sort=id:desc%3Adesc">
-  #         <div class="generic-table--sort-header">
-  #           <span class="sort asc">Id</span>
+  #         <div class="generic-table--sort-header sort asc">
+  #           Id <svg class="octicon octicon-sort-asc generic-table--sort-indicator">…</svg>
   #         </div>
   #       </a>
   #     </th>
@@ -306,7 +306,7 @@ module SortHelper
     header = extract_sort_header_options!(column, options, with_title: true)
     href = url_for(sort_by_options(column, nil, header[:default_order], allowed_params:, param: header[:param]))
 
-    render SortHeaderComponent.new(
+    render OpPrimer::SortHeaderComponent.new(
       href:,
       link_arguments: { title: options[:title], **header.slice(:lang, :data) },
       **sort_header_component_arguments(column, header[:caption], options)
@@ -321,7 +321,7 @@ module SortHelper
   def sort_header_with_action_menu(column, all_columns, filter_column_mapping = {}, allowed_params: nil, **options)
     header = extract_sort_header_options!(column.attribute, options)
 
-    render SortHeaderComponent.new(**sort_header_component_arguments(column.attribute, header[:caption], options)) do
+    render OpPrimer::SortHeaderComponent.new(**sort_header_component_arguments(column.attribute, header[:caption], options)) do
       action_menu(column, all_columns, header[:caption], header[:default_order], filter_column_mapping,
                   allowed_params:, **header.slice(:param, :lang, :data, :sortable))
     end
@@ -333,19 +333,13 @@ module SortHelper
     caption = get_caption(column, options)
     options[:title] = sort_header_title(column, caption, options) if with_title
 
-    # Give the header cell an explicit accessible name equal to the plain caption.
-    # Without it, the column header's accessible name is derived from its contents,
-    # which can include the action menu trigger text and is uppercased by the
-    # `text-transform` styling, neither of which should be part of the name.
-    options[:"aria-label"] = caption if caption.present?
-
     {
       caption:,
       default_order: options.delete(:default_order) || "asc",
       param: options.delete(:param) || :sort,
       lang: options.delete(:lang),
       data: options.delete(:data) || {},
-      sortable: options.fetch(:sortable, false)
+      sortable: options.delete(:sortable) || false
     }
   end
 
@@ -556,10 +550,7 @@ module SortHelper
   end
 
   def sort_indicator(column)
-    order = order_string(column)
-    return "".html_safe if order.nil?
-
-    render Primer::Beta::Octicon.new(icon: :"sort-#{order}", size: :small, classes: "generic-table--sort-indicator")
+    render OpPrimer::SortHeaderComponent::IndicatorComponent.new(order: order_string(column))
   end
 
   def order_string(column, inverted: false)

@@ -4,7 +4,7 @@
       <% if content? %>
         <%= content %>
       <% else %>
-        <%= caption %><%= sort_indicator %>
+        <%= caption %><%= render IndicatorComponent.new(order:) %>
       <% end %>
     </div>
   <% end %>

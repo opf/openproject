@@ -7,14 +7,11 @@
   padding: 0 12px 0 6px
   z-index: 1
 
-  &:hover,
-  &.hover
+  &:hover
     background: var(--bgColor-muted)
 
-  &_no-highlighting
-    &:hover,
-    &.hover
-      background: initial
+  &_no-highlighting:hover
+    background: initial
 
   &.generic-table--header_no-padding
     padding: 0
@@ -22,7 +19,6 @@
 .generic-table--sort-header
   @include text-shortener
   width: 100%
-  clear: both
   min-width: 40px
   max-width: 300px
   display: flex
@@ -36,21 +32,11 @@
   th.-max &
     max-width: none
 
-  &--error-indicator
-    margin-left: var(--base-size-8)
-
   & > a
     flex: 1 1
     width: 100%
     font-weight: var(--base-text-weight-bold)
     @include text-shortener
-
-  & > op-icon
-    flex: 0 0 0
-    padding-left: 15px
-
-  #startDate
-    margin-left: $work-package--start-date-display-field-padding-left
 
 .generic-table--sort-indicator
   flex: 0 0 auto

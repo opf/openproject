@@ -47,7 +47,7 @@ See COPYRIGHT and LICENSE files for more details.
       <thead class="-sticky">
         <tr>
           <th></th>
-          <%= render SortHeaderComponent.new(colspan: statuses.size, class: "-max", highlight_on_hover: false, outer_classes: "-no-border") do %>
+          <%= render OpPrimer::SortHeaderComponent.new(colspan: statuses.size, class: "-max", highlight_on_hover: false) do %>
             <%=
               render(
                 Primer::BaseComponent.new(
