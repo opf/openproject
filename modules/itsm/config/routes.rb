@@ -30,7 +30,15 @@
 
 Rails.application.routes.draw do
   namespace "itsm" do
+    resource :service_portal, controller: :service_portal, only: :show
+    get "service_requests/:id/request", to: "service_portal#new", as: :new_service_request
+    post "service_requests/:id/review", to: "service_portal#review", as: :review_service_request
+    post "service_requests/:id/submit", to: "service_portal#create", as: :create_service_request
+
     namespace "admin" do
+      resource :service_portal, controller: :service_portal, only: %i[show update]
+      resources :request_forms, only: %i[new create edit update destroy]
+
       resource :settings, only: %i[show update] do
         post :enable_helpdesk
         get :edit_server_configuration

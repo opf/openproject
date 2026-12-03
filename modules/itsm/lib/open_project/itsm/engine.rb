@@ -48,6 +48,8 @@ module OpenProject::ITSM
     initializer "openproject_itsm.feature_decisions" do
       OpenProject::FeatureDecisions.add :helpdesk,
                                         description: "Enables help desk features (incoming email mailboxes per project)."
+      OpenProject::FeatureDecisions.add :service_portal,
+                                        description: "Enables the service portal and its administration."
     end
 
     initializer "openproject_itsm.configuration" do
@@ -56,6 +58,10 @@ module OpenProject::ITSM
                                  writable: true,
                                  default: false,
                                  format: :boolean
+      ::Settings::Definition.add :service_portal_information,
+                                 description: "Information shown above the request forms in the service portal.",
+                                 writable: true,
+                                 default: ""
     end
 
     register "openproject-itsm", author_url: "https://www.openproject.org", bundled: true do
@@ -67,6 +73,22 @@ module OpenProject::ITSM
                    permissible_on: :project,
                    require: :member
       end
+
+      menu :global_menu,
+           :service_portal,
+           { controller: "/itsm/service_portal", action: :show },
+           caption: :"itsm.service_portal.title",
+           after: :home,
+           icon: :"op-life-ring",
+           if: ->(*) { OpenProject::FeatureDecisions.service_portal_active? }
+
+      menu :admin_menu,
+           :admin_service_portal,
+           { controller: "/itsm/admin/service_portal", action: :show },
+           caption: :"itsm.service_portal.title",
+           after: :helpdesk,
+           icon: :"op-life-ring",
+           if: ->(*) { OpenProject::FeatureDecisions.service_portal_active? && User.current.admin? }
 
       menu :admin_menu,
            :helpdesk,

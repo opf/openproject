@@ -289,13 +289,13 @@ export function isHTMLInputElement(element:EventTarget|Element|null):element is 
 }
 
 /**
- * Sets a single file on an `<input type="file">`. The `files` property is a read-only
+ * Sets files on an `<input type="file">`. The `files` property is a read-only
  * `FileList`, so a `DataTransfer` is the only way to assign to it programmatically — e.g. after
  * a drag-and-drop, or to replace a chosen file with a processed version of itself.
  */
-export function setInputFiles(input:HTMLInputElement, file:File):void {
+export function setInputFiles(input:HTMLInputElement, ...files:File[]):void {
   const transfer = new DataTransfer();
-  transfer.items.add(file);
+  files.forEach((file) => { transfer.items.add(file); });
   input.files = transfer.files;
 }
 

@@ -1,0 +1,84 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<% html_title(t("itsm.service_portal.title")) %>
+
+<%= render(Primer::OpenProject::PageHeader.new) do |header| %>
+  <% header.with_title { t("itsm.service_portal.title") } %>
+  <% if current_user.admin? %>
+    <% header.with_action_button(tag: :a, href: itsm_admin_service_portal_path, leading_icon: :gear) do %>
+      <%= t(:label_administration) %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<% if Setting.service_portal_information.present? %>
+  <%= render(Primer::Box.new(border: true, border_radius: 2, p: 3, mb: 4)) do %>
+    <div class="op-uc-container"><%= format_text(Setting.service_portal_information) %></div>
+  <% end %>
+<% end %>
+
+<% if @categories.present? %>
+  <%= render(Primer::Alpha::TabNav.new(label: t("itsm.service_portal.category"), mb: 3)) do |navigation| %>
+    <% navigation.with_tab(href: itsm_service_portal_path(catalog: { q: @filter.q.presence }), selected: @category.nil?) do %>
+      <%= t("itsm.service_portal.all_categories") %>
+    <% end %>
+    <% @categories.each do |category| %>
+      <% navigation.with_tab(href: itsm_service_portal_path(category:, catalog: { q: @filter.q.presence }),
+                             selected: category == @category) do %>
+        <%= category %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<%= primer_form_with(model: @filter, scope: :catalog, url: itsm_service_portal_path, method: :get) do |f| %>
+  <%= hidden_field_tag(:category, @category) if @category %>
+  <%= render(ITSM::RequestSearchForm.new(f, projects: @projects, types: @types)) %>
+<% end %>
+
+<% if @forms.any? %>
+  <%= render(Primer::Box.new(tag: :ul, classes: "op-service-portal-catalog", mt: 3)) do %>
+    <% @forms.each do |request_form| %>
+      <%= render(Primer::Box.new(tag: :li, border: true, border_radius: 2, p: 3, bg: :subtle,
+                                display: :flex, align_items: :center, classes: "gap-3")) do %>
+        <%= render(Primer::Beta::Octicon.new(icon: :"op-life-ring", size: :medium, color: :accent)) %>
+        <%= render(Primer::Box.new) do %>
+          <%= render(Primer::Beta::Link.new(href: itsm_new_service_request_path(request_form), color: :default,
+                                          font_weight: :bold, font_size: 3)) { request_form.name } %>
+          <%= render(Primer::Beta::Text.new(tag: :div, color: :muted)) { request_form.summary } if request_form.summary.present? %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= render(Primer::Beta::Blankslate.new) do |blank| %>
+    <% blank.with_heading(tag: :h2) { t("itsm.service_portal.no_forms") } %>
+  <% end %>
+<% end %>

@@ -62,7 +62,9 @@ export default class FileFieldController extends Controller<HTMLElement> {
   dragOver(event:DragEvent):void {
     event.preventDefault();
 
-    const accepted = this.isAcceptedType(event.dataTransfer?.items?.[0]?.type);
+    const items = Array.from(event.dataTransfer?.items ?? []);
+    const selected = this.fileTarget.multiple ? items : items.slice(0, 1);
+    const accepted = selected.length ? selected.every((item) => this.isAcceptedType(item.type)) : this.isAcceptedType();
     this.dropBoxTarget.classList.toggle(DRAGGING_OVER, accepted);
     this.dropBoxTarget.classList.toggle(DRAGGING_OVER_FORBIDDEN, !accepted);
 
@@ -79,15 +81,16 @@ export default class FileFieldController extends Controller<HTMLElement> {
     event.preventDefault();
     this.dropBoxTarget.classList.remove(DRAGGING_OVER, DRAGGING_OVER_FORBIDDEN);
 
-    const file = event.dataTransfer?.files?.[0];
-    if (!file) { return; }
+    const files = Array.from(event.dataTransfer?.files ?? []);
+    const selected = this.fileTarget.multiple ? files : files.slice(0, 1);
+    if (selected.length === 0) { return; }
 
-    if (!this.isAcceptedFile(file)) {
+    if (selected.some((file) => !this.isAcceptedFile(file))) {
       this.showError();
       return;
     }
 
-    if (!this.isWithinSizeLimit(file)) {
+    if (selected.some((file) => !this.isWithinSizeLimit(file))) {
       this.showTooLarge();
       return;
     }
@@ -96,7 +99,7 @@ export default class FileFieldController extends Controller<HTMLElement> {
     // submitted — so we copy the file onto it. Firing a real 'change' event (instead of calling
     // fileChosen() directly) makes a drop behave exactly like picking a file natively, so other
     // listeners on the input, e.g. auto-submit, run as well.
-    setInputFiles(this.fileTarget, file);
+    setInputFiles(this.fileTarget, ...selected);
     this.fileTarget.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
@@ -150,16 +153,16 @@ export default class FileFieldController extends Controller<HTMLElement> {
   // same input, e.g. auto-submit, which would otherwise submit the form with the file we just
   // cleared.
   fileChosen(event:Event):void {
-    const file = this.fileTarget.files?.[0];
+    const files = Array.from(this.fileTarget.files ?? []);
 
-    if (file && !this.isAcceptedFile(file)) {
+    if (files.some((file) => !this.isAcceptedFile(file))) {
       event.stopImmediatePropagation();
       this.fileTarget.value = '';
       this.showError();
       return;
     }
 
-    if (file && !this.isWithinSizeLimit(file)) {
+    if (files.some((file) => !this.isWithinSizeLimit(file))) {
       event.stopImmediatePropagation();
       this.fileTarget.value = '';
       this.showTooLarge();
@@ -167,8 +170,8 @@ export default class FileFieldController extends Controller<HTMLElement> {
     }
 
     this.clearErrors();
-    this.filenameTarget.textContent = file ? file.name : this.filenameTarget.dataset.empty ?? '';
-    this.updatePreview(file);
+    this.filenameTarget.textContent = files.map((file) => file.name).join(', ') || this.filenameTarget.dataset.empty || '';
+    this.updatePreview(files[0]);
   }
 
   private showError():void {

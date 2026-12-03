@@ -1,0 +1,91 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<% html_title(t("itsm.service_portal.title"), @request_form.name) %>
+<% review = step == 2 %>
+<% form_id = "service-request-form" %>
+<% portal_path = itsm_service_portal_path %>
+
+<%= render(StepWizard::PageLayoutComponent.new) do |layout| %>
+  <%= layout.with_page_header do %>
+    <%= render(Primer::OpenProject::PageHeader.new) do |header| %>
+      <% header.with_title { @request_form.name } %>
+      <% header.with_action_icon_button(tag: :a, icon: :x, mobile_icon: :x, label: t(:button_cancel), href: portal_path) %>
+    <% end %>
+  <% end %>
+
+  <%= layout.with_wizard_content do %>
+    <%= render(Primer::Box.new(classes: "op-service-portal-request")) do %>
+      <% if @submission.errors.any? %>
+        <%= render(Primer::Alpha::Banner.new(scheme: :danger, mb: 3)) { @submission.errors.full_messages.to_sentence } %>
+      <% end %>
+
+      <% if review %>
+        <%= render(Primer::Beta::Heading.new(tag: :h2, font_size: 4, mb: 3)) { t("itsm.service_portal.review") } %>
+        <%= render(Primer::Beta::BorderBox.new(mb: 3)) do |box| %>
+          <% box.with_row { @submission.subject } %>
+          <% box.with_row { @request_form.project.name } %>
+          <% if @submission.description.present? %>
+            <% box.with_row { simple_format(@submission.description) } %>
+          <% end %>
+          <% if @submission.location.present? %>
+            <% box.with_row { @submission.location } %>
+          <% end %>
+        <% end %>
+      <% end %>
+
+      <%= primer_form_with(
+            model: @submission,
+            scope: :service_request,
+            url: review ? itsm_create_service_request_path(@request_form) : itsm_review_service_request_path(@request_form),
+            html: { id: form_id, multipart: review },
+            data: { turbo: false }
+          ) do |f| %>
+        <% if review %>
+          <%= render(ITSM::RequestReviewForm.new(f, allow_attachments: @request_form.allow_attachments?)) %>
+        <% else %>
+          <%= render(ITSM::RequestDetailsForm.new(f, request_form: @request_form)) %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <%= layout.with_footer do %>
+    <%= render(StepWizard::FooterComponent.new(form_identifier: form_id, total_steps: 2, current_step: step)) do |footer| %>
+      <% footer.with_progress_bar %>
+      <% footer.with_cancel_button(href: portal_path) %>
+      <% if review %>
+        <% footer.with_back_button(tag: :button, type: :submit, form: form_id, name: "back", value: "1") %>
+        <% footer.with_submit_button(form: form_id, label: t("itsm.service_portal.submit")) %>
+      <% else %>
+        <% footer.with_continue_button(form: form_id) %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

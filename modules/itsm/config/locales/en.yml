@@ -82,6 +82,27 @@ en:
         one: Outgoing mailbox
         other: Outgoing mailboxes
   itsm:
+    service_portal:
+      title: Service portal
+      information: Portal information
+      information_hint: Appears above the request cards. You can use Markdown.
+      forms: Request forms
+      new_form: New request form
+      edit_form: Edit request form
+      summary: Card description
+      category: Category
+      all_categories: All
+      search: Search request forms
+      alphabetical: Name (A–Z)
+      newest: Newest first
+      no_forms: No request forms are available.
+      ask_for_location: Ask for a location
+      allow_attachments: Allow attachments
+      location: Location
+      attachment_too_large: Each attachment must be smaller than %{limit}.
+      review: Review request
+      submit: Submit request
+      request_created: Your request was submitted successfully.
     admin:
       description: >-
         Enables the functionality to create work packages by sending emails using an IMAP server and reply to those
