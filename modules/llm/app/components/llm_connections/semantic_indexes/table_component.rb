@@ -32,7 +32,7 @@ module LlmConnections
     class TableComponent < OpPrimer::BorderBoxTableComponent
       options :active_semantic_index_id
 
-      columns :title, :model_id, :context_token_length, :embedding_vector_dimensions, :status
+      columns :title, :model_id, :context_token_length, :embedding_vector_dimensions, :automatic_indexing, :status
 
       main_column :title
 
@@ -58,6 +58,7 @@ module LlmConnections
           [:model_id, { caption: SemanticIndex.human_attribute_name(:model_id) }],
           [:context_token_length, { caption: SemanticIndex.human_attribute_name(:context_token_length) }],
           [:embedding_vector_dimensions, { caption: SemanticIndex.human_attribute_name(:embedding_vector_dimensions) }],
+          [:automatic_indexing, { caption: I18n.t("admin.semantic_indexes.automatic_indexing.caption") }],
           [:status, { caption: SemanticIndex.human_attribute_name(:state) }]
         ]
       end

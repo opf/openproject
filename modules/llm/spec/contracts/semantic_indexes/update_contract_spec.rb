@@ -61,6 +61,12 @@ RSpec.describe SemanticIndexes::UpdateContract do
     it_behaves_like "contract is valid"
   end
 
+  context "when disabling automatic updates" do
+    before { semantic_index.automatic_updates = false }
+
+    it_behaves_like "contract is valid"
+  end
+
   context "when changing the model_id" do
     before { semantic_index.model_id = "other-model" }
 

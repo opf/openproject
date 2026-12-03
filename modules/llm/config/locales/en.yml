@@ -34,6 +34,7 @@ en:
         # human_attribute_name strips the _id suffix, so the key omits it.
         external: "Model name"
       semantic_index:
+        automatic_updates: "Automatic updates"
         context_token_length: "Context length"
         description: "Description"
         embedding_vector_dimensions: "Dimensions"
@@ -103,6 +104,10 @@ en:
         success: "\"%{title}\" is now the active semantic index."
         title: "Activate \"%{title}\"?"
       active: "Active"
+      automatic_indexing:
+        caption: "Automatic indexing"
+        enabled: "Enabled"
+        disabled: "Disabled"
       box:
         empty_description: "Create a new semantic index to make work packages findable by meaning."
         empty_title: "No semantic index yet"
@@ -116,6 +121,7 @@ en:
         edit_title: "Edit \"%{title}\""
         new_title: "New semantic index"
       form:
+        automatic_updates_caption: "When enabled the index will automatically update on the background without requiring user action."
         context_token_length_caption: "Maximum number of tokens embedded per work package."
         embedding_vector_dimensions_caption: "Must match the selected model."
         immutable: "Model, context length and dimensions can't be changed after creation. Create a new semantic index to use different parameters."

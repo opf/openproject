@@ -31,6 +31,7 @@ FactoryBot.define do
   factory :semantic_index do
     sequence(:title) { |n| "Semantic index #{n}" }
     description { nil }
+    automatic_updates { true }
     model_id { "bge-m3" }
     embedding_vector_dimensions { 1024 }
     context_token_length { 8192 }

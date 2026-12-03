@@ -30,6 +30,8 @@
 class SemanticIndex < ApplicationRecord
   has_many :llm_feature_bindings, dependent: :restrict_with_error
 
+  scope :with_automatic_updates, -> { where(automatic_updates: true) }
+
   validates :title, presence: true
   validates :model_id, presence: true, length: { maximum: LlmModel::MAX_EXTERNAL_ID_LENGTH }
   validates :embedding_vector_dimensions,

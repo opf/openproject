@@ -49,6 +49,12 @@ module SemanticIndexes
         rows: 3
       )
 
+      f.check_box(
+        name: :automatic_updates,
+        label: SemanticIndex.human_attribute_name(:automatic_updates),
+        caption: I18n.t("admin.semantic_indexes.form.automatic_updates_caption")
+      )
+
       if locked
         f.text_field(
           name: :model_id,
