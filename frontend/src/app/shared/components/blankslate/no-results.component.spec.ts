@@ -28,7 +28,8 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
-import { noteIconData } from '@openproject/octicons-angular';
+import { graphIconData, noteIconData } from '@openproject/octicons-angular';
+import { userEvent } from 'vitest/browser';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { DynamicIconName } from 'core-app/shared/components/primer/dynamic-icon-map';
 import { BlankslateHeadingLevel } from './blankslate.component';
@@ -39,6 +40,18 @@ import { NoResultsActionDirective, NoResultsComponent } from './no-results.compo
   imports: [NoResultsComponent, NoResultsActionDirective],
 })
 class WithActionComponent {}
+
+@Component({
+  template: `
+    <h3>Items</h3>
+    <button type="button">Filter items</button>
+    <op-no-results [headingLevel]="4" title="No items" message="Create an item to get started.">
+      <a opNoResultsAction href="/items/new">Create item</a>
+    </op-no-results>
+  `,
+  imports: [NoResultsComponent, NoResultsActionDirective],
+})
+class WithNavigationActionComponent {}
 
 describe('NoResultsComponent', () => {
   const I18nStub = {
@@ -113,6 +126,8 @@ describe('NoResultsComponent', () => {
 
     const description = screen.getByText('Either none have been created or all are <b>filtered</b> out.');
     expect(description).toHaveClass('blankslate-description');
+    expect(fixture.nativeElement.querySelector('blankslate-description > p')).toBe(description);
+    expect(screen.getByRole('heading').parentElement?.nextElementSibling).toContainElement(description);
     expect(description.querySelector('b')).not.toBeInTheDocument();
   });
 
@@ -139,11 +154,33 @@ describe('NoResultsComponent', () => {
     expect(icon()).not.toBeInTheDocument();
   });
 
-  it('renders the given icon as decorative', () => {
-    render({ icon: 'note' });
+  it('keeps navigation actions after the message and reachable with Tab', async () => {
+    const host = TestBed.createComponent(WithNavigationActionComponent);
+    document.body.appendChild(host.nativeElement as HTMLElement);
+    host.detectChanges();
+
+    const heading = screen.getByRole('heading', { level: 4, name: 'No items' });
+    const description = screen.getByText('Create an item to get started.');
+    const link = screen.getByRole('link', { name: 'Create item' });
+
+    expect(heading.parentElement?.nextElementSibling).toContainElement(description);
+    expect(description.parentElement?.nextElementSibling).toContainElement(link);
+    expect(link).toHaveAttribute('href', '/items/new');
+
+    screen.getByRole('button', { name: 'Filter items' }).focus();
+    await userEvent.tab();
+
+    expect(link).toHaveFocus();
+  });
+
+  it.each([
+    { name: 'note', data: noteIconData },
+    { name: 'graph', data: graphIconData },
+  ] as const)('renders the $name icon as decorative', ({ name, data }) => {
+    render({ icon: name });
 
     expect(icon()).toHaveClass('octicon', 'blankslate-icon');
     expect(icon()).toHaveAttribute('aria-hidden', 'true');
-    expect(icon()?.querySelector('path')).toHaveAttribute('d', noteIconData['24'].paths[0]);
+    expect(icon()?.querySelector('path')).toHaveAttribute('d', data['24'].paths[0]);
   });
 });
