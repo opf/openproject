@@ -3,37 +3,37 @@ es:
   are_you_sure_delete_avatar: "¿Está seguro de que quiere eliminar su avatar?"
   avatar_deleted: El avatar se ha eliminado correctamente.
   avatars:
-    background_color_hint: Leave blank for an automatic color.
-    delete_image: Delete image
-    edit_avatar: Edit avatar
-    image_hint: Choose a JPG, PNG, or GIF. Your image is saved when you select Save.
-    image_required: Choose an image, or select a different avatar option.
-    label_avatar_text: Avatar text
-    label_background_color: Background color
+    background_color_hint: Deje en blanco para un color automático.
+    delete_image: Eliminar imagen
+    edit_avatar: Editar avatar
+    image_hint: Elija un archivo JPG, PNG o GIF. La imagen se guardará al seleccionar Guardar.
+    image_required: Elija una imagen o seleccione otra opción de avatar.
+    label_avatar_text: Texto del avatar
+    label_background_color: Color de fondo
     label_gravatar: Gravatar
     label_local_avatar: Avatar personalizado
-    label_option: Avatar option
-    manage_gravatar: Manage your image on Gravatar
+    label_option: Opción de avatar
+    manage_gravatar: Gestionar su imagen en Gravatar
     message_avatar_updated: El avatar se ha cambiado correctamente.
     preview: Vista preliminar
-    randomize_color: Randomize color
+    randomize_color: Aleatorizar color
     settings:
       enable_gravatars: Habilitar Gravatar de usuario
       enable_local_avatars: Habilitar avatares personalizados de usuario
       gravatar_default: Imagen de gravatar por defecto
-    text_avatar_text: Enter up to two characters. Leave blank to use your name's initials.
-    text_invalid_error: Use only visible characters.
-    text_length_error: Enter up to two characters.
+    text_avatar_text: Introduzca hasta dos caracteres. Deje en blanco para usar las iniciales de su nombre.
+    text_invalid_error: Utilice solo caracteres visibles.
+    text_length_error: Introduzca hasta dos caracteres.
     types:
       gravatar:
-        description: The image registered for your email address on Gravatar
+        description: La imagen registrada para su dirección de correo electrónico en Gravatar
         label: Gravatar
       image:
-        description: A custom image you can upload to this instance
+        description: Una imagen personalizada que puede subir a esta instancia
         label: Imagen
       initials:
-        description: Use your name's initials or override them with up to two characters.
-        label: Initials
+        description: Use las iniciales de su nombre o sustitúyalas por un máximo de dos caracteres.
+        label: Iniciales
   empty_file_error: Cargue un archivo de imagen válido (JPG, PNG o GIF)
   error_image_size: El tamaño de la imagen es demasiado grande.
   error_image_upload: Error al guardar la imagen.

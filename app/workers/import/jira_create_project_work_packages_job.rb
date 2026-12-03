@@ -74,8 +74,9 @@ module Import
         jira_entity_id: jira_project.id,
         jira_entity_class: jira_project.class.to_s
       ).op_leg
+      @type_variants_service = Import::JiraTypeVariants::ApplyService.new(user: @system_user, jira_import: @jira_import)
 
-      setup_resolution_date_cf(jira_project)
+      setup_system_field_custom_fields(jira_project)
       @sprint_field = Import::JiraIssueSprintField.from_staged_fields(@jira_import)
 
       cursor ||= @jira_import.get_job_cursor(self)
@@ -92,11 +93,11 @@ module Import
         Journal::NotificationConfiguration.with(false) do
           Journal::EventConfiguration.with(false) do
             ActiveRecord::Base.transaction do
-              type = create_type(jira_issue, @project)
+              type = create_type(jira_issue)
+              type_variant = type_variant(type)
               status = create_status(jira_issue)
-              update_workflows(type)
-              new_custom_fields = new_custom_fields_in_type(jira_issue, type, @custom_field_registry)
-              update_custom_fields_in_type(type, new_custom_fields) if new_custom_fields.any?
+              ensure_type_has_status(type_variant, status)
+              ensure_type_has_custom_fields(type_variant, jira_issue)
               priority = create_priority(jira_issue) || IssuePriority.default || IssuePriority.active.first
 
               raise "Create a priority. OpenProject work package requires a priority!" if priority.blank?
@@ -123,25 +124,24 @@ module Import
 
     private
 
-    def new_custom_fields_in_type(jira_issue, type, custom_field_registry)
+    def new_custom_fields_in_type(jira_issue, type_variant, custom_field_registry)
       custom_fields = custom_fields_for_issue(custom_field_registry, jira_issue)
-      custom_fields << @resolution_date_cf if @resolution_date_cf
+      custom_fields.concat(@system_field_cfs.values)
 
-      existing_cf_ids = type.default_variant.custom_field_ids
+      existing_cf_ids = type_variant.custom_field_ids
       custom_fields.reject { |cf| existing_cf_ids.include?(cf.id) }
     end
 
-    def update_custom_fields_in_type(type, new_custom_fields)
-      variant = type.default_variant
+    def update_custom_fields_in_type(type_variant, new_custom_fields)
       new_cf_keys = new_custom_fields.map(&:attribute_name)
-      groups = variant.attribute_groups.map { |g| [g.key, g.is_a?(Type::QueryGroup) ? [g.query_attribute_name] : g.attributes] }
+      groups = type_variant.attribute_groups.map { |g| [g.key, g.is_a?(Type::QueryGroup) ? [g.query_attribute_name] : g.attributes] }
 
       remove_custom_fields_from_other_groups(groups, new_cf_keys)
       add_or_update_jira_import_group(groups, new_cf_keys)
 
-      variant.attribute_groups = groups
-      variant.save!
-      variant.reload
+      type_variant.attribute_groups = groups
+      type_variant.save!
+      type_variant.reload
     end
 
     def remove_custom_fields_from_other_groups(groups, cf_keys)
@@ -161,12 +161,11 @@ module Import
       end
     end
 
-    def create_type(jira_issue, project)
+    def create_type(jira_issue)
       issue_type = jira_issue.payload["fields"]["issuetype"]
       name = issue_type["name"]
       type, uses_existing = find_or_create_resource(Type, name, jira_object_type: "issueType") { create_new_type(name) }
 
-      enable_type(project, type)
       jira_issue_type = Import::JiraIssueType.find_by!(origin_id: issue_type["id"], jira_import_id: @jira_import.id)
       create_reference!(op_leg: type, jira_leg: jira_issue_type, jira_import: @jira_import, uses_existing:)
       type
@@ -181,11 +180,11 @@ module Import
       service_call.result
     end
 
-    def enable_type(project, type)
-      service_call = Projects::Types::AddService
-                       .new(user: @system_user, model: project)
-                       .call(variant: type.default_variant)
+    def type_variant(type)
+      service_call = @type_variants_service.call(type:, project: @project)
       raise service_call.message if service_call.failure?
+
+      service_call.result
     end
 
     # rubocop:disable-next Metrics/AbcSize
@@ -225,17 +224,13 @@ module Import
     def find_or_create_resource(klass, name, jira_object_type:)
       with_log_context(jira_object_type:, jira_object_id_or_name: name) do
         resource = find_resource(klass, name)
-        if resource
-          Rails.logger.debug { "Found existing #{klass.name}" }
-          return [resource, true]
-        end
+        return [resource, true] if resource
 
         OpenProject::Mutex.with_advisory_lock(klass, resource_lock_key(klass, name), transaction: true) do
-          resource = find_resource(klass, name)
-          if resource
-            Rails.logger.debug { "Found existing #{klass.name}" }
-            next [resource, true]
-          end
+          # Skip the query cache because another job may have created the record while this one waited for the lock
+          # and the cache would still say it doesn't exist.
+          resource = klass.uncached { find_resource(klass, name) }
+          return [resource, true] if resource
 
           Rails.logger.debug { "Creating #{klass.name}" }
           [yield, false]
@@ -244,37 +239,81 @@ module Import
     end
 
     def find_resource(klass, name)
-      klass.find_by("LOWER(name) = LOWER(?)", name)
+      resource = klass.find_by("LOWER(name) = LOWER(?)", name)
+      Rails.logger.debug { "Found existing #{klass.name}" } if resource
+      resource
     end
 
     def resource_lock_key(klass, name)
       "jira_import_create_#{klass.name.underscore}_#{name.parameterize(separator: '_')}"
     end
 
-    def setup_resolution_date_cf(jira_project)
-      return if @jira_import.exclude_resolution_fields?
+    def ensure_type_has_status(type_variant, status)
+      return if type_has_status?(type_variant, status)
 
-      custom_field = system_field_custom_field("resolutiondate")
-      return unless custom_field
-      return unless has_issues_with_resolution_date?(jira_project)
+      workflow = type_variant.workflow
+      OpenProject::Mutex.with_advisory_lock_transaction(workflow) do
+        next if Status.uncached { type_has_status?(type_variant, status) }
 
-      @resolution_date_cf = custom_field
+        JiraWorkflowTransitions.allow_all_status_transitions(@project_role, workflow)
+      end
     end
 
-    def has_issues_with_resolution_date?(jira_project)
+    def type_has_status?(type_variant, status)
+      type_variant.statuses(include_default: true).exists?(status.id)
+    end
+
+    def ensure_type_has_custom_fields(type_variant, jira_issue)
+      return if type_has_custom_fields?(type_variant, jira_issue)
+
+      form = type_variant.form_configuration
+      OpenProject::Mutex.with_advisory_lock_transaction(form, WorkPackageTypes::FormConfiguration::LayoutLock::SUFFIX) do
+        type_variant.reload
+        new_custom_fields = new_custom_fields_in_type(jira_issue, type_variant, @custom_field_registry)
+        next if new_custom_fields.empty?
+
+        update_custom_fields_in_type(type_variant, new_custom_fields)
+      end
+    end
+
+    def type_has_custom_fields?(type_variant, jira_issue)
+      new_custom_fields_in_type(jira_issue, type_variant, @custom_field_registry).empty?
+    end
+
+    def setup_system_field_custom_fields(jira_project)
+      @system_field_cfs = SYSTEM_FIELD_CUSTOM_FIELDS.keys.filter_map do |field|
+        next if exclude_system_field?(field)
+
+        custom_field = system_field_custom_field(field)
+        next unless custom_field && issues_with_field?(jira_project, field)
+
+        [field, custom_field]
+      end.to_h
+    end
+
+    def issues_with_field?(jira_project, field)
       Import::JiraIssue
         .where(jira_import_id: @jira_import.id, jira_project_id: jira_project.id)
-        .with_field_set("resolutiondate")
+        .with_field_set(field)
         .exists?
     end
 
-    def resolution_date_cf_attrs(jira_issue)
-      return {} unless @resolution_date_cf
+    def system_field_cf_attrs(jira_issue, attachment_paths_by_name:)
+      @system_field_cfs.each_with_object({}) do |(field, custom_field), attrs|
+        raw = jira_issue.payload.dig("fields", field)
+        next if raw.blank?
 
-      raw = jira_issue.payload.dig("fields", "resolutiondate")
-      return {} if raw.blank?
+        attrs[custom_field.attribute_getter] =
+          convert_system_field_value(field, raw, attachment_paths_by_name:)
+      end
+    end
 
-      { @resolution_date_cf.attribute_getter => Time.zone.parse(raw).iso8601 }
+    def convert_system_field_value(field, raw, attachment_paths_by_name:)
+      case SYSTEM_FIELD_CUSTOM_FIELDS.dig(field, :field_format)
+      when "datetime" then Time.zone.parse(raw).iso8601
+      when "text" then Import::JiraWikiMarkupConverter.new(raw.to_s, attachment_paths_by_name:).convert
+      else raw
+      end
     end
 
     def label_attrs(jira_issue)
@@ -305,21 +344,6 @@ module Import
       @labels_by_name ||= Hash.new { |cache, name| cache[name] = Label.named(name).first }
     end
 
-    def update_workflows(type)
-      with_log_context(jira_object_type: "issueType", jira_object_id_or_name: type.name) do
-        call = Workflows::BulkUpdateService
-                  .new(role: @project_role, workflow: type.default_variant.workflow, tab: "always")
-                  .call(all_status_transitions)
-        raise call.message if call.failure?
-      end
-    end
-
-    def all_status_transitions
-      statuses = Status.all
-      row = statuses.to_h { |status| [status.id.to_s, ["always"]] }
-      statuses.to_h { |status| [status.id.to_s, row] }
-    end
-
     # rubocop:disable-next Metrics/AbcSize, Metrics/PerceivedComplexity
     def create_work_package(jira_issue:,
                             project:,
@@ -335,14 +359,10 @@ module Import
       project.reload
 
       due_date = jira_issue.payload.dig("fields", "duedate")&.to_date
-      author_key = jira_issue.payload.dig("fields", "creator", "key")
-      author = find_user(author_key)
-      assignee_key = jira_issue.payload.dig("fields", "assignee", "key")
-      assigned_to = find_user(assignee_key)
-      [author, assigned_to].uniq.compact.each { |member| create_member(project, member) }
-
+      author, reporter, assigned_to = resolve_users(jira_issue:)
+      create_members(project, [author, reporter, assigned_to])
       custom_field_attrs = collect_custom_field_attributes(custom_field_registry, jira_issue, attachment_paths_by_name:)
-                             .merge(resolution_date_cf_attrs(jira_issue))
+                             .merge(system_field_cf_attrs(jira_issue, attachment_paths_by_name:))
 
       original_estimate_seconds = jira_issue.payload.dig("fields", "timetracking", "originalEstimateSeconds")
       remaining_estimate_seconds = jira_issue.payload.dig("fields", "timetracking", "remainingEstimateSeconds")
@@ -380,9 +400,11 @@ module Import
             priority:,
             status:,
             assigned_to:,
+            reporter:,
             target_versions:,
             observed_in_versions:,
             sprint: sprint_for(jira_issue),
+            start_date: nil,
             due_date:,
             # Otherwise SetAttributesService moves the due date to the next working day.
             ignore_non_working_days: due_on_non_working_day?(due_date),
@@ -427,6 +449,16 @@ module Import
       create_work_package_history(work_package, jira_issue, project, attachment_paths_by_name)
       create_watchers(work_package, jira_issue, project)
       work_package
+    end
+
+    def resolve_users(jira_issue:)
+      author_key = jira_issue.payload.dig("fields", "creator", "key")
+      author = find_user(author_key)
+      reporter_key = jira_issue.payload.dig("fields", "reporter", "key")
+      reporter = find_user(reporter_key)
+      assignee_key = jira_issue.payload.dig("fields", "assignee", "key")
+      assigned_to = find_user(assignee_key)
+      [author, reporter, assigned_to]
     end
 
     def sprint_for(jira_issue)
@@ -477,7 +509,7 @@ module Import
     def prepare_attachment(jira_issue, project, payload)
       with_log_context(jira_object_type: "attachment", jira_object_id_or_name: payload["filename"]) do
         author = find_user(payload.dig("author", "key"))
-        create_member(project, author)
+        create_members(project, author)
         attachment = create_prepared_attachment(payload, author || @system_user)
 
         jira_attachment =
@@ -537,7 +569,7 @@ module Import
           key = comment.dig("author", "key")
           with_log_context(author: key) do
             author = find_user(key)
-            create_member(project, author)
+            create_members(project, author)
             journal_service.add_comment(comment:, user: author || User.system)
           end
         end
@@ -554,7 +586,7 @@ module Import
       users = watchers.filter_map { find_imported_user(it["key"]) }
       return unless users.any?
 
-      users.each { create_member(project, it) }
+      create_members(project, users)
       Watcher.insert_all(watchers_insert_data(users, work_package), unique_by: :index_watchers_on_user_id_and_watchable)
     end
 

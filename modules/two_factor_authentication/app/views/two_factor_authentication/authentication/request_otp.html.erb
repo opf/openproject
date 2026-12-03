@@ -93,7 +93,7 @@
     <% if has_other_devices %>
       <hr>
       <div class="resend-header"><%= t("two_factor_authentication.login.other_device") %></div>
-      <ul>
+      <ul class="pl-4">
         <% @active_devices.each do |device| %>
           <% next if device.id == @used_device.id %>
           <li>
@@ -112,7 +112,7 @@
     <% if has_backup_codes %>
       <hr>
       <div class="resend-header"><%= t("two_factor_authentication.login.enter_backup_code_title") %></div>
-      <ul>
+      <ul class="pl-4">
         <li>
           <%= link_to(t("two_factor_authentication.login.enter_backup_code_title"), { action: :enter_backup_code }) %>
         </li>

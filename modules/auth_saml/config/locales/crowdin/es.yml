@@ -185,7 +185,7 @@ es:
       plural: Proveedores de identidad SAML
       refresh_metadata:
         apply: Aplicar cambios
-        description: Revise la configuración obtenida de su proveedor de identidad. Los cambios solo se guardan cuando son aplicados.
+        description: Revise la configuración obtenida de su proveedor de identidad. Los cambios solo se guardan cuando los aplica.
         no_changes: Los metadatos coinciden con la configuración actual.
         title: Revise los cambios en los metadatos
       request_attributes:

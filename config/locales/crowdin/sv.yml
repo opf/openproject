@@ -956,6 +956,7 @@ sv:
           must_not_point_to_openproject_directory: får inte peka på en katalog för ett arkiv som hanteras av OpenProject.
           no_directory: är inte en katalog.
           not_available: SCM leverantör är inte tillgänglig
+          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
           not_whitelisted: tillåts inte av konfigurationen.
         role:
           attributes:
@@ -1098,6 +1099,8 @@ sv:
               not_a_valid_parent: är ogiltig.
             priority_id:
               only_active_priorities_allowed: måste vara aktiv.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: får inte vara högre än Arbete.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: måste vara tomt när Arbete är tomt och % klart är 100 %.
@@ -1791,6 +1794,8 @@ sv:
             title: Create sprints
           JiraCreateUsersJob:
             title: Create users
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
@@ -1913,6 +1918,7 @@ sv:
               label_import_data: Importerar för närvarande
               label_progress: Import pågår...
               label_resolution_statuses_explanation: Additional statuses combining status and resolution (e.g. "Done - Fixed")
+              label_sprint_explanation: Sprints that contain at least one issue
               label_users_import_explanation: Användare som är involverade i de valda projekten (inklusive gruppmedlemskap)
               title: Importera data
             fetch_data:
@@ -2057,12 +2063,14 @@ sv:
     labels:
       delete_dialog_component:
         confirmation: Jag förstår att den här åtgärden inte kan ångras
-        description_html: Detta tar bort etiketten <strong>%{name}</strong> från alla arbetspaket i alla projekt.
         heading: Ta bort den här etiketten?
         title: Ta bort den här etiketten?
+        usage_description_html:
+          one: This will remove the label <strong>%{name}</strong> from %{count} work package that currently uses it. Are you sure you want to delete it?
+          other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
         create_title: Skapa etikett
-        rename_title: Byt namn på ”%{name}”
+        rename_label_title: Rename label
       index:
         description: Alla användare som kan redigera arbetspaket kan fritt märka dem med befintliga etiketter eller skapa nya direkt. Detta omfattar alla etiketter som användare har skapat i samtliga projekt.
       row_component:
@@ -2414,6 +2422,7 @@ sv:
       errors:
         connection_failed: Det gick inte att nå AI-tjänsten.
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: AI-tjänsten svarade inte i tid.
@@ -2599,6 +2608,7 @@ sv:
     public: Offentlig
     reason: Orsak
     recipient: Mottagare
+    reporter: Reporter
     required: Krävs
     responsible: Huvudansvarig
     role: Roll
@@ -2940,7 +2950,8 @@ sv:
         remember_items_and_projects: Remember to set values for this custom field, and to make sure it is used in at least one project.
       projects:
         additional_values_disabled_notice: Project admins can no longer add values to this custom field. Existing project-specific values stay available.
-        additional_values_disabled_project_notice: Project admins can no longer add values to this custom field. However, existing project-specific values are still available and can be enabled or disabled.
+        additional_values_disabled_project_notice: Project admins can no longer add values to this custom field. However, existing project-specific values stay available.
+        available_values: Available values
         configure: Configure project-specific values for %{project}
         delete_value_dialog:
           description: This action will irreversibly remove the value from %{project}. Any assigned values will be permanently deleted.
@@ -2971,16 +2982,19 @@ sv:
         quick_filter:
           all: All projects
           with_project_specific_values: With project-specific values
+        required_value_notice: Cannot be disabled because a child project-specific value is enabled
         types_column: Displayed in type
         value_actions: Value actions
         value_dialog:
           edit_title: Edit value
           name: Name
-          name_caption: Only available in %{project}.
+          name_caption_html: Only available in <strong>%{project}</strong>.
           parent: Add to parent
+          short_caption: Optionally pick a shorter name or code for this value.
           title: Add project-specific value
           title_with_parent: Add project-specific value to “%{parent}”
           top_level: Top level
+          weight_caption: Each value has a weight associated with it.
         values_empty_state:
           description: Add values to this custom field to choose which of them are available in this project.
           title: This custom field has no values yet
@@ -3069,16 +3083,17 @@ sv:
       project_admins:
         additional_values_caption: Added values are only available in the project they were created in. You can make them available to all projects later.
         remaining_values_count:
-          one: 1 project-specific value
+          one: "%{count} project-specific value"
           other: "%{count} project-specific values"
         remaining_values_warning:
-          one: 1 project already has %{values}. They remain available in that project but project admins can no longer add new ones unless ‘%{setting}’ is checked.
+          one: "%{count} project already has %{values}. They remain available in that project but project admins can no longer add new ones unless ‘%{setting}’ is checked."
           other: "%{count} projects already have %{values}. They remain available in those projects but project admins can no longer add new ones unless ‘%{setting}’ is checked."
         value_management_caption: Project admins can enable or disable certain values for their project. All global values will be visible to them.
       switch_warning:
         all: All values will be available in all projects.
         allow: No values will be available to any project unless you manually activate them in each project individually.
         block: All values will be available in all projects unless you manually deactivate them in individual projects.
+      value_with_project: "%{value} (%{project})"
     reorder_alphabetical: Sortera om värden alfabetiskt
     reorder_confirmation: 'Varning: Den aktuella ordningen för tillgängliga värden och alla osparade värden går förlorade. Är du säker på att du vill fortsätta?'
     semantic_keys:
@@ -3415,8 +3430,8 @@ sv:
       capture_external_links:
         description: Förhindra social manipulation genom att fånga upp och varna för externa länkar innan användare besöker dem.
       custom_actions:
-        description: Anpassade åtgärder är genvägar med ett klick till en uppsättning fördefinierade åtgärder som du kan göra tillgängliga för vissa arbetspaket baserat på status, roll, typ eller projekt.
-        title: Anpassade åtgärder
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: Hierarkiska anpassade fält gör det möjligt att organisera hierarkiska strukturer i arbetspaket och projekt med hjälp av flernivålistor.
       customize_life_cycle:
@@ -3742,6 +3757,7 @@ sv:
       save_title: Save form
     index:
       actions:
+        create: Form
         edit: Edit form
         menu: Actions for %{name}
         rename: Edit name and description
@@ -3951,40 +3967,36 @@ sv:
     blocks:
       community: OpenProject community
       new_features:
-        '17_9':
-          new_features_list:
-            line_0: Skapa arbetspaket direkt i Dokument.
-            line_1: Sök och filtrera arbetspaket i Backloggar.
-            line_2: Välj om underordnade arbetspaket ska behållas när du tar bort ett arbetspaket.
-            line_3: Använd MCP-servern för att rapportera tid, söka efter arbetspaket med deras visnings-ID med mera (Professional-abonnemang).
-            line_4: Ange planerad arbetsinsats i timmar, dagar, veckor eller månader.
-            line_5: Följ importförloppet när du använder Jira-migreringsverktyget.
-            line_6: Använd datumaviseringar i Community Edition.
-          new_features_title: 'Versionen innehåller flera nya funktioner och förbättringar, bland annat:
-
-            '
         '18_0':
           new_features_list:
             line_0:
-              description: Use with shared and project-specific workflows and forms
+              description: Customize types with shared or project-specific workflows and forms.
               title: Type variants
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
             line_1:
-              description: Sprint reports, including many new charts
-              title: Agile Reporting
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
+              title: Agile reporting
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
             line_2:
-              description: Summarize text, change formats, base it on templates
-              title: AI Text Actions
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
+              title: AI Text Assistant
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
             line_3:
-              description: Create and reuse tags
-              title: Labels
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Organize and find related work packages more easily.
+              title: Work package labels
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
             line_4:
-              description: Configure or delegate custom fields per project
-              title: Project-specific values
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
+              title: Extended resource management
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+            line_5:
+              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
+              title: Enhanced accessibility
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
+            line_6:
+              description: Connect external AI assistants to OpenProject.
+              title: MCP Server released to Community
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
           new_features_title: 'The release contains various new features and improvements, such as:
 
             '
@@ -4260,6 +4272,10 @@ sv:
   label_custom_field_default_type: Tom typ
   label_custom_field_new: Nytt anpassat fält
   label_custom_field_plural: Anpassade fält
+  label_custom_field_values_all: All custom fields
+  label_custom_field_values_customizable: Customizable in this project
+  label_custom_field_values_customized: Customized in this project
+  label_custom_field_values_uniform: Same values in all projects
   label_custom_pdf_export_settings: Anpassade inställningar för PDF-export
   label_custom_style: Design
   label_custom_style_description: Välj hur OpenProject ska se ut för dig med teman, vilka standardfärger som ska användas i programmet och hur exporter ska se ut.
@@ -6115,13 +6131,13 @@ sv:
       shared: Delade projektlistor
     phase_status:
       description:
-        completed: Marking a phase as complete will complete all previous phases.
-        in_progress: Marking a phase as in progress will complete all previous phases and open all future phases.
-        open: Re-opening a phase will also open all future phases.
+        completed: This will also mark all previous phases as complete.
+        in_progress: This will complete all previous phases and mark future phases as not started.
+        open: This will mark all future phases as not started.
       title:
         completed: Completed
         in_progress: In progress
-        open: Open
+        open: Not started
     settings:
       actions:
         label_disable_all: Inaktivera alla
@@ -6165,9 +6181,18 @@ sv:
         changes_text: 'Starting with version 18.0, custom fields are no longer enabled or disabled for each project. They are part of forms, which types and variants use. The list below shows the custom fields on the work packages of this project, and the variants that include them.
 
           '
+        column_format: Format
         column_name: Custom field
-        column_variants: Variants
+        column_types: Displayed in type
         no_results_title_text: Det finns för närvarande inga anpassade fält tillgängliga.
+        project_specific_values_count:
+          one: "%{count} project-specific value"
+          other: "%{count} project-specific values"
+        search_label: Search custom fields
+        values_description: 'Choose which values of %{custom_field} your team can use in %{project}. Global values are shared with other projects and managed by administrators. Project-specific values are only available in this project.
+
+          '
+        values_filter: Values
       forums:
         no_results_content_text: Skapa ett nytt forum
         no_results_title_text: Det finns för närvarande inga forum för projektet.
@@ -7124,7 +7149,7 @@ sv:
       status_color_text: |
         Välj för att tilldela eller ändra färgen för denna status.
         Den visas i statusknappen och och kan användas för markering av arbetspaket i tabellen.
-      status_default_text: Nya arbetspaket får den här typen som standard. De kan inte vara skrivskyddade.
+      status_default_text: New work packages are by default set to this status. They cannot be read-only.
       status_excluded_from_totals_text: |-
         Markera det här alternativet för att undanta arbetspaket med denna status från totalsummorna för Arbete,
         Återstående arbete och % klart i en hierarki.
@@ -7425,6 +7450,7 @@ sv:
       placeholder_description: Det här steget blir tillgängligt snart.
       progress_label: Steg %{number} av %{total}
       start:
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
         next_heading: What happens next?
         submit: Starta
         type:
@@ -7534,6 +7560,7 @@ sv:
         delete_group: Ta bort avsnitt
         drag_to_activate: Dra fält härifrån för att aktivera dem
         drag_to_reorder: Dra för att ändra ordning
+        edit_custom_field: Edit custom field
         edit_query: Redigera fråga
         empty_group_hint: Dra attribut hit
         exclusions:
@@ -8187,6 +8214,10 @@ sv:
       undeletable_descendants_warning_html:
         one: You are not able to delete %{count} descendant because you lack the necessary permissions in %{projects}. It will be preserved but the hierarchical relation will be removed.
         other: You are not able to delete %{count} descendants because you lack the necessary permissions in %{projects}. These will be preserved but any hierarchical relations will be removed.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8400,6 +8431,18 @@ sv:
         '
       no_common_statuses_exists: Det finns ingen status för alla valda arbetspaket. Deras status kan inte ändras.
       unsupported_for_multiple_projects: Att flytta/kopiera i bulk stöds inte för arbetspaket från flera projekt
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Konfigurera arbetsflödena i administrationen.

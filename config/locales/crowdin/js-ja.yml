@@ -177,6 +177,10 @@ ja:
       remove_from_list: リストからカードを削除
     chart:
       axis_criteria: 座標条件
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: グラフを表示するデータを読み込みできませんでした。 必要な権限が不足している可能性があります。
       modal_title: ワークパッケージグラフの設定
@@ -304,6 +308,7 @@ ja:
         only_start: ローカル時間で %{from} から
         two_values: 'ローカル時間で %{from} - %{to} '
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: 詳細設定
       load_error_message: フォームの読み込み中にエラーが発生しました
@@ -971,6 +976,7 @@ ja:
         edit: 一括編集
         move: プロジェクトの一括変更
       button_clear: クリア
+      button_edit_subject: Edit subject
       comment_added: 正常にコメントを追加しました。
       comment_send_failed: エラーが発生しました。コメントを投稿できませんでした。
       comment_updated: 正常にコメントを更新しました。

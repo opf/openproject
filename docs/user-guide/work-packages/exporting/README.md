@@ -53,11 +53,11 @@ The checkbox is not offered for default views or views you have not saved yet.
 
 ## Export a single work package
 
-It is also possible to export single work packages in PDF and Atom formats. To do that, click on the settings icon in the top right corner and select either the **Generate PDF** or the **Download Atom** option from the dropdown menu.
+It is also possible to export single work packages in PDF, Markdown, and Atom formats. To do that, click on the settings icon in the top right corner and select **Generate PDF**, **View Markdown**, or **Download Atom** from the dropdown menu.
 
 ![Single work package export options in OpenProject](openproject_user_guide_work_package_export_options.png)
 
-See [Work package PDF export](work-package-pdf) and [Work package Atom export](work-package-atom) for what each format contains.
+See [Work package PDF export](work-package-pdf) and [Work package Atom export](work-package-atom) for what each format contains. **View Markdown** shows the work package in Markdown format, which is useful if you want to process it with other tools, for example AI assistants.
 
 ## PDF export
 

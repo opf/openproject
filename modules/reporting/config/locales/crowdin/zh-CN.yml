@@ -43,7 +43,7 @@ zh-CN:
       end_time: 结束时间
       start_time: 开始时间
       title: 您的成本报告 XLS 导出
-    invalid_filters: 'The export could not be generated: %{errors}'
+    invalid_filters: 无法生成导出：%{errors}
     timesheet:
       button: 导出 PDF 时间表
       overview_per_user_day: 概览：每个用户每日工时数
@@ -52,10 +52,10 @@ zh-CN:
       time: 时间
       timesheet: 时间表
       title: 您的 PDF 时间表导出
-  filter_error_invalid_date: "%{filter}: %{value} is not a valid date."
-  filter_error_invalid_integer: "%{filter}: %{value} is not a valid integer."
+  filter_error_invalid_date: "%{filter}：%{value} 不是有效的日期。"
+  filter_error_invalid_integer: "%{filter}：%{value} 不是有效的整数。"
   filter_error_missing_values:
-    other: "%{filter} requires %{count} values."
+    other: "%{filter} 需要 %{count} 个值。"
   information_restricted_depending_on_permission: 根据您的权限，此页面可能包含受限的信息。
   label_click_to_edit: 点击编辑。
   label_closed: 已关闭

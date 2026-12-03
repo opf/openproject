@@ -57,7 +57,7 @@
         }
         @case ('error') {
           <div>
-            <ul class="op-toast--errors">
+            <ul class="op-toast--errors pl-4">
               @for (error of errors; track error) {
                 <li [textContent]="error"></li>
               }

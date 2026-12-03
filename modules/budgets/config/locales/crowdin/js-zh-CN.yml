@@ -25,9 +25,9 @@ zh-CN:
     budgets:
       widgets:
         budget_by_cost_type:
-          chart_label: Budget by cost type chart
-          chart_summary: 'Budget amounts by cost type: %{values}.'
-          chart_value: "%{label}: %{value}"
+          chart_label: 按成本类型统计的预算图
+          chart_summary: 按成本类型统计的预算金额：%{values}。
+          chart_value: "%{label}：%{value}"
     work_packages:
       properties:
         costObject: 预算

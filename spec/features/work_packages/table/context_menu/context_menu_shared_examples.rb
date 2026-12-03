@@ -33,6 +33,7 @@ RSpec.shared_examples_for "provides a single WP context menu" do
   let(:open_context_menu) { raise "needs to be defined" }
   let(:destroy_modal) { Components::WorkPackages::DestroyModal.new }
   let(:time_logging_modal) { Components::TimeLoggingModal.new }
+  let(:move_dialog) { Components::WorkPackages::MoveDialog.new }
   let(:wp_timeline) { Pages::WorkPackagesTimeline.new(work_package.project) }
 
   it "provides a context menu" do
@@ -61,6 +62,10 @@ RSpec.shared_examples_for "provides a single WP context menu" do
     # Open Move
     open_context_menu.call
     menu.choose("Move to another project")
+    # Work packages with descendants are asked first whether to move them along;
+    # "move just this work package" is preselected, so continuing keeps the
+    # original behaviour of landing straight on the move form.
+    move_dialog.continue_with_root_only if move_dialog.open?
     expect(page).to have_css("h2", text: I18n.t(:button_move))
     expect(page).to have_css("a.work_package", text: "##{work_package.id}")
 
