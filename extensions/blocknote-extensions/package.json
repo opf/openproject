@@ -1,6 +1,6 @@
 {
   "name": "@openproject/blocknote-extensions",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Extensions for BlockNote for integrating with OpenProject",
   "license": "GPL-3.0-only",
   "repository": {
@@ -96,9 +96,9 @@
     "vitest-browser-react": "^2.3.0"
   },
   "peerDependencies": {
-    "@blocknote/core": ">=0.54.2",
-    "@blocknote/mantine": ">=0.54.2",
-    "@blocknote/react": ">=0.54.2",
+    "@blocknote/core": ">=0.57.0",
+    "@blocknote/mantine": ">=0.57.0",
+    "@blocknote/react": ">=0.57.0",
     "prosemirror-model": "^1.25.11",
     "prosemirror-state": "^1.4.4"
   },
