@@ -1838,8 +1838,6 @@ RSpec.describe WorkPackages::SetAttributesService,
   context "when switching the project" do
     let(:new_project) { build_stubbed(:project) }
     let(:version) { build_stubbed(:version) }
-    let(:category) { build_stubbed(:category) }
-    let(:new_category) { build_stubbed(:category, name: category.name) }
     let(:new_statuses) { [work_package.status] }
     let(:new_versions) { [] }
     let(:type) { work_package.type }
@@ -1849,20 +1847,9 @@ RSpec.describe WorkPackages::SetAttributesService,
     let(:yet_another_type) { build_stubbed(:type) }
 
     let(:call_attributes) { {} }
-    let(:new_project_categories) do
-      instance_double(ActiveRecord::Relation).tap do |categories_stub|
-        allow(new_project)
-          .to receive(:categories)
-          .and_return(categories_stub)
-      end
-    end
 
     before do
       without_partial_double_verification do
-        allow(new_project_categories)
-          .to receive(:find_by)
-          .with(name: category.name)
-          .and_return nil
         allow(new_project)
           .to receive_messages(shared_versions: new_versions, enabled_types: new_types)
       end
@@ -1894,39 +1881,43 @@ RSpec.describe WorkPackages::SetAttributesService,
       end
 
       context "for category" do
+        let(:category) { build_stubbed(:category) }
+        let(:new_category) { build_stubbed(:category, name: category.name) }
+        let(:equally_named_category_ids) { [] }
+
         before do
           work_package.category = category
+
+          categories = instance_double(ActiveRecord::Relation)
+          without_partial_double_verification do
+            allow(new_project).to receive(:categories).and_return(categories)
+          end
+          allow(categories).to receive_messages(where: categories, order: categories, pluck: equally_named_category_ids)
         end
 
         context "when no category of same name in new project" do
-          it "sets to nil" do
+          it "removes the category" do
             subject
 
-            expect(work_package.category)
-              .to be_nil
+            expect(work_package.category_id).to be_nil
+            expect(work_package.category_ids_replacements).to be_empty
           end
         end
 
         context "when category of same name in new project" do
-          before do
-            allow(new_project_categories)
-              .to receive(:find_by)
-              .with(name: category.name)
-              .and_return new_category
-          end
+          let(:equally_named_category_ids) { [new_category.id] }
 
           it "uses the equally named category" do
             subject
 
-            expect(work_package.category)
-              .to eql new_category
+            expect(work_package.category_id).to eq new_category.id
+            expect(work_package.category_ids_replacements).to eq [new_category.id]
           end
 
           it "adds change to system changes" do
             subject
 
-            expect(work_package.changed_by_system["category_id"])
-              .to eql [nil, new_category.id]
+            expect(work_package.changed_by_system["category_id"]).to eql [nil, new_category.id]
           end
         end
       end
