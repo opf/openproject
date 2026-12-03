@@ -156,12 +156,12 @@ module Import
       start_date = to_date(payload["startDate"])
       finish_date = to_date(payload["endDate"])
       finish_date = [finish_date, start_date].max if start_date && finish_date
+      started_at = to_time(payload["activatedDate"])
+      completed_at = to_time(payload["completeDate"])
+      started_at ||= to_time(payload["startDate"]) || completed_at if completed_at
       {
         name: payload["name"].presence || "Sprint #{payload['id']}",
-        start_date:,
-        finish_date:,
-        started_at: to_time(payload["activatedDate"]),
-        completed_at: to_time(payload["completeDate"])
+        start_date:, finish_date:, started_at:, completed_at:
       }
     end
 
