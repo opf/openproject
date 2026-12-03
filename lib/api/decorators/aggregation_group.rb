@@ -77,6 +77,8 @@ module API
         case represented
         when TrueClass, FalseClass
           represented
+        when Time
+          ::API::V3::Utilities::DateTimeFormatter.format_datetime(represented)
         when Array
           represented.empty? ? nil : represented.map { group_element_label(it) }.sort.join(", ")
         else

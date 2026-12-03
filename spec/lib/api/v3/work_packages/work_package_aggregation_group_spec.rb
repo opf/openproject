@@ -76,6 +76,14 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAggregationGroup do
     end
   end
 
+  context "with a datetime custom field group" do
+    let(:group_key) { ActiveSupport::TimeZone["UTC"].iso8601("2026-12-03T08:00:00Z") }
+
+    it "represents the value in the format of the work package attribute" do
+      expect(represented).to be_json_eql("2026-12-03T08:00:00.000Z".to_json).at_path("value")
+    end
+  end
+
   context "with a user custom field group of a group principal" do
     let(:group) { build_stubbed(:group, lastname: "Reviewers") }
     let(:group_key) { group }

@@ -142,6 +142,8 @@ export interface TableHarnessOptions {
   /** Renders the table grouped by `groupBy` (default `status`) with one header row per group. */
   groups?:GroupFixture[];
   groupBy?:string;
+  /** Field schemas the results carry, keyed by attribute, as the API embeds them in the collection. */
+  schemas?:Record<string, unknown>[];
   showHierarchies?:boolean;
   /** Sorts the built query manually. */
   manualSort?:boolean;
@@ -417,7 +419,8 @@ export function buildTable(options:TableHarnessOptions):TableHarness {
         pageSize: options.pagination?.pageSize ?? Math.max(resources.length, 1),
         offset: options.pagination?.offset ?? 1,
         sumsSchema: { href: sumsSchemaHref },
-      } as WorkPackageCollectionResource);
+        schemas: { elements: options.schemas ?? [] },
+      } as unknown as WorkPackageCollectionResource);
       querySpace.initialized.putValue(null);
 
       return rendered;

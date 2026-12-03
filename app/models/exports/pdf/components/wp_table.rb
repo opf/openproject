@@ -124,6 +124,7 @@ module Exports::PDF::Components::WpTable
   def transform_single_custom_field_keys(custom_field, groups)
     case custom_field.field_format
     when *CustomField::RECORD_FIELD_FORMATS then groups.transform_keys { |key| key.is_a?(Array) ? key : key&.to_s }
+    when "datetime" then groups.transform_keys { |key| format_time(key) }
     else groups.transform_keys { |key| custom_field.cast_value(key) }
     end
   end
