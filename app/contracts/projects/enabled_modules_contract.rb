@@ -30,6 +30,7 @@
 module Projects
   class EnabledModulesContract < ModelContract
     validate :validate_permission
+    validate :validate_modules_known
 
     protected
 
@@ -39,6 +40,17 @@ module Projects
 
     def validate_permission
       errors.add :base, :error_unauthorized unless user.allowed_in_project?(:select_project_modules, model)
+    end
+
+    # Only the modules this change adds are checked. Projects still hold names of modules that
+    # have since been removed or renamed, and those must not block unrelated edits. The
+    # assignment has already been written by the time this runs, so the added records are the
+    # ones that were new before it.
+    def validate_modules_known
+      known = OpenProject::AccessControl.project_modules.map(&:to_s)
+      added = model.enabled_modules.select(&:previously_new_record?).map(&:name)
+
+      (added - known).each { errors.add(:enabled_modules, :inclusion) }
     end
   end
 end
