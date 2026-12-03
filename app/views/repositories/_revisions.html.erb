@@ -51,18 +51,14 @@ See COPYRIGHT and LICENSE files for more details.
         </caption>
         <thead>
           <tr>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span aria-describedby="revision-id--description">
-                    #
-                  </span>
-                  <label id="revision-id--description" class="sr-only">
-                    <%= t(:label_changeset_id) %>
-                  </label>
-                </div>
-              </div>
-            </th>
+            <%= render SortHeaderComponent.new do %>
+              <span aria-describedby="revision-id--description">
+                #
+              </span>
+              <label id="revision-id--description" class="sr-only">
+                <%= t(:label_changeset_id) %>
+              </label>
+            <% end %>
             <th>
               <div class="generic-table--empty-header">
                 <div class="generic-table--header">
@@ -81,33 +77,9 @@ See COPYRIGHT and LICENSE files for more details.
                 </div>
               </div>
             </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= t(:label_date) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= Changeset.human_attribute_name(:author) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= Changeset.human_attribute_name(:comments) %>
-                  </span>
-                </div>
-              </div>
-            </th>
+            <%= render SortHeaderComponent.new(caption: t(:label_date)) %>
+            <%= render SortHeaderComponent.new(caption: Changeset.human_attribute_name(:author)) %>
+            <%= render SortHeaderComponent.new(caption: Changeset.human_attribute_name(:comments)) %>
           </tr>
         </thead>
         <tbody>

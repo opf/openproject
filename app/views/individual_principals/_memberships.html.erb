@@ -46,24 +46,8 @@ See COPYRIGHT and LICENSE files for more details.
             </colgroup>
             <thead>
               <tr>
-                <th>
-                  <div class="generic-table--sort-header-outer">
-                    <div class="generic-table--sort-header">
-                      <span>
-                        <%= Project.model_name.human %>
-                      </span>
-                    </div>
-                  </div>
-                </th>
-                <th>
-                  <div class="generic-table--sort-header-outer">
-                    <div class="generic-table--sort-header">
-                      <span>
-                        <%= t(:label_role_plural) %>
-                      </span>
-                    </div>
-                  </div>
-                </th>
+                <%= render SortHeaderComponent.new(caption: Project.model_name.human) %>
+                <%= render SortHeaderComponent.new(caption: t(:label_role_plural)) %>
                 <%= call_individual_principals_memberships_hook(@individual_principal, "header") %>
                 <th><div class="generic-table--empty-header"></div></th>
               </tr>

@@ -237,13 +237,7 @@ module Pages
     end
 
     def expect_sorted_by(column, desc: false)
-      page.within(".generic-table--sort-header", text: column.upcase) do
-        if desc
-          expect(page).to have_css(".sort.desc")
-        else
-          expect(page).to have_css(".sort.asc")
-        end
-      end
+      expect(page).to have_css(".generic-table--sort-header.sort.#{desc ? 'desc' : 'asc'}", text: column.upcase)
     end
 
     ##

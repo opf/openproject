@@ -34,7 +34,7 @@ RSpec.describe OpenProject::Common::SortHeaderComponentPreview, :component_previ
   it "renders sortable, sorted and static headers in the default preview" do
     visit_preview(:default, from: described_class)
 
-    expect(page).to have_css("th > a.generic-table--sort-header-outer .sort.asc", text: "NAME")
+    expect(page).to have_css("th > a.generic-table--sort-header-outer > .generic-table--sort-header.sort.asc", text: "NAME")
     expect(page).to have_css("th > a.generic-table--sort-header-outer", text: "STATUS")
     expect(page).to have_css("th > div.generic-table--sort-header-outer", text: "DESCRIPTION")
   end
@@ -49,7 +49,7 @@ RSpec.describe OpenProject::Common::SortHeaderComponentPreview, :component_previ
   it "renders the playground preview with the given params" do
     visit_preview(:playground, from: described_class, params: { caption: "Version", sortable: false, order: :desc })
 
-    expect(page).to have_css("th > div.generic-table--sort-header-outer .sort.desc", text: "VERSION")
+    expect(page).to have_css("th > div.generic-table--sort-header-outer > .generic-table--sort-header.sort.desc", text: "VERSION")
     expect(page).to have_no_link
   end
 end

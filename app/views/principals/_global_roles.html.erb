@@ -42,15 +42,7 @@ See COPYRIGHT and LICENSE files for more details.
           </colgroup>
           <thead>
           <tr>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                    <span>
-                      <%= GlobalRole.model_name.human %>
-                    </span>
-                </div>
-              </div>
-            </th>
+            <%= render SortHeaderComponent.new(caption: GlobalRole.model_name.human) %>
             <th>
               <div class="generic-table--empty-header"></div>
             </th>
