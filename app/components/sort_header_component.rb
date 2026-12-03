@@ -32,8 +32,8 @@ class SortHeaderComponent < ApplicationComponent
 
   attr_reader :caption, :href, :order, :link_arguments, :th_arguments
 
-  def initialize(caption: nil, href: nil, order: nil, icon_only: false, outer_classes: nil, link_arguments: {},
-                 **th_arguments)
+  def initialize(caption: nil, href: nil, order: nil, icon_only: false, highlight_on_hover: true, outer_classes: nil,
+                 link_arguments: {}, **th_arguments)
     super()
 
     @caption = caption
@@ -41,6 +41,7 @@ class SortHeaderComponent < ApplicationComponent
     @href = href
     @order = order&.to_sym
     @icon_only = icon_only
+    @highlight_on_hover = highlight_on_hover
     @link_arguments = link_arguments
     @th_arguments = th_arguments
 
@@ -56,6 +57,7 @@ class SortHeaderComponent < ApplicationComponent
   def outer_arguments
     classes = class_names("generic-table--sort-header-outer",
                           @outer_classes,
+                          "generic-table--sort-header-outer_no-highlighting" => !@highlight_on_hover,
                           "generic-table--header_no-padding" => @icon_only)
     return { class: classes } unless href
 
