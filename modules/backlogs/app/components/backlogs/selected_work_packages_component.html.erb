@@ -39,7 +39,7 @@ See COPYRIGHT and LICENSE files for more details.
     ) { t(".label", count: work_packages.size) }
   %>
 
-  <%= render(OpPrimer::ListComponent.new(ml: 0, tag: :ol)) do |list| %>
+  <%= render(OpPrimer::ListComponent.new(tag: :ol)) do |list| %>
     <% work_packages.each do |work_package| %>
       <% list.with_item do %>
         <%=

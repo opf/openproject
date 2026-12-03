@@ -90,8 +90,9 @@ module DemoData
     end
 
     def create_project
-      Project.create!(project_attributes)
-        .tap { |project| seed_data.store_reference(project_data.lookup("reference"), project) }
+      project = Project.create!(project_attributes)
+      project_data.store_reference(project_data.lookup("reference"), project)
+      project
     end
 
     def set_members

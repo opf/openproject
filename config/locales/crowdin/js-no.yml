@@ -177,6 +177,10 @@
       remove_from_list: Fjern oppgavelapp fra listen
     chart:
       axis_criteria: Akse- kriterier
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Data for visning av grafen kan ikke lastes. De nødvendige tillatelsene kan være mangler.
       modal_title: Konfigurering av arbeidspakkediagram
@@ -304,6 +308,7 @@
         only_start: Fra %{from} i din lokaltid.
         two_values: "%{from} – %{to} i din lokaltid."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Avanserte innstillinger
       load_error_message: En feil oppstod under lasting av skjemaet
@@ -980,6 +985,7 @@
         edit: Bulk redigere
         move: Endre prosjekt i bulk
       button_clear: Nullstill
+      button_edit_subject: Edit subject
       comment_added: Kommentaren ble lagt til.
       comment_send_failed: En feil har oppstått.  Kommentaren kunne ikke sendes inn.
       comment_updated: Kommentaren ble lagt til.

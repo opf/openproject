@@ -94,6 +94,7 @@ class Journal < ApplicationRecord
                    label_names
                    meeting_id
                    source_meeting_id
+                   outcome_id
                    message_id
                    sender_address
                  ],
@@ -213,6 +214,19 @@ class Journal < ApplicationRecord
     else
       journable.attachments_visible?(user)
     end
+  end
+
+  def attachments_deletable?(user = User.current)
+    return false if modification_blocked?
+
+    editable_by?(user)
+  end
+
+  def attachments_addable?(user = User.current)
+    return false if modification_blocked?
+    return super if new_record?
+
+    editable_by?(user)
   end
 
   def visible?(user = User.current)

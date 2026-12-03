@@ -106,6 +106,16 @@ RSpec.describe "Adding and removing a work package type's projects", :skip_csrf,
         expect(response.body).to include("Archive")
       end
     end
+
+    context "with an archived project" do
+      before { create(:project, name: "Shelved", active: false) }
+
+      it "leaves it out" do
+        subject
+
+        expect(response.body).not_to include("Shelved")
+      end
+    end
   end
 
   describe "POST link" do
@@ -226,6 +236,15 @@ RSpec.describe "Adding and removing a work package type's projects", :skip_csrf,
         expect(annex.reload.type_variant(bug)).to eq(hardware)
       end
 
+      it "skips archived sub-projects" do
+        archived = create(:project, name: "Cellar", parent: shed, active: false)
+
+        subject
+
+        expect(response).to have_http_status(:ok)
+        expect(archived.reload.enabled_types).not_to include(bug)
+      end
+
       context "when a sub-project already applies the variant" do
         let(:annex_types) { [hardware] }
 
@@ -298,7 +317,7 @@ RSpec.describe "Adding and removing a work package type's projects", :skip_csrf,
       it "reports the refusal" do
         subject
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include("Blocked")
       end
     end
@@ -338,7 +357,7 @@ RSpec.describe "Adding and removing a work package type's projects", :skip_csrf,
       it "keeps the type in the blocked project and names it" do
         subject
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(uses_type?(foundry)).to be(true)
         expect(response.body).to include("Foundry")
       end

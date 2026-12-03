@@ -63,7 +63,7 @@ See COPYRIGHT and LICENSE files for more details.
         safe_join(
           [
             t("settings.authentication.password_login_configured_by_environment"),
-            tag.ul(safe_join(environment_configured_settings.map { |setting| tag.li(setting) }))
+            tag.ul(safe_join(environment_configured_settings.map { |setting| tag.li(setting) }), class: "pl-4")
           ]
         )
       end

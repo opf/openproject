@@ -14,8 +14,6 @@
   --op-wp-single-card-bg-color: var(--box-list-item-bg-color)
   display: flex
   user-select: none
-  // Leave space for the shadow to be displayed
-  width: calc(100% - 2px)
   border: 1px solid var(--box-list-item-border-color)
   border-radius: var(--borderRadius-medium)
   padding: 10px
@@ -36,7 +34,7 @@
       box-shadow: -4px -4px 10px 4px var(--op-wp-single-card-bg-color)
 
   &_new
-    padding-right: 25px
+    padding-right: 35px
 
   &_ghosted
     opacity: 0.5
@@ -87,12 +85,13 @@
     pointer-events: none
 
   &--content
+    display: grid
+    grid-template-columns: minmax(0, 1fr)
+    grid-row-gap: 5px
 
     &:not(.-new)
-      display: grid
-      grid-template-columns: max-content max-content auto auto 1fr
+      grid-template-columns: max-content max-content minmax(0, auto) minmax(0, auto) minmax(0, 1fr)
       grid-template-rows: auto 1fr max-content auto
-      grid-row-gap: 5px
       grid-column-gap: 5px
       grid-template-areas: "status id project project project" "subject subject subject subject subject" "image image image image image" "avatar avatar avatar dates dates"
       overflow: hidden
@@ -100,15 +99,15 @@
       font-size: var(--body-font-size)
       line-height: 16px
 
+      .op-wp-single-card--content-type
+        margin-right: 4px
+
     &-project-name
       grid-area: project
       font-style: italic
       color: var(--fgColor-muted)
       font-size: 12px
       @include text-shortener
-    &-type
-      grid-area: type
-      margin-right: 4px
     &-subject-line
       grid-area: subject
       @include text-shortener(false)
@@ -127,6 +126,13 @@
       margin-right: 5px
       max-width: 6.5rem
       display: flex
+
+      &:empty
+        display: none
+    // Without a status button or baseline icon, the ID takes over the empty
+    // status column so that the first line is not indented by its gap.
+    &:has(> &-status-baseline:empty) &-id
+      grid-column-start: status
     &-status
       overflow: hidden
     &-baseline
@@ -163,6 +169,24 @@
     top: 0
     left: 0
     border-radius: var(--borderRadius-medium) var(--borderRadius-medium) 0 0
+
+  // Primer's role=button ring is an inset outline, which the highlight bar and
+  // the inline-buttons fade paint over, so it is drawn on a layer above them.
+  &:focus-visible
+    outline: none
+
+    &::after
+      content: ""
+      position: absolute
+      inset: -1px
+      border: 2px solid var(--focus-outlineColor)
+      border-radius: inherit
+      pointer-events: none
+      z-index: 3
+
+  &:focus-visible &--highlighting
+    inset: 1px 1px auto
+    width: auto
 
   &--card-actions
     display: flex

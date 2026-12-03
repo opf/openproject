@@ -80,10 +80,10 @@ ko:
     button_add_type: 유형
     collaboration_token:
       errors:
-        collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
-        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
-        not_collaborative: The document does not support real-time collaboration.
+        collaboration_disabled: 실시간 협업이 활성화되어 있지 않습니다.
+        collaboration_token_not_allowed: 협업 토큰으로 인증된 요청은 협업 토큰을 요청할 수 없습니다.
+        invalid_previous_token: 이전 협업 토큰이 유효하지 않거나, 이미 철회되었거나, 이 문서 및 사용자에 속하지 않습니다.
+        not_collaborative: 이 문서는 실시간 협업을 지원하지 않습니다.
     delete_dialog:
       confirmation_message_html: 이렇게 하면 이 문서와 모든 첨부 파일이 영구적으로 삭제됩니다. 계속하시겠습니까?
       heading: 이 문서를 삭제하시겠습니까?

@@ -177,6 +177,10 @@ ru:
       remove_from_list: Удалить карту из списка
     chart:
       axis_criteria: Критерии осей
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Данные для отображения диаграммы не могут быть загружены. Могут отсутствовать необходимые разрешения.
       modal_title: Настройки диаграммы пакетов работ
@@ -304,6 +308,7 @@ ru:
         only_start: С %{from} по вашему местному времени.
         two_values: "%{from} - %{to} по вашему местному времени."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Расширенные настройки
       load_error_message: Произошла ошибка при загрузке формы
@@ -1000,6 +1005,7 @@ ru:
         edit: Массовое изменение
         move: Массовое изменение проекта
       button_clear: Очистить
+      button_edit_subject: Edit subject
       comment_added: Комментарий успешно добавлен.
       comment_send_failed: Произошла ошибка. Не удалось отправить комментарий.
       comment_updated: Комментарий успешно обновлен.

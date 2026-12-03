@@ -52,9 +52,9 @@ pl:
   documents:
     active_editors: Aktywni edytorzy
     active_editors_count:
-      one: "%{count} active editor"
+      one: "%{count} aktywny edytor"
       few: "%{count} aktywnych edytorów"
-      many: "%{count} aktywnego edytora"
+      many: "%{count} aktywnych edytorów"
       other: "%{count} aktywnego edytora"
     admin:
       collaboration_settings:
@@ -71,8 +71,8 @@ pl:
           label: Adres URL serwera Hocuspocus
         page_header:
           description_html: |-
-            When enabled, real-time collaboration allows multiple users to edit a document at the same time.
-            It requires a working [Hocuspocus server](hocuspocus_server_link) to function.
+            Po włączeniu współpracy w czasie rzeczywistym ten sam dokument może jednocześnie edytować wielu użytkowników.
+            Ta funkcja wymaga działającego [serwera Hocuspocus](hocuspocus_server_link).
       disable_text_collaboration_dialog:
         confirmation_checkbox_message: Rozumiem, że mogę bezpowrotnie utracić dane
         confirmation_message: Wszystkie istniejące dokumenty mogą stać się niedostępne. Zrób to tylko mając pewność, że chcesz wyłączyć współpracę w czasie rzeczywistym i edytor BlockNote w tym wystąpieniu.
@@ -89,10 +89,10 @@ pl:
     button_add_type: Typ
     collaboration_token:
       errors:
-        collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
-        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
-        not_collaborative: The document does not support real-time collaboration.
+        collaboration_disabled: Współpraca w czasie rzeczywistym nie jest włączona.
+        collaboration_token_not_allowed: Nie można uzyskać tokenów współpracy za pomocą żądania uwierzytelnionego tokenem współpracy.
+        invalid_previous_token: Poprzedni token współpracy jest nieprawidłowy, został już unieważniony lub nie jest przypisany do tej pary dokumentu i konta użytkownika.
+        not_collaborative: Dokument nie obsługuje współpracy w czasie rzeczywistym.
     delete_dialog:
       confirmation_message_html: Spowoduje to trwałe usunięcie tego dokumentu i wszystkich załączników. Czy na pewno tego chcesz?
       heading: Usunąć ten dokument?

@@ -152,15 +152,27 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
 
     ["#{journals}.journable_id AS id",
      "#{journals}.id AS journal_id",
-     "#{model.table_name}.created_at",
+     *current_record_selects,
      "#{journals}.updated_at",
      "CASE #{timestamp_case_when_statements} END as timestamp",
-     *model.journal_class.column_names
-           .reject { it == "id" }
-           .map { |c| "#{model.journal_class.table_name}.#{c}" },
-     *model.column_names_missing_in_journal.map do |missing_column_name|
-       "null as #{missing_column_name}"
-     end]
+     *journal_data_selects,
+     *missing_column_selects]
+  end
+
+  def current_record_selects
+    model.column_names_from_current_record.map { "#{model.table_name}.#{it}" }
+  end
+
+  def journal_data_selects
+    journal_data_table = model.journal_class.table_name
+
+    model.journal_class.column_names
+         .reject { it == "id" }
+         .map { "#{journal_data_table}.#{it}" }
+  end
+
+  def missing_column_selects
+    model.column_names_missing_in_journal.map { "null as #{it}" }
   end
 
   # Additional table joins can appear in the where clause, such as the custom_values table join.
@@ -172,6 +184,7 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
     relation.where_clause.instance_variable_get(:@predicates).each do |predicate|
       substitute_custom_values_join_in_predicate(predicate)
       substitute_work_package_versions_join_in_predicate(predicate)
+      substitute_work_package_categories_join_in_predicate(predicate)
     end
   end
 
@@ -222,6 +235,30 @@ class Journable::HistoricActiveRecordRelation < ActiveRecord::Relation
                     "#{version_journals}.journal_id = #{models}.journal_id"
     predicate.gsub! "\"#{work_package_versions}\"",
                     "\"#{version_journals}\""
+  end
+
+  # Only the single category_id is journaled, so the join table read by
+  # `Queries::WorkPackages::Filter::CategoryFilter` is swapped for a stand-in built from it:
+  #
+  #   before: SELECT 1 FROM "work_package_categories" WHERE (work_package_categories.work_package_id = ...
+  #   after:  SELECT 1 FROM (SELECT work_packages.id AS work_package_id, work_packages.category_id
+  #                          WHERE work_packages.category_id IS NOT NULL) "work_package_categories" WHERE ...
+  #
+  # TODO: Adjust for multiple categories #FND-283
+  def substitute_work_package_categories_join_in_predicate(predicate)
+    return unless predicate.is_a? String
+
+    join_table_source = "FROM \"#{WorkPackageCategory.table_name}\""
+    journaled_category_source = "FROM (#{journaled_work_package_categories_sql}) \"#{WorkPackageCategory.table_name}\""
+
+    predicate.gsub!(join_table_source, journaled_category_source)
+  end
+
+  def journaled_work_package_categories_sql
+    <<~SQL.squish
+      SELECT #{model.table_name}.id AS work_package_id, #{model.table_name}.category_id
+      WHERE #{model.table_name}.category_id IS NOT NULL
+    SQL
   end
 
   # Add a timestamp condition: Select the work package journals that are the
