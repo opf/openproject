@@ -271,10 +271,11 @@ RSpec.describe Import::JiraStagedImportJob, with_good_job_batches: [Import::Jira
                               payload: { "id" => "10012", "key" => "DPPP", "name" => "Demo project" })
       end
 
-      it "enqueues one create versions job per selected project and one create sprints job" do
+      it "enqueues one create versions and one create type variants job per selected project and one create sprints job" do
         run_callback
 
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectVersionsJob").count).to eq(1)
+        expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectTypeVariantsJob").count).to eq(1)
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateSprintsJob").count).to eq(1)
       end
 
@@ -282,6 +283,7 @@ RSpec.describe Import::JiraStagedImportJob, with_good_job_batches: [Import::Jira
         run_callback
 
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectVersionsJob").last.labels).to include("stage_7")
+        expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectTypeVariantsJob").last.labels).to include("stage_7")
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateSprintsJob").last.labels).to include("stage_7")
       end
     end
@@ -313,11 +315,10 @@ RSpec.describe Import::JiraStagedImportJob, with_good_job_batches: [Import::Jira
                               payload: { "id" => "10012", "key" => "DPPP", "name" => "Demo project" })
       end
 
-      it "enqueues one create parent-child relations job per selected project and one create workflow transitions job" do
+      it "enqueues one create parent-child relations job per selected project" do
         run_callback
 
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateParentChildRelationsFromSubtasksJob").count).to eq(1)
-        expect(GoodJob::Job.where(job_class: "Import::JiraCreateWorkflowTransitionsJob").count).to eq(1)
       end
 
       it "labels enqueued jobs with stage_9" do
@@ -325,7 +326,6 @@ RSpec.describe Import::JiraStagedImportJob, with_good_job_batches: [Import::Jira
 
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateParentChildRelationsFromSubtasksJob").last.labels)
           .to include("stage_9")
-        expect(GoodJob::Job.where(job_class: "Import::JiraCreateWorkflowTransitionsJob").last.labels).to include("stage_9")
       end
     end
 

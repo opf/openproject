@@ -68,7 +68,6 @@ module Import
         jira_entity_id: jira_project.id,
         jira_entity_class: jira_project.class.to_s
       ).op_leg
-      @type_variants_service = Import::JiraTypeVariants::ApplyService.new(user: @system_user, jira_import: @jira_import)
 
       setup_system_field_custom_fields(jira_project)
       @sprint_field = Import::JiraIssueSprintField.from_staged_fields(@jira_import)
@@ -90,7 +89,6 @@ module Import
               type = find_type(jira_issue)
               type_variant = type_variant(type)
               status = find_status(jira_issue)
-              ensure_type_has_status(type_variant, status)
               ensure_type_has_custom_fields(type_variant, jira_issue)
               priority = find_priority(jira_issue) || IssuePriority.default || IssuePriority.active.first
 
@@ -160,10 +158,7 @@ module Import
     end
 
     def type_variant(type)
-      service_call = @type_variants_service.call(type:, project: @project)
-      raise service_call.message if service_call.failure?
-
-      service_call.result
+      TypeVariant.owned_by(@project).find_by!(type:)
     end
 
     def find_status(jira_issue)
@@ -176,21 +171,6 @@ module Import
     def find_priority(jira_issue)
       name = jira_issue.payload.dig("fields", "priority", "name")
       JiraNamedRecords.find!(IssuePriority, name) if name
-    end
-
-    def ensure_type_has_status(type_variant, status)
-      return if type_has_status?(type_variant, status)
-
-      workflow = type_variant.workflow
-      OpenProject::Mutex.with_advisory_lock_transaction(workflow) do
-        next if Status.uncached { type_has_status?(type_variant, status) }
-
-        JiraWorkflowTransitions.allow_all_status_transitions(@project_role, workflow)
-      end
-    end
-
-    def type_has_status?(type_variant, status)
-      type_variant.statuses(include_default: true).exists?(status.id)
     end
 
     def ensure_type_has_custom_fields(type_variant, jira_issue)
@@ -284,9 +264,6 @@ module Import
                             attachment_ids:,
                             attachment_paths_by_name:)
       Rails.logger.debug "Creating work package"
-
-      # required because otherwise project.types does not include type and then wp creation fails.
-      project.reload
 
       due_date = jira_issue.payload.dig("fields", "duedate")&.to_date
       author, reporter, assigned_to = resolve_users(jira_issue:)

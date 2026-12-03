@@ -104,10 +104,8 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
   context "when another job adds the field to the type's form first" do
     let(:project) { Project.find_by!(identifier: jira_project_key) }
     let(:type) { Type.find_by!(name: "Task") }
-    let(:form) { create(:form_configuration) }
-    let(:variant) { create(:project_owned_type_variant, project:, type:, form_configuration: form) }
-
-    before { create(:project_type, project:, type:, variant:) }
+    let(:variant) { TypeVariant.owned_by(project).find_by!(type:) }
+    let(:form) { variant.form_configuration }
 
     def form_groups
       variant.reload.attribute_groups.map { |group| [group.key, group.attributes] }

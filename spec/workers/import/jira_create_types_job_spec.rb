@@ -113,6 +113,16 @@ RSpec.describe Import::JiraCreateTypesJob do
       end
     end
 
+    context "when the existing type does not allow project-specific variants" do
+      before { create(:type, name: "Bug", allow_project_variants: false) }
+
+      it "fails, so the import stops before it creates any project" do
+        expect { create_types }
+          .to raise_error('The type "Bug" does not allow project-specific variants. ' \
+                          "Allow them in the type's settings, then retry the import.")
+      end
+    end
+
     context "when the issues of another import use other issue types" do
       let(:other_jira_import) { create(:jira_import, jira:, author:) }
 

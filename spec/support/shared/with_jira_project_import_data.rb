@@ -80,6 +80,10 @@ RSpec.shared_context "with jira project import data" do
     Import::JiraCreateProjectJob.perform_now(jira_import.id, jira_project.id)
   end
 
+  def create_project_type_variants
+    Import::JiraCreateProjectTypeVariantsJob.perform_now(jira_import.id, jira_project.id)
+  end
+
   def create_work_packages
     Import::JiraCreateProjectWorkPackagesJob.perform_now(jira_import.id, jira_project.id)
   end
@@ -107,6 +111,7 @@ RSpec.shared_context "with jira project import data" do
     create_statuses
     create_priorities
     create_project
+    create_project_type_variants
   end
 
   # Runs every per-project stage of the import in the order Import::JiraStagedImportJob enqueues them.
