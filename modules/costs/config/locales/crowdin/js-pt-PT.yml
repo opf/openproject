@@ -26,9 +26,9 @@ pt-PT:
     costs:
       widgets:
         actual_costs:
-          chart_label: Actual costs by month chart
+          chart_label: Gráfico de custos reais por mês
           chart_month: "%{month}: %{values}"
-          chart_summary: 'Actual costs by month: %{months}.'
+          chart_summary: 'Custos reais por mês: %{months}.'
           chart_value: "%{label}: %{value}"
     label_hour: hora
     label_hours: horas

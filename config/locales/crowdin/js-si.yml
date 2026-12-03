@@ -308,6 +308,7 @@ si:
         only_start: ඔබේ දේශීය කාලය තුළ %{from} සිට.
         two_values: "%{from} - %{to} ඔබේ දේශීය කාලය තුළ."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: උසස් සැකසුම්
       load_error_message: There was an error loading the form
@@ -984,6 +985,7 @@ si:
         edit: තොග සංස්කරණය
         move: ව්යාපෘතියේ තොග වෙනසක්
       button_clear: පැහැදිලි
+      button_edit_subject: Edit subject
       comment_added: අදහස් දැක්වීම සාර්ථකව එකතු කරන ලදී.
       comment_send_failed: දෝෂයක් සිදුවී ඇත. අදහස ඉදිරිපත් කළ නොහැකි විය.
       comment_updated: අදහස් දැක්වීම සාර්ථකව යාවත්කාලීන කරන ලදී.

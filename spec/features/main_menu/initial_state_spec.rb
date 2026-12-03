@@ -85,7 +85,7 @@ RSpec.describe "Main menu initial state" do
     before { login_as user }
 
     def menu_width_cookie
-      page.driver.cookies["op_main_menu_width"]&.value
+      page.driver.browser.cookies["op_main_menu_width"]&.value
     end
 
     it "persists the state as a cookie and keeps it across a Turbo visit" do
@@ -119,7 +119,7 @@ RSpec.describe "Main menu initial state" do
     end
 
     it "keeps a width that only the cookie remembers" do
-      page.driver.set_cookie("op_main_menu_width", "320")
+      page.driver.browser.cookies.set(name: "op_main_menu_width", value: "320")
       visit root_path
 
       wait_for { stored_menu_state("Width") }.to eq("320")
@@ -128,7 +128,7 @@ RSpec.describe "Main menu initial state" do
     end
 
     it "keeps a collapse that only the cookie remembers" do
-      page.driver.set_cookie("op_main_menu_width", "0")
+      page.driver.browser.cookies.set(name: "op_main_menu_width", value: "0")
       visit root_path
 
       wait_for { stored_menu_state("Collapsed") }.to eq("true")

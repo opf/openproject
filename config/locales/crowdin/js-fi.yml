@@ -308,6 +308,7 @@ fi:
         only_start: From %{from} in your local time.
         two_values: "%{from} - %{to} in your local time."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Lisäasetukset
       load_error_message: There was an error loading the form
@@ -984,6 +985,7 @@ fi:
         edit: Bulk edit
         move: Bulk change of project
       button_clear: Tyhjennä
+      button_edit_subject: Edit subject
       comment_added: Kommentin lisääminen onnistui.
       comment_send_failed: On tapahtunut virhe. Kommenttia ei voitu lähettää.
       comment_updated: Kommentti päivitettiin onnistuneesti.

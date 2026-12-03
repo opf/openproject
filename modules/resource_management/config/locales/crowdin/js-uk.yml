@@ -6,6 +6,6 @@ uk:
       create_placeholder_user: Створити прототип користувача з критеріями фільтрації
       hidden_user: Прихований користувач
       my_time_management:
-        finish_by: Finish by %{date}
-        finish_today: Finish today
-      show_allocations: Show resource allocations
+        finish_by: Завершити до %{date}
+        finish_today: Завершити сьогодні
+      show_allocations: Показати виділення ресурсів

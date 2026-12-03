@@ -1,0 +1,74 @@
+---
+sidebar_navigation:
+  title: Sprints and agile data migration
+description: Migration of Jira sprints and agile data to OpenProject during a Jira Data Center migration. Sprint mapping, edge cases, and agile data that is not migrated.
+keywords: Jira sprints, Jira Software, Jira agile, sprint migration, OpenProject sprints, backlogs
+---
+
+# Sprints and agile data migration from Jira to OpenProject
+
+The Jira Migrator imports Jira sprints as native OpenProject [sprints](../../../user-guide/backlogs-scrum/) and assigns each work package to the sprint its issue is currently in.
+
+Sprints are only imported when your Jira instance and the import's token user meet a few requirements. None of them stops the import when it is missing, the affected sprints are simply left out. Check them before migrating, see [Sprints (Jira Software)](../pre-migration-checklist/#sprints-jira-software) in the Pre-Migration checklist.
+
+## Sprint field mapping
+
+| Jira sprint     | Becomes in OpenProject | What you should know                                         |
+| --------------- | ---------------------- | ------------------------------------------------------------ |
+| Name            | Name                   | A sprint without a name is called `Sprint <Jira sprint id>`  |
+| State: future   | Status: in planning    | -                                                            |
+| State: active   | Status: active         | An active sprint without a start or end date is imported as in planning, since an active sprint in OpenProject needs both |
+| State: closed   | Status: completed      | -                                                            |
+| Start date      | Start date             | -                                                            |
+| End date        | Finish date            | An end date before the start date is set to the start date   |
+| Activated date  | Started at             | -                                                            |
+| Complete date   | Completed at           | -                                                            |
+| Goal            | Sprint goal            | Stored as the goal of the owning project. Goals longer than 500 characters are shortened |
+| Board           | **Currently not migrated**       | See [Agile data that is currently not migrated](#agile-data-that-is-currently-not-migrated) |
+
+## Which sprints are imported
+
+- A sprint is imported when at least one imported issue is in it, or was in it. Sprints without any imported issue, for example empty future sprints, are not imported.
+- Each work package gets the sprint its issue is currently in: the open (future or active) sprint if there is one, otherwise the sprint that was completed last. Earlier sprints of an issue remain visible in the imported change history only.
+- Kanban boards have no sprints, so they add nothing.
+
+## Sprints that span several projects
+
+A Jira board can show issues of several projects, so a sprint can contain issues of several imported projects. In OpenProject, every sprint belongs to exactly one project:
+
+- The sprint belongs to the project with the most issues in it. On a tie, it belongs to the project whose Jira key comes first alphabetically.
+- Work packages of the other projects keep their sprint, and the sprint appears in those projects because their work packages are in it. Sprint sharing is not set up by the import.
+- If these projects are imported in separate runs, the first run creates the sprint and later runs reuse it: their work packages are assigned to the existing sprint, which keeps its project, name, dates and goal. Reuse works as long as the sprint still exists in OpenProject and the Jira connection uses the same URL. To recognize a sprint, the importer stores its origin with the sprint: source, Jira sprint ID, Jira base URL and a link to the sprint report in Jira.
+- If the last work package of such a project is removed from the sprint, the sprint is no longer available in that project. Set up [sprint sharing](../../../user-guide/projects/project-settings/backlogs-settings/#sharing-sprints) (Enterprise add-on) if these projects should keep planning in shared sprints.
+
+## Several active sprints in one project
+
+Jira allows one active sprint per board, so a project covered by several boards can have several active sprints. OpenProject allows this only when [multiple active sprints](../../../user-guide/projects/project-settings/backlogs-settings/#multiple-active-sprints) is enabled for the project. The import enables it on every project that ends up with more than one active sprint, also on the Community edition, and logs a warning. Enabling the setting again later requires the Enterprise add-on. While it is enabled, the project's sprint sharing cannot be changed, and it can only be disabled once at most one sprint of the project is active.
+
+## Backlogs module and role permissions
+
+- The **Backlogs** module is enabled in every project that owns or shows an imported sprint.
+- The `JiraMember` role created by the import can view sprints, backlogs and boards. It cannot move work packages between sprints, because that also requires permission to edit work packages. Grant those permissions to the role, or use another role, where members should plan sprints.
+- If a `JiraMember` role already exists from an earlier import, it is reused unchanged and does not get the sprint permissions. Add **View sprints** and **View boards** to it manually.
+
+See the [Post-Migration checklist](../post-migration-checklist/) for the follow-up steps.
+
+## Reverting an import with sprints
+
+- Reverting the import deletes the sprints it created together with the imported projects.
+- A sprint reused from an earlier import stays, only the work packages of the reverted projects leave it.
+- If a later import still uses a sprint of the reverted import, the sprint moves to the project with most of its remaining work packages instead of being deleted.
+
+## Agile data that is currently not migrated
+
+The migrator imports sprints and the current sprint of each issue. Everything else around Jira Software boards and planning is not migrated for now:
+
+- **Boards**: Scrum and Kanban boards with their filters, columns, column constraints (WIP limits), swimlanes, quick filters, card layout and estimation settings. Recreate them with OpenProject's [Backlogs](../../../user-guide/backlogs-scrum/) or [Agile boards](../../../user-guide/agile-boards/) (planned: [JIM-106](https://community.openproject.org/projects/JIM/work_packages/JIM-106)).
+- **Backlog order**: the Jira rank of issues is not migrated, so backlogs and sprints in OpenProject do not show Jira's order.
+- **Sprint history**: only the current sprint of an issue is assigned. Earlier sprints, and work moved between sprints, are visible in the imported change history only.
+- **Sprints without imported issues**, for example empty future sprints.
+- **Time of day of sprint dates**: the planned start and end become dates without a time. When the sprint was actually started and completed is kept with the time.
+- **Reports**: sprint reports, burndown, burnup, velocity and control charts, cumulative flow diagrams.
+- **Epics**: Epic Link, Epic Name, Epic Status and Epic Color. Epic issues themselves are imported as work packages of the type "Epic", but their issues are not linked to them.
+- **Story points**: the Jira "Story Points" field is a number field and is imported as a custom field of the same name, not into OpenProject's own story points attribute. Backlogs and burndown charts therefore show no story points.
+- **Advanced Roadmaps data**: Parent Link, Target start, Target end, Original story points, plans, teams and releases of plans.

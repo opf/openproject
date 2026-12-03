@@ -3,9 +3,9 @@ ca:
   activerecord:
     models:
       grids/overview:
-        one: Overview
-        other: Overviews
+        one: Visió general
+        other: Visions generals
   overviews:
     label_dashboard: Tauler de control
-    label_home: "%{workspace_type} home"
+    label_home: Inici de %{workspace_type}
     label_overview: Visió general

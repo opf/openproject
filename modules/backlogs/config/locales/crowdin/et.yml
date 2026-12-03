@@ -221,26 +221,36 @@ et:
       header_infoline_component:
         planned_html: 'Planned: %{range}'
         started_at: 'Start time:'
-      missing_dates_blankslate_component:
-        description: Sprint start and finish dates are necessary for the report to show.
-        heading: Missing sprint dates
       navigation_component:
         next: Next
         previous: Previous
       page_header_component:
         breadcrumb: Report
         title: "%{sprint} report"
+      report_unavailable_blankslate_component:
+        missing_dates:
+          description: Sprint start and finish dates are necessary for the report to show.
+          heading: Missing sprint dates
+        planned_dates_in_past:
+          description: The sprint was planned, but it was never executed. Change the planned start and finish dates to a future time in order to see the sprint report.
+          heading: Planned sprint dates are in the past
       widgets:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint has an open work package with work time estimate.
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
               heading: No work to display
             no_story_points:
-              description: The burndown chart will appear here once the sprint has an open work package with estimated story points.
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
               heading: No work to display
             not_started:
               description: The burndown chart will appear here after the sprint starts.
+              heading: No work to display
+            not_started_without_estimated_hours:
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
+              heading: No work to display
+            not_started_without_story_points:
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
               heading: No work to display
             too_long:
               description: The sprint duration exceeded the 1-year limit of the burndown chart's timespan.
@@ -257,13 +267,19 @@ et:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint has received a work package with work time estimate.
+              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
               heading: No work to display
             no_story_points:
-              description: The burnup chart will appear here once the sprint has received a work package with estimated story points.
+              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
               heading: No work to display
             not_started:
               description: The burnup chart will appear here after the sprint starts.
+              heading: No work to display
+            not_started_without_estimated_hours:
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
+              heading: No work to display
+            not_started_without_story_points:
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
               heading: No work to display
             too_long:
               description: The sprint duration exceeded the 1-year limit of the burnup chart's timespan.
@@ -372,7 +388,7 @@ et:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint start date will appear here.
+                description: Work packages that were added after the sprint starts will appear here.
               not_started:
                 description: Added work packages will appear here after the sprint starts.
             title: Scope increase after sprint start
@@ -388,7 +404,7 @@ et:
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint start date will appear here.
+                description: Work packages that were removed after the sprint starts will appear here.
               not_started:
                 description: Removed work packages will appear here after the sprint starts.
             title: Scope decrease after sprint start
@@ -531,8 +547,8 @@ et:
             caption: The cards and charts will display story points.
             label: Story points
           time:
-            caption: The cards and charts will display work time estimates.
-            label: Work time estimate
+            caption: The cards and charts will display estimated time.
+            label: Estimated time
       backlog_sharing:
         options:
           no_sharing:

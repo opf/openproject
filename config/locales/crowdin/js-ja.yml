@@ -308,6 +308,7 @@ ja:
         only_start: ローカル時間で %{from} から
         two_values: 'ローカル時間で %{from} - %{to} '
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: 詳細設定
       load_error_message: フォームの読み込み中にエラーが発生しました
@@ -975,6 +976,7 @@ ja:
         edit: 一括編集
         move: プロジェクトの一括変更
       button_clear: クリア
+      button_edit_subject: Edit subject
       comment_added: 正常にコメントを追加しました。
       comment_send_failed: エラーが発生しました。コメントを投稿できませんでした。
       comment_updated: 正常にコメントを更新しました。

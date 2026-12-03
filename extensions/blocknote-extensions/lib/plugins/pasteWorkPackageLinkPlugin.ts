@@ -4,7 +4,7 @@ import { contentNodeToInlineContent, isLinkInlineContent, isStyledTextInlineCont
 import type { InlineContent, StyleSchema, StyledText } from '@blocknote/core';
 import type { AnyEditor } from '../editorTypes';
 import type { WorkPackageBlockProps } from '../components/BlockWorkPackage/externalHtml';
-import { fetchWorkPackage, parseWorkPackageUrl } from '../services/openProjectApi';
+import { fetchWorkPackage, parseWorkPackageUrl } from '../services/openProjectApi/workPackages';
 import { canBlockWorkPackageReplaceCurrentBlock } from '../utils/blockContent';
 import { insertBlockInLine } from '../utils/blockInLine';
 import { BLOCK_WP_TYPE } from '../utils/nodeTypes';

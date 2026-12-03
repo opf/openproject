@@ -308,6 +308,7 @@ th:
         only_start: From %{from} in your local time.
         two_values: "%{from} - %{to} in your local time."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Advanced settings
       load_error_message: เกิดข้อผิดพลาดในการโหลดแบบฟอร์ม
@@ -975,6 +976,7 @@ th:
         edit: Bulk edit
         move: Bulk change of project
       button_clear: ล้างข้อมูล
+      button_edit_subject: Edit subject
       comment_added: เพิ่มความคิดเห็นเรียบร้อยแล้ว
       comment_send_failed: An error has occurred. Could not submit the comment.
       comment_updated: The comment was successfully updated.

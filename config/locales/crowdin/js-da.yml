@@ -308,6 +308,7 @@ da:
         only_start: Fra %{from} i din lokale tid.
         two_values: "%{from} - %{to} i din lokale tid."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Avancerede indstillinger
       load_error_message: Der opstod en fejl under indlæsning af formularen
@@ -984,6 +985,7 @@ da:
         edit: Rediger valgte
         move: Skift projekt for valgte
       button_clear: Ryd
+      button_edit_subject: Rediger emne
       comment_added: Kommentaren blev tilføjet.
       comment_send_failed: Der opstod en fejl. Kommentaren kunne ikke sendes.
       comment_updated: Kommentaren blev opdateret.

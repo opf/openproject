@@ -308,6 +308,7 @@ cs:
         only_start: Od %{from} ve vašem místním čase.
         two_values: "%{from} - %{to} ve vašem místním čase."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Pokročilá nastavení
       load_error_message: Při načítání formuláře došlo k chybě
@@ -1006,6 +1007,7 @@ cs:
         edit: Hromadná úprava
         move: Hromadná změna projektu
       button_clear: Vyčistit
+      button_edit_subject: Edit subject
       comment_added: Komentář byl úspěšně přidán.
       comment_send_failed: Došlo k chybě. Nelze odeslat komentář.
       comment_updated: Komentář byl úspěšně aktualizován.

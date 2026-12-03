@@ -43,7 +43,7 @@ See COPYRIGHT and LICENSE files for more details.
 <% if @role.is_a?(ProjectRole) && Setting.new_project_user_role_id.to_i == @role.id %>
   <%= render(Primer::Alpha::Banner.new(scheme: :warning, icon: :alert, mb: 3)) do %>
     <p><%= t("roles.edit.default_for_new_projects_warning") %></p>
-    <ul>
+    <ul class="pl-4">
       <% ProjectRole::PERMISSIONS_FOR_PROJECT_CREATOR.each do |permission| %>
         <li><%= t("permission_#{permission}") %></li>
       <% end %>

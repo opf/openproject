@@ -308,6 +308,7 @@ el:
         only_start: Από %{from} στην τοπική σας ώρα.
         two_values: "%{from} - %{to} στην τοπική σας ώρα."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Προηγμένες ρυθμίσεις
       load_error_message: There was an error loading the form
@@ -984,6 +985,7 @@ el:
         edit: Μαζική επεξεργασία
         move: Μαζική αλλαγή του έργου
       button_clear: Εκκαθάριση
+      button_edit_subject: Edit subject
       comment_added: Το σχόλιο προστέθηκε με επιτυχία.
       comment_send_failed: Παρουσιάστηκε ένα σφάλμα. Δεν ήταν δυνατή η υποβολή του σχολίου.
       comment_updated: Το σχόλιο ενημερώθηκε με επιτυχία.

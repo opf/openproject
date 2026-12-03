@@ -199,7 +199,7 @@ module CustomFields
         )
       end
 
-      if show_project_specific_value_restriction_field?
+      if model.project_specific_values_supported?
         details_form.radio_button_group(
           name: :project_specific_value_restriction,
           label: label(:project_specific_value_restriction)
@@ -354,10 +354,6 @@ module CustomFields
 
     def show_is_filter_field?
       model.is_a?(WorkPackageCustomField)
-    end
-
-    def show_project_specific_value_restriction_field?
-      model.is_a?(WorkPackageCustomField) && %w[list hierarchy weighted_item_list].include?(model.field_format)
     end
 
     def project_specific_values_enterprise?

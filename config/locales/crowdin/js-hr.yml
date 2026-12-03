@@ -308,6 +308,7 @@ hr:
         only_start: From %{from} in your local time.
         two_values: "%{from} - %{to} in your local time."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Napredne postavke
       load_error_message: There was an error loading the form
@@ -993,6 +994,7 @@ hr:
         edit: Bulk edit
         move: Bulk change of project
       button_clear: Očisti
+      button_edit_subject: Edit subject
       comment_added: Komentar je uspješno dodan.
       comment_send_failed: Došlo je do pogreške. Neuspijelo slanje komentara.
       comment_updated: Komentar je uspješno ažuriran.

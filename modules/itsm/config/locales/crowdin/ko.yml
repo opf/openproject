@@ -5,112 +5,122 @@ ko:
       itsm/email_message:
         direction: 방향
         from_address: 시작
-        journal: Journal
-        message_id: Message ID
+        journal: 저널
+        message_id: 메시지 ID
         status: 상태
         subject: 제목
       itsm/email_thread:
-        recipients: Recipients
-        requester_email: Requester email
-        requester_name: Requester name
+        recipients: 수신자
+        requester_email: 요청자 이메일
+        requester_name: 요청자 이름
         work_package: 작업 패키지
       itsm/incoming_mailbox:
         active: 활성
-        aliases: Known email addresses
+        aliases: 알려진 이메일 주소
         email: 이메일 주소
-        mail_server: IMAP server
+        mail_server: IMAP 서버
         password: 암호
         project: 프로젝트
         username: 사용자 이름
       itsm/mail_server:
-        encryption: Encryption
-        host: Server name
-        incoming_mailboxes: Incoming mailboxes
+        encryption: 암호화
+        host: 서버 이름
+        incoming_mailboxes: 수신 메일함
         name: 이름
-        outgoing_mailboxes: Outgoing mailboxes
+        outgoing_mailboxes: 발신 메일함
         port: 포트
         protocol: 프로토콜
       itsm/outgoing_mailbox:
         mail_server: SMTP 서버
         password: 암호
         project: 프로젝트
-        sender_email: Sender email
-        sender_name: Sender name
+        sender_email: 발신자 이메일
+        sender_name: 발신자 이름
         username: 사용자 이름
     errors:
       models:
         itsm/email_message:
-          delivery_failed: The email could not be sent.
-          delivery_rejected: The SMTP server rejected the email.
-          not_delivered: The email was not sent because all recipients are blocked or the email limit is reached.
-          unexpected_error: The email could not be sent because of an unexpected error.
+          delivery_failed: 이메일을 전송할 수 없습니다.
+          delivery_rejected: SMTP 서버에서 이메일을 거부했습니다.
+          not_delivered: 모든 수신자가 차단되었거나 이메일 한도에 도달하여 이메일이 전송되지 않았습니다.
+          unexpected_error: 예기치 않은 오류로 인해 이메일을 전송할 수 없습니다.
         itsm/email_thread:
-          address_not_allowed: The SMTP server address is not allowed.
-          no_outgoing_mailbox: The project has no outgoing mailbox.
-          too_many_confirmations: Too many confirmations were sent to the requester recently.
-          unreachable: The SMTP server could not be reached.
+          address_not_allowed: 허용되지 않은 SMTP 서버 주소입니다.
+          no_outgoing_mailbox: 프로젝트에 발신 사서함이 없습니다.
+          too_many_confirmations: 최근 요청자에게 너무 많은 확인 메일이 전송되었습니다.
+          unreachable: SMTP 서버에 연결할 수 없습니다.
         itsm/incoming_mailbox:
           attributes:
             base:
-              address_not_allowed: The mail server resolves to a blocked address. If it runs on an internal network, allow its IP via the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable.
-              authentication_failed: 'The mail server rejected the login: %{server_message}'
-              fetch_in_progress: The mailbox is already being checked.
-              inactive: The mailbox is paused.
-              processing_failed: The emails could not be processed. They stay in the mailbox and are tried again. Check the OpenProject worker logs for details.
-              server_error: 'The mail server returned an error: %{server_message}'
-              timeout: The mail server stopped responding.
-              tls_failed: No secure connection to the mail server could be established. Check its certificate.
-              unreachable: The mail server could not be reached.
-              work_package_not_created: No work package could be created from an email, for example because of a required custom field without a default value. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
+              address_not_allowed: 메일 서버가 차단된 주소로 연결됩니다. 내부 네트워크에서 실행 중인 경우 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 환경 변수를 통해 해당 IP를 허용하십시오.
+              authentication_failed: '메일 서버에서 로그인을 거부했습니다: %{server_message}'
+              fetch_in_progress: 사서함을 이미 확인하고 있습니다.
+              inactive: 사서함이 일시 중지되었습니다.
+              processing_failed: 이메일을 처리할 수 없습니다. 이메일은 메일함에 그대로 남아 있으며 다시 시도됩니다. 자세한 내용은 OpenProject 작업자 로그를 확인하세요.
+              server_error: '메일 서버에서 오류를 반환했습니다: %{server_message}'
+              timeout: 메일 서버의 응답이 중단되었습니다.
+              tls_failed: 메일 서버와의 보안 연결을 설정할 수 없습니다. 인증서를 확인하십시오.
+              unreachable: 메일 서버에 연결할 수 없습니다.
+              work_package_not_created: 기본값이 없는 필수 사용자 정의 필드 등의 이유로 이메일에서 작업 패키지를 생성할 수 없습니다. 이메일은 메일함에 그대로 남아 있으며 다시 시도됩니다. 자세한 내용은 OpenProject 작업자 로그를 확인하세요.
     models:
       itsm/email_message:
-        other: Email messages
+        other: 이메일 메시지
       itsm/email_thread:
-        other: Email threads
+        other: 이메일 스레드
       itsm/helpdesk_role:
-        other: Help desk roles
+        other: 헬프 데스크 역할
       itsm/incoming_mailbox:
-        other: Incoming mailboxes
+        other: 수신 메일함
       itsm/mail_server:
-        other: Mail servers
+        other: 메일 서버
       itsm/outgoing_mailbox:
-        other: Outgoing mailboxes
+        other: 발신 메일함
   itsm:
     admin:
-      description: Enables the functionality to create work packages by sending emails using an IMAP server and reply to those using an SMTP server.
-      enable_helpdesk: Enable help desk in this instance
-      helpdesk_not_enabled: 'The help desk could not be turned on, because its role or user could not be created: %{reason}'
-      helpdesk_set_by_environment: The help desk feature is set by an environment variable and not changeable here.
+      description: IMAP 서버를 사용해 이메일을 전송하여 작업 패키지를 생성하고 SMTP 서버를 사용해 해당 작업 패키지에 답장하는 기능을 활성화합니다.
+      enable_helpdesk: 이 인스턴스에서 헬프 데스크 활성화
+      helpdesk_not_enabled: '역할 또는 사용자를 생성할 수 없어 헬프 데스크를 활성화할 수 없습니다: %{reason}'
+      helpdesk_set_by_environment: 헬프 데스크 기능은 환경 변수에 의해 설정되며 여기에서 변경할 수 없습니다.
       imap_server_configuration_component:
-        description: Configure the IMAP server to transform incoming emails to work packages.
-        edit: Edit IMAP server configuration
-        title: IMAP server configuration
-      mail_servers: Mail servers
-      port: Port
+        description: 수신 이메일을 작업 패키지로 변환하도록 IMAP 서버를 구성합니다.
+        edit: IMAP 서버 구성 편집
+        title: IMAP 서버 구성
+      mail_servers: 메일 서버
+      port: 포트
       server_configuration_form:
-        encryption: Encryption
+        encryption: 암호화
         imap:
-          instruction: 'Configure the IMAP server to transform incoming emails to work packages. Note that OpenProject has no mechanism to stop email spoofing, please, ensure that the configured mail server performs SPF, DKIM, and DMARC checks, and quarantines emails that fail them.
+          instruction: '수신 이메일을 작업 패키지로 변환하도록 IMAP 서버를 구성합니다. OpenProject에는 이메일 스푸핑을 방지하는 메커니즘이 없으므로, 구성된 메일 서버가 SPF, DKIM 및 DMARC 검사를 수행하고 실패한 이메일을 격리하도록 설정하십시오.
 
             '
-          title: IMAP server configuration
-        name: Server name
-        port: Server port
+          title: IMAP 서버 구성
+        name: 서버 이름
+        port: 서버 포트
         smtp:
-          instruction: Configure the SMTP server to reply emails directly from the work packages activity.
-          title: SMTP server configuration
+          instruction: 작업 패키지 활동에서 직접 이메일에 답장하도록 SMTP 서버를 구성합니다.
+          title: SMTP 서버 구성
       smtp_server_configuration_component:
-        description: Configure the SMTP server to reply emails directly from the work packages activity.
-        edit: Edit SMTP server configuration
-        title: SMTP server configuration
+        description: 작업 패키지 활동에서 직접 이메일에 답장하도록 SMTP 서버를 구성합니다.
+        edit: SMTP 서버 구성 편집
+        title: SMTP 서버 구성
     helpdesk_mailer:
       confirmation:
-        greeting: Hello %{name},
-        received: we have received your request "%{subject}" and recorded it as %{id}.
-        reply: To add information to your request, reply to this email.
-  label_email_without_subject: "(no subject)"
-  label_helpdesk: Help desk
-  label_helpdesk_role: Help desk
-  label_helpdesk_user: Help desk
-  permission_manage_helpdesk: Manage help desk
-  project_module_helpdesk: Help desk
+        greeting: 안녕하세요 %{name} 님,
+        received: 귀하의 요청 "%{subject}" 내용을 접수하였으며 등록 번호는 %{id} 입니다.
+        reply: 요청에 정보를 추가하려면 이 이메일에 답장하십시오.
+    project_settings:
+      incoming_mail_configuration_component:
+        description: Configure an IMAP mailbox for incoming emails.
+        edit: Edit incoming mail configuration
+        title: Incoming email
+      mailbox_configuration: Mailbox configuration
+      outgoing_mail_configuration_component:
+        description: Configure an SMTP mailbox for outgoing emails.
+        edit: Edit outgoing mail configuration
+        title: Outgoing email
+  label_email_without_subject: "(제목 없음)"
+  label_helpdesk: 헬프 데스크
+  label_helpdesk_role: 헬프 데스크
+  label_helpdesk_user: 헬프 데스크
+  permission_manage_helpdesk: 헬프 데스크 관리
+  project_module_helpdesk: 헬프 데스크
