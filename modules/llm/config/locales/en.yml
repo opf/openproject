@@ -139,6 +139,8 @@ en:
         run_failed: "Indexing failed: %{error}"
       menu:
         delete: "Delete"
+        disable_automatic_indexing: "Disable automatic indexing"
+        enable_automatic_indexing: "Enable automatic indexing"
         locked_while_active: "Cannot be deleted while it is active."
         locked_while_indexing: "Cannot be deleted while indexing."
       start_indexing:
@@ -157,6 +159,9 @@ en:
         button: "Stop"
         not_indexing: "This semantic index is not being indexed."
         stopped: "Indexing of \"%{title}\" was stopped."
+      toggle_automatic_indexing:
+        enabled: "Automatic indexing of \"%{title}\" was enabled."
+        disabled: "Automatic indexing of \"%{title}\" was disabled."
     llm_connections:
       header_description: "Connect OpenProject to an LLM server and review the models it offers."
       delete_api_key:

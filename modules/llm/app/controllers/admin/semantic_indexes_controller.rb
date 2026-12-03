@@ -40,7 +40,7 @@ module Admin
     before_action :require_enabled_connection
     before_action :find_semantic_index,
                   only: %i[edit_dialog update deletion_dialog destroy start_indexing stop_indexing
-                           activation_dialog activate]
+                           toggle_automatic_indexing activation_dialog activate]
 
     def new_dialog
       respond_with_dialog LlmConnections::SemanticIndexes::DialogComponent.new(SemanticIndex.new, connection: @connection)
@@ -105,6 +105,21 @@ module Admin
 
       if result.success?
         flash[:notice] = t(".stopped", title: @semantic_index.title)
+      else
+        flash[:error] = result.message
+      end
+
+      redirect_to llm_feature_bindings_path, status: :see_other
+    end
+
+    def toggle_automatic_indexing
+      result = ::SemanticIndexes::ToggleAutomaticIndexingService
+                 .new(user: current_user, model: @semantic_index)
+                 .call
+
+      if result.success?
+        state = @semantic_index.automatic_updates? ? :enabled : :disabled
+        flash[:notice] = t(".#{state}", title: @semantic_index.title)
       else
         flash[:error] = result.message
       end
