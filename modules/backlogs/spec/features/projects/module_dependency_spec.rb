@@ -104,7 +104,7 @@ RSpec.describe "Backlogs project module dependencies", :js do
       modules_settings_page.toggle_module("backlogs")
 
       modules_settings_page.expect_module_toggleable("board_view")
-      modules_settings_page.expect_no_flash
+      modules_settings_page.expect_no_flash(type: nil)
 
       expect(project.reload).not_to be_module_enabled("backlogs")
       expect(project).to be_module_enabled("board_view")
