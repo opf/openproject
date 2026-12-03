@@ -253,5 +253,30 @@ describe('Timeline attachment ownership', () => {
       m.controller.refreshView();
       await waitFor(() => expect(m.controller.viewParameters.dateDisplayEnd.isSameOrAfter(moment('2030-01-05'))).toBe(true));
     });
+
+    it('widens the start boundary for a finish-only baseline lying far in the past', async () => {
+      const m = mount();
+      // No startDate at all - only dueDate changed since the baseline, so startDate is
+      // absent from the sparse diff and the baseline bar fades towards it instead.
+      renderWorkPackageWithBaseline(m, { dueDate: '2025-01-05' });
+      await waitFor(() => expect(m.controller.workPackageCells('1')).toHaveLength(1));
+      expect(m.controller.viewParameters.dateDisplayStart.isAfter(moment('2025-06-01'))).toBe(true);
+
+      vi.spyOn(m.injector.get(WorkPackageViewBaselineService), 'isActive').mockReturnValue(true);
+      m.controller.refreshView();
+      await waitFor(() => expect(m.controller.viewParameters.dateDisplayStart.isSameOrBefore(moment('2025-01-05'))).toBe(true));
+    });
+
+    it('widens the end boundary for a start-only baseline lying far in the future', async () => {
+      const m = mount();
+      // No dueDate at all - only startDate changed since the baseline.
+      renderWorkPackageWithBaseline(m, { startDate: '2030-01-01' });
+      await waitFor(() => expect(m.controller.workPackageCells('1')).toHaveLength(1));
+      expect(m.controller.viewParameters.dateDisplayEnd.isBefore(moment('2029-01-01'))).toBe(true);
+
+      vi.spyOn(m.injector.get(WorkPackageViewBaselineService), 'isActive').mockReturnValue(true);
+      m.controller.refreshView();
+      await waitFor(() => expect(m.controller.viewParameters.dateDisplayEnd.isSameOrAfter(moment('2030-01-01'))).toBe(true));
+    });
   });
 });

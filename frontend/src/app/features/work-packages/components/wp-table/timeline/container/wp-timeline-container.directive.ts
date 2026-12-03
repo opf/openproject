@@ -530,12 +530,16 @@ export class WorkPackageTimelineTableController implements AfterViewInit, OnDest
       const baselineDueDate = baselineDue ? moment(baselineDue) : currentParams.now;
 
       // start date
+      // Both baseline dates are included here, not just baselineStartDate: a baseline with
+      // only a due date (no start) would otherwise only ever widen the end boundary, leaving
+      // a finish-only baseline far in the past unreachable by scrolling left.
       newParams.dateDisplayStart = moment.min(
         newParams.dateDisplayStart,
         currentParams.now,
         startDate,
         date,
         baselineStartDate,
+        baselineDueDate,
       ).clone(); // clone because currentParams.now should not be changed
 
       // finish date
@@ -544,6 +548,7 @@ export class WorkPackageTimelineTableController implements AfterViewInit, OnDest
         currentParams.now,
         dueDate,
         date,
+        baselineStartDate,
         baselineDueDate,
       ).clone(); // clone because currentParams.now should not be changed
     });
