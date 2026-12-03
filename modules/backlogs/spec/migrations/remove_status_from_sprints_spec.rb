@@ -93,6 +93,16 @@ RSpec.describe RemoveStatusFromSprints, type: :model do
                                                completed_at: Time.zone.parse("2026-03-01 18:00:00 UTC"))
   end
 
+  it "backfills started_at for a sprint with an unexpected status and only completed_at" do
+    completed_at = Time.zone.parse("2026-04-14 16:03:11 UTC")
+    id = insert_sprint(status: "invalid", completed_at:)
+    migrate
+
+    expect(Sprint.find(id)).to have_attributes(status: "completed",
+                                               started_at: Time.zone.parse("2026-01-01 08:00:00 UTC"),
+                                               completed_at:)
+  end
+
   it "keeps timestamps that are already set" do
     started_at = Time.zone.parse("2026-04-01 09:17:42 UTC")
     completed_at = Time.zone.parse("2026-04-14 16:03:11 UTC")

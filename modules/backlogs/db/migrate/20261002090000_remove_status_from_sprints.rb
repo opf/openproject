@@ -55,7 +55,7 @@ class RemoveStatusFromSprints < ActiveRecord::Migration[8.1]
     execute <<~SQL.squish
       UPDATE sprints
       SET started_at = COALESCE(start_date::timestamptz, created_at)
-      WHERE status IN ('active', 'completed')
+      WHERE (status IN ('active', 'completed') OR completed_at IS NOT NULL)
         AND started_at IS NULL
     SQL
 
