@@ -31,15 +31,16 @@ require "spec_helper"
 
 RSpec.describe Sprint do
   let(:project) { create(:project) }
-  let(:sprint_status) { :in_planning }
+  let(:started_at) { nil }
+  let(:completed_at) { nil }
 
   subject(:sprint) do
-    build(:sprint,
-          sprint_status,
-          name: "Sprint 1",
-          project:,
-          start_date: Time.zone.today,
-          finish_date: Time.zone.today + 14.days)
+    described_class.new(name: "Sprint 1",
+                        project:,
+                        start_date: Time.zone.today,
+                        finish_date: Time.zone.today + 14.days,
+                        started_at:,
+                        completed_at:)
   end
 
   describe "validations" do
@@ -59,7 +60,7 @@ RSpec.describe Sprint do
     end
 
     context "with active sprint validation" do
-      let(:sprint_status) { :active }
+      let(:started_at) { Time.zone.now }
 
       it { is_expected.to validate_presence_of(:start_date) }
       it { is_expected.to validate_presence_of(:finish_date) }
@@ -137,37 +138,49 @@ RSpec.describe Sprint do
   end
 
   describe "status derived from started_at and completed_at" do
-    shared_let(:in_planning_sprint) { create(:sprint) }
-    shared_let(:active_sprint) { create(:sprint, :active, started_at: 1.day.ago) }
-    shared_let(:completed_sprint) { create(:sprint, :completed, started_at: 2.days.ago, completed_at: 1.day.ago) }
-
     it "derives the status in memory" do
-      expect(in_planning_sprint.status).to eq("in_planning")
-      expect(active_sprint.status).to eq("active")
-      expect(completed_sprint.status).to eq("completed")
+      expect(described_class.new).to have_attributes(status: "in_planning")
+      expect(described_class.new(started_at: 1.day.ago)).to have_attributes(status: "active")
+      expect(described_class.new(started_at: 2.days.ago, completed_at: 1.day.ago)).to have_attributes(status: "completed")
     end
 
-    it "follows timestamp updates" do
-      in_planning_sprint.update!(started_at: Time.zone.now)
+    it "follows setting start timestamp" do
+      sprint = create(:sprint, :in_planning)
 
-      expect(in_planning_sprint.status).to eq("active")
+      expect { sprint.update!(started_at: Time.zone.now) }.to change(sprint, :status).from("in_planning").to("active")
     end
 
-    it "falls back to the earlier status when a timestamp is cleared" do
-      completed_sprint.completed_at = nil
+    it "follows setting completed timestamp" do
+      sprint = create(:sprint, :active)
 
-      expect(completed_sprint.status).to eq("active")
+      expect { sprint.update!(completed_at: Time.zone.now) }.to change(sprint, :status).from("active").to("completed")
+    end
+
+    it "follows clearing start timestamp" do
+      sprint = create(:sprint, :active)
+
+      expect { sprint.update!(started_at: nil) }.to change(sprint, :status).from("active").to("in_planning")
+    end
+
+    it "follows clearing completed timestamp" do
+      sprint = create(:sprint, :completed)
+
+      expect { sprint.update!(completed_at: nil) }.to change(sprint, :status).from("completed").to("active")
     end
 
     it "cannot have its status assigned" do
-      expect(in_planning_sprint).not_to respond_to(:status=)
+      expect(described_class.new).not_to respond_to(:status=)
     end
 
     it "scopes by the derived status" do
-      expect(described_class.in_planning).to contain_exactly(in_planning_sprint)
-      expect(described_class.active).to contain_exactly(active_sprint)
-      expect(described_class.completed).to contain_exactly(completed_sprint)
-      expect(described_class.not_completed).to contain_exactly(in_planning_sprint, active_sprint)
+      in_planning = create(:sprint)
+      active = create(:sprint, :active)
+      completed = create(:sprint, :completed)
+
+      expect(described_class.in_planning).to contain_exactly(in_planning)
+      expect(described_class.active).to contain_exactly(active)
+      expect(described_class.completed).to contain_exactly(completed)
+      expect(described_class.not_completed).to contain_exactly(in_planning, active)
     end
   end
 
