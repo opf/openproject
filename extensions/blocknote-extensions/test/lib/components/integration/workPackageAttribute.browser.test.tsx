@@ -283,7 +283,7 @@ describe('Work package attributes in a text selection', () => {
   it.each([
     ['the light DOM', async (options:Parameters<typeof renderEditor>[0]) => { renderEditor(options); return document.body; }],
     ['a shadow DOM', async (options:Parameters<typeof renderEditor>[0]) => (await renderEditorInShadowDom(options)).shadowRoot],
-  ])('outline inline chips while the selection covers them in %s', async (_, render) => {
+  ])('outline inline chips while the selection covers them in %s', { tags: ['webkit'] }, async (_, render) => {
     let editor:AnyEditor | undefined;
     const root = await render({
       onEditor: (instance) => { editor = instance; },

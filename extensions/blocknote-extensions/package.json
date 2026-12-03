@@ -53,7 +53,9 @@
     "lint": "eslint .",
     "test": "npm run test:unit && npm run test:browser",
     "test:unit": "vitest run",
-    "test:browser": "vitest run --config vitest.browser.config.ts",
+    "test:browser": "npm run test:browser:chromium && npm run test:browser:webkit",
+    "test:browser:chromium": "vitest run --config vitest.browser.config.ts --project chromium",
+    "test:browser:webkit": "vitest run --config vitest.browser.config.ts --project webkit --tags-filter webkit",
     "coverage": "vitest run --coverage",
     "changelog": "node scripts/changelog.ts",
     "preview": "vite preview"
