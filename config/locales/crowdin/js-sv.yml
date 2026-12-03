@@ -177,6 +177,10 @@ sv:
       remove_from_list: Ta bort kort från listan
     chart:
       axis_criteria: Axelkriterier
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Data för att visa grafen kunde inte laddas. De nödvändiga behörigheterna kan saknas.
       modal_title: Konfiguration av graf för arbetspaket
@@ -304,6 +308,7 @@ sv:
         only_start: Från %{from} i din lokala tid.
         two_values: "%{from}–%{to} i din lokala tid."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Avancerade inställningar
       load_error_message: Det uppstod ett fel vid inläsningen av formuläret
@@ -980,6 +985,7 @@ sv:
         edit: Massredigering
         move: Massändring av projekt
       button_clear: Rensa
+      button_edit_subject: Edit subject
       comment_added: Kommentaren lades till.
       comment_send_failed: Ett fel har inträffat. Kommentaren kunde inte läggas till.
       comment_updated: Kommentaren har uppdaterats.

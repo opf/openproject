@@ -45,7 +45,7 @@ pt-PT:
       end_time: Hora de fim
       start_time: Hora de início
       title: A sua exportação dos Relatórios de Custo XLS
-    invalid_filters: 'The export could not be generated: %{errors}'
+    invalid_filters: 'Não foi possível gerar a exportação: %{errors}'
     timesheet:
       button: Exportar registo horário em PDF
       overview_per_user_day: 'Visão geral: Horas por utilizador por dia'
@@ -54,11 +54,11 @@ pt-PT:
       time: Hora
       timesheet: Registo horário
       title: A sua exportação do registo horário em PDF
-  filter_error_invalid_date: "%{filter}: %{value} is not a valid date."
-  filter_error_invalid_integer: "%{filter}: %{value} is not a valid integer."
+  filter_error_invalid_date: "%{filter}: %{value} não é uma data válida."
+  filter_error_invalid_integer: "%{filter}: %{value} não é um número inteiro válido."
   filter_error_missing_values:
-    one: "%{filter} requires a value."
-    other: "%{filter} requires %{count} values."
+    one: "%{filter} requer um valor."
+    other: "%{filter} requer %{count} valores."
   information_restricted_depending_on_permission: Dependendo das suas permissões, esta página pode conter informações restritas.
   label_click_to_edit: Clique para editar.
   label_closed: fechado

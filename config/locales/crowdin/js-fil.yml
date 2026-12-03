@@ -177,6 +177,10 @@ fil:
       remove_from_list: Remove card from list
     chart:
       axis_criteria: Axis criteria
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: The data to display the graph could not be loaded. The necessary permissions may be lacking.
       modal_title: Work package graph configuration
@@ -304,6 +308,7 @@ fil:
         only_start: Mula sa %{from} sa iyong lokal na oras.
         two_values: "%{from} - %{to} sa iyong lokal na oras."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Naka-advance ang mga setting
       load_error_message: There was an error loading the form
@@ -980,6 +985,7 @@ fil:
         edit: I-edit ang bulk
         move: Bulk change of project
       button_clear: Linisin
+      button_edit_subject: Edit subject
       comment_added: Ang komento ay matagumpay naidagdag.
       comment_send_failed: Isang mali ang naganal. Hindi maaring magpasa ng komento.
       comment_updated: Ang komento ay matagumpay na i-update.

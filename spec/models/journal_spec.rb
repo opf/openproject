@@ -35,6 +35,13 @@ RSpec.describe Journal do
     let(:work_package) { create(:work_package, project:) }
     let(:model_instance) { create(:work_package_journal, journable: work_package, version: 2) }
 
+    let(:user_with_permission) do
+      create(:user,
+             member_with_permissions: {
+               project => %i[edit_own_work_package_comments edit_work_package_comments]
+             })
+    end
+
     describe "#attachments_visible?" do
       context "with a internal journal" do
         let(:internal_journal) { build_stubbed(:work_package_journal, journable: work_package, internal: true) }

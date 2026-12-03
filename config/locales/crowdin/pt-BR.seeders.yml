@@ -73,27 +73,27 @@ pt-BR:
           name: Função global padrão
       ai_text_actions:
         item_0:
-          label: Structure
+          label: Estruturar
         item_1:
-          label: Proofread
+          label: Revisar
         item_2:
-          label: Rewrite
+          label: Reescrever
         item_3:
-          label: Friendly
+          label: Amigável
         item_4:
           label: Profissional
         item_5:
-          label: Concise
+          label: Conciso
         item_6:
-          label: Summarize
+          label: Resumir
         item_7:
-          label: Key points
+          label: Pontos principais
         item_8:
           label: Lista
         item_9:
           label: Tabela
         item_10:
-          label: Suggest subject
+          label: Sugerir assunto
     standard:
       project_phases:
         item_0:
@@ -133,11 +133,11 @@ pt-BR:
           name: Garantia de qualidade
       labels:
         item_0:
-          name: Website
+          name: Site
         item_1:
           name: Marketing
         item_2:
-          name: Speakers
+          name: Palestrantes
         item_3:
           name: Segurança
         item_4:

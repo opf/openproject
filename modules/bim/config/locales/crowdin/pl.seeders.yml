@@ -61,7 +61,7 @@ pl:
         item_2:
           name: Menedżerowie BIM
         item_3:
-          name: BIM Modelers
+          name: Modelarze BIM
         item_4:
           name: Główni koordynatorzy BIM
         item_5:
@@ -498,17 +498,17 @@ pl:
               description: Ten typ jest hierarchicznie nadrzędny dla typów „Starcie” i „Żądanie”, w ten sposób reprezentuje ogólną notatkę.
               children:
                 item_0:
-                  subject: Modeling initial BIM model
+                  subject: Modelowanie początkowego modelu BIM
                   description: |-
-                    # Goal
+                    # Cel
 
-                    *   Modeling the initial BIM model
-                    *   Creating a BIM model for the whole project team
+                    *   Opracowanie początkowego modelu BIM
+                    *   Utworzenie modelu BIM dla całego zespołu projektowego
 
-                    # Description
+                    # Opis
 
-                    *   According to the gathered data from the customer, the initial model will be modeled
-                    *   The model shall be modeled according to the LOD Matrices and contain the information needed
+                    *   Model początkowy zostanie opracowany na podstawie danych zebranych od klienta
+                    *   Model należy opracować zgodnie z macierzami LOD i uwzględnić w nim niezbędne informacje
                     *   ...
                 item_1:
                   subject: Wstępne, wewnętrzne sprawdzenie i korekta modelu
@@ -525,23 +525,23 @@ pl:
                   subject: Przesyłanie początkowego modelu BIM
                   description: Ten typ jest hierarchicznie nadrzędny dla typów „Starcie” i „Żądanie”, w ten sposób reprezentuje ogólną notatkę.
             item_4:
-              subject: Modeling, first cycle
+              subject: Modelowanie, pierwszy cykl
               description: Ten typ jest hierarchicznie nadrzędny dla typów „Starcie” i „Żądanie”, w ten sposób reprezentuje ogólną notatkę.
               children:
                 item_0:
                   subject: Odwoływanie się do zewnętrznych modeli BIM
                   description: |-
-                    # Goal
+                    # Cel
 
-                    *   Having a foundation for developing the internal model/ offering answers
-                    *   Using the external model to develop the internal model
+                    *   Uzyskanie podstawy do opracowania modelu wewnętrznego i udzielania odpowiedzi
+                    *   Wykorzystanie modelu zewnętrznego do opracowania modelu wewnętrznego
 
-                    # Description
+                    # Opis
 
-                    *   The external model will be referenced in the BIM platform, thus used for modeling the internal model
+                    *   Model zewnętrzny zostanie podłączony na platformie BIM jako model referencyjny na potrzeby modelowania wewnętrznego
                     *   ...
                 item_1:
-                  subject: Modeling the BIM model
+                  subject: Modelowanie modelu BIM
                   description: |-
                     # Cel
 
@@ -589,19 +589,19 @@ pl:
                   subject: Kończenie koordynacji, pierwszy cykl
                   description: Ten typ jest hierarchicznie nadrzędny dla typów „Starcie” i „Żądanie”, w ten sposób reprezentuje ogólną notatkę.
             item_6:
-              subject: Modeling & coordinating, second cycle
+              subject: Modelowanie i koordynacja, drugi cykl
               description: "## Cel\r\n\r\n*   ...\r\n\r\n## Opis\r\n\r\n* \\  ..."
             item_7:
-              subject: Modeling & coordinating, ... cycle
+              subject: Modelowanie i koordynacja, ... cykl
               description: Ten typ jest hierarchicznie nadrzędny dla typów „Starcie” i „Żądanie”, w ten sposób reprezentuje ogólną notatkę.
             item_8:
-              subject: Modeling & coordinating, (n-th minus 1) cycle
+              subject: Modelowanie i koordynacja, cykl (n-ty minus 1)
               description: "## Cel\r\n\r\n*   ...\r\n\r\n## Opis\r\n\r\n* \\  ..."
             item_9:
-              subject: Modeling & coordinating n-th cycle
+              subject: Modelowanie i koordynacja, n-ty cykl
               description: Ten typ jest hierarchicznie nadrzędny dla typów „Starcie” i „Żądanie”, w ten sposób reprezentuje ogólną notatkę.
             item_10:
-              subject: Finishing modeling & coordinating, n-th cycle
+              subject: Zakończenie modelowania i koordynacji, n-ty cykl
               description: Ten typ jest hierarchicznie nadrzędny dla typów „Starcie” i „Żądanie”, w ten sposób reprezentuje ogólną notatkę.
             item_11:
               subject: Zastosuj model do fazy budowy

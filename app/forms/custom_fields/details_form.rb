@@ -199,7 +199,7 @@ module CustomFields
         )
       end
 
-      if show_project_specific_value_restriction_field?
+      if model.project_specific_values_supported?
         details_form.radio_button_group(
           name: :project_specific_value_restriction,
           label: label(:project_specific_value_restriction)
@@ -356,10 +356,6 @@ module CustomFields
       model.is_a?(WorkPackageCustomField)
     end
 
-    def show_project_specific_value_restriction_field?
-      model.is_a?(WorkPackageCustomField) && %w[list hierarchy weighted_item_list].include?(model.field_format)
-    end
-
     def project_specific_values_enterprise?
       EnterpriseToken.allows_to?(:project_specific_list_values)
     end
@@ -391,7 +387,7 @@ module CustomFields
     end
 
     def remaining_value_counts
-      return {} if model.new_record? || model.allow_additional_project_values?
+      return {} if model.new_record?
 
       @remaining_value_counts ||= model.project_value_counts
     end

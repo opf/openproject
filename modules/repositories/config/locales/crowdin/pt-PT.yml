@@ -3,8 +3,8 @@ pt-PT:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: Webhook user
-        url: GitLab URL
+        gitlab_user: Utilizador do webhook
+        url: URL do GitLab
         webhook_secret: Segredo do webhook
       repositories/provider:
         created_at: Criado
@@ -13,12 +13,12 @@ pt-PT:
       models: {}
     models:
       repositories/gitlab_provider:
-        one: GitLab provider
-        other: GitLab providers
+        one: Fornecedor do GitLab
+        other: Fornecedores do GitLab
       repositories/provider:
-        one: Repository provider
-        other: Repository providers
-  permission_show_repository_content: Show repository content
+        one: Fornecedor de repositório
+        other: Fornecedores de repositório
+  permission_show_repository_content: Mostrar conteúdo do repositório
   project_module_repositories: Repositórios
   repositories:
     admin:
@@ -26,76 +26,76 @@ pt-PT:
         save_and_continue: Guardar e continuar
       destroy_confirmation_dialog_component:
         delete_result:
-          branches_and_commits: All branches and commits received from this provider and their links to work packages.
-          issues: All issues received from this provider and their links to work packages.
-          merge_requests: All merge requests and pipelines received from this provider and their links to work packages.
-        description_html: 'The repository provider %{provider} will be deleted together with all data OpenProject received from it. This includes:'
-        heading: Permanently delete this repository provider?
-        title: Delete repository provider
+          branches_and_commits: Todos os ramos e commits recebidos deste fornecedor e as respetivas ligações a pacotes de trabalho.
+          issues: Todas as ocorrências recebidas deste fornecedor e as respetivas ligações a pacotes de trabalho.
+          merge_requests: Todos os pedidos de fusão e pipelines recebidos deste fornecedor e as respetivas ligações a pacotes de trabalho.
+        description_html: 'O fornecedor de repositório %{provider} será eliminado com todos os dados que o OpenProject recebeu do mesmo. Inclui:'
+        heading: Eliminar permanentemente este fornecedor de repositório?
+        title: Eliminar fornecedor de repositório
       gitlab_integration:
-        go_to_repositories: Go to Repositories
-        moved_notice: GitLab is now configured as a repository provider in the new Repositories section of the administration.
-      index_description: Connect repository providers to show issues, merge requests, branches and commits in the work packages they reference.
-      label_add_new: Add new repository provider
-      label_new_provider: New %{provider_type} provider
-      label_provider: Repository provider
+        go_to_repositories: Ir para Repositórios
+        moved_notice: O GitLab está agora configurado como fornecedor de repositório na nova secção Repositórios da administração.
+      index_description: Ligue fornecedores de repositório para mostrar ocorrências, pedidos de fusão, ramos e commits nos pacotes de trabalho a que fazem referência.
+      label_add_new: Adicionar novo fornecedor de repositório
+      label_new_provider: Novo fornecedor %{provider_type}
+      label_provider: Fornecedor de repositório
       menu: Repositórios
       open_provider: Aberta
       regenerate_webhook_secret_dialog_component:
-        confirm_button: Regenerate secret
-        description: The current webhook secret will stop working immediately. You have to enter the new secret in all webhooks of this provider.
-        heading: Regenerate the webhook secret?
-        title: Regenerate webhook secret
+        confirm_button: Regenerar segredo
+        description: O segredo atual do webhook deixará de funcionar imediatamente. Tem de introduzir o novo segredo em todos os webhooks deste fornecedor.
+        heading: Regenerar o segredo do webhook?
+        title: Regenerar segredo do webhook
       sections:
         general_information: Informação geral
         webhook: Webhook
       steps:
         general_information:
-          edit: Edit provider configuration
-          name_caption: Give the provider a name so that users can tell multiple providers apart.
-          title: Provider configuration
-          url_caption: The address of your GitLab instance, including the https://. Webhooks are accepted for all projects below this address.
+          edit: Editar configuração do fornecedor
+          name_caption: Dê um nome ao fornecedor para que os utilizadores consigam distinguir vários fornecedores.
+          title: Configuração do fornecedor
+          url_caption: O endereço da sua instância do GitLab, incluindo o https://. Os webhooks são aceites para todos os projetos abaixo deste endereço.
         webhook:
-          description_configured: The webhook secret is configured.
-          description_pending: No webhook secret is configured. Requests to the webhook are accepted without verification, which may allow unauthorized actors to forge events.
-          edit: Show webhook configuration
-          form_description: Create a webhook in your GitLab projects or groups with the following URL and secret token.
-          regenerate_secret: Regenerate secret
-          secret: Secret token
-          secret_caption: Copy this value into the "Secret token" field of the GitLab webhook.
-          title: Webhook configuration
+          description_configured: O segredo do webhook está configurado.
+          description_pending: Não está configurado nenhum segredo do webhook. Os pedidos ao webhook são aceites sem verificação, o que pode permitir que agentes não autorizados forjem eventos.
+          edit: Mostrar configuração do webhook
+          form_description: Crie um webhook nos seus projetos ou grupos do GitLab com o seguinte URL e token secreto.
+          regenerate_secret: Regenerar segredo
+          secret: Token secreto
+          secret_caption: Copie este valor para o campo "Token secreto" do webhook do GitLab.
+          title: Configuração do webhook
           url: URL
-          url_caption: Replace %{placeholder} with an API key of the webhook user.
+          url_caption: Substitua %{placeholder} por uma chave de API do utilizador do webhook.
         webhook_user:
-          caption: When set, webhook requests authenticated with any other user's API key are rejected.
-          description_any_user: Webhooks may be sent with the API key of any user.
-          description_pending: No webhook user has been chosen yet.
-          description_user: Webhooks have to be sent with an API key of %{name}.
-          edit: Edit webhook user
-          form_description: The OpenProject user whose API key authenticates webhook requests. This user also posts automated comments on work packages and needs permission to view and comment on them.
-          title: Webhook user
+          caption: Quando definido, os pedidos de webhook autenticados com a chave de API de qualquer outro utilizador são rejeitados.
+          description_any_user: Os webhooks podem ser enviados com a chave de API de qualquer utilizador.
+          description_pending: Ainda não foi escolhido nenhum utilizador do webhook.
+          description_user: Os webhooks têm de ser enviados com uma chave de API de %{name}.
+          edit: Editar utilizador do webhook
+          form_description: O utilizador do OpenProject cuja chave de API autentica os pedidos de webhook. Este utilizador também publica comentários automáticos em pacotes de trabalho e precisa de permissão para os ver e comentar.
+          title: Utilizador do webhook
       table:
-        blank_description: Add a repository provider to see its activity in work packages.
-        blank_title: No repository providers configured yet
+        blank_description: Adicione um fornecedor de repositório para ver a sua atividade em pacotes de trabalho.
+        blank_title: Ainda não há fornecedores de repositório configurados
         provider_type: Fornecedor
     branch_component:
-      copy_name: Copy branch name
-      create_merge_request: Create merge request
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+      copy_name: Copiar nome do ramo
+      create_merge_request: Criar pedido de fusão
+      updated_at: Atualizado a %{date_time}.
+      updated_by: Última atualização por %{name}.
     commit_component:
-      authored_at: Authored on %{date_time}.
-      copy_sha: Copy SHA to clipboard
-      created_by: Created by %{name}.
+      authored_at: 'Data de autoria: %{date_time}.'
+      copy_sha: Copiar SHA para a área de transferência
+      created_by: Criado por %{name}.
       empty_message: "<empty commit message>"
     git_snippets_dialog_component:
       branch_name: Nome do ramo
       commit_message: Mensagem de confirmação
-      copy_branch_name: Copy branch name
-      copy_commit_message: Copy commit message
-      copy_create_branch_command: Copy command to create a branch with empty commit
+      copy_branch_name: Copiar nome do ramo
+      copy_commit_message: Copiar mensagem de commit
+      copy_create_branch_command: Copiar comando para criar um ramo com commit em branco
       create_branch_with_empty_commit: Criar ramificação com a confirmação vazia
-      title: Git quick snippets
+      title: Snippets rápidos de Git
     gitlab:
       issue_closed_referenced_comment: "**Problema Fechado:** Problema %{issue_number} [%{issue_title}](%{issue_url}) para [%{repository}](%{repository_url}) foi fechado por [%{gitlab_user}](%{gitlab_user_url}).\n"
       issue_opened_referenced_comment: "**Problema Aberto:** Problema %{issue_number} [%{issue_title}](%{issue_url}) para [%{repository}](%{repository_url}) foi aberto por [%{gitlab_user}](%{gitlab_user_url}).\n"
@@ -109,56 +109,56 @@ pt-PT:
       note_issue_referenced_comment: "**Referenciado no Problema:** [%{gitlab_user}](%{gitlab_user_url}) referenciou este WP no Problema %{issue_number} [%{issue_title}](%{issue_url}) em [%{repository}](%{repository_url}): %{issue_note}\n"
       note_mr_commented_comment: "**Comentado em RM:** [%{gitlab_user}](%{gitlab_user_url}) comentou este WP no Pedido de Fusão %{mr_number} [%{mr_title}](%{mr_url}) em [%{repository}](%{repository_url}): %{mr_note}\n"
       note_mr_referenced_comment: "**Referenciado em MR:** [%{gitlab_user}](%{gitlab_user_url}) referenciou este WP no Pedido de Fusão %{mr_number} [%{mr_title}](%{mr_url}) em [%{repository}](%{repository_url}): %{mr_note}\n"
-      note_snippet_referenced_comment: "**Referenced in Snippet:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in Snippet %{snippet_number} [%{snippet_title}](%{snippet_url}) on [%{repository}](%{repository_url}): %{snippet_note} %{commit_note} %{commit_note}\n"
+      note_snippet_referenced_comment: "**Referenciado no fragmento:** [%{gitlab_user}](%{gitlab_user_url}) referenciou este PT no fragmento %{snippet_number} [%{snippet_title}](%{snippet_url}) em [%{repository}](%{repository_url}): %{snippet_note}\n"
       push_single_commit_comment_with_ref: "**Enviado em %{reference}:** [%{gitlab_user}](%{gitlab_user_url}) enviou [%{commit_number}](%{commit_url}) para [%{repository}](%{repository_url}) em %{commit_timestamp}: %{commit_note}\n"
     issue_component:
       states:
         closed: Fechada
         opened: Aberta
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+      updated_at: Atualizado a %{date_time}.
+      updated_by: Última atualização por %{name}.
     merge_request_component:
       pipeline_statuses:
-        canceled: Canceled
-        canceling: Canceling
+        canceled: Cancelado
+        canceling: A cancelar
         created: Criado
         failed: Falhou
         manual: Manual
         pending: Pendente
-        preparing: Preparing
+        preparing: A preparar
         running: Em execução
         scheduled: Agendada
         skipped: Ignorado
-        success: Success
-        waiting_for_callback: Waiting for callback
-        waiting_for_resource: Waiting for resource
+        success: Sucesso
+        waiting_for_callback: A aguardar callback
+        waiting_for_resource: A aguardar recurso
       states:
         closed: Fechada
         locked: Bloqueada
-        merged: Merged
+        merged: Fundido
         opened: Aberta
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+      updated_at: Atualizado a %{date_time}.
+      updated_by: Última atualização por %{name}.
     provider_types:
       gitlab:
         name: GitLab
     work_package_tab_component:
       blank_slates:
         branches:
-          description_html: Link a branch by naming the branch, so that it starts with %{code} or only %{identifier}.
-          title: No branches
+          description_html: Vincule um ramo dando-lhe um nome que comece por %{code} ou apenas %{identifier}.
+          title: Sem ramos
         commits:
-          description_html: Link a commit by adding the code %{code} or the URL %{url} to the commit message.
-          title: No commits
+          description_html: Vincule um commit adicionando o código %{code} ou o URL %{url} à mensagem de commit.
+          title: Sem commits
         issues:
-          description_html: Link an issue by adding the code %{code} to the title or description.
-          title: No issues
+          description_html: Vincule uma ocorrência adicionando o código %{code} ao título ou à descrição.
+          title: Sem ocorrências
         merge_requests:
-          description_html: Link a merge request by adding the code %{code} to the title or description.
-          title: No merge requests
-      branches: Branches
+          description_html: Vincule um pedido de fusão adicionando o código %{code} ao título ou à descrição.
+          title: Sem pedidos de fusão
+      branches: Ramos
       commits: Commits
-      description_html: Link an existing GitLab element by adding the code %{code} to the title or description.
+      description_html: Vincule um elemento existente do GitLab adicionando o código %{code} ao título ou à descrição.
       git_snippets: Fragmentos de código Git
       issues: Ocorrências
       merge_requests: Pedidos de fusão

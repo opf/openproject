@@ -108,6 +108,18 @@ RSpec.describe OpenProject::SCM::LocalPathValidator do
     context "with a relative path" do
       let(:value) { "relative/path/repo.git" }
 
+      it { is_expected.to eq(File.join(Dir.pwd, "relative/path/repo.git")) }
+    end
+
+    context "with an unknown scheme" do
+      let(:value) { "x:/srv/openproject/git/myproject.git" }
+
+      it { is_expected.to eq("/srv/openproject/git/myproject.git") }
+    end
+
+    context "with an svn tunnel URL" do
+      let(:value) { "svn+ssh://svn.example.org/srv/openproject/svn/myproject" }
+
       it { is_expected.to be_nil }
     end
 
@@ -202,6 +214,36 @@ RSpec.describe OpenProject::SCM::LocalPathValidator do
       let(:value) { "#{managed_git_root}-extra/repo.git" }
 
       it_behaves_like "allowed through"
+    end
+
+    context "with a relative path resolving into the checkout root" do
+      let(:checkout_root) { File.join(Dir.pwd, "repositories") }
+      let(:value) { "repositories/other-project/g" }
+
+      it_behaves_like "flagged as forbidden"
+    end
+
+    context "with an unknown scheme in front of a managed path" do
+      let(:value) { "x:#{managed_git_root}/other-project.git" }
+
+      it_behaves_like "flagged as forbidden"
+    end
+
+    context "with a path through a symlink to the managed root" do
+      let(:tmpdir) { Dir.mktmpdir }
+      let(:managed_git_root) { File.join(tmpdir, "git") }
+      let(:value) { File.join(tmpdir, "link", "other-project.git") }
+
+      before do
+        FileUtils.mkdir_p(managed_git_root)
+        File.symlink(managed_git_root, File.join(tmpdir, "link"))
+      end
+
+      after do
+        FileUtils.rm_rf(tmpdir)
+      end
+
+      it_behaves_like "flagged as forbidden"
     end
 
     context "when blank value" do

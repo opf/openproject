@@ -52,10 +52,10 @@ uk:
   documents:
     active_editors: Активні редактори
     active_editors_count:
-      one: "%{count} active editor"
-      few: "%{count} активних редактори"
-      many: "%{count} активних редактори"
-      other: "%{count} активного редактора"
+      one: "%{count} особа зараз редагує документ"
+      few: "%{count} особи зараз редагують документ"
+      many: "%{count} осіб зараз редагують документ"
+      other: "%{count} особи зараз редагує документ"
     admin:
       collaboration_settings:
         banner:
@@ -89,10 +89,10 @@ uk:
     button_add_type: Тип
     collaboration_token:
       errors:
-        collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
-        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
-        not_collaborative: The document does not support real-time collaboration.
+        collaboration_disabled: Спільну роботу в реальному часі не ввімкнено.
+        collaboration_token_not_allowed: Запити, автентифіковані за допомогою маркера спільної роботи, не можуть запитувати маркери спільної роботи.
+        invalid_previous_token: Попередній маркер спільної роботи недійсний, його вже відкликано або він не належить цьому документу й обліковому запису.
+        not_collaborative: Документ не підтримує спільну роботу в реальному часі.
     delete_dialog:
       confirmation_message_html: Це назавжди видалить цей документ та всі вкладені файли. Ви впевнені, що хочете зробити це?
       heading: Видалити цей документ?

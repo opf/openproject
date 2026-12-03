@@ -15,7 +15,7 @@
     dialog.with_additional_details do
       render(Primer::OpenProject::FlexLayout.new) do |flex|
         flex.with_row do
-          content_tag(:ul) do
+          content_tag(:ul, class: "pl-4") do
             safe_join(
               [
                 content_tag(:li, t("admin.llm_connections.disconnect.keeps_settings")),
