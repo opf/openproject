@@ -53,7 +53,7 @@ RSpec.describe "Projects module administration", :js do
     modules_settings_page.toggle_module("activity")
 
     modules_settings_page.expect_module_enabled("activity")
-    modules_settings_page.expect_no_flash
+    modules_settings_page.expect_no_flash(type: nil)
 
     expect(project.reload).to be_module_enabled("activity")
     expect(project).not_to be_module_enabled("calendar_view")
