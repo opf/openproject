@@ -32,6 +32,7 @@ require "carrierwave/storage/fog"
 
 class FogFileUploader < CarrierWave::Uploader::Base
   include FileUploader
+
   storage :fog
 
   # Delete cache and old rack file after store
@@ -80,14 +81,27 @@ class FogFileUploader < CarrierWave::Uploader::Base
     "uploads/#{model.class.to_s.underscore}/#{mounted_as}/#{model.id}"
   end
 
-  def remote_file
-    @remote_file || file
+  DOWNLOADS_KEY = :fog_file_uploader_downloads
+
+  def self.discard_downloads
+    ActiveSupport::IsolatedExecutionState.delete(DOWNLOADS_KEY)&.each(&:discard_download)
   end
 
+  ##
+  # Returns the file as a local File, or nil if there is no such file in the storage.
+  #
+  # A stored file is downloaded into a temporary directory under its original filename.
+  # The download is removed when the current request or job completes.
   def local_file
-    @remote_file ||= file
-    cache_stored_file!
-    super
+    return super if cached?
+
+    @download_path ||= download
+    File.open(@download_path, "rb") if @download_path
+  end
+
+  def discard_download
+    FileUtils.rm_rf(@download_dir) if @download_dir
+    @download_path = @download_dir = nil
   end
 
   ##
@@ -95,7 +109,7 @@ class FogFileUploader < CarrierWave::Uploader::Base
   #
   # @param output [IO] Stream to copy the file to
   def stream_to(output)
-    fog_directory_files.get(remote_file.path) do |chunk, _remaining_bytes, _total_bytes|
+    fog_directory_files.get(file.path) do |chunk, _remaining_bytes, _total_bytes|
       output.write(chunk)
     end
   end
@@ -127,7 +141,7 @@ class FogFileUploader < CarrierWave::Uploader::Base
     set_content_type!(url_options, options:)
     set_expires_at!(url_options, options:)
 
-    remote_file.url url_options
+    file.url url_options
   end
 
   ##
@@ -138,12 +152,42 @@ class FogFileUploader < CarrierWave::Uploader::Base
   #
   #   Excon::Errors::Forbidden: Expected(200) <=> Actual(403 Forbidden)
   def readable?
-    remote_file&.exists?
+    file&.exists?
   rescue Excon::Errors::Forbidden
     false
   end
 
   private
+
+  def download
+    return if file.nil?
+
+    path = create_download_path
+    stored_file = File.open(path, "wb") { |local| stream_to(local) }
+
+    if stored_file
+      path
+    else
+      discard_download
+      nil
+    end
+  end
+
+  # Named like a cache entry, so Attachment.clean_cached_files! also removes downloads
+  # that were made outside of a request or job and are thus never discarded.
+  def create_download_path
+    @download_dir = File.join(cache_dir, CarrierWave.generate_cache_id)
+    FileUtils.mkdir_p(@download_dir)
+    remember_download
+
+    File.join(@download_dir, File.basename(file.path))
+  end
+
+  def remember_download
+    return unless Rails.application.executor.active?
+
+    (ActiveSupport::IsolatedExecutionState[DOWNLOADS_KEY] ||= []) << self
+  end
 
   def fog_directory_files
     storage.connection.directories.new(key: fog_directory, public: fog_public).files

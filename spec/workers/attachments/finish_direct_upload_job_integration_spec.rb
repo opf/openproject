@@ -161,6 +161,34 @@ RSpec.describe Attachments::FinishDirectUploadJob, "integration", :with_direct_u
       expect(staged_direct_upload(pending_attachment)).to be_nil
     end
 
+    context "when the attachment is stored remotely" do
+      before do
+        allow(Attachment)
+          .to receive(:pending_direct_upload)
+          .and_return(FogAttachment.where(id: pending_attachment.id))
+      end
+
+      it "keeps the stored file and deletes the staged upload" do
+        Rails.application.executor.wrap { job.perform(pending_attachment.id) }
+
+        expect(FogAttachment.find(pending_attachment.id).file.file).to exist
+        expect(staged_direct_upload(pending_attachment)).to be_nil
+      end
+    end
+
+    context "with an isolated upload cache" do
+      let(:cache_dir) { Dir.mktmpdir }
+
+      before { allow(FogFileUploader).to receive(:cache_dir).and_return(cache_dir) }
+      after { FileUtils.rm_rf(cache_dir) }
+
+      it "leaves no copy of the upload in the cache" do
+        Rails.application.executor.wrap { job.perform(pending_attachment.id) }
+
+        expect(Dir.children(cache_dir)).to be_empty
+      end
+    end
+
     context "without a staged upload" do
       before do
         staged_direct_upload(pending_attachment).destroy
