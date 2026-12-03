@@ -42,10 +42,10 @@ See COPYRIGHT and LICENSE files for more details.
       </colgroup>
       <thead>
       <tr>
-        <%= render SortHeaderComponent.new(caption: t("activerecord.attributes.custom_value.value")) %>
-        <%= render SortHeaderComponent.new(caption: t("custom_fields.project_specific_values.label")) %>
-        <%= render SortHeaderComponent.new(caption: t(:label_default)) %>
-        <%= render SortHeaderComponent.new(caption: t(:button_sort)) %>
+        <%= render OpPrimer::SortHeaderComponent.new(caption: t("activerecord.attributes.custom_value.value")) %>
+        <%= render OpPrimer::SortHeaderComponent.new(caption: t("custom_fields.project_specific_values.label")) %>
+        <%= render OpPrimer::SortHeaderComponent.new(caption: t(:label_default)) %>
+        <%= render OpPrimer::SortHeaderComponent.new(caption: t(:button_sort)) %>
         <th style="max-width:200px;">
           <div class="generic-table--empty-header">
           </div>

@@ -65,9 +65,9 @@ module Components
 
     def expect_sort_header_column(text, present: true)
       if present
-        expect(page).to have_css("#result-table .generic-table--sort-header", text:)
+        expect(page.find_by_id("result-table")).to have_selector(:columnheader, text:)
       else
-        expect(page).to have_no_css("#result-table .generic-table--sort-header", text:)
+        expect(page.find_by_id("result-table")).to have_no_selector(:columnheader, text:)
       end
     end
 

@@ -3,10 +3,10 @@
     <table class="generic-table">
       <thead>
         <tr>
-          <%= render SortHeaderComponent.new(caption: "Favorite", icon_only: true) do %>
+          <%= render OpPrimer::SortHeaderComponent.new(caption: "Favorite", icon_only: true) do %>
             <%= render Primer::Beta::Octicon.new(icon: "star-fill", color: :subtle, "aria-label": "Favorite") %>
           <% end %>
-          <%= render SortHeaderComponent.new(caption: "Name", order: :desc) do %>
+          <%= render OpPrimer::SortHeaderComponent.new(caption: "Name", order: :desc) do %>
             <%= render Primer::Alpha::ActionMenu.new(menu_id: "sort-header-preview-menu") do |menu| %>
               <% menu.with_show_button(
                    scheme: :link,
