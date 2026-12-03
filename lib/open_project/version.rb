@@ -32,7 +32,7 @@ module OpenProject
   module VERSION # :nodoc:
     MAJOR = 18
     MINOR = 0
-    PATCH = 1
+    PATCH = 2
 
     class << self
       def revision
