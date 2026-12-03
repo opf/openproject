@@ -33,15 +33,12 @@ class Projects::Settings::ModulesController < Projects::SettingsController
   menu_item :settings_modules
 
   def toggle
-    previous_module_names = @project.enabled_module_names
-
     call = Projects::EnabledModulesService
              .new(model: @project, user: current_user)
              .call(enabled_modules: toggled_module_names)
 
     if call.success?
-      render_flash_message_via_turbo_stream(message: dependencies_enabled_message(previous_module_names),
-                                            scheme: :warning)
+      render_flash_message_via_turbo_stream(message: dependencies_enabled_message, scheme: :warning)
     else
       render_error_flash_message_via_turbo_stream(message: call.errors.full_messages.to_sentence)
     end
@@ -69,11 +66,15 @@ class Projects::Settings::ModulesController < Projects::SettingsController
 
   def toggled_on? = ActiveModel::Type::Boolean.new.cast(params[:value])
 
+  def enabled_module_names_added
+    @project.enabled_modules.select(&:previously_new_record?).map(&:name)
+  end
+
   # Enabling a module pulls in its dependencies, so name them rather than letting
   # other modules silently switch themselves on. The toggle itself is feedback enough
   # otherwise, so nothing is flashed when no dependency came along.
-  def dependencies_enabled_message(previous_module_names)
-    dependencies = @project.enabled_module_names - previous_module_names - [toggled_module_name]
+  def dependencies_enabled_message
+    dependencies = enabled_module_names_added - [toggled_module_name]
 
     return if dependencies.empty?
 
