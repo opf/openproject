@@ -1,0 +1,130 @@
+# frozen_string_literal: true
+
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
+require "rails_helper"
+
+RSpec.describe SortHeaderComponent, type: :component do
+  let(:arguments) { { caption: "Name" } }
+  let(:content) { nil }
+
+  subject(:rendered) do
+    if content
+      render_inline(described_class.new(**arguments)) { content }
+    else
+      render_inline(described_class.new(**arguments))
+    end
+    page
+  end
+
+  context "with a href" do
+    let(:arguments) do
+      { caption: "Name", href: "/projects?sort=name", link_arguments: { title: "Sort by name", data: { turbo_stream: true } } }
+    end
+
+    it "renders the sort link as the root element of the header" do
+      expect(rendered).to have_css(
+        "th > a.generic-table--sort-header-outer[href='/projects?sort=name']" \
+        "[rel='nofollow'][target='_top'][title='Sort by name'][data-turbo-stream='true']"
+      )
+      expect(rendered).to have_css("a > .generic-table--sort-header > span", exact_text: "Name", normalize_ws: true)
+      expect(rendered).to have_no_css("div.generic-table--sort-header-outer")
+    end
+  end
+
+  context "without a href" do
+    it "renders a static header" do
+      expect(rendered).to have_css("th > div.generic-table--sort-header-outer > .generic-table--sort-header > span",
+                                   exact_text: "Name", normalize_ws: true)
+      expect(rendered).to have_no_link
+    end
+  end
+
+  context "when not sorted by the column" do
+    it "renders neither a sort class nor a sort indicator" do
+      expect(rendered).to have_no_css(".sort")
+      expect(rendered).to have_no_css(".generic-table--sort-indicator")
+    end
+  end
+
+  %i[asc desc].each do |order|
+    context "when sorted #{order} by the column" do
+      let(:arguments) { { caption: "Name", href: "/projects", order: } }
+
+      it "adds the sort class and the sort indicator" do
+        expect(rendered).to have_css("span.sort.#{order}", text: "Name")
+        expect(rendered).to have_octicon(:"sort-#{order}")
+      end
+    end
+  end
+
+  context "with an order given as a string" do
+    let(:arguments) { { caption: "Name", order: "desc" } }
+
+    it "adds the sort class" do
+      expect(rendered).to have_css("span.sort.desc")
+    end
+  end
+
+  context "with an invalid order" do
+    let(:arguments) { { caption: "Name", order: :sideways } }
+
+    it "raises an error" do
+      expect { rendered }.to raise_error(ArgumentError)
+    end
+  end
+
+  context "with content" do
+    let(:arguments) { { caption: "Name", href: "/projects", order: :asc } }
+    let(:content) { "Custom content" }
+
+    it "renders the content in place of the caption and the sort indicator" do
+      expect(rendered).to have_css("span.sort.asc", exact_text: "Custom content", normalize_ws: true)
+      expect(rendered).to have_no_octicon(:"sort-asc")
+    end
+  end
+
+  context "with icon_only" do
+    let(:arguments) { { caption: "Favorite", icon_only: true } }
+
+    it "adds the icon only classes" do
+      expect(rendered).to have_css(".generic-table--sort-header-outer.generic-table--header_no-padding")
+      expect(rendered).to have_css(
+        ".generic-table--sort-header.generic-table--header_centered.generic-table--header_no-min-width"
+      )
+    end
+  end
+
+  context "with additional arguments" do
+    let(:arguments) { { caption: "Name", title: "Sort by name", "aria-label": "Name", class: "-max" } }
+
+    it "passes them to the th tag" do
+      expect(rendered).to have_css("th.-max[title='Sort by name'][aria-label='Name']")
+    end
+  end
+end

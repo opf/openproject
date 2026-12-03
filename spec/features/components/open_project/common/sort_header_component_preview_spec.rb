@@ -1,0 +1,55 @@
+# frozen_string_literal: true
+
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
+require "rails_helper"
+require Rails.root.join("lookbook/previews/open_project/common/sort_header_component_preview").to_s
+
+RSpec.describe OpenProject::Common::SortHeaderComponentPreview, :component_preview, :js do
+  it "renders sortable, sorted and static headers in the default preview" do
+    visit_preview(:default, from: described_class)
+
+    expect(page).to have_css("th > a.generic-table--sort-header-outer .sort.asc", text: "NAME")
+    expect(page).to have_css("th > a.generic-table--sort-header-outer", text: "STATUS")
+    expect(page).to have_css("th > div.generic-table--sort-header-outer", text: "DESCRIPTION")
+  end
+
+  it "renders the custom content in the with_custom_content preview" do
+    visit_preview(:with_custom_content, from: described_class)
+
+    expect(page).to have_css("th > div.generic-table--header_no-padding .octicon-star-fill")
+    expect(page).to have_button("Name")
+  end
+
+  it "renders the playground preview with the given params" do
+    visit_preview(:playground, from: described_class, params: { caption: "Version", sortable: false, order: :desc })
+
+    expect(page).to have_css("th > div.generic-table--sort-header-outer .sort.desc", text: "VERSION")
+    expect(page).to have_no_link
+  end
+end

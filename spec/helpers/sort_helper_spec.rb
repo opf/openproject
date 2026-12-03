@@ -145,16 +145,15 @@ RSpec.describe SortHelper do
     it "renders a th with a sort link" do
       expect(output).to be_html_eql(<<-HTML)
         <th title="Sort by &quot;Id&quot;" aria-label="Id">
-          <div class="generic-table--sort-header-outer">
+          <a class="generic-table--sort-header-outer"
+             href="/work_packages?sort=sort_criteria_params"
+             rel="nofollow"
+             target="_top"
+             title="Sort by &quot;Id&quot;">
             <div class="generic-table--sort-header">
-              <span>
-                <a href="/work_packages?sort=sort_criteria_params"
-                   rel="nofollow"
-                   target="_top"
-                   title="Sort by &quot;Id&quot;">Id</a>
-              </span>
+              <span>Id</span>
             </div>
-          </div>
+          </a>
         </th>
       HTML
     end
@@ -163,9 +162,9 @@ RSpec.describe SortHelper do
       let(:sort_key) { "id" }
 
       it "adds the sort class and the sort direction icon" do
-        header = Nokogiri::HTML(output).at_css("th[title='Ascending sorted by \"Id\"'] .generic-table--sort-header")
+        header = Nokogiri::HTML(output).at_css("th[title='Ascending sorted by \"Id\"'] > a.generic-table--sort-header-outer")
 
-        expect(header).to have_css("span.sort.asc a", text: "Id")
+        expect(header).to have_css("span.sort.asc", text: "Id")
         expect(header).to have_octicon(:"sort-asc")
       end
     end
@@ -175,9 +174,9 @@ RSpec.describe SortHelper do
       let(:sort_asc) { false }
 
       it "adds the sort class and the sort direction icon" do
-        header = Nokogiri::HTML(output).at_css("th[title='Descending sorted by \"Id\"'] .generic-table--sort-header")
+        header = Nokogiri::HTML(output).at_css("th[title='Descending sorted by \"Id\"'] > a.generic-table--sort-header-outer")
 
-        expect(header).to have_css("span.sort.desc a", text: "Id")
+        expect(header).to have_css("span.sort.desc", text: "Id")
         expect(header).to have_octicon(:"sort-desc")
       end
     end
@@ -199,16 +198,15 @@ RSpec.describe SortHelper do
         it "copies default ones to the link" do
           expect(output).to be_html_eql(<<-HTML)
             <th title="Sort by &quot;Id&quot;" aria-label="Id">
-              <div class="generic-table--sort-header-outer">
+              <a class="generic-table--sort-header-outer"
+                 href="/work_packages?columns=a%2Cb%2Cc&amp;expand=nope&amp;filters=xyz&amp;per_page=42&amp;sort=sort_criteria_params"
+                 rel="nofollow"
+                 target="_top"
+                 title="Sort by &quot;Id&quot;">
                 <div class="generic-table--sort-header">
-                  <span>
-                    <a href="/work_packages?columns=a%2Cb%2Cc&amp;expand=nope&amp;filters=xyz&amp;per_page=42&amp;sort=sort_criteria_params"
-                       rel="nofollow"
-                       target="_top"
-                       title="Sort by &quot;Id&quot;">Id</a>
-                  </span>
+                  <span>Id</span>
                 </div>
-              </div>
+              </a>
             </th>
           HTML
         end
@@ -220,16 +218,15 @@ RSpec.describe SortHelper do
         it "copies them to the link" do
           expect(output).to be_html_eql(<<-HTML)
             <th title="Sort by &quot;Id&quot;" aria-label="Id">
-              <div class="generic-table--sort-header-outer">
+              <a class="generic-table--sort-header-outer"
+                 href="/work_packages?baz=foo&amp;foo=bar&amp;sort=sort_criteria_params"
+                 rel="nofollow"
+                 target="_top"
+                 title="Sort by &quot;Id&quot;">
                 <div class="generic-table--sort-header">
-                  <span>
-                    <a href="/work_packages?baz=foo&amp;foo=bar&amp;sort=sort_criteria_params"
-                       rel="nofollow"
-                       target="_top"
-                       title="Sort by &quot;Id&quot;">Id</a>
-                  </span>
+                  <span>Id</span>
                 </div>
-              </div>
+              </a>
             </th>
           HTML
         end
@@ -242,19 +239,16 @@ RSpec.describe SortHelper do
       it "includes the passed data param in the link" do
         expect(output).to be_html_eql(<<~HTML)
           <th title="Sort by &quot;Id&quot;" aria-label="Id">
-            <div class="generic-table--sort-header-outer">
+            <a class="generic-table--sort-header-outer"
+               title="Sort by &quot;Id&quot;"
+               data-turbo-stream="true"
+               rel="nofollow"
+               target="_top"
+               href="/work_packages?sort=sort_criteria_params">
               <div class="generic-table--sort-header">
-                <span>
-                  <a title="Sort by &quot;Id&quot;"
-                     data-turbo-stream="true"
-                     rel="nofollow"
-                     target="_top"
-                     href="/work_packages?sort=sort_criteria_params">
-                    Id
-                  </a>
-                </span>
+                <span>Id</span>
               </div>
-            </div>
+            </a>
           </th>
         HTML
       end
