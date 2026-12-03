@@ -9,6 +9,7 @@ title: OpenProject Version 17 Release Notes
 
 | Version                       | Release date |
 |-------------------------------|--------------|
+| [OpenProject 17.9.10](17-9-10/) | 2026-12-03   |
 | [OpenProject 17.9.9](17-9-9/) | 2026-12-02   |
 | [OpenProject 17.9.8](17-9-8/) | 2026-11-19   |
 | [OpenProject 17.9.7](17-9-7/) | 2026-11-09   |
