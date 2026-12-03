@@ -43,8 +43,6 @@ module CustomField::OrderStatements
   # also grouped by, it has to be beyond any actual position, hence the largest bigint.
   UNAVAILABLE_VALUE_POSITION = (2**63) - 1
 
-  GROUPABLE_FIELD_FORMATS = %w[list date bool int float string link user version hierarchy weighted_item_list].freeze
-
   RECORD_FIELD_FORMATS = %w[user version].freeze
 
   # Returns the expression to use in ORDER BY clause to sort objects by their
@@ -72,13 +70,13 @@ module CustomField::OrderStatements
   def group_by_statement
     return unless can_be_used_for_grouping?
 
-    field_format.in?(RECORD_FIELD_FORMATS) ? "cf_order_#{id}.ids" : order_statement
+    order_statement
   end
 
   # Returns the expression to use in SELECT clause if it differs from one used
   # to group by
   def group_by_select_statement
-    return unless %w[list hierarchy weighted_item_list].include?(field_format)
+    return unless %w[list hierarchy weighted_item_list user version].include?(field_format)
 
     # MIN needed to not add this column to group by, ANY_VALUE can be used when
     # minimum required PostgreSQL becomes 16
@@ -95,7 +93,9 @@ module CustomField::OrderStatements
 
   private
 
-  def can_be_used_for_grouping? = field_format.in?(GROUPABLE_FIELD_FORMATS)
+  def can_be_used_for_grouping?
+    field_format.in?(%w[list date bool int float string link user version hierarchy weighted_item_list])
+  end
 
   # Template for all the join statements.
   #
@@ -160,7 +160,7 @@ module CustomField::OrderStatements
 
     join_for_order_sql(
       value: multi_value? ? "ARRAY_AGG(#{position} ORDER BY #{position})" : position,
-      add_select: "#{multi_value? ? "ARRAY_TO_STRING(ARRAY_AGG(#{value_id} ORDER BY #{position}), '.')" : value_id} ids",
+      add_select: ids_select(value_id, position),
       join: "INNER JOIN #{CustomOption.quoted_table_name} co ON co.id = cv.value::bigint",
       multi_value:
     )
@@ -173,7 +173,7 @@ module CustomField::OrderStatements
 
     join_for_order_sql(
       value: multi_value? ? "ARRAY_AGG(#{columns_array} ORDER BY #{columns_array})" : columns_array,
-      add_select: record_ids_select(columns_array),
+      add_select: ids_select("cv.value", columns_array),
       join: "INNER JOIN #{User.quoted_table_name} users_for_ordering ON users_for_ordering.id = cv.value::bigint",
       multi_value:
     )
@@ -184,16 +184,10 @@ module CustomField::OrderStatements
 
     join_for_order_sql(
       value: multi_value? ? "ARRAY_AGG(#{columns_array} ORDER BY #{columns_array})" : columns_array,
-      add_select: record_ids_select(columns_array),
+      add_select: ids_select("cv.value", columns_array),
       join: "INNER JOIN #{Version.quoted_table_name} versions_for_ordering ON versions_for_ordering.id = cv.value::bigint",
       multi_value:
     )
-  end
-
-  def record_ids_select(order)
-    ids = multi_value? ? "ARRAY_TO_STRING(ARRAY_AGG(cv.value ORDER BY #{order}), '.')" : "cv.value"
-
-    "#{ids} ids"
   end
 
   def join_for_order_by_hierarchy_sql
@@ -202,10 +196,16 @@ module CustomField::OrderStatements
 
     join_for_order_sql(
       value: multi_value? ? "ARRAY_AGG(#{position} ORDER BY #{position})" : position,
-      add_select: "#{multi_value? ? "ARRAY_TO_STRING(ARRAY_AGG(#{value_id} ORDER BY #{position}), '.')" : value_id} ids",
+      add_select: ids_select(value_id, position),
       join: "INNER JOIN #{CustomField::Hierarchy::Item.quoted_table_name} item ON item.id = cv.value::bigint",
       multi_value:
     )
+  end
+
+  def ids_select(value_id, order)
+    ids = multi_value? ? "ARRAY_TO_STRING(ARRAY_AGG(#{value_id} ORDER BY #{order}), '.')" : value_id
+
+    "#{ids} ids"
   end
 
   # Values not usable in the project of the customized work package sort and group together as a

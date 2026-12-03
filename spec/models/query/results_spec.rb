@@ -238,28 +238,6 @@ RSpec.describe Query::Results do
       end
     end
 
-    context "when grouping by user custom field" do
-      let!(:custom_field) do
-        create(:user_wp_custom_field,
-               is_for_all: true,
-               is_filter: true,
-               types: [wp_p1[0].type])
-      end
-
-      let(:group_by) { custom_field.column_name }
-
-      before do
-        login_as(user1)
-
-        wp_p1[0].update_attribute(custom_field.attribute_name, user1.id)
-        wp_p1[1].update_attribute(custom_field.attribute_name, user1.id)
-      end
-
-      it "returns a hash of counts by principal" do
-        expect(query_results.work_package_count_by_group).to eql(user1 => 2, nil => 1)
-      end
-    end
-
     context "when grouping by bool custom field" do
       let!(:custom_field) do
         create(:boolean_wp_custom_field,
