@@ -559,9 +559,18 @@ class MeetingAgendaItemsController < ApplicationController
   end
 
   def move_by_menu
-    destination = params[:type] == "to_backlog" ? @meeting.backlog : @meeting.sections.last
-    return update_agenda_item(meeting: @meeting, meeting_section: nil) if destination.nil?
+    to_backlog = params[:type] == "to_backlog"
+    destination = to_backlog ? @meeting.backlog : @meeting.sections.last
+    if destination.nil?
+      return ServiceResult.failure(message: I18n.t(:error_invalid_list_move_anchor)) if to_backlog
 
+      return update_agenda_item(meeting: @meeting, meeting_section: nil)
+    end
+
+    append_agenda_item(destination)
+  end
+
+  def append_agenda_item(destination)
     ::MeetingAgendaItems::DropService
       .new(user: current_user, meeting_agenda_item: @meeting_agenda_item, page_meeting: @meeting)
       .call(list_id: destination.id.to_s, prev_id: destination.agenda_items.last&.id.to_s)
