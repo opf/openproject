@@ -29,18 +29,16 @@
 # See docs/COPYRIGHT.rdoc for more details.
 #++
 
-module Repositories::Gitlab
-  module NotificationHandler
-    module Helper
-      include ::Repositories::WorkPackageMentions
+module Repositories
+  module NotificationHandlerHelper
+    include WorkPackageMentions
 
-      def wrap_payload(payload)
-        ::Repositories::WebhookPayload.new(payload)
-      end
+    def wrap_payload(payload)
+      WebhookPayload.new(payload)
+    end
 
-      def provider
-        @provider ||= ::Repositories::GitlabProvider.find(payload.repository_provider_id)
-      end
+    def provider
+      @provider ||= Provider.find(payload.repository_provider_id)
     end
   end
 end

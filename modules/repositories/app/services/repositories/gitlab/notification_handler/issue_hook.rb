@@ -34,7 +34,7 @@ module Repositories::Gitlab
     ##
     # Handles Gitlab issue notifications.
     class IssueHook
-      include Repositories::Gitlab::NotificationHandler::Helper
+      include Repositories::NotificationHandlerHelper
 
       KEY_ACTIONS = {
         "open" => "opened",
