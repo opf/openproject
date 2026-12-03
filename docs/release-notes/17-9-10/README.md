@@ -15,11 +15,6 @@ We released [OpenProject 17.9.10](https://community.openproject.org/versions/235
 This release includes an important fix for an issue that caused uploaded attachments to be deleted when using S3 or S3-compatible storage in combination with ClamAV virus scanning. Only Enterprise Corporate customers using this specific configuration are affected by this issue. We strongly recommend that affected customers update to OpenProject 17.9.10 or 18.0.1 as soon as possible.
 
 <!-- BEGIN SECURITY FIXES AUTOMATED SECTION -->
-## Security fixes
-
-This release contains 1 security fix (1 high). We strongly recommend that you update immediately.
-To give you time to update, we will publish the details 24 hours after this release.
-For more information, please see our [statement on security](https://www.openproject.org/docs/security-and-privacy/statement-on-security/).
 
 <!-- END SECURITY FIXES AUTOMATED SECTION -->
 <!--more-->
