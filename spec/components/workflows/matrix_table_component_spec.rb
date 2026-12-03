@@ -90,6 +90,14 @@ RSpec.describe Workflows::MatrixTableComponent, type: :component do
       expect(checkbox_for(old_status: status_a, new_status: status_a)["data-checkable-target"]).to be_nil
     end
 
+    it "says why on hover or keyboard focus" do
+      tooltip = rendered_component.css("tool-tip").find { it.text.strip == "Workflow’s default status transition is always on." }
+      anchor = rendered_component.at_css("##{tooltip['for']}")
+
+      expect(anchor["tabindex"]).to eq("0")
+      expect(anchor.at_css("input[type=checkbox]")).to eq(checkbox_for(old_status: status_a, new_status: status_a))
+    end
+
     it "leaves the other statuses' own transitions editable" do
       expect(checkbox_for(old_status: status_b, new_status: status_b)["disabled"]).to be_nil
     end

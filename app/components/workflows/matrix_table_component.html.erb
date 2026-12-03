@@ -164,10 +164,15 @@ See COPYRIGHT and LICENSE files for more details.
             <% statuses.each do |new_status| -%>
               <% indeterminate = indeterminate?(old_status, new_status) %>
               <% locked = locked?(old_status, new_status) %>
+              <% locked_anchor_id = "status_#{old_status.id}_#{new_status.id}_locked" if locked %>
               <td>
                 <%= hidden_field_tag "indeterminate_status[#{old_status.id}][#{new_status.id}]", "1" if indeterminate %>
                 <%=
-                  render(Primer::BaseComponent.new(tag: :div, display: :flex, align_items: :center, mx: 1)) do
+                  render(
+                    Primer::BaseComponent.new(
+                      tag: :div, display: :flex, align_items: :center, mx: 1, id: locked_anchor_id, tabindex: (0 if locked)
+                    )
+                  ) do
                     render(
                       Primer::Alpha::CheckBox.new(
                         scheme: :array,
@@ -188,6 +193,19 @@ See COPYRIGHT and LICENSE files for more details.
                     )
                   end
                 %>
+                <% if locked %>
+                  <%# A disabled checkbox can be neither focused nor hovered, so the tooltip hangs on its wrapper. %>
+                  <%=
+                    render(
+                      Primer::Alpha::Tooltip.new(
+                        for_id: locked_anchor_id,
+                        type: :description,
+                        text: t("workflows.form.matrix_default_transition_tooltip"),
+                        direction: :s
+                      )
+                    )
+                  %>
+                <% end %>
               </td>
             <% end -%>
           </tr>

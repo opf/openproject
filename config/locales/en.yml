@@ -8951,6 +8951,7 @@ en:
       matrix_check_uncheck_all_in_col_label_html: "Toggle transitions from all old statuses to <em>%{new_status}</em>"
       matrix_check_uncheck_all_in_row_label_html: "Toggle transitions from <em>%{old_status}</em> to all new statuses"
       matrix_checkbox_label: "Allow transition from %{old_status} to %{new_status}"
+      matrix_default_transition_tooltip: "Workflow’s default status transition is always on."
       matrix_uncheck_all_label: "Disallow all transitions"
       name:
         caption: "Pick a name that will let you identify this workflow later in other places."
