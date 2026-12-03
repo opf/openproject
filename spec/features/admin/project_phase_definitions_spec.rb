@@ -66,6 +66,7 @@ RSpec.describe "Projects phase definition settings", :js do
       definitions_page.visit!
 
       definitions_page.expect_listed(["Initiating", "Executing"])
+      expect(page).to have_heading "Phases", level: 3, count: 1
       expect(page).to be_axe_clean
     end
   end

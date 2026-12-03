@@ -85,11 +85,11 @@ RSpec.describe "Time entry activity", :js do
   end
 
   it "is accessible on the project settings page" do
-    activity = create(:time_entry_activity, name: "Development")
+    create(:time_entry_activity, name: "Development")
 
     visit project_settings_time_entry_activities_path(project)
 
-    expect(page).to have_test_selector("project-time-entry-activity-#{activity.id}")
+    expect(page).to have_heading "Time tracking activities", level: 3, count: 1
     expect(page).to be_axe_clean.within(".Box-header")
   end
 

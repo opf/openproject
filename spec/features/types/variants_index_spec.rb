@@ -52,7 +52,7 @@ RSpec.describe "Work package variants index", :js do
   it "is accessible" do
     visit types_path(expand: bug_type.id)
 
-    expect(page).to have_link(bug_type.name)
+    expect(page).to have_heading bug_type.name, level: 3, count: 1
     expect(page).to be_axe_clean
   end
 

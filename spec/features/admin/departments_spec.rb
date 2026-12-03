@@ -246,7 +246,7 @@ RSpec.describe "Departments admin",
     it "is accessible" do
       departments_page.visit!
 
-      departments_page.expect_organization_name("Acme Corp")
+      expect(page).to have_heading "Acme Corp", level: 3, count: 1
       expect(page).to be_axe_clean.within("#admin-departments-organization-name-component")
     end
 

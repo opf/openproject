@@ -60,7 +60,7 @@ RSpec.describe "Project settings work package types", :js do
   end
 
   it "is accessible" do
-    expect(page).to have_test_selector("project-types-row-#{design.id}")
+    expect(page).to have_heading epic.name, level: 3, count: 1
     expect(page).to be_axe_clean
   end
 

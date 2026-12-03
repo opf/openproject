@@ -78,6 +78,7 @@ RSpec.describe "Projects life cycle settings", :js do
                                             executing_stage => false,
                                             ready_to_close_gate => false,
                                             closing_stage => false)
+      expect(page).to have_heading "Phases", level: 3, count: 1
       expect(page).to be_axe_clean
     end
 

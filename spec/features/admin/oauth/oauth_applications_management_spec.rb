@@ -102,7 +102,8 @@ RSpec.describe "OAuth applications management", :js do
     it "is accessible" do
       visit oauth_applications_path
 
-      expect(page).to have_test_selector("op-admin-oauth--application", count: 1)
+      expect(page).to have_heading "Built-in OAuth applications", level: 3, count: 1
+      expect(page).to have_heading "Other OAuth applications", level: 3, count: 1
       expect(page).to be_axe_clean.within(".Box-header")
     end
 
