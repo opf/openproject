@@ -1814,6 +1814,8 @@ en:
             title: "Create 'JiraMember' project role"
           JiraCreateProjectTimeEntriesJob:
             title: "Create time entries for '%{jira_project_name}'"
+          JiraCreateProjectTypeVariantsJob:
+            title: "Create type variants for '%{jira_project_name}'"
           JiraCreateProjectVersionsJob:
             title: "Create versions for '%{jira_project_name}'"
           JiraCreateProjectWorkPackagesJob:
@@ -1828,8 +1830,6 @@ en:
             title: "Create types"
           JiraCreateUsersJob:
             title: "Create users"
-          JiraCreateWorkflowTransitionsJob:
-            title: "Create 'JiraMember' workflow transitions"
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: "Download work package attachments for '%{jira_project_name}'"
           JiraFetchCustomFieldJob:
@@ -2078,8 +2078,8 @@ en:
               rest_line_text: "Creating %{projects_number} more projects"
               title: "Create projects"
             "7":
-              rest_line_text: "Creating versions and sprints for %{projects_number} more projects"
-              title: "Create project versions and sprints"
+              rest_line_text: "Creating versions, sprints and type variants for %{projects_number} more projects"
+              title: "Create project versions, sprints and type variants"
             "8":
               rest_line_text: "Creating work packages for %{projects_number} more projects"
               title: "Create work packages"

@@ -41,7 +41,10 @@ module Import
       @jira_import = Import::JiraImport.find(jira_import_id)
 
       used_issue_types.each do |origin_id, name|
-        with_log_context(jira_object_id_or_name: name) { find_or_create_type(origin_id, name) }
+        with_log_context(jira_object_id_or_name: name) do
+          type = find_or_create_type(origin_id, name)
+          ensure_project_variants_allowed(type)
+        end
       end
     end
 
@@ -67,6 +70,12 @@ module Import
       raise service_call.message unless service_call.success?
 
       service_call.result
+    end
+
+    def ensure_project_variants_allowed(type)
+      return if type.allow_project_variants?
+
+      raise I18n.t("admin.jira.run.project_variants_not_allowed", type: type.name)
     end
   end
 end

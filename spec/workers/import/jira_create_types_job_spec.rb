@@ -86,5 +86,15 @@ RSpec.describe Import::JiraCreateTypesJob do
         expect(references.map { [it.op_leg, it.uses_existing] }).to eq([[existing_type, true]])
       end
     end
+
+    context "when the existing type does not allow project-specific variants" do
+      before { create(:type, name: "Bug", allow_project_variants: false) }
+
+      it "raises an error asking to allow them" do
+        expect { create_types }
+          .to raise_error('The type "Bug" does not allow project-specific variants. ' \
+                          "Allow them in the type's settings, then retry the import.")
+      end
+    end
   end
 end

@@ -289,57 +289,6 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
         end
       end
 
-      context "when another issue of the import shares the type, status and priority" do
-        before do
-          create(:jira_issue,
-                 jira_import:,
-                 origin_id: "10406",
-                 jira_project:,
-                 payload: jira_issue_payload.deep_dup.merge("id" => "10406", "key" => "#{jira_project_key}-1124"))
-        end
-
-        it "writes the type's workflow only for the first issue" do
-          allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_call_original
-
-          create_work_packages
-
-          expect(OpenProject::Mutex).to have_received(:with_advisory_lock_transaction)
-            .with(an_instance_of(Workflow)).once
-        end
-      end
-
-      context "when another job adds the status to the type's workflow first" do
-        let(:project) { Project.find_by!(identifier: jira_project_key) }
-        let(:type) { Type.find_by!(name: "Bug") }
-        let(:workflow) { create(:named_workflow) }
-        let(:status) { Status.find_by!(name: "In Progress") }
-        let(:variant) { create(:project_owned_type_variant, project:, type:, workflow:) }
-
-        before { create(:project_type, project:, type:, variant:) }
-
-        def add_status
-          create(:status_transition, type_variant: variant, role: Role.find_by!(name: "JiraMember"), old_status: status,
-                                     new_status: status)
-        end
-
-        def transitions
-          workflow.status_transitions.pluck(:role_id, :old_status_id, :new_status_id)
-        end
-
-        it "keeps the issue's status and leaves the workflow unchanged" do
-          transitions_from_other_job = nil
-          as_concurrent_job(Workflow) do
-            add_status
-            transitions_from_other_job = transitions
-          end
-
-          with_query_cache { create_work_packages }
-
-          expect(WorkPackage.last.status.name).to eq("In Progress")
-          expect(transitions).to eq(transitions_from_other_job)
-        end
-      end
-
       context "when the issue carries no updated timestamp" do
         let(:jira_issue_payload) { super().tap { |payload| payload["fields"].delete("updated") } }
 

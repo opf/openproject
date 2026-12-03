@@ -1338,6 +1338,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
                                      { "id" => "10013", "key" => "SECOND", "name" => "Second project" }])
       set_up_project_for_work_packages
       Import::JiraCreateProjectJob.perform_now(jira_import.id, second_jira_project.id)
+      Import::JiraCreateProjectTypeVariantsJob.perform_now(jira_import.id, second_jira_project.id)
     end
 
     def import_both_projects
