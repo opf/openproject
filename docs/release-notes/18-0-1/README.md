@@ -11,7 +11,11 @@ release_date: 2026-12-03
 Release date: 2026-12-03
 
 We released [OpenProject 18.0.1](https://community.openproject.org/versions/2358).
-The release contains several bug fixes and we recommend updating to the newest version.
+
+This release includes an important fix for an issue that caused uploaded attachments to be deleted when using S3 or S3-compatible storage in combination with ClamAV virus scanning. Only Enterprise Corporate customers using this specific configuration are affected by this issue. We strongly recommend that affected customers update to OpenProject 17.9.10 or 18.0.1 as soon as possible.
+
+The release contains a few additional bug fixes and we recommend updating to the newest version.
+
 Below you will find a complete list of all changes and bug fixes.
 <!-- BEGIN SECURITY FIXES AUTOMATED SECTION -->
 <!-- END SECURITY FIXES AUTOMATED SECTION -->
