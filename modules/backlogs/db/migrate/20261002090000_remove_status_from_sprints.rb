@@ -43,14 +43,7 @@ class RemoveStatusFromSprints < ActiveRecord::Migration[8.1]
 
     add_column :sprints, :status, :string, default: "in_planning", null: false
 
-    execute <<~SQL.squish
-      UPDATE sprints
-      SET status = CASE
-                     WHEN completed_at IS NOT NULL THEN 'completed'
-                     WHEN started_at IS NOT NULL THEN 'active'
-                     ELSE 'in_planning'
-                   END
-    SQL
+    backfill_status
   end
 
   private
@@ -84,6 +77,17 @@ class RemoveStatusFromSprints < ActiveRecord::Migration[8.1]
       SET started_at = NULL, completed_at = NULL
       WHERE status = 'in_planning'
         AND (started_at IS NOT NULL OR completed_at IS NOT NULL)
+    SQL
+  end
+
+  def backfill_status
+    execute <<~SQL.squish
+      UPDATE sprints
+      SET status = CASE
+                     WHEN completed_at IS NOT NULL THEN 'completed'
+                     WHEN started_at IS NOT NULL THEN 'active'
+                     ELSE 'in_planning'
+                   END
     SQL
   end
 end
