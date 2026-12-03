@@ -53,6 +53,10 @@ class MeetingSection < ApplicationRecord
     title.blank?
   end
 
+  def display_title
+    title.presence || I18n.t("meeting_section.untitled_title")
+  end
+
   def editable?
     !meeting&.closed?
   end
