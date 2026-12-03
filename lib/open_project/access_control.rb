@@ -194,8 +194,10 @@ module OpenProject
       # Maps each module onto those of the given modules that depend on it, directly or
       # transitively. Modules nothing depends on are absent from the map.
       def modules_required_by(names)
-        Array(names).each_with_object(Hash.new { |map, key| map[key] = [] }) do |name, map|
-          (modules_with_dependencies_appended([name]) - [name]).each { map[it] << name }
+        Array(names).map(&:to_s).each_with_object({}) do |name, map|
+          (modules_with_dependencies_appended([name]) - [name]).each do |dependency|
+            (map[dependency] ||= []) << name
+          end
         end
       end
 
