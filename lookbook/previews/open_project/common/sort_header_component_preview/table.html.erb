@@ -1,0 +1,20 @@
+<div class="generic-table--container">
+  <div class="generic-table--results-container">
+    <table class="generic-table">
+      <thead>
+        <tr>
+          <% headers.each do |header| %>
+            <%= render header %>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <% headers.each do |header| %>
+            <td><%= header.caption %> value</td>
+          <% end %>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

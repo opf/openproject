@@ -1,0 +1,13 @@
+<%= content_tag(:th, **th_arguments) do %>
+  <%= content_tag(outer_tag, **outer_arguments) do %>
+    <div class="<%= inner_class %>">
+      <%= content_tag(:span, class: sort_class) do %>
+        <% if content? %>
+          <%= content %>
+        <% else %>
+          <%= caption %><%= sort_indicator %>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

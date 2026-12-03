@@ -241,7 +241,7 @@ module Pages
     end
 
     def sort_by(column)
-      find(".generic-table--sort-header a", text: column.upcase).click
+      find("a.generic-table--sort-header-outer", text: column.upcase).click
     end
 
     def expect_sorted_by(column, desc: false)

@@ -101,8 +101,8 @@ RSpec.describe "Administrating memberships via the project settings", :js do
       expect(members_page.contents("status", raw: true)).to eq %w(invited active active)
 
       # Cannot sort by group, roles or status
-      expect(page).to have_no_css(".generic-table--sort-header a", text: "ROLES")
-      expect(page).to have_no_css(".generic-table--sort-header a", text: "GROUP")
+      expect(page).to have_no_css("a.generic-table--sort-header-outer", text: "ROLES")
+      expect(page).to have_no_css("a.generic-table--sort-header-outer", text: "GROUP")
     end
 
     it "navigating the menu" do
