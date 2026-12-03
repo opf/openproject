@@ -34,7 +34,7 @@ module Repositories::Gitlab
     ##
     # Handles Gitlab commit notifications.
     class PushHook
-      include Repositories::Gitlab::NotificationHandler::Helper
+      include Repositories::NotificationHandlerHelper
 
       def process(payload_params) # rubocop:disable Metrics/AbcSize
         @payload = wrap_payload(payload_params)

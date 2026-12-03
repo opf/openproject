@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -25,40 +27,27 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module OpenProject::GithubIntegration
+module Repositories::Github
   module NotificationHandler
-    ##
-    # Handles GitHub issue comment notifications.
     class CheckRun
-      include OpenProject::GithubIntegration::NotificationHandler::Helper
+      include Repositories::NotificationHandlerHelper
 
       def process(params)
-        @payload = wrap_payload(params)
-        return unless associated_with_pr?
+        payload = wrap_payload(params)
+        provider = Repositories::Provider.find(payload.repository_provider_id)
+        merge_requests = tracked_merge_requests(payload, provider)
+        return if merge_requests.empty?
 
-        pull_request = find_pull_request
-        return unless pull_request
-
-        OpenProject::GithubIntegration::Services::UpsertCheckRun.new.call(
-          payload.check_run.to_h,
-          pull_request:
-        )
+        Repositories::Github::UpsertPipelineService.new.call(payload.check_run, repository: payload.repository,
+                                                                                provider:, merge_requests:)
       end
 
       private
 
-      attr_reader :payload
-
-      def associated_with_pr?
-        payload.check_run.pull_requests?.present?
-      end
-
-      def find_pull_request
-        github_id = payload.check_run
-                           .pull_requests
-                           .first
-                           .fetch("id")
-        GithubPullRequest.find_by(github_id:)
+      # Check runs of pull requests from forks list no pull requests, so their pipelines are not tracked.
+      def tracked_merge_requests(payload, provider)
+        pull_request_ids = payload.check_run.pull_requests.map { it.id.to_s }
+        provider.merge_requests.where(external_id: pull_request_ids).to_a
       end
     end
   end

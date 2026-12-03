@@ -92,20 +92,6 @@ module OpenProject::GithubIntegration
            caption: :project_module_github
     end
 
-    initializer "github.register_hook" do
-      ::OpenProject::Webhooks.register_hook "github" do |hook, environment, params, user|
-        HookHandler.new.process(hook, environment, params, user)
-      end
-    end
-
-    initializer "github.subscribe_to_notifications" do |app|
-      app.config.after_initialize do
-        ::OpenProject::Notifications.subscribe("github.check_run") { |payload| NotificationHandler.check_run(payload) }
-        ::OpenProject::Notifications.subscribe("github.issue_comment") { |payload| NotificationHandler.issue_comment(payload) }
-        ::OpenProject::Notifications.subscribe("github.pull_request") { |payload| NotificationHandler.pull_request(payload) }
-      end
-    end
-
     extend_api_response(:v3, :root) do
       property :core_sha,
                exec_context: :decorator,
