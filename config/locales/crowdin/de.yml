@@ -5016,7 +5016,7 @@ de:
     title: Passwortänderung nicht möglich
   mail_subject_account_activation_request: Antrag auf %{value} Kontoaktivierung
   mail_subject_backup_ready: Ihr Backup steht bereit
-  mail_subject_backup_token_reset: Backup-Token zurücksetzen
+  mail_subject_backup_token_reset: Backup-Token zurückgesetzt
   mail_subject_incoming_email_error: Eine E-Mail, die Sie an OpenProject gesendet haben, konnte nicht verarbeitet werden
   mail_subject_lost_password: Ihr %{value} Kennwort
   mail_subject_register: Ihre %{value} Kontoaktivierung
