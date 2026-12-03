@@ -1671,6 +1671,7 @@ de:
         projects: Projekte
         server_url: Server-URL
       configuration:
+        edit: Edit configuration
         new: Neue Konfiguration
         title: Jira-Konfiguration
       connection_check:
@@ -1768,7 +1769,6 @@ de:
         history: Historie
         import_blocked_error: Ein anderer Jira-Importlauf wird gerade durchgeführt oder wartet auf die Überprüfung. Bitte schließen Sie ihn ab oder machen Sie ihn rückgängig, bevor Sie einen neuen Import starten.
         index:
-          button_edit_configuration: Konfiguration bearbeiten
           button_import_run: Importlauf
           description: Sie können bei jedem Importlauf verschiedene Datensätze importieren. Es ist möglich, einen Importlauf unmittelbar danach rückgängig zu machen, aber nicht nach dem Abschluss-Schritt.
         jobs:

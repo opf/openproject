@@ -1705,6 +1705,7 @@ hu:
         projects: Projektek
         server_url: Server URL
       configuration:
+        edit: Edit configuration
         new: New configuration
         title: Jira configuration
       connection_check:
@@ -1802,7 +1803,6 @@ hu:
         history: Előzmények
         import_blocked_error: Another Jira import run is currently in progress or awaiting review. Please complete or revert it before starting a new import.
         index:
-          button_edit_configuration: Konfiguráció szerkesztése
           button_import_run: Importálás futtatása
           description: Minden importálási művelet során különböző adatkészleteket importálhat. Az importálási műveletet közvetlenül azután visszavonhatja az ellenőrzési módban, de a véglegesítés után már nem.
         jobs:

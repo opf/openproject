@@ -1671,6 +1671,7 @@ pt-BR:
         projects: Projetos
         server_url: URL do servidor
       configuration:
+        edit: Edit configuration
         new: Nova configuração
         title: Configuração do Jira
       connection_check:
@@ -1768,7 +1769,6 @@ pt-BR:
         history: Histórico
         import_blocked_error: Outra execução de importação do Jira está em andamento ou aguardando revisão. Conclua ou reverta-a antes de iniciar uma nova importação.
         index:
-          button_edit_configuration: Editar configuração
           button_import_run: Execução de importação
           description: Você pode importar diferentes conjuntos de dados em cada execução de importação. É possível desfazer uma execução de importação imediatamente após o modo de revisão, mas não após a finalização.
         jobs:

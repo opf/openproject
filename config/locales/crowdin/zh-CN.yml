@@ -1561,6 +1561,7 @@ zh-CN:
         projects: 项目
         server_url: 服务器 URL
       configuration:
+        edit: Edit configuration
         new: 新配置
         title: Jira 配置
       connection_check:
@@ -1658,7 +1659,6 @@ zh-CN:
         history: 历史记录
         import_blocked_error: 另一个 Jira 导入运行当前正在执行或等待审核。请先完成或撤消当前运行，然后再开始新的导入。
         index:
-          button_edit_configuration: 编辑配置
           button_import_run: 导入运行
           description: 每次导入运行都可以导入不同的数据集。可以在审核模式后立即撤消导入运行，但不能在完成后撤消。
         jobs:

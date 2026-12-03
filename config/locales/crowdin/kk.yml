@@ -1671,6 +1671,7 @@ kk:
         projects: Projects
         server_url: Server URL
       configuration:
+        edit: Edit configuration
         new: New configuration
         title: Jira configuration
       connection_check:
@@ -1768,7 +1769,6 @@ kk:
         history: History
         import_blocked_error: Another Jira import run is currently in progress or awaiting review. Please complete or revert it before starting a new import.
         index:
-          button_edit_configuration: Edit configuration
           button_import_run: Import run
           description: You can import different sets of data with each import run. It is possible to undo an import run immediately after in review mode but not after finalizing.
         jobs:

@@ -1671,6 +1671,7 @@ da:
         projects: Projekter
         server_url: Serverens URL
       configuration:
+        edit: Edit configuration
         new: Ny konfiguration
         title: Jira-konfiguration
       connection_check:
@@ -1768,7 +1769,6 @@ da:
         history: Historik
         import_blocked_error: En anden importkørsel fra Jira er i gang eller venter på gennemsyn. Gør den færdig, eller tilbagefør den, før du starter en ny import.
         index:
-          button_edit_configuration: Rediger konfiguration
           button_import_run: Importkørsel
           description: Du kan importere forskellige datasæt i hver importkørsel. En importkørsel kan fortrydes, mens den er i gennemsyns-tilstand, men ikke efter at den er godkendt.
         jobs:

@@ -1671,6 +1671,7 @@ it:
         projects: Progetti
         server_url: URL del server
       configuration:
+        edit: Edit configuration
         new: Nuova configurazione
         title: Configurazione Jira
       connection_check:
@@ -1768,7 +1769,6 @@ it:
         history: Cronologia
         import_blocked_error: Un'altra importazione Jira è attualmente in corso o in attesa di revisione. Completala o annullala prima di iniziare una nuova importazione.
         index:
-          button_edit_configuration: Modifica configurazione
           button_import_run: Importa esecuzione
           description: È possibile importare diversi set di dati a ogni importazione. È possibile annullare un'importazione subito dopo in modalità di revisione, ma non dopo la finalizzazione.
         jobs:

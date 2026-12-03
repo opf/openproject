@@ -1671,6 +1671,7 @@ sv:
         projects: Projekt
         server_url: Server-URL
       configuration:
+        edit: Edit configuration
         new: Ny konfiguration
         title: Jira-konfiguration
       connection_check:
@@ -1768,7 +1769,6 @@ sv:
         history: Historik
         import_blocked_error: En annan Jira-importkörning pågår eller väntar på granskning. Slutför eller återställ den innan du startar en ny import.
         index:
-          button_edit_configuration: Redigera konfiguration
           button_import_run: Importkörning
           description: Du kan importera olika datauppsättningar vid varje importkörning. Det går att ångra en import direkt efteråt i granskningsläget, men inte efter att den har slutförts.
         jobs:

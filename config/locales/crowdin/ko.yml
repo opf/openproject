@@ -1561,6 +1561,7 @@ ko:
         projects: 프로젝트
         server_url: 서버 URL
       configuration:
+        edit: Edit configuration
         new: 새 구성
         title: Jira 구성
       connection_check:
@@ -1658,7 +1659,6 @@ ko:
         history: 기록
         import_blocked_error: 다른 Jira 가져오기 실행이 현재 진행 중이거나 검토를 기다리는 중입니다. 새 가져오기를 시작하기 전에 완료하거나 되돌리세요.
         index:
-          button_edit_configuration: 구성 편집
           button_import_run: 가져오기 실행
           description: 가져오기를 실행할 때마다 다른 데이터 세트를 가져올 수 있습니다. 검토 모드에서 가져오기 실행은 직후에 실행 취소할 수 있지만 마무리한 후에는 실행 취소할 수 없습니다.
         jobs:

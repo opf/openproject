@@ -1671,6 +1671,7 @@ fr:
         projects: Projets
         server_url: URL du serveur
       configuration:
+        edit: Edit configuration
         new: Nouvelle configuration
         title: Configuration de Jira
       connection_check:
@@ -1768,7 +1769,6 @@ fr:
         history: Historique
         import_blocked_error: Un autre cycle d'importation Jira est actuellement en cours ou en attente de révision. Veuillez le terminer ou l'annuler avant de commencer une nouvelle importation.
         index:
-          button_edit_configuration: Éditer la configuration
           button_import_run: Cycle d'importation
           description: Vous pouvez importer différents ensembles de données à chaque cycle d'importation. Il est possible d'annuler un cycle d'importation immédiatement après en mode révision, mais pas après la finalisation.
         jobs:

@@ -1893,6 +1893,7 @@ cs:
         projects: Projekty
         server_url: Server URL
       configuration:
+        edit: Edit configuration
         new: Nová konfigurace
         title: Konfigurace Jira
       connection_check:
@@ -1990,7 +1991,6 @@ cs:
         history: Historie
         import_blocked_error: Another Jira import run is currently in progress or awaiting review. Please complete or revert it before starting a new import.
         index:
-          button_edit_configuration: Upravit konfiguraci
           button_import_run: Běh importu
           description: You can import different sets of data with each import run. It is possible to undo an import run immediately after in review mode but not after finalizing.
         jobs:

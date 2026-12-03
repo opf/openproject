@@ -1895,6 +1895,7 @@ uk:
         projects: Проєкти
         server_url: URL-адреса сервера
       configuration:
+        edit: Edit configuration
         new: Нова конфігурація
         title: Конфігурація Jira
       connection_check:
@@ -1992,7 +1993,6 @@ uk:
         history: Історія
         import_blocked_error: Зараз виконується або очікує на перевірку ще один цикл імпорту Jira. Завершіть або скасуйте його, якщо потрібно почати новий імпорт.
         index:
-          button_edit_configuration: Змінити конфігурацію
           button_import_run: Цикл імпорту
           description: Ви можете переносити різні набори даних у різних циклах імпорту. Цикл імпорту можна скасувати відразу після виконання в режимі перевірки, але не після завершення.
         jobs:

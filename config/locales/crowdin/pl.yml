@@ -1891,6 +1891,7 @@ pl:
         projects: Projekty
         server_url: Adres URL serwera
       configuration:
+        edit: Edit configuration
         new: Nowa konfiguracja
         title: Konfiguracja usługi Jira
       connection_check:
@@ -1988,7 +1989,6 @@ pl:
         history: Historia
         import_blocked_error: Inne uruchomienie importu Jira jest obecnie w toku lub oczekuje na sprawdzenie. Przed rozpoczęciem nowego importu zakończ je lub cofnij.
         index:
-          button_edit_configuration: Edytuj konfigurację
           button_import_run: Uruchomienie importu
           description: Przy każdym uruchomieniu importu możesz importować różne zestawy danych. Cofnięcie uruchomionego importu możliwe jest natychmiast po przejściu z trybu przeglądu, ale nie po sfinalizowaniu importu.
         jobs:

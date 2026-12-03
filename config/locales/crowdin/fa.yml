@@ -1669,6 +1669,7 @@ fa:
         projects: پروژه‌ها
         server_url: نشانی سرور
       configuration:
+        edit: Edit configuration
         new: پیکربندی جدید
         title: پیکربندی Jira
       connection_check:
@@ -1766,7 +1767,6 @@ fa:
         history: تاریخچه
         import_blocked_error: یک اجرای Import دیگر از Jira هم‌اکنون در حال انجام یا منتظر بازبینی است. پیش از شروع Import جدید، آن را تکمیل یا برگردانید.
         index:
-          button_edit_configuration: ویرایش پیکربندی
           button_import_run: اجرای Import
           description: در هر اجرای Import می‌توانید مجموعه متفاوتی از داده‌ها را وارد کنید. لغو Import بلافاصله در حالت بازبینی ممکن است، اما پس از نهایی‌سازی دیگر ممکن نیست.
         jobs:
