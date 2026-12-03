@@ -70,7 +70,8 @@ export default class InternalCommentController extends BaseController {
     const mode = this.selectedMode;
     if (!mode) return;
 
-    this.setInternalStateWithPersistence(mode);
+    this.setInternalStateWithoutPersistence(mode);
+    this.persistInternalState(mode);
 
     if (this.isInternal(mode)) {
       void this.sanitizeInternalMentions();
@@ -128,11 +129,6 @@ export default class InternalCommentController extends BaseController {
     const buttonVisual = this.modeMenuTarget.querySelector('.Button-leadingVisual');
 
     if (icon && buttonVisual) buttonVisual.replaceChildren(icon.cloneNode(true));
-  }
-
-  private setInternalStateWithPersistence(mode:HTMLElement):void {
-    this.setInternalStateWithoutPersistence(mode);
-    this.persistInternalState(mode);
   }
 
   private toggleLearnMoreLink(isChecked:boolean):void {
