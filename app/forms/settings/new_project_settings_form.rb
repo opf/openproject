@@ -54,7 +54,6 @@ module Settings
             value: m.to_s,
             label: I18n.t("project_module_#{m}", default: m.to_s.humanize),
             checked: Setting.default_projects_modules.include?(m.to_s) || required_by.any?,
-            disabled: required_by.any?,
             caption: required_by_caption(required_by)
           )
         end

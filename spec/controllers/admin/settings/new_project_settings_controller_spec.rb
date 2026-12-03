@@ -41,11 +41,10 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
     render_views
 
     describe "default project modules" do
-      def module_check_box(name, checked: false, disabled: false)
+      def module_check_box(name, checked: false)
         [
           "input[@name='settings[default_projects_modules][]'][@value='#{name}']",
-          ("[@checked='checked']" if checked),
-          ("[@disabled='disabled']" if disabled)
+          ("[@checked='checked']" if checked)
         ].compact.join
       end
 
@@ -97,10 +96,18 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
           Setting.default_projects_modules = %w[backlogs]
         end
 
-        it "renders the dependency checked and locked" do
+        it "renders the dependency checked" do
           get "show", params: { tab: "settings" }
 
-          expect(response.body).to have_css module_check_box("board_view", checked: true, disabled: true)
+          expect(response.body).to have_css module_check_box("board_view", checked: true)
+        end
+
+        # A disabled check box is not submitted, which would drop the module from the setting
+        # as soon as the module requiring it is unchecked.
+        it "leaves the dependency submittable" do
+          get "show", params: { tab: "settings" }
+
+          expect(response.body).to have_no_css "#{module_check_box('board_view')}[@disabled]"
         end
 
         it "explains which module requires it" do
@@ -199,6 +206,32 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
         expect(response).to redirect_to action: "show", tab: "settings"
 
         expect(Setting.default_projects_modules).to eq(["activity", "wiki"])
+      end
+
+      it "keeps a required module when the module requiring it is unchecked" do
+        Setting.default_projects_modules = %w[activity gantt work_package_tracking]
+
+        patch "update",
+              params: {
+                tab: "settings",
+                settings: {
+                  default_projects_modules: %w[activity work_package_tracking]
+                }
+              }
+
+        expect(Setting.default_projects_modules).to contain_exactly("activity", "work_package_tracking")
+      end
+
+      it "restores a required module that was unchecked" do
+        patch "update",
+              params: {
+                tab: "settings",
+                settings: {
+                  default_projects_modules: %w[gantt]
+                }
+              }
+
+        expect(Setting.default_projects_modules).to contain_exactly("gantt", "work_package_tracking")
       end
 
       it "adds the dependencies of the selected modules" do
