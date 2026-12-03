@@ -59,6 +59,14 @@ RSpec.describe Sprint do
       expect(sprint).to be_valid
     end
 
+    it { is_expected.not_to validate_presence_of(:started_at) }
+
+    context "with completed_at set" do
+      let(:completed_at) { Time.zone.now }
+
+      it { is_expected.to validate_presence_of(:started_at) }
+    end
+
     context "with active sprint validation" do
       let(:started_at) { Time.zone.now }
 
