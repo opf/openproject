@@ -33,8 +33,13 @@ module Import
 
     def allow_all_status_transitions(role, workflow)
       Rails.logger.tagged("jira_object_type:workflow", "jira_object_id_or_name:#{workflow.name}") do
+        # Pass copies of the role and workflow to avoid reusing the objects the import keeps for a whole project
+        # (@project_role and the type's workflow), because BulkUpdateService attaches every transition it builds to them
+        # in memory. The import also adds members with that role, twice per work package, and saving a member makes
+        # Rails validate the role together with all those unsaved transitions, so the cost of every member would grow
+        # with each workflow update.
         call = Workflows::BulkUpdateService
-                 .new(role:, workflow:, tab: "always")
+                 .new(role: Role.find(role.id), workflow: Workflow.find(workflow.id), tab: "always")
                  .call(all_status_transitions)
         if call.failure?
           Rails.logger.error call.message
