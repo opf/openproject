@@ -71,11 +71,20 @@ module DemoData
     def with_references(str, tags: %w[query sprint wp project])
       return str if str.blank?
 
-      str.gsub(/##(?<tag>#{tags.join('|')})(?:\.(?<attribute>id|identifier))?:(?<reference>[a-z_0-9]+)/) do
-        match = Regexp.last_match
-        instance = seed_data.find_reference(match[:reference].to_sym)
-        match[:attribute] ? instance.public_send(match[:attribute]) : link(match[:tag], instance)
+      str.gsub(reference_pattern(tags)) do
+        tag, attribute, reference = Regexp.last_match.values_at(:tag, :attribute, :reference)
+        instance = seed_data.find_reference(reference.to_sym)
+
+        attribute ? instance.public_send(attribute) : link(tag, instance)
       end
+    end
+
+    def reference_pattern(tags)
+      /
+        \#\#(?<tag>#{Regexp.union(tags)})    # "##" and one of the allowed tags, e.g. "##wp" or "##query"
+        (?:\.(?<attribute>id|identifier))?   # optional attribute to output in place of a link, e.g. ".id"
+        :(?<reference>[a-z_0-9]+)            # name the object was stored under with store_reference, e.g. ":demo_project"
+      /x
     end
 
     ##

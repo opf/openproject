@@ -177,6 +177,10 @@ ro:
       remove_from_list: Alege intervalul din listă
     chart:
       axis_criteria: Primul criteriu de sortare
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Datele pentru afișarea graficului nu au putut fi încărcate. Este posibil să nu aveți permisiunile necesare.
       modal_title: pachet de lucru
@@ -304,6 +308,7 @@ ro:
         only_start: Începând cu %{from} ora locală.
         two_values: "%{from} - %{to} ora locală."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Setări avansate
       load_error_message: A apărut o eroare la încărcarea formularului
@@ -989,6 +994,7 @@ ro:
         edit: Editează mai multe elemente
         move: Modificare identificator proiect
       button_clear: Șterge
+      button_edit_subject: Edit subject
       comment_added: Comentariul a fost adăugat cu succes.
       comment_send_failed: A apărut o eroare. Comentariul nu a putut fi salvat.
       comment_updated: Comentariul a fost actualizat cu succes.

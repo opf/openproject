@@ -25,24 +25,24 @@ fr:
     backlogs:
       action_menu:
         menu_label:
-          one: Actions du paquet de travail
-          other: Actions for %{count} selected work packages
+          one: Actions du lot de travaux
+          other: Actions pour les %{count} lots de travaux sélectionnés
       announcements:
-        batch_too_large: Impossible de déplacer %{count} lots de travaux à la fois. Sélectionnez-en au maximum %{max}.
+        batch_too_large: Impossible de déplacer %{count} lots de travaux à la fois. Sélectionnez-en au maximum %{max}.
         fallback_item_label: Lot de travaux
         fallback_list_name: une autre liste
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving work packages.
+        menu_scope_changed: La sélection du menu a changé. Rouvrez le menu avant de déplacer des lots de travaux.
         move_failed_check_position: Échec du déplacement. Vérifiez la position actuelle du lot de travaux.
         move_failed_check_positions_batch:
           other: Échec du déplacement. Vérifiez les positions actuelles des lots de travaux.
         move_failed_rolled_back: Échec du déplacement. %{label} a retrouvé sa position précédente.
         move_failed_rolled_back_batch:
-          other: Échec du déplacement. %{count} lots de travaux ont retrouvé leurs positions précédentes.
+          other: Échec du déplacement. %{count} lots de travaux ont retrouvé leurs positions précédentes.
         moved: "%{label} déplacé à la position %{position} sur %{total}"
         moved_batch:
-          other: "%{count} lots de travaux déplacés aux positions %{first} à %{last} sur %{total}"
+          other: "%{count} lots de travaux déplacés aux positions %{first} à %{last} sur %{total}"
         moved_batch_to_list:
-          other: "%{count} lots de travaux déplacés vers %{list}, aux positions %{first} à %{last} sur %{total}"
+          other: "%{count} lots de travaux déplacés vers %{list}, aux positions %{first} à %{last} sur %{total}"
         moved_to_list: "%{label} déplacé vers %{list}, à la position %{position} sur %{total}"
       selection:
         card_state: Sélectionné
@@ -50,29 +50,40 @@ fr:
         not_selectable: Sélection inchangée. Ce lot de travaux n'est pas pris en compte dans l'ordre de cette liste.
         range_blocked: Sélection inchangée. Cette plage contient un lot de travaux qui n'est pas pris en compte dans l'ordre de cette liste.
         range_restarted:
-          one: Could not extend the range. %{count} work package selected.
-          other: Impossible d'étendre la plage. %{count} lots de travaux sélectionnés.
+          one: Impossible d'étendre la plage. %{count} lot de travaux sélectionné.
+          other: Impossible d'étendre la plage. %{count} lots de travaux sélectionnés.
         range_unavailable: Sélection inchangée. Dépliez cette liste pour sélectionner cette plage.
         selected:
-          one: "%{count} work package selected."
-          other: "%{count} lots de travaux sélectionnés."
+          one: "%{count} lot de travaux sélectionné."
+          other: "%{count} lots de travaux sélectionnés."
     burndown_chart:
-      chart_day: 'Day %{day}: %{values}'
       chart_label: Graphique burndown
-      chart_summary: 'Burndown chart data: %{days}.'
-      chart_value: "%{label}: %{value}"
     burnup_chart:
-      chart_day: 'Day %{day}: %{values}'
       chart_label: Graphique burnup
-      chart_summary: 'Burnup chart data: %{days}.'
-      chart_value: "%{label}: %{value}"
     created_resolved_chart:
+      chart_label: Graphique des éléments créés et résolus
       work_packages: Lots de travaux
     sprint_charts:
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: 'Données %{label} : %{from} – %{to}. %{values}.'
+      description_value: "%{label} : %{value}"
       non_working_day: Jour non travaillé
+      unit:
+        story_points: story points
+      value_with_unit:
+        story_points:
+          one: "%{value} story point"
+          other: "%{value} story points"
       y_axis_title:
         story_points: Story points
         time: Temps estimé
+    sprint_work_package_graph:
+      chart_label: Graphique des lots de travaux par statut
+      count_column: Lots de travaux
+      status_column: Statut
+    velocity_chart:
+      chart_label: Graphique de vélocité
+      sprint_column: Sprint
     work_packages:
       properties:
         storyPoints: Story points

@@ -177,6 +177,10 @@ ne:
       remove_from_list: सूचीबाट कार्ड हटाउनुहोस्
     chart:
       axis_criteria: Axis criteria
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: The data to display the graph could not be loaded. The necessary permissions may be lacking.
       modal_title: Work package graph configuration
@@ -304,6 +308,7 @@ ne:
         only_start: From %{from} in your local time.
         two_values: "%{from} - %{to} in your local time."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Advanced settings
       load_error_message: There was an error loading the form
@@ -980,6 +985,7 @@ ne:
         edit: Bulk edit
         move: Bulk change of project
       button_clear: Clear
+      button_edit_subject: Edit subject
       comment_added: The comment was successfully added.
       comment_send_failed: An error has occurred. Could not submit the comment.
       comment_updated: The comment was successfully updated.

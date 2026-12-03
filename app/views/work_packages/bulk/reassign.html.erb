@@ -33,7 +33,7 @@ See COPYRIGHT and LICENSE files for more details.
 
 <p class="bold"><%= t(:text_destroy_with_associated) %></p>
 
-<ul>
+<ul class="pl-4">
   <% associated.each do |ac| %>
     <li><%= ac.model_name.human %></li>
   <% end %>

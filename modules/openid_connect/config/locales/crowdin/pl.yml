@@ -54,7 +54,7 @@ pl:
         few: Tokeny OpenID Connect
         many: Tokeny OpenID Connect
         other: Tokeny OpenID Connect
-  logout_warning_link: 'You have been logged out. The contents of any form you submit may be lost. Please [log in](login).
+  logout_warning_link: 'Wylogowano Cię. Zawartość przesłanego formularza może zostać utracona. [Zaloguj się](login).
 
     '
   openid_connect:
@@ -85,7 +85,7 @@ pl:
       group_regexes: Jeden wzorzec wyrażenia regularnego w wierszu. Przeczytaj [dokumentację](docs_url), aby uzyskać więcej informacji na temat tego, jak to zrobić.
       group_regexes_detail_html: Opcjonalnie można zdefiniować wzorce za pomocą wyrażeń regularnych, aby dopasować nazwy grup z oświadczenia grup. Na przykład wprowadzenie wzorca takiego jak ^Level1/Level2/ <code>([\w/]+)$</code> wyodrębni grupę „Groupname/SubGroup” z odpowiedzi zawierającej ciąg „Level1/Level2/GroupName/SubGroup”. Jeśli żaden wzorzec nie pasuje, grupa jest ignorowana. Pozostaw puste, aby zsynchronizować wszystkie grupy przy użyciu pełnej nazwy grupy.
       group_regexes_testing: Kliknij przycisk „Testuj wzorzec”, aby przetestować wzorzec wyrażenia regularnego na przykładowych informacjach o użytkowniku OIDC.
-      group_sync: Automatically extract and synchronize group membership information from the identity provider.
+      group_sync: Automatycznie wyodrębniaj od dostawcy tożsamości informacje o członkostwie w grupach i synchronizuj je.
       groups_claim: Określ nazwę oświadczenia, które ma wskazywać nazwy grup, których użytkownik jest członkiem.
       limit_self_registration: Jeśli opcja jest włączona, użytkownicy mogą rejestrować się przy użyciu tego dostawcy tylko wtedy, gdy pozwala na to konfiguracja po stronie dostawcy.
       mapping_admin: 'Podaj w odpowiedzi userinfo niestandardowe mapowanie, które będzie stosowane do statusu administratora. Oczekuje ono zwrócenia atrybutu logicznego.
@@ -168,7 +168,7 @@ pl:
       delete_result_1: Usunięcie dostawcy z listy dostępnych dostawców.
       delete_result_direct: Ten dostawca jest oznaczony jako dostawca logowania bezpośredniego. Ustawienie zostanie usunięte, a użytkownicy nie będą już przekierowywani do dostawcy w celu zalogowania.
       delete_result_user_count:
-        one: "%{count} user is currently still using this provider. They will need to be re-invited or logging in with another provider."
+        one: "%{count} użytkownik nadal korzysta z tego dostawcy. Konieczne będzie ponowne zaproszenie lub zalogowanie się za pośrednictwem innego dostawcy."
         other: "%{count} użytkowników nadal korzysta z usług tego dostawcy. Będą oni musieli zostać ponownie zaproszeni lub zalogować się za pomocą innego dostawcy."
         zero: Żaden użytkownik nie korzysta obecnie z tego dostawcy. Nie są wymagane żadne dalsze działania.
       input_delete_confirmation_html: Wprowadź nazwę dostawcy %{name}, aby potwierdzić usunięcie.
