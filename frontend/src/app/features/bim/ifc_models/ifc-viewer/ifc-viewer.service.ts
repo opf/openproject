@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -41,7 +40,6 @@ import {
   IfcProjectDefinition,
 } from 'core-app/features/bim/ifc_models/pages/viewer/ifc-models-data.service';
 import { BcfViewpointData, CreateBcfViewpointData } from 'core-app/features/bim/bcf/api/bcf-api.model';
-import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import idFromLink from 'core-app/features/hal/helpers/id-from-link';
 import { getMetaContent } from 'core-app/core/setup/globals/global-helpers';
 
@@ -91,7 +89,11 @@ interface Controller {
 /**
  * Wrapping type from xeokit module. Can be removed after we get a real type package.
  */
-type XeokitBimViewer = Controller&{
+export type XeokitBimViewer = Controller&{
+  viewer:{
+    cameraControl:{ keyMap:Record<string, (number|number[])[]> },
+    scene:{ input:{ keyDown:readonly boolean[] } },
+  },
   loadProject:(projectId:string) => void,
   saveBCFViewpoint:(options:BCFCreationOptions) => unknown,
   loadBCFViewpoint:(bcfViewpoint:BcfViewpointData, options:BCFLoadOptions) => void,
@@ -206,6 +208,22 @@ export class IFCViewerService extends ViewerBridgeService {
     this.viewer?.setKeyboardEnabled(val);
   }
 
+  public handlesKey(event:KeyboardEvent):boolean {
+    const keyMap = this.viewer?.viewer.cameraControl.keyMap ?? {};
+    // xeokit's key map holds legacy key codes
+    return Object.values(keyMap).flat(2).includes(event.keyCode);
+  }
+
+  // xeokit only releases a key on a keyup at its keyboard events element; one that lands elsewhere
+  // leaves the key held, and a held key blocks every camera key.
+  public releaseHeldKeys(keyboardEventsElement:HTMLElement):void {
+    this.viewer?.viewer.scene.input.keyDown.forEach((down, keyCode) => {
+      if (down) {
+        keyboardEventsElement.dispatchEvent(new KeyboardEvent('keyup', { keyCode }));
+      }
+    });
+  }
+
   public getViewpoint$():Observable<CreateBcfViewpointData> {
     if (!this.viewer) {
       return of();
@@ -256,7 +274,7 @@ export class IFCViewerService extends ViewerBridgeService {
       //  no means of setting it from here. Hence we must make a hard transition to bcf details route of the
       //  current work package.
       window.location.href = this.pathHelper.bimDetailsPath(
-        idFromLink((workPackage.project as HalResource).href),
+        idFromLink(workPackage.project.href),
         workPackage.id || '',
         index,
       );

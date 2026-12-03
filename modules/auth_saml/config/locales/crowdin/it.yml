@@ -13,6 +13,7 @@ it:
         icon: Icona personalizzata
         identifier: Identificatore
         idp_cert: Certificato pubblico del fornitore di identità
+        idp_cert_fingerprint: Impronta digitale del certificato del provider di identità
         idp_entity_id: ID entità del provider di identità
         idp_slo_service_url: Endpoint di logout del fornitore di identità
         idp_sso_service_url: Endpoint di login del fornitore di identità
@@ -152,6 +153,9 @@ it:
       metadata_too_large: Il file dei metadati supera la dimensione massima consentita.
       success: La configurazione è stata aggiornata utilizzando i metadati del fornitore di identità.
     providers:
+      apply_metadata:
+        expired: Questa anteprima dei metadati è scaduta o non è valida. Aggiorna di nuovo i metadati per esaminare la configurazione più recente.
+        provider_changed: La configurazione del provider è cambiata da quando è stata generata questa anteprima. Aggiorna di nuovo i metadati per esaminare la configurazione più recente.
       attribute_mapping: Mappatura attributi
       attribute_mapping_text: 'I seguenti campi controllano quali attributi forniti dal fornitore di identità SAML vengono utilizzati per fornire attributi utente in OpenProject
 
@@ -171,9 +175,19 @@ it:
       label_uid: Id utente interno
       metadata:
         dialog: 'Questo è l''URL dove sono disponibili i metadati di OpenProject SAML. Usalo opzionalmente per configurare il tuo fornitore di identità:'
+      metadata_changes:
+        table_component:
+          current_value: Valore attuale
+          mobile_title: Modifiche ai metadati
+          new_value: Nuovo valore
       no_results_table: Nessun fornitore di identità SAML è stato ancora definito.
       notice_created: È stato creato con successo un nuovo provider di identità SAML.
       plural: Fornitori di identità SAML
+      refresh_metadata:
+        apply: Applica modifiche
+        description: Esamina la configurazione recuperata dal tuo provider di identità. Le modifiche vengono salvate solo quando le applichi.
+        no_changes: I metadati corrispondono alla configurazione attuale.
+        title: Esamina le modifiche ai metadati
       request_attributes:
         format: Formato dell'attributo
         legend: 'Questi attributi vengono aggiunti ai metadati XML SAML per indicare al fornitore di identità quali attributi OpenProject richiede. Potrebbe essere necessario configurare esplicitamente il tuo fornitore di identità per inviare questi attributi. Fai riferimento alla documentazione del tuo fornitore.
@@ -197,6 +211,10 @@ it:
         metadata_form_banner: 'La modifica dei metadati può sovrascrivere i valori esistenti in altre sezioni. '
         requested_attributes: Definisci l'insieme di attributi da richiedere nella richiesta SAML inviata al fornitore di identità.
       seeded_from_env: Questo fornitore è stato salvato dalla configurazione dell'ambiente. Non può essere modificato.
+      side_panel:
+        refresh_metadata_component:
+          button: Aggiorna i metadati
+          description: Puoi verificare se la configurazione recuperata dal tuo provider di identità è cambiata.
       singular: Fornitore di identità SAML
       upsell:
         description: Connetti OpenProject a un fornitore di identità SAML

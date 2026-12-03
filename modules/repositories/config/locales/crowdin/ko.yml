@@ -1,0 +1,163 @@
+---
+ko:
+  activerecord:
+    attributes:
+      repositories/gitlab_provider:
+        gitlab_user: 웹후크 사용자
+        url: GitLab URL
+        webhook_secret: Webhook 비밀번호
+      repositories/provider:
+        created_at: 생성됨
+        name: 이름
+    errors:
+      models: {}
+    models:
+      repositories/gitlab_provider:
+        other: GitLab 공급자
+      repositories/provider:
+        other: 저장소 공급자
+  permission_show_repository_content: 저장소 콘텐츠 표시
+  project_module_repositories: 리포지토리
+  repositories:
+    admin:
+      buttons:
+        save_and_continue: 저장 및 계속
+      destroy_confirmation_dialog_component:
+        delete_result:
+          branches_and_commits: 이 공급자로부터 받은 모든 브랜치와 커밋 및 작업 패키지에 대한 링크입니다.
+          issues: 이 공급자로부터 받은 모든 이슈 및 작업 패키지에 대한 링크입니다.
+          merge_requests: 이 공급자로부터 받은 모든 병합 요청과 파이프라인 및 작업 패키지에 대한 링크입니다.
+        description_html: '저장소 공급자 %{provider} 및 OpenProject가 해당 공급자로부터 받은 모든 데이터가 함께 삭제됩니다. 포함 항목은 다음과 같습니다:'
+        heading: 이 저장소 공급자를 영구적으로 삭제하시겠습니까?
+        title: 저장소 공급자 삭제
+      gitlab_integration:
+        go_to_repositories: 저장소로 이동
+        moved_notice: GitLab은 이제 관리의 새 저장소 섹션에서 저장소 공급자로 구성됩니다.
+      index_description: 저장소 공급자를 연결하여, 참조된 작업 패키지에 이슈, 병합 요청, 브랜치 및 커밋을 표시합니다.
+      label_add_new: 새 저장소 공급자 추가
+      label_new_provider: 새 %{provider_type} 공급자
+      label_provider: 저장소 공급자
+      menu: 리포지토리
+      open_provider: 열림
+      regenerate_webhook_secret_dialog_component:
+        confirm_button: 시크릿 재생성
+        description: 현재 웹후크 시크릿은 즉시 작동이 중지됩니다. 이 공급자의 모든 웹후크에 새 시크릿을 입력해야 합니다.
+        heading: 웹후크 시크릿을 재생성하시겠습니까?
+        title: 웹후크 시크릿 재생성
+      sections:
+        general_information: 일반 정보
+        webhook: Webhook
+      steps:
+        general_information:
+          edit: 공급자 구성 편집
+          name_caption: 사용자가 여러 공급자를 구분할 수 있도록 공급자 이름을 지정하세요.
+          title: 공급자 구성
+          url_caption: https://를 포함한 GitLab 인스턴스의 주소입니다. 이 주소 아래에 있는 모든 프로젝트에 대해 웹후크가 수락됩니다.
+        webhook:
+          description_configured: 웹후크 시크릿이 구성되었습니다.
+          description_pending: 웹후크 시크릿이 구성되지 않았습니다. 웹후크에 대한 요청이 검증 없이 수락되므로 권한이 없는 행위자가 이벤트를 위조할 수 있습니다.
+          edit: 웹후크 구성 보기
+          form_description: 다음 URL 및 시크릿 토큰을 사용하여 GitLab 프로젝트 또는 그룹에서 웹후크를 만드세요.
+          regenerate_secret: 시크릿 재생성
+          secret: 시크릿 토큰
+          secret_caption: GitLab 웹후크의 "시크릿 토큰" 필드에 이 값을 복사합니다.
+          title: 웹후크 구성
+          url: 주소
+          url_caption: "%{placeholder} 부분을 웹후크 사용자의 API 키로 대체하세요."
+        webhook_user:
+          caption: 이 옵션을 설정하면, 다른 사용자의 API 키로 인증된 웹후크 요청이 거부됩니다.
+          description_any_user: 모든 사용자의 API 키로 웹후크를 보낼 수 있습니다.
+          description_pending: 아직 웹후크 사용자가 선택되지 않았습니다.
+          description_user: "%{name}의 API 키로 웹후크를 보내야 합니다."
+          edit: 웹후크 사용자 편집
+          form_description: 웹후크 요청을 인증하는 데 API 키가 사용되는 OpenProject 사용자입니다. 이 사용자는 작업 패키지에 자동 댓글도 게시하므로 작업 패키지를 보고 댓글을 작성할 수 있는 권한이 필요합니다.
+          title: 웹후크 사용자
+      table:
+        blank_description: 저장소 공급자를 추가하여 작업 패키지에서 해당 활동을 확인하세요.
+        blank_title: 아직 구성된 저장소 공급자가 없습니다
+        provider_type: 공급자
+    branch_component:
+      copy_name: 브랜치 이름 복사
+      create_merge_request: 병합 요청 만들기
+      updated_at: "%{date_time} 에 수정됨."
+      updated_by: "%{name}에 의해 마지막으로 수정됨."
+    commit_component:
+      authored_at: "%{date_time} 에 작성됨."
+      copy_sha: SHA를 클립보드에 복사
+      created_by: "%{name}에 의해 생성됨."
+      empty_message: "<empty commit message>"
+    git_snippets_dialog_component:
+      branch_name: 브랜치 이름
+      commit_message: 커밋 메시지
+      copy_branch_name: 브랜치 이름 복사
+      copy_commit_message: 커밋 메시지 복사
+      copy_create_branch_command: 빈 커밋으로 브랜치를 생성하는 명령을 복사하세요
+      create_branch_with_empty_commit: 빈 커밋으로 브랜치 만들기
+      title: Git 빠른 스니펫
+    gitlab:
+      issue_closed_referenced_comment: "**이슈 닫힘:** [%{repository}](%{repository_url})에 대한 이슈 %{issue_number} [%{issue_title}](%{issue_url})이(가) [%{gitlab_user}](%{gitlab_user_url}) 님에 의해 닫혔습니다.\n"
+      issue_opened_referenced_comment: "**이슈 열림:** [%{repository}](%{repository_url})에 대한 이슈 %{issue_number} [%{issue_title}](%{issue_url})이(가) [%{gitlab_user}](%{gitlab_user_url}) 님에 의해 열렸습니다.\n"
+      issue_reopened_referenced_comment: "**이슈 다시 열림:** [%{repository}](%{repository_url})에 대한 이슈 %{issue_number} [%{issue_title}](%{issue_url})이(가) [%{gitlab_user}](%{gitlab_user_url}) 님에 의해 다시 열렸습니다.\n"
+      merge_request_closed_comment: "**MR 닫힘:** [%{repository}](%{repository_url})에 대한 병합 요청 %{mr_number} [%{mr_title}](%{mr_url})이(가) [%{gitlab_user}](%{gitlab_user_url}) 님에 의해 닫혔습니다.\n"
+      merge_request_merged_comment: "**MR 병합됨:** [%{repository}](%{repository_url})에 대한 병합 요청 %{mr_number} [%{mr_title}](%{mr_url})이(가) [%{gitlab_user}](%{gitlab_user_url}) 님에 의해 병합되었습니다.\n"
+      merge_request_opened_comment: "**MR 열림:** [%{repository}](%{repository_url})에 대한 병합 요청 %{mr_number} [%{mr_title}](%{mr_url})이(가) [%{gitlab_user}](%{gitlab_user_url}) 님에 의해 열렸습니다.\n"
+      merge_request_reopened_comment: "**MR 다시 열림:** [%{repository}](%{repository_url})에 대한 병합 요청 %{mr_number} [%{mr_title}](%{mr_url})이(가) [%{gitlab_user}](%{gitlab_user_url}) 님에 의해 다시 열렸습니다.\n"
+      note_commit_referenced_comment: "**커밋에서 참조됨:** [%{gitlab_user}](%{gitlab_user_url}) 님이 [%{repository}](%{repository_url})의 커밋 메모 [%{commit_id}](%{commit_url})에서 이 WP를 참조했습니다: %{commit_note}\n"
+      note_issue_commented_comment: "**이슈에서 코멘트 작성됨:** [%{gitlab_user}](%{gitlab_user_url}) 님이 [%{repository}](%{repository_url})의 이슈 %{issue_number} [%{issue_title}](%{issue_url})에서 이 WP에 대해 코멘트를 작성했습니다: %{issue_note}\n"
+      note_issue_referenced_comment: "**이슈에서 참조됨:** [%{gitlab_user}](%{gitlab_user_url}) 님이 [%{repository}](%{repository_url})의 이슈 %{issue_number} [%{issue_title}](%{issue_url})에서 이 WP를 참조했습니다: %{issue_note}\n"
+      note_mr_commented_comment: "**MR에서 코멘트 작성됨:** [%{gitlab_user}](%{gitlab_user_url}) 님이 [%{repository}](%{repository_url})의 병합 요청 %{mr_number} [%{mr_title}](%{mr_url})에서 이 WP에 대해 코멘트를 작성했습니다: %{mr_note}\n"
+      note_mr_referenced_comment: "**MR에서 참조됨:** [%{gitlab_user}](%{gitlab_user_url}) 님이 [%{repository}](%{repository_url})의 병합 요청 %{mr_number} [%{mr_title}](%{mr_url})에서 이 WP를 참조했습니다: %{mr_note}\n"
+      note_snippet_referenced_comment: "**스니펫에서 참조됨:** [%{gitlab_user}](%{gitlab_user_url}) 사용자가 [%{repository}](%{repository_url}) 저장소의 스니펫 %{snippet_number} [%{snippet_title}](%{snippet_url})에서 이 작업 패키지를 참조했습니다: %{snippet_note}\n"
+      push_single_commit_comment_with_ref: "**%{reference}에서 푸시됨:** [%{gitlab_user}](%{gitlab_user_url}) 님이 [%{commit_number}](%{commit_url})을(를) %{commit_timestamp}, [%{repository}](%{repository_url})에 푸시했습니다: %{commit_note}\n"
+    issue_component:
+      states:
+        closed: 닫음
+        opened: 열림
+      updated_at: "%{date_time} 에 수정됨."
+      updated_by: "%{name}에 의해 마지막으로 수정됨."
+    merge_request_component:
+      pipeline_statuses:
+        canceled: 취소됨
+        canceling: 취소 중
+        created: 생성됨
+        failed: 실패
+        manual: 수동
+        pending: 대기 중
+        preparing: 준비 중
+        running: 실행 중
+        scheduled: 예약됨
+        skipped: 건너뜀
+        success: 성공
+        waiting_for_callback: 콜백 대기 중
+        waiting_for_resource: 리소스 대기 중
+      states:
+        closed: 닫음
+        locked: 잠김
+        merged: 병합 됨
+        opened: 열림
+      updated_at: "%{date_time} 에 수정됨."
+      updated_by: "%{name}에 의해 마지막으로 수정됨."
+    provider_types:
+      gitlab:
+        name: GitLab
+    work_package_tab_component:
+      blank_slates:
+        branches:
+          description_html: 브랜치 이름을 %{code}(으)로 시작하거나 %{identifier}만 포함하도록 지정하여 브랜치를 연결하세요.
+          title: 브랜치 없음
+        commits:
+          description_html: 커밋 메시지에 %{code} 코드 또는 %{url} URL을 추가하여 커밋을 연결하세요.
+          title: 커밋 없음
+        issues:
+          description_html: 제목이나 설명에 %{code} 코드를 추가하여 이슈를 연결하세요.
+          title: 이슈 없음
+        merge_requests:
+          description_html: 제목이나 설명에 코드 %{code} 값을 추가하여 병합 요청을 연결하세요.
+          title: 병합 요청 없음
+      branches: 브랜치
+      commits: 커밋
+      description_html: 제목이나 설명에 %{code} 코드를 추가하여 기존 GitLab 요소를 연결하세요.
+      git_snippets: Git 코드 조각
+      issues: 이슈
+      merge_requests: 병합 요청
+      snippets_button_label: Git 코드 조각

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -66,7 +65,7 @@ RSpec.describe Sprints::Scopes::ForProject do
         end
 
         context "when the cross-project sprint is completed" do
-          let!(:completed_sprint) { create(:sprint, project: other_project, status: "completed") }
+          let!(:completed_sprint) { create(:sprint, :completed, project: other_project) }
           let!(:work_package) { create(:work_package, project:, sprint: completed_sprint) }
 
           it "returns the completed sprint among the sprints" do

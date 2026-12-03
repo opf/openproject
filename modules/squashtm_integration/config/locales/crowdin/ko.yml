@@ -1,0 +1,172 @@
+---
+ko:
+  activerecord:
+    attributes:
+      squashtm_integration/project_link:
+        project: 프로젝트
+        squashtm_project: SquashTM 프로젝트
+      squashtm_integration/server:
+        api_token: API 토큰
+        base_url: SquashTM URL
+      squashtm_integration/work_package_link:
+        squashtm_requirement: SquashTM 요구사항
+        work_package: 작업 패키지
+    errors:
+      models:
+        squashtm_integration/project_link:
+          attributes:
+            base:
+              project_already_linked: 프로젝트가 이미 SquashTM 프로젝트에 연결되어 있습니다.
+              squashtm_project_not_found: SquashTM 프로젝트 %{squashtm_project_id}이(가) 존재하지 않거나 OpenProject에서 사용하는 SquashTM 계정에 표시되지 않습니다.
+              squashtm_project_unavailable: SquashTM 서버에 연결할 수 없으므로 SquashTM 프로젝트 %{squashtm_project_id}을(를) 확인할 수 없습니다. 나중에 다시 시도해 주세요.
+              squashtm_server_not_configured: 구성된 SquashTM 서버가 없습니다. 인스턴스 관리자에게 문의하세요.
+              work_packages_linked:
+                other: 아직 SquashTM 요구사항에 연결된 작업 패키지 %{count}개가 있습니다. 프로젝트를 연결 해제하려면 해당 연결을 제거하세요.
+        squashtm_integration/server:
+          attributes:
+            base:
+              api_token_rejected: SquashTM 서버에서 API 토큰을 거부했습니다.
+              base_url_cannot_be_connected_to: "%{url}의 SquashTM 서버에 연결할 수 없습니다. 서버가 실행 중이며 OpenProject에서 연결 가능한지 확인하세요."
+              base_url_invalid: SquashTM URL(%{url})은 올바른 URL이 아닙니다.
+              base_url_not_squashtm: "%{url}의 서버가 SquashTM 서버처럼 응답하지 않았습니다. URL에 SquashTM 컨텍스트 경로(예: https://squashtm.example.com/squash)가 포함되어 있는지 확인하세요."
+              base_url_request_timed_out: "%{url}의 SquashTM 서버가 제시간에 응답하지 않았습니다. 서버에 연결할 수 있고 과부하 상태가 아닌지 확인하세요."
+              base_url_server_error: "%{url}의 SquashTM 서버에서 오류(HTTP %{status})를 반환했습니다. 이 서버가 실행 중이고 정상 상태인지 확인하세요."
+              base_url_ssl_error: 보안 연결을 통해 %{url}의 SquashTM 서버에 연결할 수 없습니다. TLS 인증서를 확인하세요.
+              base_url_ssrf_filtered: SquashTM URL(%{url})이 차단된 주소로 연결됩니다. 서버가 내부 네트워크에서 실행되는 경우 %{env_name} 환경 변수를 통해 해당 IP를 허용하세요.
+              singleton: SquashTM 서버는 하나만 구성할 수 있습니다.
+              squashtm_version_unsupported: SquashTM 서버 버전은 %{version}이지만 %{minimum} 이상의 버전이 필요합니다.
+        squashtm_integration/work_package_link:
+          attributes:
+            base:
+              squashtm_project_not_linked: 이 프로젝트는 SquashTM 프로젝트에 연결되어 있지 않습니다.
+              squashtm_requirement_not_found: SquashTM 요구사항 %{squashtm_requirement_id}이(가) 존재하지 않거나 OpenProject에서 사용하는 SquashTM 계정에 표시되지 않습니다.
+              squashtm_requirement_not_in_linked_project: SquashTM 요구사항 %{squashtm_requirement_id}은(는) 이 프로젝트에 연결된 SquashTM 프로젝트에 속해 있지 않습니다.
+              squashtm_requirement_unavailable: SquashTM 서버에 연결할 수 없으므로 SquashTM 요구사항 %{squashtm_requirement_id}을(를) 확인할 수 없습니다. 나중에 다시 시도해 주세요.
+              squashtm_server_not_configured: 구성된 SquashTM 서버가 없습니다. 인스턴스 관리자에게 문의하세요.
+              work_package_already_linked: 작업 패키지가 이미 SquashTM 요구사항에 연결되어 있습니다.
+  journals:
+    cause_descriptions:
+      squashtm_requirement: "%{name}"
+      squashtm_requirement_id_only: ID %{id}
+      squashtm_requirement_with_reference: "%{reference} – %{name}"
+    caused_changes:
+      squashtm_requirement_linked: '연결된 SquashTM 요구사항:'
+      squashtm_requirement_unlinked: '연결 해제된 SquashTM 요구사항:'
+  permission_manage_squashtm_integration: SquashTM 통합 관리
+  permission_manage_squashtm_requirements: SquashTM 요구사항 관리
+  permission_view_squashtm: SquashTM 보기
+  project_module_squashtm: SquashTM
+  squashtm_integration:
+    admin:
+      delete_server_dialog_component:
+        description: 서버를 다시 구성할 때까지 작업 패키지에 SquashTM 테스트 결과가 더 이상 표시되지 않습니다.
+        heading: SquashTM 서버 구성을 삭제하시겠습니까?
+        title: SquashTM 서버 삭제
+      server_form:
+        api_token_caption: OpenProject에서 사용하는 SquashTM 계정의 개인 API 토큰입니다. 이 계정이 SquashTM에서 읽을 수 있는 모든 내용이 OpenProject에 표시될 수 있습니다.
+        api_token_caption_stored: 토큰이 저장되었습니다. 해당 토큰을 유지하려면 이 필드를 비워 두고, 변경하려면 새 토큰을 입력하세요.
+        base_url_caption: 컨텍스트 경로를 포함한 SquashTM 서버 주소입니다.
+      servers:
+        show:
+          description: OpenProject를 SquashTM 서버에 연결하여 작업 패키지에 테스트 케이스, 실행 및 결과를 표시합니다.
+          linked_html: OpenProject가 %{url}의 SquashTM 서버에 연결되어 있습니다.
+          test_connection: 연결 테스트
+          testing_connection: 연결 테스트 중...
+          title: SquashTM
+          unlink: 연결 해제
+        test_connection:
+          failure: 'SquashTM 연결에 실패했습니다: %{reason}'
+          success: SquashTM에 연결되었습니다.
+        update:
+          connection_warning: '설정이 저장되었지만 SquashTM 연결에 실패했습니다: %{reason}'
+    execution_statuses:
+      blocked: 차단됨
+      cancelled: 취소됨
+      error: 오류
+      failure: 실패
+      not_executed: 실행되지 않음
+      not_found: 찾을 수 없음
+      not_run: 실행되지 않음
+      ready: 준비 완료
+      running: 실행 중
+      settled: 해결됨
+      skipped: 건너뜀
+      success: 통과함
+      untestable: 테스트 불가
+      warning: 경고
+    project_settings:
+      delete_project_link_dialog_component:
+        confirm: 연결 해제
+        description: 이 프로젝트의 작업 패키지에 SquashTM 테스트 결과가 더 이상 표시되지 않습니다.
+        heading: SquashTM 프로젝트 %{name} 연결을 해제하시겠습니까?
+        no_work_packages_linked: SquashTM 요구사항에 연결된 작업 패키지가 현재 없습니다.
+        title: SquashTM 프로젝트 연결 해제
+        unlink_work_packages:
+          other: "%{count}개의 SquashTM 요구사항 링크를 모두 제거하고 프로젝트 연결을 해제합니다"
+      linked_project_component:
+        linked_to_html: 이 프로젝트는 SquashTM 프로젝트 %{name}에 연결되어 있습니다.
+        unlink: 연결 해제
+      linked_work_packages_component:
+        linked:
+          other: "%{count}개 작업 패키지가 여전히 SquashTM 요구사항에 연결되어 있습니다:"
+        more:
+          other: 외 작업 패키지 %{count}개
+      project_link_form:
+        squashtm_project_caption: OpenProject에서 사용하는 SquashTM 계정에 표시되는 프로젝트만 나열됩니다.
+        squashtm_project_prompt: SquashTM 프로젝트 선택
+      project_links:
+        destroy:
+          success: SquashTM 프로젝트가 연결 해제되었습니다.
+        show:
+          description: 이 프로젝트를 SquashTM 프로젝트에 연결하여 작업 패키지에 테스트 케이스, 실행 및 결과를 표시합니다.
+          not_linked: 이 프로젝트는 SquashTM 프로젝트에 연결되어 있지 않습니다.
+      status_banner_component:
+        linked_project_missing: 연결된 SquashTM 프로젝트(%{name})가 SquashTM에서 더 이상 표시되지 않습니다. 삭제되었거나 OpenProject에서 사용하는 SquashTM 계정의 액세스 권한이 상실되었을 수 있습니다.
+        projects_unavailable: SquashTM 서버에 연결할 수 없으므로 SquashTM 프로젝트를 로드할 수 없습니다. 나중에 다시 시도하거나 인스턴스 관리자에게 문의하세요.
+        server_not_configured: 이 OpenProject 인스턴스에 구성된 SquashTM 서버가 없습니다. SquashTM 통합을 설정하려면 인스턴스 관리자에게 문의하세요.
+    requirement_statuses:
+      approved: 승인됨
+      obsolete: 더 이상 사용되지 않음
+      under_review: 검토 중
+      work_in_progress: 진행 중
+    work_package_tab:
+      delete_requirement_link_dialog_component:
+        confirm: 연결 해제
+        description: 이 요구사항의 테스트 케이스가 이 작업 패키지에 더 이상 표시되지 않습니다.
+        heading: SquashTM 요구사항 %{name} 연결을 해제하시겠습니까?
+        title: SquashTM 요구사항 연결 해제
+      lazy_frame_component:
+        loading: SquashTM에서 로드 중…
+      linked_requirement_component:
+        no_test_cases:
+          description: 아직 이 요구사항을 검증하는 테스트 케이스가 SquashTM에 없습니다.
+          title: 테스트 케이스 없음
+        requirement: 요구사항
+        requirement_missing: 연결된 SquashTM 요구사항이 SquashTM에서 더 이상 표시되지 않습니다. 삭제되었거나 OpenProject에서 사용하는 SquashTM 계정의 액세스 권한이 상실되었을 수 있습니다.
+        test_cases: 테스트 케이스
+        unavailable: SquashTM 서버에 연결할 수 없으므로 테스트 케이스를 로드할 수 없습니다. 나중에 다시 시도해 주세요.
+      no_server_component:
+        admin_description: 이 OpenProject 인스턴스에 구성된 SquashTM 서버가 없습니다. 여기에 SquashTM 테스트 결과를 표시하려면 관리에서 서버를 구성하세요.
+        configure: SquashTM 구성
+        description: 이 OpenProject 인스턴스에 구성된 SquashTM 서버가 없습니다. SquashTM 통합을 설정하려면 인스턴스 관리자에게 문의하세요.
+        heading: SquashTM을 사용할 수 없음
+      not_linked_component:
+        blankslate:
+          description: SquashTM 요구사항을 연결하여 여기에서 테스트 케이스 및 최신 결과를 확인하세요.
+          heading: 연결된 SquashTM 요구사항 없음
+        requirement: 요구사항
+      project_not_linked_component:
+        configure: SquashTM 프로젝트 연결
+        description: 이 프로젝트는 아직 SquashTM 프로젝트에 연결되지 않았습니다. 연결을 설정하려면 프로젝트 관리자에게 문의하세요.
+        heading: 연결된 SquashTM 프로젝트 없음
+        manager_description: 이 프로젝트를 SquashTM 프로젝트에 연결하여 해당 요구사항을 작업 패키지에 연결하세요.
+      requirement_component:
+        unlink: 연결 해제
+      requirement_link_form:
+        prompt: SquashTM 요구사항 선택
+        submit: 요구사항 연결
+      requirement_link_form_component:
+        requirements_unavailable: SquashTM 서버에 연결할 수 없으므로 SquashTM 요구사항을 로드할 수 없습니다. 나중에 다시 시도해 주세요.
+      test_case_component:
+        last_execution: "%{user} 님이 %{date_time}에 마지막으로 실행함"
+        not_executed: 아직 실행되지 않음

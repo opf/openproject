@@ -502,14 +502,14 @@ pl:
                   description: |-
                     # Cel
 
-                    * Modelowanie początkowego modelu BIM
-                    * Tworzenie modelu BIM dla całego zespołu projektu
+                    *   Opracowanie początkowego modelu BIM
+                    *   Utworzenie modelu BIM dla całego zespołu projektowego
 
                     # Opis
 
-                    * Zgodnie z danymi zebranymi od klienta, model początkowy będzie modelowany
-                    * Model będzie modelowany zgodnie z matrycami LOD i zawiera niezbędne informacje
-                    * ...
+                    *   Model początkowy zostanie opracowany na podstawie danych zebranych od klienta
+                    *   Model należy opracować zgodnie z macierzami LOD i uwzględnić w nim niezbędne informacje
+                    *   ...
                 item_1:
                   subject: Wstępne, wewnętrzne sprawdzenie i korekta modelu
                   description: |-
@@ -533,13 +533,13 @@ pl:
                   description: |-
                     # Cel
 
-                    * Stworzenie podstaw do opracowania modelu wewnętrznego / oferowanie odpowiedzi
-                    * Wykorzystanie modelu zewnętrznego do opracowania modelu wewnętrznego
+                    *   Uzyskanie podstawy do opracowania modelu wewnętrznego i udzielania odpowiedzi
+                    *   Wykorzystanie modelu zewnętrznego do opracowania modelu wewnętrznego
 
                     # Opis
 
-                    * Odwołania do modelu zewnętrznego będą wykonywane na platformie BIM, w ten sposób będą używane do modelowania modelu wewnętrznego
-                    * ...
+                    *   Model zewnętrzny zostanie podłączony na platformie BIM jako model referencyjny na potrzeby modelowania wewnętrznego
+                    *   ...
                 item_1:
                   subject: Modelowanie modelu BIM
                   description: |-
@@ -601,7 +601,7 @@ pl:
               subject: Modelowanie i koordynacja, n-ty cykl
               description: Ten typ jest hierarchicznie nadrzędny dla typów „Starcie” i „Żądanie”, w ten sposób reprezentuje ogólną notatkę.
             item_10:
-              subject: Kończenie modelowania i koordynacji, n-ty cykl
+              subject: Zakończenie modelowania i koordynacji, n-ty cykl
               description: Ten typ jest hierarchicznie nadrzędny dla typów „Starcie” i „Żądanie”, w ten sposób reprezentuje ogólną notatkę.
             item_11:
               subject: Zastosuj model do fazy budowy

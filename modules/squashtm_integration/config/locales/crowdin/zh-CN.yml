@@ -1,0 +1,172 @@
+---
+zh-CN:
+  activerecord:
+    attributes:
+      squashtm_integration/project_link:
+        project: 项目
+        squashtm_project: SquashTM 项目
+      squashtm_integration/server:
+        api_token: API 令牌
+        base_url: SquashTM URL
+      squashtm_integration/work_package_link:
+        squashtm_requirement: SquashTM 需求
+        work_package: 工作包
+    errors:
+      models:
+        squashtm_integration/project_link:
+          attributes:
+            base:
+              project_already_linked: 该项目已关联到 SquashTM 项目。
+              squashtm_project_not_found: SquashTM 项目 %{squashtm_project_id} 不存在或对 OpenProject 使用的 SquashTM 帐户不可见。
+              squashtm_project_unavailable: 由于无法访问 SquashTM 服务器，无法验证 SquashTM 项目 %{squashtm_project_id}。请稍后再试。
+              squashtm_server_not_configured: 未配置 SquashTM 服务器。请联系您的实例管理员。
+              work_packages_linked:
+                other: 仍有 %{count} 个工作包关联到 SquashTM 需求。请移除其链接，以取消关联该项目。
+        squashtm_integration/server:
+          attributes:
+            base:
+              api_token_rejected: SquashTM 服务器拒绝了 API 令牌。
+              base_url_cannot_be_connected_to: 无法访问位于 %{url} 的 SquashTM 服务器。请确保该服务器正在运行，且可从 OpenProject 访问。
+              base_url_invalid: SquashTM URL %{url} 不是有效的 URL。
+              base_url_not_squashtm: 位于 %{url} 的服务器未按 SquashTM 服务器的方式响应。请检查 URL 是否包含 SquashTM 上下文路径（例如 https://squashtm.example.com/squash）。
+              base_url_request_timed_out: 位于 %{url} 的 SquashTM 服务器未及时响应。请确保该服务器可以访问且未过载。
+              base_url_server_error: 位于 %{url} 的 SquashTM 服务器响应了一个错误 (HTTP %{status})。请确保该服务器正在运行且状态正常。
+              base_url_ssl_error: 无法通过安全连接访问位于 %{url} 的 SquashTM 服务器。请检查其 TLS 证书。
+              base_url_ssrf_filtered: SquashTM URL %{url} 解析为被屏蔽的地址。如果服务器在内部网络上运行，请通过 %{env_name} 环境变量允许其 IP。
+              singleton: 只能配置一个 SquashTM 服务器。
+              squashtm_version_unsupported: SquashTM 服务器运行的版本是 %{version}，但需要运行版本 %{minimum} 或更高版本。
+        squashtm_integration/work_package_link:
+          attributes:
+            base:
+              squashtm_project_not_linked: 此项目未关联到 SquashTM 项目。
+              squashtm_requirement_not_found: SquashTM 要求 %{squashtm_requirement_id} 不存在或对 OpenProject 使用的 SquashTM 帐户不可见。
+              squashtm_requirement_not_in_linked_project: SquashTM 要求 %{squashtm_requirement_id} 不属于与此项目关联的 SquashTM 项目。
+              squashtm_requirement_unavailable: 由于无法访问 SquashTM 服务器，无法验证 SquashTM 要求 %{squashtm_requirement_id}。请稍后再试。
+              squashtm_server_not_configured: 未配置 SquashTM 服务器。请联系您的实例管理员。
+              work_package_already_linked: 该工作包已关联到 SquashTM 要求。
+  journals:
+    cause_descriptions:
+      squashtm_requirement: "%{name}"
+      squashtm_requirement_id_only: ID %{id}
+      squashtm_requirement_with_reference: "%{reference} – %{name}"
+    caused_changes:
+      squashtm_requirement_linked: 已关联 SquashTM 要求：
+      squashtm_requirement_unlinked: 已取消关联 SquashTM 要求：
+  permission_manage_squashtm_integration: 管理 SquashTM 集成
+  permission_manage_squashtm_requirements: 管理 SquashTM 需求
+  permission_view_squashtm: 查看 SquashTM
+  project_module_squashtm: SquashTM
+  squashtm_integration:
+    admin:
+      delete_server_dialog_component:
+        description: 在重新配置服务器之前，工作包将不再显示 SquashTM 测试结果。
+        heading: 是否删除 SquashTM 服务器配置？
+        title: 删除 SquashTM 服务器
+      server_form:
+        api_token_caption: OpenProject 使用的 SquashTM 帐户的个人 API 令牌。此帐户在 SquashTM 中可以读取的所有内容均可在 OpenProject 中显示。
+        api_token_caption_stored: 令牌已存储。将此字段留空可保留该令牌，或输入新令牌替换存储的令牌。
+        base_url_caption: SquashTM 服务器的地址，包括其上下文路径。
+      servers:
+        show:
+          description: 将 OpenProject 连接到 SquashTM 服务器，以在工作包中显示测试用例、执行情况和结果。
+          linked_html: OpenProject 已关联到位于 %{url} 的 SquashTM 服务器。
+          test_connection: 测试连接
+          testing_connection: 正在测试连接…
+          title: SquashTM
+          unlink: 取消关联
+        test_connection:
+          failure: 连接到 SquashTM 失败：%{reason}
+          success: 成功连接到 SquashTM。
+        update:
+          connection_warning: 设置已保存，但连接到 SquashTM 失败：%{reason}
+    execution_statuses:
+      blocked: 已阻止
+      cancelled: 已取消
+      error: 错误
+      failure: 失败
+      not_executed: 未执行
+      not_found: 未找到
+      not_run: 未运行
+      ready: 就绪
+      running: 运行中
+      settled: 已解决
+      skipped: 跳过
+      success: 通过
+      untestable: 无法测试
+      warning: 警告
+    project_settings:
+      delete_project_link_dialog_component:
+        confirm: 取消关联
+        description: 此项目的工作包将不再显示 SquashTM 测试结果。
+        heading: 是否取消关联 SquashTM 项目 %{name}？
+        no_work_packages_linked: 目前没有工作包关联到 SquashTM 要求。
+        title: 取消关联 SquashTM 项目
+        unlink_work_packages:
+          other: 移除全部 %{count} 个 SquashTM 要求链接并取消关联项目
+      linked_project_component:
+        linked_to_html: 此项目已关联到 SquashTM 项目 %{name}。
+        unlink: 取消关联
+      linked_work_packages_component:
+        linked:
+          other: 仍有 %{count} 个工作包关联到 SquashTM 要求：
+        more:
+          other: 和其他 %{count} 个工作包
+      project_link_form:
+        squashtm_project_caption: 仅列出对 OpenProject 使用的 SquashTM 帐户可见的项目。
+        squashtm_project_prompt: 选择 SquashTM 项目
+      project_links:
+        destroy:
+          success: SquashTM 项目已取消关联。
+        show:
+          description: 将此项目关联到 SquashTM 项目，以在工作包中显示其测试用例、执行情况和结果。
+          not_linked: 此项目未关联到 SquashTM 项目。
+      status_banner_component:
+        linked_project_missing: 关联的 SquashTM 项目 %{name} 在 SquashTM 中不再可见。该项目可能已被删除，或者 OpenProject 使用的 SquashTM 帐户已失去对它的访问权限。
+        projects_unavailable: 由于无法访问 SquashTM 服务器，无法加载 SquashTM 项目。请稍后再试，或联系您的实例管理员。
+        server_not_configured: 未为此 OpenProject 实例配置 SquashTM 服务器。请联系您的实例管理员设置 SquashTM 集成。
+    requirement_statuses:
+      approved: 已批准
+      obsolete: 已废弃
+      under_review: 审核中
+      work_in_progress: 进行中
+    work_package_tab:
+      delete_requirement_link_dialog_component:
+        confirm: 取消关联
+        description: 此要求的测试用例将不再显示在此工作包中。
+        heading: 是否取消关联 SquashTM 要求 %{name}？
+        title: 取消关联 SquashTM 要求
+      lazy_frame_component:
+        loading: 正在从 SquashTM 加载…
+      linked_requirement_component:
+        no_test_cases:
+          description: SquashTM 中尚无验证此要求的测试用例。
+          title: 无测试用例
+        requirement: 要求
+        requirement_missing: 关联的 SquashTM 要求在 SquashTM 中不再可见。该要求可能已被删除，或者 OpenProject 使用的 SquashTM 帐户已失去对它的访问权限。
+        test_cases: 测试用例
+        unavailable: 由于无法访问 SquashTM 服务器，无法加载测试用例。请稍后再试。
+      no_server_component:
+        admin_description: 未为此 OpenProject 实例配置 SquashTM 服务器。请在管理设置中配置服务器，以在此处显示 SquashTM 测试结果。
+        configure: 配置 SquashTM
+        description: 未为此 OpenProject 实例配置 SquashTM 服务器。请联系您的实例管理员设置 SquashTM 集成。
+        heading: SquashTM 不可用
+      not_linked_component:
+        blankslate:
+          description: 关联 SquashTM 要求，以在此处查看其测试用例及其最新结果。
+          heading: 未关联 SquashTM 要求
+        requirement: 要求
+      project_not_linked_component:
+        configure: 关联 SquashTM 项目
+        description: 此项目尚未关联到 SquashTM 项目。请联系项目管理员设置关联。
+        heading: 未关联 SquashTM 项目
+        manager_description: 将此项目关联到 SquashTM 项目，以将其要求关联到工作包。
+      requirement_component:
+        unlink: 取消关联
+      requirement_link_form:
+        prompt: 选择 SquashTM 要求
+        submit: 关联要求
+      requirement_link_form_component:
+        requirements_unavailable: 由于无法访问 SquashTM 服务器，无法加载 SquashTM 要求。请稍后再试。
+      test_case_component:
+        last_execution: 最后由 %{user} 于 %{date_time} 执行
+        not_executed: 尚未执行

@@ -12,6 +12,8 @@ hu:
       models:
         grids/grid:
           end_before_start: a befejező értéknek nagyobbnak kell lennie mint a kezdőnek
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: hatókörön kívül van.
           overlaps: átfedés
     models:
@@ -31,7 +33,7 @@ hu:
         title: Tagok
         view_all_members: Az összes tag megtekintése
         x_more:
-          one: and one more member.
+          one: and %{count} more member.
           other: and %{count} more members.
       news:
         no_results: Semmi új jelenteni való.

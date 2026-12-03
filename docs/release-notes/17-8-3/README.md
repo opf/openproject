@@ -17,7 +17,7 @@ Below you will find a complete list of all changes and bug fixes.
 <!-- END SECURITY FIXES AUTOMATED SECTION -->
 <!--more-->
 
-### Ruby 4.0.10
+## Ruby 4.0.10
 
 OpenProject now uses Ruby 4.0.10, which addresses [multiple vulnerabilities in Regexp and String case conversion](https://www.ruby-lang.org/en/news/2026/11/18/multiple-vulnerabilities-in-regexp-and-string/). Some of them can potentially be used to trigger remote code execution.
 

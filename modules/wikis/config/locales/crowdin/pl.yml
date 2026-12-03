@@ -196,7 +196,7 @@ pl:
         all: Wszystkie strony wiki
         main: Główne strony wiki
       sub_pages_count:
-        one: 1 podstrona
+        one: "%{count} podstrona"
         few: "%{count} podstrony"
         many: "%{count} podstron"
         other: "%{count} podstrony"

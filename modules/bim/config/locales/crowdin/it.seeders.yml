@@ -61,7 +61,7 @@ it:
         item_2:
           name: Gestori BIM
         item_3:
-          name: Progettisti BIM
+          name: Gruppo di modellazione BIM
         item_4:
           name: Capi coordinatori BIM
         item_5:
@@ -499,17 +499,17 @@ it:
               description: Questo tipo è gerarchicamente un genitore dei tipi "Scontro" e "Richiesta", quindi rappresenta una nota generale.
               children:
                 item_0:
-                  subject: Progettazione del modello BIM iniziale
+                  subject: Modellazione del modello BIM iniziale
                   description: |-
                     # Obiettivo
 
-                    *   Progettazione del modello BIM iniziale
-                    *   Creazione di un modello BIM per l'intero team di progetto
+                    *   Elaborare il modello BIM iniziale
+                    *   Creare un modello BIM per tutto il team di progetto
 
                     # Descrizione
 
-                    *   In base ai dati raccolti dal cliente, verrà modellato il modello iniziale
-                    *   Il modello deve essere modellato secondo le matrici LOD e contenere le informazioni necessarie
+                    *   Il modello iniziale sarà elaborato sulla base dei dati raccolti dalla committenza
+                    *   Il modello dovrà rispettare le matrici LOD e contenere le informazioni necessarie
                     *   ...
                 item_1:
                   subject: Verifica e revisione iniziale del modello interno
@@ -534,15 +534,15 @@ it:
                   description: |-
                     # Obiettivo
 
-                    *   Avere una base per sviluppare il modello interno e offrire risposte
-                    *   Utilizzo del modello esterno per sviluppare il modello interno
+                    *   Disporre di una base per sviluppare il modello interno e fornire risposte
+                    *   Usare il modello esterno per sviluppare il modello interno
 
                     # Descrizione
 
-                    *   Il modello esterno sarà referenziato nella piattaforma BIM, quindi utilizzato per la progettazione del modello interno
+                    *   Il modello esterno sarà inserito come riferimento nella piattaforma BIM e servirà per elaborare il modello interno
                     *   ...
                 item_1:
-                  subject: Progettazione del modello BIM
+                  subject: Modellazione del modello BIM
                   description: |-
                     # Obiettivo
 
@@ -593,16 +593,16 @@ it:
               subject: Modellazione e coordinamento, secondo ciclo
               description: "## Obiettivo\r\n\r\n*   ...\r\n\r\n## Descrizione\r\n\r\n* \\  ..."
             item_7:
-              subject: Modellazione e coordinamento, ... ciclo
+              subject: Modellazione e coordinamento, ciclo ...
               description: Questo tipo è gerarchicamente un genitore dei tipi "Scontro" e "Richiesta", quindi rappresenta una nota generale.
             item_8:
-              subject: Modellazione e coordinamento, (n-1esimo) ciclo
+              subject: Modellazione e coordinamento, ciclo (n − 1)
               description: "## Obiettivo\r\n\r\n*   ...\r\n\r\n## Descrizione\r\n\r\n* \\  ..."
             item_9:
               subject: Modellazione e coordinamento, n-esimo ciclo
               description: Questo tipo è gerarchicamente un genitore dei tipi "Scontro" e "Richiesta", quindi rappresenta una nota generale.
             item_10:
-              subject: Finitura modellazione e coordinamento, n-esimo ciclo
+              subject: Completamento della modellazione e del coordinamento, n-esimo ciclo
               description: Questo tipo è gerarchicamente un genitore dei tipi "Scontro" e "Richiesta", quindi rappresenta una nota generale.
             item_11:
               subject: Uso del modello per la fase di costruzione

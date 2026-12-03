@@ -12,6 +12,8 @@ es:
       models:
         grids/grid:
           end_before_start: el valor final necesita ser mayor que el valor inicial.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: está fuera de la red.
           overlaps: superpuesto.
     models:
@@ -31,7 +33,7 @@ es:
         title: Miembros
         view_all_members: Ver todos los miembros
         x_more:
-          one: y un miembro más.
+          one: y %{count} miembro más.
           other: y %{count} miembros más.
       news:
         no_results: Nada nuevo sobre lo que informar.

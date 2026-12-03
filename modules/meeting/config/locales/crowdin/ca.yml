@@ -24,126 +24,131 @@ ca:
   activerecord:
     attributes:
       meeting:
+        agenda_sorting_mode: Mode d'ordenació
         duration: Durada
-        end_time: End time
+        end_time: Hora de finalització
         location: Ubicació
         notes: Notes
-        notify: Send notifications
+        notify: Envia notificacions
         participant:
-          one: 1 participant
+          one: "%{count} participant"
           other: "%{count} participants"
         participants: Participants
-        participants_added: 'Participants added:'
+        participants_added: 'Participants afegits:'
         participants_attended: Assistents
         participants_invited: Convidats
-        participants_removed: 'Participants removed:'
+        participants_removed: 'Participants eliminats:'
         project: Projecte
-        recurrence_start_time: Scheduled start time
-        sharing: Sharing
+        recurrence_start_time: Hora d'inici programada
+        sharing: Compartició
         start_date: Data
         start_time: Hora d'inici
         start_time_hour: Hora d'inici
-        template: Template
+        template: Plantilla
         type: Tipus de reunió
       meeting_agenda_item:
-        author: Autor/a
+        author: Autor
         description: Notes
         duration_in_minutes: Durada
-        item_type: Type
-        lock_version: Lock version
+        item_type: Tipus
+        lock_version: Versió de bloqueig
         notes: Notes
-        position: Position
+        position: Posició
         presenter: Presentador
         title: Títol
       meeting_outcome:
-        kind: Kind
+        kind: Tipus
       meeting_participant:
-        attended: Attended
-        invited: Invited
-        participation_status: Participation status
+        attended: Assistides
+        invited: Convidat
+        participation_status: Estat de participació
       meeting_section:
-        position: Position
+        position: Posició
         title: Títol
       recurring_meeting:
-        duration: Duration
-        end_after: Meeting series ends
+        duration: Durada
+        end_after: Finalització de la sèrie de reunions
         end_date: Data de fi
-        frequency: Frequency
+        frequency: Freqüència
         interval: Interval
-        iterations: Occurrences
-        location: Location
-        monthly_day: Day of month
-        monthly_ordinal: Position
-        monthly_weekday: Weekday
-        notify: Send notifications
-        start_date: Starts on
+        iterations: Sessions
+        location: Ubicació
+        monthly_day: Dia del mes
+        monthly_ordinal: Posició
+        monthly_weekday: Dia de la setmana
+        notify: Envia notificacions
+        start_date: Comença el
         start_time: Hora d'inici
         start_time_hour: Hora d'inici
-        time_zone: Time zone
-        title: Title
+        time_zone: Zona horària
+        title: Títol
       recurring_meeting_interim_response:
-        start_time: Start time
+        start_time: Hora d'inici
     errors:
       messages:
         invalid_time_format: 'no és una hora vàlida. El format requerit és: HH:MM'
       models:
         meeting_agenda_item:
-          section_not_belong_to_meeting: Section does not belong to the same meeting.
-          user_invalid: is not a valid participant.
+          meeting_closed: La reunió està tancada. Els seus punts de l'ordre del dia ja no es poden moure.
+          meeting_is_template: Els punts de l'ordre del dia d'una plantilla no es poden moure a la reunió següent.
+          not_in_recurring_series: El punt de l'ordre del dia no pertany a cap reunió periòdica.
+          section_not_belong_to_meeting: La secció no pertany a la mateixa reunió.
+          user_invalid: no és un participant vàlid.
+          vote_based_sorting_required: Per poder votar, l'ordre del dia s'ha d'ordenar per vots.
         meeting_participant:
-          user_invalid: is not a valid participant.
+          user_invalid: no és un participant vàlid.
         recurring_meeting:
           must_cover_existing_meetings:
             format: "%{message}"
-            one: There is one open meeting in the series that is not covered by the new schedule. Adjust the schedule to include all existing meetings.
-            other: There are %{count} open meetings in the series that are not covered by the new schedule. Adjust the schedule to include all existing meetings.
+            one: Hi ha %{count} reunió oberta a la sèrie que no queda coberta per la nova programació. Ajusteu la programació perquè inclogui totes les reunions existents.
+            other: Hi ha %{count} reunions obertes a la sèrie que no queden cobertes per la nova programació. Ajusteu la programació perquè inclogui totes les reunions existents.
         recurring_meeting_interim_response:
-          not_an_occurrence: is not a valid occurrence time for this recurring meeting
+          not_an_occurrence: no és una hora de sessió vàlida per a aquesta reunió periòdica
     models:
       meeting:
-        one: One-time meeting
-        other: One-time meetings
+        one: Reunió única
+        other: Reunions úniques
       meeting_agenda_item:
-        one: Agenda item
-        other: Agenda items
+        one: Punt de l'ordre del dia
+        other: Punts de l'ordre del dia
       meeting_outcome:
-        one: Outcome
-        other: Outcomes
+        one: Resultat
+        other: Resultats
       meeting_participant:
-        one: Meeting participant
-        other: Meeting participants
+        one: Participant de la reunió
+        other: Participants de la reunió
       meeting_section:
-        one: Section
-        other: Sections
+        one: Secció
+        other: Seccions
       recurring_meeting:
-        one: Recurring meeting
-        other: Recurring meetings
+        one: Reunió periòdica
+        other: Reunions periòdiques
       scheduled_meeting:
-        one: Scheduled meeting
-        other: Scheduled meetings
+        one: Reunió programada
+        other: Reunions programades
       token/ical_meeting:
-        one: iCal Meeting subscription
-        other: iCal Meeting subscriptions
+        one: Subscripció iCal a reunions
+        other: Subscripcions iCal a reunions
   activity:
     filter:
       meeting: Reunions
     item:
       meeting_agenda_item:
         duration:
-          added: set to %{value}
-          added_html: set to <i>%{value}</i>
+          added: definit com a %{value}
+          added_html: definit com a <i>%{value}</i>
           removed: eliminat
           updated: canviat de %{old_value} a %{value}
-          updated_html: changed from <i>%{old_value}</i> to <i>%{value}</i>
+          updated_html: canviat de <i>%{old_value}</i> a <i>%{value}</i>
         position:
           updated: reordenat
         work_package:
           updated: canviat de %{old_value} a %{value}
-          updated_html: changed from <i>%{old_value}</i> to <i>%{value}</i>
-  caption_meeting_template_select: Select a template to automatically copy its agenda items
-  caption_template_project_select: Please select the project in which to create this meeting template
+          updated_html: canviat de <i>%{old_value}</i> a <i>%{value}</i>
+  caption_meeting_template_select: Seleccioneu una plantilla per copiar-ne automàticament els punts de l'ordre del dia
+  caption_template_project_select: Seleccioneu el projecte on voleu crear aquesta plantilla de reunió
   description_attended: hi vaig assistir
-  error_notification: Failed to send notification.
+  error_notification: No s'ha pogut enviar la notificació.
   error_notification_with_errors: 'Error en enviar la notificació. Els següents recipients no han pogut ser notificats: %{recipients}'
   events:
     meeting: Reunió editada
@@ -152,55 +157,62 @@ ca:
     meeting_agenda_opened: Agenda de la reunió oberta
     meeting_minutes: Acta de la reunió editada
     meeting_minutes_created: Acta de la reunió creada
+  journals:
+    cause_descriptions:
+      system_update:
+        meeting_journal_sync: L'historial de la reunió s'ha sincronitzat automàticament amb l'estat actual de la reunió. A partir d'ara, les seccions de l'ordre del dia i els resultats formen part de l'historial.
   label_add_work_package_to_meeting_dialog_button: Afegir a la reunió
-  label_add_work_package_to_meeting_dialog_title: Select meeting
+  label_add_work_package_to_meeting_dialog_title: Selecciona una reunió
   label_add_work_package_to_meeting_section_label: Secció
-  label_added_as_outcome: Added as outcome
-  label_agenda_backlog: Agenda backlog
-  label_agenda_backlog_clear_title: Clear agenda backlog?
+  label_added_as_outcome: Afegit com a resultat
+  label_agenda_backlog: Backlog de l'ordre del dia
+  label_agenda_backlog_clear_title: Voleu buidar el backlog de l'ordre del dia?
   label_agenda_item_actions: Accions d'element de l'agenda
-  label_agenda_item_add: Afegeix element d'agenda
+  label_agenda_item_add: Afegeix un punt de l'ordre del dia
+  label_agenda_item_add_above: Afegeix un punt a sobre
+  label_agenda_item_add_below: Afegeix un punt a sota
   label_agenda_item_add_notes: Afegir notes
-  label_agenda_item_add_outcome: Add outcome
-  label_agenda_item_convert_to_work_package: Convert to work package
+  label_agenda_item_add_outcome: Afegeix un resultat
+  label_agenda_item_convert_to_work_package: Converteix en paquet de treball
   label_agenda_item_deleted_wp: Referència de paquet de treball eliminada
-  label_agenda_item_duplicate: Duplicate
-  label_agenda_item_duplicate_in_next: Duplicate in next meeting
-  label_agenda_item_duplicate_in_next_title: Duplicate in next meeting?
-  label_agenda_item_move: Moure
+  label_agenda_item_duplicate: Duplica
+  label_agenda_item_duplicate_in_next: Duplica a la reunió següent
+  label_agenda_item_duplicate_in_next_title: Voleu duplicar-ho a la reunió següent?
+  label_agenda_item_include_outcomes: Inclou els resultats
+  label_agenda_item_move: Mou
   label_agenda_item_move_down: Mou avall
-  label_agenda_item_move_to_backlog: Move to backlog
+  label_agenda_item_move_to_backlog: Mou al backlog
   label_agenda_item_move_to_bottom: Moure al final
-  label_agenda_item_move_to_current_meeting: Move to current meeting
-  label_agenda_item_move_to_next: Move to next meeting
-  label_agenda_item_move_to_next_title: Move to next meeting?
-  label_agenda_item_move_to_section: Move to section
+  label_agenda_item_move_to_current_meeting: Mou a la reunió actual
+  label_agenda_item_move_to_next: Mou a la reunió següent
+  label_agenda_item_move_to_next_title: Voleu moure-ho a la reunió següent?
+  label_agenda_item_move_to_section: Mou a la secció
   label_agenda_item_move_to_top: Moure al principi
   label_agenda_item_move_up: Mou amunt
-  label_agenda_item_remove_from_agenda: Suprimeix de l'agenda
-  label_agenda_item_remove_from_backlog: Remove from backlog
+  label_agenda_item_remove_from_agenda: Treu de l'ordre del dia
+  label_agenda_item_remove_from_backlog: Treu del backlog
   label_agenda_item_undisclosed_wp: 'Paquet de treball #%{id} no visible'
-  label_agenda_item_work_package: Paquet de treball d'elements de l'agenda
-  label_agenda_item_work_package_add: Add work package
+  label_agenda_item_work_package: Paquet de treball del punt de l'ordre del dia
+  label_agenda_item_work_package_add: Afegeix un paquet de treball
   label_agenda_items: Punts de l'ordre del dia
   label_agenda_items_reordered: reordenat
-  label_agenda_new_outcome: New outcome
-  label_agenda_outcome: Outcome
-  label_agenda_outcome_actions: Agenda outcome actions
-  label_agenda_outcome_delete: Remove outcome
-  label_agenda_outcome_edit: Edit outcome
-  label_all_meetings: All meetings
-  label_attended: Attended
-  label_attended_user: Attended user
-  label_backlog_clear: Clear backlog
+  label_agenda_new_outcome: Resultat nou
+  label_agenda_outcome: Resultat
+  label_agenda_outcome_actions: Accions del resultat de l'ordre del dia
+  label_agenda_outcome_delete: Elimina el resultat
+  label_agenda_outcome_edit: Edita el resultat
+  label_all_meetings: Totes les reunions
+  label_attended: Assistides
+  label_attended_user: Usuari assistent
+  label_backlog_clear: Buida el backlog
   label_backlog_clear_button: Esborra-ho tot
   label_created_by_me: Creat per mi
-  label_existing_work_package: Existing work package
+  label_existing_work_package: Paquet de treball existent
   label_icalendar: Envia iCalendar
   label_icalendar_download: Descarregueu esdeveniment d'iCalendar
   label_initial_meeting_details: Reunió
-  label_invitations: Invitations
-  label_invited_user: Invited user
+  label_invitations: Invitacions
+  label_invited_user: Usuari convidat
   label_involvement: Implicació
   label_meeting: Reunió
   label_meeting_actions: Accions de la reunió
@@ -208,8 +220,8 @@ ca:
   label_meeting_agenda_close: Tanca l'agenda per començar l'acta
   label_meeting_close: Tanca
   label_meeting_close_action: Tancar reunió
-  label_meeting_create: Create meeting
-  label_meeting_create_from_template: Create meeting from template
+  label_meeting_create: Crea una reunió
+  label_meeting_create_from_template: Crea una reunió a partir d'una plantilla
   label_meeting_created_by: Creat per
   label_meeting_date_and_time: Data i hora
   label_meeting_date_time: Data/Hora
@@ -217,538 +229,563 @@ ca:
   label_meeting_details: Detalls de la reunió
   label_meeting_details_edit: Edita els detalls de la reunió
   label_meeting_diff: Diferència
-  label_meeting_duplicate: Duplicate meeting
+  label_meeting_duplicate: Duplica la reunió
   label_meeting_edit: Editar reunió
   label_meeting_edit_title: Edita el títol de la reunió
   label_meeting_empty_action: Afegeix element d'agenda
-  label_meeting_in_progress_action: Start meeting
-  label_meeting_index_delete: Esborrar
-  label_meeting_index_later: Next week and later
-  label_meeting_index_this_week: Later this week
+  label_meeting_in_progress_action: Comença la reunió
+  label_meeting_index_delete: Suprimeix
+  label_meeting_index_later: La setmana vinent i més endavant
+  label_meeting_index_this_week: Més endavant aquesta setmana
   label_meeting_index_today: Avui
-  label_meeting_index_tomorrow: Tomorrow
+  label_meeting_index_tomorrow: Demà
   label_meeting_last_updated: Última actualització
   label_meeting_minutes: Acta
   label_meeting_more:
-    one: There is one more meeting.
-    other: There are %{count} more meetings.
+    one: Hi ha %{count} reunió més.
+    other: Hi ha %{count} reunions més.
   label_meeting_new: Nova reunió
-  label_meeting_new_dynamic: New one-time meeting
-  label_meeting_new_recurring: New recurring meeting
+  label_meeting_new_dynamic: Reunió única nova
+  label_meeting_new_recurring: Reunió periòdica nova
   label_meeting_open: Obre
-  label_meeting_open_action: Open meeting
-  label_meeting_open_this_meeting: Open this meeting
+  label_meeting_open_action: Obre la reunió
+  label_meeting_open_this_meeting: Obre aquesta reunió
   label_meeting_plural: Reunions
-  label_meeting_reload: Reload
+  label_meeting_reload: Torna a carregar
   label_meeting_reopen_action: Reobrir reunió
-  label_meeting_selection_caption: It is only possible to add this work package to an upcoming or an ongoing meeting.
-  label_meeting_send_updates: Send email calendar invite and updates
-  label_meeting_send_updates_caption: Send out email invites to all participants of this meeting
-  label_meeting_series: Meeting series
-  label_meeting_series_details: Meeting series details
+  label_meeting_selection_caption: Aquest paquet de treball només es pot afegir a una reunió propera o en curs.
+  label_meeting_send_updates: Envia per correu electrònic la invitació de calendari i les actualitzacions
+  label_meeting_send_updates_caption: Envia invitacions per correu electrònic a tots els participants d'aquesta reunió
+  label_meeting_series: Sèrie de reunions
+  label_meeting_series_details: Detalls de la sèrie de reunions
   label_meeting_state: Estat de la reunió
-  label_meeting_state_agenda_created: Agenda created
-  label_meeting_state_cancelled: Cancelled
+  label_meeting_state_agenda_created: Ordre del dia creat
+  label_meeting_state_cancelled: Cancel·lada
   label_meeting_state_closed: Tancada
-  label_meeting_state_draft: Draft
-  label_meeting_state_in_progress: En progrés
+  label_meeting_state_draft: Esborrany
+  label_meeting_state_in_progress: En curs
   label_meeting_state_open: Oberta
   label_meeting_state_planned: Planificat
-  label_meeting_state_skipped: Skipped
-  label_meeting_template: Template
-  label_meeting_template_create: Create template
-  label_meeting_template_delete: Delete template
-  label_meeting_template_edit: Edit template
-  label_meeting_template_new: New template
-  label_meeting_template_sharing: Sharing
-  label_meeting_template_sharing_descendants: With subprojects
-  label_meeting_template_sharing_none: Only with this project
-  label_meeting_template_sharing_system: With all projects
-  label_meeting_templates: Templates
-  label_my_meetings: My meetings
+  label_meeting_state_skipped: Omesa
+  label_meeting_template: Plantilla
+  label_meeting_template_create: Crea una plantilla
+  label_meeting_template_delete: Suprimeix la plantilla
+  label_meeting_template_edit: Edita la plantilla
+  label_meeting_template_new: Plantilla nova
+  label_meeting_template_sharing: Compartició
+  label_meeting_template_sharing_descendants: Amb subprojectes
+  label_meeting_template_sharing_none: Només amb aquest projecte
+  label_meeting_template_sharing_system: Amb tots els projectes
+  label_meeting_templates: Plantilles
+  label_my_meetings: Les meves reunions
   label_notify: Envia per revisar
   label_past_invitations: Invitacions passades
   label_past_meetings: Reunions passades
   label_past_meetings_short: Passades
-  label_recurring_filter: Recurring filter
-  label_recurring_meeting_cancel: Cancel this occurrence
+  label_recurring_filter: Filtre de periodicitat
+  label_recurring_meeting_cancel: Cancel·la aquesta sessió
   label_recurring_meeting_create: Oberta
-  label_recurring_meeting_delete: Delete occurrence
-  label_recurring_meeting_duplicate: Duplicate as a one-time meeting
+  label_recurring_meeting_delete: Suprimeix la sessió
+  label_recurring_meeting_duplicate: Duplica com a reunió única
   label_recurring_meeting_more:
-    one: There is one more scheduled meeting (%{schedule}).
-    other: There are %{count} more scheduled meetings (%{schedule}).
+    one: Hi ha %{count} reunió programada més (%{schedule}).
+    other: Hi ha %{count} reunions programades més (%{schedule}).
   label_recurring_meeting_more_past:
-    one: There is one more past meeting.
-    other: There are %{count} more past meetings.
-  label_recurring_meeting_new: New recurring meeting
-  label_recurring_meeting_next_occurrence: Next occurrence
-  label_recurring_meeting_no_end_date: There are more scheduled meetings (%{schedule}).
-  label_recurring_meeting_part_of: Part of a meeting series
-  label_recurring_meeting_plural: Recurring meetings
-  label_recurring_meeting_restore: Restore this occurrence
-  label_recurring_meeting_schedule: Schedule
-  label_recurring_meeting_series_create: Create meeting series
-  label_recurring_meeting_series_delete: Delete meeting series
-  label_recurring_meeting_series_edit: Edit meeting series
-  label_recurring_meeting_series_end: End meeting series
-  label_recurring_meeting_series_end_now: End series now
-  label_recurring_meeting_show_more: Show more
-  label_recurring_meeting_view: View meeting series
-  label_section_rename: Rename section
-  label_section_selection_caption: Choose a particular section of the agenda or add it to the backlog.
-  label_series_backlog: Series backlog
-  label_series_backlog_clear_title: Clear series backlog?
+    one: Hi ha %{count} reunió passada més.
+    other: Hi ha %{count} reunions passades més.
+  label_recurring_meeting_new: Reunió periòdica nova
+  label_recurring_meeting_next_occurrence: Sessió següent
+  label_recurring_meeting_no_end_date: Hi ha més reunions programades (%{schedule}).
+  label_recurring_meeting_part_of: Forma part d'una sèrie de reunions
+  label_recurring_meeting_plural: Reunions periòdiques
+  label_recurring_meeting_restore: Restaura aquesta sessió
+  label_recurring_meeting_schedule: Planificació
+  label_recurring_meeting_series_create: Crea una sèrie de reunions
+  label_recurring_meeting_series_delete: Suprimeix la sèrie de reunions
+  label_recurring_meeting_series_edit: Edita la sèrie de reunions
+  label_recurring_meeting_series_end: Finalitza la sèrie de reunions
+  label_recurring_meeting_series_end_now: Finalitza la sèrie ara
+  label_recurring_meeting_show_more: Mostra'n més
+  label_recurring_meeting_view: Mostra la sèrie de reunions
+  label_section_rename: Canvia el nom de la secció
+  label_section_selection_caption: Trieu una secció concreta de l'ordre del dia o afegiu-lo al backlog.
+  label_series_backlog: Backlog de la sèrie
+  label_series_backlog_clear_title: Voleu buidar el backlog de la sèrie?
   label_start_date: Data d'inici
-  label_subscribe_icalendar: Subscribe to calendar
-  label_template: Template
+  label_subscribe_icalendar: Subscriu-te al calendari
+  label_template: Plantilla
   label_time_zone: Zona horària
   label_upcoming_meetings: Pròximes reunions
   label_upcoming_meetings_short: Pròximes
   label_version: Versió
-  label_view_meeting: View meeting
-  label_view_meeting_series: View meeting series
-  label_write_outcome: Write outcome
+  label_view_meeting: Mostra la reunió
+  label_view_meeting_series: Mostra la sèrie de reunions
+  label_write_outcome: Escriu un resultat
   meeting:
-    attachments:
-      onetime_template: These attached files will be included in all future meetings using this template.
-      series_template: These attached files will be included in all future meetings in the series.
-      text: Els fitxers adjunts estan disponibles per a tots els participants de la reunió. També podeu arrossegar-los i deixar-los anar a les notes dels punts de l'agenda.
-    blankslate:
-      desc: You can create a new meeting or change filter criteria
-      title: There are no meetings to display
-    copied: 'Copiat de la reunió #%{id}'
-    copy:
-      agenda: Copia l'agenda
-      agenda_items: Copy agenda items
-      agenda_text: Copia l'agenda de l'antiga reunió
-      attachments: Copia adjunts
-      attachments_text: Copia tots els fitxers adjunts a la nova reunió
-      participants: Copy list of participants
-      title: 'Copia la reunió: %{title}'
-      to_clipboard: Copy link to clipboard
-    delete_dialog:
-      occurrence:
-        confirm_button: Cancel occurrence
-        confirmation_message_html: 'Any meeting information not in the template will be lost. Do you want to continue?
-
-          '
-        heading: Cancel this meeting occurrence?
-        title: Cancel meeting occurrence
-      occurrence_past:
-        confirm_button: Delete occurrence
-        confirmation_message_html: 'This action is not reversible. Please proceed with caution.
-
-          '
-        heading: Delete this occurrence?
-        title: Delete occurrence
-      one_time:
-        confirmation_message_html: 'This action is not reversible. Please proceed with caution.
-
-          '
-        heading: Delete this meeting?
-        template:
-          confirmation_message_html: 'This action is not reversible. Please proceed with caution. Existing meetings that were created using this template will not be affected.
-
-            '
-          heading: Delete this template?
-          title: Delete template
-        title: Elimina reunió
-    email:
-      cancelled:
-        date_time: Scheduled date/time
-        header: 'Cancelled: Meeting ''%{title}'''
-        header_occurrence: 'Cancelled: Meeting occurrence ''%{title}'''
-        header_series: 'Cancelled: Meeting series ''%{title}'''
-        summary: "'%{title}' has been cancelled by %{actor}, or you have been removed as a participant"
-        summary_occurrence: An occurrence of '%{title}' has been cancelled by %{actor}, or you have been removed as a participant
-        summary_series: Meeting series '%{title}' has been cancelled by %{actor}, or you have been removed as a participant
-      ended:
-        header_series: 'Ended: Meeting series ''%{title}'''
-        summary_series: Meeting series '%{title}' has been ended by %{actor}
-      invited:
-        summary: "%{actor} has sent you an invitation for the meeting '%{title}'"
-      open_meeting_link: Reunió oberta
-      open_my_meetings_link: Go to My meetings
-      send_emails: Email participants
-      send_invitation_emails: 'Send an email invitation immediately to the participants selected above. You can also do this manually at any time later.
+    agenda_sorting:
+      change: Canvia el mode d'ordenació
+      current_mode: Actualment en mode %{mode}.
+      invalid_reaction: Als punts de l'ordre del dia només es permeten vots a favor i en contra.
+      manual: Manual
+      manual_description: Podeu ordenar manualment els punts de l'ordre del dia com vulgueu arrossegant-los amunt o avall.
+      manual_order_disabled: Els punts de l'ordre del dia estan ordenats per vots. Canvieu a l'ordenació manual per reordenar-los.
+      remove_thumbs_down: Retira el vot en contra
+      remove_thumbs_up: Retira el vot a favor
+      sidebar_title: Ordenació dels punts de l'ordre del dia
+      sorted_by_votes: Ordre del dia ordenat per vots.
+      thumbs_down: Vota en contra
+      thumbs_up: Vota a favor
+      title: Mode d'ordenació
+      vote_based: Per vots
+      vote_based_description: 'Els participants poden votar a favor o en contra dels punts de l''ordre del dia. Els punts amb més vots se situen a dalt de tot de cada secció. Les seccions continuen ordenades manualment.
 
         '
-      send_invitation_emails_structured: Send an email invitation immediately to all participants. You can also do this manually at any time later.
+      votes: 'Vots: %{count}'
+    attachments:
+      onetime_template: Aquests fitxers adjunts s'inclouran a totes les reunions futures que utilitzin aquesta plantilla.
+      series_template: Aquests fitxers adjunts s'inclouran a totes les reunions futures de la sèrie.
+      text: Els fitxers adjunts estan disponibles per a tots els participants de la reunió. També podeu arrossegar-los i deixar-los anar a les notes dels punts de l'ordre del dia.
+    blankslate:
+      desc: Podeu crear una reunió nova o canviar els criteris de filtre
+      title: No hi ha cap reunió per mostrar
+    cancel:
+      reason_caption: S'inclourà al correu electrònic de cancel·lació que s'envia als participants quan les notificacions estan activades.
+      reason_label: Motiu de la cancel·lació
+    copied: 'Copiat de la reunió #%{id}'
+    copy:
+      agenda: Copia l'ordre del dia
+      agenda_items: Copia els punts de l'ordre del dia
+      agenda_text: Copia l'ordre del dia de la reunió antiga
+      attachments: Copia els fitxers adjunts
+      attachments_text: Copia tots els fitxers adjunts a la nova reunió
+      participants: Copia la llista de participants
+      title: 'Copia la reunió: %{title}'
+      to_clipboard: Copia l'enllaç al porta-retalls
+    delete_dialog:
+      occurrence:
+        confirm_button: Cancel·la la sessió
+        confirmation_message_html: 'Es perdrà tota la informació de la reunió que no sigui a la plantilla. Voleu continuar?
+
+          '
+        heading: Voleu cancel·lar aquesta sessió de la reunió?
+        title: Cancel·la la sessió de la reunió
+      occurrence_past:
+        confirm_button: Suprimeix la sessió
+        confirmation_message_html: 'Aquesta acció és irreversible. Aneu amb compte.
+
+          '
+        heading: Voleu suprimir aquesta sessió?
+        title: Suprimeix la sessió
+      one_time:
+        confirmation_message_html: 'Aquesta acció és irreversible. Aneu amb compte.
+
+          '
+        heading: Voleu suprimir aquesta reunió?
+        template:
+          confirmation_message_html: 'Aquesta acció no es pot desfer. Aneu amb compte. Les reunions existents creades amb aquesta plantilla no es veuran afectades.
+
+            '
+          heading: Voleu suprimir aquesta plantilla?
+          title: Suprimeix la plantilla
+        title: Suprimeix la reunió
+    email:
+      cancelled:
+        date_time: Data/hora programada
+        header: 'Cancel·lada: reunió «%{title}»'
+        header_occurrence: 'Cancel·lada: sessió de la reunió «%{title}»'
+        header_series: 'Cancel·lada: sèrie de reunions «%{title}»'
+        reason: Motiu de la cancel·lació
+        summary: "%{actor} ha cancel·lat «%{title}», o us han eliminat com a participant"
+        summary_occurrence: "%{actor} ha cancel·lat una sessió de «%{title}», o us han eliminat com a participant"
+        summary_series: "%{actor} ha cancel·lat la sèrie de reunions «%{title}», o us han eliminat com a participant"
+      ended:
+        header_series: 'Finalitzada: sèrie de reunions «%{title}»'
+        summary_series: "%{actor} ha finalitzat la sèrie de reunions «%{title}»"
+      invited:
+        summary: "%{actor} us ha enviat una invitació a la reunió «%{title}»"
+      open_meeting_link: Reunió oberta
+      open_my_meetings_link: Ves a Les meves reunions
+      send_emails: Envia un correu als participants
+      send_invitation_emails: 'Envia ara mateix una invitació per correu electrònic als participants seleccionats a dalt. També podeu fer-ho manualment més endavant en qualsevol moment.
+
+        '
+      send_invitation_emails_structured: Envia ara mateix una invitació per correu electrònic a tots els participants. També podeu fer-ho manualment més endavant en qualsevol moment.
       series:
-        summary: "%{actor} has invited you to a new meeting series '%{title}'"
-        title: "[%{project_name}] Meeting series '%{title}'"
+        summary: "%{actor} us ha convidat a una sèrie de reunions nova, «%{title}»"
+        title: "[%{project_name}] Sèrie de reunions «%{title}»"
       series_updated:
-        new_schedule: New schedule
-        old_schedule: Old schedule
-        summary: Meeting series '%{title}' has been updated by %{actor}
-        title: "[%{project_name}] Meeting series '%{title}' has been updated"
+        new_schedule: Programació nova
+        old_schedule: Programació anterior
+        summary: "%{actor} ha actualitzat la sèrie de reunions «%{title}»"
+        title: "[%{project_name}] S'ha actualitzat la sèrie de reunions «%{title}»"
       updated:
-        added_participants: Added
-        body: The meeting '%{title}' has been updated by %{actor}.
-        header: Meeting '%{title}' has been updated
+        added_participants: Afegits
+        body: "%{actor} ha actualitzat la reunió «%{title}»."
+        header: S'ha actualitzat la reunió «%{title}»
         new_date_time: Data/hora nova
-        new_location: New location
-        new_title: New title
+        new_location: Ubicació nova
+        new_title: Títol nou
         old_date_time: Data/hora antiga
-        old_location: Old location
-        old_title: Old title
-        removed_participants: Removed
-        summary: Meeting '%{title}' has been updated by %{actor}
+        old_location: Ubicació anterior
+        old_title: Títol anterior
+        removed_participants: Eliminats
+        summary: "%{actor} ha actualitzat la reunió «%{title}»"
     export:
       minutes:
-        author: Autor/a
+        author: Autor
         date: Data
-        footer_page_numbers: P. %{current_page} of %{total_pages}
+        footer_page_numbers: Pàg. %{current_page} de %{total_pages}
         location: Ubicació
-        time: Hora
+        time: Temps
         title: Acta
-      your_meeting_export: Meeting is being exported
+      your_meeting_export: S'està exportant la reunió
     export_pdf_dialog:
       author:
-        caption: The author of the minutes will be displayed in the subtitle.
-        label: Autor/a
-      description: Generate a printable PDF file of this meeting at the current state.
+        caption: L'autor de l'acta es mostrarà al subtítol.
+        label: Autor
+      description: Genereu un fitxer PDF imprimible d'aquesta reunió en l'estat actual.
       first_page_header_left:
-        caption: This text will appear on the first page at the left of the header.
-        label: First page header left
+        caption: Aquest text apareixerà a la primera pàgina, a l'esquerra de la capçalera.
+        label: Capçalera de la primera pàgina, a l'esquerra
       footer_text:
-        caption: This text will appear on every page at the center of the footer.
-        label: Footer text
+        caption: Aquest text apareixerà a cada pàgina, al centre del peu de pàgina.
+        label: Text del peu de pàgina
       include_attachments:
-        caption: A list containing the filenames of attachments will be appended at the end.
-        label: Include list of attachments
+        caption: S'afegirà al final una llista amb els noms dels fitxers adjunts.
+        label: Inclou la llista de fitxers adjunts
       include_backlog:
-        caption: Backlog elements are not normally considered part of a meeting occurrence but you can choose to include them.
-        label: Include backlog
+        caption: Normalment els elements del backlog no es consideren part d'una sessió de la reunió, però podeu triar incloure'ls.
+        label: Inclou el backlog
       include_outcomes:
-        caption: If your agenda outcomes contain confidential information, you can choose to not include them in the export.
-        label: Include agenda outcomes
+        caption: Si els resultats de l'ordre del dia contenen informació confidencial, podeu triar no incloure'ls a l'exportació.
+        label: Inclou els resultats de l'ordre del dia
       include_participants:
-        caption: A list of participants will be preset above the meeting agenda.
-        label: Include list of participants
-      submit_button: Descàrrega
+        caption: Es mostrarà una llista de participants damunt de l'ordre del dia de la reunió.
+        label: Inclou la llista de participants
+      submit_button: Baixa
       templates:
         default:
-          caption: The default template is suitable for most meetings and represent the current state.
+          caption: La plantilla per defecte és adequada per a la majoria de reunions i en representa l'estat actual.
           label: Per defecte
         minutes:
-          caption: The minutes template is suitable for closed and archived meetings.
+          caption: La plantilla d'acta és adequada per a reunions tancades i arxivades.
           label: Acta
-      title: Export PDF
+      title: Exporta en PDF
     ical_response:
-      meeting_not_found: Meeting not found for the given UID.
-      update_failed: Could not update participation status.
-    label_export_pdf: Export PDF
-    label_mail_all_participants: Send email invite to participants
+      meeting_not_found: No s'ha trobat cap reunió amb l'UID indicat.
+      update_failed: No s'ha pogut actualitzar l'estat de participació.
+    label_export_pdf: Exporta en PDF
+    label_mail_all_participants: Envia una invitació per correu electrònic als participants
     notifications:
       dialog:
         confirm_label:
-          disable: Disable email updates
-          enable: Enable email updates
+          disable: Desactiva les actualitzacions per correu electrònic
+          enable: Activa les actualitzacions per correu electrònic
         message:
-          disable: If they already had an invite for this meeting, it might no longer be accurate.
-          enable: Once enabled, an email will be sent out immediately to all participants.
+          disable: Si ja tenien una invitació per a aquesta reunió, és possible que ja no sigui exacta.
+          enable: Un cop activat, s'enviarà immediatament un correu electrònic a tots els participants.
         title:
-          disable: Disable email calendar updates?
-          enable: Enable email calendar updates?
-      disabled: Participants will not receive email updates informing them of changes to the date, time or list of participants.
-      enabled: All participants will receive updated calendar invites informing them of changes to date, time or list of participants.
+          disable: Voleu desactivar les actualitzacions del calendari per correu electrònic?
+          enable: Voleu activar les actualitzacions del calendari per correu electrònic?
+      disabled: Els participants no rebran actualitzacions per correu electrònic que els informin dels canvis de data, d'hora o de la llista de participants.
+      enabled: Tots els participants rebran invitacions de calendari actualitzades que els informaran dels canvis de data, d'hora o de la llista de participants.
       sidepanel:
         description:
-          change_via_template: To change this, edit the series template.
-        title: Email calendar updates
+          change_via_template: Per canviar-ho, editeu la plantilla de la sèrie.
+        title: Actualitzacions del calendari per correu electrònic
     participants:
       blankslate:
-        description: There are no participants yet.
+        description: Encara no hi ha cap participant.
         heading: No hi ha participants
       label:
-        apply_to_upcoming_meetings: Apply these changes to all upcoming meetings in this series
-        attended: Attended
+        apply_to_upcoming_meetings: Aplica aquests canvis a totes les reunions properes d'aquesta sèrie
+        attended: Assistides
         manage_participants: Gestiona els participants
-        mark_all_as_attended: Mark all as attended
-        mark_as_attended: Mark as attended
+        mark_all_as_attended: Marca tothom com a assistent
+        mark_as_attended: Marca com a assistent
         no_participants: No hi ha participants
         participants: Participants
-        remove_participant: Remove participant
-        show_all: Mostrar tots
+        remove_participant: Elimina el participant
+        show_all: Mostra-ho tot
       text:
-        manage_participants: Search for and add project members as participants to this meeting.
-        search_for_members: Search for project members
-        template: These participants will be invited automatically to all future meetings as they are created.
+        manage_participants: Cerqueu membres del projecte i afegiu-los com a participants en aquesta reunió.
+        search_for_members: Cerca membres del projecte
+        template: Aquests participants es convidaran automàticament a totes les reunions futures a mesura que es creïn.
     presentation_mode:
-      button_present: Present
-      current_item: Current item
-      exit: Exit presentation
-      next: Next
-      no_items: No agenda items
-      no_items_flash: There are no agenda items to present.
-      previous: Previous
-      title: Presentation Mode
-      total_items: "%{current} of %{total}"
+      button_present: Presenta
+      current_item: Punt actual
+      exit: Surt de la presentació
+      next: Següent
+      no_items: No hi ha punts a l'ordre del dia
+      no_items_flash: No hi ha cap punt de l'ordre del dia per presentar.
+      previous: Anterior
+      slide_progress: Diapositiva %{current}/%{total}
+      title: Mode de presentació
+      total_items: "%{current} de %{total}"
     types:
-      one_time: One-time
-      recurring: Recurring
-      recurring_text: Create meeting series with dynamic template for each occurrence.
-      structured_text: Organize your meeting as a dynamic list of agenda items, optionally linking them to a work package.
+      one_time: Única
+      recurring: Periòdica
+      recurring_text: Creeu una sèrie de reunions amb una plantilla dinàmica per a cada sessió.
+      structured_text: Organitzeu la reunió com una llista dinàmica de punts de l'ordre del dia, que opcionalment podeu vincular a un paquet de treball.
       structured_text_copy: Actualment en copiar una reunió  no es copiaran els elements associats a l'agenda de la reunió, només els detalls.
     widgets:
       blankslate:
-        description: Upcoming meetings you are participating in will appear here.
-        heading: No upcoming meetings
-      view_details: View all meetings
+        description: Aquí apareixeran les properes reunions en què participeu.
+        heading: No hi ha cap reunió propera
+      view_details: Mostra totes les reunions
   meeting_participant:
     participation_status:
-      accepted: Accepted
-      declined: Declined
-      needs_action: No response
-      tentative: Maybe
-      unknown: Unknown
+      accepted: Acceptat
+      declined: Rebutjat
+      needs_action: Sense resposta
+      tentative: Potser
+      unknown: Desconegut
   meeting_section:
-    delete_confirmation: Deleting the section will also delete all of its agenda items. Are you sure you want to do this?
-    empty_text: Arrossega els elements aquí o crea un de nou
+    delete_confirmation: Si suprimiu la secció, també se suprimiran tots els seus punts de l'ordre del dia. Segur que voleu fer-ho?
+    empty_text: Arrossega elements aquí o crea'n un de nou
     placeholder_title: Nova secció
-    untitled_title: Untitled section
+    untitled_title: Secció sense títol
   my:
     access_token:
       created_dialog:
         token/ical_meeting:
-          body: Treat the following URL as you would a password. Anyone who has access to it can view all your meetings.
-          title: An iCal meeting subscription token has been generated
+          body: Tracteu l'URL següent com si fos una contrasenya. Qualsevol persona que hi tingui accés podrà veure totes les vostres reunions.
+          title: S'ha generat un token de subscripció iCal a reunions
       dialog:
         token/ical_meeting:
-          create_button: Create subscription
-          dialog_body: This token will generate an iCal subscription URL that lets you view all your meetings in an external calendar application.
-          dialog_title: New iCal subscription token for meetings
-          name_caption: You can name it after where you will use it, such as "My phone" or "Work computer".
+          create_button: Crea la subscripció
+          dialog_body: Aquest token generarà un URL de subscripció iCal que us permetrà veure totes les vostres reunions en una aplicació de calendari externa.
+          dialog_title: Token nou de subscripció iCal per a reunions
+          name_caption: Podeu posar-li el nom del lloc on el fareu servir, com ara «El meu telèfon» o «Ordinador de la feina».
           name_label: Nom del token
       revocation:
         token/ical_meeting:
-          notice_failure: 'Failed to revoke iCalendar meeting subscription: %{error}'
-          notice_success: The iCalendar meeting subscription has been revoked successfully.
+          notice_failure: 'No s''ha pogut revocar la subscripció iCalendar a reunions: %{error}'
+          notice_success: S'ha revocat correctament la subscripció iCalendar a reunions.
   my_account:
     access_tokens:
       token/ical_meeting:
-        add_button: Subscribe to calendar
-        blank_description: You can create one using the button below.
-        blank_title: No iCalendar meeting token
-        disabled_text: iCalendar meeting subscriptions are not enabled by the administrator. Please contact your administrator to use this feature.
-        table_title: iCalendar meeting tokens
-        text_hint: iCalendar meeting tokens allow users to subscribe to all their meetings and view up-to-date meeting information in external clients.
-        title: iCalendar for meetings
-  notice_meeting_template_created: Template successfully created
-  notice_meeting_updated: This page has been updated by someone else. Reload to view changes.
-  notice_successful_notification: Email calendar update sent to all participants
+        add_button: Subscriu-te al calendari
+        blank_description: Podeu crear-ne un amb el botó de sota.
+        blank_title: No hi ha cap token de reunions d'iCalendar
+        disabled_text: L'administrador no ha activat les subscripcions iCalendar a reunions. Poseu-vos en contacte amb l'administrador per fer servir aquesta funcionalitat.
+        table_title: Tokens de reunions d'iCalendar
+        text_hint: Els tokens d'iCalendar de reunions permeten als usuaris subscriure's a totes les seves reunions i veure'n la informació actualitzada en clients externs.
+        title: iCalendar per a reunions
+  notice_meeting_template_created: S'ha creat la plantilla correctament
+  notice_meeting_updated: Algú altre ha actualitzat aquesta pàgina. Torneu-la a carregar per veure els canvis.
+  notice_successful_notification: S'ha enviat per correu electrònic l'actualització del calendari a tots els participants
   notice_timezone_missing: No s'ha configurat la zona horària i la %{zone} és assumida. Per seleccionar la teva zona horària, si us plau, fes clic aquí.
   permission_create_meetings: Crea reunions
   permission_delete_meetings: Elimina reunions
   permission_edit_meetings: Edita reunions
   permission_manage_agendas: Gestiona agendes
-  permission_manage_agendas_explanation: Allows creating, editing and removing agenda items
-  permission_manage_outcomes: Manage outcomes
-  permission_send_meeting_invites_and_outcomes: Send meeting invites and outcomes to participants
+  permission_manage_agendas_explanation: Permet crear, editar i eliminar punts de l'ordre del dia
+  permission_manage_outcomes: Gestionar els resultats
+  permission_send_meeting_invites_and_outcomes: Enviar invitacions i resultats de les reunions als participants
   permission_view_meetings: Veure reunions
-  placeholder_meeting_template_no_templates_for_project: No templates available for this project
-  placeholder_meeting_template_select_project_first: Select a project first
-  placeholder_section_select_meeting_first: Meeting selection is required first
+  placeholder_meeting_template_no_templates_for_project: No hi ha plantilles disponibles per a aquest projecte
+  placeholder_meeting_template_select_project_first: Primer seleccioneu un projecte
+  placeholder_section_select_meeting_first: Primer cal seleccionar una reunió
   plugin_openproject_meeting:
-    description: This module adds functions to support project meetings to OpenProject. Meetings can be scheduled selecting invitees from the same project to take part in the meeting. An agenda can be created and sent to the invitees. After the meeting, attendees can be selected and minutes can be created based on the agenda. Finally, the minutes can be sent to all attendees and invitees.
-    name: OpenProject Meeting
+    description: Aquest mòdul afegeix a OpenProject funcions per gestionar les reunions de projecte. Es poden programar reunions seleccionant persones convidades del mateix projecte perquè hi participin. Es pot crear un ordre del dia i enviar-lo a les persones convidades. Després de la reunió, es poden seleccionar els assistents i crear l'acta a partir de l'ordre del dia. Finalment, l'acta es pot enviar a tots els assistents i convidats.
+    name: Reunions d'OpenProject
   project_module_meetings: Reunions
   recurring_meeting:
-    actual_first_occurrence_mismatch_html: The first occurrence of this series will be %{first_occurrence}
+    actual_first_occurrence_mismatch_html: La primera sessió d'aquesta sèrie serà %{first_occurrence}
     caption:
-      ends_on: This results in a series ending on %{date}
+      ends_on: Això dona una sèrie que acaba el %{date}
       occurrences:
-        one: This results in 1 upcoming occurrence
-        other: This results in %{count} upcoming occurrences
-      occurrences_capped: This results in more than %{count} upcoming occurrences
-    day_of_month_skipping_info: Months with fewer than %{monthly_day} days will be skipped
+        one: Això dona %{count} sessió propera
+        other: Això dona %{count} sessions properes
+      occurrences_capped: Això dona més de %{count} sessions properes
+    day_of_month_skipping_info: S'ometran els mesos de menys de %{monthly_day} dies
     delete_dialog:
       confirmation_message_html:
-        one: 'Deleting <strong>%{title}</strong> will also delete one occurrence in this series. This action is not reversible. Please proceed with caution.
+        one: 'Si suprimiu <strong>%{title}</strong>, també se suprimirà %{count} sessió d''aquesta sèrie. Aquesta acció no es pot desfer. Aneu amb compte.
 
           '
-        other: 'Deleting <strong>%{title}</strong> will delete all %{count} occurrences in this series. This action is not reversible. Please proceed with caution.
+        other: 'Si suprimiu <strong>%{title}</strong>, se suprimiran totes les %{count} sessions d''aquesta sèrie. Aquesta acció és irreversible. Aneu amb compte.
 
           '
-        zero: 'The meeting series <strong>%{title}</strong> does not have any meeting occurrences. The series will be deleted for everyone. Please proceed with caution.
+        zero: 'La sèrie de reunions <strong>%{title}</strong> no té cap sessió. La sèrie se suprimirà per a tothom. Aneu amb compte.
 
           '
-      heading: Permanently delete this meeting series?
-      title: Delete meeting series
+      heading: Voleu suprimir definitivament aquesta sèrie de reunions?
+      title: Suprimeix la sèrie de reunions
     end_after:
-      iterations: After a number of occurrences
-      never: Never
-      specific_date: After a specific date
+      iterations: Després d'un nombre de sessions
+      never: Mai
+      specific_date: Després d'una data concreta
     end_series_dialog:
-      title: End meeting series
+      title: Finalitza la sèrie de reunions
     ended_blankslate:
-      action: You can still view past occurrences or edit the meeting series to extend it.
-      message: 'This meeting series has come to an end. There are no upcoming meetings. '
-      title: Meeting series ended
+      action: Encara podeu veure les sessions anteriors o editar la sèrie de reunions per ampliar-la.
+      message: 'Aquesta sèrie de reunions ha arribat al final. No hi ha cap reunió propera. '
+      title: La sèrie de reunions ha finalitzat
     frequency:
-      every_weekday: Every %{day_of_the_week}
-      monthly_day_of_month: Day of month
-      monthly_nth_weekday: Monthly on a weekday
-      working_days: Every working day
+      every_weekday: Cada %{day_of_the_week}
+      monthly_day_of_month: Dia del mes
+      monthly_nth_weekday: Mensualment, un dia de la setmana
+      working_days: Cada dia laborable
       x_daily:
-        one: Every day
-        other: Every %{count} days
+        one: Cada dia
+        other: Cada %{count} dies
       x_monthly:
-        one: Every month
-        other: Every %{count} months
+        one: Cada mes
+        other: Cada %{count} mesos
       x_weekly:
-        one: Every week
-        other: Every %{count} weeks
+        one: Cada setmana
+        other: Cada %{count} setmanes
     in_words:
-      daily_interval: Every %{interval} days
-      frequency: "%{base} at %{time}"
-      full: "%{base} at %{time}, ends on %{end_date}"
-      full_past: "%{base} at %{time}, ended on %{end_date}"
-      monthly_day: Every month on the %{day}
-      monthly_day_interval: Every %{interval} months on the %{day}
-      monthly_nth_weekday: Every month on the %{ordinal} %{weekday}
-      monthly_nth_weekday_interval: Every %{interval} months on the %{ordinal} %{weekday}
-      never_ending: "%{base} at %{time}"
-      weekly: Every week on %{weekday}
-      weekly_interval: Every %{interval} weeks on %{weekday}
-      working_days: Every working day
+      daily_interval: Cada %{interval} dies
+      frequency: "%{base} a les %{time}"
+      full: "%{base} a les %{time}, acaba el %{end_date}"
+      full_past: "%{base} a les %{time}, va acabar el %{end_date}"
+      monthly_day: Cada mes el dia %{day}
+      monthly_day_interval: Cada %{interval} mesos el dia %{day}
+      monthly_nth_weekday: Cada mes el %{ordinal} %{weekday}
+      monthly_nth_weekday_interval: Cada %{interval} mesos el %{ordinal} %{weekday}
+      never_ending: "%{base} a les %{time}"
+      weekly: Cada setmana el %{weekday}
+      weekly_interval: Cada %{interval} setmanes el %{weekday}
+      working_days: Cada dia laborable
     monthly:
       inflected_ordinal:
-        first: first
-        fourth: fourth
-        last: last
-        second: second
-        third: third
+        first: primer
+        fourth: quart
+        last: darrer
+        second: segon
+        third: tercer
       ordinal_options:
-        first: First
-        fourth: Fourth
-        last: Last
-        second: Second
-        third: Third
+        first: Primer
+        fourth: Quart
+        last: Darrer
+        second: Segon
+        third: Tercer
     occurrence:
-      error_no_next: There is no next occurrence for this meeting.
-      error_template_draft: The meeting series template is still in draft mode.
-      first_already_exists: The first occurrence of this meeting series is already instantiated.
-      first_created: 'The first meeting has been successfuly created from template. All future meetings will be created automatically at the time of the previous occurrence.
+      error_no_next: Aquesta reunió no té cap sessió següent.
+      error_template_draft: La plantilla de la sèrie de reunions encara és en mode d'esborrany.
+      first_already_exists: La primera sessió d'aquesta sèrie de reunions ja s'ha creat.
+      first_created: 'S''ha creat correctament la primera reunió a partir de la plantilla. Totes les reunions futures es crearan automàticament a l''hora de la sessió anterior.
 
         '
-      infoline: This meeting is part of a recurring meeting series.
+      infoline: Aquesta reunió forma part d'una sèrie de reunions periòdiques.
     open:
       blankslate:
-        desc: You can manually open a planned meeting by clicking on the 'Open' button below
-        title: No open meetings at the moment
-      subtitle: 'Open meetings have agendas that can be edited and show up in individual users’ ‘My meetings’ section. Changes to the meeting series template do not affect already-open meeting occurrences.
+        desc: Podeu obrir manualment una reunió planificada fent clic al botó «Obre» de sota
+        title: De moment no hi ha cap reunió oberta
+      subtitle: 'Les reunions obertes tenen un ordre del dia editable i apareixen a la secció «Les meves reunions» de cada usuari. Els canvis a la plantilla de la sèrie de reunions no afecten les sessions que ja estan obertes.
 
         '
-      title: Agenda opened
+      title: Ordre del dia obert
     planned:
       blankslate:
-        desc: 'There are no additional meetings planned in this series. To schedule additional meetings or extend the series, go to the template and edit meeting details to change the end date, frequency or interval.
+        desc: 'No hi ha més reunions planificades en aquesta sèrie. Per programar més reunions o ampliar la sèrie, aneu a la plantilla i editeu els detalls de la reunió per canviar-ne la data de finalització, la freqüència o l''interval.
 
           '
-        title: No more planned meetings
-      subtitle: 'The following meetings are planned in the recurring meeting schedule but are not open yet. Every time a planned meeting starts, the next one will automatically be opened for you. You can also open planned meetings manually to import the template and start editing the agenda.
+        title: No hi ha més reunions planificades
+      subtitle: 'Les reunions següents estan planificades a la programació de la reunió periòdica, però encara no s''han obert. Cada vegada que comenci una reunió planificada, s''obrirà automàticament la següent. També podeu obrir manualment les reunions planificades per importar la plantilla i començar a editar l''ordre del dia.
 
         '
       title: Planificat
     scheduled_delete_dialog:
-      confirm_button: Cancel occurrence
-      confirmation_message_html: 'Any meeting information not in the template will be lost. Do you want to continue?
+      confirm_button: Cancel·la la sessió
+      confirmation_message_html: 'Es perdrà tota la informació de la reunió que no sigui a la plantilla. Voleu continuar?
 
         '
-      heading: Cancel this meeting occurrence?
-      title: Cancel meeting occurrence
-    starts: Starts
+      heading: Voleu cancel·lar aquesta sessió de la reunió?
+      title: Cancel·la la sessió de la reunió
+    starts: Comença
     template:
-      banner_html: 'You are currently editing a template of a meeting series: %{link}. Every new occurrence of a meeting in the series will use this template. Changes will not affect past or already-created meetings.
+      banner_html: 'Esteu editant una plantilla d''una sèrie de reunions: %{link}. Totes les sessions noves de la sèrie faran servir aquesta plantilla. Els canvis no afectaran les reunions passades ni les que ja s''hagin creat.
 
         '
-      blank_title: Your meeting series template is empty
-      button_finalize: Open first meeting
-      description: 'This template will be used whenever new meetings in the series get created. You can add agenda items, participants, and attachments to this template.
+      blank_title: La plantilla de la sèrie de reunions és buida
+      button_finalize: Obre la primera reunió
+      description: 'Aquesta plantilla s''utilitzarà cada vegada que es creïn reunions noves de la sèrie. Podeu afegir-hi punts de l''ordre del dia, participants i fitxers adjunts.
 
         '
-      draft_banner_html: 'You are currently editing a template of a meeting series: %{link}. Every new occurrence of a meeting in the series will use this template. Changes will not affect past or already-created meetings. No email invites will be sent in this current draft mode until you open the first meeting.
+      draft_banner_html: 'Esteu editant una plantilla d''una sèrie de reunions: %{link}. Totes les sessions noves de la sèrie faran servir aquesta plantilla. Els canvis no afectaran les reunions passades ni les que ja s''hagin creat. Mentre sigui en mode d''esborrany no s''enviarà cap invitació per correu electrònic, fins que obriu la primera reunió.
 
         '
-      label_edit_template: Edit template
-      label_view_template: View template
+      label_edit_template: Edita la plantilla
+      label_view_template: Mostra la plantilla
     time_zone_difference_banner:
-      description: 'The dates below are referencing the time zone of the meeting series (%{actual_zone}), not your local time zone (%{user_zone}).
+      description: 'Les dates següents fan referència a la zona horària de la sèrie de reunions (%{actual_zone}), no a la vostra zona horària local (%{user_zone}).
 
         '
-      title: Time zone difference
+      title: Diferència de zona horària
   text_add_work_package_to_meeting_description: Un paquet de treball es pot afegir a una o múltiples reunions per a discussió. Qualsevol nota relacionada apareixerà aquí.
-  text_add_work_package_to_meeting_form: The work package will be added to the selected meeting or backlog as an agenda item.
-  text_agenda_backlog: 'This backlog is unique to this one-time meeting. You can drag items in and out to add or remove them from the meeting agenda.
+  text_add_work_package_to_meeting_form: El paquet de treball s'afegirà a la reunió seleccionada o al backlog com a punt de l'ordre del dia.
+  text_agenda_backlog: 'Aquest backlog és exclusiu d''aquesta reunió única. Podeu arrossegar-hi elements cap a dins i cap a fora per afegir-los a l''ordre del dia de la reunió o treure''ls.
 
     '
-  text_agenda_backlog_clear_description: 'Are you sure you want to remove all items currently in the agenda backlog? This action is not reversible.
+  text_agenda_backlog_clear_description: 'Segur que voleu eliminar tots els elements que hi ha ara al backlog de l''ordre del dia? Aquesta acció no es pot desfer.
 
     '
-  text_agenda_item_dialog_skipping_cancelled_many: "%{count} cancelled meetings"
-  text_agenda_item_dialog_skipping_cancelled_one: cancelled meeting on %{date}
-  text_agenda_item_dialog_skipping_closed_many: "%{count} closed meetings"
-  text_agenda_item_dialog_skipping_closed_one: closed meeting on %{date}
-  text_agenda_item_dialog_skipping_note: 'Note: Skipping %{details}.'
-  text_agenda_item_duplicate_in_next_meeting: Are you sure you want to add a copy of this agenda item to the next meeting, on %{date} at %{time}? Outcomes will not be duplicated.
-  text_agenda_item_duplicated_in_next_meeting: Agenda item duplicated in the next meeting, on %{date}
-  text_agenda_item_move_next_meeting: This item will be moved to the next meeting on %{date} at %{time}.
-  text_agenda_item_moved_to_next_meeting: Agenda item moved to the next meeting, on %{date}
-  text_agenda_item_no_available_occurrence: No upcoming occurrences are available.
+  text_agenda_item_dialog_skipping_cancelled_many: "%{count} reunions cancel·lades"
+  text_agenda_item_dialog_skipping_cancelled_one: la reunió cancel·lada del %{date}
+  text_agenda_item_dialog_skipping_closed_many: "%{count} reunions tancades"
+  text_agenda_item_dialog_skipping_closed_one: la reunió tancada del %{date}
+  text_agenda_item_dialog_skipping_note: 'Nota: sense comptar %{details}.'
+  text_agenda_item_duplicate_in_next_meeting: Segur que voleu afegir una còpia d'aquest punt de l'ordre del dia a la reunió següent, el %{date} a les %{time}?
+  text_agenda_item_duplicated_in_next_meeting: S'ha duplicat el punt de l'ordre del dia a la reunió següent, el %{date}
+  text_agenda_item_move_next_meeting: Aquest punt es mourà a la reunió següent, el %{date} a les %{time}.
+  text_agenda_item_moved_to_backlog: S'ha mogut el punt de l'ordre del dia al backlog
+  text_agenda_item_moved_to_next_meeting: El punt de l'ordre del dia s'ha mogut a la reunió següent, el %{date}
+  text_agenda_item_no_available_occurrence: No hi ha cap sessió propera disponible.
   text_agenda_item_no_notes: Notes no proporcionades
   text_agenda_item_not_editable_anymore: Aquesta agenda ja no es pot editar.
-  text_agenda_item_title: Punt de l'ordre del dia "%{title}"
+  text_agenda_item_title: Punt de l'ordre del dia «%{title}»
   text_agenda_work_package_deleted: Punt de l'ordre del dia per al paquet de treball suprimit
-  text_backlog_clear_error: One or more errors occurred while trying to clear the backlog.
-  text_deleted_agenda_item: Punt de l'ordre del dia eliminat
+  text_backlog_clear_error: S'han produït un o més errors en intentar buidar el backlog.
+  text_deleted_agenda_item: Punt de l'ordre del dia suprimit
   text_duration_in_hours: Duració en hores
-  text_email_updates_enabled: Email calendar updates are enabled. All participants will receive updated invites via email when you make changes.
-  text_email_updates_muted: Email calendar updates are muted. Participants will not receive updated invites via email when you make changes.
-  text_exit_draft_mode_dialog_subtitle: You cannot return to draft mode once you schedule a meeting.
-  text_exit_draft_mode_dialog_template_subtitle: You cannot return to draft mode after this.
-  text_exit_draft_mode_dialog_template_title: Open the first occurrence of this meeting series?
-  text_exit_draft_mode_dialog_title: Open this meeting and send invites?
+  text_email_updates_enabled: Les actualitzacions del calendari per correu electrònic estan activades. Tots els participants rebran invitacions actualitzades per correu electrònic quan feu canvis.
+  text_email_updates_muted: Les actualitzacions del calendari per correu electrònic estan silenciades. Els participants no rebran invitacions actualitzades per correu electrònic quan feu canvis.
+  text_exit_draft_mode_dialog_subtitle: Un cop programeu una reunió, no podreu tornar al mode d'esborrany.
+  text_exit_draft_mode_dialog_template_subtitle: Després d'això, no podreu tornar al mode d'esborrany.
+  text_exit_draft_mode_dialog_template_title: Voleu obrir la primera sessió d'aquesta sèrie de reunions?
+  text_exit_draft_mode_dialog_title: Voleu obrir aquesta reunió i enviar les invitacions?
   text_in_hours: en hores
   text_meeting_agenda_for_meeting: agenda per la reunió "%{meeting}"
   text_meeting_agenda_open_are_you_sure: Això sobreescriurà tots els canvis a l'acte! Vols continuar?
   text_meeting_closed_description: Aquesta reunió està tancada. Ja no es poden afegir o eliminar elements de l'agenda.
-  text_meeting_closed_dropdown_description: This meeting is closed. You cannot modify agenda items or outcomes anymore.
+  text_meeting_closed_dropdown_description: Aquesta reunió està tancada. Ja no podeu modificar els punts de l'ordre del dia ni els resultats.
   text_meeting_closing_are_you_sure: Estàs segur que vols tancar l'agenda de la reunió?
-  text_meeting_draft_banner: You are currently in draft mode. This meeting will not send out any calendar updates or invites, even if you change meeting details or add/remove participants.
-  text_meeting_draft_description: Prepare your agenda in draft mode. This meeting will not send out any calendar updates or invites, even if you change meeting details or add/remove participants.
-  text_meeting_empty_description1: Comença afegint elements d'agenda a sota. Cada element pot ser tan simple com un títol, però també es pot afegir detalls extres com la duració o notes.
-  text_meeting_empty_description2: També pots referenciar paquets de treball existents. En fer-ho, les notes relacionades apareixeran automàticament a la pestanya "Reunions" del paquet de treball.
+  text_meeting_draft_banner: Esteu en mode d'esborrany. Aquesta reunió no enviarà cap actualització ni invitació de calendari, encara que canvieu els detalls de la reunió o afegiu/elimineu participants.
+  text_meeting_draft_description: Prepareu l'ordre del dia en mode d'esborrany. Aquesta reunió no enviarà cap actualització ni invitació de calendari, encara que canvieu els detalls de la reunió o afegiu/elimineu participants.
+  text_meeting_empty_description1: Comenceu afegint punts de l'ordre del dia a continuació. Cada punt pot ser tan simple com un títol, però també hi podeu afegir detalls com la durada i notes.
+  text_meeting_empty_description2: També podeu afegir referències a paquets de treball existents. Si ho feu, les notes relacionades es mostraran automàticament a la pestanya «Reunions» del paquet de treball.
   text_meeting_empty_heading: La reunió està buida
-  text_meeting_ics_description: 'Link to meeting: %{url}'
-  text_meeting_ics_meeting_series_description: 'Link to meeting series: %{url}'
-  text_meeting_in_progress_description: You can modify the agenda, document outcomes for each item and track attendance for participants. Once the meeting is complete, you can mark it as closed to lock it.
-  text_meeting_in_progress_dropdown_description: Document outcomes like information needs or decisions taken during the meeting.
+  text_meeting_ics_description: 'Enllaç a la reunió: %{url}'
+  text_meeting_ics_meeting_series_description: 'Enllaç a la sèrie de reunions: %{url}'
+  text_meeting_in_progress_description: Podeu modificar l'ordre del dia, documentar els resultats de cada punt i registrar l'assistència dels participants. Quan la reunió hagi acabat, podeu marcar-la com a tancada per bloquejar-la.
+  text_meeting_in_progress_dropdown_description: Documenteu resultats com ara necessitats d'informació o decisions preses durant la reunió.
   text_meeting_minutes_for_meeting: actes per la reunió "%{meeting}"
   text_meeting_not_editable_anymore: Aquesta reunió ja no es pot editar.
   text_meeting_not_present_anymore: Aquesta reunió es va eliminar. Si us plau, selecciona una altra reunió.
-  text_meeting_occurrence_ics_description: 'Link to meeting occurrence: %{url} Link to meeting series: %{series_url}'
-  text_meeting_open_description: You can add/remove agenda items and participants. Once the agenda is ready, mark it as in progress to document outcomes.
-  text_meeting_open_dropdown_description: Any existing outcomes will remain but users will not be able to add new outcomes.
-  text_meeting_series_end_early: Ending the series will delete any future open or scheduled meeting occurrences
-  text_meeting_series_end_early_heading: Delete future occurrences?
-  text_meeting_template_blank_slate: You can create a new template for one-time meetings
-  text_meeting_template_blank_slate_heading: There are no templates to display
-  text_meeting_template_sharing_description: This template can be shared with subprojects or other projects in this instance. Only the agenda items and attachments will be copied.
+  text_meeting_occurrence_ics_description: 'Enllaç a la sessió de la reunió: %{url} Enllaç a la sèrie de reunions: %{series_url}'
+  text_meeting_open_description: Podeu afegir/eliminar punts de l'ordre del dia i participants. Quan l'ordre del dia estigui a punt, marqueu la reunió com a «En curs» per documentar-ne els resultats.
+  text_meeting_open_dropdown_description: Els resultats existents es mantindran, però els usuaris no podran afegir-ne de nous.
+  text_meeting_series_end_early: En finalitzar la sèrie se suprimiran totes les sessions futures obertes o programades
+  text_meeting_series_end_early_heading: Voleu suprimir les sessions futures?
+  text_meeting_template_blank_slate: Podeu crear una plantilla nova per a reunions úniques
+  text_meeting_template_blank_slate_heading: No hi ha cap plantilla per mostrar
+  text_meeting_template_sharing_description: Aquesta plantilla es pot compartir amb subprojectes o amb altres projectes d'aquesta instància. Només se'n copiaran els punts de l'ordre del dia i els fitxers adjunts.
   text_notificiation_invited: 'Aquest correu compte una entrada ICS per a reunió següent:'
-  text_onetime_meeting_template_banner: You are currently editing a meeting template. You can use this template to create one-time meetings with a predefined agenda. Changes will not affect already-created meetings.
-  text_onetime_meeting_template_empty_description: Add agenda items, sections and attachments here. They will be included in every meeting created using this template.
-  text_onetime_meeting_template_empty_heading: This meeting template is empty
-  text_outcome_cannot_be_added: An outcome can no longer be added.
-  text_outcome_not_editable_anymore: This outcome is not editable anymore.
-  text_series_backlog: 'The backlog is shared with all occurrences of this series. You can drag items in and out to add or remove them from a particular meeting.
+  text_onetime_meeting_template_banner: Esteu editant una plantilla de reunió. Podeu fer servir aquesta plantilla per crear reunions úniques amb un ordre del dia predefinit. Els canvis no afectaran les reunions que ja s'hagin creat.
+  text_onetime_meeting_template_empty_description: Afegiu aquí punts de l'ordre del dia, seccions i fitxers adjunts. S'inclouran a totes les reunions creades amb aquesta plantilla.
+  text_onetime_meeting_template_empty_heading: Aquesta plantilla de reunió és buida
+  text_outcome_cannot_be_added: Ja no es pot afegir cap resultat.
+  text_outcome_not_editable_anymore: Aquest resultat ja no es pot editar.
+  text_series_backlog: 'El backlog es comparteix amb totes les sessions d''aquesta sèrie. Podeu arrossegar-hi elements cap a dins i cap a fora per afegir-los a una reunió concreta o treure''ls.
 
     '
-  text_series_backlog_clear_description: 'This will remove all items in the series backlog, which is shared with all meetings in the series. Are you sure you want to continue? This action is not reversible.
+  text_series_backlog_clear_description: 'S''eliminaran tots els elements del backlog de la sèrie, que es comparteix amb totes les reunions de la sèrie. Segur que voleu continuar? Aquesta acció és irreversible.
 
     '
   text_work_package_add_to_meeting_hint: Utilitza el botó "Afegir a la reunió" per afegir aquest paquet de treball a una reunió futura.
-  text_work_package_has_no_past_meeting_agenda_items: This work package was not added as an agenda item in a past meeting.
+  text_work_package_has_no_past_meeting_agenda_items: Aquest paquet de treball no s'ha afegit com a punt de l'ordre del dia en cap reunió anterior.
   text_work_package_has_no_upcoming_meeting_agenda_items: Aquest paquet de treball encara no està planejat en cap agenda de reunió futura.
