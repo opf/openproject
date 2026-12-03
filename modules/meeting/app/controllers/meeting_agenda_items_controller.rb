@@ -153,6 +153,7 @@ class MeetingAgendaItemsController < ApplicationController
                                     slide: @slide)
       update_section_header_via_turbo_stream(meeting_section: @meeting_agenda_item.meeting_section)
     else
+      restore_stale_section
       # show errors
       replace_item_via_turbo_stream(state: :edit,
                                     current_occurrence: @current_occurrence,
@@ -466,6 +467,13 @@ class MeetingAgendaItemsController < ApplicationController
     else
       @meeting.sections.find(params.expect(:meeting_section_id))
     end
+  end
+
+  # A section deleted while the form was open leaves the item without one to render in
+  def restore_stale_section
+    return if @meeting_agenda_item.meeting_section
+
+    @meeting_agenda_item.restore_attributes(%w[meeting_id meeting_section_id])
   end
 
   # In case we updated the meeting as part of the service flow
