@@ -12,42 +12,10 @@
           </colgroup>
           <thead>
           <tr>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= MaterialBudgetItem.human_attribute_name(:units) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= MaterialBudgetItem.human_attribute_name(:cost_type) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= MaterialBudgetItem.human_attribute_name(:comment) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th class="currency">
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= MaterialBudgetItem.human_attribute_name(:budget) %>
-                  </span>
-                </div>
-              </div>
-            </th>
+            <%= render SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:units)) %>
+            <%= render SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:cost_type)) %>
+            <%= render SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:comment)) %>
+            <%= render SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:budget), class: "currency") %>
           </tr>
           </thead>
           <tbody>

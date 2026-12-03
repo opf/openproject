@@ -45,15 +45,7 @@ See COPYRIGHT and LICENSE files for more details.
         <tr>
           <th><div class="generic-table--empty-header"></div></th>
           <% column_names.each do |name| %>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= name %>
-                  </span>
-                </div>
-              </div>
-            </th>
+            <%= render SortHeaderComponent.new(caption: name) %>
           <% end %>
         </tr>
       </thead>
