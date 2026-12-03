@@ -114,6 +114,37 @@ RSpec.describe MeetingAgendaItems::DropService do
       end
     end
 
+    context "when a concurrent move took the item to the target section already" do
+      before do
+        MeetingAgendaItem.find(meeting_agenda_item.id).tap(&:remove_from_list).update!(meeting_section: section_two)
+      end
+
+      it "fails without renumbering either section", :aggregate_failures do
+        expect(service_call).to be_failure
+        expect(service_call.message).to eq(I18n.t(:error_invalid_list_move_anchor))
+        expect(first_item.reload.position).to eq(1)
+        expect(section_two.agenda_items.reload.map { [it.id, it.position] })
+          .to eq([[target_item.id, 1], [meeting_agenda_item.id, 2]])
+      end
+    end
+
+    context "when the target section is deleted after validation" do
+      let(:service) { described_class.new(user:, meeting_agenda_item:, page_meeting:) }
+
+      before do
+        allow(service).to receive(:refusal_message).and_wrap_original do |original|
+          original.call.tap { MeetingSection.where(id: section_two.id).delete_all }
+        end
+      end
+
+      it "fails without moving the item into the deleted section", :aggregate_failures do
+        call = service.call(list_id: section_two.id.to_s, prev_id: "")
+
+        expect(call).to be_failure
+        expect(meeting_agenda_item.reload).to have_attributes(meeting_section_id: section_one.id, position: 2)
+      end
+    end
+
     context "when the anchor is the item itself" do
       let(:list_id) { section_one.id }
       let(:prev_id) { meeting_agenda_item.id }
