@@ -39,45 +39,60 @@ See COPYRIGHT and LICENSE files for more details.
 
 <% if OpenProject::Configuration.direct_uploads? %>
   <%=
-    primer_form_with(
-      model: @ifc_model,
-      url: @form[:uri],
-      multipart: true,
-      authenticity_token: false,
+    content_tag(
+      :div,
       data: {
         controller: "bim--ifc-model-direct-upload",
-        action: "submit->bim--ifc-model-direct-upload#removeFieldsAfterFile",
         "bim--ifc-model-direct-upload-set-default-model-url-value": set_direct_upload_default_value_bcf_project_ifc_models_path,
         "bim--ifc-model-direct-upload-set-model-title-url-value": set_direct_upload_file_name_bcf_project_ifc_models_path
       }
-    ) do |f|
+    ) do
   %>
-    <% @form.except(:uri).each do |key, value| %>
-      <input type="hidden" name="<%= key %>" value="<%= value %>">
+    <%# S3 POST uploads must not contain fields after the file. The checkbox and submit button
+        therefore live outside the form; the default model flag is stored in the session instead. %>
+    <%=
+      primer_form_with(
+        model: @ifc_model,
+        url: @form[:uri],
+        id: "ifc-direct-upload-form",
+        multipart: true,
+        authenticity_token: false
+      ) do |f|
+    %>
+      <% @form.except(:uri).each do |key, value| %>
+        <input type="hidden" name="<%= key %>" value="<%= value %>">
+      <% end %>
+
+      <%=
+        render_inline_form(f) do |form|
+          form.file_field(
+            name: :file,
+            scope_name_to_model: false,
+            id: "ifc-direct-upload-file-input",
+            label: Bim::IfcModels::IfcModel.human_attribute_name(:ifc_attachment),
+            accept: ".ifc",
+            required: true,
+            data: { action: "change->bim--ifc-model-direct-upload#setSessionModelTitle" }
+          )
+        end
+      %>
     <% end %>
 
     <%=
-      render_inline_form(f) do |form|
-        form.file_field(
-          name: :file,
-          scope_name_to_model: false,
-          id: "ifc-direct-upload-file-input",
-          label: Bim::IfcModels::IfcModel.human_attribute_name(:ifc_attachment),
-          accept: ".ifc",
-          required: true,
-          data: {
-            "bim--ifc-model-direct-upload-target": "fileInput",
-            action: "change->bim--ifc-model-direct-upload#setSessionModelTitle"
-          }
+      render(Primer::Box.new(mt: 3)) do
+        render(
+          Primer::Alpha::CheckBox.new(
+            name: "is_default",
+            label: Bim::IfcModels::IfcModel.human_attribute_name(:is_default),
+            data: { action: "change->bim--ifc-model-direct-upload#setSessionDefaultValue" }
+          )
         )
-        form.check_box(
-          name: :is_default,
-          label: Bim::IfcModels::IfcModel.human_attribute_name(:is_default),
-          data: {
-            action: "change->bim--ifc-model-direct-upload#setSessionDefaultValue"
-          }
-        )
-        form.submit(name: :save, label: I18n.t(:button_create), scheme: :primary)
+      end
+    %>
+
+    <%=
+      render(Primer::Beta::Button.new(type: :submit, scheme: :primary, form: "ifc-direct-upload-form", mt: 3)) do
+        I18n.t(:button_create)
       end
     %>
   <% end %>
