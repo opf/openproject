@@ -132,6 +132,8 @@ export const PreviewLabel = styled.div`
 `;
 
 export const PreviewBox = styled.div`
+  display: flex;
+  align-items: center;
   min-height: 44px;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -245,6 +247,8 @@ export const AttributeBlockBody = styled.div`
 `;
 
 export const BlockPreview = styled(AttributeBlockFrame)`
+  flex: 1;
+  min-width: 0;
   max-height: 160px;
   overflow-y: auto;
   background: var(--op-create-wp-surface);

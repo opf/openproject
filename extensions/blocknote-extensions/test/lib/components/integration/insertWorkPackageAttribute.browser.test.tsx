@@ -82,6 +82,22 @@ describe('Insert work package attribute', () => {
     expect(getComputedStyle(insertButton().element()).backgroundColor).toBe('rgb(149, 216, 166)');
   });
 
+  it('centers what the preview shows vertically', async () => {
+    const expectCentered = (content:Element) => {
+      const box = preview().element().getBoundingClientRect();
+      const { top, bottom } = content.getBoundingClientRect();
+      expect(Math.abs((top - box.top) - (box.bottom - bottom))).toBeLessThanOrEqual(1);
+    };
+
+    await openWorkPackageAttributeDialog();
+    expectCentered(preview().getByText('Choose a work package and an attribute').element());
+
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+    await pickAttribute('Status');
+    await expect.element(preview()).toHaveTextContent('In progress');
+    expectCentered(preview().element().querySelector('.op-bn-wp-attribute')!);
+  });
+
   it('draws its preview with the colors of the editor it was opened from', async () => {
     await openWorkPackageAttributeDialog();
     const editorStyle = getComputedStyle(document.querySelector('.bn-container')!);
