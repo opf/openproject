@@ -63,7 +63,7 @@ module Projects
         end
 
         def enterprise_upsell?
-          feature = OpenProject::AccessControl.module_enterprise_feature?(@name)
+          feature = OpenProject::AccessControl.module_enterprise_feature?(@name.to_sym)
 
           feature.present? && !EnterpriseToken.allows_to?(feature)
         end

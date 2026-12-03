@@ -63,6 +63,12 @@ module Pages
           expect(page).to have_no_css(toggle_css(name))
         end
 
+        def expect_enterprise_upsell(name, present: true)
+          css = "[data-test-selector='project-module-enterprise-#{name}']"
+
+          expect(page).to(present ? have_css(css) : have_no_css(css))
+        end
+
         def expect_module_toggleable(name)
           expect(page).to have_css(toggle_css(name))
           expect(page).to have_no_css("[data-test-selector='project-module-required-#{name}']")
