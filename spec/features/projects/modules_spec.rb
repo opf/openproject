@@ -91,6 +91,13 @@ RSpec.describe "Projects module administration", :js do
     expect(project).to be_module_enabled("work_package_tracking")
   end
 
+  it "marks modules that need an Enterprise token" do
+    modules_settings_page.visit!
+
+    modules_settings_page.expect_enterprise_upsell("team_planner_view")
+    modules_settings_page.expect_enterprise_upsell("activity", present: false)
+  end
+
   context "with a user who does not have the correct permissions (#38097)" do
     let(:user_without_permission) do
       create(:user,

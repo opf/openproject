@@ -8,7 +8,13 @@
 
         if enterprise_upsell?
           label.with_column do
-            render(Primer::Beta::Octicon.new(icon: :"op-enterprise-addons", classes: "upsell-colored"))
+            render(
+              Primer::Beta::Octicon.new(
+                icon: :"op-enterprise-addons",
+                classes: "upsell-colored",
+                test_selector: "project-module-enterprise-#{@name}"
+              )
+            )
           end
         end
       end
