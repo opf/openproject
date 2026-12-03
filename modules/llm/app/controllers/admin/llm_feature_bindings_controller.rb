@@ -35,8 +35,8 @@ module Admin
     layout "admin"
     menu_item :llm_connection
 
-    SETTINGS = %i[ai_text_assistant_thinking].freeze
-    RETESTS = { ai_text_assistant_thinking: :thinking_retest_error }.freeze
+    SETTINGS = %i[ai_text_assistant_thinking ai_text_assistant_temperature].freeze
+    RETESTS = { ai_text_assistant_thinking: :thinking_retest_error, ai_text_assistant_temperature: :temperature_error }.freeze
 
     before_action :require_feature
     before_action :require_admin

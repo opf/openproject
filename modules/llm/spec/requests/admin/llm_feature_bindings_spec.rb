@@ -426,13 +426,14 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
     let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :select, choices: ["none", "low", "high"]) }
     let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :accepted, reason: nil) }
     let(:qwen_id) { provider.models.find_by!(external_id: "qwen3.6-27b").id }
+    let(:temperature_options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :range, min: 0.0, max: 2.0) }
 
     def setting_error(key) = I18n.t(key, scope: "activerecord.errors.models.setting.attributes.base")
 
     before do
       login_as admin
       allow(AI::TextTransforms::Gateway).to receive(:build).and_return(gateway)
-      allow(gateway).to receive_messages(thinking_options:, check_thinking: check)
+      allow(gateway).to receive_messages(thinking_options:, check_thinking: check, temperature_options:)
     end
 
     it "shows the thinking effort with the model of the text assistant only" do
@@ -478,6 +479,88 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
 
         expect(page).to have_no_field("llm_feature_binding[ai_text_assistant_thinking]")
       end
+    end
+
+    it "shows the default temperature with the bounds of the model" do
+      get llm_feature_bindings_path
+
+      expect(page).to have_css("input[name='llm_feature_binding[ai_text_assistant_temperature]']" \
+                               "[type=number][min='0.0'][max='2.0']")
+    end
+
+    context "when the model is unknown to the registry", with_settings: { ai_text_assistant_temperature: "0.3" } do
+      let(:temperature_options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :free_text, min: 0.0, max: nil) }
+
+      it "sets no upper bound, not even the stored value" do
+        get llm_feature_bindings_path
+
+        field = page.find_field("llm_feature_binding[ai_text_assistant_temperature]")
+        expect(field[:max]).to be_nil
+        expect(field[:min]).to eq("0.0")
+      end
+    end
+
+    context "when the model takes no custom temperature" do
+      let(:temperature_options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :unsupported, min: nil, max: nil) }
+
+      it "disables the field and says why" do
+        get llm_feature_bindings_path
+
+        expect(page).to have_field("llm_feature_binding[ai_text_assistant_temperature]", disabled: true)
+        expect(page).to have_text(I18n.t("admin.llm_feature_bindings.form.temperature.unsupported"))
+      end
+    end
+
+    context "when the model changes and the stored temperature does not fit it",
+            with_settings: { ai_text_assistant_temperature: "1.5" } do
+      let(:temperature_options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :range, min: 0.0, max: 1.0) }
+
+      it "tests the stored temperature against the new model" do
+        patch llm_feature_binding_path("description_assistant"),
+              params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_temperature: "1.5" } }
+
+        expect(flash[:error]).to include("between 0.0 and 1.0")
+      end
+    end
+
+    context "when the model changes, the kept thinking effort does not fit it and the temperature changes",
+            with_settings: { ai_text_assistant_thinking: "low", ai_text_assistant_temperature: "0.3" } do
+      let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :free_text, choices: []) }
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
+
+      it "saves none of the settings" do
+        patch llm_feature_binding_path("description_assistant"),
+              params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "low",
+                                               ai_text_assistant_temperature: "0.8" } }
+
+        expect(flash[:error]).to include(setting_error(:ai_text_assistant_thinking_rejected))
+        expect(Setting.ai_text_assistant_temperature).to eq("0.3")
+      end
+    end
+
+    it "stores the default temperature" do
+      patch llm_feature_binding_path("description_assistant"),
+            params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_temperature: "0.4" } }
+
+      expect(Setting.ai_text_assistant_temperature).to eq("0.4")
+    end
+
+    it "renders the entered temperature again with its error when it is outside the range of the model" do
+      patch llm_feature_binding_path("description_assistant"),
+            params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_temperature: "3" } },
+            headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include("between 0.0 and 2.0")
+      expect(response.body).to include('value="3"')
+    end
+
+    it "keeps the stored temperature when it is outside the range of the model" do
+      patch llm_feature_binding_path("description_assistant"),
+            params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_temperature: "3" } }
+
+      expect(Setting.ai_text_assistant_temperature).to eq("")
+      expect(flash[:error]).to include("between 0.0 and 2.0")
     end
 
     it "stores the model and the thinking effort" do

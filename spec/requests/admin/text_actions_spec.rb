@@ -182,6 +182,60 @@ RSpec.describe "Admin text actions", :skip_csrf,
       expect(AI::TextAction.find_by!(label: "Suggest subject")).to be_result_mode_copy
     end
 
+    describe "temperature" do
+      let(:gateway) { instance_double(AI::TextTransforms::Gateway) }
+      let(:options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :range, min: 0.0, max: 1.0) }
+
+      before do
+        allow(AI::TextTransforms::Gateway).to receive(:build).and_return(gateway)
+        allow(gateway).to receive_messages(temperature_options: options, thinking_options: AI::TextTransforms::Gateway.new.thinking_options)
+      end
+
+      it "stores a temperature within the range of the model" do
+        post admin_text_actions_path,
+             params: { ai_text_action: { label: "Translate", prompt: "Translate the text.", temperature: "0.4" } }
+
+        expect(AI::TextAction.find_by!(label: "Translate").temperature).to eq(0.4)
+      end
+
+      it "stores none for a blank field" do
+        post admin_text_actions_path,
+             params: { ai_text_action: { label: "Translate", prompt: "Translate the text.", temperature: "" } }
+
+        expect(AI::TextAction.find_by!(label: "Translate").temperature).to be_nil
+      end
+
+      it "keeps a stored temperature above the range editable in the form" do
+        action = create(:ai_text_action, temperature: 1.5)
+
+        get edit_admin_text_action_path(action)
+
+        expect(page).to have_css("input[name='ai_text_action[temperature]'][max='1.5']")
+      end
+
+      context "when the model is unknown to the registry" do
+        let(:options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :free_text, min: 0.0, max: nil) }
+
+        it "sets no upper bound for a stored temperature" do
+          action = create(:ai_text_action, temperature: 0.3)
+
+          get edit_admin_text_action_path(action)
+
+          expect(page.find_field("ai_text_action[temperature]")[:max]).to be_nil
+        end
+      end
+
+      it "rejects a temperature outside the range of the model" do
+        expect do
+          post admin_text_actions_path,
+               params: { ai_text_action: { label: "Translate", prompt: "Translate the text.", temperature: "1.5" } }
+        end.not_to change(AI::TextAction, :count)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include("must be between 0.0 and 1.0")
+      end
+    end
+
     it "drops stale type ids and template injection for the everywhere scope" do
       post admin_text_actions_path,
            params: {
