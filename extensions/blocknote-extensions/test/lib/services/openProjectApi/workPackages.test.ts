@@ -28,6 +28,38 @@ describe('searchWorkPackages', () => {
     }
   });
 
+  it('asks for as many work packages as the limit allows', async () => {
+    initOpenProjectApi({ baseUrl: 'http://localhost:3000' });
+    const fetchSpy = vi.spyOn(global, 'fetch').mockResolvedValue(mockResponse({
+      ok: true,
+      json: async () => ({ _embedded: { elements: [] } }),
+    }));
+
+    try {
+      await searchWorkPackages('test query', { limit: 10 });
+
+      expect(new URL(calledUrl(fetchSpy.mock.calls)).searchParams.get('pageSize')).toBe('10');
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it('leaves the page size to the server without a limit', async () => {
+    initOpenProjectApi({ baseUrl: 'http://localhost:3000' });
+    const fetchSpy = vi.spyOn(global, 'fetch').mockResolvedValue(mockResponse({
+      ok: true,
+      json: async () => ({ _embedded: { elements: [] } }),
+    }));
+
+    try {
+      await searchWorkPackages('test query');
+
+      expect(new URL(calledUrl(fetchSpy.mock.calls)).searchParams.has('pageSize')).toBe(false);
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
   it('takes no filter of its own from the search term', async () => {
     initOpenProjectApi({ baseUrl: 'http://localhost:3000' });
     const fetchSpy = vi.spyOn(global, 'fetch').mockResolvedValue(mockResponse({

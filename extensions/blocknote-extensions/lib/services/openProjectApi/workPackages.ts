@@ -110,11 +110,21 @@ export async function fetchWorkPackages(ids:readonly number[]):Promise<WorkPacka
   };
 }
 
-export async function searchWorkPackages(query:string):Promise<WorkPackage[]> {
+interface SearchWorkPackagesOptions {
+  limit?:number;
+}
+
+export async function searchWorkPackages(
+  query:string,
+  { limit }:SearchWorkPackagesOptions = {}
+):Promise<WorkPackage[]> {
   const params = new URLSearchParams({
     filters: JSON.stringify([typeaheadFilter(query)]),
     sortBy: JSON.stringify([['exactMatch', 'desc'], ['updatedAt', 'desc']]),
   });
+  if (limit !== undefined) {
+    params.set('pageSize', String(limit));
+  }
 
   const data = await get<HalCollection<WorkPackage>>(`/api/v3/work_packages?${params.toString()}`);
   return data._embedded?.elements ?? [];
