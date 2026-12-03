@@ -38,6 +38,7 @@ RSpec.describe CustomFields::JournalizeProjectDeletionJob, type: :job, with_sett
   let(:custom_field) { create(:string_project_custom_field, projects: [project, project_without_value]) }
   let(:custom_field_key) { "custom_fields_#{custom_field.id}" }
   let(:user_id) { admin.id }
+  let(:comments) { {} }
 
   def perform
     described_class.perform_now(project_ids: [project.id, project_without_value.id], user_id:)
@@ -45,7 +46,7 @@ RSpec.describe CustomFields::JournalizeProjectDeletionJob, type: :job, with_sett
 
   before do
     User.execute_as(editor) do
-      Project.find(project.id).update!(custom_field_values: { custom_field.id => "10" })
+      Project.find(project.id).update!(custom_field_values: { custom_field.id => "10" }, custom_comments: comments)
     end
     custom_field.destroy!
   end
@@ -73,6 +74,21 @@ RSpec.describe CustomFields::JournalizeProjectDeletionJob, type: :job, with_sett
     perform
 
     expect { perform }.not_to change(Journal, :count)
+  end
+
+  context "when the field had a comment" do
+    let(:custom_field) do
+      create(:string_project_custom_field, :has_comment, projects: [project, project_without_value])
+    end
+
+    let(:comments) { { custom_field.id => "A comment" } }
+
+    it "journals the removed comment, credited to the given user" do
+      perform
+
+      expect(project.last_journal.user).to eq(admin)
+      expect(project.last_journal.details).to include("custom_comment_#{custom_field.id}" => ["A comment", nil])
+    end
   end
 
   context "when the user no longer exists" do

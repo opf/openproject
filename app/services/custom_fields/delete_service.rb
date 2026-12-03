@@ -34,20 +34,20 @@ module CustomFields
     protected
 
     def persist(service_result)
-      project_ids = project_ids_with_values
+      project_ids = affected_project_ids
 
       super.tap { |result| enqueue_journalization(project_ids) if result.success? }
     end
 
     private
 
-    def project_ids_with_values
+    def affected_project_ids
       return [] unless model.is_a?(ProjectCustomField)
 
-      model.custom_values
-           .where.not(value: [nil, ""])
-           .distinct
-           .pluck(:customized_id)
+      project_ids_with_values = model.custom_values.where.not(value: [nil, ""]).pluck(:customized_id)
+      project_ids_with_comments = model.comments.where.not(text: [nil, ""]).pluck(:customized_id)
+
+      project_ids_with_values | project_ids_with_comments
     end
 
     def enqueue_journalization(project_ids)
