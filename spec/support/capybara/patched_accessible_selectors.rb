@@ -53,7 +53,7 @@ module CupriteNodeExtensions
   private
 
   def accessibility_tree_node
-    @accessibility_tree_node ||= browser.page
+    @accessibility_tree_node ||= driver.browser.page
       .command("Accessibility.getPartialAXTree", nodeId: node.node_id, fetchRelatives: true)["nodes"]
       .first { it["ignored"] == false } || {}
   end

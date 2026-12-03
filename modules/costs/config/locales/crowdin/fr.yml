@@ -79,7 +79,7 @@ fr:
         time_entry:
           attributes:
             base:
-              cannot_edit_time_entry: You don't have permissions to edit this time entry.
+              cannot_edit_time_entry: Vous n'avez pas les autorisations nécessaires pour modifier cette saisie de temps.
               cannot_log_for_this_work_package: Vous n'avez pas les permissions nécessaires pour saisir du temps sur ce lot de travaux.
             entity:
               blank: "« Enregistré pour » ne peut pas être vide."
@@ -98,7 +98,7 @@ fr:
               invalid_time: Heure invalide. L'heure doit être comprise entre 00:00 et 23:59.
             user_id:
               format: "%{message}"
-              no_access_to_entity: The selected user doesn't have access to this work package.
+              no_access_to_entity: L'utilisateur sélectionné n'a pas accès à ce lot de travaux.
           duplicate_ongoing: Un autre minuteur est déjà en cours. Un seul minuteur peut être actif à la fois.
         work_package:
           is_not_a_valid_target_for_cost_entries: 'Le lot de travaux #%{id} n''est pas une cible valide pour réaffecter les entrées de coût.'

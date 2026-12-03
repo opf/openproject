@@ -61,7 +61,7 @@ fr:
         item_2:
           name: Gestionnaires BIM
         item_3:
-          name: BIM Modelers
+          name: Modeleurs BIM
         item_4:
           name: Coordinateurs BIM principaux
         item_5:
@@ -511,17 +511,17 @@ fr:
               description: Ce type est hiérarchiquement un parent des types &quot;Conflit&quot; et &quot;Requête&quot;, et représente donc une note générale.
               children:
                 item_0:
-                  subject: Modeling initial BIM model
+                  subject: Modélisation du modèle BIM initial
                   description: |-
-                    # Goal
+                    # Objectif
 
-                    *   Modeling the initial BIM model
-                    *   Creating a BIM model for the whole project team
+                    *   Modéliser le modèle BIM initial
+                    *   Créer un modèle BIM pour toute l'équipe de projet
 
                     # Description
 
-                    *   According to the gathered data from the customer, the initial model will be modeled
-                    *   The model shall be modeled according to the LOD Matrices and contain the information needed
+                    *   Le modèle initial sera modélisé à partir des données recueillies auprès du client
+                    *   Le modèle doit être modélisé conformément aux matrices LOD et contenir les informations nécessaires
                     *   ...
                 item_1:
                   subject: Vérification interne initiale et révision du modèle
@@ -538,23 +538,23 @@ fr:
                   subject: Soumission du modèle BIM initial
                   description: Ce type est hiérarchiquement un parent des types &quot;Conflit&quot; et &quot;Requête&quot;, et représente donc une note générale.
             item_4:
-              subject: Modeling, first cycle
+              subject: Modélisation, premier cycle
               description: Ce type est hiérarchiquement un parent des types &quot;Conflit&quot; et &quot;Requête&quot;, et représente donc une note générale.
               children:
                 item_0:
                   subject: Référencement des modèles BIM externes
                   description: |-
-                    # Goal
+                    # Objectif
 
-                    *   Having a foundation for developing the internal model/ offering answers
-                    *   Using the external model to develop the internal model
+                    *   Disposer d'une base pour développer le modèle interne et élaborer les réponses
+                    *   Utiliser le modèle externe pour développer le modèle interne
 
                     # Description
 
-                    *   The external model will be referenced in the BIM platform, thus used for modeling the internal model
+                    *   Le modèle externe sera référencé dans la plateforme BIM et servira ainsi à modéliser le modèle interne
                     *   ...
                 item_1:
-                  subject: Modeling the BIM model
+                  subject: Modélisation du modèle BIM
                   description: |-
                     # Objectif
 
@@ -602,19 +602,19 @@ fr:
                   subject: Finalisation de la coordination, premier cycle
                   description: Ce type est hiérarchiquement un parent des types &quot;Conflit&quot; et &quot;Requête&quot;, et représente donc une note générale.
             item_6:
-              subject: Modeling & coordinating, second cycle
+              subject: Modélisation et coordination, deuxième cycle
               description: "## Objectif\r\n\r\n* ...\r\n\r\n## Description\r\n\r\n* \\ ..."
             item_7:
-              subject: Modeling & coordinating, ... cycle
+              subject: Modélisation et coordination, ... cycle
               description: Ce type est hiérarchiquement un parent des types &quot;Conflit&quot; et &quot;Requête&quot;, et représente donc une note générale.
             item_8:
-              subject: Modeling & coordinating, (n-th minus 1) cycle
+              subject: Modélisation et coordination, cycle (n-ième moins 1)
               description: "## Objectif\r\n\r\n* ...\r\n\r\n## Description\r\n\r\n* \\ ..."
             item_9:
-              subject: Modeling & coordinating n-th cycle
+              subject: Modélisation et coordination, n-ième cycle
               description: Ce type est hiérarchiquement un parent des types &quot;Conflit&quot; et &quot;Requête&quot;, et représente donc une note générale.
             item_10:
-              subject: Finishing modeling & coordinating, n-th cycle
+              subject: Finalisation de la modélisation et de la coordination, n-ième cycle
               description: Ce type est hiérarchiquement un parent des types &quot;Conflit&quot; et &quot;Requête&quot;, et représente donc une note générale.
             item_11:
               subject: Utiliser le modèle pour la phase de construction

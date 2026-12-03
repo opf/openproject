@@ -179,7 +179,7 @@ module OpenProject::Llm
     initializer "openproject_llm.load_patches" do
       require_relative "patches/ruby_llm_provider_headers"
 
-      OpenProject::Patches.patch_gem_version("ruby_llm", "2.2.2") do
+      OpenProject::Patches.patch_gem_version("ruby_llm", "2.2.3") do
         RubyLLM::Configuration.register_provider_options(%i[openproject_custom_headers])
 
         RubyLLM::Provider.providers.each_value do |provider_class|

@@ -248,7 +248,7 @@ RSpec.describe Repository::Git, with_config: { scm: { git: { allowed_local_paths
 
       it "is invalid" do
         expect(instance).not_to be_valid
-        expect(instance.errors.full_messages).to eq(["URL must not be an SSH url."])
+        expect(instance.errors.full_messages).to contain_exactly("URL is invalid.", "URL must not be an SSH url.")
       end
     end
 

@@ -464,5 +464,35 @@ RSpec.describe API::V3::Users::UsersAPI do
         end
       end
     end
+
+    describe "custom field update" do
+      let(:parameters) { { custom_field.attribute_name(:camel_case) => "Self assigned" } }
+
+      context "when the custom field is editable" do
+        let!(:custom_field) { create(:user_custom_field, :string, user_self_editable: true) }
+
+        it "updates the value" do
+          send_request
+
+          expect(last_response).to have_http_status(:ok)
+          expect(current_user.reload.typed_custom_value_for(custom_field)).to eq("Self assigned")
+        end
+      end
+
+      context "when the custom field is not editable" do
+        let!(:custom_field) { create(:user_custom_field, :string, user_self_editable: false) }
+
+        it "rejects the update and keeps the value" do
+          send_request
+
+          expect(last_response).to have_http_status(:unprocessable_content)
+          expect(last_response.body)
+            .to be_json_eql("urn:openproject-org:api:v3:errors:PropertyIsReadOnly".to_json)
+                  .at_path("errorIdentifier")
+
+          expect(current_user.reload.typed_custom_value_for(custom_field)).to be_nil
+        end
+      end
+    end
   end
 end

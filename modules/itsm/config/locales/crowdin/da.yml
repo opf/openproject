@@ -114,6 +114,16 @@ da:
         greeting: Hej %{name}
         received: Vi har modtaget din henvendelse "%{subject}" og registreret den som %{id}.
         reply: Svar på denne e-mail for at tilføje oplysninger til din henvendelse.
+    project_settings:
+      incoming_mail_configuration_component:
+        description: Konfigurer en IMAP-postkasse til indgående e-mails.
+        edit: Rediger konfigurationen af indgående e-mail
+        title: Indgående e-mail
+      mailbox_configuration: Konfiguration af postkasser
+      outgoing_mail_configuration_component:
+        description: Konfigurer en SMTP-postkasse til udgående e-mails.
+        edit: Rediger konfigurationen af udgående e-mail
+        title: Udgående e-mail
   label_email_without_subject: "(intet emne)"
   label_helpdesk: Helpdesk
   label_helpdesk_role: Helpdesk

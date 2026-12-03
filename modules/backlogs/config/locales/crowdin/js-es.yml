@@ -26,12 +26,12 @@ es:
       action_menu:
         menu_label:
           one: Acciones del paquete de trabajo
-          other: Actions for %{count} selected work packages
+          other: Acciones para %{count} paquetes de trabajo seleccionados
       announcements:
         batch_too_large: No se pueden trasladar %{count} paquetes de trabajo a la vez. Seleccione no más de %{max}.
         fallback_item_label: Paquete de trabajo
         fallback_list_name: otra lista
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving work packages.
+        menu_scope_changed: La selección del menú ha cambiado. Vuelva a abrir el menú antes de mover paquetes de trabajo.
         move_failed_check_position: No se pudo trasladar. Compruebe la posición actual del paquete de trabajo.
         move_failed_check_positions_batch:
           other: No se pudo trasladar. Compruebe las posiciones actuales de los paquetes de trabajo.
@@ -50,39 +50,39 @@ es:
         not_selectable: La selección no ha cambiado. Este paquete de trabajo no influye en el orden de esta lista.
         range_blocked: La selección no ha cambiado. Ese rango contiene un paquete de trabajo que no influye en el orden de esta lista.
         range_restarted:
-          one: Could not extend the range. %{count} work package selected.
-          other: No se pudo ampliar el rango. Se seleccionaron %{count} paquetes de trabajo.
+          one: No se ha podido ampliar el rango. %{count} paquete de trabajo seleccionado.
+          other: No se ha podido ampliar el rango. %{count} paquetes de trabajo seleccionados.
         range_unavailable: La selección no ha cambiado. Amplíe esta lista para seleccionar ese rango.
         selected:
-          one: "%{count} work package selected."
-          other: Se han seleccionado %{count} paquetes de trabajo.
+          one: "%{count} paquete de trabajo seleccionado."
+          other: "%{count} paquetes de trabajo seleccionados."
     burndown_chart:
       chart_label: Diagrama Burndown
     burnup_chart:
-      chart_label: Burnup chart
+      chart_label: Gráfico burnup
     created_resolved_chart:
-      chart_label: Created vs. resolved chart
+      chart_label: Gráfico de creados frente a resueltos
       work_packages: Paquetes de trabajo
     sprint_charts:
       column_with_unit: "%{label} (%{unit})"
-      description_summary: "%{label} data: %{from} – %{to}. %{values}."
+      description_summary: 'Datos de %{label}: %{from} – %{to}. %{values}.'
       description_value: "%{label}: %{value}"
       non_working_day: Día no laborable
       unit:
-        story_points: story points
+        story_points: puntos de historia
       value_with_unit:
         story_points:
-          one: "%{value} story point"
-          other: "%{value} story points"
+          one: "%{value} punto de historia"
+          other: "%{value} puntos de historia"
       y_axis_title:
         story_points: Puntos de historia
         time: Tiempo estimado
     sprint_work_package_graph:
-      chart_label: Work packages by status chart
-      count_column: Work packages
-      status_column: Status
+      chart_label: Gráfico de paquetes de trabajo por estado
+      count_column: Paquetes de trabajo
+      status_column: Estado
     velocity_chart:
-      chart_label: Velocity chart
+      chart_label: Gráfico de velocidad
       sprint_column: Sprint
     work_packages:
       properties:

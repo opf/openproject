@@ -45,7 +45,7 @@ fr:
       end_time: Heure de fin
       start_time: Heure de début
       title: Exportation XLS de vos rapports de coûts
-    invalid_filters: 'The export could not be generated: %{errors}'
+    invalid_filters: 'L''exportation n''a pas pu être générée : %{errors}'
     timesheet:
       button: Exporter la feuille de temps PDF
       overview_per_user_day: 'Aperçu : heures par utilisateur et par jour'
@@ -54,11 +54,11 @@ fr:
       time: Temps
       timesheet: Feuille de temps
       title: Export de votre feuille de temps PDF
-  filter_error_invalid_date: "%{filter}: %{value} is not a valid date."
-  filter_error_invalid_integer: "%{filter}: %{value} is not a valid integer."
+  filter_error_invalid_date: "%{filter} : %{value} n'est pas une date valide."
+  filter_error_invalid_integer: "%{filter} : %{value} n'est pas un entier valide."
   filter_error_missing_values:
-    one: "%{filter} requires a value."
-    other: "%{filter} requires %{count} values."
+    one: "%{filter} nécessite une valeur."
+    other: "%{filter} nécessite %{count} valeurs."
   information_restricted_depending_on_permission: Selon vos autorisations cette page peut contenir des informations restreintes.
   label_click_to_edit: Cliquez pour modifier.
   label_closed: fermé

@@ -26,9 +26,9 @@ ca:
     costs:
       widgets:
         actual_costs:
-          chart_label: Actual costs by month chart
+          chart_label: Gràfic de costs reals per mes
           chart_month: "%{month}: %{values}"
-          chart_summary: 'Actual costs by month: %{months}.'
+          chart_summary: 'Costs reals per mes: %{months}.'
           chart_value: "%{label}: %{value}"
     label_hour: hora
     label_hours: hores

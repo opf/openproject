@@ -36,6 +36,7 @@ module Admin
 
       # Redeclaring :find_custom_field by name would drop the base controller's callback for its own actions.
       before_action(only: %i[projects forms types_and_variants]) { find_custom_field }
+      before_action :require_project_specific_values_support, only: :projects
 
       def index
         super
@@ -49,14 +50,14 @@ module Admin
         @filtered = @query.find_active_filter(:name_and_identifier).present? ||
                     @query.find_active_filter(:project_specific_values).present?
         @type_ids_by_project_id = @custom_field.type_ids_by_project_id
-        @projects = @query.results.paginate(page: page_param, per_page: per_page_param)
+        @projects = paginate_within_bounds(@query.results)
 
         render layout: false if turbo_frame_request?
       end
 
       def forms
         @query = forms_query
-        @forms = @query.results.page(page_param).per_page(per_page_param)
+        @forms = paginate_within_bounds(@query.results)
 
         respond_to do |format|
           format.html
@@ -69,10 +70,7 @@ module Admin
 
       def types_and_variants
         @query = types_and_variants_query
-        @variants = @query.results
-                          .includes(:type, :form_configuration, :project)
-                          .page(page_param)
-                          .per_page(per_page_param)
+        @variants = paginate_within_bounds(@query.results.includes(:type, :form_configuration, :project))
 
         respond_to do |format|
           format.html
@@ -84,6 +82,10 @@ module Admin
       end
 
       protected
+
+      def require_project_specific_values_support
+        render_404 unless @custom_field.project_specific_values_supported?
+      end
 
       def projects_query
         ParamsToQueryService

@@ -1108,6 +1108,10 @@ en:
               not_a_valid_parent: "is invalid."
             priority_id:
               only_active_priorities_allowed: "needs to be active."
+            project_id:
+              descendants_would_cross_projects: >-
+                cannot be changed: one or more descendants would stay behind in a different project than
+                their parent, which is not allowed while cross-project work package relations are disabled.
             remaining_hours:
               cant_exceed_work: "cannot be higher than Work."
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: >-
@@ -1818,6 +1822,8 @@ en:
             title: "Create sprints"
           JiraCreateUsersJob:
             title: "Create users"
+          JiraCreateWorkflowTransitionsJob:
+            title: "Create 'JiraMember' workflow transitions"
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: "Download work package attachments for '%{jira_project_name}'"
           JiraFetchCustomFieldJob:
@@ -1847,6 +1853,7 @@ en:
           JiraRevertImportJob:
             title: "Reverting this Jira import run"
         project_identifier_taken: "You are trying to import a project with an already used identifier: %{taken_identifier}. Please update the project identifier in Jira then click on Retry."
+        project_variants_not_allowed: "The type \"%{type}\" does not allow project-specific variants. Allow them in the type's settings, then retry the import."
         remove_error: "A Jira import run cannot be removed while it is running"
         side_panel:
           open_history: "Open the run history"
@@ -1873,6 +1880,7 @@ en:
           reverting: "Reverting"
         step_not_available: "This action is not available for the current state of the import run."
         title: "Import run"
+        type_variant_description: "Imported from Jira project %{project_name}"
         wizard:
           application_trace: "Application trace"
           button_abort: "Abort"
@@ -2093,7 +2101,7 @@ en:
           other: "This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?"
       dialog_component:
         create_title: "Create label"
-        rename_title: 'Rename "%{name}"'
+        rename_label_title: "Rename label"
       index:
         description: "All users able to edit work packages can freely tag work packages with either existing labels or create new ones instantly. This includes all labels created by users across all projects."
       row_component:
@@ -2452,6 +2460,7 @@ en:
       errors:
         connection_failed: "The AI service could not be reached."
         context_too_long: "The text is too long for the AI model. Shorten it and try again."
+        interrupted: "Generating the text was interrupted before it finished."
         not_available: "The text assistant is not available."
         rate_limited: "The AI service is busy. Try again in a moment."
         timeout: "The AI service did not respond in time."
@@ -3510,8 +3519,8 @@ en:
       capture_external_links:
         description: "Prevent social engineering attacks by capturing and warning about external links before users visit them."
       custom_actions:
-        description: "Custom actions are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project."
-        title: "Custom actions"
+        description: "Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project."
+        title: "Automations"
       custom_field_hierarchies:
         description: "Hierarchy custom fields allow organizing hierarchical structures in work packages and projects by making use of multi-level select lists."
       customize_life_cycle:
@@ -7699,6 +7708,7 @@ en:
       placeholder_description: "This step will be available soon."
       progress_label: "Step %{number} of %{total}"
       start:
+        more_information: "For more information, watch the [tutorial](video) or read the [documentation](docs)."
         next_heading: "What happens next?"
         submit: "Start"
         type:
@@ -8504,6 +8514,10 @@ en:
         other: >-
           You are not able to delete %{count} descendants because you lack the necessary permissions in
           %{projects}. These will be preserved but any hierarchical relations will be removed.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: "The selected work packages have descendants. Do you want to move them as well?"
+        self_only_label: "Move just the selected work packages"
     datepicker_modal:
       banner:
         description:
@@ -8737,6 +8751,20 @@ en:
         Otherwise, select an available type in the target project from the list.
       no_common_statuses_exists: "There is no status available for all selected work packages. Their status cannot be changed."
       unsupported_for_multiple_projects: "Bulk move/copy is not supported for work packages from multiple projects"
+    move_dialog:
+      descendants_choice:
+        heading: "This work package has descendants. Do you want to move them as well?"
+        self_only_label: "Move just this work package"
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: "Child work packages will remain in their current project but will still keep this as the parent."
+        title: "Move all descendants too?"
+        with_descendants_caption: "Child work packages will also be moved to the new project."
+        with_descendants_label: "Include all descendants"
+      permission_banner: "Only work packages that you have the permission to edit will be moved. Others will remain in the current project."
+      same_project_required_notice: >-
+        Cross-project work package relations are disabled, so all descendants will be moved along. The move will
+        fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: "Configure the workflows in the administration."

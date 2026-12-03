@@ -79,7 +79,7 @@ zh-CN:
         time_entry:
           attributes:
             base:
-              cannot_edit_time_entry: You don't have permissions to edit this time entry.
+              cannot_edit_time_entry: 您没有权限编辑此时间条目。
               cannot_log_for_this_work_package: 您没有为此工作包记录时间的权限。
             entity:
               blank: 因不能为空而记录。
@@ -98,7 +98,7 @@ zh-CN:
               invalid_time: 时间无效。时间必须在 00:00 和 23:59 之间。
             user_id:
               format: "%{message}"
-              no_access_to_entity: The selected user doesn't have access to this work package.
+              no_access_to_entity: 所选用户无权访问此工作包。
           duplicate_ongoing: 另一个计时器已在运行。同一时间只能有一个定时器处于有效状态。
         work_package:
           is_not_a_valid_target_for_cost_entries: '工作包 #%{id} 不是重新分配成本条目的有效目标。'
@@ -160,7 +160,7 @@ zh-CN:
         active_projects: 有效项目
       cost_type_projects:
         for_all_projects_blank_slate:
-          description: 取消选中“详细信息”选项卡上的“适用于所有项目”，将此成本类型限制为特定项目。
+          description: 取消选中“详细信息”标签页上的“适用于所有项目”，将此成本类型限制为特定项目。
           heading: 此成本类型已在所有项目中启用
         no_projects:
           description: 添加项目，以便在其中使用此成本类型。
@@ -173,13 +173,13 @@ zh-CN:
       cost_types:
         for_all_projects_hint: 此成本类型已在所有项目中启用。
         heading: 成本类型
-        hint: Select which cost types are displayed in your project when members log their costs.
+        hint: 选择成员记录其成本时在您的项目中显示的成本类型。
         in_use_hint: 此成本类型无法禁用，因为已在此项目中为其记录成本。
         none_active: 此项目中目前没有有效成本类型。
       time_and_costs: 时间和成本
       time_entry_activities:
         heading: 时间跟踪
-        hint: Select which time tracking activities are displayed in your project when members log their time.
+        hint: 选择成员记录其时间时在您的项目中显示的时间跟踪活动。
   costs:
     widgets:
       actual_costs:

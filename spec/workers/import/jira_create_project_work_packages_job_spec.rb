@@ -62,6 +62,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
 
         work_package = WorkPackage.find("DPPP-6")
         expect(work_package.type.name).to eq("Bug")
+        expect(work_package.start_date).to be_nil
         expect(work_package.due_date.to_s).to eq("2031-05-29")
         expect(work_package.estimated_hours).to eq(120.0)
         expect(work_package.remaining_hours).to eq(11.0)
@@ -303,6 +304,15 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
           expect(references.pluck(:op_entity_class, :uses_existing))
             .to contain_exactly(["Type", false], ["Status", false], ["IssuePriority", false])
         end
+
+        it "writes the type's workflow only for the first issue" do
+          allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_call_original
+
+          create_work_packages
+
+          expect(OpenProject::Mutex).to have_received(:with_advisory_lock_transaction)
+            .with(an_instance_of(Workflow)).once
+        end
       end
 
       context "when finding or creating a status" do
@@ -323,21 +333,44 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
         end
 
         context "when another job creates the status while this one waits for the lock" do
-          before do
-            allow(OpenProject::Mutex).to receive(:with_advisory_lock)
-              .and_wrap_original do |original, klass, *args, **options, &block|
-              if klass == Status
-                # As if the status was created by another job: create it without changing this job's query cache
-                ActiveRecord::Base.uncached(dirties: false) { create(:status, name: "In Progress") }
-              end
-              original.call(klass, *args, **options, &block)
-            end
-          end
+          before { as_concurrent_job(Status) { create(:status, name: "In Progress") } }
 
           it "uses the status the other job created" do
-            expect { ActiveRecord::Base.cache { create_work_packages } }.to change(Status, :count).by(1)
+            expect { with_query_cache { create_work_packages } }.to change(Status, :count).by(1)
             expect(WorkPackage.last.status.name).to eq("In Progress")
           end
+        end
+      end
+
+      context "when another job adds the status to the type's workflow first" do
+        let(:project) { Project.find_by!(identifier: jira_project_key) }
+        let(:type) { create(:type, name: "Bug") }
+        let(:workflow) { create(:named_workflow) }
+        let!(:status) { create(:status, name: "In Progress") }
+        let(:variant) { create(:project_owned_type_variant, project:, type:, workflow:) }
+
+        before { create(:project_type, project:, type:, variant:) }
+
+        def add_status
+          create(:status_transition, type_variant: variant, role: Role.find_by!(name: "JiraMember"), old_status: status,
+                                     new_status: status)
+        end
+
+        def transitions
+          workflow.status_transitions.pluck(:role_id, :old_status_id, :new_status_id)
+        end
+
+        it "keeps the issue's status and leaves the workflow unchanged" do
+          transitions_from_other_job = nil
+          as_concurrent_job(Workflow) do
+            add_status
+            transitions_from_other_job = transitions
+          end
+
+          with_query_cache { create_work_packages }
+
+          expect(WorkPackage.last.status.name).to eq("In Progress")
+          expect(transitions).to eq(transitions_from_other_job)
         end
       end
 
@@ -439,6 +472,16 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
 
           work_package = WorkPackage.find("DPPP-6")
           expect(work_package.status.category).to be_nil
+        end
+      end
+
+      context "with new work package start date defaulting to add date",
+              with_settings: { work_package_startdate_is_adddate: true } do
+        it "still imports the issue without a start date" do
+          create_work_packages
+
+          work_package = WorkPackage.find("DPPP-6")
+          expect(work_package.start_date).to be_nil
         end
       end
 
@@ -962,7 +1005,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
           it "does not add a resolution date field when no issue has the field set" do
             create_work_packages
             work_package = WorkPackage.find("DPPP-6")
-            expect(work_package.type.default_variant.custom_field_ids).not_to include(resolution_date_cf.id)
+            expect(work_package.type_variant.custom_field_ids).not_to include(resolution_date_cf.id)
           end
 
           context "when the status with resolution already exists" do
@@ -1016,7 +1059,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
               wp_with_date = WorkPackage.find("DPPP-6")
               wp_without_date = WorkPackage.find("DPPP-7")
 
-              expect(wp_without_date.type.default_variant.custom_field_ids).to include(resolution_date_cf.id)
+              expect(wp_without_date.type_variant.custom_field_ids).to include(resolution_date_cf.id)
               expect(wp_without_date.send(resolution_date_cf.attribute_getter)).to be_nil
               expect(wp_with_date.send(resolution_date_cf.attribute_getter)).to eq(Time.utc(2026, 9, 12, 12, 18, 5))
             end
@@ -1028,7 +1071,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
             it "ignores the resolution date field" do
               create_work_packages
               work_package = WorkPackage.find("DPPP-6")
-              expect(work_package.type.default_variant.custom_field_ids).not_to include(resolution_date_cf.id)
+              expect(work_package.type_variant.custom_field_ids).not_to include(resolution_date_cf.id)
             end
           end
 
@@ -1038,7 +1081,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
             it "ignores the field" do
               create_work_packages
               work_package = WorkPackage.find("DPPP-6")
-              expect(work_package.type.default_variant.custom_field_ids).not_to include(resolution_date_cf.id)
+              expect(work_package.type_variant.custom_field_ids).not_to include(resolution_date_cf.id)
             end
           end
         end
@@ -1074,7 +1117,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
               wp_with_environment = WorkPackage.find("DPPP-6")
               wp_without_environment = WorkPackage.find("DPPP-7")
 
-              expect(wp_without_environment.type.default_variant.custom_field_ids).to include(environment_cf.id)
+              expect(wp_without_environment.type_variant.custom_field_ids).to include(environment_cf.id)
               expect(wp_without_environment.send(environment_cf.attribute_getter)).to be_blank
               expect(wp_with_environment.send(environment_cf.attribute_getter)).to be_present
             end
@@ -1086,7 +1129,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
             it "ignores the environment field" do
               create_work_packages
               work_package = WorkPackage.find("DPPP-6")
-              expect(work_package.type.default_variant.custom_field_ids).not_to include(environment_cf.id)
+              expect(work_package.type_variant.custom_field_ids).not_to include(environment_cf.id)
             end
           end
 
@@ -1096,7 +1139,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
             it "still imports the environment" do
               create_work_packages
               work_package = WorkPackage.find("DPPP-6")
-              expect(work_package.type.default_variant.custom_field_ids).to include(environment_cf.id)
+              expect(work_package.type_variant.custom_field_ids).to include(environment_cf.id)
               expect(work_package.send(environment_cf.attribute_getter)).to be_present
             end
           end
@@ -1110,14 +1153,14 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
           it "does not add an environment field" do
             create_work_packages
             work_package = WorkPackage.find("DPPP-6")
-            expect(work_package.type.default_variant.custom_field_ids).not_to include(environment_cf.id)
+            expect(work_package.type_variant.custom_field_ids).not_to include(environment_cf.id)
           end
         end
 
         it "does not add an environment field when no issue has the field set" do
           create_work_packages
           work_package = WorkPackage.find("DPPP-6")
-          expect(work_package.type.default_variant.custom_field_ids).not_to include(environment_cf.id)
+          expect(work_package.type_variant.custom_field_ids).not_to include(environment_cf.id)
         end
       end
 
@@ -1133,7 +1176,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
           create_work_packages
           work_package = WorkPackage.find("DPPP-6")
 
-          expect(work_package.type.default_variant.custom_field_ids)
+          expect(work_package.type_variant.custom_field_ids)
             .to include(resolution_date_cf.id, environment_cf.id)
           expect(work_package.send(resolution_date_cf.attribute_getter)).to eq(Time.utc(2026, 9, 12, 12, 18, 5))
           expect(work_package.send(environment_cf.attribute_getter)).to eq("**Browser:** Firefox 140")

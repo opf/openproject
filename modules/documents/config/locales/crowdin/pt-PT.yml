@@ -48,7 +48,7 @@ pt-PT:
   documents:
     active_editors: Editores ativos
     active_editors_count:
-      one: "%{count} active editor"
+      one: "%{count} editor ativo"
       other: "%{count} editores ativos"
     admin:
       collaboration_settings:
@@ -65,8 +65,8 @@ pt-PT:
           label: URL do servidor Hocuspocus
         page_header:
           description_html: |-
-            When enabled, real-time collaboration allows multiple users to edit a document at the same time.
-            It requires a working [Hocuspocus server](hocuspocus_server_link) to function.
+            Quando ativada, a colaboração em tempo real permite que vários utilizadores editem um documento em simultâneo.
+            Requer um [servidor Hocuspocus](hocuspocus_server_link) em funcionamento.
       disable_text_collaboration_dialog:
         confirmation_checkbox_message: Compreendo que posso perder dados permanentemente
         confirmation_message: Todos os documentos existentes podem ficar inacessíveis. Faça isso apenas se tiver certeza de que quer desativar a colaboração em tempo real e o editor BlockNote nesta instância.
@@ -84,10 +84,10 @@ pt-PT:
     button_add_type: Tipo
     collaboration_token:
       errors:
-        collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
-        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
-        not_collaborative: The document does not support real-time collaboration.
+        collaboration_disabled: A colaboração em tempo real não está ativada.
+        collaboration_token_not_allowed: Os pedidos autenticados com uma ficha de colaboração não podem solicitar fichas de colaboração.
+        invalid_previous_token: A ficha de colaboração anterior é inválida, já foi revogada ou não pertence a este documento e utilizador.
+        not_collaborative: O documento não suporta colaboração em tempo real.
     delete_dialog:
       confirmation_message_html: Isto vai eliminar permanentemente este documento e todos os anexos. Tem a certeza de que quer avançar?
       heading: Eliminar este documento?

@@ -1099,6 +1099,8 @@ sv:
               not_a_valid_parent: är ogiltig.
             priority_id:
               only_active_priorities_allowed: måste vara aktiv.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: får inte vara högre än Arbete.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: måste vara tomt när Arbete är tomt och % klart är 100 %.
@@ -1792,6 +1794,8 @@ sv:
             title: Create sprints
           JiraCreateUsersJob:
             title: Create users
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
@@ -2066,7 +2070,7 @@ sv:
           other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
         create_title: Skapa etikett
-        rename_title: Byt namn på ”%{name}”
+        rename_label_title: Rename label
       index:
         description: Alla användare som kan redigera arbetspaket kan fritt märka dem med befintliga etiketter eller skapa nya direkt. Detta omfattar alla etiketter som användare har skapat i samtliga projekt.
       row_component:
@@ -2418,6 +2422,7 @@ sv:
       errors:
         connection_failed: Det gick inte att nå AI-tjänsten.
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: AI-tjänsten svarade inte i tid.
@@ -3425,8 +3430,8 @@ sv:
       capture_external_links:
         description: Förhindra social manipulation genom att fånga upp och varna för externa länkar innan användare besöker dem.
       custom_actions:
-        description: Anpassade åtgärder är genvägar med ett klick till en uppsättning fördefinierade åtgärder som du kan göra tillgängliga för vissa arbetspaket baserat på status, roll, typ eller projekt.
-        title: Anpassade åtgärder
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: Hierarkiska anpassade fält gör det möjligt att organisera hierarkiska strukturer i arbetspaket och projekt med hjälp av flernivålistor.
       customize_life_cycle:
@@ -7445,6 +7450,7 @@ sv:
       placeholder_description: Det här steget blir tillgängligt snart.
       progress_label: Steg %{number} av %{total}
       start:
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
         next_heading: What happens next?
         submit: Starta
         type:
@@ -8208,6 +8214,10 @@ sv:
       undeletable_descendants_warning_html:
         one: You are not able to delete %{count} descendant because you lack the necessary permissions in %{projects}. It will be preserved but the hierarchical relation will be removed.
         other: You are not able to delete %{count} descendants because you lack the necessary permissions in %{projects}. These will be preserved but any hierarchical relations will be removed.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8421,6 +8431,18 @@ sv:
         '
       no_common_statuses_exists: Det finns ingen status för alla valda arbetspaket. Deras status kan inte ändras.
       unsupported_for_multiple_projects: Att flytta/kopiera i bulk stöds inte för arbetspaket från flera projekt
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Konfigurera arbetsflödena i administrationen.

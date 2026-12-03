@@ -956,7 +956,7 @@ da:
           must_not_point_to_openproject_directory: må ikke pege på en repository-mappe, som OpenProject administrerer.
           no_directory: er ikke et katalog.
           not_available: SCM-leverandør utilgængelig
-          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
+          not_in_allowed_local_paths: ligger ikke i en mappe, der er tilladt til lokale repositories.
           not_whitelisted: tillades ikke af opsætningen.
         role:
           attributes:
@@ -1099,6 +1099,8 @@ da:
               not_a_valid_parent: er ugyldig.
             priority_id:
               only_active_priorities_allowed: skal være aktiv.
+            project_id:
+              descendants_would_cross_projects: 'kan ikke ændres: En eller flere underordnede ville blive tilbage i et andet projekt end deres overordnede, og det er ikke tilladt, når relationer mellem arbejdspakker på tværs af projekter er slået fra.'
             remaining_hours:
               cant_exceed_work: kan ikke være større end Arbejde.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: skal være tomt, når Arbejde er tomt, og % færdigt er 100 %.
@@ -1792,6 +1794,8 @@ da:
             title: Opret sprints
           JiraCreateUsersJob:
             title: Opret brugere
+          JiraCreateWorkflowTransitionsJob:
+            title: Opret arbejdsgangsovergange for 'JiraMember'
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Hent vedhæftede filer til arbejdspakker for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
@@ -2066,7 +2070,7 @@ da:
           other: Mærkaten <strong>%{name}</strong> fjernes fra de %{count} arbejdspakker, der bruger den nu. Er du sikker på, at du vil slette den?
       dialog_component:
         create_title: Opret mærkat
-        rename_title: Omdøb "%{name}"
+        rename_label_title: Omdøb mærkat
       index:
         description: Alle brugere, der kan redigere arbejdspakker, kan frit sætte eksisterende mærkater på arbejdspakker eller oprette nye med det samme. Det omfatter alle mærkater, som brugerne har oprettet i alle projekter.
       row_component:
@@ -2418,6 +2422,7 @@ da:
       errors:
         connection_failed: AI-tjenesten kunne ikke nås.
         context_too_long: Teksten er for lang til AI-modellen. Forkort den, og prøv igen.
+        interrupted: Genereringen af teksten blev afbrudt, før den var færdig.
         not_available: Tekstassistenten er ikke tilgængelig.
         rate_limited: AI-tjenesten er optaget. Prøv igen om et øjeblik.
         timeout: AI-tjenesten svarede ikke i tide.
@@ -3427,8 +3432,8 @@ da:
       capture_external_links:
         description: Forebyg social engineering-angreb ved at opfange eksterne links og advare om dem, før brugerne åbner dem.
       custom_actions:
-        description: Brugerdefinerede handlinger er genveje, der med ét klik udfører en række foruddefinerede handlinger. Du kan gøre dem tilgængelige på bestemte arbejdspakker ud fra status, rolle, type eller projekt.
-        title: Brugerdefinerede handlinger
+        description: Automatiseringer er genveje, der med ét klik udfører en række foruddefinerede handlinger. Du kan gøre dem tilgængelige på bestemte arbejdspakker ud fra status, rolle, type eller projekt.
+        title: Automatiseringer
       custom_field_hierarchies:
         description: Brugerdefinerede felter af typen hierarki gør det muligt at ordne hierarkiske strukturer i arbejdspakker og projekter med valglister i flere niveauer.
       customize_life_cycle:
@@ -7456,6 +7461,7 @@ da:
       placeholder_description: Dette trin bliver snart tilgængeligt.
       progress_label: Trin %{number} af %{total}
       start:
+        more_information: Se [videovejledningen](video), eller læs [dokumentationen](docs) for at få flere oplysninger.
         next_heading: Hvad sker der nu?
         submit: Start
         type:
@@ -8219,6 +8225,10 @@ da:
       undeletable_descendants_warning_html:
         one: Du kan ikke slette %{count} underliggende arbejdspakke, fordi du mangler de nødvendige tilladelser i %{projects}. Den bevares, men den hierarkiske relation fjernes.
         other: Du kan ikke slette %{count} underliggende arbejdspakker, fordi du mangler de nødvendige tilladelser i %{projects}. De bevares, men alle hierarkiske relationer fjernes.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: De valgte arbejdspakker har underordnede arbejdspakker. Vil du også flytte dem?
+        self_only_label: Flyt kun de valgte arbejdspakker
     datepicker_modal:
       banner:
         description:
@@ -8432,6 +8442,18 @@ da:
         '
       no_common_statuses_exists: Der er ingen status, der er tilgængelig for alle de valgte arbejdspakker. Deres status kan ikke ændres.
       unsupported_for_multiple_projects: Flytning eller kopiering af flere arbejdspakker på én gang understøttes ikke for arbejdspakker fra flere projekter
+    move_dialog:
+      descendants_choice:
+        heading: Arbejdspakken har underordnede arbejdspakker. Vil du også flytte dem?
+        self_only_label: Flyt kun denne arbejdspakke
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: De underordnede arbejdspakker bliver i deres nuværende projekt, men har stadig denne som overordnet.
+        title: Vil du også flytte alle underordnede?
+        with_descendants_caption: De underordnede arbejdspakker flyttes også til det nye projekt.
+        with_descendants_label: Medtag alle underordnede
+      permission_banner: Kun arbejdspakker, som du har tilladelse til at redigere, bliver flyttet. Andre bliver i det nuværende projekt.
+      same_project_required_notice: Relationer mellem arbejdspakker på tværs af projekter er slået fra, så alle underordnede flyttes med. Flytningen mislykkes, hvis du ikke har tilladelse til at flytte dem alle.
     sharing:
       missing_workflow_warning:
         link_message: Konfigurer arbejdsgangene under administration.
