@@ -79,19 +79,16 @@ class Sprint < ApplicationRecord
   def self.statuses = STATUSES
 
   # Keep in sync with the in_planning, active and completed scopes.
-  def status
-    if completed_at?
-      "completed"
-    elsif started_at?
-      "active"
-    else
-      "in_planning"
-    end
-  end
+  def in_planning? = !started_at?
+  def active? = started_at? && !completed_at?
+  def completed? = completed_at?
 
-  def in_planning? = status == "in_planning"
-  def active? = status == "active"
-  def completed? = status == "completed"
+  def status
+    return "completed" if completed?
+    return "active" if active?
+
+    "in_planning"
+  end
 
   def date_range_set?
     start_date? && finish_date?

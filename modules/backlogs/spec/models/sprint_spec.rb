@@ -138,10 +138,13 @@ RSpec.describe Sprint do
   end
 
   describe "status derived from started_at and completed_at" do
-    it "derives the status in memory" do
-      expect(described_class.new).to have_attributes(status: "in_planning")
-      expect(described_class.new(started_at: 1.day.ago)).to have_attributes(status: "active")
-      expect(described_class.new(started_at: 2.days.ago, completed_at: 1.day.ago)).to have_attributes(status: "completed")
+    it "derives the status and the predicates from timestamps" do
+      expect(described_class.new)
+        .to have_attributes(status: "in_planning", in_planning?: true, active?: false, completed?: false)
+      expect(described_class.new(started_at: 1.day.ago))
+        .to have_attributes(status: "active", in_planning?: false, active?: true, completed?: false)
+      expect(described_class.new(started_at: 2.days.ago, completed_at: 1.day.ago))
+        .to have_attributes(status: "completed", in_planning?: false, active?: false, completed?: true)
     end
 
     it "follows setting start timestamp" do
