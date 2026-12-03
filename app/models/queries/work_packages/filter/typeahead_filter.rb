@@ -47,7 +47,8 @@ class Queries::WorkPackages::Filter::TypeaheadFilter <
     conditions = [subject_condition(part),
                   project_name_condition(part),
                   type_name_condition(part),
-                  status_condition(part)]
+                  status_name_condition(part),
+                  status_category_condition(part)]
 
     if (match = part.match(/\A(#)?(#{Projects::Identifier::SEMANTIC_FORMAT.source}-?\d*)\z/i))
       conditions << work_package_identifier_condition(hash_prefixed: match[1].present?, search_term: match[2])
@@ -73,19 +74,19 @@ class Queries::WorkPackages::Filter::TypeaheadFilter <
     Queries::Operators::Contains.sql_for_field([string], Type.table_name, "name")
   end
 
-  def status_condition(string)
+  def status_name_condition(string)
+    Queries::Operators::Contains.sql_for_field([string], Status.table_name, "name")
+  end
+
+  def status_category_condition(string)
     search_term = string.downcase
 
-    # Check if the search string matches translated meta statuses
-    if Status.human_attribute_name("category.to_do").downcase.match(search_term)
+    if Status.human_attribute_name("category.to_do").downcase.include?(search_term)
       "#{Status.table_name}.category = 'to_do'"
-    elsif Status.human_attribute_name("category.in_progress").downcase.match(search_term)
+    elsif Status.human_attribute_name("category.in_progress").downcase.include?(search_term)
       "#{Status.table_name}.category = 'in_progress'"
-    elsif Status.human_attribute_name("category.closed").downcase.match(search_term)
+    elsif Status.human_attribute_name("category.closed").downcase.include?(search_term)
       "#{Status.table_name}.category = 'closed'"
-    else
-      # Match statuses by name
-      Queries::Operators::Contains.sql_for_field([string], Status.table_name, "name")
     end
   end
 
