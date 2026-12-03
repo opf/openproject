@@ -66,15 +66,11 @@ export default class InternalCommentController extends BaseController {
     this.selectMode(this.modeItems[0]);
   }
 
-  updateInternalState({ persist = true } = {}):void {
+  updateInternalState():void {
     const mode = this.selectedMode;
     if (!mode) return;
 
-    if (persist) {
-      this.setInternalStateWithPersistence(mode);
-    } else {
-      this.setInternalStateWithoutPersistence(mode);
-    }
+    this.setInternalStateWithPersistence(mode);
 
     if (this.isInternal(mode)) {
       void this.sanitizeInternalMentions();
