@@ -151,7 +151,7 @@ RSpec.describe SortHelper do
              target="_top"
              title="Sort by &quot;Id&quot;">
             <div class="generic-table--sort-header">
-              <span>Id</span>
+              Id
             </div>
           </a>
         </th>
@@ -164,7 +164,7 @@ RSpec.describe SortHelper do
       it "adds the sort class and the sort direction icon" do
         header = Nokogiri::HTML(output).at_css("th[title='Ascending sorted by \"Id\"'] > a.generic-table--sort-header-outer")
 
-        expect(header).to have_css("span.sort.asc", text: "Id")
+        expect(header).to have_css(".generic-table--sort-header.sort.asc", text: "Id")
         expect(header).to have_octicon(:"sort-asc")
       end
     end
@@ -176,7 +176,7 @@ RSpec.describe SortHelper do
       it "adds the sort class and the sort direction icon" do
         header = Nokogiri::HTML(output).at_css("th[title='Descending sorted by \"Id\"'] > a.generic-table--sort-header-outer")
 
-        expect(header).to have_css("span.sort.desc", text: "Id")
+        expect(header).to have_css(".generic-table--sort-header.sort.desc", text: "Id")
         expect(header).to have_octicon(:"sort-desc")
       end
     end
@@ -204,7 +204,7 @@ RSpec.describe SortHelper do
                  target="_top"
                  title="Sort by &quot;Id&quot;">
                 <div class="generic-table--sort-header">
-                  <span>Id</span>
+                  Id
                 </div>
               </a>
             </th>
@@ -224,7 +224,7 @@ RSpec.describe SortHelper do
                  target="_top"
                  title="Sort by &quot;Id&quot;">
                 <div class="generic-table--sort-header">
-                  <span>Id</span>
+                  Id
                 </div>
               </a>
             </th>
@@ -246,7 +246,7 @@ RSpec.describe SortHelper do
                target="_top"
                href="/work_packages?sort=sort_criteria_params">
               <div class="generic-table--sort-header">
-                <span>Id</span>
+                Id
               </div>
             </a>
           </th>

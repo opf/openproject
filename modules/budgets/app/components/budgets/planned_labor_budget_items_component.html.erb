@@ -12,42 +12,10 @@
           </colgroup>
           <thead>
           <tr>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= LaborBudgetItem.human_attribute_name(:hours) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= LaborBudgetItem.human_attribute_name(:user) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th>
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= LaborBudgetItem.human_attribute_name(:comment) %>
-                  </span>
-                </div>
-              </div>
-            </th>
-            <th class="currency">
-              <div class="generic-table--sort-header-outer">
-                <div class="generic-table--sort-header">
-                  <span>
-                    <%= LaborBudgetItem.human_attribute_name(:budget) %>
-                  </span>
-                </div>
-              </div>
-            </th>
+            <%= render SortHeaderComponent.new(caption: LaborBudgetItem.human_attribute_name(:hours)) %>
+            <%= render SortHeaderComponent.new(caption: LaborBudgetItem.human_attribute_name(:user)) %>
+            <%= render SortHeaderComponent.new(caption: LaborBudgetItem.human_attribute_name(:comment)) %>
+            <%= render SortHeaderComponent.new(caption: LaborBudgetItem.human_attribute_name(:budget), class: "currency") %>
           </tr>
           </thead>
           <tbody>

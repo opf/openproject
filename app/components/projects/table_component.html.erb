@@ -48,31 +48,19 @@ See COPYRIGHT and LICENSE files for more details.
               <tr>
                 <% columns.each do |column| %>
                   <% if column.attribute == :hierarchy %>
-                    <th id="project-table--hierarchy-header">
-                      <div class="generic-table--sort-header-outer generic-table--sort-header-outer_no-highlighting">
-                        <div class="generic-table--sort-header">
-                          <%= content_tag :a,
-                                          helpers.op_icon("icon-hierarchy"),
-                                          href: href_only_when_not_sort_lft,
-                                          class: "spot-link #{deactivate_class_on_lft_sort}",
-                                          data: { "turbo-stream": true },
-                                          title: t(:label_sort_by, value: %("#{t(:label_project_hierarchy)}")) %>
-                        </div>
-                      </div>
-                    </th>
+                    <%= render SortHeaderComponent.new(id: "project-table--hierarchy-header", outer_classes: "generic-table--sort-header-outer_no-highlighting") do %>
+                      <%= content_tag :a,
+                                      helpers.op_icon("icon-hierarchy"),
+                                      href: href_only_when_not_sort_lft,
+                                      class: "spot-link #{deactivate_class_on_lft_sort}",
+                                      data: { "turbo-stream": true },
+                                      title: t(:label_sort_by, value: %("#{t(:label_project_hierarchy)}")) %>
+                    <% end %>
                   <% else %>
                     <% if use_quick_action_table_headers? %>
                       <%= quick_action_table_header column, order_options(column, turbo: true) %>
                     <% else %>
-                      <th>
-                        <div class="generic-table--sort-header-outer">
-                          <div class="generic-table--sort-header">
-                          <span>
-                            <%= column.caption %>
-                          </span>
-                          </div>
-                        </div>
-                      </th>
+                      <%= render SortHeaderComponent.new(caption: column.caption) %>
                     <% end %>
                   <% end %>
                 <% end %>

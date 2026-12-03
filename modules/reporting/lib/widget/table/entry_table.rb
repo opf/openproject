@@ -65,13 +65,7 @@ class Widget::Table::EntryTable < Widget::Table
   end
 
   def head_column(label)
-    content_tag(:th) do
-      content_tag(:div, class: "generic-table--sort-header-outer") do
-        content_tag(:div, class: "generic-table--sort-header") do
-          content_tag(:span, label)
-        end
-      end
-    end
+    render SortHeaderComponent.new(caption: label)
   end
 
   # rubocop:disable Metrics/AbcSize

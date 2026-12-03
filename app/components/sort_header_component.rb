@@ -32,10 +32,12 @@ class SortHeaderComponent < ApplicationComponent
 
   attr_reader :caption, :href, :order, :link_arguments, :th_arguments
 
-  def initialize(caption:, href: nil, order: nil, icon_only: false, link_arguments: {}, **th_arguments)
+  def initialize(caption: nil, href: nil, order: nil, icon_only: false, outer_classes: nil, link_arguments: {},
+                 **th_arguments)
     super()
 
     @caption = caption
+    @outer_classes = outer_classes
     @href = href
     @order = order&.to_sym
     @icon_only = icon_only
@@ -52,7 +54,9 @@ class SortHeaderComponent < ApplicationComponent
   end
 
   def outer_arguments
-    classes = class_names("generic-table--sort-header-outer", "generic-table--header_no-padding" => @icon_only)
+    classes = class_names("generic-table--sort-header-outer",
+                          @outer_classes,
+                          "generic-table--header_no-padding" => @icon_only)
     return { class: classes } unless href
 
     { class: classes, href:, rel: "nofollow", target: "_top", **link_arguments }
@@ -60,11 +64,8 @@ class SortHeaderComponent < ApplicationComponent
 
   def inner_class
     class_names("generic-table--sort-header",
+                "sort #{order}" => order,
                 "generic-table--header_centered generic-table--header_no-min-width" => @icon_only)
-  end
-
-  def sort_class
-    "sort #{order}" if order
   end
 
   def sort_indicator

@@ -10,51 +10,11 @@
       </colgroup>
       <thead>
       <tr>
-        <th>
-          <div class="generic-table--sort-header-outer">
-            <div class="generic-table--sort-header">
-                <span class="sort asc">
-                  Content wraps in new lines
-                </span>
-            </div>
-          </div>
-        </th>
-        <th>
-          <div class="generic-table--sort-header-outer">
-            <div class="generic-table--sort-header">
-                <span class="sort asc">
-                clipped
-                </span>
-            </div>
-          </div>
-        </th>
-        <th>
-          <div class="generic-table--sort-header-outer">
-            <div class="generic-table--sort-header">
-                <span class="sort desc">
-                  Third
-                </span>
-            </div>
-          </div>
-        </th>
-        <th>
-          <div class="generic-table--sort-header-outer">
-            <div class="generic-table--sort-header">
-                <span class="sort desc">
-                  Fourth
-                </span>
-            </div>
-          </div>
-        </th>
-        <th>
-          <div class="generic-table--sort-header-outer">
-            <div class="generic-table--sort-header">
-                <span class="sort desc">
-                  Fifth
-                </span>
-            </div>
-          </div>
-        </th>
+        <%= render SortHeaderComponent.new(caption: "Content wraps in new lines", order: :asc) %>
+        <%= render SortHeaderComponent.new(caption: "clipped", order: :asc) %>
+        <%= render SortHeaderComponent.new(caption: "Third", order: :desc) %>
+        <%= render SortHeaderComponent.new(caption: "Fourth", order: :desc) %>
+        <%= render SortHeaderComponent.new(caption: "Fifth", order: :desc) %>
       </tr>
       </thead>
       <tbody>

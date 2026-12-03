@@ -52,14 +52,14 @@ RSpec.describe SortHeaderComponent, type: :component do
         "th > a.generic-table--sort-header-outer[href='/projects?sort=name']" \
         "[rel='nofollow'][target='_top'][title='Sort by name'][data-turbo-stream='true']"
       )
-      expect(rendered).to have_css("a > .generic-table--sort-header > span", exact_text: "Name", normalize_ws: true)
+      expect(rendered).to have_css("a > .generic-table--sort-header", exact_text: "Name", normalize_ws: true)
       expect(rendered).to have_no_css("div.generic-table--sort-header-outer")
     end
   end
 
   context "without a href" do
     it "renders a static header" do
-      expect(rendered).to have_css("th > div.generic-table--sort-header-outer > .generic-table--sort-header > span",
+      expect(rendered).to have_css("th > div.generic-table--sort-header-outer > .generic-table--sort-header",
                                    exact_text: "Name", normalize_ws: true)
       expect(rendered).to have_no_link
     end
@@ -77,7 +77,7 @@ RSpec.describe SortHeaderComponent, type: :component do
       let(:arguments) { { caption: "Name", href: "/projects", order: } }
 
       it "adds the sort class and the sort indicator" do
-        expect(rendered).to have_css("span.sort.#{order}", text: "Name")
+        expect(rendered).to have_css(".generic-table--sort-header.sort.#{order}", text: "Name")
         expect(rendered).to have_octicon(:"sort-#{order}")
       end
     end
@@ -87,7 +87,7 @@ RSpec.describe SortHeaderComponent, type: :component do
     let(:arguments) { { caption: "Name", order: "desc" } }
 
     it "adds the sort class" do
-      expect(rendered).to have_css("span.sort.desc")
+      expect(rendered).to have_css(".generic-table--sort-header.sort.desc")
     end
   end
 
@@ -100,12 +100,21 @@ RSpec.describe SortHeaderComponent, type: :component do
   end
 
   context "with content" do
-    let(:arguments) { { caption: "Name", href: "/projects", order: :asc } }
+    let(:arguments) { { caption: "Name", order: :asc } }
     let(:content) { "Custom content" }
 
-    it "renders the content in place of the caption and the sort indicator" do
-      expect(rendered).to have_css("span.sort.asc", exact_text: "Custom content", normalize_ws: true)
+    it "renders the content directly in place of the caption and the sort indicator" do
+      expect(rendered).to have_css("th > div.generic-table--sort-header-outer > .generic-table--sort-header",
+                                   exact_text: "Custom content", normalize_ws: true)
       expect(rendered).to have_no_octicon(:"sort-asc")
+    end
+  end
+
+  context "with outer_classes" do
+    let(:arguments) { { caption: "Name", outer_classes: "-no-border" } }
+
+    it "adds them to the outer element" do
+      expect(rendered).to have_css(".generic-table--sort-header-outer.-no-border")
     end
   end
 

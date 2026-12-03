@@ -15,14 +15,16 @@
 .tablesorter-header
   cursor: pointer
 
-.tablesorter-headerDesc .generic-table--sort-header span
+.tablesorter-headerDesc .generic-table--sort-header
   &:after
     @include sort-icons
+    align-self: center
     @include icon-mixin-sort-descending
 
-.tablesorter-headerAsc .generic-table--sort-header span
+.tablesorter-headerAsc .generic-table--sort-header
   &:after
     @include sort-icons
+    align-self: center
     @include icon-mixin-sort-ascending
 
 .cost_types
