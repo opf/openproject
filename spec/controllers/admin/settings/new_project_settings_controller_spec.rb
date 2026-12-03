@@ -93,7 +93,7 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
 
       context "with a selected module that depends on another" do
         before do
-          Setting.default_projects_modules = %w[backlogs]
+          Setting.default_projects_modules = %w[backlogs board_view work_package_tracking]
         end
 
         it "renders the dependency checked" do
@@ -113,6 +113,19 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
         it "explains which module requires it" do
           get "show", params: { tab: "settings" }
 
+          expect(response.body).to have_text required_by_message("backlogs")
+        end
+      end
+
+      context "when the setting is missing a module it depends on" do
+        before do
+          Setting.default_projects_modules = %w[backlogs]
+        end
+
+        it "renders the dependency unchecked so the gap is visible" do
+          get "show", params: { tab: "settings" }
+
+          expect(response.body).to have_no_css module_check_box("board_view", checked: true)
           expect(response.body).to have_text required_by_message("backlogs")
         end
       end

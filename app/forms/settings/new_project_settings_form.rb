@@ -48,13 +48,11 @@ module Settings
         label: I18n.t(:setting_default_projects_modules)
       ) do |check_box_group|
         OpenProject::AccessControl.available_project_modules(sorted: true).each do |m|
-          required_by = modules_required_by.fetch(m.to_s, [])
-
           check_box_group.check_box(
             value: m.to_s,
             label: helpers.project_module_label(m),
-            checked: Setting.default_projects_modules.include?(m.to_s) || required_by.any?,
-            caption: required_by_caption(required_by)
+            checked: Setting.default_projects_modules.include?(m.to_s),
+            caption: required_by_caption(m)
           )
         end
       end
@@ -76,7 +74,9 @@ module Settings
       @modules_required_by ||= OpenProject::AccessControl.modules_required_by(Setting.default_projects_modules)
     end
 
-    def required_by_caption(required_by)
+    def required_by_caption(name)
+      required_by = modules_required_by.fetch(name.to_s, [])
+
       return if required_by.empty?
 
       I18n.t("projects.settings.modules.required_by",
