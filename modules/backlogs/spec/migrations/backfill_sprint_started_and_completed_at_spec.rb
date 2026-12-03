@@ -34,15 +34,14 @@ require Rails.root.join("modules/backlogs/db/migrate/20261002090000_remove_statu
 RSpec.describe BackfillSprintStartedAndCompletedAt, type: :model do
   subject(:migrate) { ActiveRecord::Migration.suppress_messages { described_class.migrate(:up) } }
 
-  around(:all) do |example|
-    # In this test: RemoveStatusFromSprints has already run.
-    # In production: it runs after BackfillSprintStartedAndCompletedAt.
+  # In this test: RemoveStatusFromSprints has already run.
+  # In production: it runs after BackfillSprintStartedAndCompletedAt.
+  before do
     ActiveRecord::Migration.suppress_messages { RemoveStatusFromSprints.migrate(:down) }
     Sprint.reset_column_information
-    example.run
-    ActiveRecord::Migration.suppress_messages { RemoveStatusFromSprints.migrate(:up) }
-    Sprint.reset_column_information
   end
+
+  after { Sprint.reset_column_information }
 
   let(:project) { create(:project) }
 

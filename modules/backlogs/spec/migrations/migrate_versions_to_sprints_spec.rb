@@ -67,23 +67,18 @@ RSpec.describe MigrateVersionsToSprints, type: :model do
     end
   end
 
-  around(:all) do |example|
-    # In this test: RemoveVersionSettings and RemoveStatusFromSprints have already run.
-    # In production: both run after MigrateVersionsToSprints.
+  # In this test: RemoveVersionSettings and RemoveStatusFromSprints have already run.
+  # In production: both run after MigrateVersionsToSprints.
+  before do
     ActiveRecord::Migration.suppress_messages do
       RemoveStatusFromSprints.migrate(:down)
       RemoveVersionSettings.migrate(:down)
     end
     Sprint.reset_column_information
-    example.run
-    ActiveRecord::Migration.suppress_messages do
-      RemoveVersionSettings.migrate(:up)
-      RemoveStatusFromSprints.migrate(:up)
-    end
-    Sprint.reset_column_information
+    use_version(as: version_type)
   end
 
-  before { use_version(as: version_type) }
+  after { Sprint.reset_column_information }
 
   describe "qualification criteria" do
     let(:start_date)     { Date.new(2026, 1, 1) }
