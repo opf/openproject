@@ -33,7 +33,7 @@ module LlmConnections
     # Primer::Forms::Base.new assigns the builder itself and calls this with the
     # remaining keywords, so the builder must not appear in the signature.
     def initialize(options:, inherit_label:, feature_key:, selected_model_id: nil, models_left_out: false,
-                   thinking_options: nil, settings_errors: {}, submitted_settings: {})
+                   thinking_options: nil, temperature_options: nil, settings_errors: {}, submitted_settings: {})
       super()
       @selected_model_id = selected_model_id
       @model_options = options
@@ -41,6 +41,7 @@ module LlmConnections
       @feature_key = feature_key
       @models_left_out = models_left_out
       @thinking_options = thinking_options
+      @temperature_options = temperature_options
       @settings_errors = settings_errors
       @submitted_settings = submitted_settings
     end
@@ -68,6 +69,7 @@ module LlmConnections
       end
 
       thinking_field(f) if thinking_options
+      temperature_field(f) if temperature_options
 
       f.submit(
         name: :submit,
@@ -80,7 +82,44 @@ module LlmConnections
     private
 
     attr_reader :model_options, :inherit_label, :feature_key, :selected_model_id, :models_left_out, :thinking_options,
-                :settings_errors, :submitted_settings
+                :temperature_options, :settings_errors, :submitted_settings
+
+    def temperature_field(form)
+      form.text_field(
+        name: :ai_text_assistant_temperature,
+        label: I18n.t(:setting_ai_text_assistant_temperature),
+        value: submitted_settings.fetch(:ai_text_assistant_temperature) { Setting.ai_text_assistant_temperature },
+        type: :number,
+        step: "any",
+        min: temperature_options.min,
+        max: temperature_max,
+        input_width: :xlarge,
+        caption: temperature_caption,
+        disabled: !temperature_editable?,
+        validation_message: settings_errors[:ai_text_assistant_temperature],
+        data: { test_selector: "llm-feature-binding--temperature" }
+      )
+    end
+
+    def temperature_editable?
+      temperature_options.kind.in?(%i[range free_text]) && Setting.ai_text_assistant_temperature_writable?
+    end
+
+    # A stored default above the bound of the current provider stays saveable, as it is only validated when it changes.
+    def temperature_max
+      return if temperature_options.max.nil?
+
+      stored = Float(Setting.ai_text_assistant_temperature.presence, exception: false)
+
+      [temperature_options.max, stored].compact.max
+    end
+
+    def temperature_caption
+      key = { free_text: "caption_free_text", unsupported: "unsupported", unavailable: "unavailable" }
+              .fetch(temperature_options.kind, "caption")
+
+      I18n.t(key, scope: "admin.llm_feature_bindings.form.temperature")
+    end
 
     def model_validation_message
       [*model.errors.messages_for(:model_id), settings_errors[:model_id]].compact.to_sentence.presence

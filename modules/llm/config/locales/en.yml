@@ -196,6 +196,11 @@ en:
       dangling: "%{model} is no longer offered by the LLM server. This feature will not run until another model is selected."
       form:
         model_caption_ruled_out: "Models known to lack a capability this feature needs are not offered."
+        temperature:
+          caption: "Higher values give more varied responses. Each action can override it."
+          caption_free_text: "Higher values give more varied responses. Each action can override it. Saving tests it with a short request."
+          unavailable: "Save a model the LLM server offers to set the default temperature."
+          unsupported: "The selected model does not allow a custom temperature."
         thinking:
           caption: "Balance answer quality against speed and cost. Off turns thinking off where the model allows it."
           caption_free_text: "The value your model expects, e.g. \"low\", or \"none\" for off. Leave empty to send nothing. Saving tests it with a short request."
