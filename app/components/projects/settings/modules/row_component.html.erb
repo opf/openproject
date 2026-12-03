@@ -31,9 +31,6 @@
           ) { required_by_text }
         end
       else
-        # buggy currently:
-        # small variant + status_label_position: :start leads to a small bounce while toggling
-        # quick fix: don't display loading indicator which is causing the bounce
         render(
           Primer::Alpha::ToggleSwitch.new(
             src: toggle_path,
@@ -42,8 +39,7 @@
             checked: toggle_checked?,
             turbo: true,
             size: :small,
-            status_label_position: :start,
-            classes: "op-primer-adjustments__toggle-switch--hidden-loading-indicator"
+            status_label_position: :start
           )
         )
       end
