@@ -26,7 +26,7 @@
 //++
 
 import * as Y from 'yjs';
-import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DocumentCache } from './document-cache.service';
 
 const documentName = 'http://localhost/api/v3/documents/1';
@@ -68,6 +68,15 @@ async function storedUpdateCount(name:string) {
 
 describe('document cache', () => {
   const caches:DocumentCache[] = [];
+
+  // The library leaves its own open chain unhandled when the open fails, and some browsers report
+  // that rejection after the test that provoked it has finished.
+  const ignoreOpenFailure = (event:PromiseRejectionEvent) => {
+    if ((event.reason as Error|undefined)?.message === 'blocked') event.preventDefault();
+  };
+
+  beforeAll(() => window.addEventListener('unhandledrejection', ignoreOpenFailure));
+  afterAll(() => window.removeEventListener('unhandledrejection', ignoreOpenFailure));
 
   beforeEach(() => setCurrentUser('7'));
 
@@ -210,10 +219,6 @@ describe('document cache', () => {
   });
 
   it('resolves to no cache promptly when the open fails', async () => {
-    // The library leaves its own open chain unhandled when the open fails.
-    const ignoreRejection = (event:PromiseRejectionEvent) => event.preventDefault();
-    window.addEventListener('unhandledrejection', ignoreRejection);
-    onTestFinished(() => window.removeEventListener('unhandledrejection', ignoreRejection));
     vi.spyOn(indexedDB, 'open').mockImplementation(() => {
       const request = {} as IDBOpenDBRequest;
       setTimeout(() => request.onerror?.call(request, { target: { error: new Error('blocked') } } as unknown as Event));
@@ -227,6 +232,39 @@ describe('document cache', () => {
     expect(cache).toBeNull();
     expect(performance.now() - startedAt).toBeLessThan(1000);
     expect(() => doc.getText('t').insert(0, 'still usable')).not.toThrow();
+  });
+
+  describe('when the previous connection is still committing', () => {
+    async function reopenAfterClosing(closes:number) {
+      const cache = await track(new Y.Doc());
+      const { db } = (cache as unknown as { persistence:{ db:IDBDatabase } }).persistence;
+      const flush = {} as IDBTransaction;
+      vi.spyOn(db, 'transaction').mockReturnValueOnce(flush);
+      const order:string[] = [];
+      const realOpen = indexedDB.open.bind(indexedDB);
+      vi.spyOn(indexedDB, 'open').mockImplementation((...args) => {
+        order.push('open');
+        return realOpen(...args);
+      });
+
+      Array.from({ length: closes }).forEach(() => cache.close());
+      const reopening = DocumentCache.open(documentName, new Y.Doc());
+      await indexedDB.databases();
+      expect(flush.oncomplete).toBeTypeOf('function');
+      order.push('flushed');
+      flush.oncomplete?.(new Event('complete'));
+
+      expect(await reopening).not.toBeNull();
+      return order;
+    }
+
+    it('opens the next connection only after the previous connection finished committing', async () => {
+      expect(await reopenAfterClosing(1)).toEqual(['flushed', 'open']);
+    });
+
+    it('opens the next connection only after the first of two closes finished committing', async () => {
+      expect(await reopenAfterClosing(2)).toEqual(['flushed', 'open']);
+    });
   });
 
   it('does not cache for a logged-out user', async () => {
