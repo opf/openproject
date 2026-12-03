@@ -65,8 +65,7 @@ RSpec.describe Import::JiraCreateParentChildRelationsFromSubtasksJob,
   end
 
   before do
-    create_project_role
-    create_project
+    set_up_project_for_work_packages
     create_work_packages
   end
 

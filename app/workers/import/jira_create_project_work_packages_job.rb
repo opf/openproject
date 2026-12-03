@@ -35,13 +35,6 @@ module Import
     include Import::JiraJobLogging
     include Import::JiraProjectIssuesJob
 
-    STATUS_CATEGORY_MAPPING = {
-      "undefined" => nil,
-      "new" => "to_do",
-      "indeterminate" => "in_progress",
-      "done" => "closed"
-    }.freeze
-
     on_shutdown do
       # Update project.wp_sequence_counter to max sequence_number found in migrated from jira work_packages
       # or 0 in case there are no work_packages in the project.
@@ -93,12 +86,12 @@ module Import
         Journal::NotificationConfiguration.with(false) do
           Journal::EventConfiguration.with(false) do
             ActiveRecord::Base.transaction do
-              type = create_type(jira_issue)
+              type = find_type(jira_issue)
               type_variant = type_variant(type)
-              status = create_status(jira_issue)
+              status = find_status(jira_issue)
               ensure_type_has_status(type_variant, status)
               ensure_type_has_custom_fields(type_variant, jira_issue)
-              priority = create_priority(jira_issue) || IssuePriority.default || IssuePriority.active.first
+              priority = find_priority(jira_issue) || IssuePriority.default || IssuePriority.active.first
 
               raise "Create a priority. OpenProject work package requires a priority!" if priority.blank?
 
@@ -161,23 +154,8 @@ module Import
       end
     end
 
-    def create_type(jira_issue)
-      issue_type = jira_issue.payload["fields"]["issuetype"]
-      name = issue_type["name"]
-      type, uses_existing = find_or_create_resource(Type, name, jira_object_type: "issueType") { create_new_type(name) }
-
-      jira_issue_type = Import::JiraIssueType.find_by!(origin_id: issue_type["id"], jira_import_id: @jira_import.id)
-      create_reference!(op_leg: type, jira_leg: jira_issue_type, jira_import: @jira_import, uses_existing:)
-      type
-    end
-
-    def create_new_type(name)
-      service_call = WorkPackageTypes::CreateService
-                       .new(user: @system_user)
-                       .call(name:)
-      raise service_call.message unless service_call.success?
-
-      service_call.result
+    def find_type(jira_issue)
+      find_op_leg_by_name!(Type, jira_issue.payload.dig("fields", "issuetype", "name"))
     end
 
     def type_variant(type)
@@ -187,65 +165,20 @@ module Import
       service_call.result
     end
 
-    # rubocop:disable-next Metrics/AbcSize
-    def create_status(jira_issue)
-      issue_status = jira_issue.payload["fields"]["status"]
-      resolution = @jira_import.exclude_resolution_fields? ? nil : jira_issue.payload["fields"]["resolution"]
-      name = status_name(issue_status, resolution)
-      status, uses_existing = find_or_create_resource(Status, name, jira_object_type: "status") do
-        jira_category_key = issue_status.dig("statusCategory", "key")
-        Status.create!(name:, category: STATUS_CATEGORY_MAPPING[jira_category_key])
-      end
-
-      jira_status = Import::JiraStatus.find_by!(origin_id: issue_status["id"], jira_import_id: @jira_import.id)
-      create_reference!(op_leg: status, jira_leg: jira_status, jira_import: @jira_import, uses_existing:)
-      status
+    def find_status(jira_issue)
+      fields = jira_issue.payload["fields"]
+      name = @jira_import.status_name(fields.dig("status", "name"), fields.dig("resolution", "name"))
+      find_op_leg_by_name!(Status, name)
     end
 
-    def status_name(issue_status, resolution)
-      return issue_status["name"] if resolution.blank?
-
-      "#{issue_status['name']} - #{resolution['name']}"
+    def find_priority(jira_issue)
+      name = jira_issue.payload.dig("fields", "priority", "name")
+      find_op_leg_by_name!(IssuePriority, name) if name
     end
 
-    def create_priority(jira_issue)
-      issue_priority = jira_issue.payload["fields"]["priority"]
-      return if issue_priority.blank?
-
-      name = issue_priority["name"]
-      priority, uses_existing = find_or_create_resource(IssuePriority, name, jira_object_type: "priority") do
-        IssuePriority.create!(name:)
-      end
-      jira_priority = Import::JiraPriority.find_by!(origin_id: issue_priority["id"], jira_import_id: @jira_import.id)
-      create_reference!(op_leg: priority, jira_leg: jira_priority, jira_import: @jira_import, uses_existing:)
-      priority
-    end
-
-    def find_or_create_resource(klass, name, jira_object_type:)
-      with_log_context(jira_object_type:, jira_object_id_or_name: name) do
-        resource = find_resource(klass, name)
-        return [resource, true] if resource
-
-        OpenProject::Mutex.with_advisory_lock(klass, resource_lock_key(klass, name), transaction: true) do
-          # Skip the query cache because another job may have created the record while this one waited for the lock
-          # and the cache would still say it doesn't exist.
-          resource = klass.uncached { find_resource(klass, name) }
-          return [resource, true] if resource
-
-          Rails.logger.debug { "Creating #{klass.name}" }
-          [yield, false]
-        end
-      end
-    end
-
-    def find_resource(klass, name)
-      resource = klass.find_by("LOWER(name) = LOWER(?)", name)
-      Rails.logger.debug { "Found existing #{klass.name}" } if resource
-      resource
-    end
-
-    def resource_lock_key(klass, name)
-      "jira_import_create_#{klass.name.underscore}_#{name.parameterize(separator: '_')}"
+    def find_op_leg_by_name!(klass, name)
+      @op_legs_by_name ||= {}
+      @op_legs_by_name[[klass, name]] ||= @jira_import.find_op_leg_by_name!(klass, name)
     end
 
     def ensure_type_has_status(type_variant, status)

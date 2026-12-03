@@ -77,8 +77,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
   end
 
   before do
-    create_project_role
-    create_project
+    set_up_project_for_work_packages
   end
 
   def cf_value(cf_name)
@@ -104,7 +103,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
 
   context "when another job adds the field to the type's form first" do
     let(:project) { Project.find_by!(identifier: jira_project_key) }
-    let(:type) { create(:type, name: "Task") }
+    let(:type) { Type.find_by!(name: "Task") }
     let(:form) { create(:form_configuration) }
     let(:variant) { create(:project_owned_type_variant, project:, type:, form_configuration: form) }
 
