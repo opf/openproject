@@ -149,12 +149,16 @@ export const PreviewPlaceholder = styled.span`
   font-size: 13px;
 `;
 
+/*  The share is a flex-basis: as a width it would also size the selected text
+    and cut the type short again. cqi needs the field layer or the list row,
+    which are size containers.  */
 export const WorkPackageReference = styled.span`
   display: inline-flex;
   align-items: baseline;
   gap: var(--spacer-m);
-  flex-shrink: 0;
-  max-width: 40%;
+  flex: 1 0 40cqi;
+  min-width: 0;
+  max-width: max-content;
   white-space: nowrap;
 
   ${WorkPackageId} {
@@ -179,6 +183,7 @@ export const SelectedWorkPackage = styled.span<{ $actions:number }>`
   pointer-events: none;
   font-size: 14px;
   color: var(--op-create-wp-text);
+  container-type: inline-size;
 `;
 
 // Marked like selected text while focused: typing replaces it.

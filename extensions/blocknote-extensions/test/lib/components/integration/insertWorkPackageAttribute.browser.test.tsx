@@ -40,6 +40,12 @@ function answerSearchWith(elements:object[]) {
   );
 }
 
+const workPackageWith = (type:string, subject:string) => ({
+  ...mockAttributeWorkPackage,
+  subject,
+  _links: { ...mockAttributeWorkPackage._links, type: { ...mockAttributeWorkPackage._links.type, title: type } },
+});
+
 async function pickWorkPackage(term:string, subject:string) {
   await userEvent.fill(workPackageField(), term);
   await userEvent.click(page.getByRole('option', { name: new RegExp(subject) }));
@@ -187,17 +193,43 @@ describe('Insert work package attribute', () => {
     await expect.element(workPackageField()).not.toHaveAttribute('title');
   });
 
+  describe.each([
+    { fit: 'a short type', type: 'Feature', subject: 'Redesign onboarding flow' },
+    { fit: 'a type wider than 40% next to a short subject', type: 'Long'.repeat(7), subject: 'Fix' },
+  ])('with $fit', ({ type, subject }) => {
+    const clippedIn = (row:ReturnType<typeof page.getByRole>) => [type, subject].filter((text) => {
+      const element = row.getByText(text, { exact: true }).element();
+      return element.scrollWidth > element.clientWidth;
+    });
+
+    beforeEach(() => {
+      answerSearchWith([workPackageWith(type, subject)]);
+    });
+
+    it('shows the whole type and subject of the chosen work package', async () => {
+      await openWorkPackageAttributeDialog();
+      await pickWorkPackage(subject, subject);
+
+      expect(clippedIn(selectedWorkPackage())).toEqual([]);
+    });
+
+    it('shows the whole type and subject of a result', async () => {
+      await openWorkPackageAttributeDialog();
+      await userEvent.type(page.getByPlaceholder(SEARCH_PLACEHOLDER), subject);
+      const option = page.getByRole('option', { name: new RegExp(subject) });
+      await expect.element(option).toBeVisible();
+
+      expect(clippedIn(option)).toEqual([]);
+    });
+  });
+
   describe('with a long type', () => {
     const type = 'Very'.repeat(30);
     const subject = 'Test'.repeat(40);
     const widthOf = (element:Element) => element.getBoundingClientRect().width;
 
     beforeEach(() => {
-      answerSearchWith([{
-        ...mockAttributeWorkPackage,
-        subject,
-        _links: { ...mockAttributeWorkPackage._links, type: { ...mockAttributeWorkPackage._links.type, title: type } },
-      }]);
+      answerSearchWith([workPackageWith(type, subject)]);
     });
 
     it('keeps a result within the list, leaving room for its subject', async () => {
