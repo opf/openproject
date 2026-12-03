@@ -91,6 +91,15 @@ RSpec.describe "Projects module administration", :js do
     expect(project).to be_module_enabled("work_package_tracking")
   end
 
+  it "keeps the focus on the toggle it just switched" do
+    modules_settings_page.visit!
+
+    modules_settings_page.toggle_module("activity")
+
+    modules_settings_page.expect_module_enabled("activity")
+    modules_settings_page.expect_module_toggle_focused("activity")
+  end
+
   it "marks modules that need an Enterprise token" do
     modules_settings_page.visit!
 

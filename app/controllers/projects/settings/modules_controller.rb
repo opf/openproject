@@ -49,7 +49,8 @@ class Projects::Settings::ModulesController < Projects::SettingsController
     end
 
     update_via_turbo_stream(component: Projects::Settings::Modules::IndexComponent.new(project: @project),
-                            status: call)
+                            status: call,
+                            method: :morph)
 
     respond_with_turbo_streams
   end
