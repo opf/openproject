@@ -31,7 +31,6 @@ module Projects
   module Settings
     module Modules
       class RowComponent < ApplicationComponent
-        include ApplicationHelper
         include OpPrimer::ComponentHelpers
 
         def initialize(project:, name:, required_by:)
