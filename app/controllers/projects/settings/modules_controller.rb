@@ -39,8 +39,6 @@ class Projects::Settings::ModulesController < Projects::SettingsController
              .new(model: @project, user: current_user)
              .call(enabled_modules: toggled_module_names)
 
-    @project.reload
-
     if call.success?
       render_flash_message_via_turbo_stream(message: dependencies_enabled_message(previous_module_names),
                                             scheme: :warning)
