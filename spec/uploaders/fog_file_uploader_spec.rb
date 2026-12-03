@@ -153,6 +153,8 @@ RSpec.describe FogFileUploader,
       end
 
       stored_uploader = described_class.new(model, :file)
+      stored_uploader.fog_credentials = MockCarrierwave.credentials
+      stored_uploader.fog_directory = MockCarrierwave.bucket
       stored_uploader.retrieve_from_store!("test.bin")
 
       expect(stored_uploader.file).to exist
