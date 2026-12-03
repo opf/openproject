@@ -201,6 +201,8 @@ en:
         run_failed: "Indexing failed: %{error}"
       menu:
         delete: "Delete"
+        disable_automatic_indexing: "Disable automatic indexing"
+        enable_automatic_indexing: "Enable automatic indexing"
         locked_while_indexing: "Cannot be deleted while indexing."
       start_indexing:
         button:
@@ -218,6 +220,9 @@ en:
         button: "Stop"
         not_indexing: "This semantic index is not being indexed."
         stopped: "Indexing of \"%{title}\" was stopped."
+      toggle_automatic_indexing:
+        disabled: "Automatic indexing of \"%{title}\" was disabled."
+        enabled: "Automatic indexing of \"%{title}\" was enabled."
     llm_connections:
       disabled_notice: "LLM features need to be switched on and connected to an inference provider. Set that up here first."
       form:

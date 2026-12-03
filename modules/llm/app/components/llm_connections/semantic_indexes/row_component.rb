@@ -218,8 +218,33 @@ module LlmConnections
           menu.with_show_button(icon: "kebab-horizontal", "aria-label": I18n.t(:label_more), scheme: :invisible, size: :small)
 
           edit_item(menu)
+          toggle_automatic_indexing_item(menu)
           menu.with_divider
           delete_item(menu)
+        end
+      end
+
+      def toggle_automatic_indexing_item(menu)
+        if semantic_index.automatic_updates?
+          menu.with_item(
+            label: I18n.t("admin.semantic_indexes.menu.disable_automatic_indexing"),
+            tag: :a,
+            href: toggle_automatic_indexing_semantic_index_path(semantic_index),
+            content_arguments: { data: { turbo_method: :post,
+                                         test_selector: "llm-semantic-index--disable-automatic-indexing-#{semantic_index.id}" } }
+          ) do |item|
+            item.with_leading_visual_icon(icon: :"circle-slash")
+          end
+        else
+          menu.with_item(
+            label: I18n.t("admin.semantic_indexes.menu.enable_automatic_indexing"),
+            tag: :a,
+            href: toggle_automatic_indexing_semantic_index_path(semantic_index),
+            content_arguments: { data: { turbo_method: :post,
+                                         test_selector: "llm-semantic-index--enable-automatic-indexing-#{semantic_index.id}" } }
+          ) do |item|
+            item.with_leading_visual_icon(icon: :"check-circle")
+          end
         end
       end
 

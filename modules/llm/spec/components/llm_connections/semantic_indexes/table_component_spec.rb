@@ -65,6 +65,15 @@ RSpec.describe LlmConnections::SemanticIndexes::TableComponent, type: :component
       .to be < captions.index(SemanticIndex.human_attribute_name(:state))
   end
 
+  it "offers disabling automatic indexing in the action menu" do
+    rendered_component
+
+    menu = page.find("[data-test-selector='llm-semantic-index--menu-#{semantic_index.id}']")
+    expect(menu).to have_css("[data-test-selector='llm-semantic-index--disable-automatic-indexing-#{semantic_index.id}']",
+                             text: I18n.t("admin.semantic_indexes.menu.disable_automatic_indexing"))
+    expect(menu).to have_css("svg.octicon-circle-slash")
+  end
+
   context "when automatic updates are disabled" do
     let(:semantic_index) { create(:semantic_index, :ready, automatic_updates: false) }
 
@@ -73,6 +82,15 @@ RSpec.describe LlmConnections::SemanticIndexes::TableComponent, type: :component
 
       expect(page).to have_test_selector("llm-semantic-index--automatic-indexing-#{semantic_index.id}",
                                          text: I18n.t("admin.semantic_indexes.automatic_indexing.disabled"))
+    end
+
+    it "offers enabling automatic indexing in the action menu" do
+      rendered_component
+
+      menu = page.find("[data-test-selector='llm-semantic-index--menu-#{semantic_index.id}']")
+      expect(menu).to have_css("[data-test-selector='llm-semantic-index--enable-automatic-indexing-#{semantic_index.id}']",
+                               text: I18n.t("admin.semantic_indexes.menu.enable_automatic_indexing"))
+      expect(menu).to have_css("svg.octicon-check-circle")
     end
   end
 

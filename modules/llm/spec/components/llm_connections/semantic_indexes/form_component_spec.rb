@@ -104,13 +104,10 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
                                  with: semantic_index.batch_size.to_s, disabled: false)
     end
 
-    it "keeps the automatic updates checkbox editable and reflects its value" do
-      semantic_index.update!(automatic_updates: false)
-
+    it "does not offer the automatic updates checkbox on edit" do
       rendered_component
 
-      expect(page).to have_unchecked_field(SemanticIndex.human_attribute_name(:automatic_updates))
-      expect(page).to have_field(SemanticIndex.human_attribute_name(:automatic_updates), disabled: false)
+      expect(page).to have_no_field(SemanticIndex.human_attribute_name(:automatic_updates))
     end
   end
 
