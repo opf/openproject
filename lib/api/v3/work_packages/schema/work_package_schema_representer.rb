@@ -34,7 +34,6 @@ module API
         class WorkPackageSchemaRepresenter < ::API::Decorators::SchemaRepresenter
           extend ::API::V3::Utilities::CustomFieldInjector::RepresenterClass
 
-          include API::Decorators::ExcludableProperty
           include API::Caching::CachedRepresenter
 
           # type_variant is part of the key on top of type: the configuration in force changes
@@ -102,8 +101,6 @@ module API
           def initialize(schema, self_link:, **context)
             @base_schema_link = context.delete(:base_schema_link) || nil
             @show_lock_version = !context.delete(:hide_lock_version)
-            @excludes = context.delete(:excludes) || {}
-
             super
           end
 
