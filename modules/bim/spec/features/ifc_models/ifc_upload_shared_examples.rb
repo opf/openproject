@@ -39,9 +39,20 @@ RSpec.shared_examples "can upload an IFC file" do
     allow_any_instance_of(Bim::IfcModels::BaseContract).to receive(:ifc_attachment_is_ifc).and_return true
   end
 
+  # With direct uploads, the title and the default flag only reach the server through the
+  # lazily loaded Stimulus controller, so interacting before it connects loses them.
+  def visit_new_ifc_model_page
+    visit new_bcf_project_ifc_model_path(project_id: project.identifier)
+
+    return unless OpenProject::Configuration.direct_uploads?
+
+    wait_for_stimulus_controller('[data-controller~="bim--ifc-model-direct-upload"]',
+                                 "bim--ifc-model-direct-upload")
+  end
+
   shared_examples "allows uploading an IFC file" do
     it "allows uploading an IFC file" do
-      visit new_bcf_project_ifc_model_path(project_id: project.identifier)
+      visit_new_ifc_model_page
 
       page.check "Default model" unless set_tick_is_default_after_file
       page.attach_file("file", ifc_fixture.path, visible: :all)
@@ -68,5 +79,20 @@ RSpec.shared_examples "can upload an IFC file" do
 
   context "when setting checkbox is_default after selecting file" do
     it_behaves_like "allows uploading an IFC file"
+  end
+
+  context "when leaving checkbox is_default unticked" do
+    it "uploads the IFC file as a non-default model" do
+      visit_new_ifc_model_page
+
+      page.attach_file("file", ifc_fixture.path, visible: :all)
+
+      click_on "Create"
+
+      expect(page).to have_text("Upload succeeded")
+
+      expect(Bim::IfcModels::IfcModel.count).to eq 1
+      expect(Bim::IfcModels::IfcModel.first.is_default).to be(false)
+    end
   end
 end

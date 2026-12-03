@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -26,34 +28,28 @@
 #++
 
 require "spec_helper"
-require_module_spec_helper
 
-RSpec.describe "POST /projects/:project_id/ifc_models/set_direct_upload_file_name", :skip_csrf do
-  shared_let(:project) { create(:project, enabled_module_names: %w[bim]) }
-  shared_let(:user) do
-    create(:user,
-           member_with_permissions: {
-             project => %i[manage_ifc_models]
-           })
+RSpec.describe Bim::IfcModels::PendingUpload do
+  let(:project) { create(:project, enabled_module_names: %w[bim]) }
+  let(:attachment) { create(:pending_direct_upload, container: nil) }
+  let!(:pending_upload) { described_class.create!(attachment:, project:, title: "Building") }
+
+  it "is removed when its attachment is deleted" do
+    Attachment.where(id: attachment.id).delete_all
+
+    expect(described_class).not_to exist(pending_upload.id)
   end
 
-  context "when user is not logged in" do
-    it "requires login" do
-      post set_direct_upload_file_name_bcf_project_ifc_models_path(project_id: project.id)
-      expect(last_response).to have_http_status(:found)
-    end
+  it "is removed together with abandoned uploads by the nightly attachment cleanup" do
+    Attachments::CleanupUncontaineredJob.perform_now
+
+    expect(Attachment).not_to exist(attachment.id)
+    expect(described_class).not_to exist(pending_upload.id)
   end
 
-  context "when user is logged in" do
-    before { login_as(user) }
+  it "is removed when its project is deleted" do
+    Project.where(id: project.id).delete_all
 
-    context "and the upload exceeds the maximum size", with_settings: { attachment_max_size: 1 } do
-      it "returns a 422" do
-        post set_direct_upload_file_name_bcf_project_ifc_models_path(project_id: project.id),
-             { title: "Test.ifc", isDefault: "0", fileSize: "113328073" }
-        expect(last_response).to have_http_status(:unprocessable_content)
-        expect(parse_json(last_response.body)).to eq({ "error" => "IFC model is too large (maximum size is 1024 Bytes)." })
-      end
-    end
+    expect(described_class).not_to exist(pending_upload.id)
   end
 end
