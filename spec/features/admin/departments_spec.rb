@@ -32,6 +32,8 @@ require "support/pages/admin/departments"
 
 RSpec.describe "Departments admin",
                :js do
+  include_context "with axe on Cuprite"
+
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
   shared_let(:admin) { create(:admin) }
@@ -67,6 +69,13 @@ RSpec.describe "Departments admin",
                                           "Engineering",
                                           "Backend")
       departments_page.tree_view.should_have_active_item("Backend")
+    end
+
+    it "is accessible" do
+      departments_page.visit_department(child)
+
+      expect(page).to have_navigation "Organizational hierarchy", count: 1
+      expect(page).to be_axe_clean.skipping("heading-order")
     end
 
     it "shows the detail blankslate for an empty department" do
