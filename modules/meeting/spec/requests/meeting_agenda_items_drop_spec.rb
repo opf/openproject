@@ -120,6 +120,14 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
       expect(foreign_item.reload).to have_attributes(meeting_section_id: nil, meeting_id: foreign_item.meeting_id)
       expect(item_ids(section_one)).to eq([first_item.id, second_item.id])
     end
+
+    it "refuses a move to the backlog instead of moving the item elsewhere", :aggregate_failures do
+      drop(first_item, { type: "to_backlog" })
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(item_ids(section_one)).to eq([first_item.id, second_item.id])
+      expect(item_ids(section_two)).to eq([third_item.id])
+    end
   end
 
   context "with the only, untitled section" do
