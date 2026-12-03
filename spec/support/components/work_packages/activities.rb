@@ -101,14 +101,6 @@ module Components
         end
       end
 
-      def expect_internal_comment_checked
-        expect_comment_mode("Internal comment")
-      end
-
-      def expect_internal_comment_unchecked
-        expect_comment_mode("Public comment")
-      end
-
       def expect_comment_mode(label)
         page.within_test_selector("op-work-package-journal-comment-mode") do
           expect(page).to have_button(label)
@@ -296,7 +288,7 @@ module Components
         page.within_test_selector("op-work-package-journal-form-element") do
           get_editor_form_field_element.set_value(text)
 
-          check_internal_comment_checkbox if internal
+          select_comment_mode("Internal comment") if internal
 
           if save
             wait_for_turbo_stream do
@@ -367,14 +359,6 @@ module Components
             raise Capybara::ElementNotFound, "Waiting for journal action #{action}"
           end
         end
-      end
-
-      def check_internal_comment_checkbox
-        select_comment_mode("Internal comment")
-      end
-
-      def uncheck_internal_comment_checkbox
-        select_comment_mode("Public comment")
       end
 
       def select_comment_mode(label)
