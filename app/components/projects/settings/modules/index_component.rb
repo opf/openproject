@@ -31,7 +31,6 @@ module Projects
   module Settings
     module Modules
       class IndexComponent < ApplicationComponent
-        include ApplicationHelper
         include OpPrimer::ComponentHelpers
         include OpTurbo::Streamable
 
