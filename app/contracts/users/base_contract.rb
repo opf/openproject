@@ -146,7 +146,7 @@ module Users
     def collect_available_custom_field_attributes
       return super if can_create_or_manage_users?
 
-      available_custom_fields.select(&:editable?).flat_map(&:all_attribute_names)
+      available_custom_fields.select(&:user_self_editable?).flat_map(&:all_attribute_names)
     end
 
     def editing_self?

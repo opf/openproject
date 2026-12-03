@@ -29,22 +29,20 @@
 
 module Import
   class JiraCreateWorkflowTransitionsJob < ApplicationJob
-    include Import::JiraJobUtils
+    include Import::JiraJobLogging
+
+    self.jira_object_type = "workflow"
 
     def text
       I18n.t(:"admin.jira.run.jobs.#{self.class.to_s.demodulize}.title")
     end
 
     def perform(jira_import_id)
-      tagged_log("jira_import_id:#{jira_import_id}", "jira_object_type:workflow") do
-        Rails.logger.debug "Creating workflow transitions started"
-        role = Role.find_by!(name: "JiraMember")
-        workflows_of_imported_types(jira_import_id).each do |workflow|
-          OpenProject::Mutex.with_advisory_lock_transaction(workflow) do
-            JiraWorkflowTransitions.allow_all_status_transitions(role, workflow)
-          end
+      role = Role.find_by!(name: "JiraMember")
+      workflows_of_imported_types(jira_import_id).each do |workflow|
+        OpenProject::Mutex.with_advisory_lock_transaction(workflow) do
+          JiraWorkflowTransitions.allow_all_status_transitions(role, workflow)
         end
-        Rails.logger.debug "Creating workflow transitions finished"
       end
     end
 

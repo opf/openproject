@@ -42,9 +42,9 @@ module AuthenticationHelpers
       # Otherwise e.g. calls to Warden will behave unexpectedly
       # as they will login AnonymousUser
       if using_cuprite? && js_enabled?
-        page.driver.set_cookie(
-          OpenProject::Configuration["session_cookie_name"],
-          session_value_for(user).to_s
+        page.driver.browser.cookies.set(
+          name: OpenProject::Configuration["session_cookie_name"],
+          value: session_value_for(user).to_s
         )
       else
         set_rack_session_with_retry(session_value_for(user))
@@ -79,7 +79,7 @@ module AuthenticationHelpers
     if !using_cuprite? || RSpec.current_example.metadata[:signout_via_visit]
       visit signout_path
     else
-      page.driver.clear_cookies
+      page.driver.browser.cookies.clear
     end
 
     # The login_as method call short circuits the login by mocking the current user.

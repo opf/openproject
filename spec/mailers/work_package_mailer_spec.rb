@@ -285,6 +285,38 @@ RSpec.describe WorkPackageMailer do
       end
     end
 
+    describe "rendering the category detail" do
+      subject(:mail) { described_class.watcher_changed(work_package, recipient, author, "added") }
+
+      let(:project) { create(:project) }
+      let(:work_package) { create(:work_package, project:) }
+      let!(:category_b) { create(:category, project:, name: "Beta") }
+      let!(:category_a) { create(:category, project:, name: "alpha") }
+
+      before do
+        create(:work_package_category, work_package:, category: category_b)
+        create(:work_package_category, work_package:, category: category_a)
+      end
+
+      context "with multiple categories disabled",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: false } do
+        it "labels the row 'Category' and shows the alphabetically first category" do
+          expect(mail.text_part.body.encoded).to include("Category: alpha")
+          expect(mail.html_part.body.encoded).to include("<li>Category: alpha</li>")
+        end
+      end
+
+      context "with multiple categories enabled",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        it "labels the row 'Categories' and lists all categories ordered by name" do
+          expect(mail.text_part.body.encoded).to include("Categories: alpha, Beta")
+          expect(mail.html_part.body.encoded).to include("<li>Categories: alpha, Beta</li>")
+        end
+      end
+    end
+
     describe "rendering the latest comment containing a WP reference" do
       shared_let(:persisted_project) { create(:project, identifier: "demo") }
       shared_let(:persisted_recipient) { create(:admin) }
