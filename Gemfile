@@ -402,7 +402,7 @@ end
 
 group :development, :test, :i18n_tasks do
   # i18n-tasks helps find and manage missing and unused translations.
-  gem "i18n-tasks", "~> 1.1.0", require: false
+  gem "i18n-tasks", "~> 1.2.1", require: false
 end
 
 group :danger do
