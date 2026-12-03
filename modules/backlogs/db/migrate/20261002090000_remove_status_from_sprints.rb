@@ -34,9 +34,13 @@ class RemoveStatusFromSprints < ActiveRecord::Migration[8.1]
     clear_contradicting_timestamps
 
     remove_column :sprints, :status
+
+    add_check_constraint :sprints, "completed_at IS NULL OR started_at IS NOT NULL", name: "sprints_status_consistency"
   end
 
   def down
+    remove_check_constraint :sprints, name: "sprints_status_consistency"
+
     add_column :sprints, :status, :string, default: "in_planning", null: false
 
     execute <<~SQL.squish

@@ -65,6 +65,14 @@ RSpec.describe RemoveStatusFromSprints, type: :model do
     expect(Sprint.column_names).not_to include("status")
   end
 
+  it "requires started_at when completed_at is set" do
+    expect { create(:sprint).update_columns(completed_at: Time.zone.now) }.not_to raise_error
+
+    migrate
+
+    expect { create(:sprint).update_columns(completed_at: Time.zone.now) }.to raise_error(ActiveRecord::CheckViolation)
+  end
+
   it "backfills started_at with the beginning of start_date for an active sprint" do
     id = insert_sprint(status: "active", start_date: Date.new(2026, 1, 5), finish_date: Date.new(2026, 1, 20))
     migrate
