@@ -561,9 +561,461 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 
 
 
-This release contains 26 important security fixes. We strongly recommend that you update immediately.
+### GHSA-27jp-hjcf-93cf - Resource planner user timeline shows subjects of work packages in projects the viewer cannot see
 
-We will publish the details later.
+The user timeline of the resource planner shows all allocations of the listed users, including allocations for work packages in other projects. The allocation bars include the work package subject and status, even when the viewer cannot see the work package.
+
+
+
+A user with the "View resource planners" permission in one project can read the subjects of work packages in projects where they are not a member.
+
+
+
+This report has been responsibly disclosed by GitHub user Humbertosp through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-27jp-hjcf-93cf](https://github.com/opf/openproject/security/advisories/GHSA-27jp-hjcf-93cf)
+
+
+
+### GHSA-3q65-cpc8-6355 - Read-only meeting member can create a hidden backlog section
+
+When creating a meeting section through the API, the permission check skipped sections flagged as a backlog. A user who could only view a meeting, without the "Manage agendas" permission, could create additional backlog sections by sending `backlog: true` to `POST /api/v3/meeting_sections`. These sections are not shown on the agenda and cannot be deleted, so they could only be used to add junk records to a meeting. No meeting content could be read or changed.
+
+
+
+The `backlog` flag can no longer be set through the API. Backlog sections are only created internally when a meeting is created. Changing the flag on existing sections is rejected as well.
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-3q65-cpc8-6355](https://github.com/opf/openproject/security/advisories/GHSA-3q65-cpc8-6355)
+
+
+
+### GHSA-3xx9-fqmg-gw57 - Log injection through the username of failed logins
+
+OpenProject writes the submitted username of a failed login into the application log without escaping line breaks.
+
+
+
+An unauthenticated attacker can send a username that contains line breaks and add log lines of their choice, for example fake entries for successful logins. This can mislead administrators and log analysis tools.
+
+
+
+This report has been responsibly disclosed by GitHub user turboflexer through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-3xx9-fqmg-gw57](https://github.com/opf/openproject/security/advisories/GHSA-3xx9-fqmg-gw57)
+
+
+
+### GHSA-4g5v-28rv-9h9c - Meeting agenda item can move to a meeting of a project the user cannot access
+
+This report has been independently disclosed by GitHub users gputier and ling101w through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-4g5v-28rv-9h9c](https://github.com/opf/openproject/security/advisories/GHSA-4g5v-28rv-9h9c)
+
+
+
+### GHSA-4jpw-84wr-35vm - Project attribute help texts disclose private-project-only custom field data and attachment contents to unauthorized users
+
+The attribute help text API (/api/v3/help\_texts), the help text dialog and the custom option endpoint (/api/v3/custom\_options/:id) did not check whether the user may see the custom field behind a help text or option. A logged-in user with no project memberships could read the following data. Anonymous users could read the same data on instances where login is not required, except for attached files.
+
+
+
+
+
+\- Help texts, captions and field names of project custom fields that are admin-only or are only enabled in projects the user cannot see.
+
+\- Files attached to those help texts.
+
+\- The option labels of admin-only project and work package list custom fields.
+
+
+
+Custom field values were never disclosed
+
+
+
+This report has been responsibly disclosed by GitHub users [GEONWOOHAN](https://github.com/GEONWOOHAN), [QwQP0](https://github.com/QwQP0), [minnnjuuu](https://github.com/minnnjuuu) and [love09010224](https://github.com/love09010224) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-4jpw-84wr-35vm](https://github.com/opf/openproject/security/advisories/GHSA-4jpw-84wr-35vm)
+
+
+
+### GHSA-5qfr-cpv9-23fw - Meeting and recurring meeting API allows changing the author to any user ID
+
+The meetings and recurring meetings API accepts a new `author` link when a meeting is updated. OpenProject does not check that the author stays the same, that the user is visible to the requester, or that the user exists.
+
+
+
+A user with the "Edit meetings" permission can set the author of a meeting to another member, to a user outside the project, to the system user, or to a user ID that does not exist. This misattributes meetings and leaves records with an author that points to no user.
+
+
+
+This report has been responsibly disclosed by GitHub users GEONWOOHAN, QwQP0, minnnjuuu and love09010224 through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-5qfr-cpv9-23fw](https://github.com/opf/openproject/security/advisories/GHSA-5qfr-cpv9-23fw)
+
+
+
+### GHSA-6hgf-96x8-5q6q - Wiki page link with an unresolvable identifier breaks the wiki page links API
+
+When OpenProject cannot resolve any of the wiki page links in a list, it builds an invalid SQL query and the request fails with a server error. This happens for a link to a page that does not exist, was deleted, or is not visible to the reader.
+
+
+
+A user with the "Manage wiki page links" permission can add such a link to a work package. After that, the wiki page links of the work package cannot be loaded for any user until the link is removed.
+
+
+
+This report has been responsibly disclosed by GitHub user [turboflexer](https://github.com/turboflexer) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-6hgf-96x8-5q6q](https://github.com/opf/openproject/security/advisories/GHSA-6hgf-96x8-5q6q)
+
+
+
+### GHSA-8cmf-hvc8-pc75 - Auto-login tokens stay valid after an administrator password reset or an email change
+
+OpenProject removes the "Stay logged in" tokens of a user when the user changes their own password. It does not remove them when an administrator sets a new password for the user, through the user form or the API, or when the user changes their email address.
+
+
+
+When auto-login is enabled, an attacker who already has a user's auto-login cookie keeps access to the account after these changes. Locking the user still ends the access.
+
+
+
+This report has been responsibly disclosed by GitHub user Hama1cco through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-8cmf-hvc8-pc75](https://github.com/opf/openproject/security/advisories/GHSA-8cmf-hvc8-pc75)
+
+
+
+### GHSA-8w3p-gv4j-478w - Six GHSA-hg98 sibling mailer leaks: notification emails render referenced resources with the sender's permissions
+
+Work package references such as `##OP-1234`, and references to projects, users, documents, meetings, forum messages, groups and wiki pages, were resolved with the permissions of whichever user was current at render time instead of the recipient&#x27;s. Affected emails: news created, news comments, forum messages and mentions, new documents, admin announcements, project creation and creation wizard confirmations, and the admin-configured email header and footer.&nbsp;
+
+
+
+A recipient could have received the subject, type and status of a work package, or the name of a private project, that they cannot view in the application.
+
+
+
+This report has been responsibly disclosed by GitHub user [AlaBYahya](https://github.com/AlaBYahya) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-8w3p-gv4j-478w](https://github.com/opf/openproject/security/advisories/GHSA-8w3p-gv4j-478w)
+
+
+
+### GHSA-95w7-p5jc-mq6w - With enforced 2FA, a stale session flag lets an attacker who knows a password register an own 2FA device for the victim and log in
+
+Fixed a two-factor authentication (2FA) bypass on OpenProject instances that enforce 2FA. An attacker who knew a user’s password could bypass the user’s existing second factor, sign in, and add an authentication device to the account.
+
+
+
+This report has been responsibly disclosed by GitHub user [phr4nky](https://github.com/phr4nky) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-95w7-p5jc-mq6w](https://github.com/opf/openproject/security/advisories/GHSA-95w7-p5jc-mq6w)
+
+
+
+### GHSA-c863-hjph-wgxg - Non-editable user custom fields remain writable through the API
+
+Administrators can configure user custom fields so that users cannot edit them on their own account, for example for an employee ID. This restriction was only enforced by the account settings page. Through the API (`PATCH /api/v3/users/me`) and the onboarding settings, users could still set values for these fields on their own account.
+
+
+
+The restriction is now enforced for all ways of updating a user. Users can only change their own values for custom fields that are marked as editable. Administrators and users with the global permission to create or manage users can still change all fields.
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-c863-hjph-wgxg](https://github.com/opf/openproject/security/advisories/GHSA-c863-hjph-wgxg)
+
+
+
+### GHSA-f2g6-vjcp-29xq - Stored XSS in project custom-field comments
+
+Comments on project attributes were rendered as HTML instead of plain text when shown as a column in the project list. A user allowed to edit project attribute comments could store HTML and CSS that was then rendered for everyone viewing the project list with that column, for example to change the page's appearance. Script execution was prevented by the Content Security Policy, as injected scripts do not carry the required nonce.
+
+
+
+Project attribute comments are now always escaped and shown as plain text in the project list.
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-f2g6-vjcp-29xq](https://github.com/opf/openproject/security/advisories/GHSA-f2g6-vjcp-29xq)
+
+
+
+### GHSA-ghh9-9qg3-hpq2 - Known Crass CSS sanitizer bypass remains reachable in OpenProject
+
+OpenProject sanitizes inline `style` attributes in formatted text, such as work package descriptions, using the Crass CSS parser. Crass 1.0.7 mis-tokenized certain malformed `url()` values, so CSS properties that are normally stripped, such as `position: fixed`, could survive sanitization. A user allowed to edit formatted text could use this to place an element over the whole page for other users viewing it, for example to hide or spoof parts of the interface. No script execution was possible.
+
+
+
+Crass has been updated to version 1.0.8, which fixes the underlying issue ([GHSA-pq4g-8rxf-4g29](https://github.com/rgrove/crass/security/advisories/GHSA-pq4g-8rxf-4g29) / CVE-2026-116695).
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-ghh9-9qg3-hpq2](https://github.com/opf/openproject/security/advisories/GHSA-ghh9-9qg3-hpq2)
+
+
+
+### GHSA-gmv8-48mh-c22w - Public cost reports of other projects can be opened by ID
+
+The cost report page loads a saved report by its ID if the report is public or belongs to the user. It does not check that the report belongs to the current project or to a project the user can access.
+
+
+
+A user with a time or cost viewing permission in any project can open public cost reports of other projects and read their name and filter configuration. Cost and time values stay limited by the user's own permissions.
+
+
+
+This report has been responsibly disclosed by GitHub user dmitrymaranik through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-gmv8-48mh-c22w](https://github.com/opf/openproject/security/advisories/GHSA-gmv8-48mh-c22w)
+
+
+
+### GHSA-h2gr-2496-4756 - Internal comments are exported through the BCF export
+
+The BIM edition&#x27;s BCF XML export and the BCF 2.1 comments API returned a work package&#x27;s internal comments without checking the &#x60;view\_internal\_comments&#x60; permission. Any user with &#x60;view\_linked\_issues&#x60; could read the text, author and timestamp of internal comments on BCF issues. The BCF topic&#x27;s &#x60;modified\_author&#x60; could also expose the author of an internal comment. In the BIM edition, the Non member and Anonymous roles have &#x60;view\_linked\_issues&#x60; by default. On public projects, this means logged-in users who are not project members could read internal comments, and so could anonymous visitors if authentication is not required. Only instances with the Internal comments Enterprise add-on enabled are affected.
+
+
+
+The BCF endpoints now do not expose internal comments.
+
+
+
+This report has been responsibly disclosed by EZO Labs Security (GitHub [superbot-helper](https://github.com/superbot-helper); [https://ezolabs.net](https://ezolabs.net/), [tony@ezolabs.net](mailto:tony@ezolabs.net)) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-h2gr-2496-4756](https://github.com/opf/openproject/security/advisories/GHSA-h2gr-2496-4756)
+
+
+
+### GHSA-hm9j-pvp8-5jwf - Email change without step-up (web /my/settings and API /api/v3/users/me) enables session-ride → email → password-reset takeover — follow-up to CVE-2026-44733
+
+API endpoints to change user mail addresses were not properly guarded by re-entering the user&#x27;s password
+
+
+
+This report has been responsibly disclosed by GitHub user [soloway-alt](https://github.com/soloway-alt) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-hm9j-pvp8-5jwf](https://github.com/opf/openproject/security/advisories/GHSA-hm9j-pvp8-5jwf)
+
+
+
+### GHSA-hq94-pmr3-h24r - Internal comments leak through the comment filter and the search
+
+The API filter &quot;comment&quot; incorrectly matched internal comments, allowing users to identify whether a hidden comment with a specific content (that had to be known in advance) did exist.
+
+
+
+This report has been responsibly disclosed by GitHub user gputier through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-hq94-pmr3-h24r](https://github.com/opf/openproject/security/advisories/GHSA-hq94-pmr3-h24r)
+
+
+
+### GHSA-hxxx-g3gp-2mmx - Repository URL check accepts relative paths: a project admin can run commands on the server through an attacker-written git directory
+
+A user with the &quot;Manage repository&quot; project permission, which grants extensive control over a project&#x27;s repository settings, could get around the check that keeps Git repositories from pointing at directories OpenProject manages. The check only covered absolute paths and file URLs, so relative paths and URLs with unknown schemes skipped it. Such a user could point the repository at a directory whose content they control inside OpenProject&#x27;s checkout directory. When a diff or annotation was viewed in the repository browser, Git applied that directory&#x27;s configuration, which could run arbitrary commands on the server as the OpenProject application user.
+
+
+
+For users of the repository module, this functionality is considered a High severity (7.2). Due to the required privileged permissions of Managed Repository, we treat this as a non critical-path vulnerability that does not warrant a pre-announcement.
+
+
+
+This report has been responsibly disclosed by GitHub user [phr4nky](https://github.com/phr4nky) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-hxxx-g3gp-2mmx](https://github.com/opf/openproject/security/advisories/GHSA-hxxx-g3gp-2mmx)
+
+
+
+### GHSA-ppmw-74cv-cr98 - Attachments on other users' work package comments can be deleted and added with `edit_own_work_package_comments` (Reader role)
+
+This report has been responsibly disclosed by GitHub user [phr4nky](https://github.com/phr4nky) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-ppmw-74cv-cr98](https://github.com/opf/openproject/security/advisories/GHSA-ppmw-74cv-cr98)
+
+
+
+### GHSA-rg3v-wmh9-hhq6 - Users with "Manage Members" permission can elevate themselves by giving themselves more roles
+
+Users that have the _Manage Members_ permission are supposed to manage all members inside a project and assign roles. There is no logic in place that checks that only those roles can be assigned that only give permissions that the user themselves has. So this can be used by a user with _Manage Members_ to elevate their own permissions up to a full project administrator.
+
+
+
+This has actually been working as intended, ever since it was implemented. _Manage Members_ should only be granted to people who can do full management of the project. The problem was, that this was not properly communicated to users.
+
+
+
+To remedy this problem, the description of the permission in Role Management and the documentation for administrators have be reworked to more clearly point out that this is intended behavior and that the _Manage Members_ permission should only be granted with care.
+
+
+
+This issue was responsibly reported by GitHub user [SAJAL GUPTA.](https://github.com/Codiologies)
+
+
+
+For more information, please see the [GitHub advisory #GHSA-rg3v-wmh9-hhq6](https://github.com/opf/openproject/security/advisories/GHSA-rg3v-wmh9-hhq6)
+
+
+
+### GHSA-vhcm-j4w9-7rr4 - Moving a recurring meeting to another project leaves its template and occurrences in the old project
+
+When a recurring meeting is moved to another project through the API, only the series moves. Its template and its existing occurrences stay in the original project, and new occurrences are also created there.
+
+
+
+After the move, users who have meeting permissions only in the new project can read, change and delete the template and occurrences that remain in the original project through the series. The move itself requires the "Edit meetings" permission in both projects.
+
+
+
+This report has been responsibly disclosed by GitHub users GEONWOOHAN, QwQP0, minnnjuuu and love09010224 through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-vhcm-j4w9-7rr4](https://github.com/opf/openproject/security/advisories/GHSA-vhcm-j4w9-7rr4)
+
+
+
+### GHSA-vmfv-x222-v344 - Principal member filter reveals private-project membership of otherwise visible users
+
+The principals API (`/api/v3/principals`) allows filtering by project membership. This filter accepted any project ID without checking whether the requesting user could see that project. By filtering for a private project, a user could find out which of the users they already know through other shared projects are also members of that private project. The members of the private project could not be listed in full, and no roles or project content were disclosed.
+
+
+
+The membership filter now only takes projects into account that are visible to the requesting user. Filtering for a project the user cannot see behaves the same as filtering for a project that does not exist.
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-vmfv-x222-v344](https://github.com/opf/openproject/security/advisories/GHSA-vmfv-x222-v344)
+
+
+
+### GHSA-w5j7-48mg-xfph - Anonymous visitors can edit the shared Anonymous profile when public access is enabled
+
+On instances that allow access without logging in, anonymous visitors could change the name of the built-in Anonymous user through the API (`PATCH /api/v3/users/me`), as the update treated it like a user editing their own profile. As this account is shared by all anonymous visitors, the changed name was shown to everyone, for example in activities.
+
+
+
+Built-in accounts, such as the Anonymous user, the System user and the deleted user placeholder, can no longer be updated.
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-w5j7-48mg-xfph](https://github.com/opf/openproject/security/advisories/GHSA-w5j7-48mg-xfph)
+
+
+
+### GHSA-wc93-w836-rgxm - Project copy duplicates public queries of other projects referenced by overview widgets
+
+When a project is copied, OpenProject also copies the queries that are referenced by widgets on the project overview and boards. It loads these queries by ID without checking that they belong to the source project or are visible to the copying user.
+
+
+
+A user who can edit an overview widget and copy the project can reference a public query of another project and get a copy of it in the new project. This discloses the query&#x27;s name, filters, columns and manual sort order.
+
+
+
+This is caused by the dashboard accepting any query as a parameter. It should only accept the calling user&#x27;s own queries within the same project.
+
+
+
+This report has been responsibly disclosed by GitHub users GEONWOOHAN, QwQP0, minnnjuuu and love09010224 through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-wc93-w836-rgxm](https://github.com/opf/openproject/security/advisories/GHSA-wc93-w836-rgxm)
+
+
+
+### GHSA-whr5-wq86-jc59 - Project phase definition link is shared between users through the representer cache
+
+The work package API response contains a link to the project phase definition when the user has the "View project phases" permission. The response is cached, and the cache key does not include the user's permissions.
+
+
+
+After a user with this permission loads a work package, users without it get the cached response with the phase link. In the other direction, users with the permission can get a response without the link.
+
+
+
+This report has been responsibly disclosed by GitHub user turboflexer through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-whr5-wq86-jc59](https://github.com/opf/openproject/security/advisories/GHSA-whr5-wq86-jc59)
+
+
+
+### GHSA-xffq-c939-hm39 - Script URL schemes in allowed link protocols are kept in rendered links
+
+Administrators can add custom link protocols in the &quot;Allowed link protocols&quot; setting. The setting also accepts `javascript` and `vbscript`, and the formatter then keeps links with these schemes in rendered text.
+
+
+
+When an administrator has added such a scheme, any user who can edit a formatted text field can store a script link. The Content Security Policy blocks it in the web interface, but other places that render the same HTML, such as emails or API clients, are not protected by it.
+
+
+
+This report has been responsibly disclosed by GitHub user prvazsahnazarov through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-xffq-c939-hm39](https://github.com/opf/openproject/security/advisories/GHSA-xffq-c939-hm39)
 
 
 <!-- END SECURITY FIXES AUTOMATED SECTION -->
