@@ -34,7 +34,7 @@ module Repositories::Gitlab
     ##
     # Handles Gitlab merge request notifications.
     class MergeRequestHook
-      include Repositories::Gitlab::NotificationHandler::Helper
+      include Repositories::NotificationHandlerHelper
 
       ACCEPTED_ACTIONS = %w[open update reopen].freeze
       ACCEPTED_ACTIONS_FOR_COMMENTS = %w[open reopen].freeze

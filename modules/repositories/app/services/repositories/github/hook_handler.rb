@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -25,9 +27,8 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module OpenProject::GithubIntegration
+module Repositories::Github
   class HookHandler
-    # List of the github events we can handle.
     KNOWN_EVENTS = %w[
       check_run
       issue_comment
@@ -35,47 +36,44 @@ module OpenProject::GithubIntegration
       pull_request
     ].freeze
 
-    # A github webhook happened.
-    # We need to check validity of the data and send a Notification
-    # to be processed in our `NotificationHandler`.
     def process(_hook, request, params, user)
       event_type = request.env["HTTP_X_GITHUB_EVENT"]
-      event_delivery = request.env["HTTP_X_GITHUB_DELIVERY"]
 
-      Rails.logger.debug { "Received github webhook #{event_type} (#{event_delivery})" }
+      Rails.logger.debug { "Received github webhook #{event_type} (#{request.env['HTTP_X_GITHUB_DELIVERY']})" }
 
-      return 404 unless valid_event?(event_type, event_delivery)
-      return 403 unless authorized?(request, user)
+      return 404 unless KNOWN_EVENTS.include?(event_type)
 
-      notify(params, user, event_type, event_delivery)
+      repository_url = params.dig(:payload, :repository, :html_url)
+      # Pings of organization webhooks carry no repository to identify the provider by.
+      return 200 if event_type == "ping" && repository_url.nil?
+
+      provider = ::Repositories::GithubProvider.for_web_url(repository_url)
+      return 404 if provider.nil?
+      return 403 unless authorized?(request, user, provider)
+
+      notify(params, user, provider, event_type) unless event_type == "ping"
       200
     end
 
     private
 
-    def valid_event?(event_type, event_delivery)
-      KNOWN_EVENTS.include?(event_type) && event_delivery
-    end
-
-    def authorized?(request, user)
-      valid_signature?(request) &&
+    def authorized?(request, user, provider)
+      valid_signature?(request, provider) &&
         user.present? &&
-        (configured_user_id.blank? || user.id == configured_user_id)
+        (provider.webhook_user_id.blank? || user.id == provider.webhook_user_id)
     end
 
-    def notify(params, user, event_type, event_delivery)
+    def notify(params, user, provider, event_type)
       payload = params[:payload]
                 .permit!
                 .to_h
-                .merge("open_project_user_id" => user.id,
-                       "github_event" => event_type,
-                       "github_delivery" => event_delivery)
+                .merge("open_project_user_id" => user.id, "repository_provider_id" => provider.id)
 
-      OpenProject::Notifications.send("github.#{event_type}", payload)
+      OpenProject::Notifications.send(:"github.#{event_type}", payload)
     end
 
-    def valid_signature?(request)
-      secret = plugin_settings[:webhook_secret].presence
+    def valid_signature?(request, provider)
+      secret = provider.webhook_secret.presence
       return true if secret.blank?
 
       signature_header = request.env["HTTP_X_HUB_SIGNATURE_256"]
@@ -83,14 +81,6 @@ module OpenProject::GithubIntegration
 
       expected = "sha256=#{OpenSSL::HMAC.hexdigest('SHA256', secret, request.raw_post)}"
       ActiveSupport::SecurityUtils.secure_compare(expected, signature_header)
-    end
-
-    def configured_user_id
-      plugin_settings[:github_user_id].presence&.to_i
-    end
-
-    def plugin_settings
-      Hash(Setting.plugin_openproject_github_integration).with_indifferent_access
     end
   end
 end

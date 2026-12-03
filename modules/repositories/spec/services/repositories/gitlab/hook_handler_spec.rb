@@ -75,6 +75,21 @@ RSpec.describe Repositories::Gitlab::HookHandler do
       end
     end
 
+    context "with a GitHub provider for the same URL" do
+      let!(:provider) { create(:repository_github_provider, url: "https://gitlab.example.com") }
+
+      before { allow(OpenProject::Notifications).to receive(:send) }
+
+      it "returns 404" do
+        expect(handler.process(hook, request, params, user)).to eq(404)
+      end
+
+      it "does not send a notification" do
+        handler.process(hook, request, params, user)
+        expect(OpenProject::Notifications).not_to have_received(:send)
+      end
+    end
+
     context "with a supported event and without user" do
       let(:user) { nil }
 

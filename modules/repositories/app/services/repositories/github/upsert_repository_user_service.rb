@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -25,6 +27,12 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require_relative "services/upsert_check_run"
-require_relative "services/upsert_github_user"
-require_relative "services/upsert_pull_request"
+module Repositories::Github
+  class UpsertRepositoryUserService
+    def call(user_payload, provider:)
+      provider.users.find_or_initialize_by(external_id: user_payload.id.to_s).tap do |user|
+        user.update!(name: user_payload.login, username: user_payload.login, avatar_url: user_payload.avatar_url)
+      end
+    end
+  end
+end

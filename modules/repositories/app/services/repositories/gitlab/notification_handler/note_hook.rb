@@ -34,7 +34,7 @@ module Repositories::Gitlab
     ##
     # Handles Gitlab comment notifications.
     class NoteHook
-      include Repositories::Gitlab::NotificationHandler::Helper
+      include Repositories::NotificationHandlerHelper
 
       # TODO: this can be more refactored and simplified...
       # rubocop:disable-next Metrics/AbcSize, Metrics/PerceivedComplexity

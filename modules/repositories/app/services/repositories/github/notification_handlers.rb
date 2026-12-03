@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -25,41 +27,33 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require_relative "notification_handler/helper"
-require_relative "notification_handler/issue_comment"
-require_relative "notification_handler/pull_request"
-
-module OpenProject::GithubIntegration
-  ##
-  # Handles github-related notifications.
-  # Each method is named after their webhook "event" as documented here:
-  # https://docs.github.com/en/developers/webhooks-and-events/webhook-events-and-payloads
-  module NotificationHandler
+module Repositories::Github
+  module NotificationHandlers
     class << self
       def check_run(payload)
-        with_logging do
-          OpenProject::GithubIntegration::NotificationHandler::CheckRun.new.process(payload)
+        with_logging("check_run") do
+          Repositories::Github::NotificationHandler::CheckRun.new.process(payload)
         end
       end
 
       def issue_comment(payload)
-        with_logging do
-          OpenProject::GithubIntegration::NotificationHandler::IssueComment.new.process(payload)
+        with_logging("issue_comment") do
+          Repositories::Github::NotificationHandler::IssueComment.new.process(payload)
         end
       end
 
       def pull_request(payload)
-        with_logging do
-          OpenProject::GithubIntegration::NotificationHandler::PullRequest.new.process(payload)
+        with_logging("pull_request") do
+          Repositories::Github::NotificationHandler::PullRequest.new.process(payload)
         end
       end
 
       private
 
-      def with_logging
-        yield if block_given?
+      def with_logging(event)
+        yield
       rescue StandardError => e
-        Rails.logger.error "Failed to handle issue_comment event: #{e} #{e.message}"
+        Rails.logger.error "Failed to handle #{event} from GitHub: #{e} #{e.message}"
         raise e
       end
     end

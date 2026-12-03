@@ -106,6 +106,20 @@ module OpenProject::Repositories
       end
     end
 
+    initializer "repositories.register_github_hook" do
+      ::OpenProject::Webhooks.register_hook "github" do |hook, environment, params, user|
+        ::Repositories::Github::HookHandler.new.process(hook, environment, params, user)
+      end
+    end
+
+    initializer "repositories.subscribe_to_github_notifications" do
+      %w[check_run issue_comment pull_request].each do |event|
+        ::OpenProject::Notifications.subscribe("github.#{event}") do |payload|
+          ::Repositories::Github::NotificationHandlers.public_send(event, payload)
+        end
+      end
+    end
+
     extend_api_response(:v3, :work_packages, :work_package) do
       show_repositories = -> {
         Repositories::Provider.exists? &&
