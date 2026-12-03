@@ -539,6 +539,34 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
       end
     end
 
+    describe "grouped by a datetime custom field with sums" do
+      let!(:datetime_custom_field) do
+        create(:wp_custom_field, :datetime, name: "Kickoff", types: [type_task, type_bug])
+      end
+      let(:kickoff) { "2026-12-03T08:00:00Z" }
+
+      let(:query_attributes) { { group_by: datetime_custom_field.column_name, display_sums: true } }
+
+      before do
+        create(:work_package_custom_value, custom_field: datetime_custom_field, customized: work_package_parent, value: kickoff)
+      end
+
+      it "contains correct data" do
+        strings = pdf_strings_without_footers(1)
+        expect(strings).to eq [
+          query.name,
+          format_time(Time.zone.parse(kickoff)),
+          *column_titles,
+          *work_package_columns(work_package_parent),
+          I18n.t("js.label_sum"), work_package_parent.story_points.to_s, "25%",
+          I18n.t(:label_none_parentheses),
+          *column_titles,
+          *work_package_columns(work_package_child),
+          I18n.t("js.label_sum"), work_package_child.story_points.to_s, "50%"
+        ].join(" ")
+      end
+    end
+
     describe "grouped by a multi value hierarchy custom field with sums", with_ee: %i[custom_field_hierarchies] do
       let!(:multi_hierarchy_custom_field) do
         create(:multi_hierarchy_wp_custom_field, name: "Locations", types: [type_task, type_bug])

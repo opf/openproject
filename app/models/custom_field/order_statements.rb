@@ -94,7 +94,7 @@ module CustomField::OrderStatements
   private
 
   def can_be_used_for_grouping?
-    field_format.in?(%w[list date bool int float string link user version hierarchy weighted_item_list])
+    field_format.in?(%w[list date datetime bool int float string link user version hierarchy weighted_item_list])
   end
 
   # Template for all the join statements.

@@ -31,10 +31,13 @@ import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { rowGroupClassName } from 'core-app/features/work-packages/components/wp-fast-table/builders/modes/grouped/grouped-classes.constants';
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
 import { GroupObject } from 'core-app/features/hal/resources/wp-collection-resource';
-import { groupName } from './grouped-rows-helpers';
+import { groupByProperty, groupName } from './grouped-rows-helpers';
 import { ProjectPhaseDisplayField } from 'core-app/shared/components/fields/display/field-types/project-phase-display-field.module';
 import idFromLink from 'core-app/features/hal/helpers/id-from-link';
 import { navigableCellClassName } from 'core-app/features/work-packages/components/wp-fast-table/handlers/state/keyboard/roving-tabindex';
+import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
+import { TimezoneService } from 'core-app/core/datetime/timezone.service';
+import { IFieldSchema } from 'core-app/shared/components/fields/field.base';
 
 export function groupClassNameFor(group:GroupObject) {
   return `group-${group.identifier}`;
@@ -42,6 +45,10 @@ export function groupClassNameFor(group:GroupObject) {
 
 export class GroupHeaderBuilder {
   @LazyInject() public I18n:I18nService;
+
+  @LazyInject() readonly querySpace:IsolatedQuerySpace;
+
+  @LazyInject() readonly timezoneService:TimezoneService;
 
   public text:{ collapse:string, expand:string };
 
@@ -66,7 +73,7 @@ export class GroupHeaderBuilder {
     }
 
     const leadingIcon = this.leadingIcon(group);
-    const groupTitle = escape((groupName(group)));
+    const groupTitle = escape(this.groupTitle(group));
 
     row.classList.add(rowGroupClassName, groupClassNameFor(group));
     row.id = `wp-table-rowgroup-${group.index}`;
@@ -89,6 +96,21 @@ export class GroupHeaderBuilder {
     `;
 
     return row;
+  }
+
+  private groupTitle(group:GroupObject):string {
+    if (group.value !== null && this.groupFieldType(group) === 'DateTime') {
+      return this.timezoneService.formattedDatetime(group.value);
+    }
+
+    return groupName(group);
+  }
+
+  private groupFieldType(group:GroupObject):string|undefined {
+    const property = groupByProperty(group);
+    const schemas = (this.querySpace.results.value?.schemas?.elements ?? []) as unknown as Record<string, IFieldSchema|undefined>[];
+
+    return schemas.find((schema) => schema[property])?.[property]?.type;
   }
 
   /**
