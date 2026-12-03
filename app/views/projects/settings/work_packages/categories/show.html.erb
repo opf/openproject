@@ -54,8 +54,8 @@ See COPYRIGHT and LICENSE files for more details.
         </colgroup>
         <thead>
           <tr>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: Category.model_name.human) %>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: Category.human_attribute_name(:assigned_to)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: Category.model_name.human) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: Category.human_attribute_name(:assigned_to)) %>
             <th><div class="generic-table--empty-header"></div></th>
           </tr>
         </thead>

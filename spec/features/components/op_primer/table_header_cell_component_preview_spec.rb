@@ -28,9 +28,9 @@
 #++
 
 require "rails_helper"
-require Rails.root.join("lookbook/previews/op_primer/sort_header_component_preview").to_s
+require Rails.root.join("lookbook/previews/op_primer/table_header_cell_component_preview").to_s
 
-RSpec.describe OpPrimer::SortHeaderComponentPreview, :component_preview, :js do
+RSpec.describe OpPrimer::TableHeaderCellComponentPreview, :component_preview, :js do
   it "makes the whole sortable header cell clickable, not just its caption" do
     visit_preview(:default, from: described_class)
 

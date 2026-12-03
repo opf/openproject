@@ -281,7 +281,7 @@ module SortHelper
   end
 
   # Returns a table header <th> tag with a sort link for the named column
-  # attribute, rendered by the OpPrimer::SortHeaderComponent.
+  # attribute, rendered by the OpPrimer::TableHeaderCellComponent.
   #
   # Options:
   #   :caption     The displayed link name (defaults to titleized column name).
@@ -306,10 +306,10 @@ module SortHelper
     header = extract_sort_header_options!(column, options, with_title: true)
     href = url_for(sort_by_options(column, nil, header[:default_order], allowed_params:, param: header[:param]))
 
-    render OpPrimer::SortHeaderComponent.new(
+    render OpPrimer::TableHeaderCellComponent.new(
       href:,
       link_arguments: { title: options[:title], **header.slice(:lang, :data) },
-      **sort_header_component_arguments(column, header[:caption], options)
+      **header_cell_arguments(column, header[:caption], options)
     )
   end
 
@@ -321,7 +321,7 @@ module SortHelper
   def sort_header_with_action_menu(column, all_columns, filter_column_mapping = {}, allowed_params: nil, **options)
     header = extract_sort_header_options!(column.attribute, options)
 
-    render OpPrimer::SortHeaderComponent.new(**sort_header_component_arguments(column.attribute, header[:caption], options)) do
+    render OpPrimer::TableHeaderCellComponent.new(**header_cell_arguments(column.attribute, header[:caption], options)) do
       action_menu(column, all_columns, header[:caption], header[:default_order], filter_column_mapping,
                   allowed_params:, **header.slice(:param, :lang, :data, :sortable))
     end
@@ -343,7 +343,7 @@ module SortHelper
     }
   end
 
-  def sort_header_component_arguments(column, caption, th_options)
+  def header_cell_arguments(column, caption, th_options)
     { caption:, order: order_string(column), icon_only: column == :favorited, **th_options }
   end
 
@@ -550,7 +550,7 @@ module SortHelper
   end
 
   def sort_indicator(column)
-    render OpPrimer::SortHeaderComponent::IndicatorComponent.new(order: order_string(column))
+    render OpPrimer::TableHeaderCellComponent::SortIndicatorComponent.new(order: order_string(column))
   end
 
   def order_string(column, inverted: false)

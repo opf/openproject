@@ -12,10 +12,10 @@
           </colgroup>
           <thead>
           <tr>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: LaborBudgetItem.human_attribute_name(:hours)) %>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: LaborBudgetItem.human_attribute_name(:user)) %>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: LaborBudgetItem.human_attribute_name(:comment)) %>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: LaborBudgetItem.human_attribute_name(:budget), class: "currency") %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: LaborBudgetItem.human_attribute_name(:hours)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: LaborBudgetItem.human_attribute_name(:user)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: LaborBudgetItem.human_attribute_name(:comment)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: LaborBudgetItem.human_attribute_name(:budget), class: "currency") %>
           </tr>
           </thead>
           <tbody>

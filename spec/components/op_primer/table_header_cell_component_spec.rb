@@ -29,7 +29,7 @@
 
 require "rails_helper"
 
-RSpec.describe OpPrimer::SortHeaderComponent, type: :component do
+RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
   let(:arguments) { { caption: "Name" } }
   let(:content) { nil }
 
