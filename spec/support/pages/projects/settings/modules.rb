@@ -56,16 +56,16 @@ module Pages
           expect(page).to have_css("#{toggle_css(name)} button[aria-pressed='#{enabled}']")
         end
 
-        def expect_module_locked(name)
-          expect(page).to have_css("#{toggle_css(name)} button[disabled]")
+        # A module another enabled module depends on has no toggle at all: it is replaced by a
+        # message naming what requires it.
+        def expect_module_required(name, text)
+          expect(page).to have_css("[data-test-selector='project-module-required-#{name}']", text:)
+          expect(page).to have_no_css(toggle_css(name))
         end
 
-        def expect_module_unlocked(name)
-          expect(page).to have_css("#{toggle_css(name)} button:not([disabled])")
-        end
-
-        def expect_lock_reason(name)
-          expect(page).to have_css("#project-module-#{name}-disabled-reason", visible: :all)
+        def expect_module_toggleable(name)
+          expect(page).to have_css(toggle_css(name))
+          expect(page).to have_no_css("[data-test-selector='project-module-required-#{name}']")
         end
 
         private
