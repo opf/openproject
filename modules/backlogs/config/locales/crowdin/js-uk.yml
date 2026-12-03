@@ -63,25 +63,35 @@ uk:
           many: Вибрано %{count} пакетів робіт.
           other: Вибрано %{count} пакета робіт.
     burndown_chart:
-      chart_day: 'День %{day}: %{values}'
       chart_label: Діаграма згорання завдань
-      chart_summary: 'Дані діаграми залишку робіт: %{days}.'
-      chart_value: "%{label}: %{value}"
     burnup_chart:
-      chart_day: 'День %{day}: %{values}'
       chart_label: Діаграма виконаного й загального обсягу робіт
-      chart_summary: 'Дані діаграми виконаного й загального обсягу робіт: %{days}.'
-      chart_value: "%{label}: %{value}"
     created_resolved_chart:
       chart_label: Діаграма створених і закритих пакетів робіт
-      chart_summary: 'Дані діаграми створених і закритих пакетів робіт: %{from} – %{to}. %{values}.'
-      chart_value: "%{label}: %{value}"
       work_packages: Пакети робіт
     sprint_charts:
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: 'Дані (%{label}): %{from} – %{to}. %{values}.'
+      description_value: "%{label}: %{value}"
       non_working_day: Неробочий день
+      unit:
+        story_points: сторі-поінти
+      value_with_unit:
+        story_points:
+          one: "%{value} сторі-поінт"
+          few: "%{value} сторі-поінти"
+          many: "%{value} сторі-поінтів"
+          other: "%{value} сторі-поінта"
       y_axis_title:
         story_points: Сторі-поінти
         time: Приблизний час
+    sprint_work_package_graph:
+      chart_label: Діаграма розподілу пакетів робіт за статусами
+      count_column: Пакети робіт
+      status_column: Статус
+    velocity_chart:
+      chart_label: Діаграма швидкості команди
+      sprint_column: Спринт
     work_packages:
       properties:
         storyPoints: Сторі-поінти

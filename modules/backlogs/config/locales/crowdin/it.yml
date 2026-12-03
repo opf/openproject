@@ -339,6 +339,9 @@ it:
               one: Grafico a barre del tempo stimato per il lavoro previsto all'inizio e per quello completato nell'ultimo sprint.
               other: Grafico a barre del tempo stimato per il lavoro previsto all'inizio e per quello completato negli ultimi %{count} sprint.
           summary_average: 'Velocità media: %{average}.'
+          summary_story_points:
+            one: "%{value} story point"
+            other: "%{value} story point"
           title: Grafico della velocità
           velocity: "%{sprint}:"
           y_axis_title:
