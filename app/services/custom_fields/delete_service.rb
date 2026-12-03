@@ -45,7 +45,6 @@ module CustomFields
       return [] unless model.is_a?(ProjectCustomField)
 
       model.custom_values
-           .where(customized_type: Project.name)
            .where.not(value: [nil, ""])
            .distinct
            .pluck(:customized_id)
