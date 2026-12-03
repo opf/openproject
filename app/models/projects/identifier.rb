@@ -112,7 +112,7 @@ module Projects::Identifier
       str.match?(CLASSIC_FORMAT)
     end
 
-    def by_identifiers_ci(identifiers)
+    def by_identifiers(identifiers)
       where("LOWER(identifier) IN (?)", identifiers.map(&:downcase))
     end
 
@@ -156,7 +156,7 @@ module Projects::Identifier
     private
 
     def ids_by_current_identifier(identifiers)
-      by_identifiers_ci(identifiers)
+      by_identifiers(identifiers)
         .pluck(:identifier, :id)
         .to_h { |identifier, id| [identifier.downcase, id] }
     end

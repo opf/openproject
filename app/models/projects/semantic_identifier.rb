@@ -52,7 +52,7 @@ module Projects::SemanticIdentifier
 
     taken = self.class
                 .where.not(id:)
-                .by_identifiers_ci(candidates)
+                .by_identifiers(candidates)
                 .pluck(:identifier)
                 .to_set(&:downcase)
 
