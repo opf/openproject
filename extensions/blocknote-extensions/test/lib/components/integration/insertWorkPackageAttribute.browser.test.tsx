@@ -8,7 +8,7 @@ import { openProjectWorkPackageAttributeInlineSpec } from '../../../../lib';
 import { openEditorAndType, openWorkPackageAttributeDialog, SEARCH_PLACEHOLDER } from '../../../helpers/editorHelpers';
 import { worker } from '../../../mocks/browser';
 import { requestedWorkPackageIds } from '../../../mocks/handlers';
-import { mockAttributeWorkPackage, mockMilestoneWorkPackage } from '../../../mocks/workPackageAttributes';
+import { mockAttributeWorkPackage, mockMilestoneWorkPackage, mockSpentUnits, SPENT_UNITS_HREF } from '../../../mocks/workPackageAttributes';
 import { loadServerErrorWorkPackages, requestsDuring } from '../../../helpers/requestHelpers';
 import { recordFrames, untilStill } from '../../../helpers/animationHelpers';
 
@@ -313,6 +313,64 @@ describe('Insert work package attribute', () => {
     await vi.waitFor(() => expect(attributeProps()[0]).toMatchObject({ attribute: 'Content owner', display: 'value' }));
   });
 
+  it('previews and inserts the spent units, which the work package only links to', async () => {
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+    await pickAttribute('Spent units');
+
+    await expect.element(preview()).toHaveTextContent('1 Work phone, 2.5 Car kilometers');
+    await userEvent.click(insertButton());
+
+    await expect.element(page.getByRole('button', { name: '1 Work phone, 2.5 Car kilometers' })).toBeVisible();
+  });
+
+  it('previews the spent units as loading until they arrive', async () => {
+    let answer:() => void = () => {};
+    const answered = new Promise<void>((resolve) => { answer = resolve; });
+    worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, async () => {
+      await answered;
+      return HttpResponse.json(mockSpentUnits);
+    }));
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+    await pickAttribute('Spent units');
+
+    await expect.element(preview()).toHaveTextContent('Spent units…');
+    answer();
+    await expect.element(preview()).toHaveTextContent('1 Work phone, 2.5 Car kilometers');
+  });
+
+  it('previews spent units that cannot be loaded as unavailable, and still inserts them', async () => {
+    worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, () => new HttpResponse(null, { status: 500 })));
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+    await pickAttribute('Spent units');
+
+    await expect.element(preview()).toHaveTextContent('Unavailable: error');
+    await expect.element(preview()).not.toHaveTextContent('Choose a work package and an attribute');
+    await expect.element(insertButton()).toBeEnabled();
+    await userEvent.click(insertButton());
+
+    await vi.waitFor(() => expect(attributeProps()[0]).toMatchObject({ attribute: 'costsByType' }));
+    await expect.element(page.getByRole('button', { name: 'Unavailable: error' })).toBeVisible();
+  });
+
+  it('previews only the label of the spent units without loading them, until their value is asked for', async () => {
+    worker.use(http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, () => new HttpResponse(null, { status: 500 })));
+    await openWorkPackageAttributeDialog();
+    await pickWorkPackage('Redesign', 'Redesign onboarding flow');
+
+    const requests = await requestsDuring(SPENT_UNITS_HREF, async () => {
+      await userEvent.click(page.getByRole('radio', { name: 'Label', exact: true }));
+      await pickAttribute('Spent units');
+      await expect.element(preview().getByText('Spent units', { exact: true })).toBeVisible();
+    });
+    expect(requests).toEqual([]);
+
+    await userEvent.click(page.getByRole('radio', { name: 'Value', exact: true }));
+    await expect.element(preview()).toHaveTextContent('Unavailable: error');
+  });
+
   it('leaves nothing behind when cancelled', async () => {
     await openWorkPackageAttributeDialog();
     await userEvent.click(page.getByRole('button', { name: 'Cancel' }));
@@ -474,7 +532,7 @@ describe('Insert work package attribute', () => {
     expect(labels.at(-1)).toBe('% Complete');
 
     await userEvent.keyboard('s');
-    await expect.element(attributeField).toHaveAttribute('aria-activedescendant', `op-bn-wp-attribute-select-list-option-${labels.indexOf('Start date')}`);
+    await expect.element(attributeField).toHaveAttribute('aria-activedescendant', `op-bn-wp-attribute-select-list-option-${labels.indexOf('Spent units')}`);
   });
 
   it('prefills the next invocation with the previous choice, which can be cleared', async () => {

@@ -1,11 +1,13 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import type { WorkPackage } from '../../../lib/openProjectTypes';
 import * as workPackagesApi from '../../../lib/services/openProjectApi/workPackages';
 import { OpenProjectApiError } from '../../../lib/services/openProjectApi/errors';
 import {
   cachedWorkPackage,
+  cachedLinkedCollection,
   cachedWorkPackageSchema,
   clearWorkPackageCache,
+  loadLinkedCollection,
   loadWorkPackage,
 } from '../../../lib/services/workPackageLoader';
 
@@ -116,5 +118,52 @@ describe('workPackageLoader', () => {
 
     expect(cachedWorkPackage(1)).toBeUndefined();
     expect(cachedWorkPackageSchema(loaded)).toBeUndefined();
+  });
+});
+
+describe('loadLinkedCollection', () => {
+  const HREF = '/api/v3/work_packages/1/summarized_costs_by_type';
+  const elements = [{ _type: 'AggregatedCostEntry', spentUnits: 1 }];
+  let fetchLinkedCollection:MockInstance<typeof workPackagesApi.fetchLinkedCollection>;
+
+  beforeEach(() => {
+    clearWorkPackageCache();
+    fetchLinkedCollection = vi.spyOn(workPackagesApi, 'fetchLinkedCollection').mockResolvedValue(elements);
+  });
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it('asks for a collection shown twice only once and keeps it', async () => {
+    const [first, second] = await Promise.all([loadLinkedCollection(HREF), loadLinkedCollection(HREF)]);
+
+    expect(first).toBe(elements);
+    expect(second).toBe(elements);
+    expect(cachedLinkedCollection(HREF)).toBe(elements);
+    await loadLinkedCollection(HREF);
+    expect(fetchLinkedCollection).toHaveBeenCalledTimes(1);
+  });
+
+  it('tries a collection that failed to load again on the next load', async () => {
+    const failure = new OpenProjectApiError('HTTP error! status: 500', 500);
+    fetchLinkedCollection.mockRejectedValueOnce(failure);
+
+    await expect(loadLinkedCollection(HREF)).rejects.toBe(failure);
+
+    expect(await loadLinkedCollection(HREF)).toBe(elements);
+  });
+
+  it('forgets collections with the work packages', async () => {
+    await loadLinkedCollection(HREF);
+    clearWorkPackageCache();
+
+    expect(cachedLinkedCollection(HREF)).toBeUndefined();
+  });
+
+  it('does not refill the cache from a load started before it was cleared', async () => {
+    const stale = loadLinkedCollection(HREF);
+    clearWorkPackageCache();
+    await stale;
+
+    expect(cachedLinkedCollection(HREF)).toBeUndefined();
   });
 });

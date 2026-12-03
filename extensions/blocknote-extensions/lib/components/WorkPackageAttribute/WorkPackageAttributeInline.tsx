@@ -27,7 +27,7 @@ interface WorkPackageAttributeInlineProps {
 
 function ResolvedAttributeInline({ content, editor, contentRef, onDisplayChange }:WorkPackageAttributeInlineProps) {
   const { wpid, displayId, attribute, display } = content;
-  const resolved = useWorkPackageAttribute(wpid, attribute);
+  const resolved = useWorkPackageAttribute(wpid, attribute, display);
   useColors();
   const { elementRef, setElementRef, options, active, pick, toggleProps } = useAttributeOptions({
     editor,
