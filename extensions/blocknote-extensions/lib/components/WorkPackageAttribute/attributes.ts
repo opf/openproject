@@ -122,6 +122,10 @@ export function linkedCollectionHref(workPackage:WorkPackage, attribute:WorkPack
   return nonEmptyString(singleLink(linksOfWorkPackage(workPackage)?.[attribute.key])?.href);
 }
 
+// Intl.NumberFormat rounds to 3 fraction digits by default, which would cut off
+// units entered with more precision. 15 significant digits is the most a double
+// keeps exactly, so the entered value is shown in full without floating-point
+// noise like 0.30000000000000004.
 const DOUBLE_SIGNIFICANT_DIGITS = 15;
 
 function formatUnits(units:number, locale:string):string {
