@@ -43,10 +43,10 @@ See COPYRIGHT and LICENSE files for more details.
         <tr>
           <%= sort_header_tag("id", caption: "#", default_order: "desc") %>
           <%= sort_header_tag("subject", caption: Budget.human_attribute_name(:subject)) %>
-          <%= render OpPrimer::SortHeaderComponent.new(caption: Budget.human_attribute_name(:budget), class: "currency") %>
-          <%= render OpPrimer::SortHeaderComponent.new(caption: Budget.human_attribute_name(:spent), class: "currency") %>
-          <%= render OpPrimer::SortHeaderComponent.new(caption: Budget.human_attribute_name(:available), class: "currency") %>
-          <%= render OpPrimer::SortHeaderComponent.new(caption: Budget.human_attribute_name(:budget_ratio)) %>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: Budget.human_attribute_name(:budget), class: "currency") %>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: Budget.human_attribute_name(:spent), class: "currency") %>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: Budget.human_attribute_name(:available), class: "currency") %>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: Budget.human_attribute_name(:budget_ratio)) %>
         </tr>
       </thead>
       <tbody>

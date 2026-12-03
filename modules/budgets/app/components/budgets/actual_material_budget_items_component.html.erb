@@ -12,10 +12,10 @@
           </colgroup>
           <thead>
           <tr>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:work_package)) %>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:units)) %>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:cost_type)) %>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: MaterialBudgetItem.human_attribute_name(:costs), class: "currency") %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: MaterialBudgetItem.human_attribute_name(:work_package)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: MaterialBudgetItem.human_attribute_name(:units)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: MaterialBudgetItem.human_attribute_name(:cost_type)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: MaterialBudgetItem.human_attribute_name(:costs), class: "currency") %>
           </tr>
           </thead>
           <tbody>

@@ -48,7 +48,7 @@ See COPYRIGHT and LICENSE files for more details.
               <tr>
                 <% columns.each do |column| %>
                   <% if column.attribute == :hierarchy %>
-                    <%= render OpPrimer::SortHeaderComponent.new(id: "project-table--hierarchy-header", icon_only: true, highlight_on_hover: false) do %>
+                    <%= render OpPrimer::TableHeaderCellComponent.new(id: "project-table--hierarchy-header", icon_only: true, highlight_on_hover: false) do %>
                       <%= content_tag :a,
                                       helpers.op_icon("icon-hierarchy"),
                                       href: href_only_when_not_sort_lft,
@@ -60,7 +60,7 @@ See COPYRIGHT and LICENSE files for more details.
                     <% if use_quick_action_table_headers? %>
                       <%= quick_action_table_header column, order_options(column, turbo: true) %>
                     <% else %>
-                      <%= render OpPrimer::SortHeaderComponent.new(caption: column.caption) %>
+                      <%= render OpPrimer::TableHeaderCellComponent.new(caption: column.caption) %>
                     <% end %>
                   <% end %>
                 <% end %>

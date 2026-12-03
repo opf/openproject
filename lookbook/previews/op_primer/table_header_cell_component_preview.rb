@@ -29,20 +29,20 @@
 
 module OpPrimer
   # @logical_path OpenProject/Primer
-  class SortHeaderComponentPreview < ViewComponent::Preview
+  class TableHeaderCellComponentPreview < ViewComponent::Preview
     # Sortable headers render a link as their root element. The header the table
     # is currently sorted by shows the sort direction. Headers without a `href`
     # cannot be sorted and render a plain `div`.
     # @label Default
     def default
       render_with_template(
-        template: "op_primer/sort_header_component_preview/table",
+        template: "op_primer/table_header_cell_component_preview/table",
         locals: {
           headers: [
-            SortHeaderComponent.new(caption: "Name", href: "#", order: :asc),
-            SortHeaderComponent.new(caption: "Status", href: "#"),
-            SortHeaderComponent.new(caption: "Created on", href: "#"),
-            SortHeaderComponent.new(caption: "Description")
+            TableHeaderCellComponent.new(caption: "Name", href: "#", order: :asc),
+            TableHeaderCellComponent.new(caption: "Status", href: "#"),
+            TableHeaderCellComponent.new(caption: "Created on", href: "#"),
+            TableHeaderCellComponent.new(caption: "Description")
           ]
         }
       )
@@ -52,7 +52,7 @@ module OpPrimer
     # for example an action menu or an icon.
     # @label With custom content
     def with_custom_content
-      render_with_template(template: "op_primer/sort_header_component_preview/with_custom_content")
+      render_with_template(template: "op_primer/table_header_cell_component_preview/with_custom_content")
     end
 
     # @label Playground
@@ -62,13 +62,13 @@ module OpPrimer
     # @param highlight_on_hover [Boolean]
     def playground(caption: "Name", sortable: true, order: :none, highlight_on_hover: true)
       render_with_template(
-        template: "op_primer/sort_header_component_preview/table",
+        template: "op_primer/table_header_cell_component_preview/table",
         locals: {
           headers: [
-            SortHeaderComponent.new(caption:,
-                                    href: sortable ? "#" : nil,
-                                    order: order.to_sym == :none ? nil : order,
-                                    highlight_on_hover:)
+            TableHeaderCellComponent.new(caption:,
+                                         href: sortable ? "#" : nil,
+                                         order: order.to_sym == :none ? nil : order,
+                                         highlight_on_hover:)
           ]
         }
       )

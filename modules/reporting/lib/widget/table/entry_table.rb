@@ -65,7 +65,7 @@ class Widget::Table::EntryTable < Widget::Table
   end
 
   def head_column(label)
-    render OpPrimer::SortHeaderComponent.new(caption: label)
+    render OpPrimer::TableHeaderCellComponent.new(caption: label)
   end
 
   # rubocop:disable Metrics/AbcSize

@@ -45,7 +45,7 @@ See COPYRIGHT and LICENSE files for more details.
         <tr>
           <th><div class="generic-table--empty-header"></div></th>
           <% column_names.each do |name| %>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: name) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: name) %>
           <% end %>
         </tr>
       </thead>

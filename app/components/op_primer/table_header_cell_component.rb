@@ -28,7 +28,7 @@
 #++
 
 module OpPrimer
-  class SortHeaderComponent < ApplicationComponent
+  class TableHeaderCellComponent < ApplicationComponent
     ORDERS = [nil, :asc, :desc].freeze
     ARIA_SORT = { asc: "ascending", desc: "descending" }.freeze
 

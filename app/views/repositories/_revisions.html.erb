@@ -51,7 +51,7 @@ See COPYRIGHT and LICENSE files for more details.
         </caption>
         <thead>
           <tr>
-            <%= render OpPrimer::SortHeaderComponent.new do %>
+            <%= render OpPrimer::TableHeaderCellComponent.new do %>
               <span aria-describedby="revision-id--description">
                 #
               </span>
@@ -77,9 +77,9 @@ See COPYRIGHT and LICENSE files for more details.
                 </div>
               </div>
             </th>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: t(:label_date)) %>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: Changeset.human_attribute_name(:author)) %>
-            <%= render OpPrimer::SortHeaderComponent.new(caption: Changeset.human_attribute_name(:comments)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: t(:label_date)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: Changeset.human_attribute_name(:author)) %>
+            <%= render OpPrimer::TableHeaderCellComponent.new(caption: Changeset.human_attribute_name(:comments)) %>
           </tr>
         </thead>
         <tbody>

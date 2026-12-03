@@ -28,8 +28,8 @@
 #++
 
 module OpPrimer
-  class SortHeaderComponent
-    class IndicatorComponent < ApplicationComponent
+  class TableHeaderCellComponent
+    class SortIndicatorComponent < ApplicationComponent
       def initialize(order:)
         super()
         @order = order&.to_sym
