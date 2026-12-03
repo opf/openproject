@@ -95,8 +95,7 @@ module API
                           required:,
                           has_default:,
                           name_source:,
-                          as:,
-                          type:)
+                          as:)
         end
 
         def schema_with_allowed_link(property,
@@ -210,15 +209,13 @@ module API
                           as:)
         end
 
-        # rubocop:disable-next Naming/MethodParameterName
         def schema_property(property,
                             getter:,
                             show_if:,
                             required:,
                             has_default:,
                             name_source:,
-                            as:,
-                            type: nil)
+                            as:)
           raise ArgumentError unless property
 
           property property,
@@ -228,7 +225,6 @@ module API
                    if: show_if,
                    required:,
                    has_default:,
-                   formattable: type == "Formattable",
                    name_source: lambda {
                      API::Decorators::SchemaRepresenter::InstanceMethods
                        .call_or_translate name_source, represented_class
@@ -262,10 +258,7 @@ module API
 
       include InstanceMethods
 
-      # rubocop:disable-next Lint/UnusedMethodArgument
-      # NOTE: excludes is currently only used by WorkPackageSchemaRepresenter, but since .create is
-      # called dynamically it must at least accept excludes:
-      def self.create(represented, current_user:, self_link: nil, form_embedded: false, excludes: {})
+      def self.create(represented, current_user:, self_link: nil, form_embedded: false)
         new(represented,
             self_link:,
             current_user:,
