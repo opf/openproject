@@ -382,44 +382,107 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     end
 
     describe "categories" do
-      let(:category) do
-        create(:category,
-               project:)
-      end
+      let(:category) { create(:category, project:, name: "Backend") }
+      let(:other_category) { create(:category, project:, name: "Frontend") }
 
-      before do
-        work_package.category = category
-        work_package.save!
-      end
-
-      context "with equally named category" do
-        let!(:target_category) do
-          create(:category,
-                 name: category.name,
-                 project: target_project)
+      context "with a single category" do
+        before do
+          work_package.category_ids_replacements = [category.id]
+          work_package.save!
         end
 
-        it "replaces the current category by the equally named one" do
-          expect(subject)
-            .to be_success
+        context "with an equally named category in the target project" do
+          let!(:target_category) { create(:category, project: target_project, name: category.name) }
 
-          expect(subject.result.category)
-            .to eql target_category
+          it "replaces the current category by the equally named one" do
+            expect(subject).to be_success
+
+            expect(subject.result.category).to eq target_category
+            expect(subject.result.reload.categories).to contain_exactly(target_category)
+          end
+        end
+
+        context "without an equally named category in the target project" do
+          before do
+            create(:category, project: target_project, name: "Unrelated")
+          end
+
+          it "removes the category" do
+            expect(subject).to be_success
+
+            expect(subject.result.category).to be_nil
+            expect(subject.result.reload.categories).to be_empty
+          end
         end
       end
 
-      context "without a target category" do
-        let!(:other_category) do
-          create(:category,
-                 project: target_project)
+      context "with multiple categories",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        before do
+          work_package.category_ids_replacements = [category.id, other_category.id]
+          work_package.save!
         end
 
-        it "removes the category" do
-          expect(subject)
-            .to be_success
+        context "with equally named categories for all of them in the target project" do
+          let!(:target_category) { create(:category, project: target_project, name: category.name) }
+          let!(:target_other_category) { create(:category, project: target_project, name: other_category.name) }
 
-          expect(subject.result.category)
-            .to be_nil
+          it "replaces all categories by the equally named ones" do
+            expect(subject).to be_success
+
+            expect(subject.result.reload.categories).to contain_exactly(target_category, target_other_category)
+            expect(subject.result.category).to eq target_category
+          end
+        end
+
+        context "with an equally named category for only some of them in the target project" do
+          let!(:target_other_category) { create(:category, project: target_project, name: other_category.name) }
+
+          it "keeps only the equally named ones" do
+            expect(subject).to be_success
+
+            expect(subject.result.reload.categories).to contain_exactly(target_other_category)
+            expect(subject.result.category).to eq target_other_category
+          end
+        end
+
+        context "without equally named categories in the target project" do
+          it "removes all categories" do
+            expect(subject).to be_success
+
+            expect(subject.result.reload.categories).to be_empty
+            expect(subject.result.category).to be_nil
+          end
+        end
+
+        context "when the categories are set in the same update" do
+          let!(:target_category) { create(:category, project: target_project, name: "Target") }
+          let(:target_permissions) { %i[move_work_packages edit_work_packages] }
+          let(:attributes) { { project_id: target_project.id, category_ids: [target_category.id] } }
+
+          it "applies the given categories" do
+            expect(subject).to be_success
+
+            expect(subject.result.reload.categories).to contain_exactly(target_category)
+          end
+        end
+      end
+
+      context "with multiple categories assigned while the feature was active" do
+        let!(:target_category) { create(:category, project: target_project, name: category.name) }
+        let!(:target_other_category) { create(:category, project: target_project, name: other_category.name) }
+
+        before do
+          work_package.category_ids_replacements = [category.id, other_category.id]
+          work_package.save!
+        end
+
+        it "only carries over the visible category" do
+          expect(subject).to be_success
+
+          expect(subject.result.reload.categories).to contain_exactly(target_category)
+          expect(subject.result.category).to eq target_category
         end
       end
     end
