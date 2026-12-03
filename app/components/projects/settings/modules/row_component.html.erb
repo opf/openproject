@@ -20,7 +20,6 @@
       end
     end
 
-    # py: 1 quick fix: prevents the row from bouncing as the toggle switch currently changes height while toggling
     row.with_column(py: 1, mr: 2, flex: 1, display: :flex, justify_content: :flex_end) do
       if required?
         render(Primer::Box.new(classes: "op-project-module--control")) do
