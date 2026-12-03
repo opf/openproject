@@ -52,7 +52,7 @@ See COPYRIGHT and LICENSE files for more details.
     ) do |menu|
       menu.with_item(
         scheme: :default,
-        label: I18n.t(:"admin.jira.run.index.button_edit_configuration"),
+        label: I18n.t(:"admin.jira.actions.button_edit"),
         content_arguments: { tag: :a, href: edit_admin_import_jira_path(@jira) }
       ) do |item|
         item.with_leading_visual_icon(icon: :pencil)
