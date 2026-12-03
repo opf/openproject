@@ -110,6 +110,20 @@ RSpec.describe SortHeaderComponent, type: :component do
     end
   end
 
+  context "without highlight_on_hover" do
+    it "highlights the header on hover" do
+      expect(rendered).to have_no_css(".generic-table--sort-header-outer_no-highlighting")
+    end
+  end
+
+  context "with highlight_on_hover: false" do
+    let(:arguments) { { caption: "Name", highlight_on_hover: false } }
+
+    it "adds the no-highlighting modifier to the outer element" do
+      expect(rendered).to have_css(".generic-table--sort-header-outer.generic-table--sort-header-outer_no-highlighting")
+    end
+  end
+
   context "with outer_classes" do
     let(:arguments) { { caption: "Name", outer_classes: "-no-border" } }
 

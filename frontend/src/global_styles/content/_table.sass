@@ -116,16 +116,6 @@ table.generic-table
         content:  '*'
         padding:  0 0.2rem
 
-      &.-max
-        .generic-table--sort-header
-          max-width: none
-
-    .generic-table--sort-indicator
-      flex: 0 0 auto
-      align-self: center
-      margin-inline-start: var(--base-size-12)
-      vertical-align: text-bottom
-
   tfoot
     td
       font-weight: var(--base-text-weight-bold)
@@ -264,8 +254,7 @@ thead.-sticky tr
   width:        100%
   height:       var(--generic-table--footer-height)
 
-.generic-table--header-outer,
-.generic-table--sort-header-outer
+.generic-table--header-outer
   line-height:  var(--generic-table--header-height)
   height:  var(--generic-table--header-height)
   z-index:      1
@@ -279,12 +268,6 @@ thead.-sticky tr
     &.hover
       background: initial
 
-.generic-table--sort-header-outer
-  display: block
-  padding:      0 12px 0 6px
-  &.generic-table--header_no-padding
-    padding: 0
-
 .generic-table--header-outer,
 .generic-table--empty-header
   padding: 0 6px
@@ -295,10 +278,9 @@ thead.-sticky tr
   z-index:       1
 
   // In case the table header contains invisible content for screen readers
-  .generic-table--header,
-  .generic-table--sort-header
+  .generic-table--header
     visibility: hidden
-    // Matches the min-width of .generic-table--header, .generic-table--sort-header
+    // Matches the min-width of .generic-table--header
     max-width: 40px
 
 .generic-table--column-spacer
@@ -308,8 +290,7 @@ thead.-sticky tr
   height:       0px
   line-height:  0px
 
-.generic-table--header,
-.generic-table--sort-header
+.generic-table--header
   @include text-shortener
   width:   100%
   clear:   both
@@ -337,17 +318,6 @@ thead.-sticky tr
 
   #startDate
     margin-left: $work-package--start-date-display-field-padding-left
-
-.generic-table--sort-header-outer
-  .dropdown-indicator
-    width: 1em
-    overflow: visible
-    min-width: 1em
-    visibility: hidden
-    position: relative
-
-  &:hover .dropdown-indicator
-    visibility: visible
 
 .generic-table--no-results-container
   background: var(--bgColor-neutral-muted)

@@ -48,7 +48,7 @@ See COPYRIGHT and LICENSE files for more details.
               <tr>
                 <% columns.each do |column| %>
                   <% if column.attribute == :hierarchy %>
-                    <%= render SortHeaderComponent.new(id: "project-table--hierarchy-header", outer_classes: "generic-table--sort-header-outer_no-highlighting") do %>
+                    <%= render SortHeaderComponent.new(id: "project-table--hierarchy-header", icon_only: true, highlight_on_hover: false) do %>
                       <%= content_tag :a,
                                       helpers.op_icon("icon-hierarchy"),
                                       href: href_only_when_not_sort_lft,
