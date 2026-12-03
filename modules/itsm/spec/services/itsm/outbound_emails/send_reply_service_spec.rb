@@ -31,14 +31,15 @@ require "spec_helper"
 
 RSpec.describe ITSM::OutboundEmails::SendReplyService do
   let(:project) { create(:project) }
-  let(:work_package) { create(:work_package, project:) }
+  let(:work_package) { create(:work_package, project:, subject: "Printer jammed") }
   let(:journal) { create(:work_package_journal, journable: work_package, notes: "We fixed it.", version: 2) }
   let!(:thread) do
     create(:itsm_email_thread, work_package:, requester_email: "jane@customer.example", recipients: ["joe@customer.example"])
   end
   let!(:mailbox) { create(:itsm_outgoing_mailbox, project:, sender_email: "support@helpdesk.example", sender_name: "Support") }
+  let!(:request_email) { create(:itsm_email_message, thread:, message_id: "request@customer.example") }
 
-  subject(:result) { described_class.new(journal:).call }
+  subject(:result) { described_class.new.call(journal:) }
 
   it "records a queued reply to the requester and all recipients for the comment" do
     expect(result).to be_success
@@ -51,11 +52,24 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService do
       from_name: "Support",
       to_addresses: ["jane@customer.example"],
       cc_addresses: ["joe@customer.example"],
-      message_id: a_string_ending_with("@helpdesk.example")
+      message_id: a_string_ending_with("@helpdesk.example"),
+      subject: "[#{work_package.formatted_id}] Printer jammed",
+      in_reply_to: "request@customer.example",
+      referenced_message_ids: ["request@customer.example"]
     )
   end
 
   it "sends no email" do
     expect { result }.not_to change(ActionMailer::Base.deliveries, :count)
+  end
+
+  context "when the project has no outgoing mailbox" do
+    let!(:mailbox) { nil }
+
+    it "records nothing" do
+      expect(result).to be_failure
+      expect(result.errors.details[:base]).to contain_exactly(error: :no_outgoing_mailbox)
+      expect(thread.messages.outbound).to be_empty
+    end
   end
 end

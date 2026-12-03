@@ -29,7 +29,9 @@
 
 require "spec_helper"
 
-RSpec.describe ITSM::OutboundEmails::ReplyAvailability, with_flag: { helpdesk: true } do
+RSpec.describe ITSM::OutboundEmails::ReplyAvailability,
+               with_flag: { helpdesk: true },
+               with_settings: { helpdesk_enabled: true } do
   let(:enabled_module_names) { %i[work_package_tracking helpdesk] }
   let(:permissions) { %i[view_work_packages add_work_package_comments] }
   let(:project) { create(:project, enabled_module_names:) }
@@ -48,6 +50,10 @@ RSpec.describe ITSM::OutboundEmails::ReplyAvailability, with_flag: { helpdesk: t
     it { is_expected.to be_available }
 
     context "when the feature flag is inactive", with_flag: { helpdesk: false } do
+      it { is_expected.not_to be_available }
+    end
+
+    context "when the help desk is turned off in the administration", with_settings: { helpdesk_enabled: false } do
       it { is_expected.not_to be_available }
     end
 

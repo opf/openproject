@@ -45,10 +45,12 @@ module ITSM
       def deliver(journal)
         return unless available?(work_package: journal.journable, user: journal.user)
 
-        SendReplyService.new(journal:).call
+        SendReplyService.new.call(journal:)
       end
 
       def delivered?(journal)
+        return false unless ITSM.helpdesk_available?
+
         replied_journal_ids(journal.journable_id).include?(journal.id)
       end
 

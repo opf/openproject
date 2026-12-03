@@ -68,7 +68,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     let(:available) { true }
 
     before do
-      allow(ITSM::OutboundEmails::SendReplyService).to receive(:new).with(journal:).and_return(send_service)
+      allow(ITSM::OutboundEmails::SendReplyService).to receive(:new).and_return(send_service)
       allow(ITSM::OutboundEmails::ReplyAvailability)
         .to receive(:new).with(work_package:, user: journal.user).and_return(availability)
     end
@@ -76,7 +76,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     it "sends the comment as a reply" do
       channel.deliver(journal)
 
-      expect(send_service).to have_received(:call)
+      expect(send_service).to have_received(:call).with(journal:)
     end
 
     context "when replying is not available for the work package and the author" do
@@ -90,7 +90,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     end
   end
 
-  describe "#delivered?" do
+  describe "#delivered?", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
     subject { channel.delivered?(journal) }
 
     it { is_expected.to be(false) }
@@ -99,6 +99,14 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
       before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued") }
 
       it { is_expected.to be(true) }
+
+      context "when the help desk is turned off in the administration", with_settings: { helpdesk_enabled: false } do
+        it { is_expected.to be(false) }
+
+        it "looks nothing up" do
+          expect { channel.delivered?(journal) }.to have_a_query_limit(0)
+        end
+      end
     end
 
     context "with an inbound email for the comment" do

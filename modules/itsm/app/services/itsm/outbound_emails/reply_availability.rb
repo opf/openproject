@@ -50,7 +50,7 @@ module ITSM
       delegate :project, to: :work_package
 
       def helpdesk_enabled?
-        OpenProject::FeatureDecisions.helpdesk_active? && project.module_enabled?(:helpdesk)
+        ITSM.helpdesk_available? && project.module_enabled?(:helpdesk)
       end
 
       def user_allowed?

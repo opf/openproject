@@ -29,9 +29,14 @@
 
 module WorkPackages
   module CommentChannels
+    BUILT_IN_MODES = [ActivitiesTab::CommentService::PUBLIC_MODE, ActivitiesTab::CommentService::INTERNAL_MODE].freeze
+
     class << self
       def register(channel)
-        registry[channel.key.to_s] = channel
+        key = channel.key.to_s
+        raise ArgumentError, "#{key} is a built-in comment mode" if BUILT_IN_MODES.include?(key)
+
+        registry[key] = channel
       end
 
       def find(key)

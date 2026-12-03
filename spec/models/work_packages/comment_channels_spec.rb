@@ -53,6 +53,15 @@ RSpec.describe WorkPackages::CommentChannels do
     described_class.register(other_channel)
   end
 
+  describe ".register" do
+    let(:internal_channel) { instance_double(WorkPackages::CommentChannel, key: :internal) }
+
+    it "rejects a channel that would replace a built-in comment mode" do
+      expect { described_class.register(internal_channel) }.to raise_error(ArgumentError, /internal/)
+      expect(described_class.find("internal")).to be_nil
+    end
+  end
+
   describe ".find" do
     it "finds a channel by its key" do
       expect(described_class.find("letter")).to eq(channel)
