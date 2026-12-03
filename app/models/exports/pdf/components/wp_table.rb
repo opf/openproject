@@ -61,9 +61,11 @@ module Exports::PDF::Components::WpTable
   end
 
   def group_sums_key(group)
-    return group.map(&:to_s).compact_blank.sort.presence if group.is_a?(Array)
-
-    group == "" ? nil : group
+    case group
+    when Array then group.map(&:to_s).compact_blank.sort.presence
+    when "" then nil
+    else group
+    end
   end
 
   # -- start workaround
