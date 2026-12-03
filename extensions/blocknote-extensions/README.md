@@ -15,7 +15,8 @@ This repo is split into two parts:
 
 | OpenProject version | BlockNote extensions version |
 |---|---|
-| 18.0 | 0.3.4 |
+| 18.1 | 0.3.6 |
+| 18.0 | 0.3.5 |
 | 17.9 | 0.3.1 |
 | 17.8 | 0.2.3 | 
 
