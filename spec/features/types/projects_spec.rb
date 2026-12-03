@@ -68,11 +68,11 @@ RSpec.describe "Work package type projects tab", :js do
   def row(project) = find_test_selector("type-projects-row-#{project.id}")
 
   def toggle(project)
-    row(project).click(BrowserPlatform.multi_select_modifier(page), x: 6, y: 6, offset: :position)
+    row(project).click(BrowserPlatform.multi_select_modifier(page), x: 6, y: 6, offset: :top)
   end
 
   def open_menu_of(project)
-    row(project).right_click(x: 6, y: 6, offset: :position)
+    row(project).right_click(x: 6, y: 6, offset: :top)
   end
 
   def choose_menu_item(label)
@@ -340,7 +340,7 @@ RSpec.describe "Work package type projects tab", :js do
       expect(row(on_hardware))
         .to have_css("tool-tip", visible: :all) { it.text(:all) == "Actions for 2 selected projects" }
 
-      row(on_base).click(x: 6, y: 6, offset: :position)
+      row(on_base).click(x: 6, y: 6, offset: :top)
       within(row(on_hardware)) { click_button accessible_name: "Project actions" }
 
       expect(page).to have_selector(:menuitem, text: "Remove type from this project", visible: :visible)
