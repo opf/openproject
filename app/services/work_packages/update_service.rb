@@ -153,6 +153,19 @@ class WorkPackages::UpdateService < BaseServices::Update
     if work_package.saved_change_to_type_id?
       reset_custom_values(work_package)
     end
+    if work_package.saved_change_to_status_id? && work_package.closed?
+      mark_date_alerts_as_read(work_package)
+    end
+  end
+
+  # A closed work package no longer needs date alerts, so the unread ones
+  # that were already created are marked as read.
+  def mark_date_alerts_as_read(work_package)
+    Notification
+      .where(resource: work_package,
+             reason: %i[date_alert_start_date date_alert_due_date],
+             read_ian: false)
+      .update_all(read_ian: true, updated_at: Time.current)
   end
 
   def update_semantic_ids(work_packages)
