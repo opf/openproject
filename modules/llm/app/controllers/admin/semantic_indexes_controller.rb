@@ -200,7 +200,8 @@ module Admin
                                        llm_model_id
                                        embedding_vector_dimensions
                                        context_token_length
-                                       batch_size])
+                                       batch_size
+                                       automatic_updates])
     end
   end
 end

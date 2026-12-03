@@ -40,12 +40,12 @@ RSpec.describe Llm::IndexWorkPackagesJob,
 
   let(:job) { described_class.new }
 
-  def embed_job_arguments
-    GoodJob::Job.where(batch_id: semantic_index.reload.indexing_batch_id, job_class: Llm::EmbedWorkPackagesJob.name)
+  def embed_job_arguments(index = semantic_index)
+    GoodJob::Job.where(batch_id: index.reload.indexing_batch_id, job_class: Llm::EmbedWorkPackagesJob.name)
                 .map { it.serialized_params["arguments"].second }
   end
 
-  def embedded_ids = embed_job_arguments.flatten
+  def embedded_ids(index = semantic_index) = embed_job_arguments(index).flatten
 
   def embed(work_package, **)
     create(:work_package_embedding, semantic_index:, work_package:, **)
@@ -84,7 +84,7 @@ RSpec.describe Llm::IndexWorkPackagesJob,
     expect { job.perform(semantic_index.id) }.not_to change(GoodJob::BatchRecord, :count)
   end
 
-  it "ignores the embeddings of other Semantic Indexes" do
+  it "ignores the embeddings of other semantic indexes" do
     work_package = create(:work_package)
     create(:work_package_embedding, semantic_index: create(:semantic_index), work_package:)
 
@@ -128,7 +128,16 @@ RSpec.describe Llm::IndexWorkPackagesJob,
     expect { job.perform(-1) }.not_to change(GoodJob::BatchRecord, :count)
   end
 
-  it "is enqueued only once per Semantic Index at a time" do
+  it "syncs an index with automatic updates disabled when started explicitly" do
+    disabled_index = create(:semantic_index, automatic_updates: false)
+    work_package = create(:work_package)
+
+    job.perform(disabled_index.id)
+
+    expect(embedded_ids(disabled_index)).to eq([work_package.id])
+  end
+
+  it "is enqueued only once per semantic index at a time" do
     2.times { described_class.perform_later(semantic_index.id) }
     described_class.perform_later(create(:semantic_index).id)
 
@@ -148,32 +157,59 @@ RSpec.describe Llm::IndexWorkPackagesJob,
     expect { job.perform(semantic_index.id) }.not_to change(GoodJob::BatchRecord, :count)
   end
 
-  context "when run by cron without a Semantic Index" do
+  context "when run by cron without a semantic index" do
     let!(:active_index) do
       create(:semantic_index).tap do |index|
         create(:llm_feature_binding, llm_connection: connection, feature_key: "semantic_search", semantic_index: index)
       end
     end
 
-    it "syncs the active Semantic Index" do
+    it "syncs the active semantic index" do
       work_package = create(:work_package)
 
       job.perform
 
-      expect(GoodJob::Job.where(batch_id: active_index.reload.indexing_batch_id)
-                         .flat_map { it.serialized_params["arguments"].second }).to eq([work_package.id])
+      expect(embedded_ids(active_index)).to eq([work_package.id])
     end
 
-    it "does nothing without an active Semantic Index" do
-      active_index.llm_feature_bindings.destroy_all
+    it "syncs every semantic index with automatic updates enabled" do
+      other_index = create(:semantic_index)
+      work_package = create(:work_package)
+
+      job.perform
+
+      expect(embedded_ids(active_index)).to eq([work_package.id])
+      expect(embedded_ids(other_index)).to eq([work_package.id])
+    end
+
+    it "schedules no embed jobs for a semantic index with automatic updates disabled" do
+      disabled_index = create(:semantic_index, automatic_updates: false)
+      work_package = create(:work_package)
+
+      job.perform
+
+      expect(embedded_ids(active_index)).to eq([work_package.id])
+      expect(disabled_index.reload.indexing_batch_id).to be_nil
+      expect(GoodJob::Job.where(job_class: Llm::EmbedWorkPackagesJob.name)
+                           .where("serialized_params -> 'arguments' ->> 0 = ?", disabled_index.id.to_s)).to be_empty
+    end
+
+    it "does nothing when every semantic index has automatic updates disabled" do
+      active_index.update!(automatic_updates: false)
       create(:work_package)
 
       expect { job.perform }.not_to change(GoodJob::BatchRecord, :count)
     end
 
-    it "shares the concurrency key of a run started for the active Semantic Index" do
+    it "runs independently of a run started for a single semantic index" do
       described_class.perform_later(active_index.id)
       described_class.perform_later
+
+      expect(GoodJob::Job.where(job_class: described_class.name).count).to eq(2)
+    end
+
+    it "is enqueued only once for the cron run at a time" do
+      2.times { described_class.perform_later }
 
       expect(GoodJob::Job.where(job_class: described_class.name).count).to eq(1)
     end

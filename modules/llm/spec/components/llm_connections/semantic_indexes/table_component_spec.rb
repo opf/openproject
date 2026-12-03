@@ -49,6 +49,33 @@ RSpec.describe LlmConnections::SemanticIndexes::TableComponent, type: :component
     end
   end
 
+  it "shows Enabled in the automatic indexing column by default" do
+    rendered_component
+
+    expect(page).to have_test_selector("llm-semantic-index--automatic-indexing-#{semantic_index.id}",
+                                       text: I18n.t("admin.semantic_indexes.automatic_indexing.enabled"))
+  end
+
+  it "renders the automatic indexing column left of the status column" do
+    rendered_component
+
+    captions = page.all(".op-border-box-grid__header").map { |header| header.text.strip }
+    expect(captions).to include(I18n.t("admin.semantic_indexes.automatic_indexing.caption"))
+    expect(captions.index(I18n.t("admin.semantic_indexes.automatic_indexing.caption")))
+      .to be < captions.index(SemanticIndex.human_attribute_name(:state))
+  end
+
+  context "when automatic updates are disabled" do
+    let(:semantic_index) { create(:semantic_index, :ready, automatic_updates: false) }
+
+    it "shows Disabled in the automatic indexing column" do
+      rendered_component
+
+      expect(page).to have_test_selector("llm-semantic-index--automatic-indexing-#{semantic_index.id}",
+                                         text: I18n.t("admin.semantic_indexes.automatic_indexing.disabled"))
+    end
+  end
+
   it "shows the error of the last run also while the semantic index is searchable" do
     semantic_index.update!(error_message: "Indexing failed: rejected")
 

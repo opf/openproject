@@ -41,6 +41,7 @@ FactoryBot.define do
       provider.models.find_by(external_id: model_identifier) ||
         create(:llm_model, inference_provider: provider, external_id: model_identifier)
     end
+    automatic_updates { true }
     embedding_vector_dimensions { 1024 }
     context_token_length { 8192 }
     batch_size { 100 }

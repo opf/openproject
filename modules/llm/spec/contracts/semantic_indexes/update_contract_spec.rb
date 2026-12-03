@@ -61,6 +61,12 @@ RSpec.describe SemanticIndexes::UpdateContract do
     it_behaves_like "contract is valid"
   end
 
+  context "when disabling automatic updates" do
+    before { semantic_index.automatic_updates = false }
+
+    it_behaves_like "contract is valid"
+  end
+
   context "when moving the semantic index to another embedding model" do
     let(:other_model) { create(:llm_model, inference_provider: provider, external_id: "bge-m3-elsewhere") }
 

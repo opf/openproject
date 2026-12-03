@@ -132,6 +132,15 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(page).to have_test_selector("llm-semantic-index--new-button")
     end
 
+    it "marks semantic indexes with automatic updates disabled in the automatic indexing column" do
+      create(:semantic_index, title: "Qwen3 baseline", automatic_updates: false)
+
+      get llm_feature_bindings_path
+
+      expect(page).to have_test_selector("llm-semantic-index--box",
+                                         text: I18n.t("admin.semantic_indexes.automatic_indexing.disabled"))
+    end
+
     it "shows an empty state while no semantic index exists" do
       get llm_feature_bindings_path
 
@@ -339,6 +348,19 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(response.body).to include(I18n.t("activerecord.errors.models.semantic_index.attributes.llm_model_id.not_offered"))
       expect(SemanticIndex.count).to eq(0)
     end
+
+    it "creates the semantic index with automatic updates enabled by default" do
+      post semantic_indexes_path, params: valid_params
+
+      expect(SemanticIndex.sole.automatic_updates).to be(true)
+    end
+
+    it "creates the semantic index with automatic updates disabled" do
+      post semantic_indexes_path, params: { semantic_index: valid_params[:semantic_index].merge(automatic_updates: "0") }
+
+      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(SemanticIndex.sole.automatic_updates).to be(false)
+    end
   end
 
   describe "existing semantic index" do
@@ -394,6 +416,19 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include(CGI.escapeHTML(I18n.t("admin.semantic_indexes.form.fixed_parameters")))
       expect(semantic_index.reload.context_token_length).to eq(8192)
+    end
+
+    it "enables or disables automatic updates" do
+      patch semantic_index_path(semantic_index),
+            params: { semantic_index: { automatic_updates: "0" } }
+
+      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(semantic_index.reload.automatic_updates).to be(false)
+
+      patch semantic_index_path(semantic_index),
+            params: { semantic_index: { automatic_updates: "1" } }
+
+      expect(semantic_index.reload.automatic_updates).to be(true)
     end
 
     it "renders the deletion dialog" do

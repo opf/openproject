@@ -33,6 +33,8 @@ class SemanticIndex < ApplicationRecord
   belongs_to :llm_model
   has_many :llm_feature_bindings, dependent: :nullify
 
+  scope :with_automatic_updates, -> { where(automatic_updates: true) }
+
   validates :title, presence: true
   validates :llm_model_id, presence: true
   validates :embedding_vector_dimensions,

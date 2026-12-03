@@ -54,4 +54,15 @@ RSpec.describe SemanticIndexes::CreateContract do
       expect(contract.errors.details[:llm_model_id]).to include(error: :not_offered)
     end
   end
+
+  context "with automatic updates disabled" do
+    let(:current_user) { build_stubbed(:admin) }
+
+    before { semantic_index.automatic_updates = false }
+
+    it "is valid and keeps the value" do
+      expect(contract.validate).to be(true)
+      expect(semantic_index.automatic_updates).to be(false)
+    end
+  end
 end

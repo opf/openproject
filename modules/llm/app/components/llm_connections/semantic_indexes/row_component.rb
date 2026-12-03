@@ -73,6 +73,14 @@ module LlmConnections
         safe_join([status_line, progress_percentage, failed_work_packages, error_message].compact)
       end
 
+      def automatic_indexing
+        state = semantic_index.automatic_updates? ? :enabled : :disabled
+
+        render(Primer::Beta::Text.new(test_selector: "llm-semantic-index--automatic-indexing-#{semantic_index.id}")) do
+          I18n.t("admin.semantic_indexes.automatic_indexing.#{state}")
+        end
+      end
+
       def button_links
         [activate_button, start_indexing_button, stop_indexing_button, action_menu].compact
       end

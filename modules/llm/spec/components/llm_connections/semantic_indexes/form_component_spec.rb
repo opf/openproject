@@ -50,6 +50,12 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(page).to have_css("form[action='#{semantic_indexes_path}'][method='post']")
     end
 
+    it "offers the automatic updates checkbox checked by default" do
+      rendered_component
+
+      expect(page).to have_checked_field(SemanticIndex.human_attribute_name(:automatic_updates))
+    end
+
     it "offers the stored embedding models" do
       rendered_component
 
@@ -96,6 +102,15 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
 
       expect(page).to have_field(SemanticIndex.human_attribute_name(:batch_size),
                                  with: semantic_index.batch_size.to_s, disabled: false)
+    end
+
+    it "keeps the automatic updates checkbox editable and reflects its value" do
+      semantic_index.update!(automatic_updates: false)
+
+      rendered_component
+
+      expect(page).to have_unchecked_field(SemanticIndex.human_attribute_name(:automatic_updates))
+      expect(page).to have_field(SemanticIndex.human_attribute_name(:automatic_updates), disabled: false)
     end
   end
 

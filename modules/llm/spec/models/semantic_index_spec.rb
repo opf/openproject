@@ -91,6 +91,15 @@ RSpec.describe SemanticIndex do
     expect(semantic_index.errors.details[:title]).to include(error: :blank)
   end
 
+  describe ".with_automatic_updates" do
+    it "includes only the semantic indexes with automatic updates enabled" do
+      enabled = create(:semantic_index)
+      create(:semantic_index, automatic_updates: false)
+
+      expect(described_class.with_automatic_updates).to contain_exactly(enabled)
+    end
+  end
+
   %i[embedding_vector_dimensions context_token_length batch_size].each do |attribute|
     it "requires a positive integer #{attribute}" do
       semantic_index.public_send(:"#{attribute}=", 0)

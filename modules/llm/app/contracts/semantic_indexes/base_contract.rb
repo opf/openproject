@@ -35,6 +35,7 @@ module SemanticIndexes
     attribute :description
     attribute :batch_size
     attribute :llm_model_id
+    attribute :automatic_updates
     attribute :embedding_vector_dimensions, writable: -> { model.new_record? }
     attribute :context_token_length, writable: -> { model.new_record? }
 
