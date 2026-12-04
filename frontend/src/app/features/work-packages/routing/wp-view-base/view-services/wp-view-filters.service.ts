@@ -64,31 +64,12 @@ export class WorkPackageViewFiltersService extends WorkPackageQueryStateService<
     'subjectOr',
     'manualSort',
     'typeahead',
-    'semanticSearch',
+    'hybridSearch',
+    'semanticTypeahead',
   ];
 
   /** The filter the text input edits */
-  public textFilterId:'search'|'semanticSearch' = 'search';
-
-  /** Whether the semantic search toggle is rendered */
-  public semanticSearchAvailable = false;
-
-  public semanticSearchEnabled = false;
-
-  /**
-   * The search mode is resolved by the server on page load,
-   * so switching the mode links to the same page with the
-   * search_mode parameter set accordingly.
-   */
-  public searchModeUrl(mode:'text'|'semantic'):string {
-    const url = new URL(window.location.href);
-    if (mode === 'semantic') {
-      url.searchParams.set('search_mode', 'semantic');
-    } else {
-      url.searchParams.delete('search_mode');
-    }
-    return url.toString();
-  }
+  public textFilterId:'search'|'hybridSearch' = 'search';
 
   /** Flag state to determine whether the filters are incomplete */
   private incomplete = input<boolean>(false);
@@ -107,8 +88,8 @@ export class WorkPackageViewFiltersService extends WorkPackageQueryStateService<
   }
 
   private updateTextFilterId(filters:QueryFilterInstanceResource[]):void {
-    if (filters.some((filter) => filter.id === 'semanticSearch')) {
-      this.textFilterId = 'semanticSearch';
+    if (filters.some((filter) => filter.id === 'hybridSearch')) {
+      this.textFilterId = 'hybridSearch';
     } else if (filters.some((filter) => filter.id === 'search')) {
       this.textFilterId = 'search';
     }

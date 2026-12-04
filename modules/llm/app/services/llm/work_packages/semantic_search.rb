@@ -41,6 +41,12 @@ module Llm
         RequestStore.fetch(:semantic_search_runtime) { Llm::Runtime.for(:semantic_search) }
       end
 
+      QUERY_VECTOR_CACHE_TTL = 1.day
+
+      # Search requests wait for the query embedding, so a slow LLM server must not
+      # hold them for the general inference timeout.
+      QUERY_EMBEDDING_TIMEOUT = 3
+
       # Memoized per request: the query filter and the similarity sort both need it.
       def self.query_vector(query)
         RequestStore.fetch([:semantic_search_query_vector, query]) { fetch_query_vector(query) }
@@ -55,12 +61,22 @@ module Llm
         return if query.blank?
         return unless available?
 
-        embed(query)
+        Rails.cache.fetch(query_vector_cache_key(query), expires_in: QUERY_VECTOR_CACHE_TTL, skip_nil: true) do
+          embed(query)
+        end
+      end
+
+      private_class_method def self.query_vector_cache_key(query)
+        index = active_semantic_index
+        ["llm/semantic_search/query_vector", index.id, index.model_id, index.embedding_vector_dimensions,
+         Digest::SHA256.hexdigest(query)]
       end
 
       private_class_method def self.embed(query)
+        # TMP: RubyLLM 2 forwards dimensions, which fixed-size models like mistral-embed reject.
         vector = runtime.embed(query,
-                               dimensions: active_semantic_index.embedding_vector_dimensions).vectors
+                               timeout: QUERY_EMBEDDING_TIMEOUT,
+                               max_retries: 0).vectors
         WorkPackageEmbedding.vector_literal(vector) if vector.present?
       rescue Llm::Errors::Error
         nil

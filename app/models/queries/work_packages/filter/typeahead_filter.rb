@@ -37,6 +37,33 @@ class Queries::WorkPackages::Filter::TypeaheadFilter <
     %i[type status]
   end
 
+  # Whether every word of the term is one the typeahead resolves by keyword rather
+  # than by content: an ID, a semantic identifier, a status category, or a word of a
+  # status or type name. Semantic search adds nothing but noise for such terms.
+  def self.keyword_query?(term)
+    words = term.to_s.downcase.split
+    words.any? && words.all? { |word| keyword?(word) }
+  end
+
+  def self.keyword?(word)
+    candidate = word.delete_prefix("#")
+
+    candidate.match?(/\A\d+\z/) ||
+      candidate.match?(/\A#{WorkPackage::SemanticIdentifier::SEMANTIC_ID_PATTERN.source}\z/i) ||
+      keyword_name_words.include?(word)
+  end
+  private_class_method :keyword?
+
+  def self.keyword_name_words
+    RequestStore.fetch(:typeahead_keyword_name_words) do
+      category_labels = %w[to_do in_progress closed].map { |category| Status.human_attribute_name("category.#{category}") }
+      names = category_labels + Status.pluck(:name) + Type.pluck(:name)
+
+      names.flat_map { |name| name.downcase.split }.to_set
+    end
+  end
+  private_class_method :keyword_name_words
+
   def where
     parts = values.map(&:split).flatten
 

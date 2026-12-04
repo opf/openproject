@@ -27,57 +27,38 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class Queries::WorkPackages::Filter::SemanticSearchFilter <
-  Queries::WorkPackages::Filter::WorkPackageFilter
-  delegate :available?, to: "Llm::WorkPackages::SemanticSearch"
+# The semantic arm of the filters searching by meaning: the work packages nearest to
+# the search term among those the rest of the query keeps. Including filters provide
+# #query_vector.
+module Queries::WorkPackages::Filter::SemanticSearchMixin
+  # Most similar first. Empty when semantic search is unavailable or the term cannot
+  # be embedded.
+  def semantic_work_package_ids
+    vector = query_vector
+    return [] if vector.nil?
 
-  def type
-    :search
+    nearest_work_package_ids(vector)
   end
 
-  def human_name
-    I18n.t("label_search_by_meaning")
-  end
-
-  def where
-    return "1=0" if vector.nil?
-
-    ids = nearest_work_package_ids
+  def semantic_where
+    ids = semantic_work_package_ids
     return "1=0" if ids.empty?
 
     "#{WorkPackage.table_name}.id IN (#{ids.join(',')})"
   end
 
-  protected
-
-  def validate_values
-    super
-
-    return unless errors.empty?
-    return if values.first.blank?
-    return unless Llm::WorkPackages::SemanticSearch.available?
-
-    errors.add(:values, :semantic_search_unavailable) if vector.nil?
-  end
-
   private
-
-  def vector
-    Llm::WorkPackages::SemanticSearch.query_vector(values.first)
-  end
-
-  def semantic_index_id
-    Llm::WorkPackages::SemanticSearch.active_semantic_index&.id
-  end
 
   # Cached for correct pagination, the total count must come from the same search as the page.
   # As we run this multiple times, Postgres can decide differently on whether to use the HNSW index
   # which could give us different results and counts.
-  def nearest_work_package_ids
-    sql = WorkPackageEmbedding.work_package_ids_within_search_distance_sql(vector,
-                                                                           semantic_index_id:,
-                                                                           work_packages: candidate_work_packages,
-                                                                           limit: search_limit)
+  def nearest_work_package_ids(vector)
+    sql = WorkPackageEmbedding.work_package_ids_within_search_distance_sql(
+      vector,
+      semantic_index_id: Llm::WorkPackages::SemanticSearch.active_semantic_index.id,
+      work_packages: candidate_work_packages,
+      limit: search_limit
+    )
 
     RequestStore.fetch([:semantic_search_work_package_ids, sql]) do
       WorkPackageEmbedding.with_iterative_index_scan { WorkPackageEmbedding.connection.select_values(sql) }

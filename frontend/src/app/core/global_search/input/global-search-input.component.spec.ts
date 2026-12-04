@@ -35,7 +35,9 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { of } from 'rxjs';
+import { Observable, of, Subject } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { vi } from 'vitest';
 import { screen, waitFor } from '@testing-library/dom';
 import { HalResourceNotificationService } from 'core-app/features/hal/services/hal-resource-notification.service';
 import { States } from 'core-app/core/states/states.service';
@@ -174,5 +176,112 @@ describe('GlobalSearchInputComponent#followItem', () => {
       expect(wpPathArgs).toEqual([]);
       expect(searchInScopeArgs).toEqual([]);
     });
+  });
+});
+
+interface SearchResults {
+  workPackages:WorkPackageResource[];
+  appended:boolean;
+}
+
+describe('GlobalSearchInputComponent search results', () => {
+  let typeahead$:Subject<WorkPackageResource[]>;
+  let semantic$:Subject<WorkPackageResource[]>;
+  let component:GlobalSearchInputComponent;
+  let emissions:SearchResults[];
+
+  function workPackages(...ids:number[]):WorkPackageResource[] {
+    return ids.map((id) => ({ id: id.toString() }) as WorkPackageResource);
+  }
+
+  function ids(results:SearchResults):number[] {
+    return results.workPackages.map((wp) => Number(wp.id));
+  }
+
+  function search(semanticSearchAvailable = true):void {
+    Object.defineProperty(component, 'semanticSearchAvailable', { get: () => semanticSearchAvailable });
+    const fetchSearchResults = (component as unknown as {
+      fetchSearchResults:(query:string, idOnly:boolean) => Observable<SearchResults>
+    }).fetchSearchResults.bind(component);
+    fetchSearchResults('login', false).subscribe((results) => emissions.push(results));
+  }
+
+  beforeEach(() => {
+    typeahead$ = new Subject();
+    semantic$ = new Subject();
+    emissions = [];
+    component = Object.create(GlobalSearchInputComponent.prototype) as GlobalSearchInputComponent;
+    Object.defineProperty(component, 'apiV3Service', {
+      value: {
+        work_packages: {
+          filterByTypeaheadOrId: () => ({ get: () => typeahead$.pipe(map((elements) => ({ elements }))) }),
+          filterBySemanticTypeahead: () => ({ get: () => semantic$.pipe(map((elements) => ({ elements }))) }),
+        },
+      },
+    });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('shows the first typeahead results, then appends the semantic ones and the remaining typeahead ones', () => {
+    search();
+    typeahead$.next(workPackages(1, 2, 3, 4, 5, 6, 7));
+    semantic$.next(workPackages(10, 11));
+
+    expect(emissions.map(ids)).toEqual([[1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 10, 11, 6, 7]]);
+    expect(emissions.map((results) => results.appended)).toEqual([false, true]);
+  });
+
+  it('drops semantic results already shown and moves up those further down the typeahead results', () => {
+    search();
+    typeahead$.next(workPackages(1, 2, 3, 4, 5, 6, 7));
+    semantic$.next(workPackages(2, 7, 10));
+
+    expect(ids(emissions[1])).toEqual([1, 2, 3, 4, 5, 7, 10, 6]);
+  });
+
+  it('caps the semantic results', () => {
+    search();
+    typeahead$.next(workPackages(1));
+    semantic$.next(workPackages(10, 11, 12, 13, 14, 15, 16));
+
+    expect(ids(emissions[1])).toEqual([1, 10, 11, 12, 13, 14]);
+  });
+
+  it('shows everything at once when the semantic results arrive first', () => {
+    search();
+    semantic$.next(workPackages(10));
+    typeahead$.next(workPackages(1, 2, 3, 4, 5, 6));
+
+    expect(emissions.map(ids)).toEqual([[1, 2, 3, 4, 5, 10, 6]]);
+    expect(emissions[0].appended).toBe(false);
+  });
+
+  it('appends the remaining typeahead results when the semantic request fails', () => {
+    search();
+    typeahead$.next(workPackages(1, 2, 3, 4, 5, 6));
+    semantic$.error(new Error('embedding failed'));
+
+    expect(emissions.map(ids)).toEqual([[1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6]]);
+  });
+
+  it('appends the remaining typeahead results when the semantic request times out', () => {
+    vi.useFakeTimers();
+    search();
+    typeahead$.next(workPackages(1, 2, 3, 4, 5, 6));
+
+    vi.advanceTimersByTime(2000);
+    semantic$.next(workPackages(10));
+
+    expect(emissions.map(ids)).toEqual([[1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6]]);
+  });
+
+  it('shows all typeahead results when semantic search is unavailable', () => {
+    search(false);
+    typeahead$.next(workPackages(1, 2, 3, 4, 5, 6));
+
+    expect(emissions.map(ids)).toEqual([[1, 2, 3, 4, 5, 6]]);
   });
 });

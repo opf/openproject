@@ -100,7 +100,7 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
 
   describe ".query_vector" do
     before do
-      allow(Llm::Session).to receive(:for).with(connection).and_return(session_double)
+      allow(Llm::Session).to receive(:for).and_return(session_double)
       allow(session_double).to receive(:embed).and_return(embedding_double)
     end
 
@@ -120,9 +120,16 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
     context "with a searchable active semantic index" do
       before { activate_semantic_index }
 
-      it "embeds the query with the index's model and dimensions" do
+      it "embeds the query with the index's model" do
         expect(described_class.query_vector("some query")).to eq(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
-        expect(session_double).to have_received(:embed).with("some query", model: "bge-m3", dimensions: 3)
+        expect(session_double).to have_received(:embed).with("some query", model: "bge-m3", dimensions: nil)
+      end
+
+      it "gives up on a slow LLM server quickly and without retrying" do
+        described_class.query_vector("some query")
+
+        expect(Llm::Session).to have_received(:for)
+          .with(connection, timeout: described_class::QUERY_EMBEDDING_TIMEOUT, max_retries: 0)
       end
 
       it "embeds the same query only once per request" do
@@ -145,6 +152,23 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
         allow(session_double).to receive(:embed).and_raise(Llm::Errors::ConnectionError, "timeout")
 
         expect(described_class.query_vector("some query")).to be_nil
+      end
+
+      it "reuses the embedding of an earlier request" do
+        described_class.query_vector("some query")
+        RequestStore.clear!
+
+        expect(described_class.query_vector("some query")).to eq(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
+        expect(session_double).to have_received(:embed).once
+      end
+
+      it "does not keep a failed embedding" do
+        allow(session_double).to receive(:embed).and_raise(Llm::Errors::ConnectionError, "timeout")
+        described_class.query_vector("some query")
+        RequestStore.clear!
+        allow(session_double).to receive(:embed).and_return(embedding_double)
+
+        expect(described_class.query_vector("some query")).to eq(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
       end
     end
   end

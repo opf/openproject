@@ -30,23 +30,21 @@
 require "spec_helper"
 require_module_spec_helper
 require "rack/test"
-
-RSpec.describe "API v3 work packages semantic search", content_type: :json,
-                                                       with_flag: { llm_connection: true, semantic_search: true },
-                                                       with_settings: { llm_features_enabled: true } do
+RSpec.describe "API v3 work packages hybrid search", content_type: :json,
+                                                     with_flag: { llm_connection: true, semantic_search: true },
+                                                     with_settings: { llm_features_enabled: true } do
   include API::V3::Utilities::PathHelper
 
   create_shared_association_defaults_for_work_package_factory
-
   current_user { create(:admin) }
-
   let(:project) { create(:project) }
-  # No textual overlap with the query: only its embedding can match.
-  let(:similar_wp) { create(:work_package, project:, subject: "Users cannot sign in") }
-  let(:less_similar_wp) { create(:work_package, project:, subject: "Sign in trouble") }
-  # Far away from the query vector: never within the semantic search distance.
+  # No textual overlap with the query: only its embedding can match. Closest vector.
+  let(:semantic_only_wp) { create(:work_package, project:, subject: "Users cannot sign in") }
+  # Matches the query textually (older), embedding far away.
+  let(:text_only_wp) { create(:work_package, project:, subject: "Login problems guide", updated_at: 3.days.ago) }
+  # Matches both textually (most recent) and semantically (second closest).
+  let(:both_wp) { create(:work_package, project:, subject: "Login problems handbook", updated_at: 1.day.ago) }
   let(:unrelated_wp) { create(:work_package, project:, subject: "Quarterly roadmap planning") }
-
   let(:semantic_index) { create(:semantic_index, state: "ready") }
 
   before do
@@ -54,54 +52,53 @@ RSpec.describe "API v3 work packages semantic search", content_type: :json,
            llm_connection: create(:llm_connection, :with_models),
            feature_key: "semantic_search",
            semantic_index:)
-    create(:work_package_embedding, work_package: similar_wp, semantic_index:, embedding: [0.1, 0.2, 0.3])
-    create(:work_package_embedding, work_package: less_similar_wp, semantic_index:, embedding: [0.2, 0.2, 0.2])
-    create(:work_package_embedding, work_package: unrelated_wp, semantic_index:, embedding: [-0.1, -0.2, -0.3])
+    create(:work_package_embedding, work_package: semantic_only_wp, semantic_index:, embedding: [0.1, 0.2, 0.3])
+    create(:work_package_embedding, work_package: both_wp, semantic_index:, embedding: [0.1, 0.2, 0.31])
+    create(:work_package_embedding, work_package: text_only_wp, semantic_index:, embedding: [-0.1, -0.2, -0.3])
   end
 
-  def get_with_semantic_search_filter
-    filters = [{ semanticSearch: { operator: "**", values: ["login problems"] } }].to_json
-    sort_by = [["semanticSimilarity", "asc"]].to_json
+  def get_with_hybrid_search_filter
+    filters = [{ hybridSearch: { operator: "**", values: ["login problems"] } }].to_json
+    sort_by = [["hybridScore", "desc"]].to_json
     get "#{api_v3_paths.work_packages}?filters=#{CGI.escape(filters)}&sortBy=#{CGI.escape(sort_by)}"
   end
 
   def element_ids
     JSON.parse(last_response.body).dig("_embedded", "elements").pluck("id")
   end
-
   context "with semantic search available" do
     before do
       allow(Llm::WorkPackages::SemanticSearch).to receive(:query_vector)
         .and_return(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
     end
 
-    it "filters by semantic search and orders by similarity" do
-      get_with_semantic_search_filter
-
+    it "returns the union of text and semantic matches ordered by RRF score" do
+      get_with_hybrid_search_filter
       expect(last_response).to have_http_status 200
-      expect(element_ids).to eq [similar_wp.id, less_similar_wp.id]
+      # both_wp: 1/61 (text rank 1) + 1/62 (semantic rank 2)
+      # semantic_only_wp: 1/61 (semantic rank 1)
+      # text_only_wp: 1/62 (text rank 2)
+      expect(element_ids).to eq [both_wp.id, semantic_only_wp.id, text_only_wp.id]
     end
   end
 
   context "with the feature flag off", with_flag: { semantic_search: false } do
-    it "matches no work packages" do
-      get_with_semantic_search_filter
-
+    it "degrades to the text-based matches ordered by recency" do
+      get_with_hybrid_search_filter
       expect(last_response).to have_http_status 200
-      expect(element_ids).to be_empty
+      expect(element_ids).to eq [both_wp.id, text_only_wp.id]
     end
   end
 
-  context "when pgvector is unavailable" do
+  context "when the embedding request fails" do
     before do
-      allow(OpenProject::Llm::Pgvector).to receive(:available?).and_return(false)
+      allow(Llm::WorkPackages::SemanticSearch).to receive(:query_vector).and_return(nil)
     end
 
-    it "matches no work packages" do
-      get_with_semantic_search_filter
-
+    it "degrades to the text-based matches ordered by recency" do
+      get_with_hybrid_search_filter
       expect(last_response).to have_http_status 200
-      expect(element_ids).to be_empty
+      expect(element_ids).to eq [both_wp.id, text_only_wp.id]
     end
   end
 end
