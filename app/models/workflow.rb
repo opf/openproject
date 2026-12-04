@@ -87,9 +87,9 @@ class Workflow < ApplicationRecord
     status = effective_default_status
     return if new_record? || status.nil?
 
-    transition = { old_status_id: status.id, new_status_id: status.id, author: false, assignee: false }
-    rows = role_ids_lacking(transition).map { |role_id| { workflow_id: id, role_id:, **transition } }
-    Workflows::StatusTransition.insert_all(rows) if rows.any?
+    transition = { workflow_id: id, old_status_id: status.id, new_status_id: status.id, author: false, assignee: false }
+    rows = status_transitions.distinct.pluck(:role_id).map { |role_id| { role_id:, **transition } }
+    Workflows::StatusTransition.insert_all(rows, unique_by: :wkfs_unique_transition) if rows.any?
   end
 
   def in_use? = type_variants.exists?
@@ -97,10 +97,6 @@ class Workflow < ApplicationRecord
   def replacement_targets = self.class.in_display_order.where.not(id:)
 
   private
-
-  def role_ids_lacking(transition)
-    status_transitions.where.not(role_id: status_transitions.where(transition).select(:role_id)).distinct.pluck(:role_id)
-  end
 
   def assign_global_default_status
     self.default_status_id ||= Status.default&.id
