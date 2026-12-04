@@ -41,8 +41,24 @@ RSpec.describe Projects::Settings::TimeTrackingController, :skip_csrf, type: :ra
       get project_settings_time_tracking_path(project)
 
       expect(response).to have_http_status(:ok)
-      expect(page).to have_field("project[logged_time_reduces_remaining_work]", disabled: false)
+      expect(page).to have_field("project[logged_time_reduces_remaining_work]", with: "never", checked: true)
+      expect(page).to have_field("project[remaining_work_read_only]", disabled: true)
+      expect(page).to have_field("project[time_entry_reduces_remaining_work_by_default]", visible: :hidden)
       expect(page).to have_no_css("[data-test-selector='time-tracking-status-based-banner']")
+    end
+
+    context "when the user is asked whether logged time reduces remaining work" do
+      before do
+        project.update!(logged_time_reduces_remaining_work: "ask", remaining_work_read_only: true)
+      end
+
+      it "shows the time entry default and enables the read only setting" do
+        get project_settings_time_tracking_path(project)
+
+        expect(page).to have_field("project[logged_time_reduces_remaining_work]", with: "ask", checked: true)
+        expect(page).to have_field("project[time_entry_reduces_remaining_work_by_default]", checked: false)
+        expect(page).to have_field("project[remaining_work_read_only]", checked: true, disabled: false)
+      end
     end
 
     context "in status-based progress mode", with_settings: { work_package_done_ratio: "status" } do
@@ -53,29 +69,43 @@ RSpec.describe Projects::Settings::TimeTrackingController, :skip_csrf, type: :ra
         expect(page).to have_field("project[logged_time_reduces_remaining_work]", disabled: true)
         expect(page).to have_field("project[remaining_work_read_only]", disabled: true)
         expect(page).to have_button(I18n.t(:button_save), disabled: true)
-        expect(page).to have_no_css("[data-controller~='disable-when-checked']")
       end
     end
   end
 
   describe "PATCH #update" do
-    it "updates both settings" do
+    it "updates the settings" do
       patch project_settings_time_tracking_path(project),
-            params: { project: { logged_time_reduces_remaining_work: "1", remaining_work_read_only: "1" } }
+            params: {
+              project: {
+                logged_time_reduces_remaining_work: "ask",
+                remaining_work_read_only: "1",
+                time_entry_reduces_remaining_work_by_default: "1"
+              }
+            }
 
       expect(response).to redirect_to(project_settings_time_tracking_path(project))
-      expect(project.reload.logged_time_reduces_remaining_work).to be(true)
+      expect(project.reload.logged_time_reduces_remaining_work).to eq("ask")
       expect(project.remaining_work_read_only).to be(true)
+      expect(project.time_entry_reduces_remaining_work_by_default).to be(true)
     end
 
-    it "disables both settings" do
-      project.update!(logged_time_reduces_remaining_work: true, remaining_work_read_only: true)
+    it "lifts the read only restriction when logged time never reduces remaining work" do
+      project.update!(logged_time_reduces_remaining_work: "always", remaining_work_read_only: true)
 
       patch project_settings_time_tracking_path(project),
-            params: { project: { logged_time_reduces_remaining_work: "0", remaining_work_read_only: "0" } }
+            params: { project: { logged_time_reduces_remaining_work: "never" } }
 
-      expect(project.reload.logged_time_reduces_remaining_work).to be(false)
-      expect(project.remaining_work_read_only).to be(false)
+      expect(project.reload.logged_time_reduces_remaining_work).to eq("never")
+      expect(project).not_to be_remaining_work_read_only
+    end
+
+    it "rejects an unknown mode" do
+      patch project_settings_time_tracking_path(project),
+            params: { project: { logged_time_reduces_remaining_work: "sometimes" } }
+
+      expect(flash[:error]).to eq(I18n.t(:notice_unsuccessful_update))
+      expect(project.reload.logged_time_reduces_remaining_work).to be_nil
     end
   end
 
@@ -90,7 +120,7 @@ RSpec.describe Projects::Settings::TimeTrackingController, :skip_csrf, type: :ra
 
     it "blocks update" do
       patch project_settings_time_tracking_path(project),
-            params: { project: { logged_time_reduces_remaining_work: "1" } }
+            params: { project: { logged_time_reduces_remaining_work: "always" } }
 
       expect(response).to have_http_status(:forbidden)
       expect(project.reload.logged_time_reduces_remaining_work).to be_nil
