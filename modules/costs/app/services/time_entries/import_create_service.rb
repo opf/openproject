@@ -28,9 +28,12 @@
 #++
 
 module TimeEntries
-  # Creates time entries for importers without sending an event for each one.
+  # Creates time entries for importers without sending an event for each one
+  # and without reducing the remaining work of the imported work package.
   class ImportCreateService < CreateService
     protected
+
+    def after_persist(call) = call
 
     def after_perform(call) = call
   end

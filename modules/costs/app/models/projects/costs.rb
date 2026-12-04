@@ -30,10 +30,36 @@
 module Projects::Costs
   extend ActiveSupport::Concern
 
+  LOGGED_TIME_REDUCES_REMAINING_WORK_OPTIONS = %w[never always ask].freeze
+
   included do
     has_many :rates, class_name: "HourlyRate" # rubocop:disable Rails/HasManyOrHasOneDependent
     has_many :cost_types_projects, dependent: :delete_all
     has_many :cost_types, through: :cost_types_projects
+
+    store_attribute :settings, :logged_time_reduces_remaining_work, :string
+    store_attribute :settings, :remaining_work_read_only, :boolean
+    store_attribute :settings, :time_entry_reduces_remaining_work_by_default, :boolean
+
+    validates :logged_time_reduces_remaining_work,
+              inclusion: { in: LOGGED_TIME_REDUCES_REMAINING_WORK_OPTIONS },
+              allow_nil: true
+  end
+
+  def logged_time_reduces_remaining_work_never?
+    logged_time_reduces_remaining_work.nil? || logged_time_reduces_remaining_work == "never"
+  end
+
+  def logged_time_reduces_remaining_work_always?
+    logged_time_reduces_remaining_work == "always"
+  end
+
+  def logged_time_reduces_remaining_work_ask?
+    logged_time_reduces_remaining_work == "ask"
+  end
+
+  def remaining_work_read_only?
+    super && !logged_time_reduces_remaining_work_never?
   end
 
   def costs_enabled?

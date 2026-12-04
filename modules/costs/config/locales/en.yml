@@ -45,6 +45,10 @@ en:
         rates: "Rates"
         unit: "Unit name"
         unit_plural: "Pluralized unit name"
+      project:
+        logged_time_reduces_remaining_work: "Logging time reduces remaining work"
+        remaining_work_read_only: "Remaining work cannot be edited manually"
+        time_entry_reduces_remaining_work_by_default: "Time entries reduce remaining work by default"
       rate:
         rate: "Rate"
       time_entry:
@@ -56,6 +60,7 @@ en:
         entity_id: Logged for
         hours: Hours
         project: Project
+        reduce_remaining_work: Reduce remaining work by logged time
         spent_on: Date
         start_time: Start time
         subject: Subject
@@ -198,8 +203,30 @@ en:
         none_active: "No cost types are currently active in this project."
       time_and_costs: "Time and costs"
       time_entry_activities:
-        heading: "Time tracking"
+        heading: "Activities"
         hint: "Select which time tracking activities are displayed in your project when members log their time."
+      time_tracking:
+        heading: "Time tracking"
+        logged_time_reduces_remaining_work_options:
+          always:
+            caption: >-
+              Logging time on a work package reduces its remaining work by the logged hours, down to 0h.
+              Editing or deleting the time entry adjusts remaining work accordingly.
+            label: "Always"
+          ask:
+            caption: >-
+              Users decide for each time entry whether it reduces the remaining work of the work package.
+            label: "Ask when logging time"
+          never:
+            caption: "Logging time does not change the remaining work of a work package."
+            label: "Never"
+        remaining_work_read_only_caption: >-
+          Remaining work and % Complete can only be changed by logging time or by changing work.
+        status_based_mode_hint: >-
+          These settings are not available because progress is calculated based on status.
+          Remaining work is then derived from the status of a work package.
+        time_entry_reduces_remaining_work_by_default_caption: >-
+          Preselects the option to reduce remaining work for each new time entry.
 
   costs:
     widgets:
