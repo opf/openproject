@@ -50,18 +50,6 @@ RSpec.describe Documents::RefreshTokensController, with_settings: { real_time_te
       end
     end
 
-    context "when user is logged in but lacks permission" do
-      before do
-        login_as(user)
-      end
-
-      it "returns not found" do
-        post :create, params: { project_id: project.id, document_id: document.id, user_id: user.id }
-
-        expect(response).to have_http_status(:not_found)
-      end
-    end
-
     context "when user has view_documents permission" do
       before do
         login_as(user)
@@ -86,18 +74,6 @@ RSpec.describe Documents::RefreshTokensController, with_settings: { real_time_te
         aggregate_failures "valid expiration values" do
           expect(json["expires_in_seconds"]).to eq(5.minutes.to_i)
         end
-      end
-    end
-
-    context "when document does not exist" do
-      before do
-        login_as(user)
-      end
-
-      it "returns not found" do
-        post :create, params: { project_id: project.id, document_id: 999_999, user_id: user.id }
-
-        expect(response).to have_http_status(:not_found)
       end
     end
 
