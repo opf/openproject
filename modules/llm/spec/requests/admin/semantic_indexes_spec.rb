@@ -138,10 +138,10 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
                                          text: I18n.t("admin.semantic_indexes.box.empty_description"))
     end
 
-    it "hides the box without the semantic search flag", with_flag: { llm_connection: true, semantic_search: false } do
+    it "is not reachable without the semantic search flag", with_flag: { llm_connection: true, semantic_search: false } do
       get llm_feature_bindings_path
 
-      expect(page).to have_no_test_selector("llm-semantic-index--box")
+      expect(response).to redirect_to(llm_connection_path)
     end
   end
 

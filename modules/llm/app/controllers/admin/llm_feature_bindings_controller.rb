@@ -44,7 +44,9 @@ module Admin
     before_action :require_enabled_connection
 
     def index
-      @features = OpenProject::Llm::Features.enabled
+      @features = OpenProject::Llm::Features.on_configuration_tab
+      return redirect_to llm_connection_path, status: :see_other if @features.empty?
+
       @bindings = bindings_by_feature_key
     end
 
@@ -59,17 +61,17 @@ module Admin
       return render_errors(feature, binding, errors) if errors.any?
 
       confirm_assignment(feature, verdict)
-      redirect_to return_path, status: :see_other
+      redirect_to return_path(feature), status: :see_other
     rescue OpenProject::Llm::UnknownFeature
       render_404
     end
 
     private
 
-    def return_path
-      return admin_text_actions_path if text_assistant_page?
+    def text_assistant?(feature) = feature.key == :description_assistant
 
-      llm_feature_bindings_path
+    def return_path(feature)
+      text_assistant?(feature) ? admin_text_actions_path : llm_feature_bindings_path
     end
 
     def set_connection
@@ -132,7 +134,7 @@ module Admin
     end
 
     def submitted_settings(feature)
-      return {} unless feature.key == :description_assistant
+      return {} unless text_assistant?(feature)
 
       binding_params.slice(*SETTINGS).to_h.symbolize_keys.transform_values { |value| value.to_s.strip }
     end
@@ -152,22 +154,24 @@ module Admin
     end
 
     def render_errors(feature, binding, settings_errors = {})
-      update_via_turbo_stream(component: form_component(feature, binding, settings_errors))
+      message = (binding.errors.full_messages + settings_errors.values).join(" ")
+      return redirect_with_error(feature, message) unless text_assistant?(feature)
+
+      update_via_turbo_stream(component: details_component(feature, binding, settings_errors))
       respond_with_turbo_streams(status: :unprocessable_content) do |format|
-        format.html do
-          flash[:error] = (binding.errors.full_messages + settings_errors.values).join(" ")
-          redirect_to return_path, status: :see_other
-        end
+        format.html { redirect_with_error(feature, message) }
       end
     end
 
-    def form_component(feature, binding, settings_errors)
-      component = text_assistant_page? ? LlmConnections::TextAssistantDetailsComponent : LlmConnections::FeatureBindingComponent
-      component.new(feature:, connection: @connection, binding:, settings_errors:,
-                    submitted_settings: submitted_settings(feature))
+    def redirect_with_error(feature, message)
+      flash[:error] = message
+      redirect_to return_path(feature), status: :see_other
     end
 
-    def text_assistant_page? = params[:return_to] == LlmConnections::TextAssistantDetailsComponent::RETURN_TO
+    def details_component(feature, binding, settings_errors)
+      LlmConnections::TextAssistantDetailsComponent.new(feature:, connection: @connection, binding:, settings_errors:,
+                                                        submitted_settings: submitted_settings(feature))
+    end
 
     # The probe may just have proven the chosen model cannot do what the feature
     # requires; confirming that save would report a working configuration that

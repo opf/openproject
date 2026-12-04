@@ -29,8 +29,41 @@
 
 module LlmConnections
   # The model, thinking effort and default temperature of the text assistant as a section of the Text
-  # assistant page. It saves through the feature configuration and comes back to that page.
+  # assistant page.
   class TextAssistantDetailsComponent < FeatureBindingComponent
-    RETURN_TO = "text_actions"
+    include OpTurbo::Streamable
+
+    def self.wrapper_key(_object = nil) = "llm-text-assistant-details"
+
+    def initialize(feature:, connection:, binding: nil, settings_errors: {}, submitted_settings: {})
+      super(feature:, connection:, binding:)
+      @settings_errors = settings_errors
+      @submitted_settings = submitted_settings
+    end
+
+    # A model that failed to save is reported on the field, not as one the server stopped offering.
+    def dangling? = binding.present? && !binding.changed? && binding.dangling?
+
+    def thinking_options
+      gateway&.thinking_options
+    end
+
+    def temperature_options
+      gateway&.temperature_options
+    end
+
+    private
+
+    attr_reader :settings_errors, :submitted_settings
+
+    def gateway
+      return unless settings_available?
+
+      @gateway ||= AI::TextTransforms::Gateway.build
+    end
+
+    def settings_available?
+      OpenProject::FeatureDecisions.ai_text_actions_active? && EnterpriseToken.allows_to?(:text_assistant)
+    end
   end
 end

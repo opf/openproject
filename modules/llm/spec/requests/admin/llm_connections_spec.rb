@@ -132,7 +132,7 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
       end
 
       it "offers the Models and Feature configuration tabs once the features are on",
-         with_settings: { llm_features_enabled: true } do
+         with_flag: { llm_connection: true, semantic_search: true }, with_settings: { llm_features_enabled: true } do
         create(:llm_connection, base_url:)
 
         get llm_connection_path

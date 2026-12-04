@@ -32,20 +32,13 @@ module LlmConnections
   class FeatureBindingComponent < ApplicationComponent
     include ApplicationHelper
     include OpPrimer::ComponentHelpers
-    include OpTurbo::Streamable
 
-    def self.wrapper_key(_object = nil) = "llm-feature-binding"
-
-    def initialize(feature:, connection:, binding: nil, settings_errors: {}, submitted_settings: {})
+    def initialize(feature:, connection:, binding: nil)
       super(feature)
       @feature = feature
       @connection = connection
       @binding = binding
-      @settings_errors = settings_errors
-      @submitted_settings = submitted_settings
     end
-
-    def wrapper_uniq_by = feature.key
 
     # The record the select binds to. A feature without a stored binding still
     # needs one so the form has a model_id to read.
@@ -69,46 +62,11 @@ module LlmConnections
       end
     end
 
-    def caption
-      if linkable_caption?
-        helpers.link_translate("#{feature.i18n_scope}.caption_with_link",
-                               links: { text_actions_url: helpers.admin_text_actions_path })
-      else
-        feature.caption
-      end
-    end
-
-    # A model that failed to save is reported on the field, not as one the server stopped offering.
-    def dangling? = binding.present? && !binding.changed? && binding.dangling?
-
-    # The settings of the text assistant, shown with its model while the text assistant is available.
-    def thinking_options
-      text_assistant_gateway&.thinking_options
-    end
-
-    def temperature_options
-      text_assistant_gateway&.temperature_options
-    end
+    def dangling? = binding&.dangling?
 
     private
 
-    def text_assistant_gateway
-      return unless text_assistant?
-
-      @text_assistant_gateway ||= AI::TextTransforms::Gateway.build
-    end
-
-    def text_assistant?
-      feature.key == :description_assistant &&
-        OpenProject::FeatureDecisions.ai_text_actions_active? &&
-        EnterpriseToken.allows_to?(:text_assistant)
-    end
-
-    def linkable_caption?
-      feature.key == :description_assistant && OpenProject::FeatureDecisions.ai_text_actions_active?
-    end
-
-    attr_reader :feature, :connection, :binding, :settings_errors, :submitted_settings
+    attr_reader :feature, :connection, :binding
 
     def selectable_models
       @selectable_models ||= SelectableModelsQuery.new(connection, feature, bound_model_id: binding&.model_id)
