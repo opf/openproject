@@ -547,6 +547,7 @@ class PermittedParams
         new_work_package: [
           :assigned_to_id,
           { attachments: %i[file description] },
+          # TODO: remove once nothing posts category_id - FND-288
           :category_id,
           { category_ids: [] },
           :description,
