@@ -14,6 +14,16 @@ The text assistant gives users LLM-powered actions that help them write, organiz
 
 The text assistant requires a connection to an LLM server. Before you set up text actions, configure the connection under [LLM settings](../llm-settings/).
 
+## Assistant details
+
+To configure the text assistant, navigate to _Administration_ > _Artificial Intelligence (AI)_ > _Text assistant_. The **Assistant details** section is shown once the LLM features are switched on.
+
+- **Model:** The model that runs the text actions. Select **Default model** to use the default chat model from the [LLM settings](../llm-settings/), or choose a specific model.
+- **Thinking effort:** How much the model thinks before it answers, to balance answer quality against speed and cost. **Off** turns thinking off where the model allows it. For models OpenProject has no information about, enter the value the model expects. It is tested with a short request when you save.
+- **Default temperature:** Higher values give more varied responses. Leave the field empty to send no temperature. Each text action can override it.
+
+Which values you can enter depends on the selected model. Click **Save** to apply your choice.
+
 ## Manage text actions
 
 To manage the text actions, navigate to _Administration_ > _Artificial Intelligence (AI)_ > _Text assistant_.
@@ -55,6 +65,7 @@ To create a new text action, click **+ Action** and fill in the form:
 
 - **Label:** The name of the action. Users see this name in the editor.
 - **Prompt:** The instructions the LLM follows when a user runs the action, for example what to do with the text and which rules to follow.
+- **Temperature:** Overrides the default temperature for this action. Leave the field empty to use the default.
 - **Scope:** Where the action is available:
   - **Everywhere:** In all rich text editors, including comments, wiki pages, and custom fields.
   - **All work package types:** Only in work package descriptions.

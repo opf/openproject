@@ -111,7 +111,8 @@ module OpenProject::Llm
       OpenProject::Llm::Features.register :description_assistant,
                                           kind: :chat,
                                           prefers: %i[structured_output],
-                                          overridable: true
+                                          overridable: true,
+                                          own_page: true
 
       # Semantic search embeds work packages into a pgvector index. The stored vectors
       # are meaningless under a different model, so it is not overridable: changing it
@@ -119,6 +120,7 @@ module OpenProject::Llm
       OpenProject::Llm::Features.register :semantic_search,
                                           kind: :embedding,
                                           requires: %i[embeddings],
+                                          own_page: true,
                                           enabled: -> {
                                             OpenProject::FeatureDecisions.semantic_search_active?
                                           },

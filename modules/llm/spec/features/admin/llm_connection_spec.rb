@@ -85,7 +85,8 @@ RSpec.describe "LLM connection administration",
       expect(page).to have_field("Host URL")
     end
 
-    it "offers the models and feature tabs only once the connection is enabled" do
+    it "offers the models tab only once the connection is enabled",
+       with_flag: { llm_connection: true, semantic_search: true } do
       mock_llm_models_response(base_url)
 
       visit llm_connection_path
@@ -101,10 +102,7 @@ RSpec.describe "LLM connection administration",
       within_test_selector("llm-settings--tabs") { click_on "Models" }
 
       expect(page).to have_current_path(llm_models_path)
-
-      within_test_selector("llm-settings--tabs") { click_on "Feature configuration" }
-
-      expect(page).to have_current_path(llm_feature_bindings_path)
+      within_test_selector("llm-settings--tabs") { expect(page).to have_no_link("Feature configuration") }
     end
 
     it "creates the provider and switches the features on with one save" do

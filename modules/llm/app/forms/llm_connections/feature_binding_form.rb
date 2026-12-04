@@ -35,7 +35,7 @@ module LlmConnections
     # remaining keywords, so the builder must not appear in the signature.
     def initialize(choice:, options:, inherit_label:, feature_key:, models_left_out: false,
                    thinking_options: nil, temperature_options: nil, settings_errors: {}, submitted_settings: {},
-                   model_caption: nil, return_to: nil, model_required: false)
+                   model_caption: nil, model_required: false)
       super()
       @choice = choice
       @model_options = options
@@ -47,7 +47,6 @@ module LlmConnections
       @settings_errors = settings_errors
       @submitted_settings = submitted_settings
       @model_caption_text = model_caption
-      @return_to = return_to
       @model_required = model_required
     end
 
@@ -61,8 +60,6 @@ module LlmConnections
 
       model_autocompleter(f) if choice.provider
       f.hidden(name: :llm_model_id, value: "") unless choice.provider
-
-      f.hidden(name: :return_to, value: return_to, scope_name_to_model: false) if return_to
 
       thinking_field(f) if thinking_options
       temperature_field(f) if temperature_options
@@ -78,8 +75,7 @@ module LlmConnections
     private
 
     attr_reader :choice, :model_options, :inherit_label, :feature_key, :models_left_out, :thinking_options,
-                :temperature_options, :settings_errors, :submitted_settings, :model_caption_text, :return_to,
-                :model_required
+                :temperature_options, :settings_errors, :submitted_settings, :model_caption_text, :model_required
 
     def temperature_field(form)
       form.text_field(

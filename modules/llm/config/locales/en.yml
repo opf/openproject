@@ -399,7 +399,6 @@ en:
     features:
       description_assistant:
         caption: "Runs the text actions on work package descriptions."
-        caption_with_link: "Runs the [text actions](text_actions_url) on work package descriptions."
         label: "Text assistant"
       semantic_search:
         caption: "Indexes work packages so they can be found by meaning rather than by keyword."
