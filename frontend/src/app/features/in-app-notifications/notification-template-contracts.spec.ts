@@ -30,6 +30,7 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 import { TestBed } from '@angular/core/testing';
 import { BehaviorSubject, ReplaySubject } from 'rxjs';
 import { fireEvent, waitFor, within } from '@testing-library/dom';
+import { server, userEvent } from 'vitest/browser';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
@@ -64,7 +65,7 @@ describe('Notification template contracts', () => {
     _embedded: { details: [] },
   };
 
-  function setup() {
+  function setup(params:Record<string, string> = {}) {
     const count = new ReplaySubject<number>(1);
     const loading = new ReplaySubject<boolean>(1);
     const hasNotifications = new ReplaySubject<boolean>(1);
@@ -80,14 +81,18 @@ describe('Notification template contracts', () => {
         InAppNotificationActorsLineComponent, InAppNotificationDateAlertComponent, InAppNotificationReminderAlertComponent],
       providers: [
         provideHttpClient(), provideHttpClientTesting(),
-        { provide: I18nService, useValue: { t: (key:string) => key, locale: 'en' } },
+        { provide: I18nService, useValue: { t: (key:string, options?:{ url?:string }) => (
+          key === 'js.notifications.settings.change_notification_settings'
+            ? `<a target="_blank" href="${options?.url}">Change notification settings</a>`
+            : key
+        ), locale: 'en' } },
         { provide: TimezoneService, useValue: {} },
         { provide: PathHelperService, useValue: {
           myNotificationsSettingsPath: () => '/my/notifications', projectPath: (id:string) => `/projects/${id}`,
           workPackagePath: (id:string) => `/work_packages/${id}`,
         } },
         { provide: DeviceService, useValue: { isMobile: false } },
-        { provide: UrlParamsService, useValue: { get: () => null } },
+        { provide: UrlParamsService, useValue: { get: (key:string) => params[key] ?? null } },
         { provide: ColorsService, useValue: { colorMode: () => 'light' } },
         { provide: ApiV3Service, useValue: { work_packages: {
           id: () => ({ requireAndStream: () => workPackage }), cache: { current: () => cached },
@@ -152,6 +157,90 @@ describe('Notification template contracts', () => {
     expect(values).toEqual([false, false, true, true, false]);
     expect(markAsRead).not.toHaveBeenCalled();
     subscription.unsubscribe();
+  });
+
+  it('keeps the empty-state status mounted across loading and repeated results without moving focus', () => {
+    const { count, loading, hasNotifications, notifications, markAsRead } = setup();
+    const fixture = TestBed.createComponent(InAppNotificationCenterComponent);
+    const host = fixture.nativeElement as HTMLElement;
+    fixture.detectChanges();
+    const status = within(host).getByRole('status');
+    const filterButton = document.createElement('button');
+    filterButton.textContent = 'Filter notifications';
+    host.append(filterButton);
+    filterButton.focus();
+
+    expect(status).toHaveAttribute('aria-live', 'polite');
+    expect(status).toBeEmptyDOMElement();
+    count.next(3);
+
+    for (let cycle = 0; cycle < 2; cycle += 1) {
+      loading.next(false);
+      hasNotifications.next(false);
+      notifications.next([]);
+      fixture.detectChanges();
+
+      expect(within(host).getByRole('status')).toBe(status);
+      expect(status).toHaveTextContent('js.notifications.center.empty_state.no_notification_for_filter');
+      expect(filterButton).toHaveFocus();
+
+      loading.next(true);
+      fixture.detectChanges();
+
+      expect(within(host).getByRole('status')).toBe(status);
+      expect(status).toBeEmptyDOMElement();
+
+      notifications.next([[notification]]);
+      hasNotifications.next(true);
+      loading.next(false);
+      fixture.detectChanges();
+
+      expect(within(host).getByRole('status')).toBe(status);
+      expect(status).toBeEmptyDOMElement();
+      expect(filterButton).toHaveFocus();
+    }
+
+    expect(markAsRead).not.toHaveBeenCalled();
+  });
+
+  it('exposes the project-filter empty-state message as a status', () => {
+    const { count, loading, hasNotifications } = setup({ filter: 'project', name: '7' });
+    const fixture = TestBed.createComponent(InAppNotificationCenterComponent);
+    count.next(3);
+    loading.next(false);
+    hasNotifications.next(false);
+    fixture.detectChanges();
+
+    const status = within(fixture.nativeElement as HTMLElement).getByRole('status');
+    expect(status).toHaveTextContent('js.notifications.center.empty_state.no_notification_with_current_project_filter');
+    expect(status).toHaveTextContent('js.notifications.center.no_results.with_current_filter');
+  });
+
+  it('preserves keyboard access to notification settings when there are no notifications', async () => {
+    const { count, loading, hasNotifications } = setup();
+    const fixture = TestBed.createComponent(InAppNotificationCenterComponent);
+    count.next(0);
+    loading.next(false);
+    hasNotifications.next(false);
+    fixture.detectChanges();
+
+    const status = within(fixture.nativeElement as HTMLElement).getByRole('status');
+    const link = within(status).getByRole('link', { name: 'Change notification settings' });
+    expect(link).toHaveAttribute('href', '/my/notifications');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(status).toHaveTextContent('js.notifications.center.no_results.at_all');
+
+    const filterButton = document.createElement('button');
+    filterButton.textContent = 'Filter notifications';
+    (fixture.nativeElement as HTMLElement).prepend(filterButton);
+    filterButton.focus();
+    if (server.browser === 'webkit') {
+      await userEvent.keyboard('{Alt>}{Tab}{/Alt}');
+    } else {
+      await userEvent.tab();
+    }
+
+    expect(link).toHaveFocus();
   });
 
   function renderEntry() {
