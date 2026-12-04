@@ -78,16 +78,6 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(SemanticIndex.sole.status).to eq("not_indexed")
     end
 
-    it "refuses to start indexing" do
-      semantic_index = create(:semantic_index, title: "Qwen3 baseline")
-
-      post start_indexing_semantic_index_path(semantic_index)
-
-      expect(response).to redirect_to(llm_feature_bindings_path)
-      expect(flash[:error]).to eq(I18n.t("admin.semantic_indexes.indexing.not_ready.pgvector_missing"))
-      expect(semantic_index.reload.status).to eq("not_indexed")
-      expect(GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name)).to be_empty
-    end
   end
 
   describe "as a non-admin" do
@@ -98,24 +88,6 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
 
       expect(response).to have_http_status(:forbidden)
       expect(SemanticIndex.count).to eq(0)
-    end
-
-    it "refuses to start indexing" do
-      semantic_index = create(:semantic_index, :indexing)
-
-      post start_indexing_semantic_index_path(semantic_index)
-
-      expect(response).to have_http_status(:forbidden)
-      expect(semantic_index.reload.status).to eq("indexing")
-    end
-
-    it "refuses to stop indexing" do
-      semantic_index = create(:semantic_index, :indexing)
-
-      post stop_indexing_semantic_index_path(semantic_index)
-
-      expect(response).to have_http_status(:forbidden)
-      expect(semantic_index.reload.status).to eq("indexing")
     end
 
     it "refuses to toggle automatic indexing" do
@@ -462,65 +434,6 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
 
       expect(response).to redirect_to(llm_feature_bindings_path)
       expect(SemanticIndex.count).to eq(0)
-    end
-
-    context "when indexing", with_good_job_batches: [Llm::IndexWorkPackagesJob] do
-      def index_jobs = GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name)
-
-      before { create(:work_package) }
-
-      it "starts indexing" do
-        post start_indexing_semantic_index_path(semantic_index)
-
-        expect(response).to redirect_to(llm_feature_bindings_path)
-        expect(flash[:notice]).to eq(I18n.t("admin.semantic_indexes.start_indexing.started", title: semantic_index.title))
-        expect(semantic_index.reload.status).to eq("indexing")
-        expect(index_jobs.count).to eq(1)
-      end
-
-      it "re-indexes a ready semantic index" do
-        create(:work_package_embedding, semantic_index:)
-
-        post start_indexing_semantic_index_path(semantic_index)
-
-        expect(semantic_index.reload.status).to eq("indexing")
-        expect(index_jobs.count).to eq(1)
-      end
-
-      context "with a running batch" do
-        let!(:semantic_index) { create(:semantic_index, :indexing, title: "Qwen3 baseline") }
-
-        it "refuses to start indexing twice" do
-          post start_indexing_semantic_index_path(semantic_index)
-
-          expect(flash[:error]).to eq(I18n.t("admin.semantic_indexes.start_indexing.not_indexable"))
-          expect(index_jobs).to be_empty
-        end
-
-        it "shows a stop button while indexing" do
-          get llm_feature_bindings_path
-
-          expect(page).to have_test_selector("llm-semantic-index--stop-indexing-#{semantic_index.id}")
-          expect(page).to have_no_test_selector("llm-semantic-index--start-indexing-#{semantic_index.id}")
-        end
-
-        it "stops indexing" do
-          post stop_indexing_semantic_index_path(semantic_index)
-
-          expect(response).to redirect_to(llm_feature_bindings_path)
-          expect(flash[:notice])
-            .to eq(I18n.t("admin.semantic_indexes.stop_indexing.stopped", title: semantic_index.title))
-          expect(semantic_index.reload.status).to eq("not_indexed")
-        end
-      end
-
-      it "refuses to stop when not indexing" do
-        post stop_indexing_semantic_index_path(semantic_index)
-
-        expect(response).to redirect_to(llm_feature_bindings_path)
-        expect(flash[:error]).to eq(I18n.t("admin.semantic_indexes.stop_indexing.not_indexing"))
-        expect(semantic_index.reload.status).to eq("not_indexed")
-      end
     end
   end
 

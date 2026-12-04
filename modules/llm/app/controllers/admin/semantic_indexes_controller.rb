@@ -38,7 +38,7 @@ module Admin
     before_action :require_admin
     before_action :require_available
     before_action :find_semantic_index,
-                  only: %i[edit_dialog update deletion_dialog destroy start_indexing stop_indexing
+                  only: %i[edit_dialog update deletion_dialog destroy
                            toggle_automatic_indexing activation_dialog activate]
 
     def new_dialog
@@ -90,34 +90,6 @@ module Admin
         flash[:notice] = t(:notice_successful_delete)
       else
         flash[:error] = result.errors.full_messages
-      end
-
-      redirect_to llm_feature_bindings_path, status: :see_other
-    end
-
-    def start_indexing
-      result = ::SemanticIndexes::StartIndexingService
-                 .new(user: current_user, model: @semantic_index)
-                 .call
-
-      if result.success?
-        flash[:notice] = t(".started", title: @semantic_index.title)
-      else
-        flash[:error] = result.message
-      end
-
-      redirect_to llm_feature_bindings_path, status: :see_other
-    end
-
-    def stop_indexing
-      result = ::SemanticIndexes::StopIndexingService
-                 .new(user: current_user, model: @semantic_index)
-                 .call
-
-      if result.success?
-        flash[:notice] = t(".stopped", title: @semantic_index.title)
-      else
-        flash[:error] = result.message
       end
 
       redirect_to llm_feature_bindings_path, status: :see_other

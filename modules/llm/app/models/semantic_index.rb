@@ -89,8 +89,6 @@ class SemanticIndex < ApplicationRecord
     indexing_batch_id.present? && GoodJob::Job.exists?(batch_id: indexing_batch_id, finished_at: nil)
   end
 
-  def indexable? = !indexing?
-
   def prerequisite_error
     reason =
       if !LlmConnection.available?

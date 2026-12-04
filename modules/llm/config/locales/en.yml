@@ -204,22 +204,11 @@ en:
         disable_automatic_indexing: "Disable automatic indexing"
         enable_automatic_indexing: "Enable automatic indexing"
         locked_while_indexing: "Cannot be deleted while indexing."
-      start_indexing:
-        button:
-          failed: "Retry indexing"
-          not_indexed: "Start indexing"
-          ready: "Re-index"
-        not_indexable: "This semantic index is already being indexed."
-        started: "Indexing of \"%{title}\" has started."
       states:
         failed: "Failed"
         indexing: "Indexing"
         not_indexed: "Not indexed"
         ready: "Ready"
-      stop_indexing:
-        button: "Stop"
-        not_indexing: "This semantic index is not being indexed."
-        stopped: "Indexing of \"%{title}\" was stopped."
       toggle_automatic_indexing:
         disabled: "Automatic indexing of \"%{title}\" was disabled."
         enabled: "Automatic indexing of \"%{title}\" was enabled."

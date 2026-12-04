@@ -82,7 +82,7 @@ module LlmConnections
       end
 
       def button_links
-        [activate_button, start_indexing_button, stop_indexing_button, action_menu].compact
+        [activate_button, action_menu].compact
       end
 
       private
@@ -153,45 +153,6 @@ module LlmConnections
         render(Primer::Beta::Text.new(tag: :div, color: :subtle, font_size: :small, mt: 1)) do
           percentage = indexing_progress.percentage(indexing_progress.done_count)
           I18n.t("admin.semantic_indexes.indexing.progress", percentage:)
-        end
-      end
-
-      def start_indexing_button
-        return unless semantic_index.indexable?
-
-        helpers.form_with(url: start_indexing_semantic_index_path(semantic_index),
-                          method: :post,
-                          class: "d-inline-block") do
-          render(
-            Primer::Beta::Button.new(
-              type: :submit,
-              size: :small,
-              test_selector: "llm-semantic-index--start-indexing-#{semantic_index.id}"
-            )
-          ) do |button|
-            button.with_leading_visual_icon(icon: semantic_index.status == "not_indexed" ? :play : :sync)
-            I18n.t(semantic_index.status, scope: "admin.semantic_indexes.start_indexing.button")
-          end
-        end
-      end
-
-      def stop_indexing_button
-        return unless semantic_index.indexing?
-
-        helpers.form_with(url: stop_indexing_semantic_index_path(semantic_index),
-                          method: :post,
-                          class: "d-inline-block") do
-          render(
-            Primer::Beta::Button.new(
-              type: :submit,
-              size: :small,
-              scheme: :danger,
-              test_selector: "llm-semantic-index--stop-indexing-#{semantic_index.id}"
-            )
-          ) do |button|
-            button.with_leading_visual_icon(icon: :stop)
-            I18n.t("admin.semantic_indexes.stop_indexing.button")
-          end
         end
       end
 
