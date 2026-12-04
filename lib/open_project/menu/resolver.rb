@@ -125,7 +125,7 @@ module OpenProject
       end
 
       def deeplink_target(children)
-        children.find { !it.partial? }&.target
+        children.find { linked?(it.node) }&.target
       end
 
       def child_menu_entries(node, href)

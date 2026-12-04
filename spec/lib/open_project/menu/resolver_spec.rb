@@ -196,6 +196,33 @@ RSpec.describe OpenProject::Menu::Resolver do
       end
     end
 
+    context "with a denied deeplinkable parent whose first eligible child is a heading" do
+      before do
+        parent = menu_item(:parent, "/forbidden", allow_deeplink: true)
+        parent << menu_item(:heading_child, "/allowed", is_heading: true)
+        parent << menu_item(:second, "/allowed")
+        root_node << parent
+      end
+
+      it "targets the first linked child" do
+        expect(entries.first.target.name).to eq(:second)
+        expect(entries.first.href).to eq("/second")
+      end
+    end
+
+    context "with a denied deeplinkable parent whose only eligible child is a heading" do
+      before do
+        parent = menu_item(:parent, "/forbidden", allow_deeplink: true)
+        parent << menu_item(:heading_child, "/allowed", is_heading: true)
+        root_node << parent
+      end
+
+      it "drops the parent" do
+        expect(entries).to be_empty
+        expect(resolver.nodes).to be_empty
+      end
+    end
+
     context "with child menus" do
       let(:child_menus) do
         proc { [menu_item(:extra, "/allowed"), menu_item(:denied_extra, "/forbidden")] }
