@@ -1724,6 +1724,7 @@ en:
           forbidden: "Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead."
           invalid_response: "The server at this URL did not answer with JSON. Check the URL."
           invalid_url: "Enter a valid URL that starts with http:// or https://."
+          jira_cloud: "Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk."
           no_application_access: "The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access."
           not_administrator: "The Jira user behind these credentials is not a Jira administrator. Use the credentials of a Jira administrator."
           not_found: "The server at this URL has no Jira API. Check the URL."

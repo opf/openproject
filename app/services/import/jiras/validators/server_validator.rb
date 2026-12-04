@@ -69,6 +69,7 @@ module Import
         end
 
         def check_version_supported
+          return warn_check(:version_supported, :jira_cloud) if cloud?
           return warn_check(:version_supported, :unknown_version) if version.nil?
           return pass_check(:version_supported) if SUPPORTED_VERSIONS.satisfied_by?(version)
 
@@ -81,6 +82,10 @@ module Import
           else
             pass_check(:auth_method_supported)
           end
+        end
+
+        def cloud?
+          @server_info["deploymentType"] == "Cloud"
         end
 
         def basic_auth_only_version?

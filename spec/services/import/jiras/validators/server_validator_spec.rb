@@ -75,6 +75,15 @@ RSpec.describe Import::Jiras::Validators::ServerValidator, :webmock do
     end
   end
 
+  context "when the server is Jira Cloud" do
+    let(:server_info) { { "version" => "1001.0.0-SNAPSHOT", "versionNumbers" => [1001, 0, 0], "deploymentType" => "Cloud" } }
+
+    it "warns about Jira Cloud and checks the rest" do
+      expect(results).to eq([%i[reachable success], %i[credentials_accepted success], %i[responds_as_jira success],
+                             %i[version_supported warning jira_cloud], %i[auth_method_supported success]])
+    end
+  end
+
   context "when Jira 8 is used with a personal access token" do
     let(:server_info) { { "version" => "8.20.30" } }
 
