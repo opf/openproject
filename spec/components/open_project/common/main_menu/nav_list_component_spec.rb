@@ -161,13 +161,22 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
   end
 
   context "with an external link" do
-    let(:entries) { [entry(menu_item(:help, caption: "Help", icon_after: "link-external"))] }
+    let(:icon_after) { "link-external" }
+    let(:entries) { [entry(menu_item(:help, caption: "Help", icon_after:))] }
 
     it "opens it in a new tab" do
       expect(rendered_component).to have_link("Help") do |link|
         link["target"] == "_blank" && link["data-allow-external-link"] == "true"
       end
       expect(rendered_component).to have_octicon(:"link-external")
+    end
+
+    context "when the icon is registered as a Symbol" do
+      let(:icon_after) { :"link-external" }
+
+      it "still opens it in a new tab" do
+        expect(rendered_component).to have_link("Help") { |link| link["target"] == "_blank" }
+      end
     end
   end
 

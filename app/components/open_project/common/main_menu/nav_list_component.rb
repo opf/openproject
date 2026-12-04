@@ -99,7 +99,7 @@ module OpenProject
         end
 
         def external_link_arguments(node)
-          return {} unless node.icon_after == "link-external"
+          return {} unless node.icon_after.to_s == "link-external"
 
           { target: "_blank", data: { allow_external_link: true } }
         end
