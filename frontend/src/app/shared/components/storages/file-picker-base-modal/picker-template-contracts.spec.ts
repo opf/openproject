@@ -162,37 +162,42 @@ describe('Storage picker template contracts', () => {
       expect(host).toHaveTextContent('js.storages.no_connection');
       expect(action).toHaveFocus();
     });
-  }
 
-  it.each([1280, 390])('keeps the file-picker Blankslate readable and contained at %ipx', async (width) => {
-    const { innerWidth, innerHeight } = window;
-    onTestFinished(() => page.viewport(innerWidth, innerHeight));
-    await page.viewport(width, 844);
-    const { fixture, files, host } = setup(FilePickerModalComponent, false, {
-      'js.storages.files.empty_folder': 'This folder is empty.',
+    it.each([1280, 390])(`keeps the Blankslate readable and contained in ${component.name} at %ipx`, async (width) => {
+      const { innerWidth, innerHeight } = window;
+      onTestFinished(() => page.viewport(innerWidth, innerHeight));
+      await page.viewport(width, 844);
+      const { fixture, files, host } = setup<FilePickerModalComponent|LocationPickerModalComponent>(component, false, {
+        'js.storages.files.empty_folder': 'This folder is empty.',
+        'js.storages.files.empty_folder_location_hint': 'Click the button below to upload the file to this location.',
+      });
+      files.next({ parent: directory, ancestors: [], files: [] });
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      const status = within(host).getByRole('status');
+      const heading = within(status).getByRole('heading', { level: 3, name: 'This folder is empty.' });
+      const content = host.querySelector('.op-file-picker--modal-body')!;
+      const blankslate = status.querySelector('op-no-results')!;
+      const contentRect = content.getBoundingClientRect();
+      const statusRect = status.getBoundingClientRect();
+      const blankslateRect = blankslate.getBoundingClientRect();
+      const textRects = [heading, ...status.querySelectorAll('blankslate-description')]
+        .map((element) => element.getBoundingClientRect());
+
+      expect(status.querySelector('svg')).toHaveClass('octicon-file-directory-fill');
+      expect(statusRect.width).toBeGreaterThan(contentRect.width / 2);
+      expect(blankslateRect.width).toBeCloseTo(statusRect.width);
+      expect(textRects[0].height).toBeLessThan(100);
+      for (const rect of textRects) {
+        expect(rect.width).toBeGreaterThan(contentRect.width / 2);
+        expect(rect.left).toBeGreaterThanOrEqual(contentRect.left);
+        expect(rect.right).toBeLessThanOrEqual(contentRect.right);
+        expect(rect.top).toBeGreaterThanOrEqual(contentRect.top);
+        expect(rect.bottom).toBeLessThanOrEqual(contentRect.bottom);
+      }
     });
-    files.next({ parent: directory, ancestors: [], files: [] });
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    const status = within(host).getByRole('status');
-    const heading = within(status).getByRole('heading', { level: 3, name: 'This folder is empty.' });
-    const content = host.querySelector('.op-file-picker--modal-body')!;
-    const blankslate = status.querySelector('op-no-results')!;
-    const contentRect = content.getBoundingClientRect();
-    const statusRect = status.getBoundingClientRect();
-    const blankslateRect = blankslate.getBoundingClientRect();
-    const headingRect = heading.getBoundingClientRect();
-
-    expect(status.querySelector('svg')).toHaveClass('octicon-file-directory-fill');
-    expect(statusRect.width).toBeGreaterThan(contentRect.width / 2);
-    expect(blankslateRect.width).toBeCloseTo(statusRect.width);
-    expect(headingRect.height).toBeLessThan(100);
-    expect(headingRect.left).toBeGreaterThanOrEqual(contentRect.left);
-    expect(headingRect.right).toBeLessThanOrEqual(contentRect.right);
-    expect(headingRect.top).toBeGreaterThanOrEqual(contentRect.top);
-    expect(headingRect.bottom).toBeLessThanOrEqual(contentRect.bottom);
-  });
+  }
 
   it('keeps location confirmation disabled until a writeable directory is loaded', () => {
     const { fixture, files, host, close } = setup(LocationPickerModalComponent);
@@ -201,7 +206,7 @@ describe('Storage picker template contracts', () => {
     files.next({ parent: { ...directory, permissions: ['readable'] }, ancestors: [], files: [] });
     fixture.detectChanges();
     expect(confirm.disabled).toBe(true);
-    expect(within(host).getByRole('status')).toHaveTextContent('js.storages.files.empty_folder_location_hint');
+    expect(host.querySelector('blankslate-description')).toHaveTextContent('js.storages.files.empty_folder_location_hint');
     files.next({ parent: directory, ancestors: [], files: [] });
     fixture.detectChanges();
     expect(confirm.disabled).toBe(false);

@@ -32,7 +32,8 @@ import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, config, EMPTY, of, Subject } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
+import { onTestFinished } from 'vitest';
 import { createEvent, fireEvent, within } from '@testing-library/dom';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
@@ -50,6 +51,7 @@ import { SearchableProjectListService } from 'core-app/shared/components/searcha
 import { OpProjectIncludeListComponent } from './list/project-include-list.component';
 
 import { OpProjectIncludeComponent } from './project-include.component';
+import { NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
 import { SpotDropModalComponent } from 'core-app/spot/components/drop-modal/drop-modal.component';
 import { OpLoadingProjectListComponent } from 'core-app/shared/components/searchable-project-list/loading-project-list.component';
 import { OpContentLoaderComponent } from 'core-app/shared/components/op-content-loader/op-content-loader.component';
@@ -97,7 +99,7 @@ describe('project inclusion interaction', () => {
     fixtures = [];
     TestBed.overrideModule(ProjectIncludeTestModule, {
       set: {
-        imports: [CommonModule, FormsModule, IconModule, OpTooltipDirective, ContentLoaderModule],
+        imports: [CommonModule, FormsModule, IconModule, OpTooltipDirective, ContentLoaderModule, NoResultsComponent],
         declarations: [ProjectIncludeHostComponent, OpProjectIncludeComponent, OpProjectIncludeListComponent,
           OpSearchHighlightDirective, OpLoadingProjectListComponent, SpotCheckboxComponent, SpotTooltipComponent,
           SpotTextFieldComponent, SpotToggleComponent, SpotDropModalComponent, OpContentLoaderComponent],
@@ -105,7 +107,16 @@ describe('project inclusion interaction', () => {
         providers: [],
       },
     });
-    TestBed.overrideComponent(SpotDropModalComponent, { set: { template: '<ng-content />' } });
+    TestBed.overrideComponent(SpotDropModalComponent, {
+      set: {
+        template: `
+          <ng-content select="[slot=trigger]" />
+          <div class="spot-drop-modal--body spot-container">
+            <ng-content select="[slot=body]" />
+          </div>
+        `,
+      },
+    });
     await TestBed.configureTestingModule({
       imports: [ProjectIncludeTestModule],
       providers: [
@@ -310,7 +321,7 @@ describe('project inclusion interaction', () => {
 
     expect(status).toHaveAttribute('aria-live', 'polite');
     expect(status).toBeEmptyDOMElement();
-    expect(status).not.toHaveClass('op-project-list-modal--no-results');
+    expect(status).not.toHaveClass('flex-1');
 
     for (let searchNumber = 0; searchNumber < 2; searchNumber += 1) {
       fixture.componentInstance.loading$.next(true);
@@ -324,8 +335,8 @@ describe('project inclusion interaction', () => {
       fixture.detectChanges();
 
       expect(picker.getByRole('status')).toBe(status);
-      expect(status).toHaveTextContent('js.include_projects.no_results');
-      expect(status).toHaveClass('op-project-list-modal--no-results');
+      expect(within(status).getByRole('heading', { level: 3 })).toHaveTextContent('js.include_projects.no_results');
+      expect(status).toHaveClass('flex-1');
       expect(search).toHaveFocus();
 
       projects$.next([project('parent')]);
@@ -354,5 +365,29 @@ describe('project inclusion interaction', () => {
     fixture.detectChanges();
 
     expect(status).toHaveTextContent('js.include_projects.no_results');
+  });
+
+  it.each([1280, 390])('keeps the no-results heading readable and contained at %ipx', async (width) => {
+    const { innerWidth, innerHeight } = window;
+    onTestFinished(() => page.viewport(innerWidth, innerHeight));
+    await page.viewport(width, 844);
+    const { fixture, projects$, picker } = await mountPicker();
+    fixture.componentInstance.text.no_results = 'No project matches your search criteria.';
+    projects$.next([]);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const status = picker.getByRole('status');
+    const heading = within(status).getByRole('heading', { level: 3, name: 'No project matches your search criteria.' });
+    const body = fixture.nativeElement.querySelector('.op-project-list-modal--body') as HTMLElement;
+    const bodyRect = body.getBoundingClientRect();
+    const statusRect = status.getBoundingClientRect();
+    const headingRect = heading.getBoundingClientRect();
+
+    expect(statusRect.width).toBeGreaterThan(bodyRect.width / 2);
+    expect(headingRect.height).toBeLessThan(100);
+    expect(headingRect.left).toBeGreaterThanOrEqual(bodyRect.left);
+    expect(headingRect.right).toBeLessThanOrEqual(bodyRect.right);
+    expect(headingRect.bottom).toBeLessThanOrEqual(bodyRect.bottom);
   });
 });

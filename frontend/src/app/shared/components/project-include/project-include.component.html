@@ -79,15 +79,16 @@
             data-test-selector="op-project-include--loading"
            />
         }
-        <span
+        <div
           role="status"
           aria-live="polite"
-          [class.op-project-list-modal--no-results]="noResults"
+          class="width-full"
+          [class.flex-1]="noResults"
           >
           @if (noResults) {
-            {{ text.no_results }}
+            <op-no-results class="width-full" [title]="text.no_results" />
           }
-        </span>
+        </div>
         <div class="spot-action-bar">
           <div class="spot-action-bar--left">
             <!-- eslint-disable-next-line @angular-eslint/template/label-has-associated-control -->
