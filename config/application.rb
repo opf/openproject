@@ -87,6 +87,13 @@ module OpenProject
     # set to true.
     config.active_record.belongs_to_required_by_default = false
 
+    # Disable Active Storage variants. Not doing so loads image_processing.
+    # That gem is only available because of CarrierWave. But since it is available,
+    # the variant would require it. That should not happen as the gems version has two RCE vulnerabilities.
+    # https://github.com/janko/image_processing/security/advisories/GHSA-jm85-wxjw-3vv5
+    # https://github.com/janko/image_processing/security/advisories/GHSA-v99p-m5vm-fqqc
+    config.active_storage.variant_processor = :disabled
+
     ###
     # Enable raising on assignment to attr_readonly attributes. The previous
     # behavior would allow assignment but silently not persist changes to the
