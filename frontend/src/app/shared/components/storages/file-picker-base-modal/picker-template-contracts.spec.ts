@@ -26,9 +26,11 @@
 //++
 
 import { ContentLoaderModule } from '@ngneat/content-loader';
+import { FileDirectoryFillIconComponent } from '@openproject/octicons-angular';
 import { OpContentLoaderComponent } from 'core-app/shared/components/op-content-loader/op-content-loader.component';
 import { CommonModule } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
+import { within } from '@testing-library/dom';
 import { Subject } from 'rxjs';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
@@ -54,18 +56,18 @@ describe('Storage picker template contracts', () => {
     mimeType: 'application/x-op-directory', permissions: ['readable', 'writeable'],
   };
 
-  function setup<T extends FilePickerModalComponent|LocationPickerModalComponent>(component:new () => T) {
+  function setup<T extends FilePickerModalComponent|LocationPickerModalComponent>(component:new () => T, selectAll = false) {
     const files = new Subject<{ parent:IStorageFile; ancestors:IStorageFile[]; files:IStorageFile[] }>();
     const close = vi.fn();
     const reset = vi.fn();
     TestBed.configureTestingModule({
-      imports: [CommonModule, IconModule, ContentLoaderModule],
+      imports: [CommonModule, IconModule, ContentLoaderModule, FileDirectoryFillIconComponent],
       declarations: [OpContentLoaderComponent, FilePickerModalComponent, LocationPickerModalComponent, LoadingFileListComponent,
         StorageFileListItemComponent, SpotCheckboxComponent, SpotTooltipComponent, SpotBreadcrumbsComponent],
       providers: [
         { provide: I18nService, useValue: { t: (key:string) => key } },
         { provide: TimezoneService, useValue: {} },
-        { provide: ConfigurationService, useValue: { activeFeatureFlags: [] } },
+        { provide: ConfigurationService, useValue: { activeFeatureFlags: selectAll ? ['storageFilePickingSelectAll'] : [] } },
         { provide: ToastService, useValue: {} },
         { provide: FileLinksResourceService, useValue: {} },
         { provide: SortFilesPipe, useValue: { transform: (values:IStorageFile[]) => values } },
@@ -110,6 +112,53 @@ describe('Storage picker template contracts', () => {
       expect(reset).toHaveBeenCalledExactlyOnceWith();
     });
   }
+
+  it('keeps the file-picker empty-folder status mounted across loading and folder changes without moving focus', () => {
+    const { fixture, files, host } = setup(FilePickerModalComponent, true);
+    const view = within(host);
+    const status = view.getByRole('status');
+    const selectAll = view.getByRole('button', { name: 'js.storages.file_links.select_all' });
+    selectAll.focus();
+
+    expect(status).toHaveAttribute('aria-live', 'polite');
+    expect(status).toBeEmptyDOMElement();
+
+    for (let cycle = 0; cycle < 2; cycle += 1) {
+      files.next({ parent: directory, ancestors: [], files: [] });
+      fixture.detectChanges();
+
+      expect(view.getByRole('status')).toBe(status);
+      expect(status).toHaveTextContent('js.storages.files.empty_folder');
+      expect(status).toHaveClass('op-file-picker--info');
+      expect(status.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+      expect(selectAll).toHaveFocus();
+
+      files.next({ parent: directory, ancestors: [], files: [directory] });
+      fixture.detectChanges();
+
+      expect(status).toBeEmptyDOMElement();
+      expect(status).not.toHaveClass('op-file-picker--info');
+      expect(status).not.toContainElement(within(view.getByRole('list')).getByText('Folder'));
+      expect(getComputedStyle(status).margin).toBe('0px');
+      expect(selectAll).toHaveFocus();
+
+      fixture.componentInstance.loading$.next('loading');
+      fixture.detectChanges();
+
+      expect(view.getByRole('status')).toBe(status);
+      expect(status).toBeEmptyDOMElement();
+      expect(host.querySelector('op-loading-file-list')).not.toBeNull();
+      expect(selectAll).toHaveFocus();
+    }
+
+    files.error(new Error('unavailable'));
+    fixture.detectChanges();
+
+    expect(view.getByRole('status')).toBe(status);
+    expect(status).toBeEmptyDOMElement();
+    expect(host).toHaveTextContent('js.storages.no_connection');
+    expect(selectAll).toHaveFocus();
+  });
 
   it('keeps location confirmation disabled until a writeable directory is loaded', () => {
     const { fixture, files, host, close } = setup(LocationPickerModalComponent);
