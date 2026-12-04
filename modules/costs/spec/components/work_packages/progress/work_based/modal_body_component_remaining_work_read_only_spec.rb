@@ -32,7 +32,7 @@ require "spec_helper"
 RSpec.describe WorkPackages::Progress::WorkBased::ModalBodyComponent, "with read only remaining work", type: :component do
   let(:remaining_work_read_only) { true }
   let(:project) do
-    create(:project, logged_time_reduces_remaining_work: "always", remaining_work_read_only:)
+    create(:project, :logged_time_always_reduces_remaining_work, remaining_work_read_only:)
   end
   let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages edit_work_packages] }) }
   let(:work_package) { create(:work_package, project:, estimated_hours: 5.0, remaining_hours: 3.0, done_ratio: 40) }

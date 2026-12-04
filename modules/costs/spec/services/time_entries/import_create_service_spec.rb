@@ -44,7 +44,7 @@ RSpec.describe TimeEntries::ImportCreateService do
   end
 
   context "when logged time reduces remaining work in the project" do
-    let(:project) { create(:project, logged_time_reduces_remaining_work: true) }
+    let(:project) { create(:project, :logged_time_always_reduces_remaining_work) }
     let(:work_package) { create(:work_package, project:, estimated_hours: 5.0, remaining_hours: 5.0) }
 
     it "keeps the remaining work of the work package" do
