@@ -46,7 +46,7 @@ import { ConfigurationService } from 'core-app/core/config/configuration.service
 import { CurrentUserService } from 'core-app/core/current-user/current-user.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { ApiV3QueriesPaths } from 'core-app/core/apiv3/endpoints/queries/apiv3-queries-paths';
-import { ApiV3QueryPaths } from 'core-app/core/apiv3/endpoints/queries/apiv3-query-paths';
+import { ApiV3QueryPaths, default_excludes } from 'core-app/core/apiv3/endpoints/queries/apiv3-query-paths';
 import { PaginationService } from 'core-app/shared/components/table-pagination/pagination-service';
 import { ErrorResource } from 'core-app/features/hal/resources/error-resource';
 import { QueryFormResource } from 'core-app/features/hal/resources/query-form-resource';
@@ -126,7 +126,7 @@ export class WorkPackagesListService {
       .apiV3Service
       .queries
       .find(
-        {...queryData, exclude: ['results/elements/@formattable', 'results/elements/has_project_attributes'].join(',')},
+        {...queryData, exclude: default_excludes.join(',')},
         queryParams.query_id, projectIdentifier
       );
 
