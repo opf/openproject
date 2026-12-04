@@ -1091,6 +1091,7 @@ Rails.application.routes.draw do
                 param: :key, only: [] do
         member do
           put :drop
+          get :move_dialog
         end
       end
 
