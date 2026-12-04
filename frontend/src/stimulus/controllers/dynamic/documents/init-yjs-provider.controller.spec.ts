@@ -250,6 +250,20 @@ describe('InitYjsProviderController', () => {
         });
       });
 
+      describe('with every edit sent but the connection lost', () => {
+        beforeEach(() => {
+          markSynced();
+          provider.configuration.websocketProvider.status = WebSocketStatus.Disconnected;
+        });
+
+        it('keeps the offline copy', async () => {
+          await leave();
+
+          expect(cache.close).toHaveBeenCalledOnce();
+          expect(cache.evictNow).not.toHaveBeenCalled();
+        });
+      });
+
       describe('after the session ended', () => {
         beforeEach(async () => {
           vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
