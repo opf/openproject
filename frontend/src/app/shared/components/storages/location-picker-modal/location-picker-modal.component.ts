@@ -26,6 +26,7 @@
 //++
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
@@ -43,11 +44,20 @@ import {
 } from 'core-app/shared/components/storages/file-picker-base-modal/file-picker-base-modal.component';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { IconModule } from 'core-app/shared/components/icon/icon.module';
+import { OpSpotModule } from 'core-app/spot/spot.module';
+import {
+  StorageFileListItemComponent,
+} from 'core-app/shared/components/storages/storage-file-list-item/storage-file-list-item.component';
+import {
+  LoadingFileListComponent,
+} from 'core-app/shared/components/storages/loading-file-list/loading-file-list.component';
 
 @Component({
   templateUrl: 'location-picker-modal.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule, IconModule, OpSpotModule, StorageFileListItemComponent, LoadingFileListComponent],
 })
 export class LocationPickerModalComponent extends FilePickerBaseModalComponent {
   private readonly i18n = inject(I18nService);

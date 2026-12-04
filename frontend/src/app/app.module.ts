@@ -38,7 +38,6 @@ import { OpSharedModule } from 'core-app/shared/shared.module';
 import { OpSpotModule } from 'core-app/spot/spot.module';
 import { OpDragScrollDirective } from 'core-app/shared/directives/op-drag-scroll/op-drag-scroll.directive';
 import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
-import { OpenprojectBoardsModule } from 'core-app/features/boards/openproject-boards.module';
 import { OpenprojectBimModule } from 'core-app/features/bim/openproject-bim.module';
 import { OpenprojectAttachmentsModule } from 'core-app/shared/components/attachments/openproject-attachments.module';
 import { OpenprojectEditorModule } from 'core-app/shared/components/editor/openproject-editor.module';
@@ -49,7 +48,6 @@ import { OpenprojectGlobalSearchModule } from 'core-app/core/global_search/openp
 import {
   OpenprojectWorkPackageGraphsModule,
 } from 'core-app/shared/components/work-package-graphs/openproject-work-package-graphs.module';
-import { OpenprojectMyPageModule } from 'core-app/features/my-page/openproject-my-page.module';
 import { KeyboardShortcutService } from 'core-app/shared/directives/a11y/keyboard-shortcut.service';
 import { CopyToClipboardService } from 'core-app/shared/components/copy-to-clipboard/copy-to-clipboard.service';
 import {
@@ -84,7 +82,7 @@ import { OpUploadService } from 'core-app/core/upload/upload.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { FogUploadService } from 'core-app/core/upload/fog-upload.service';
 import { LocalUploadService } from 'core-app/core/upload/local-upload.service';
-import { registerCustomElement } from 'core-app/shared/helpers/angular/custom-elements.helper';
+import { registerCustomElementsOnDemand, registerLazyCustomElementsOnDemand } from 'core-app/shared/helpers/angular/custom-elements.helper';
 import {
   EmbeddedTablesMacroComponent,
 } from 'core-app/features/work-packages/components/wp-table/embedded/embedded-tables-macro.component';
@@ -144,16 +142,11 @@ import {
 import {
   WorkPackageSplitCreateEntryComponent,
 } from 'core-app/features/work-packages/routing/wp-split-create/wp-split-create-entry.component';
-import {
-  BoardEntryComponent,
-} from 'core-app/features/boards/board/board-partitioned-page/board-entry.component';
 import { CalendarEntryComponent } from 'core-app/features/calendar/calendar-entry.component';
 import { IfcViewerEntryComponent } from 'core-app/features/bim/ifc_models/pages/viewer/ifc-viewer-entry.component';
 import {
   BcfContentRightEntryComponent,
 } from 'core-app/features/bim/ifc_models/bcf/split/right/bcf-content-right-entry.component';
-import { TeamPlannerEntryComponent } from 'core-app/features/team-planner/team-planner/team-planner-entry.component';
-import { TeamPlannerModule } from 'core-app/features/team-planner/team-planner/team-planner.module';
 import {
   StorageLoginButtonComponent,
 } from 'core-app/shared/components/storages/storage-login-button/storage-login-button.component';
@@ -207,17 +200,6 @@ import { WorkPackageFullCopyEntryComponent } from 'core-app/features/work-packag
 import { WorkPackageFullCreateEntryComponent } from 'core-app/features/work-packages/routing/wp-full-create/wp-full-create-entry.component';
 import { WorkPackageFullViewEntryComponent } from 'core-app/features/work-packages/routing/wp-full-view/wp-full-view-entry.component';
 import { WorkPackageViewPageEntryComponent } from 'core-app/features/work-packages/routing/wp-view-page/wp-view-page-entry.component';
-import { MyPageComponent } from './features/my-page/my-page.component';
-import { DashboardComponent } from './features/overview/dashboard.component';
-import { BurndownChartComponent } from './features/backlogs/burndown-chart.component';
-import { BurnupChartComponent } from './features/backlogs/burnup-chart.component';
-import { CreatedResolvedComponent } from './features/backlogs/created-resolved-chart.component';
-import { VelocityChartComponent } from './features/backlogs/velocity-chart.component';
-import { SprintWorkPackageGraphComponent } from './features/backlogs/sprint-work-package-graph.component';
-import { BudgetByCostTypeComponent } from './shared/components/budget-graphs/overview/budget-by-cost-type.component';
-import { ActualCostsComponent } from './shared/components/budget-graphs/overview/actual-costs.component';
-import { ProjectTimelineGraphComponent } from './shared/components/project-timeline-graph/project-timeline-graph.component';
-
 export function initializeServices(injector:Injector) {
   return () => {
     const topMenuService = injector.get(TopMenuService);
@@ -293,9 +275,6 @@ export function initializeServices(injector:Injector) {
     // Work packages
     OpenprojectWorkPackagesModule,
 
-    // Boards
-    OpenprojectBoardsModule,
-
     // BIM/BCF
     OpenprojectBimModule,
 
@@ -303,11 +282,6 @@ export function initializeServices(injector:Injector) {
     OpenprojectWorkPackageGraphsModule,
     // Calendar module
     OpenprojectCalendarModule,
-    // Team Planner module
-    TeamPlannerModule,
-
-    // MyPage
-    OpenprojectMyPageModule,
 
     // Global Search
     OpenprojectGlobalSearchModule,
@@ -372,70 +346,79 @@ export class OpenProjectModule implements DoBootstrap {
   }
 
   private registerCustomElements(injector:Injector) {
-    registerCustomElement('opce-macro-embedded-table', EmbeddedTablesMacroComponent, { injector });
-    registerCustomElement('opce-embedded-work-package-table', WorkPackageEmbeddedTableEntryComponent, { injector });
-    registerCustomElement('opce-principal', OpPrincipalComponent, { injector });
-    registerCustomElement('opce-basic-single-date-picker', OpBasicSingleDatePickerComponent, { injector });
-    registerCustomElement('opce-basic-single-datetime-picker', OpBasicSingleDatetimePickerComponent, { injector });
-    registerCustomElement('opce-range-date-picker', OpBasicRangeDatePickerComponent, { injector });
-    registerCustomElement('opce-global-search', GlobalSearchInputComponent, { injector });
-    registerCustomElement('opce-autocompleter', OpAutocompleterComponent, { injector });
-    registerCustomElement('opce-project-autocompleter', ProjectAutocompleterComponent, { injector });
-    registerCustomElement('opce-members-autocompleter', MembersAutocompleterComponent, { injector });
-    registerCustomElement('opce-user-autocompleter', UserAutocompleterComponent, { injector });
-    registerCustomElement('opce-resource-allocation-autocompleter', ResourceAllocationAutocompleterComponent, { injector });
-    registerCustomElement('opce-meeting-autocompleter', MeetingAutocompleterComponent, { injector });
-    registerCustomElement('opce-time-entries-work-package-autocompleter', TimeEntriesWorkPackageAutocompleterComponent, { injector });
-    registerCustomElement('opce-macro-attribute-value', AttributeValueMacroComponent, { injector });
-    registerCustomElement('opce-macro-attribute-label', AttributeLabelMacroComponent, { injector });
-    registerCustomElement('opce-macro-wp-quickinfo', WorkPackageQuickinfoMacroComponent, { injector });
-    registerCustomElement('opce-ckeditor-augmented-textarea', CkeditorAugmentedTextareaComponent, { injector });
-    registerCustomElement('opce-draggable-autocompleter', DraggableAutocompleteComponent, { injector });
-    registerCustomElement('opce-static-attribute-help-text', StaticAttributeHelpTextComponent, { injector });
-    registerCustomElement('opce-exclusion-info', OpExclusionInfoComponent, { injector });
-    registerCustomElement('opce-attachments', OpAttachmentsComponent, { injector });
-    registerCustomElement('opce-storage-login-button', StorageLoginButtonComponent, { injector });
-    registerCustomElement('opce-custom-modal-overlay', OpCustomModalOverlayComponent, { injector });
+    registerCustomElementsOnDemand(
+      [
+      { name: 'opce-macro-embedded-table', component: EmbeddedTablesMacroComponent },
+      { name: 'opce-embedded-work-package-table', component: WorkPackageEmbeddedTableEntryComponent },
+      { name: 'opce-principal', component: OpPrincipalComponent },
+      { name: 'opce-basic-single-date-picker', component: OpBasicSingleDatePickerComponent },
+      { name: 'opce-basic-single-datetime-picker', component: OpBasicSingleDatetimePickerComponent },
+      { name: 'opce-range-date-picker', component: OpBasicRangeDatePickerComponent },
+      { name: 'opce-global-search', component: GlobalSearchInputComponent },
+      { name: 'opce-autocompleter', component: OpAutocompleterComponent },
+      { name: 'opce-project-autocompleter', component: ProjectAutocompleterComponent },
+      { name: 'opce-members-autocompleter', component: MembersAutocompleterComponent },
+      { name: 'opce-user-autocompleter', component: UserAutocompleterComponent },
+      { name: 'opce-resource-allocation-autocompleter', component: ResourceAllocationAutocompleterComponent },
+      { name: 'opce-meeting-autocompleter', component: MeetingAutocompleterComponent },
+      { name: 'opce-time-entries-work-package-autocompleter', component: TimeEntriesWorkPackageAutocompleterComponent },
+      { name: 'opce-macro-attribute-value', component: AttributeValueMacroComponent },
+      { name: 'opce-macro-attribute-label', component: AttributeLabelMacroComponent },
+      { name: 'opce-macro-wp-quickinfo', component: WorkPackageQuickinfoMacroComponent },
+      { name: 'opce-ckeditor-augmented-textarea', component: CkeditorAugmentedTextareaComponent },
+      { name: 'opce-draggable-autocompleter', component: DraggableAutocompleteComponent },
+      { name: 'opce-static-attribute-help-text', component: StaticAttributeHelpTextComponent },
+      { name: 'opce-exclusion-info', component: OpExclusionInfoComponent },
+      { name: 'opce-attachments', component: OpAttachmentsComponent },
+      { name: 'opce-storage-login-button', component: StorageLoginButtonComponent },
+      { name: 'opce-custom-modal-overlay', component: OpCustomModalOverlayComponent },
+      { name: 'opce-notification-center', component: InAppNotificationCenterComponent },
+      { name: 'opce-wp-split-view', component: WorkPackageSplitViewEntryComponent },
+      { name: 'opce-wp-split-create', component: WorkPackageSplitCreateEntryComponent },
+      { name: 'opce-ifc-viewer-view', component: IfcViewerEntryComponent },
+      { name: 'opce-bcf-content-right', component: BcfContentRightEntryComponent },
+      { name: 'opce-calendar-view', component: CalendarEntryComponent },
+      { name: 'opce-wp-full-view', component: WorkPackageFullViewEntryComponent },
+      { name: 'opce-work-packages-view', component: WorkPackageViewPageEntryComponent },
+      { name: 'opce-wp-full-create', component: WorkPackageFullCreateEntryComponent },
+      { name: 'opce-wp-full-copy', component: WorkPackageFullCopyEntryComponent },
+      { name: 'opce-remote-field-updater', component: RemoteFieldUpdaterComponent },
+      { name: 'opce-wp-date-picker-instance', component: OpWpDatePickerInstanceComponent },
+      { name: 'opce-spot-drop-modal-portal', component: SpotDropModalPortalComponent },
+      { name: 'opce-spot-switch', component: SpotSwitchComponent },
+      { name: 'opce-modal-overlay', component: OpModalOverlayComponent },
+      { name: 'opce-in-app-notification-bell', component: InAppNotificationBellComponent },
+      { name: 'opce-editable-query-props', component: EditableQueryPropsComponent },
+      { name: 'opce-time-entry-trigger-actions', component: TriggerActionsEntryComponent },
+      { name: 'opce-wp-overview-graph', component: WorkPackageOverviewGraphComponent },
+      { name: 'opce-non-working-days-list', component: OpNonWorkingDaysListComponent },
+      { name: 'opce-main-menu-resizer', component: MainMenuResizerComponent },
+      { name: 'opce-persistent-toggle', component: PersistentToggleComponent },
+      { name: 'opce-toasts-container', component: ToastsContainerComponent },
+      { name: 'opce-global-search-work-packages', component: GlobalSearchWorkPackagesComponent },
+      { name: 'opce-custom-date-action-admin', component: CustomDateActionAdminComponent },
+      { name: 'opce-zen-mode-toggle-button', component: ZenModeButtonComponent },
+      { name: 'opce-colors-autocompleter', component: ColorsAutocompleterComponent },
+      ],
+      injector,
+    );
 
-    registerCustomElement('opce-notification-center', InAppNotificationCenterComponent, { injector });
-    registerCustomElement('opce-wp-split-view', WorkPackageSplitViewEntryComponent, { injector });
-    registerCustomElement('opce-wp-split-create', WorkPackageSplitCreateEntryComponent, { injector });
-    registerCustomElement('opce-board-view', BoardEntryComponent, { injector });
-    registerCustomElement('opce-ifc-viewer-view', IfcViewerEntryComponent, { injector });
-    registerCustomElement('opce-bcf-content-right', BcfContentRightEntryComponent, { injector });
-    registerCustomElement('opce-calendar-view', CalendarEntryComponent, { injector });
-    registerCustomElement('opce-team-planner-view', TeamPlannerEntryComponent, { injector });
-    registerCustomElement('opce-wp-full-view', WorkPackageFullViewEntryComponent, { injector });
-    registerCustomElement('opce-work-packages-view', WorkPackageViewPageEntryComponent, { injector });
-    registerCustomElement('opce-wp-full-create', WorkPackageFullCreateEntryComponent, { injector });
-    registerCustomElement('opce-wp-full-copy', WorkPackageFullCopyEntryComponent, { injector });
-    registerCustomElement('opce-remote-field-updater', RemoteFieldUpdaterComponent, { injector });
-    registerCustomElement('opce-wp-date-picker-instance', OpWpDatePickerInstanceComponent, { injector });
-    registerCustomElement('opce-spot-drop-modal-portal', SpotDropModalPortalComponent, { injector });
-    registerCustomElement('opce-spot-switch', SpotSwitchComponent, { injector });
-    registerCustomElement('opce-modal-overlay', OpModalOverlayComponent, { injector });
-    registerCustomElement('opce-in-app-notification-bell', InAppNotificationBellComponent, { injector });
-    registerCustomElement('opce-editable-query-props', EditableQueryPropsComponent, { injector });
-    registerCustomElement('opce-time-entry-trigger-actions', TriggerActionsEntryComponent, { injector });
-    registerCustomElement('opce-wp-overview-graph', WorkPackageOverviewGraphComponent, { injector });
-    registerCustomElement('opce-non-working-days-list', OpNonWorkingDaysListComponent, { injector });
-    registerCustomElement('opce-main-menu-resizer', MainMenuResizerComponent, { injector });
-    registerCustomElement('opce-persistent-toggle', PersistentToggleComponent, { injector });
-    registerCustomElement('opce-toasts-container', ToastsContainerComponent, { injector });
-    registerCustomElement('opce-global-search-work-packages', GlobalSearchWorkPackagesComponent, { injector });
-    registerCustomElement('opce-custom-date-action-admin', CustomDateActionAdminComponent, { injector });
-    registerCustomElement('opce-zen-mode-toggle-button', ZenModeButtonComponent, { injector });
-    registerCustomElement('opce-colors-autocompleter', ColorsAutocompleterComponent, { injector });
-
-    registerCustomElement('opce-my-page', MyPageComponent, { injector });
-    registerCustomElement('opce-dashboard', DashboardComponent, { injector });
-    registerCustomElement('opce-burndown-chart', BurndownChartComponent, { injector });
-    registerCustomElement('opce-burnup-chart', BurnupChartComponent, { injector });
-    registerCustomElement('opce-created-resolved-chart', CreatedResolvedComponent, { injector });
-    registerCustomElement('opce-velocity-chart', VelocityChartComponent, { injector });
-    registerCustomElement('opce-sprint-work-package-graph', SprintWorkPackageGraphComponent, { injector });
-    registerCustomElement('opce-budget-by-cost-type', BudgetByCostTypeComponent, { injector });
-    registerCustomElement('opce-actual-costs', ActualCostsComponent, { injector });
-    registerCustomElement('opce-project-timeline-graph', ProjectTimelineGraphComponent, { injector });
+    registerLazyCustomElementsOnDemand(
+      [
+        { name: 'opce-board-view', loadComponent: () => import('core-app/features/boards/board/board-partitioned-page/board-entry.component').then((m) => m.BoardEntryComponent) },
+        { name: 'opce-team-planner-view', loadComponent: () => import('core-app/features/team-planner/team-planner/team-planner-entry.component').then((m) => m.TeamPlannerEntryComponent) },
+        { name: 'opce-my-page', loadComponent: () => import('core-app/features/my-page/my-page.component').then((m) => m.MyPageComponent) },
+        { name: 'opce-dashboard', loadComponent: () => import('core-app/features/overview/dashboard.component').then((m) => m.DashboardComponent) },
+        { name: 'opce-burndown-chart', loadComponent: () => import('core-app/features/backlogs/burndown-chart.component').then((m) => m.BurndownChartComponent) },
+        { name: 'opce-burnup-chart', loadComponent: () => import('core-app/features/backlogs/burnup-chart.component').then((m) => m.BurnupChartComponent) },
+        { name: 'opce-created-resolved-chart', loadComponent: () => import('core-app/features/backlogs/created-resolved-chart.component').then((m) => m.CreatedResolvedComponent) },
+        { name: 'opce-velocity-chart', loadComponent: () => import('core-app/features/backlogs/velocity-chart.component').then((m) => m.VelocityChartComponent) },
+        { name: 'opce-sprint-work-package-graph', loadComponent: () => import('core-app/features/backlogs/sprint-work-package-graph.component').then((m) => m.SprintWorkPackageGraphComponent) },
+        { name: 'opce-budget-by-cost-type', loadComponent: () => import('core-app/shared/components/budget-graphs/overview/budget-by-cost-type.component').then((m) => m.BudgetByCostTypeComponent) },
+        { name: 'opce-actual-costs', loadComponent: () => import('core-app/shared/components/budget-graphs/overview/actual-costs.component').then((m) => m.ActualCostsComponent) },
+        { name: 'opce-project-timeline-graph', loadComponent: () => import('core-app/shared/components/project-timeline-graph/project-timeline-graph.component').then((m) => m.ProjectTimelineGraphComponent) },
+      ],
+      injector,
+    );
   }
 }

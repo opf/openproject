@@ -30,19 +30,26 @@ import {
   Component,
   Input,
 } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 import { PrincipalLike } from 'core-app/shared/components/principal/principal-types';
 import {
   StorageFileListItem,
 } from 'core-app/shared/components/storages/storage-file-list-item/storage-file-list-item';
 import SpotDropAlignmentOption from 'core-app/spot/drop-alignment-options';
+import { IconModule } from 'core-app/shared/components/icon/icon.module';
+import { OpSpotModule } from 'core-app/spot/spot.module';
+import {
+  OpenprojectPrincipalRenderingModule,
+} from 'core-app/shared/components/principal/principal-rendering.module';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: '[op-storage-file-list-item]',
   templateUrl: './storage-file-list-item.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  standalone: true,
+  imports: [CommonModule, IconModule, OpSpotModule, OpenprojectPrincipalRenderingModule],
 })
 export class StorageFileListItemComponent {
   @Input() public content:StorageFileListItem;

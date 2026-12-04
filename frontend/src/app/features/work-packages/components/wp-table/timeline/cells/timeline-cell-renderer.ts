@@ -103,9 +103,7 @@ export class TimelineCellRenderer {
     this.ganttChartRowHeight = +getCSSVariable('--table-timeline--row-height').replace('px', '');
   }
 
-  public get type():string {
-    return 'bar';
-  }
+  public readonly type:string = 'bar';
 
   public canMoveDates(wp:WorkPackageResource):boolean {
     const schema = this.schemaCache().of(wp);
@@ -605,7 +603,7 @@ export class TimelineCellRenderer {
       const previousChildrenDurationBar = row.querySelector('.children-duration-bar');
       const childrenDurationBar = document.createElement('div');
       const childrenDurationHoverContainer = document.createElement('div');
-      const visibleChildren = document.querySelectorAll(`.wp-timeline-cell.__hierarchy-group-${wp.id}:not([class*='__collapsed-group'])`).length || 0;
+      const visibleChildren = this.workPackageTimeline.timelineBody.querySelectorAll(`.wp-timeline-cell.__hierarchy-group-${wp.id}:not([class*='__collapsed-group'])`).length || 0;
 
       childrenDurationBar.classList.add('children-duration-bar', '-clamp-style');
       childrenDurationBar.title = this.text.label_children_derived_duration;
@@ -651,54 +649,90 @@ export class TimelineCellRenderer {
     // package's bar/marker, so an unscoped `.baseline-bar` lookup here would find and
     // clobber a sibling work package's element instead of this renderer's own.
     const owner = `[data-work-package-id="${CSS.escape(renderInfo.workPackage.id!)}"]`;
-    const previousBaselineBar = row.querySelector<HTMLElement>(`.baseline-bar${owner}`);
-    const previousConnector = row.querySelector<HTMLElement>(`.baseline-connector${owner}`);
     const dates = this.wpTableBaseline().isActive() ? this.getBaselineDates(renderInfo) : null;
 
-    if (previousBaselineBar) {
-      this.removeBaselineTooltip(previousBaselineBar);
-      previousBaselineBar.remove();
-    }
-
-    if (previousConnector) {
-      previousConnector.remove();
-    }
-
+    // Nothing changed since the baseline - a bar identical to the current one would just be
+    // visual noise, so skip it the same way as when there is no baseline data at all.
     if (!dates || (dates.start.isSame(currentStart, 'day') && dates.due.isSame(currentDue, 'day'))) {
+      // Skip the cleanup lookup for the common case (baseline never active for this row);
+      // the flag is only set once a baseline bar has actually been attached for this element.
+      if (element.dataset.baselineSignature) {
+        this.clearBaselineBar(row, owner);
+        delete element.dataset.baselineSignature;
+      }
       return;
     }
 
     let { start, due } = dates;
-    const baselineBar = document.createElement('div');
-    baselineBar.classList.add('baseline-bar');
-    baselineBar.dataset.workPackageId = renderInfo.workPackage.id!;
-    if (this.type === 'milestone') {
-      baselineBar.classList.add('milestone');
-    }
+    let gradientStyle:string|null = null;
 
     // Only a start date, fade the bar out to the right, same as the current bar.
     if (Number.isNaN(due.valueOf()) && !Number.isNaN(start.valueOf())) {
       due = moment();
-      baselineBar.setAttribute('style', 'background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, var(--body-background) 100%) !important');
+      gradientStyle = 'background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, var(--body-background) 100%) !important';
     }
 
     // Only a due date, fade the bar out to the left, same as the current bar.
     if (Number.isNaN(start.valueOf()) && !Number.isNaN(due.valueOf())) {
       start = due.clone();
-      baselineBar.setAttribute('style', 'background-image: linear-gradient(90deg, var(--body-background) 0%, rgba(255,255,255,0) 80%) !important');
+      gradientStyle = 'background-image: linear-gradient(90deg, var(--body-background) 0%, rgba(255,255,255,0) 80%) !important';
+    }
+
+    // Rebuilding the bar also tears down and recreates the tooltip's `<tool-tip>` custom
+    // element, so skip it entirely when nothing that affects shape, gradient, tooltip text
+    // or connector placement has changed since the last render — only its pixel position
+    // (which also depends on the current zoom level) still needs refreshing every time. The
+    // signature lives on this work package's own element, not the row, since a grouped row
+    // can hold more than one work package's bar.
+    const signature = `${start.valueOf()}|${due.valueOf()}|${currentStart.valueOf()}|${currentDue.valueOf()}`;
+    let baselineBar = element.dataset.baselineSignature ? row.querySelector<HTMLElement>(`.baseline-bar${owner}`) : null;
+
+    if (!baselineBar || element.dataset.baselineSignature !== signature) {
+      if (element.dataset.baselineSignature) {
+        this.clearBaselineBar(row, owner);
+      }
+
+      baselineBar = document.createElement('div');
+      baselineBar.classList.add('baseline-bar');
+      baselineBar.dataset.workPackageId = renderInfo.workPackage.id!;
+      if (this.type === 'milestone') {
+        baselineBar.classList.add('milestone');
+      }
+      if (gradientStyle) {
+        baselineBar.setAttribute('style', gradientStyle);
+      }
+
+      row.insertBefore(withTooltip(baselineBar, this.baselineTooltip(dates.start, dates.due), 'description'), element);
+      element.dataset.baselineSignature = signature;
     }
 
     this.positionBaselineElement(baselineBar, renderInfo, start, due);
 
-    row.insertBefore(withTooltip(baselineBar, this.baselineTooltip(dates.start, dates.due), 'description'), element);
-
+    // The connector's pixel position depends on the current zoom level, not just
+    // the dates, so unlike the bar/tooltip above it must be (re)positioned on
+    // every render pass, regardless of whether the signature changed.
     if (due.isBefore(currentStart, 'day')) {
       // Baseline lies fully in the past, connect its end to the current bar's start
-      this.renderBaselineConnector(renderInfo, row, due, currentStart);
+      this.renderBaselineConnector(renderInfo, row, due, currentStart, owner);
     } else if (currentDue.isBefore(start, 'day')) {
       // Baseline lies fully in the future, connect the current bar's end to its start
-      this.renderBaselineConnector(renderInfo, row, currentDue, start);
+      this.renderBaselineConnector(renderInfo, row, currentDue, start, owner);
+    } else {
+      row.querySelector(`.baseline-connector${owner}`)?.remove();
     }
+  }
+
+  /**
+   * Remove a baseline bar (and its tooltip) and connector previously attached to this row for
+   * this specific work package, if any - scoped since a grouped row can hold more than one.
+   */
+  protected clearBaselineBar(row:HTMLElement, owner:string) {
+    const previousBaselineBar = row.querySelector<HTMLElement>(`.baseline-bar${owner}`);
+    if (previousBaselineBar) {
+      this.removeBaselineTooltip(previousBaselineBar);
+      previousBaselineBar.remove();
+    }
+    row.querySelector(`.baseline-connector${owner}`)?.remove();
   }
 
   /**
@@ -706,22 +740,26 @@ export class TimelineCellRenderer {
    * the start of another (`to`), used when the baseline bar and the current bar
    * do not overlap.
    */
-  protected renderBaselineConnector(renderInfo:RenderInfo, row:HTMLElement, from:Moment, to:Moment) {
+  protected renderBaselineConnector(renderInfo:RenderInfo, row:HTMLElement, from:Moment, to:Moment, owner:string) {
     const { viewParams } = renderInfo;
     const left = calculatePositionValueForDayCountingPx(viewParams, from.clone().add(1, 'day').diff(viewParams.dateDisplayStart, 'days'));
     const right = calculatePositionValueForDayCountingPx(viewParams, to.diff(viewParams.dateDisplayStart, 'days'));
 
     if (right <= left) {
+      row.querySelector(`.baseline-connector${owner}`)?.remove();
       return;
     }
 
-    const connector = document.createElement('div');
-    connector.classList.add('baseline-connector');
-    connector.dataset.workPackageId = renderInfo.workPackage.id!;
+    let connector = row.querySelector<HTMLElement>(`.baseline-connector${owner}`);
+    if (!connector) {
+      connector = document.createElement('div');
+      connector.classList.add('baseline-connector');
+      connector.dataset.workPackageId = renderInfo.workPackage.id!;
+      row.appendChild(connector);
+    }
+
     connector.style.left = `${left}px`;
     connector.style.width = `${right - left}px`;
-
-    row.appendChild(connector);
   }
 
   protected updateLabels(activeDragNDrop:boolean,

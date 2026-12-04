@@ -39,31 +39,22 @@ import {
 import {
   StorageInformationComponent,
 } from 'core-app/shared/components/storages/storage-information/storage-information.component';
-import {
-  FilePickerModalComponent,
-} from 'core-app/shared/components/storages/file-picker-modal/file-picker-modal.component';
 import { OpSharedModule } from 'core-app/shared/shared.module';
 import { SortFilesPipe } from 'core-app/shared/components/storages/pipes/sort-files.pipe';
 import {
-  StorageFileListItemComponent,
-} from 'core-app/shared/components/storages/storage-file-list-item/storage-file-list-item.component';
-import {
-  LocationPickerModalComponent,
-} from 'core-app/shared/components/storages/location-picker-modal/location-picker-modal.component';
-import {
-  LoadingFileListComponent,
-} from 'core-app/shared/components/storages/loading-file-list/loading-file-list.component';
-import {
-  UploadConflictModalComponent,
-} from 'core-app/shared/components/storages/upload-conflict-modal/upload-conflict-modal.component';
-import {
   StorageInformationService,
 } from 'core-app/shared/components/storages/storage-information/storage-information.service';
+import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
 import {
   StorageLoginButtonComponent,
 } from 'core-app/shared/components/storages/storage-login-button/storage-login-button.component';
-import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
 
+// The three modal components (file picker, location picker, upload conflict), the file-list item
+// and the loading placeholder they use, are declared standalone instead and are no longer
+// declared here, so they are only loaded when actually needed (dynamically imported from
+// storage.component.ts and project-storage-form.controller.ts for the modals) rather than always
+// loaded with this module. StorageLoginButtonComponent is also standalone, but stays imported
+// here since storage-information.html renders it declaratively.
 @NgModule({
   imports: [
     CommonModule,
@@ -71,18 +62,13 @@ import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.di
     OpSpotModule,
     OpSharedModule,
     OpTooltipDirective,
+    StorageLoginButtonComponent,
   ],
   declarations: [
     StorageComponent,
-    StorageLoginButtonComponent,
     FileLinkListItemComponent,
-    FilePickerModalComponent,
-    LocationPickerModalComponent,
-    LoadingFileListComponent,
     StorageInformationComponent,
-    StorageFileListItemComponent,
     SortFilesPipe,
-    UploadConflictModalComponent,
   ],
   exports: [
     StorageComponent,

@@ -40,12 +40,11 @@ import {
 
 import { IStorage } from 'core-app/core/state/storages/storage.model';
 import { IStorageFile } from 'core-app/core/state/storage-files/storage-file.model';
-import {
-  LocationPickerModalComponent,
-} from 'core-app/shared/components/storages/location-picker-modal/location-picker-modal.component';
 import { PortalOutletTarget } from 'core-app/shared/components/modal/portal-outlet-target.enum';
 import { storageConnected } from 'core-app/shared/components/storages/storages-constants.const';
 import { useAngularServices, type PickedServices, type ServiceKey } from 'core-stimulus/mixins/use-angular-services';
+
+const loadLocationPickerModal = () => import('core-app/shared/components/storages/location-picker-modal/location-picker-modal.component');
 
 export default class ProjectStorageFormController extends Controller {
   static services:ServiceKey[] = ['opModalService'];
@@ -108,9 +107,10 @@ export default class ProjectStorageFormController extends Controller {
     };
 
     const { opModalService } = await this.services;
-    opModalService
-      .show(LocationPickerModalComponent, 'global', locals, false, false, this.OutletTarget)
+    from(loadLocationPickerModal())
       .pipe(
+        switchMap(({ LocationPickerModalComponent }) => opModalService
+          .show(LocationPickerModalComponent, 'global', locals, false, false, this.OutletTarget)),
         switchMap((modal) => modal.closingEvent),
         filter((modal) => modal.submitted),
       )

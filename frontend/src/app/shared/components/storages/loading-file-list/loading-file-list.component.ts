@@ -31,11 +31,16 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 
+import {
+  OpenprojectContentLoaderModule,
+} from 'core-app/shared/components/op-content-loader/openproject-content-loader.module';
+
 @Component({
   templateUrl: './loading-file-list.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'op-loading-file-list',
   encapsulation: ViewEncapsulation.None,
-  standalone: false,
+  standalone: true,
+  imports: [OpenprojectContentLoaderModule],
 })
 export class LoadingFileListComponent { }

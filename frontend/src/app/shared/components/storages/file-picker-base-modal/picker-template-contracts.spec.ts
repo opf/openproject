@@ -25,9 +25,6 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ContentLoaderModule } from '@ngneat/content-loader';
-import { OpContentLoaderComponent } from 'core-app/shared/components/op-content-loader/op-content-loader.component';
-import { CommonModule } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
@@ -37,15 +34,9 @@ import { StorageFilesResourceService } from 'core-app/core/state/storage-files/s
 import { FileLinksResourceService } from 'core-app/core/state/file-links/file-links.service';
 import { IStorageFile } from 'core-app/core/state/storage-files/storage-file.model';
 import { OpModalLocalsToken } from 'core-app/shared/components/modal/modal.service';
-import { IconModule } from 'core-app/shared/components/icon/icon.module';
 import { ToastService } from 'core-app/shared/components/toaster/toast.service';
-import { SpotCheckboxComponent } from 'core-app/spot/components/checkbox/checkbox.component';
-import { SpotTooltipComponent } from 'core-app/spot/components/tooltip/tooltip.component';
-import { SpotBreadcrumbsComponent } from 'core-app/spot/components/breadcrumbs/breadcrumbs.component';
 import { FilePickerModalComponent } from '../file-picker-modal/file-picker-modal.component';
 import { LocationPickerModalComponent } from '../location-picker-modal/location-picker-modal.component';
-import { LoadingFileListComponent } from '../loading-file-list/loading-file-list.component';
-import { StorageFileListItemComponent } from '../storage-file-list-item/storage-file-list-item.component';
 import { SortFilesPipe } from '../pipes/sort-files.pipe';
 
 describe('Storage picker template contracts', () => {
@@ -59,9 +50,7 @@ describe('Storage picker template contracts', () => {
     const close = vi.fn();
     const reset = vi.fn();
     TestBed.configureTestingModule({
-      imports: [CommonModule, IconModule, ContentLoaderModule],
-      declarations: [OpContentLoaderComponent, FilePickerModalComponent, LocationPickerModalComponent, LoadingFileListComponent,
-        StorageFileListItemComponent, SpotCheckboxComponent, SpotTooltipComponent, SpotBreadcrumbsComponent],
+      imports: [FilePickerModalComponent, LocationPickerModalComponent],
       providers: [
         { provide: I18nService, useValue: { t: (key:string) => key } },
         { provide: TimezoneService, useValue: {} },

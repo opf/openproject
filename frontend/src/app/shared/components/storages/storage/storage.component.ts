@@ -29,6 +29,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Even
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   combineLatest,
+  from,
   Observable,
   of,
   throwError,
@@ -58,10 +59,10 @@ import {
   StorageInformationBox,
 } from 'core-app/shared/components/storages/storage-information/storage-information-box';
 import { OpModalService } from 'core-app/shared/components/modal/modal.service';
-import {
+import type {
   FilePickerModalComponent,
 } from 'core-app/shared/components/storages/file-picker-modal/file-picker-modal.component';
-import {
+import type {
   LocationPickerModalComponent,
 } from 'core-app/shared/components/storages/location-picker-modal/location-picker-modal.component';
 import { IToast, ToastService } from 'core-app/shared/components/toaster/toast.service';
@@ -72,7 +73,7 @@ import { IStorageFile } from 'core-app/core/state/storage-files/storage-file.mod
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
-import {
+import type {
   UploadConflictModalComponent,
 } from 'core-app/shared/components/storages/upload-conflict-modal/upload-conflict-modal.component';
 import { LocationData, UploadData } from 'core-app/shared/components/storages/storage/interfaces';
@@ -92,6 +93,10 @@ import {
   IHalErrorBase, v3ErrorIdentifierMissingEnterpriseToken,
 } from 'core-app/features/hal/resources/error-resource';
 import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
+
+const loadFilePickerModal = () => import('core-app/shared/components/storages/file-picker-modal/file-picker-modal.component');
+const loadLocationPickerModal = () => import('core-app/shared/components/storages/location-picker-modal/location-picker-modal.component');
+const loadUploadConflictModal = () => import('core-app/shared/components/storages/upload-conflict-modal/upload-conflict-modal.component');
 
 @Component({
   selector: 'op-storage',
@@ -308,7 +313,10 @@ export class StorageComponent extends UntilDestroyedMixin implements OnInit, OnD
           fileLinks,
         };
 
-        this.opModalService.show<FilePickerModalComponent>(FilePickerModalComponent, 'global', locals);
+        from(loadFilePickerModal())
+          .subscribe(({ FilePickerModalComponent }) => {
+            this.opModalService.show<FilePickerModalComponent>(FilePickerModalComponent, 'global', locals);
+          });
       });
   }
 
@@ -344,8 +352,9 @@ export class StorageComponent extends UntilDestroyedMixin implements OnInit, OnD
       storage,
     };
 
-    return this.opModalService.show<LocationPickerModalComponent>(LocationPickerModalComponent, 'global', locals)
+    return from(loadLocationPickerModal())
       .pipe(
+        switchMap(({ LocationPickerModalComponent }) => this.opModalService.show<LocationPickerModalComponent>(LocationPickerModalComponent, 'global', locals)),
         switchMap((modal) => modal.closingEvent),
         filter((modal) => modal.submitted),
         first(),
@@ -359,8 +368,9 @@ export class StorageComponent extends UntilDestroyedMixin implements OnInit, OnD
       return of({ file, location, overwrite: null });
     }
 
-    return this.opModalService.show<UploadConflictModalComponent>(UploadConflictModalComponent, 'global', { fileName: file.name })
+    return from(loadUploadConflictModal())
       .pipe(
+        switchMap(({ UploadConflictModalComponent }) => this.opModalService.show<UploadConflictModalComponent>(UploadConflictModalComponent, 'global', { fileName: file.name })),
         switchMap((modal) => modal.closingEvent),
         filter((modal) => modal.overwrite !== null),
         take(1),
