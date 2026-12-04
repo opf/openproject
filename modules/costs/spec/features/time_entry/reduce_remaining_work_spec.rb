@@ -34,11 +34,11 @@ RSpec.describe "Reducing remaining work when logging time", :js do
 
   shared_let(:ask_project) do
     create(:project_with_types,
-           logged_time_reduces_remaining_work: "ask",
-           time_entry_reduces_remaining_work_by_default: true)
+           :logged_time_asks_to_reduce_remaining_work,
+           :time_entries_reduce_remaining_work_by_default)
   end
   shared_let(:always_project) do
-    create(:project_with_types, logged_time_reduces_remaining_work: "always")
+    create(:project_with_types, :logged_time_always_reduces_remaining_work)
   end
 
   let!(:ask_work_package) do

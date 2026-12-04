@@ -70,9 +70,9 @@ RSpec.describe Projects::DefaultRemainingWorkSettings, type: :model do
   context "when copying a project that asks the user" do
     let(:source) do
       create(:project,
-             logged_time_reduces_remaining_work: "ask",
-             remaining_work_read_only: false,
-             time_entry_reduces_remaining_work_by_default: true)
+             :logged_time_asks_to_reduce_remaining_work,
+             :time_entries_reduce_remaining_work_by_default,
+             remaining_work_read_only: false)
     end
 
     subject(:project) do
