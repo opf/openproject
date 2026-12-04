@@ -664,7 +664,7 @@ export class TimelineCellRenderer {
       previousConnector.remove();
     }
 
-    if (!dates) {
+    if (!dates || (dates.start.isSame(currentStart, 'day') && dates.due.isSame(currentDue, 'day'))) {
       return;
     }
 

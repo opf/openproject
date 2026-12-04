@@ -379,6 +379,19 @@ describe('TimelineCellRenderer', () => {
       expect(mount.side.querySelector('.baseline-connector')).toBeNull();
     });
 
+    it('draws no baseline bar when the baseline dates are identical to the current dates', () => {
+      activateBaseline();
+
+      const renderInfo = baselineInfo({ startDate: '2026-11-02', dueDate: '2026-11-04' });
+      const element = renderer.render(renderInfo);
+      mount.side.appendChild(element);
+
+      renderer.update(element, null, renderInfo);
+
+      expect(mount.side.querySelector('.baseline-bar')).toBeNull();
+      expect(mount.side.querySelector('.baseline-connector')).toBeNull();
+    });
+
     it('draws no baseline bar when neither date is set, at the baseline nor now', () => {
       activateBaseline();
       const renderInfo = baselineInfo({}, { startDate: null, dueDate: null });

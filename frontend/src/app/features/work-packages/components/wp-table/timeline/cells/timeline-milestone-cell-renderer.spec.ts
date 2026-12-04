@@ -112,7 +112,7 @@ describe('TimelineMilestoneCellRenderer', () => {
     expect(connector.style.width).toBe(`${(34 - 20) * 30}px`);
   });
 
-  it('does not draw a connector when the baseline and current milestone fall on the same day', () => {
+  it('draws no baseline marker when the baseline and current milestone fall on the same day', () => {
     activateBaseline();
     const renderInfo = info({ date: '2026-11-04' });
     const element = renderer.render(renderInfo);
@@ -120,9 +120,7 @@ describe('TimelineMilestoneCellRenderer', () => {
 
     renderer.update(element, null, renderInfo);
 
-    const baselineBar = mount.side.querySelector<HTMLElement>('.baseline-bar');
-    expect(baselineBar).not.toBeNull();
-    expect(baselineBar).toHaveClass('milestone');
+    expect(mount.side.querySelector('.baseline-bar')).toBeNull();
     expect(mount.side.querySelector('.baseline-connector')).toBeNull();
   });
 
