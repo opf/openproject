@@ -83,12 +83,11 @@ module API
       end
 
       def enforce_oauth_scope
-        access_token = env[OpenProject::Authentication::Strategies::Warden::DoorkeeperOAuth::ACCESS_TOKEN_ENV_KEY]
-        return if access_token.nil?
-        return if access_token.includes_scope?(*accepted_oauth_scopes)
+        granted_scopes = env[OpenProject::Authentication::Strategies::Warden::DoorkeeperOAuth::GRANTED_SCOPES_ENV_KEY]
+        return if granted_scopes.nil?
+        return if granted_scopes.intersect?(accepted_oauth_scopes)
 
-        raise ::API::Errors::InsufficientScope.new(granted_scopes: access_token.scopes.to_a,
-                                                   accepted_scopes: accepted_oauth_scopes)
+        raise ::API::Errors::InsufficientScope.new(granted_scopes:, accepted_scopes: accepted_oauth_scopes)
       end
 
       def accepted_oauth_scopes
