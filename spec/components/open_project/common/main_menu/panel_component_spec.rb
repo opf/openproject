@@ -97,6 +97,14 @@ RSpec.describe OpenProject::Common::MainMenu::PanelComponent, type: :component d
     expect(link["accesskey"]).to be_nil
   end
 
+  context "with an English-only caption in another locale" do
+    around { |example| I18n.with_locale(:de) { example.run } }
+
+    it "marks the parent link as English" do
+      expect(rendered_component).to have_link("Gantt charts", href: "/gantt_target") { |link| link["lang"] == "en" }
+    end
+  end
+
   it "renders link children in a group named by a visually hidden parent caption heading" do
     expect(rendered_component).to have_selector(:role, "group", accessible_name: "Gantt charts", class: "op-sidebar-nav-list")
     expect(rendered_component).to have_no_element(:nav, visible: :all)

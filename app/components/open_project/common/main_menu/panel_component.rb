@@ -32,6 +32,7 @@ module OpenProject
     module MainMenu
       class PanelComponent < ApplicationComponent
         include Primer::ClassNameHelper
+        include AccessibilityHelper
 
         def initialize(entry:, project:, selected_item_id:, **system_arguments)
           super()

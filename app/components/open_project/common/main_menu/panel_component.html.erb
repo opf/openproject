@@ -16,6 +16,7 @@
     <%= render(
           Primer::Beta::Link.new(
             href: entry.href,
+            lang: menu_item_locale(node),
             font_weight: :bold,
             data: header_link_data,
             classes: "main-menu--parent-node ellipsis"
