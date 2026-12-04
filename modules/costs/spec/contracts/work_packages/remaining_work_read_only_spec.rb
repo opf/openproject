@@ -30,7 +30,7 @@
 require "spec_helper"
 
 RSpec.describe WorkPackages::RemainingWorkReadOnly, type: :model do
-  let(:logged_time_reduces_remaining_work) { true }
+  let(:logged_time_reduces_remaining_work) { "always" }
   let(:remaining_work_read_only) { true }
   let(:project) do
     create(:project, logged_time_reduces_remaining_work:, remaining_work_read_only:)
@@ -52,12 +52,21 @@ RSpec.describe WorkPackages::RemainingWorkReadOnly, type: :model do
       expect(contract.writable?(:estimated_hours)).to be(true)
     end
 
-    context "when logged time does not reduce remaining work" do
-      let(:logged_time_reduces_remaining_work) { false }
+    context "when logged time never reduces remaining work" do
+      let(:logged_time_reduces_remaining_work) { "never" }
 
       it "keeps remaining work and % complete writable" do
         expect(contract.writable?(:remaining_hours)).to be(true)
         expect(contract.writable?(:done_ratio)).to be(true)
+      end
+    end
+
+    context "when the user is asked whether logged time reduces remaining work" do
+      let(:logged_time_reduces_remaining_work) { "ask" }
+
+      it "makes remaining work and % complete read only" do
+        expect(contract.writable?(:remaining_hours)).to be(false)
+        expect(contract.writable?(:done_ratio)).to be(false)
       end
     end
 

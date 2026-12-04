@@ -37,12 +37,16 @@ RSpec.describe Projects::DefaultRemainingWorkSettings, type: :model do
       Projects::CreateService.new(user: admin).call(name: "New project", identifier: "new-project").result
     end
 
-    it "enables logged time reducing remaining work" do
-      expect(project.logged_time_reduces_remaining_work).to be(true)
+    it "always reduces remaining work by logged time" do
+      expect(project.logged_time_reduces_remaining_work).to eq("always")
     end
 
     it "makes remaining work read only" do
       expect(project.remaining_work_read_only).to be(true)
+    end
+
+    it "does not set the time entry default" do
+      expect(project.time_entry_reduces_remaining_work_by_default).to be_nil
     end
   end
 
@@ -52,20 +56,23 @@ RSpec.describe Projects::DefaultRemainingWorkSettings, type: :model do
         .new(user: admin)
         .call(name: "New project",
               identifier: "new-project",
-              logged_time_reduces_remaining_work: false,
+              logged_time_reduces_remaining_work: "never",
               remaining_work_read_only: false)
         .result
     end
 
     it "keeps the provided values" do
-      expect(project.logged_time_reduces_remaining_work).to be(false)
+      expect(project.logged_time_reduces_remaining_work).to eq("never")
       expect(project.remaining_work_read_only).to be(false)
     end
   end
 
-  context "when copying a project that has the settings disabled" do
+  context "when copying a project that asks the user" do
     let(:source) do
-      create(:project, logged_time_reduces_remaining_work: false, remaining_work_read_only: false)
+      create(:project,
+             logged_time_reduces_remaining_work: "ask",
+             remaining_work_read_only: false,
+             time_entry_reduces_remaining_work_by_default: true)
     end
 
     subject(:project) do
@@ -76,8 +83,9 @@ RSpec.describe Projects::DefaultRemainingWorkSettings, type: :model do
     end
 
     it "keeps the values of the source project" do
-      expect(project.logged_time_reduces_remaining_work).to be(false)
+      expect(project.logged_time_reduces_remaining_work).to eq("ask")
       expect(project.remaining_work_read_only).to be(false)
+      expect(project.time_entry_reduces_remaining_work_by_default).to be(true)
     end
   end
 

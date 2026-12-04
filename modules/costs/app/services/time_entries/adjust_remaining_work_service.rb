@@ -43,13 +43,25 @@ module TimeEntries
       if time_entry.destroyed?
         restore(entity)
       elsif time_entry.previously_new_record?
-        reduce(entity, restored_minutes: 0)
+        reduce_new_entry
       else
         readjust
       end
     end
 
     private
+
+    def reduce_new_entry
+      return ServiceResult.success if reduction_declined?
+
+      reduce(entity, restored_minutes: 0)
+    end
+
+    def reduction_declined?
+      project = time_entry.project
+
+      project.logged_time_reduces_remaining_work_ask? && !project.time_entry_reduces_remaining_work_by_default?
+    end
 
     def readjust
       return ServiceResult.success if previous_reduction.nil?
@@ -98,7 +110,7 @@ module TimeEntries
     def adjustable?(work_package)
       work_package.is_a?(WorkPackage) &&
         WorkPackage.work_based_mode? &&
-        work_package.project.logged_time_reduces_remaining_work?
+        !work_package.project.logged_time_reduces_remaining_work_never?
     end
 
     def previous_entity
