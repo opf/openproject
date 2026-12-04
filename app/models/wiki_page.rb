@@ -74,6 +74,11 @@ class WikiPage < ApplicationRecord
   before_save :update_redirects
   before_destroy :remove_redirects
 
+  # Used by API v3 payloads, which identify the target wiki through its project link.
+  def project_id=(project_id)
+    self.wiki = project_id && Wiki.find_by(project_id:)
+  end
+
   scope :main_pages, ->(wiki_id) {
     where(wiki_id:, parent_id: nil)
   }

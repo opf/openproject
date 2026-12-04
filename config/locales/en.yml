@@ -547,7 +547,9 @@ en:
       wiki_page:
         parent_title: "Parent page"
         redirect_existing_links: "Redirect existing links"
+        reassign_to: "Reassign child pages to"
         text: "Page content"
+        todo: "Child pages"
       work_package:
         ancestor: "Descendants of" # used for filtering of work packages that are descendants of a given work package
         begin_deletion: "Begin of the deletion"

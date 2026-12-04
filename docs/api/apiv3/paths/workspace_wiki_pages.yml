@@ -1,0 +1,20 @@
+# /api/v3/workspaces/{id}/wiki_pages
+---
+get:
+  summary: List wiki pages in a workspace
+  operationId: list_wiki_pages_in_a_workspace
+  tags:
+  - Wiki Pages
+  parameters:
+  - in: path
+    name: id
+    required: true
+    schema:
+      type: integer
+  responses:
+    '200':
+      description: OK
+      content:
+        application/hal+json:
+          schema:
+            "$ref": "../components/schemas/wiki_page_collection_model.yml"
