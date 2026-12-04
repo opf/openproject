@@ -58,10 +58,10 @@ describe('Main menu controller', () => {
     vi.restoreAllMocks();
   });
 
-  async function renderMenu({ rootHidden = false, sidebarClass = '' } = {}) {
+  async function renderMenu({ rootHidden = false, sidebarClass = '', withSidebar = true } = {}) {
     await ctx.mount(`
       <div data-controller="menus--main">
-        <div class="${sidebarClass}" data-menus--main-target="sidebar"></div>
+        ${withSidebar ? `<div class="${sidebarClass}" data-menus--main-target="sidebar"></div>` : ''}
         <div role="group" data-menus--main-target="root"${rootHidden ? ' hidden' : ''}>
           <ul>
             <li data-name="overview"><a href="/overview">Overview</a></li>
@@ -180,5 +180,16 @@ describe('Main menu controller', () => {
 
     expect(root()).not.toHaveAttribute('hidden');
     expect(sidebar()).not.toHaveClass('-hidden');
+  });
+
+  it('descends and ascends in a layout without a sidebar header', async () => {
+    await renderMenu({ withSidebar: false });
+
+    fireEvent.click(button('Open Work packages sub-menu'));
+    expect(panel('wp')).not.toHaveAttribute('hidden');
+
+    fireEvent.click(panel('wp').querySelector<HTMLElement>('[data-action~="menus--main#ascend"]')!);
+    expect(root()).not.toHaveAttribute('hidden');
+    expect(button('Open Work packages sub-menu')).toHaveFocus();
   });
 });
