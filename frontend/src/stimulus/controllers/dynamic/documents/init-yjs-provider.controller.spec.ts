@@ -200,64 +200,68 @@ describe('InitYjsProviderController', () => {
       await ctx.nextFrame();
     };
 
-    it('deletes the offline copy when leaving with every edit sent to the collaboration server', async () => {
-      markSynced();
+    describe('by navigating within the application', () => {
+      it('deletes the offline copy with every edit sent', async () => {
+        markSynced();
 
-      await leave();
+        await leave();
 
-      expect(cache.evictNow).toHaveBeenCalledOnce();
-      expect(cache.close).not.toHaveBeenCalled();
+        expect(cache.evictNow).toHaveBeenCalledOnce();
+        expect(cache.close).not.toHaveBeenCalled();
+      });
+
+      it('keeps the offline copy with unsent edits', async () => {
+        markSynced();
+        provider.incrementUnsyncedChanges();
+
+        await leave();
+
+        expect(cache.close).toHaveBeenCalledOnce();
+        expect(cache.evictNow).not.toHaveBeenCalled();
+      });
+
+      it('keeps the offline copy with no unsent edits before the provider has synced', async () => {
+        markSynced();
+        provider.isSynced = false;
+
+        await leave();
+
+        expect(cache.close).toHaveBeenCalledOnce();
+        expect(cache.evictNow).not.toHaveBeenCalled();
+      });
+
+      it('keeps the offline copy after the session ended', async () => {
+        vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
+        const requestToken = provider.configuration.token as () => Promise<string>;
+        await requestToken();
+        await expect(requestToken()).rejects.toMatchObject({ kind: 'session_ended' });
+        markSynced();
+
+        await leave();
+
+        expect(cache.close).toHaveBeenCalledOnce();
+        expect(cache.evictNow).not.toHaveBeenCalled();
+      });
     });
 
-    it('keeps the offline copy when leaving with unsent edits', async () => {
-      markSynced();
-      provider.incrementUnsyncedChanges();
+    describe('by closing, reloading or leaving the page', () => {
+      it('deletes the offline copy when the page enters the back/forward cache with every edit sent', () => {
+        markSynced();
 
-      await leave();
+        hidePage(true);
 
-      expect(cache.close).toHaveBeenCalledOnce();
-      expect(cache.evictNow).not.toHaveBeenCalled();
-    });
+        expect(cache.evictNow).toHaveBeenCalledOnce();
+      });
 
-    it('keeps the offline copy when leaving with no unsent edits before the provider has synced', async () => {
-      markSynced();
-      provider.isSynced = false;
+      it('deletes the offline copy once when the controller disconnects afterwards', async () => {
+        markSynced();
 
-      await leave();
+        hidePage();
+        await leave();
 
-      expect(cache.close).toHaveBeenCalledOnce();
-      expect(cache.evictNow).not.toHaveBeenCalled();
-    });
-
-    it('keeps the offline copy when leaving after the session ended', async () => {
-      vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
-      const requestToken = provider.configuration.token as () => Promise<string>;
-      await requestToken();
-      await expect(requestToken()).rejects.toMatchObject({ kind: 'session_ended' });
-      markSynced();
-
-      await leave();
-
-      expect(cache.close).toHaveBeenCalledOnce();
-      expect(cache.evictNow).not.toHaveBeenCalled();
-    });
-
-    it('deletes the offline copy when the page is put into the back/forward cache with every edit sent', () => {
-      markSynced();
-
-      hidePage(true);
-
-      expect(cache.evictNow).toHaveBeenCalledOnce();
-    });
-
-    it('deletes the offline copy once when the page is closed and the controller then disconnects', async () => {
-      markSynced();
-
-      hidePage();
-      await leave();
-
-      expect(cache.evictNow).toHaveBeenCalledOnce();
-      expect(cache.close).not.toHaveBeenCalled();
+        expect(cache.evictNow).toHaveBeenCalledOnce();
+        expect(cache.close).not.toHaveBeenCalled();
+      });
     });
 
     it('deletes nothing when the controller adopted a session started by another controller', async () => {
