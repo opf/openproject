@@ -33,4 +33,9 @@ FactoryBot.define do
     sequence(:name) { |i| "My provider ##{i}" }
     url { "https://gitlab.com" }
   end
+
+  factory :repository_github_provider, class: "Repositories::GithubProvider" do
+    sequence(:name) { |i| "My GitHub provider ##{i}" }
+    url { "https://github.com" }
+  end
 end

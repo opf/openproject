@@ -2,16 +2,21 @@
 en:
   activerecord:
     attributes:
+      repositories/github_provider:
+        url: GitHub URL
       repositories/gitlab_provider:
-        gitlab_user: Webhook user
         url: GitLab URL
-        webhook_secret: Webhook secret
       repositories/provider:
         created_at: Created
         name: Name
+        webhook_secret: Webhook secret
+        webhook_user: Webhook user
     errors:
       models: {}
     models:
+      repositories/github_provider:
+        one: GitHub provider
+        other: GitHub providers
       repositories/gitlab_provider:
         one: GitLab provider
         other: GitLab providers
@@ -61,20 +66,13 @@ en:
           edit: Edit provider configuration
           name_caption: Give the provider a name so that users can tell multiple providers apart.
           title: Provider configuration
-          url_caption: >-
-            The address of your GitLab instance, including the https://. Webhooks are accepted for all projects
-            below this address.
         webhook:
           description_configured: The webhook secret is configured.
           description_pending: >-
             No webhook secret is configured. Requests to the webhook are accepted without verification, which may
             allow unauthorized actors to forge events.
           edit: Show webhook configuration
-          form_description: >-
-            Create a webhook in your GitLab projects or groups with the following URL and secret token.
           regenerate_secret: Regenerate secret
-          secret: Secret token
-          secret_caption: Copy this value into the "Secret token" field of the GitLab webhook.
           title: Webhook configuration
           url: URL
           url_caption: Replace %{placeholder} with an API key of the webhook user.
@@ -111,6 +109,26 @@ en:
       copy_create_branch_command: Copy command to create a branch with empty commit
       create_branch_with_empty_commit: Create branch with empty commit
       title: Git quick snippets
+    github:
+      pull_request_comment:
+        closed: >-
+          **PR Closed:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) has been closed.
+        merged: >-
+          **PR Merged:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          has been merged by [%{merged_by}](%{merged_by_url}).
+        opened: >-
+          **PR Opened:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) has been opened.
+        ready_for_review: >-
+          **PR Ready for Review:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for
+          [%{repository}](%{repository_url}) authored by [%{author}](%{author_url}) has been marked as ready for review.
+        referenced: >-
+          **Referenced in PR:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) referenced this work package.
+        reopened: >-
+          **PR Reopened:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) has been reopened.
     gitlab:
       issue_closed_referenced_comment: >
         **Issue Closed:** Issue %{issue_number} [%{issue_title}](%{issue_url}) for [%{repository}](%{repository_url})
@@ -197,8 +215,23 @@ en:
       updated_at: Updated on %{date_time}.
       updated_by: Last updated by %{name}.
     provider_types:
+      github:
+        name: GitHub
+        url_caption: >-
+          The address of GitHub or of your GitHub Enterprise Server, including the https://. Webhooks are accepted
+          for all repositories below this address.
+        webhook_description: >-
+          Create a webhook in your GitHub repositories or organizations with the following payload URL and secret.
+          Choose "application/json" as content type and send the check run, issue comment and pull request events.
+        webhook_secret_caption: Copy this value into the "Secret" field of the GitHub webhook.
       gitlab:
         name: GitLab
+        url_caption: >-
+          The address of your GitLab instance, including the https://. Webhooks are accepted for all projects
+          below this address.
+        webhook_description: >-
+          Create a webhook in your GitLab projects or groups with the following URL and secret token.
+        webhook_secret_caption: Copy this value into the "Secret token" field of the GitLab webhook.
     work_package_tab_component:
       blank_slates:
         branches:

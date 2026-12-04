@@ -39,16 +39,38 @@ module Repositories
     has_many :pipelines, dependent: :destroy
     has_many :users, dependent: :destroy
 
+    store_attribute :options, :url, :string
+    store_attribute :options, :webhook_user_id, :integer
+
     validates :name, presence: true, uniqueness: true, length: { maximum: 255 }
 
     class << self
       def registry_prefix = raise SubclassResponsibilityError
       def icon = nil
+
+      def for_web_url(url)
+        all.find { UrlTools.same_base_path?(base: it.url, url: url) }
+      end
     end
 
-    def to_s = self.class.registry_prefix
+    # The webhook user is optional. Storing the key even for a blank user records that an admin chose
+    # not to restrict the user, which the setup wizard uses to tell a skipped step from a pending one.
+    def webhook_user_id=(value)
+      super
+      options["webhook_user_id"] = webhook_user_id
+    end
 
-    def registry_entry(registry_path) = Adapters::Registry["#{self.class.registry_prefix}.#{registry_path}"]
+    def webhook_user_configured? = options.key?("webhook_user_id")
+
+    def webhook_user
+      ::User.find_by(id: webhook_user_id) if webhook_user_id
+    end
+
+    delegate :registry_prefix, to: :class
+
+    def to_s = registry_prefix
+
+    def registry_entry(registry_path) = Adapters::Registry.resolve("#{registry_prefix}.#{registry_path}")
 
     def resolve(registry_path, **init_options) = registry_entry(registry_path).new(model: self, **init_options)
   end

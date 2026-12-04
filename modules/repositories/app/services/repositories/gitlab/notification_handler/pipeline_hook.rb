@@ -34,7 +34,7 @@ module Repositories::Gitlab
     ##
     # Handles Gitlab pipeline notifications.
     class PipelineHook
-      include Repositories::Gitlab::NotificationHandler::Helper
+      include Repositories::NotificationHandlerHelper
 
       def process(payload_params)
         @payload = wrap_payload(payload_params)
