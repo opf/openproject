@@ -28,18 +28,12 @@
 #++
 
 require "open_project/authentication/manager"
+require "open_project/authentication/oauth_scope_format"
 
 module OpenProject
   ##
   # OpenProject uses Warden strategies for request authentication.
   module Authentication
-    ##
-    # Allowed segments of OpenProject's resource scopes, formatted as `op:resource:<resource>:<action>`.
-    # The `op` prefix keeps them apart from other services' scopes on a shared identity provider.
-    # Extending the lists is a deliberate core change. See docs/development/concepts/oauth-scopes.
-    OAUTH_SCOPE_RESOURCES = %w[documents].freeze
-    OAUTH_SCOPE_ACTION_FORMAT = /\A[a-z][a-z0-9_]*\z/
-
     class << self
       ##
       # Registers a given Warden strategy to be used for authentication.
@@ -107,7 +101,7 @@ module OpenProject
       # @param [Symbol] restricted_to The Warden scope (see `OpenProject::Authentication::Scope`).
       def register_restricted_oauth_scope(oauth_scope, restricted_to:)
         oauth_scope = oauth_scope.to_s
-        validate_scope_format!(oauth_scope)
+        OAuthScopeFormat.validate_scope_format!(oauth_scope)
         unless Scope.values.include?(restricted_to) # rubocop:disable Performance/InefficientHashSearch
           raise ArgumentError, "unknown Warden scope: #{restricted_to}"
         end
@@ -126,32 +120,6 @@ module OpenProject
       end
 
       private
-
-      # The scope formats follow the naming scheme decided in docs/decisions/adr-0003-oauth-scope-semantics.md.
-      # Formats for further kinds of scopes can be added here, but must respect the decisions made there.
-      def validate_scope_format!(oauth_scope)
-        unless oauth_scope.start_with?("op:")
-          raise ArgumentError, "invalid OAuth scope #{oauth_scope.inspect}: expected the prefix op:"
-        end
-
-        if oauth_scope.start_with?("op:resource:")
-          validate_resource_scope_format!(oauth_scope)
-        else
-          raise ArgumentError,
-                "unknown OAuth scope format #{oauth_scope.inspect}: expected op:resource:<resource>:<action>"
-        end
-      end
-
-      def validate_resource_scope_format!(oauth_scope)
-        _prefix, _kind, resource, action, *rest = oauth_scope.split(":", -1)
-        return if OAUTH_SCOPE_RESOURCES.include?(resource) &&
-                  OAUTH_SCOPE_ACTION_FORMAT.match?(action.to_s) &&
-                  rest.empty?
-
-        raise ArgumentError,
-              "invalid OAuth scope #{oauth_scope.inspect}: expected op:resource:<resource>:<action> " \
-              "with resource in #{OAUTH_SCOPE_RESOURCES.inspect} and a lowercase action"
-      end
 
       def restricted_oauth_scope_registry
         @restricted_oauth_scope_registry ||= Hash.new { |hash, key| hash[key] = Set.new }
