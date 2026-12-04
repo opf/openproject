@@ -9,6 +9,11 @@
   border: 1px solid var(--borderColor-default)
 
 .op-add-existing-pane
+  &--status,
+  &--results,
+  &--loading
+    grid-area: 2 / 1
+
   &--results
     overflow: auto
     @include styled-scroll-bar

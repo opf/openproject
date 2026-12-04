@@ -7,8 +7,30 @@
   <svg search-icon slot="before" size="small" />
 </spot-text-field>
 
-@if ((isLoading$ | async) === false) {
-  @if ((isEmpty$ | async) === false) {
+@let loading = isLoading$ | async;
+@let empty = !loading && (isEmpty$ | async);
+
+<div
+  role="status"
+  aria-live="polite"
+  class="op-add-existing-pane--status"
+  [class.op-add-existing-pane--empty-state]="empty"
+  [attr.data-test-selector]="empty ? 'op-add-existing-pane--empty-state' : null"
+  >
+  @if (empty) {
+    @if ((noResultsFound$ | async)?.showImage) {
+      <img
+        [src]="image.empty_state" class="op-add-existing-pane--empty-state-image" alt=""/>
+    }
+    <span
+      [innerHTML]="$safeNavigationMigration((noResultsFound$ | async)?.text)"
+      class="op-add-existing-pane--empty-state-text"
+    ></span>
+  }
+</div>
+
+@if (!loading) {
+  @if (!empty) {
     <div
       #container
       class="op-add-existing-pane--results"
@@ -26,20 +48,6 @@
           (cardDblClicked)="workPackagesCalendar.onCardDblClicked($event)"
          />
       }
-    </div>
-  } @else {
-    <div
-      class="op-add-existing-pane--empty-state"
-      data-test-selector="op-add-existing-pane--empty-state"
-      >
-      @if ((noResultsFound$ | async)?.showImage) {
-        <img
-          [src]="image.empty_state" class="op-add-existing-pane--empty-state-image" alt=""/>
-      }
-      <span
-        [innerHTML]="$safeNavigationMigration((noResultsFound$ | async)?.text)"
-        class="op-add-existing-pane--empty-state-text"
-      ></span>
     </div>
   }
 } @else {
