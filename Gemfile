@@ -239,7 +239,6 @@ gem "opentelemetry-instrumentation-action_pack", require: false
 gem "opentelemetry-instrumentation-action_view", require: false
 gem "opentelemetry-instrumentation-active_job", require: false
 gem "opentelemetry-instrumentation-active_record", require: false
-gem "opentelemetry-instrumentation-active_storage", require: false
 gem "opentelemetry-instrumentation-active_support", require: false
 gem "opentelemetry-instrumentation-aws_sdk", require: false
 gem "opentelemetry-instrumentation-dalli", require: false
