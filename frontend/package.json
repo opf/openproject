@@ -150,7 +150,7 @@
     "hammerjs": "^2.0.8",
     "i18n-js": "^4.3.0",
     "idiomorph": "^0.8.0",
-    "jquery": "^4.0.0",
+    "jquery": "^4.1.0",
     "jquery-migrate": "^4.0.2",
     "json5": "^2.2.2",
     "lit-html": "^3.3.3",
