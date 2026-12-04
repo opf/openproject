@@ -114,6 +114,59 @@ RSpec.describe LlmModel do
     end
   end
 
+  describe "#dimensions" do
+    def record_measured(dimensions)
+      create(:llm_capability_verdict, llm_connection: connection, model_id: "bge-m3", capability: "embeddings",
+                                      state: "supported", source: "probe", detail: { "dimensions" => dimensions })
+    end
+
+    it "is unknown until a probe measures it or an administrator enters it" do
+      expect(llm_model.dimensions).to be_nil
+    end
+
+    it "takes what a probe measured" do
+      record_measured(768)
+
+      expect(llm_model.dimensions).to eq(768)
+    end
+
+    it "prefers what an administrator entered" do
+      record_measured(768)
+      llm_model.update!(embedding_vector_dimensions: 512)
+
+      expect(llm_model.dimensions).to eq(512)
+    end
+
+    it "refuses a size no semantic index could store" do
+      llm_model.embedding_vector_dimensions = WorkPackageEmbedding::DIMENSIONS + 1
+
+      expect(llm_model).not_to be_valid
+    end
+  end
+
+  describe "#uses" do
+    it "is empty while nothing uses the model" do
+      expect(llm_model.uses).to be_empty
+      expect(llm_model).not_to be_in_use
+    end
+
+    it "names a semantic index, a feature and a default" do
+      create(:semantic_index, title: "Docs", llm_model:)
+      create(:llm_feature_binding, llm_connection: connection, llm_model:)
+      connection.update_columns(default_embedding_model_id: llm_model.id)
+
+      expect(llm_model.reload).to be_in_use
+      expect(llm_model.uses).to eq(["Semantic index \"Docs\"", "Text assistant", "Default embedding model"])
+    end
+
+    it "names a feature that is no longer registered by its key" do
+      binding = create(:llm_feature_binding, llm_connection: connection, llm_model:)
+      binding.update_columns(feature_key: "retired_feature")
+
+      expect(llm_model.reload.uses).to eq(["retired_feature"])
+    end
+  end
+
   describe "#model_type" do
     it "is chat while nothing says the model embeds" do
       expect(llm_model).not_to be_embedding
@@ -161,7 +214,8 @@ RSpec.describe LlmModel do
     let!(:connection) { create(:llm_connection, :with_models, base_url: "https://example.com/v1") }
 
     it "keeps the bound model available and resolves the feature to it" do
-      create(:llm_feature_binding, llm_connection: connection, feature_key: "description_assistant", model_id: "qwen3.6-27b")
+      create(:llm_feature_binding, llm_connection: connection, feature_key: "description_assistant",
+                                   model_identifier: "qwen3.6-27b")
 
       resolution = Llm::Runtime.for(:description_assistant)
 

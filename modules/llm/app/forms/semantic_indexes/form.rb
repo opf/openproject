@@ -29,10 +29,11 @@
 
 module SemanticIndexes
   class Form < ApplicationForm
-    def initialize(model_options:, locked: false)
+    def initialize(model_options:, locked: false, autofocus: true)
       super()
       @model_options = model_options
       @locked = locked
+      @autofocus = autofocus
     end
 
     form do |f|
@@ -40,7 +41,7 @@ module SemanticIndexes
         name: :title,
         label: SemanticIndex.human_attribute_name(:title),
         required: true,
-        autofocus: true
+        autofocus:
       )
 
       f.text_area(
@@ -51,11 +52,13 @@ module SemanticIndexes
 
       if locked
         f.text_field(
-          name: :model_id,
-          label: SemanticIndex.human_attribute_name(:model_id),
+          name: :llm_model_id,
+          label: SemanticIndex.human_attribute_name(:llm_model_id),
+          value: model.llm_model&.external_id,
           disabled: true
         )
       else
+        f.hidden(name: :prefilled_from_model_id, value: selected_model_id)
         model_autocompleter(f)
       end
 
@@ -84,35 +87,36 @@ module SemanticIndexes
 
     private
 
-    attr_reader :model_options, :locked
+    attr_reader :model_options, :locked, :autofocus
 
     def model_autocompleter(form)
       form.autocompleter(
-        name: :model_id,
-        label: SemanticIndex.human_attribute_name(:model_id),
+        name: :llm_model_id,
+        label: SemanticIndex.human_attribute_name(:llm_model_id),
         caption: I18n.t("admin.semantic_indexes.form.model_caption"),
         required: true,
         autocomplete_options: {
           decorated: true,
           inputValue: selected_model_id,
           append_to: "##{LlmConnections::SemanticIndexes::DialogComponent::DIALOG_ID}",
+          hiddenFieldAction: "change->refresh-on-form-changes#triggerTurboStream",
           data: { test_selector: "llm-semantic-index--model" }
         }
       ) do |list|
         model_options.each do |option|
           list.option(label: option_label(option),
-                      value: option.model_id,
-                      selected: selected_model_id == option.model_id)
+                      value: option.model.id,
+                      selected: selected_model_id == option.model.id)
         end
       end
     end
 
-    def selected_model_id = model.model_id
+    def selected_model_id = model.llm_model_id
 
     def option_label(option)
-      return option.model_id if option.qualifies
+      return option.model.external_id if option.qualifies
 
-      I18n.t("admin.semantic_indexes.form.option_unqualified", model: option.model_id)
+      I18n.t("admin.semantic_indexes.form.option_unqualified", model: option.model.external_id)
     end
   end
 end
