@@ -1,7 +1,14 @@
 import styled, { css } from 'styled-components';
 import { CHIP_STYLES } from '../WorkPackage/tokens';
-import { colorDotStyles, defaultWpVariables, nonSelectableStyles, WorkPackageId, WorkPackageType } from '../WorkPackage/atoms';
-import { FieldLabel, PickerControl, roomForActions } from '../Shared/atoms';
+import {
+  colorDotStyles,
+  defaultWpVariables,
+  hideBlockNoteSelectionOverlay,
+  nonSelectableStyles,
+  WorkPackageId,
+  WorkPackageType,
+} from '../WorkPackage/atoms';
+import { FieldLabel, PickerControl, roomForActions, truncateStyles } from '../Shared/atoms';
 
 // Drawn inward, so that it adds nothing to the height.
 const ATTRIBUTE_BORDER = 'inset 0 0 0 1px var(--borderColor-default, #d1d9e0)';
@@ -37,6 +44,7 @@ export const AttributeInline = styled(AttributeSurface).attrs({ contentEditable:
   position: relative;
   cursor: pointer;
   box-shadow: ${({ $selected }) => ($selected ? CHIP_STYLES.inlineFocusShadow : ATTRIBUTE_BORDER)};
+  ${hideBlockNoteSelectionOverlay}
 `;
 
 export const AttributeLabelText = styled.span`
@@ -124,6 +132,8 @@ export const PreviewLabel = styled.div`
 `;
 
 export const PreviewBox = styled.div`
+  display: flex;
+  align-items: center;
   min-height: 44px;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -139,18 +149,26 @@ export const PreviewPlaceholder = styled.span`
   font-size: 13px;
 `;
 
+/*  The share is a flex-basis: as a width it would also size the selected text
+    and cut the type short again. cqi needs the field layer or the list row,
+    which are size containers.  */
 export const WorkPackageReference = styled.span`
   display: inline-flex;
   align-items: baseline;
   gap: var(--spacer-m);
-  flex-shrink: 0;
+  flex: 1 0 40cqi;
+  min-width: 0;
+  max-width: max-content;
   white-space: nowrap;
 
   ${WorkPackageId} {
+    flex-shrink: 0;
     font-size: inherit;
   }
 
   ${WorkPackageType} {
+    ${truncateStyles}
+    min-width: 0;
     font-size: 0.8em;
   }
 `;
@@ -165,6 +183,7 @@ export const SelectedWorkPackage = styled.span<{ $actions:number }>`
   pointer-events: none;
   font-size: 14px;
   color: var(--op-create-wp-text);
+  container-type: inline-size;
 `;
 
 // Marked like selected text while focused: typing replaces it.
@@ -185,10 +204,8 @@ export const SelectedText = styled.span<{ $marked:boolean }>`
 `;
 
 export const SelectedSubject = styled.span`
+  ${truncateStyles}
   min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 `;
 
 export const AttributeBlockFrame = styled.div.attrs({
@@ -204,6 +221,7 @@ export const AttributeBlockFrame = styled.div.attrs({
   color: var(--bn-colors-editor-text);
   cursor: pointer;
   box-shadow: ${({ $selected }) => ($selected ? CHIP_STYLES.focusShadow : 'none')};
+  ${hideBlockNoteSelectionOverlay}
 `;
 
 export const AttributeBlockTitle = styled.div`
@@ -234,6 +252,8 @@ export const AttributeBlockBody = styled.div`
 `;
 
 export const BlockPreview = styled(AttributeBlockFrame)`
+  flex: 1;
+  min-width: 0;
   max-height: 160px;
   overflow-y: auto;
   background: var(--op-create-wp-surface);

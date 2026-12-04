@@ -32,6 +32,8 @@ require "support/pages/admin/departments"
 
 RSpec.describe "Departments admin",
                :js do
+  include_context "with axe on Cuprite"
+
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
   shared_let(:admin) { create(:admin) }
@@ -239,6 +241,13 @@ RSpec.describe "Departments admin",
   describe "organization name" do
     before do
       Setting.organization_name = "Acme Corp"
+    end
+
+    it "is accessible" do
+      departments_page.visit!
+
+      expect(page).to have_heading "Acme Corp", level: 3, count: 1
+      expect(page).to be_axe_clean.within("#admin-departments-organization-name-component")
     end
 
     it "displays the organization name in the breadcrumbs" do

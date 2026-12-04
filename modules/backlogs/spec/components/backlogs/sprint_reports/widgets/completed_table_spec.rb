@@ -60,12 +60,16 @@ RSpec.describe Backlogs::SprintReports::Widgets::CompletedTable,
   context "when the sprint has no dates set" do
     let(:start_date) { nil }
     let(:finish_date) { nil }
+    let(:sprint_status) { :in_planning }
+    let(:started_at) { nil }
 
-    include_examples "renders a blankslate",
-                     description: "Sprint start and finish dates are necessary to show completed work packages."
+    it "renders nothing" do
+      expect(rendered_component.to_s).to be_empty
+    end
   end
 
   context "when the sprint has not started" do
+    let(:sprint_status) { :in_planning }
     let(:started_at) { nil }
 
     include_examples "renders a blankslate",
@@ -86,6 +90,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::CompletedTable,
   end
 
   context "when the sprint is complete" do
+    let(:sprint_status) { :completed }
     let(:completed_at) { 1.hour.ago }
     let(:expected_timestamps) { completed_at.iso8601 }
 

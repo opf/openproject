@@ -199,7 +199,7 @@ module CustomFields
         )
       end
 
-      if show_project_specific_value_restriction_field?
+      if model.project_specific_values_supported?
         details_form.radio_button_group(
           name: :project_specific_value_restriction,
           label: label(:project_specific_value_restriction)
@@ -356,10 +356,6 @@ module CustomFields
       model.is_a?(WorkPackageCustomField)
     end
 
-    def show_project_specific_value_restriction_field?
-      model.is_a?(WorkPackageCustomField) && %w[list hierarchy weighted_item_list].include?(model.field_format)
-    end
-
     def project_specific_values_enterprise?
       EnterpriseToken.allows_to?(:project_specific_list_values)
     end
@@ -383,8 +379,17 @@ module CustomFields
         hidden: !selected,
         data: { "admin--project-specific-values-target": "section", value: }
       ) do |builder|
-        ProjectAdminSettingsForm.new(builder, mode:, disabled: !selected || !project_specific_values_enterprise?)
+        ProjectAdminSettingsForm.new(builder,
+                                     mode:,
+                                     disabled: !selected || !project_specific_values_enterprise?,
+                                     remaining_value_counts:)
       end
+    end
+
+    def remaining_value_counts
+      return {} if model.new_record?
+
+      @remaining_value_counts ||= model.project_value_counts
     end
 
     def mode_switch_banner(details_form, mode:, value:)
@@ -420,7 +425,7 @@ module CustomFields
     end
 
     def show_admin_only_field?
-      model.class.customized_class&.admin_only_custom_fields_allowed?
+      model.admin_only_allowed?
     end
 
     def show_user_self_editable_field?

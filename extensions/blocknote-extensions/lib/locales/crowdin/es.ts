@@ -4,63 +4,63 @@ export const en = {
       'title': "Vincular el paquete de trabajo existente",
       'subtext': "Añadir un enlace dinámico a un solo paquete de trabajo",
       'create': {
-        'title': 'Create new work package',
-        'subtext': 'Create a work package and link it here'
+        'title': "Crear un nuevo paquete de trabajo",
+        'subtext': "Crear un paquete de trabajo y enlazarlo aquí"
       },
       'aliases': {
         'workpackage': "paquetedetrabajo",
         'work package': "paquete de trabajo",
         'wp': "pt",
         'link': "enlance",
-        'create': 'create',
-        'attribute': 'attribute'
+        'create': "crear",
+        'attribute': "atributo"
       },
       'attribute': {
-        'title': 'Work package attribute',
-        'subtext': 'Insert a live attribute or custom field'
+        'title': "Atributo del paquete de trabajo",
+        'subtext': "Insertar un atributo dinámico o campo personalizado"
       }
     },
     'formattingToolbar': {
-      'createWorkPackage': 'Create work package'
+      'createWorkPackage': "Crear paquete de trabajo"
     },
     'createWorkPackage': {
-      'title': 'Create new work package',
-      'close': 'Close',
-      'cancel': 'Cancel',
-      'create': 'Create',
-      'creating': 'Creating…',
-      'selectPlaceholder': 'Please select…',
-      'searchPlaceholder': 'Type to search…',
-      'loading': 'Loading…',
-      'noResults': 'No results',
-      'filterBy': 'Filter the list',
-      'allValues': 'All',
-      'favorites': 'Favorites',
-      'clear': 'Clear',
-      'deselect': 'Remove selection',
-      'removeValue': 'Remove {{value}}',
-      'openOptions': 'Show options',
-      'closeOptions': 'Hide options',
-      'subjectPlaceholder': 'Enter subject here',
-      'subjectClipped': 'The selected text was too long and has been shortened to the first {{limit}} characters.',
-      'projectPlaceholder': 'Select a project…',
-      'loadFailed': 'The work package form could not be loaded: {{message}}',
-      'notAllowed': 'You are not allowed to create work packages.',
-      'validationFailed': 'Please correct the highlighted fields below.',
-      'requiredField': 'This field is required.',
-      'notANumber': 'Please enter a number.',
-      'notAWholeNumber': 'Please enter a whole number, without a decimal separator.',
-      'unsupportedField': '"{{field}}" cannot be set here.',
-      'unsupportedRequired': 'This work package requires a field that cannot be set here.',
-      'createInOpenProject': 'Create it in OpenProject'
+      'title': "Crear un nuevo paquete de trabajo",
+      'close': "Cerrar",
+      'cancel': "Cancelar",
+      'create': "Crear",
+      'creating': "Creando…",
+      'selectPlaceholder': "Seleccione…",
+      'searchPlaceholder': "Escriba para buscar…",
+      'loading': "Cargando…",
+      'noResults': "Sin resultados",
+      'filterBy': "Filtrar la lista",
+      'allValues': "Todos",
+      'favorites': "Favoritos",
+      'clear': "Eliminar",
+      'deselect': "Eliminar selección",
+      'removeValue': "Eliminar {{value}}",
+      'openOptions': "Mostrar opciones",
+      'closeOptions': "Ocultar opciones",
+      'subjectPlaceholder': "Escriba aquí el asunto",
+      'subjectClipped': "El texto seleccionado era demasiado largo y se ha acortado a los primeros {{limit}} caracteres.",
+      'projectPlaceholder': "Seleccione un proyecto…",
+      'loadFailed': "No se ha podido cargar el formulario del paquete de trabajo: {{message}}",
+      'notAllowed': "No tiene permisos para crear paquetes de trabajo.",
+      'validationFailed': "Por favor, corrija los campos resaltados a continuación.",
+      'requiredField': "Este campo es obligatorio.",
+      'notANumber': "Por favor, introduzca un número.",
+      'notAWholeNumber': "Por favor, introduzca un número entero, sin separador decimal.",
+      'unsupportedField': "«{{field}}» no se puede establecer aquí.",
+      'unsupportedRequired': "Este paquete de trabajo requiere un campo que no se puede establecer aquí.",
+      'createInOpenProject': "Crearlo en OpenProject"
     },
     'search': {
       'label': "Vincular el paquete de trabajo existente",
       'placeholder': "Buscar paquete de trabajo por ID o asunto",
       'dropdownAriaLabel': "Resultados de la búsqueda de paquetes de trabajo",
-      'noResults': 'No results',
-      'error': 'Error. Unable to load content.',
-      'createWorkPackage': 'Create new work package'
+      'noResults': "Sin resultados",
+      'error': "Error. No se ha podido cargar el contenido.",
+      'createWorkPackage': "Crear un nuevo paquete de trabajo"
     },
     'unavailableWorkPackage': {
       'loading': {
@@ -70,90 +70,97 @@ export const en = {
       'unauthorized': {
         'header': "Paquete de trabajo vinculado no disponible",
         'message': "Usted no está autorizado para ver este contenido",
-        'short_message': 'Work package unavailable: no permission'
+        'short_message': "Paquete de trabajo no disponible: sin permisos"
       },
       'error': {
         'header': 'Error',
         'message': "No se ha podido cargar el paquete de trabajo",
-        'short_message': 'Unavailable: error'
+        'short_message': "No disponible: error"
       }
     },
     'options': {
-      'openInNewTab': 'Open in new tab',
-      'open': 'Open',
-      'changeSize': 'Change size',
-      'changeSizeAriaLabel': 'Change size: {{size}}',
-      'menuAriaLabel': 'Options for work package {{id}}',
-      'selectedAnnouncement': '{{description}}. Press Enter to open its options.',
-      'remove': 'Remove',
-      'removeAriaLabel': 'Remove work package',
-      'openAriaLabel': 'Open work package {{id}} in new tab',
-      'inlineSizeLabel': 'Inline size',
-      'blockSizeLabel': 'Block size',
-      'chipAriaLabel': 'Work package {{id}}'
+      'openInNewTab': "Abrir en una nueva pestaña",
+      'openWorkPackage': "Abrir {{id}}",
+      'changeSize': "Cambiar tamaño",
+      'changeSizeAriaLabel': "Cambiar tamaño: {{size}}",
+      'menuAriaLabel': "Opciones para el paquete de trabajo {{id}}",
+      'selectedAnnouncement': "{{description}}. Pulse Intro para abrir sus opciones.",
+      'remove': "Eliminar",
+      'removeAriaLabel': "Eliminar paquete de trabajo",
+      'openAriaLabel': "Abrir el paquete de trabajo {{id}} en una nueva pestaña",
+      'inlineSizeLabel': "Tamaño en línea",
+      'blockSizeLabel': "Tamaño en bloque",
+      'chipAriaLabel': "Paquete de trabajo {{id}}",
+      'idDash': "guion"
     },
     'preview': {
-      'showAriaLabel': 'Show details of work package {{id}}'
+      'showAriaLabel': "Mostrar detalles del paquete de trabajo {{id}}"
     },
     'sizes': {
       'xxs': {
-        'label': 'Tiny',
-        'desc': 'Identifier'
+        'label': "Diminuto",
+        'desc': "Identificador"
       },
       'xs': {
-        'label': 'Compact',
-        'desc': 'Type, Identifier, Subject'
+        'label': "Compacto",
+        'desc': "Tipo, identificador, asunto"
       },
       's': {
-        'label': 'Regular',
-        'desc': 'Status, Type, Identifier, Subject'
+        'label': "Normal",
+        'desc': "Estado, tipo, identificador, asunto"
       },
       'm': {
-        'label': 'Compact card',
-        'desc': 'Status, Type, Identifier, Subject'
+        'label': "Tarjeta compacta",
+        'desc': "Estado, tipo, identificador, asunto"
       },
       'l': {
-        'label': 'Regular card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project'
+        'label': "Tarjeta normal",
+        'desc': "Identificador, asunto, tipo, estado, elemento superior, proyecto"
       },
       'xl': {
-        'label': 'Full card',
-        'desc': 'Identifier, Subject, Type, Status, Parent, Project, Description'
+        'label': "Tarjeta completa",
+        'desc': "Identificador, asunto, tipo, estado, elemento superior, proyecto, descripción"
       }
     },
     'hashMenu': {
-      'typeToSearch': 'Type to search work packages…'
+      'typeToSearch': "Escriba para buscar paquetes de trabajo…"
     },
     'spinner': {
       'ariaLabel': "Cargando"
     },
     'workPackageAttribute': {
-      'missing': '{{attribute}} unavailable',
-      'yes': 'Yes',
+      'missing': "{{attribute}} no disponible",
+      'yes': "Sí",
       'no': 'No',
-      'days_one': '{{count}} day',
-      'days_other': '{{count}} days',
+      'days_one': "{{count}} día",
+      'days_other': "{{count}} días",
       'display': {
-        'label': 'Label',
-        'value': 'Value',
-        'both': 'Label + value'
+        'label': "Etiqueta",
+        'value': "Valor",
+        'both': "Etiqueta + valor"
+      },
+      'options': {
+        'menuAriaLabel': "Opciones para {{attribute}} del paquete de trabajo {{id}}",
+        'removeAriaLabel': "Eliminar atributo del paquete de trabajo",
+        'selectedDescription': "{{attribute}} del paquete de trabajo {{id}}",
+        'selectedValueDescription': "{{attribute}} del paquete de trabajo {{id}}: {{value}}"
       },
       'dialog': {
-        'title': 'Insert work package attribute',
-        'workPackage': 'Work package',
-        'attribute': 'Attribute',
-        'attributePlaceholder': 'Select an attribute…',
-        'attributeDisabled': 'Select a work package first',
-        'attributeLoading': 'Loading attributes…',
-        'attributeUnavailable': 'Attributes unavailable',
-        'loadFailed': 'The attributes of {{id}} could not be loaded.',
-        'retry': 'Try again',
-        'prefilled': 'Prefilled with your last selection',
-        'notAvailable': '"{{attribute}}" is not available on {{id}}. Choose another attribute.',
-        'show': 'Show',
-        'preview': 'Preview',
-        'previewEmpty': 'Choose a work package and an attribute',
-        'insert': 'Insert'
+        'title': "Insertar atributo de paquete de trabajo",
+        'workPackage': "Paquete de trabajo",
+        'attribute': "Atributo",
+        'attributePlaceholder': "Seleccione un atributo…",
+        'attributeDisabled': "Seleccione primero un paquete de trabajo",
+        'attributeLoading': "Cargando atributos…",
+        'attributeUnavailable': "Atributos no disponibles",
+        'loadFailed': "No se han podido cargar los atributos de {{id}}.",
+        'retry': "Intentar otra vez",
+        'prefilled': "Completado previamente con su última selección",
+        'notAvailable': "«{{attribute}}» no está disponible en {{id}}. Elija otro atributo.",
+        'show': "Mostrar",
+        'preview': "Vista preliminar",
+        'previewEmpty': "Elija un paquete de trabajo y un atributo",
+        'insert': "Insertar"
       }
     }
   }

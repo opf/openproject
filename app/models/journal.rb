@@ -50,6 +50,7 @@ class Journal < ApplicationRecord
   register_journal_formatter OpenProject::JournalFormatter::AgendaItemTitle
   register_journal_formatter OpenProject::JournalFormatter::AllocatedTime
   register_journal_formatter OpenProject::JournalFormatter::Attachment
+  register_journal_formatter OpenProject::JournalFormatter::Categories
   register_journal_formatter OpenProject::JournalFormatter::Cause
   register_journal_formatter OpenProject::JournalFormatter::CustomComment
   register_journal_formatter OpenProject::JournalFormatter::CustomField
@@ -94,6 +95,7 @@ class Journal < ApplicationRecord
                    label_names
                    meeting_id
                    source_meeting_id
+                   outcome_id
                    message_id
                    sender_address
                  ],
@@ -151,6 +153,7 @@ class Journal < ApplicationRecord
   has_many :project_phase_journals, class_name: "Journal::ProjectPhaseJournal", dependent: :delete_all
   has_many :storable_journals, class_name: "Journal::StorableJournal", dependent: :delete_all
   has_many :label_journals, class_name: "Journal::LabelJournal", dependent: :delete_all
+  has_many :work_package_category_journals, class_name: "Journal::WorkPackageCategoryJournal", dependent: :delete_all
   has_many :work_package_version_journals, class_name: "Journal::WorkPackageVersionJournal", dependent: :delete_all
   # Row lifecycle is owned by work_package_version_journals above.
   # rubocop:disable Rails/HasManyOrHasOneDependent
@@ -213,6 +216,19 @@ class Journal < ApplicationRecord
     else
       journable.attachments_visible?(user)
     end
+  end
+
+  def attachments_deletable?(user = User.current)
+    return false if modification_blocked?
+
+    editable_by?(user)
+  end
+
+  def attachments_addable?(user = User.current)
+    return false if modification_blocked?
+    return super if new_record?
+
+    editable_by?(user)
   end
 
   def visible?(user = User.current)

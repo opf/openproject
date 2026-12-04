@@ -73,13 +73,27 @@ es:
           name: Rol global estándar
       ai_text_actions:
         item_0:
-          label: Fix grammar
+          label: Estructurar
         item_1:
-          label: Make concise
+          label: Revisar
         item_2:
-          label: Translate to English
+          label: Reescribir
         item_3:
-          label: Sort into template
+          label: Amigable
+        item_4:
+          label: Profesional
+        item_5:
+          label: Conciso
+        item_6:
+          label: Resumir
+        item_7:
+          label: Puntos clave
+        item_8:
+          label: Lista
+        item_9:
+          label: Tabla
+        item_10:
+          label: Sugerir asunto
     standard:
       project_phases:
         item_0:
@@ -119,13 +133,13 @@ es:
           name: Control de calidad
       labels:
         item_0:
-          name: Website
+          name: Sitio web
         item_1:
           name: Marketing
         item_2:
-          name: Speakers
+          name: Ponentes
         item_3:
-          name: Security
+          name: Seguridad
         item_4:
           name: UX
       projects:

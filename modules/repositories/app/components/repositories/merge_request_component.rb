@@ -85,10 +85,10 @@ module Repositories
         PipelineStatuses::SCHEDULED
       when :running
         PipelineStatuses::RUNNING
-      when :cancelling
-        PipelineStatuses::CANCELLING
-      when :cancelled
-        PipelineStatuses::CANCELLED
+      when :canceling
+        PipelineStatuses::CANCELING
+      when :canceled
+        PipelineStatuses::CANCELED
       when :manual
         PipelineStatuses::MANUAL
       else

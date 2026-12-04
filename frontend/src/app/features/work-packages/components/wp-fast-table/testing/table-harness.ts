@@ -53,6 +53,7 @@ import { WorkPackageCollectionResource } from 'core-app/features/hal/resources/w
 import { HalResourceNotificationService } from 'core-app/features/hal/services/hal-resource-notification.service';
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
 import { InlineCreateRowBuilder } from 'core-app/features/work-packages/components/wp-inline-create/inline-create-row-builder';
+import { InlineCreateCancelButton } from 'core-app/features/work-packages/components/wp-inline-create/inline-create-cancel-button';
 import { WorkPackageInlineCreateService } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.service';
 import { WorkPackagesListService } from 'core-app/features/work-packages/components/wp-list/wp-list.service';
 import { WorkPackageRelationsService } from 'core-app/features/work-packages/components/wp-relations/wp-relations.service';
@@ -111,7 +112,7 @@ import { IntegerDisplayField } from 'core-app/shared/components/fields/display/f
 import { IFieldSchema } from 'core-app/shared/components/fields/field.base';
 import { onDestroySafely } from 'core-app/shared/helpers/angular/owned-ui-cleanup';
 import { internalContextMenuColumn, internalSortColumn } from '../builders/internal-sort-columns';
-import { isNavigableColumn, navigableCellClassName } from '../handlers/state/keyboard/roving-tabindex';
+import { isNavigableColumn, navigableCellClassName, outsideGridAttribute } from '../handlers/state/keyboard/roving-tabindex';
 import { QueryColumn } from 'core-app/features/work-packages/components/wp-query/query-column';
 import { WorkPackageViewSelectionGesturesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-selection-gestures.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
@@ -247,6 +248,8 @@ export interface TableHarness {
   expand(workPackageId:string, columnId:string):void;
   /** Appends the unsaved row the inline-create component renders into its own `<tbody>`. */
   addInlineCreateRow():HTMLTableRowElement;
+  /** A row builder sharing the Cancel button of the row from `addInlineCreateRow`. */
+  inlineCreateRowBuilder():InlineCreateRowBuilder;
   destroy():Promise<void>;
 }
 
@@ -373,6 +376,11 @@ export function buildTable(options:TableHarnessOptions):TableHarness {
 
   let fixtures = options.workPackages;
   let destroyed = false;
+  let cancelButton:InlineCreateCancelButton|null = null;
+  const inlineCreateRowBuilder = () => {
+    cancelButton ??= new InlineCreateCancelButton(injector, injector.get(I18nService).t('js.button_cancel'), () => undefined);
+    return new InlineCreateRowBuilder(injector, table, cancelButton);
+  };
 
   const nextRender = () => firstValueFrom(
     querySpace.tableRendered.values$().pipe(skip(querySpace.tableRendered.hasValue() ? 1 : 0), take(1)),
@@ -557,18 +565,21 @@ export function buildTable(options:TableHarnessOptions):TableHarness {
     addInlineCreateRow() {
       const workPackage = buildWorkPackage({ id: HAL_NEW_RESOURCE_ID, subject: '' });
       states.workPackages.get(HAL_NEW_RESOURCE_ID).putValue(workPackage);
-      const builder = new InlineCreateRowBuilder(injector, table);
+      const builder = inlineCreateRowBuilder();
       table.editing.startEditing(workPackage, builder.classIdentifier(workPackage));
       const [row] = builder.buildEmpty(workPackage);
       inlineCreateBodyOf(dom).append(row);
       return row;
     },
 
+    inlineCreateRowBuilder,
+
     destroy() {
       if (destroyed) {
         return Promise.resolve();
       }
       destroyed = true;
+      cancelButton?.destroy();
       table.destroy();
       dom.wrapper.remove();
       injector.destroy();
@@ -805,7 +816,7 @@ function fillProductionMarkup(wrapper:HTMLElement, query:QueryResource, configur
   if (configuration.inlineCreateEnabled) {
     wrapper.querySelector('tbody.work-package--results-tbody')!.closest('table')!.insertAdjacentHTML(
       'beforeend',
-      '<tbody wpInlineCreate><tr><td><button type="button" class="spot-link">Create new work package</button></td></tr></tbody>',
+      `<tbody wpInlineCreate ${outsideGridAttribute}><tr><td><button type="button" class="Button Button--link Button--medium">Create new work package</button></td></tr></tbody>`,
     );
   }
   const augmentedColumns = [
@@ -827,6 +838,7 @@ function inlineCreateBodyOf(dom:ReturnType<typeof buildDom>):HTMLTableSectionEle
 
   const body = document.createElement('tbody');
   body.setAttribute('wpInlineCreate', '');
+  body.setAttribute(outsideGridAttribute, '');
   const totalsBody = table.querySelector(':scope > tbody:has(> tr.wp-table--sums-row)');
   (totalsBody ?? dom.tbody).after(body);
   return body;

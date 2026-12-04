@@ -48,11 +48,12 @@ RSpec.describe Sprints::CreatedResolved do
   let(:before_sprint) { at_hour(first_monday - 3.days, 12) }
   let(:now) { at_hour(first_wednesday, 12) }
 
+  let(:sprint_status) { :active }
   let(:started_at) { sprint_start }
   let(:finish_date) { second_friday }
 
   let(:sprint) do
-    create(:sprint, project:, start_date: first_monday, finish_date:, started_at:)
+    create(:sprint, sprint_status, project:, start_date: first_monday, finish_date:, started_at:)
   end
 
   current_user { create(:user, member_with_roles: { project => role }) }
@@ -130,6 +131,7 @@ RSpec.describe Sprints::CreatedResolved do
     end
 
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { at_hour(first_monday - 7.days, 12) }
 
@@ -169,6 +171,7 @@ RSpec.describe Sprints::CreatedResolved do
     end
 
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { at_hour(first_monday - 7.days, 12) }
 
@@ -209,11 +212,43 @@ RSpec.describe Sprints::CreatedResolved do
     end
   end
 
+  describe "#anything_to_chart?" do
+    it "is true when a work package was created within the window" do
+      counted(at_hour(first_tuesday, 15))
+
+      expect(created_resolved).to be_anything_to_chart
+    end
+
+    it "is true when a work package was only resolved within the window" do
+      journalled(before_sprint => {}, at_hour(first_tuesday, 15) => { status_id: closed_status.id })
+
+      expect(created_resolved).to be_anything_to_chart
+    end
+
+    it "is false when nothing changed within the window" do
+      counted(before_sprint)
+
+      expect(created_resolved).not_to be_anything_to_chart
+    end
+
+    context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
+      let(:started_at) { nil }
+      let(:now) { before_sprint }
+
+      it "is false, as there is nothing measured yet" do
+        counted(before_sprint - 1.day)
+
+        expect(created_resolved).not_to be_anything_to_chart
+      end
+    end
+  end
+
   # A single sprint is too short a stretch for a trend: what the chart is asked for is whether
   # work has been piling up over the last few of them.
   describe "the sprints the window spans" do
     def preceding_sprint(start_date, finish_date = start_date + 11.days)
-      create(:sprint, project:, start_date:, finish_date:, started_at: at_hour(start_date, 9))
+      create(:sprint, :completed, project:, start_date:, finish_date:, started_at: at_hour(start_date, 9))
     end
 
     it "opens with the earliest sprint preceding this one" do
@@ -249,6 +284,7 @@ RSpec.describe Sprints::CreatedResolved do
     # The preceding sprints have been running all along, so there is something to show even
     # though this one has not begun.
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { at_hour(first_monday - 1.day, 12) }
 

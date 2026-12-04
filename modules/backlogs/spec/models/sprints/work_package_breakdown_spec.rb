@@ -69,10 +69,12 @@ RSpec.describe Sprints::WorkPackageBreakdown do
     let(:finish_date) { 4.days.from_now.to_date }
     let(:started_at) { nil }
     let(:completed_at) { nil }
-    let(:sprint) { create(:sprint, project:, start_date:, finish_date:, started_at:, completed_at:) }
+    let(:sprint) { create(:sprint, sprint_status, project:, start_date:, finish_date:, started_at:, completed_at:) }
     let(:timeframe) { Sprints::Timeframe.new(sprint) }
 
     context "when the sprint was not started" do
+      let(:sprint_status) { :in_planning }
+
       it "wraps the sprint's timeframe as timestamps", :aggregate_failures do
         expect(breakdown.reference_start).to eq Timestamp.new(timeframe.effective_start)
         expect(breakdown.reference_finish).to eq Timestamp.new(timeframe.effective_finish)
@@ -80,6 +82,7 @@ RSpec.describe Sprints::WorkPackageBreakdown do
     end
 
     context "when the sprint was started" do
+      let(:sprint_status) { :active }
       let(:started_at) { 7.days.ago }
 
       it "uses the current timestamp for reference_finish", :aggregate_failures do
@@ -89,6 +92,7 @@ RSpec.describe Sprints::WorkPackageBreakdown do
     end
 
     context "when the sprint was completed" do
+      let(:sprint_status) { :completed }
       let(:started_at) { 7.days.ago }
       let(:completed_at) { 1.day.ago }
 
@@ -101,7 +105,7 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
   describe "a sprint that has not started" do
     let(:sprint) do
-      create(:sprint, project:, start_date: Time.zone.today + 3.days, finish_date: Time.zone.today + 10.days)
+      create(:sprint, :in_planning, project:, start_date: Time.zone.today + 3.days, finish_date: Time.zone.today + 10.days)
     end
 
     let!(:planned_work_package) do
@@ -122,9 +126,66 @@ RSpec.describe Sprints::WorkPackageBreakdown do
     end
   end
 
+  describe "a sprint that has not started although its start date has been reached" do
+    let(:sprint) { create(:sprint, :in_planning, project:, start_date:, finish_date: Time.zone.today + 10.days) }
+
+    let!(:planned_work_package) do
+      create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 5,
+                            estimated_hours: 8)
+    end
+
+    shared_examples "reports the work packages planned so far as initially planned" do
+      it do
+        expect(breakdown.initially_planned).to have_attributes(work_package_count: 1, story_points: 5, estimated_hours: 8)
+        expect(breakdown.changed_after_start).to have_attributes(
+          added_count: 0, removed_count: 0, added_story_points: 0, removed_story_points: 0,
+          added_estimated_hours: 0, removed_estimated_hours: 0
+        )
+        expect(breakdown.added_after_start_ids).to be_empty
+      end
+    end
+
+    context "when it starts today" do
+      let(:start_date) { Time.zone.today }
+
+      it_behaves_like "reports the work packages planned so far as initially planned"
+    end
+
+    context "when it was due to start in the past" do
+      let(:start_date) { Time.zone.today - 3.days }
+
+      it_behaves_like "reports the work packages planned so far as initially planned"
+    end
+  end
+
+  describe "a sprint that was never started, read by a viewer for whom its planned finish has passed" do
+    let(:sprint) do
+      create(:sprint, :in_planning, project:, start_date: Time.zone.today - 6.days, finish_date: Time.zone.today)
+    end
+
+    current_user do
+      create(:user, member_with_roles: { project => role }, preferences: { time_zone: "Asia/Tokyo" })
+    end
+
+    before do
+      # Past Tokyo midnight, which lies at 15:00 UTC, but not yet past server time midnight.
+      travel 8.hours
+
+      create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 5,
+                            journals: { 10.days.ago => {} })
+      create(:work_package, project:, sprint:, type: type_feature, status: issue_open, story_points: 3,
+                            journals: { 1.hour.ago => {} })
+    end
+
+    it "reads it over its planned dates in the viewer's zone, as the sprint's charts do" do
+      expect(breakdown.initially_planned).to have_attributes(work_package_count: 1, story_points: 5)
+      expect(breakdown.changed_after_start).to have_attributes(added_count: 0, removed_count: 0)
+    end
+  end
+
   describe "work packages without estimates" do
     let(:sprint) do
-      create(:sprint, project:, start_date: Time.zone.today + 3.days, finish_date: Time.zone.today + 10.days)
+      create(:sprint, :in_planning, project:, start_date: Time.zone.today + 3.days, finish_date: Time.zone.today + 10.days)
     end
 
     before do
@@ -141,10 +202,9 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
   describe "#initially_planned, #completed and #unfinished" do
     let(:sprint) do
-      create(:sprint, project:,
-                      start_date: Time.zone.today - 10.days,
-                      finish_date: Time.zone.today + 4.days,
-                      started_at: 10.days.ago)
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 10.days,
+                               finish_date: Time.zone.today + 4.days)
     end
 
     let!(:open_work_package) do
@@ -184,12 +244,75 @@ RSpec.describe Sprints::WorkPackageBreakdown do
     end
   end
 
+  describe "#status_counts" do
+    let(:issue_in_progress) { create(:status, name: "In progress") }
+    let(:sprint) do
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 10.days,
+                               finish_date: Time.zone.today + 4.days)
+    end
+
+    let!(:open_work_package) do
+      create(:work_package, project:, sprint:, type: type_feature, status: issue_open,
+                            journals: { 11.days.ago => {} })
+    end
+
+    let!(:in_progress_work_package) do
+      create(:work_package, project:, sprint:, type: type_feature, status: issue_in_progress,
+                            journals: { 11.days.ago => {} })
+    end
+
+    let!(:closed_work_package) do
+      create(:work_package, project:, sprint:, type: type_feature, status: issue_closed,
+                            journals: { 11.days.ago => {} })
+    end
+
+    let!(:other_project_work_package) do
+      create(:work_package, type: type_feature, status: issue_open, journals: { 11.days.ago => {} })
+    end
+
+    it "counts the sprint's work packages by status, excluding other projects" do
+      expect(breakdown.status_counts)
+        .to eq(issue_open.id => 1, issue_in_progress.id => 1, issue_closed.id => 1)
+    end
+
+    context "when every work package has left the sprint" do
+      let!(:open_work_package) do
+        create(:work_package, project:, type: type_feature, status: issue_open,
+                              journals: { 11.days.ago => { sprint_id: sprint.id }, 9.days.ago => {} })
+      end
+      let!(:in_progress_work_package) { nil }
+      let!(:closed_work_package) { nil }
+
+      it "is empty" do
+        expect(breakdown.status_counts).to be_empty
+      end
+    end
+
+    context "when the sprint has been completed" do
+      let(:sprint) do
+        create(:sprint, :completed, project:,
+                                    start_date: Time.zone.today - 10.days,
+                                    finish_date: Time.zone.today - 2.days)
+      end
+
+      let!(:open_work_package) do
+        create(:work_package, project:, sprint:, type: type_feature, status: issue_closed,
+                              journals: { 11.days.ago => { status_id: issue_open.id }, 1.day.ago => {} })
+      end
+
+      it "reports the statuses the work packages held at completion, not since" do
+        expect(breakdown.status_counts)
+          .to eq(issue_open.id => 1, issue_in_progress.id => 1, issue_closed.id => 1)
+      end
+    end
+  end
+
   describe "#changed_after_start" do
     let(:sprint) do
-      create(:sprint, project:,
-                      start_date: Time.zone.today - 10.days,
-                      finish_date: Time.zone.today + 4.days,
-                      started_at: 10.days.ago)
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 10.days,
+                               finish_date: Time.zone.today + 4.days)
     end
 
     let!(:stable_work_package) do
@@ -378,10 +501,9 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
   describe "#added_after_start_ids and #removed_after_start_ids" do
     let(:sprint) do
-      create(:sprint, project:,
-                      start_date: Time.zone.today - 10.days,
-                      finish_date: Time.zone.today + 4.days,
-                      started_at: 10.days.ago)
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 10.days,
+                               finish_date: Time.zone.today + 4.days)
     end
 
     let!(:stable_work_package) do
@@ -425,10 +547,9 @@ RSpec.describe Sprints::WorkPackageBreakdown do
 
   describe "a running sprint while the clock moves on" do
     let(:sprint) do
-      create(:sprint, project:, status: "active",
-                      start_date: Time.zone.today - 10.days,
-                      finish_date: Time.zone.today + 4.days,
-                      started_at: 10.days.ago)
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 10.days,
+                               finish_date: Time.zone.today + 4.days)
     end
 
     let!(:closed_work_package) do

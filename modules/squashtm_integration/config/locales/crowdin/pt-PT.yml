@@ -1,0 +1,176 @@
+---
+pt-PT:
+  activerecord:
+    attributes:
+      squashtm_integration/project_link:
+        project: Projeto
+        squashtm_project: Projeto SquashTM
+      squashtm_integration/server:
+        api_token: Token de API
+        base_url: URL do SquashTM
+      squashtm_integration/work_package_link:
+        squashtm_requirement: Requisito do SquashTM
+        work_package: Pacote de trabalho
+    errors:
+      models:
+        squashtm_integration/project_link:
+          attributes:
+            base:
+              project_already_linked: O projeto já está vinculado a um projeto SquashTM.
+              squashtm_project_not_found: O projeto SquashTM %{squashtm_project_id} não existe ou não está visível para a conta SquashTM utilizada pelo OpenProject.
+              squashtm_project_unavailable: Não foi possível verificar o projeto SquashTM %{squashtm_project_id} porque o servidor SquashTM não está acessível. Tente novamente mais tarde.
+              squashtm_server_not_configured: Nenhum servidor SquashTM está configurado. Contacte a administração da instância.
+              work_packages_linked:
+                one: 1 pacote de trabalho ainda está vinculado a um requisito do SquashTM. Remova o respetivo vínculo para desvincular o projeto.
+                other: "%{count} pacotes de trabalho ainda estão vinculados a requisitos do SquashTM. Remova os respetivos vínculos para desvincular o projeto."
+        squashtm_integration/server:
+          attributes:
+            base:
+              api_token_rejected: O servidor SquashTM rejeitou o token da API.
+              base_url_cannot_be_connected_to: Não foi possível aceder ao servidor SquashTM em %{url}. Confirme se está em execução e acessível a partir do OpenProject.
+              base_url_invalid: O URL do SquashTM %{url} não é um URL válido.
+              base_url_not_squashtm: O servidor em %{url} não respondeu como um servidor SquashTM. Verifique se o URL inclui o caminho de contexto do SquashTM (por exemplo, https://squashtm.example.com/squash).
+              base_url_request_timed_out: O servidor SquashTM em %{url} não respondeu a tempo. Confirme se está acessível e não sobrecarregado.
+              base_url_server_error: O servidor SquashTM em %{url} respondeu com um erro (HTTP %{status}). Confirme se está em execução e em bom estado.
+              base_url_ssl_error: Não foi possível aceder ao servidor SquashTM em %{url} através de uma ligação segura. Verifique o respetivo certificado TLS.
+              base_url_ssrf_filtered: O URL do SquashTM %{url} resolve para um endereço bloqueado. Se o servidor funcionar numa rede interna, permita o respetivo IP através da variável de ambiente %{env_name}.
+              singleton: Só pode ser configurado um servidor SquashTM.
+              squashtm_version_unsupported: O servidor SquashTM executa a versão %{version}, mas é necessária a versão %{minimum} ou posterior.
+        squashtm_integration/work_package_link:
+          attributes:
+            base:
+              squashtm_project_not_linked: Este projeto não está vinculado a um projeto SquashTM.
+              squashtm_requirement_not_found: O requisito SquashTM %{squashtm_requirement_id} não existe ou não está visível para a conta SquashTM utilizada pelo OpenProject.
+              squashtm_requirement_not_in_linked_project: O requisito SquashTM %{squashtm_requirement_id} não pertence ao projeto SquashTM vinculado a este projeto.
+              squashtm_requirement_unavailable: Não foi possível verificar o requisito SquashTM %{squashtm_requirement_id} porque o servidor SquashTM não está acessível. Tente novamente mais tarde.
+              squashtm_server_not_configured: Nenhum servidor SquashTM está configurado. Contacte a administração da instância.
+              work_package_already_linked: O pacote de trabalho já está vinculado a um requisito do SquashTM.
+  journals:
+    cause_descriptions:
+      squashtm_requirement: "%{name}"
+      squashtm_requirement_id_only: ID %{id}
+      squashtm_requirement_with_reference: "%{reference} – %{name}"
+    caused_changes:
+      squashtm_requirement_linked: 'Requisito do SquashTM vinculado:'
+      squashtm_requirement_unlinked: 'Requisito do SquashTM desvinculado:'
+  permission_manage_squashtm_integration: Gerir a integração com o SquashTM
+  permission_manage_squashtm_requirements: Gerir requisitos do SquashTM
+  permission_view_squashtm: Ver SquashTM
+  project_module_squashtm: SquashTM
+  squashtm_integration:
+    admin:
+      delete_server_dialog_component:
+        description: Os pacotes de trabalho deixarão de mostrar os resultados de teste do SquashTM até que um servidor seja configurado novamente.
+        heading: Eliminar a configuração do servidor SquashTM?
+        title: Eliminar servidor SquashTM
+      server_form:
+        api_token_caption: Um token de API pessoal da conta SquashTM que o OpenProject utiliza. Tudo o que esta conta pode ler no SquashTM pode ser mostrado no OpenProject.
+        api_token_caption_stored: Está armazenado um token. Deixe este campo em branco para o manter ou introduza um novo token para o substituir.
+        base_url_caption: O endereço do servidor SquashTM, incluindo o respetivo caminho de contexto.
+      servers:
+        show:
+          description: Ligue o OpenProject a um servidor SquashTM para mostrar casos de teste, execuções e resultados nos pacotes de trabalho.
+          linked_html: O OpenProject está vinculado ao servidor SquashTM em %{url}.
+          test_connection: Testar ligação
+          testing_connection: A testar a ligação...
+          title: SquashTM
+          unlink: Desvincular
+        test_connection:
+          failure: 'A ligação ao SquashTM falhou: %{reason}'
+          success: A ligação ao SquashTM foi bem-sucedida.
+        update:
+          connection_warning: 'As definições foram guardadas, mas a ligação ao SquashTM falhou: %{reason}'
+    execution_statuses:
+      blocked: Bloqueado
+      cancelled: Cancelada
+      error: Erro
+      failure: Falhou
+      not_executed: Não executado
+      not_found: Não encontrado
+      not_run: Por executar
+      ready: Pronto
+      running: Em execução
+      settled: Estabelecido
+      skipped: Ignorado
+      success: Aprovado
+      untestable: Não testável
+      warning: Aviso
+    project_settings:
+      delete_project_link_dialog_component:
+        confirm: Desvincular
+        description: Os pacotes de trabalho deste projeto deixarão de mostrar os resultados de teste do SquashTM.
+        heading: Desvincular o projeto SquashTM %{name}?
+        no_work_packages_linked: Nenhum pacote de trabalho está vinculado a um requisito do SquashTM.
+        title: Desvincular projeto SquashTM
+        unlink_work_packages:
+          one: Remover o vínculo ao requisito do SquashTM e desvincular o projeto
+          other: Remover todos os %{count} vínculos a requisitos do SquashTM e desvincular o projeto
+      linked_project_component:
+        linked_to_html: Este projeto está vinculado ao projeto SquashTM %{name}.
+        unlink: Desvincular
+      linked_work_packages_component:
+        linked:
+          one: '1 pacote de trabalho ainda está vinculado a um requisito do SquashTM:'
+          other: "%{count} pacotes de trabalho ainda estão vinculados a requisitos do SquashTM:"
+        more:
+          one: e mais 1 pacote de trabalho
+          other: e mais %{count} pacotes de trabalho
+      project_link_form:
+        squashtm_project_caption: Só são listados os projetos visíveis para a conta SquashTM utilizada pelo OpenProject.
+        squashtm_project_prompt: Selecionar um projeto SquashTM
+      project_links:
+        destroy:
+          success: O projeto SquashTM foi desvinculado.
+        show:
+          description: Vincule este projeto a um projeto SquashTM para mostrar os respetivos casos de teste, execuções e resultados nos pacotes de trabalho.
+          not_linked: Este projeto não está vinculado a um projeto SquashTM.
+      status_banner_component:
+        linked_project_missing: O projeto SquashTM vinculado %{name} já não está visível no SquashTM. Pode ter sido eliminado ou a conta SquashTM utilizada pelo OpenProject pode ter perdido o acesso ao mesmo.
+        projects_unavailable: Não foi possível carregar os projetos SquashTM porque o servidor SquashTM não está acessível. Tente novamente mais tarde ou contacte a administração da instância.
+        server_not_configured: Nenhum servidor SquashTM está configurado para esta instância do OpenProject. Contacte a administração da instância para configurar a integração com o SquashTM.
+    requirement_statuses:
+      approved: Aprovado
+      obsolete: Obsoleto
+      under_review: Em análise
+      work_in_progress: Trabalho em curso
+    work_package_tab:
+      delete_requirement_link_dialog_component:
+        confirm: Desvincular
+        description: Os casos de teste deste requisito deixarão de ser mostrados neste pacote de trabalho.
+        heading: Desvincular o requisito SquashTM %{name}?
+        title: Desvincular o requisito SquashTM
+      lazy_frame_component:
+        loading: A carregar do SquashTM…
+      linked_requirement_component:
+        no_test_cases:
+          description: Ainda nenhum caso de teste no SquashTM verifica este requisito.
+          title: Sem casos de teste
+        requirement: Requisito
+        requirement_missing: O requisito SquashTM vinculado já não está visível no SquashTM. Pode ter sido eliminado ou a conta SquashTM utilizada pelo OpenProject pode ter perdido o acesso ao mesmo.
+        test_cases: Casos de teste
+        unavailable: Não foi possível carregar os casos de teste porque o servidor SquashTM não está acessível. Tente novamente mais tarde.
+      no_server_component:
+        admin_description: Nenhum servidor SquashTM está configurado para esta instância do OpenProject. Configure um na administração para mostrar aqui os resultados de teste do SquashTM.
+        configure: Configurar SquashTM
+        description: Nenhum servidor SquashTM está configurado para esta instância do OpenProject. Contacte a administração da instância para configurar a integração com o SquashTM.
+        heading: O SquashTM não está disponível
+      not_linked_component:
+        blankslate:
+          description: Vincule um requisito do SquashTM para ver aqui os respetivos casos de teste e os resultados mais recentes.
+          heading: Nenhum requisito SquashTM vinculado
+        requirement: Requisito
+      project_not_linked_component:
+        configure: Vincular projeto SquashTM
+        description: Este projeto ainda não está vinculado a um projeto SquashTM. Contacte a administração do projeto para configurar o vínculo.
+        heading: Nenhum projeto SquashTM vinculado
+        manager_description: Vincule este projeto a um projeto SquashTM para vincular os respetivos requisitos a pacotes de trabalho.
+      requirement_component:
+        unlink: Desvincular
+      requirement_link_form:
+        prompt: Selecionar um requisito SquashTM
+        submit: Vincular requisito
+      requirement_link_form_component:
+        requirements_unavailable: Não foi possível carregar os requisitos SquashTM porque o servidor SquashTM não está acessível. Tente novamente mais tarde.
+      test_case_component:
+        last_execution: Última execução por %{user} em %{date_time}
+        not_executed: Ainda não executado

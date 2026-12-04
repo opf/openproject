@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { createEnvironmentInjector, EnvironmentInjector, DestroyRef } from '@angular/core';
+import { createEnvironmentInjector, EnvironmentInjector, DestroyRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { EMPTY, of, Subject } from 'rxjs';
 import { States } from 'core-app/core/states/states.service';
@@ -237,7 +237,8 @@ describe('WorkPackageViewFocusService', () => {
         wpCreate: { onNewWorkPackage: () => created },
         destroyRef: TestBed.inject(DestroyRef),
         resetRow: () => undefined,
-        table: () => ({ destroyed: false, configuration: { isEmbedded: false }, keyboardNavigation: { rememberWorkPackageAfterRender: () => undefined } }),
+        awaitingResults: signal(false),
+        table: () => ({ destroyed: false, configuration: { isEmbedded: false, selectionEnabled: true }, keyboardNavigation: { rememberWorkPackageAfterRender: () => undefined } }),
         wpTableSelection: selection,
         wpTableFocus: focus,
         wpInlineCreate: { newInlineWorkPackageCreated: new Subject<string>() },

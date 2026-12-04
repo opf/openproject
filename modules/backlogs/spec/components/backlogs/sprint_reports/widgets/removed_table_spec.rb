@@ -58,12 +58,16 @@ RSpec.describe Backlogs::SprintReports::Widgets::RemovedTable,
   context "when the sprint has no dates set" do
     let(:start_date) { nil }
     let(:finish_date) { nil }
+    let(:sprint_status) { :in_planning }
+    let(:started_at) { nil }
 
-    include_examples "renders a blankslate",
-                     description: "Sprint start and finish dates are necessary to show removed work packages."
+    it "renders nothing" do
+      expect(rendered_component.to_s).to be_empty
+    end
   end
 
   context "when the sprint has not started" do
+    let(:sprint_status) { :in_planning }
     let(:started_at) { nil }
 
     include_examples "renders a blankslate",
@@ -74,7 +78,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::RemovedTable,
     let(:removed_after_start_ids) { [] }
 
     include_examples "renders a blankslate",
-                     description: "Work packages that were removed after the sprint start date will appear here."
+                     description: "Work packages that were removed after the sprint starts will appear here."
   end
 
   context "when the sprint is running" do
@@ -84,6 +88,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::RemovedTable,
   end
 
   context "when the sprint is complete" do
+    let(:sprint_status) { :completed }
     let(:completed_at) { 1.hour.ago }
     let(:expected_timestamps) { "#{started_at.iso8601},#{completed_at.iso8601}" }
 
@@ -144,6 +149,6 @@ RSpec.describe Backlogs::SprintReports::Widgets::RemovedTable,
     let(:removed_after_start_ids) { super().map { it + 1000 } }
 
     include_examples "renders a blankslate",
-                     description: "Work packages that were removed after the sprint start date will appear here."
+                     description: "Work packages that were removed after the sprint starts will appear here."
   end
 end

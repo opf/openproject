@@ -48,22 +48,6 @@
   @media screen and (min-width: $breakpoint-sm)
     scroll-behavior: smooth
 
-/* Remove margin-left: 2rem from Primer components using lists */
-page-header,
-sub-header,
-.op-work-package-details-tab-component,
-.op-project-hover-card,
-.UnderlineNav,
-.tabnav,
-.Box-header,
-action-list
-  ol, ul
-    margin-left: 0
-
-ul.SegmentedControl,
-.Box > ul:not(.op-uc-list)
-  margin-left: 0
-
 .op-primer-adjustments__toggle-switch--hidden-loading-indicator
   .ToggleSwitch-statusIcon
     display: none
@@ -126,8 +110,6 @@ ul.SegmentedControl,
     margin: 5px
   .CodeMirror
     border-radius: 0px 0px var(--borderRadius-medium) var(--borderRadius-medium)
-  .ck-editor__preview
-    border-radius: 0px 0px var(--borderRadius-medium) var(--borderRadius-medium)
   .op-ckeditor--wrapper
     margin-bottom: 0px
 
@@ -163,6 +145,16 @@ ul.SegmentedControl,
 .ActionListContent[aria-disabled="true"]
   .ActionListItem-label[class^="__hl_"], .ActionListItem-label[class*=" __hl_"]
     color: var(--control-fgColor-disabled) !important
+
+// Primer leaves the icon of a disabled danger item red, and turns its label
+// and background red on hover or press (DREAM-1049). The doubled class
+// outweighs Primer's rule for the pressed state.
+.ActionListItem.ActionListItem--danger .ActionListContent.ActionListContent[aria-disabled="true"]
+  &:active
+    background: var(--control-transparent-bgColor-active)
+
+  .ActionListItem-label, .ActionListItem-visual
+    color: var(--control-fgColor-disabled)
 
 // Apply the mobile styles as soon as the banner itself is small
 // Styles are copied from the PVC repo

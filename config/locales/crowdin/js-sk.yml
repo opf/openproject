@@ -109,6 +109,7 @@ sk:
         maintained_with_changes: Maintained with changes
         no_longer_meets_filter_criteria: No longer meets filter criteria
         now_meets_filter_criteria: Now meets filter criteria
+        state_at: State at
       show_changes_since: Show changes since
       time: Čas
       time_description: 'In your local time: %{datetime}'
@@ -131,10 +132,10 @@ sk:
     button_confirm: Potvrdiť
     button_continue: Pokračovať
     button_copy: Kopírovať
-    button_copy_id: Copy ID ("%{id}")
-    button_copy_link_to_clipboard: Copy link
+    button_copy_link_to_clipboard: Copy link to clipboard
     button_copy_to_clipboard: Kopírovať do schránky
     button_copy_to_other_project: Duplicate in another project
+    button_copy_work_package_id: Copy work package ID
     button_create: Vytvoriť
     button_custom-fields: Vlastné polia
     button_delete: Odstrániť
@@ -150,7 +151,7 @@ sk:
     button_log_time: Zaprotokoluj čas
     button_more: Viac
     button_more_actions: More actions
-    button_move: Move
+    button_move_to_position: Move to position
     button_open_details: Zobraziť podrobnosti
     button_open_fullscreen: Otvorené zobrazenie na celú obrazovku
     button_quote: Citovať
@@ -176,6 +177,10 @@ sk:
       remove_from_list: Odstrániť kartu zo zoznamu
     chart:
       axis_criteria: Axis criteria
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: The data to display the graph could not be loaded. The necessary permissions may be lacking.
       modal_title: Work package graph configuration
@@ -303,6 +308,7 @@ sk:
         only_start: Od %{from} v miestnom čase.
         two_values: "%{from} - %{to} vo vašom miestnom čase."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Rozšírené nastavenia
       load_error_message: There was an error loading the form
@@ -350,6 +356,8 @@ sk:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
+      search_by_meaning: Search by meaning
+      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: všetky projekty
@@ -503,6 +511,7 @@ sk:
     label_in: v
     label_in_less_than: v menej ako
     label_in_more_than: vo viac ako
+    label_in_progress_work_packages: in progress
     label_incoming_emails: Prichádzajúce e-maily
     label_infinity: Infinity
     label_information_plural: Informácie
@@ -535,6 +544,10 @@ sk:
     label_open_context_menu: Otvoriť kontextové menu
     label_open_menu: Otvorte menu
     label_open_work_packages: otvorené
+    label_origin: Origin
+    label_origin_id: ID
+    label_origin_jira_data_center: Jira Data Center
+    label_origin_source: Source
     label_password: Heslo
     label_per_page: 'Na stranu:'
     label_please_wait: Prosím, čakajte
@@ -581,6 +594,7 @@ sk:
     label_sum_for: Súčet pre
     label_this_week: tento týždeň
     label_time_entry_plural: Strávený čas
+    label_to_do_work_packages: to-do
     label_today: Dnes
     label_total_amount: 'Celkom: %{amount}'
     label_total_progress: "%{percent}% celkový priebeh"
@@ -766,8 +780,10 @@ sk:
       create_new: Vytvoriť nový
       group_by_relation_type: Zoskupiť podľa typu vzťahu
       group_by_wp_type: Zoskupiť podľa typu pracovného balíčka
+      hierarchy_change_timed_out: The hierarchy could not be changed because the server did not respond. Please try again.
       hierarchy_indent: Indent hierarchy
       hierarchy_outdent: Outdent hierarchy
+      hierarchy_refresh_failed: The table could not be refreshed. Indenting and outdenting are unavailable until it has reloaded.
       remove: Odstrániť vzťah
       remove_child: Zmazať podradený
       remove_parent: Odstrániť nadradený
@@ -898,6 +914,29 @@ sk:
       unselected_title: Pracovný balíček
     two_factor_authentication:
       label_two_factor_authentication: Dvojfaktorové overenie (2FA)
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Project actions
+            few: Actions for %{count} selected projects
+            many: Actions for %{count} selected projects
+            other: Actions for %{count} selected projects
+        selection:
+          cleared: Selection cleared.
+          not_selectable: Selection unchanged. This project cannot be selected.
+          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          range_restarted:
+            one: Could not extend the range. %{count} project selected.
+            few: Could not extend the range. %{count} projects selected.
+            many: Could not extend the range. %{count} projects selected.
+            other: Could not extend the range. %{count} projects selected.
+          range_unavailable: Selection unchanged. Expand this list to select that range.
+          selected:
+            one: "%{count} project selected."
+            few: "%{count} projects selected."
+            many: "%{count} projects selected."
+            other: "%{count} projects selected."
     units:
       child_work_packages:
         one: "%{count} child work package"
@@ -964,6 +1003,7 @@ sk:
         edit: Hromadne editovať
         move: Bulk change of project
       button_clear: Vyčistiť
+      button_edit_subject: Edit subject
       comment_added: Komentár bol úspešne pridaný.
       comment_send_failed: Vyskytla sa chyba. Nebolo možné pridať komentár.
       comment_updated: Komentár bol úspešne aktualizovaný.
@@ -978,6 +1018,7 @@ sk:
         all_open: Všetky otvorené
         assigned_to_me: Priradené mne
         created_by_me: Vytvorené mnou
+        in_progress: In progress
         latest_activity: Posledná aktivita
         manually_sorted: New manually sorted query
         overdue: Overdue
@@ -985,6 +1026,7 @@ sk:
         shared_with_me: Shared with me
         shared_with_users: Shared with users
         summary: Zhrnutie
+        to_do: To-do
       description_enter_text: Zadajte text
       description_filter: Filtrovať
       description_options_hide: Skryť možnosti
@@ -1014,6 +1056,7 @@ sk:
         label_pagination: Kliknite sem pre preskočenie tabuľky pracovných balíčkov a zobrazenie stránkovania
         pagination: Prejsť na stránkovanie tabuľky
       key_value: "%{key}: %{value}"
+      label_collapse_expand_groups: Collapse or expand groups
       label_column_multiselect: 'Kombinované rozbaľovacie pole: vyberte pomocou klávesov so šípkami, potvrďte stlačením ENTER, odstraňujte stlačením BACKSPACE'
       label_disable_multi_select: Zakázať hromadný výber
       label_enable_multi_select: Povoliť hromadný výber
@@ -1072,6 +1115,7 @@ sk:
         other: Ostatné
         people: Ľudia
       query:
+        add_columns: Add columns
         click_to_edit_query_name: Kliknutím upravíte názov tohto zobrazenia.
         column_names: Stĺpce
         confirm_edit_cancel: Naozaj chcete zrušiť premenovanie tohto zobrazenia? Názov sa obnoví na poslednú uloženú hodnotu.
@@ -1081,17 +1125,16 @@ sk:
           not_found: Toto zobrazenie sa nepodarilo nájsť
           unretrievable_query: Nepodarilo sa načítať zobrazenie z adresy URL
         filters: Filtre
-        group: Zoskupiť podľa
         group_by: zoskupiť výsledky podľa
+        group_by_column: Group by %{column}
         group_by_disabled_by_hierarchy: Skupina je zakázaná v dôsledku aktívneho režimu hierarchie.
-        hide_column: Skryť stĺpec
         hierarchy_disabled_by_group_by: Režim hierarchie je zakázaný, pretože výsledky sú zoskupené podľa %{column}.
-        insert_columns: Insert columns
         move_column_left: Presunúť stĺpec vľavo
         move_column_right: Premiestniť stĺpec vpravo
         public_text: 'Publish this view, allowing other users to access your view. Users with the ''Manage public views'' permission can modify or remove public query. This does not affect the visibility of work package results in that view and depending on their permissions, users may see different results.
 
           '
+        remove_column: Remove column
         rename_query_placeholder: Názov tohto zobrazenia
         sort_ascending: Zoradiť vzostupne
         sort_descending: Zoradiť zostupne

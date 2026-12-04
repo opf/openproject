@@ -7,7 +7,7 @@ keywords: project life cycle, project phase, phase gate
 ---
 # Project life cycle
 
-Project phases are defined in [system administration](../../../../system-admin-guide/projects/project-life-cycle).
+Project phases are defined in [system administration](../../../../system-admin-guide/projects/project-life-cycle). To learn how to work with project phases and phase gates in your project, see [Project life cycle](../../project-home/project-life-cycle/).
 
 [feature: customize_life_cycle ]
 

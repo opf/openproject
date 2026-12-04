@@ -65,7 +65,7 @@ module OpenProject::Backlogs
                    permissible_on: :project,
                    dependencies: %i[view_work_packages show_board_views]
 
-        permission :select_backlog_types_and_statuses,
+        permission :manage_backlogs_configuration,
                    {
                      "projects/settings/backlogs": %i[show update rebuild_positions],
                      "projects/settings/backlog_estimation_units": %i[show update]
@@ -146,8 +146,6 @@ module OpenProject::Backlogs
            parent: :settings,
            before: :settings_storage
     end
-
-    assets %w(enterprise/multiple-active-sprints-light.png enterprise/multiple-active-sprints-dark.png)
 
     patches %i[PermittedParams
                WorkPackage

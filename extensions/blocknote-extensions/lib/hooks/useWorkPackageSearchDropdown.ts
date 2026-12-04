@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, RefObject } from 'react';
 import type { WorkPackage } from '../openProjectTypes';
 import { subjectOf } from '../utils/subject';
-import { MAX_SEARCH_RESULTS, useWorkPackageSearch } from './useWorkPackageSearch';
+import { useWorkPackageSearch } from './useWorkPackageSearch';
 
 interface UseWorkPackageSearchDropdownOptions {
   onSelect:(wp:WorkPackage) => void;
-  onEscape:() => void;
+  onEscape?:() => void;
   onCreate?:(subject:string) => void;
 }
 
@@ -34,8 +34,7 @@ export function useWorkPackageSearchDropdown({
   onEscape,
   onCreate,
 }:UseWorkPackageSearchDropdownOptions):UseWorkPackageSearchDropdownResult {
-  const { searchQuery, setSearchQuery, searchResults: allResults, loading, error } = useWorkPackageSearch();
-  const searchResults = useMemo(() => allResults.slice(0, MAX_SEARCH_RESULTS), [allResults]);
+  const { searchQuery, setSearchQuery, searchResults, loading, error } = useWorkPackageSearch();
   const [focusedIndex, setFocusedIndex] = useState(-1);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -81,7 +80,7 @@ export function useWorkPackageSearchDropdown({
         }
         break;
       case 'Escape':
-        onEscape();
+        onEscape?.();
         break;
     }
   };

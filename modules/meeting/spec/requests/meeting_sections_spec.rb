@@ -65,6 +65,36 @@ RSpec.describe "Meeting sections requests",
         expect(response).to have_http_status(:forbidden)
       end
     end
+
+    context "when requesting a backlog section without the manage_agendas permission" do
+      it "returns 403 and creates no section" do
+        expect do
+          post project_meeting_sections_path(project, meeting),
+               params: { meeting_section: { title: "Injected", backlog: true } },
+               as: :turbo_stream
+        end.not_to change(MeetingSection, :count)
+
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+
+    context "when requesting a backlog section with the manage_agendas permission" do
+      let(:agenda_manager) { create(:user, member_with_permissions: { project => %i[view_meetings manage_agendas] }) }
+
+      before do
+        login_as agenda_manager
+      end
+
+      it "creates a regular section" do
+        expect do
+          post project_meeting_sections_path(project, meeting),
+               params: { meeting_section: { title: "Injected", backlog: true } },
+               as: :turbo_stream
+        end.not_to change { MeetingSection.where(meeting:, backlog: true).count }
+
+        expect(response).to have_http_status(:ok)
+      end
+    end
   end
 
   describe "update" do

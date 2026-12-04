@@ -54,12 +54,13 @@ RSpec.describe Sprints::Burndown do
   let(:sprint_start) { at_hour(first_monday, 9) }
   let(:now) { at_hour(first_wednesday, 12) }
 
+  let(:sprint_status) { :active }
   let(:started_at) { sprint_start }
   let(:completed_at) { nil }
   let(:finish_date) { second_friday }
 
   let(:sprint) do
-    create(:sprint, project:, start_date: first_monday, finish_date:, started_at:, completed_at:)
+    create(:sprint, sprint_status, project:, start_date: first_monday, finish_date:, started_at:, completed_at:)
   end
 
   current_user { create(:user, member_with_roles: { project => role }) }
@@ -128,6 +129,7 @@ RSpec.describe Sprints::Burndown do
     end
 
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { at_hour(first_monday - 7.days, 12) }
 
@@ -221,6 +223,7 @@ RSpec.describe Sprints::Burndown do
     end
 
     context "when the sprint was completed before its planned finish date" do
+      let(:sprint_status) { :completed }
       let(:completed_at) { at_hour(first_thursday, 17) }
 
       it "stops where the sprint did, short of zero" do
@@ -288,7 +291,7 @@ RSpec.describe Sprints::Burndown do
     context "with a sprint spanning only non-working days" do
       let(:now) { at_hour(saturday, 12) }
       let(:sprint) do
-        create(:sprint, project:, start_date: saturday, finish_date: saturday, started_at: at_hour(saturday, 0))
+        create(:sprint, :active, project:, start_date: saturday, finish_date: saturday, started_at: at_hour(saturday, 0))
       end
 
       it "declines nowhere rather than dividing by zero" do
@@ -297,6 +300,7 @@ RSpec.describe Sprints::Burndown do
     end
 
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { at_hour(first_monday - 7.days, 12) }
 
@@ -328,12 +332,14 @@ RSpec.describe Sprints::Burndown do
     end
 
     context "when the sprint has not started" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
 
       it { expect(burndown.projection).to be_empty }
     end
 
     context "when the sprint has been completed" do
+      let(:sprint_status) { :completed }
       let(:completed_at) { at_hour(first_tuesday, 17) }
 
       it { expect(burndown.projection).to be_empty }
@@ -379,6 +385,47 @@ RSpec.describe Sprints::Burndown do
     end
   end
 
+  describe "#anything_to_chart?" do
+    it "is true when story points were open within the window" do
+      story_pointed(sprint_start => { story_points: 10 })
+
+      expect(burndown).to be_anything_to_chart
+    end
+
+    it "is false when the work packages in the sprint have no story points" do
+      story_pointed(sprint_start => { story_points: nil })
+
+      expect(burndown).not_to be_anything_to_chart
+    end
+
+    it "is false when the sprint only held story points before the window" do
+      create(:work_package, project:, status: open_status,
+                            journals: { at_hour(first_monday - 3.days, 12) => { sprint_id: sprint.id, story_points: 5 },
+                                        at_hour(first_monday - 2.days, 12) => {} })
+
+      expect(burndown).not_to be_anything_to_chart
+    end
+
+    # Only open work burns down, so a sprint whose work was done throughout leaves nothing to draw.
+    it "is false when the story points in the sprint were closed throughout the window" do
+      story_pointed(sprint_start => { story_points: 5, status_id: closed_status.id })
+
+      expect(burndown).not_to be_anything_to_chart
+    end
+
+    context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
+      let(:started_at) { nil }
+      let(:now) { at_hour(first_monday - 7.days, 12) }
+
+      it "is false, as there is nothing measured yet" do
+        story_pointed(now - 1.hour => { story_points: 10 })
+
+        expect(burndown).not_to be_anything_to_chart
+      end
+    end
+  end
+
   # Nothing stops a sprint being started after the date it was planned to finish on. The plan has
   # no capacity left to spend by then, so there is no decline to draw against it.
   describe "a sprint started after its planned finish date" do
@@ -415,6 +462,7 @@ RSpec.describe Sprints::Burndown do
     end
 
     context "when the sprint was completed before the weekend it was planned across" do
+      let(:sprint_status) { :completed }
       let(:completed_at) { at_hour(first_thursday, 17) }
 
       it "paints no band past where the chart closes" do

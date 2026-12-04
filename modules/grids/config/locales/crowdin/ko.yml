@@ -12,6 +12,8 @@ ko:
       models:
         grids/grid:
           end_before_start: 종료 값은 시작 값보다 커야 합니다.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: "- 그리드의 외부에 있습니다."
           overlaps: 오버랩
     models:
@@ -29,7 +31,7 @@ ko:
         title: 멤버
         view_all_members: 모든 회원 보기
         x_more:
-          other: and %{count} more members.
+          other: 및 기타 멤버 %{count}명.
       news:
         no_results: 새로 보고할 것이 없음
       not_available: 이 위젯은 사용할 수 없습니다.

@@ -29,6 +29,7 @@ import { fireEvent } from '@testing-library/dom';
 import type { Mock, MockInstance } from 'vitest';
 import AiTextTransformPaneController from './ai-text-transform-pane.controller';
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
+import { nextTask } from 'core-common/testing/timing';
 
 describe('AiTextTransformPaneController', () => {
   let ctx:StimulusTestContext;
@@ -43,13 +44,11 @@ describe('AiTextTransformPaneController', () => {
   <div data-ai-text-transform-pane-target="pane" role="dialog" aria-label="AI result" tabindex="-1"
        style="position: fixed; top: 40px; right: 16px; width: 340px; height: 260px; max-width: calc(100vw - 32px);">
     <div data-testid="header" ${action('pointerdown', 'beginDrag')}>
+      <span><svg data-testid="grip-icon" width="16" height="16"></svg></span>
       <a href="#">Link</a>
       <button type="button" aria-label="Close" ${action('click', 'close')}>×</button>
     </div>
-    <div>
-      <span data-testid="grip" ${action('pointerdown', 'beginDrag')}></span>
-    </div>
-    <span data-testid="resize-left" data-edge="left" ${action('pointerdown', 'beginResize')}></span>
+    <span data-testid="resize-bottom-left" data-edge="bottom-left" ${action('pointerdown', 'beginResize')}></span>
     <span data-testid="resize-bottom-right" data-edge="bottom-right" ${action('pointerdown', 'beginResize')}></span>
   </div>
 </div>`;
@@ -100,9 +99,9 @@ describe('AiTextTransformPaneController', () => {
       expect(pane().style.bottom).toBe('auto');
     });
 
-    it('moves the pane by the footer grip', () => {
+    it('moves the pane by the grip icon in the header', () => {
       const before = rect();
-      dragBy(byTestId('grip'), -10, 10);
+      dragBy(byTestId('grip-icon'), -10, 10);
 
       expect(rect().left).toBe(before.left - 10);
       expect(rect().top).toBe(before.top + 10);
@@ -130,6 +129,24 @@ describe('AiTextTransformPaneController', () => {
       dragBy(byTestId('header'), 5000, 5000);
       expect(rect().right).toBe(window.innerWidth - 8);
       expect(rect().bottom).toBe(window.innerHeight - 8);
+    });
+
+    it('keeps the whole of a pane shorter than the minimum height inside the viewport', () => {
+      pane().style.height = '150px';
+      dragBy(byTestId('header'), 0, 5000);
+
+      expect(rect().height).toBe(150);
+      expect(rect().bottom).toBe(window.innerHeight - 8);
+    });
+
+    it('keeps the pane below the top bar', () => {
+      ctx.container.insertAdjacentHTML(
+        'afterbegin',
+        '<header class="op-app-header" style="position: fixed; top: 0; left: 0; width: 100%; height: 55px;"></header>',
+      );
+      dragBy(byTestId('header'), 0, -5000);
+
+      expect(rect().top).toBe(63);
     });
 
     it('stops following the pointer after pointerup', () => {
@@ -178,9 +195,9 @@ describe('AiTextTransformPaneController', () => {
       expect(rect().bottom).toBe(window.innerHeight - 8);
     });
 
-    it('moves only the left edge with the left handle', () => {
+    it('moves the left edge with the bottom-left handle', () => {
       const before = rect();
-      dragBy(byTestId('resize-left'), -30, 0);
+      dragBy(byTestId('resize-bottom-left'), -30, 0);
 
       expect(rect().left).toBe(before.left - 30);
       expect(rect().width).toBe(before.width + 30);
@@ -188,9 +205,40 @@ describe('AiTextTransformPaneController', () => {
       expect(rect().height).toBe(before.height);
     });
 
-    it('keeps the right edge when the left handle grows past the stylesheet max-width', () => {
+    it('resizes width and height together with the bottom-left handle', () => {
       const before = rect();
-      dragBy(byTestId('resize-left'), -5000, 0);
+      dragBy(byTestId('resize-bottom-left'), -30, 40);
+
+      expect(rect().left).toBe(before.left - 30);
+      expect(rect().right).toBe(before.right);
+      expect(rect().top).toBe(before.top);
+      expect(rect().height).toBe(before.height + 40);
+    });
+
+    it('keeps the height content-driven when a corner is dragged sideways with a little wobble', () => {
+      pane().style.height = '';
+      const before = rect();
+      dragBy(byTestId('resize-bottom-left'), -45, 14);
+
+      expect(rect().width).toBe(before.width + 45);
+      expect(pane().style.height).toBe('');
+    });
+
+    it('keeps resizing the height for the rest of a drag once it went vertical', () => {
+      const handle = byTestId('resize-bottom-right');
+      const start = handle.getBoundingClientRect();
+      const before = rect();
+      fireEvent.pointerDown(handle, { clientX: start.left, clientY: start.top, button: 0 });
+      fireEvent.pointerMove(window, { clientX: start.left, clientY: start.top + 40 });
+      fireEvent.pointerMove(window, { clientX: start.left, clientY: start.top + 5 });
+      fireEvent.pointerUp(window, { clientX: start.left, clientY: start.top + 5 });
+
+      expect(rect().height).toBe(before.height + 5);
+    });
+
+    it('keeps the right edge when the bottom-left handle grows past the stylesheet max-width', () => {
+      const before = rect();
+      dragBy(byTestId('resize-bottom-left'), -5000, 0);
 
       expect(rect().left).toBe(8);
       expect(rect().right).toBe(before.right);
@@ -229,7 +277,7 @@ describe('AiTextTransformPaneController', () => {
     });
 
     it('keeps a resized pane inside the viewport when the window shrinks', () => {
-      dragBy(byTestId('resize-bottom-right'), 10, 10);
+      dragBy(byTestId('resize-bottom-right'), 10, 20);
       pane().style.width = `${window.innerWidth * 2}px`;
       pane().style.height = `${window.innerHeight * 2}px`;
 
@@ -238,6 +286,73 @@ describe('AiTextTransformPaneController', () => {
       expect(rect().left).toBe(8);
       expect(rect().right).toBe(window.innerWidth - 8);
       expect(rect().bottom).toBe(window.innerHeight - 8);
+    });
+
+    describe('when the result grows a pinned pane', () => {
+      function growResult():HTMLElement {
+        Object.assign(pane().style, { height: '', display: 'flex', flexDirection: 'column' });
+        pane().insertAdjacentHTML(
+          'beforeend',
+          `<div style="flex: 1; overflow: auto;"><div style="height: ${window.innerHeight * 2}px;"></div></div>
+           <button type="button">Replace</button>`,
+        );
+        return ctx.screen.getByRole('button', { name: 'Replace' });
+      }
+
+      function dragHalfwayDown():number {
+        dragBy(byTestId('header'), 0, window.innerHeight / 2);
+        return rect().top;
+      }
+
+      it('keeps the pane at its place and inside the window with its footer visible', () => {
+        const top = dragHalfwayDown();
+        const replace = growResult();
+
+        expect(rect().top).toBe(top);
+        expect(rect().bottom).toBe(window.innerHeight - 8);
+        expect(replace.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 8);
+      });
+
+      it('lets the pane grow again when it is dragged up', () => {
+        dragHalfwayDown();
+        growResult();
+        dragBy(byTestId('header'), 0, -window.innerHeight);
+
+        expect(rect().top).toBe(8);
+        expect(rect().bottom).toBe(window.innerHeight - 8);
+      });
+
+      it('can be dragged back down after it grew from being dragged up', () => {
+        const top = dragHalfwayDown();
+        growResult();
+        dragBy(byTestId('header'), 0, -50);
+        dragBy(byTestId('header'), 0, 50);
+
+        expect(rect().top).toBe(top);
+        expect(rect().bottom).toBe(window.innerHeight - 8);
+      });
+
+      it('keeps the next pane at the remembered place and inside the window', async () => {
+        const top = dragHalfwayDown();
+        wrapper()!.remove();
+        await ctx.mount(HTML);
+        const replace = growResult();
+
+        expect(rect().top).toBe(top);
+        expect(rect().bottom).toBe(window.innerHeight - 8);
+        expect(replace.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 8);
+      });
+
+      it('moves the next pane up when too little room is left below the remembered place', async () => {
+        dragHalfwayDown();
+        pane().style.top = `${window.innerHeight - 100}px`;
+        wrapper()!.remove();
+        await ctx.mount(HTML);
+        growResult();
+
+        expect(rect().top).toBe(window.innerHeight - 240 - 8);
+        expect(rect().bottom).toBe(window.innerHeight - 8);
+      });
     });
   });
 
@@ -308,6 +423,301 @@ describe('AiTextTransformPaneController', () => {
       expect(removedPane).not.toBeInTheDocument();
     });
   });
+  describe('streaming output', () => {
+    const scrollArea = () => byTestId('scroll-area');
+    const lines = (count:number) => '<p style="margin: 0; height: 20px;">Line</p>'.repeat(count);
+    const distanceToEnd = () => scrollArea().scrollHeight - scrollArea().scrollTop - scrollArea().clientHeight;
+
+    const details = (open:boolean, lineCount:number) =>
+      `<details${open ? ' open' : ''}><summary style="height: 20px;">More</summary>${lines(lineCount)}</details>`;
+
+    const banner = (attributes:string) =>
+      `<div style="height: 20px;" ${attributes}><span data-ai-text-transform-pane-target="errorMessage"></span></div>`;
+
+    const runState = (state:string) => `<span hidden data-ai-text-transform-pane-target="state" data-state="${state}" data-seq="0"
+      data-poll-url="/ai/text_transform_panes/run?request_id=request&scope=document"></span>`;
+
+    async function mountScrollArea(output = '', banners = ''):Promise<void> {
+      pane().insertAdjacentHTML('beforeend', `
+        <div data-testid="scroll-area" data-ai-text-transform-pane-target="scroll" style="overflow: auto; height: 100px;">
+          ${banners}<div data-testid="output">${output}</div>
+        </div>`);
+      await ctx.nextFrame();
+    }
+
+    function isInScrollView(element:HTMLElement):boolean {
+      const area = scrollArea().getBoundingClientRect();
+      const { top, bottom } = element.getBoundingClientRect();
+      return top >= area.top && bottom <= area.bottom;
+    }
+
+    async function showLines(count:number):Promise<void> {
+      byTestId('output').innerHTML = lines(count);
+      await ctx.nextFrame();
+    }
+
+    async function scrollTo(top:number):Promise<void> {
+      scrollArea().scrollTop = top;
+      fireEvent.scroll(scrollArea());
+      await ctx.nextFrame();
+    }
+
+    it('follows new output while scrolled to the end', async () => {
+      await mountScrollArea();
+      await showLines(20);
+      expect(scrollArea().scrollTop).toBeGreaterThan(0);
+      expect(distanceToEnd()).toBe(0);
+
+      await showLines(30);
+      expect(distanceToEnd()).toBe(0);
+    });
+
+    it('stops following once the user scrolls up', async () => {
+      await mountScrollArea();
+      await showLines(20);
+      await scrollTo(50);
+      await showLines(30);
+
+      expect(scrollArea().scrollTop).toBe(50);
+    });
+
+    it('follows again once the user scrolls back to the end', async () => {
+      await mountScrollArea();
+      await showLines(20);
+      await scrollTo(0);
+      await scrollTo(scrollArea().scrollHeight);
+      await showLines(30);
+
+      expect(distanceToEnd()).toBe(0);
+    });
+
+    it('keeps following when the pane is resized at the end', async () => {
+      await mountScrollArea();
+      await showLines(20);
+      scrollArea().style.height = '60px';
+      await ctx.nextFrame();
+
+      expect(distanceToEnd()).toBe(0);
+    });
+
+    it('keeps following when the pane shrinks before the scroll event of following', async () => {
+      await mountScrollArea();
+      await nextTask();
+      byTestId('output').innerHTML = lines(20);
+      await Promise.resolve();
+      scrollArea().style.height = '60px';
+      await ctx.nextFrame();
+      await ctx.nextFrame();
+      await showLines(30);
+
+      expect(distanceToEnd()).toBe(0);
+    });
+
+    it('follows again when the pane shrinks right after the user scrolled back to the end', async () => {
+      await mountScrollArea();
+      await showLines(20);
+      await scrollTo(0);
+      scrollArea().scrollTop = scrollArea().scrollHeight;
+      scrollArea().style.height = '60px';
+      await ctx.nextFrame();
+      await ctx.nextFrame();
+      await showLines(30);
+
+      expect(distanceToEnd()).toBe(0);
+    });
+
+    [2, 2.5].forEach((nudge) => {
+      it(`keeps following after a ${nudge}px nudge up whose scroll event comes first`, async () => {
+        await mountScrollArea();
+        await showLines(20);
+        await scrollTo(scrollArea().scrollTop - nudge);
+        await showLines(30);
+
+        expect(distanceToEnd()).toBe(0);
+      });
+
+      it(`keeps following after a ${nudge}px nudge up that new output overtakes`, async () => {
+        await mountScrollArea();
+        await showLines(20);
+        scrollArea().scrollTop -= nudge;
+        byTestId('output').innerHTML = lines(30);
+        await ctx.nextFrame();
+        await showLines(40);
+
+        expect(distanceToEnd()).toBe(0);
+      });
+    });
+
+    it('marks the scroll area while more output sits below the visible part', async () => {
+      await mountScrollArea();
+      await showLines(20);
+      expect(scrollArea()).not.toHaveClass('op-ai-result-pane--more-below');
+
+      await scrollTo(0);
+      expect(scrollArea()).toHaveClass('op-ai-result-pane--more-below');
+
+      await scrollTo(scrollArea().scrollHeight);
+      expect(scrollArea()).not.toHaveClass('op-ai-result-pane--more-below');
+    });
+
+    it('opens a long finished result at its start and marks that more follows', async () => {
+      await mountScrollArea(lines(20));
+
+      expect(scrollArea().scrollTop).toBe(0);
+      expect(scrollArea()).toHaveClass('op-ai-result-pane--more-below');
+    });
+
+    it('follows output that grows without new nodes while the run generates', async () => {
+      vi.spyOn(window, 'fetch').mockReturnValue(new Promise(() => {}));
+      await mountScrollArea(lines(20) + details(false, 10), runState('generating'));
+      await scrollTo(scrollArea().scrollHeight);
+      ctx.container.querySelector('details')!.open = true;
+      await ctx.nextFrame();
+
+      expect(distanceToEnd()).toBe(0);
+    });
+
+    it('keeps a finished result where it is when its content grows without new nodes', async () => {
+      await mountScrollArea(lines(20) + details(false, 10), runState('done'));
+      await scrollTo(scrollArea().scrollHeight);
+      ctx.container.querySelector('details')!.open = true;
+      await ctx.nextFrame();
+
+      expect(isInScrollView(ctx.container.querySelector('summary')!)).toBe(true);
+      expect(scrollArea()).toHaveClass('op-ai-result-pane--more-below');
+    });
+
+    it('keeps a finished result where it is when content growth also grows the scroll area', async () => {
+      await mountScrollArea(details(false, 25), runState('done'));
+      ctx.container.querySelector('details')!.open = true;
+      scrollArea().style.height = '150px';
+      await ctx.nextFrame();
+
+      expect(scrollArea().scrollTop).toBe(0);
+      expect(isInScrollView(ctx.container.querySelector('summary')!)).toBe(true);
+    });
+
+    it('keeps following a finished result when the scroll area itself is resized at its end', async () => {
+      await mountScrollArea(lines(20), runState('done'));
+      await scrollTo(scrollArea().scrollHeight);
+      scrollArea().style.height = '60px';
+      await ctx.nextFrame();
+
+      expect(distanceToEnd()).toBe(0);
+    });
+
+    it('keeps watching the current scroll area when an earlier one disconnects', async () => {
+      await mountScrollArea();
+      const earlier = scrollArea();
+      pane().insertAdjacentHTML('beforeend', `
+        <div data-testid="current" data-ai-text-transform-pane-target="scroll" style="overflow: auto; height: 100px;"></div>`);
+      await ctx.nextFrame();
+      earlier.remove();
+      await ctx.nextFrame();
+      byTestId('current').innerHTML = lines(20);
+      await ctx.nextFrame();
+
+      expect(byTestId('current').scrollHeight - byTestId('current').scrollTop - byTestId('current').clientHeight).toBe(0);
+    });
+
+    it('follows output that grows without new nodes after the output was replaced', async () => {
+      vi.spyOn(window, 'fetch').mockReturnValue(new Promise(() => {}));
+      await mountScrollArea('', runState('generating'));
+      byTestId('output').outerHTML = `<div data-testid="output">${lines(20)}${details(false, 10)}</div>`;
+      await ctx.nextFrame();
+      await scrollTo(scrollArea().scrollHeight);
+      ctx.container.querySelector('details')!.open = true;
+      await ctx.nextFrame();
+
+      expect(distanceToEnd()).toBe(0);
+    });
+
+    it('keeps an upward scroll that new output overtakes before the scroll event', async () => {
+      await mountScrollArea();
+      await showLines(20);
+      scrollArea().scrollTop = 50;
+      byTestId('output').innerHTML = lines(30);
+      await ctx.nextFrame();
+      await showLines(40);
+
+      expect(scrollArea().scrollTop).toBe(50);
+    });
+
+    it('follows again when new output overtakes the scroll event of reaching the end', async () => {
+      await mountScrollArea();
+      await showLines(20);
+      await scrollTo(0);
+      scrollArea().scrollTop = scrollArea().scrollHeight;
+      byTestId('output').innerHTML = lines(30);
+      await ctx.nextFrame();
+      expect(distanceToEnd()).toBe(0);
+
+      await showLines(40);
+      expect(distanceToEnd()).toBe(0);
+    });
+
+    const mountErrorBanner = () => pane().insertAdjacentHTML('beforeend', `
+      <div data-testid="error" data-ai-text-transform-pane-target="error" style="height: 20px;" hidden>
+        <span data-ai-text-transform-pane-target="errorMessage"></span>
+      </div>
+      <form id="apply"></form>`);
+
+    it('shows the error banner of a failed Replace outside the scroll area, leaving the reading position', async () => {
+      mountErrorBanner();
+      await mountScrollArea();
+      await showLines(20);
+      await scrollTo(100);
+      document.getElementById('apply')!.dispatchEvent(new CustomEvent('turbo:submit-end', { bubbles: true, detail: { success: false } }));
+      await ctx.nextFrame();
+
+      expect(byTestId('error')).toBeVisible();
+      expect(scrollArea()).not.toContainElement(byTestId('error'));
+      expect(scrollArea().scrollTop).toBe(100);
+    });
+
+    it('shows the error banner outside the scroll area when polling gives up after the user scrolled up', async () => {
+      vi.spyOn(window, 'fetch').mockResolvedValue(new Response(null, { status: 404 }));
+      mountErrorBanner();
+      await mountScrollArea('', runState('generating'));
+      await showLines(20);
+      await scrollTo(100);
+      await vi.waitFor(() => expect(byTestId('error')).toBeVisible(), { timeout: 2000 });
+
+      expect(scrollArea()).not.toContainElement(byTestId('error'));
+      expect(scrollArea().scrollTop).toBe(100);
+    });
+
+    it('reveals a notice that arrives above followed output', async () => {
+      await mountScrollArea();
+      await showLines(20);
+      scrollArea().innerHTML = `${banner('data-testid="notice" data-ai-text-transform-pane-target="notice"')}<div>${lines(20)}</div>`;
+      await ctx.nextFrame();
+
+      expect(isInScrollView(byTestId('notice'))).toBe(true);
+    });
+
+    it('keeps the reading position when a notice arrives after the user scrolled up', async () => {
+      await mountScrollArea();
+      await showLines(20);
+      await scrollTo(100);
+      scrollArea().innerHTML = `${banner('data-testid="notice" data-ai-text-transform-pane-target="notice"')}<div>${lines(20)}</div>`;
+      await ctx.nextFrame();
+
+      expect(scrollArea().scrollTop).toBe(100);
+      expect(isInScrollView(byTestId('notice'))).toBe(false);
+    });
+
+    it('drops the mark once output shrinks to fit without removing nodes', async () => {
+      await mountScrollArea(details(true, 20));
+      expect(scrollArea()).toHaveClass('op-ai-result-pane--more-below');
+
+      ctx.container.querySelector('details')!.open = false;
+      await ctx.nextFrame();
+
+      expect(scrollArea()).not.toHaveClass('op-ai-result-pane--more-below');
+    });
+  });
+
   describe('running', () => {
     const RUN = '9b2f6a8e-1c5d-4e7f-8a9b-0c1d2e3f4a5b';
     const REQUEST_ID = '5f0c1b9a-2d3e-4f50-8a6b-7c8d9e0f1a2b';
@@ -702,5 +1112,126 @@ describe('AiTextTransformPaneController', () => {
 
       expect(button('Cancel')).toHaveFocus();
     });
+  });
+});
+
+describe('AiTextTransformPaneController inside a modal dialog', () => {
+  let ctx:StimulusTestContext;
+
+  const PANE_HTML = `
+<div id="ai-pane" data-controller="ai-text-transform-pane"
+     data-ai-text-transform-pane-close-form-value="ai-pane-close"
+     data-action="keydown.esc->ai-text-transform-pane#close">
+  <div data-ai-text-transform-pane-target="pane" role="dialog" aria-label="AI result" tabindex="-1"
+       style="position: fixed; top: 40px; right: 16px; width: 340px; height: 260px;">
+    <button type="button">Replace</button>
+  </div>
+</div>`;
+
+  const dialog = () => ctx.container.querySelector('dialog')!;
+  const panes = () => document.querySelectorAll<HTMLElement>('#ai-pane');
+  const pane = () => document.querySelector<HTMLElement>('[data-ai-text-transform-pane-target="pane"]')!;
+
+  async function mountPane():Promise<void> {
+    ctx.appendHTML(PANE_HTML);
+    await ctx.nextFrame();
+    await ctx.nextFrame();
+  }
+
+  beforeEach(async () => {
+    ctx = await setupStimulusTest({ controllers: { 'ai-text-transform-pane': AiTextTransformPaneController } });
+    ctx.appendHTML('<dialog><input aria-label="Editor"></dialog>');
+    dialog().showModal();
+    ctx.screen.getByRole('textbox', { name: 'Editor', hidden: true }).focus();
+  });
+
+  afterEach(() => {
+    ctx.dispose();
+  });
+
+  it('moves into the open dialog and shows above it, interactive and focused', async () => {
+    await mountPane();
+
+    expect(dialog()).toContainElement(panes()[0]);
+    expect(pane()).toHaveAttribute('popover', 'manual');
+    expect(pane().matches(':popover-open')).toBe(true);
+    expect(pane()).toHaveFocus();
+
+    const { left, top, width, height } = pane().getBoundingClientRect();
+    expect(pane()).toContainElement(document.elementFromPoint(left + width / 2, top + height / 2) as HTMLElement);
+  });
+
+  it('replaces an older pane already in the dialog', async () => {
+    await mountPane();
+    await mountPane();
+
+    expect(panes()).toHaveLength(1);
+    expect(dialog()).toContainElement(panes()[0]);
+  });
+
+  it('cancels the Escape keydown so the dialog stays open', async () => {
+    await mountPane();
+    pane().focus();
+
+    const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    pane().dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(true);
+    expect(dialog().open).toBe(true);
+  });
+
+  it('replaces an older pane left in another dialog', async () => {
+    await mountPane();
+    ctx.appendHTML('<dialog id="nested"><input aria-label="Nested editor"></dialog>');
+    const nested = document.getElementById('nested') as HTMLDialogElement;
+    nested.showModal();
+    ctx.screen.getByRole('textbox', { name: 'Nested editor', hidden: true }).focus();
+
+    await mountPane();
+
+    expect(panes()).toHaveLength(1);
+    expect(nested).toContainElement(panes()[0]);
+  });
+
+  it('stays out of a dialog that is open but not modal', async () => {
+    dialog().close();
+    dialog().show();
+
+    await mountPane();
+
+    expect(panes()[0].parentElement).toBe(ctx.container);
+    expect(pane()).not.toHaveAttribute('popover');
+  });
+
+  it('closes through its close form when the dialog closes', async () => {
+    await mountPane();
+    ctx.appendHTML('<form id="ai-pane-close"></form>');
+    const form = document.getElementById('ai-pane-close') as HTMLFormElement;
+    const submit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
+
+    dialog().close();
+    await ctx.nextFrame();
+
+    expect(submit).toHaveBeenCalled();
+    expect(pane().matches(':popover-open')).toBe(false);
+  });
+
+  it('goes away when the dialog closes', async () => {
+    await mountPane();
+
+    dialog().close();
+    await ctx.nextFrame();
+
+    expect(panes()).toHaveLength(0);
+  });
+
+  it('stays in place without a popover when no dialog is open', async () => {
+    dialog().close();
+    dialog().remove();
+
+    await mountPane();
+
+    expect(panes()[0].parentElement).toBe(ctx.container);
+    expect(pane()).not.toHaveAttribute('popover');
   });
 });

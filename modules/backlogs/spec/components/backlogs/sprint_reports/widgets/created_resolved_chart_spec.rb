@@ -47,7 +47,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::CreatedResolvedChart,
   let(:now) { monday.in_time_zone + 3.days + 12.hours }
 
   let(:sprint) do
-    create(:sprint, project:, start_date: monday, finish_date: second_friday, started_at: sprint_start)
+    create(:sprint, :active, project:, start_date: monday, finish_date: second_friday, started_at: sprint_start)
   end
 
   current_user { create(:user, member_with_roles: { project => role }) }
@@ -120,8 +120,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::CreatedResolvedChart,
 
     context "with sprints preceding this one" do
       let!(:earlier_sprint) do
-        create(:sprint, project:, start_date: monday - 42.days, finish_date: monday - 32.days,
-                        started_at: (monday - 42.days).in_time_zone + 9.hours)
+        create(:sprint, :completed, project:, start_date: monday - 42.days, finish_date: monday - 32.days)
       end
 
       it "opens the window with the earliest of them and samples by day over the longer span" do
@@ -132,24 +131,55 @@ RSpec.describe Backlogs::SprintReports::Widgets::CreatedResolvedChart,
 
     context "when the sprint has not started yet" do
       let(:sprint) do
-        create(:sprint, project:, start_date: monday, finish_date: second_friday)
+        create(:sprint, :in_planning, project:, start_date: monday, finish_date: second_friday)
       end
       let(:now) { monday.in_time_zone - 7.days }
 
-      # Nothing has been created in a sprint that has not begun, and a flat zero would invite the
-      # reader to believe that was measured. The frontend turns the empty payload into a blankslate.
-      it "leaves out both series rather than sending a measured zero" do
-        expect(chart_data["series"]).to be_empty
+      it "renders a blankslate instead of the chart" do
+        expect(rendered_component).to have_no_element(:"opce-created-resolved-chart")
+        expect(rendered_component).to have_css(".blankslate", text: "No work to display")
       end
+    end
+  end
+
+  context "when nothing was created or resolved within the charted window" do
+    before do
+      create(:work_package, project:, sprint:, status: open_status,
+                            journals: { sprint_start - 1.day => { subject: "Created before" } })
+    end
+
+    it "renders a blankslate instead of the chart" do
+      expect(rendered_component).to have_no_element(:"opce-created-resolved-chart")
+      expect(rendered_component).to have_css(".blankslate", text: "No work to display")
+      expect(rendered_component).to have_css(
+        ".blankslate",
+        text: "The created vs resolved chart will appear here once a work package has been created or resolved within the sprint."
+      )
+    end
+  end
+
+  context "when the sprint takes more than a year" do
+    let(:sprint) do
+      create(:sprint, :active, project:, start_date: monday, finish_date: monday + 13.months)
+    end
+
+    before { create(:work_package, project:, sprint:) }
+
+    it "renders a blankslate instead of the chart" do
+      expect(rendered_component).to have_no_element(:"opce-created-resolved-chart")
+      expect(rendered_component).to have_css(".blankslate", text: "No chart to display")
+      expect(rendered_component).to have_css(
+        ".blankslate",
+        text: "The sprint duration exceeded the 1-year limit of the created vs resolved chart's timespan."
+      )
     end
   end
 
   context "when the sprint has no date range set" do
     let(:sprint) { create(:sprint, project:, start_date: nil, finish_date: nil) }
 
-    it "renders a blankslate instead of the chart" do
-      expect(rendered_component).to have_no_element(:"opce-created-resolved-chart")
-      expect(rendered_component).to have_text("No created vs resolved chart data available")
+    it "renders nothing" do
+      expect(rendered_component.to_s).to be_empty
     end
   end
 end

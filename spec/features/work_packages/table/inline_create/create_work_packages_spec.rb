@@ -137,6 +137,20 @@ RSpec.describe "inline create work package", :js do
         expect(page).to have_button("Create new work package", focused: true)
       end
 
+      it "focuses the Subject field again when reopened after cancelling" do
+        wp_table.expect_work_package_listed(existing_wp)
+
+        wp_table.click_inline_create
+        wp_table.edit_field(nil, :subject).expect_active!
+        within(".wp-inline-create-row") { click_on accessible_name: "Cancel" }
+        expect(page).to have_no_css(".wp-inline-create-row")
+
+        wp_table.click_inline_create
+
+        wp_table.edit_field(nil, :subject).expect_active!
+        expect(page).to have_focus_on("#wp-new-inline-edit--field-subject")
+      end
+
       it "closes an inline-create dropdown with the first Escape" do
         wp_table.expect_work_package_listed(existing_wp)
 
@@ -246,6 +260,49 @@ RSpec.describe "inline create work package", :js do
     it_behaves_like "inline create work package" do
       let(:callback) do
         -> {}
+      end
+    end
+
+    context "when the project has no work packages yet" do
+      let!(:existing_wp) { nil }
+
+      it "creates the first work package from the blankslate and hands focus to Create" do
+        expect(page).to have_heading("No work packages to display.")
+
+        wp_table.click_inline_create
+        subject_field = wp_table.edit_field(nil, :subject)
+        subject_field.expect_active!
+        subject_field.set_value "First subject"
+        wait_for_request(%r{/queries/default\?}) do
+          subject_field.save!
+          wp_table.expect_toast(message: "Successful creation.")
+        end
+
+        created = WorkPackage.find_by!(subject: "First subject")
+        wp_table.expect_work_package_listed(created)
+        expect(page).to have_no_heading("No work packages to display.")
+        expect(page).to have_button("Create new work package", focused: true)
+        wp_table.press_keys(%i[shift tab])
+        wp_table.expect_focus_on_row(created)
+      end
+
+      it "brings the blankslate back when the new work package is filtered out" do
+        filters.open
+        filters.add_filter_by("Subject", "contains", ["nomatch"])
+        expect(page).to have_heading("No work packages to display.")
+
+        wp_table.click_inline_create
+        subject_field = wp_table.edit_field(nil, :subject)
+        subject_field.expect_active!
+        subject_field.set_value "First subject"
+        wait_for_request(%r{/queries/default\?}) do
+          subject_field.save!
+          wp_table.expect_toast(message: "Successful creation.")
+        end
+
+        expect(WorkPackage.where(subject: "First subject")).to exist
+        expect(page).to have_heading("No work packages to display.")
+        expect(page).to have_button("Create new work package", focused: true)
       end
     end
 
