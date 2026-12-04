@@ -28,7 +28,7 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
-import { graphIconData, noteIconData } from '@openproject/octicons-angular';
+import { fileDirectoryFillIconData, graphIconData, noteIconData } from '@openproject/octicons-angular';
 import { server, userEvent } from 'vitest/browser';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { DynamicIconName } from 'core-app/shared/components/primer/dynamic-icon-map';
@@ -192,6 +192,7 @@ describe('NoResultsComponent', () => {
   });
 
   it.each([
+    { name: 'file-directory-fill', data: fileDirectoryFillIconData },
     { name: 'note', data: noteIconData },
     { name: 'graph', data: graphIconData },
   ] as const)('renders the $name icon as decorative', ({ name, data }) => {

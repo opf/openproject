@@ -31,15 +31,10 @@
       aria-live="polite"
       class="op-file-picker--empty-state"
       [class.m-0]="!empty"
-      [ngClass]="{'spot-body-small spot-body-small_bold op-file-picker--info': empty}"
+      [ngClass]="{'d-flex flex-1 flex-items-center': empty}"
     >
       @if (empty) {
-        <svg
-          class="op-file-picker--info-icon"
-          file-directory-fill-icon
-          size="small"
-        ></svg>
-        <span [textContent]="text.content.empty"></span>
+        <op-no-results class="width-full" icon="file-directory-fill" [title]="text.content.empty" />
       }
     </div>
 
