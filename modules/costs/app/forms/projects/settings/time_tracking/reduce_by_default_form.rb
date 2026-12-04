@@ -38,7 +38,7 @@ module Projects::Settings::TimeTracking
     form do |f|
       f.check_box(
         name: :time_entry_reduces_remaining_work_by_default,
-        label: I18n.t("cost_types.settings.time_tracking.time_entry_reduces_remaining_work_by_default"),
+        label: Project.human_attribute_name(:time_entry_reduces_remaining_work_by_default),
         caption: I18n.t("cost_types.settings.time_tracking.time_entry_reduces_remaining_work_by_default_caption"),
         checked: model.time_entry_reduces_remaining_work_by_default?,
         disabled: @disabled
