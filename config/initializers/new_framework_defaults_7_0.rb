@@ -118,15 +118,6 @@ Rails.application.config.active_record.partial_inserts = false
 # `raise_on_open_redirects` is deprecated in Rails 8.2; use `action_on_open_redirect` instead.
 Rails.application.config.action_controller.action_on_open_redirect = :raise
 
-# https://guides.rubyonrails.org/configuring.html#config-active-storage-variant-processor
-# Change the variant processor for Active Storage.
-# Changing this default means updating all places in your code that
-# generate variants to use image processing macros and ruby-vips
-# operations. See the upgrading guide for detail on the changes required.
-# The `:mini_magick` option is not deprecated; it's fine to keep using it.
-# Previous versions had :mini_magick. Rails 7.0+ default is :vips.
-# Rails.application.config.active_storage.variant_processor = :vips
-
 # https://guides.rubyonrails.org/configuring.html#config-action-controller-wrap-parameters-by-default
 # Enable parameter wrapping for JSON.
 # Previously this was set in an initializer. It's fine to keep using that initializer if you've customized it.
