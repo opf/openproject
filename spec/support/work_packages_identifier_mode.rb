@@ -27,6 +27,14 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
+module WorkPackagesIdentifierMode
+  module_function
+
+  def identifier(semantic:, classic:)
+    Setting::WorkPackageIdentifier.semantic? ? semantic : classic
+  end
+end
+
 # Runs the suite under a non-default identifier mode, e.g.
 # OPENPROJECT_TESTING_WORK_PACKAGES_IDENTIFIER=semantic bundle exec rspec
 RSpec.configure do |config|
