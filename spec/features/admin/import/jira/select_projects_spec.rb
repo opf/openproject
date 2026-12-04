@@ -128,6 +128,34 @@ RSpec.describe "Jira import select projects modal", :js do
   describe "filtering" do
     before { open_select_projects_modal }
 
+    it "keeps the empty-results status across filter updates without moving focus" do
+      status = find_test_selector("jira-projects-empty-state")
+      notice = I18n.t(:"js.notice_no_results_to_display")
+      expect(status["role"]).to eq("status")
+      expect(status["aria-live"]).to eq("polite")
+      expect(status).to have_no_text(notice)
+
+      2.times do |index|
+        fill_in filter_label, with: "ZZNOTFOUND#{index}"
+
+        expect(status).to have_text(notice)
+        expect(find_test_selector("jira-projects-empty-state")).to eq(status)
+        expect(page).to have_css("[name='filter']:focus")
+        expect(page).to have_no_field("Project Alpha")
+
+        fill_in filter_label, with: "Alpha"
+
+        expect(page).to have_field("Project Alpha")
+        expect(status).to have_no_text(notice)
+        expect(find_test_selector("jira-projects-empty-state")).to eq(status)
+        expect(page).to have_css("[name='filter']:focus")
+      end
+
+      clear_filter
+      expect(page).to have_field("Project Beta")
+      expect(status).to have_no_text(notice)
+    end
+
     it "filters by name, key, and case; shows a no-results notice; and clears back to the full list" do
       fill_in filter_label, with: "Alpha"
       expect(page).to have_field("Project Alpha")
