@@ -61,6 +61,7 @@ import { HalResourceService } from 'core-app/features/hal/services/hal-resource.
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { OpIconComponent } from 'core-app/shared/components/icon/icon.component';
+import { NoResultsActionDirective, NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
 
 describe('TeamPlannerComponent resource and event contracts', () => {
   const filters = new BehaviorSubject<QueryFilterInstanceResource[]>([]);
@@ -79,7 +80,7 @@ describe('TeamPlannerComponent resource and event contracts', () => {
     onCardClicked.mockClear();
     filters.next([]);
     TestBed.configureTestingModule({
-      imports: [CommonModule, OpenprojectHalModule, FullCalendarModule],
+      imports: [CommonModule, OpenprojectHalModule, FullCalendarModule, NoResultsComponent, NoResultsActionDirective],
       declarations: [TeamPlannerComponent, OpIconComponent],
       providers: [
         provideHttpClient(),
@@ -145,6 +146,7 @@ describe('TeamPlannerComponent resource and event contracts', () => {
     for (let cycle = 0; cycle < 2; cycle += 1) {
       await vi.waitFor(() => expect(status).toHaveTextContent('js.team_planner.no_data'));
       expect(view.getByRole('status')).toBe(status);
+      expect(within(status).getByRole('heading', { level: 3, name: 'js.team_planner.no_data' })).toHaveClass('blankslate-heading');
       expect(filterButton).toHaveFocus();
       expect(status.querySelector('img')).toHaveAttribute('alt', '');
 
@@ -165,12 +167,42 @@ describe('TeamPlannerComponent resource and event contracts', () => {
     const status = view.getByRole('status');
     await vi.waitFor(() => expect(status).toHaveTextContent('js.team_planner.no_data'));
     const button = within(status).getByRole('button', { name: 'js.team_planner.add_assignee' });
+    expect(button.closest('.blankslate-action')).not.toBeNull();
     button.focus();
 
     await userEvent.keyboard('{Enter}');
 
     expect(fixture.componentInstance.showAddAssignee$.value).toBe(true);
     await vi.waitFor(() => expect(status).toBeEmptyDOMElement());
+  });
+
+  it.each([1200, 390])('keeps the empty-state content readable and contained at %ipx', async (width) => {
+    TestBed.overrideProvider(I18nService, { useValue: { t: (key:string) => (
+      key === 'js.team_planner.no_data' ? 'Add assignees to set up your team planner.' : key
+    ) } });
+    const { fixture, host, view } = renderPlanner();
+    host.style.width = `${width}px`;
+    host.style.height = '800px';
+    const status = view.getByRole('status');
+    await vi.waitFor(() => expect(status).toHaveTextContent('Add assignees to set up your team planner.'));
+    await fixture.whenStable();
+
+    const heading = within(status).getByRole('heading', { level: 3, name: 'Add assignees to set up your team planner.' });
+    const pane = host.querySelector('.op-team-planner--calendar-pane')!;
+    const blankslate = status.querySelector('op-no-results')!;
+    const paneRect = pane.getBoundingClientRect();
+    const statusRect = status.getBoundingClientRect();
+    const blankslateRect = blankslate.getBoundingClientRect();
+    const headingRect = heading.getBoundingClientRect();
+
+    expect(statusRect.width).toBeGreaterThan(paneRect.width / 2);
+    expect(statusRect.width).toBeLessThanOrEqual(paneRect.width);
+    expect(blankslateRect.width).toBeCloseTo(status.clientWidth);
+    expect(headingRect.height).toBeLessThan(100);
+    expect(headingRect.left).toBeGreaterThanOrEqual(statusRect.left);
+    expect(headingRect.right).toBeLessThanOrEqual(statusRect.right);
+    expect(headingRect.top).toBeGreaterThanOrEqual(statusRect.top);
+    expect(headingRect.bottom).toBeLessThanOrEqual(statusRect.bottom);
   });
 
   it('looks up only persisted selected principals in their original order', async () => {

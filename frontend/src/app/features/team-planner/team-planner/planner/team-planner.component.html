@@ -116,20 +116,21 @@
         [class.op-team-planner--no-data]="empty"
         >
         @if (empty) {
-          <img [src]="image.empty_state" class="op-team-planner--empty-state-image" alt=""/>
-          <span [textContent]="text.noData"></span>
-          <button
-            type="button"
-            class="op-team-planner--empty-state-button button -primary"
-            data-test-selector="op-team-planner--empty-state-button"
-            (click)="showAssigneeAddRow()"
-            >
-            <op-icon icon-classes="icon-add button--icon" />
-            <span
-              class="button--text"
-              [textContent]="text.add_assignee">
-            </span>
-          </button>
+          <op-no-results class="width-full" [image]="image.empty_state" [title]="text.noData">
+            <button
+              opNoResultsAction
+              type="button"
+              class="button -primary"
+              data-test-selector="op-team-planner--empty-state-button"
+              (click)="showAssigneeAddRow()"
+              >
+              <op-icon icon-classes="icon-add button--icon" />
+              <span
+                class="button--text"
+                [textContent]="text.add_assignee">
+              </span>
+            </button>
+          </op-no-results>
         }
       </div>
     }
