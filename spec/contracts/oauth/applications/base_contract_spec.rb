@@ -130,5 +130,43 @@ RSpec.describe OAuth::Applications::BaseContract, type: :model do # rubocop:disa
 
       it_behaves_like "oauth application contract is valid"
     end
+
+    context "if an OpenProject scope with a valid format is assigned by the system" do
+      let(:user) { User.system }
+      let(:application) { build(:oauth_application, scopes: "op:resource:documents:read") }
+
+      it_behaves_like "oauth application contract is valid"
+    end
+
+    context "if an OpenProject scope with an invalid format is assigned by the system" do
+      let(:user) { User.system }
+      let(:application) { build(:oauth_application, scopes: "api_v3 op:resource:wikis:edit") }
+
+      it_behaves_like "oauth application contract is invalid"
+
+      it "adds an error on the scopes" do
+        contract = described_class.new(application, user)
+        contract.validate
+
+        expect(contract.errors.symbols_for(:scopes)).to include(:invalid)
+      end
+    end
+
+    context "if an application with an invalid OpenProject scope is changed otherwise by the system" do
+      let(:user) { User.system }
+      let(:application) do
+        create(:oauth_application, scopes: "api_v3").tap do |app|
+          app.update_column(:scopes, "api_v3 op:resource:wikis:edit")
+          app.name = "Renamed"
+        end
+      end
+
+      it "adds no format error on the scopes" do
+        contract = described_class.new(application, user)
+        contract.validate
+
+        expect(contract.errors.symbols_for(:scopes)).not_to include(:invalid)
+      end
+    end
   end
 end
