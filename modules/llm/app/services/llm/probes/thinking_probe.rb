@@ -29,58 +29,18 @@
 
 module Llm
   module Probes
-    # Determines whether a server accepts a thinking value for a model, by sending a request with it.
-    #
-    # An accepted request shows that the server takes the value, not that the model changes its
-    # behavior: vLLM, llama.cpp and Ollama drop parameters they do not understand. Only a 400 that
-    # names the thinking setting counts as a refusal, anything else says nothing about the value.
-    class ThinkingProbe
-      PROBE_INPUT = "Reply with OK."
-      MAX_OUTPUT_TOKENS = 16
+    # Determines whether a server accepts a thinking value for a model.
+    class ThinkingProbe < RequestParameterProbe
       REFUSAL = /reasoning|thinking|effort/i
 
-      Result = Data.define(:state, :reason) do
-        def accepted? = state == :accepted
-        def rejected? = state == :rejected
-      end
-
-      # Whether a request failed because the server or RubyLLM refused the thinking setting.
+      # RubyLLM refuses to build a thinking request it cannot express for the model.
       def self.refused?(error)
-        return true if error.cause.is_a?(ArgumentError)
-
-        error.instance_of?(Llm::Errors::ApiError) && error.status == 400 && error.cause&.message.to_s.match?(REFUSAL)
-      end
-
-      def initialize(connection)
-        @connection = connection
-      end
-
-      def call(model_id, value)
-        session.chat(model_id).with_thinking(effort: value).with_max_output_tokens(MAX_OUTPUT_TOKENS).ask(PROBE_INPUT)
-        Result.new(state: :accepted, reason: nil)
-      rescue Llm::Errors::Error => e
-        self.class.refused?(e) ? Result.new(state: :rejected, reason: :refused) : inconclusive(reason_for(e))
+        error.cause.is_a?(ArgumentError) || super
       end
 
       private
 
-      attr_reader :connection
-
-      def session
-        @session ||= Llm::Session.for(connection, timeout: Llm::Session::PROBE_TIMEOUT, max_retries: 0)
-      end
-
-      def reason_for(error)
-        case error
-        when Llm::Errors::AuthenticationError then "unauthorized"
-        when Llm::Errors::ApiError then "http_#{error.status}"
-        else error.class.name.demodulize.underscore
-        end
-      end
-
-      def inconclusive(reason)
-        Result.new(state: :inconclusive, reason:)
-      end
+      def configure(chat, value) = chat.with_thinking(effort: value)
     end
   end
 end

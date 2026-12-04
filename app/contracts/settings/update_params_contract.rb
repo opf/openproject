@@ -34,8 +34,23 @@ module Settings
     validate :journal_aggregation_time_minutes_is_within_bounds
     validate :restricted_password_login_requires_sso_provider
     validate :ai_text_assistant_thinking_is_accepted
+    validate :ai_text_assistant_temperature_is_valid
 
     protected
+
+    def ai_text_assistant_temperature_is_valid
+      value = params[:ai_text_assistant_temperature]&.strip
+      return if value.nil? || value == Setting.ai_text_assistant_temperature.to_s
+
+      error, options = ai_text_assistant_temperature_error(value)
+      errors.add(:base, error, **options) if error
+    end
+
+    def ai_text_assistant_temperature_error(value)
+      return [:ai_text_assistant_unavailable, {}] unless text_assistant_available?
+
+      AI::TextTransforms::SettingsCheck.new.temperature_error(value)
+    end
 
     def text_assistant_available?
       OpenProject::FeatureDecisions.ai_text_actions_active? && EnterpriseToken.allows_to?(:text_assistant)

@@ -83,12 +83,20 @@ module LlmConnections
 
     # The settings of the text assistant, shown with its model while the text assistant is available.
     def thinking_options
-      return unless text_assistant?
+      text_assistant_gateway&.thinking_options
+    end
 
-      AI::TextTransforms::Gateway.build.thinking_options
+    def temperature_options
+      text_assistant_gateway&.temperature_options
     end
 
     private
+
+    def text_assistant_gateway
+      return unless text_assistant?
+
+      @text_assistant_gateway ||= AI::TextTransforms::Gateway.build
+    end
 
     def text_assistant?
       feature.key == :description_assistant &&

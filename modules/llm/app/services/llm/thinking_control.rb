@@ -55,11 +55,20 @@ module Llm
 
     def free_text? = options.kind == :free_text
 
-    # Whether a value can be stored for the model: a blank value or "none" (both off), or one of its choices.
     def accepts?(value)
       value = value.to_s.strip
 
       value.blank? || value == NONE || options.choices.include?(value)
+    end
+
+    def enabled?(value)
+      value = value.to_s.strip
+
+      case options.kind
+      when :unsupported then false
+      when :free_text then value.present? && value != NONE
+      else options.choices.include?(value) && value.present?
+      end
     end
 
     def apply(chat, value)
