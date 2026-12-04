@@ -131,22 +131,24 @@ describe('document cache', () => {
     expect(await cachedDatabaseNames()).toHaveLength(0);
   });
 
-  it('saves edits of a document opened right after a synchronous eviction, without the evicted content', async () => {
-    const doc = new Y.Doc();
-    const cache = await track(doc);
-    doc.getText('t').insert(0, 'before eviction');
+  describe('when a document is opened right after a synchronous eviction', () => {
+    it('saves its edits, without the evicted content', async () => {
+      const doc = new Y.Doc();
+      const cache = await track(doc);
+      doc.getText('t').insert(0, 'before eviction');
 
-    cache.evictNow();
-    const reopenedDoc = new Y.Doc();
-    const reopened = await track(reopenedDoc);
-    expect(textOf(reopenedDoc)).toBe('');
+      cache.evictNow();
+      const reopenedDoc = new Y.Doc();
+      const reopened = await track(reopenedDoc);
+      expect(textOf(reopenedDoc)).toBe('');
 
-    reopenedDoc.getText('t').insert(0, 'after eviction');
-    reopened.close();
+      reopenedDoc.getText('t').insert(0, 'after eviction');
+      reopened.close();
 
-    const restored = new Y.Doc();
-    await track(restored);
-    expect(textOf(restored)).toBe('after eviction');
+      const restored = new Y.Doc();
+      await track(restored);
+      expect(textOf(restored)).toBe('after eviction');
+    });
   });
 
   describe('for a logged-out user', () => {
@@ -280,12 +282,16 @@ describe('document cache', () => {
       return order;
     }
 
-    it('opens the next connection only after the previous connection finished committing', async () => {
-      expect(await reopenAfterClosing(1)).toEqual(['flushed', 'open']);
+    describe('after one close', () => {
+      it('opens the next connection only after the commit finished', async () => {
+        expect(await reopenAfterClosing(1)).toEqual(['flushed', 'open']);
+      });
     });
 
-    it('opens the next connection only after the first of two closes finished committing', async () => {
-      expect(await reopenAfterClosing(2)).toEqual(['flushed', 'open']);
+    describe('after two closes', () => {
+      it('opens the next connection only after the first close finished committing', async () => {
+        expect(await reopenAfterClosing(2)).toEqual(['flushed', 'open']);
+      });
     });
   });
 

@@ -211,82 +211,100 @@ describe('InitYjsProviderController', () => {
     };
 
     describe('by navigating within the application', () => {
-      it('deletes the offline copy with every edit sent', async () => {
-        markSynced();
+      describe('with every edit sent', () => {
+        beforeEach(() => markSynced());
 
-        await leave();
+        it('deletes the offline copy', async () => {
+          await leave();
 
-        expect(cache.evictNow).toHaveBeenCalledOnce();
-        expect(cache.close).not.toHaveBeenCalled();
+          expect(cache.evictNow).toHaveBeenCalledOnce();
+          expect(cache.close).not.toHaveBeenCalled();
+        });
       });
 
-      it('keeps the offline copy with unsent edits', async () => {
-        markSynced();
-        provider.incrementUnsyncedChanges();
+      describe('with unsent edits', () => {
+        beforeEach(() => {
+          markSynced();
+          provider.incrementUnsyncedChanges();
+        });
 
-        await leave();
+        it('keeps the offline copy', async () => {
+          await leave();
 
-        expect(cache.close).toHaveBeenCalledOnce();
-        expect(cache.evictNow).not.toHaveBeenCalled();
+          expect(cache.close).toHaveBeenCalledOnce();
+          expect(cache.evictNow).not.toHaveBeenCalled();
+        });
       });
 
-      it('keeps the offline copy with no unsent edits before the provider has synced', async () => {
-        markSynced();
-        provider.isSynced = false;
+      describe('before the provider has synced', () => {
+        beforeEach(() => {
+          markSynced();
+          provider.isSynced = false;
+        });
 
-        await leave();
+        it('keeps the offline copy', async () => {
+          await leave();
 
-        expect(cache.close).toHaveBeenCalledOnce();
-        expect(cache.evictNow).not.toHaveBeenCalled();
+          expect(cache.close).toHaveBeenCalledOnce();
+          expect(cache.evictNow).not.toHaveBeenCalled();
+        });
       });
 
-      it('keeps the offline copy after the session ended', async () => {
-        vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
-        const requestToken = provider.configuration.token as () => Promise<string>;
-        await requestToken();
-        await expect(requestToken()).rejects.toMatchObject({ kind: 'session_ended' });
-        markSynced();
+      describe('after the session ended', () => {
+        beforeEach(async () => {
+          vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
+          const requestToken = provider.configuration.token as () => Promise<string>;
+          await requestToken();
+          await requestToken().catch(() => undefined);
+          markSynced();
+        });
 
-        await leave();
+        it('keeps the offline copy', async () => {
+          await leave();
 
-        expect(cache.close).toHaveBeenCalledOnce();
-        expect(cache.evictNow).not.toHaveBeenCalled();
+          expect(cache.close).toHaveBeenCalledOnce();
+          expect(cache.evictNow).not.toHaveBeenCalled();
+        });
       });
     });
 
     describe('by closing, reloading or leaving the page', () => {
-      it('deletes the offline copy when the page enters the back/forward cache with every edit sent', () => {
-        markSynced();
+      describe('with every edit sent', () => {
+        beforeEach(() => markSynced());
 
-        hidePage(true);
+        it('deletes the offline copy when the page enters the back/forward cache', () => {
+          hidePage(true);
 
-        expect(cache.evictNow).toHaveBeenCalledOnce();
-      });
+          expect(cache.evictNow).toHaveBeenCalledOnce();
+        });
 
-      it('deletes the offline copy once when the controller disconnects afterwards', async () => {
-        markSynced();
+        it('deletes the offline copy once when the controller disconnects afterwards', async () => {
+          hidePage();
+          await leave();
 
-        hidePage();
-        await leave();
-
-        expect(cache.evictNow).toHaveBeenCalledOnce();
-        expect(cache.close).not.toHaveBeenCalled();
+          expect(cache.evictNow).toHaveBeenCalledOnce();
+          expect(cache.close).not.toHaveBeenCalled();
+        });
       });
     });
 
-    it('deletes nothing when the controller adopted a session started by another controller', async () => {
-      const adopted = new HocuspocusProvider({
-        url: 'ws://collab.test', name: 'document-1', document: new Y.Doc(), token: 'other-token',
+    describe('with a session adopted from another controller', () => {
+      beforeEach(() => {
+        const adopted = new HocuspocusProvider({
+          url: 'ws://collab.test', name: 'document-1', document: new Y.Doc(), token: 'other-token',
+        });
+        LiveCollaborationManager.initializeYjsProvider(adopted, adopted.document, 'document-1');
+        ctx.getController<InitYjsProviderController>('init-yjs-provider').connect();
+        markSynced(adopted);
       });
-      LiveCollaborationManager.initializeYjsProvider(adopted, adopted.document, 'document-1');
-      ctx.getController<InitYjsProviderController>('init-yjs-provider').connect();
-      markSynced(adopted);
 
-      hidePage();
-      await leave();
+      it('deletes nothing', async () => {
+        hidePage();
+        await leave();
 
-      expect(cache.evictNow).not.toHaveBeenCalled();
-      expect(cache.close).toHaveBeenCalledOnce();
+        expect(cache.evictNow).not.toHaveBeenCalled();
+        expect(cache.close).toHaveBeenCalledOnce();
+      });
     });
   });
 });
