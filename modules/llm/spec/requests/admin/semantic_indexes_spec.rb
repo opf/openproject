@@ -196,17 +196,27 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(SemanticIndex.count).to eq(0)
     end
 
-    it "creates the semantic index with automatic updates enabled by default" do
-      post semantic_indexes_path, params: valid_params
+    context "with automatic updates", with_good_job_batches: [Llm::IndexWorkPackagesJob] do
+      def index_jobs
+        GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name,
+                           concurrency_key: Llm::IndexWorkPackagesJob.concurrency_key(SemanticIndex.sole.id))
+      end
 
-      expect(SemanticIndex.sole.automatic_updates).to be(true)
-    end
+      it "creates the semantic index with automatic updates enabled by default and schedules an indexing job" do
+        post semantic_indexes_path, params: valid_params
 
-    it "creates the semantic index with automatic updates disabled" do
-      post semantic_indexes_path, params: { semantic_index: valid_params[:semantic_index].merge(automatic_updates: "0") }
+        expect(response).to redirect_to(llm_feature_bindings_path)
+        expect(SemanticIndex.sole.automatic_updates).to be(true)
+        expect(index_jobs.map { it.serialized_params["arguments"] }).to eq([[SemanticIndex.sole.id]])
+      end
 
-      expect(response).to redirect_to(llm_feature_bindings_path)
-      expect(SemanticIndex.sole.automatic_updates).to be(false)
+      it "creates the semantic index with automatic updates disabled and schedules no indexing job" do
+        post semantic_indexes_path, params: { semantic_index: valid_params[:semantic_index].merge(automatic_updates: "0") }
+
+        expect(response).to redirect_to(llm_feature_bindings_path)
+        expect(SemanticIndex.sole.automatic_updates).to be(false)
+        expect(index_jobs).to be_empty
+      end
     end
   end
 
