@@ -53,6 +53,10 @@ RSpec.describe OpenProject::Common::SubmenuComponent::LabelComponent, type: :com
       expect(rendered).to have_octicon("op-enterprise-addons", aria: { label: "Enterprise edition" })
       expect(rendered).to have_no_octicon("star-fill")
     end
+
+    it "keeps a space between the title and the icon for the accessible name" do
+      expect(rendered.native.to_html.gsub(/<!--.*?-->/m, "")).to match(/Shared\s+<svg/)
+    end
   end
 
   context "when favorited" do

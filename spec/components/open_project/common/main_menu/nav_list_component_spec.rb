@@ -206,6 +206,9 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
       expect(rendered_component).to have_css(".ActionListItem-label", text: "BCF") { |label|
         label.has_css?(".Label", text: I18n.t(:label_new))
       }
+      expect(rendered_component).to have_css(".ActionListItem-label") { |label|
+        label.text(normalize_ws: true) == "BCF #{I18n.t(:label_new)}"
+      }
       expect(rendered_component).to have_no_css(".ActionListItem-visual--trailing")
     end
   end
