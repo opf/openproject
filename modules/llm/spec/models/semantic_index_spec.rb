@@ -47,7 +47,7 @@ RSpec.describe SemanticIndex do
     expect(semantic_index.errors.details[:title]).to include(error: :blank)
   end
 
-  %i[embedding_vector_dimensions context_token_length].each do |attribute|
+  %i[embedding_vector_dimensions context_token_length batch_size].each do |attribute|
     it "requires a positive integer #{attribute}" do
       semantic_index.public_send(:"#{attribute}=", 0)
 
@@ -62,6 +62,14 @@ RSpec.describe SemanticIndex do
     expect(semantic_index).not_to be_valid
     expect(semantic_index.errors.details[:embedding_vector_dimensions])
       .to include(a_hash_including(error: :less_than_or_equal_to, value: WorkPackageEmbedding::DIMENSIONS + 1))
+  end
+
+  it "rejects a batch size above the supported maximum" do
+    semantic_index.batch_size = SemanticIndex::MAX_BATCH_SIZE + 1
+
+    expect(semantic_index).not_to be_valid
+    expect(semantic_index.errors.details[:batch_size])
+      .to include(a_hash_including(error: :less_than_or_equal_to, value: SemanticIndex::MAX_BATCH_SIZE + 1))
   end
 
   describe "#start_indexing!" do
