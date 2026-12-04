@@ -64,6 +64,14 @@ RSpec.describe SemanticIndex do
       .to include(a_hash_including(error: :less_than_or_equal_to, value: WorkPackageEmbedding::DIMENSIONS + 1))
   end
 
+  it "rejects a batch size above the supported maximum" do
+    semantic_index.batch_size = SemanticIndex::MAX_BATCH_SIZE + 1
+
+    expect(semantic_index).not_to be_valid
+    expect(semantic_index.errors.details[:batch_size])
+      .to include(a_hash_including(error: :less_than_or_equal_to, value: SemanticIndex::MAX_BATCH_SIZE + 1))
+  end
+
   describe "#start_indexing!" do
     %w[not_indexed failed ready].each do |state|
       it "starts indexing from #{state} and clears the previous error" do

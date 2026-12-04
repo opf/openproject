@@ -85,6 +85,7 @@ module SemanticIndexes
         name: :batch_size,
         type: :number,
         min: 1,
+        max: SemanticIndex::MAX_BATCH_SIZE,
         label: SemanticIndex.human_attribute_name(:batch_size),
         caption: I18n.t("admin.semantic_indexes.form.batch_size_caption"),
         required: true,
