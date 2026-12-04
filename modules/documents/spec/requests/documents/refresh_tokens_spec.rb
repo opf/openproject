@@ -40,7 +40,7 @@ RSpec.describe "Document token refresh",
   let!(:user) do
     create(:user, password:, password_confirmation: password, member_with_roles: { project => role })
   end
-  let(:path) { "/projects/#{project.id}/documents/#{document.id}/refresh_token" }
+  let(:document_id) { document.id }
 
   before do
     allow(Setting)
@@ -53,17 +53,17 @@ RSpec.describe "Document token refresh",
   end
 
   def sign_in_through_login_form
-    get "/login"
+    get signin_path
     form_token = response.parsed_body.at_css("input[name=authenticity_token]")["value"]
-    post "/login", params: { username: user.login, password:, authenticity_token: form_token }
-    get "/projects/#{project.id}"
+    post signin_path, params: { username: user.login, password:, authenticity_token: form_token }
+    get project_path(project)
     page_csrf_token
   end
 
   def request_token(csrf_token:, user_id: user.id)
     headers = { "ACCEPT" => "application/json", "CONTENT_TYPE" => "application/json" }
     headers["X-CSRF-Token"] = csrf_token if csrf_token
-    post user_id ? "#{path}?user_id=#{user_id}" : path, headers:
+    post project_document_refresh_token_path(project, document_id, user_id:), headers:
   end
 
   def end_session_on_server
@@ -129,7 +129,7 @@ RSpec.describe "Document token refresh",
   end
 
   context "when the document does not exist" do
-    let(:path) { "/projects/#{project.id}/documents/999999/refresh_token" }
+    let(:document_id) { 999_999 }
 
     it "responds with 404 with the token refresh marker" do
       request_token(csrf_token: sign_in_through_login_form)
@@ -178,7 +178,7 @@ RSpec.describe "Document token refresh",
     end
 
     it "responds with 200 to an anonymous reader the page was rendered for" do
-      get "/projects/#{project.id}"
+      get project_path(project)
 
       request_token(csrf_token: page_csrf_token, user_id: User.anonymous.id)
 
