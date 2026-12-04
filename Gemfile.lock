@@ -1692,7 +1692,6 @@ DEPENDENCIES
   opentelemetry-instrumentation-action_view
   opentelemetry-instrumentation-active_job
   opentelemetry-instrumentation-active_record
-  opentelemetry-instrumentation-active_storage
   opentelemetry-instrumentation-active_support
   opentelemetry-instrumentation-aws_sdk
   opentelemetry-instrumentation-dalli
