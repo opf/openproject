@@ -109,6 +109,27 @@ en:
       copy_create_branch_command: Copy command to create a branch with empty commit
       create_branch_with_empty_commit: Create branch with empty commit
       title: Git quick snippets
+    github:
+      legacy_pull_request_macro: This comment referred to a GitHub pull request whose details are no longer available.
+      pull_request_comment:
+        closed: >-
+          **PR Closed:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) has been closed.
+        merged: >-
+          **PR Merged:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          has been merged by [%{merged_by}](%{merged_by_url}).
+        opened: >-
+          **PR Opened:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) has been opened.
+        ready_for_review: >-
+          **PR Ready for Review:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for
+          [%{repository}](%{repository_url}) authored by [%{author}](%{author_url}) has been marked as ready for review.
+        referenced: >-
+          **Referenced in PR:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) referenced this work package.
+        reopened: >-
+          **PR Reopened:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) has been reopened.
     gitlab:
       issue_closed_referenced_comment: >
         **Issue Closed:** Issue %{issue_number} [%{issue_title}](%{issue_url}) for [%{repository}](%{repository_url})

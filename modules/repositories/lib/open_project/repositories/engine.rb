@@ -100,6 +100,12 @@ module OpenProject::Repositories
       end
     end
 
+    initializer "repositories.register_legacy_github_macro" do
+      Rails.application.reloader.to_prepare do
+        ::OpenProject::TextFormatting::Filters::MacroFilter.register(::Repositories::Github::LegacyPullRequestMacro)
+      end
+    end
+
     extend_api_response(:v3, :work_packages, :work_package) do
       show_repositories = -> {
         Repositories::Provider.exists? &&

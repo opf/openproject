@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -25,26 +27,22 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "roar/decorator"
-require "roar/json/hal"
+require "spec_helper"
 
-module API
-  module V3
-    module GithubPullRequests
-      class GithubUserRepresenter < ::API::Decorators::Single
-        include API::Caching::CachedRepresenter
+RSpec.describe Repositories::Github::LegacyPullRequestMacro do
+  include OpenProject::TextFormatting
 
-        self_link id_attribute: :id,
-                  title_getter: ->(*) {}
+  subject { format_text(input) }
 
-        property :github_login, as: :login
-        property :github_html_url, as: :htmlUrl
-        property :github_avatar_url, as: :avatarUrl
+  let(:input) do
+    '<macro class="github_pull_request op-angular-component" data-pull-request-id="123" ' \
+      'data-pull-request-state="&quot;merged&quot;"></macro>'
+  end
 
-        def _type
-          "GithubUser"
-        end
-      end
-    end
+  it "renders a placeholder explaining that the pull request is no longer available" do
+    expect(subject).to be_html_eql(
+      '<p class="op-uc-p"><macro class="macro-unavailable" data-macro-name="github_pull_request">' \
+      "This comment referred to a GitHub pull request whose details are no longer available.</macro></p>"
+    )
   end
 end
