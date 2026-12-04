@@ -50,22 +50,22 @@ RSpec.describe OpenProject::Authentication::Strategies::Warden::DoorkeeperOAuth 
   end
 
   shared_examples "authenticates the user" do
-    it "succeeds and exposes the access token in the env" do
+    it "succeeds and exposes the granted scopes in the env" do
       strategy.authenticate!
 
       expect(strategy.result).to eq(:success)
       expect(strategy.user).to eq(user)
-      expect(env[described_class::ACCESS_TOKEN_ENV_KEY]).to eq(access_token)
+      expect(env[described_class::GRANTED_SCOPES_ENV_KEY]).to eq(access_token.scopes.to_a)
     end
   end
 
   shared_examples "fails with insufficient scope" do
-    it "fails without exposing the access token" do
+    it "fails without exposing the granted scopes" do
       strategy.authenticate!
 
       expect(strategy.result).to eq(:failure)
       expect(strategy.message).to eq("insufficient_scope")
-      expect(env).not_to have_key(described_class::ACCESS_TOKEN_ENV_KEY)
+      expect(env).not_to have_key(described_class::GRANTED_SCOPES_ENV_KEY)
     end
   end
 
