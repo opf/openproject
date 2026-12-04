@@ -46,7 +46,8 @@ import { WorkPackageCollectionResource } from 'core-app/features/hal/resources/w
 import { HAL_NEW_RESOURCE_ID } from 'core-app/features/hal/helpers/is-new-resource';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
-import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.component';
+import { PrimerButtonComponent, PrimerButtonLeadingVisualDirective } from 'core-app/shared/components/primer/button.component';
+import { LinkIconComponent, PlusIconComponent } from '@openproject/octicons-angular';
 import { WorkPackageInlineCreateComponent } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.component';
 import { WorkPackageInlineCreateService } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.service';
 import { WorkPackageCreateService } from 'core-app/features/work-packages/components/wp-new/wp-create.service';
@@ -427,7 +428,16 @@ function configureTableModule():void {
   vi.spyOn(OpenprojectWorkPackagesModule, 'bootstrapAttributeGroups').mockImplementation(() => undefined);
   TestBed.overrideModule(OpenprojectWorkPackagesModule, {
     set: {
-      imports: [CommonModule, NoResultsComponent, NoResultsActionDirective, PrimerButtonComponent, DynamicIconDirective],
+      imports: [
+        CommonModule,
+        NoResultsComponent,
+        NoResultsActionDirective,
+        PrimerButtonComponent,
+        PrimerButtonLeadingVisualDirective,
+        PlusIconComponent,
+        LinkIconComponent,
+        DynamicIconDirective,
+      ],
       declarations: [WorkPackagesTableComponent, WorkPackageInlineCreateComponent, WorkPackageTableSumsRowController, SortHeaderDirective, AutofocusDirective],
       exports: [WorkPackagesTableComponent],
       providers: [
@@ -1025,7 +1035,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
 
       buttons.forEach((button) => {
         expect(button).toHaveClass('Button', 'Button--link');
-        expect(button.querySelector('.Button-leadingVisual svg.octicon')).toBeInTheDocument();
+        expect(button.querySelector('.Button-leadingVisual svg.octicon path')?.getAttribute('d')).toBeTruthy();
       });
     });
 

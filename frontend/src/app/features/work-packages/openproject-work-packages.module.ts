@@ -410,7 +410,17 @@ import {
 import { WorkPackageProjectAttributesTabComponent } from 'core-app/features/work-packages/components/wp-single-view-tabs/project-attributes-tab/op-project-attributes-tab.component';
 
 import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
-import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.component';
+import {
+  PrimerButtonComponent,
+  PrimerButtonLeadingVisualDirective,
+  PrimerButtonTrailingActionDirective,
+} from 'core-app/shared/components/primer/button.component';
+import {
+  LinkIconComponent,
+  LockIconComponent,
+  PlusIconComponent,
+  TriangleDownIconComponent,
+} from '@openproject/octicons-angular';
 
 @NgModule({
   imports: [
@@ -454,6 +464,12 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
     OpTooltipDirective,
     DynamicIconDirective,
     PrimerButtonComponent,
+    PrimerButtonLeadingVisualDirective,
+    PrimerButtonTrailingActionDirective,
+    LinkIconComponent,
+    LockIconComponent,
+    PlusIconComponent,
+    TriangleDownIconComponent,
   ],
   providers: [
     // Notification service
