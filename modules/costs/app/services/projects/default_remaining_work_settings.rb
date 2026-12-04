@@ -33,7 +33,7 @@ module Projects::DefaultRemainingWorkSettings
   def set_default_attributes(attributes)
     super
 
-    model.logged_time_reduces_remaining_work = true if model.logged_time_reduces_remaining_work.nil?
+    model.logged_time_reduces_remaining_work = "always" if model.logged_time_reduces_remaining_work.nil?
     model.remaining_work_read_only = true if model.remaining_work_read_only.nil?
   end
 end

@@ -44,7 +44,6 @@ module WorkPackages::RemainingWorkReadOnly
 
     model.persisted? &&
       project.present? &&
-      project.logged_time_reduces_remaining_work? &&
       project.remaining_work_read_only?
   end
 end

@@ -47,6 +47,8 @@ class Projects::Settings::TimeTrackingController < Projects::SettingsController
   private
 
   def time_tracking_params
-    params.expect(project: %i[logged_time_reduces_remaining_work remaining_work_read_only])
+    params.expect(project: %i[logged_time_reduces_remaining_work
+                              remaining_work_read_only
+                              time_entry_reduces_remaining_work_by_default])
   end
 end

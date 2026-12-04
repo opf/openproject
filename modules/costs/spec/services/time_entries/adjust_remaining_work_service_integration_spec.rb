@@ -38,11 +38,13 @@ RSpec.describe TimeEntries::AdjustRemainingWorkService, "integration", type: :mo
              project => %i[view_work_packages edit_work_packages log_own_time edit_own_time_entries]
            })
   end
-  let(:setting_enabled) { true }
+  let(:logged_time_reduces_remaining_work) { "always" }
+  let(:time_entry_reduces_remaining_work_by_default) { nil }
   let(:project) do
     create(:project,
            enabled_module_names: %i[work_package_tracking costs],
-           logged_time_reduces_remaining_work: setting_enabled)
+           logged_time_reduces_remaining_work:,
+           time_entry_reduces_remaining_work_by_default:)
   end
   let(:remaining_hours) { 5.0 }
   let(:work_package) do
@@ -197,8 +199,8 @@ RSpec.describe TimeEntries::AdjustRemainingWorkService, "integration", type: :mo
     end
   end
 
-  context "when the project setting is disabled" do
-    let(:setting_enabled) { false }
+  context "when logged time never reduces remaining work" do
+    let(:logged_time_reduces_remaining_work) { "never" }
 
     it "keeps the remaining work" do
       create_call
@@ -209,12 +211,50 @@ RSpec.describe TimeEntries::AdjustRemainingWorkService, "integration", type: :mo
 
     it "keeps ignoring the time entry once the setting is enabled" do
       time_entry
-      project.update!(logged_time_reduces_remaining_work: true)
+      project.update!(logged_time_reduces_remaining_work: "always")
 
       TimeEntries::UpdateService.new(user:, model: time_entry.reload).call(hours: 1.0)
 
       expect(work_package.reload.remaining_hours).to eq(5.0)
       expect(time_entry.reload.remaining_work_reduction_in_minutes).to be_nil
+    end
+  end
+
+  context "when the user is asked whether logged time reduces remaining work" do
+    let(:logged_time_reduces_remaining_work) { "ask" }
+
+    context "and time entries reduce remaining work by default" do
+      let(:time_entry_reduces_remaining_work_by_default) { true }
+
+      it "reduces the remaining work by the logged time" do
+        create_call
+
+        expect(work_package.reload.remaining_hours).to eq(3.0)
+        expect(time_entry.reload.remaining_work_reduction_in_minutes).to eq(120)
+      end
+
+      it "readjusts the remaining work when the time entry is updated" do
+        TimeEntries::UpdateService.new(user:, model: time_entry.reload).call(hours: 1.0)
+
+        expect(work_package.reload.remaining_hours).to eq(4.0)
+        expect(time_entry.reload.remaining_work_reduction_in_minutes).to eq(60)
+      end
+    end
+
+    context "and time entries do not reduce remaining work by default" do
+      it "keeps the remaining work" do
+        create_call
+
+        expect(work_package.reload.remaining_hours).to eq(5.0)
+        expect(time_entry.reload.remaining_work_reduction_in_minutes).to be_nil
+      end
+
+      it "keeps ignoring the time entry when it is updated" do
+        TimeEntries::UpdateService.new(user:, model: time_entry.reload).call(hours: 1.0)
+
+        expect(work_package.reload.remaining_hours).to eq(5.0)
+        expect(time_entry.reload.remaining_work_reduction_in_minutes).to be_nil
+      end
     end
   end
 
