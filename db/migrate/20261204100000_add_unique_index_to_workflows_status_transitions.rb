@@ -27,7 +27,11 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
+require Rails.root.join("db/migrate/migration_utils/utils")
+
 class AddUniqueIndexToWorkflowsStatusTransitions < ActiveRecord::Migration[8.1]
+  include Migration::Utils
+
   INDEX_NAME = "wkfs_unique_transition"
 
   def up
@@ -49,6 +53,6 @@ class AddUniqueIndexToWorkflowsStatusTransitions < ActiveRecord::Migration[8.1]
   end
 
   def down
-    remove_index :workflows_status_transitions, name: INDEX_NAME
+    remove_index_on :workflows_status_transitions, INDEX_NAME
   end
 end
