@@ -177,6 +177,10 @@ pt-BR:
       remove_from_list: Remover cartão da lista
     chart:
       axis_criteria: Critérios do eixo
+      description:
+        caption: "%{label}: dados"
+        date: Data
+        week: Semana de
       errors:
         could_not_load: Os dados para exibir o gráfico não puderam ser carregados. As permissões necessárias podem estar faltando.
       modal_title: Configuração do gráfico do pacote de trabalho
@@ -304,6 +308,7 @@ pt-BR:
         only_start: Desde %{from} no seu horário local.
         two_values: "%{from} - %{to} no seu horário local."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Configurações avançadas
       load_error_message: Ocorreu um erro ao carregar o formulário
@@ -903,6 +908,23 @@ pt-BR:
       unselected_title: Pacote de trabalho
     two_factor_authentication:
       label_two_factor_authentication: Autenticação de dois fatores
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Ações do projeto
+            other: Ações para %{count} projetos selecionados
+        selection:
+          cleared: Seleção desmarcada.
+          not_selectable: Seleção inalterada. Este projeto não pode ser selecionado.
+          range_blocked: Seleção inalterada. Esse intervalo contém um projeto que não pode ser selecionado.
+          range_restarted:
+            one: Não foi possível estender o intervalo. %{count} projeto selecionado.
+            other: Não foi possível estender o intervalo. %{count} projetos selecionados.
+          range_unavailable: Seleção inalterada. Expanda esta lista para selecionar esse intervalo.
+          selected:
+            one: "%{count} projeto selecionado."
+            other: "%{count} projetos selecionados."
     units:
       child_work_packages:
         one: "%{count} pacote de trabalho filho"

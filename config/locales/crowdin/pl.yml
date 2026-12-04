@@ -137,10 +137,10 @@ pl:
         commented: Skomentował
       custom_field:
         admin_only: Tylko dla administratorów
+        allow_additional_project_values: Administratorzy projektów mogą dodawać wartości specyficzne dla danego projektu
         allow_non_open_versions: Zezwalaj na nieotwarte wersje
         content_right_to_left: Treść od prawej do lewej
         default_value: Wartość domyślna
-        editable: Edytowalne
         field_format: Format
         formula: Wzór
         has_comment: Dodaj pole tekstowe komentarza
@@ -153,11 +153,18 @@ pl:
         min_value: Wartość minimalna
         multi_value: Zezwól na wybór wielokrotny
         possible_values: Możliwe wartości
+        project_level_value_management: Administratorzy projektów mogą zarządzać wartościami na poziomie projektu
         project_specific_value_restriction: Warianty specyficzne dla projektu
         regexp: Wyrażenie regularne
         searchable: Wyszukiwalne
         semantic_key: Znaczenie semantyczne
+        user_self_editable: Edytowalne
         visible_on_user_card: Pokaż na karcie użytkownika
+      custom_field/hierarchy/item:
+        label: Etykieta
+        parent: Element nadrzędny
+        short: Krótki
+        weight: Waga
       custom_field/project_specific_value_restriction:
         restriction: Ograniczenie
       custom_value:
@@ -342,6 +349,9 @@ pl:
         custom_field_section: Sekcja
       project_type:
         variant: Wariant
+      push_subscription:
+        endpoint: Punkt końcowy
+        session_id: Sesja
       query:
         child_work_packages: Podrzędne pakiety robocze
         column_names: Kolumny
@@ -532,6 +542,7 @@ pl:
         ancestor: Potomkowie
         begin_deletion: Początek usuwania
         begin_insertion: Początek wstawiania
+        categories: Kategorie
         children: Elementy składowe
         derived_done_ratio: Dotychczas ukończono
         derived_remaining_hours: pozostało do ukończenia
@@ -717,20 +728,43 @@ pl:
               invalid_tokens: Dozwolone są tylko wartości liczbowe, operatory, funkcje, słowa kluczowe i atrybuty projektu typu liczba całkowita, liczba zmiennoprzecinkowa, obliczana wartość i lista ważona.
               multi_value_list_not_aggregated: Atrybutów z wielokrotnym wyborem (%{custom_fields}) można używać tylko w funkcjach agregujących.
               not_allowed_custom_fields_referenced: Nie można użyć atrybutu %{custom_fields}, ponieważ prowadzi to do odwołania cyklicznego; jeden atrybut zależy od drugiego.
+            project_level_value_management:
+              not_available_for_all_values: jest dostępny tylko wtedy, gdy dostępność wartości jest ograniczana w poszczególnych projektach.
             project_specific_value_restriction:
-              not_supported: jest dostępny tylko dla niestandardowych pól pakietów roboczych w formacie listy, hierarchii lub listy ważonej pozycji.
+              not_supported: jest dostępny tylko dla niestandardowych pól pakietów roboczych w formacie listy, hierarchii lub listy ważonej.
             required:
               cannot_be_true: nie można ustawić na wartość true.
+            value:
+              parent_only_in_project: nie można udostępnić we wszystkich projektach, ponieważ element jego nadrzędny jest dostępny tylko w tym projekcie.
+              required_by_project_values: nie można wyłączyć, ponieważ projekt dodał pod nim wartości.
           previous_custom_field_recalculation_unprocessed: Ponowne obliczenie poprzednich zmian tego pola niestandardowego nie zostało jeszcze zastosowane, spróbuj ponownie za kilka minut.
           referenced_in_other_fields_html:
             one: "%{name} jest używany w obliczeniach atrybutów projektu %{links}."
             few: "%{name} jest używany w obliczeniach atrybutów projektu %{links}."
             many: "%{name} jest używany w obliczeniach atrybutów projektu %{links}."
             other: "%{name} jest używany w obliczeniach atrybutów projektu: %{links}."
+        custom_field/hierarchy/item:
+          attributes:
+            base:
+              root_item: Nie można usunąć elementu głównego hierarchii.
+            label:
+              not_unique: musi być unikatowa na tym samym poziomie hierarchii.
+            parent:
+              other_hierarchy: musi należeć do tej samej hierarchii.
+              other_project: musi być wartością globalną lub należeć do tego samego projektu.
+              own_descendant: nie może być tą samą wartością ani żadną z jej wartości potomnych.
+            project_id:
+              additional_values_not_allowed: nie może dodawać wartości do tego pola niestandardowego.
+            short:
+              not_unique: musi być unikatowy na tym samym poziomie hierarchii.
         custom_fields_project:
           attributes:
             project_ids:
               blank: Wybierz projekt.
+        custom_option:
+          attributes:
+            project_id:
+              additional_values_not_allowed: nie może dodawać wartości do tego pola niestandardowego.
         doorkeeper/application:
           attributes:
             redirect_uri:
@@ -776,8 +810,6 @@ pl:
             name:
               blank: jest obowiązkowy. Wybierz nazwę.
               not_unique: jest już w użyciu. Wybierz inną nazwę.
-        jira:
-          invalid_protocol: Podaj prawidłowy protokół (http lub https)
         label:
           attributes:
             name:
@@ -841,8 +873,8 @@ pl:
               cannot_assign_multiple_variants_of_parent: W projekcie można włączyć tylko jeden wariant typu
               cannot_assign_variant_and_parent: 'Nie można przypisać wariantu i jego elementu nadrzędnego '
               in_use_by_work_packages: 'nadal w użyciu przez Zestawy zadań: %{types}'
-              switch_target_blank: Wybierz wariant, na który chcesz się przełączyć
-              switch_target_identical: Typ docelowy musi różnić się od typu obecnie stosowanego w projekcie
+              switch_target_blank: Wybierz typ lub wariant, którego może użyć projekt.
+              switch_target_identical: Projekt już używa tego typu lub wariantu.
               switch_target_not_in_family: Można przejść jedynie na inny typ z tej samej rodziny
           cannot_be_assigned_to_artefact_work_package: Nie można przypisać wybranej osoby do pakietów roboczych.
           foreign_wps_reference_version: Pakiety robocze w projektach innych niż wersje referencyjne projektów potomnych projektu lub jego projekty potomne.
@@ -863,6 +895,10 @@ pl:
             variant:
               must_be_owned_by_the_project: nie może być wariantem należącym do innego projektu.
               must_belong_to_the_type: musi być wariantem typu używanego w projekcie.
+        push_subscription:
+          attributes:
+            base:
+              too_many_push_subscriptions: 'Limit liczby urządzeń, które mogą jednocześnie otrzymywać powiadomienia przeglądarki: %{count}.'
         queries/filters/base:
           attributes:
             values:
@@ -922,6 +958,7 @@ pl:
           must_not_point_to_openproject_directory: nie może wskazywać na katalog repozytorium zarządzany przez OpenProject.
           no_directory: nie jest katalogiem.
           not_available: Producent SCM nie jest dostępny
+          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
           not_whitelisted: nie jest dozwolone w tej konfiguracji.
         role:
           attributes:
@@ -1066,6 +1103,8 @@ pl:
               not_a_valid_parent: jest nieprawidłowe.
             priority_id:
               only_active_priorities_allowed: musi być aktywny.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: nie może być wyższa niż Praca.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: musi być puste, gdy Praca jest pusta, a % ukończenia wynosi 100%.
@@ -1090,6 +1129,8 @@ pl:
               error_readonly: nie można ustawić z powodu braku uprawnień do przypisywania wersji w tym projekcie.
             type:
               cannot_be_milestone_due_to_children: nie może być kamieniem milowym, ponieważ ten pakiet roboczy ma elementy podrzędne.
+          categories_only_allow_single_value: Pole Kategorie może zawierać tylko jedną wartość.
+          category_and_categories_mutually_exclusive: Nie można jednocześnie ustawić różnych wartości w polach „Kategoria” i „Kategorie”.
           is_not_a_valid_target_for_time_entries: 'Zadanie #%{id} jest niepoprawnym celem do ponownego rozpisania czasu.'
           readonly_status: Pakiet roboczy ma status tylko do odczytu, więc jego atrybutów nie można zmienić.
           target_versions_only_allow_single_value: Wersje docelowe mogą mieć tylko jedną wartość.
@@ -1207,10 +1248,10 @@ pl:
         many: Pola niestandardowe
         other: Pola niestandardowe
       custom_field/hierarchy/item:
-        one: Element hierarchii
-        few: Elementy hierarchii
-        many: Elementy hierarchii
-        other: Elementy hierarchii
+        one: Wartość hierarchii
+        few: Wartości hierarchii
+        many: Wartości hierarchii
+        other: Wartości hierarchii
       custom_field_section:
         one: Sekcja pola niestandardowego
         few: Sekcje pól niestandardowych
@@ -1826,7 +1867,7 @@ pl:
         contribution_callout: 'Prosimy o pomoc w ulepszaniu narzędzia Migrator Jira poprzez przekazywanie opinii i udostępnianie nam swoich danych. Możesz [dołączyć do społeczności programistów](link) narzędzia Migrator Jira.
 
           '
-        description: Jira Migrator jest obecnie w wersji beta. Obsługujemy Jira Server/Data Center w wersjach 8.x, 9.x, 10.x i 11.x. Wystąpienia w chmurze nie są obecnie obsługiwane.
+        description: Jira Migrator jest obecnie w wersji beta. Obsługujemy Jira Server/Data Center w wersjach 8.x, 9.x, 10.x i 11.x. Jira 8 wymaga uwierzytelniania podstawowego. Wystąpienia w chmurze nie są obecnie obsługiwane.
         title: Wersja beta — wypróbuj!
       basic_auth_password_deleted: Usunięto hasło do uwierzytelniania podstawowego.
       blank:
@@ -1840,7 +1881,6 @@ pl:
         connection_timeout: 'Upłynął limit czasu połączenia z serwerem Jira: %{message}'
         parse_error: 'Nie udało się przeanalizować odpowiedzi interfejsu API usługi Jira: %{message}'
         ssl_error: 'Błąd SSL podczas łączenia się z serwerem Jira: %{message}'
-        ssrf_block_doc_link: Zapoznaj się z naszą [dokumentacją](docs_url).
         ssrf_blocked: 'Połączenie zablokowane: host Jira jest rozpoznawany jako prywatny adres IP. Jeśli instancja Jira działa w sieci wewnętrznej, należy zezwolić na jej adres IP za pomocą zmiennej środowiskowej OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
         unsupported_endpoint: Interfejs API Jira nie ma systemu końcowego w lokalizacji %{path} (status %{status})
       columns:
@@ -1851,8 +1891,56 @@ pl:
         projects: Projekty
         server_url: Adres URL serwera
       configuration:
+        edit: Edit configuration
         new: Nowa konfiguracja
         title: Konfiguracja usługi Jira
+      connection_check:
+        authorization:
+          administrator: Administrator Jira
+          credentials_accepted: Zaakceptowano poświadczenia
+          header: Autoryzacja
+        configuration:
+          credentials_present: Poświadczenia
+          header: Konfiguracja
+          url_valid: Adres URL Jira
+        dialog:
+          button_continue: Kontynuuj mimo to
+          button_fix: Popraw konfigurację
+          failure:
+            description_html: Zapisano konfigurację, ale test <strong>%{check}</strong> nie powiódł się. Możesz kontynuować, ale pobranie danych nie będzie możliwe do czasu rozwiązania problemu.
+            title: Test połączenia nie powiódł się
+          warning:
+            description_html: Zapisano konfigurację, ale test <strong>%{check}</strong> zgłosił ostrzeżenie. Import może nie działać zgodnie z oczekiwaniami. Kontynuuj na własne ryzyko.
+            title: Ostrzeżenie z testu połączenia
+        errors:
+          api_error: Jira zwróciła kod stanu HTTP %{status}. Sprawdź, czy adres URL jest poprawny i czy Jira działa.
+          basic_auth_password_missing: Nie wprowadzono hasła do uwierzytelniania podstawowego.
+          basic_auth_required: Jira Migrator wymaga uwierzytelniania podstawowego dla Jira %{version}. Wybierz uwierzytelnianie podstawowe i wprowadź nazwę użytkownika oraz hasło administratora Jira.
+          basic_auth_username_missing: Nie wprowadzono nazwy użytkownika do uwierzytelniania podstawowego.
+          credentials_rejected: Jira odrzuciła poświadczenia. Sprawdź, czy są poprawne i czy nie wygasły.
+          invalid_response: Serwer pod tym adresem URL nie zwrócił odpowiedzi w formacie JSON. Sprawdź adres URL.
+          invalid_url: Wprowadź poprawny adres URL zaczynający się od przedrostka http:// lub https://.
+          not_administrator: Konto Jira powiązane z tymi poświadczeniami nie ma uprawnień administracyjnych. Użyj poświadczeń konta administratora Jira.
+          not_found: Serwer pod tym adresem URL nie ma interfejsu API Jira. Sprawdź adres URL.
+          not_jira: Serwer pod tym adresem URL nie odpowiedział jak Jira. Sprawdź adres URL.
+          personal_access_token_missing: Nie wprowadzono osobistego tokenu dostępu.
+          ssl_error: Nie udało się nawiązać bezpiecznego połączenia z Jira. Sprawdź, czy certyfikat Jira jest ważny i czy OpenProject mu ufa.
+          ssrf_blocked: Nazwa hosta Jira wskazuje na prywatny adres IP, blokowany przez OpenProject. Jeśli Jira działa w sieci wewnętrznej, dodaj adres IP jej serwera do zmiennej środowiskowej OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST i uruchom ponownie OpenProject.
+          timeout: Jira nie odpowiedziała na czas. Sprawdź, czy adres URL jest poprawny i czy OpenProject może połączyć się z serwerem Jira.
+          unexpected_error: Jira zwróciła odpowiedź, której OpenProject się nie spodziewał. Sprawdź, czy adres URL wskazuje na Jira.
+          unknown_version: OpenProject nie zdołał ustalić wersji Jira. Import może nie działać zgodnie z oczekiwaniami. Kontynuuj na własne ryzyko.
+          unreachable: Nie udało się połączyć z Jira. Sprawdź, czy adres URL jest poprawny i czy OpenProject może połączyć się z serwerem Jira.
+          unsupported_version: Jira %{version} nie jest wersją obsługiwaną. Import może nie działać zgodnie z oczekiwaniami. Kontynuuj na własne ryzyko.
+        form_values_checked: Sprawdzono wartości w formularzu. Nie zostały jeszcze zapisane.
+        last_check: 'Ostatnio sprawdzono: %{datetime}'
+        not_checked: Jeszcze nie sprawdzono.
+        server:
+          auth_method_supported: Metoda uwierzytelniania
+          header: Serwer Jira
+          reachable: Serwer osiągalny
+          responds_as_jira: Odpowiada jako Jira
+          version_supported: Obsługiwana wersja
+        title: Test połączenia
       description: To narzędzie służy do importowania danych z wystąpienia usługi Jira. Można skonfigurować wiele hostów usługi Jira i wybrać, co ma być importowane w każdym przebiegu importu.
       errors:
         cannot_delete_with_imports: Nie można usunąć hosta Jira z istniejącym importem
@@ -1897,10 +1985,10 @@ pl:
         blank:
           description: Utwórz uruchomienie importu, aby rozpocząć importowanie informacji z tego wystąpienia usługi Jira
           title: Nie skonfigurowano jeszcze żadnych uruchomień importu
+        connection_check_error: Nie pobrano danych, ponieważ test połączenia się nie powiódł. Rozwiąż problemy wskazane w panelu bocznym, a następnie spróbuj ponownie.
         history: Historia
         import_blocked_error: Inne uruchomienie importu Jira jest obecnie w toku lub oczekuje na sprawdzenie. Przed rozpoczęciem nowego importu zakończ je lub cofnij.
         index:
-          button_edit_configuration: Edytuj konfigurację
           button_import_run: Uruchomienie importu
           description: Przy każdym uruchomieniu importu możesz importować różne zestawy danych. Cofnięcie uruchomionego importu możliwe jest natychmiast po przejściu z trybu przeglądu, ale nie po sfinalizowaniu importu.
         jobs:
@@ -1956,9 +2044,6 @@ pl:
             title: Pobieranie metadanych wybranych projektów
           JiraRevertImportJob:
             title: Cofanie tego importu z Jira
-        not_administrator_error:
-          basic: Konfiguracja Jira używa uwierzytelniania podstawowego użytkownika bez uprawnień administratora. Do przeprowadzenia migracji konieczne są uprawnienia administratora Jira. Zmień konfigurację, podając poświadczenia administratora, a następnie spróbuj ponownie.
-          bearer: Konfiguracja Jira używa osobistego tokenu dostępu użytkownika. Do przeprowadzenia migracji konieczny jest osobisty token dostępu administratora. Zmień konfigurację, podając token administratora, a następnie spróbuj ponownie.
         project_identifier_taken: 'Próbujesz zaimportować projekt z już używanym identyfikatorem: %{taken_identifier}. Zaktualizuj identyfikator projektu w Jira, a następnie kliknij przycisk Ponów próbę.'
         project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Importu Jira nie można usunąć, gdy jest uruchomiony
@@ -2205,19 +2290,9 @@ pl:
               rest_line_text: Tworzenie relacji nadrzędności i podrzędności na podstawie podzadań dla kolejnych projektów (%{projects_number})
               title: Utwórz relacje nadrzędności i podrzędności na podstawie podzadań
       test:
-        api_error: Interfejs API Jira zwrócił status błędu %{status}. Sprawdź adres URL wystąpienia usługi Jira i poświadczenia.
         basic_auth_password_invalid: Nieprawidłowe hasło do uwierzytelniania podstawowego. Sprawdź dane uwierzytelniające w konfiguracji.
         basic_auth_username_invalid: Nieprawidłowa nazwa użytkownika uwierzytelniania podstawowego. Sprawdź swoje poświadczenia w konfiguracji.
-        connection_error: 'Błąd połączenia: %{message}'
-        error: Podczas testowania połączenia wystąpił nieoczekiwany błąd
-        failed: 'Połączenie nie powiodło się: nie można pobrać informacji o serwerze'
-        invalid_url: Podaj prawidłowy adres URL
-        not_administrator:
-          basic: Użytkownik uwierzytelniania podstawowego musi być administratorem Jira.
-          bearer: Osobisty token dostępu musi być tokenem administratora.
-        parse_error: Nie udało się przeanalizować odpowiedzi z serwera. Serwer może nie być prawidłowym wystąpieniem usługi Jira.
         personal_access_token_invalid: Nieprawidłowy osobisty token dostępu (PAT). Sprawdź dane uwierzytelniające w konfiguracji.
-        success: Połączono z serwerem %{server} (wersja %{version})
       title: Migrator Jira
       user:
         unknown_name: Nieznany
@@ -2393,6 +2468,37 @@ pl:
           error: Nie można zmienić kolejności sekcji.
         move:
           error: Nie można zmienić kolejności sekcji.
+      push_notifications:
+        checking: Sprawdzanie…
+        description: Użytkownicy  mogą zainstalować OpenProject jako progresywną aplikację internetową (PWA) w nowoczesnych przeglądarkach. Po zainstalowaniu aplikacji mogą otrzymywać natywne powiadomienia systemowe o aktywności w OpenProject.
+        hosts_intro: 'OpenProject wysyła powiadomienia push za pośrednictwem usługi, w której dana przeglądarka zarejestrowała subskrypcję. Poniższy test łączy się z usługami push najpopularniejszych przeglądarek oraz ze wszystkimi usługami używanymi przez istniejące subskrypcje:'
+        http_status: HTTP %{code}
+        key_managed_by_environment: Klucz podpisywania powiadomień push jest przekazywany przez zmienną środowiskową OPENPROJECT_WEB__PUSH__VAPID__PRIVATE__KEY. Aby odnowić klucz, zmień wartość tej zmiennej.
+        key_renewed: Odnowiono klucz podpisywania powiadomień push. Na każdym urządzeniu trzeba ponownie włączyć powiadomienia przeglądarki.
+        key_unreadable: Nie udało się odczytać klucza podpisywania powiadomień push. Odnów klucz, aby przywrócić powiadomienia przeglądarki, a następnie włącz je ponownie na każdym urządzeniu.
+        reachable: Osiągalny
+        reasons:
+          connection: Połączenie nie powiodło się
+          filtered: Żądanie zostało zablokowane przez ochronę przed SSRF
+          invalid_host: Nazwa hosta jest nieprawidłowa
+          private_address: Nazwa hosta wskazuje adres prywatny
+          sample_unresolved: Nie udało się rozpoznać przykładowego hosta; wynik jest niejednoznaczny
+          timeout: Brak odpowiedzi w ciągu %{seconds} s
+          tls: Negocjacja połączenia TLS nie powiodła się
+          unresolved: Nie można rozpoznać nazwy hosta
+        renew_key: Odnów klucze
+        renew_key_dialog:
+          confirm_button: Odnów klucz
+          confirmation: Rozumiem, że na każdym urządzeniu trzeba ponownie włączyć powiadomienia przeglądarki.
+          description:
+            one: OpenProject podpisuje każde powiadomienie przeglądarki tym kluczem (VAPID), aby usługa push każdej przeglądarki mogła zweryfikować jego autentyczność. Nowy klucz rozłączy wszystkie urządzenia i spowoduje usunięcie jedynej istniejącej subskrypcji. Każdy użytkownik będzie musiał ponownie włączyć powiadomienia przeglądarki na każdym urządzeniu.
+            other: OpenProject podpisuje każde powiadomienie przeglądarkowe tym kluczem (VAPID), aby usługa push każdej przeglądarki mogła zweryfikować jego autentyczność. Nowy klucz rozłączy wszystkie urządzenia i spowoduje usunięcie %{count} subskrypcji. Każdy użytkownik będzie musiał ponownie włączyć powiadomienia przeglądarki na każdym urządzeniu.
+            zero: OpenProject podpisuje każde powiadomienie przeglądarki tym kluczem (VAPID), aby usługa push każdej przeglądarki mogła zweryfikować jego autentyczność. Nowy klucz rozłącza wszystkie urządzenia. Nie ma jeszcze żadnych subskrypcji, ale każdy użytkownik musi ponownie włączyć powiadomienia przeglądarki na każdym urządzeniu.
+          heading: Odnowić klucz podpisujący powiadomienia push?
+          title: Odnów klucze
+        unreachable: Nieosiągalny
+        verify_reachability: Wyświetl osiągalność
+        verify_reachability_description: Aby sprawdzić, czy są nowe powiadomienia, OpenProject wysyła powiadomienie push bez treści, które wybudza aplikację. Zainstalowana aplikacja PWA pobiera następnie liczbę nieprzeczytanych powiadomień w ramach sesji użytkownika. Wymienione poniżej usługi push mają dostęp do systemu końcowego subskrypcji, adresu i klucza publicznego tego wystąpienia oraz czasu wysłania każdego powiadomienia push.
       user_custom_field_sections:
         destroy:
           error: Nie można usunąć sekcji.
@@ -2609,6 +2715,8 @@ pl:
     quarantined_message: Wykryto wirusa w pliku '%{filename}'. Został on poddany kwarantannie i nie jest dostępny do pobrania.
   api_v3:
     attributes:
+      category:
+        deprecated: 'Przestarzałe: to pole o pojedynczej wartości zostanie zastąpione przez pole „categories”. Zamiast niego należy odczytywać i zapisywać pole „categories”. Dopóki opcja wielu kategorii nie jest włączona, pole „categories” przyjmuje co najwyżej jedną wartość i nie wolno go zapisywać razem z polem „category” w tym samym żądaniu.'
       property: Własność
       version:
         deprecated: 'Przestarzałe: to pole o pojedynczej wartości zostanie zastąpione przez „targetVersions”. Zamiast tego należy odczytywać i zapisywać „targetVersions”. Dopóki opcja wielu wersji nie jest włączona, „targetVersions” może przyjmować co najwyżej jedną wartość i nie wolno zapisywać go razem z „version” w tym samym żądaniu.'
@@ -2754,6 +2862,7 @@ pl:
     public: Publiczny
     reason: Powód
     recipient: Odbiorca
+    reporter: Zgłaszający
     required: Wymagane
     responsible: Osoba odpowiedzialna
     role: Rola
@@ -2858,12 +2967,13 @@ pl:
   button_actions: Działania
   button_add: Dodaj
   button_add_comment: Dodaj komentarz
-  button_add_item_above: Dodaj element powyżej
-  button_add_item_below: Dodaj element poniżej
+  button_add_item_above: Dodaj wartość powyżej
+  button_add_item_below: Dodaj wartość poniżej
   button_add_member: Dodaj członka projektu
   button_add_menu_entry: Dodaj element menu
   button_add_non_working_time: Czas wolny
   button_add_sub_item: Dodaj podelement
+  button_add_sub_value: Dodaj wartość podrzędną
   button_add_watcher: Dodaj obserwatora
   button_all_filters: Wszystkie filtry
   button_annotate: Adnotacja
@@ -3068,36 +3178,43 @@ pl:
     admin:
       hierarchy:
         subitems:
-          one: "%{count} podelement"
-          other: 'Liczba podelementów: %{count}'
-          zero: brak podelementów
+          one: "%{count} wartość podrzędna"
+          other: "%{count} wartości podrzędnej"
+          zero: brak wartości podrzędnych
       items:
-        actions: Działania elementu
+        actions: Działania wartości
         blankslate:
           item:
-            description: Dodaj elementy do tej listy, aby utworzyć elementy podrzędne wewnątrz innego
-            title: Ten element nie ma żadnego poziomu hierarchii poniżej
+            description: Dodaj wartości do tej listy, aby utworzyć wartości podrzędne w innej wartości
+            title: Ta wartość nie ma żadnego poziomu hierarchii poniżej
+          project_item:
+            description: Ta wartość należy do projektu %{project}. Nie może mieć globalnych wartości podrzędnych. Wartości podrzędne można dodawać tylko w [ustawieniach administracyjnych projektu](project_administration).
           root:
-            description: Zacznij od dodawania elementów do pola niestandardowego typu hierarchii. Każdy element może być użyty do tworzenia hierarchii poniżej niego. Aby nawigować i tworzyć podelementy wewnątrz hierarchii, kliknij utworzony element.
-            title: Twoja lista elementów jest pusta
+            description: Zacznij od dodania wartości do pola niestandardowego typu „hierarchia”. Pod każdą wartością można utworzyć kolejne poziomy hierarchii. Kliknij utworzoną wartość, aby przejść niżej w hierarchii i utworzyć wartości podrzędne.
+            title: Lista wartości jest pusta
         delete_dialog:
-          description: To działanie spowoduje nieodwracalne usunięcie elementu i wszystkich jego elementów podrzędnych. Wszelkie przypisane wartości zostaną trwale usunięte. Jeśli to pole jest wymagane, usunięcie elementów może skutkować nieprawidłowością istniejących pakietów roboczych.
-          heading: Usunąć element pola niestandardowego?
-          title: Usuń element pola niestandardowego
+          description: To działanie spowoduje nieodwracalne usunięcie wartości i wszystkich jej wartości podrzędnych. Wszelkie przypisane wartości zostaną trwale usunięte. Jeśli to pole jest wymagane, usunięcie wartości może skutkować nieprawidłowością istniejących pakietów roboczych.
+          heading: Usunąć wartość pola niestandardowego?
+          title: Usuń wartość pola niestandardowego
         placeholder:
-          label: Etykieta elementu
+          label: Etykieta wartości
           short: Nazwa skrócona
           weight: Waga
       notice:
-        remember_items_and_projects: Pamiętaj, aby ustawić pozycje tego pola niestandardowego i upewnić się, że jest ono używane w co najmniej jednym projekcie.
+        remember_items_and_projects: Pamiętaj, aby ustawić wartości tego pola niestandardowego i upewnić się, że jest ono używane w co najmniej jednym projekcie.
       projects:
-        changes_heading: Ważne zmiany
-        changes_text: 'Począwszy od wersji 18.0, pola niestandardowe nie są już włączane ani wyłączane na poziomie projektu. Są one uwzględniane w formularzach, które są następnie używane w różnych typach i wariantach. Poniższa lista przedstawia projekty, w których stosowane są typy lub warianty wykorzystujące formularze zawierające to pole niestandardowe.
-
-          '
+        additional_values_disabled_notice: Administratorzy projektu nie mogą już dodawać wartości do tego pola niestandardowego. Istniejące wartości właściwe dla projektu pozostają dostępne.
+        additional_values_disabled_project_notice: Administratorzy projektu nie mogą już dodawać wartości do tego pola niestandardowego. Istniejące wartości właściwe dla projektu pozostają jednak dostępne.
+        available_values: Dostępne wartości
         configure: Skonfiguruj wartości właściwe dla projektu %{project}
+        delete_value_dialog:
+          description: Ta czynność nieodwracalnie usunie wartość z projektu %{project}. Wszystkie przypisane wartości zostaną bezpowrotnie usunięte.
+          heading: Usunąć wartość właściwą dla projektu?
+          title: Usuń wartość właściwą dla projektu
         disable_all: Wyłącz wszystkie
-        editing_values_notice: Obecnie edytujesz listę wartości widocznych dla tego pola niestandardowego w projekcie [%{project}](project_url).
+        edit_value: Edytuj wartość
+        editing_values_notice_html: Edytujesz wartości pola <strong>%{custom_field}</strong> w projekcie [%{project}](project_url).
+        editing_values_project_admins_notice: Administratorzy tego projektu również mogą zmieniać te wartości.
         empty_state:
           description: Dodaj to pole niestandardowe do formularza typu używanego w projekcie.
           title: Żaden projekt nie używa tego pola niestandardowego
@@ -3110,10 +3227,28 @@ pl:
         filter_no_results:
           description: Zmień filtry, aby zobaczyć więcej projektów.
           title: Żadne projekty nie spełniają kryteriów tego filtru
+        global_values_column: Wartości globalne
+        make_available_to_all_projects: Udostępnij wszystkim projektom
+        make_available_to_all_projects_confirm: Udostępnić „%{value}” wszystkim projektom?
+        new_value: Wartość
+        project_admins_manage_notice: Administratorzy projektów mogą zarządzać wartościami tego pola niestandardowego w swoich projektach. Poniżej możesz sprawdzić i zmienić ustawienia dowolnego projektu.
+        project_specific_values_column: Wartości właściwe dla projektu
         quick_filter:
           all: Wszystkie projekty
           with_project_specific_values: Z wartościami właściwymi dla projektu
+        required_value_notice: Nie można wyłączyć tej wartości, ponieważ włączona jest wartość podrzędna właściwa dla projektu
         types_column: Wyświetlane w typie
+        value_actions: Działania wartości
+        value_dialog:
+          edit_title: Edytuj wartość
+          name: Nazwa
+          name_caption_html: Dostępna tylko w projekcie <strong>%{project}</strong>.
+          parent: Dodaj do elementu nadrzędnego
+          short_caption: Opcjonalnie wybierz krótszą nazwę lub kod tej wartości.
+          title: Dodaj wartość właściwą dla projektu
+          title_with_parent: Dodaj wartość właściwą dla projektu do „%{parent}”
+          top_level: Najwyższy poziom
+          weight_caption: Każda wartość ma przypisaną wagę.
         values_empty_state:
           description: Dodaj wartości do tego pola niestandardowego, aby wybrać, które z nich będą dostępne w tym projekcie.
           title: To pole niestandardowe nie ma jeszcze żadnych wartości
@@ -3145,8 +3280,6 @@ pl:
       admin_only:
         all: Zaznacz, aby to pole niestandardowe było widoczne tylko dla administratorów. Użytkownicy bez uprawnień administratora nie będą mogli go wyświetlać ani edytować.
         project: Zaznacz, aby ten atrybut był widoczny tylko dla administratorów. Użytkownicy bez uprawnień administratora nie będą mogli go wyświetlać ani edytować.
-      editable:
-        all: Zezwól na edycję pola przez samych użytkowników.
       formula:
         project: Dodaj wartości liczbowe lub wpisz znak /, aby wyszukać atrybut, operator, funkcję lub inny token. Więcej informacji znajdziesz w [dokumentacji składni formuł](docs_url).
       has_comment:
@@ -3176,6 +3309,8 @@ pl:
       searchable:
         all: Uwzględnij wartości pól podczas korzystania z funkcji wyszukiwania globalnego.
         project: Zaznacz, aby ten atrybut był dostępny jako filtr na listach projektów.
+      user_self_editable:
+        all: Zezwól na edycję pola przez samych użytkowników.
       visible_on_user_card:
         all: Po zaznaczeniu tej opcji wartość tego pola będzie wyświetlana na karcie informacji o użytkowniku po najechaniu kursorem na użytkownika w dowolnym miejscu aplikacji.
     is_enabled_globally: Jest włączony globalnie
@@ -3197,10 +3332,26 @@ pl:
       block:
         caption: Domyślnie wszystkie wartości będą dostępne we wszystkich projektach, ale możesz ręcznie dezaktywować poszczególne wartości w poszczególnych projektach.
         label: 'Filtr blokujący: wybierz ręcznie wartości do dezaktywowania w każdym projekcie'
+      label: Właściwe dla projektu
+      label_with_project: 'Właściwe dla projektu: %{project}'
+      project_admins:
+        additional_values_caption: Dodane wartości są dostępne tylko w projekcie, w którym zostały utworzone. Później możesz je udostępnić wszystkim projektom.
+        remaining_values_count:
+          one: "%{count} wartość właściwa dla projektu"
+          few: "%{count} wartości właściwe dla projektu"
+          many: "%{count} wartości właściwych dla projektu"
+          other: "%{count} wartości właściwej dla projektu"
+        remaining_values_warning:
+          one: "%{count} projekt ma już %{values}. Te wartości pozostaną w nim dostępne, ale administratorzy projektów nie będą mogli dodawać nowych bez zaznaczenia opcji „%{setting}”."
+          few: "%{count} projekty mają już %{values}. Te wartości pozostaną w nich dostępne, ale administratorzy projektów nie będą mogli dodawać nowych bez zaznaczenia opcji „%{setting}”."
+          many: "%{count} projektów ma już %{values}. Te wartości pozostaną w nich dostępne, ale administratorzy projektów nie będą mogli dodawać nowych bez zaznaczenia opcji „%{setting}”."
+          other: 'Projekty, które mają już %{values} (liczba projektów: %{count}), zachowają dostęp do tych wartości, ale administratorzy projektów nie będą mogli dodawać nowych bez zaznaczenia opcji „%{setting}”.'
+        value_management_caption: Administratorzy projektów mogą włączać lub wyłączać określone wartości dla danego projektu. Wszystkie wartości globalne będą dla nich widoczne.
       switch_warning:
         all: Wszystkie wartości będą dostępne we wszystkich projektach.
         allow: Żadne wartości nie będą dostępne w żadnym projekcie, chyba że aktywujesz je ręcznie w poszczególnych projektach.
         block: Wszystkie wartości będą dostępne we wszystkich projektach, chyba że dezaktywujesz je ręcznie w poszczególnych projektach.
+      value_with_project: "%{value} (%{project})"
     reorder_alphabetical: Ustaw kolejność wartości alfabetycznie
     reorder_confirmation: 'Ostrzeżenie: bieżąca kolejność dostępnych wartości oraz wszystkie niezapisane wartości zostaną utracone. Czy na pewno chcesz kontynuować?'
     semantic_keys:
@@ -3524,7 +3675,7 @@ pl:
       team_planner_view: Widok planisty zespołu
       text_assistant: Asystent tekstowy
       virus_scanning: Skanowanie antywirusowe
-      weighted_item_lists: Listy ważone pozycji
+      weighted_item_lists: Listy ważone
       work_package_query_relation_columns: Kolumny relacji zapytań dotyczących pakietów roboczych
       work_package_sharing: Udostępnij pakiety robocze użytkownikom zewnętrznym
       work_package_subject_generation: Generowanie tematu pakietu roboczego
@@ -3643,7 +3794,7 @@ pl:
       virus_scanning:
         description: Upewnij się, że przesłane do OpenProject pliki  są przeskanowane pod kątem wirusów, zanim będą dostępne dla innych użytkowników.
       weighted_item_lists:
-        description: Listy ważone pozycji umożliwiają utworzenie listy z powiązanymi bazowymi wartościami liczbowymi.
+        description: Listy ważone umożliwiają utworzenie listy z powiązanymi bazowymi wartościami liczbowymi.
       work_package_sharing:
         description: Udostępnij pakiety robocze użytkownikom, którzy nie są członkami projektu.
       work_package_subject_generation:
@@ -3906,6 +4057,7 @@ pl:
       save_title: Zapisz formularz
     index:
       actions:
+        create: Formularz
         edit: Edytuj formularz
         menu: Działania dotyczące %{name}
         rename: Edytuj nazwę i opis
@@ -4442,6 +4594,10 @@ pl:
   label_custom_field_default_type: Typ pusty
   label_custom_field_new: Nowe pole niestandardowe
   label_custom_field_plural: Pola niestandardowe
+  label_custom_field_values_all: Wszystkie pola niestandardowe
+  label_custom_field_values_customizable: Można dostosować w tym projekcie
+  label_custom_field_values_customized: Dostosowano w tym projekcie
+  label_custom_field_values_uniform: Te same wartości we wszystkich projektach
   label_custom_pdf_export_settings: Niestandardowe ustawienia eksportu w formacie PDF
   label_custom_style: Kompozycja
   label_custom_style_description: Skonfiguruj wygląd OpenProject za pomocą motywów, wybierz domyślne kolory do wykorzystania w aplikacji i zaprojektuj wygląd eksportu produktów.
@@ -4464,8 +4620,9 @@ pl:
   label_delete_project: Usuń projekt
   label_delete_user: Usuń użytkownika
   label_deleted: Usunięty
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(usunięte pole niestandardowe)"
-  label_deleted_custom_item: "(usunięty element)"
+  label_deleted_custom_item: "(usunięta wartość)"
   label_deleted_custom_option: "(opcja usunięta)"
   label_deleted_label: "(usunięta etykieta)"
   label_deleted_version: "(usunięta wersja)"
@@ -4604,8 +4761,6 @@ pl:
   label_invalid_file_type: Ten typ pliku nie jest obsługiwany.
   label_invitation: Zaproszenie
   label_invite_user: Zaproś użytkownika
-  label_item: Element
-  label_item_plural: Elementy
   label_jira_import: Migrator Jira
   label_journal: Dziennik
   label_journal_diff: Opis porównania
@@ -4978,6 +5133,7 @@ pl:
   label_user_settings: Ustawienia użytkownika
   label_users_settings: Ustawienia użytkowników
   label_value: Wartość
+  label_value_plural: Wartości
   label_value_x: 'Wartość: %{x}'
   label_version_custom_field_plural: Pola niestandardowe wersji
   label_version_edit: Edytuj wersję
@@ -4997,7 +5153,7 @@ pl:
   label_view_x: 'Wyświetl: %{x}'
   label_watched_work_packages: Obserwowane pakiety robocze
   label_week: Tydzień
-  label_weighted_item_list: Lista ważona pozycji
+  label_weighted_item_list: Lista ważona
   label_what_is_this: Co to jest?
   label_widget_new: Nowy widżet
   label_wiki_content_added: Dodano stronę wiki
@@ -5442,6 +5598,7 @@ pl:
       mail_notification: Powiadomienia e-mail
       mails_and_notifications: Wiadomości e-mail i powiadomienia
       mcp_configurations: Model Context Protocol (MCP)
+      push_notifications: Powiadomienia przeglądarki
       text_actions: Asystent tekstu
     quick_add:
       label: Dodaj…
@@ -5634,9 +5791,36 @@ pl:
         title: Powiadomienia specyficzne dla projektu
     notifications_and_email:
       tabs:
+        browser_push: Powiadomienia przeglądarki
         email_reminders: Przypomnienia e-mail
         notifications: Ustawienia powiadomień
       title: Powiadomienia i wiadomości e-mail
+    push_notifications:
+      description: Otrzymuj natywne powiadomienia push w tej przeglądarce, gdy masz nieprzeczytane powiadomienia, nawet jeśli OpenProject nie jest otwarty. Treść powiadomień pozostaje w OpenProject i nie jest udostępniana dostawcy usługi powiadomień.
+      disable: Wyłącz w tej przeglądarce
+      enable: Włącz w tej przeglądarce
+      no_devices: Żadne urządzenie nie otrzymuje jeszcze powiadomień przeglądarki.
+      no_devices_description: Włącz powiadomienia przeglądarki na urządzeniu, a pojawi się ono tutaj.
+      revoke: Odwołaj
+      revoke_confirm: Przestać wysyłać powiadomienia przeglądarki na %{device}?
+      revoke_device: Odwołaj %{device}
+      revoked: Wyłączono powiadomienia przeglądarki na tym urządzeniu.
+      signed_out: Wylogowano
+      signed_out_description: Po wylogowaniu powiadomienia przeglądarki na urządzeniu są wstrzymane do czasu ponownego zalogowania się na nim. Odwołaj urządzenie, aby trwale wyłączyć na nim powiadomienia.
+      status:
+        blocked: Powiadomienia z tej witryny są zablokowane w ustawieniach przeglądarki.
+        disabled: Powiadomienia przeglądarki są wyłączone w bieżącej sesji tej przeglądarki.
+        enabled: Powiadomienia przeglądarki są włączone w bieżącej sesji tej przeglądarki.
+        error: Nie udało się zmienić ustawień powiadomień przeglądarki. Spróbuj ponownie.
+        prompting: Czekamy, aż zezwolisz na powiadomienia w oknie dialogowym przeglądarki…
+        subscribing: Rejestrowanie tej przeglądarki w usłudze powiadomień push…
+        timeout: Przeglądarka nie zakończyła w wyznaczonym czasie rejestracji w usłudze powiadomień push. Sprawdź połączenie z siecią i spróbuj ponownie.
+        unsupported: Powiadomienia przeglądarki nie są dostępne w tej przeglądarce.
+      this_session: Ta sesja
+      title: Powiadomienia przeglądarki
+      try_again: Spróbuj ponownie
+      try_again_label: Spróbuj ponownie zmienić ustawienia powiadomień w tej przeglądarce
+      unavailable: Powiadomienia przeglądarki są tymczasowo niedostępne w tym wystąpieniu.
   news:
     index:
       no_results_content_text: Dodaj nowy element
@@ -5699,7 +5883,7 @@ pl:
   notice_no_principals_found: No results found.
   notice_not_authorized: Brak uprawnień dostępu do tej strony.
   notice_not_authorized_archived_project: The project you're trying to access has been archived.
-  notice_parent_item_not_found: Nie znaleziono elementu nadrzędnego.
+  notice_parent_item_not_found: Nie znaleziono wartości nadrzędnej.
   notice_password_confirmation_failed: Wprowadzone hasło jest nieprawidłowe.
   notice_principals_found_multiple: |-
     Znaleziono %{number} wyników.
@@ -5910,7 +6094,6 @@ pl:
       eql?: musi być równy %{left}.
       filled?: musi być wypełniony.
       format?: ma nieprawidłowy format.
-      greater_or_equal_zero: musi mieć wartość większą lub równą 0.
       gt?: musi być większe niż %{num}.
       gteq?: musi być większe niż lub równe %{num}.
       hash?: musi być hashem.
@@ -5923,18 +6106,6 @@ pl:
       max_size?: nie może przekraczać limitu %{num} znaków.
       not_found: "– nie znaleziono."
       respond_to?: nie implementuje wymaganej metody.
-      rules:
-        custom_field:
-          format_not_supported: "– format „%{field_format}” nie jest obsługiwany."
-        item:
-          not_persisted: musi być już istniejącym elementem.
-          root_item: nie może być elementem głównym.
-        label:
-          not_unique: muszą być unikalne na tym samym poziomie hierarchii.
-        parent:
-          not_descendant: musi być potomkiem katalogu głównego hierarchii.
-        short:
-          not_unique: muszą być unikalne na tym samym poziomie hierarchii.
       str?: musi być ciągiem znaków.
       time?: musi być godziną.
       type?: musi być %{type}.
@@ -5946,7 +6117,7 @@ pl:
       blueprint: Plan wzorca
       depth: Głębokość
       enabled: Włączone
-      item: Element
+      item: Wartość
       label: Etykieta
       parent: Element nadrzędny
       short: Nazwa skrócona
@@ -6120,6 +6291,10 @@ pl:
   permission_manage_user: Edytuj użytkowników
   permission_manage_versions: Zarządzanie wersjami
   permission_manage_wiki: Zarządzanie wiki
+  permission_manage_work_package_custom_field_values: Zarządzanie wartościami niestandardowych pól pakietów roboczych
+  permission_manage_work_package_custom_field_values_explanation: 'Wybierz, które wartości niestandardowych pól pakietów roboczych mają być dostępne w projekcie, a jeśli pole niestandardowe na to pozwala, dodaj wartości dostępne jedynie w tym projekcie.
+
+    '
   permission_manage_work_package_relations: Zarządzanie powiązaniami pakietów roboczych
   permission_manage_working_times: Zarządzaj czasem pracy wszystkich użytkowników
   permission_manage_working_times_explanation: 'Umożliwia użytkownikom zarządzanie czasem pracy wszystkich użytkowników, w tym osobistymi dniami wolnymi od pracy.
@@ -6366,9 +6541,20 @@ pl:
         changes_text: 'Począwszy od wersji 18.0, pola niestandardowe nie są już włączane ani wyłączane dla poszczególnych projektów. Stanowią one część formularzy, których używają typy i warianty. Poniższa lista przedstawia pola niestandardowe w pakietach roboczych tego projektu oraz warianty, które je zawierają.
 
           '
+        column_format: Format
         column_name: Pole niestandardowe
-        column_variants: Warianty
+        column_types: Wyświetlane w typie
         no_results_title_text: Nie ma dostępnych pól niestandardowych.
+        project_specific_values_count:
+          one: "%{count} wartość właściwa dla projektu"
+          few: "%{count} wartości właściwe dla projektu"
+          many: "%{count} wartości właściwych dla projektu"
+          other: "%{count} wartości właściwej dla projektu"
+        search_label: Wyszukaj pola niestandardowe
+        values_description: 'Wybierz wartości %{custom_field}, których zespół może używać w projekcie %{project}. Wartości globalne są współdzielone z innymi projektami i zarządzają nimi administratorzy. Wartości właściwe dla projektu są dostępne tylko w tym projekcie.
+
+          '
+        values_filter: Wartości
       forums:
         no_results_content_text: Utwórz nowe forum
         no_results_title_text: Obecnie nie ma żadnych forów projektu.
@@ -6456,7 +6642,15 @@ pl:
         project_specific_variant: Wariant specyficzny dla projektu
         remove_from_project: Usuń z projektu
         switch:
-          apply: Zastosuj
+          confirm_description: Przejście na %{type} spowoduje ukrycie pól, których w nim nie ma. Ich wartości zostaną zachowane, ale nie będą już widoczne.
+          confirm_submit: Przełącz
+          confirm_title: Przełączyć wariant typu?
+          confirmation: Rozumiem, że pola, których nie zawiera nowy wariant, zostaną ukryte wraz z ich wartościami
+          identical:
+            one: Projekt już używa tego typu lub wariantu.
+            few: Wybrane projekty już używają tego typu lub wariantu.
+            many: Wybrane projekty już używają tego typu lub wariantu.
+            other: Wybrane projekty już używają tego typu lub wariantu.
           impact:
             hidden_description: Wybrany wariant nie zawiera tych pól. Ich dotychczasowe wartości nie będą już widoczne.
             hidden_heading: Pola, które zostaną usunięte
@@ -6481,8 +6675,23 @@ pl:
               few: "%{count} pakiety robocze będą używać nowej konfiguracji"
               many: "%{count} pakietów roboczych będzie używać nowej konfiguracji"
               other: "%{count} pakietu roboczego będzie używać nowej konfiguracji"
-          success: Projekt używa teraz %{type}.
-          target_label: Wariant
+          invalid_target:
+            one: Wybierz typ lub wariant, którego może użyć projekt.
+            few: Wybierz typ lub wariant, którego może użyć każdy wybrany projekt.
+            many: Wybierz typ lub wariant, którego może użyć każdy wybrany projekt.
+            other: Wybierz typ lub wariant, którego może użyć każdy wybrany projekt.
+          listed_projects:
+            one: 'Zmiana zostanie zastosowana w następującym projekcie:'
+            few: 'Zmiana zostanie zastosowana w następujących projektach:'
+            many: 'Zmiana zostanie zastosowana w następujących projektach:'
+            other: 'Zmiana zostanie zastosowana w następujących projektach:'
+          submit: Zastosuj
+          success:
+            one: Projekt używa teraz %{type}.
+            few: Wybrane projekty używa teraz %{type}.
+            many: Wybrane projekty używa teraz %{type}.
+            other: Wybrane projekty używa teraz %{type}.
+          target_label: Nowy typ lub wariant
           title: "%{type}: przełącz wariant"
         type_not_found: Nie można znaleźć wybranego typu.
         use_in_project: Użyj w tym projekcie
@@ -6520,6 +6729,29 @@ pl:
       status_restored: Przywrócono połączenie. Ładowanie ponowne…
       status_still: Nadal brak połączenia. Spróbujemy ponownie za chwilę.
       title: Offline
+    push:
+      all_read_title: Brak nieprzeczytanych powiadomień
+      fallback_title: Nowa aktywność w OpenProject
+      group_title:
+        one: "%{count} aktualizacja"
+        few: "%{count} aktualizacje"
+        many: "%{count} aktualizacji"
+        other: "%{count} aktualizacji"
+      more_title:
+        one: Jeszcze %{count} pakiet roboczy
+        few: Jeszcze %{count} pakiety robocze
+        many: Jeszcze %{count} pakietów roboczych
+        other: Jeszcze %{count} pakietu roboczego
+      reasons:
+        assigned: Użytkownik %{actor} przypisał do Ciebie
+        commented: Użytkownik %{actor} skomentował
+        date_alert_due_date: Alert dotyczący terminu
+        date_alert_start_date: Alert dotyczący daty rozpoczęcia
+        mentioned: Użytkownik %{actor} wspomniał Cię
+        reminder: Przypomnienie
+        responsible: Użytkownik %{actor} ustawił Cię jako osobę odpowiedzialną
+        shared: Użytkownik %{actor} udostępnił Ci pakiet roboczy
+        updated: Użytkownik %{actor} zaktualizował
   queries:
     apply_filter: Zastosuj wstępny filtr
     configure_view:
@@ -6964,6 +7196,12 @@ pl:
   setting_user_format: Format nazw użytkowników
   setting_users_deletable_by_admins: Konta użytkowników mogą być usuwane przez administratorów
   setting_users_deletable_by_self: Użytkownicy mogą usuwać swoje konta
+  setting_web_push_enabled: Powiadomienia przeglądarki
+  setting_web_push_enabled_caption: Umożliwia użytkownikom, którzy zainstalowali OpenProject jako progresywną aplikację internetową, otrzymywanie powiadomień z systemu operacyjnego, gdy w OpenProject znajdują się nieprzeczytane powiadomienia.
+  setting_web_push_enabled_false: Nie zezwalaj na powiadomienia przeglądarki
+  setting_web_push_enabled_false_caption: Powiadomień przeglądarki nie można włączyć w ustawieniach konta, nawet jeśli zainstalowano PWA
+  setting_web_push_enabled_true: Zezwalaj na powiadomienia przeglądarki
+  setting_web_push_enabled_true_caption: Powiadomienia przeglądarki można włączyć w ustawieniach konta po zainstalowaniu PWA
   setting_welcome_on_homescreen: Wyświetl wiadomość powitalną na ekranie głównym
   setting_welcome_text: Tekst bloku powitalnego
   setting_welcome_title: Tytuł bloku powitalnego
@@ -7795,12 +8033,29 @@ pl:
       project_specific_variant_suffix: "(Wariant specyficzny dla projektu)"
       projects:
         actions:
-          confirm_remove: Usunąć typ %{type} z %{project}?
-          remove_from_project: Usuń z projektu
+          remove_from_project: Usuń typ z tego projektu
+          remove_from_projects: Usuń typ z tych projektów
           switch_variant: Przełącz wariant
         add_dialog:
           no_projects_selected: Wybierz co najmniej jeden projekt.
           search_placeholder: Wyszukaj projekty
+        bulk_remove:
+          confirmation:
+            one: Rozumiem, że ten typ nie będzie już dostępny w tym projekcie
+            few: Rozumiem, że ten typ nie będzie już dostępny w wybranych projektach
+            many: Rozumiem, że ten typ nie będzie już dostępny w wybranych projektach
+            other: Rozumiem, że ten typ nie będzie już dostępny w wybranych projektach
+          description:
+            one: Ten typ nie będzie już dostępny w poniższym projekcie, chyba że nadal zawiera on pakiety robocze tego typu.
+            few: Ten typ nie będzie już dostępny w poniższych projektach. Zostanie zachowany tylko w projektach, które nadal zawierają pakiety robocze tego typu.
+            many: Ten typ nie będzie już dostępny w poniższych projektach. Zostanie zachowany tylko w projektach, które nadal zawierają pakiety robocze tego typu.
+            other: Ten typ nie będzie już dostępny w poniższych projektach. Zostanie zachowany tylko w projektach, które nadal zawierają pakiety robocze tego typu.
+          submit: Usuń
+          title:
+            one: Usunąć typ %{type} z tego projektu?
+            few: Usunąć typ %{type} z tych projektów?
+            many: Usunąć typ %{type} z tych projektów?
+            other: Usunąć typ %{type} z tych projektów?
         disable_all: Wyłącz dla wszystkich projektów
         empty_state:
           description: Dodaj projekt, aby użyć tam tej konfiguracji.
@@ -8087,6 +8342,7 @@ pl:
     sessions:
       browser: Przeglądarka
       browser_session: "(Sesja przeglądarki)"
+      browser_with_version: "%{name} (wersja %{version})"
       current: Bieżąca (to urządzenie)
       deletion_warning: Czy na pewno chcesz cofnąć tę sesję? Zostaniesz wylogowany(-a) na tym urządzeniu.
       device: Urządzenie / system operacyjny
@@ -8384,6 +8640,10 @@ pl:
         few: Nie możesz usunąć %{count} elementów potomnych, ponieważ nie masz niezbędnych uprawnień w %{projects}. Zostaną one zachowane, ale wszelkie relacje hierarchiczne zostaną usunięte.
         many: Nie możesz usunąć %{count} elementów potomnych, ponieważ nie masz niezbędnych uprawnień w %{projects}. Zostaną one zachowane, ale wszelkie relacje hierarchiczne zostaną usunięte.
         other: Nie możesz usunąć %{count} elementu potomnego, ponieważ nie masz niezbędnych uprawnień w %{projects}. Zostaną one zachowane, ale wszelkie relacje hierarchiczne zostaną usunięte.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8615,6 +8875,18 @@ pl:
         '
       no_common_statuses_exists: Brak stanu dostępnego dla wszystkich wybranych pakietów roboczych. Ich stanu nie można zmienić.
       unsupported_for_multiple_projects: Hurtowe przenoszenie / kopiowanie nie jest obsługiwane dla Zestawu zadań z różnych projektów
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Skonfiguruj przepływy pracy w administracji.
