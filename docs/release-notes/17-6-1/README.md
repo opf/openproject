@@ -53,7 +53,7 @@ For more information, please see the [GitHub advisory #GHSA-rhcj-h663-7v7w](http
 <!-- BEGIN AUTOMATED SECTION -->
 
 - Bugfix: Work packages from the copied project get assigned sprints from the original project \[[#76664](https://community.openproject.org/wp/76664)\]
-- Bugfix: Missing counter for Sprints, wrong colour hierarchy \[[#76874](https://community.openproject.org/wp/76874)\]
+- Bugfix: Missing counter for Sprints, wrong color hierarchy \[[#76874](https://community.openproject.org/wp/76874)\]
 - Bugfix: User can&#39;t see the group they are a member of \[[#77062](https://community.openproject.org/wp/77062)\]
 
 <!-- END AUTOMATED SECTION -->

@@ -3,8 +3,8 @@ uk:
   activerecord:
     attributes:
       repositories/gitlab_provider:
-        gitlab_user: Webhook user
-        url: GitLab URL
+        gitlab_user: Користувач вебхука
+        url: URL-адреса GitLab
         webhook_secret: Секрет вебхука
       repositories/provider:
         created_at: Створено
@@ -13,16 +13,16 @@ uk:
       models: {}
     models:
       repositories/gitlab_provider:
-        one: GitLab provider
-        few: GitLab providers
-        many: GitLab providers
-        other: GitLab providers
+        one: Постачальник GitLab
+        few: Постачальники GitLab
+        many: Постачальників GitLab
+        other: Постачальника GitLab
       repositories/provider:
-        one: Repository provider
-        few: Repository providers
-        many: Repository providers
-        other: Repository providers
-  permission_show_repository_content: Show repository content
+        one: Постачальник репозиторіїв
+        few: Постачальники репозиторіїв
+        many: Постачальників репозиторіїв
+        other: Постачальника репозиторіїв
+  permission_show_repository_content: Показати вміст репозиторію
   project_module_repositories: Репозиторії
   repositories:
     admin:
@@ -30,76 +30,76 @@ uk:
         save_and_continue: Зберегти та продовжити
       destroy_confirmation_dialog_component:
         delete_result:
-          branches_and_commits: All branches and commits received from this provider and their links to work packages.
-          issues: All issues received from this provider and their links to work packages.
-          merge_requests: All merge requests and pipelines received from this provider and their links to work packages.
-        description_html: 'The repository provider %{provider} will be deleted together with all data OpenProject received from it. This includes:'
-        heading: Permanently delete this repository provider?
-        title: Delete repository provider
+          branches_and_commits: Усі гілки й коміти, отримані від цього постачальника, а також їхні зв’язки з пакетами робіт.
+          issues: Усі завдання, отримані від цього постачальника, а також їхні зв’язки з пакетами робіт.
+          merge_requests: Усі запити на злиття й конвеєри, отримані від цього постачальника, а також їхні зв’язки з пакетами робіт.
+        description_html: 'Постачальника репозиторіїв %{provider} буде видалено разом з усіма даними, які OpenProject отримав від нього. Буде видалено:'
+        heading: Остаточно видалити цього постачальника репозиторіїв?
+        title: Видалити постачальника репозиторіїв
       gitlab_integration:
-        go_to_repositories: Go to Repositories
-        moved_notice: GitLab is now configured as a repository provider in the new Repositories section of the administration.
-      index_description: Connect repository providers to show issues, merge requests, branches and commits in the work packages they reference.
-      label_add_new: Add new repository provider
-      label_new_provider: New %{provider_type} provider
-      label_provider: Repository provider
+        go_to_repositories: Перейти до розділу «Репозиторії»
+        moved_notice: Тепер GitLab як постачальника репозиторіїв можна налаштувати в новому розділі адміністрування «Репозиторії».
+      index_description: Під’єднайте постачальників репозиторіїв, щоб завдання, запити на злиття, гілки й коміти відображалися в пакетах робіт, на які вони посилаються.
+      label_add_new: Додати нового постачальника репозиторіїв
+      label_new_provider: Новий постачальник %{provider_type}
+      label_provider: Постачальник репозиторіїв
       menu: Репозиторії
       open_provider: Відкрити
       regenerate_webhook_secret_dialog_component:
-        confirm_button: Regenerate secret
-        description: The current webhook secret will stop working immediately. You have to enter the new secret in all webhooks of this provider.
-        heading: Regenerate the webhook secret?
-        title: Regenerate webhook secret
+        confirm_button: Згенерувати новий секретний маркер
+        description: Поточний секретний маркер вебхука одразу стане недійсним. Введіть новий секретний маркер у налаштуваннях усіх вебхуків цього постачальника.
+        heading: Згенерувати новий секретний маркер вебхука?
+        title: Згенерувати новий секретний маркер вебхука
       sections:
         general_information: Загальна інформація
         webhook: Вебхук
       steps:
         general_information:
-          edit: Edit provider configuration
-          name_caption: Give the provider a name so that users can tell multiple providers apart.
-          title: Provider configuration
-          url_caption: The address of your GitLab instance, including the https://. Webhooks are accepted for all projects below this address.
+          edit: Змінити налаштування постачальника
+          name_caption: Укажіть назву постачальника, щоб користувачі могли відрізняти його від інших.
+          title: Налаштування постачальника
+          url_caption: Адреса вашого екземпляра GitLab разом із префіксом https://. Запити вебхуків приймаються від усіх проєктів, URL-адреси яких починаються з цієї адреси.
         webhook:
-          description_configured: The webhook secret is configured.
-          description_pending: No webhook secret is configured. Requests to the webhook are accepted without verification, which may allow unauthorized actors to forge events.
-          edit: Show webhook configuration
-          form_description: Create a webhook in your GitLab projects or groups with the following URL and secret token.
-          regenerate_secret: Regenerate secret
-          secret: Secret token
-          secret_caption: Copy this value into the "Secret token" field of the GitLab webhook.
-          title: Webhook configuration
+          description_configured: Секретний маркер вебхука налаштовано.
+          description_pending: Секретний маркер вебхука не налаштовано. Запити до вебхука приймаються без перевірки, тож сторонні особи можуть підробляти події.
+          edit: Показати налаштування вебхука
+          form_description: Створіть вебхук у своїх проєктах або групах GitLab, використовуючи наведені нижче URL-адресу й секретний маркер.
+          regenerate_secret: Згенерувати новий секретний маркер
+          secret: Секретний маркер
+          secret_caption: Скопіюйте це значення в поле «Секретний маркер» вебхука GitLab.
+          title: Налаштування вебхука
           url: Посилання
-          url_caption: Replace %{placeholder} with an API key of the webhook user.
+          url_caption: Замініть %{placeholder} ключем API користувача вебхука.
         webhook_user:
-          caption: When set, webhook requests authenticated with any other user's API key are rejected.
-          description_any_user: Webhooks may be sent with the API key of any user.
-          description_pending: No webhook user has been chosen yet.
-          description_user: Webhooks have to be sent with an API key of %{name}.
-          edit: Edit webhook user
-          form_description: The OpenProject user whose API key authenticates webhook requests. This user also posts automated comments on work packages and needs permission to view and comment on them.
-          title: Webhook user
+          caption: Якщо вибрано користувача вебхука, запити, автентифіковані ключем API будь-якого іншого користувача, відхиляються.
+          description_any_user: Запити вебхуків можна надсилати з ключем API будь-якого користувача.
+          description_pending: Користувача вебхука ще не вибрано.
+          description_user: Запити вебхуків потрібно надсилати з ключем API користувача %{name}.
+          edit: Змінити користувача вебхука
+          form_description: Користувач OpenProject, чий ключ API використовується для автентифікації запитів вебхука. Від імені цього користувача також автоматично публікуються коментарі до пакетів робіт, тому потрібні дозволи на їх перегляд і коментування.
+          title: Користувач вебхука
       table:
-        blank_description: Add a repository provider to see its activity in work packages.
-        blank_title: No repository providers configured yet
+        blank_description: Додайте постачальника репозиторіїв, щоб бачити його активність у пакетах робіт.
+        blank_title: Постачальників репозиторіїв ще не налаштовано
         provider_type: Постачальник
     branch_component:
-      copy_name: Copy branch name
-      create_merge_request: Create merge request
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+      copy_name: Скопіювати назву гілки
+      create_merge_request: Створити запит на злиття
+      updated_at: 'Оновлено: %{date_time}.'
+      updated_by: Востаннє оновлено користувачем %{name}.
     commit_component:
-      authored_at: Authored on %{date_time}.
-      copy_sha: Copy SHA to clipboard
-      created_by: Created by %{name}.
+      authored_at: 'Дата створення коміту: %{date_time}.'
+      copy_sha: Скопіювати SHA до буфера обміну
+      created_by: Створено користувачем %{name}.
       empty_message: "<empty commit message>"
     git_snippets_dialog_component:
       branch_name: Назва гілки
       commit_message: Створити коміт із повідомленням
-      copy_branch_name: Copy branch name
-      copy_commit_message: Copy commit message
-      copy_create_branch_command: Copy command to create a branch with empty commit
+      copy_branch_name: Скопіювати назву гілки
+      copy_commit_message: Скопіювати повідомлення коміту
+      copy_create_branch_command: Скопіювати команду для створення гілки з порожнім комітом
       create_branch_with_empty_commit: Створити гілку з пустим комітом
-      title: Git quick snippets
+      title: Готові команди Git
     gitlab:
       issue_closed_referenced_comment: "**Закрито задачу:** задачу %{issue_number} [%{issue_title}](%{issue_url}) для [%{repository}](%{repository_url}) закрито користувачем [%{gitlab_user}](%{gitlab_user_url}).\n"
       issue_opened_referenced_comment: "**Відкрито задачу:** задачу %{issue_number} [%{issue_title}](%{issue_url}) для [%{repository}](%{repository_url}) відкрито користувачем [%{gitlab_user}](%{gitlab_user_url}).\n"
@@ -113,56 +113,56 @@ uk:
       note_issue_referenced_comment: "**Додано посилання на задачу:** користувач [%{gitlab_user}](%{gitlab_user_url}) додав посилання на WP в задачі %{issue_number} [%{issue_title}](%{issue_url}) у [%{repository}](%{repository_url}): %{issue_note}\n"
       note_mr_commented_comment: "**Додано коментар у MR:** користувач [%{gitlab_user}](%{gitlab_user_url}) додав коментар до WP в запиті на злиття %{mr_number} [%{mr_title}](%{mr_url}) у [%{repository}](%{repository_url}): %{mr_note}\n"
       note_mr_referenced_comment: "**Додано посилання в MR:** користувач [%{gitlab_user}](%{gitlab_user_url}) додав посилання на WP у запиті на злиття %{mr_number} [%{mr_title}](%{mr_url}) у [%{repository}](%{repository_url}): %{mr_note}\n"
-      note_snippet_referenced_comment: "**Referenced in Snippet:** [%{gitlab_user}](%{gitlab_user_url}) referenced this WP in Snippet %{snippet_number} [%{snippet_title}](%{snippet_url}) on [%{repository}](%{repository_url}): %{snippet_note}\n"
+      note_snippet_referenced_comment: "**Згадка у фрагменті коду:** Цей робочий пакет згадано від імені [%{gitlab_user}](%{gitlab_user_url}) у фрагменті коду %{snippet_number} [%{snippet_title}](%{snippet_url}) у репозиторії [%{repository}](%{repository_url}): %{snippet_note}\n"
       push_single_commit_comment_with_ref: "**Внесено дані в %{reference}:** користувач [%{gitlab_user}](%{gitlab_user_url}) вніс дані [%{commit_number}](%{commit_url}) в [%{repository}](%{repository_url}) о %{commit_timestamp}: %{commit_note}\n"
     issue_component:
       states:
         closed: Закрито
         opened: Відкрити
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+      updated_at: 'Оновлено: %{date_time}.'
+      updated_by: Востаннє оновлено користувачем %{name}.
     merge_request_component:
       pipeline_statuses:
-        canceled: Canceled
-        canceling: Canceling
+        canceled: Скасовано
+        canceling: Триває скасування
         created: Створено
         failed: Не пройдено
         manual: Вручну
         pending: В обробці
-        preparing: Preparing
+        preparing: Підготовка
         running: Працює
         scheduled: Заплановано
         skipped: Пропущено
-        success: Success
-        waiting_for_callback: Waiting for callback
-        waiting_for_resource: Waiting for resource
+        success: Успішно
+        waiting_for_callback: Очікування зворотного виклику
+        waiting_for_resource: Очікування ресурсу
       states:
         closed: Закрито
         locked: Заблоковані
-        merged: Merged
+        merged: Злито
         opened: Відкрити
-      updated_at: Updated on %{date_time}.
-      updated_by: Last updated by %{name}.
+      updated_at: 'Оновлено: %{date_time}.'
+      updated_by: Востаннє оновлено користувачем %{name}.
     provider_types:
       gitlab:
         name: GitLab
     work_package_tab_component:
       blank_slates:
         branches:
-          description_html: Link a branch by naming the branch, so that it starts with %{code} or only %{identifier}.
-          title: No branches
+          description_html: Щоб прив’язати гілку, почніть її назву з %{code} або лише з %{identifier}.
+          title: Немає гілок
         commits:
-          description_html: Link a commit by adding the code %{code} or the URL %{url} to the commit message.
-          title: No commits
+          description_html: Щоб прив’язати коміт, додайте код %{code} або URL-адресу %{url} до повідомлення коміту.
+          title: Немає комітів
         issues:
-          description_html: Link an issue by adding the code %{code} to the title or description.
-          title: No issues
+          description_html: Щоб прив’язати завдання, додайте код %{code} до заголовка або опису.
+          title: Немає завдань
         merge_requests:
-          description_html: Link a merge request by adding the code %{code} to the title or description.
-          title: No merge requests
-      branches: Branches
+          description_html: Щоб прив’язати запит на злиття, додайте код %{code} до заголовка або опису.
+          title: Немає запитів на злиття
+      branches: Гілки
       commits: Коміти
-      description_html: Link an existing GitLab element by adding the code %{code} to the title or description.
+      description_html: Щоб прив’язати наявний елемент GitLab, додайте код %{code} до заголовка або опису.
       git_snippets: Фрагменти Git
       issues: Задачі
       merge_requests: Запити на злиття

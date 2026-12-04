@@ -48,8 +48,8 @@ it:
   documents:
     active_editors: Editor attivi
     active_editors_count:
-      one: "%{count} active editor"
-      other: "%{count} editor attivi"
+      one: "%{count} persona sta modificando il documento"
+      other: "%{count} persone stanno modificando il documento"
     admin:
       collaboration_settings:
         banner:
@@ -83,10 +83,10 @@ it:
     button_add_type: Tipo
     collaboration_token:
       errors:
-        collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
-        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
-        not_collaborative: The document does not support real-time collaboration.
+        collaboration_disabled: La collaborazione in tempo reale non è abilitata.
+        collaboration_token_not_allowed: Non è possibile richiedere token di collaborazione tramite richieste autenticate con un token di collaborazione.
+        invalid_previous_token: Il token di collaborazione precedente non è valido, è già stato revocato o non è associato a questo documento e a questo account utente.
+        not_collaborative: Il documento non supporta la collaborazione in tempo reale.
     delete_dialog:
       confirmation_message_html: Questa operazione eliminerà definitivamente il documento e tutti gli allegati. Vuoi davvero procedere?
       heading: Eliminare questo documento?

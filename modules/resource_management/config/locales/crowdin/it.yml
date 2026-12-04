@@ -3,7 +3,7 @@ it:
   activerecord:
     attributes:
       placeholder_user:
-        resource_allocations: Resource allocations
+        resource_allocations: Allocazioni di risorse
         user_filter: Criteri di filtro
       resource_allocation:
         allocated_hours: Ore
@@ -25,12 +25,12 @@ it:
         public: Pubblico
         start_date: Data di inizio
       work_package:
-        allocated_principals: Allocated resources
-        allocated_time: Allocated
+        allocated_principals: Risorse allocate
+        allocated_time: Allocato
     errors:
       models:
         placeholder_user:
-          used_in_resource_allocations: This placeholder user is still used in resource allocations. Reassign or remove these allocations before deleting it.
+          used_in_resource_allocations: Questo utente segnaposto è ancora in uso in alcune allocazioni di risorse. Riassegna o rimuovi queste allocazioni prima di eliminarlo.
         resource_allocation:
           attributes:
             end_date:
@@ -69,7 +69,7 @@ it:
         other: Cronologie delle macro-attività
   api_v3:
     undisclosed:
-      allocatedPrincipal: Undisclosed - The allocated user is invisible because of lacking permissions.
+      allocatedPrincipal: Non visibile - Le informazioni sull'utente a cui è destinata l'allocazione non sono visibili perché mancano le autorizzazioni necessarie.
   button_next: Avanti
   ee:
     features:
@@ -80,9 +80,9 @@ it:
         title: Gestione risorse
   label_resource_management: Gestione risorse
   permission_allocate_user_resources: Allocazione delle risorse utente
-  permission_allocate_user_resources_explanation: Allows users to create, update, and delete resource allocations within a resource planner. This includes allocating users or placeholder users to work packages and adjusting the allocated time and date range.
-  permission_assign_users_to_generic_allocations: Assign users to placeholder user allocations
-  permission_assign_users_to_generic_allocations_explanation: Allows users to use the Staffing view to assign users to resource allocations that were made for a placeholder user. It does not allow creating or editing allocations.
+  permission_allocate_user_resources_explanation: Consente di creare, aggiornare ed eliminare le allocazioni di risorse nello strumento di pianificazione delle risorse. È possibile allocare utenti o utenti segnaposto alle macro-attività e modificare il tempo allocato e l'intervallo di date.
+  permission_assign_users_to_generic_allocations: Assegna utenti alle allocazioni degli utenti segnaposto
+  permission_assign_users_to_generic_allocations_explanation: Consente di usare la vista Staffing per assegnare utenti alle allocazioni di risorse destinate a un utente segnaposto. Non consente di creare o modificare allocazioni.
   permission_manage_public_global_resource_planners: Gestisci pianificatori globali delle risorse pubblici
   permission_manage_public_global_resource_planners_explanation: Consente agli utenti di pubblicare i propri pianificatori globali delle risorse e di gestire quelli che altri utenti hanno condiviso pubblicamente. Non consente di visualizzare i pianificatori globali delle risorse che non sono condivisi pubblicamente.
   permission_manage_public_resource_planners: Gestire i pianificatori di risorse pubbliche
@@ -107,7 +107,7 @@ it:
       criteria:
         empty: Nessun criterio impostato.
         label: Criteri
-      deleted_assignee: The user assigned to this allocation has been deleted. You can keep the allocation as it is or pick someone else.
+      deleted_assignee: L'account associato a questa allocazione è stato eliminato. Puoi lasciare invariata l'allocazione o scegliere un'altra persona.
       missing_working_hours:
         none: L'utente selezionato non ha ore lavorative configurate per queste date, pertanto viene considerato privo di capacità.
         partial: L'utente selezionato non ha ore lavorative configurate per %{dates}, pertanto quei giorni vengono considerati senza capacità.
@@ -115,14 +115,14 @@ it:
         description: Le date della risorsa selezionata, %{resource_dates}, non rientrano nelle date della macro-attività, %{work_package_dates}.
       overbooking:
         description: L'utente selezionato, %{user}, verrebbe assegnato oltre il proprio orario di lavoro durante questo periodo.
-        overtime_summary_html: This allocation adds %{hours} between %{start_date} and %{end_date}, <strong>causing %{overtime} of overtime between %{overtime_start_date} and %{overtime_end_date}</strong>.
+        overtime_summary_html: Questa allocazione aggiunge %{hours} tra il %{start_date} e il %{end_date}, <strong>generando %{overtime} di straordinario tra il %{overtime_start_date} e il %{overtime_end_date}</strong>.
         schedule_availability: "%{schedule} (%{factor}% disponibile per il lavoro sui progetti)"
         schedule_change: fino al giorno %{date}, poi %{schedule}
         schedule_note: Questo utente lavora al %{schedule}.
         submit: Assegna straordinario
         title: Vuoi assegnare ore di straordinario all'utente?
-        unplannable: "%{user} has no working day between %{start_date} and %{end_date}, so this allocation cannot be planned."
-      staffed_from: Staffed from placeholder user %{placeholder}
+        unplannable: "%{user} non ha giorni lavorativi tra il %{start_date} e il %{end_date}, quindi non è possibile pianificare questa allocazione."
+      staffed_from: Assegnazione effettuata a partire dall'utente segnaposto %{placeholder}
       submit: Assegna
       success_message: Risorsa assegnata.
       title: Assegna risorsa
@@ -135,7 +135,7 @@ it:
       confirm_overtime: Assegna comunque
       filter_criteria: Criteri
       no_candidates:
-        description: No project member matches the criteria of this placeholder user.
+        description: Tra i membri del progetto, nessuna persona soddisfa i criteri di questo utente segnaposto.
         title: Nessun membro corrispondente
       no_schedule: Per questo utente non è stato impostato alcun orario di lavoro, pertanto non siamo in grado di stabilire se tale allocazione sia adeguata.
       overbooked_detail: Questo utente dispone di %{available} in questo periodo; la macro-attività richiede %{requested}.
@@ -186,7 +186,7 @@ it:
     staffing:
       assign: Assegna utente
       blank:
-        description: All placeholder user allocations in this project have a user assigned.
+        description: A ogni allocazione per utenti segnaposto di questo progetto è già assegnata una persona.
         title: Nessuna allocazione da assegnare
       columns:
         dates: Date
@@ -261,8 +261,8 @@ it:
       no_work_schedule: Non è previsto alcun orario di lavoro per questo utente
       overbooked: Questo utente è sovrallocato nel periodo selezionato.
       overbooked_tooltip:
-        dates: Beyond working hours on %{dates}
-        unplannable: This user has no working day in this period.
+        dates: 'Oltre l''orario di lavoro nelle date: %{dates}'
+        unplannable: Per questo account non ci sono giorni lavorativi in questo periodo.
       subheader:
         add_user: Aggiungi utente
     view_types:
@@ -329,8 +329,8 @@ it:
     work_package_timeline:
       allocation_bar:
         matching_members_description:
-          one: "%{count} member of this project matches the criteria of the placeholder user."
-          other: "%{count} members of this project match the criteria of the placeholder user."
+          one: "%{count} membro di questo progetto soddisfa i criteri dell'utente segnaposto."
+          other: "%{count} membri di questo progetto soddisfano i criteri dell'utente segnaposto."
       blank:
         add_work_package: Aggiungi macro-attività
         configure_view: Configura vista

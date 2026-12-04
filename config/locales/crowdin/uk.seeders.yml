@@ -73,27 +73,27 @@ uk:
           name: Стандартна глобальна роль
       ai_text_actions:
         item_0:
-          label: Structure
+          label: Структурувати
         item_1:
-          label: Proofread
+          label: Вичитати
         item_2:
-          label: Rewrite
+          label: Переформулювати
         item_3:
-          label: Friendly
+          label: Дружній тон
         item_4:
           label: Професійна
         item_5:
-          label: Concise
+          label: Стислий виклад
         item_6:
-          label: Summarize
+          label: Підсумувати
         item_7:
-          label: Key points
+          label: Ключові тези
         item_8:
           label: Список
         item_9:
           label: Таблиця
         item_10:
-          label: Suggest subject
+          label: Запропонувати тему
     standard:
       project_phases:
         item_0:
@@ -133,11 +133,11 @@ uk:
           name: Контроль якості
       labels:
         item_0:
-          name: Website
+          name: Вебсайт
         item_1:
-          name: Marketing
+          name: Маркетинг
         item_2:
-          name: Speakers
+          name: Доповідачі
         item_3:
           name: Безпека
         item_4:

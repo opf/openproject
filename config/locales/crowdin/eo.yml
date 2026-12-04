@@ -1706,6 +1706,8 @@ eo:
             title: Create sprints
           JiraCreateUsersJob:
             title: Create users
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
@@ -1738,6 +1740,7 @@ eo:
           basic: Jira configuration uses a basic auth user without administrator permissions. Migration needs a Jira administrator to run successfully. Please edit configuration with an administrator's credentials and try again.
           bearer: Jira configuration uses a user Personal Access Token. Migration needs an admin Personal Access Token to run successfully. Please edit configuration with an admin token and try again.
         project_identifier_taken: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please update the project identifier in Jira then click on Retry.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: A Jira import run cannot be removed while it is running
         side_panel:
           open_history: Open the run history
@@ -1764,6 +1767,7 @@ eo:
           reverting: Reverting
         step_not_available: This action is not available for the current state of the import run.
         title: Import run
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Abort
@@ -2314,6 +2318,7 @@ eo:
       errors:
         connection_failed: The AI service could not be reached.
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: The AI service did not respond in time.

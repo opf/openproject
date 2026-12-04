@@ -63,6 +63,30 @@ RSpec.describe Projects::RowComponent, type: :component do
     end
   end
 
+  describe "Custom field comment" do
+    shared_let(:custom_field) { create(:project_custom_field, :string, has_comment: true) }
+
+    let(:project) { create(:project) }
+    let(:user) { create(:user, member_with_permissions: { project => %i[view_project view_project_attributes] }) }
+    let(:table) do
+      instance_double(Projects::TableComponent,
+                      columns: [Queries::Projects::Selects::CustomComment.new(:"cfc_#{custom_field.id}")],
+                      favorited_project_ids: [])
+    end
+
+    before do
+      custom_field.project_custom_field_project_mappings.create!(project:)
+      CustomComment.create!(custom_field:,
+                            customized: project,
+                            text: '<div><b id="injected">marker</b><style>html { color: red; }</style></div>')
+    end
+
+    it "renders the comment as text" do
+      expect(rendered_component).to have_no_css("#injected, style", visible: :all)
+      expect(rendered_component).to have_text('<b id="injected">marker</b>')
+    end
+  end
+
   describe "Menu" do
     context "when the user is anonymous" do
       let(:user) { build_stubbed(:anonymous) }

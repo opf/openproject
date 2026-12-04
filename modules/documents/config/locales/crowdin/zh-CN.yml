@@ -80,10 +80,10 @@ zh-CN:
     button_add_type: 类型
     collaboration_token:
       errors:
-        collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
-        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
-        not_collaborative: The document does not support real-time collaboration.
+        collaboration_disabled: 未启用实时协作。
+        collaboration_token_not_allowed: 使用协作令牌进行身份验证的请求无法请求协作令牌。
+        invalid_previous_token: 之前的协作令牌无效、已被撤销，或者不属于此文档和用户。
+        not_collaborative: 该文档不支持实时协作。
     delete_dialog:
       confirmation_message_html: 这将永久删除此文档和所有文件附件。确定要这样做吗？
       heading: 是否删除此文档？
@@ -138,7 +138,7 @@ zh-CN:
         description_server_unavailable: |-
           无法打开文档，因为无法访问实时文本协作服务器。
           如果问题一直存在，请联系管理员。
-      tabs: "“文档”选项卡"
+      tabs: "“文档”标签页"
     subheader:
       filter:
         label: 文档名称筛选器

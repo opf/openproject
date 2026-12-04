@@ -26,10 +26,10 @@ zh-CN:
     costs:
       widgets:
         actual_costs:
-          chart_label: Actual costs by month chart
-          chart_month: "%{month}: %{values}"
-          chart_summary: 'Actual costs by month: %{months}.'
-          chart_value: "%{label}: %{value}"
+          chart_label: 按月统计的实际成本图
+          chart_month: "%{month}：%{values}"
+          chart_summary: 按月统计的实际成本：%{months}
+          chart_value: "%{label}：%{value}"
     label_hour: 小时
     label_hours: 小时
     text_are_you_sure: 是否确定？

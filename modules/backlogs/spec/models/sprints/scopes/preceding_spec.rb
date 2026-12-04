@@ -74,10 +74,10 @@ RSpec.describe Sprints::Scopes::Preceding do
   # Where a sprint is listed is what makes it preceding, and a sprint that ran is listed before
   # one that was only ever planned, however late it ran.
   it "places a sprint that actually started ahead of the merely planned ones" do
-    started_late = create(:sprint, project:, name: "Started late",
-                                   start_date: Date.new(2025, 7, 1),
-                                   finish_date: Date.new(2025, 7, 20),
-                                   started_at: Time.zone.local(2025, 10, 20, 9))
+    started_late = create(:sprint, :active, project:, name: "Started late",
+                                            start_date: Date.new(2025, 7, 1),
+                                            finish_date: Date.new(2025, 7, 20),
+                                            started_at: Time.zone.local(2025, 10, 20, 9))
 
     expect(Sprint.preceding(current, limit: 6)).to eq [started_late, first, second, third]
     expect(Sprint.preceding(current, limit: 1)).to eq [third]

@@ -3,7 +3,7 @@ ko:
   activerecord:
     attributes:
       placeholder_user:
-        resource_allocations: Resource allocations
+        resource_allocations: 리소스 할당
         user_filter: 필터 기준
       resource_allocation:
         allocated_hours: 시간
@@ -25,12 +25,12 @@ ko:
         public: 공개
         start_date: 시작 날짜
       work_package:
-        allocated_principals: Allocated resources
-        allocated_time: Allocated
+        allocated_principals: 할당된 리소스
+        allocated_time: 할당됨
     errors:
       models:
         placeholder_user:
-          used_in_resource_allocations: This placeholder user is still used in resource allocations. Reassign or remove these allocations before deleting it.
+          used_in_resource_allocations: 이 플레이스홀더 사용자는 리소스 할당에 여전히 사용되고 있습니다. 삭제하기 전에 해당 할당을 다시 배정하거나 제거하세요.
         resource_allocation:
           attributes:
             end_date:
@@ -63,7 +63,7 @@ ko:
         other: 작업 패키지 타임라인
   api_v3:
     undisclosed:
-      allocatedPrincipal: Undisclosed - The allocated user is invisible because of lacking permissions.
+      allocatedPrincipal: 비공개 - 권한이 없으므로 할당된 사용자를 볼 수 없습니다.
   button_next: 다음
   ee:
     features:
@@ -74,9 +74,9 @@ ko:
         title: 리소스 관리
   label_resource_management: 리소스 관리
   permission_allocate_user_resources: 사용자 리소스 할당
-  permission_allocate_user_resources_explanation: Allows users to create, update, and delete resource allocations within a resource planner. This includes allocating users or placeholder users to work packages and adjusting the allocated time and date range.
-  permission_assign_users_to_generic_allocations: Assign users to placeholder user allocations
-  permission_assign_users_to_generic_allocations_explanation: Allows users to use the Staffing view to assign users to resource allocations that were made for a placeholder user. It does not allow creating or editing allocations.
+  permission_allocate_user_resources_explanation: 사용자가 리소스 플래너 내에서 리소스 할당을 생성, 업데이트 및 삭제할 수 있도록 허용합니다. 여기에는 사용자 또는 플레이스홀더 사용자를 작업 패키지에 할당하고 할당된 시간 및 날짜 범위를 조정하는 작업이 포함됩니다.
+  permission_assign_users_to_generic_allocations: 플레이스홀더 사용자 할당에 사용자 배정
+  permission_assign_users_to_generic_allocations_explanation: 사용자가 스태핑 보기를 사용하여 플레이스홀더 사용자에 대해 지정된 리소스 할당에 사용자를 배정할 수 있도록 허용합니다. 할당을 생성하거나 편집할 수는 없습니다.
   permission_manage_public_global_resource_planners: 공개 글로벌 리소스 플래너 관리
   permission_manage_public_global_resource_planners_explanation: 사용자가 고유한 글로벌 리소스 플래너를 게시하고, 다른 사용자가 공개적으로 공유한 글로벌 리소스 플래너를 관리할 수 있게 합니다. 단, 공개적으로 공유되지 않은 글로벌 리소스 플래너는 사용자가 볼 수 없습니다.
   permission_manage_public_resource_planners: 공개 리소스 플래너 관리
@@ -101,7 +101,7 @@ ko:
       criteria:
         empty: 기준이 설정되지 않았습니다.
         label: 기준
-      deleted_assignee: The user assigned to this allocation has been deleted. You can keep the allocation as it is or pick someone else.
+      deleted_assignee: 이 할당에 배정된 사용자가 삭제되었습니다. 할당을 그대로 유지하거나 다른 사용자를 선택할 수 있습니다.
       missing_working_hours:
         none: 선택한 사용자는 해당 날짜에 구성된 근무 시간이 없으므로 근무 가능 시간이 없는 것으로 간주됩니다.
         partial: 선택한 사용자는 %{dates}에 구성된 근무 시간이 없으므로 해당 날짜에 근무 가능 시간이 없는 것으로 간주됩니다.
@@ -109,14 +109,14 @@ ko:
         description: 선택된 리소스 날짜(%{resource_dates})가 작업 패키지 날짜(%{work_package_dates}) 범위를 벗어납니다.
       overbooking:
         description: 선택된 사용자(%{user})에게 이 기간 동안 근무 시간 외 시간이 할당됩니다.
-        overtime_summary_html: This allocation adds %{hours} between %{start_date} and %{end_date}, <strong>causing %{overtime} of overtime between %{overtime_start_date} and %{overtime_end_date}</strong>.
+        overtime_summary_html: 이 할당은 %{start_date} ~ %{end_date} 사이에 %{hours}을(를) 추가하며, <strong>%{overtime_start_date} ~ %{overtime_end_date} 사이에 %{overtime} 초과 근무가 발생합니다</strong>.
         schedule_availability: "%{schedule}(프로젝트 작업에 %{factor}% 사용 가능)"
         schedule_change: "%{date}까지, 그 이후에는 %{schedule}"
         schedule_note: 이 사용자는 %{schedule}에 근무합니다.
         submit: 초과 근무 할당
         title: 해당 사용자에게 초과 근무를 할당하시겠습니까?
-        unplannable: "%{user} has no working day between %{start_date} and %{end_date}, so this allocation cannot be planned."
-      staffed_from: Staffed from placeholder user %{placeholder}
+        unplannable: "%{start_date} ~ %{end_date} 사이에 %{user} 님의 근무일이 없으므로 이 할당을 계획할 수 없습니다."
+      staffed_from: 플레이스홀더 사용자 %{placeholder}에서 스태핑됨
       submit: 할당
       success_message: 리소스가 할당되었습니다.
       title: 리소스 할당
@@ -129,7 +129,7 @@ ko:
       confirm_overtime: 그래도 할당
       filter_criteria: 기준
       no_candidates:
-        description: No project member matches the criteria of this placeholder user.
+        description: 이 플레이스홀더 사용자의 기준과 일치하는 프로젝트 구성원이 없습니다.
         title: 일치하는 멤버 없음
       no_schedule: 이 사용자에게는 근무 스케줄이 설정되어 있지 않으므로, 이 할당이 적합한지 여부를 확인할 수 없습니다.
       overbooked_detail: 이 사용자는 해당 기간 동안 %{available}을(를) 사용할 수 있으며, 작업 패키지에는 %{requested}이(가) 필요합니다.
@@ -180,7 +180,7 @@ ko:
     staffing:
       assign: 사용자 할당
       blank:
-        description: All placeholder user allocations in this project have a user assigned.
+        description: 이 프로젝트의 모든 플레이스홀더 사용자 할당에 사용자가 배정되었습니다.
         title: 스태핑할 사항 없음
       columns:
         dates: 날짜
@@ -255,8 +255,8 @@ ko:
       no_work_schedule: 이 사용자에 대해 계획된 근무 스케줄 없음
       overbooked: 이 사용자는 선택한 기간에 초과 할당되었습니다.
       overbooked_tooltip:
-        dates: Beyond working hours on %{dates}
-        unplannable: This user has no working day in this period.
+        dates: "%{dates}의 근무 시간 초과"
+        unplannable: 이 기간 동안 해당 사용자의 근무일이 없습니다.
       subheader:
         add_user: 사용자 추가
     view_types:
@@ -322,7 +322,7 @@ ko:
     work_package_timeline:
       allocation_bar:
         matching_members_description:
-          other: "%{count} members of this project match the criteria of the placeholder user."
+          other: 이 프로젝트에서 %{count}명의 구성원이 플레이스홀더 사용자의 기준과 일치합니다.
       blank:
         add_work_package: 작업 패키지 추가
         configure_view: 보기 구성

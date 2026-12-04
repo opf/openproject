@@ -242,7 +242,7 @@ fr:
   label_meeting_last_updated: Dernière mise à jour
   label_meeting_minutes: Compte rendu
   label_meeting_more:
-    one: There is %{count} more meeting.
+    one: Il y a %{count} réunion supplémentaire.
     other: Il y a %{count} réunions supplémentaires.
   label_meeting_new: Nouvelle réunion
   label_meeting_new_dynamic: Nouvelle réunion ponctuelle
@@ -323,12 +323,12 @@ fr:
   label_write_outcome: Rédiger un résultat
   meeting:
     agenda_sorting:
-      change: Change sorting mode
-      current_mode: Currently in %{mode} mode.
-      invalid_reaction: Only upvotes and downvotes are allowed on agenda items.
+      change: Modifier le mode de tri
+      current_mode: Actuellement en mode %{mode}.
+      invalid_reaction: Seuls les votes pour et contre sont autorisés sur les points de l'ordre du jour.
       manual: Manuel
-      manual_description: You can manually arrange agenda items in any order you like by dragging and dropping them up or down.
-      manual_order_disabled: Agenda items are ordered by votes. Switch to manual sorting to reorder them.
+      manual_description: Vous pouvez classer manuellement les points de l'ordre du jour comme vous le souhaitez en les faisant glisser vers le haut ou vers le bas.
+      manual_order_disabled: Les points de l'ordre du jour sont classés par nombre de votes. Passez au tri manuel pour les réorganiser.
       remove_thumbs_down: Retirer le vote négatif
       remove_thumbs_up: Retirer le vote positif
       sidebar_title: Tri de l'ordre du jour
@@ -596,13 +596,13 @@ fr:
     caption:
       ends_on: Il en résulte une série qui se termine le %{date}
       occurrences:
-        one: This results in %{count} upcoming occurrence
-        other: Il en résulte %{count} occurrences à venir
+        one: Il en résulte %{count} occurrence à venir
+        other: Il en résulte %{count} occurrences à venir
       occurrences_capped: Il en résulte plus de %{count} occurrences à venir
     day_of_month_skipping_info: Les mois comportant moins de %{monthly_day} jours seront ignorés
     delete_dialog:
       confirmation_message_html:
-        one: 'Deleting <strong>%{title}</strong> will also delete %{count} occurrence in this series. This action is not reversible. Please proceed with caution.
+        one: 'La suppression de <strong>%{title}</strong> supprimera aussi %{count} occurrence de cette série. Cette action est irréversible. Veuillez procéder avec prudence.
 
           '
         other: 'La suppression de <strong>%{title}</strong> supprimera les %{count} occurrences de cette série. Cette action est irréversible. Veuillez procéder avec prudence.
@@ -667,7 +667,7 @@ fr:
       error_no_next: Il n'y a pas de prochaine occurrence pour cette réunion.
       error_template_draft: Le modèle de la série de réunions est encore à l'état de brouillon.
       first_already_exists: La première occurrence de cette série de réunions est déjà instanciée.
-      first_created: 'The first meeting has been successfully created from template. All future meetings will be created automatically at the time of the previous occurrence.
+      first_created: 'La première réunion a bien été créée à partir du modèle. Toutes les réunions futures seront créées automatiquement à l''heure de l''occurrence précédente.
 
         '
       infoline: Cette réunion fait partie d'une série de réunions récurrentes.
@@ -729,7 +729,7 @@ fr:
   text_agenda_item_dialog_skipping_closed_many: "%{count} réunions clôturées"
   text_agenda_item_dialog_skipping_closed_one: réunion clôturée le %{date}
   text_agenda_item_dialog_skipping_note: 'Note : passer %{details}.'
-  text_agenda_item_duplicate_in_next_meeting: Are you sure you want to add a copy of this agenda item to the next meeting, on %{date} at %{time}?
+  text_agenda_item_duplicate_in_next_meeting: Voulez-vous vraiment ajouter une copie de ce point de l'ordre du jour à la prochaine réunion, le %{date} à %{time} ?
   text_agenda_item_duplicated_in_next_meeting: Le point de l'ordre du jour a été dupliqué dans la prochaine réunion, le %{date}
   text_agenda_item_move_next_meeting: Ce point sera reporté à la prochaine réunion le %{date} à %{time}.
   text_agenda_item_moved_to_backlog: Point de l'ordre du jour déplacé vers le backlog

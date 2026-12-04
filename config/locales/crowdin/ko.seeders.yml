@@ -73,27 +73,27 @@ ko:
           name: 표준 글로벌 역할
       ai_text_actions:
         item_0:
-          label: Structure
+          label: 구조
         item_1:
-          label: Proofread
+          label: 교정
         item_2:
-          label: Rewrite
+          label: 다시 작성
         item_3:
-          label: Friendly
+          label: 친근하게
         item_4:
           label: 전문
         item_5:
-          label: Concise
+          label: 간결하게
         item_6:
-          label: Summarize
+          label: 요약
         item_7:
-          label: Key points
+          label: 핵심 요점
         item_8:
           label: 목록
         item_9:
           label: 테이블
         item_10:
-          label: Suggest subject
+          label: 제목 제안
     standard:
       project_phases:
         item_0:
@@ -133,11 +133,11 @@ ko:
           name: 품질 보증
       labels:
         item_0:
-          name: Website
+          name: 웹사이트
         item_1:
-          name: Marketing
+          name: 마케팅
         item_2:
-          name: Speakers
+          name: 발표자
         item_3:
           name: 보안
         item_4:

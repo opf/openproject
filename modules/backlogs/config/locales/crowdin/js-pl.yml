@@ -26,14 +26,14 @@ pl:
       action_menu:
         menu_label:
           one: Działania pakietu roboczego
-          few: Actions for %{count} selected work packages
-          many: Actions for %{count} selected work packages
-          other: Actions for %{count} selected work packages
+          few: Działania dotyczące %{count} wybranych pakietów roboczych
+          many: Działania dotyczące %{count} wybranych pakietów roboczych
+          other: Działania dotyczące %{count} wybranego pakietu roboczego
       announcements:
         batch_too_large: Nie można przenieść %{count} pakietów roboczych naraz. Wybierz nie więcej niż %{max}.
         fallback_item_label: Pakiet roboczy
         fallback_list_name: inna lista
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving work packages.
+        menu_scope_changed: Wybór menu się zmienił. Otwórz menu ponownie przed przeniesieniem pakietów roboczych.
         move_failed_check_position: Przeniesienie nie powiodło się. Sprawdź bieżącą pozycję pakietu roboczego.
         move_failed_check_positions_batch:
           other: Przeniesienie nie powiodło się. Sprawdź bieżące pozycje pakietów roboczych.
@@ -52,29 +52,29 @@ pl:
         not_selectable: Wybór pozostaje bez zmian. Ten pakiet roboczy nie ma wpływu na kolejność pozycji na tej liście.
         range_blocked: Wybór pozostaje bez zmian. Ten zakres zawiera pakiet roboczy, który nie ma wpływu na kolejność pozycji na tej liście.
         range_restarted:
-          one: Could not extend the range. %{count} work package selected.
-          few: Nie można rozszerzyć zakresu. Wybrano %{count} pakiety robocze.
-          many: Nie można rozszerzyć zakresu. Wybrano %{count} pakietów roboczych.
-          other: Nie można rozszerzyć zakresu. Wybrano %{count} pakietu roboczego.
+          one: Nie udało się rozszerzyć zakresu. Wybrano %{count} pakiet roboczy.
+          few: Nie udało się rozszerzyć zakresu. Wybrano %{count} pakiety robocze.
+          many: Nie udało się rozszerzyć zakresu. Wybrano %{count} pakietów roboczych.
+          other: Nie udało się rozszerzyć zakresu. Wybrano %{count} pakietu roboczego.
         range_unavailable: Wybór pozostaje bez zmian. Rozwiń tę listę, aby wybrać ten zakres.
         selected:
-          one: "%{count} work package selected."
+          one: Wybrano %{count} pakiet roboczy.
           few: Wybrano %{count} pakiety robocze.
           many: Wybrano %{count} pakietów roboczych.
           other: Wybrano %{count} pakietu roboczego.
     burndown_chart:
-      chart_day: 'Day %{day}: %{values}'
+      chart_day: 'Dzień %{day}: %{values}'
       chart_label: Wykres spalania (burndown)
-      chart_summary: 'Burndown chart data: %{days}.'
+      chart_summary: 'Dane wykresu spalania: %{days}.'
       chart_value: "%{label}: %{value}"
     burnup_chart:
-      chart_day: 'Day %{day}: %{values}'
-      chart_label: Burnup chart
-      chart_summary: 'Burnup chart data: %{days}.'
+      chart_day: 'Dzień %{day}: %{values}'
+      chart_label: Wykres postępu
+      chart_summary: 'Dane wykresu postępu: %{days}.'
       chart_value: "%{label}: %{value}"
     created_resolved_chart:
-      chart_label: Created vs. resolved chart
-      chart_summary: 'Created vs. resolved chart data: %{from} – %{to}. %{values}.'
+      chart_label: Wykres porównujący utworzone i rozpoznane pakiety robocze
+      chart_summary: 'Dane wykresu porównującego liczbę utworzonych i rozpoznanych pakietów roboczych: %{from}–%{to}. %{values}.'
       chart_value: "%{label}: %{value}"
       work_packages: Pakiety robocze
     sprint_charts:
