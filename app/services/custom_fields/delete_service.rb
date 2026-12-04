@@ -34,12 +34,21 @@ module CustomFields
     protected
 
     def persist(service_result)
+      return service_result unless lock_custom_field
+
       project_ids = affected_project_ids
 
       super.tap { |result| enqueue_journalization(project_ids) if result.success? }
     end
 
     private
+
+    def lock_custom_field
+      model.lock!
+      true
+    rescue ActiveRecord::RecordNotFound
+      false
+    end
 
     def affected_project_ids
       return [] unless model.is_a?(ProjectCustomField)

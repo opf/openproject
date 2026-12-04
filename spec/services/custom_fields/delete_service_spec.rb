@@ -75,6 +75,22 @@ RSpec.describe CustomFields::DeleteService, with_settings: { journal_aggregation
     expect(CustomFields::JournalizeProjectDeletionJob).to have_been_enqueued.twice
   end
 
+  it "locks the custom field" do
+    allow(custom_field).to receive(:lock!).and_call_original
+
+    service_call
+
+    expect(custom_field).to have_received(:lock!)
+  end
+
+  it "treats a custom field already deleted by a concurrent request as deleted" do
+    ProjectCustomFieldProjectMapping.where(custom_field_id: custom_field.id).delete_all
+    CustomField.where(id: custom_field.id).delete_all
+
+    expect(service_call).to be_success
+    expect(CustomFields::JournalizeProjectDeletionJob).not_to have_been_enqueued
+  end
+
   context "when no project has a value for the field" do
     let(:custom_field) { create(:string_project_custom_field, projects: [project_without_value]) }
 
