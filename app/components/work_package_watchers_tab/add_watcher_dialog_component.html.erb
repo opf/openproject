@@ -1,0 +1,35 @@
+<%=
+  render(
+    Primer::Alpha::Dialog.new(
+      title: t("work_package_watchers_tab.button_add_watcher"),
+      size: :medium_portrait,
+      id: DIALOG_ID
+    )
+  ) do |d|
+    d.with_header(variant: :large)
+    d.with_body(classes: "Overlay-body_autocomplete_height") do
+      render(WorkPackageWatchersTab::AddWatcherFormComponent.new(work_package:))
+    end
+    d.with_footer do
+      component_collection do |buttons|
+        buttons.with_component(
+          Primer::Beta::Button.new(
+            data: { "close-dialog-id": DIALOG_ID }
+          )
+        ) do
+          t(:button_cancel)
+        end
+        buttons.with_component(
+          Primer::Beta::Button.new(
+            scheme: :primary,
+            form: WorkPackageWatchersTab::AddWatcherFormComponent::FORM_ID,
+            data: { turbo: true },
+            type: :submit
+          )
+        ) do
+          t(:button_add)
+        end
+      end
+    end
+  end
+%>

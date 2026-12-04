@@ -1,0 +1,31 @@
+<%=
+  flex_layout(justify_content: :space_between, align_items: :center) do |flex|
+    flex.with_column do
+      render(Users::AvatarComponent.new(user: watcher, size: :mini, link: true, show_name: true))
+    end
+
+    if removable?
+      flex.with_column do
+        form_with(
+          url: work_package_watcher_path(work_package, watcher),
+          method: :delete,
+          data: {
+            turbo_stream: true,
+            update_work_package: true
+          }
+        ) do
+          render(
+            Primer::Beta::IconButton.new(
+              icon: :x,
+              scheme: :invisible,
+              size: :small,
+              type: :submit,
+              "aria-label": t("js.label_remove_watcher", name: watcher.name),
+              test_selector: remove_button_test_selector
+            )
+          )
+        end
+      end
+    end
+  end
+%>
