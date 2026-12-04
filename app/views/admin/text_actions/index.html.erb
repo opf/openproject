@@ -60,6 +60,16 @@ See COPYRIGHT and LICENSE files for more details.
     <% end %>
   <% end %>
 
+  <% if @assistant_details %>
+    <%=
+      render(Primer::Beta::Subhead.new) do |subhead|
+        subhead.with_heading(tag: :h2, size: :medium) { t(".assistant_details_title") }
+      end
+    %>
+
+    <%= render(Primer::Box.new(mb: 5)) { render(@assistant_details) } %>
+  <% end %>
+
   <%=
     render(Primer::Beta::Subhead.new) do |subhead|
       subhead.with_heading(tag: :h2, size: :medium) { t(".section_title") }

@@ -215,8 +215,8 @@ en:
           "off": "Off"
           "on": "On"
           xhigh: "Extra high"
-      inherit_with_default: "Use the default (%{model})"
-      inherit_without_default: "Use the default (none set)"
+      inherit_with_default: "Default model (%{model})"
+      inherit_without_default: "Default model (none set)"
       option_unqualified: "%{model} (no longer eligible for this feature)"
       update:
         model_incapable: "The model for %{feature} has been saved, but the server just reported that it does not support %{capability}. Pick a different model, or assert the capability on the model if you know better."
@@ -328,8 +328,8 @@ en:
       server: "reported by the server"
     features:
       description_assistant:
-        caption: "Runs the text actions users apply to work package descriptions, such as proofreading, rewriting and structuring."
-        caption_with_link: "Runs the [text actions](text_actions_url) users apply to work package descriptions, such as proofreading, rewriting and structuring."
+        caption: "Runs the text actions on work package descriptions."
+        caption_with_link: "Runs the [text actions](text_actions_url) on work package descriptions."
         label: "Text assistant"
       semantic_search:
         caption: "Indexes work packages so they can be found by meaning rather than by keyword."
