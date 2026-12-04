@@ -45,9 +45,9 @@ RSpec.describe Queries::Sprints::Filters::StatusFilter do
   end
 
   describe "#apply_to" do
-    shared_let(:in_planning_sprint) { create(:sprint) }
-    shared_let(:active_sprint) { create(:sprint, :active) }
-    shared_let(:completed_sprint) { create(:sprint, :completed) }
+    shared_let(:in_planning) { create(:sprint, :in_planning) }
+    shared_let(:active) { create(:sprint, :active) }
+    shared_let(:completed) { create(:sprint, :completed) }
 
     let(:scope) { Sprint.all }
 
@@ -55,40 +55,112 @@ RSpec.describe Queries::Sprints::Filters::StatusFilter do
       described_class.create!(operator:, values:).apply_to(scope)
     end
 
-    context "with = and a single status" do
+    context "with = operator" do
       let(:operator) { "=" }
-      let(:values) { %w[active] }
 
-      it { is_expected.to contain_exactly(active_sprint) }
+      context "with single status" do
+        let(:values) { %w[active] }
+
+        it "selects sprints with that status" do
+          expect(filtered).to contain_exactly(active)
+        end
+      end
+
+      context "with several statuses" do
+        let(:values) { %w[in_planning completed] }
+
+        it "selects sprints with those statuses" do
+          expect(filtered).to contain_exactly(in_planning, completed)
+        end
+      end
+
+      context "with none value" do
+        let(:values) { %w[-1] }
+
+        it "selects no sprints" do
+          expect(filtered).to be_empty
+        end
+      end
+
+      context "with none value next to status" do
+        let(:values) { %w[-1 active] }
+
+        it "selects sprints with that status" do
+          expect(filtered).to contain_exactly(active)
+        end
+      end
+
+      context "with not a status value" do
+        let(:values) { %w[destroy_all] }
+
+        it "matches no sprints and breaks nothing" do
+          expect(filtered).to be_empty
+          expect(Sprint.count).to eq(3)
+        end
+      end
+
+      context "when scope already has conditions" do
+        let(:values) { %w[completed] }
+        let(:scope) { Sprint.excluding(in_planning) }
+
+        it "selects from that scope" do
+          expect(filtered).to contain_exactly(completed)
+        end
+      end
     end
 
-    context "with = and several statuses" do
-      let(:operator) { "=" }
-      let(:values) { %w[in_planning completed] }
-
-      it { is_expected.to contain_exactly(in_planning_sprint, completed_sprint) }
-    end
-
-    context "with ! and a single status" do
+    context "with ! operator" do
       let(:operator) { "!" }
-      let(:values) { %w[completed] }
 
-      it { is_expected.to contain_exactly(in_planning_sprint, active_sprint) }
-    end
+      context "with single status" do
+        let(:values) { %w[active] }
 
-    context "with ! and several statuses" do
-      let(:operator) { "!" }
-      let(:values) { %w[in_planning active] }
+        it "rejects sprints with that status" do
+          expect(filtered).to contain_exactly(in_planning, completed)
+        end
+      end
 
-      it { is_expected.to contain_exactly(completed_sprint) }
-    end
+      context "with several statuses" do
+        let(:values) { %w[in_planning completed] }
 
-    context "when the scope already has conditions" do
-      let(:operator) { "!" }
-      let(:values) { %w[completed] }
-      let(:scope) { Sprint.where(id: [active_sprint.id, completed_sprint.id]) }
+        it "rejects sprints with those statuses" do
+          expect(filtered).to contain_exactly(active)
+        end
+      end
 
-      it { is_expected.to contain_exactly(active_sprint) }
+      context "with none value" do
+        let(:values) { %w[-1] }
+
+        it "rejects no sprints" do
+          expect(filtered).to contain_exactly(in_planning, active, completed)
+        end
+      end
+
+      context "with none value next to status" do
+        let(:values) { %w[-1 active] }
+
+        it "rejects sprints with that status" do
+          expect(filtered).to contain_exactly(in_planning, completed)
+        end
+      end
+
+      context "with not a status value" do
+        let(:values) { %w[destroy_all] }
+
+        it "matches all sprints and breaks nothing" do
+          expect(filtered).to contain_exactly(in_planning, active, completed)
+          expect(Sprint.count).to eq(3)
+        end
+      end
+
+      context "when scope already has conditions" do
+        let(:values) { %w[completed] }
+        let(:scope) { Sprint.excluding(in_planning) }
+
+        it "rejects from that scope" do
+          expect(filtered).to contain_exactly(active)
+        end
+      end
     end
   end
 end

@@ -39,8 +39,13 @@ class Queries::Sprints::Filters::StatusFilter < Queries::Sprints::Filters::Sprin
   end
 
   def apply_to(query_scope)
-    matching = values.map { ::Sprint.public_send(it) }.reduce(:or)
+    statuses = values & Sprint.statuses.keys
+    matching = statuses.map { Sprint.public_send(it) }.reduce(:or)
 
-    query_scope.merge(operator == "!" ? matching.invert_where : matching)
+    if operator == "!"
+      matching ? query_scope.merge(matching.invert_where) : query_scope
+    else
+      matching ? query_scope.merge(matching) : query_scope.none
+    end
   end
 end
