@@ -77,7 +77,7 @@ RSpec.describe Settings::UserCustomFieldSections::ShowComponent, type: :componen
     )
   end
 
-  it "narrows the filter text of every row to its attribute name, so the move-to-section items are not matched" do
+  it "narrows the filter text of every row to its attribute name, so menu item labels are not matched" do
     filter_texts = rendered_component.css("[data-filter--filter-list-target='searchItem'] .filter-target-visible-text")
 
     expect(filter_texts.map { |node| node.text.strip })
@@ -85,7 +85,7 @@ RSpec.describe Settings::UserCustomFieldSections::ShowComponent, type: :componen
   end
 
   # Not the shared items contract: a built-in attribute owns no record, so the
-  # row is keyed by its attribute name and labelled from the User model.
+  # row is keyed by its attribute name and labeled from the User model.
   it "wires the built-in attribute row as a sortable-lists item of type user_field" do
     expect(rendered_component).to have_css(
       "[data-controller~='sortable-lists--item']" \
