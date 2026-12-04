@@ -67,8 +67,6 @@ Rails.application.routes.draw do
       member do
         get :edit_dialog, defaults: { format: :turbo_stream }
         get :deletion_dialog, defaults: { format: :turbo_stream }
-        post :start_indexing
-        post :stop_indexing
         post :toggle_automatic_indexing
         get :activation_dialog, defaults: { format: :turbo_stream }
         post :activate
