@@ -140,13 +140,40 @@ describe('TimelineMilestoneCellRenderer', () => {
 
   it('falls back to the baseline start date when the work package was a regular work package at the baseline', () => {
     activateBaseline();
-    // date is explicitly null (a Milestone has it, a Task doesn't), and startDate/dueDate
-    // carry the historic values - this is what a Task-to-Milestone type change looks like.
-    const renderInfo = info({ date: null, startDate: '2026-10-10', dueDate: '2026-10-15' });
+    // date is absent entirely (a Task snapshot never carries it, a Milestone does), and
+    // startDate/dueDate carry the historic values - this is what a Task-to-Milestone type
+    // change looks like. The current work package (from info()'s default `date: '2026-11-04'`)
+    // has a valid current date, which must NOT leak into the baseline marker just because
+    // it's not NaN.
+    const renderInfo = info({ startDate: '2026-10-10', dueDate: '2026-10-15' });
 
     const dates = renderer.getBaselineDates(renderInfo)!;
 
     expect(dates.start.format('YYYY-MM-DD')).toBe('2026-10-10');
     expect(dates.due.format('YYYY-MM-DD')).toBe('2026-10-10');
+  });
+
+  it('shows the historic task dates in the tooltip when a task became a milestone with a valid current date', () => {
+    activateBaseline();
+    stubTranslations({ 'js.work_packages.baseline.previous_date_tooltip': 'Previous date: %{date}' });
+    // The task had November 10-12 at the baseline, then became a milestone on December 10 -
+    // the current date is valid, so it must not be mistaken for "nothing changed since baseline".
+    const workPackage = buildWorkPackage({ id: '1', attributes: {
+      injector: mount.injector, type: { id: '1', name: 'Milestone' }, isLeaf: true,
+      date: '2026-12-10',
+      attributesByTimestamp: [baselineTimestamp({ startDate: '2026-11-10', dueDate: '2026-11-12' })],
+    } });
+    const viewParams = new TimelineViewParameters();
+    viewParams.dateDisplayStart = moment('2026-10-01');
+    viewParams.dateDisplayEnd = moment('2026-12-31');
+    const renderInfo:RenderInfo = { workPackage, change: new WorkPackageChangeset(workPackage), viewParams };
+
+    const element = renderer.render(renderInfo);
+    mount.side.appendChild(element);
+    renderer.update(element, null, renderInfo);
+
+    const baselineBar = mount.side.querySelector<HTMLElement>('.baseline-bar')!;
+    const tooltip = mount.side.querySelector(`tool-tip[for="${baselineBar.id}"]`);
+    expect(tooltip).toHaveTextContent(`Previous date: ${moment('2026-11-10').format('L')}`);
   });
 });
