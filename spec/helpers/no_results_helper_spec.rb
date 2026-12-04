@@ -40,6 +40,7 @@ RSpec.describe NoResultsHelper do
       no_results_box = helper.no_results_box
 
       expect(no_results_box).to have_heading "Nothing here!", level: 3
+      expect(no_results_box).to have_css ".blankslate"
       expect(no_results_box).to have_no_link "Add some foo"
       expect(no_results_box).to have_no_css "p"
     end
@@ -49,7 +50,7 @@ RSpec.describe NoResultsHelper do
     end
 
     it "hides the decorative icon from assistive technology" do
-      expect(helper.no_results_box).to have_css 'i.icon-info1[aria-hidden="true"]'
+      expect(helper.no_results_box).to have_css 'svg.octicon-info[aria-hidden="true"]'
     end
 
     it "contains the title and content link" do
@@ -58,8 +59,8 @@ RSpec.describe NoResultsHelper do
 
       expect(no_results_box).to have_text "Nothing here!"
       expect(no_results_box).to have_link "Add some foo", href: "/"
-      expect(no_results_box).to have_css "h3 + p" do |paragraph|
-        expect(paragraph).to have_link "Add some foo", href: "/"
+      expect(no_results_box).to have_css ".blankslate-action" do |action|
+        expect(action).to have_link "Add some foo", href: "/"
       end
     end
 
@@ -67,14 +68,29 @@ RSpec.describe NoResultsHelper do
       no_results_box = helper.no_results_box(action_url: root_path, display_action: false)
 
       expect(no_results_box).to have_no_link "Add some foo"
-      expect(no_results_box).to have_no_css "p"
+      expect(no_results_box).to have_no_css ".blankslate-action"
     end
 
     it "omits the action without a URL" do
       no_results_box = helper.no_results_box(display_action: true)
 
       expect(no_results_box).to have_no_link "Add some foo"
-      expect(no_results_box).to have_no_css "p"
+      expect(no_results_box).to have_no_css ".blankslate-action"
+    end
+
+    it "supports Rails URL options for the action" do
+      no_results_box = helper.no_results_box(action_url: { controller: "/projects", action: "index" },
+                                             display_action: true)
+
+      expect(no_results_box).to have_link "Add some foo", href: projects_path
+    end
+
+    it "omits the action without action text" do
+      no_results_box = helper.no_results_box(action_url: root_path,
+                                             display_action: true,
+                                             custom_action_text: "")
+
+      expect(no_results_box).to have_no_css ".blankslate-action"
     end
 
     it "contains title and content_link with custom text" do

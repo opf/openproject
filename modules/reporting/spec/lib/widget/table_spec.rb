@@ -52,11 +52,12 @@ RSpec.describe Widget::Table, type: :component do
     end
 
     it "hides the decorative icon from assistive technology" do
-      expect(rendered_component).to have_css 'i.icon-info1[aria-hidden="true"]'
+      expect(rendered_component).to have_css 'svg.octicon-info[aria-hidden="true"]'
     end
 
     it "does not add an action link" do
-      expect(rendered_component).to have_no_css ".generic-table--no-results-container a"
+      expect(rendered_component).to have_test_selector "no-results-box"
+      expect(rendered_component).to have_no_css ".blankslate-action"
     end
   end
 end
