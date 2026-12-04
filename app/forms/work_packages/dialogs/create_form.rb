@@ -103,6 +103,12 @@ module WorkPackages::Dialogs
                   .each do |attribute, value|
         f.hidden(name: attribute, value:)
       end
+
+      if work_package.override_categories?
+        work_package.category_ids_replacements.each do |category_id|
+          f.hidden(name: "work_package[category_ids][]", value: category_id, scope_name_to_model: false)
+        end
+      end
     end
 
     def additional_custom_field_input_arguments

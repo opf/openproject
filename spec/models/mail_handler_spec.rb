@@ -997,8 +997,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to eql stock_category
+          expect(subject.categories)
+            .to eq [stock_category]
 
           expect(subject.priority)
             .to eql urgent_priority
@@ -1018,8 +1018,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to be_nil
+          expect(subject.categories)
+            .to be_empty
 
           expect(subject.priority)
             .to eql high_priority
@@ -1039,8 +1039,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to eql stock_category
+          expect(subject.categories)
+            .to eq [stock_category]
 
           expect(subject.priority)
             .to eql urgent_priority
@@ -1156,8 +1156,8 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.type)
             .to eql feature_type
 
-          expect(subject.category)
-            .to eql stock_category
+          expect(subject.categories)
+            .to eq [stock_category]
 
           expect(subject.priority)
             .to eql urgent_priority
@@ -1228,7 +1228,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
           expect(subject.due_date).to eq(Date.parse("2025-12-31"))
           expect(subject.estimated_hours).to eq(20)
           expect(subject.remaining_hours).to eq(10.5)
-          expect(subject.category).to eq(stock_category)
+          expect(subject.categories).to eq([stock_category])
         end
 
         context "with the user having a german locale" do
@@ -1253,7 +1253,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
             expect(subject.due_date).to eq(Date.parse("2025-12-31"))
             expect(subject.estimated_hours).to eq(20)
             expect(subject.remaining_hours).to eq(10.5)
-            expect(subject.category).to eq(stock_category)
+            expect(subject.categories).to eq([stock_category])
           end
         end
       end
@@ -1664,7 +1664,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
                                     allow_override: ["category"],
                                     unknown_user: "create"
         work_package_created(work_package)
-        expect(work_package.category).to eq(category)
+        expect(work_package.categories).to eq([category])
       end
     end
   end
