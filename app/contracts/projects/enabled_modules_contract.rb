@@ -30,7 +30,7 @@
 module Projects
   class EnabledModulesContract < ModelContract
     validate :validate_permission
-    validate :validate_dependencies_met
+    validate :validate_modules_known
 
     protected
 
@@ -42,22 +42,15 @@ module Projects
       errors.add :base, :error_unauthorized unless user.allowed_in_project?(:select_project_modules, model)
     end
 
-    def validate_dependencies_met
-      enabled_modules_with_dependencies
-        .each do |mod|
-        (mod[:dependencies] - model.enabled_module_names.map(&:to_sym)).each do |dep|
-          errors.add(:enabled_modules,
-                     :dependency_missing,
-                     dependency: I18n.t("project_module_#{dep}"),
-                     module: I18n.t("project_module_#{mod[:name]}"))
-        end
-      end
-    end
+    # Only the modules this change adds are checked. Projects still hold names of modules that
+    # have since been removed or renamed, and those must not block unrelated edits. The
+    # assignment has already been written by the time this runs, so the added records are the
+    # ones that were new before it.
+    def validate_modules_known
+      known = OpenProject::AccessControl.project_modules.map(&:to_s)
+      added = model.enabled_modules.select(&:previously_new_record?).map(&:name)
 
-    def enabled_modules_with_dependencies
-      OpenProject::AccessControl
-        .modules
-        .select { |m| model.enabled_module_names.include?(m[:name].to_s) && m[:dependencies] }
+      (added - known).each { errors.add(:enabled_modules, :inclusion) }
     end
   end
 end

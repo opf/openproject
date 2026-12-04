@@ -37,43 +37,77 @@ RSpec.describe "Backlogs project module dependencies", :js do
     create(:user, member_with_permissions: { project => %i[edit_project select_project_modules] })
   end
 
-  it "requires Boards to be enabled alongside Backlogs" do
+  it "enables Boards along with Backlogs and says so" do
     modules_settings_page.visit!
 
-    check "Backlogs"
-    click_button "Save"
+    modules_settings_page.toggle_module("backlogs")
 
-    expect_flash(type: :error, message:
-      I18n.t(:"activerecord.errors.models.project.attributes.enabled_modules.dependency_missing",
-             dependency: "Boards",
-             module: "Backlogs"))
+    modules_settings_page.expect_flash type: :warning, message:
+      I18n.t("projects.settings.modules.dependencies_enabled",
+             count: 1,
+             dependencies: I18n.t("project_module_board_view"),
+             module: I18n.t("project_module_backlogs"))
 
-    expect(project.reload).not_to be_module_enabled("backlogs")
-
-    check "Boards"
-    click_button "Save"
-
-    expect_flash type: :success, message: I18n.t(:notice_successful_update)
+    modules_settings_page.expect_module_required(
+      "board_view",
+      I18n.t("projects.settings.modules.required_by",
+             count: 1,
+             modules: I18n.t("project_module_backlogs"))
+    )
 
     expect(project.reload).to be_module_enabled("backlogs")
     expect(project).to be_module_enabled("board_view")
   end
 
+  context "with no modules enabled yet" do
+    let!(:project) { create(:project, enabled_module_names: []) }
+
+    it "names every module it pulled in, in the plural" do
+      modules_settings_page.visit!
+
+      modules_settings_page.toggle_module("backlogs")
+
+      modules_settings_page.expect_flash type: :warning, message:
+        I18n.t("projects.settings.modules.dependencies_enabled",
+               count: 2,
+               dependencies: [I18n.t("project_module_work_package_tracking"),
+                              I18n.t("project_module_board_view")].to_sentence,
+               module: I18n.t("project_module_backlogs"))
+
+      modules_settings_page.expect_module_required(
+        "work_package_tracking",
+        I18n.t("projects.settings.modules.required_by",
+               count: 2,
+               modules: [I18n.t("project_module_backlogs"),
+                         I18n.t("project_module_board_view")].to_sentence)
+      )
+    end
+  end
+
   context "with both modules already enabled" do
     let!(:project) { create(:project, enabled_module_names: %w[work_package_tracking backlogs board_view]) }
 
-    it "refuses to disable Boards while Backlogs stays enabled" do
+    it "replaces the Boards toggle with the reason it is required" do
       modules_settings_page.visit!
 
-      uncheck "Boards"
-      click_button "Save"
+      modules_settings_page.expect_module_required(
+        "board_view",
+        I18n.t("projects.settings.modules.required_by",
+               count: 1,
+               modules: I18n.t("project_module_backlogs"))
+      )
+    end
 
-      expect_flash(type: :error, message:
-        I18n.t(:"activerecord.errors.models.project.attributes.enabled_modules.dependency_missing",
-               dependency: "Boards",
-               module: "Backlogs"))
+    it "gives the Boards toggle back once Backlogs is disabled" do
+      modules_settings_page.visit!
 
-      expect(project.reload).to be_module_enabled("board_view")
+      modules_settings_page.toggle_module("backlogs")
+
+      modules_settings_page.expect_module_toggleable("board_view")
+      modules_settings_page.expect_no_flash(type: nil)
+
+      expect(project.reload).not_to be_module_enabled("backlogs")
+      expect(project).to be_module_enabled("board_view")
     end
   end
 end
