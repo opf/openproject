@@ -47,7 +47,6 @@ import { HAL_NEW_RESOURCE_ID } from 'core-app/features/hal/helpers/is-new-resour
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
 import { PrimerButtonComponent, PrimerButtonLeadingVisualDirective } from 'core-app/shared/components/primer/button.component';
-import { LinkIconComponent, PlusIconComponent } from '@openproject/octicons-angular';
 import { WorkPackageInlineCreateComponent } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.component';
 import { WorkPackageInlineCreateService } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.service';
 import { WorkPackageCreateService } from 'core-app/features/work-packages/components/wp-new/wp-create.service';
@@ -69,6 +68,7 @@ import { TextDisplayField } from 'core-app/shared/components/fields/display/fiel
 import { FocusHelperService } from 'core-app/shared/directives/focus/focus-helper';
 import { AutofocusDirective } from 'core-app/shared/directives/focus/autofocus.directive';
 import { NoResultsActionDirective, NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
+import { LinkIconComponent, PlusIconComponent } from '@openproject/octicons-angular';
 import { nextFrame, nextTask } from 'core-common/testing/timing';
 import {
   buildColumn, buildQuery, FakeDragAndDropService, harnessProviders, initializeViewServices,
@@ -1070,6 +1070,12 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
 
     describe('with no results', () => {
       const blankslateAction = () => within(emptySection()!).getByRole('button', { name: 'Create new work package' });
+
+      it('shows the work packages icon in the blankslate', async () => {
+        await mount(inlineCreate, []);
+
+        expect(emptySection()!.querySelector('svg[op-work-packages-icon].blankslate-icon path')?.getAttribute('d')).toBeTruthy();
+      });
 
       it('never paints the blankslate and the create row together', async () => {
         await mount(inlineCreate, []);

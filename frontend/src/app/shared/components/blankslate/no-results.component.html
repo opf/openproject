@@ -1,6 +1,6 @@
 <blankslate [spacious]="spacious()">
   @if (icon(); as icon) {
-    <blankslate-icon [icon]="icon" />
+    <blankslate-icon><ng-container [opOcticonOutlet]="icon" size="medium" iconClass="blankslate-icon" /></blankslate-icon>
   }
   <blankslate-heading [level]="headingLevel()">{{ title() }}</blankslate-heading>
   @if (message()) {

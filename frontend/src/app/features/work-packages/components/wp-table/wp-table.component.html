@@ -89,7 +89,7 @@
                 <td class="-no-ellipsis" [attr.colspan]="view.numTableColumns">
                   <op-no-results
                     spacious
-                    icon="op-work-packages"
+                    [icon]="noResultsIcon"
                     [title]="text.noResults.title"
                     [message]="text.noResults.description">
                     @if (configuration.inlineCreateEnabled && inlineCreate()?.canAdd()) {
