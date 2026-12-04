@@ -53,7 +53,6 @@ import { buildQuery, buildTable, FakeDragAndDropService, harnessProviders, initi
 import { WorkPackageTable } from 'core-app/features/work-packages/components/wp-fast-table/wp-fast-table';
 import { OpActionMenuComponent } from 'core-app/shared/components/op-context-menu/action-menu/op-action-menu.component';
 import { OpActionMenuTriggerDirective } from 'core-app/shared/components/op-context-menu/action-menu/op-action-menu-trigger.directive';
-import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
 import { WorkPackageViewColumnsService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-columns.service';
 import { headerRowKey } from 'core-app/features/work-packages/components/wp-fast-table/row-keys';
 import { settlePopover } from 'core-common/testing/timing';
@@ -77,7 +76,7 @@ describe('SortHeaderDirective', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [SortHeaderDirective],
-      imports: [CommonModule, OpActionMenuComponent, OpActionMenuTriggerDirective, DynamicIconDirective, ...SORT_HEADER_ICONS],
+      imports: [CommonModule, OpActionMenuComponent, OpActionMenuTriggerDirective, ...SORT_HEADER_ICONS],
       schemas: [NO_ERRORS_SCHEMA],
       providers: harnessProviders(new FakeDragAndDropService(), { workPackages: [] }),
     }).overrideComponent(SortHeaderDirective, {
@@ -325,7 +324,7 @@ describe('SortHeaderDirective relation columns', () => {
   async function render(column:object, columnMenuEnabled = true) {
     await TestBed.configureTestingModule({
       declarations: [SortHeaderDirective],
-      imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, DynamicIconDirective, ...SORT_HEADER_ICONS],
+      imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, ...SORT_HEADER_ICONS],
       schemas: [NO_ERRORS_SCHEMA],
       providers: harnessProviders(new FakeDragAndDropService(), { workPackages: [] }),
     }).overrideComponent(SortHeaderDirective, {
@@ -423,7 +422,7 @@ describe('SortHeaderDirective relation columns in several tables', () => {
   beforeEach(async () => {
     TestBed.overrideModule(TwoTablesHostModule, {
       set: {
-        imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, DynamicIconDirective, ...SORT_HEADER_ICONS],
+        imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, ...SORT_HEADER_ICONS],
         declarations: [TwoTablesHostComponent, SortHeaderDirective],
         schemas: [NO_ERRORS_SCHEMA],
       },
@@ -534,7 +533,7 @@ describe('SortHeaderDirective column menu', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [SortHeaderDirective],
-      imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, DynamicIconDirective, ...SORT_HEADER_ICONS],
+      imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, ...SORT_HEADER_ICONS],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
     menuOpenWhenCalled = [];
