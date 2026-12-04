@@ -70,15 +70,15 @@ RSpec.describe OpenProject::Authentication, ".register_restricted_oauth_scope" d
   end
 
   {
-    "missing op prefix" => "resource:documents:edit",
-    "wrong prefix" => "xx:resource:documents:edit",
-    "unknown kind" => "op:feature:documents:edit",
+    "missing op prefix" => "resource:documents:read",
+    "wrong prefix" => "xx:resource:documents:read",
+    "unknown kind" => "op:feature:documents:read",
     "unknown resource" => "op:resource:wikis:edit",
     "too few segments" => "op:resource:documents",
-    "too many segments" => "op:resource:documents:edit:all",
+    "too many segments" => "op:resource:documents:read:all",
     "empty action" => "op:resource:documents:",
-    "uppercase action" => "op:resource:documents:Edit",
-    "invalid action" => "op:resource:documents:edit-all"
+    "uppercase action" => "op:resource:documents:Read",
+    "invalid action" => "op:resource:documents:read-all"
   }.each do |description, invalid_scope|
     context "with #{description} (#{invalid_scope})" do
       let(:oauth_scope) { invalid_scope }
@@ -89,7 +89,17 @@ RSpec.describe OpenProject::Authentication, ".register_restricted_oauth_scope" d
 
   it "names the scope and the expected format in the error message" do
     expect { described_class.register_restricted_oauth_scope("op:resource:wikis:edit", restricted_to:) }
-      .to raise_error(ArgumentError, /"op:resource:wikis:edit".*op:<kind>:<resource>:<action>.*"resource".*"documents"/)
+      .to raise_error(ArgumentError, /"op:resource:wikis:edit".*op:resource:<resource>:<action>.*"documents"/)
+  end
+
+  it "names the missing op prefix in the error message" do
+    expect { described_class.register_restricted_oauth_scope("resource:documents:read", restricted_to:) }
+      .to raise_error(ArgumentError, /"resource:documents:read".*prefix op:/)
+  end
+
+  it "reports a scope of an unknown kind as unknown format" do
+    expect { described_class.register_restricted_oauth_scope("op:api:api_v3", restricted_to:) }
+      .to raise_error(ArgumentError, /unknown OAuth scope format "op:api:api_v3"/)
   end
 
   context "with an unknown Warden scope" do

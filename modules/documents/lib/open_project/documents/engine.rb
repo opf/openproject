@@ -28,7 +28,8 @@
 #++
 
 module OpenProject::Documents
-  EDIT_DOCUMENTS_OAUTH_SCOPE = "op:resource:documents:edit"
+  READ_DOCUMENTS_OAUTH_SCOPE = "op:resource:documents:read"
+  WRITE_DOCUMENTS_OAUTH_SCOPE = "op:resource:documents:write"
 
   class Engine < ::Rails::Engine
     engine_name :openproject_documents
@@ -130,7 +131,9 @@ module OpenProject::Documents
     end
 
     config.to_prepare do
-      OpenProject::Authentication.register_restricted_oauth_scope(OpenProject::Documents::EDIT_DOCUMENTS_OAUTH_SCOPE,
+      OpenProject::Authentication.register_restricted_oauth_scope(OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE,
+                                                                  restricted_to: OpenProject::Authentication::Scope::API_V3)
+      OpenProject::Authentication.register_restricted_oauth_scope(OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE,
                                                                   restricted_to: OpenProject::Authentication::Scope::API_V3)
     end
 

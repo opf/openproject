@@ -94,6 +94,14 @@ RSpec.describe Documents::OAuth::TokenWithMetadataService,
       expect { service_call }.to change(Doorkeeper::AccessToken, :count).by(1)
     end
 
+    it "creates an access token with the read and write documents scopes" do
+      payload = JSON.parse(decrypt_token(service_call.result[:encrypted_token]))
+      access_token = Doorkeeper::AccessToken.by_token(payload["oauth_token"])
+
+      expect(access_token.scopes.to_a).to contain_exactly(OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE,
+                                                          OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE)
+    end
+
     it "revokes no access token" do
       create(:oauth_access_token, resource_owner: user)
 
@@ -111,6 +119,13 @@ RSpec.describe Documents::OAuth::TokenWithMetadataService,
         payload = JSON.parse(decrypted)
 
         expect(payload["readonly"]).to be true
+      end
+
+      it "creates an access token with only the read documents scope" do
+        payload = JSON.parse(decrypt_token(service_call.result[:encrypted_token]))
+        access_token = Doorkeeper::AccessToken.by_token(payload["oauth_token"])
+
+        expect(access_token.scopes.to_a).to eq([OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE])
       end
     end
   end
@@ -358,7 +373,7 @@ RSpec.describe Documents::OAuth::TokenWithMetadataService,
       it_behaves_like "rejects the previous token"
     end
 
-    context "with a token whose OAuth token lacks the edit documents scope" do
+    context "with a token whose OAuth token lacks the read documents scope" do
       let(:foreign_access_token) { create(:oauth_access_token, resource_owner: user) }
       let(:previous_token) do
         encrypt(resource_url: previous_token_result[:resource_url],

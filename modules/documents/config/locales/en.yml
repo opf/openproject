@@ -189,7 +189,8 @@ en:
 
   oauth:
     scopes:
-      "op:resource:documents:edit": "Read and edit documents"
+      "op:resource:documents:read": "Read documents"
+      "op:resource:documents:write": "Write documents"
 
   permission_manage_documents: "Manage documents"
   permission_view_documents: "View documents"
