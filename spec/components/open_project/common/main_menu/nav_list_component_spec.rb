@@ -34,8 +34,8 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
     Redmine::MenuManager::MenuItem.new(name, url, options)
   end
 
-  def entry(node, target: node, descendant_names: [])
-    OpenProject::Menu::Entry.new(node:, target:, href: "/#{target.name}", children: [], descendant_names:)
+  def entry(node, target: node, descendant_names: [], href: "/#{target.name}")
+    OpenProject::Menu::Entry.new(node:, target:, href:, children: [], descendant_names:)
   end
 
   let(:overview) { menu_item(:overview, caption: "Overview") }
@@ -80,6 +80,34 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
     it "marks it as the current page" do
       expect(rendered_component).to have_link("Overview", href: "/overview", current: "page")
       expect(rendered_component).to have_no_link("Work packages", current: "page")
+    end
+  end
+
+  context "with two items linking to the current page" do
+    let(:entries) do
+      [entry(overview, href: "/projects"), entry(work_packages, href: "/projects")]
+    end
+
+    subject(:rendered_component) do
+      with_request_url("/projects") do
+        render_inline(described_class.new(entries:, project: nil, selected_item_id:, heading: "Main menu"))
+      end
+      page
+    end
+
+    context "when one is selected" do
+      let(:selected_item_id) { :wp }
+
+      it "marks only that one as the current page" do
+        expect(rendered_component).to have_link("Work packages", current: "page")
+        expect(rendered_component).to have_no_link("Overview", current: "page")
+      end
+    end
+
+    context "when neither is selected" do
+      it "marks neither as the current page" do
+        expect(rendered_component).to have_no_link(current: "page")
+      end
     end
   end
 
@@ -147,7 +175,9 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
     let(:entries) { [entry(menu_item(:boards, caption: "Boards", enterprise_feature: :board_view))] }
 
     it "renders the enterprise icon right after the label text" do
-      expect(rendered_component).to have_link("Boards")
+      expect(rendered_component).to have_link("Boards") { |link|
+        link.has_selector?(:image, "Enterprise edition")
+      }
       expect(rendered_component).to have_css(".ActionListItem-label", text: "Boards") { |label|
         label.has_selector?(:octicon, :"op-enterprise-addons")
       }
