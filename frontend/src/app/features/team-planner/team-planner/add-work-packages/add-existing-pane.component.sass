@@ -14,22 +14,10 @@
   &--loading
     grid-area: 2 / 1
 
-  &--results
+  &--results,
+  &--empty-state
     overflow: auto
     @include styled-scroll-bar
-
-  &--empty-state
-    display: grid
-    grid-template-rows: auto 1fr
-
-  &--empty-state-image
-    width: 160px
-    margin: 0 auto
-
-  &--empty-state-text
-    margin: 0 24px
-    text-align: center
-    line-height: 1.25
 
   &--loading
     height: 85px

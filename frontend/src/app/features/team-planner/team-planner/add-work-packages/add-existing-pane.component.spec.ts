@@ -47,6 +47,7 @@ import { OpContentLoaderComponent } from 'core-app/shared/components/op-content-
 import { ApiV3FilterBuilder } from 'core-app/shared/helpers/api-v3/api-v3-filter-builder';
 import { SpotTextFieldComponent } from 'core-app/spot/components/text-field/text-field.component';
 import { AddExistingPaneComponent } from './add-existing-pane.component';
+import { NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -63,14 +64,14 @@ class WorkPackageCardStubComponent {
 }
 
 describe('AddExistingPaneComponent empty state', () => {
-  function renderPane() {
+  function renderPane(messages:Record<string, string> = {}) {
     const response = new Subject<{ elements:WorkPackageResource[] }>();
     const get = vi.fn(() => response);
     TestBed.configureTestingModule({
-      imports: [CommonModule, FormsModule, ContentLoaderModule],
+      imports: [CommonModule, FormsModule, ContentLoaderModule, NoResultsComponent],
       declarations: [AddExistingPaneComponent, SpotTextFieldComponent, OpContentLoaderComponent, WorkPackageCardStubComponent],
       providers: [
-        { provide: I18nService, useValue: { t: (key:string) => key } },
+        { provide: I18nService, useValue: { t: (key:string) => messages[key] ?? key } },
         { provide: IsolatedQuerySpace, useValue: { results: { values$: () => of({ elements: [] }) }, query: { value: undefined } } },
         { provide: ApiV3Service, useValue: { withOptionalProject: () => ({ work_packages: { filtered: () => ({ get }) } }) } },
         { provide: WorkPackageNotificationService, useValue: {} },
@@ -101,6 +102,7 @@ describe('AddExistingPaneComponent empty state', () => {
     const input = view.getByRole('textbox');
     expect(status).toHaveAttribute('aria-live', 'polite');
     expect(status).toHaveTextContent('js.team_planner.quick_add.empty_state');
+    expect(within(status).getByRole('heading', { level: 3, name: 'js.team_planner.add_existing_title' })).toHaveClass('blankslate-heading');
     expect(status.querySelector('img')).toHaveAttribute('alt', '');
     input.focus();
 
@@ -118,6 +120,7 @@ describe('AddExistingPaneComponent empty state', () => {
       response.next({ elements: [] });
 
       await vi.waitFor(() => expect(status).toHaveTextContent('js.autocompleter.notFoundText'));
+      expect(within(status).getByRole('heading', { level: 3, name: 'js.autocompleter.notFoundText' })).toHaveClass('blankslate-heading');
       expect(view.getByRole('status')).toBe(status);
       expect(status.querySelector('img')).toBeNull();
       expect(input).toHaveFocus();
@@ -127,6 +130,41 @@ describe('AddExistingPaneComponent empty state', () => {
     await vi.waitFor(() => expect(status).toHaveTextContent('js.team_planner.quick_add.empty_state'));
     expect(status.querySelector('img')).toHaveAttribute('alt', '');
     expect(input).toHaveFocus();
+  });
+
+  it.each([264, 390])('keeps the Blankslate readable within a %ipx pane', async (width) => {
+    const { fixture, host, view, response, get } = renderPane({
+      'js.team_planner.add_existing_title': 'Add existing work packages',
+      'js.team_planner.quick_add.empty_state': 'Use the search field to find work packages and drag them to the planner to assign it to someone and define start and end dates.',
+      'js.autocompleter.notFoundText': 'No items found',
+    });
+    host.style.width = `${width}px`;
+    host.style.height = '600px';
+    await fixture.whenStable();
+
+    const status = view.getByRole('status');
+    const heading = within(status).getByRole('heading', { name: 'Add existing work packages' });
+    const blankslate = status.querySelector('op-no-results')!;
+    const statusRect = status.getBoundingClientRect();
+    const blankslateRect = blankslate.getBoundingClientRect();
+    const headingRect = heading.getBoundingClientRect();
+
+    expect(blankslateRect.width).toBeGreaterThan(width / 2);
+    expect(blankslateRect.width).toBeCloseTo(statusRect.width);
+    expect(headingRect.height).toBeLessThan(100);
+    expect(headingRect.left).toBeGreaterThanOrEqual(statusRect.left);
+    expect(headingRect.right).toBeLessThanOrEqual(statusRect.right);
+
+    fireEvent.input(view.getByRole('textbox'), { target: { value: 'missing' } });
+    await vi.waitFor(() => expect(get).toHaveBeenCalledOnce());
+    response.next({ elements: [] });
+    const noResults = await within(status).findByRole('heading', { name: 'No items found' });
+    const noResultsRect = noResults.getBoundingClientRect();
+    const updatedStatusRect = status.getBoundingClientRect();
+
+    expect(noResultsRect.height).toBeLessThan(100);
+    expect(noResultsRect.left).toBeGreaterThanOrEqual(updatedStatusRect.left);
+    expect(noResultsRect.right).toBeLessThanOrEqual(updatedStatusRect.right);
   });
 
   it('keeps work package results outside the empty-state status and in the content grid row', async () => {
