@@ -48,6 +48,8 @@ class TimeEntry < ApplicationRecord
 
   acts_as_journalized
 
+  attribute :reduce_remaining_work, :boolean
+
   validates :user_id, :project_id, :spent_on, :entity,
             presence: true
 
@@ -175,6 +177,17 @@ class TimeEntry < ApplicationRecord
 
   def has_start_and_end_time?
     start_time.present?
+  end
+
+  def reduce_remaining_work?
+    return super unless reduce_remaining_work.nil?
+
+    # Directly after creation the entry is persisted but has no stored reduction yet.
+    if new_record? || previously_new_record?
+      project.time_entry_reduces_remaining_work_by_default?
+    else
+      !remaining_work_reduction_in_minutes.nil?
+    end
   end
 
   def hours_for_calculation

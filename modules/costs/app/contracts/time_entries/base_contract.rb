@@ -77,6 +77,7 @@ module TimeEntries
               permission: :log_time
 
     attribute :start_time # TODO: Add validation with global setting
+    attribute :reduce_remaining_work
 
     def assignable_activities
       if model.project

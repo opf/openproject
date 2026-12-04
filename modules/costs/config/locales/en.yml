@@ -56,6 +56,7 @@ en:
         entity_id: Logged for
         hours: Hours
         project: Project
+        reduce_remaining_work: Reduce remaining work by logged time
         spent_on: Date
         start_time: Start time
         subject: Subject

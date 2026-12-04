@@ -41,44 +41,61 @@ module TimeEntries
 
     def call
       if time_entry.destroyed?
-        restore(entity)
+        restore_remaining_work(entity)
       elsif time_entry.previously_new_record?
-        reduce_new_entry
+        reduce_remaining_work_for_new_entry
+      elsif user_decides_on_remaining_work?
+        apply_remaining_work_decision
       else
-        readjust
+        readjust_remaining_work
       end
     end
 
     private
 
-    def reduce_new_entry
-      return ServiceResult.success if reduction_declined?
-
-      reduce(entity, restored_minutes: 0)
+    def user_decides_on_remaining_work?
+      time_entry.project.logged_time_reduces_remaining_work_ask?
     end
 
-    def reduction_declined?
-      project = time_entry.project
+    def reduce_remaining_work_for_new_entry
+      return ServiceResult.success if user_decides_on_remaining_work? && !time_entry.reduce_remaining_work?
 
-      project.logged_time_reduces_remaining_work_ask? && !project.time_entry_reduces_remaining_work_by_default?
+      reduce_remaining_work(entity, restored_minutes: 0)
     end
 
-    def readjust
-      return ServiceResult.success if previous_reduction.nil?
-      return move if previous_entity != entity
-
-      reduce(entity, restored_minutes: previous_reduction)
+    def apply_remaining_work_decision
+      if !time_entry.reduce_remaining_work?
+        withdraw_remaining_work_reduction
+      elsif previous_reduction.nil?
+        reduce_remaining_work(entity, restored_minutes: 0)
+      else
+        readjust_remaining_work
+      end
     end
 
-    def move
-      restored = restore(previous_entity)
+    def withdraw_remaining_work_reduction
+      restored = restore_remaining_work(previous_entity)
       return restored if restored.failure?
 
-      reduce(entity, restored_minutes: 0)
+      store_reduction(nil)
     end
 
-    def restore(work_package)
-      return ServiceResult.success unless adjustable?(work_package) && previous_reduction&.positive?
+    def readjust_remaining_work
+      return ServiceResult.success if previous_reduction.nil?
+      return move_remaining_work_reduction if previous_entity != entity
+
+      reduce_remaining_work(entity, restored_minutes: previous_reduction)
+    end
+
+    def move_remaining_work_reduction
+      restored = restore_remaining_work(previous_entity)
+      return restored if restored.failure?
+
+      reduce_remaining_work(entity, restored_minutes: 0)
+    end
+
+    def restore_remaining_work(work_package)
+      return ServiceResult.success unless remaining_work_adjustable?(work_package) && previous_reduction&.positive?
 
       work_package.lock!
       return ServiceResult.success if work_package.remaining_hours.nil?
@@ -86,8 +103,8 @@ module TimeEntries
       update_remaining_work(work_package, available_minutes(work_package, previous_reduction))
     end
 
-    def reduce(work_package, restored_minutes:)
-      return store_reduction(nil) unless adjustable?(work_package)
+    def reduce_remaining_work(work_package, restored_minutes:)
+      return store_reduction(nil) unless remaining_work_adjustable?(work_package)
 
       work_package.lock!
       return store_reduction(0) if work_package.remaining_hours.nil?
@@ -107,7 +124,7 @@ module TimeEntries
       minutes(time_entry.hours)
     end
 
-    def adjustable?(work_package)
+    def remaining_work_adjustable?(work_package)
       work_package.is_a?(WorkPackage) &&
         WorkPackage.work_based_mode? &&
         !work_package.project.logged_time_reduces_remaining_work_never?

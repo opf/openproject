@@ -51,10 +51,11 @@ RSpec.describe TimeEntries::AdjustRemainingWorkService, "integration", type: :mo
     create(:work_package, project:, estimated_hours: 5.0, remaining_hours:)
   end
   let(:logged_hours) { 2.0 }
+  let(:reduce_remaining_work) { nil }
   let(:create_call) do
     TimeEntries::CreateService
       .new(user:)
-      .call(entity: work_package, spent_on: Time.zone.today, hours: logged_hours, activity:)
+      .call(entity: work_package, spent_on: Time.zone.today, hours: logged_hours, activity:, reduce_remaining_work:)
   end
   let(:time_entry) { create_call.result }
 
@@ -239,6 +240,37 @@ RSpec.describe TimeEntries::AdjustRemainingWorkService, "integration", type: :mo
         expect(work_package.reload.remaining_hours).to eq(4.0)
         expect(time_entry.reload.remaining_work_reduction_in_minutes).to eq(60)
       end
+
+      it "gives the reduction back when the user opts out on update" do
+        TimeEntries::UpdateService.new(user:, model: time_entry.reload).call(reduce_remaining_work: false)
+
+        expect(work_package.reload.remaining_hours).to eq(5.0)
+        expect(time_entry.reload.remaining_work_reduction_in_minutes).to be_nil
+      end
+
+      context "when the remaining work is already 0h" do
+        let(:remaining_hours) { 0.0 }
+
+        it "does not give back time that was never reduced when the user opts out on update" do
+          expect(time_entry.reload.remaining_work_reduction_in_minutes).to eq(0)
+
+          TimeEntries::UpdateService.new(user:, model: time_entry.reload).call(reduce_remaining_work: false)
+
+          expect(work_package.reload.remaining_hours).to eq(0.0)
+          expect(time_entry.reload.remaining_work_reduction_in_minutes).to be_nil
+        end
+      end
+
+      context "when the user opts out on creation" do
+        let(:reduce_remaining_work) { false }
+
+        it "keeps the remaining work" do
+          create_call
+
+          expect(work_package.reload.remaining_hours).to eq(5.0)
+          expect(time_entry.reload.remaining_work_reduction_in_minutes).to be_nil
+        end
+      end
     end
 
     context "and time entries do not reduce remaining work by default" do
@@ -254,6 +286,42 @@ RSpec.describe TimeEntries::AdjustRemainingWorkService, "integration", type: :mo
 
         expect(work_package.reload.remaining_hours).to eq(5.0)
         expect(time_entry.reload.remaining_work_reduction_in_minutes).to be_nil
+      end
+
+      it "reduces the remaining work when the user opts in on update" do
+        TimeEntries::UpdateService.new(user:, model: time_entry.reload).call(reduce_remaining_work: true)
+
+        expect(work_package.reload.remaining_hours).to eq(3.0)
+        expect(time_entry.reload.remaining_work_reduction_in_minutes).to eq(120)
+      end
+
+      context "when the user opts in on creation" do
+        let(:reduce_remaining_work) { true }
+
+        it "reduces the remaining work by the logged time" do
+          create_call
+
+          expect(work_package.reload.remaining_hours).to eq(3.0)
+          expect(time_entry.reload.remaining_work_reduction_in_minutes).to eq(120)
+        end
+      end
+
+      context "when stopping a timer" do
+        let(:timer) do
+          TimeEntries::CreateService
+            .new(user:)
+            .call(entity: work_package, spent_on: Time.zone.today, ongoing: true, activity:)
+            .result
+        end
+
+        it "reduces the remaining work when the user opts in" do
+          TimeEntries::UpdateService
+            .new(user:, model: timer.reload)
+            .call(ongoing: false, hours: 2.0, reduce_remaining_work: true)
+
+          expect(work_package.reload.remaining_hours).to eq(3.0)
+          expect(timer.reload.remaining_work_reduction_in_minutes).to eq(120)
+        end
       end
     end
   end
