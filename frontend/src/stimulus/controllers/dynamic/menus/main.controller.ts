@@ -58,8 +58,8 @@ export default class MainMenuController extends Controller {
   }
 
   connect() {
-    if (this.hasRootTarget && this.hasSidebarTarget) {
-      this.sidebarTarget.classList.toggle('-hidden', this.rootTarget.hasAttribute('hidden'));
+    if (this.hasRootTarget) {
+      this.toggleSidebarHeader(this.rootTarget.hasAttribute('hidden'));
     }
   }
 
@@ -70,7 +70,7 @@ export default class MainMenuController extends Controller {
     const panel = this.panelFor(name);
     if (!panel) return;
 
-    this.sidebarTarget.classList.add('-hidden');
+    this.toggleSidebarHeader(true);
     this.rootTarget.hidden = true;
     panel.hidden = false;
 
@@ -86,11 +86,17 @@ export default class MainMenuController extends Controller {
     const panel = this.panelFor(name);
     if (panel) panel.hidden = true;
     this.rootTarget.hidden = false;
-    this.sidebarTarget.classList.remove('-hidden');
+    this.toggleSidebarHeader(false);
 
     this.rootTarget
       .querySelector<HTMLElement>(`[data-action~="menus--main#descend"][data-menus--main-name-param="${CSS.escape(name)}"]`)
       ?.focus();
+  }
+
+  private toggleSidebarHeader(hidden:boolean) {
+    if (this.hasSidebarTarget) {
+      this.sidebarTarget.classList.toggle('-hidden', hidden);
+    }
   }
 
   private panelFor(name:string):HTMLElement|undefined {
