@@ -62,4 +62,20 @@ RSpec.describe WorkPackages::Dialogs::CreateFormComponent, type: :component do
       expect(page).to have_field(name: "work_package[subject]", disabled: true)
     end
   end
+
+  context "when categories were set" do
+    let(:work_package) { build(:work_package) }
+    let(:categories) { create_list(:category, 2, project: work_package.project) }
+
+    before do
+      work_package.category_ids_replacements = categories.map(&:id)
+    end
+
+    it "keeps them as hidden fields" do
+      render_component
+
+      expect(page.all("input[type=hidden][name='work_package[category_ids][]']", visible: :hidden).map(&:value))
+        .to eq(categories.map { it.id.to_s })
+    end
+  end
 end
