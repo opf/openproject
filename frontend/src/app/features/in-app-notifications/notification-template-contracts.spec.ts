@@ -55,6 +55,7 @@ import { InAppNotificationActorsLineComponent } from './entry/actors-line/in-app
 import { InAppNotificationDateAlertComponent } from './entry/date-alert/in-app-notification-date-alert.component';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
 import { InAppNotificationReminderAlertComponent } from './entry/reminder-alert/in-app-notification-reminder-alert.component';
+import { NoResultsActionDirective, NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
 
 describe('Notification template contracts', () => {
   const link = { href: '/api/v3/work_packages/42', title: 'Work package' };
@@ -65,7 +66,7 @@ describe('Notification template contracts', () => {
     _embedded: { details: [] },
   };
 
-  function setup(params:Record<string, string> = {}) {
+  function setup(params:Record<string, string> = {}, messages:Record<string, string> = {}) {
     const count = new ReplaySubject<number>(1);
     const loading = new ReplaySubject<boolean>(1);
     const hasNotifications = new ReplaySubject<boolean>(1);
@@ -76,7 +77,8 @@ describe('Notification template contracts', () => {
     const openSplitScreen = vi.fn();
     const cached = { displayId: 'DEMO-42' };
     TestBed.configureTestingModule({
-      imports: [CommonModule, ScrollingModule, PrimerCounterComponent, ContentLoaderModule, OpTooltipDirective],
+      imports: [CommonModule, ScrollingModule, PrimerCounterComponent, ContentLoaderModule, OpTooltipDirective,
+        NoResultsComponent, NoResultsActionDirective],
       declarations: [OpContentLoaderComponent, InAppNotificationCenterComponent, InAppNotificationEntryComponent, InAppNotificationStatusComponent,
         InAppNotificationActorsLineComponent, InAppNotificationDateAlertComponent, InAppNotificationReminderAlertComponent],
       providers: [
@@ -84,7 +86,7 @@ describe('Notification template contracts', () => {
         { provide: I18nService, useValue: { t: (key:string, options?:{ url?:string }) => (
           key === 'js.notifications.settings.change_notification_settings'
             ? `<a target="_blank" href="${options?.url}">Change notification settings</a>`
-            : key
+            : messages[key] ?? key
         ), locale: 'en' } },
         { provide: TimezoneService, useValue: {} },
         { provide: PathHelperService, useValue: {
@@ -139,6 +141,15 @@ describe('Notification template contracts', () => {
     fixture.detectChanges();
 
     expect(host).toHaveTextContent('js.notifications.center.no_results.at_all');
+    expect(within(host).getByRole('link', { name: 'Change notification settings' })).toBeVisible();
+
+    count.next(3);
+    fixture.detectChanges();
+
+    expect(within(host).queryByRole('link', { name: 'Change notification settings' })).not.toBeInTheDocument();
+    expect(within(host).getByRole('heading', {
+      level: 3, name: 'js.notifications.center.empty_state.no_notification_for_filter',
+    })).toBeVisible();
     expect(markAsRead).not.toHaveBeenCalled();
   });
 
@@ -212,8 +223,12 @@ describe('Notification template contracts', () => {
     fixture.detectChanges();
 
     const status = within(fixture.nativeElement as HTMLElement).getByRole('status');
-    expect(status).toHaveTextContent('js.notifications.center.empty_state.no_notification_with_current_project_filter');
+    expect(within(status).getByRole('heading', {
+      level: 3, name: 'js.notifications.center.empty_state.no_notification_with_current_project_filter',
+    })).toHaveClass('blankslate-heading');
     expect(status).toHaveTextContent('js.notifications.center.no_results.with_current_filter');
+    expect(status.querySelector('img')).toHaveAttribute('alt', '');
+    expect(within(status).queryByRole('link')).not.toBeInTheDocument();
   });
 
   it('preserves keyboard access to notification settings when there are no notifications', async () => {
@@ -229,6 +244,10 @@ describe('Notification template contracts', () => {
     expect(link).toHaveAttribute('href', '/my/notifications');
     expect(link).toHaveAttribute('target', '_blank');
     expect(status).toHaveTextContent('js.notifications.center.no_results.at_all');
+    expect(within(status).getByRole('heading', {
+      level: 3, name: 'js.notifications.center.empty_state.no_notification',
+    })).toHaveClass('blankslate-heading');
+    expect(link.closest('.blankslate-action')).not.toBeNull();
 
     const filterButton = document.createElement('button');
     filterButton.textContent = 'Filter notifications';
@@ -241,6 +260,39 @@ describe('Notification template contracts', () => {
     }
 
     expect(link).toHaveFocus();
+  });
+
+  it.each([1200, 390])('keeps the empty-state content readable and contained at %ipx', async (width) => {
+    const { count, loading, hasNotifications } = setup({}, {
+      'js.notifications.center.empty_state.no_notification': 'Looks like you are all caught up.',
+      'js.notifications.center.no_results.at_all': 'New notifications will appear here when there is activity that concerns you.',
+    });
+    const fixture = TestBed.createComponent(InAppNotificationCenterComponent);
+    const host = fixture.nativeElement as HTMLElement;
+    host.style.width = `${width}px`;
+    host.style.height = '600px';
+    count.next(0);
+    loading.next(false);
+    hasNotifications.next(false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const view = within(host);
+    const status = view.getByRole('status');
+    const heading = view.getByRole('heading', { name: 'Looks like you are all caught up.' });
+    const content = host.querySelector('.op-ian-center--content')!;
+    const blankslate = status.querySelector('op-no-results')!;
+    const contentRect = content.getBoundingClientRect();
+    const statusRect = status.getBoundingClientRect();
+    const blankslateRect = blankslate.getBoundingClientRect();
+    const headingRect = heading.getBoundingClientRect();
+
+    expect(statusRect.width).toBeGreaterThan(contentRect.width / 2);
+    expect(statusRect.width).toBeLessThanOrEqual(contentRect.width);
+    expect(blankslateRect.width).toBeCloseTo(statusRect.width);
+    expect(headingRect.height).toBeLessThan(100);
+    expect(statusRect.top).toBeGreaterThanOrEqual(contentRect.top);
+    expect(statusRect.bottom).toBeLessThanOrEqual(contentRect.bottom);
   });
 
   function renderEntry() {

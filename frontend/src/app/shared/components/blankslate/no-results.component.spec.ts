@@ -29,7 +29,7 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { graphIconData, noteIconData } from '@openproject/octicons-angular';
-import { userEvent } from 'vitest/browser';
+import { server, userEvent } from 'vitest/browser';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { DynamicIconName } from 'core-app/shared/components/primer/dynamic-icon-map';
 import { BlankslateHeadingLevel } from './blankslate.component';
@@ -76,7 +76,7 @@ describe('NoResultsComponent', () => {
     fixture.destroy();
   });
 
-  function render(inputs:{ icon?:DynamicIconName, title?:string, message?:string, headingLevel?:BlankslateHeadingLevel, spacious?:boolean } = {}):void {
+  function render(inputs:{ icon?:DynamicIconName, image?:string, title?:string, message?:string, headingLevel?:BlankslateHeadingLevel, spacious?:boolean } = {}):void {
     Object.entries(inputs).forEach(([key, value]) => fixture.componentRef.setInput(key, value));
     fixture.detectChanges();
   }
@@ -154,6 +154,20 @@ describe('NoResultsComponent', () => {
     expect(icon()).not.toBeInTheDocument();
   });
 
+  it('renders a decorative image in place of the icon', () => {
+    const image = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    render({ image, icon: 'note' });
+
+    const visual = (fixture.nativeElement as HTMLElement).querySelector('img');
+    expect(visual).toHaveClass('blankslate-image');
+    expect(visual).toHaveAttribute('src', image);
+    expect(visual).toHaveAttribute('alt', '');
+    expect(visual).toHaveAttribute('width', '56');
+    expect(visual).toHaveAttribute('height', '56');
+    expect(icon()).not.toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
+
   it('keeps navigation actions after the message and reachable with Tab', async () => {
     const host = TestBed.createComponent(WithNavigationActionComponent);
     document.body.appendChild(host.nativeElement as HTMLElement);
@@ -168,7 +182,11 @@ describe('NoResultsComponent', () => {
     expect(link).toHaveAttribute('href', '/items/new');
 
     screen.getByRole('button', { name: 'Filter items' }).focus();
-    await userEvent.tab();
+    if (server.browser === 'webkit') {
+      await userEvent.keyboard('{Alt>}{Tab}{/Alt}');
+    } else {
+      await userEvent.tab();
+    }
 
     expect(link).toHaveFocus();
   });

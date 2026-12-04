@@ -35,6 +35,7 @@ import {
   BlankslateHeadingComponent,
   BlankslateHeadingLevel,
   BlankslateIconComponent,
+  BlankslateImageComponent,
 } from './blankslate.component';
 
 @Directive({ selector: '[opNoResultsAction]' })
@@ -46,6 +47,7 @@ export class NoResultsActionDirective {}
   imports: [
     BlankslateComponent,
     BlankslateIconComponent,
+    BlankslateImageComponent,
     BlankslateHeadingComponent,
     BlankslateDescriptionComponent,
     BlankslateActionComponent,
@@ -57,6 +59,7 @@ export class NoResultsComponent {
   private readonly i18n = inject(I18nService);
 
   readonly icon = input<DynamicIconName>();
+  readonly image = input<string>();
   readonly title = input(this.i18n.t('js.label_no_data'));
   readonly message = input<string>();
   readonly headingLevel = input<BlankslateHeadingLevel>(3);

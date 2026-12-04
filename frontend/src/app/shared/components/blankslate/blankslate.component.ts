@@ -42,6 +42,15 @@ export class BlankslateIconComponent {
   readonly icon = input.required<DynamicIconName>();
 }
 
+@Component({
+  selector: 'blankslate-image',
+  template: '<img class="blankslate-image" [src]="src()" alt="" width="56" height="56" />',
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class BlankslateImageComponent {
+  readonly src = input.required<string>();
+}
+
 export type BlankslateHeadingLevel = 2|3|4|5|6;
 
 @Component({

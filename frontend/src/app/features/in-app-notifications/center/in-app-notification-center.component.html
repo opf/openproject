@@ -37,27 +37,22 @@
     <div
       role="status"
       aria-live="polite"
+      [class.width-full]="empty"
       [class.op-ian-center--loading-indicator]="empty"
       >
       @if (empty) {
         @let totalCount = totalCount$ | async;
         @let hasResults = (totalCount ?? 0) > 0;
-        <img [src]="image.no_notification" class="op-ian-center-loading-image" alt=""/>
-        <p class="op-ian-center-loading-text">
-          <span [textContent]="noNotificationText(hasResults)"></span>
-        </p>
-        @if (hasResults) {
-          <span
-            [textContent]="text.no_results.with_current_filter"
-          ></span>
-        }
-        @if (totalCount === 0) {
-          <p>
-            <span [textContent]="text.no_results.at_all"></span>
-            <br/>
-            <span [innerHTML]="text.change_notification_settings"></span>
-          </p>
-        }
+        <op-no-results
+          class="width-full"
+          [image]="image.no_notification"
+          [title]="noNotificationText(hasResults)"
+          [message]="hasResults ? text.no_results.with_current_filter : totalCount === 0 ? text.no_results.at_all : undefined"
+          >
+          @if (totalCount === 0) {
+            <span opNoResultsAction [innerHTML]="text.change_notification_settings"></span>
+          }
+        </op-no-results>
       }
     </div>
   </div>

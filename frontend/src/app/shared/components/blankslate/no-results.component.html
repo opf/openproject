@@ -1,5 +1,7 @@
 <blankslate [spacious]="spacious()">
-  @if (icon(); as icon) {
+  @if (image(); as image) {
+    <blankslate-image [src]="image" />
+  } @else if (icon(); as icon) {
     <blankslate-icon [icon]="icon" />
   }
   <blankslate-heading [level]="headingLevel()">{{ title() }}</blankslate-heading>
