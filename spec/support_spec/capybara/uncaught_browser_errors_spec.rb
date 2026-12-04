@@ -126,6 +126,20 @@ RSpec.describe Capybara::UncaughtBrowserErrors do
       expect(records.first.message).to eq("Error: � broken")
     end
 
+    it "reads a message with a lone low surrogate" do
+      connection, text = thrown("Error: ok")
+      records = extract([connection, text.sub("Error: ok", "Error: \\udc00 broken")])
+
+      expect(records.first.message).to eq("Error: � broken")
+    end
+
+    it "keeps an escaped backslash before a lone surrogate" do
+      connection, text = thrown("Error: ok")
+      records = extract([connection, text.sub("Error: ok") { "Error: \\\\udc00 \\ud800" }])
+
+      expect(records.first.message).to eq("Error: \\udc00 �")
+    end
+
     it "skips messages that are not valid JSON" do
       expect(extract([1, '{"method":"Runtime.exceptionThrown"'])).to be_empty
     end

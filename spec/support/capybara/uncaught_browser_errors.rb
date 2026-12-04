@@ -45,7 +45,7 @@ module Capybara
       /\AInvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': .* during another show operation/
     ].freeze
 
-    LONE_HIGH_SURROGATE = /\\u[dD][89abAB][0-9a-fA-F]{2}(?!\\u[dD][c-fC-F][0-9a-fA-F]{2})/
+    ESCAPE_OR_LONE_SURROGATE = /\\u[dD][89abAB]\h{2}\\u[dD][c-fC-F]\h{2}|\\u([dD][89a-fA-F]\h{2})|\\./
 
     module_function
 
@@ -92,7 +92,7 @@ module Capybara
       JSON.parse(json)
     rescue JSON::ParserError
       begin
-        JSON.parse(json.gsub(LONE_HIGH_SURROGATE, "\\ufffd"))
+        JSON.parse(json.gsub(ESCAPE_OR_LONE_SURROGATE) { Regexp.last_match(1) ? "\\ufffd" : it })
       rescue JSON::ParserError
         nil
       end
