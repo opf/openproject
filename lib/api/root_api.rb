@@ -82,8 +82,6 @@ module API
         false
       end
 
-      # OAuth access tokens lacking the authentication scope (e.g. `api_v3`) were accepted for a restricted
-      # scope and only grant access to endpoints opting into it via `route_setting :oauth_scopes`.
       def enforce_oauth_scope
         access_token = env[OpenProject::Authentication::Strategies::Warden::DoorkeeperOAuth::ACCESS_TOKEN_ENV_KEY]
         return if access_token.nil?
@@ -305,7 +303,6 @@ module API
       lambda do
         header = OpenProject::Authentication::WWWAuthenticate.response_header(env:,
                                                                               scope: authentication_scope,
-                                                                              oauth_scopes: accepted_oauth_scopes,
                                                                               error: "insufficient_scope")
 
         { "WWW-Authenticate" => header }
