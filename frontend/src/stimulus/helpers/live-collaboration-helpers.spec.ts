@@ -50,17 +50,19 @@ describe('LiveCollaborationManager', () => {
     providers.splice(0).forEach((provider) => LiveCollaborationManager.destroyIfOwner(provider));
   });
 
-  it('calls a listener registered during a session with the next provider after that session ended', () => {
-    const oldProvider = stubProvider();
-    const newProvider = stubProvider();
-    const listener = vi.fn();
-    listeners.push(listener);
+  describe('when a session ends and the next one starts', () => {
+    it('tells listeners from the ended session about the new provider', () => {
+      const oldProvider = stubProvider();
+      const newProvider = stubProvider();
+      const listener = vi.fn();
+      listeners.push(listener);
 
-    LiveCollaborationManager.initializeYjsProvider(oldProvider, stubDoc(), 'document-1');
-    LiveCollaborationManager.onReady(listener);
-    LiveCollaborationManager.destroyIfOwner(oldProvider);
-    LiveCollaborationManager.initializeYjsProvider(newProvider, stubDoc(), 'document-1');
+      LiveCollaborationManager.initializeYjsProvider(oldProvider, stubDoc(), 'document-1');
+      LiveCollaborationManager.onReady(listener);
+      LiveCollaborationManager.destroyIfOwner(oldProvider);
+      LiveCollaborationManager.initializeYjsProvider(newProvider, stubDoc(), 'document-1');
 
-    expect(listener).toHaveBeenLastCalledWith(newProvider);
+      expect(listener).toHaveBeenLastCalledWith(newProvider);
+    });
   });
 });
