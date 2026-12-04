@@ -71,6 +71,8 @@ module API
       def authenticate
         User.current = warden.authenticate! scope: authentication_scope
 
+        enforce_oauth_scope
+
         if Setting.login_required? && !logged_in? && !allowed_unauthenticated_route?
           raise ::API::Errors::Unauthenticated
         end
@@ -78,6 +80,18 @@ module API
 
       def allowed_unauthenticated_route?
         false
+      end
+
+      def enforce_oauth_scope
+        granted_scopes = env[OpenProject::Authentication::Strategies::Warden::DoorkeeperOAuth::GRANTED_SCOPES_ENV_KEY]
+        return if granted_scopes.nil?
+        return if granted_scopes.intersect?(accepted_oauth_scopes)
+
+        raise ::API::Errors::InsufficientScope.new(granted_scopes:, accepted_scopes: accepted_oauth_scopes)
+      end
+
+      def accepted_oauth_scopes
+        [authentication_scope.to_s, *Array(route.settings[:oauth_scopes]).map(&:to_s)]
       end
 
       def set_localization
@@ -284,6 +298,16 @@ module API
       end
     end
 
+    def self.insufficient_scope_headers
+      lambda do
+        header = OpenProject::Authentication::WWWAuthenticate.response_header(env:,
+                                                                              scope: authentication_scope,
+                                                                              error: "insufficient_scope")
+
+        { "WWW-Authenticate" => header }
+      end
+    end
+
     def self.error_representer(klass, content_type)
       # Have the vars available in the instances via helpers.
       helpers do
@@ -310,6 +334,7 @@ module API
     error_response ::Queries::ParamsParser::MalformedParameterError, ::API::Errors::InvalidQuery, log: false
 
     error_response ::API::Errors::Unauthenticated, headers: auth_headers, log: false
+    error_response ::API::Errors::InsufficientScope, headers: insufficient_scope_headers, log: false
     error_response ::API::Errors::ErrorBase, rescue_subclasses: true, log: false
 
     # Handle grape validation errors

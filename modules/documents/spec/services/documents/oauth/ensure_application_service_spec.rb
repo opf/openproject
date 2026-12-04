@@ -48,6 +48,8 @@ RSpec.describe Documents::OAuth::EnsureApplicationService do
         application = result.result
 
         expect(application.uid).to eq(described_class::APPLICATION_UID)
+        expect(application.scopes.to_a).to eq([OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE,
+                                               OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE])
       end
     end
 
@@ -65,30 +67,27 @@ RSpec.describe Documents::OAuth::EnsureApplicationService do
         expect(result).to be_success
         expect(result.result).to eq(existing_application)
       end
-    end
-  end
 
-  describe ".collaboration_token?" do
-    subject { described_class.collaboration_token?(access_token) }
-
-    context "when the token was issued to the Documents OAuth application" do
-      let(:access_token) do
-        create(:oauth_access_token, application: create(:oauth_application, uid: described_class::APPLICATION_UID))
+      it "restricts the application to the read and write documents scopes" do
+        expect { service_call }
+          .to change { existing_application.reload.scopes.to_a }
+          .from(["api_v3"])
+          .to([OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE, OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE])
       end
 
-      it { is_expected.to be(true) }
-    end
+      context "with the read and write documents scopes in another order" do
+        before do
+          existing_application.update_column(:scopes, "#{OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE} " \
+                                                      "#{OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE}")
+          allow(OAuth::Applications::UpdateService).to receive(:new).and_call_original
+        end
 
-    context "when the token was issued to another OAuth application" do
-      let(:access_token) { create(:oauth_access_token) }
+        it "does not update the application" do
+          service_call
 
-      it { is_expected.to be(false) }
-    end
-
-    context "when there is no token" do
-      let(:access_token) { nil }
-
-      it { is_expected.to be(false) }
+          expect(OAuth::Applications::UpdateService).not_to have_received(:new)
+        end
+      end
     end
   end
 end

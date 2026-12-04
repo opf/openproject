@@ -56,8 +56,8 @@ RSpec.shared_context "with a collaboration token endpoint setup" do
     JSON.parse(Documents::OAuth::DecryptTokenService.new(token: encrypted_token).call.result)
   end
 
-  def collaboration_access_token_for(user)
-    Documents::OAuth::GenerateTokenService.new(user:).call.result
+  def collaboration_access_token_for(user, readonly: true)
+    Documents::OAuth::GenerateTokenService.new(user:, readonly:).call.result
   end
 end
 
@@ -161,11 +161,14 @@ RSpec.shared_examples_for "a guarded collaboration token endpoint" do
     context "when the token was issued to the collaboration server" do
       let(:bearer_token) { collaboration_access_token_for(current_user).plaintext_token }
 
-      it "responds with 403" do
+      it "responds with 403 insufficient scope" do
         post_collaboration_token_request
 
-        expect_api_error(403, "MissingPermission",
-                         I18n.t("documents.collaboration_token.errors.collaboration_token_not_allowed"))
+        expect_api_error(403, "InsufficientScope",
+                         I18n.t("api_v3.errors.insufficient_scope",
+                                granted: "'#{OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE}'",
+                                required: "api_v3"))
+        expect(last_response.headers["WWW-Authenticate"]).to include('error="insufficient_scope"')
       end
     end
 
