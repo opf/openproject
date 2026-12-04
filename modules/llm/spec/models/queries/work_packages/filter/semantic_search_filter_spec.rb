@@ -72,8 +72,27 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticSearchFilter do
   end
 
   describe "#where" do
+    before { login_as(create(:admin)) }
+
     it "restricts to the work packages within the semantic distance" do
       expect(WorkPackage.where(instance.where)).to contain_exactly(similar_open, similar_closed)
+    end
+
+    it "searches the nearest neighbors in the active semantic index up to the search limit" do
+      allow(WorkPackageEmbedding).to receive(:work_package_ids_within_search_distance_sql).and_call_original
+
+      instance.where
+
+      expect(WorkPackageEmbedding).to have_received(:work_package_ids_within_search_distance_sql)
+        .with(anything, hash_including(limit: WorkPackageEmbedding::SEARCH_LIMIT, semantic_index_id: semantic_index.id))
+    end
+
+    it "scans the HNSW index iteratively" do
+      allow(WorkPackageEmbedding).to receive(:with_iterative_index_scan).and_call_original
+
+      instance.where
+
+      expect(WorkPackageEmbedding).to have_received(:with_iterative_index_scan)
     end
 
     it "matches nothing when the query cannot be embedded" do
@@ -143,6 +162,19 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticSearchFilter do
       expect(query.results.work_packages).to contain_exactly(similar_open)
     end
 
+    it "searches only once for the page and the total count of a request" do
+      searches = []
+      subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
+        searches << payload[:sql] if payload[:sql].include?("AS MATERIALIZED")
+      end
+
+      expect(query.results.work_packages.to_a).to contain_exactly(similar_open)
+      expect(query.results.work_packages.count(:id)).to eq(1)
+      expect(searches.size).to eq(1)
+    ensure
+      ActiveSupport::Notifications.unsubscribe(subscriber)
+    end
+
     it "only finds work packages visible to the user" do
       invisible_similar = create(:work_package, status: open_status)
       create(:work_package_embedding, work_package: invisible_similar, semantic_index:, embedding: [0.1, 0.2, 0.3])
@@ -151,6 +183,36 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticSearchFilter do
       login_as(query.user)
 
       expect(query.results.work_packages).to contain_exactly(similar_open)
+    end
+
+    it "fills the result limit with visible work packages before invisible, more similar ones" do
+      invisible_closest = create(:work_package, status: open_status)
+      create(:work_package_embedding, work_package: invisible_closest, semantic_index:, embedding: [0.1, 0.2, 0.3])
+      stub_const("WorkPackageEmbedding::SEARCH_LIMIT", 1)
+
+      query.user = create(:user, member_with_permissions: { similar_closed.project => %i[view_work_packages] })
+      query.filters.reject! { it.name == :status_id }
+      login_as(query.user)
+
+      expect(query.results.work_packages).to contain_exactly(similar_closed)
+    end
+
+    context "with a result limit of 1" do
+      before { stub_const("WorkPackageEmbedding::SEARCH_LIMIT", 1) }
+
+      it "fills the limit with work packages matching the other filters before more similar ones" do
+        query.filters.reject! { it.name == :status_id }
+        query.add_filter("status_id", "c", [])
+
+        expect(query.results.work_packages).to contain_exactly(similar_closed)
+      end
+
+      it "fills the limit with work packages of the query's project before more similar ones" do
+        query.filters.reject! { it.name == :status_id }
+        query.project = similar_closed.project
+
+        expect(query.results.work_packages).to contain_exactly(similar_closed)
+      end
     end
   end
 end
