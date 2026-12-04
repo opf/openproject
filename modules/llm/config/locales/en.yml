@@ -137,7 +137,7 @@ en:
         base_url_caption: "The base URL of the server, for example https://example.com/v1."
         base_url_caption_locked: "To use another server, create a new provider."
         server_description: "Connect OpenProject to a server that speaks the %{api_format} API, so AI features can use it. The host URL below decides which server that is."
-        title_caption: "Leave blank to use the host and port of the server."
+        title_caption: "Leave blank to use a default for the server."
       health:
         caption: "Health"
         checking_models: "Checking models…"
