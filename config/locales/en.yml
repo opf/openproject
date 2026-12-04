@@ -542,6 +542,7 @@ en:
         blocked_domain: "is not allowed. Please use an email address from a different domain."
         cannot_delete_mapping: "is required. Cannot be deleted."
         cant_link_a_work_package_with_a_descendant: "A work package cannot be linked to one of its subtasks."
+        changed_together_with_type: "cannot be changed together with the type. Change the type first, then the status."
         circular_dependency: "This relation would create a circular dependency."
         configured_via_env: "The configuration of this object is managed through environment variables and can't be changed at runtime."
         confirmation: "doesn't match %{attribute}."
