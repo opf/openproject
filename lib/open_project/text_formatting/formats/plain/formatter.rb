@@ -31,7 +31,7 @@ module OpenProject::TextFormatting::Formats
   module Plain
     class Formatter < OpenProject::TextFormatting::Formats::BaseFormatter
       def to_html(text)
-        # OG: We use simple_format here, which calls sanitize under the hood. This is a valid use-case of html_safe.
+        # PlainFilter sanitizes via simple_format, so marking the result safe is valid.
         render(text).to_s.html_safe # rubocop:disable Rails/OutputSafety
       end
 
