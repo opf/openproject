@@ -12,40 +12,42 @@ ca:
       models:
         grids/grid:
           end_before_start: el valor final ha de ser major que el valor inicial.
+          invalid_query: fan referència a una consulta que no us pertany ni pertany al projecte.
+          query_unchangeable: no poden canviar de consulta un cop definida.
           outside: és fora de la graella.
           overlaps: superposició.
     models:
       grids/grid:
-        one: Grid
-        other: Grids
+        one: Graella
+        other: Graelles
       grids/widget:
-        one: Widget
-        other: Widgets
+        one: Giny
+        other: Ginys
   grids:
     label_widget_in_grid: Widget inserit en una quadrícula %{grid_name}
     widgets:
-      empty: This widget is currently empty.
+      empty: Aquest giny és buit actualment.
       members:
         no_results: No hi ha membres visibles.
-        show_members_count: Show all %{count} members
-        title: Members
-        view_all_members: Veure tots els membres
+        show_members_count: Mostra tots els %{count} membres
+        title: Membres
+        view_all_members: Mostra tots els membres
         x_more:
-          one: and one more member.
-          other: and %{count} more members.
+          one: i %{count} membre més.
+          other: i %{count} membres més.
       news:
-        no_results: Res de nou a informar.
-      not_available: This widget is not available.
+        no_results: No hi ha res de nou.
+      not_available: Aquest giny no està disponible.
       project_timeline:
-        footer_actions_label: See more details
-        gantt_link: Milestones Gantt
-        no_results_title: No project timeline content configured
-        sprints_link: Sprints overview
-        title: Project timeline
-        title_portfolio: Portfolio timeline
-        title_program: Program timeline
+        footer_actions_label: Mostra més detalls
+        gantt_link: Gantt de fites
+        no_results_title: No s'ha configurat cap contingut al cronograma del projecte
+        sprints_link: Visió general dels sprints
+        title: Cronograma del projecte
+        title_portfolio: Cronograma de la cartera
+        title_program: Cronograma del programa
       subitems:
-        button_text: Subitem
-        no_results: There are no visible children.
-        title: Subitems
-        view_all_subitems: View all subitems
+        button_text: Subelement
+        no_results: No hi ha cap fill visible.
+        title: Subelements
+        view_all_subitems: Mostra tots els subelements

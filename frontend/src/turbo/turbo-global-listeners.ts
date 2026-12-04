@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -39,7 +38,8 @@ import {
   initMainMenuExpandStatus,
 } from 'core-app/core/setup/globals/global-listeners/setup-server-response';
 import { canonicalizeWorkPackageIdInUrl } from 'core-app/core/setup/globals/canonicalize-work-package-id-in-url';
-import { isOpenProjectCustomElement } from './openproject-custom-element';
+import { hideElement } from 'core-app/shared/helpers/dom-helpers';
+import { isOpenProjectCustomElement, refreshOpenProjectCustomElement } from './openproject-custom-element';
 
 export function addTurboGlobalListeners(target:Document = document, signal?:AbortSignal) {
   const runOnRenderAndLoad = () => {
@@ -88,10 +88,21 @@ export function addTurboGlobalListeners(target:Document = document, signal?:Abor
   target.addEventListener('turbo:render', runOnRenderAndLoad, { signal });
   target.addEventListener('DOMContentLoaded', runOnRenderAndLoad, { signal });
 
+  // Keeps an in-flight request's loading indicator out of Turbo Drive snapshots, which would
+  // otherwise restore it visible on Back.
+  target.addEventListener('turbo:before-cache', () => {
+    const indicator = target.querySelector<HTMLElement>('#global-loading-indicator');
+    if (indicator) hideElement(indicator);
+  }, { signal });
+
   target.addEventListener('turbo:before-morph-element', (event) => {
+    const element = event.target;
+    const { newElement } = event.detail;
     // In case the element is an OpenProject custom dom element, morphing is prevented.
-    if (isOpenProjectCustomElement(event.target)) {
+    // Without a newElement Turbo is removing the element, which must not be blocked.
+    if (isOpenProjectCustomElement(element) && newElement instanceof HTMLElement) {
       event.preventDefault();
+      refreshOpenProjectCustomElement(element, newElement);
     }
   }, { signal });
 }

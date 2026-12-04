@@ -12,6 +12,8 @@ pl:
       models:
         grids/grid:
           end_before_start: wartość końcowa musi być większa niż wartość początkowa.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: jest poza siatką.
           overlaps: nałożenie.
     models:
@@ -35,7 +37,7 @@ pl:
         title: Członkowie
         view_all_members: Zobacz wszystkich członków
         x_more:
-          one: i jeszcze jeden członek.
+          one: i jeszcze %{count} członek.
           few: i jeszcze %{count} członków.
           many: i jeszcze %{count} członków.
           other: i jeszcze %{count} członka.

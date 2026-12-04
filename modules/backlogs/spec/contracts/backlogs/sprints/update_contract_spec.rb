@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require "spec_helper"
 require_relative "shared_contract_examples"
@@ -35,11 +34,12 @@ RSpec.describe Backlogs::Sprints::UpdateContract do
   include_context "as sprint contract"
 
   let(:sprint) do
-    build_stubbed(:sprint,
+    build_stubbed(:sprint, sprint_status,
                   name: sprint_name,
                   project: sprint_project,
                   start_date: sprint_start_date,
                   finish_date: sprint_finish_date,
-                  status: sprint_status)
+                  started_at: sprint_started_at,
+                  completed_at: sprint_completed_at)
   end
 end

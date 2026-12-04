@@ -61,7 +61,7 @@ pt-BR:
         item_2:
           name: Gerentes BIM
         item_3:
-          name: Modelos BIM
+          name: Modeladores BIM
         item_4:
           name: Coordenadores BIM Líderes
         item_5:
@@ -511,18 +511,18 @@ pt-BR:
               description: Este tipo é hierarquicamente um primário dos tipos &quot;Clash&quot; e &quot;Solicitação&quot;, portanto, representa uma nota geral.
               children:
                 item_0:
-                  subject: Modelagem de modelo inicial BIM
+                  subject: Modelagem do modelo BIM inicial
                   description: |-
                     # Objetivo
 
-                    * Modelagem do modelo BIM inicial
-                    * Criação de um modelo BIM para toda a equipe do projeto
+                    *     Modelagem do modelo BIM inicial
+                    *     Criação de um modelo BIM para toda a equipe do projeto
 
                     # Descrição
 
-                    * De acordo com os dados coletados do cliente, o modelo inicial será modelado
-                    * O modelo deve ser modelado de acordo com as Matrizes LOD e deve conter as informações necessárias
-                    * ...
+                    *     Com base nos dados coletados junto ao cliente, o modelo inicial será desenvolvido
+                    *     O modelo deverá ser desenvolvido de acordo com as matrizes LOD e conter as informações necessárias
+                    *    ...
                 item_1:
                   subject: Verificações iniciais e internas de modelo e revisão
                   description: |-
@@ -546,13 +546,13 @@ pt-BR:
                   description: |-
                     # Objetivo
 
-                    * Ter uma base para desenvolver o modelo interno/ oferecer respostas
-                    * Usar o modelo externo para desenvolver o modelo interno
+                    *   Ter uma base para desenvolver o modelo interno e fornecer respostas
+                    *   Usar o modelo externo para desenvolver o modelo interno
 
                     # Descrição
 
-                    * O modelo externo será referenciado na plataforma BIM, sendo assim utilizado para modelagem do modelo interno
-                    * ...
+                    *   O modelo externo será referenciado na plataforma BIM e, assim, utilizado para modelar o modelo interno
+                    *   ...
                 item_1:
                   subject: Modelagem do modelo BIM
                   description: |-
@@ -608,13 +608,13 @@ pt-BR:
               subject: Modelagem e coordenação, ... ciclo
               description: Este tipo é hierarquicamente um primário dos tipos &quot;Clash&quot; e &quot;Solicitação&quot;, portanto, representa uma nota geral.
             item_8:
-              subject: Modelagem e coordenação, (n-th minus 1) ciclo
+              subject: Modelagem e coordenação, ciclo (n-ésimo menos 1)
               description: "## Objetivo\r\n\r\n*   ...\r\n\r\n## Descrição\r\n\r\n* \\  ..."
             item_9:
-              subject: Modelagem e coordenação, n-th ciclo
+              subject: Modelagem e coordenação do ciclo n-ésimo
               description: Este tipo é hierarquicamente um primário dos tipos &quot;Clash&quot; e &quot;Solicitação&quot;, portanto, representa uma nota geral.
             item_10:
-              subject: Finalização de modelagem e coordenação, n-th ciclo
+              subject: Finalização da modelagem e coordenação do n-ésimo ciclo
               description: Este tipo é hierarquicamente um primário dos tipos &quot;Clash&quot; e &quot;Solicitação&quot;, portanto, representa uma nota geral.
             item_11:
               subject: Usar modelo para fase de construção

@@ -1,0 +1,176 @@
+---
+ca:
+  activerecord:
+    attributes:
+      squashtm_integration/project_link:
+        project: Projecte
+        squashtm_project: Projecte de SquashTM
+      squashtm_integration/server:
+        api_token: Token d'API
+        base_url: URL de SquashTM
+      squashtm_integration/work_package_link:
+        squashtm_requirement: Requisit de SquashTM
+        work_package: Paquet de treball
+    errors:
+      models:
+        squashtm_integration/project_link:
+          attributes:
+            base:
+              project_already_linked: El projecte ja està vinculat a un projecte de SquashTM.
+              squashtm_project_not_found: El projecte de SquashTM %{squashtm_project_id} no existeix o no és visible per al compte de SquashTM que fa servir OpenProject.
+              squashtm_project_unavailable: No s'ha pogut verificar el projecte de SquashTM %{squashtm_project_id} perquè no es pot connectar amb el servidor de SquashTM. Torneu-ho a provar més tard.
+              squashtm_server_not_configured: No hi ha cap servidor de SquashTM configurat. Poseu-vos en contacte amb l'administrador de la instància.
+              work_packages_linked:
+                one: 1 paquet de treball encara està vinculat a un requisit de SquashTM. Elimineu-ne l'enllaç per desvincular el projecte.
+                other: "%{count} paquets de treball encara estan vinculats a requisits de SquashTM. Elimineu-ne els enllaços per desvincular el projecte."
+        squashtm_integration/server:
+          attributes:
+            base:
+              api_token_rejected: El servidor de SquashTM ha rebutjat el token d'API.
+              base_url_cannot_be_connected_to: No s'ha pogut connectar amb el servidor de SquashTM a %{url}. Assegureu-vos que està en funcionament i que és accessible des d'OpenProject.
+              base_url_invalid: L'URL de SquashTM %{url} no és un URL vàlid.
+              base_url_not_squashtm: El servidor a %{url} no ha respost com un servidor de SquashTM. Comproveu que l'URL inclou el camí de context de SquashTM (per exemple, https://squashtm.example.com/squash).
+              base_url_request_timed_out: El servidor de SquashTM a %{url} no ha respost a temps. Assegureu-vos que és accessible i que no està sobrecarregat.
+              base_url_server_error: El servidor de SquashTM a %{url} ha respost amb un error (HTTP %{status}). Assegureu-vos que està en funcionament i en bon estat.
+              base_url_ssl_error: No s'ha pogut connectar amb el servidor de SquashTM a %{url} mitjançant una connexió segura. Comproveu-ne el certificat TLS.
+              base_url_ssrf_filtered: L'URL de SquashTM %{url} es resol en una adreça bloquejada. Si el servidor s'executa en una xarxa interna, permeteu-ne la IP amb la variable d'entorn %{env_name}.
+              singleton: Només es pot configurar un servidor de SquashTM.
+              squashtm_version_unsupported: El servidor de SquashTM executa la versió %{version}, però cal la versió %{minimum} o posterior.
+        squashtm_integration/work_package_link:
+          attributes:
+            base:
+              squashtm_project_not_linked: Aquest projecte no està vinculat a cap projecte de SquashTM.
+              squashtm_requirement_not_found: El requisit de SquashTM %{squashtm_requirement_id} no existeix o no és visible per al compte de SquashTM que fa servir OpenProject.
+              squashtm_requirement_not_in_linked_project: El requisit de SquashTM %{squashtm_requirement_id} no pertany al projecte de SquashTM vinculat a aquest projecte.
+              squashtm_requirement_unavailable: No s'ha pogut verificar el requisit de SquashTM %{squashtm_requirement_id} perquè no es pot connectar amb el servidor de SquashTM. Torneu-ho a provar més tard.
+              squashtm_server_not_configured: No hi ha cap servidor de SquashTM configurat. Poseu-vos en contacte amb l'administrador de la instància.
+              work_package_already_linked: El paquet de treball ja està vinculat a un requisit de SquashTM.
+  journals:
+    cause_descriptions:
+      squashtm_requirement: "%{name}"
+      squashtm_requirement_id_only: ID %{id}
+      squashtm_requirement_with_reference: "%{reference} – %{name}"
+    caused_changes:
+      squashtm_requirement_linked: 'Requisit de SquashTM vinculat:'
+      squashtm_requirement_unlinked: 'Requisit de SquashTM desvinculat:'
+  permission_manage_squashtm_integration: Gestionar la integració amb SquashTM
+  permission_manage_squashtm_requirements: Gestionar els requisits de SquashTM
+  permission_view_squashtm: Veure SquashTM
+  project_module_squashtm: SquashTM
+  squashtm_integration:
+    admin:
+      delete_server_dialog_component:
+        description: Els paquets de treball deixaran de mostrar els resultats de les proves de SquashTM fins que es torni a configurar un servidor.
+        heading: Voleu suprimir la configuració del servidor de SquashTM?
+        title: Suprimeix el servidor de SquashTM
+      server_form:
+        api_token_caption: Un token d'API personal del compte de SquashTM que fa servir OpenProject. Tot el que aquest compte pugui llegir a SquashTM es podrà mostrar a OpenProject.
+        api_token_caption_stored: Hi ha un token desat. Deixeu aquest camp en blanc per conservar-lo o introduïu un token nou per substituir-lo.
+        base_url_caption: L'adreça del servidor de SquashTM, inclòs el camí de context.
+      servers:
+        show:
+          description: Connecteu OpenProject a un servidor de SquashTM per mostrar casos de prova, execucions i resultats als paquets de treball.
+          linked_html: OpenProject està vinculat al servidor de SquashTM a %{url}.
+          test_connection: Prova la connexió
+          testing_connection: S'està provant la connexió...
+          title: SquashTM
+          unlink: Desvincula
+        test_connection:
+          failure: 'No s''ha pogut connectar amb SquashTM: %{reason}'
+          success: La connexió amb SquashTM s'ha establert correctament.
+        update:
+          connection_warning: 'S''ha desat la configuració, però no s''ha pogut connectar amb SquashTM: %{reason}'
+    execution_statuses:
+      blocked: Bloquejat
+      cancelled: Cancel·lada
+      error: Error
+      failure: Error
+      not_executed: No executat
+      not_found: No trobat
+      not_run: Sense executar
+      ready: Preparat
+      running: En execució
+      settled: Resolt
+      skipped: Omesa
+      success: Correcte
+      untestable: No provable
+      warning: Avís
+    project_settings:
+      delete_project_link_dialog_component:
+        confirm: Desvincula
+        description: Els paquets de treball d'aquest projecte deixaran de mostrar els resultats de les proves de SquashTM.
+        heading: Voleu desvincular el projecte de SquashTM %{name}?
+        no_work_packages_linked: Actualment no hi ha cap paquet de treball vinculat a un requisit de SquashTM.
+        title: Desvincula el projecte de SquashTM
+        unlink_work_packages:
+          one: Elimina l'enllaç al requisit de SquashTM i desvincula el projecte
+          other: Elimina els %{count} enllaços a requisits de SquashTM i desvincula el projecte
+      linked_project_component:
+        linked_to_html: Aquest projecte està vinculat al projecte de SquashTM %{name}.
+        unlink: Desvincula
+      linked_work_packages_component:
+        linked:
+          one: '1 paquet de treball encara està vinculat a un requisit de SquashTM:'
+          other: "%{count} paquets de treball encara estan vinculats a requisits de SquashTM:"
+        more:
+          one: i 1 paquet de treball més
+          other: i %{count} paquets de treball més
+      project_link_form:
+        squashtm_project_caption: Només es mostren els projectes visibles per al compte de SquashTM que fa servir OpenProject.
+        squashtm_project_prompt: Seleccioneu un projecte de SquashTM
+      project_links:
+        destroy:
+          success: S'ha desvinculat el projecte de SquashTM.
+        show:
+          description: Vinculeu aquest projecte a un projecte de SquashTM per mostrar-ne els casos de prova, les execucions i els resultats als paquets de treball.
+          not_linked: Aquest projecte no està vinculat a cap projecte de SquashTM.
+      status_banner_component:
+        linked_project_missing: El projecte de SquashTM vinculat %{name} ja no és visible a SquashTM. Pot ser que s'hagi suprimit o que el compte de SquashTM que fa servir OpenProject n'hagi perdut l'accés.
+        projects_unavailable: No s'han pogut carregar els projectes de SquashTM perquè no es pot connectar amb el servidor de SquashTM. Torneu-ho a provar més tard o poseu-vos en contacte amb l'administrador de la instància.
+        server_not_configured: No hi ha cap servidor de SquashTM configurat per a aquesta instància d'OpenProject. Poseu-vos en contacte amb l'administrador de la instància per configurar la integració amb SquashTM.
+    requirement_statuses:
+      approved: Aprovat
+      obsolete: Obsolet
+      under_review: En revisió
+      work_in_progress: En curs
+    work_package_tab:
+      delete_requirement_link_dialog_component:
+        confirm: Desvincula
+        description: Els casos de prova d'aquest requisit ja no es mostraran en aquest paquet de treball.
+        heading: Voleu desvincular el requisit de SquashTM %{name}?
+        title: Desvincula el requisit de SquashTM
+      lazy_frame_component:
+        loading: S'està carregant des de SquashTM…
+      linked_requirement_component:
+        no_test_cases:
+          description: Encara no hi ha cap cas de prova a SquashTM que verifiqui aquest requisit.
+          title: No hi ha casos de prova
+        requirement: Requisit
+        requirement_missing: El requisit de SquashTM vinculat ja no és visible a SquashTM. Pot ser que s'hagi suprimit o que el compte de SquashTM que fa servir OpenProject n'hagi perdut l'accés.
+        test_cases: Casos de prova
+        unavailable: No s'han pogut carregar els casos de prova perquè no es pot connectar amb el servidor de SquashTM. Torneu-ho a provar més tard.
+      no_server_component:
+        admin_description: No hi ha cap servidor de SquashTM configurat per a aquesta instància d'OpenProject. Configureu-ne un a l'administració per mostrar aquí els resultats de les proves de SquashTM.
+        configure: Configura SquashTM
+        description: No hi ha cap servidor de SquashTM configurat per a aquesta instància d'OpenProject. Poseu-vos en contacte amb l'administrador de la instància per configurar la integració amb SquashTM.
+        heading: SquashTM no està disponible
+      not_linked_component:
+        blankslate:
+          description: Vinculeu un requisit de SquashTM per veure'n aquí els casos de prova i els últims resultats.
+          heading: No hi ha cap requisit de SquashTM vinculat
+        requirement: Requisit
+      project_not_linked_component:
+        configure: Vincula un projecte de SquashTM
+        description: Aquest projecte encara no està vinculat a cap projecte de SquashTM. Poseu-vos en contacte amb un administrador del projecte per configurar la vinculació.
+        heading: No hi ha cap projecte de SquashTM vinculat
+        manager_description: Vinculeu aquest projecte a un projecte de SquashTM per vincular-ne els requisits a paquets de treball.
+      requirement_component:
+        unlink: Desvincula
+      requirement_link_form:
+        prompt: Seleccioneu un requisit de SquashTM
+        submit: Vincula el requisit
+      requirement_link_form_component:
+        requirements_unavailable: No s'han pogut carregar els requisits de SquashTM perquè no es pot connectar amb el servidor de SquashTM. Torneu-ho a provar més tard.
+      test_case_component:
+        last_execution: Executat per última vegada per %{user} el %{date_time}
+        not_executed: Encara no s'ha executat

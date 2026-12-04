@@ -12,6 +12,8 @@ da:
       models:
         grids/grid:
           end_before_start: Slutværdien skal være større end startværdien.
+          invalid_query: henviser til en forespørgsel, der ikke tilhører dig og projektet.
+          query_unchangeable: kan ikke få udskiftet deres forespørgsel, når den først er angivet.
           outside: er uden for gitteret.
           overlaps: overlapper.
     models:
@@ -31,7 +33,7 @@ da:
         title: Medlemmer
         view_all_members: Vis alle medlemmer
         x_more:
-          one: og et medlem mere.
+          one: og %{count} medlem mere.
           other: og %{count} medlemmer mere.
       news:
         no_results: Intet nyt at rapportere.

@@ -114,7 +114,7 @@ uk:
     not_recommended: не рекомендується
     recommended: рекомендовано
     x_bcf_issues:
-      one: Одна проблема BCF
+      one: "%{count} питання BCF"
       other: 'Помилок BCF: %{count}'
       zero: Немає проблем BCF
   bim:
@@ -152,8 +152,10 @@ uk:
       processing_default: 'Наступні моделі IFC за замовчуванням наразі обробляються, тому вони ще не є доступними:'
   oauth:
     scopes:
-      bcf_v2_1: Повний доступ до BCF v2.1 API
+      bcf_v2_1: Доступ до API BCF версії 2.1
       bcf_v2_1_text: Програма отримає повний доступ для читання та запису від вашого імені через OpenProject BCF v2.1 API.
+      explanations_admin:
+        bcf_v2_1: Застосунок отримає повний доступ до API BCF OpenProject версії 2.1 для читання й запису, щоб виконувати дії від імені користувача.
   permission_delete_bcf: Видалити помилки BCF
   permission_manage_bcf: Імпорт помилок BCF і керування ними
   permission_manage_bcf_explanation: |
