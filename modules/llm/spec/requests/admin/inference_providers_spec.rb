@@ -567,7 +567,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
     it "does not contact the server" do
       delete api_key_inference_provider_path(provider)
 
-      expect(a_request(:any, /example\.com/)).not_to have_been_made
+      expect(a_request(:any, %r{\Ahttps?://(?:[^/@]+@)?(?:[^/:]+\.)?example\.com(?::\d+)?(?:/|\z)})).not_to have_been_made
     end
   end
 
