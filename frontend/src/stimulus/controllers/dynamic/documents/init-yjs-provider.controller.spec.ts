@@ -43,7 +43,7 @@ import {
 } from 'core-stimulus/test-helpers';
 import InitYjsProviderController from './init-yjs-provider.controller';
 
-describe('InitYjsProviderController token denial', () => {
+describe('InitYjsProviderController', () => {
   let ctx:StimulusTestContext;
   let cache:{ evict:ReturnType<typeof vi.fn>; evictNow:ReturnType<typeof vi.fn>; close:ReturnType<typeof vi.fn> };
   let provider:HocuspocusProvider;
@@ -87,99 +87,103 @@ describe('InitYjsProviderController token denial', () => {
     }
   });
 
-  it('evicts the offline copy and announces the denial once, and refuses later token requests', async () => {
-    const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('access_denied', 'HTTP 403', 403));
+  describe('when the web server refuses the token', () => {
+    it('evicts the offline copy and announces the denial once, and refuses later token requests', async () => {
+      const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('access_denied', 'HTTP 403', 403));
 
-    await vi.advanceTimersByTimeAsync(8000);
+      await vi.advanceTimersByTimeAsync(8000);
 
-    expect(fetchToken).toHaveBeenCalledWith('/documents/1/refresh_token', '/op/login');
-    expect(cache.evict).toHaveBeenCalledOnce();
-    expect(authErrors.map((event) => event.detail.kind)).toEqual(['access_denied']);
+      expect(fetchToken).toHaveBeenCalledWith('/documents/1/refresh_token', '/op/login');
+      expect(cache.evict).toHaveBeenCalledOnce();
+      expect(authErrors.map((event) => event.detail.kind)).toEqual(['access_denied']);
 
-    const requestToken = provider.configuration.token as () => Promise<string>;
-    await expect(requestToken()).rejects.toMatchObject({ kind: 'access_denied' });
+      const requestToken = provider.configuration.token as () => Promise<string>;
+      await expect(requestToken()).rejects.toMatchObject({ kind: 'access_denied' });
 
-    expect(cache.evict).toHaveBeenCalledOnce();
-    expect(authErrors).toHaveLength(1);
+      expect(cache.evict).toHaveBeenCalledOnce();
+      expect(authErrors).toHaveLength(1);
+    });
+
+    it('keeps the offline copy, stops the refresh and the socket, and announces an ended session once when the periodic refresh is refused', async () => {
+      const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
+      const disconnectSocket = vi.spyOn(HocuspocusProviderWebsocket.prototype, 'disconnect');
+
+      await vi.advanceTimersByTimeAsync(8000);
+
+      expect(authErrors.map((event) => event.detail.kind)).toEqual(['session_ended']);
+      expect(cache.evict).not.toHaveBeenCalled();
+      expect(cache.close).not.toHaveBeenCalled();
+      expect(disconnectSocket).toHaveBeenCalledOnce();
+
+      await vi.advanceTimersByTimeAsync(60_000);
+
+      expect(fetchToken).toHaveBeenCalledOnce();
+    });
+
+    it('rejects the reconnect token request with the ended session, keeps the offline copy and makes no further request', async () => {
+      const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
+      const disconnectSocket = vi.spyOn(HocuspocusProviderWebsocket.prototype, 'disconnect');
+      const requestToken = provider.configuration.token as () => Promise<string>;
+
+      await expect(requestToken()).resolves.toBe('initial-token');
+      await expect(requestToken()).rejects.toMatchObject({ kind: 'session_ended' });
+
+      expect(authErrors.map((event) => event.detail.kind)).toEqual(['session_ended']);
+      expect(cache.evict).not.toHaveBeenCalled();
+      expect(disconnectSocket).toHaveBeenCalledOnce();
+
+      await expect(requestToken()).rejects.toMatchObject({ kind: 'session_ended' });
+      await vi.advanceTimersByTimeAsync(60_000);
+
+      expect(fetchToken).toHaveBeenCalledOnce();
+      expect(authErrors).toHaveLength(1);
+    });
   });
 
-  it('keeps the offline copy, stops the refresh and the socket, and announces an ended session once when the periodic refresh is refused', async () => {
-    const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
-    const disconnectSocket = vi.spyOn(HocuspocusProviderWebsocket.prototype, 'disconnect');
+  describe('when a session is set up', () => {
+    it('opens nothing while waiting for the app services, so a disconnect cannot leave the offline copy open', async () => {
+      const resolveContext = stubPendingPluginContext();
+      const open = vi.spyOn(DocumentCache, 'open').mockClear();
+      const initialize = vi.spyOn(LiveCollaborationManager, 'initializeYjsProvider').mockClear();
 
-    await vi.advanceTimersByTimeAsync(8000);
+      await ctx.mount(`
+        <div id="pending-editor"
+             data-controller="init-yjs-provider"
+             data-init-yjs-provider-hocuspocus-url-value="ws://collab.test"
+             data-init-yjs-provider-token-payload-value="initial-token"
+             data-init-yjs-provider-document-name-value="document-2"
+             data-init-yjs-provider-token-expires-in-seconds-value="10"
+             data-init-yjs-provider-refresh-url-value="/documents/2/refresh_token"></div>
+      `);
 
-    expect(authErrors.map((event) => event.detail.kind)).toEqual(['session_ended']);
-    expect(cache.evict).not.toHaveBeenCalled();
-    expect(cache.close).not.toHaveBeenCalled();
-    expect(disconnectSocket).toHaveBeenCalledOnce();
+      ctx.container.querySelector('#pending-editor')!.remove();
+      await ctx.nextFrame();
 
-    await vi.advanceTimersByTimeAsync(60_000);
+      resolveContext({ services: { pathHelperService: { loginPath: () => '/op/login' } } });
+      await ctx.nextFrame();
 
-    expect(fetchToken).toHaveBeenCalledOnce();
-  });
+      expect(open).not.toHaveBeenCalled();
+      expect(initialize).not.toHaveBeenCalled();
+    });
 
-  it('rejects the reconnect token request with the ended session, keeps the offline copy and makes no further request', async () => {
-    const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
-    const disconnectSocket = vi.spyOn(HocuspocusProviderWebsocket.prototype, 'disconnect');
-    const requestToken = provider.configuration.token as () => Promise<string>;
+    it('releases the first offline copy and refresh timer when a second session starts without a disconnect', async () => {
+      const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken')
+        .mockResolvedValue({ encrypted_token: 'refreshed-token', expires_in_seconds: 1000 });
+      const secondCache = { evict: vi.fn().mockResolvedValue(undefined), close: vi.fn() };
+      vi.spyOn(DocumentCache, 'open').mockResolvedValue(secondCache as unknown as DocumentCache);
 
-    await expect(requestToken()).resolves.toBe('initial-token');
-    await expect(requestToken()).rejects.toMatchObject({ kind: 'session_ended' });
+      LiveCollaborationManager.destroyIfOwner(provider);
+      ctx.getController<InitYjsProviderController>('init-yjs-provider').connect();
+      await ctx.nextFrame();
 
-    expect(authErrors.map((event) => event.detail.kind)).toEqual(['session_ended']);
-    expect(cache.evict).not.toHaveBeenCalled();
-    expect(disconnectSocket).toHaveBeenCalledOnce();
+      expect(cache.close).toHaveBeenCalledOnce();
+      expect(cache.evict).not.toHaveBeenCalled();
+      expect(secondCache.close).not.toHaveBeenCalled();
 
-    await expect(requestToken()).rejects.toMatchObject({ kind: 'session_ended' });
-    await vi.advanceTimersByTimeAsync(60_000);
+      await vi.advanceTimersByTimeAsync(8000);
 
-    expect(fetchToken).toHaveBeenCalledOnce();
-    expect(authErrors).toHaveLength(1);
-  });
-
-  it('opens nothing while waiting for the app services, so a disconnect cannot leave the offline copy open', async () => {
-    const resolveContext = stubPendingPluginContext();
-    const open = vi.spyOn(DocumentCache, 'open').mockClear();
-    const initialize = vi.spyOn(LiveCollaborationManager, 'initializeYjsProvider').mockClear();
-
-    await ctx.mount(`
-      <div id="pending-editor"
-           data-controller="init-yjs-provider"
-           data-init-yjs-provider-hocuspocus-url-value="ws://collab.test"
-           data-init-yjs-provider-token-payload-value="initial-token"
-           data-init-yjs-provider-document-name-value="document-2"
-           data-init-yjs-provider-token-expires-in-seconds-value="10"
-           data-init-yjs-provider-refresh-url-value="/documents/2/refresh_token"></div>
-    `);
-
-    ctx.container.querySelector('#pending-editor')!.remove();
-    await ctx.nextFrame();
-
-    resolveContext({ services: { pathHelperService: { loginPath: () => '/op/login' } } });
-    await ctx.nextFrame();
-
-    expect(open).not.toHaveBeenCalled();
-    expect(initialize).not.toHaveBeenCalled();
-  });
-
-  it('releases the first offline copy and refresh timer when a second session starts without a disconnect', async () => {
-    const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken')
-      .mockResolvedValue({ encrypted_token: 'refreshed-token', expires_in_seconds: 1000 });
-    const secondCache = { evict: vi.fn().mockResolvedValue(undefined), close: vi.fn() };
-    vi.spyOn(DocumentCache, 'open').mockResolvedValue(secondCache as unknown as DocumentCache);
-
-    LiveCollaborationManager.destroyIfOwner(provider);
-    ctx.getController<InitYjsProviderController>('init-yjs-provider').connect();
-    await ctx.nextFrame();
-
-    expect(cache.close).toHaveBeenCalledOnce();
-    expect(cache.evict).not.toHaveBeenCalled();
-    expect(secondCache.close).not.toHaveBeenCalled();
-
-    await vi.advanceTimersByTimeAsync(8000);
-
-    expect(fetchToken).toHaveBeenCalledOnce();
+      expect(fetchToken).toHaveBeenCalledOnce();
+    });
   });
 
   describe('when the user leaves the document', () => {
