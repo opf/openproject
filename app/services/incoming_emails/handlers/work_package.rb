@@ -188,7 +188,7 @@ module IncomingEmails::Handlers
     end
 
     def wp_category_ids_from_keywords(work_package)
-      Array(lookup_case_insensitive_key(work_package.project.categories, :category))
+      lookup_case_insensitive_key(work_package.project.categories, :category)
     end
 
     def wp_accountable_from_keywords(work_package)
