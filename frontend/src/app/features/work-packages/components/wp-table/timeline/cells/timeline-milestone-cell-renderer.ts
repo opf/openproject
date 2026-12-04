@@ -193,7 +193,7 @@ export class TimelineMilestoneCellRenderer extends TimelineCellRenderer {
 
     // Render the baseline marker even if the milestone currently has no date - it may still
     // have had one at the baseline timestamp, which should still be shown.
-    this.renderBaselineBar(renderInfo, element, date, date);
+    this.renderBaselineBar(renderInfo, element, date, date, date, date);
 
     // abort if no date
     if (Number.isNaN(date.valueOf())) {

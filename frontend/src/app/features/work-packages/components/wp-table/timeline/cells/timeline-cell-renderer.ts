@@ -309,6 +309,8 @@ export class TimelineCellRenderer {
 
     let start = moment(change.projectedResource.startDate);
     let due = moment(change.projectedResource.dueDate);
+    const rawStart = start.clone();
+    const rawDue = due.clone();
 
     if (Number.isNaN(start.valueOf()) && Number.isNaN(due.valueOf())) {
       element.style.visibility = 'hidden';
@@ -339,7 +341,7 @@ export class TimelineCellRenderer {
     this.checkForActiveSelectionMode(renderInfo, bar);
     this.checkForSpecialDisplaySituations(renderInfo, bar);
     this.applyTypeColor(renderInfo, bar);
-    this.renderBaselineBar(renderInfo, element, start, due);
+    this.renderBaselineBar(renderInfo, element, start, due, rawStart, rawDue);
 
     return true;
   }
@@ -645,7 +647,14 @@ export class TimelineCellRenderer {
    * baseline bar does not overlap with the current bar, a dotted line is drawn
    * connecting the two, bridging whichever gap lies between them.
    */
-  protected renderBaselineBar(renderInfo:RenderInfo, element:HTMLElement, currentStart:Moment, currentDue:Moment) {
+  protected renderBaselineBar(
+    renderInfo:RenderInfo,
+    element:HTMLElement,
+    currentStart:Moment,
+    currentDue:Moment,
+    rawCurrentStart:Moment,
+    rawCurrentDue:Moment,
+  ) {
     const row = element.parentElement!;
     // Grouped rows (e.g. milestones grouped by project) can hold more than one work
     // package's bar/marker, so an unscoped `.baseline-bar` lookup here would find and
@@ -664,7 +673,12 @@ export class TimelineCellRenderer {
       previousConnector.remove();
     }
 
-    if (!dates || (dates.start.isSame(currentStart, 'day') && dates.due.isSame(currentDue, 'day'))) {
+    // Compared against the raw current dates, not currentStart/currentDue - those may already
+    // carry a display fallback (e.g. today, for a start-only bar's fade-out), which would never
+    // compare equal to a missing baseline date and defeat this check for exactly those cases.
+    // moment's isSame() is false for two invalid dates, so "both missing" is checked explicitly.
+    const unchanged = (a:Moment, b:Moment) => (Number.isNaN(a.valueOf()) && Number.isNaN(b.valueOf())) || a.isSame(b, 'day');
+    if (!dates || (unchanged(dates.start, rawCurrentStart) && unchanged(dates.due, rawCurrentDue))) {
       return;
     }
 

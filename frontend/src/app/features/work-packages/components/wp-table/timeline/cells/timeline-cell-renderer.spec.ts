@@ -392,6 +392,33 @@ describe('TimelineCellRenderer', () => {
       expect(mount.side.querySelector('.baseline-connector')).toBeNull();
     });
 
+    it('draws no baseline bar for an unchanged start-only work package', () => {
+      activateBaseline();
+      // Nothing changed since the baseline, so both keys are absent - the current due date is
+      // also missing, same as at the baseline, but update() substitutes a "today" display
+      // fallback for the fade-out, which must not be mistaken for a real difference.
+      const renderInfo = baselineInfo({}, { dueDate: null });
+      const element = renderer.render(renderInfo);
+      mount.side.appendChild(element);
+
+      renderer.update(element, null, renderInfo);
+
+      expect(mount.side.querySelector('.baseline-bar')).toBeNull();
+      expect(mount.side.querySelector('.baseline-connector')).toBeNull();
+    });
+
+    it('draws no baseline bar for an unchanged finish-only work package', () => {
+      activateBaseline();
+      const renderInfo = baselineInfo({}, { startDate: null });
+      const element = renderer.render(renderInfo);
+      mount.side.appendChild(element);
+
+      renderer.update(element, null, renderInfo);
+
+      expect(mount.side.querySelector('.baseline-bar')).toBeNull();
+      expect(mount.side.querySelector('.baseline-connector')).toBeNull();
+    });
+
     it('draws no baseline bar when neither date is set, at the baseline nor now', () => {
       activateBaseline();
       const renderInfo = baselineInfo({}, { startDate: null, dueDate: null });
