@@ -67,6 +67,7 @@ import {
   registerWorkPackageDeselectAll,
   registerWorkPackageSelectAll,
 } from 'core-app/features/work-packages/routing/wp-view-base/event-handling/wp-selection-keyboard';
+import { OpWorkPackagesIconComponent } from '@openproject/octicons-angular';
 
 export type CardViewOrientation = 'horizontal'|'vertical';
 
@@ -89,6 +90,8 @@ export interface WorkPackageAddedResult {
   standalone: false,
 })
 export class WorkPackageCardViewComponent extends UntilDestroyedMixin implements OnInit, AfterViewInit, WorkPackageViewOutputs, OnDestroy {
+  protected readonly noResultsIcon = OpWorkPackagesIconComponent;
+
   readonly querySpace = inject(IsolatedQuerySpace);
   readonly states = inject(States);
   readonly injector = inject(Injector);
