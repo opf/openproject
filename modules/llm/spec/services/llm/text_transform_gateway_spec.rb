@@ -55,6 +55,12 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
     { status: 400, body: { error: { message:, type: "invalid_request_error" } }.to_json }
   end
 
+  def create_connection_defaulting_to(model_id)
+    create(:llm_connection, :with_models).tap do |connection|
+      connection.update!(default_chat_model: create(:llm_model, llm_connection: connection, external_id: model_id))
+    end
+  end
+
   def stream(&)
     gateway.stream(system: "Fix the grammar.", user: "Teh text", timeout: 30, &)
   end
@@ -82,7 +88,77 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
     end
   end
 
-  describe "#stream" do
+  describe "#thinking_options" do
+    it "is unavailable while no model can be resolved" do
+      expect(gateway.thinking_options.kind).to eq(:unavailable)
+    end
+
+    it "is a free text field for a model the registry does not know" do
+      create(:llm_connection, :with_models, default_chat_model_identifier: "qwen3.6-27b")
+
+      expect(gateway.thinking_options.kind).to eq(:free_text)
+    end
+
+    it "is a select with the levels of a model the registry knows" do
+      create_connection_defaulting_to("gpt-5.1")
+
+      options = gateway.thinking_options
+
+      expect(options.kind).to eq(:select)
+      expect(options.choices).to start_with("", "low")
+    end
+  end
+
+  describe "#check_thinking" do
+    let!(:connection) { create(:llm_connection, :with_models, default_chat_model_identifier: "qwen3.6-27b") }
+
+    it "accepts a blank value without a request" do
+      expect(gateway.check_thinking("")).to be_accepted
+      expect(WebMock).not_to have_requested(:post, completions)
+    end
+
+    it "accepts a value the server takes" do
+      stub_request(:post, completions).to_return(status: 200, headers: { "Content-Type" => "application/json" },
+                                                 body: { choices: [{ message: { role: "assistant", content: "OK" } }] }.to_json)
+
+      expect(gateway.check_thinking("low")).to be_accepted
+    end
+
+    context "with a model the registry knows" do
+      let!(:connection) { create_connection_defaulting_to("gpt-5.1") }
+
+      it "accepts a level the model offers without a request" do
+        expect(gateway.check_thinking("low")).to be_accepted
+        expect(WebMock).not_to have_requested(:post, completions)
+      end
+
+      it "rejects a value the model does not offer" do
+        expect(gateway.check_thinking("bogus")).to be_rejected
+      end
+    end
+
+    context "with a model that cannot think" do
+      let!(:connection) { create_connection_defaulting_to("gpt-4.1") }
+
+      it "rejects a value" do
+        expect(gateway.check_thinking("low")).to be_rejected
+      end
+    end
+
+    it "rejects a value the server refuses" do
+      stub_request(:post, completions).to_return(bad_request("Unsupported value: 'reasoning_effort' does not support 'bogus'."))
+
+      expect(gateway.check_thinking("bogus")).to be_rejected
+    end
+
+    it "is inconclusive when the server does not answer" do
+      stub_request(:post, completions).to_timeout
+
+      expect(gateway.check_thinking("low").state).to eq(:inconclusive)
+    end
+  end
+
+  describe "#stream", with_settings: { ai_text_assistant_thinking: "none" } do
     let!(:connection) { create(:llm_connection, :with_models, default_chat_model_identifier: "qwen3.6-27b") }
 
     it "gives the session the run's budget as timeout and forbids retries" do
@@ -144,7 +220,7 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
       end)
     end
 
-    it "asks the model not to reason before answering" do
+    it "sends the thinking setting as the reasoning effort to a model the registry does not know" do
       stub_stream("ok")
 
       stream { nil }
@@ -154,7 +230,62 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
       end)
     end
 
+    context "when the thinking setting is blank", with_settings: { ai_text_assistant_thinking: "" } do
+      it "sends no reasoning effort to a model the registry does not know" do
+        stub_stream("ok")
+
+        stream { nil }
+
+        expect(WebMock).to(have_requested(:post, completions).with do |request|
+          !JSON.parse(request.body).key?("reasoning_effort")
+        end)
+      end
+
+      context "with a model whose thinking the registry can turn off" do
+        let!(:connection) { create_connection_defaulting_to("gpt-5.1") }
+
+        it "turns thinking off" do
+          stub_stream("ok")
+
+          stream { nil }
+
+          expect(WebMock).to(have_requested(:post, completions).with do |request|
+            JSON.parse(request.body)["reasoning_effort"] == "none"
+          end)
+        end
+      end
+    end
+
+    context "with a model that cannot think", with_settings: { ai_text_assistant_thinking: "low" } do
+      let!(:connection) { create_connection_defaulting_to("gpt-4.1") }
+
+      it "sends no reasoning effort" do
+        stub_stream("ok")
+
+        stream { nil }
+
+        expect(WebMock).to(have_requested(:post, completions).with do |request|
+          !JSON.parse(request.body).key?("reasoning_effort")
+        end)
+      end
+    end
+
+    context "with a model the registry knows and a level it allows", with_settings: { ai_text_assistant_thinking: "low" } do
+      let!(:connection) { create_connection_defaulting_to("gpt-5.1") }
+
+      it "sends the level" do
+        stub_stream("ok")
+
+        stream { nil }
+
+        expect(WebMock).to(have_requested(:post, completions).with do |request|
+          JSON.parse(request.body)["reasoning_effort"] == "low"
+        end)
+      end
+    end
+
     ["Unsupported parameter: 'reasoning_effort' is not supported with this model.",
+     "Unsupported value for output_config.effort.",
      "Argument not supported on this model: reasoningEffort",
      "Reasoning is mandatory for this endpoint and cannot be disabled."].each do |message|
       it "retries once without the reasoning setting when the server answers #{message.inspect}" do
