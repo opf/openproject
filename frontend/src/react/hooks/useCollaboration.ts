@@ -116,6 +116,22 @@ function useProviderAuthError(onAuthError:(kind:ProviderAuthErrorKind) => void) 
   }, [onAuthError]);
 }
 
+// A page restored from the back/forward cache is replaced by a fresh render, so edits typed before that would be lost.
+function usePageRestored() {
+  const [restored, setRestored] = useState(false);
+
+  useEffect(() => {
+    const onPageShow = (event:PageTransitionEvent) => {
+      if (event.persisted) setRestored(true);
+    };
+
+    window.addEventListener('pageshow', onPageShow);
+    return () => window.removeEventListener('pageshow', onPageShow);
+  }, []);
+
+  return restored;
+}
+
 type Refusal = Extract<ProviderAuthErrorKind, 'access_denied' | 'session_ended'>;
 
 /** A fresh Y.Doc encodes to a single byte; anything more is content from the local cache or an earlier sync. */
@@ -148,6 +164,7 @@ function useCollaboration(provider:HocuspocusProvider) {
   const disconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const verifiedRef = useRef<boolean | null>(null);
   const refusedRef = useRef(false);
+  const pageRestored = usePageRestored();
 
   verifiedRef.current ??= hasVerifiedContent(provider);
 
@@ -215,7 +232,7 @@ function useCollaboration(provider:HocuspocusProvider) {
   const blockingOffline = offlineMode && (!verifiedRef.current || refusal !== null);
   const sessionEnded = refusal === 'session_ended';
 
-  return { isLoading, offlineMode, blockingOffline, sessionEnded } as const;
+  return { isLoading: isLoading || pageRestored, offlineMode, blockingOffline, sessionEnded } as const;
 }
 
 export { useCollaboration };

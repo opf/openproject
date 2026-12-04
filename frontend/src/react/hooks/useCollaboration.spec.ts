@@ -193,6 +193,29 @@ describe('useCollaboration', () => {
     expect(result.current.sessionEnded).toBe(false);
   });
 
+  it('reports loading when the page is restored from the back/forward cache after the provider synced', () => {
+    const { result } = render();
+
+    act(() => provider.emit('synced'));
+
+    expect(result.current.isLoading).toBe(false);
+
+    act(() => { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+
+    expect(result.current.isLoading).toBe(true);
+  });
+
+  it('keeps reporting loading after a restore when the provider disconnects and syncs again', () => {
+    const { result } = render();
+
+    act(() => provider.emit('synced'));
+    act(() => { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+    act(() => provider.emit('disconnect'));
+    act(() => provider.emit('synced'));
+
+    expect(result.current.isLoading).toBe(true);
+  });
+
   it('goes soft offline at once on a non-terminal auth error and recovers on sync', () => {
     const { result } = render();
 

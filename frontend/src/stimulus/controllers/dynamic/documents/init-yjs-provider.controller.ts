@@ -106,8 +106,8 @@ export default class extends Controller {
     }
   }
 
-  private readonly onPageHide = (event:PageTransitionEvent):void => {
-    if (!event.persisted) this.deleteCacheWhenFullySynced();
+  private readonly onPageHide = ():void => {
+    this.deleteCacheWhenFullySynced();
   };
 
   private deleteCacheWhenFullySynced():void {

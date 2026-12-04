@@ -246,12 +246,12 @@ describe('InitYjsProviderController token denial', () => {
       expect(cache.evictNow).toHaveBeenCalledOnce();
     });
 
-    it('keeps the offline copy when the page is put into the back/forward cache', () => {
+    it('deletes the offline copy when the page is put into the back/forward cache with every edit sent', () => {
       markSynced();
 
       hidePage(true);
 
-      expect(cache.evictNow).not.toHaveBeenCalled();
+      expect(cache.evictNow).toHaveBeenCalledOnce();
     });
 
     it('deletes the offline copy once when the page is closed and the controller then disconnects', async () => {
