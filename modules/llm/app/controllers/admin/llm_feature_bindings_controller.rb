@@ -62,7 +62,7 @@ module Admin
       return render_errors(feature, binding, errors) if errors.any?
 
       confirm_assignment(feature, verdict)
-      redirect_to llm_feature_bindings_path, status: :see_other
+      redirect_to return_path, status: :see_other
     rescue OpenProject::Llm::UnknownFeature
       render_404
     end
@@ -80,6 +80,12 @@ module Admin
     end
 
     private
+
+    def return_path
+      return admin_text_actions_path if text_assistant_page?
+
+      llm_feature_bindings_path
+    end
 
     def set_connection
       @connection = LlmConnection.current
@@ -165,16 +171,19 @@ module Admin
       respond_with_turbo_streams(status: :unprocessable_content) do |format|
         format.html do
           flash[:error] = (binding.errors.full_messages + settings_errors.values).join(" ")
-          redirect_to llm_feature_bindings_path, status: :see_other
+          redirect_to return_path, status: :see_other
         end
       end
     end
 
     def form_component(feature, binding, settings_errors = {})
-      LlmConnections::FeatureBindingFormComponent.new(feature:, connection: @connection, binding:, settings_errors:,
-                                                      submitted_settings: submitted_settings(feature),
-                                                      picked_provider_id: params.dig(:llm_feature_binding, :provider_id))
+      component = text_assistant_page? ? LlmConnections::TextAssistantDetailsComponent : LlmConnections::FeatureBindingFormComponent
+      component.new(feature:, connection: @connection, binding:, settings_errors:,
+                    submitted_settings: submitted_settings(feature),
+                    picked_provider_id: params.dig(:llm_feature_binding, :provider_id))
     end
+
+    def text_assistant_page? = params[:return_to] == LlmConnections::TextAssistantDetailsComponent::RETURN_TO
 
     # The probe may just have proven the chosen model cannot do what the feature
     # requires; confirming that save would report a working configuration that

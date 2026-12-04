@@ -145,7 +145,7 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
          with_flag: { llm_connection: true, ai_text_actions: false } do
         get llm_feature_bindings_path
 
-        expect(page).to have_text("Runs the text actions users apply to work package descriptions")
+        expect(page).to have_text("Runs the text actions on work package descriptions")
         expect(page).to have_no_link("text actions")
       end
 
@@ -173,7 +173,7 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
 
         get llm_feature_bindings_path
 
-        expect(response.body).to include("Use the default (Qwen 3.6 @ #{provider.title})")
+        expect(response.body).to include("Default model (Qwen 3.6 @ #{provider.title})")
       end
     end
   end
