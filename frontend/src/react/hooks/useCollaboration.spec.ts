@@ -86,126 +86,132 @@ describe('useCollaboration', () => {
     vi.useRealTimers();
   });
 
-  it('keeps an empty but synced document editable (soft offline) after a disconnect', () => {
-    const { result } = render();
+  describe('when the provider disconnects', () => {
+    it('keeps an empty but synced document editable (soft offline)', () => {
+      const { result } = render();
 
-    act(() => provider.emit('synced'));
-    act(() => provider.emit('disconnect'));
+      act(() => provider.emit('synced'));
+      act(() => provider.emit('disconnect'));
 
-    expect(result.current.isLoading).toBe(false);
-    expect(result.current.offlineMode).toBe(false);
+      expect(result.current.isLoading).toBe(false);
+      expect(result.current.offlineMode).toBe(false);
 
-    act(() => { vi.advanceTimersByTime(4_999); });
+      act(() => { vi.advanceTimersByTime(4_999); });
 
-    expect(result.current.offlineMode).toBe(false);
+      expect(result.current.offlineMode).toBe(false);
 
-    act(() => { vi.advanceTimersByTime(1); });
+      act(() => { vi.advanceTimersByTime(1); });
 
-    expect(result.current.offlineMode).toBe(true);
-    expect(result.current.blockingOffline).toBe(false);
-    expect(result.current.isLoading).toBe(false);
+      expect(result.current.offlineMode).toBe(true);
+      expect(result.current.blockingOffline).toBe(false);
+      expect(result.current.isLoading).toBe(false);
+    });
+
+    it('keeps loading while unverified, then blocks at the initial timeout', () => {
+      const { result } = render();
+
+      act(() => { vi.advanceTimersByTime(2_000); });
+      act(() => provider.emit('disconnect'));
+
+      expect(result.current.isLoading).toBe(true);
+
+      act(() => { vi.advanceTimersByTime(2_999); });
+
+      expect(result.current.isLoading).toBe(true);
+      expect(result.current.offlineMode).toBe(false);
+
+      act(() => { vi.advanceTimersByTime(1); });
+
+      expect(result.current.isLoading).toBe(false);
+      expect(result.current.offlineMode).toBe(true);
+      expect(result.current.blockingOffline).toBe(true);
+    });
+
+    it('is soft offline after the initial timeout when the document was loaded from the cache', () => {
+      provider.document.getText('cached').insert(0, 'cached content');
+
+      const { result } = render();
+
+      expect(result.current.isLoading).toBe(true);
+
+      act(() => { vi.advanceTimersByTime(5_000); });
+
+      expect(result.current.isLoading).toBe(false);
+      expect(result.current.offlineMode).toBe(true);
+      expect(result.current.blockingOffline).toBe(false);
+    });
   });
 
-  it('keeps loading after a disconnect while unverified, then blocks at the initial timeout', () => {
-    const { result } = render();
+  describe('when the web server refuses the token', () => {
+    it('blocks permanently on access denial, even after a later sync', () => {
+      const { result } = render();
 
-    act(() => { vi.advanceTimersByTime(2_000); });
-    act(() => provider.emit('disconnect'));
+      act(() => provider.emit('synced'));
+      act(() => dispatchAuthError('access_denied'));
 
-    expect(result.current.isLoading).toBe(true);
+      expect(result.current.blockingOffline).toBe(true);
 
-    act(() => { vi.advanceTimersByTime(2_999); });
+      act(() => provider.emit('disconnect'));
+      act(() => provider.emit('synced'));
 
-    expect(result.current.isLoading).toBe(true);
-    expect(result.current.offlineMode).toBe(false);
+      expect(result.current.blockingOffline).toBe(true);
+      expect(result.current.offlineMode).toBe(true);
+    });
 
-    act(() => { vi.advanceTimersByTime(1); });
+    it('blocks permanently when the session has ended, even after a later sync', () => {
+      const { result } = render();
 
-    expect(result.current.isLoading).toBe(false);
-    expect(result.current.offlineMode).toBe(true);
-    expect(result.current.blockingOffline).toBe(true);
+      act(() => provider.emit('synced'));
+      act(() => dispatchAuthError('session_ended'));
+
+      expect(result.current.blockingOffline).toBe(true);
+      expect(result.current.sessionEnded).toBe(true);
+
+      act(() => provider.emit('disconnect'));
+      act(() => provider.emit('synced'));
+      act(() => { vi.advanceTimersByTime(5_000); });
+
+      expect(result.current.blockingOffline).toBe(true);
+      expect(result.current.sessionEnded).toBe(true);
+      expect(result.current.offlineMode).toBe(true);
+    });
+
+    it('keeps reporting an ended session when access is denied afterwards', () => {
+      const { result } = render();
+
+      act(() => provider.emit('synced'));
+      act(() => dispatchAuthError('session_ended'));
+      act(() => dispatchAuthError('access_denied'));
+
+      expect(result.current.sessionEnded).toBe(true);
+    });
+
+    it('does not report an ended session when access is denied', () => {
+      const { result } = render();
+
+      act(() => provider.emit('synced'));
+      act(() => dispatchAuthError('access_denied'));
+
+      expect(result.current.blockingOffline).toBe(true);
+      expect(result.current.sessionEnded).toBe(false);
+    });
   });
 
-  it('is soft offline after the initial timeout when the document was loaded from the cache', () => {
-    provider.document.getText('cached').insert(0, 'cached content');
+  describe('on any other auth error', () => {
+    it('goes soft offline at once and recovers on sync', () => {
+      const { result } = render();
 
-    const { result } = render();
+      act(() => provider.emit('synced'));
+      act(() => dispatchAuthError('token_refresh'));
 
-    expect(result.current.isLoading).toBe(true);
+      expect(result.current.offlineMode).toBe(true);
+      expect(result.current.blockingOffline).toBe(false);
 
-    act(() => { vi.advanceTimersByTime(5_000); });
+      act(() => provider.emit('disconnect'));
+      act(() => provider.emit('synced'));
 
-    expect(result.current.isLoading).toBe(false);
-    expect(result.current.offlineMode).toBe(true);
-    expect(result.current.blockingOffline).toBe(false);
-  });
-
-  it('blocks permanently on access denial, even after a later sync', () => {
-    const { result } = render();
-
-    act(() => provider.emit('synced'));
-    act(() => dispatchAuthError('access_denied'));
-
-    expect(result.current.blockingOffline).toBe(true);
-
-    act(() => provider.emit('disconnect'));
-    act(() => provider.emit('synced'));
-
-    expect(result.current.blockingOffline).toBe(true);
-    expect(result.current.offlineMode).toBe(true);
-  });
-
-  it('blocks permanently when the session has ended, even after a later sync', () => {
-    const { result } = render();
-
-    act(() => provider.emit('synced'));
-    act(() => dispatchAuthError('session_ended'));
-
-    expect(result.current.blockingOffline).toBe(true);
-    expect(result.current.sessionEnded).toBe(true);
-
-    act(() => provider.emit('disconnect'));
-    act(() => provider.emit('synced'));
-    act(() => { vi.advanceTimersByTime(5_000); });
-
-    expect(result.current.blockingOffline).toBe(true);
-    expect(result.current.sessionEnded).toBe(true);
-    expect(result.current.offlineMode).toBe(true);
-  });
-
-  it('keeps reporting an ended session when access is denied afterwards', () => {
-    const { result } = render();
-
-    act(() => provider.emit('synced'));
-    act(() => dispatchAuthError('session_ended'));
-    act(() => dispatchAuthError('access_denied'));
-
-    expect(result.current.sessionEnded).toBe(true);
-  });
-
-  it('does not report an ended session when access is denied', () => {
-    const { result } = render();
-
-    act(() => provider.emit('synced'));
-    act(() => dispatchAuthError('access_denied'));
-
-    expect(result.current.blockingOffline).toBe(true);
-    expect(result.current.sessionEnded).toBe(false);
-  });
-
-  it('goes soft offline at once on a non-terminal auth error and recovers on sync', () => {
-    const { result } = render();
-
-    act(() => provider.emit('synced'));
-    act(() => dispatchAuthError('token_refresh'));
-
-    expect(result.current.offlineMode).toBe(true);
-    expect(result.current.blockingOffline).toBe(false);
-
-    act(() => provider.emit('disconnect'));
-    act(() => provider.emit('synced'));
-
-    expect(result.current.offlineMode).toBe(false);
-    expect(result.current.blockingOffline).toBe(false);
+      expect(result.current.offlineMode).toBe(false);
+      expect(result.current.blockingOffline).toBe(false);
+    });
   });
 });

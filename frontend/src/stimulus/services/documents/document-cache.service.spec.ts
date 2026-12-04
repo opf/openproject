@@ -122,99 +122,103 @@ describe('document cache', () => {
     expect(await cachedDatabaseNames()).toHaveLength(0);
   });
 
-  it('keeps other update listeners running when another handle evicts the database', async () => {
-    const evictingCache = await track(new Y.Doc());
-    const second = new Y.Doc();
-    await track(second);
-    const listener = vi.fn();
-    second.on('update', listener);
-
-    await evictingCache.evict();
-
-    expect(() => second.getText('t').insert(0, 'after eviction')).not.toThrow();
-    expect(listener).toHaveBeenCalledTimes(1);
-  });
-
-  it('keeps other update listeners running when the browser closes the connection', async () => {
-    const doc = new Y.Doc();
-    const cache = await track(doc);
-    const listener = vi.fn();
-    doc.on('update', listener);
-
-    (cache as unknown as { persistence:{ db:IDBDatabase } }).persistence.db.close();
-
-    expect(() => doc.getText('t').insert(0, 'first')).not.toThrow();
-    expect(() => doc.getText('t').insert(0, 'second')).not.toThrow();
-    expect(listener).toHaveBeenCalledTimes(2);
-  });
-
-  it('stops saving, but keeps the doc updating, once a write to the database fails', async () => {
-    const doc = new Y.Doc();
-    const cache = await track(doc);
-    const { db } = (cache as unknown as { persistence:{ db:IDBDatabase } }).persistence;
-    const listener = vi.fn();
-    doc.on('update', listener);
-    doc.getText('t').insert(0, 'saved');
-
-    const aborted = new Promise((resolve) => db.addEventListener('abort', resolve, { once: true }));
-    db.transaction('updates', 'readwrite').abort();
-    await aborted;
-    const storedBefore = await storedUpdateCount(`${dbPrefix}7:${documentName}`);
-
-    expect(() => doc.getText('t').insert(0, 'not saved')).not.toThrow();
-
-    expect(listener).toHaveBeenCalledTimes(2);
-    expect(await storedUpdateCount(`${dbPrefix}7:${documentName}`)).toBe(storedBefore);
-  });
-
-  it('leaves nothing attached to the doc when the open times out', async () => {
-    const realOpen = indexedDB.open.bind(indexedDB);
-    const hung = {} as IDBOpenDBRequest;
-    vi.spyOn(indexedDB, 'open').mockImplementation(() => hung);
-    const doc = new Y.Doc();
-
-    const cache = await DocumentCache.open(documentName, doc, { timeoutMs: 20 });
-    expect(cache).toBeNull();
-
-    const lateOpen = realOpen(`${dbPrefix}7:${documentName}`);
-    lateOpen.onupgradeneeded = (event) => hung.onupgradeneeded?.call(lateOpen, event);
-    await new Promise<void>((resolve) => {
-      lateOpen.onsuccess = (event) => {
-        hung.onsuccess?.call(lateOpen, event);
-        resolve();
-      };
-    });
-
-    doc.getText('t').insert(0, 'still usable');
-    expect(textOf(doc)).toBe('still usable');
-    vi.restoreAllMocks();
-    expect(await storedUpdateCount(`${dbPrefix}7:${documentName}`)).toBe(0);
-  });
-
-  it('resolves to no cache promptly when the open fails', async () => {
-    // The library leaves its own open chain unhandled when the open fails.
-    const ignoreRejection = (event:PromiseRejectionEvent) => event.preventDefault();
-    window.addEventListener('unhandledrejection', ignoreRejection);
-    onTestFinished(() => window.removeEventListener('unhandledrejection', ignoreRejection));
-    vi.spyOn(indexedDB, 'open').mockImplementation(() => {
-      const request = {} as IDBOpenDBRequest;
-      setTimeout(() => request.onerror?.call(request, { target: { error: new Error('blocked') } } as unknown as Event));
-      return request;
-    });
-    const doc = new Y.Doc();
-    const startedAt = performance.now();
-
-    const cache = await DocumentCache.open(documentName, doc, { timeoutMs: 5000 });
-
-    expect(cache).toBeNull();
-    expect(performance.now() - startedAt).toBeLessThan(1000);
-    expect(() => doc.getText('t').insert(0, 'still usable')).not.toThrow();
-  });
-
   it('does not cache for a logged-out user', async () => {
     setCurrentUser('2', false);
     expect(await DocumentCache.open(documentName, new Y.Doc())).toBeNull();
     expect(await cachedDatabaseNames()).toHaveLength(0);
+  });
+
+  describe('when the database stops being usable', () => {
+    it('keeps other update listeners running when another handle evicts the database', async () => {
+      const evictingCache = await track(new Y.Doc());
+      const second = new Y.Doc();
+      await track(second);
+      const listener = vi.fn();
+      second.on('update', listener);
+
+      await evictingCache.evict();
+
+      expect(() => second.getText('t').insert(0, 'after eviction')).not.toThrow();
+      expect(listener).toHaveBeenCalledTimes(1);
+    });
+
+    it('keeps other update listeners running when the browser closes the connection', async () => {
+      const doc = new Y.Doc();
+      const cache = await track(doc);
+      const listener = vi.fn();
+      doc.on('update', listener);
+
+      (cache as unknown as { persistence:{ db:IDBDatabase } }).persistence.db.close();
+
+      expect(() => doc.getText('t').insert(0, 'first')).not.toThrow();
+      expect(() => doc.getText('t').insert(0, 'second')).not.toThrow();
+      expect(listener).toHaveBeenCalledTimes(2);
+    });
+
+    it('stops saving, but keeps the doc updating, once a write to the database fails', async () => {
+      const doc = new Y.Doc();
+      const cache = await track(doc);
+      const { db } = (cache as unknown as { persistence:{ db:IDBDatabase } }).persistence;
+      const listener = vi.fn();
+      doc.on('update', listener);
+      doc.getText('t').insert(0, 'saved');
+
+      const aborted = new Promise((resolve) => db.addEventListener('abort', resolve, { once: true }));
+      db.transaction('updates', 'readwrite').abort();
+      await aborted;
+      const storedBefore = await storedUpdateCount(`${dbPrefix}7:${documentName}`);
+
+      expect(() => doc.getText('t').insert(0, 'not saved')).not.toThrow();
+
+      expect(listener).toHaveBeenCalledTimes(2);
+      expect(await storedUpdateCount(`${dbPrefix}7:${documentName}`)).toBe(storedBefore);
+    });
+  });
+
+  describe('when the database cannot be opened', () => {
+    it('leaves nothing attached to the doc when the open times out', async () => {
+      const realOpen = indexedDB.open.bind(indexedDB);
+      const hung = {} as IDBOpenDBRequest;
+      vi.spyOn(indexedDB, 'open').mockImplementation(() => hung);
+      const doc = new Y.Doc();
+
+      const cache = await DocumentCache.open(documentName, doc, { timeoutMs: 20 });
+      expect(cache).toBeNull();
+
+      const lateOpen = realOpen(`${dbPrefix}7:${documentName}`);
+      lateOpen.onupgradeneeded = (event) => hung.onupgradeneeded?.call(lateOpen, event);
+      await new Promise<void>((resolve) => {
+        lateOpen.onsuccess = (event) => {
+          hung.onsuccess?.call(lateOpen, event);
+          resolve();
+        };
+      });
+
+      doc.getText('t').insert(0, 'still usable');
+      expect(textOf(doc)).toBe('still usable');
+      vi.restoreAllMocks();
+      expect(await storedUpdateCount(`${dbPrefix}7:${documentName}`)).toBe(0);
+    });
+
+    it('resolves to no cache promptly when the open fails', async () => {
+      // The library leaves its own open chain unhandled when the open fails.
+      const ignoreRejection = (event:PromiseRejectionEvent) => event.preventDefault();
+      window.addEventListener('unhandledrejection', ignoreRejection);
+      onTestFinished(() => window.removeEventListener('unhandledrejection', ignoreRejection));
+      vi.spyOn(indexedDB, 'open').mockImplementation(() => {
+        const request = {} as IDBOpenDBRequest;
+        setTimeout(() => request.onerror?.call(request, { target: { error: new Error('blocked') } } as unknown as Event));
+        return request;
+      });
+      const doc = new Y.Doc();
+      const startedAt = performance.now();
+
+      const cache = await DocumentCache.open(documentName, doc, { timeoutMs: 5000 });
+
+      expect(cache).toBeNull();
+      expect(performance.now() - startedAt).toBeLessThan(1000);
+      expect(() => doc.getText('t').insert(0, 'still usable')).not.toThrow();
+    });
   });
 
   describe('when a stale copy meets a document that changed on the server', () => {
