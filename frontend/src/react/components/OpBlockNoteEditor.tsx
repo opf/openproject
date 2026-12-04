@@ -45,7 +45,6 @@ import {
   openProjectWorkPackageAttributeInlineSpec,
   openProjectWorkPackageAttributeBlockSpec,
   getOpenProjectSlashMenuItems,
-  OpenProjectFormattingToolbar,
   OpenProjectHashMenu,
 } from '@openproject/blocknote-extensions';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
@@ -54,6 +53,7 @@ import { useBlockNoteAttachments } from '../hooks/useBlockNoteAttachments';
 import { useBlockNoteLocale } from '../hooks/useBlockNoteLocale';
 import { useOpTheme } from '../hooks/useOpTheme';
 import { tableBlockSpec } from '../blocks/table';
+import { OpFormattingToolbar } from './OpFormattingToolbar';
 
 // Mantine >= 9.3 locks a popover's first placement and falls back to it when neither side fits,
 // so on mobile the block type menu opens behind the virtual keyboard (COMMS-1102).
@@ -188,7 +188,7 @@ export function OpBlockNoteEditor({
         editable={!readOnly}
         className={'block-note-editor-container'}
       >
-        <OpenProjectFormattingToolbar />
+        <OpFormattingToolbar />
         <SuggestionMenuController
           triggerCharacter="/"
           getItems={async (query:string) => Promise.resolve(filterSuggestionItems(getCustomSlashMenuItems(editor), query))}
