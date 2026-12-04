@@ -29,7 +29,7 @@
 
 require "spec_helper"
 require Rails.root.join("db/migrate/20260708203257_remove_uniqueness_for_active_sprints")
-require Rails.root.join("modules/backlogs/db/migrate/20261002090000_remove_status_from_sprints")
+require Rails.root.join("modules/backlogs/db/migrate/20261204160209_remove_status_from_sprints")
 
 RSpec.describe RemoveUniquenessForActiveSprints, type: :model do
   # In this test: RemoveStatusFromSprints has already run.

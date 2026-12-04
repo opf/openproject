@@ -29,7 +29,7 @@
 #++
 
 require "spec_helper"
-require Rails.root.join("modules/backlogs/db/migrate/20261002090000_remove_status_from_sprints")
+require Rails.root.join("modules/backlogs/db/migrate/20261204160209_remove_status_from_sprints")
 
 RSpec.describe RemoveStatusFromSprints, type: :model do
   subject(:migrate) do

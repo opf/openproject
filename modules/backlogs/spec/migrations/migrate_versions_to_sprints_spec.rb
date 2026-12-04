@@ -30,7 +30,7 @@
 require "spec_helper"
 require Rails.root.join("modules/backlogs/db/migrate/20260313164539_migrate_versions_to_sprints")
 require Rails.root.join("modules/backlogs/db/migrate/20260420160236_remove_version_settings")
-require Rails.root.join("modules/backlogs/db/migrate/20261002090000_remove_status_from_sprints")
+require Rails.root.join("modules/backlogs/db/migrate/20261204160209_remove_status_from_sprints")
 
 RSpec.describe MigrateVersionsToSprints, type: :model do
   subject(:migrate) { ActiveRecord::Migration.suppress_messages { described_class.migrate(:up) } }
