@@ -429,4 +429,73 @@ RSpec.describe Llm::Validators::ConnectionValidator, :llm_server_helpers, :webmo
       end
     end
   end
+
+  describe "the settings of the text assistant", with_flag: { llm_connection: true, ai_text_actions: true } do
+    let(:model_id) { "gpt-5.1" }
+    let(:result) { result_for(:features, :text_assistant_settings) }
+
+    before do
+      mock_llm_models_response(base_url)
+      connection.update!(default_chat_model: create(:llm_model, inference_provider: provider, external_id: model_id))
+    end
+
+    context "when the stored values fit", with_settings: { ai_text_assistant_thinking: "low" } do
+      it "passes" do
+        expect(result.state).to eq(:success)
+      end
+    end
+
+    context "when the model does not offer the thinking effort", with_settings: { ai_text_assistant_thinking: "bogus" } do
+      it "warns and names the setting and the model" do
+        expect(result).to have_attributes(state: :warning, code: :text_assistant_settings_unfit)
+        expect(I18n.t("llm.health_checks.errors.#{result.code}", **result.context.symbolize_keys))
+          .to include(model_id, I18n.t(:setting_ai_text_assistant_thinking))
+      end
+    end
+
+    context "when the model takes no custom temperature", with_settings: { ai_text_assistant_temperature: "0.4" } do
+      let(:model_id) { "gpt-5" }
+
+      it "names the default temperature and the actions with one" do
+        create(:ai_text_action, label: "Shorten", temperature: 0.2)
+
+        expect(result.context.symbolize_keys[:settings])
+          .to include(I18n.t(:setting_ai_text_assistant_temperature), "Shorten")
+      end
+    end
+
+    context "when the model refuses a temperature while it thinks",
+            with_settings: { ai_text_assistant_thinking: "low", ai_text_assistant_temperature: "0.4" } do
+      it "names the temperatures a request leaves out" do
+        create(:ai_text_action, label: "Shorten", temperature: 0.2)
+
+        expect(result).to have_attributes(state: :warning, code: :text_assistant_temperature_unused)
+        expect(I18n.t("llm.health_checks.errors.#{result.code}", **result.context.symbolize_keys))
+          .to include(model_id, I18n.t(:setting_ai_text_assistant_temperature), "Shorten")
+      end
+    end
+
+    context "with a model nothing is known about and thinking set to none",
+            with_settings: { ai_text_assistant_thinking: "none" } do
+      let(:model_id) { "my-finetune-v3" }
+
+      it "skips the check, as the value is sent and only a request could judge it" do
+        expect(result.state).to eq(:skipped)
+      end
+    end
+
+    context "with a model nothing is known about", with_settings: { ai_text_assistant_temperature: "0.4" } do
+      let(:model_id) { "my-finetune-v3" }
+
+      it "skips the check, as only a request could judge the value" do
+        expect(result.state).to eq(:skipped)
+      end
+    end
+
+    context "with the text actions switched off", with_flag: { llm_connection: true, ai_text_actions: false } do
+      it "leaves the check out" do
+        expect(result).to be_nil
+      end
+    end
+  end
 end

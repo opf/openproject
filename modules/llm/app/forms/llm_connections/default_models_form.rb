@@ -84,7 +84,7 @@ module LlmConnections
       choice_autocompleter(form,
                            name: :default_chat_model_id,
                            label: LlmConnection.human_attribute_name(:default_chat_model_id),
-                           caption: I18n.t("admin.llm_models.defaults.chat_caption"),
+                           caption: chat_caption,
                            options: chat_model_options.map { |llm_model| [llm_model.name, llm_model] },
                            selected: chat_choice.model,
                            blank_label: none_label,
@@ -116,6 +116,13 @@ module LlmConnections
 
     def embedding_features?
       OpenProject::Llm::Features.for_kind(:embedding).any?
+    end
+
+    def chat_caption
+      return I18n.t("admin.llm_models.defaults.chat_caption") unless OpenProject::FeatureDecisions.ai_text_actions_active?
+
+      link_translate("admin.llm_models.defaults.chat_caption_with_text_assistant",
+                     links: { text_assistant_url: url_helpers.admin_text_actions_path })
     end
 
     # Only models actually known to embed. Offering one on the grounds that
