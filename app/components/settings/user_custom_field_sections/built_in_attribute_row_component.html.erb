@@ -25,13 +25,9 @@
             scheme: :invisible
           )
           with_move_items(menu)
-          move_to_section_items(menu)
+          move_to_section_item(menu, key: @attribute_key)
         end
       end
     end
   %>
-
-  <% if @other_sections.any? %>
-    <%= move_to_section_form(@attribute_key) %>
-  <% end %>
 <% end %>

@@ -74,7 +74,7 @@
               render(
                 Settings::UserCustomFieldSections::BuiltInAttributeRowComponent.new(
                   attribute_key: key,
-                  other_sections: @other_sections
+                  many_sections: @many_sections
                 )
               )
             end
@@ -83,7 +83,7 @@
               render(
                 custom_field_row_component_class.new(
                   user_custom_field: cf,
-                  other_sections: @other_sections
+                  many_sections: @many_sections
                 )
               )
             end

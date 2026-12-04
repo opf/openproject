@@ -7257,7 +7257,7 @@ en:
         label_built_in_attribute_actions: "Built-in attribute actions"
       custom_field_row_component:
         label_user_custom_field_actions: "User attribute actions"
-      label_move_to_section: "Move to %{name}"
+      label_open_move_to_section_dialog: "Move to section…"
       move_to_section_dialog_component:
         description_html: "Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section."
         title: "Move to section"

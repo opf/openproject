@@ -37,15 +37,11 @@
           edit_action_item(menu)
           menu.with_divider(data: { sortable_lists__item_target: "moveDivider" })
           with_move_items(menu)
-          move_to_section_items(menu)
+          move_to_section_item(menu, key: @user_custom_field.id.to_s)
           menu.with_divider
           delete_action_item(menu)
         end
       end
     end
   %>
-
-  <% if @other_sections.any? %>
-    <%= move_to_section_form(@user_custom_field.id.to_s) %>
-  <% end %>
 <% end %>
