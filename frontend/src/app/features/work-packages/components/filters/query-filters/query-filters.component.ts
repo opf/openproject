@@ -40,6 +40,7 @@ import { WorkPackageViewBaselineService } from 'core-app/features/work-packages/
 import { combineLatestWith } from 'rxjs';
 import { repositionDropdownBugfix } from 'core-app/shared/components/autocompleter/op-autocompleter/autocompleter.helper';
 import { AlternativeSearchService } from 'core-app/shared/components/work-packages/alternative-search.service';
+import { XIconComponent } from '@openproject/octicons-angular';
 
 const ADD_FILTER_SELECT_INDEX = -1;
 
@@ -50,6 +51,8 @@ const ADD_FILTER_SELECT_INDEX = -1;
   standalone: false,
 })
 export class QueryFiltersComponent extends UntilDestroyedMixin implements OnInit, OnChanges {
+  protected readonly closeIcon = XIconComponent;
+
   readonly wpTableFilters = inject(WorkPackageViewFiltersService);
   readonly wpTableBaseline = inject(WorkPackageViewBaselineService);
   readonly wpFiltersService = inject(WorkPackageFiltersService);
