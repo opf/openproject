@@ -138,7 +138,8 @@ RSpec.describe "Jira import select projects modal", :js do
       2.times do |index|
         fill_in filter_label, with: "ZZNOTFOUND#{index}"
 
-        expect(status).to have_text(notice)
+        expect(status).to have_test_selector("no-results-box")
+        expect(status).to have_css("h3", text: notice)
         expect(find_test_selector("jira-projects-empty-state")).to eq(status)
         expect(page).to have_css("[name='filter']:focus")
         expect(page).to have_no_field("Project Alpha")
@@ -147,6 +148,7 @@ RSpec.describe "Jira import select projects modal", :js do
 
         expect(page).to have_field("Project Alpha")
         expect(status).to have_no_text(notice)
+        expect(status).to have_no_test_selector("no-results-box")
         expect(find_test_selector("jira-projects-empty-state")).to eq(status)
         expect(page).to have_css("[name='filter']:focus")
       end
@@ -171,7 +173,7 @@ RSpec.describe "Jira import select projects modal", :js do
       expect(page).to have_no_field("Project Alpha")
 
       fill_in filter_label, with: "ZZNOTFOUND"
-      expect(page).to have_css(".op-toast.-info")
+      expect(page).to have_test_selector("no-results-box")
       expect(page).to have_no_field("Project Alpha")
 
       clear_filter

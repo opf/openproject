@@ -28,7 +28,7 @@
         data: { test_selector: "jira-projects-empty-state" }
       ) do
         if projects.empty?
-          content_tag(:div, I18n.t(:"js.notice_no_results_to_display"), class: "op-toast -info")
+          helpers.no_results_box(custom_title: I18n.t(:"js.notice_no_results_to_display"))
         end
       end
     )

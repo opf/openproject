@@ -38,12 +38,13 @@ RSpec.describe OpenProject::Common::SubmenuComponent, type: :component do
     status = page.find('[role="status"][aria-live="polite"]')
     expect(status[:class].to_s.split).not_to include("d-none")
 
-    within(status) do
-      expect(page).to have_test_selector("op-submenu--search-no-results",
-                                         text: I18n.t("js.autocompleter.notFoundText"),
-                                         visible: :all)
-      expect(find_test_selector("op-submenu--search-no-results", visible: :all)[:class].split).to include("d-none")
-    end
+    expect(status).to have_test_selector(
+      "op-submenu--search-no-results",
+      text: I18n.t("js.autocompleter.notFoundText"),
+      visible: :all
+    )
+    expect(find_test_selector("op-submenu--search-no-results", visible: :all)[:class].split).to include("d-none")
+    expect(status).to have_css(".blankslate h3", text: I18n.t("js.autocompleter.notFoundText"), visible: :all)
   end
 
   it "does not render a status when the submenu is not searchable" do

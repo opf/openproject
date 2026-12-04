@@ -40,7 +40,9 @@ describe('FilterListController no-results status', () => {
         <input aria-label="Search" data-filter--filter-list-target="filter"
                data-action="input->filter--filter-list#filterLists">
         <div role="status" aria-live="polite">
-          <span class="d-none" data-filter--filter-list-target="noResultsText">No items found</span>
+          <div class="d-none" data-filter--filter-list-target="noResultsText">
+            <div class="blankslate"><h3>No items found</h3></div>
+          </div>
         </div>
         <ul>
           <li data-filter--filter-list-target="searchItem"><a href="#alpha">Alpha planner</a></li>
@@ -54,7 +56,7 @@ describe('FilterListController no-results status', () => {
 
   it('keeps the status mounted and focus in the search field across repeated empty searches', () => {
     const status = ctx.screen.getByRole('status');
-    const message = within(status).getByText('No items found');
+    const message = within(status).getByRole('heading', { level: 3, name: 'No items found', hidden: true });
     const input = ctx.screen.getByRole('textbox', { name: 'Search' });
     input.focus();
 
