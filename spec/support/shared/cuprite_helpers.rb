@@ -81,6 +81,9 @@ end
 def hold_or_continue(request, path, holding, held)
   if holding.true? && URI(request.url).path == path
     holding.make_false
+    # Ferrum continues a request that no handler marked as handled, which would
+    # release it before the block gets to look at it.
+    request.status = :held
     held << request
   else
     request.continue
