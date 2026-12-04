@@ -215,8 +215,8 @@ en:
           "off": "Off"
           "on": "On"
           xhigh: "Extra high"
-      inherit_with_default: "Use the default (%{model})"
-      inherit_without_default: "Use the default (none set)"
+      inherit_with_default: "Default model (%{model})"
+      inherit_without_default: "Default model (none set)"
       option_unqualified: "%{model} (no longer eligible for this feature)"
       update:
         model_incapable: "The model for %{feature} has been saved, but the server just reported that it does not support %{capability}. Pick a different model, or assert the capability on the model if you know better."
@@ -241,6 +241,7 @@ en:
         success: "%{model} has been added."
       defaults:
         chat_caption: "Embedding models are not offered."
+        chat_caption_with_text_assistant: "Embedding models are not offered. The model of the [text assistant](text_assistant_url) is set on its page."
         description: "Used by AI features that do not choose a model themselves."
         embedding_caption: "Only models known to create embeddings are offered. [Read more](docs_url) about model types."
         embedding_none: "No model is known to create embeddings. If you know one does, open it in the list below and set its type to Embedding model."
@@ -328,8 +329,7 @@ en:
       server: "reported by the server"
     features:
       description_assistant:
-        caption: "Runs the text actions users apply to work package descriptions, such as proofreading, rewriting and structuring."
-        caption_with_link: "Runs the [text actions](text_actions_url) users apply to work package descriptions, such as proofreading, rewriting and structuring."
+        caption: "Runs the text actions on work package descriptions."
         label: "Text assistant"
       semantic_search:
         caption: "Indexes work packages so they can be found by meaning rather than by keyword."
@@ -369,11 +369,14 @@ en:
         semantic_index_model_missing: "The active semantic index \"%{title}\" was built with %{model}, which the server no longer offers. Activate another semantic index to keep search by meaning working."
         server_error: "The server responded with status %{status}."
         ssrf_filtered: "The endpoint resolves to a blocked address."
+        text_assistant_settings_unfit: "These settings of the text assistant do not fit %{model}, so requests adjust them or leave them out: %{settings}. Change them on the Text assistant page."
+        text_assistant_temperature_unused: "%{model} takes no temperature while it thinks, so requests leave these out: %{settings}. Turn thinking off on the Text assistant page or clear them."
         unsupported_api_format: "%{api_format} needs credentials that OpenProject cannot store."
       features:
         active_semantic_index_intact: "The active semantic index still has its model"
         bindings_resolvable: "Every feature has a usable model"
         header: "AI features"
+        text_assistant_settings: "The text assistant settings fit its model"
       inference:
         chat_round_trip: "The server answers a request"
         header: "Inference"
@@ -396,6 +399,8 @@ en:
     pgvector:
       admin_check: "Database extension pgvector enabled (optional)"
       unavailable: "Semantic search is unavailable because the pgvector extension is not set up in the database. Install pgvector for PostgreSQL and run the database migrations again. [Learn more](docs_url)"
+    text_assistant_settings:
+      action_temperature: "temperature of the action %{action}"
     verdict_states:
       supported: "supported"
       unknown: "not verified"

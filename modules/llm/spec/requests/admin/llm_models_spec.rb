@@ -1073,6 +1073,27 @@ RSpec.describe "Admin LLM models", :llm_server_helpers, :skip_csrf, :webmock,
     end
   end
 
+  describe "the model of the text assistant" do
+    let(:link) { "[data-test-selector='llm-connection--defaults-form'] a[href='#{admin_text_actions_path}']" }
+
+    before do
+      login_as admin
+      create(:llm_connection, :with_models, base_url:)
+    end
+
+    it "points to the page it is set on", with_flag: { llm_connection: true, ai_text_actions: true } do
+      get llm_models_path
+
+      expect(page).to have_css(link, text: "text assistant")
+    end
+
+    it "points nowhere while the text actions are off", with_flag: { llm_connection: true, ai_text_actions: false } do
+      get llm_models_path
+
+      expect(page).to have_no_css(link)
+    end
+  end
+
   describe "PATCH /admin/llm_models/defaults" do
     let!(:connection) { create(:llm_connection, :with_models, base_url:) }
     let(:chat_model) { connection.models.find_by(external_id: "qwen3.6-27b") }

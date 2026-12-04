@@ -79,7 +79,8 @@ RSpec.describe "LLM connection administration",
       expect(page).to have_field("Host URL")
     end
 
-    it "offers the models and feature tabs only once the connection is enabled" do
+    it "offers the models and feature tabs only once the connection is enabled",
+       with_flag: { llm_connection: true, semantic_search: true } do
       mock_llm_models_response(base_url)
 
       visit llm_connection_path
