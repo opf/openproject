@@ -47,8 +47,10 @@ module Llm
 
       def validate
         register_checks(:bindings_resolvable, :active_semantic_index_intact)
+        register_checks(:text_assistant_settings) if text_assistant
 
         bindings_resolvable
+        text_assistant_settings if text_assistant
         active_semantic_index_intact
       end
 
@@ -80,6 +82,30 @@ module Llm
 
         fail_check(:active_semantic_index_intact, :semantic_index_model_missing,
                    context: { title: semantic_index.title, model: llm_model.external_id })
+      end
+
+      # Stays skipped while a stored value could only be judged by a request.
+      def text_assistant_settings
+        review = Llm::TextAssistantSettingsReview.new(connection: subject, model_id: text_assistant.model_id)
+
+        if review.muted_by_thinking.any?
+          warn_text_assistant(:text_assistant_temperature_unused, review.muted_by_thinking)
+        elsif review.unfit.any?
+          warn_text_assistant(:text_assistant_settings_unfit, review.unfit)
+        elsif !review.unverified?
+          pass_check(:text_assistant_settings)
+        end
+      end
+
+      def warn_text_assistant(code, settings)
+        warn_check(:text_assistant_settings, code,
+                   context: { model: text_assistant.model_id, settings: settings.join(", ") })
+      end
+
+      def text_assistant
+        return unless OpenProject::FeatureDecisions.ai_text_actions_active?
+
+        resolutions.find { it.feature.key == :description_assistant && it.ready? }
       end
 
       # Only what uses a model of this provider: a feature with no model chosen
