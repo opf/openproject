@@ -54,7 +54,7 @@ module Llm
 
       # updates work_package_updated_at too so we only try again when the work package is updated
       def record_failure
-        upsert(work_packages.map { |work_package| row(work_package, embedding: nil, failed_at: Time.current) })
+        upsert(work_packages.map { |work_package| row(work_package, failed_at: Time.current) })
       end
 
       # digest must be computed when retrieving work packages to avoid drift
