@@ -2282,6 +2282,18 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter do
 
         expect(without_excludes.json_cache_key).not_to eq(with_excludes.json_cache_key)
       end
+
+      it "doesn't changes cache key with excludes of uncachable properties" do
+        with_uncachable_property = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:,
+                                                                        excludes: {
+                                                                          "description" => {},
+                                                                          "has_project_attributes" => {}
+                                                                        })
+        no_uncachable_property = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:,
+                                                                      excludes: { "description" => {} })
+
+        expect(with_uncachable_property.json_cache_key).to eq(no_uncachable_property.json_cache_key)
+      end
     end
   end
 end
