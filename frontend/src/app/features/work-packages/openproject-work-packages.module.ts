@@ -418,9 +418,11 @@ import {
 import {
   LinkIconComponent,
   LockIconComponent,
+  OpSortByIconComponent,
   PlusIconComponent,
   TriangleDownIconComponent,
 } from '@openproject/octicons-angular';
+import { OcticonOutletDirective } from 'core-app/shared/components/primer/octicon-outlet.directive';
 
 @NgModule({
   imports: [
@@ -463,11 +465,13 @@ import {
     OpSortableListsItemDirective,
     OpTooltipDirective,
     DynamicIconDirective,
+    OcticonOutletDirective,
     PrimerButtonComponent,
     PrimerButtonLeadingVisualDirective,
     PrimerButtonTrailingActionDirective,
     LinkIconComponent,
     LockIconComponent,
+    OpSortByIconComponent,
     PlusIconComponent,
     TriangleDownIconComponent,
   ],

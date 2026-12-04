@@ -68,7 +68,14 @@ import { TextDisplayField } from 'core-app/shared/components/fields/display/fiel
 import { FocusHelperService } from 'core-app/shared/directives/focus/focus-helper';
 import { AutofocusDirective } from 'core-app/shared/directives/focus/autofocus.directive';
 import { NoResultsActionDirective, NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
-import { LinkIconComponent, PlusIconComponent } from '@openproject/octicons-angular';
+import { OcticonOutletDirective } from 'core-app/shared/components/primer/octicon-outlet.directive';
+import {
+  LinkIconComponent,
+  OpHierarchyIconComponent,
+  OpSortByIconComponent,
+  PlusIconComponent,
+  TriangleDownIconComponent,
+} from '@openproject/octicons-angular';
 import { nextFrame, nextTask } from 'core-common/testing/timing';
 import {
   buildColumn, buildQuery, FakeDragAndDropService, harnessProviders, initializeViewServices,
@@ -436,6 +443,10 @@ function configureTableModule():void {
         PrimerButtonLeadingVisualDirective,
         PlusIconComponent,
         LinkIconComponent,
+        OpSortByIconComponent,
+        OpHierarchyIconComponent,
+        OcticonOutletDirective,
+        TriangleDownIconComponent,
         DynamicIconDirective,
       ],
       declarations: [WorkPackagesTableComponent, WorkPackageInlineCreateComponent, WorkPackageTableSumsRowController, SortHeaderDirective, AutofocusDirective],
@@ -898,7 +909,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
 
       expect(sortStates()).toEqual([null, null, null]);
       expect(screen.getByRole('treegrid')).toHaveAccessibleDescription('Sorted manually.');
-      expect(headerRow().querySelector('svg.octicon-op-sort-by path')).toBeInTheDocument();
+      expect(headerRow().querySelector('svg[op-sort-by-icon].octicon-op-sort-by path')?.getAttribute('d')).toBeTruthy();
     });
   });
 
