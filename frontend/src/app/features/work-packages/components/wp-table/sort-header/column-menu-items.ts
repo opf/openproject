@@ -39,6 +39,16 @@ import { OpModalService } from 'core-app/shared/components/modal/modal.service';
 import { ConfirmDialogService } from 'core-app/shared/components/modals/confirm-dialog/confirm-dialog.service';
 import { OpContextMenuItem } from 'core-app/shared/components/op-context-menu/op-context-menu.types';
 import { primarySortDirection } from './primary-sort-direction';
+import {
+  ColumnsIconComponent,
+  OpColumnsLeftIconComponent,
+  OpColumnsRightIconComponent,
+  OpGroupIconComponent,
+  OpHierarchyIconComponent,
+  SortAscIconComponent,
+  SortDescIconComponent,
+  XCircleIconComponent,
+} from '@openproject/octicons-angular';
 
 /** What a column menu's actions need from the header that owns the menu. */
 export interface ColumnMenuHost {
@@ -77,7 +87,7 @@ export class ColumnMenuItems {
       {
         hidden: !sortable,
         linkText: this.I18n.t('js.work_packages.query.sort_descending'),
-        octicon: 'sort-desc',
+        octicon: SortDescIconComponent,
         checked: sortDirection === 'desc',
         radio: true,
         onClick: () => this.sortUnlessSorted(column, QUERY_SORT_BY_DESC, sortDirection === 'desc', host),
@@ -85,7 +95,7 @@ export class ColumnMenuItems {
       {
         hidden: !sortable,
         linkText: this.I18n.t('js.work_packages.query.sort_ascending'),
-        octicon: 'sort-asc',
+        octicon: SortAscIconComponent,
         checked: sortDirection === 'asc',
         radio: true,
         onClick: () => this.sortUnlessSorted(column, QUERY_SORT_BY_ASC, sortDirection === 'asc', host),
@@ -94,7 +104,7 @@ export class ColumnMenuItems {
       {
         hidden: !this.wpTableGroupBy.isGroupable(column),
         linkText: this.I18n.t('js.work_packages.query.group_by_column', { column: column.name }),
-        octicon: 'op-group',
+        octicon: OpGroupIconComponent,
         checked: this.wpTableGroupBy.isCurrentlyGroupedBy(column),
         onClick: () => {
           if (this.wpTableGroupBy.isCurrentlyGroupedBy(column)) {
@@ -111,7 +121,7 @@ export class ColumnMenuItems {
       {
         hidden: column.id !== 'subject' || !table.configuration.hierarchyToggleEnabled,
         linkText: this.I18n.t('js.toolbar.settings.display_hierarchy'),
-        octicon: 'op-hierarchy',
+        octicon: OpHierarchyIconComponent,
         checked: this.wpTableHierarchies.isEnabled,
         disabled: this.wpTableGroupBy.isEnabled,
         onClick: () => {
@@ -123,7 +133,7 @@ export class ColumnMenuItems {
       {
         hidden: this.wpTableColumns.isFirst(column),
         linkText: this.I18n.t('js.work_packages.query.move_column_left'),
-        octicon: 'op-columns-left',
+        octicon: OpColumnsLeftIconComponent,
         onClick: () => {
           host.close();
           this.wpTableColumns.shift(column, -1);
@@ -135,7 +145,7 @@ export class ColumnMenuItems {
       {
         hidden: this.wpTableColumns.isLast(column),
         linkText: this.I18n.t('js.work_packages.query.move_column_right'),
-        octicon: 'op-columns-right',
+        octicon: OpColumnsRightIconComponent,
         onClick: () => {
           host.close();
           this.wpTableColumns.shift(column, 1);
@@ -146,7 +156,7 @@ export class ColumnMenuItems {
       },
       {
         linkText: this.I18n.t('js.work_packages.query.add_columns'),
-        octicon: 'columns',
+        octicon: ColumnsIconComponent,
         onClick: () => {
           host.close();
           this.opModalService.show<WpTableConfigurationModalComponent>(
@@ -159,7 +169,7 @@ export class ColumnMenuItems {
       },
       {
         linkText: this.I18n.t('js.work_packages.query.remove_column'),
-        octicon: 'x-circle',
+        octicon: XCircleIconComponent,
         onClick: () => {
           const th = header.closest('th') ?? header;
           const neighbor = this.wpTableColumns.isFirst(column) ? th.nextElementSibling : th.previousElementSibling;
