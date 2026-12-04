@@ -33,7 +33,7 @@ module Projects::Settings::TimeTracking
       f.group(data: { controller: "show-when-value-selected disable-when-value-selected" }) do |group|
         group.radio_button_group(
           name: :logged_time_reduces_remaining_work,
-          label: I18n.t("cost_types.settings.time_tracking.logged_time_reduces_remaining_work")
+          label: Project.human_attribute_name(:logged_time_reduces_remaining_work)
         ) do |radios|
           radios.radio_button(
             value: "never",
@@ -74,7 +74,7 @@ module Projects::Settings::TimeTracking
 
         group.check_box(
           name: :remaining_work_read_only,
-          label: I18n.t("cost_types.settings.time_tracking.remaining_work_read_only"),
+          label: Project.human_attribute_name(:remaining_work_read_only),
           caption: I18n.t("cost_types.settings.time_tracking.remaining_work_read_only_caption"),
           checked: model.remaining_work_read_only?,
           disabled: status_based_mode? || model.logged_time_reduces_remaining_work_never?,
