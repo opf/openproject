@@ -42,12 +42,13 @@
     data-tour-selector="op-team-planner--calendar-pane"
     >
     @if ((calendarOptions$ | async); as calendarOptions) {
+      @let empty = isEmpty$ | async;
       @if (calendarOptions) {
         <full-calendar
           #ucCalendar
           [options]="calendarOptions"
           class="op-team-planner--calendar fc-scroller"
-          [ngClass]="{'op-team-planner--calendar_empty': (isEmpty$ | async)}"
+          [ngClass]="{'op-team-planner--calendar_empty': empty}"
           >
           <ng-template #resourceLabelContent let-resource="$implicit.resource">
             @if (resource && resource.extendedProps.principal) {
@@ -109,9 +110,12 @@
         [textContent]="workPackagesCalendar.tooManyResultsText"
         class="op-wp-calendar--notification">
       </div>
-      @if (isEmpty$ | async) {
-        <div
-          class="op-team-planner--no-data">
+      <div
+        role="status"
+        aria-live="polite"
+        [class.op-team-planner--no-data]="empty"
+        >
+        @if (empty) {
           <img [src]="image.empty_state" class="op-team-planner--empty-state-image" alt=""/>
           <span [textContent]="text.noData"></span>
           <button
@@ -126,8 +130,8 @@
               [textContent]="text.add_assignee">
             </span>
           </button>
-        </div>
-      }
+        }
+      </div>
     }
 
     <div class="op-team-planner--footer" data-test-selector="op-team-planner-footer">
