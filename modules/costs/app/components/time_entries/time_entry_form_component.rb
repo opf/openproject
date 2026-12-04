@@ -43,6 +43,12 @@ module TimeEntries
       time_entry.errors.full_messages_for(:base)
     end
 
+    def show_remaining_work_choice?
+      time_entry.entity.is_a?(WorkPackage) &&
+        WorkPackage.work_based_mode? &&
+        time_entry.project.logged_time_reduces_remaining_work_ask?
+    end
+
     def form_options
       base = {
         model: time_entry,

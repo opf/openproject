@@ -78,7 +78,8 @@ module PermittedParams::Costs
         :project_id,
         :issue_id,
         :user_id,
-        :ongoing
+        :ongoing,
+        :reduce_remaining_work
       )
       .merge(custom_field_values(:time_entry))
   end
