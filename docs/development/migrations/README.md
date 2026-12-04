@@ -95,7 +95,7 @@ The steps above only prove that a *fresh* installation ends up correct. To also 
 
 To also ensure that the data hasn't changed, it is ideal to find a database that has data in it. With that found, follow these steps:
 
-1. Create a dump of the database you want to run the comparison for, including data: `pg_dump --column-inserts -U [user_name] -d [database_name] > [database_name]-orig.sql`
+1. Create a dump of a database at the version being migrated *from* (e.g. 17.x when squashing for 18.0), including data: `pg_dump --column-inserts -U [user_name] -d [database_name] > [database_name]-orig.sql`
 2. Load the dump into the database you want to run the comparison on `psql [another_database_name] < [database_name]-orig.sql`
 3. Switch to a commit prior to the migration squashing, e.g. by switching to the dev branch.
 4. Run `rails db:migrate`
@@ -105,7 +105,7 @@ To also ensure that the data hasn't changed, it is ideal to find a database that
 8. Load the original dump `psql [another_database_name] < [database_name]-orig.sql`
 9. Run `rails db:migrate`
 10. Export the dump `pg_dump --column-inserts -U [user_name] -d [another_database_name] > [database_name]-squashed.sql`
-11. Run `git diff [database_name]-dev.sql [database_name]-squashed.sql`
+11. Run `git diff --no-index [database_name]-dev.sql [database_name]-squashed.sql`
 
 ## Particularities
 
