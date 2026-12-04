@@ -34,10 +34,9 @@ module OpenProject
   # OpenProject uses Warden strategies for request authentication.
   module Authentication
     ##
-    # Allowed segments of OpenProject's OAuth scopes, formatted as `op:<kind>:<resource>:<action>`.
+    # Allowed segments of OpenProject's resource scopes, formatted as `op:resource:<resource>:<action>`.
     # The `op` prefix keeps them apart from other services' scopes on a shared identity provider.
     # Extending the lists is a deliberate core change. See docs/development/concepts/oauth-scopes.
-    OAUTH_SCOPE_KINDS = %w[resource].freeze
     OAUTH_SCOPE_RESOURCES = %w[documents].freeze
     OAUTH_SCOPE_ACTION_FORMAT = /\A[a-z][a-z0-9_]*\z/
 
@@ -108,7 +107,7 @@ module OpenProject
       # @param [Symbol] restricted_to The Warden scope (see `OpenProject::Authentication::Scope`).
       def register_restricted_oauth_scope(oauth_scope, restricted_to:)
         oauth_scope = oauth_scope.to_s
-        validate_oauth_scope_format!(oauth_scope)
+        validate_scope_format!(oauth_scope)
         unless Scope.values.include?(restricted_to) # rubocop:disable Performance/InefficientHashSearch
           raise ArgumentError, "unknown Warden scope: #{restricted_to}"
         end
@@ -128,18 +127,30 @@ module OpenProject
 
       private
 
-      def validate_oauth_scope_format!(oauth_scope)
-        prefix, kind, resource, action, *rest = oauth_scope.split(":", -1)
-        return if prefix == "op" &&
-                  OAUTH_SCOPE_KINDS.include?(kind) &&
-                  OAUTH_SCOPE_RESOURCES.include?(resource) &&
+      # The scope formats follow the naming scheme decided in docs/decisions/adr-0003-oauth-scope-semantics.md.
+      # Formats for further kinds of scopes can be added here, but must respect the decisions made there.
+      def validate_scope_format!(oauth_scope)
+        unless oauth_scope.start_with?("op:")
+          raise ArgumentError, "invalid OAuth scope #{oauth_scope.inspect}: expected the prefix op:"
+        end
+
+        if oauth_scope.start_with?("op:resource:")
+          validate_resource_scope_format!(oauth_scope)
+        else
+          raise ArgumentError,
+                "unknown OAuth scope format #{oauth_scope.inspect}: expected op:resource:<resource>:<action>"
+        end
+      end
+
+      def validate_resource_scope_format!(oauth_scope)
+        _prefix, _kind, resource, action, *rest = oauth_scope.split(":", -1)
+        return if OAUTH_SCOPE_RESOURCES.include?(resource) &&
                   OAUTH_SCOPE_ACTION_FORMAT.match?(action.to_s) &&
                   rest.empty?
 
         raise ArgumentError,
-              "invalid OAuth scope #{oauth_scope.inspect}: expected op:<kind>:<resource>:<action> " \
-              "with kind in #{OAUTH_SCOPE_KINDS.inspect}, resource in #{OAUTH_SCOPE_RESOURCES.inspect} " \
-              "and a lowercase action"
+              "invalid OAuth scope #{oauth_scope.inspect}: expected op:resource:<resource>:<action> " \
+              "with resource in #{OAUTH_SCOPE_RESOURCES.inspect} and a lowercase action"
       end
 
       def restricted_oauth_scope_registry
@@ -312,10 +323,9 @@ module OpenProject
         Manager.scope_config(scope).realm || default_realm
       end
 
-      def response_header(env:, scope: nil, oauth_scopes: nil, error: nil, error_description: nil)
-        oauth_scope = oauth_scopes ? oauth_scopes.join(" ") : scope
+      def response_header(env:, scope: nil, error: nil, error_description: nil)
         header = %{Bearer realm="#{scope_realm(scope)}", resource_metadata="#{resource_metadata(env)}"}
-        header << %{, scope="#{escape_string oauth_scope}"} if oauth_scope
+        header << %{, scope="#{escape_string scope}"} if scope
 
         if error
           header << %{, error="#{escape_string error}"}

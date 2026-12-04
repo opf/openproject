@@ -84,7 +84,7 @@ module Documents
       end
 
       def create_token_with_metadata # rubocop:disable Metrics/AbcSize
-        token_result = GenerateTokenService.new(user:).call
+        token_result = GenerateTokenService.new(user:, readonly:).call
 
         if token_result.failure?
           Rails.logger.error("Failed to generate OAuth token for document #{document.id}: #{token_result.errors}")
@@ -140,7 +140,7 @@ module Documents
         return if payload["resource_url"] != resource_url
 
         access_token = ::Doorkeeper::AccessToken.by_token(payload["oauth_token"])
-        return unless access_token&.includes_scope?(OpenProject::Documents::EDIT_DOCUMENTS_OAUTH_SCOPE)
+        return unless access_token&.includes_scope?(OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE)
         return if access_token.resource_owner_id != user.id
         return if access_token.revoked_at.present?
 

@@ -76,7 +76,19 @@ RSpec.describe "API v3 document collaboration token resource" do
         expect(access_token.resource_owner_id).to eq(current_user.id)
         expect(access_token.expires_in).to eq(5.minutes.to_i)
         expect(access_token.application.uid).to eq(Documents::OAuth::EnsureApplicationService::APPLICATION_UID)
-        expect(access_token.scopes.to_a).to eq([OpenProject::Documents::EDIT_DOCUMENTS_OAUTH_SCOPE])
+        expect(access_token.scopes.to_a).to eq([OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE])
+      end
+
+      context "when the user may also manage documents" do
+        let(:permissions) { %i(view_documents manage_documents) }
+
+        it "issues an OAuth token with the read and write documents scopes" do
+          payload = decrypt_collaboration_token(response_body["token"])
+          access_token = Doorkeeper::AccessToken.by_token(payload["oauth_token"])
+
+          expect(access_token.scopes.to_a).to contain_exactly(OpenProject::Documents::READ_DOCUMENTS_OAUTH_SCOPE,
+                                                              OpenProject::Documents::WRITE_DOCUMENTS_OAUTH_SCOPE)
+        end
       end
 
       it "does not expose the plain OAuth token" do
@@ -297,7 +309,7 @@ RSpec.describe "API v3 document collaboration token resource" do
           it_behaves_like "rejects the previous token"
         end
 
-        context "with a token whose OAuth token lacks the edit documents scope" do
+        context "with a token whose OAuth token lacks the read documents scope" do
           let(:previous_token) do
             payload = {
               resource_url: "http://#{Setting.host_name}#{api_v3_paths.document(document.id)}",

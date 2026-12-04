@@ -314,7 +314,6 @@ module API
       lambda do
         header = OpenProject::Authentication::WWWAuthenticate.response_header(env:,
                                                                               scope: authentication_scope,
-                                                                              oauth_scopes: accepted_oauth_scopes,
                                                                               error: "insufficient_scope")
 
         { "WWW-Authenticate" => header }
