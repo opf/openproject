@@ -4302,6 +4302,7 @@ eo:
   label_delete_project: Forigi projekton
   label_delete_user: Forigi uzanton
   label_deleted: forigita
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(propra kampo forigita)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(deleted option)"

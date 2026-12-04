@@ -4150,6 +4150,7 @@ ms:
   label_delete_project: Padam projek
   label_delete_user: Padam pengguna
   label_deleted: dipadam
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(ruang tersuai yang telah dipadam)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(pilihan yang telah dipadam)"

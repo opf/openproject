@@ -4300,6 +4300,7 @@ nl:
   label_delete_project: Verwijder project
   label_delete_user: Gebruiker verwijderen
   label_deleted: verwijderd
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(verwijderde aangepast veld)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(verwijderde optie)"

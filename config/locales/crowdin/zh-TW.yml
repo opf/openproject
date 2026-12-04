@@ -4142,6 +4142,7 @@ zh-TW:
   label_delete_project: 刪除專案
   label_delete_user: 刪除使用者
   label_deleted: 刪除線
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(已刪除的客製欄位)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(刪除的選項)"

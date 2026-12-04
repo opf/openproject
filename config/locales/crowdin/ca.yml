@@ -4298,6 +4298,7 @@ ca:
   label_delete_project: Eliminar projecte
   label_delete_user: Eliminar usuari
   label_deleted: suprimit
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(camp personalitzat suprimit)"
   label_deleted_custom_item: "(valor suprimit)"
   label_deleted_custom_option: "(opció eliminada)"

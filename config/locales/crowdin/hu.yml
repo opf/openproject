@@ -4358,6 +4358,7 @@ hu:
   label_delete_project: Projekt törlése
   label_delete_user: Felhasználó törlése
   label_deleted: Törölve
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(egyéni mező törölve)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(opció törlése)"

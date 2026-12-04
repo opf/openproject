@@ -4145,6 +4145,7 @@ zh-CN:
   label_delete_project: 删除项目
   label_delete_user: 删除用户
   label_deleted: 已删除
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "（删除自定义字段）"
   label_deleted_custom_item: "（已删除的值）"
   label_deleted_custom_option: "（删除的选项）"

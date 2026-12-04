@@ -1671,7 +1671,7 @@ da:
         projects: Projekter
         server_url: Serverens URL
       configuration:
-        edit: Edit configuration
+        edit: Rediger konfiguration
         new: Ny konfiguration
         title: Jira-konfiguration
       connection_check:
@@ -4302,6 +4302,7 @@ da:
   label_delete_project: Slet projekt
   label_delete_user: Slet bruger
   label_deleted: slettet
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(slettet brugerdefineret felt)"
   label_deleted_custom_item: "(slettet værdi)"
   label_deleted_custom_option: "(slettet valgmulighed)"

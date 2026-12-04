@@ -4620,6 +4620,7 @@ pl:
   label_delete_project: Usuń projekt
   label_delete_user: Usuń użytkownika
   label_deleted: Usunięty
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(usunięte pole niestandardowe)"
   label_deleted_custom_item: "(usunięta wartość)"
   label_deleted_custom_option: "(opcja usunięta)"

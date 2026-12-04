@@ -4630,6 +4630,7 @@ lt:
   label_delete_project: Ištrinti projektą
   label_delete_user: Ištrinti vartotoją
   label_deleted: panaikintas
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(panaikintas vartotojo laukas)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(panaikintas nustatymas)"
