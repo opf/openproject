@@ -159,14 +159,9 @@ RSpec.describe "Resources derived from custom fields the user cannot see",
   end
 
   describe "hierarchy items of an admin only project custom field", with_ee: [:custom_field_hierarchies] do
-    let(:hierarchy_service) { CustomFields::Hierarchy::HierarchicalItemService.new }
-    let!(:admin_only_hierarchy_cf) do
-      create(:project_custom_field, :admin_only, field_format: "hierarchy", hierarchy_root: nil, projects: [project])
-    end
+    let!(:admin_only_hierarchy_cf) { create(:project_custom_field, :admin_only, :hierarchy, projects: [project]) }
     let!(:hierarchy_item) do
-      root = hierarchy_service.generate_root(admin_only_hierarchy_cf).value!
-      hierarchy_service.insert_item(contract_class: CustomFields::Hierarchy::InsertListItemContract,
-                                    parent: root, label: "Secret item", short: "SI").value!
+      create(:hierarchy_item, parent: admin_only_hierarchy_cf.hierarchy_root, label: "Secret item", short: "SI")
     end
 
     current_user do
