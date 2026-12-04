@@ -29,7 +29,7 @@ import { CommonModule } from '@angular/common';
 import { Component, inject, NgModule, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpClient } from '@angular/common/http';
-import { config, EMPTY, of, Subject } from 'rxjs';
+import { BehaviorSubject, config, EMPTY, of, Subject } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { userEvent } from 'vitest/browser';
@@ -52,6 +52,8 @@ import { OpProjectIncludeListComponent } from './list/project-include-list.compo
 import { OpProjectIncludeComponent } from './project-include.component';
 import { SpotDropModalComponent } from 'core-app/spot/components/drop-modal/drop-modal.component';
 import { OpLoadingProjectListComponent } from 'core-app/shared/components/searchable-project-list/loading-project-list.component';
+import { OpContentLoaderComponent } from 'core-app/shared/components/op-content-loader/op-content-loader.component';
+import { ContentLoaderModule } from '@ngneat/content-loader';
 import { IconModule } from 'core-app/shared/components/icon/icon.module';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
 import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
@@ -89,16 +91,16 @@ class ProjectIncludeHostComponent {
 class ProjectIncludeTestModule {}
 
 describe('project inclusion interaction', () => {
-  let fixtures:ComponentFixture<ProjectIncludeHostComponent>[];
+  let fixtures:ComponentFixture<unknown>[];
 
   beforeEach(async () => {
     fixtures = [];
     TestBed.overrideModule(ProjectIncludeTestModule, {
       set: {
-        imports: [CommonModule, FormsModule, IconModule, OpTooltipDirective],
+        imports: [CommonModule, FormsModule, IconModule, OpTooltipDirective, ContentLoaderModule],
         declarations: [ProjectIncludeHostComponent, OpProjectIncludeComponent, OpProjectIncludeListComponent,
           OpSearchHighlightDirective, OpLoadingProjectListComponent, SpotCheckboxComponent, SpotTooltipComponent,
-          SpotTextFieldComponent, SpotToggleComponent, SpotDropModalComponent],
+          SpotTextFieldComponent, SpotToggleComponent, SpotDropModalComponent, OpContentLoaderComponent],
         exports: [OpProjectIncludeListComponent],
         providers: [],
       },
@@ -135,6 +137,18 @@ describe('project inclusion interaction', () => {
 
   function view(fixture:ComponentFixture<ProjectIncludeHostComponent>) {
     return within(fixture.nativeElement as HTMLElement);
+  }
+
+  async function mountPicker() {
+    const fixture = TestBed.createComponent(OpProjectIncludeComponent);
+    fixtures.push(fixture);
+    const projects$ = new BehaviorSubject<IProjectData[]>([project('parent')]);
+    fixture.componentInstance.projects$ = projects$;
+    document.body.appendChild(fixture.nativeElement as HTMLElement);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    return { fixture, projects$, picker: within(fixture.nativeElement as HTMLElement) };
   }
 
   function checkbox(fixture:ComponentFixture<ProjectIncludeHostComponent>, name:string):HTMLElement {
@@ -286,5 +300,59 @@ describe('project inclusion interaction', () => {
     expect(list.includeSubprojects).toBe(false);
     expect(within(fixture.nativeElement as HTMLElement).getByRole('checkbox', { name: 'child' })).not.toBeChecked();
     fixture.destroy();
+  });
+
+  it('keeps the no-results status region mounted across repeated searches without moving focus', async () => {
+    const { fixture, projects$, picker } = await mountPicker();
+    const status = picker.getByRole('status');
+    const search = picker.getByPlaceholderText('js.include_projects.search_placeholder');
+    search.focus();
+
+    expect(status).toHaveAttribute('aria-live', 'polite');
+    expect(status).toBeEmptyDOMElement();
+    expect(status).not.toHaveClass('op-project-list-modal--no-results');
+
+    for (let searchNumber = 0; searchNumber < 2; searchNumber += 1) {
+      fixture.componentInstance.loading$.next(true);
+      fixture.detectChanges();
+
+      expect(picker.getByRole('status')).toBe(status);
+      expect(status).toBeEmptyDOMElement();
+
+      projects$.next([]);
+      fixture.componentInstance.loading$.next(false);
+      fixture.detectChanges();
+
+      expect(picker.getByRole('status')).toBe(status);
+      expect(status).toHaveTextContent('js.include_projects.no_results');
+      expect(status).toHaveClass('op-project-list-modal--no-results');
+      expect(search).toHaveFocus();
+
+      projects$.next([project('parent')]);
+      fixture.detectChanges();
+
+      expect(status).toBeEmptyDOMElement();
+      expect(search).toHaveFocus();
+    }
+  });
+
+  it('clears the previous no-results message while a new search is loading', async () => {
+    const { fixture, projects$, picker } = await mountPicker();
+    const status = picker.getByRole('status');
+    projects$.next([]);
+    fixture.detectChanges();
+    expect(status).toHaveTextContent('js.include_projects.no_results');
+
+    fixture.componentInstance.loading$.next(true);
+    fixture.detectChanges();
+
+    expect(picker.getByRole('status')).toBe(status);
+    expect(status).toBeEmptyDOMElement();
+    expect(picker.queryByText('js.include_projects.no_results')).not.toBeInTheDocument();
+
+    fixture.componentInstance.loading$.next(false);
+    fixture.detectChanges();
+
+    expect(status).toHaveTextContent('js.include_projects.no_results');
   });
 });
