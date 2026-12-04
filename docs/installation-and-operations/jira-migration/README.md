@@ -129,7 +129,7 @@ The panel shows the result as a report with three groups of checks:
 
 The checks after a failed check are skipped, and the groups after a failed group do not run.
 
-A check can also end with a warning. A warning does not stop the other checks, and you can continue at your own risk. _Supported version_ warns when the Jira version is not supported or cannot be determined.
+A check can also end with a warning. A warning does not stop the other checks, and you can continue at your own risk. _Supported version_ warns when the Jira version is not supported or cannot be determined, or when the server is Jira Cloud.
 
 When you save a new configuration, or change the URL, the authentication method or the credentials of an existing one, OpenProject saves it and then runs the same checks. The result is stored and shown in the panel. If a check fails or warns, the configuration stays saved and a dialog names the check. Click **Fix configuration** to stay on the form, or **Continue anyway** to go to the configuration. Fetching data fails until no check fails.
 
@@ -161,10 +161,11 @@ A failed check shows one of these error codes:
 
 A check with a warning shows one of these warning codes:
 
-| Warning code              | What it means                                                                            |
-|---------------------------|------------------------------------------------------------------------------------------|
-| `WRN_UNSUPPORTED_VERSION` | The Jira version is not supported. The import might not work as expected.                |
-| `WRN_UNKNOWN_VERSION`     | OpenProject could not determine the Jira version. The import might not work as expected. |
+| Warning code              | What it means                                                                                |
+|---------------------------|----------------------------------------------------------------------------------------------|
+| `WRN_UNSUPPORTED_VERSION` | The Jira version is not supported. The import might not work as expected.                    |
+| `WRN_UNKNOWN_VERSION`     | OpenProject could not determine the Jira version. The import might not work as expected.     |
+| `WRN_JIRA_CLOUD`          | The server is Jira Cloud, which is not supported yet. The import might not work as expected. |
 
 > [!IMPORTANT]
 > If your Jira instance is hosted on a private or internal network (e.g., a corporate intranet), the connection check fails with `ERR_SSRF_BLOCKED`, because OpenProject blocks outbound requests to non-public IP addresses by default. This is a security measure to prevent SSRF attacks. To allow connections to internal IP addresses, configure the `OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST` environment variable and restart OpenProject. See [SSRF protection](../configuration/ssrf-protection/) for details.
