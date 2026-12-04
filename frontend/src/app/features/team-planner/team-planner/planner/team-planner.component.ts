@@ -428,8 +428,8 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
 
     this.calendar.resize$
       .pipe(
-        this.untilDestroyed(),
         debounceTime(50),
+        this.untilDestroyed(),
       )
       .subscribe(() => {
         this.ucCalendar.getApi().updateSize();
@@ -446,8 +446,8 @@ export class TeamPlannerComponent extends UntilDestroyedMixin implements OnInit,
       this.showAddAssignee$,
     ])
       .pipe(
-        this.untilDestroyed(),
         debounceTime(0),
+        this.untilDestroyed(),
         filter(() => !!this.ucCalendar),
       )
       .subscribe(([principals, showAddAssignee]) => {
