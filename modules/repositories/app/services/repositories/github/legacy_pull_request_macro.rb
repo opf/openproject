@@ -27,9 +27,10 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module OpenProject::TextFormatting::Filters::Macros
-  module GithubPullRequest
-    CUSTOM_ELEMENT = "opce-github-pull-request"
+# Comments written by the GitHub integration before it moved into the repositories module.
+# A migration converted them to Markdown, except those whose pull request no longer existed.
+module Repositories::Github
+  module LegacyPullRequestMacro
     HTML_CLASS = "github_pull_request"
 
     module_function
@@ -39,11 +40,12 @@ module OpenProject::TextFormatting::Filters::Macros
     end
 
     def apply(macro, **)
-      macro.name = CUSTOM_ELEMENT
-    end
-
-    def is?(macro)
-      macro["class"].include?(HTML_CLASS)
+      macro.replace(
+        ApplicationController.helpers.content_tag(:macro,
+                                                  I18n.t("repositories.github.legacy_pull_request_macro"),
+                                                  class: "macro-unavailable",
+                                                  data: { macro_name: HTML_CLASS })
+      )
     end
   end
 end
