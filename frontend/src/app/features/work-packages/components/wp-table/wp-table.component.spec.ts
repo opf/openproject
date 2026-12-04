@@ -45,7 +45,6 @@ import { QUERY_SORT_BY_ASC, QUERY_SORT_BY_DESC, QuerySortByResource } from 'core
 import { WorkPackageCollectionResource } from 'core-app/features/hal/resources/wp-collection-resource';
 import { HAL_NEW_RESOURCE_ID } from 'core-app/features/hal/helpers/is-new-resource';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
-import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
 import { PrimerButtonComponent, PrimerButtonLeadingVisualDirective } from 'core-app/shared/components/primer/button.component';
 import { WorkPackageInlineCreateComponent } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.component';
 import { WorkPackageInlineCreateService } from 'core-app/features/work-packages/components/wp-inline-create/wp-inline-create.service';
@@ -447,7 +446,6 @@ function configureTableModule():void {
         OpHierarchyIconComponent,
         OcticonOutletDirective,
         TriangleDownIconComponent,
-        DynamicIconDirective,
       ],
       declarations: [WorkPackagesTableComponent, WorkPackageInlineCreateComponent, WorkPackageTableSumsRowController, SortHeaderDirective, AutofocusDirective],
       exports: [WorkPackagesTableComponent],
