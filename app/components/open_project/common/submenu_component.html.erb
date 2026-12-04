@@ -16,16 +16,18 @@
             }
           ) %>
 
-      <%= render Primer::Beta::Text.new(
-            display: :none,
-            classes: "op-submenu--search-no-results-container",
-            data: {
-              "test-selector": "op-submenu--search-no-results",
-              "filter--filter-list-target": "noResultsText"
-            }
-          ) do
-            I18n.t("js.autocompleter.notFoundText")
-          end %>
+      <div role="status" aria-live="polite">
+        <%= render Primer::Beta::Text.new(
+              display: :none,
+              classes: "op-submenu--search-no-results-container",
+              data: {
+                "test-selector": "op-submenu--search-no-results",
+                "filter--filter-list-target": "noResultsText"
+              }
+            ) do
+              I18n.t("js.autocompleter.notFoundText")
+            end %>
+      </div>
     </div>
   <% end %>
 
