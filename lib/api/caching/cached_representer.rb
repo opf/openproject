@@ -196,7 +196,7 @@ module API
           cacheable << json_key_custom_fields
           cacheable << json_key_parts_of_represented
           cacheable << json_key_dependencies
-          cacheable << expanded_exclusions.sort
+          cacheable << json_key_exclusions
 
           OpenProject::Cache::CacheKey.expand(OpenProject::Cache::CacheKey.key(cacheable.flatten.compact))
         end
@@ -221,6 +221,20 @@ module API
           return unless callable_dependencies
 
           instance_exec(&callable_dependencies)
+        end
+
+        # Cache key part for exclusions.
+        # We want a list of excluded properties, filtered by those who can actually be cached.
+        # Because the cache doesn't change weather or not we exclude properties, which are
+        # not cacheable (in general or by the user).
+        def json_key_exclusions
+          representable_attrs.each_with_object(expanded_exclusions) do |definition, result|
+            next unless result.include?(definition.name.to_sym)
+
+            if definition[:uncacheable] || (definition[:cache_if] && !instance_exec(&definition[:cache_if]))
+              result.delete(definition.name.to_sym)
+            end
+          end.sort
         end
 
         def no_caching?
