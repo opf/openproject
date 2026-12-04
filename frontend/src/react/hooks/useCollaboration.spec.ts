@@ -193,7 +193,7 @@ describe('useCollaboration', () => {
     expect(result.current.sessionEnded).toBe(false);
   });
 
-  it('reports loading when the page is restored from the back/forward cache after the provider synced', () => {
+  it('reports loading from a back/forward cache restore on, also when the provider syncs again', () => {
     const { result } = render();
 
     act(() => provider.emit('synced'));
@@ -203,13 +203,7 @@ describe('useCollaboration', () => {
     act(() => { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
 
     expect(result.current.isLoading).toBe(true);
-  });
 
-  it('keeps reporting loading after a restore when the provider disconnects and syncs again', () => {
-    const { result } = render();
-
-    act(() => provider.emit('synced'));
-    act(() => { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
     act(() => provider.emit('disconnect'));
     act(() => provider.emit('synced'));
 
