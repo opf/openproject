@@ -140,14 +140,11 @@ RSpec.describe Llm::WorkPackages::EmbedService,
       expect(record.embedded_text_digest).to eq(Digest::MD5.hexdigest("Fix bug\n#{work_package.description}"))
     end
 
-    it "clears an earlier embedding of the previous text" do
-      create(:work_package_embedding, semantic_index:, work_package:, embedding: [1.0, 2.0, 3.0])
+    it "keeps an earlier embedding of the previous text" do
+      earlier = create(:work_package_embedding, semantic_index:, work_package:, embedding: [1.0, 2.0, 3.0])
 
-      service.call
-
-      record = WorkPackageEmbedding.find_by!(semantic_index:, work_package:)
-      expect(record.embedding).to be_nil
-      expect(record.failed_at).to be_present
+      expect { service.call }.not_to change { earlier.reload.embedding }
+      expect(earlier.failed_at).to be_present
     end
 
     it "is cleared by a later embedding" do
