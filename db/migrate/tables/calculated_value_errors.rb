@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-#-- copyright
+# -- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -25,35 +25,23 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-#++
+# ++
 
-class AddUidToMeetings < ActiveRecord::Migration[8.0]
-  class MigrationSeries < ApplicationRecord
-    self.table_name = "recurring_meetings"
-  end
+require_relative "base"
 
-  def change
-    add_column :meetings, :uid, :string
-    add_column :recurring_meetings, :uid, :string
+class Tables::CalculatedValueErrors < Tables::Base
+  def self.table(migration)
+    create_table migration do |t|
+      t.references :customized, polymorphic: true, null: false
+      t.references :custom_field, foreign_key: true
+      t.string :error_code, null: false
+      t.integer :missing_custom_field_ids, array: true, default: [], null: false
 
-    add_index :meetings, :uid, unique: true
-    add_index :recurring_meetings, :uid, unique: true
+      t.timestamps
 
-    reversible do |dir|
-      dir.up do
-        # Backfill Meeting UIDs using current ICal logic
-        execute <<~SQL.squish
-          UPDATE meetings
-          SET uid = meetings.id || '@' || projects.identifier
-          FROM projects
-          WHERE meetings.project_id = projects.id;
-        SQL
-
-        MigrationSeries.select(:id).find_each do |series|
-          uid = "#{Setting.app_title}-#{Setting.host_name}-meeting-series-#{series.id}".dasherize
-          series.update_columns(uid:)
-        end
-      end
+      t.index %i[customized_type customized_id custom_field_id error_code],
+              unique: true,
+              name: "index_unique_calc_val_error_per_customized_and_cf"
     end
   end
 end

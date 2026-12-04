@@ -27,18 +27,16 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-class AddEntityToCostEntry < ActiveRecord::Migration[8.0]
-  def up
-    add_reference :cost_entries, :entity, polymorphic: true
-    change_column_null :cost_entries, :work_package_id, true
+require Rails.root.join("db/migrate/migration_utils/squashed_migration").to_s
+require_relative "tables/documents"
+require_relative "tables/document_journals"
 
-    execute <<~SQL.squish
-      UPDATE cost_entries
-      SET
-        entity_type = 'WorkPackage',
-        entity_id = work_package_id
-      WHERE
-        work_package_id IS NOT NULL;
-    SQL
-  end
+class AggregatedDocumentsMigrations < SquashedMigration
+  squashed_migrations *%w[
+    1012015_aggregated_documents_migrations
+    20250923064241_add_y_doc_blob_to_documents
+  ]
+
+  tables Tables::Documents,
+         Tables::DocumentJournals
 end
