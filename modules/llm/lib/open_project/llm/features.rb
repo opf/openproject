@@ -36,10 +36,13 @@ module OpenProject
     # Features declare the capabilities they need so the administration UI can
     # tell an administrator which models are usable for which job, and so a
     # feature never silently runs against a model that cannot serve it.
-    Feature = Data.define(:key, :kind, :requires, :prefers, :overridable, :enabled, :prerequisites, :i18n_scope) do
+    Feature = Data.define(:key, :kind, :requires, :prefers, :overridable, :own_page, :enabled, :prerequisites,
+                          :i18n_scope) do
       def enabled? = enabled.call
 
       def available? = enabled? && prerequisites.call
+
+      def own_page? = own_page
 
       def chat? = kind == :chat
 
@@ -80,6 +83,7 @@ module OpenProject
                    requires: [],
                    prefers: [],
                    overridable: false,
+                   own_page: false,
                    enabled: -> { true },
                    prerequisites: -> { true },
                    i18n_scope: nil)
@@ -89,6 +93,7 @@ module OpenProject
         all[key] = Feature.new(key:, kind:, requires: requires.map(&:to_sym).freeze,
                                prefers: prefers.map(&:to_sym).freeze,
                                overridable:,
+                               own_page:,
                                enabled:,
                                prerequisites:,
                                i18n_scope: i18n_scope || "llm.features.#{key}")
@@ -108,6 +113,9 @@ module OpenProject
 
       # Features that can run right now: enabled, and their prerequisites are met.
       def available = all.values.select(&:available?)
+
+      # A feature with an administration page of its own is configured there.
+      def on_configuration_tab = enabled.reject(&:own_page?)
 
       def for_kind(kind) = enabled.select { |feature| feature.kind == kind }
 

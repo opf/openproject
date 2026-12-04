@@ -33,41 +33,19 @@ module LlmConnections
     include OpPrimer::ComponentHelpers
     include OpTurbo::Streamable
 
-    def initialize(feature:, connection:, binding: nil, picked_provider_id: nil, settings_errors: {}, submitted_settings: {})
+    def initialize(feature:, connection:, binding: nil, picked_provider_id: nil)
       super(feature)
       @feature = feature
       @connection = connection
       @binding = binding
       @picked_provider_id = picked_provider_id
-      @settings_errors = settings_errors
-      @submitted_settings = submitted_settings
     end
 
     def wrapper_uniq_by = feature.key
 
     private
 
-    attr_reader :feature, :connection, :binding, :picked_provider_id, :settings_errors, :submitted_settings
-
-    def thinking_options
-      text_assistant_gateway&.thinking_options
-    end
-
-    def temperature_options
-      text_assistant_gateway&.temperature_options
-    end
-
-    def text_assistant_gateway
-      return unless text_assistant?
-
-      @text_assistant_gateway ||= AI::TextTransforms::Gateway.build
-    end
-
-    def text_assistant?
-      feature.key == :description_assistant &&
-        OpenProject::FeatureDecisions.ai_text_actions_active? &&
-        EnterpriseToken.allows_to?(:text_assistant)
-    end
+    attr_reader :feature, :connection, :binding, :picked_provider_id
 
     def wrapper_data
       {
