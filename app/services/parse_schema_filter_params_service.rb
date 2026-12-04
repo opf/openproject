@@ -56,6 +56,8 @@ class ParseSchemaFilterParamsService
   private
 
   def check_error_in_filter(filter)
+    return :id_filter_required if filter.blank?
+
     if !filter.first["id"]
       :id_filter_required
     elsif filter.first["id"]["operator"] != "="
