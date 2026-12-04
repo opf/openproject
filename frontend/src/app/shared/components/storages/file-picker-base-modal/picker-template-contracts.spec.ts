@@ -111,54 +111,56 @@ describe('Storage picker template contracts', () => {
       fixture.destroy();
       expect(reset).toHaveBeenCalledExactlyOnceWith();
     });
+
+    it(`keeps the empty-folder status mounted across loading and folder changes without moving focus in ${component.name}`, () => {
+      const { fixture, files, host } = setup<FilePickerModalComponent|LocationPickerModalComponent>(component, true);
+      const view = within(host);
+      const status = view.getByRole('status');
+      const action = view.getByRole('button', {
+        name: component === FilePickerModalComponent ? 'js.storages.file_links.select_all' : 'js.button_cancel',
+      });
+      action.focus();
+
+      expect(status).toHaveAttribute('aria-live', 'polite');
+      expect(status).toBeEmptyDOMElement();
+
+      for (let cycle = 0; cycle < 2; cycle += 1) {
+        files.next({ parent: directory, ancestors: [], files: [] });
+        fixture.detectChanges();
+
+        expect(view.getByRole('status')).toBe(status);
+        expect(status).toHaveTextContent('js.storages.files.empty_folder');
+        expect(status).toHaveClass('op-file-picker--info');
+        expect(status.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+        expect(action).toHaveFocus();
+
+        files.next({ parent: directory, ancestors: [], files: [directory] });
+        fixture.detectChanges();
+
+        expect(status).toBeEmptyDOMElement();
+        expect(status).not.toHaveClass('op-file-picker--info');
+        expect(status).not.toContainElement(within(view.getByRole('list')).getByText('Folder'));
+        expect(getComputedStyle(status).margin).toBe('0px');
+        expect(action).toHaveFocus();
+
+        fixture.componentInstance.loading$.next('loading');
+        fixture.detectChanges();
+
+        expect(view.getByRole('status')).toBe(status);
+        expect(status).toBeEmptyDOMElement();
+        expect(host.querySelector('op-loading-file-list')).not.toBeNull();
+        expect(action).toHaveFocus();
+      }
+
+      files.error(new Error('unavailable'));
+      fixture.detectChanges();
+
+      expect(view.getByRole('status')).toBe(status);
+      expect(status).toBeEmptyDOMElement();
+      expect(host).toHaveTextContent('js.storages.no_connection');
+      expect(action).toHaveFocus();
+    });
   }
-
-  it('keeps the file-picker empty-folder status mounted across loading and folder changes without moving focus', () => {
-    const { fixture, files, host } = setup(FilePickerModalComponent, true);
-    const view = within(host);
-    const status = view.getByRole('status');
-    const selectAll = view.getByRole('button', { name: 'js.storages.file_links.select_all' });
-    selectAll.focus();
-
-    expect(status).toHaveAttribute('aria-live', 'polite');
-    expect(status).toBeEmptyDOMElement();
-
-    for (let cycle = 0; cycle < 2; cycle += 1) {
-      files.next({ parent: directory, ancestors: [], files: [] });
-      fixture.detectChanges();
-
-      expect(view.getByRole('status')).toBe(status);
-      expect(status).toHaveTextContent('js.storages.files.empty_folder');
-      expect(status).toHaveClass('op-file-picker--info');
-      expect(status.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-      expect(selectAll).toHaveFocus();
-
-      files.next({ parent: directory, ancestors: [], files: [directory] });
-      fixture.detectChanges();
-
-      expect(status).toBeEmptyDOMElement();
-      expect(status).not.toHaveClass('op-file-picker--info');
-      expect(status).not.toContainElement(within(view.getByRole('list')).getByText('Folder'));
-      expect(getComputedStyle(status).margin).toBe('0px');
-      expect(selectAll).toHaveFocus();
-
-      fixture.componentInstance.loading$.next('loading');
-      fixture.detectChanges();
-
-      expect(view.getByRole('status')).toBe(status);
-      expect(status).toBeEmptyDOMElement();
-      expect(host.querySelector('op-loading-file-list')).not.toBeNull();
-      expect(selectAll).toHaveFocus();
-    }
-
-    files.error(new Error('unavailable'));
-    fixture.detectChanges();
-
-    expect(view.getByRole('status')).toBe(status);
-    expect(status).toBeEmptyDOMElement();
-    expect(host).toHaveTextContent('js.storages.no_connection');
-    expect(selectAll).toHaveFocus();
-  });
 
   it('keeps location confirmation disabled until a writeable directory is loaded', () => {
     const { fixture, files, host, close } = setup(LocationPickerModalComponent);
@@ -167,6 +169,7 @@ describe('Storage picker template contracts', () => {
     files.next({ parent: { ...directory, permissions: ['readable'] }, ancestors: [], files: [] });
     fixture.detectChanges();
     expect(confirm.disabled).toBe(true);
+    expect(within(host).getByRole('status')).toHaveTextContent('js.storages.files.empty_folder_location_hint');
     files.next({ parent: directory, ancestors: [], files: [] });
     fixture.detectChanges();
     expect(confirm.disabled).toBe(false);
