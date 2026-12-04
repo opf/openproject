@@ -26,7 +26,7 @@
 //++
 
 import { ApiV3GettableResource, ApiV3ResourceCollection } from 'core-app/core/apiv3/paths/apiv3-resource';
-import { ApiV3QueryPaths } from 'core-app/core/apiv3/endpoints/queries/apiv3-query-paths';
+import { ApiV3QueryPaths, default_excludes } from 'core-app/core/apiv3/endpoints/queries/apiv3-query-paths';
 import { QueryResource } from 'core-app/features/hal/resources/query-resource';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { ApiV3QueryForm } from 'core-app/core/apiv3/endpoints/queries/apiv3-query-form';
@@ -91,7 +91,7 @@ export class ApiV3QueriesPaths extends ApiV3ResourceCollection<QueryResource, Ap
       .halResourceService
       .get<QueryResource>(path, {
         ...queryData,
-        exclude: ['results/elements/@formattable', 'results/elements/has_project_attributes'].join(',')
+        exclude: default_excludes.join(',')
       }
     );
   }
@@ -106,7 +106,7 @@ export class ApiV3QueriesPaths extends ApiV3ResourceCollection<QueryResource, Ap
       .halResourceService
       .get<QueryResource>(this.default.path, {
         ...params,
-        exclude: ['results/elements/@formattable', 'results/elements/has_project_attributes'].join(',')
+        exclude: default_excludes.join(',')
       }
     );
   }
