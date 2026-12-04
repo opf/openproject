@@ -1429,7 +1429,7 @@ RSpec.describe "API v3 Work package resource",
         include_context "with application/hal+json content type"
         include_context "patch request"
 
-        it do
+        it "responds with 204 and an empty body" do
           expect(response).to have_http_status(:no_content)
           expect(response.body).to be_empty
         end
