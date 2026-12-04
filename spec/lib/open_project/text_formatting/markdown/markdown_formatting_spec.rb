@@ -66,14 +66,6 @@ RSpec.describe OpenProject::TextFormatting::Formats::Markdown::Formatter do
     expect(pre.text).to eq("x\n")
   end
 
-  it "leaves code unhighlighted when highlighting times out" do
-    allow(Rouge).to receive(:highlight).and_raise(Timeout::Error)
-    pre = Nokogiri::HTML.fragment(to_html("```ruby\nx = 1\n```")).at_css("pre")
-
-    expect(pre["class"].split).to eq(%w[op-uc-code-block])
-    expect(pre.text).to eq("x = 1\n")
-  end
-
   it "leaves a bare task marker followed by a newline as text" do
     document = Nokogiri::HTML.fragment(to_html("<ul><li>[x]\n</li></ul>"))
     expect(document.at_css("ul.op-uc-list_task-list li").text).to eq("[x]\n")

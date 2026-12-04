@@ -47,8 +47,6 @@ module OpenProject::TextFormatting
         node.inner_html = Rouge.highlight(node.inner_text, lexer, @formatter ||= highlighter_class)
         scope = context.fetch(:scope, "highlight")
         node["class"] = "#{scope} #{scope}-#{lang}"
-      rescue Timeout::Error
-        nil
       end
 
       ##
