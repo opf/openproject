@@ -163,6 +163,13 @@ RSpec.describe Queries::WorkPackages::Filter::HybridSearchFilter do
       expect(query.results.work_packages).to contain_exactly(semantic_only)
     end
 
+    it "degrades to text-based results when the semantic search times out" do
+      allow(WorkPackageEmbedding).to receive(:with_search_timeout).and_raise(ActiveRecord::QueryCanceled)
+      query.filters.reject! { it.name == :status_id }
+
+      expect(query.results.work_packages).to contain_exactly(both, text_only)
+    end
+
     it "only finds work packages visible to the user" do
       invisible_semantic = create(:work_package, status: closed_status, subject: "Cannot sign in at all")
       create(:work_package_embedding, work_package: invisible_semantic, semantic_index:, embedding: [0.1, 0.2, 0.3])

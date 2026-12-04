@@ -65,11 +65,15 @@ module Queries::WorkPackages::Filter::SemanticSearchMixin
                                                                              work_packages: candidates,
                                                                              limit: search_limit,
                                                                              exact:)
-      if exact
-        WorkPackageEmbedding.connection.select_values(sql)
-      else
-        WorkPackageEmbedding.with_iterative_index_scan { WorkPackageEmbedding.connection.select_values(sql) }
+      WorkPackageEmbedding.with_search_timeout do
+        if exact
+          WorkPackageEmbedding.connection.select_values(sql)
+        else
+          WorkPackageEmbedding.with_iterative_index_scan { WorkPackageEmbedding.connection.select_values(sql) }
+        end
       end
+    rescue ActiveRecord::QueryCanceled
+      []
     end
   end
 
