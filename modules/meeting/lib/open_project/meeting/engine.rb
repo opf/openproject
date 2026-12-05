@@ -97,6 +97,7 @@ module OpenProject::Meeting
         permission :manage_agendas,
                    {
                      meeting_agenda_items: %i[new cancel_new create edit cancel_edit update destroy drop
+                                              move_to_backlog move_to_current_meeting
                                               move_to_next_meeting move_to_next_meeting_dialog
                                               duplicate_in_next_meeting duplicate_in_next_meeting_dialog
                                               move_to_section move_to_section_dialog],

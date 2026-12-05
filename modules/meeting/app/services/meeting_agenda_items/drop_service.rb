@@ -113,11 +113,19 @@ module MeetingAgendaItems
 
     def move_after_anchor
       return true if @meeting_agenda_item.vote_based_ordering?
+      return append_to_target_section if params[:append]
 
       @meeting_agenda_item.move_after_anchor(params[:prev_id], scope: target_section.agenda_items)
     end
 
+    def append_to_target_section
+      @meeting_agenda_item.move_to_bottom
+      true
+    end
+
     def valid_anchor?
+      return true if params[:append]
+
       prev_id = params[:prev_id]
       return true if prev_id.nil? || prev_id == ""
 
