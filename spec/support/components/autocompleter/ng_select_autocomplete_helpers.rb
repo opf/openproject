@@ -153,12 +153,8 @@ module Components::Autocompleter
     ##
     # Insert the query, typing
     def ng_enter_query(element, query, wait_for_fetched_options: true)
+      clear_input_field_contents(ng_select_input(element))
       input = ng_select_input(element).native
-      if using_cuprite?
-        clear_input_field_contents(input)
-      else
-        input.clear
-      end
 
       query = query.to_s
 
