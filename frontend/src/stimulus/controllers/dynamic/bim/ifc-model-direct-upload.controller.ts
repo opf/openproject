@@ -26,52 +26,97 @@
 //++
 
 import { Controller } from '@hotwired/stimulus';
-import { post } from '@rails/request.js';
+import { FetchResponse, post } from '@rails/request.js';
 
-import { isHTMLInputElement } from 'core-app/shared/helpers/dom-helpers';
+import { showErrorToast } from 'core-stimulus/helpers/toast-helpers';
 
 export default class IfcModelDirectUploadController extends Controller {
+  static targets = ['form', 'fileInput', 'defaultCheckbox', 'submitButton'];
+
   static values = {
-    setDefaultModelUrl: String,
-    setModelTitleUrl: String,
+    attachmentId: Number,
+    validateFileUrl: String,
+    setAttributesUrl: String,
   };
 
-  declare setDefaultModelUrlValue:string;
-  declare setModelTitleUrlValue:string;
-
+  declare readonly formTarget:HTMLFormElement;
   declare readonly fileInputTarget:HTMLInputElement;
+  declare readonly defaultCheckboxTarget:HTMLInputElement;
+  declare readonly submitButtonTarget:HTMLButtonElement;
 
-  setSessionModelTitle(event:Event):void {
-    const target = event.target;
-    if (!isHTMLInputElement(target)) {
+  declare attachmentIdValue:number;
+  declare validateFileUrlValue:string;
+  declare setAttributesUrlValue:string;
+
+  connect():void {
+    this.submitButtonTarget.disabled = false;
+  }
+
+  validateFile():void {
+    this.fileInputTarget.setCustomValidity('');
+
+    const file = this.selectedFile();
+    if (!file) {
       return;
     }
 
-    const fileList = target.files;
-    if (fileList === null || fileList.length === 0) {
-      return;
-    }
-
-    target.setCustomValidity('');
-    const title = this.trimFileExtension(fileList[0].name);
-    const fileSize = String(fileList[0].size);
-
-    void post(this.setModelTitleUrlValue, { body: { title, fileSize }, responseKind: 'json' })
+    void post(this.validateFileUrlValue, { body: { fileSize: String(file.size) }, responseKind: 'json' })
       .then(async (response) => {
-        if (!response.unprocessableEntity) { return; }
-
-        const { error } = await response.json as { error:string };
-
-        target.setCustomValidity(error);
-        target.reportValidity();
+        if (response.unprocessableEntity && this.selectedFile() === file) {
+          await this.reportFileError(response);
+        }
       });
   }
 
-  setSessionDefaultValue(event:Event):void {
-    const target = event.target;
-    if (isHTMLInputElement(target)) {
-      void post(this.setDefaultModelUrlValue, { body: { isDefault: String(target.checked) } });
+  storeAttributesAndUpload(event:SubmitEvent):void {
+    event.preventDefault();
+
+    const file = this.selectedFile();
+    if (this.submitButtonTarget.disabled || !file) {
+      return;
     }
+
+    this.submitButtonTarget.disabled = true;
+
+    void post(this.setAttributesUrlValue, {
+      body: {
+        attachment_id: String(this.attachmentIdValue),
+        title: this.trimFileExtension(file.name),
+        isDefault: String(this.defaultCheckboxTarget.checked),
+        fileSize: String(file.size),
+      },
+      responseKind: 'json',
+    })
+      .then(async (response) => {
+        if (response.ok) {
+          // Native submit, so the upload is not intercepted by this handler again.
+          this.formTarget.submit();
+          return;
+        }
+
+        this.submitButtonTarget.disabled = false;
+
+        if (response.unprocessableEntity) {
+          await this.reportFileError(response);
+        } else {
+          showErrorToast();
+        }
+      })
+      .catch(() => {
+        this.submitButtonTarget.disabled = false;
+        showErrorToast();
+      });
+  }
+
+  private selectedFile():File|undefined {
+    return this.fileInputTarget.files?.[0];
+  }
+
+  private async reportFileError(response:FetchResponse):Promise<void> {
+    const { error } = await response.json as { error:string };
+
+    this.fileInputTarget.setCustomValidity(error);
+    this.fileInputTarget.reportValidity();
   }
 
   private trimFileExtension(fileName:string):string {
