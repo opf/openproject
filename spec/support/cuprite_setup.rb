@@ -29,6 +29,8 @@
 
 require "capybara/cuprite"
 
+ENV["FERRUM_DEPRECATION_WARNINGS"] ||= "raise"
+
 # Every Cuprite browser in the process records the CDP messages it receives
 # into one sink, so examples that open named sessions are checked as well.
 # Ferrum's own log is left alone: its format and filters are settings for
@@ -195,9 +197,8 @@ def configure_remote_chrome(options)
     raise "Both CHROME_URL and CHROME_WS_URL were passed. Only one can be accepted at a time."
   end
 
-  # Browserless requires non-flattened sessions: https://github.com/rubycdp/ferrum/issues/540
-  return options.merge(url: ENV["CHROME_URL"], flatten: false) if ENV["CHROME_URL"].present?
-  return options.merge(ws_url: ENV["CHROME_WS_URL"], flatten: false) if ENV["CHROME_WS_URL"].present?
+  return options.merge(url: ENV["CHROME_URL"]) if ENV["CHROME_URL"].present?
+  return options.merge(ws_url: ENV["CHROME_WS_URL"]) if ENV["CHROME_WS_URL"].present?
 
   options
 end

@@ -348,7 +348,7 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
       projects_page.set_filter("created_at",
                                "Created on",
                                "between")
-      wait_for_network_idle(duration: 0.5)
+      wait_for_network_idle(interval: 0.5)
 
       projects_page.expect_projects_listed(project_created_on_today,
                                            project_created_on_this_week,
