@@ -82,7 +82,7 @@ RSpec.describe "Work package details toolbar", :js do
     end
 
     it "opens with Enter, moves with arrow keys and returns focus to the button on Escape" do
-      send_keys_without_click(more_button, :enter)
+      more_button.send_keys(:enter)
 
       within(:menu, "More") do
         expect(page).to have_selector(:menuitem, "Copy link to clipboard", focused: true)

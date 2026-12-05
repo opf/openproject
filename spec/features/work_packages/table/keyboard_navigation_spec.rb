@@ -230,7 +230,7 @@ RSpec.describe "Work package table keyboard navigation", :js do
   end
 
   it "opens the More actions menu from the keyboard and returns focus to its button on Escape" do
-    send_keys_without_click(find(:button, accessible_name: "More actions"), :enter)
+    find(:button, accessible_name: "More actions").send_keys(:enter)
 
     within(:menu, "More actions") do
       expect(page).to have_selector(:menuitem, "Configure view", focused: true)

@@ -129,10 +129,10 @@ RSpec.describe "Work package index accessibility" do
         expect(page).to have_focus_on(first_row_selector)
 
         # Avoid sending keys on body since that resets focus
-        send_keys_without_click(page.active_element, "j")
+        page.active_element.send_keys("j")
         expect(page).to have_focus_on(second_row_selector)
 
-        send_keys_without_click(page.active_element, "k")
+        page.active_element.send_keys("k")
         expect(page).to have_focus_on(first_row_selector)
       end
     end
@@ -163,14 +163,14 @@ RSpec.describe "Work package index accessibility" do
       it "focuses the first item and returns focus to the cell on Escape" do
         cell = find(subject_cell)
         cell.hover
-        send_keys_without_click(cell, %i[shift alt f10])
+        cell.send_keys(%i[shift alt f10])
 
         within(:menu, context_menu_label) do
           expect(page).to have_selector(:menuitem, I18n.t("js.button_open_details"), focused: true)
           expect(page).to have_selector(:menuitem, I18n.t("js.button_open_fullscreen"))
         end
 
-        send_keys_without_click(page.active_element, :escape)
+        page.active_element.send_keys(:escape)
         expect(page).to have_no_selector(:menu, context_menu_label)
         expect(page).to have_focus_on(subject_cell)
       end
