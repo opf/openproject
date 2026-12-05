@@ -33,9 +33,9 @@ module ITSM
     menu_item :service_portal
 
     before_action :require_login, except: :show
-    before_action :load_request_form, except: :show
+    before_action :load_request_form, only: %i[new review create]
     no_authorization_required! :show
-    authorization_checked! :new, :review, :create
+    authorization_checked! :new, :review, :create, :receipt
 
     def show
       available_forms = RequestForm.available.select { |form| form.available_to?(current_user) }
@@ -67,8 +67,8 @@ module ITSM
       result = SubmitServiceRequestService.new(user: current_user, request_form: @request_form)
                                           .call(@submission, uploads:)
       if result.success?
-        target = result.result.visible?(current_user) ? work_package_path(result.result) : itsm_service_portal_path
-        redirect_to target, notice: t("itsm.service_portal.request_created"), status: :see_other
+        redirect_to itsm_service_request_receipt_path(result.result.receipt_token),
+                    notice: t("itsm.service_portal.request_created"), status: :see_other
       else
         if result.result.is_a?(Attachment)
           @submission.errors.merge!(result.errors)
@@ -80,6 +80,11 @@ module ITSM
       end
     end
 
+    def receipt
+      @receipt = PortalRequest.find_signed(params[:token], purpose: PortalRequest::RECEIPT_PURPOSE)
+      render_404 unless @receipt&.work_package&.author_id == current_user.id
+    end
+
     private
 
     def load_request_form
@@ -89,7 +94,9 @@ module ITSM
 
     def submission_attributes
       attributes = params.expect(service_request: %i[subject description location])
-      @request_form.ask_for_location? ? attributes : attributes.except(:location)
+      attributes.delete(:description) unless @request_form.collects?("description")
+      attributes.delete(:location) unless @request_form.collects?("location")
+      attributes
     end
 
     def uploads

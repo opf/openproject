@@ -42,6 +42,8 @@ module ITSM
         attachments = upload_files(uploads)
         result = attachments.find(&:failure?) || create_work_package(submission, attachments)
         raise ActiveRecord::Rollback if result.failure?
+
+        result = ServiceResult.success(result: create_receipt(result.result, submission, attachments))
       end
       result
     end
@@ -49,7 +51,7 @@ module ITSM
     private
 
     def upload_files(uploads)
-      return [] unless @request_form.allow_attachments?
+      return [] unless @request_form.collects?("attachments")
 
       uploads.map do |upload|
         Attachments::CreateService.new(user: @user)
@@ -65,6 +67,18 @@ module ITSM
         description: description_for(submission),
         attachment_ids: attachments.map { |attachment| attachment.result.id },
         validate_custom_fields: true
+      )
+    end
+
+    def create_receipt(work_package, submission, attachments)
+      PortalRequest.create!(
+        work_package:,
+        type_variant: @request_form.portal_variant,
+        submitted_fields: {
+          description: submission.description,
+          location: submission.location,
+          attachments: attachments.map { |attachment| attachment.result.filename }
+        }
       )
     end
 

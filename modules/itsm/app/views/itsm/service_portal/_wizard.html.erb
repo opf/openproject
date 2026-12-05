@@ -69,7 +69,7 @@ See COPYRIGHT and LICENSE files for more details.
             data: { turbo: false }
           ) do |f| %>
         <% if review %>
-          <%= render(ITSM::RequestReviewForm.new(f, allow_attachments: @request_form.allow_attachments?)) %>
+          <%= render(ITSM::RequestReviewForm.new(f, allow_attachments: @request_form.collects?("attachments"))) %>
         <% else %>
           <%= render(ITSM::RequestDetailsForm.new(f, request_form: @request_form)) %>
         <% end %>

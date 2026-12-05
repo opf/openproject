@@ -37,8 +37,10 @@ module ITSM
     form do |f|
       f.text_field(name: :subject, label: WorkPackage.human_attribute_name(:subject), required: true, maxlength: 255, autofocus: true)
       f.text_field(name: :project_name, label: I18n.t(:label_project), value: @request_form.project.name, disabled: true)
-      f.text_area(name: :description, label: WorkPackage.human_attribute_name(:description), rows: 5)
-      if @request_form.ask_for_location?
+      if @request_form.collects?("description")
+        f.text_area(name: :description, label: WorkPackage.human_attribute_name(:description), rows: 5)
+      end
+      if @request_form.collects?("location")
         f.text_field(name: :location, label: I18n.t("itsm.service_portal.location"), maxlength: 255)
       end
     end

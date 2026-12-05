@@ -39,7 +39,7 @@ module ITSM
     validate :type_enabled_in_project
 
     scope :available, lambda {
-      joins(:project).merge(Project.active).includes(:type, project: %i[enabled_modules project_types]).order(:name, :id)
+      joins(:project).merge(Project.active).includes(:type, project: [:enabled_modules, { project_types: :variant }]).order(:name, :id)
     }
 
     def available_to?(user)
@@ -48,10 +48,25 @@ module ITSM
       !user.logged? || user.allowed_in_project?(:add_work_packages, project)
     end
 
+    def portal_variant
+      project.project_types.find { |project_type| project_type.type_id == type_id }&.variant
+    end
+
+    def portal_configuration
+      @portal_configuration ||= PortalConfiguration.for(portal_variant)
+    end
+
+    def collects?(field)
+      return false if field == "location" && !ask_for_location?
+      return false if field == "attachments" && !allow_attachments?
+
+      portal_configuration.collects?(field)
+    end
+
     private
 
     def portal_enabled_in_project?
-      project.module_enabled?(:helpdesk) && project.module_enabled?(:work_package_tracking) && type_enabled?
+      project.module_enabled?(:helpdesk) && project.module_enabled?(:work_package_tracking) && portal_configuration.enabled?
     end
 
     def type_enabled?

@@ -440,6 +440,7 @@ Rails.application.reloader.to_prepare do
                        "work_package_types/creation_wizard": %i[new create show update],
                        "work_package_types/details_tab": %i[edit update],
                        "work_package_types/defaults_tab": %i[edit update],
+                       "itsm/service_management_tab": %i[edit update],
                        "work_package_types/form_configuration_tab": %i[edit toggle_required change_dialog change],
                        "work_package_types/project_attributes_tab":
                          %i[edit toggle enable_all_of_section disable_all_of_section],

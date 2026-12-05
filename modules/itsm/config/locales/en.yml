@@ -84,6 +84,26 @@ en:
   itsm:
     service_portal:
       title: Service portal
+      configuration:
+        title: Service Management
+        enable: Make this type or variant available in the service portal
+        inherit: Use the service management settings of the type
+        inherit_hint: Clear this checkbox to save separate settings for this variant.
+        hint: Choose what requesters enter and what they can see after submission. Subject is always required when submitting a request.
+        agent_form: Configure the agent form
+        collect: Ask in the request form
+        show: Visible to the requester after submission
+        preview: Saved preview
+        request_form: Request form
+        receipt: Request details
+        reference: Request reference
+        examples:
+          subject: Damaged door
+          status: New
+          description: The door does not close properly.
+          location: Building A, second floor
+          attachments: door.jpg
+          priority: Normal
       information: Portal information
       information_hint: Appears above the request cards. You can use Markdown.
       forms: Request forms

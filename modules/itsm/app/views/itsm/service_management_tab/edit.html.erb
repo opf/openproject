@@ -1,0 +1,77 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<% title = t("itsm.service_portal.configuration.title") %>
+<% html_title variant_scope_title, @variant.composite_name, title %>
+<%= render(::Types::EditPageHeaderComponent.new(type: @type, variant: @variant, tabs: types_tabs)) %>
+
+<%= render(Primer::Beta::Subhead.new) do |heading| %>
+  <% heading.with_heading(tag: :h2) { title } %>
+<% end %>
+
+<%= render(Primer::Beta::Text.new(tag: :p, color: :muted)) { t("itsm.service_portal.configuration.hint") } %>
+<%= render(Primer::Beta::Link.new(href: edit_variant_form_configuration_path(variant_scope_project, @variant))) do %>
+  <%= t("itsm.service_portal.configuration.agent_form") %>
+<% end %>
+
+<%= render(Primer::Alpha::Layout.new(stacking_breakpoint: :lg, mt: 3)) do |layout| %>
+  <%= layout.with_main do %>
+    <%= primer_form_with(
+          model: @configuration,
+          scope: :portal_configuration,
+          url: variant_service_management_path(variant_scope_project, @variant),
+          method: :patch
+        ) do |form| %>
+      <%= render(ITSM::PortalConfigurationForm.new(form, default_variant: @variant.is_default_variant?)) %>
+    <% end %>
+  <% end %>
+  <%= layout.with_sidebar(col_placement: :end, row_placement: :end) do %>
+    <%= render(Primer::Beta::Heading.new(tag: :h2, font_size: 4, mb: 2)) { t("itsm.service_portal.configuration.preview") } %>
+    <%= render(Primer::Beta::BorderBox.new(mb: 3)) do |panel| %>
+      <% panel.with_row do %>
+        <%= render(Primer::Beta::Heading.new(tag: :h3, font_size: 5)) { t("itsm.service_portal.configuration.request_form") } %>
+      <% end %>
+      <% panel.with_row { ITSM::PortalConfiguration.field_label("subject") } %>
+      <% ITSM::PortalConfiguration::INPUT_FIELDS.select { @configuration.collects?(it) }.each do |field| %>
+        <% panel.with_row { ITSM::PortalConfiguration.field_label(field) } %>
+      <% end %>
+    <% end %>
+    <%= render(Primer::Beta::BorderBox.new) do |panel| %>
+      <% panel.with_row do %>
+        <%= render(Primer::Beta::Heading.new(tag: :h3, font_size: 5)) { t("itsm.service_portal.configuration.receipt") } %>
+      <% end %>
+      <% ITSM::PortalConfiguration::RECEIPT_FIELDS.select { @configuration.visible?(it) }.each do |field| %>
+        <% panel.with_row do %>
+          <%= render(Primer::Beta::Text.new(font_weight: :bold)) { ITSM::PortalConfiguration.field_label(field) } %>
+          <%= render(Primer::Beta::Text.new(tag: :div)) { t("itsm.service_portal.configuration.examples.#{field}") } %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

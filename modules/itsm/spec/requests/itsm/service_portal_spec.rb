@@ -41,6 +41,7 @@ RSpec.describe "Service portal", :skip_csrf, type: :rails_request, with_flag: { 
   before do
     create(:default_status)
     create(:default_priority)
+    type.default_variant.update!(itsm_portal_configuration: { enabled: true })
   end
 
   it "lets an admin edit the portal information displayed to requesters" do
@@ -112,7 +113,50 @@ RSpec.describe "Service portal", :skip_csrf, type: :rails_request, with_flag: { 
     work_package = project.work_packages.last
     expect(work_package).to have_attributes(subject: "Damaged door", author: user, type:)
     expect(work_package.description).to include("The hinge is loose.", "Second floor")
-    expect(response).to redirect_to(work_package_path(work_package))
+    receipt = ITSM::PortalRequest.find_by!(work_package:)
+    expect(response).to redirect_to(itsm_service_request_receipt_path(receipt.receipt_token))
+
+    follow_redirect!
+    expect(response.body).to include("Damaged door")
+    expect(response.body).not_to include("Second floor")
+
+    type.default_variant.update!(itsm_portal_configuration: { enabled: true, show_location: true })
+    get itsm_service_request_receipt_path(receipt.receipt_token)
+    expect(response.body).to include("Second floor")
+
+    login_as(create(:user))
+    get itsm_service_request_receipt_path(receipt.receipt_token)
+    expect(response).to have_http_status(:not_found)
+  end
+
+  it "lets an admin configure the two field choices independently" do
+    login_as(admin)
+
+    get edit_type_service_management_path(type_id: type.id)
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("Service Management", "Saved preview")
+
+    patch type_service_management_path(type_id: type.id),
+          params: { portal_configuration: { enabled: "1", collect_description: "1", show_description: "0" } }
+
+    expect(response).to redirect_to(edit_type_service_management_path(type_id: type.id))
+    configuration = ITSM::PortalConfiguration.for(type.default_variant.reload)
+    expect(configuration.collects?("description")).to be(true)
+    expect(configuration.visible?("description")).to be(false)
+  end
+
+  it "allows a named variant to override its inherited requester visibility" do
+    login_as(admin)
+    type.default_variant.update!(itsm_portal_configuration: { enabled: true, show_description: true })
+    variant = create(:type_variant, type:)
+    expect(ITSM::PortalConfiguration.for(variant).visible?("description")).to be(true)
+
+    patch type_variant_service_management_path(type_id: type.id, variant_id: variant.id),
+          params: { portal_configuration: { enabled: "1", inherit_settings: "0", show_description: "0" } }
+
+    expect(response).to have_http_status(:see_other)
+    expect(ITSM::PortalConfiguration.for(variant.reload).visible?("description")).to be(false)
+    expect(ITSM::PortalConfiguration.for(type.default_variant).visible?("description")).to be(true)
   end
 
   it "hides private request forms and rejects direct submissions without project permission" do
