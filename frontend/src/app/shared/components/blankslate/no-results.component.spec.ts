@@ -28,9 +28,8 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
-import { noteIconData } from '@openproject/octicons-angular';
+import { NoteIconComponent, noteIconData, OcticonComponentType } from '@openproject/octicons-angular';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
-import { DynamicIconName } from 'core-app/shared/components/primer/dynamic-icon-map';
 import { BlankslateHeadingLevel } from './blankslate.component';
 import { NoResultsActionDirective, NoResultsComponent } from './no-results.component';
 
@@ -63,7 +62,7 @@ describe('NoResultsComponent', () => {
     fixture.destroy();
   });
 
-  function render(inputs:{ icon?:DynamicIconName, title?:string, message?:string, headingLevel?:BlankslateHeadingLevel, spacious?:boolean } = {}):void {
+  function render(inputs:{ icon?:OcticonComponentType, title?:string, message?:string, headingLevel?:BlankslateHeadingLevel, spacious?:boolean } = {}):void {
     Object.entries(inputs).forEach(([key, value]) => fixture.componentRef.setInput(key, value));
     fixture.detectChanges();
   }
@@ -137,12 +136,14 @@ describe('NoResultsComponent', () => {
     render();
 
     expect(icon()).not.toBeInTheDocument();
+    expect(fixture.nativeElement.querySelector('blankslate-icon')).not.toBeInTheDocument();
   });
 
-  it('renders the given icon as decorative', () => {
-    render({ icon: 'note' });
+  it('renders the given icon as decorative', async () => {
+    render({ icon: NoteIconComponent });
+    await fixture.whenStable();
 
-    expect(icon()).toHaveClass('octicon', 'blankslate-icon');
+    expect(icon()).toHaveClass('octicon', 'octicon-note', 'blankslate-icon');
     expect(icon()).toHaveAttribute('aria-hidden', 'true');
     expect(icon()?.querySelector('path')).toHaveAttribute('d', noteIconData['24'].paths[0]);
   });

@@ -37,6 +37,7 @@ import { ConfirmDialogService } from 'core-app/shared/components/modals/confirm-
 import { OpContextMenuItem } from 'core-app/shared/components/op-context-menu/op-context-menu.types';
 import { buildTable, TableHarness } from 'core-app/features/work-packages/components/wp-fast-table/testing/table-harness';
 import { ColumnMenuHost, ColumnMenuItems } from './column-menu-items';
+import { OpHierarchyIconComponent } from '@openproject/octicons-angular';
 
 describe('ColumnMenuItems', () => {
   let harness:TableHarness;
@@ -118,7 +119,7 @@ describe('ColumnMenuItems', () => {
 
     expect(item.checked).toBe(true);
     expect(item.hidden).toBe(false);
-    expect(item.octicon).toBe('op-hierarchy');
+    expect(item.octicon).toBe(OpHierarchyIconComponent);
     expect(find(build('status'), 'js.toolbar.settings.display_hierarchy').hidden).toBe(true);
   });
 
