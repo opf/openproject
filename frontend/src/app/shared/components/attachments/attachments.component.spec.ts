@@ -28,8 +28,10 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { onTestFinished } from 'vitest';
 import { By } from '@angular/platform-browser';
-import { Subject } from 'rxjs';
+import { EMPTY, of, Subject } from 'rxjs';
+import { defineTestCustomElement, TestCustomElement } from 'core-app/shared/helpers/angular/custom-element.spec-helper';
 import { IAttachment } from 'core-app/core/state/attachments/attachment.model';
 import { States } from 'core-app/core/states/states.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
@@ -45,6 +47,7 @@ import { OpAttachmentsComponent } from './attachments.component';
   selector: 'op-attachment-list',
   template: '',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[attr.data-show-delete]': 'showDelete', '[attr.data-show-timestamp]': 'showTimestamp' },
 })
 class AttachmentListStubComponent {
   @Input() attachments:IAttachment[];
@@ -64,8 +67,8 @@ describe('attachment rendering states', () => {
           .map((provide) => ({ provide, useValue: {} })),
       ],
     });
-    vi.spyOn(OpAttachmentsComponent.prototype, 'ngOnInit').mockImplementation(() => undefined);
-    vi.spyOn(OpAttachmentsComponent.prototype, 'collectionKey', 'get').mockReturnValue('new');
+    const ngOnInit = vi.spyOn(OpAttachmentsComponent.prototype, 'ngOnInit').mockImplementation(() => undefined);
+    const collectionKey = vi.spyOn(OpAttachmentsComponent.prototype, 'collectionKey', 'get').mockReturnValue('new');
     const fixture = TestBed.createComponent(OpAttachmentsComponent);
     const resource = Object.create(HalResource.prototype) as HalResource;
     Object.defineProperty(resource, 'canAddAttachments', { value: true });
@@ -91,5 +94,78 @@ describe('attachment rendering states', () => {
     expect(host.textContent).toContain('js.label_drop_files');
     fixture.destroy();
     expect(attachments.observed).toBe(false);
+    ngOnInit.mockRestore();
+    collectionKey.mockRestore();
+  });
+});
+
+describe('OpAttachmentsComponent as a custom element', () => {
+  const createHalResource = vi.fn((json:Record<string, unknown>) => Object.defineProperties(
+    Object.create(HalResource.prototype) as HalResource,
+    Object.fromEntries(Object.entries(json).map(([key, value]) => [key, { value, writable: true }])),
+  ));
+  const attachFiles = vi.fn(() => EMPTY);
+  const forResource = vi.fn(() => ({ changes$: () => EMPTY }));
+  const resource = { id: '5', canAddAttachments: true, attachments: { href: '/api/v3/things/5/attachments' } };
+  let custom:TestCustomElement;
+
+  async function define(attributes:Record<string, string|null> = {}) {
+    custom = await defineTestCustomElement(OpAttachmentsComponent, { resource: JSON.stringify(resource), ...attributes });
+  }
+
+  const dropBox = () => custom.element.querySelector('[data-test-selector="op-attachments--drop-box"]');
+  const list = () => custom.element.querySelector<HTMLElement>('op-attachment-list')!.dataset;
+  const uploadButton = () => custom.element.querySelector('[data-test-selector="op-attachments--upload-button"]');
+
+  beforeEach(() => {
+    createHalResource.mockClear();
+    TestBed.configureTestingModule({
+      declarations: [OpAttachmentsComponent],
+      imports: [CommonModule, AttachmentListStubComponent],
+      providers: [
+        { provide: I18nService, useValue: { t: (key:string) => key } },
+        { provide: States, useValue: { forResource } },
+        { provide: HalResourceService, useValue: { createHalResource } },
+        {
+          provide: AttachmentsResourceService,
+          useValue: { requireCollection: () => of([]), collection: () => of([{}]), attachFiles },
+        },
+        ...[ToastService, OpUploadService, TimezoneService].map((provide) => ({ provide, useValue: {} })),
+      ],
+    });
+  });
+
+  it('turns the resource attribute into a HalResource', async () => {
+    await define();
+
+    expect(createHalResource).toHaveBeenCalledWith(resource, true);
+    expect(forResource).toHaveBeenCalledWith(expect.any(HalResource));
+    expect(dropBox()).not.toBeNull();
+  });
+
+  it('hides uploading with allow-uploading="false"', async () => {
+    await define({ 'allow-uploading': 'false' });
+
+    expect(dropBox()).toBeNull();
+  });
+
+  it('shows the upload button unless an external upload button is given', async () => {
+    await define();
+    expect(uploadButton()).not.toBeNull();
+
+    const button = document.createElement('button');
+    button.id = 'external-upload';
+    document.body.append(button);
+    onTestFinished(() => button.remove());
+    await define({ 'external-upload-button': '#external-upload' });
+    expect(uploadButton()).toBeNull();
+  });
+
+  it('passes removal and timestamp options to the list', async () => {
+    await define();
+    expect(list()).toMatchObject({ showDelete: 'true', showTimestamp: 'true' });
+
+    await define({ 'allow-removal': 'false', 'show-timestamp': 'false' });
+    expect(list()).toMatchObject({ showDelete: 'false', showTimestamp: 'false' });
   });
 });

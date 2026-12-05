@@ -169,12 +169,6 @@ class TabularFormBuilder < ActionView::Helpers::FormBuilder
     check_box(field, input_options, checked_value, unchecked_value)
   end
 
-  def fields_for_custom_fields(record_name, record_object = nil, options = {}, &)
-    options_with_defaults = options.merge(builder: CustomFieldFormBuilder)
-
-    fields_for(record_name, record_object, options_with_defaults, &)
-  end
-
   private
 
   attr_reader :template
@@ -271,11 +265,6 @@ class TabularFormBuilder < ActionView::Helpers::FormBuilder
     label_for_field_for(options, label_options, field)
     label_for_field_prefix(content, options)
 
-    # Render a help text icon
-    if options[:help_text]
-      content << content_tag("attribute-help-text", "", data: options[:help_text])
-    end
-
     label_options[:lang] = options[:lang]
     label_options.compact!
 
@@ -331,8 +320,8 @@ class TabularFormBuilder < ActionView::Helpers::FormBuilder
   end
 
   def extract_from(options)
-    label_options = options.dup.except(:class)
-    input_options = options.dup.except(:for, :label, :no_label, :prefix, :suffix, :label_options, :help_text)
+    label_options = options.except(:class)
+    input_options = options.except(:for, :label, :no_label, :prefix, :suffix, :label_options)
 
     label_options.merge!(options.delete(:label_options) || {})
 

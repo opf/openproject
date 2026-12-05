@@ -25,7 +25,7 @@
               concat render(Primer::Beta::Heading.new(tag: :h4)) { I18n.t(:label_attachment_plural) }
               concat helpers.list_attachments(
                 resource,
-                inputs: { allowUploading: true }
+                inputs: { allow_uploading: true }
               )
             end
           end

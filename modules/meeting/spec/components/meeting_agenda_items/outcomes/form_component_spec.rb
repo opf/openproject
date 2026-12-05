@@ -63,7 +63,7 @@ RSpec.describe MeetingAgendaItems::Outcomes::FormComponent, type: :component do
       expect(rendered_component).to have_field "New outcome", type: :textarea, visible: :hidden do |textarea|
         expect(rendered_component).to have_element "opce-ckeditor-augmented-textarea",
                                                    "data-test-selector": "augmented-text-area-notes",
-                                                   "data-text-area-id": textarea["id"].to_json
+                                                   "text-area-id": textarea["id"]
       end
     end
   end
@@ -77,7 +77,7 @@ RSpec.describe MeetingAgendaItems::Outcomes::FormComponent, type: :component do
       expect(rendered_component).to have_field "Edit outcome", type: :textarea, visible: :hidden do |textarea|
         expect(rendered_component).to have_element "opce-ckeditor-augmented-textarea",
                                                    "data-test-selector": "augmented-text-area-notes",
-                                                   "data-text-area-id": textarea["id"].to_json
+                                                   "text-area-id": textarea["id"]
       end
     end
   end
