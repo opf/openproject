@@ -173,6 +173,10 @@ because of an [issue regarding pseudo-TTY allocations](https://github.com/moby/m
 and permissions to write to `/dev/stdout`. If you run into this, a workaround
 seems to be to add `-t` to your run command, even if you run in detached mode.
 
+## Hosted deployment on Weeny Cloud
+
+[Deploy OpenProject on Weeny Cloud](https://weeny.cloud/deploy/openproject) provisions an instance with a private HTTPS route, persistent PostgreSQL and persistent attachment storage. The [deployment guide](https://weeny.cloud/recipes/openproject) covers first sign-in and backups. Weeny Cloud maintains this deployment option.
+
 ## Using this container in production
 
 The one-liner above is great to get started quickly, but we strongly advise against
