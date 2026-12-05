@@ -38,11 +38,12 @@ RSpec.describe Import::Jiras::Validators::ServerValidator, :webmock do
 
   let(:jira) { build(:jira, url:) }
 
+  def stub_myself = stub_request(:get, "#{url}/rest/api/2/myself")
   def stub_server_info = stub_request(:get, "#{url}/rest/api/2/serverInfo")
 
   context "when Jira answers with its server info" do
     it "passes every check" do
-      expect(results).to eq([%i[reachable success], %i[responds_as_jira success],
+      expect(results).to eq([%i[reachable success], %i[credentials_accepted success], %i[responds_as_jira success],
                              %i[version_supported success], %i[auth_method_supported success]])
     end
   end
@@ -60,7 +61,7 @@ RSpec.describe Import::Jiras::Validators::ServerValidator, :webmock do
     let(:server_info) { { "version" => "12.0.0" } }
 
     it "warns about the unsupported version and checks the rest" do
-      expect(results).to eq([%i[reachable success], %i[responds_as_jira success],
+      expect(results).to eq([%i[reachable success], %i[credentials_accepted success], %i[responds_as_jira success],
                              %i[version_supported warning unsupported_version], %i[auth_method_supported success]])
     end
   end
@@ -69,8 +70,17 @@ RSpec.describe Import::Jiras::Validators::ServerValidator, :webmock do
     let(:server_info) { { "version" => "unknown" } }
 
     it "warns about the unknown version and accepts the authentication method" do
-      expect(results).to eq([%i[reachable success], %i[responds_as_jira success],
+      expect(results).to eq([%i[reachable success], %i[credentials_accepted success], %i[responds_as_jira success],
                              %i[version_supported warning unknown_version], %i[auth_method_supported success]])
+    end
+  end
+
+  context "when the server is Jira Cloud" do
+    let(:server_info) { { "version" => "1001.0.0-SNAPSHOT", "versionNumbers" => [1001, 0, 0], "deploymentType" => "Cloud" } }
+
+    it "warns about Jira Cloud and checks the rest" do
+      expect(results).to eq([%i[reachable success], %i[credentials_accepted success], %i[responds_as_jira success],
+                             %i[version_supported warning jira_cloud], %i[auth_method_supported success]])
     end
   end
 
@@ -78,7 +88,7 @@ RSpec.describe Import::Jiras::Validators::ServerValidator, :webmock do
     let(:server_info) { { "version" => "8.20.30" } }
 
     it "fails the authentication method check" do
-      expect(results).to eq([%i[reachable success], %i[responds_as_jira success],
+      expect(results).to eq([%i[reachable success], %i[credentials_accepted success], %i[responds_as_jira success],
                              %i[version_supported success], %i[auth_method_supported failure basic_auth_required]])
       expect(group[:auth_method_supported].context).to eq(version: "8.20.30")
     end
@@ -90,7 +100,7 @@ RSpec.describe Import::Jiras::Validators::ServerValidator, :webmock do
     let(:server_info) { { "version" => "8.20.30" } }
 
     it "passes every check" do
-      expect(results).to eq([%i[reachable success], %i[responds_as_jira success],
+      expect(results).to eq([%i[reachable success], %i[credentials_accepted success], %i[responds_as_jira success],
                              %i[version_supported success], %i[auth_method_supported success]])
     end
   end
@@ -99,26 +109,32 @@ RSpec.describe Import::Jiras::Validators::ServerValidator, :webmock do
     let(:server_info) { { "status" => "ok" } }
 
     it "fails the Jira check" do
-      expect(results).to eq([%i[reachable success], %i[responds_as_jira failure not_jira],
+      expect(results).to eq([%i[reachable success], %i[credentials_accepted success], %i[responds_as_jira failure not_jira],
                              %i[version_supported skipped], %i[auth_method_supported skipped]])
     end
   end
 
   context "when the server answers with something other than JSON" do
-    before { stub_server_info.to_return(status: 200, body: "<html></html>") }
+    before do
+      stub_myself.to_return(status: 200, body: "<html></html>")
+      stub_server_info.to_return(status: 200, body: "<html></html>")
+    end
 
     it "fails the Jira check" do
       expect(results).to eq([%i[reachable success], %i[responds_as_jira failure invalid_response],
-                             %i[version_supported skipped], %i[auth_method_supported skipped]])
+                             %i[credentials_accepted skipped], %i[version_supported skipped], %i[auth_method_supported skipped]])
     end
   end
 
   context "when the server has no Jira API" do
-    before { stub_server_info.to_return(status: 404) }
+    before do
+      stub_myself.to_return(status: 404)
+      stub_server_info.to_return(status: 404)
+    end
 
     it "fails the Jira check" do
       expect(results).to eq([%i[reachable success], %i[responds_as_jira failure not_found],
-                             %i[version_supported skipped], %i[auth_method_supported skipped]])
+                             %i[credentials_accepted skipped], %i[version_supported skipped], %i[auth_method_supported skipped]])
     end
   end
 
@@ -131,14 +147,21 @@ RSpec.describe Import::Jiras::Validators::ServerValidator, :webmock do
     end
   end
 
-  [401, 403].each do |status|
-    context "when Jira rejects the credentials with #{status}" do
-      before { stub_server_info.to_return(status:) }
+  context "when Jira rejects the credentials" do
+    before { stub_myself.to_return(status: 401) }
 
-      it "skips the remaining checks without failing" do
-        expect(results).to eq([%i[reachable success], %i[responds_as_jira skipped],
-                               %i[version_supported skipped], %i[auth_method_supported skipped]])
-      end
+    it "fails the credentials check" do
+      expect(results).to eq([%i[reachable success], %i[credentials_accepted failure unauthorized],
+                             %i[responds_as_jira skipped], %i[version_supported skipped], %i[auth_method_supported skipped]])
+    end
+  end
+
+  context "when Jira forbids the request without giving a reason" do
+    before { stub_myself.to_return(status: 403) }
+
+    it "fails the credentials check" do
+      expect(results).to eq([%i[reachable success], %i[credentials_accepted failure forbidden],
+                             %i[responds_as_jira skipped], %i[version_supported skipped], %i[auth_method_supported skipped]])
     end
   end
 
@@ -153,10 +176,10 @@ RSpec.describe Import::Jiras::Validators::ServerValidator, :webmock do
     Net::HTTPBadResponse => :unreachable
   }.each do |error, code|
     context "when the connection fails with #{error}" do
-      before { stub_server_info.to_raise(error) }
+      before { stub_myself.to_raise(error) }
 
       it "fails the reachable check with #{code}" do
-        expect(results).to eq([[:reachable, :failure, code], %i[responds_as_jira skipped],
+        expect(results).to eq([[:reachable, :failure, code], %i[credentials_accepted skipped], %i[responds_as_jira skipped],
                                %i[version_supported skipped], %i[auth_method_supported skipped]])
       end
     end

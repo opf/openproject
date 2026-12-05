@@ -36,6 +36,8 @@ RSpec.describe Import::Jiras::Validators::ConnectionValidator, :webmock do
 
   let(:jira) { create(:jira, url:) }
 
+  def stub_myself = stub_request(:get, "#{url}/rest/api/2/myself")
+
   context "with a working connection" do
     it "runs every group and passes" do
       expect(report.results.map(&:key)).to eq(%i[configuration server authorization])
@@ -52,12 +54,12 @@ RSpec.describe Import::Jiras::Validators::ConnectionValidator, :webmock do
 
     it "stops before asking Jira" do
       expect(report.results.map(&:key)).to eq(%i[configuration])
-      expect(server_info_request).not_to have_been_requested
+      expect(myself_request).not_to have_been_requested
     end
   end
 
   context "when Jira cannot be reached" do
-    before { stub_request(:get, "#{url}/rest/api/2/serverInfo").to_raise(Errno::ECONNREFUSED) }
+    before { stub_myself.to_raise(Errno::ECONNREFUSED) }
 
     it "stops before checking the authorization" do
       expect(report.results.map(&:key)).to eq(%i[configuration server])
@@ -74,24 +76,30 @@ RSpec.describe Import::Jiras::Validators::ConnectionValidator, :webmock do
     end
   end
 
-  context "when Jira rejects the credentials on both requests, like Jira 10" do
-    before do
-      stub_request(:get, "#{url}/rest/api/2/serverInfo").to_return(status: 401)
-      stub_request(:get, "#{url}/rest/api/2/mypermissions").to_return(status: 401)
-    end
+  context "when Jira rejects the credentials" do
+    before { stub_myself.to_return(status: 401) }
 
-    it "reports the rejected credentials in the authorization group" do
-      expect(report.group(:server)[:responds_as_jira]).to be_skipped
-      expect(report.group(:authorization)[:credentials_accepted].code).to eq(:credentials_rejected)
+    it "reports the rejected credentials in the server group without asking for the permissions" do
+      expect(report.group(:server)[:credentials_accepted].code).to eq(:unauthorized)
+      expect(permissions_request).not_to have_been_requested
     end
   end
 
-  context "when Jira answers the server info anonymously, like Jira 8, and rejects the credentials" do
-    before { stub_request(:get, "#{url}/rest/api/2/mypermissions").to_return(status: 401) }
+  context "when Jira refuses a user without application access" do
+    before { stub_myself.to_return(status: 403, headers: { "X-AUSERNAME" => "jira_user" }) }
 
-    it "reports the rejected credentials in the authorization group" do
-      expect(report.group(:server)).to be_success
-      expect(report.group(:authorization)[:credentials_accepted].code).to eq(:credentials_rejected)
+    it "reports the denied access in the server group without asking for the permissions" do
+      expect(report.group(:server)[:credentials_accepted].code).to eq(:no_application_access)
+      expect(permissions_request).not_to have_been_requested
+    end
+  end
+
+  context "when Jira asks the user to solve a CAPTCHA" do
+    before { stub_myself.to_return(status: 403, headers: { "X-Authentication-Denied-Reason" => "CAPTCHA_CHALLENGE" }) }
+
+    it "reports the CAPTCHA in the server group without asking for the permissions" do
+      expect(report.group(:server)[:credentials_accepted].code).to eq(:captcha_challenge)
+      expect(permissions_request).not_to have_been_requested
     end
   end
 end
