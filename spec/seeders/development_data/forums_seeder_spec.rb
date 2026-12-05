@@ -30,7 +30,9 @@
 require "spec_helper"
 
 RSpec.describe DevelopmentData::ForumsSeeder do
-  subject(:seeder) { described_class.new }
+  subject(:seeder) { described_class.new(seed_data) }
+
+  let(:seed_data) { Source::SeedData.new({}) }
 
   describe "#applicable?" do
     it "is not applicable without the dev-forums project" do
@@ -54,7 +56,7 @@ RSpec.describe DevelopmentData::ForumsSeeder do
 
   describe "#seed_data!" do
     shared_let(:project) { create(:project, identifier: "dev-forums", enabled_module_names: %w[work_package_tracking]) }
-    shared_let(:task) { create(:type, name: "Task") }
+    shared_let(:task) { create(:type, name: "Aufgabe") }
     shared_let(:status) { create(:default_status) }
     shared_let(:priority) { create(:default_priority) }
     shared_let(:authors) do
@@ -63,7 +65,10 @@ RSpec.describe DevelopmentData::ForumsSeeder do
 
     let(:general) { project.forums.find_by!(name: "General") }
 
-    before { seeder.seed_data! }
+    before do
+      seed_data.store_reference(:default_type_task, task)
+      seeder.seed_data!
+    end
 
     it "seeds a task created from the feature request write-up, as the dialog would", :aggregate_failures do
       write_up = Message.find_by!("content LIKE ?", "Here's the write-up.%")

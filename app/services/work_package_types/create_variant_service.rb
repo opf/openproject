@@ -54,8 +54,8 @@ module WorkPackageTypes
     def persist(service_result)
       variant = service_result.result
       if variant.project && variant.has_attribute?(:itsm_portal_configuration)
-        source = variant.project.type_variant(type)
-        variant.itsm_portal_configuration = source.itsm_portal_configuration unless source.default?
+        source = ProjectType.find_by(project: variant.project, type:)&.variant
+        variant.itsm_portal_configuration = source.itsm_portal_configuration if source && !source.default?
       end
 
       super
