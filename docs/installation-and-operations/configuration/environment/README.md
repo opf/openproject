@@ -385,6 +385,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_SELF__REGISTRATION` | `2` | Self-registration |
 | `OPENPROJECT_SENDMAIL__ARGUMENTS` | `"-i"` | Arguments to call sendmail with in case it is configured as outgoing email setup |
 | `OPENPROJECT_SENDMAIL__LOCATION` | `"/usr/sbin/sendmail"` | Location of sendmail to call if it is configured as outgoing email setup |
+| `OPENPROJECT_SERVICE__PORTAL__INFORMATION` | `""` | Information shown above the request forms in the service portal. |
 | `OPENPROJECT_SESSION__COOKIE__NAME` | `"_open_project_session"` | Set session cookie name |
 | `OPENPROJECT_SESSION__TTL` | `120` | Session expiration time after inactivity |
 | `OPENPROJECT_SESSION__TTL__ENABLED` | `false` | Session expires |
