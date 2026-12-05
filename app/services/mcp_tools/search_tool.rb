@@ -41,7 +41,8 @@ module McpTools
       def input_schema(schema = nil)
         if schema && pagination_enabled?
           page = {
-            type: "number",
+            type: "integer",
+            minimum: 1,
             default: 1,
             description: "Page number for pagination. If no page is defined, the first result set is returned. " \
                          "To get the rest of the results, use a page number of 2 or higher."
