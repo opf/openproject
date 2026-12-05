@@ -105,13 +105,6 @@ def clear_input_field_contents(input_element)
   input_element.native.node.type(*backspaces)
 end
 
-def send_keys_without_click(element, *keys)
-  return element.send_keys(*keys) unless using_cuprite?
-
-  element.native.node.focus
-  page.driver.current_page.keyboard.type(*keys)
-end
-
 def wait_for_request(url_pattern, method: "GET", wait: Capybara.default_max_wait_time)
   return yield unless using_cuprite?
 
