@@ -43,7 +43,7 @@ module Queries::Projects::CustomFieldContext
 
     def custom_fields(_context = nil)
       RequestStore.fetch("#{self}.custom_fields") do
-        custom_field_class.visible
+        custom_field_class.visible.preload(:custom_options)
       end
     end
 
