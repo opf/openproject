@@ -29,7 +29,9 @@ import { createEnvironmentInjector, EnvironmentInjector } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { QueryClient } from '@tanstack/angular-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { States } from 'core-app/core/states/states.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
+import { WorkPackageListPopulation } from './work-package-list-population';
 import { WorkPackageRowSource } from './work-package-row-source';
 
 function row(id:string, subject = `Subject ${id}`):WorkPackageResource {
@@ -49,6 +51,7 @@ describe('WorkPackageRowSource', () => {
   }
 
   beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [States] });
     scopes = [];
   });
 
@@ -138,6 +141,110 @@ describe('WorkPackageRowSource', () => {
     expect(other.source.row('1')).toBe(listed);
     expect(other.changes).toEqual([]);
     expect(one.changes).toEqual([renamed]);
+  });
+
+  it('follows work packages stored in the shared cache', () => {
+    const { source, changes } = buildSource();
+    const listed = row('1');
+    source.replace([listed]);
+
+    const saved = row('1', 'Saved');
+    TestBed.inject(States).workPackages.get('1').putValue(saved);
+
+    expect(source.row('1')).toBe(saved);
+    expect(changes).toEqual([saved]);
+  });
+
+  it('announces a work package outside the list without storing it', () => {
+    const { source, changes } = buildSource();
+    source.replace([row('1')]);
+
+    const ancestor = row('7');
+    TestBed.inject(States).workPackages.get('7').putValue(ancestor);
+
+    expect(changes).toEqual([ancestor]);
+    expect(source.row('7')).toBeUndefined();
+  });
+
+  it('announces a listed work package that the shared cache touches in place', () => {
+    const { source, changes } = buildSource();
+    const listed = row('1');
+    source.replace([listed]);
+
+    TestBed.inject(States).workPackages.get('1').putValue(listed);
+
+    expect(changes).toEqual([listed]);
+  });
+
+  it('keeps its row when the shared cache entry is cleared', () => {
+    const { source, changes } = buildSource();
+    const listed = row('1');
+    source.replace([listed]);
+    const state = TestBed.inject(States).workPackages.get('1');
+    state.putValue(listed);
+    changes.length = 0;
+
+    state.clear();
+
+    expect(source.row('1')).toBe(listed);
+    expect(changes).toEqual([]);
+  });
+
+  it('keeps its own row when another table\'s list response reaches the shared cache', () => {
+    const one = buildSource();
+    const other = buildSource();
+    const own = row('1', 'With baseline');
+    const foreign = row('1', 'Without baseline');
+    one.source.replace([own]);
+    other.source.replace([foreign]);
+
+    TestBed.inject(WorkPackageListPopulation).run(() => {
+      TestBed.inject(States).workPackages.get('1').putValue(foreign);
+    });
+
+    expect(one.source.row('1')).toBe(own);
+    expect(one.source.ordered()).toEqual([own]);
+    expect(one.changes).toEqual([]);
+  });
+
+  it('follows the shared cache again once a list response has been copied', () => {
+    const { source, changes } = buildSource();
+    source.replace([row('1')]);
+    TestBed.inject(WorkPackageListPopulation).run(() => undefined);
+
+    const saved = row('1', 'Saved');
+    TestBed.inject(States).workPackages.get('1').putValue(saved);
+
+    expect(changes).toEqual([saved]);
+  });
+
+  it('stores nothing once its table is gone', () => {
+    const { source, scope } = buildSource();
+    source.replace([row('1')]);
+
+    scope.destroy();
+    source.replace([row('1'), row('2')]);
+    source.put(row('3'));
+
+    const remaining = TestBed.inject(QueryClient)
+      .getQueryCache()
+      .findAll({ queryKey: ['work-packages', 'table-row'] });
+    expect(remaining).toEqual([]);
+    expect(source.ordered()).toEqual([]);
+  });
+
+  it('reads each listed id once when many rows are swapped', () => {
+    const { source } = buildSource();
+    let reads = 0;
+    const counted = (id:string, subject:string) => ({ subject, get id() { reads += 1; return id; } }) as WorkPackageResource;
+    const ids = Array.from({ length: 50 }, (_, index) => `${index + 1}`);
+    source.replace(ids.map((id) => counted(id, 'Listed')));
+    reads = 0;
+
+    ids.forEach((id) => source.put(counted(id, 'Swapped')));
+
+    expect(reads).toBeLessThanOrEqual(ids.length * 2);
+    expect(source.ordered().map((listed) => listed.subject)).toEqual(ids.map(() => 'Swapped'));
   });
 
   it('keeps rows that nothing observes beyond the garbage collection time', () => {

@@ -25,10 +25,12 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { DestroyRef, inject, Injectable, Signal, signal } from '@angular/core';
+import { computed, DestroyRef, inject, Injectable, Signal, signal } from '@angular/core';
 import { QueryClient } from '@tanstack/angular-query';
 import { Observable, Subject } from 'rxjs';
+import { States } from 'core-app/core/states/states.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
+import { WorkPackageListPopulation } from './work-package-list-population';
 
 const ROW_KEY = ['work-packages', 'table-row'] as const;
 
@@ -44,18 +46,31 @@ let nextScope = 0;
 export class WorkPackageRowSource {
   private readonly queryClient = inject(QueryClient);
 
+  private readonly states = inject(States);
+
+  private readonly listPopulation = inject(WorkPackageListPopulation);
+
   private readonly scopeKey = [...ROW_KEY, nextScope++] as const;
 
-  private readonly listed = signal<readonly WorkPackageResource[]>([]);
+  private readonly order = signal<readonly string[]>([]);
+
+  private readonly swaps = signal(0);
 
   private readonly changed = new Subject<WorkPackageResource>();
 
+  private listedIds = new Set<string>();
+
   private replacing = false;
 
-  /** The rows of the current list response, in the order given. */
-  readonly ordered:Signal<readonly WorkPackageResource[]> = this.listed.asReadonly();
+  private destroyed = false;
 
-  /** Emits a row each time {@link put} stores a different instance for its id. Not emitted by {@link replace}. */
+  /** The rows of the current list response, in the order given. */
+  readonly ordered:Signal<readonly WorkPackageResource[]> = computed(() => {
+    this.swaps();
+    return this.order().map((id) => this.row(id)!);
+  });
+
+  /** Emits a row each time a different instance is stored for its id, but not for the rows of {@link replace}. */
   readonly changes$:Observable<WorkPackageResource> = this.changed.asObservable();
 
   constructor() {
@@ -65,38 +80,58 @@ export class WorkPackageRowSource {
     const unsubscribe = this.queryClient.getQueryCache().subscribe((event) => {
       if (this.replacing || event.type !== 'updated' || event.action.type !== 'success') return;
       const key = event.query.queryKey as readonly unknown[];
-      if (key[1] !== ROW_KEY[1] || key[2] !== this.scopeKey[2]) return;
+      if (key[0] !== ROW_KEY[0] || key[1] !== ROW_KEY[1] || key[2] !== this.scopeKey[2]) return;
 
       this.changed.next(event.query.state.data as WorkPackageResource);
     });
 
+    // Temporary: saves still land in the shared cache until the table writes rows itself. Work packages outside the
+    // list (ancestors, relation targets) and instances touched in place are announced without being stored.
+    // https://community.openproject.org/wp/PERF-13
+    const followed = this.states.workPackages.observeChange().subscribe(([id, workPackage]) => {
+      if (!workPackage || this.listPopulation.active) return;
+
+      if (this.listedIds.has(id) && this.row(id) !== workPackage) {
+        this.put(workPackage);
+      } else {
+        this.changed.next(workPackage);
+      }
+    });
+
     inject(DestroyRef).onDestroy(() => {
+      followed.unsubscribe();
       unsubscribe();
       this.changed.complete();
+      this.destroyed = true;
+      this.listedIds = new Set();
+      this.order.set([]);
       this.queryClient.removeQueries({ queryKey: this.scopeKey });
     });
   }
 
   /** Drops every row this source holds, then stores `rows` in the given order. */
   replace(rows:readonly WorkPackageResource[]):void {
+    // A response may still arrive after the table is gone, when nothing would remove its rows anymore.
+    if (this.destroyed) return;
+
+    const ids = rows.map((row) => row.id!);
     this.replacing = true;
     try {
       this.queryClient.removeQueries({ queryKey: this.scopeKey });
-      rows.forEach((row) => this.queryClient.setQueryData(this.keyOf(row.id!), row));
+      rows.forEach((row, index) => this.queryClient.setQueryData(this.keyOf(ids[index]), row));
     } finally {
       this.replacing = false;
     }
-    this.listed.set([...rows]);
+    this.listedIds = new Set(ids);
+    this.order.set(ids);
   }
 
   /** Stores one row. The order is unchanged; a listed row gets its instance swapped in place. */
   put(row:WorkPackageResource):void {
     const id = row.id!;
-    if (this.row(id) === row) return;
+    if (this.destroyed || this.row(id) === row) return;
 
-    if (this.listed().some((listed) => listed.id === id)) {
-      this.listed.update((rows) => rows.map((listed) => (listed.id === id ? row : listed)));
-    }
+    if (this.listedIds.has(id)) this.swaps.update((count) => count + 1);
     this.queryClient.setQueryData(this.keyOf(id), row);
   }
 

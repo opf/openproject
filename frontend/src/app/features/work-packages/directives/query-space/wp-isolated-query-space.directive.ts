@@ -129,6 +129,7 @@ import { WorkPackageViewSelectionGesturesService } from 'core-app/features/work-
 import {
   WorkPackageViewBaselineService,
 } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-baseline.service';
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 
 /**
  * Directive to open a work package query 'space', an isolated injector hierarchy
@@ -146,6 +147,7 @@ import {
 
     // Open the isolated space first, order is important here
     IsolatedQuerySpace,
+    WorkPackageRowSource,
     OpTableActionsService,
 
     // Work package table services
