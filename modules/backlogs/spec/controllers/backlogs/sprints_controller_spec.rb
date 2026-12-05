@@ -356,7 +356,7 @@ RSpec.describe Backlogs::SprintsController do
 
     describe "POST #start" do
       let!(:sprint) { create(:sprint, project:) }
-      let(:service_result) { ServiceResult.success(result: sprint.tap { it.status = "active" }) }
+      let(:service_result) { ServiceResult.success(result: sprint.tap { it.started_at = Time.zone.now }) }
       let(:service) { instance_double(Backlogs::Sprints::StartService, call: service_result) }
       let(:request_params) { { project_id: project.id, sprint_id: sprint.id } }
 
@@ -433,7 +433,7 @@ RSpec.describe Backlogs::SprintsController do
       context "when board creation succeeds" do
         let(:board) { create(:board_grid_with_query, project:, linked: sprint) }
         let(:service_result) do
-          started_sprint = sprint.tap { it.status = "active" }
+          started_sprint = sprint.tap { it.started_at = Time.zone.now }
           allow(started_sprint).to receive(:task_board_for).with(project).and_return(board)
 
           ServiceResult.success(
@@ -547,7 +547,7 @@ RSpec.describe Backlogs::SprintsController do
       let(:request_params) { { project_id: project.id, sprint_id: sprint.id } }
       let(:service_result) do
         ServiceResult.success(
-          result: sprint.tap { |finished_sprint| finished_sprint.status = "completed" }
+          result: sprint.tap { |finished_sprint| finished_sprint.completed_at = Time.zone.now }
         )
       end
       let(:service) { instance_double(Backlogs::Sprints::FinishService, call: service_result) }
