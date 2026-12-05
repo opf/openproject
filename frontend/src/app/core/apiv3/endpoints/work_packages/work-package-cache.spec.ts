@@ -116,4 +116,68 @@ describe('WorkPackageCache', () => {
     expect(values).toHaveLength(3);
     expect(values.map((wp) => wp.id)).toEqual(['1', '1', '1']);
   });
+
+  describe('with work packages lacking excluded properties', () => {
+    let reload:ReturnType<typeof vi.fn<(id:string) => void>>;
+
+    const buildWorkPackage = (source:object) => TestBed.inject(HalResourceService).createHalResourceOfClass(WorkPackageResource, {
+      _type: 'WorkPackage',
+      id: '1',
+      _links: { self: { href: '/api/v3/work_packages/1' } },
+      ...source,
+    }) as unknown as WorkPackageResource;
+
+    const complete = () => buildWorkPackage({ lockVersion: 3, subject: 'Old', description: { raw: 'Text' } });
+    const partial = (lockVersion:number) => buildWorkPackage({
+      lockVersion,
+      subject: 'New',
+      _meta: { excluded: ['description'] },
+    });
+
+    const cached = () => workPackageCache.state('1').value!;
+
+    beforeEach(() => {
+      reload = vi.fn<(id:string) => void>();
+      workPackageCache = new WorkPackageCache(injector, states.workPackages, reload);
+    });
+
+    it('keeps a partial work package as is when nothing complete is cached', async () => {
+      await workPackageCache.updateWorkPackage(partial(3), true);
+
+      expect(cached().subject).toBe('New');
+      expect(cached().$source).not.toHaveProperty('description');
+      expect(reload).not.toHaveBeenCalled();
+    });
+
+    it('carries the excluded properties over from the cached work package', async () => {
+      await workPackageCache.updateWorkPackage(complete(), true);
+      await workPackageCache.updateWorkPackage(partial(3), true);
+
+      expect(cached().subject).toBe('New');
+      expect(cached().description).toEqual({ raw: 'Text' });
+      expect(reload).not.toHaveBeenCalled();
+    });
+
+    it('reloads the work package when the carried over properties are outdated', async () => {
+      await workPackageCache.updateWorkPackage(complete(), true);
+      await workPackageCache.updateWorkPackage(partial(4), true);
+
+      expect(cached().description).toEqual({ raw: 'Text' });
+      expect(reload).toHaveBeenCalledWith('1');
+    });
+
+    it('carries the excluded properties over when updating from a list', async () => {
+      await workPackageCache.updateWorkPackage(complete(), true);
+      const updated = firstValueFrom(
+        workPackageCache.state('1').values$().pipe(take(2), toArray()),
+      );
+
+      workPackageCache.updateWorkPackageList([partial(4)]);
+
+      const [, value] = await updated;
+      expect(value.subject).toBe('New');
+      expect(value.description).toEqual({ raw: 'Text' });
+      expect(reload).toHaveBeenCalledWith('1');
+    });
+  });
 });
