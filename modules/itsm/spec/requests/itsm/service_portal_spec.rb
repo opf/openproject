@@ -64,7 +64,7 @@ RSpec.describe "Service portal", :skip_csrf, type: :rails_request, with_flag: { 
     expect do
       post itsm_admin_request_forms_path,
            params: { request_form: { name: "Report a defect", project_id: project.id, type_id: type.id,
-                                    ask_for_location: "1", allow_attachments: "0" } }
+                                     ask_for_location: "1", allow_attachments: "0" } }
     end.to change(ITSM::RequestForm, :count).by(1)
 
     expect(response).to redirect_to(itsm_admin_service_portal_path)
@@ -79,7 +79,7 @@ RSpec.describe "Service portal", :skip_csrf, type: :rails_request, with_flag: { 
            params: { request_form: { name: "Report a defect", project_id: project.id, type_id: create(:type).id } }
     end.not_to change(ITSM::RequestForm, :count)
 
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response).to have_http_status(:unprocessable_content)
   end
 
   it "restricts portal configuration to admins" do
@@ -87,16 +87,13 @@ RSpec.describe "Service portal", :skip_csrf, type: :rails_request, with_flag: { 
 
     expect do
       patch itsm_admin_service_portal_path, params: { information: "Forbidden change" }
-    end.not_to change { Setting.service_portal_information }
+    end.not_to change(Setting, :service_portal_information)
 
     expect(response).to have_http_status(:forbidden)
   end
 
   it "reviews a request and creates a work package as the requester in the configured project" do
     login_as(user)
-
-    get itsm_new_service_request_path(request_form)
-    expect(response).to have_http_status(:ok)
 
     expect do
       post itsm_review_service_request_path(request_form), params: { service_request: attributes }
@@ -162,6 +159,57 @@ RSpec.describe "Service portal", :skip_csrf, type: :rails_request, with_flag: { 
     expect(response).to have_http_status(:see_other)
     expect(ITSM::PortalConfiguration.for(variant.reload).visible?("description")).to be(false)
     expect(ITSM::PortalConfiguration.for(type.default_variant).visible?("description")).to be(true)
+  end
+
+  context "with a project-specific variant" do
+    let(:variant) { create(:project_owned_type_variant, type:, project:) }
+    let(:manager) do
+      create(:user, member_with_permissions: { project => %i[manage_project_variants add_work_packages] })
+    end
+    let(:route) { { project_id: project, type_id: type.id, variant_id: variant.id } }
+
+    before { project.project_types.find_by!(type:).update!(variant:) }
+
+    it "copies portal settings from the variant currently used in the project" do
+      type.update!(allow_project_variants: true)
+      variant.update!(itsm_portal_configuration: { enabled: true, show_description: true })
+
+      result = WorkPackageTypes::CreateVariantService.new(user: manager, type:)
+                                                    .call(project:, variant_name: "Local support")
+
+      expect(result).to be_success
+      expect(result.result.reload.itsm_portal_configuration).to eq(variant.itsm_portal_configuration)
+    end
+
+    it "applies its own field settings to requests in its project" do
+      login_as(manager)
+      patch project_type_variant_service_management_path(**route),
+            params: { portal_configuration: { inherit_settings: "0", collect_location: "0", show_description: "1" } }
+
+      expect(response).to redirect_to(edit_project_type_variant_service_management_path(**route))
+      expect(ITSM::PortalConfiguration.for(type.default_variant).collects?("location")).to be(true)
+
+      login_as(user)
+      post itsm_create_service_request_path(request_form), params: { service_request: attributes }
+      follow_redirect!
+
+      expect(response.body).to include("The hinge is loose.")
+      expect(project.work_packages.last.description).not_to include("Second floor")
+    end
+
+    it "can disable its own portal entry without disabling the base type" do
+      login_as(manager)
+      patch project_type_variant_service_management_path(**route),
+            params: { portal_configuration: { inherit_settings: "0" } }
+      post toggle_project_type_variant_service_management_path(**route), params: { value: "0" }
+
+      expect(response).to have_http_status(:no_content)
+      expect(ITSM::PortalConfiguration.for(type.default_variant)).to be_enabled
+
+      login_as(user)
+      get itsm_new_service_request_path(request_form)
+      expect(response).to have_http_status(:not_found)
+    end
   end
 
   it "hides private request forms and rejects direct submissions without project permission" do

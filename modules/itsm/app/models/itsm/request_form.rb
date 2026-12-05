@@ -39,7 +39,9 @@ module ITSM
     validate :type_enabled_in_project
 
     scope :available, lambda {
-      joins(:project).merge(Project.active).includes(:type, project: [:enabled_modules, { project_types: :variant }]).order(:name, :id)
+      joins(:project).merge(Project.active)
+                     .includes(:type, project: [:enabled_modules, { project_types: :variant }])
+                     .order(:name, :id)
     }
 
     def available_to?(user)

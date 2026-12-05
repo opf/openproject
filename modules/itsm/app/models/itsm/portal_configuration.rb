@@ -39,7 +39,7 @@ module ITSM
     attribute :inherit_settings, :boolean, default: false
 
     INPUT_FIELDS.each { |field| attribute "collect_#{field}", :boolean, default: true }
-    RECEIPT_FIELDS.each { |field| attribute "show_#{field}", :boolean, default: %w[subject status].include?(field) }
+    RECEIPT_FIELDS.each { |field| attribute "show_#{field}", :boolean, default: -> { %w[subject status].include?(field) } }
 
     def self.for(variant)
       return new unless variant

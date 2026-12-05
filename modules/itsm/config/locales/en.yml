@@ -82,45 +82,6 @@ en:
         one: Outgoing mailbox
         other: Outgoing mailboxes
   itsm:
-    service_portal:
-      title: Service portal
-      configuration:
-        title: Service Management
-        enable: Make this type or variant available in the service portal
-        inherit: Use the service management settings of the type
-        inherit_hint: Clear this checkbox to save separate settings for this variant.
-        hint: Choose which fields requesters fill in and which they can see after submitting a request.
-        agent_form: Configure the agent form
-        fields: Service management fields
-        field: Field
-        collect: In the creation form
-        collect_field: "%{field} in the creation form"
-        show: Visible to requester after creation
-        show_field: "%{field} visible to requester after creation"
-        required: Required
-        system_set: Set by the system
-        receipt: Request details
-        reference: Request reference
-      information: Portal information
-      information_hint: Appears above the request cards. You can use Markdown.
-      forms: Request forms
-      new_form: New request form
-      edit_form: Edit request form
-      form_name: Name
-      summary: Card description
-      category: Category
-      all_categories: All
-      search: Search request forms
-      alphabetical: Name (A–Z)
-      newest: Newest first
-      no_forms: No request forms are available.
-      ask_for_location: Ask for a location
-      allow_attachments: Allow attachments
-      location: Location
-      attachment_too_large: Each attachment must be smaller than %{limit}.
-      review: Review request
-      submit: Submit request
-      request_created: Your request was submitted successfully.
     admin:
       description: >-
         Enables the functionality to create work packages by sending emails using an IMAP server and reply to those
@@ -185,6 +146,45 @@ en:
         description: Configure an SMTP mailbox for outgoing emails.
         edit: Edit outgoing mail configuration
         title: Outgoing email
+    service_portal:
+      all_categories: All
+      allow_attachments: Allow attachments
+      alphabetical: Name (A–Z)
+      ask_for_location: Ask for a location
+      attachment_too_large: Each attachment must be smaller than %{limit}.
+      category: Category
+      configuration:
+        agent_form: Configure the agent form
+        collect: In the creation form
+        collect_field: "%{field} in the creation form"
+        enable: Make this type or variant available in the service portal
+        field: Field
+        fields: Service management fields
+        hint: Choose which fields requesters fill in and which they can see after submitting a request.
+        inherit: Use the service management settings of the type
+        inherit_hint: Clear this checkbox to save separate settings for this variant.
+        receipt: Request details
+        reference: Request reference
+        required: Required
+        show: Visible to requester after creation
+        show_field: "%{field} visible to requester after creation"
+        system_set: Set by the system
+        title: Service Management
+      edit_form: Edit request form
+      form_name: Name
+      forms: Request forms
+      information: Portal information
+      information_hint: Appears above the request cards. You can use Markdown.
+      location: Location
+      new_form: New request form
+      newest: Newest first
+      no_forms: No request forms are available.
+      request_created: Your request was submitted successfully.
+      review: Review request
+      search: Search request forms
+      submit: Submit request
+      summary: Card description
+      title: Service portal
   label_email_without_subject: "(no subject)"
   label_helpdesk: Help desk
   label_helpdesk_role: Help desk

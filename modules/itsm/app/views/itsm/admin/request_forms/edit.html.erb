@@ -32,8 +32,10 @@ See COPYRIGHT and LICENSE files for more details.
 
 <%= render(Primer::OpenProject::PageHeader.new) do |header| %>
   <% header.with_title { title } %>
-  <% header.with_breadcrumbs([t(:label_administration),
-                               { href: itsm_admin_service_portal_path, text: t("itsm.service_portal.title") }, title]) %>
+  <% header.with_breadcrumbs(
+       [t(:label_administration),
+        { href: itsm_admin_service_portal_path, text: t("itsm.service_portal.title") }, title]
+     ) %>
 <% end %>
 
 <% target = @request_form.persisted? ? itsm_admin_request_form_path(@request_form) : itsm_admin_request_forms_path %>
@@ -43,12 +45,14 @@ See COPYRIGHT and LICENSE files for more details.
 
 <% if @request_form.persisted? %>
   <%= render(Primer::Box.new(mt: 3)) do %>
-    <%= render(Primer::Beta::Button.new(
-          tag: :a,
-          href: itsm_admin_request_form_path(@request_form),
-          scheme: :danger,
-          data: { turbo_method: :delete, turbo_confirm: t(:text_are_you_sure) }
-        )) do %>
+    <%= render(
+          Primer::Beta::Button.new(
+            tag: :a,
+            href: itsm_admin_request_form_path(@request_form),
+            scheme: :danger,
+            data: { turbo_method: :delete, turbo_confirm: t(:text_are_you_sure) }
+          )
+        ) do %>
       <%= t(:button_delete) %>
     <% end %>
   <% end %>

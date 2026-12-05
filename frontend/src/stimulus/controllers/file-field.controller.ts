@@ -170,7 +170,7 @@ export default class FileFieldController extends Controller<HTMLElement> {
     }
 
     this.clearErrors();
-    this.filenameTarget.textContent = files.map((file) => file.name).join(', ') || this.filenameTarget.dataset.empty || '';
+    this.filenameTarget.textContent = files.map((file) => file.name).join(', ') || (this.filenameTarget.dataset.empty ?? '');
     this.updatePreview(files[0]);
   }
 

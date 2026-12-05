@@ -39,13 +39,20 @@ module ITSM
 
     def apply(forms)
       query = q.to_s.strip.downcase
-      matches = forms.select do |form|
-        (project_id.blank? || project_id == form.project_id.to_s) &&
-          (type_id.blank? || type_id == form.type_id.to_s) &&
-          [form.name, form.summary].any? { |text| text.downcase.include?(query) }
-      end
-
+      matches = forms.select { |form| matches?(form, query) }
       sort == "newest" ? matches.sort_by { |form| [form.created_at, form.id] }.reverse : matches
+    end
+
+    private
+
+    def matches?(form, query)
+      (project_id.blank? || project_id == form.project_id.to_s) &&
+        (type_id.blank? || type_id == form.type_id.to_s) &&
+        matches_text?(form, query)
+    end
+
+    def matches_text?(form, query)
+      [form.name, form.summary].any? { |text| text.to_s.downcase.include?(query) }
     end
   end
 end

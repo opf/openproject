@@ -44,13 +44,13 @@ module ITSM
         render :edit
       end
 
+      def edit
+        render
+      end
+
       def create
         @request_form = RequestForm.new(form_attributes)
         save
-      end
-
-      def edit
-        render
       end
 
       def update
@@ -66,7 +66,7 @@ module ITSM
       private
 
       def find_form
-        @request_form = RequestForm.find(params[:id])
+        @request_form = RequestForm.find(params.expect(:id))
       end
 
       def load_options
@@ -82,7 +82,7 @@ module ITSM
         if @request_form.save
           redirect_to itsm_admin_service_portal_path, notice: t(:notice_successful_update), status: :see_other
         else
-          render :edit, status: :unprocessable_entity
+          render :edit, status: :unprocessable_content
         end
       end
     end

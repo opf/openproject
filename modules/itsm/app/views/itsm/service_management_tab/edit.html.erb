@@ -41,14 +41,16 @@ See COPYRIGHT and LICENSE files for more details.
 <% end %>
 
 <%= render(Primer::Box.new(mt: 3, mb: 4)) do %>
-  <%= render(Primer::Forms::ToggleSwitchForm.new(
-        name: :portal_enabled,
-        label: t("itsm.service_portal.configuration.enable"),
-        src: toggle_variant_service_management_path(variant_scope_project, @variant),
-        checked: @configuration.enabled?,
-        enabled: !@configuration.inherit_settings,
-        status_label_position: :start
-      )) %>
+  <%= render(
+        Primer::Forms::ToggleSwitchForm.new(
+          name: :portal_enabled,
+          label: t("itsm.service_portal.configuration.enable"),
+          src: toggle_variant_service_management_path(variant_scope_project, @variant),
+          checked: @configuration.enabled?,
+          enabled: !@configuration.inherit_settings,
+          status_label_position: :start
+        )
+      ) %>
 <% end %>
 
 <%= primer_form_with(

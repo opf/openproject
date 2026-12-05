@@ -31,7 +31,7 @@ class AddITSMPortalFieldConfiguration < ActiveRecord::Migration[8.1]
   def up
     add_column :type_variants, :itsm_portal_configuration, :jsonb
 
-    execute <<~SQL
+    execute <<~SQL.squish
       UPDATE type_variants
       SET itsm_portal_configuration = '{"enabled":true}'::jsonb
       WHERE id IN (

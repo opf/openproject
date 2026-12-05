@@ -38,10 +38,7 @@ module ITSM
     authorization_checked! :new, :review, :create, :receipt
 
     def show
-      available_forms = RequestForm.available.select { |form| form.available_to?(current_user) }
-      @categories = available_forms.map(&:category).compact_blank.uniq.sort
-      @category = params[:category].presence_in(@categories)
-      category_forms = @category ? available_forms.select { |form| form.category == @category } : available_forms
+      category_forms = forms_in_category
       @filter = RequestCatalogFilter.new(params.permit(catalog: %i[q project_id type_id sort]).fetch(:catalog, {}))
       @projects = category_forms.map(&:project).uniq.sort_by(&:name)
       @types = category_forms.map(&:type).uniq.sort_by(&:name)
@@ -55,7 +52,7 @@ module ITSM
 
     def review
       @submission = ServiceRequest.new(submission_attributes)
-      return render :request_form, status: :unprocessable_entity unless @submission.valid?
+      return render :request_form, status: :unprocessable_content unless @submission.valid?
 
       render :review
     end
@@ -67,16 +64,9 @@ module ITSM
       result = SubmitServiceRequestService.new(user: current_user, request_form: @request_form)
                                           .call(@submission, uploads:)
       if result.success?
-        redirect_to itsm_service_request_receipt_path(result.result.receipt_token),
-                    notice: t("itsm.service_portal.request_created"), status: :see_other
+        redirect_to_receipt(result.result)
       else
-        if result.result.is_a?(Attachment)
-          @submission.errors.merge!(result.errors)
-          render :review, status: :unprocessable_entity
-        else
-          @submission.errors.merge!(result.errors) if result.result != @submission
-          render :request_form, status: :unprocessable_entity
-        end
+        render_submission_error(result)
       end
     end
 
@@ -87,8 +77,28 @@ module ITSM
 
     private
 
+    def forms_in_category
+      available_forms = RequestForm.available.select { |form| form.available_to?(current_user) }
+      @categories = available_forms.map(&:category).compact_blank.uniq.sort
+      @category = params.fetch(:category, nil).presence_in(@categories)
+      return available_forms unless @category
+
+      available_forms.select { |form| form.category == @category }
+    end
+
+    def render_submission_error(result)
+      @submission.errors.merge!(result.errors) if result.result != @submission
+      template = result.result.is_a?(Attachment) ? :review : :request_form
+      render template, status: :unprocessable_content
+    end
+
+    def redirect_to_receipt(receipt)
+      redirect_to itsm_service_request_receipt_path(receipt.receipt_token),
+                  notice: t("itsm.service_portal.request_created"), status: :see_other
+    end
+
     def load_request_form
-      @request_form = RequestForm.available.find(params[:id])
+      @request_form = RequestForm.available.find(params.expect(:id))
       render_404 unless @request_form.available_to?(current_user)
     end
 

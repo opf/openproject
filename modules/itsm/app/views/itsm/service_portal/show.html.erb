@@ -33,8 +33,10 @@ See COPYRIGHT and LICENSE files for more details.
   <% header.with_title { t("itsm.service_portal.title") } %>
   <% header.with_breadcrumbs([t("itsm.service_portal.title")]) %>
   <% if current_user.admin? %>
-    <% header.with_action_icon_button(tag: :a, href: itsm_admin_service_portal_path, icon: :gear,
-                                      mobile_icon: :gear, label: t(:label_administration)) %>
+    <% header.with_action_icon_button(
+         tag: :a, href: itsm_admin_service_portal_path, icon: :gear,
+         mobile_icon: :gear, label: t(:label_administration)
+       ) %>
   <% end %>
 <% end %>
 
@@ -50,8 +52,10 @@ See COPYRIGHT and LICENSE files for more details.
       <%= t("itsm.service_portal.all_categories") %>
     <% end %>
     <% @categories.each do |category| %>
-      <% navigation.with_tab(href: itsm_service_portal_path(category:, catalog: { q: @filter.q.presence }),
-                             selected: category == @category) do %>
+      <% navigation.with_tab(
+           href: itsm_service_portal_path(category:, catalog: { q: @filter.q.presence }),
+           selected: category == @category
+         ) do %>
         <%= category %>
       <% end %>
     <% end %>
@@ -66,12 +70,20 @@ See COPYRIGHT and LICENSE files for more details.
 <% if @forms.any? %>
   <%= render(Primer::Box.new(tag: :ul, classes: "op-service-portal-catalog", mt: 3)) do %>
     <% @forms.each do |request_form| %>
-      <%= render(Primer::Box.new(tag: :li, border: true, border_radius: 2, p: 3, bg: :subtle,
-                                display: :flex, align_items: :center, classes: "gap-3")) do %>
+      <%= render(
+            Primer::Box.new(
+              tag: :li, border: true, border_radius: 2, p: 3, bg: :subtle,
+              display: :flex, align_items: :center, classes: "gap-3"
+            )
+          ) do %>
         <%= render(Primer::Beta::Octicon.new(icon: :"op-life-ring", size: :medium, color: :accent)) %>
         <%= render(Primer::Box.new) do %>
-          <%= render(Primer::Beta::Link.new(href: itsm_new_service_request_path(request_form), color: :default,
-                                          font_weight: :bold, font_size: 3)) { request_form.name } %>
+          <%= render(
+                Primer::Beta::Link.new(
+                  href: itsm_new_service_request_path(request_form), color: :default,
+                  font_weight: :bold, font_size: 3
+                )
+              ) { request_form.name } %>
           <%= render(Primer::Beta::Text.new(tag: :div, color: :muted)) { request_form.summary } if request_form.summary.present? %>
         <% end %>
       <% end %>

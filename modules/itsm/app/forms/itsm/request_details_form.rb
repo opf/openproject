@@ -35,7 +35,11 @@ module ITSM
     end
 
     form do |f|
-      f.text_field(name: :subject, label: WorkPackage.human_attribute_name(:subject), required: true, maxlength: 255, autofocus: true)
+      f.text_field(name: :subject,
+                   label: WorkPackage.human_attribute_name(:subject),
+                   required: true,
+                   maxlength: 255,
+                   autofocus: true)
       f.text_field(name: :project_name, label: I18n.t(:label_project), value: @request_form.project.name, disabled: true)
       if @request_form.collects?("description")
         f.text_area(name: :description, label: WorkPackage.human_attribute_name(:description), rows: 5)

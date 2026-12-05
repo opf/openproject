@@ -50,5 +50,15 @@ module WorkPackageTypes
     end
 
     def default_contract_class = CreateVariantContract
+
+    def persist(service_result)
+      variant = service_result.result
+      if variant.project && variant.has_attribute?(:itsm_portal_configuration)
+        source = variant.project.type_variant(type)
+        variant.itsm_portal_configuration = source.itsm_portal_configuration unless source.default?
+      end
+
+      super
+    end
   end
 end
