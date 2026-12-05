@@ -91,8 +91,22 @@ module ::Query::Results::GroupBy
       transform_list_custom_field_keys(custom_field, groups)
     elsif custom_field.hierarchical_list?
       transform_hierarchy_custom_field_keys(custom_field, groups)
+    elsif custom_field.field_format.in?(CustomField::RECORD_FIELD_FORMATS)
+      transform_record_custom_field_keys(custom_field, groups)
     else
       transform_single_custom_field_keys(custom_field, groups)
+    end
+  end
+
+  def transform_record_custom_field_keys(custom_field, groups)
+    records = records_by_id(custom_field.field_format == "user" ? Principal : Version, groups)
+
+    groups.transform_keys do |key|
+      if custom_field.multi_value?
+        Array(key&.split(".")).filter_map { |id| records[id] }
+      else
+        records[key]
+      end
     end
   end
 
@@ -181,12 +195,17 @@ module ::Query::Results::GroupBy
   end
 
   def transform_collection_association_property_keys(association, groups)
-    ids = groups.keys.compact.flat_map { |key| key.split(".") }.uniq
-    records = association.klass.where(id: ids).index_by { |record| record.id.to_s }
+    records = records_by_id(association.klass, groups)
 
     groups.transform_keys do |key|
       Array(key&.split(".")).map { |id| records.fetch(id) }
     end
+  end
+
+  def records_by_id(klass, groups)
+    ids = groups.keys.compact.flat_map { |key| key.split(".") }.uniq
+
+    klass.where(id: ids).index_by { |record| record.id.to_s }
   end
 
   # Returns the SQL sort order that should be prepended for grouping
