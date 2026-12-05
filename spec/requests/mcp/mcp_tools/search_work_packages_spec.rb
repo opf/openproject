@@ -326,6 +326,177 @@ RSpec.describe McpTools::SearchWorkPackages do
     end
   end
 
+  describe "filtering by created_since and created_until" do
+    let(:user) { create(:admin, preferences: { time_zone: "Etc/UTC" }) }
+    let(:result_ids) { result_items.pluck("id") }
+
+    before do
+      work_package_a.update_columns(created_at: Time.utc(2026, 11, 10, 12))
+      work_package_b.update_columns(created_at: Time.utc(2026, 11, 20, 23, 59))
+    end
+
+    context "with created_since" do
+      let(:call_args) { { created_since: "2026-11-15" } }
+
+      it "finds only work packages created on or after that day" do
+        mcp_request
+        expect(result_ids).to contain_exactly(work_package_b.id)
+      end
+    end
+
+    context "with created_until" do
+      let(:call_args) { { created_until: "2026-11-15" } }
+
+      it "finds only work packages created on or before that day" do
+        mcp_request
+        expect(result_ids).to contain_exactly(work_package_a.id)
+      end
+    end
+
+    context "with the same day for both bounds" do
+      let(:call_args) { { created_since: "2026-11-20", created_until: "2026-11-20" } }
+
+      it "finds work packages created at any time of that day" do
+        mcp_request
+        expect(result_ids).to contain_exactly(work_package_b.id)
+      end
+    end
+
+    context "when the user's time zone is ahead of UTC" do
+      let(:user) { create(:admin, preferences: { time_zone: "Europe/Berlin" }) }
+
+      before do
+        work_package_a.update_columns(created_at: Time.utc(2026, 11, 29, 23, 30))
+      end
+
+      context "with created_since" do
+        let(:call_args) { { created_since: "2026-11-30" } }
+
+        it "applies the day boundaries of the user's time zone" do
+          mcp_request
+          expect(result_ids).to contain_exactly(work_package_a.id)
+        end
+      end
+
+      context "with created_until" do
+        let(:call_args) { { created_until: "2026-11-29" } }
+
+        it "applies the day boundaries of the user's time zone" do
+          mcp_request
+          expect(result_ids).to contain_exactly(work_package_b.id)
+        end
+      end
+    end
+  end
+
+  describe "filtering by updated_since and updated_until" do
+    let(:user) { create(:admin, preferences: { time_zone: "Etc/UTC" }) }
+    let(:result_ids) { result_items.pluck("id") }
+
+    before do
+      work_package_a.update_columns(updated_at: Time.utc(2026, 11, 10, 12))
+      work_package_b.update_columns(updated_at: Time.utc(2026, 11, 20, 12))
+    end
+
+    context "with updated_since" do
+      let(:call_args) { { updated_since: "2026-11-15" } }
+
+      it "finds only work packages last updated on or after that day" do
+        mcp_request
+        expect(result_ids).to contain_exactly(work_package_b.id)
+      end
+    end
+
+    context "with updated_until" do
+      let(:call_args) { { updated_until: "2026-11-15" } }
+
+      it "finds only work packages last updated on or before that day" do
+        mcp_request
+        expect(result_ids).to contain_exactly(work_package_a.id)
+      end
+    end
+  end
+
+  describe "filtering by start and finish date" do
+    let(:result_ids) { result_items.pluck("id") }
+    let!(:work_package_without_dates) { create(:work_package, project:, subject: "Unscheduled") }
+
+    before do
+      work_package_a.update_columns(start_date: Date.new(2026, 11, 2), due_date: Date.new(2026, 11, 6))
+      work_package_b.update_columns(start_date: Date.new(2026, 11, 25), due_date: Date.new(2026, 12, 10))
+    end
+
+    context "with start_date_since" do
+      let(:call_args) { { start_date_since: "2026-11-25" } }
+
+      it "finds only work packages starting on or after that day" do
+        mcp_request
+        expect(result_ids).to contain_exactly(work_package_b.id)
+      end
+    end
+
+    context "with start_date_until" do
+      let(:call_args) { { start_date_until: "2026-11-24" } }
+
+      it "finds only work packages starting on or before that day" do
+        mcp_request
+        expect(result_ids).to contain_exactly(work_package_a.id)
+      end
+    end
+
+    context "with due_date_since" do
+      let(:call_args) { { due_date_since: "2026-11-06" } }
+
+      it "finds only work packages finishing on or after that day" do
+        mcp_request
+        expect(result_ids).to contain_exactly(work_package_a.id, work_package_b.id)
+      end
+    end
+
+    context "with due_date_until" do
+      let(:call_args) { { due_date_until: "2026-11-30" } }
+
+      it "finds only work packages finishing on or before that day" do
+        mcp_request
+        expect(result_ids).to contain_exactly(work_package_a.id)
+      end
+    end
+
+    context "when searching for work packages scheduled within a period" do
+      let(:call_args) { { start_date_until: "2026-12-31", due_date_since: "2026-12-01" } }
+
+      it "finds work packages overlapping the period" do
+        mcp_request
+        expect(result_ids).to contain_exactly(work_package_b.id)
+      end
+    end
+  end
+
+  describe "invalid date filters" do
+    let(:error) { parsed_results.dig("structuredContent", "error") }
+
+    %w[yesterday 2026-11-30T10:00:00Z 2026-13-45].each do |value|
+      context "with #{value}" do
+        let(:call_args) { { created_since: value } }
+
+        it "returns an error naming the parameter" do
+          mcp_request
+          expect(error).to eq("Invalid format for property 'created_since': Expected format like " \
+                              "'YYYY-MM-DD (ISO 8601 date only)', but got '#{value}'.")
+        end
+      end
+    end
+
+    context "with a lower bound after the upper bound" do
+      let(:call_args) { { due_date_since: "2026-12-01", due_date_until: "2026-11-30" } }
+
+      it "returns an error" do
+        mcp_request
+        expect(error).to eq("due_date_since must not be after due_date_until.")
+      end
+    end
+  end
+
   describe "combining multiple filters" do
     let(:call_args) { { project_id: project.id, assigned_to_id: assignee.id } }
 
@@ -333,6 +504,22 @@ RSpec.describe McpTools::SearchWorkPackages do
       mcp_request
       expect(result_items.size).to eq(1)
       expect(result_items.first["id"]).to eq(work_package_a.id)
+    end
+
+    context "with a date filter" do
+      let!(:other_work_package) { create(:work_package, subject: "Other Project WP") }
+      let(:call_args) { { project_id: project.id, created_since: "2026-11-15" } }
+
+      before do
+        work_package_a.update_columns(created_at: Time.utc(2026, 11, 10, 12))
+        work_package_b.update_columns(created_at: Time.utc(2026, 11, 20, 12))
+        other_work_package.update_columns(created_at: Time.utc(2026, 11, 20, 12))
+      end
+
+      it "applies the date filter together with the other filters" do
+        mcp_request
+        expect(result_items.pluck("id")).to contain_exactly(work_package_b.id)
+      end
     end
   end
 
