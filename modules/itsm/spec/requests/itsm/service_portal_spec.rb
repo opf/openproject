@@ -38,7 +38,10 @@ RSpec.describe "Service portal", :skip_csrf, type: :rails_request, with_flag: { 
   let(:request_form) { ITSM::RequestForm.create!(name: "Report a defect", project:, type:, ask_for_location: true) }
   let(:attributes) { { subject: "Damaged door", description: "The hinge is loose.", location: "Second floor" } }
 
-  before { create(:default_status) }
+  before do
+    create(:default_status)
+    create(:default_priority)
+  end
 
   it "lets an admin edit the portal information displayed to requesters" do
     login_as(admin)

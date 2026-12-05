@@ -33,9 +33,8 @@ See COPYRIGHT and LICENSE files for more details.
   <% header.with_title { t("itsm.service_portal.title") } %>
   <% header.with_breadcrumbs([t("itsm.service_portal.title")]) %>
   <% if current_user.admin? %>
-    <% header.with_action_button(tag: :a, href: itsm_admin_service_portal_path, leading_icon: :gear) do %>
-      <%= t(:label_administration) %>
-    <% end %>
+    <% header.with_action_icon_button(tag: :a, href: itsm_admin_service_portal_path, icon: :gear,
+                                      mobile_icon: :gear, label: t(:label_administration)) %>
   <% end %>
 <% end %>
 
