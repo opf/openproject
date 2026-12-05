@@ -45,7 +45,7 @@ module Workflows
       @wizard = wizard
       @requested_tab = tab
       @requested_role_ids = role_ids
-      @requested_status_ids = status_ids_from(status_ids)
+      @requested_status_ids = with_default_status(status_ids_from(status_ids))
       @displayed_status_ids = status_ids_from(displayed_status_ids)
     end
 
@@ -118,19 +118,25 @@ module Workflows
       @roles ||= Workflows::StatusTransition.selected_roles(@requested_role_ids, workflow:)
     end
 
-    # The dialogs forward these verbatim, so they must stay the raw request and never fall
-    # back to the saved statuses the way #statuses does.
+    # The dialogs forward these, so they must never fall back to the saved statuses the way
+    # #statuses does.
     attr_reader :requested_status_ids
 
     # The axes of the matrix.
     def statuses
       @statuses ||= if requested_status_ids.present?
                       Status.where(id: requested_status_ids).order(:position)
-                    elsif roles.any?
-                      Status.where(id: saved_status_ids)
+                    elsif readonly?
+                      saved_statuses
                     else
-                      workflow.statuses
+                      saved_statuses.or(Status.where(id: default_status))
                     end
+    end
+
+    def default_status
+      return @default_status if defined?(@default_status)
+
+      @default_status = workflow.effective_default_status
     end
 
     # Statuses the dialog added but which have no transitions yet, so the matrix can
@@ -138,7 +144,9 @@ module Workflows
     def added_status_ids
       return [] if requested_status_ids.blank?
 
-      @added_status_ids ||= requested_status_ids - saved_status_ids
+      # The default rides along with every selection, and on the author and assignee tabs it
+      # has no transitions of its own: counting it as added would pre-check its whole row.
+      @added_status_ids ||= requested_status_ids - saved_status_ids - [default_status&.id]
     end
 
     # Statuses that saving the pending selection would drop from the variant, deleting their
@@ -183,6 +191,12 @@ module Workflows
       Array(ids).flatten.map(&:to_i)
     end
 
+    def with_default_status(ids)
+      return ids if ids.empty? || default_status.nil?
+
+      ids | [default_status.id]
+    end
+
     def requested_role_ids
       Array(@requested_role_ids).map(&:to_i).uniq.sort
     end
@@ -194,6 +208,8 @@ module Workflows
       else !workflow.author && !workflow.assignee
       end
     end
+
+    def saved_statuses = roles.any? ? Status.where(id: saved_status_ids) : workflow.statuses
 
     # The baseline a pending selection is compared against: always what the selected roles
     # have saved, never the pending selection itself.

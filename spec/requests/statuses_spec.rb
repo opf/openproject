@@ -53,6 +53,23 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
     end
   end
 
+  describe "DELETE /statuses/:id" do
+    subject(:delete_status) { delete status_path(status) }
+
+    let(:status) { create(:status) }
+
+    before { create(:named_workflow, default_status: status) }
+
+    it "keeps a status that is the default of a workflow" do
+      expect { delete_status }.not_to change { Status.exists?(status.id) }.from(true)
+
+      follow_redirect!
+      expect(response.body)
+        .to include("Unable to delete a status that is the default of a workflow. " \
+                    "Choose another default for those workflows first.")
+    end
+  end
+
   describe "GET /statuses" do
     context "with more statuses than fit a page", with_settings: { per_page_options: "2, 100" } do
       shared_let(:statuses) { create_list(:status, 3) }

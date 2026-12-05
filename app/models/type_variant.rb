@@ -169,8 +169,10 @@ class TypeVariant < ApplicationRecord
     return Status.none if workflow_id.nil?
 
     scope = Workflow.statuses([workflow_id], role:, tab:)
-    include_default ? scope.or(Status.where_default) : scope
+    include_default ? scope.or(Status.where(id: default_status)) : scope
   end
+
+  def default_status = workflow&.effective_default_status
 
   def replacement_pattern_defined_for?(attribute)
     enabled_patterns.key?(attribute)

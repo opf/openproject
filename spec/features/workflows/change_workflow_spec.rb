@@ -189,7 +189,7 @@ RSpec.describe "Choosing the workflow a type uses", :js do
       end
 
       expect(variant.reload.workflow.status_transitions.pluck(:old_status_id, :new_status_id))
-        .to contain_exactly([status_a.id, status_b.id])
+        .to contain_exactly([status_a.id, status_b.id], [status_a.id, status_a.id])
     end
   end
 
@@ -227,7 +227,7 @@ RSpec.describe "Choosing the workflow a type uses", :js do
 
     expect(page).to have_current_path(%r{/workflows/\d+/edit})
     expect(variant.reload.workflow.status_transitions.pluck(:old_status_id, :new_status_id))
-      .to contain_exactly([status_a.id, status_b.id])
+      .to contain_exactly([status_a.id, status_b.id], [status_a.id, status_a.id])
   end
 
   describe "inside a project" do

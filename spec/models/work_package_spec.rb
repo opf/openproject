@@ -256,6 +256,42 @@ RSpec.describe WorkPackage do
     end
   end
 
+  describe "#default_status" do
+    subject(:default_status) { work_package.default_status }
+
+    let(:work_package) { described_class.new }
+    let!(:global_default) { create(:default_status) }
+
+    context "with a type variant" do
+      let(:in_progress) { build_stubbed(:status, name: "In progress") }
+
+      before do
+        allow(work_package).to receive(:type_variant).and_return(instance_double(TypeVariant, default_status: in_progress))
+      end
+
+      it "is the one its type variant starts in" do
+        expect(default_status).to eq(in_progress)
+      end
+    end
+
+    context "without a type variant" do
+      it "is the global default" do
+        expect(default_status).to eq(global_default)
+      end
+    end
+
+    context "with a type variant without a workflow" do
+      let(:type) { create(:type) }
+      let(:work_package) { described_class.new(type:) }
+
+      before { type.default_variant.workflow = nil }
+
+      it "is the global default" do
+        expect(default_status).to eq(global_default)
+      end
+    end
+  end
+
   describe "responsible" do
     let(:group) { create(:group) }
     let!(:member) do
