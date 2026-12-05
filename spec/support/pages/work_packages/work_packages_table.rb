@@ -345,14 +345,14 @@ module Pages
     #
     # @param keys [Array<Symbol, String, Array>] Keys as accepted by Cuprite.
     def press_keys(*keys)
-      page.driver.browser.keyboard.type(*keys)
+      page.driver.current_page.keyboard.type(*keys)
     end
 
     # Ferrum maps no symbol to the Menu key, so dispatch it from its own key table.
     def press_menu_key
       key = Ferrum::Keyboard::KEYS.fetch("ContextMenu").transform_keys(&:to_sym)
-      page.driver.browser.page.command("Input.dispatchKeyEvent", type: "rawKeyDown", **key)
-      page.driver.browser.page.command("Input.dispatchKeyEvent", type: "keyUp", **key)
+      page.driver.current_page.command("Input.dispatchKeyEvent", type: "rawKeyDown", **key)
+      page.driver.current_page.command("Input.dispatchKeyEvent", type: "keyUp", **key)
     end
 
     def expect_focus_on_control(work_package, name)
