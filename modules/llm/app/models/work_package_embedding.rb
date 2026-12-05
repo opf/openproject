@@ -30,6 +30,7 @@
 class WorkPackageEmbedding < ApplicationRecord
   DIMENSIONS = 4000
   MAX_SEARCH_DISTANCE = 0.5
+  SEARCH_LIMIT = 40
 
   belongs_to :semantic_index
   belongs_to :work_package
@@ -48,12 +49,29 @@ class WorkPackageEmbedding < ApplicationRecord
     super(self.class.vector_literal(vector))
   end
 
-  def self.work_package_ids_within_search_distance_sql(vector_literal, semantic_index_id:)
-    sanitize_sql_array([<<~SQL.squish, { semantic_index_id:, vector_literal: }])
-      SELECT work_package_id FROM #{table_name}
-      WHERE semantic_index_id = :semantic_index_id
-        AND embedding <=> :vector_literal < #{MAX_SEARCH_DISTANCE}
-    SQL
+  # The distance threshold must stay outside the materialized CTE: inside it, the
+  # hnsw.iterative_scan setting would keep scanning (up to hnsw.max_scan_tuples)
+  # whenever fewer than :limit embeddings are within the threshold. Postgres 17+ skips the
+  # outer sort that restores the order relaxed_order gives up unless it sorts by distance + 0.
+  # https://github.com/pgvector/pgvector#iterative-index-scans
+  def self.work_package_ids_within_search_distance_sql(vector_literal, semantic_index_id:, work_packages:,
+                                                       limit: SEARCH_LIMIT)
+    nearest = where(semantic_index_id:, work_package_id: work_packages.select(:id))
+                .select(:work_package_id, sanitize_sql_array(["embedding <=> ? AS distance", vector_literal]))
+                .order(Arel.sql("distance"))
+                .limit(limit.to_i)
+
+    "WITH nearest AS MATERIALIZED (#{nearest.to_sql}) " \
+      "SELECT work_package_id FROM nearest " \
+      "WHERE distance < #{MAX_SEARCH_DISTANCE} " \
+      "ORDER BY distance + 0"
+  end
+
+  def self.with_iterative_index_scan
+    transaction do
+      connection.execute("SET LOCAL hnsw.iterative_scan = 'relaxed_order'")
+      yield
+    end
   end
 
   def self.distance_to_work_package_sql(vector_literal, semantic_index_id:)
