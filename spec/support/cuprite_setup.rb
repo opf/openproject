@@ -29,6 +29,8 @@
 
 require "capybara/cuprite"
 
+ENV["FERRUM_DEPRECATION_WARNINGS"] ||= "raise"
+
 # Every Cuprite browser in the process records the CDP messages it receives
 # into one sink, so examples that open named sessions are checked as well.
 # Ferrum's own log is left alone: its format and filters are settings for
