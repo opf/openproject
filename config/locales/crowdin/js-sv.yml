@@ -978,6 +978,8 @@ sv:
         addition_label: Tillagd att visa inom jämförelseperioden
         column_incompatible: Den här kolumnen visar inte ändringar i baslinjeläge.
         modification_label: Ändrad inom jämförelseperioden
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Borttagen från vyn inom jämförelseperioden
       bulk_actions:
         delete: Massborttagning

@@ -996,6 +996,8 @@ lt:
         addition_label: Pridėta į vaizdą lyginimo laiko periode
         column_incompatible: Šis stulpelis nerodo pakeitimų Bazinės linijos režime.
         modification_label: Pakeista lyginimo laiko periode
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Išimta iš vaizdo lyginimo laiko periode
       bulk_actions:
         delete: Masinis trynimas

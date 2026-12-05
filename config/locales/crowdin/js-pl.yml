@@ -996,6 +996,8 @@ pl:
         addition_label: Dodano do wyświetlania w okresie objętym porównaniem
         column_incompatible: Ta kolumna nie pokazuje zmian w trybie Linia odniesienia.
         modification_label: Zmodyfikowano w okresie objętym porównaniem
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Usunięto z wyświetlania w okresie objętym porównaniem
       bulk_actions:
         delete: Masowe usuwanie

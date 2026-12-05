@@ -998,6 +998,8 @@ ru:
         addition_label: Добавлено для просмотра в период сравнения
         column_incompatible: В этом столбце не отображаются изменения в базовом режиме.
         modification_label: Изменено в период времени сравнения
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Удалено из просмотра в период сравнения
       bulk_actions:
         delete: Массовое удаление
