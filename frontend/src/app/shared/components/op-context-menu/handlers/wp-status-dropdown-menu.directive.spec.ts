@@ -156,18 +156,19 @@ describe('WorkPackageStatusDropdownDirective', () => {
     expect(dotVisibility(second)).toBe('visible');
   });
 
-  it('shows a read-only status with a colored lock and an uncolored label', async () => {
+  it('shows a read-only status with a colored lock, an uncolored label and its reason', async () => {
     const menu = await openedMenu();
 
-    const item = within(menu).getByRole('menuitem', { name: 'Locked' });
-    expect(item).toHaveAttribute('title', 'Work package is locked');
+    const item = within(menu).getByRole('menuitem', { name: 'Locked Work package is locked' });
+    expect(within(item).getByText('Work package is locked')).toBeVisible();
+    expect(item).not.toHaveAttribute('title');
     expect(item.querySelector('svg')).toHaveClass('__hl_foreground', '__hl_status_3');
     expect(item.querySelector('.__hl_dot')).toBeNull();
   });
 
   it('lets a work package move into a read-only status', async () => {
     const menu = await openedMenu();
-    const item = within(menu).getByRole('menuitem', { name: 'Locked' });
+    const item = within(menu).getByRole('menuitem', { name: 'Locked Work package is locked' });
 
     expect(item).not.toHaveAttribute('aria-disabled');
 
