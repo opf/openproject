@@ -61,7 +61,7 @@ RSpec.describe "Milestones full screen v iew", :js do
     end
 
     it "opens the type menu from the keyboard and returns focus to the button on Escape" do
-      send_keys_without_click(find_button("Create", class: "add-work-package"), :enter)
+      find_button("Create", class: "add-work-package").send_keys(:enter)
       expect(page).to have_selector(:menuitem, type.name, exact: true, focused: true)
 
       page.driver.current_page.keyboard.type(:escape)
