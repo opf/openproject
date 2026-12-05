@@ -343,6 +343,58 @@ describe('AiTextTransformPaneController', () => {
         expect(replace.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 8);
       });
 
+      const bannerMinHeight = () => parseFloat(getComputedStyle(pane()).minHeight);
+
+      async function prepareErrorBanner():Promise<() => void> {
+        pane().insertAdjacentHTML('beforeend', `
+          <style>[role="dialog"]:has([data-testid="error"]:not([hidden])) { min-height: min(360px, calc(100vh - 16px)); }</style>
+          <div data-testid="error" data-ai-text-transform-pane-target="error" hidden>
+            <span data-ai-text-transform-pane-target="errorMessage"></span>
+          </div>
+          <form id="apply"></form>`);
+        await ctx.nextFrame();
+        return () => document.getElementById('apply')!
+          .dispatchEvent(new CustomEvent('turbo:submit-end', { bubbles: true, detail: { success: false } }));
+      }
+
+      it('moves the pane up when the error banner raises its minimum height', async () => {
+        dragBy(byTestId('header'), 0, window.innerHeight);
+        const replace = growResult();
+        const failReplace = await prepareErrorBanner();
+        failReplace();
+
+        expect(rect().top).toBe(window.innerHeight - bannerMinHeight() - 8);
+        expect(rect().bottom).toBe(window.innerHeight - 8);
+        expect(replace.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 8);
+      });
+
+      it('does not resize the pane below the minimum height of the error banner', async () => {
+        dragBy(byTestId('header'), 0, window.innerHeight);
+        growResult();
+        const failReplace = await prepareErrorBanner();
+        failReplace();
+        dragBy(byTestId('resize-bottom-right'), 0, -window.innerHeight);
+
+        expect(bannerMinHeight()).toBeGreaterThan(240);
+        expect(pane().style.height).toBe(`${bannerMinHeight()}px`);
+        expect(rect().height).toBe(bannerMinHeight());
+      });
+
+      it('stays moved up when the error banner shows while the pane is being resized', async () => {
+        dragBy(byTestId('header'), 0, window.innerHeight);
+        growResult();
+        const failReplace = await prepareErrorBanner();
+        const handle = byTestId('resize-bottom-left');
+        const start = handle.getBoundingClientRect();
+        fireEvent.pointerDown(handle, { clientX: start.left, clientY: start.top, button: 0 });
+        failReplace();
+        fireEvent.pointerMove(window, { clientX: start.left - 10, clientY: start.top });
+        fireEvent.pointerUp(window);
+
+        expect(rect().top).toBe(window.innerHeight - bannerMinHeight() - 8);
+        expect(rect().bottom).toBe(window.innerHeight - 8);
+      });
+
       it('moves the next pane up when too little room is left below the remembered place', async () => {
         dragHalfwayDown();
         pane().style.top = `${window.innerHeight - 100}px`;
