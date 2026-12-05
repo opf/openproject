@@ -28,7 +28,7 @@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Injector } from '@angular/core';
 import { filter } from 'rxjs/operators';
-import { States } from 'core-app/core/states/states.service';
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { WorkPackageViewOrderService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-order.service';
 import { WorkPackageViewSortByService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-sort-by.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
@@ -43,7 +43,7 @@ export class RowsTransformer {
 
   @LazyInject() wpTableOrder:WorkPackageViewOrderService;
 
-  @LazyInject() states:States;
+  @LazyInject() rowSource:WorkPackageRowSource;
 
   constructor(public readonly injector:Injector,
     public table:WorkPackageTable) {
@@ -60,24 +60,18 @@ export class RowsTransformer {
         if (this.wpTableSortBy.isManualSortingMode) {
           rows = this.wpTableOrder.orderedWorkPackages();
         } else {
-          rows = this.querySpace.results.value!.elements;
+          rows = [...this.rowSource.ordered()];
         }
 
         table.initialSetup(rows);
       });
 
     // Refresh a single row if it exists
-    this.states.workPackages.observeChange()
+    this.rowSource.changes$
       .pipe(
         takeUntilDestroyed(table.destroyRef),
         filter(() => table.hasPendingRender || this.querySpace.tableRendered.getValueOr([]).length > 0),
       )
-      .subscribe(([, wp]) => {
-        if (wp === undefined) {
-          return;
-        }
-
-        this.table.refreshRows(wp);
-      });
+      .subscribe((row) => this.table.refreshRows(row));
   }
 }

@@ -184,7 +184,11 @@ export class ApiV3WorkPackagesPaths extends ApiV3Collection<WorkPackageResource,
   }
 
   protected createCache():WorkPackageCache {
-    return new WorkPackageCache(this.injector, this.states.workPackages);
+    return new WorkPackageCache(
+      this.injector,
+      this.states.workPackages,
+      (id) => { void this.id(id).refresh(); },
+    );
   }
 
   // /api/v3/(?:projectPath)/work_packages/(:workPackageId)/available_projects

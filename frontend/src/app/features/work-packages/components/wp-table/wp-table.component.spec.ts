@@ -41,6 +41,7 @@ import { BehaviorSubject, config, of, Subject } from 'rxjs';
 import { AuthorisationService } from 'core-app/core/model-auth/model-auth.service';
 import { ActionsService } from 'core-app/core/state/actions/actions.service';
 import { States } from 'core-app/core/states/states.service';
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { QUERY_SORT_BY_ASC, QUERY_SORT_BY_DESC, QuerySortByResource } from 'core-app/features/hal/resources/query-sort-by-resource';
 import { WorkPackageCollectionResource } from 'core-app/features/hal/resources/wp-collection-resource';
 import { HAL_NEW_RESOURCE_ID } from 'core-app/features/hal/helpers/is-new-resource';
@@ -148,6 +149,7 @@ describe('WorkPackagesTableComponent lifecycle', () => {
   function putResults(fixtures:WorkPackageFixture[]) {
     const resources = fixtures.map(buildWorkPackage);
     resources.forEach((wp) => states.workPackages.get(wp.id!).putValue(wp));
+    TestBed.inject(WorkPackageRowSource).replace(resources);
     querySpace.results.putValue({ elements: resources, count: resources.length, total: resources.length } as unknown as WorkPackageCollectionResource);
   }
 
@@ -373,6 +375,7 @@ describe('WorkPackagesTableComponent physical columns', () => {
 
     const resources = [buildWorkPackage({ id: '1' }), buildWorkPackage({ id: '2' })];
     resources.forEach((wp) => states.workPackages.get(wp.id!).putValue(wp));
+    TestBed.inject(WorkPackageRowSource).replace(resources);
     querySpace.results.putValue({ elements: resources, count: resources.length, total: resources.length } as unknown as WorkPackageCollectionResource);
     querySpace.initialized.putValue(null);
     await waitFor(() => expect(element.querySelectorAll('tr.wp-table--row[data-work-package-id]')).toHaveLength(2));
@@ -534,6 +537,7 @@ describe('WorkPackagesTableComponent treegrid structure', () => {
   function putResults(fixtures:WorkPackageFixture[]) {
     const resources = fixtures.map(buildWorkPackage);
     resources.forEach((wp) => states.workPackages.get(wp.id!).putValue(wp));
+    TestBed.inject(WorkPackageRowSource).replace(resources);
     querySpace.results.putValue({ elements: resources, offset: 1, pageSize: 20, count: resources.length, total: resources.length } as unknown as WorkPackageCollectionResource);
   }
 

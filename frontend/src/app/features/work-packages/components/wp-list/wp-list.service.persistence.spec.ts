@@ -41,6 +41,9 @@ import { SubmenuService } from 'core-app/core/main-menu/submenu.service';
 import { QueryResource } from 'core-app/features/hal/resources/query-resource';
 import { QueryFormResource } from 'core-app/features/hal/resources/query-form-resource';
 import { WorkPackageCollectionResource } from 'core-app/features/hal/resources/wp-collection-resource';
+import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
+import { WorkPackageListPopulation } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-list-population';
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { IView } from 'core-app/core/state/views/view.model';
 import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
 import { UrlParamsHelperService } from 'core-app/features/work-packages/components/wp-query/url-params-helper';
@@ -487,5 +490,28 @@ describe('WorkPackagesListService captured persistence', () => {
     expect(postRequest).toHaveBeenCalledWith(queryA, formA);
     expect(viewRequest).toHaveBeenCalledWith(expect.anything(), 'work_packages_table');
     expect(toast.addSuccess).toHaveBeenCalledWith('js.notice_successful_create');
+  });
+
+  it('seeds the row source before the results reach the shared cache and the query space', () => {
+    const rows = [{ id: '1' }, { id: '2' }] as WorkPackageResource[];
+    const results = { ...queryA.results, elements: rows } as unknown as WorkPackageCollectionResource;
+    const rowSource = TestBed.inject(WorkPackageRowSource);
+    const seeded:Record<string, readonly WorkPackageResource[]> = {};
+    const populating:boolean[] = [];
+    vi.spyOn(TestBed.inject(ApiV3Service).work_packages.cache, 'updateWorkPackage').mockImplementation((wp) => {
+      seeded.cache ??= rowSource.ordered();
+      populating.push(TestBed.inject(WorkPackageListPopulation).active);
+      return Promise.resolve(wp);
+    });
+    querySpace.results.values$().subscribe((value) => {
+      if (value === results) seeded.querySpace = rowSource.ordered();
+    });
+
+    initialization.updateQuerySpace(queryA, results);
+
+    expect(seeded.cache).toEqual(rows);
+    expect(seeded.querySpace).toEqual(rows);
+    expect(populating).toEqual([true, true]);
+    expect(TestBed.inject(WorkPackageListPopulation).active).toBe(false);
   });
 });

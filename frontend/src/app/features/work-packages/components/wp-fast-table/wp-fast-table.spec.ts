@@ -33,6 +33,9 @@ import { effect } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { wpOccurrenceKey } from './rendered-occurrence-ledger';
 import { WorkPackageTable } from './wp-fast-table';
+import { WorkPackageRowSource } from './rows/work-package-row-source';
+import { States } from 'core-app/core/states/states.service';
+import { WorkPackageViewOrderService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-order.service';
 import { TableSelectionFeedback } from './handlers/state/selection-feedback';
 
 describe('WorkPackageTable', () => {
@@ -227,6 +230,47 @@ describe('WorkPackageTable', () => {
 
     expect(harness.tbody.querySelectorAll('[data-occurrence-key="relation:ofType:2:1"]')).toHaveLength(1);
     expect(harness.tbody.querySelectorAll('[data-occurrence-key="relation:children:1:3"]')).toHaveLength(1);
+  });
+
+  describe('rows from the row source', () => {
+    const rowSource = () => harness.injector.get(WorkPackageRowSource);
+    const subjectOf = (id:string) => harness.row(id).querySelector(':scope > .wp-table--cell-td.subject')!.textContent.trim();
+
+    it('repaints a row put into the row source', async () => {
+      harness = buildTable({ workPackages: [{ id: '1' }, { id: '2', subject: 'Untouched' }] });
+      await harness.render();
+      const shared = harness.injector.get(States).workPackages.get('1').value;
+
+      rowSource().put(buildWorkPackage({ id: '1', subject: 'Renamed' }));
+
+      expect(subjectOf('1')).toBe('Renamed');
+      expect(subjectOf('2')).toBe('Untouched');
+      expect(harness.injector.get(States).workPackages.get('1').value).toBe(shared);
+    });
+
+    it('renders the row source\'s instance rather than the one it is handed', async () => {
+      harness = buildTable({ workPackages: [{ id: '1', subject: 'Listed' }] });
+      await harness.render();
+      rowSource().put(buildWorkPackage({ id: '1', subject: 'Newer' }));
+
+      const rendered = harness.nextRender();
+      harness.table.initialSetup([buildWorkPackage({ id: '1', subject: 'Listed' })]);
+      await rendered;
+
+      expect(subjectOf('1')).toBe('Newer');
+    });
+
+    it('orders the row source\'s instances when sorting manually', async () => {
+      harness = buildTable({ workPackages: [{ id: '1' }, { id: '2' }], manualSort: true });
+      await harness.render();
+      const newer = buildWorkPackage({ id: '2', subject: 'Newer' });
+      rowSource().put(newer);
+
+      const ordered = harness.injector.get(WorkPackageViewOrderService).orderedWorkPackages();
+
+      expect(ordered.map((wp) => wp.id)).toEqual(['1', '2']);
+      expect(ordered[1]).toBe(newer);
+    });
   });
 
   describe('refreshing a work package shown in several rows', () => {

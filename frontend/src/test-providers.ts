@@ -26,7 +26,10 @@
 //++
 
 import { provideZonelessChangeDetection } from '@angular/core';
+import { provideTanStackQuery } from '@tanstack/angular-query';
+import { createOpQueryClient } from 'core-app/core/query-client/op-query-client';
 
 export default [
   provideZonelessChangeDetection(),
+  provideTanStackQuery(createOpQueryClient),
 ];
