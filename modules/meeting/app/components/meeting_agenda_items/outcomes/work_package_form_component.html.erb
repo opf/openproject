@@ -1,5 +1,5 @@
 <%=
-  component_wrapper do
+  component_wrapper(data: { meetings__agenda_target: "editor" }) do
     primer_form_with(
       model: @meeting_outcome,
       method: :post,

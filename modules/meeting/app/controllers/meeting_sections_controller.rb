@@ -31,6 +31,9 @@ class MeetingSectionsController < ApplicationController
   include AttachableServiceCall
   include OpTurbo::ComponentStream
   include Meetings::AgendaComponentStreams
+  include SortableLists::DropRequestValidation
+
+  configure_drop_request list_id_scoped: false, list_type: MeetingSection::SORTABLE_LIST_TYPE
 
   load_and_authorize_with_permission_in_project :manage_agendas
 
@@ -138,46 +141,16 @@ class MeetingSectionsController < ApplicationController
   end
 
   def drop
-    call = ::MeetingSections::UpdateService
-      .new(user: current_user, model: @meeting_section, contract_class: MeetingSections::MoveContract)
-      .call(position: params[:position].to_i)
+    return refuse_section_move(:error_invalid_list_move_anchor) unless valid_drop_request?
+    return refuse_section_move(:text_meeting_not_editable_anymore) unless @meeting_section.editable?
 
-    if call.success?
-      # the DOM is already updated on the client-side through the drag
-      # in order to preserve an edit state within the section,
-      # we don't send a server-side rendered update via `move_section_via_turbo_stream`
-      # update all section headers in order to ensure the action menu move options are updated
-      update_section_headers_via_turbo_stream
-      # update all time slots as a section position change affects potentially all time slots
-      update_show_items_via_turbo_stream
-      update_header_component_via_turbo_stream
+    if @meeting_section.move_after_anchor(drop_params[:prev_id], scope: @meeting.sections)
+      @meeting.save_journals
+      update_agenda_after_section_move_via_turbo_stream
+      respond_with_turbo_streams
     else
-      generic_call_failure_response(call)
+      refuse_section_move(:error_invalid_list_move_anchor)
     end
-
-    respond_with_turbo_streams
-  end
-
-  def move
-    call = ::MeetingSections::UpdateService
-      .new(user: current_user, model: @meeting_section, contract_class: MeetingSections::MoveContract)
-      .call(move_to: params[:move_to]&.to_sym)
-
-    if call.success?
-      move_section_via_turbo_stream
-      # CODE MAINTENANCE: edit state within the moved section potentially gets lost
-      # unlike at the drop action, we need to send server-side rendered updates in order to reflect the new position
-      # thus an edit state inside the section gets lost
-      update_header_component_via_turbo_stream
-      # update all section headers in order to ensure the action menu move options are updated
-      update_section_headers_via_turbo_stream
-      # update all time slots as a section position change affects potentially all time slots
-      update_show_items_via_turbo_stream
-    else
-      generic_call_failure_response(call)
-    end
-
-    respond_with_turbo_streams
   end
 
   def clear_backlog
@@ -239,6 +212,10 @@ class MeetingSectionsController < ApplicationController
     update_all_via_turbo_stream
     # show additional base error message
     render_base_error_in_flash_message_via_turbo_stream(call.errors)
+  end
+
+  def refuse_section_move(message_key)
+    respond_with_refused_move(I18n.t(message_key), backlog: false)
   end
 
   def toggle_params

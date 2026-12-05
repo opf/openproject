@@ -1,9 +1,14 @@
 <%=
   component_wrapper do
     grid_layout("op-meeting-agenda-item", tag: :div) do |grid|
-      if drag_and_drop_enabled?
+      if sortable_item?
         grid.with_area(:"drag-handle", tag: :div, classes: "hide-when-print") do
-          render(Primer::OpenProject::DragHandle.new(classes: "handle"))
+          render(
+            Primer::OpenProject::DragHandle.new(
+              classes: "handle",
+              data: { sortable_lists__item_target: "handle", test_selector: "op-meeting-agenda-item-drag-handle" }
+            )
+          )
         end
       end
 
@@ -83,7 +88,7 @@
               menu.with_sub_menu_item(label: I18n.t("label_agenda_item_move")) do |submenu|
                 submenu.with_leading_visual_icon(icon: :"op-arrow-in")
 
-                with_item_group(submenu) { move_actions(submenu) } unless presentation_mode? || (first? && last?)
+                with_move_items_group(submenu)
 
                 with_item_group(submenu) do
                   move_to_section_action_item(submenu) unless presentation_mode?
@@ -98,6 +103,8 @@
                 end
 
                 with_item_group(submenu) { move_to_next_meeting_action_item(submenu) }
+
+                drop_trailing_divider(submenu)
               end
             end
 
