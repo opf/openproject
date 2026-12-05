@@ -115,7 +115,7 @@ end
 def wait_for_request(url_pattern, method: "GET", wait: Capybara.default_max_wait_time)
   return yield unless using_cuprite?
 
-  page.driver.current_page.network.clear(:traffic)
+  page.driver.current_page.network.clear_traffic
   result = yield
 
   page.document.synchronize(wait) do
