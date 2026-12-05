@@ -38,6 +38,8 @@ interface OpenOptions {
 }
 
 export class DocumentCache {
+  private static previousClose:Promise<void> = Promise.resolve();
+
   static async open(
     documentName:string,
     doc:Y.Doc,
@@ -45,6 +47,8 @@ export class DocumentCache {
   ):Promise<DocumentCache|null> {
     const name = DocumentCache.databaseName(documentName);
     if (!name) return null;
+
+    await DocumentCache.previousClose;
 
     let persistence:IndexeddbPersistence;
     try {
@@ -99,8 +103,29 @@ export class DocumentCache {
     private readonly persistence:IndexeddbPersistence,
   ) {}
 
+  // Firefox rejects a write on a connection opened while the previous connection to the same
+  // database is still committing, so the next open waits for those commits.
   close():void {
+    const { persistence } = this;
+    const flushed = DocumentCache.bounded((finish) => {
+      DocumentCache.connection(persistence)
+        .then((db) => {
+          const transaction = db.transaction(Array.from(db.objectStoreNames), 'readwrite');
+          transaction.oncomplete = finish;
+          transaction.onabort = finish;
+          transaction.onerror = finish;
+        })
+        .catch(finish);
+    });
+    void DocumentCache.detach(persistence);
+    DocumentCache.previousClose = DocumentCache.previousClose.then(() => flushed);
+  }
+
+  /** Starts the deletion synchronously, for a page that is being left. */
+  evictNow():void {
     void DocumentCache.detach(this.persistence);
+    this.persistence.db?.close();
+    void DocumentCache.deleteDatabase(this.name);
   }
 
   async evict():Promise<void> {

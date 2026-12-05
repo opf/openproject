@@ -209,6 +209,25 @@ describe('useCollaboration', () => {
     });
   });
 
+  describe('when the page is restored from the back/forward cache', () => {
+    it('reports loading from then on, also when the provider syncs again', () => {
+      const { result } = render();
+
+      act(() => provider.emit('synced'));
+
+      expect(result.current.isLoading).toBe(false);
+
+      act(() => { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+
+      expect(result.current.isLoading).toBe(true);
+
+      act(() => provider.emit('disconnect'));
+      act(() => provider.emit('synced'));
+
+      expect(result.current.isLoading).toBe(true);
+    });
+  });
+
   describe('on any other auth error', () => {
     it('goes soft offline at once and recovers on sync', () => {
       const { result } = render();

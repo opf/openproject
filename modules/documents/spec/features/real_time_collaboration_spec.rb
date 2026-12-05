@@ -153,6 +153,46 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
       end
     end
 
+    context "when the user leaves the document with every edit saved" do
+      before { login_as(user) }
+
+      it "deletes the cached document" do
+        visit document_path(document)
+        expect(page).to have_test_selector("blocknote-document-description")
+
+        editor.fill_in("Saved edit")
+        editor.wait_for_autosave { document.reload.description&.include?("Saved edit") }
+        wait_for { cached_document_databases }.not_to be_empty
+
+        click_link "Home"
+        expect(page).to have_current_path(home_path)
+
+        wait_for { cached_document_databases }.to be_empty
+      end
+
+      it "deletes the cached document on a full page load and keeps saving edits after going back" do
+        visit document_path(document)
+        expect(page).to have_test_selector("blocknote-document-description")
+
+        editor.fill_in("Saved edit")
+        editor.wait_for_autosave { document.reload.description&.include?("Saved edit") }
+        wait_for { cached_document_databases }.not_to be_empty
+
+        click_link project.name
+        expect(page).to have_no_test_selector("blocknote-document-description")
+
+        wait_for { cached_document_databases }.to be_empty
+
+        page.go_back
+        expect(page).to have_current_path(document_path(document))
+        wait_for { cached_document_databases }.not_to be_empty
+        expect(page).to have_test_selector("blocknote-document-description")
+
+        editor.fill_in("After going back")
+        wait(5).for { document.reload.description }.to include("Saved edit").and include("After going back")
+      end
+    end
+
     context "when the session is ended" do
       before { login_with(user.login, "adminADMIN!") }
 
