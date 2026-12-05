@@ -44,5 +44,6 @@ class ReplaceGitlabModule < ActiveRecord::Migration[8.1]
     ::Migration::MigrationUtils::ModuleRenamer.add_to_enabled(to, from)
     ::Migration::MigrationUtils::ModuleRenamer.remove_from_enabled(from)
     ::Migration::MigrationUtils::ModuleRenamer.add_to_default(to, from)
+    ::Migration::MigrationUtils::ModuleRenamer.remove_from_default(from)
   end
 end

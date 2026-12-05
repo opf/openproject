@@ -39,8 +39,8 @@ RSpec.describe Repositories::Gitlab::HookHandler do
     let(:project_web_url) { "https://gitlab.example.com/group/project" }
     let(:event_type) { "merge_request" }
     let(:webhook_secret) { nil }
-    let(:gitlab_user_id) { nil }
-    let!(:provider) { create(:repository_provider, url: "https://gitlab.example.com", webhook_secret:, gitlab_user_id:) }
+    let(:webhook_user_id) { nil }
+    let!(:provider) { create(:repository_provider, url: "https://gitlab.example.com", webhook_secret:, webhook_user_id:) }
     let(:environment) do
       {}
     end
@@ -160,9 +160,9 @@ RSpec.describe Repositories::Gitlab::HookHandler do
         expect(result).to eq(200)
       end
 
-      context "when a gitlab_user_id is configured" do
+      context "when a webhook user is configured" do
         context "and the request user matches the configured user" do
-          let(:gitlab_user_id) { 12 }
+          let(:webhook_user_id) { 12 }
 
           it "returns 200" do
             expect(handler.process(hook, request, params, user)).to eq(200)
@@ -175,7 +175,7 @@ RSpec.describe Repositories::Gitlab::HookHandler do
         end
 
         context "and the request user does not match the configured user" do
-          let(:gitlab_user_id) { 99 }
+          let(:webhook_user_id) { 99 }
 
           it "returns 403" do
             expect(handler.process(hook, request, params, user)).to eq(403)
@@ -188,7 +188,7 @@ RSpec.describe Repositories::Gitlab::HookHandler do
         end
       end
 
-      context "when no gitlab_user_id is configured" do
+      context "when no webhook user is configured" do
         it "returns 200 regardless of which user authenticates" do
           expect(handler.process(hook, request, params, user)).to eq(200)
         end

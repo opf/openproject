@@ -54,7 +54,7 @@ RSpec.describe "Admin repository providers", :js do
     expect(page).to have_field("webhook_secret", readonly: true)
     provider = Repositories::GitlabProvider.find_by!(name: "Our GitLab")
     expect(page).to have_field("webhook_secret", with: provider.webhook_secret)
-    expect(provider.gitlab_user_id).to eq(webhook_user.id)
+    expect(provider.webhook_user_id).to eq(webhook_user.id)
 
     click_on I18n.t(:button_finish_setup)
 
@@ -64,7 +64,7 @@ RSpec.describe "Admin repository providers", :js do
 
   context "with an existing provider" do
     let!(:provider) do
-      create(:repository_provider, name: "Our GitLab", gitlab_user_id: webhook_user.id, webhook_secret: "old-secret")
+      create(:repository_provider, name: "Our GitLab", webhook_user_id: webhook_user.id, webhook_secret: "old-secret")
     end
 
     it "edits the general information" do
@@ -87,7 +87,7 @@ RSpec.describe "Admin repository providers", :js do
       click_on I18n.t(:button_save)
 
       expect(page).to have_text(I18n.t("repositories.admin.steps.webhook_user.description_any_user"))
-      expect(provider.reload.gitlab_user_id).to be_nil
+      expect(provider.reload.webhook_user_id).to be_nil
     end
 
     it "regenerates the webhook secret" do
