@@ -42,7 +42,7 @@ module Users
       user_object.update_column(:status, User.statuses[:deleted])
       ::Principals::DeleteJob.perform_later(user_object)
 
-      logout! if self_delete?
+      continue_as_anonymous! if self_delete?
 
       true
     end
@@ -53,7 +53,7 @@ module Users
       user == model
     end
 
-    def logout!
+    def continue_as_anonymous!
       User.current = nil
     end
   end
