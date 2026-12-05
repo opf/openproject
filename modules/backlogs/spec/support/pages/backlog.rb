@@ -1963,7 +1963,7 @@ module Pages
     # below dispatch the key without touching any element.
     def press_escape
       if using_cuprite?
-        page.driver.browser.keyboard.type(:escape)
+        page.driver.current_page.keyboard.type(:escape)
       else
         send_keys_to_focused_element(:escape)
       end
