@@ -72,11 +72,7 @@ module MeetingAgendaItems
     def drag_and_drop_enabled?
       return false if presentation_mode? || @meeting_agenda_item.vote_based_ordering?
 
-      !@meeting.closed? && User.current.allowed_in_project?(:manage_agendas, @meeting.project)
-    end
-
-    def can_manage_agendas?
-      User.current.allowed_in_project?(:manage_agendas, @meeting.project)
+      @meeting.agenda_editable?
     end
 
     def add_outcome_action?
@@ -527,7 +523,9 @@ module MeetingAgendaItems
     end
 
     def editable?
-      @editable ||= @meeting_agenda_item.editable? && can_manage_agendas?
+      return @editable if defined?(@editable)
+
+      @editable = @meeting_agenda_item.agenda_editable?
     end
 
     def in_section?
