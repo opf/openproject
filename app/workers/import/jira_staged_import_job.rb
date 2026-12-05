@@ -73,6 +73,7 @@ module Import
             Import::JiraFetchUsersJob.set(good_job_labels: ["stage_3"]).perform_later(jira_import.id)
             Import::JiraFetchCustomFieldJob.set(good_job_labels: ["stage_3"]).perform_later(jira_import.id)
             Import::JiraFetchSprintsJob.set(good_job_labels: ["stage_3"]).perform_later(jira_import.id)
+            Import::JiraFetchEpicChildrenJob.set(good_job_labels: ["stage_3"]).perform_later(jira_import.id)
           end
         elsif batch.properties[:stage] == 3
           start_stage(batch, 4) do
@@ -110,7 +111,7 @@ module Import
           start_stage(batch, 9) do
             Import::JiraCreateWorkflowTransitionsJob.set(good_job_labels: ["stage_9"]).perform_later(jira_import.id)
             find_each_imported_project(jira_import) do |jira_project|
-              Import::JiraCreateParentChildRelationsFromSubtasksJob.set(good_job_labels: ["stage_9"])
+              Import::JiraCreateParentChildRelationsJob.set(good_job_labels: ["stage_9"])
                 .perform_later(jira_import.id, jira_project.id)
             end
           end
