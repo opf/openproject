@@ -92,6 +92,13 @@ module WorkPackageTypes
                     project_scoped: :project_type_variant_service_management_path)
     end
 
+    def toggle_variant_service_management_path(project, variant)
+      variant_route(project, variant,
+                    base: :toggle_type_service_management_path,
+                    named: :toggle_type_variant_service_management_path,
+                    project_scoped: :toggle_project_type_variant_service_management_path)
+    end
+
     def toggle_required_variant_form_configuration_row_path(project, variant, row_key)
       variant_route(project, variant,
                     base: :toggle_required_type_form_configuration_row_path,

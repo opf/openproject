@@ -216,7 +216,9 @@ Rails.application.routes.draw do
     end
 
     resource :defaults, controller: "defaults_tab", only: %i[update edit]
-    resource :service_management, controller: "/itsm/service_management_tab", only: %i[edit update]
+    resource :service_management, controller: "/itsm/service_management_tab", only: %i[edit update] do
+      post :toggle
+    end
 
     scope "link_config/:aspect", controller: "configuration_links", as: :configuration_link do
       get :dialog

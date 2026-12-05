@@ -134,13 +134,18 @@ RSpec.describe "Service portal", :skip_csrf, type: :rails_request, with_flag: { 
 
     get edit_type_service_management_path(type_id: type.id)
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("Service Management", "Saved preview")
+    expect(response.body).to include("Service Management", "In the creation form", "Visible to requester after creation")
+    expect(response.body).not_to include("Saved preview")
+
+    post toggle_type_service_management_path(type_id: type.id), params: { value: "0" }
+    expect(response).to have_http_status(:no_content)
 
     patch type_service_management_path(type_id: type.id),
           params: { portal_configuration: { enabled: "1", collect_description: "1", show_description: "0" } }
 
     expect(response).to redirect_to(edit_type_service_management_path(type_id: type.id))
     configuration = ITSM::PortalConfiguration.for(type.default_variant.reload)
+    expect(configuration.enabled?).to be(false)
     expect(configuration.collects?("description")).to be(true)
     expect(configuration.visible?("description")).to be(false)
   end

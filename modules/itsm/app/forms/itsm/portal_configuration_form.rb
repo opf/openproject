@@ -39,21 +39,7 @@ module ITSM
         f.check_box(name: :inherit_settings, label: I18n.t("itsm.service_portal.configuration.inherit"),
                     caption: I18n.t("itsm.service_portal.configuration.inherit_hint"))
       end
-      f.check_box(name: :enabled, label: I18n.t("itsm.service_portal.configuration.enable"))
-
-      PortalConfiguration::RECEIPT_FIELDS.each do |field|
-        f.html_content do
-          helpers.render(Primer::Beta::Heading.new(tag: :h3, font_size: 5, mt: 2)) do
-            PortalConfiguration.field_label(field)
-          end
-        end
-        f.group(layout: :horizontal) do |row|
-          if PortalConfiguration::INPUT_FIELDS.include?(field)
-            row.check_box(name: :"collect_#{field}", label: I18n.t("itsm.service_portal.configuration.collect"))
-          end
-          row.check_box(name: :"show_#{field}", label: I18n.t("itsm.service_portal.configuration.show"))
-        end
-      end
+      f.html_content { helpers.render("itsm/service_management_tab/field_settings", builder: f.builder) }
 
       f.submit(name: :submit, label: I18n.t(:button_save), scheme: :primary)
     end

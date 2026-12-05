@@ -40,38 +40,22 @@ See COPYRIGHT and LICENSE files for more details.
   <%= t("itsm.service_portal.configuration.agent_form") %>
 <% end %>
 
-<%= render(Primer::Alpha::Layout.new(stacking_breakpoint: :lg, mt: 3)) do |layout| %>
-  <%= layout.with_main do %>
-    <%= primer_form_with(
-          model: @configuration,
-          scope: :portal_configuration,
-          url: variant_service_management_path(variant_scope_project, @variant),
-          method: :patch
-        ) do |form| %>
-      <%= render(ITSM::PortalConfigurationForm.new(form, default_variant: @variant.is_default_variant?)) %>
-    <% end %>
-  <% end %>
-  <%= layout.with_sidebar(col_placement: :end, row_placement: :end) do %>
-    <%= render(Primer::Beta::Heading.new(tag: :h2, font_size: 4, mb: 2)) { t("itsm.service_portal.configuration.preview") } %>
-    <%= render(Primer::Beta::BorderBox.new(mb: 3)) do |panel| %>
-      <% panel.with_row do %>
-        <%= render(Primer::Beta::Heading.new(tag: :h3, font_size: 5)) { t("itsm.service_portal.configuration.request_form") } %>
-      <% end %>
-      <% panel.with_row { ITSM::PortalConfiguration.field_label("subject") } %>
-      <% ITSM::PortalConfiguration::INPUT_FIELDS.select { @configuration.collects?(it) }.each do |field| %>
-        <% panel.with_row { ITSM::PortalConfiguration.field_label(field) } %>
-      <% end %>
-    <% end %>
-    <%= render(Primer::Beta::BorderBox.new) do |panel| %>
-      <% panel.with_row do %>
-        <%= render(Primer::Beta::Heading.new(tag: :h3, font_size: 5)) { t("itsm.service_portal.configuration.receipt") } %>
-      <% end %>
-      <% ITSM::PortalConfiguration::RECEIPT_FIELDS.select { @configuration.visible?(it) }.each do |field| %>
-        <% panel.with_row do %>
-          <%= render(Primer::Beta::Text.new(font_weight: :bold)) { ITSM::PortalConfiguration.field_label(field) } %>
-          <%= render(Primer::Beta::Text.new(tag: :div)) { t("itsm.service_portal.configuration.examples.#{field}") } %>
-        <% end %>
-      <% end %>
-    <% end %>
-  <% end %>
+<%= render(Primer::Box.new(mt: 3, mb: 4)) do %>
+  <%= render(Primer::Forms::ToggleSwitchForm.new(
+        name: :portal_enabled,
+        label: t("itsm.service_portal.configuration.enable"),
+        src: toggle_variant_service_management_path(variant_scope_project, @variant),
+        checked: @configuration.enabled?,
+        enabled: !@configuration.inherit_settings,
+        status_label_position: :start
+      )) %>
+<% end %>
+
+<%= primer_form_with(
+      model: @configuration,
+      scope: :portal_configuration,
+      url: variant_service_management_path(variant_scope_project, @variant),
+      method: :patch
+    ) do |form| %>
+  <%= render(ITSM::PortalConfigurationForm.new(form, default_variant: @variant.is_default_variant?)) %>
 <% end %>

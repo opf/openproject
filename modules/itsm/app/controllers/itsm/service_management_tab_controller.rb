@@ -31,7 +31,7 @@ module ITSM
   class ServiceManagementTabController < WorkPackageTypes::BaseTabController
     guard_feature_flag :service_portal
 
-    current_menu_item [:edit, :update] do
+    current_menu_item [:edit, :update, :toggle] do
       :types
     end
 
@@ -40,11 +40,31 @@ module ITSM
     end
 
     def update
-      @configuration = PortalConfiguration.new(params.expect(portal_configuration: PortalConfiguration.attribute_names))
-      @variant.update!(itsm_portal_configuration: @configuration.settings_for(@variant))
+      field_settings = params.expect(portal_configuration: PortalConfiguration.attribute_names - ["enabled"])
+      @variant.with_lock do
+        configuration = PortalConfiguration.for(@variant)
+        configuration.assign_attributes(field_settings)
+        @variant.update!(itsm_portal_configuration: configuration.settings_for(@variant))
+      end
 
       redirect_to edit_variant_service_management_path(variant_scope_project, @variant),
                   notice: t(:notice_successful_update), status: :see_other
+    end
+
+    def toggle
+      enabled = params.expect(:value)
+      return head :unprocessable_content unless %w[0 1].include?(enabled)
+
+      @variant.with_lock do
+        configuration = PortalConfiguration.for(@variant)
+        if configuration.inherit_settings
+          head :unprocessable_content
+        else
+          configuration.enabled = enabled
+          @variant.update!(itsm_portal_configuration: configuration.settings_for(@variant))
+          head :no_content
+        end
+      end
     end
   end
 end
