@@ -38,15 +38,21 @@ module ITSM
     validates :summary, :category, length: { maximum: 255 }
     validate :type_enabled_in_project
 
-    scope :available, -> { joins(:project).merge(Project.active).includes(:type, project: :project_types).order(:name, :id) }
+    scope :available, lambda {
+      joins(:project).merge(Project.active).includes(:type, project: %i[enabled_modules project_types]).order(:name, :id)
+    }
 
     def available_to?(user)
-      return false unless project.visible?(user) && project.module_enabled?(:work_package_tracking) && type_enabled?
+      return false unless project.visible?(user) && portal_enabled_in_project?
 
       !user.logged? || user.allowed_in_project?(:add_work_packages, project)
     end
 
     private
+
+    def portal_enabled_in_project?
+      project.module_enabled?(:helpdesk) && project.module_enabled?(:work_package_tracking) && type_enabled?
+    end
 
     def type_enabled?
       project&.project_types&.any? { |project_type| project_type.type_id == type_id }

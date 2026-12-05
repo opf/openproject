@@ -34,6 +34,8 @@ module ITSM
 
     before_action :require_login, except: :show
     before_action :load_request_form, except: :show
+    no_authorization_required! :show
+    authorization_checked! :new, :review, :create
 
     def show
       available_forms = RequestForm.available.select { |form| form.available_to?(current_user) }

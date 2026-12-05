@@ -30,9 +30,9 @@
 require "spec_helper"
 require_module_spec_helper
 
-RSpec.describe "Service portal", :skip_csrf, type: :rails_request, with_flag: { service_portal: true } do
+RSpec.describe "Service portal", :skip_csrf, type: :rails_request, with_flag: { service_portal: true, helpdesk: true } do
   let(:type) { create(:type) }
-  let(:project) { create(:project, public: false, types: [type]) }
+  let(:project) { create(:project, public: false, types: [type], enabled_module_names: %w[work_package_tracking helpdesk]) }
   let(:user) { create(:user, member_with_permissions: { project => %i[view_project view_work_packages add_work_packages] }) }
   let(:admin) { create(:admin) }
   let(:request_form) { ITSM::RequestForm.create!(name: "Report a defect", project:, type:, ask_for_location: true) }
@@ -123,6 +123,30 @@ RSpec.describe "Service portal", :skip_csrf, type: :rails_request, with_flag: { 
       post itsm_create_service_request_path(request_form), params: { service_request: attributes }
     end.not_to change(WorkPackage, :count)
 
+    expect(response).to have_http_status(:not_found)
+  end
+
+  it "hides configured forms and rejects direct requests after the Help desk module is disabled" do
+    login_as(user)
+    request_form
+
+    get itsm_service_portal_path
+    expect(response.body).to include(request_form.name)
+
+    project.enabled_modules.find_by!(name: "helpdesk").destroy!
+
+    get itsm_service_portal_path
+    expect(response.body).not_to include(request_form.name)
+
+    get itsm_new_service_request_path(request_form)
+    expect(response).to have_http_status(:not_found)
+
+    post itsm_review_service_request_path(request_form), params: { service_request: attributes }
+    expect(response).to have_http_status(:not_found)
+
+    expect do
+      post itsm_create_service_request_path(request_form), params: { service_request: attributes }
+    end.not_to change(WorkPackage, :count)
     expect(response).to have_http_status(:not_found)
   end
 end

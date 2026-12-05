@@ -38,7 +38,7 @@ module ITSM
     form do |f|
       f.group(layout: :horizontal) do |group|
         group.text_field(name: :q, type: :search, label: I18n.t("itsm.service_portal.search"), input_width: :medium)
-        group.select_list(name: :type_id, label: I18n.t(:field_type), input_width: :small) do |list|
+        group.select_list(name: :type_id, label: WorkPackage.human_attribute_name(:type), input_width: :small) do |list|
           list.option(value: "", label: I18n.t(:label_all_uppercase))
           @types.each { |type| list.option(value: type.id, label: type.name, selected: type.id.to_s == model.type_id) }
         end

@@ -89,6 +89,7 @@ en:
       forms: Request forms
       new_form: New request form
       edit_form: Edit request form
+      form_name: Name
       summary: Card description
       category: Category
       all_categories: All

@@ -31,6 +31,7 @@ See COPYRIGHT and LICENSE files for more details.
 
 <%= render(Primer::OpenProject::PageHeader.new) do |header| %>
   <% header.with_title { t("itsm.service_portal.title") } %>
+  <% header.with_breadcrumbs([t("itsm.service_portal.title")]) %>
   <% if current_user.admin? %>
     <% header.with_action_button(tag: :a, href: itsm_admin_service_portal_path, leading_icon: :gear) do %>
       <%= t(:label_administration) %>

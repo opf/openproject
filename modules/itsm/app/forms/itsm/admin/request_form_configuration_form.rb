@@ -37,13 +37,13 @@ module ITSM
       end
 
       form do |f|
-        f.text_field(name: :name, label: I18n.t(:field_name), required: true, maxlength: 255)
+        f.text_field(name: :name, label: I18n.t("itsm.service_portal.form_name"), required: true, maxlength: 255)
         f.text_field(name: :summary, label: I18n.t("itsm.service_portal.summary"), maxlength: 255)
         f.text_field(name: :category, label: I18n.t("itsm.service_portal.category"), maxlength: 255)
         f.select_list(name: :project_id, label: I18n.t(:label_project), required: true) do |list|
           @projects.each { |project| list.option(value: project.id, label: project.name, selected: project.id == model.project_id) }
         end
-        f.select_list(name: :type_id, label: I18n.t(:field_type), required: true) do |list|
+        f.select_list(name: :type_id, label: WorkPackage.human_attribute_name(:type), required: true) do |list|
           @types.each { |type| list.option(value: type.id, label: type.name, selected: type.id == model.type_id) }
         end
         f.check_box(name: :ask_for_location, label: I18n.t("itsm.service_portal.ask_for_location"))

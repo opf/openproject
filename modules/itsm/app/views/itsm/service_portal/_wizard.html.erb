@@ -36,6 +36,7 @@ See COPYRIGHT and LICENSE files for more details.
   <%= layout.with_page_header do %>
     <%= render(Primer::OpenProject::PageHeader.new) do |header| %>
       <% header.with_title { @request_form.name } %>
+      <% header.with_breadcrumbs([{ href: portal_path, text: t("itsm.service_portal.title") }, @request_form.name]) %>
       <% header.with_action_icon_button(tag: :a, icon: :x, mobile_icon: :x, label: t(:button_cancel), href: portal_path) %>
     <% end %>
   <% end %>
