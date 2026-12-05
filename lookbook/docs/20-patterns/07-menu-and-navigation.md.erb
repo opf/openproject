@@ -1,4 +1,4 @@
-The left-hand menu has not yet been primerised and is part of ongoing conceptual discussions. There are however some patterns worth noting down.
+The left-hand menu is built with Primer `NavList`: the main menu lists a project's modules, and a module can open its own sub menu. The patterns below describe those sub menus.
 
 ## Query-based sub menu
 
@@ -20,14 +20,14 @@ Please note, that this component is (as of now) not used for navigational submen
 
 A sub menu consists of a set of global items, as well as collapsible sections with child elements. In order to enforce that structure we defined two Data structures:
 
-* `OpenProject::Menu::MenuGroup`: A group of items, with an optional header.
+* `OpenProject::Menu::SubmenuGroup`: A group of items, with an optional header.
 ```ruby
-MenuGroup = Data.define(:header, :children)
+SubmenuGroup = Data.define(:header, :children)
 ```
 
-* `OpenProject::Menu::MenuItem`: A concrete Item with all options it supports
+* `OpenProject::Menu::SubmenuItem`: A concrete Item with all options it supports
 ```ruby
-MenuItem = Data.define(:title, :href, :selected, :favorited, :icon, :count, :show_enterprise_icon) do
+SubmenuItem = Data.define(:title, :href, :selected, :favorited, :icon, :count, :show_enterprise_icon) do
       def initialize(title:, href:, selected:, favorited: false, icon: nil, count: nil, show_enterprise_icon: false)
         super
       end
@@ -62,7 +62,7 @@ class Submenu
 
   def menu_items
     [
-      OpenProject::Menu::MenuGroup.new(header: I18n.t("js.label_starred_queries"), children: starred_queries),
+      OpenProject::Menu::SubmenuGroup.new(header: I18n.t("js.label_starred_queries"), children: starred_queries),
       # ....
     ]
   end
@@ -113,7 +113,7 @@ module Members
 
     def menu_items
       [
-        OpenProject::Menu::MenuGroup.new(header: I18n.t("members.menu.project_roles"), children: project_roles_entries),
+        OpenProject::Menu::SubmenuGroup.new(header: I18n.t("members.menu.project_roles"), children: project_roles_entries),
         # ...
       ]
     end

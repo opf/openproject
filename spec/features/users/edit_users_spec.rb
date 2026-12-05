@@ -214,7 +214,7 @@ RSpec.describe "edit users", :js do
 
       expect(page).to have_no_css(".admin-overview-menu-item", text: "Overview")
       expect(page).to have_no_css(".users-and-permissions-menu-item", text: "Users and permissions")
-      expect(page).to have_css(".users-menu-item.selected", text: "Users")
+      expect(page).to have_link("Users", current: "page", exact: true)
 
       expect(page).to have_select(id: "user_ldap_auth_source_id")
       expect(page).to have_no_field "#user_password"

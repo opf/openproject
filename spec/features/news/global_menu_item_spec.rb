@@ -50,7 +50,7 @@ RSpec.describe "News global menu item spec", :js do
       expect(page).to have_current_path(news_index_path)
 
       within "#main-menu" do
-        expect(page).to have_css(".selected", text: "News")
+        expect(page).to have_link("News", current: "page")
       end
     end
   end

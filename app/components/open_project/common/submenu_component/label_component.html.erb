@@ -1,0 +1,7 @@
+<%= menu_item.title -%>
+<%- if menu_item.show_enterprise_icon -%>
+ <%= render(Primer::Beta::Octicon.new(icon: :"op-enterprise-addons", ml: 1, aria: { label: t(:label_enterprise_edition) }, classes: "upsell-colored")) -%>
+<%- end -%>
+<%- if menu_item.favorited -%>
+ <%= render(Primer::Beta::Octicon.new(icon: :"star-fill", ml: 1, aria: { label: t(:label_favorite) }, classes: "op-primer--star-icon")) -%>
+<%- end -%>

@@ -48,7 +48,9 @@ RSpec.describe "Admin menu items",
     it "must display all menu items" do
       expect(page).to have_test_selector("menu-blocks--container")
       expect(page).to have_test_selector("menu-block", count: expected_menu_count)
-      expect(page).to have_test_selector("op-menu--item-action", count: expected_menu_count + 1) # All plus 'overview'
+      within(:navigation, "Side Menu") do
+        expect(page).to have_link(count: expected_menu_count + 1) # All plus 'overview'
+      end
     end
   end
 
@@ -61,8 +63,10 @@ RSpec.describe "Admin menu items",
       expect(page).to have_test_selector("menu-block", count: expected_menu_count)
       expect(page).not_to have_test_selector("menu-block", text: I18n.t(:label_color_plural))
 
-      expect(page).to have_test_selector("op-menu--item-action", count: expected_menu_count + 1) # All plus 'overview'
-      expect(page).not_to have_test_selector("op-menu--item-action", text: I18n.t(:label_color_plural))
+      within(:navigation, "Side Menu") do
+        expect(page).to have_link(count: expected_menu_count + 1) # All plus 'overview'
+        expect(page).to have_no_link("Colors")
+      end
     end
   end
 
@@ -72,8 +76,10 @@ RSpec.describe "Admin menu items",
     it "must display only the actions allowed by global permissions" do
       expect(page).to have_test_selector("menu-block", text: I18n.t("label_user_plural"))
       expect(page).to have_test_selector("menu-block", text: I18n.t("label_backup"))
-      expect(page).to have_test_selector("op-menu--item-action", text: I18n.t("label_user_plural"))
-      expect(page).to have_test_selector("op-menu--item-action", text: I18n.t("label_backup"))
+      within(:navigation, "Side Menu") do
+        expect(page).to have_link("Users")
+        expect(page).to have_link("Backup")
+      end
     end
   end
 end
