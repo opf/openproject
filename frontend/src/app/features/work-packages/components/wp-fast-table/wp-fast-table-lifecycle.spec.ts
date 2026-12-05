@@ -60,6 +60,7 @@ import { TableEditForm } from 'core-app/features/work-packages/components/wp-edi
 import { onDestroySafely } from 'core-app/shared/helpers/angular/owned-ui-cleanup';
 import { nextFrame, nextTask } from 'core-common/testing/timing';
 import { buildWorkPackage } from './testing/work-package-fixture';
+import { WorkPackageRowSource } from './rows/work-package-row-source';
 import { wpOccurrenceKey } from './rendered-occurrence-ledger';
 import { TimelineRenderPass } from './builders/timeline/timeline-render-pass';
 import { DragDropHandleBuilder } from './builders/drag-and-drop/drag-drop-handle-builder';
@@ -398,6 +399,20 @@ describe('WorkPackageTable lifecycle', () => {
         }
       });
 
+      it('commits a row put into the row source while pending', async () => {
+        const harness = await mount({ workPackages: [{ id: '1' }] });
+        const frames = harness.holdFrames();
+        try {
+          harness.table.redrawTable();
+          harness.injector.get(WorkPackageRowSource).put(buildWorkPackage({ id: '1', subject: 'Renamed' }));
+          frames.commit();
+
+          expect(harness.row('1')).toHaveTextContent('Renamed');
+        } finally {
+          frames.release();
+        }
+      });
+
       it('commits current content for a work package only the pending draft shows', async () => {
         const harness = await mount({ workPackages: [{ id: '1' }] });
         const frames = harness.holdFrames();
@@ -584,15 +599,14 @@ describe('WorkPackageTable lifecycle', () => {
     const before = harness.tbody.innerHTML;
     const shared = harness.querySpace.tableRendered.value;
     const reset = vi.spyOn(harness.table.editing, 'reset');
-    const api = harness.injector.get(ApiV3Service);
-    const cache = vi.spyOn(api.work_packages.cache, 'current');
+    const lookup = vi.spyOn(harness.injector.get(WorkPackageRowSource), 'row');
     harness.table.initialSetup([buildWorkPackage({ id: '2' })]);
     harness.table.redrawTableAndTimeline();
     harness.table.redrawTable();
     harness.table.refreshRows(buildWorkPackage({ id: '1', subject: 'Changed' }));
     harness.table.setGroupsCollapseState({ group: true });
     expect(reset).not.toHaveBeenCalled();
-    expect(cache).not.toHaveBeenCalled();
+    expect(lookup).not.toHaveBeenCalled();
     expect(harness.tbody.innerHTML).toBe(before);
     expect(harness.querySpace.tableRendered.value).toBe(shared);
   });

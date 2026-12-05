@@ -408,6 +408,7 @@ export function buildTable(options:TableHarnessOptions):TableHarness {
           .forEach((child) => states.workPackages.get(child.id!).putValue(child));
       }
 
+      injector.get(WorkPackageRowSource).replace(resources);
       const rendered = nextRender();
       querySpace.results.putValue({
         elements: resources,
@@ -686,7 +687,6 @@ export function harnessProviders(dragService:FakeDragAndDropService, options:Tab
             ids.map((id) => states.workPackages.get(id).value!).filter(Boolean),
           )),
           cache: {
-            current: (_id:string, fallback:unknown) => fallback,
             state: (id:string) => states.workPackages.get(id),
           },
           id: (id:string) => ({
