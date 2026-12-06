@@ -386,6 +386,24 @@ RSpec.describe McpTools::SearchWorkPackages do
           expect(result_ids).to contain_exactly(work_package_b.id)
         end
       end
+
+      context "with a date-time containing an offset" do
+        let(:call_args) { { created_since: "2026-11-30T00:15:00+01:00" } }
+
+        it "applies the given offset" do
+          mcp_request
+          expect(result_ids).to contain_exactly(work_package_a.id)
+        end
+      end
+
+      context "with a date-time without an offset" do
+        let(:call_args) { { created_until: "2026-11-29T23:45:00" } }
+
+        it "reads it as UTC instead of the user's time zone" do
+          mcp_request
+          expect(result_ids).to contain_exactly(work_package_a.id, work_package_b.id)
+        end
+      end
     end
   end
 
@@ -413,6 +431,33 @@ RSpec.describe McpTools::SearchWorkPackages do
       it "finds only work packages last updated on or before that day" do
         mcp_request
         expect(result_ids).to contain_exactly(work_package_a.id)
+      end
+    end
+
+    context "with the updatedAt of a work package from a previous response" do
+      let(:updated_at) { Time.utc(2026, 11, 20, 12, 0, 0, 123_456) }
+      let(:rendered_updated_at) { API::V3::Utilities::DateTimeFormatter.format_datetime(updated_at) }
+
+      before do
+        work_package_b.update_columns(updated_at:)
+      end
+
+      context "as both bounds" do
+        let(:call_args) { { updated_since: rendered_updated_at, updated_until: rendered_updated_at } }
+
+        it "includes the work package, despite the truncated precision" do
+          mcp_request
+          expect(result_ids).to contain_exactly(work_package_b.id)
+        end
+      end
+
+      context "when searching from the next millisecond on" do
+        let(:call_args) { { updated_since: "2026-11-20T12:00:00.124Z" } }
+
+        it "excludes the work package" do
+          mcp_request
+          expect(result_ids).to be_empty
+        end
       end
     end
   end
@@ -475,7 +520,7 @@ RSpec.describe McpTools::SearchWorkPackages do
   describe "invalid date filters" do
     let(:error) { parsed_results.dig("structuredContent", "error") }
 
-    %w[yesterday 2026-11-30T10:00:00Z 2026-13-45].each do |value|
+    %w[yesterday 2026-13-45].each do |value|
       context "with #{value}" do
         let(:call_args) { { created_since: value } }
 
@@ -484,6 +529,36 @@ RSpec.describe McpTools::SearchWorkPackages do
           expect(error).to eq("Invalid format for property 'created_since': Expected format like " \
                               "'YYYY-MM-DD (ISO 8601 date only)', but got '#{value}'.")
         end
+      end
+    end
+
+    context "with an invalid date-time" do
+      let(:call_args) { { updated_since: "2026-11-30T25:00:00Z" } }
+
+      it "returns an error naming the parameter" do
+        mcp_request
+        expect(error).to eq("Invalid format for property 'updated_since': Expected format like " \
+                            "'YYYY-MM-DDThh:mm:ss[.lll][+hh:mm] (any compatible ISO 8601 datetime)', " \
+                            "but got '2026-11-30T25:00:00Z'.")
+      end
+    end
+
+    context "with a date-time for the start date" do
+      let(:call_args) { { start_date_since: "2026-11-30T10:00:00Z" } }
+
+      it "returns an error, as start and finish dates take dates only" do
+        mcp_request
+        expect(error).to eq("Invalid format for property 'start_date_since': Expected format like " \
+                            "'YYYY-MM-DD (ISO 8601 date only)', but got '2026-11-30T10:00:00Z'.")
+      end
+    end
+
+    context "with a lower date-time bound after the upper bound" do
+      let(:call_args) { { updated_since: "2026-11-20T12:00:00Z", updated_until: "2026-11-20T11:00:00Z" } }
+
+      it "returns an error" do
+        mcp_request
+        expect(error).to eq("updated_since must not be after updated_until.")
       end
     end
 

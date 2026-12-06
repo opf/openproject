@@ -35,7 +35,9 @@ module McpTools
                         "of #{page_size} work packages. To get the rest of the results, call the tool again with a " \
                         "page number of 2 or higher. Names of custom fields should be resolved through the corresponding tool " \
                         "before showing them to the user. They should not be rendered as 'customFieldN'. " \
-                        "Date filters take dates in the format YYYY-MM-DD and include the given day."
+                        "Date filters take dates in the format YYYY-MM-DD and include the given day. " \
+                        "Filters on created and updated also accept ISO 8601 date-times, " \
+                        "which are read as UTC unless they contain an offset."
 
     name "search_work_packages"
     annotations read_only: true, idempotent: true, destructive: false
@@ -114,43 +116,39 @@ module McpTools
         },
         created_since: {
           type: :string,
-          format: :date,
-          description: "Only work packages created on or after this date (YYYY-MM-DD)"
+          description: "Only work packages created on or after this date (YYYY-MM-DD) or date-time (ISO 8601)."
         },
         created_until: {
           type: :string,
-          format: :date,
-          description: "Only work packages created on or before this date (YYYY-MM-DD)"
+          description: "Only work packages created on or before this date (YYYY-MM-DD) or date-time (ISO 8601)."
         },
         updated_since: {
           type: :string,
-          format: :date,
-          description: "Only work packages last updated on or after this date (YYYY-MM-DD)"
+          description: "Only work packages last updated on or after this date (YYYY-MM-DD) or date-time (ISO 8601)."
         },
         updated_until: {
           type: :string,
-          format: :date,
-          description: "Only work packages last updated on or before this date (YYYY-MM-DD)"
+          description: "Only work packages last updated on or before this date (YYYY-MM-DD) or date-time (ISO 8601)."
         },
         start_date_since: {
           type: :string,
           format: :date,
-          description: "Only work packages with a start date on or after this date (YYYY-MM-DD). "
+          description: "Only work packages with a start date on or after this date (YYYY-MM-DD)."
         },
         start_date_until: {
           type: :string,
           format: :date,
-          description: "Only work packages with a start date on or before this date (YYYY-MM-DD). "
+          description: "Only work packages with a start date on or before this date (YYYY-MM-DD)."
         },
         due_date_since: {
           type: :string,
           format: :date,
-          description: "Only work packages with a finish date on or after this date (YYYY-MM-DD). "
+          description: "Only work packages with a finish date on or after this date (YYYY-MM-DD)."
         },
         due_date_until: {
           type: :string,
           format: :date,
-          description: "Only work packages with a finish date on or before this date (YYYY-MM-DD). "
+          description: "Only work packages with a finish date on or before this date (YYYY-MM-DD)."
         }
       }
     )
@@ -208,25 +206,44 @@ module McpTools
     def parse_date_range(params, prefix, column)
       since_key = :"#{prefix}_since"
       until_key = :"#{prefix}_until"
-      from = parse_date(params[since_key], since_key)
-      to = parse_date(params[until_key], until_key)
+      from = lower_bound(params[since_key], since_key, column)
+      to = upper_bound(params[until_key], until_key, column)
       return Failure("#{since_key} must not be after #{until_key}.") if from && to && from > to
 
-      Success(params.merge({ since_key => lower_bound(from, column), until_key => upper_bound(to, column) }.compact))
+      Success(params.merge({ since_key => from, until_key => to }.compact))
     rescue API::Errors::PropertyFormatError => e
       Failure(e.message)
     end
 
+    def lower_bound(value, key, column)
+      return if value.nil?
+      return parse_date(value, key) unless timestamp_column?(column)
+      return parse_datetime(value, key) if datetime?(value)
+
+      parse_date(value, key).in_time_zone(current_user.time_zone)
+    end
+
+    def upper_bound(value, key, column)
+      return if value.nil?
+      return parse_date(value, key) unless timestamp_column?(column)
+      return end_of_millisecond(parse_datetime(value, key)) if datetime?(value)
+
+      parse_date(value, key).in_time_zone(current_user.time_zone).end_of_day
+    end
+
+    def datetime?(value) = value.match?(/\dT\d/i)
+
     def parse_date(value, key)
-      API::V3::Utilities::DateTimeFormatter.parse_date(value, key.to_s, allow_nil: true)
+      API::V3::Utilities::DateTimeFormatter.parse_date(value, key.to_s)
     end
 
-    def lower_bound(date, column)
-      timestamp_column?(column) ? date&.in_time_zone(current_user.time_zone) : date
+    def parse_datetime(value, key)
+      API::V3::Utilities::DateTimeFormatter.parse_datetime(value, key.to_s).to_time
     end
 
-    def upper_bound(date, column)
-      timestamp_column?(column) ? date&.in_time_zone(current_user.time_zone)&.end_of_day : date
+    # APIv3 renders timestamps with millisecond precision, so a bound copied from a response must include that whole millisecond.
+    def end_of_millisecond(time)
+      time.change(usec: time.usec - (time.usec % 1000) + 999)
     end
 
     def timestamp_column?(column)
