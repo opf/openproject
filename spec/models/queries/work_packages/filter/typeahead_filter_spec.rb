@@ -190,12 +190,31 @@ RSpec.describe Queries::WorkPackages::Filter::TypeaheadFilter do
       end
     end
 
-    context "when searching for more terms than the limit" do
-      let(:values) { ["gorilla epic work package ething phoenix new eth pack gor nonexistent"] }
+    context "with terms matching every work package" do
+      let(:terms_matching_every_work_package) do
+        %w[work package phoenix new].flat_map do |word|
+          (2..word.length).flat_map { |length| [word[0, length], word[-length..]] }
+        end.uniq
+      end
 
-      it "ignores the terms beyond the limit" do
-        expect(subject).to include(epic_work_package)
-        expect(subject).not_to include(bug_work_package, task_work_package)
+      context "when a term beyond the limit matches nothing" do
+        let(:values) do
+          [(terms_matching_every_work_package.first(described_class::MAX_TERMS) + ["nonexistent"]).join(" ")]
+        end
+
+        it "ignores that term" do
+          expect(subject).to include(epic_work_package, bug_work_package, task_work_package)
+        end
+      end
+
+      context "when the last term within the limit matches nothing" do
+        let(:values) do
+          [(terms_matching_every_work_package.first(described_class::MAX_TERMS - 1) + ["nonexistent"]).join(" ")]
+        end
+
+        it "still applies that term" do
+          expect(subject).to be_empty
+        end
       end
     end
 
