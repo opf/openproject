@@ -27,33 +27,33 @@
 
 // vi.doMock is not hoisted above imports, unlike vi.mock, so the subject
 // below is imported dynamically further down, after these calls run.
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/combine', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/combine', () => ({
   combine: vi.fn((...cleanups:(() => void)[]) => vi.fn(() => {
     cleanups.forEach((cleanup) => cleanup());
   })),
 }));
 
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/element/adapter', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter', () => ({
   draggable: vi.fn(() => vi.fn()),
   dropTargetForElements: vi.fn(() => vi.fn()),
   monitorForElements: vi.fn(() => vi.fn()),
 }));
 
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/prevent-unhandled', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled', () => ({
   preventUnhandled: {
     start: vi.fn(),
     stop: vi.fn(),
   },
 }));
 
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview', () => ({
   setCustomNativeDragPreview: vi.fn(),
 }));
 
-import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import type { draggable as draggableFn, dropTargetForElements as dropTargetForElementsFn } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
-import type { setCustomNativeDragPreview as setCustomNativeDragPreviewFn } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
-import type { preventUnhandled as preventUnhandledType } from '@atlaskit/pragmatic-drag-and-drop/prevent-unhandled';
+import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge';
+import type { draggable as draggableFn, dropTargetForElements as dropTargetForElementsFn } from '@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter';
+import type { setCustomNativeDragPreview as setCustomNativeDragPreviewFn } from '@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview';
+import type { preventUnhandled as preventUnhandledType } from '@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled';
 import { fireEvent, within } from '@testing-library/dom';
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
 import type { ActionEvent } from '@hotwired/stimulus';
@@ -86,9 +86,9 @@ describe('Sortable lists item controller', () => {
   }
 
   beforeAll(async () => {
-    ({ draggable, dropTargetForElements } = await import('@atlaskit/pragmatic-drag-and-drop/element/adapter'));
-    ({ preventUnhandled } = await import('@atlaskit/pragmatic-drag-and-drop/prevent-unhandled'));
-    ({ setCustomNativeDragPreview } = await import('@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview'));
+    ({ draggable, dropTargetForElements } = await import('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter'));
+    ({ preventUnhandled } = await import('@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled'));
+    ({ setCustomNativeDragPreview } = await import('@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview'));
     ({ default: ItemController } = await import('./item.controller'));
     ({ sortableDragSourceData, sortableItemIdentity } = await import('./drag-and-drop'));
   });
