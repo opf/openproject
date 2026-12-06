@@ -26,7 +26,7 @@ da:
         capability_structured_output: Struktureret output
         capability_vision: Billedforståelse
         display_name: Visningsnavn
-        embedding_vector_dimensions: Dimensions
+        embedding_vector_dimensions: Dimensioner
         manual: Angivet manuelt
         raw_metadata: Metadata
         external: Modelnavn
@@ -72,7 +72,7 @@ da:
             feature_key:
               not_registered: hører ikke til en kendt AI-funktion.
             llm_model_id:
-              not_available: is not offered by the configured LLM server.
+              not_available: tilbydes ikke af den konfigurerede LLM-server.
             semantic_index:
               not_for_chat_feature: gælder kun funktioner, der danner embeddings.
         llm_model:
@@ -80,7 +80,7 @@ da:
             base:
               configured_from_env: Modellen er konfigureret som standard via miljøet, så den kan ikke fjernes eller omdøbes her.
               discovered: Kun modeller, der er angivet manuelt, kan fjernes. LLM-serveren styrer de modeller, den oplyser.
-              in_use: "%{model} cannot be removed while it is in use: %{uses}."
+              in_use: "%{model} kan ikke fjernes, så længe den er i brug: %{uses}."
             external_id:
               conflicting_capabilities: har gemte oplysninger om egenskaber, der er i modstrid med denne models.
         semantic_index:
@@ -89,7 +89,7 @@ da:
               active: Det semantiske indeks er aktivt. Aktivér et andet semantisk indeks først.
               locked_while_indexing: kan ikke ændres, mens det bliver indekseret.
             llm_model_id:
-              not_offered: is not an embedding model offered by the configured LLM server.
+              not_offered: er ikke en embedding-model, som den konfigurerede LLM-server tilbyder.
   admin:
     semantic_indexes:
       activate:
@@ -126,7 +126,7 @@ da:
           model_missing: Modellen %{model} tilbydes ikke længere af forbindelsen.
           no_connection: Der er ikke konfigureret nogen aktiv LLM-forbindelse.
           pgvector_missing: Udvidelsen pgvector er ikke installeret. Installer den, og kør migreringerne igen for at starte indekseringen.
-        progress: "%{percentage} % færdig"
+        progress: "%{percentage}% færdig"
       menu:
         delete: Slet
         locked_while_active: Kan ikke slettes, mens det er aktivt.
@@ -228,8 +228,8 @@ da:
       destroy:
         description: Modellen tilbydes ikke længere til AI-funktioner.
         heading: Vil du fjerne %{model}?
-        in_use: "%{model} cannot be removed while it is in use: %{uses}."
-        in_use_heading: Model in use
+        in_use: "%{model} kan ikke fjernes, så længe den er i brug: %{uses}."
+        in_use_heading: Modellen er i brug
         success: "%{model} er fjernet."
         title: Fjern model
       edit:
@@ -238,8 +238,8 @@ da:
         context_window: Kontekstvindue
         context_window_caption: Hvor mange tokens modellen accepterer. Lad feltet stå tomt, hvis du ikke ved det.
         context_window_known: Lad feltet stå tomt for at bruge %{value}, %{source}.
-        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
-        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
+        dimensions_caption: Hvor mange tal hver vektor har. Lad feltet stå tomt, hvis du ikke ved det.
+        dimensions_known: Lad feltet stå tomt for at bruge %{value}, som blev målt, da modellens egenskaber blev tjekket.
         display_name_caption: Et valgfrit, letforståeligt navn, der vises i stedet for modellens id.
         external_id_caption: Modelnavnet præcis, som serveren forventer det.
         model_type: Modeltype
@@ -255,7 +255,7 @@ da:
         blank_description: Serveren oplyste ingen modeller. Opdater listen, når serveren kan nås, eller tilføj en manuelt.
         blank_title: Ingen tilgængelige modeller
         context_window: Kontekstvindue
-        dimensions: Dimensions
+        dimensions: Dimensioner
         filter_label: Filtrér modeller
         identifier: Model
         kind: Type
@@ -277,7 +277,7 @@ da:
       update:
         success: "%{model} er opdateret."
       uses:
-        semantic_index: Semantic index "%{title}"
+        semantic_index: Semantisk indeks "%{title}"
   attributes:
     semantic_similarity: Lighed
   label_search_by_meaning: Søg ud fra betydning

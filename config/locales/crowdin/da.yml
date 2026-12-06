@@ -1103,8 +1103,8 @@ da:
               descendants_would_cross_projects: 'kan ikke ændres: En eller flere underordnede ville blive tilbage i et andet projekt end deres overordnede, og det er ikke tilladt, når relationer mellem arbejdspakker på tværs af projekter er slået fra.'
             remaining_hours:
               cant_exceed_work: kan ikke være større end Arbejde.
-              must_be_empty_when_work_is_empty_and_percent_complete_is_100p: skal være tomt, når Arbejde er tomt, og % færdigt er 100 %.
-              must_be_set_to_zero_hours_when_work_is_set_and_percent_complete_is_100p: skal være 0 t, når Arbejde er angivet, og % færdigt er 100 %.
+              must_be_empty_when_work_is_empty_and_percent_complete_is_100p: skal være tomt, når Arbejde er tomt, og % færdigt er 100%.
+              must_be_set_to_zero_hours_when_work_is_set_and_percent_complete_is_100p: skal være 0 t, når Arbejde er angivet, og % færdigt er 100%.
               must_be_set_when_work_and_percent_complete_are_set: er obligatorisk, når Arbejde og % færdigt er angivet.
               must_be_set_when_work_is_set: er obligatorisk, når Arbejde er angivet.
               not_a_number: er ikke en gyldig varighed.
@@ -4062,7 +4062,7 @@ da:
       progress_mode_changed_to_status_based: Beregning af fremdrift sat til statusbaseret
       status_excluded_from_totals_set_to_false_message: indgår nu i hierarkiets totaler
       status_excluded_from_totals_set_to_true_message: indgår nu ikke i hierarkiets totaler
-      status_percent_complete_changed: "% færdigt ændret fra %{old_value} % til %{new_value} %"
+      status_percent_complete_changed: "% færdigt ændret fra %{old_value}% til %{new_value}%"
       system_update:
         file_links_journal: 'Fra nu af vises aktivitet om fil-links (filer i eksterne lagre) her på fanen Aktivitet. Følgende er aktivitet om links, der fandtes i forvejen:
 
@@ -6744,7 +6744,7 @@ da:
   setting_percent_complete_on_status_closed: "% færdigt, når status er lukket"
   setting_percent_complete_on_status_closed_no_change: Ingen ændring
   setting_percent_complete_on_status_closed_no_change_caption_html: Værdien af <i>% færdigt</i> ændres ikke, selv når en arbejdspakke lukkes.
-  setting_percent_complete_on_status_closed_set_100p: Sæt automatisk til 100 %
+  setting_percent_complete_on_status_closed_set_100p: Sæt automatisk til 100%
   setting_percent_complete_on_status_closed_set_100p_caption: En lukket arbejdspakke regnes for færdig.
   setting_plain_text_mail: Simpel tekst mails (ingen HTML)
   setting_project_gantt_query: Gantt-visning for projektporteføljen
