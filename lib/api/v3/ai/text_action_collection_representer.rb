@@ -31,6 +31,15 @@ module API
   module V3
     module AI
       class TextActionCollectionRepresenter < ::API::Decorators::UnpaginatedCollection
+        def initialize(models, self_link:, current_user:, instructions_allowed: false)
+          @instructions_allowed = instructions_allowed
+          super(models, self_link:, current_user:)
+        end
+
+        property :instructions_allowed,
+                 as: :instructionsAllowed,
+                 exec_context: :decorator,
+                 getter: ->(*) { @instructions_allowed }
       end
     end
   end

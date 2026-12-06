@@ -89,11 +89,11 @@ module AI
         end
 
         f.group(
-          hidden: model.everywhere?,
+          hidden: !model.work_package_type_scope?,
           data: {
             show_when_value_selected_target: "effect",
             target_name: SCOPE_TARGET_NAME,
-            not_value: "everywhere",
+            values: "all_work_package_types specific_work_package_types",
             test_selector: "text-action-template-group"
           }
         ) do |group|

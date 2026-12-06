@@ -37,7 +37,7 @@ RSpec.describe API::V3::AI::TextActionsAPI,
   shared_let(:everywhere_action) { create(:ai_text_action, position: 2, label: "Everywhere") }
   shared_let(:first_action) { create(:ai_text_action, position: 1, label: "First") }
   shared_let(:inactive_action) { create(:ai_text_action, active: false) }
-  shared_let(:type_scoped_action) { create(:ai_text_action, usage_scope: "all_work_package_types") }
+  shared_let(:type_scoped_action) { create(:ai_text_action, :in_descriptions) }
 
   let(:gateway) { AI::TextTransforms::FakeGateway.new }
 
@@ -64,6 +64,29 @@ RSpec.describe API::V3::AI::TextActionsAPI,
         labels = JSON.parse(last_response.body).dig("_embedded", "elements").pluck("label")
 
         expect(labels).to eq(%w[First Everywhere])
+      end
+    end
+
+    context "with personal actions" do
+      shared_let(:owner) { create(:user) }
+      shared_let(:own_action) { create(:ai_text_action, label: "Mine", user: owner) }
+      shared_let(:foreign_action) { create(:ai_text_action, label: "Theirs", user: create(:user)) }
+
+      current_user { owner }
+
+      it "lists the user's own personal actions first and omits those of other users" do
+        elements = JSON.parse(last_response.body).dig("_embedded", "elements")
+
+        expect(elements.pluck("label")).to eq(%w[Mine First Everywhere])
+        expect(elements.pluck("personal")).to eq([true, false, false])
+      end
+
+      context "when user-defined actions are disallowed", with_settings: { ai_text_actions_user_defined: false } do
+        it "omits personal actions" do
+          labels = JSON.parse(last_response.body).dig("_embedded", "elements").pluck("label")
+
+          expect(labels).to eq(%w[First Everywhere])
+        end
       end
     end
 

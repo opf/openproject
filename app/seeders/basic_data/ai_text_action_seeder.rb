@@ -33,6 +33,17 @@ module BasicData
     self.seed_data_model_key = "ai_text_actions"
     self.attribute_names_for_lookups = %i[label]
 
+    def applicable?
+      AI::TextAction.instance.none? && seed_data.all_references_exist?(all_required_references)
+    end
+
+    def lookup_existing_references
+      models_data.each do |action_data|
+        action = AI::TextAction.instance.find_by(label: action_data["label"])
+        seed_data.store_reference(action_data["reference"], action) if action
+      end
+    end
+
     def model_attributes(action_data)
       {
         label: action_data["label"],

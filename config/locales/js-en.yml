@@ -238,7 +238,11 @@ en:
     editor:
       ai_actions:
         caption: "Assistant"
+        group_instance: "Instance actions"
+        group_personal: "Your actions"
+        manage: "Manage your actions"
         start_failed: "The Assistant could not start. Please try again."
+        write_instruction: "Write your own instruction…"
       ckeditor_error: "An error occurred within CKEditor"
       ckeditor_error_reload: "The editor stopped working. Your text is still here, but you cannot change it. Copy any text you want to keep, then reload the page."
       error_saving_failed: "Saving the document failed with the following error: %{error}"

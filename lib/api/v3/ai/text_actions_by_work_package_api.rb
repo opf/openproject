@@ -32,16 +32,31 @@ module API
     module AI
       class TextActionsByWorkPackageAPI < ::API::OpenProjectAPI
         resource :ai_text_actions do
+          helpers do
+            def comments?
+              params[:area] == ::AI::TextTransforms::Context::COMMENTS
+            end
+          end
+
+          params do
+            optional :area, type: String, values: [::AI::TextTransforms::Context::COMMENTS],
+                            desc: "The editor the actions are listed for, the description if left out"
+          end
+
           after_validation do
-            authorize_in_work_package(:edit_work_packages, work_package: @work_package)
+            permissions = comments? ? ::AI::TextTransforms::ResolveContext::COMMENT_PERMISSIONS : :edit_work_packages
+            authorize_in_work_package(permissions, work_package: @work_package)
           end
 
           get do
-            context = ::AI::TextTransforms::Context.for_work_package(@work_package)
-            actions = ::AI::TextTransforms::Availability.new.actions_for(context)
-            self_link = api_v3_paths.ai_text_actions_by_work_package(@work_package.id)
+            area = comments? ? :work_package_comments : :work_package_description
+            context = ::AI::TextTransforms::Context.for_work_package(@work_package, area:)
+            availability = ::AI::TextTransforms::Availability.new(user: current_user)
+            actions = availability.actions_for(context)
+            instructions_allowed = availability.instructions.available?
+            self_link = api_v3_paths.ai_text_actions_by_work_package(@work_package.id, area: params[:area])
 
-            TextActionCollectionRepresenter.new(actions, self_link:, current_user:)
+            TextActionCollectionRepresenter.new(actions, self_link:, current_user:, instructions_allowed:)
           end
         end
       end

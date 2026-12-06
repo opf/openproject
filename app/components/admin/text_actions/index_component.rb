@@ -32,11 +32,19 @@ module Admin
     class IndexComponent < ApplicationComponent
       include OpTurbo::Streamable
 
-      options :text_actions
+      options text_actions: [], personal: false
 
       def self.wrapper_key = :text_actions_list
 
       private
+
+      def paths
+        @paths ||= Paths.for(personal)
+      end
+
+      def text_key(key)
+        personal ? ".personal_#{key}" : ".#{key}"
+      end
 
       def all_disabled?
         text_actions.any? && text_actions.none?(&:active)
@@ -48,7 +56,7 @@ module Admin
           data: {
             controller: "reload-frame-on-event",
             reload_frame_on_event_event_name_value: "toggleSwitchSuccess",
-            reload_frame_on_event_url_value: admin_text_actions_path
+            reload_frame_on_event_url_value: paths.index
           }
         }
       end
@@ -62,11 +70,8 @@ module Admin
         }
       end
 
-      # Built from the route helper with a sentinel so relative-URL-root
-      # installations keep working; {id} is expanded client-side.
       def move_url_template
-        id_placeholder = "__id__"
-        drop_admin_text_action_path(id_placeholder).sub(id_placeholder, "{id}")
+        paths.drop_template
       end
 
       def list_data

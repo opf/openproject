@@ -173,4 +173,49 @@ RSpec.describe Admin::TextActions::IndexComponent, type: :component do
                     heading: I18n.t("admin.text_actions.index_component.blank_slate.title"),
                     icon: :sparkle
   end
+
+  context "for personal actions" do
+    shared_let(:owner) { create(:user) }
+    shared_let(:action) { create(:ai_text_action, label: "Friendly bug reply", active: false, user: owner) }
+
+    subject(:rendered_component) do
+      with_request_url "/my/text_actions" do
+        render_inline(described_class.new(text_actions:, personal: true))
+      end
+    end
+
+    let(:text_actions) { [action] }
+
+    it "points every link at the personal routes" do
+      rendered_component
+
+      root = page.find("[data-controller='sortable-lists']", visible: :all)
+      expect(root["data-sortable-lists-move-url-template-value"]).to include("/my/text_actions/{id}/drop")
+
+      row = page.find("[data-test-selector='text-action-row-#{action.id}']")
+      expect(row).to have_link("Friendly bug reply", href: edit_my_text_action_path(action))
+      expect(row.find("[data-test-selector='toggle-text-action-#{action.id}']")["src"])
+        .to eq(toggle_my_text_action_path(action))
+      expect(page).to have_css("a[href='#{enable_all_my_text_actions_path}']")
+      expect(page).to have_css("a[href='#{disable_all_my_text_actions_path}']")
+      expect(rendered_component.to_html).not_to include("/admin/text_actions")
+    end
+
+    it "renders the personal disabled warning" do
+      rendered_component
+
+      expect(page).to have_css(
+        "[data-test-selector='text-actions-disabled-banner']",
+        text: I18n.t("admin.text_actions.index_component.personal_disabled_warning")
+      )
+    end
+
+    context "without actions" do
+      let(:text_actions) { [] }
+
+      it_behaves_like "rendering an empty Border Box List",
+                      heading: I18n.t("admin.text_actions.index_component.personal_blank_slate.title"),
+                      icon: :sparkle
+    end
+  end
 end

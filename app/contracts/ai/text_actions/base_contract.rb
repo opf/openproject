@@ -30,12 +30,21 @@
 module AI
   module TextActions
     class BaseContract < ::ModelContract
-      include RequiresAdminGuard
+      include ManageGuard
 
+      attribute :user_id, writable: -> { model.new_record? }
       attribute :label
       attribute :prompt
       attribute :usage_scope
       attribute :injects_type_template
+
+      validate :validate_manageable
+
+      private
+
+      def validate_manageable
+        errors.add(:base, :error_unauthorized) unless manageable?
+      end
     end
   end
 end

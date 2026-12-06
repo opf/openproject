@@ -37,7 +37,7 @@ See COPYRIGHT and LICENSE files for more details.
           test_selector: "text-actions-disabled-banner"
         )
       ) do
-        t(".disabled_warning")
+        t(text_key("disabled_warning"))
       end
     %>
   <% end %>
@@ -54,7 +54,7 @@ See COPYRIGHT and LICENSE files for more details.
       list.with_header(title: t(".title")) do |header|
         header.with_action_button(
           tag: :a,
-          href: enable_all_admin_text_actions_path,
+          href: paths.enable_all,
           scheme: :invisible,
           font_weight: :bold,
           color: :subtle,
@@ -67,7 +67,7 @@ See COPYRIGHT and LICENSE files for more details.
         end
         header.with_action_button(
           tag: :a,
-          href: disable_all_admin_text_actions_path,
+          href: paths.disable_all,
           scheme: :invisible,
           font_weight: :bold,
           color: :subtle,
@@ -81,8 +81,8 @@ See COPYRIGHT and LICENSE files for more details.
       end
 
       list.with_empty_state(
-        title: t(".blank_slate.title"),
-        description: t(".blank_slate.description"),
+        title: t(text_key("blank_slate.title")),
+        description: t(text_key("blank_slate.description")),
         icon: :sparkle
       )
 

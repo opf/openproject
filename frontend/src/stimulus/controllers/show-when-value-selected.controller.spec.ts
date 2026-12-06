@@ -39,6 +39,48 @@ describe('OpShowWhenValueSelectedController', () => {
 
   afterEach(() => ctx.dispose());
 
+  describe('data-values matching', () => {
+    beforeEach(async () => {
+      await ctx.mount(`
+        <div data-controller="show-when-value-selected">
+          <select data-show-when-value-selected-target="cause"
+                  data-target-name="type"
+                  aria-label="Type">
+            <option value="a">Type A</option>
+            <option value="b">Type B</option>
+            <option value="c">Type C</option>
+          </select>
+          <input type="text"
+                 data-show-when-value-selected-target="effect"
+                 data-target-name="type"
+                 data-values="a b"
+                 aria-label="Effect A or B">
+        </div>
+      `);
+    });
+
+    it('shows the effect for every listed value and hides it for the others', async () => {
+      const select = ctx.container.querySelector<HTMLSelectElement>('select[aria-label="Type"]')!;
+      const effect = ctx.container.querySelector<HTMLInputElement>('input[aria-label="Effect A or B"]')!;
+      const choose = async (value:string) => {
+        select.value = value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        await ctx.nextFrame();
+      };
+
+      await choose('c');
+      expect(effect.hidden).toBe(true);
+      expect(effect).toBeDisabled();
+
+      await choose('b');
+      expect(effect.hidden).toBe(false);
+      expect(effect).toBeEnabled();
+
+      await choose('a');
+      expect(effect.hidden).toBe(false);
+    });
+  });
+
   describe('data-value matching', () => {
     beforeEach(async () => {
       await ctx.mount(`

@@ -35,8 +35,10 @@ RSpec.describe BasicData::AiTextActionSeeder do
   subject(:seeder) { described_class.new(seed_data) }
 
   let(:seed_data) { basic_seed_data.merge(Source::SeedData.new(data_hash)) }
+  let(:existing_actions) { [] }
 
   before do
+    existing_actions
     seeder.seed!
   end
 
@@ -102,6 +104,25 @@ RSpec.describe BasicData::AiTextActionSeeder do
         expect(second_seed_data.find_reference(:ai_action_sort_into_template))
           .to eq(seed_data.find_reference(:ai_action_sort_into_template))
       end
+    end
+  end
+
+  context "when only personal actions exist" do
+    let(:existing_actions) { [create(:ai_text_action, :personal, label: "Fix grammar")] }
+    let(:data_hash) do
+      YAML.load <<~SEEDING_DATA_YAML
+        ai_text_actions:
+        - reference: :ai_action_fix_grammar
+          label: Fix grammar
+          usage_scope: everywhere
+          position: 1
+          prompt: Fix the grammar.
+      SEEDING_DATA_YAML
+    end
+
+    it "seeds the instance actions and does not reference the personal action" do
+      expect(AI::TextAction.instance.sole).to have_attributes(label: "Fix grammar", prompt: "Fix the grammar.")
+      expect(seed_data.find_reference(:ai_action_fix_grammar)).to eq(AI::TextAction.instance.sole)
     end
   end
 

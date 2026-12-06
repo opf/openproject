@@ -52,7 +52,7 @@ module AI
       end
 
       def reset_template_injection
-        model.injects_type_template = false if model.everywhere?
+        model.injects_type_template = false unless model.work_package_type_scope?
       end
     end
   end

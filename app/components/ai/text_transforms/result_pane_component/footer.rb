@@ -48,14 +48,8 @@ module AI
           ai_text_transform_pane_path(pane.uuid, **form_params) if pane.run
         end
 
-        def form_params
-          { request_id: pane.request_id, scope: pane.scope, **pane.context_ids }
-        end
-
-        def pane_form(id:, url:, method:, fields: form_params)
-          form_with(url:, method:, id:) do
-            safe_join(fields.map { |name, value| hidden_field_tag(name, value, id: nil) })
-          end
+        def instruction_running?
+          pane.instruction_pane? && state == "generating"
         end
       end
     end

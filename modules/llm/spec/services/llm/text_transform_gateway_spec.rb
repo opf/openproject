@@ -281,6 +281,34 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
     end
   end
 
+  describe "#answer" do
+    let!(:connection) { create(:llm_connection, :with_models, default_chat_model_identifier: "qwen3.6-27b") }
+
+    def answer
+      gateway.answer(system: "Name this instruction.", user: "Shorten this.", timeout: 5)
+    end
+
+    it "returns the whole completion with the given timeout" do
+      stub_stream("Shorten", " text")
+      allow(Llm::Session).to receive(:for).and_call_original
+
+      expect(answer).to eq("Shorten text")
+      expect(Llm::Session).to have_received(:for).with(connection, timeout: 5, max_retries: 0)
+    end
+
+    it "raises an upstream error for an empty completion" do
+      stub_stream(" ")
+
+      expect { answer }.to raise_error(AI::TextTransforms::Errors::Upstream)
+    end
+
+    it "translates errors of the LLM" do
+      stub_request(:post, completions).to_return(status: 429, body: { error: { message: "Slow down" } }.to_json)
+
+      expect { answer }.to raise_error(AI::TextTransforms::Errors::RateLimited)
+    end
+  end
+
   describe "registration with the text transform port" do
     it "is the gateway the port builds by default" do
       expect(AI::TextTransforms::Gateway.build).to be_a(described_class)

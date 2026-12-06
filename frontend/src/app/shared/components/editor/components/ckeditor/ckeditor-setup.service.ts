@@ -36,6 +36,7 @@ import {
 } from 'core-app/shared/components/editor/components/ckeditor/ckeditor.types';
 import type { ToolbarConfigItem } from '@ckeditor/ckeditor5-core';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
+import { AiActionsService } from 'core-app/core/ai-actions/ai-actions.service';
 
 export type ICKEditorType = 'full'|'constrained';
 
@@ -65,6 +66,8 @@ declare global {
 export class CKEditorSetupService {
   readonly PathHelper = inject(PathHelperService);
   readonly configurationService = inject(ConfigurationService);
+
+  readonly aiActions = inject(AiActionsService);
 
   /** The language CKEditor was able to load, falls back to 'en' */
   private loadedLocale = 'en';
@@ -121,6 +124,7 @@ export class CKEditorSetupService {
           editable.dataset.lastUpdated = String(new Date().getTime());
         };
         toolbarWrapper.appendChild(toolbar);
+        this.aiActions.register(editor);
 
         // Allow custom events on wrapper to set/get data for debugging
         wrapper.addEventListener('op:ckeditor:autosave', () => {

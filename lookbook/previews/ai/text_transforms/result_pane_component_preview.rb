@@ -42,6 +42,12 @@ module AI
         3. Click *Submit*.
       MARKDOWN
 
+      INSTRUCTION = <<~TEXT.strip
+        Turn this into a friendly comment to the reporter. List what is missing from the bug report:
+        the browser version, the exact error message and whether it happens in a private window.
+        Keep it under five sentences.
+      TEXT
+
       def generating
         render_pane(status: "running", events: [["text_delta", { "delta" => TEXT.first(60) }]])
       end
@@ -77,10 +83,35 @@ module AI
         render AI::TextTransforms::ResultPaneComponent.new(pane:)
       end
 
+      def composing_instruction
+        pane = AI::TextTransforms::ResultPaneState.composing(scope: "selection", request_id: SecureRandom.uuid, input: TEXT)
+        render AI::TextTransforms::ResultPaneComponent.new(pane:)
+      end
+
+      def generating_instruction
+        render_pane(status: "running", events: [["text_delta", { "delta" => TEXT.first(60) }]], instruction: INSTRUCTION)
+      end
+
+      def done_instruction
+        render_pane(status: "succeeded", events: [["completed", { "text" => TEXT }]], instruction: INSTRUCTION)
+      end
+
+      def rejected_instruction
+        pane = AI::TextTransforms::ResultPaneState.rejected(
+          message: I18n.t("activerecord.errors.models.ai/text_transform_run.attributes.base.instruction_not_available"),
+          label: "",
+          instruction: INSTRUCTION,
+          scope: "document",
+          request_id: SecureRandom.uuid
+        )
+        render AI::TextTransforms::ResultPaneComponent.new(pane:)
+      end
+
       private
 
-      def render_pane(status:, events:, scope: "document")
-        run = AI::TextTransformRun.new(status:, action: AI::TextAction.new(label: "Fix grammar"))
+      def render_pane(status:, events:, scope: "document", instruction: nil)
+        action = AI::TextAction.new(label: "Fix grammar") unless instruction
+        run = AI::TextTransformRun.new(status:, action:, instruction:, uuid: SecureRandom.uuid)
         events.each.with_index(1) { |(kind, payload), seq| run.events.build(kind:, payload:, seq:) }
         pane = AI::TextTransforms::ResultPaneState.new(run:, scope:, request_id: SecureRandom.uuid)
 

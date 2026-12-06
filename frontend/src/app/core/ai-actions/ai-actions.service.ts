@@ -45,7 +45,25 @@ export interface IAiTextAction {
   label:string;
   position:number;
   injectsTypeTemplate:boolean;
+  personal:boolean;
+  group?:string;
 }
+
+export const INSTRUCTION_ENTRY_ID = 'instruction';
+export const MANAGE_ENTRY_ID = 'manage';
+
+export interface IAiPseudoEntry {
+  id:typeof INSTRUCTION_ENTRY_ID|typeof MANAGE_ENTRY_ID;
+  label:string;
+  position:number;
+  injectsTypeTemplate:false;
+  personal:false;
+  sticky:false;
+}
+
+export type IAiActionsEntry = IAiTextAction|IAiPseudoEntry;
+
+type IAiTextActionCollection = IHALCollection<IAiTextAction> & { instructionsAllowed?:boolean };
 
 interface ILinked {
   href?:string|null;
@@ -58,10 +76,11 @@ interface IEditorContextResource {
   // https://community.openproject.org/wp/AA-245
   type?:unknown;
   project?:unknown;
+  workPackage?:unknown;
   $links?:Record<string, unknown>;
 }
 
-export type IAiActionsEditor = Pick<ICKEditorInstance, 'getData'|'data'|'model'|'config'|'state'|'on'|'off'>;
+export type IAiActionsEditor = Pick<ICKEditorInstance, 'getData'|'data'|'model'|'config'|'state'|'on'|'off'|'fire'>;
 
 type IScope = 'document'|'selection';
 
@@ -79,6 +98,8 @@ interface IRequestInput {
 
 type IDescriptionContext = { workPackageId:string }|{ projectId:string, typeId:string };
 
+type IEditorContext = IDescriptionContext|{ comments:true, workPackageId:string };
+
 interface IAcceptedDetail {
   requestId:string;
   text:string;
@@ -88,9 +109,14 @@ const FEATURE_FLAG = 'aiTextActions';
 const LAST_ACTION_STORAGE_KEY = 'openproject.ai_actions.last_action_id';
 const SELECTION_MARKER_PREFIX = 'ai-text-transform:selection:';
 const START_REQUEST_ID = 'ai-text-transform-pane';
+const COMMENT_FIELD = 'journal[notes]';
+const ACTIVITY_TYPES = ['Activity', 'Activity::Comment'];
+const COMMENTS_AREA = 'comments';
 export const AI_TEXT_TRANSFORM_ACCEPTED_EVENT = 'op-dispatched:ai-text-transform:accepted';
 export const AI_TEXT_TRANSFORM_CLOSED_EVENT = 'op-dispatched:ai-text-transform:closed';
 export const AI_TEXT_TRANSFORM_APPLIED_EVENT = 'op:ai-text-transform:applied';
+export const AI_TEXT_ACTIONS_CHANGED_EVENT = 'op-dispatched:ai-text-actions:changed';
+const CONTEXT_CHANGED_EVENT = 'op:ai-actions:context-changed';
 
 /**
  * Counterpart of the CKEditor Assistant button, which only renders the list and reports the chosen
@@ -115,6 +141,11 @@ export class AiActionsService {
 
   private latestRequestId:string|null = null;
 
+  private editors = new Set<IAiActionsEditor>();
+
+  // A refresh resets the list to the editor's configured resource unless it sends the resource of the last change.
+  private lastResources = new WeakMap<IAiActionsEditor, IEditorContextResource>();
+
   constructor() {
     document.addEventListener(AI_TEXT_TRANSFORM_ACCEPTED_EVENT, (event) => {
       this.apply((event as CustomEvent<IAcceptedDetail>).detail);
@@ -122,9 +153,32 @@ export class AiActionsService {
     document.addEventListener(AI_TEXT_TRANSFORM_CLOSED_EVENT, (event) => {
       this.forget((event as CustomEvent<{ requestId:string }>).detail.requestId);
     });
+    document.addEventListener(AI_TEXT_ACTIONS_CHANGED_EVENT, () => this.refreshActions());
   }
 
-  async actionsFor(resource:IEditorContextResource|undefined, field:string|undefined):Promise<IAiTextAction[]> {
+  register(editor:IAiActionsEditor):void {
+    this.editors.add(editor);
+    editor.on(CONTEXT_CHANGED_EVENT, (_event, data?:{ resource?:IEditorContextResource }) => {
+      if (data?.resource) {
+        this.lastResources.set(editor, data.resource);
+      }
+    });
+    editor.on('destroy', () => this.editors.delete(editor));
+  }
+
+  refreshActions():void {
+    this.editors.forEach((editor) => {
+      if (editor.state === 'destroyed') {
+        this.editors.delete(editor);
+        return;
+      }
+
+      const resource = this.lastResources.get(editor);
+      editor.fire(CONTEXT_CHANGED_EVENT, resource ? { resource } : undefined);
+    });
+  }
+
+  async actionsFor(resource:IEditorContextResource|undefined, field:string|undefined):Promise<IAiActionsEntry[]> {
     if (!this.configuration.activeFeatureFlags.includes(FEATURE_FLAG)) {
       return [];
     }
@@ -136,10 +190,22 @@ export class AiActionsService {
     }
 
     try {
-      const collection = await firstValueFrom(this.http.get<IHALCollection<IAiTextAction>>(path));
-      return collection._embedded.elements
-        .map(({ id, label, position, injectsTypeTemplate }) => ({ id, label, position, injectsTypeTemplate }))
-        .sort((a, b) => a.position - b.position);
+      const collection = await firstValueFrom(this.http.get<IAiTextActionCollection>(path));
+      const actions = this.grouped(collection._embedded.elements
+        .map(({ id, label, position, injectsTypeTemplate, personal }) => ({
+          id, label, position, injectsTypeTemplate, personal: personal === true,
+        }))
+        .sort((a, b) => Number(b.personal) - Number(a.personal) || a.position - b.position));
+
+      if (!collection.instructionsAllowed) {
+        return actions;
+      }
+
+      return [
+        this.pseudoEntry(INSTRUCTION_ENTRY_ID, 'js.editor.ai_actions.write_instruction'),
+        ...actions,
+        this.pseudoEntry(MANAGE_ENTRY_ID, 'js.editor.ai_actions.manage'),
+      ];
     } catch {
       return [];
     }
@@ -155,14 +221,24 @@ export class AiActionsService {
     return { id, _type, type, project, $links };
   }
 
-  defaultAction(actions:IAiTextAction[]):IAiTextAction|undefined {
+  defaultAction(actions:IAiActionsEntry[]):IAiActionsEntry|undefined {
     const lastActionId = this.lastActionId();
 
-    return actions.find((action) => action.id === lastActionId) ?? actions[0];
+    const actionsToShow = actions.filter((action) => !this.isPseudoEntry(action));
+
+    return actionsToShow.find((action) => String(action.id) === lastActionId) ?? actionsToShow[0] ?? actions[0];
   }
 
-  async run(action:IAiTextAction, editor:IAiActionsEditor, resource?:IEditorContextResource):Promise<void> {
-    this.rememberAction(action);
+  async run(action:IAiActionsEntry, editor:IAiActionsEditor, resource?:IEditorContextResource):Promise<void> {
+    if (action.id === MANAGE_ENTRY_ID) {
+      window.open(this.pathHelper.myTextActionsPath(), '_blank', 'noopener');
+      return;
+    }
+
+    const instruction = action.id === INSTRUCTION_ENTRY_ID;
+    if (!instruction) {
+      this.rememberAction(action);
+    }
 
     const requestId = uuidv4();
     this.latestRequestId = requestId;
@@ -173,7 +249,7 @@ export class AiActionsService {
     const body = new FormData();
     Object.entries({
       request_id: requestId,
-      action_id: String(action.id),
+      ...(instruction ? {} : { action_id: String(action.id) }),
       scope,
       input,
       ...this.paneContext(resource, editor.config.get('openProject.context.field') as string|undefined),
@@ -182,7 +258,7 @@ export class AiActionsService {
     try {
       // Starting another action aborts this request, so an older pane cannot answer last and cover the newer one.
       await this.turboRequests.request(
-        this.pathHelper.aiTextTransformPanesPath(),
+        instruction ? this.pathHelper.aiTextTransformPanesComposePath() : this.pathHelper.aiTextTransformPanesPath(),
         { method: 'POST', body, headers: { Accept: 'text/vnd.turbo-stream.html' }, credentials: 'same-origin' },
         true,
         START_REQUEST_ID,
@@ -307,9 +383,12 @@ export class AiActionsService {
   }
 
   private paneContext(resource:IEditorContextResource|undefined, field:string|undefined):Record<string, string> {
-    const context = this.descriptionContext(resource, field);
+    const context = this.editorContext(resource, field);
     if (!context) {
       return {};
+    }
+    if ('comments' in context) {
+      return { work_package_id: context.workPackageId, area: COMMENTS_AREA };
     }
 
     return 'workPackageId' in context
@@ -317,14 +396,38 @@ export class AiActionsService {
       : { project_id: context.projectId, type_id: context.typeId };
   }
 
-  private rememberAction(action:IAiTextAction):void {
+  private pseudoEntry(id:IAiPseudoEntry['id'], labelKey:string):IAiPseudoEntry {
+    return {
+      id,
+      label: this.I18n.t(labelKey),
+      position: 0,
+      injectsTypeTemplate: false,
+      personal: false,
+      sticky: false,
+    };
+  }
+
+  private isPseudoEntry(action:IAiActionsEntry):action is IAiPseudoEntry {
+    return action.id === INSTRUCTION_ENTRY_ID || action.id === MANAGE_ENTRY_ID;
+  }
+
+  // Headings only help to tell the user's own actions from the shared ones.
+  private grouped(actions:IAiTextAction[]):IAiTextAction[] {
+    if (!actions.some((action) => action.personal)) {
+      return actions;
+    }
+
+    const personal = this.I18n.t('js.editor.ai_actions.group_personal');
+    const instance = this.I18n.t('js.editor.ai_actions.group_instance');
+    return actions.map((action) => ({ ...action, group: action.personal ? personal : instance }));
+  }
+
+  private rememberAction(action:IAiActionsEntry):void {
     this.withStorage((storage) => storage.setItem(LAST_ACTION_STORAGE_KEY, String(action.id)));
   }
 
-  private lastActionId():number|null {
-    const stored = this.withStorage((storage) => storage.getItem(LAST_ACTION_STORAGE_KEY));
-
-    return stored == null ? null : Number(stored);
+  private lastActionId():string|null {
+    return this.withStorage((storage) => storage.getItem(LAST_ACTION_STORAGE_KEY));
   }
 
   private withStorage<T>(access:(storage:Storage) => T):T|null {
@@ -337,7 +440,7 @@ export class AiActionsService {
 
   private listPath(resource:IEditorContextResource|undefined, field:string|undefined):string|null {
     const paths = this.pathHelper.api.v3;
-    const context = this.descriptionContext(resource, field);
+    const context = this.editorContext(resource, field);
 
     if (context === undefined) {
       return paths.aiTextActions();
@@ -345,21 +448,33 @@ export class AiActionsService {
     if (context === null) {
       return null;
     }
+    if ('comments' in context) {
+      return paths.aiTextActionsByWorkPackage(context.workPackageId, COMMENTS_AREA);
+    }
 
     return 'workPackageId' in context
       ? paths.aiTextActionsByWorkPackage(context.workPackageId)
       : paths.aiTextActionsByProject(context.projectId, context.typeId);
   }
 
-  // undefined for any editor but a work package description, null for a new work package without project or type.
-  private descriptionContext(
+  // undefined for the editors that are neither a work package description nor its comments,
+  // null for a new work package without project or type.
+  private editorContext(
     resource:IEditorContextResource|undefined,
     field:string|undefined,
-  ):IDescriptionContext|null|undefined {
-    if (resource?._type !== 'WorkPackage' || field !== 'description') {
-      return undefined;
+  ):IEditorContext|null|undefined {
+    if (resource?._type === 'WorkPackage' && field === 'description') {
+      return this.descriptionContext(resource);
     }
 
+    const workPackageId = resource && ACTIVITY_TYPES.includes(resource._type ?? '') && field === COMMENT_FIELD
+      ? this.linkedId(resource, 'workPackage')
+      : null;
+
+    return workPackageId ? { comments: true, workPackageId } : undefined;
+  }
+
+  private descriptionContext(resource:IEditorContextResource):IDescriptionContext|null {
     if (!isNewResource(resource)) {
       return { workPackageId: resource.id! };
     }
@@ -370,7 +485,7 @@ export class AiActionsService {
     return projectId && typeId ? { projectId, typeId } : null;
   }
 
-  private linkedId(resource:IEditorContextResource, name:'project'|'type'):string|null {
+  private linkedId(resource:IEditorContextResource, name:'project'|'type'|'workPackage'):string|null {
     const value = resource[name] as ILinked|null|undefined;
     const href = value === undefined ? (resource.$links?.[name] as ILinked|undefined)?.href : value?.href;
 

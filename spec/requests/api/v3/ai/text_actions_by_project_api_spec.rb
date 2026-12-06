@@ -41,14 +41,13 @@ RSpec.describe API::V3::AI::TextActionsByProjectAPI,
 
   shared_let(:everywhere_action) { create(:ai_text_action, position: 3, label: "Everywhere") }
   shared_let(:all_types_action) do
-    create(:ai_text_action, position: 1, label: "All types", usage_scope: "all_work_package_types")
+    create(:ai_text_action, :in_descriptions, position: 1, label: "All types")
   end
   shared_let(:matching_type_action) do
-    create(:ai_text_action, position: 2, label: "Matching type",
-                            usage_scope: "specific_work_package_types", types: [type])
+    create(:ai_text_action, :for_specific_types, position: 2, label: "Matching type", types: [type])
   end
   shared_let(:other_type_action) do
-    create(:ai_text_action, usage_scope: "specific_work_package_types", types: [other_type])
+    create(:ai_text_action, :for_specific_types, types: [other_type])
   end
   shared_let(:inactive_action) { create(:ai_text_action, active: false) }
 

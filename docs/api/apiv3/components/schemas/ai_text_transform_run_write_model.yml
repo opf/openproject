@@ -20,6 +20,13 @@ properties:
       Id of the work package whose description is edited. Requires the permission to edit the
       work package. Cannot be combined with `projectId`.
     minimum: 1
+  area:
+    type: string
+    enum:
+      - comments
+    description: |-
+      Runs the action on a comment of the work package given by `workPackageId` instead of its description.
+      Requires the permission to add comments, to edit own comments or to edit the work package.
   projectId:
     type: integer
     description: |-

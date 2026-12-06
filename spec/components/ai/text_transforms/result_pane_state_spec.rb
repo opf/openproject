@@ -194,4 +194,50 @@ RSpec.describe AI::TextTransforms::ResultPaneState do
       it { expect(pane.label).to eq("Summarize") }
     end
   end
+
+  describe "instructions" do
+    let(:instruction_title) { I18n.t("ai.text_transform.pane.instruction_title") }
+
+    context "when composing" do
+      subject(:pane) { described_class.composing(scope:, request_id:, input: "Login page dont work.") }
+
+      it "is an instruction pane without a run that composes on its input" do
+        expect(pane).to have_attributes(state: "composing", instruction_pane?: true, instruction: "",
+                                        compose_input: "Login page dont work.", rerun_of: nil, uuid: "rejected",
+                                        label: instruction_title, editable?: false, retryable?: false)
+      end
+    end
+
+    context "when composing again after a stopped run" do
+      let(:source_run) { build(:ai_text_transform_run, :instructed, :cancelled) }
+
+      subject(:pane) { described_class.composing(scope:, request_id:, instruction: source_run.instruction, source_run:) }
+
+      it "keeps the instruction and reruns the input of the stopped run" do
+        expect(pane).to have_attributes(state: "composing", instruction: source_run.instruction,
+                                        compose_input: nil, rerun_of: source_run.uuid, uuid: source_run.uuid)
+      end
+    end
+
+    context "with a run of an instruction" do
+      let(:run) { build(:ai_text_transform_run, :instructed, status:) }
+
+      it "is labeled as the user's instruction and shows it" do
+        expect(pane).to have_attributes(instruction_pane?: true, instruction: run.instruction, label: instruction_title,
+                                        rerun_of: run.uuid)
+      end
+
+      it "is editable only once done" do
+        expect(pane).not_to be_editable
+        expect(described_class.new(run: build(:ai_text_transform_run, :instructed, :succeeded), scope:, request_id:))
+          .to be_editable
+      end
+    end
+
+    context "with a run of an action" do
+      it "is no instruction pane" do
+        expect(pane).not_to be_instruction_pane
+      end
+    end
+  end
 end

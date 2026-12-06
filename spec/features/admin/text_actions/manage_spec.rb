@@ -109,6 +109,17 @@ RSpec.describe "Managing text actions", :js, with_ee: %i[text_assistant], with_f
     expect_scope(action, "1 work package type")
   end
 
+  it "hides the template option for work package comments" do
+    visit new_admin_text_action_path
+
+    select "All work package types", from: "Scope"
+    expect(page).to have_field("Insert work package type template")
+
+    select "Work package comments", from: "Scope"
+    expect(page).to have_no_field("Insert work package type template")
+    expect(page).to have_no_test_selector("text-action-select-types")
+  end
+
   it "edits an action" do
     action = create(:ai_text_action, label: "Fix grammar")
 
@@ -197,6 +208,19 @@ RSpec.describe "Managing text actions", :js, with_ee: %i[text_assistant], with_f
 
     expect(page).to have_no_test_selector("text-actions-disabled-banner")
     expect_toggle_state(action, pressed: true)
+  end
+
+  it "allows and disallows user-defined actions", :settings_reset do
+    visit admin_text_actions_path
+
+    toggle = I18n.t(:setting_ai_text_actions_user_defined)
+    expect(page).to have_button(accessible_name: toggle, aria: { pressed: true })
+
+    wait_for_turbo_stream { find(:button, accessible_name: toggle).click }
+
+    expect(page).to have_button(accessible_name: toggle, aria: { pressed: false })
+    wait_for_network_idle
+    expect(Setting.find_by(name: "ai_text_actions_user_defined")&.value).to be(false)
   end
 
   it "hides the menu entry and the page when the feature flag is inactive",

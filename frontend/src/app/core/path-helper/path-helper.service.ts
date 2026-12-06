@@ -44,6 +44,14 @@ export class PathHelperService {
     return `${this.staticBase}/ai/text_transform_panes`;
   }
 
+  public myTextActionsPath() {
+    return `${this.staticBase}/my/text_actions`;
+  }
+
+  public aiTextTransformPanesComposePath() {
+    return `${this.aiTextTransformPanesPath()}/compose`;
+  }
+
   public attachmentDownloadPath(attachmentIdentifier:string, slug:string|undefined) {
     const path = `${this.staticBase}/attachments/${attachmentIdentifier}`;
 

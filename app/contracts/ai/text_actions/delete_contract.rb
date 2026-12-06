@@ -30,7 +30,9 @@
 module AI
   module TextActions
     class DeleteContract < ::DeleteContract
-      delete_permission :admin
+      include ManageGuard
+
+      delete_permission -> { manageable? }
     end
   end
 end

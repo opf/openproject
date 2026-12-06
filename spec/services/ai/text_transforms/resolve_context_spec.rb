@@ -128,6 +128,32 @@ RSpec.describe AI::TextTransforms::ResolveContext do
     it_behaves_like "ignores the logged in user", WorkPackage
   end
 
+  context "with a work package id for its comments" do
+    shared_let(:commenter) do
+      create(:user, member_with_permissions: { project => %i[view_work_packages add_work_package_comments] })
+    end
+
+    let(:current_user) { commenter }
+    let(:params) { { work_package_id: work_package.id, area: "comments" } }
+
+    it "resolves the comments context without the permission to edit the work package" do
+      expect(call).to be_success
+      expect(call.result).to have_attributes(work_package:, type:, area: :work_package_comments, comments?: true)
+    end
+
+    context "when the user may not comment" do
+      let(:current_user) { viewer }
+
+      it_behaves_like "forbidden", WorkPackage
+    end
+
+    context "when the work package is invisible to the user" do
+      let(:current_user) { stranger }
+
+      it_behaves_like "not found", WorkPackage
+    end
+  end
+
   context "with a project and type id" do
     let(:params) { { project_id: project.id, type_id: type.id } }
 

@@ -45,6 +45,8 @@ const RETRY_MIN = 1000;
 const APPLY_TIMEOUT = 300;
 const BOTTOM_TOLERANCE = 4;
 const MORE_BELOW_CLASS = 'op-ai-result-pane--more-below';
+const PREVIOUS_CLASS = 'op-ai-result-pane--previous';
+const EXPANDED_INSTRUCTION_CLASS = 'op-ai-result-pane--instruction-text_expanded';
 
 type Geometry = Partial<Record<typeof GEOMETRY_PROPERTIES[number], string>>;
 
@@ -58,6 +60,7 @@ interface AppliedDetail extends RequestDetail {
 
 interface SubmitEndDetail {
   success?:boolean;
+  fetchResponse?:{ statusCode?:number };
 }
 
 interface ResizeStart {
@@ -77,13 +80,17 @@ let rememberedGeometry:Geometry|null = null;
 const clamp = (value:number, min:number, max:number) => Math.min(Math.max(min, value), max);
 
 export default class AiTextTransformPaneController extends Controller<HTMLElement> {
-  static targets = ['pane', 'scroll', 'state', 'error', 'errorMessage', 'notice'];
+  static targets = [
+    'pane', 'scroll', 'state', 'error', 'errorMessage', 'notice',
+    'instructionField', 'instructionText', 'instructionToggle', 'editingOnly', 'viewingOnly', 'output', 'editButton',
+  ];
 
   static values = {
     closeForm: String,
     editorGone: String,
     selectionGone: String,
     requestFailed: String,
+    expired: String,
   };
 
 
@@ -97,6 +104,14 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
   declare readonly editorGoneValue:string;
   declare readonly selectionGoneValue:string;
   declare readonly requestFailedValue:string;
+  declare readonly expiredValue:string;
+  declare readonly instructionFieldTargets:HTMLTextAreaElement[];
+  declare readonly instructionToggleTarget:HTMLButtonElement;
+  declare readonly hasInstructionToggleTarget:boolean;
+  declare readonly editingOnlyTargets:HTMLElement[];
+  declare readonly viewingOnlyTargets:HTMLElement[];
+  declare readonly outputTargets:HTMLElement[];
+  declare readonly editButtonTargets:HTMLButtonElement[];
 
   private dragOffset:{ x:number; y:number }|null = null;
   private resizeStart:ResizeStart|null = null;
@@ -119,6 +134,9 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
   private focusToRestore:{ form:string }|null = null;
   private dialogListeners:AbortController|null = null;
   private moving = false;
+  private editing = false;
+  private discardPolls = false;
+  private instructionResizes:ResizeObserver|null = null;
 
   connect():void {
     const dialog = this.hostDialog();
@@ -135,7 +153,7 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
       Object.assign(this.paneTarget.style, rememberedGeometry);
       this.keepInViewport();
     }
-    this.paneTarget.focus({ preventScroll: true });
+    (this.visibleInstructionField ?? this.paneTarget).focus({ preventScroll: true });
   }
 
   disconnect():void {
@@ -145,6 +163,8 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
     this.unwatchScroll();
     this.stopPolling();
     this.clearApplyTimer();
+    this.instructionResizes?.disconnect();
+    this.instructionResizes = null;
     if (!this.moving) {
       rememberedGeometry = this.pinned ? this.geometry() : null;
     }
@@ -195,13 +215,73 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
   stateTargetConnected(element:HTMLElement):void {
     const { state = '', seq = '0', requestId = '', pollUrl = '' } = element.dataset;
     this.run = { state, seq, requestId, pollUrl };
+    this.discardPolls = false;
     this.restoreFocus();
+
+    if (state === 'composing') {
+      this.editing = false;
+      this.visibleInstructionField?.focus({ preventScroll: true });
+    }
 
     if (state === 'generating') {
       this.schedulePoll();
     } else {
       this.stopPolling();
     }
+  }
+
+  instructionFieldTargetConnected(field:HTMLTextAreaElement):void {
+    this.updateRunButtons(field);
+  }
+
+  instructionTextTargetConnected(element:HTMLElement):void {
+    this.instructionResizes?.disconnect();
+    this.instructionResizes = new ResizeObserver(() => this.updateInstructionToggle(element));
+    this.instructionResizes.observe(element);
+    this.updateInstructionToggle(element);
+  }
+
+  instructionTextTargetDisconnected():void {
+    this.instructionResizes?.disconnect();
+    this.instructionResizes = null;
+  }
+
+  instructionChanged(event:Event):void {
+    this.updateRunButtons(event.currentTarget as HTMLTextAreaElement);
+  }
+
+  runInstruction(event:KeyboardEvent):void {
+    event.preventDefault();
+    const field = event.currentTarget as HTMLTextAreaElement;
+    if (field.readOnly || field.value.trim() === '') {
+      return;
+    }
+
+    field.form?.requestSubmit();
+  }
+
+  toggleInstruction(event:Event):void {
+    const toggle = event.currentTarget as HTMLButtonElement;
+    const text = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+    const expanded = !(text?.classList.contains(EXPANDED_INSTRUCTION_CLASS) ?? false);
+
+    text?.classList.toggle(EXPANDED_INSTRUCTION_CLASS, expanded);
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.textContent = (expanded ? toggle.dataset.showLess : toggle.dataset.showMore) ?? '';
+  }
+
+  edit():void {
+    this.setEditing(true);
+  }
+
+  cancelEdit():void {
+    const field = this.visibleInstructionField;
+    if (field) {
+      field.value = field.defaultValue;
+      this.updateRunButtons(field);
+    }
+    this.setEditing(false);
+    this.editButtonTargets[0]?.focus({ preventScroll: true });
   }
 
   rememberFocus(event:Event):void {
@@ -223,13 +303,18 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
       return;
     }
 
+    // An answer to a poll that was sent before this request would render the state the request replaces.
+    this.stopPolling();
+    this.discardPolls = true;
     this.hideError();
     this.setButtonsDisabled(form.id, true);
+    this.setFieldsReadOnly(form, true);
+    this.editButtonTargets.forEach((button) => { button.disabled = true; });
   }
 
   submitEnded(event:CustomEvent<SubmitEndDetail>):void {
     const form = event.target as HTMLFormElement;
-    const { success } = event.detail;
+    const { success, fetchResponse } = event.detail;
 
     if (form.id === this.closeFormValue) {
       this.closing = success === true;
@@ -237,8 +322,14 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
         this.element.remove();
       }
     } else if (success === false) {
+      this.discardPolls = false;
       this.setButtonsDisabled(form.id, false);
-      this.showError(this.requestFailedValue);
+      this.setFieldsReadOnly(form, false);
+      this.editButtonTargets.forEach((button) => { button.disabled = false; });
+      if (this.run.state === 'generating') {
+        this.schedulePoll();
+      }
+      this.showError(fetchResponse?.statusCode === 404 ? this.expiredValue : this.requestFailedValue);
     } else if (success) {
       this.setButtonsDisabled(form.id, true);
     }
@@ -331,6 +422,10 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
     event?.stopPropagation();
     // AA-244: an Escape keydown that is not canceled also closes the modal dialog the pane is in.
     event?.preventDefault();
+    if (this.editing && event instanceof KeyboardEvent) {
+      this.cancelEdit();
+      return;
+    }
     const form = document.getElementById(this.closeFormValue);
     if (form instanceof HTMLFormElement) {
       form.requestSubmit();
@@ -487,7 +582,7 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
     this.pollInFlight = false;
 
     // A new run replaces this pane under the same element ids, so a late answer must not render into it.
-    if (!this.element.isConnected) {
+    if (!this.element.isConnected || this.discardPolls) {
       return;
     }
 
@@ -537,6 +632,43 @@ export default class AiTextTransformPaneController extends Controller<HTMLElemen
 
   private setButtonsDisabled(formId:string, disabled:boolean):void {
     this.buttonsOf(formId).forEach((button) => { button.disabled = disabled; });
+  }
+
+  private setFieldsReadOnly(form:HTMLFormElement, readOnly:boolean):void {
+    form.querySelectorAll('textarea').forEach((field) => { field.readOnly = readOnly; });
+  }
+
+  private get visibleInstructionField():HTMLTextAreaElement|undefined {
+    return this.instructionFieldTargets.find((field) => !field.closest('[hidden]'));
+  }
+
+  private updateRunButtons(field:HTMLTextAreaElement):void {
+    if (field.form?.id) {
+      this.setButtonsDisabled(field.form.id, field.value.trim() === '');
+    }
+  }
+
+  private updateInstructionToggle(text:HTMLElement):void {
+    if (!this.hasInstructionToggleTarget) {
+      return;
+    }
+
+    const expanded = text.classList.contains(EXPANDED_INSTRUCTION_CLASS);
+    this.instructionToggleTarget.hidden = !expanded && text.scrollHeight <= text.clientHeight;
+  }
+
+  private setEditing(editing:boolean):void {
+    this.editing = editing;
+    this.editingOnlyTargets.forEach((element) => { element.hidden = !editing; });
+    this.viewingOnlyTargets.forEach((element) => { element.hidden = editing; });
+    this.outputTargets.forEach((element) => element.classList.toggle(PREVIOUS_CLASS, editing));
+
+    if (editing) {
+      this.hideError();
+      const field = this.visibleInstructionField;
+      field?.focus({ preventScroll: true });
+      field?.setSelectionRange(field.value.length, field.value.length);
+    }
   }
 
   private showError(message:string):void {

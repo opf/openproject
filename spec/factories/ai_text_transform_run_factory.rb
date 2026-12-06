@@ -34,6 +34,11 @@ FactoryBot.define do
     system_prompt { "You are a writing assistant.\n\nFix grammar only." }
     input { "Login page dont work on safari 17, i click submit and nothing happen." }
 
+    trait :instructed do
+      action { nil }
+      instruction { "Shorten this to one sentence." }
+    end
+
     trait :running do
       status { "running" }
     end

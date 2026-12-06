@@ -354,6 +354,11 @@ Redmine::MenuManager.map :my_menu do |menu|
             { controller: "/my", action: "notifications" },
             caption: I18n.t("my_account.notifications_and_email.title"),
             icon: "bell"
+  menu.push :text_actions,
+            { controller: "/my/text_actions", action: :index },
+            caption: :"menus.my.text_actions",
+            icon: "sparkle",
+            if: ->(_) { My::TextActionsController.menu_visible? }
 end
 
 Redmine::MenuManager.map :admin_menu do |menu|

@@ -107,6 +107,7 @@ RSpec.describe AI::TextTransforms::Context do
 
     {
       "a work package" => -> { described_class.for_work_package(work_package) },
+      "the comments of a work package" => -> { described_class.for_work_package(work_package, area: :work_package_comments) },
       "a new work package" => -> { described_class.for_new_work_package(project:, type:) },
       "no object" => -> { described_class.none }
     }.each do |name, build_context|
@@ -116,7 +117,8 @@ RSpec.describe AI::TextTransforms::Context do
 
         expect(params).to be_success
         resolved = AI::TextTransforms::ResolveContext.new(user:).call(**params.to_h.slice(*context.ids.keys)).result
-        expect(resolved).to have_attributes(work_package: context.work_package, project: context.project, type: context.type)
+        expect(resolved).to have_attributes(work_package: context.work_package, project: context.project, type: context.type,
+                                            area: context.area)
       end
     end
   end
@@ -125,7 +127,8 @@ RSpec.describe AI::TextTransforms::Context do
     let(:context) { described_class.none }
 
     it "has neither type nor variant nor template" do
-      expect(context).to have_attributes(work_package: nil, project: nil, type: nil)
+      expect(context).to have_attributes(work_package: nil, project: nil, type: nil, area: :other_editors,
+                                         work_package_area?: false)
       expect(context.type_variant).to be_nil
       expect(context.template).to be_nil
       expect(context.ids).to eq({})

@@ -30,9 +30,12 @@
 module AI
   module TextTransforms
     class CreateRun
-      def initialize(user:, action:, context:, content:, availability: Availability.new)
+      def initialize(user:, context:, content:, action: nil, instruction: nil, availability: Availability.new(user:))
+        raise ArgumentError, "Pass either an action or an instruction" if action && instruction.present?
+
         @user = user
         @action = action
+        @instruction = instruction.presence
         @context = context
         @content = content
         @availability = availability
@@ -40,7 +43,7 @@ module AI
 
       def call
         run = build_run
-        return unavailable(run) unless action && availability.action(action, context).available?
+        return unavailable(run) unless availability_result&.available?
         return ServiceResult.failure(result: run, errors: run.errors) unless run.save
 
         AI::TextTransformJob.perform_later(run.id)
@@ -49,25 +52,33 @@ module AI
 
       private
 
-      attr_reader :user, :action, :context, :content, :availability
+      attr_reader :user, :action, :instruction, :context, :content, :availability
+
+      def availability_result
+        return @availability_result if defined?(@availability_result)
+
+        @availability_result =
+          if instruction
+            availability.instructions
+          elsif action
+            availability.action(action, context)
+          end
+      end
 
       def unavailable(run)
-        run.errors.add(:base, :not_available, reason: unavailable_reason)
+        error = instruction ? :instruction_not_available : :not_available
+        run.errors.add(:base, error, reason: availability_result&.reason || :unknown_action)
         ServiceResult.failure(result: run, errors: run.errors)
       end
 
-      def unavailable_reason
-        action ? availability.action(action, context).reason : :unknown_action
-      end
-
       def build_run
-        AI::TextTransformRun.new(user:, action:, input: content, system_prompt:)
+        AI::TextTransformRun.new(user:, action:, instruction:, input: content, system_prompt:)
       end
 
       def system_prompt
-        return "" if action.nil?
+        return "" if action.nil? && instruction.nil?
 
-        Prompt.build(action:, context:, content:).system
+        Prompt.build(action:, instruction:, context:, content:).system
       end
     end
   end

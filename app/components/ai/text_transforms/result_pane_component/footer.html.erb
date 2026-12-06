@@ -31,15 +31,33 @@ See COPYRIGHT and LICENSE files for more details.
   <%= pane_form(id: CLOSE_FORM_ID, url: ai_text_transform_pane_path(pane.uuid), method: :delete) %>
   <%= pane_form(id: APPLY_FORM_ID, url: apply_ai_text_transform_pane_path(pane.uuid), method: :post) if done? %>
   <%= pane_form(id: RETRY_FORM_ID, url: ai_text_transform_panes_path, method: :post, fields: { **form_params, retry_of: pane.uuid }) if pane.retryable? %>
+  <%= pane_form(id: STOP_FORM_ID, url: stop_ai_text_transform_pane_path(pane.uuid), method: :post) if instruction_running? %>
   <%=
     case state
+    when "composing"
+      flex_layout(align_items: :center, justify_content: :flex_end) do |footer|
+        footer.with_column(mr: 2) do
+          render(Primer::Beta::Button.new(type: :submit, form: CLOSE_FORM_ID)) { label(:cancel) }
+        end
+        footer.with_column do
+          render(
+            Primer::Beta::Button.new(
+              scheme: :primary,
+              type: :submit,
+              form: RUN_FORM_ID,
+              disabled: pane.instruction.blank?,
+              test_selector: "ai-text-transform-run-instruction"
+            )
+          ) { label(:run) }
+        end
+      end
     when "generating"
       flex_layout(align_items: :center, justify_content: :space_between) do |footer|
         footer.with_column do
           render(Primer::Beta::Text.new(color: :muted)) { label(:generating) }
         end
         footer.with_column do
-          render(Primer::Beta::Button.new(type: :submit, form: CLOSE_FORM_ID)) { label(:cancel) }
+          render(Primer::Beta::Button.new(type: :submit, form: instruction_running? ? STOP_FORM_ID : CLOSE_FORM_ID)) { label(:cancel) }
         end
       end
     when "done"
@@ -47,11 +65,26 @@ See COPYRIGHT and LICENSE files for more details.
         footer.with_column(flex: 1) do
           render(Primer::Beta::ClipboardCopyButton.new(scheme: :invisible, value: pane.applicable_text, "aria-label": label(:copy)))
         end
-        footer.with_column(mr: 2) do
+        footer.with_column(mr: 2, data: target(:viewingOnly)) do
           render(Primer::Beta::Button.new(type: :submit, form: CLOSE_FORM_ID)) { label(:discard) }
         end
-        footer.with_column do
+        footer.with_column(data: target(:viewingOnly)) do
           render(Primer::Beta::Button.new(scheme: :primary, type: :submit, form: APPLY_FORM_ID)) { label(:replace) }
+        end
+        if pane.editable?
+          footer.with_column(mr: 2, hidden: true, data: target(:editingOnly)) do
+            render(Primer::Beta::Button.new(type: :button, data: action(cancelEdit: :click))) { label(:cancel) }
+          end
+          footer.with_column(hidden: true, data: target(:editingOnly)) do
+            render(
+              Primer::Beta::Button.new(
+                scheme: :primary,
+                type: :submit,
+                form: RUN_FORM_ID,
+                test_selector: "ai-text-transform-run-instruction"
+              )
+            ) { label(:run) }
+          end
         end
       end
     else

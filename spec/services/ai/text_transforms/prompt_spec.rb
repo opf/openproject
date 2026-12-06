@@ -40,6 +40,13 @@ RSpec.describe AI::TextTransforms::Prompt do
     expect(messages.system).to eq("#{described_class::SCAFFOLD}\n\nFix grammar only.")
   end
 
+  it "puts an instruction where the action prompt goes" do
+    messages = described_class.build(instruction: "Shorten this.", context: no_context, content:)
+
+    expect(messages.system).to eq("#{described_class::SCAFFOLD}\n\nShorten this.")
+    expect(messages.user).to eq(content)
+  end
+
   it "passes the content as the user message byte for byte" do
     content = "  Login page dont work.\n\n## Steps\r\n1. Click submit  "
     messages = described_class.build(action:, context: no_context, content:)
@@ -64,7 +71,6 @@ RSpec.describe AI::TextTransforms::Prompt do
     end
 
     it "appends the template when the action injects it" do
-      action.usage_scope = "all_work_package_types"
       action.injects_type_template = true
 
       messages = described_class.build(action:, context:, content:)
@@ -79,9 +85,18 @@ RSpec.describe AI::TextTransforms::Prompt do
       expect(messages.system).not_to include("## Steps")
     end
 
+    it "leaves the template out in a comment of the work package" do
+      work_package = create(:work_package, project:, type:)
+      comments = AI::TextTransforms::Context.for_work_package(work_package, area: :work_package_comments)
+      action.injects_type_template = true
+
+      messages = described_class.build(action:, context: comments, content:)
+
+      expect(messages.system).not_to include("## Steps")
+    end
+
     it "leaves the template out when the type has none" do
       type.default_variant.update!(default_work_package_description: "")
-      action.usage_scope = "all_work_package_types"
       action.injects_type_template = true
 
       messages = described_class.build(action:, context:, content:)

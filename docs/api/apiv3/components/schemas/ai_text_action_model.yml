@@ -7,6 +7,7 @@ required:
   - label
   - position
   - injectsTypeTemplate
+  - personal
   - _links
 properties:
   _type:
@@ -26,6 +27,11 @@ properties:
   injectsTypeTemplate:
     type: boolean
     description: Whether the action injects the work package type's description template into the prompt
+  personal:
+    type: boolean
+    description: |-
+      Whether the action is a personal action of the current user. Personal actions are listed before the
+      instance-wide actions and are only visible to the user who created them.
   _links:
     type: object
     required:
@@ -45,6 +51,7 @@ examples:
     label: Improve writing
     position: 1
     injectsTypeTemplate: false
+    personal: false
     _links:
       self:
         href: /api/v3/ai_text_actions/1

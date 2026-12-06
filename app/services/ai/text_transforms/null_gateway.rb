@@ -37,6 +37,10 @@ module AI
       def stream(**)
         raise Errors::NotAvailable, "no LLM gateway configured"
       end
+
+      def answer(**)
+        raise Errors::NotAvailable, "no LLM gateway configured"
+      end
     end
   end
 end

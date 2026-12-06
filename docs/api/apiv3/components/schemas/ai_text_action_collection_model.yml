@@ -4,9 +4,15 @@ allOf:
   - $ref: './collection_model.yml'
   - type: object
     required:
+      - instructionsAllowed
       - _links
       - _embedded
     properties:
+      instructionsAllowed:
+        type: boolean
+        description: |-
+          Whether the current user may run their own instructions in the text assistant. It is false when the
+          assistant is not available or when the administrative setting *Allow user-defined actions* is off.
       _links:
         type: object
         required:
@@ -27,8 +33,9 @@ allOf:
           elements:
             type: array
             description: |-
-              The actions available in the requested context, ordered by position.
-              An empty array means that the assistant is not available.
+              The actions available in the requested context: the current user's personal actions first,
+              then the instance actions, each ordered by position. An empty array together with
+              `instructionsAllowed` being false means that the assistant is not available.
             items:
               $ref: './ai_text_action_model.yml'
 
@@ -36,6 +43,7 @@ examples:
   - _type: Collection
     total: 2
     count: 2
+    instructionsAllowed: true
     _links:
       self:
         href: /api/v3/work_packages/42/ai_text_actions
@@ -46,6 +54,7 @@ examples:
           label: Improve writing
           position: 1
           injectsTypeTemplate: false
+          personal: false
           _links:
             self:
               href: /api/v3/ai_text_actions/1
@@ -55,6 +64,7 @@ examples:
           label: Apply the type template
           position: 2
           injectsTypeTemplate: true
+          personal: false
           _links:
             self:
               href: /api/v3/ai_text_actions/2

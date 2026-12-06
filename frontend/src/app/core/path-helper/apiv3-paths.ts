@@ -62,8 +62,9 @@ export class ApiV3Paths {
     return `${this.apiV3Base}/ai_text_actions`;
   }
 
-  public aiTextActionsByWorkPackage(workPackageId:string|number) {
-    return `${this.apiV3Base}/work_packages/${workPackageId}/ai_text_actions`;
+  public aiTextActionsByWorkPackage(workPackageId:string|number, area?:string) {
+    const path = `${this.apiV3Base}/work_packages/${workPackageId}/ai_text_actions`;
+    return area ? `${path}?area=${area}` : path;
   }
 
   public aiTextActionsByProject(projectId:string|number, typeId:string|number) {

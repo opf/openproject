@@ -131,6 +131,19 @@ RSpec.describe API::V3::AI::TextTransformRunsAPI,
       it_behaves_like "action not available", :unknown_action
     end
 
+    context "with another user's personal action" do
+      before { post_run(body.merge(actionId: create(:ai_text_action, user: create(:user)).id)) }
+
+      it_behaves_like "action not available", :unknown_action
+    end
+
+    context "with a personal action while user-defined actions are disallowed",
+            with_settings: { ai_text_actions_user_defined: false } do
+      before { post_run(body.merge(actionId: create(:ai_text_action, user:).id)) }
+
+      it_behaves_like "action not available", :user_defined_disabled
+    end
+
     context "with a type-scoped action and no context" do
       before do
         action.update!(usage_scope: "all_work_package_types")
@@ -138,6 +151,15 @@ RSpec.describe API::V3::AI::TextTransformRunsAPI,
       end
 
       it_behaves_like "action not available", :context_required
+    end
+
+    context "with an action for work package comments and no context" do
+      before do
+        action.update!(usage_scope: "work_package_comments")
+        post_run(body)
+      end
+
+      it_behaves_like "action not available", :area_mismatch
     end
 
     context "with blank content" do

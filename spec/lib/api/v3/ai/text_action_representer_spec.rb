@@ -47,7 +47,14 @@ RSpec.describe API::V3::AI::TextActionRepresenter do
       it { is_expected.to be_json_eql(action.label.to_json).at_path("label") }
       it { is_expected.to be_json_eql(3.to_json).at_path("position") }
       it { is_expected.to be_json_eql(true.to_json).at_path("injectsTypeTemplate") }
+      it { is_expected.to be_json_eql(false.to_json).at_path("personal") }
       it { is_expected.not_to have_json_path("prompt") }
+
+      context "for a personal action" do
+        let(:action) { build_stubbed(:ai_text_action, :personal) }
+
+        it { is_expected.to be_json_eql(true.to_json).at_path("personal") }
+      end
     end
 
     describe "_links" do

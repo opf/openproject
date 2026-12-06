@@ -55,7 +55,7 @@ RSpec.describe AI::TextTransforms::ResultPaneComponent, type: :component do
 
   it "scrolls the result in the body that carries the more-below cue styles" do
     expect(subject).to have_css(
-      ".op-ai-result-pane .Box-body[data-ai-text-transform-pane-target='scroll']",
+      ".op-ai-result-pane .Box-body .op-ai-result-pane--scroll[data-ai-text-transform-pane-target='scroll']",
       text: "Login works again."
     )
   end

@@ -38,7 +38,8 @@ module API
                        .new(user: current_user)
                        .call(work_package_id: params[:workPackageId],
                              project_id: params[:projectId],
-                             type_id: params[:typeId])
+                             type_id: params[:typeId],
+                             area: params[:area])
 
               raise_context_failure(call.errors) if call.failure?
 
@@ -71,6 +72,7 @@ module API
             optional :workPackageId, type: Integer
             optional :projectId, type: Integer
             optional :typeId, type: Integer
+            optional :area, type: String, values: [::AI::TextTransforms::Context::COMMENTS]
             mutually_exclusive :workPackageId, :projectId
             all_or_none_of :projectId, :typeId
           end
@@ -78,7 +80,7 @@ module API
             authorize_logged_in
 
             context = context_from_params
-            action = ::AI::TextAction.find_by(id: params[:actionId])
+            action = ::AI::TextAction.visible_to(current_user).find_by(id: params[:actionId])
             call = ::AI::TextTransforms::CreateRun
                      .new(user: current_user, action:, context:, content: params[:content])
                      .call

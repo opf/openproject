@@ -38,6 +38,7 @@ module API
         property :label
         property :position
         property :injects_type_template, as: :injectsTypeTemplate
+        property :personal, getter: ->(*) { personal? }
 
         def _type
           "AITextAction"

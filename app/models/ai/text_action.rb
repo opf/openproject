@@ -31,9 +31,10 @@ module AI
   class TextAction < ApplicationRecord
     SORTABLE_LIST_TYPE = "text_action"
 
-    acts_as_list
+    acts_as_list scope: :user_id
     include Lists::MoveAfterAnchor
 
+    belongs_to :user, optional: true
     has_many :text_action_types,
              class_name: "AI::TextActionType",
              foreign_key: :ai_text_action_id,
@@ -44,15 +45,28 @@ module AI
     enum :usage_scope, {
       everywhere: "everywhere",
       all_work_package_types: "all_work_package_types",
-      specific_work_package_types: "specific_work_package_types"
+      specific_work_package_types: "specific_work_package_types",
+      work_package_comments: "work_package_comments"
     }, default: "everywhere", validate: true
 
     validates :label, presence: true, length: { maximum: 255 }
     validates :prompt, presence: true
     validates :types, presence: true, if: :specific_work_package_types?
-    validates :injects_type_template, absence: true, if: :everywhere?
+    validates :injects_type_template, absence: true, unless: :work_package_type_scope?
 
     scope :active, -> { where(active: true) }
     scope :ordered, -> { order(:position, :id) }
+    scope :instance, -> { where(user_id: nil) }
+    scope :personal_for, ->(user) { where(user_id: user.id) }
+    scope :visible_to, ->(user) { instance.or(personal_for(user)) }
+    scope :personal_first, -> { order(Arel.sql("ai_text_actions.user_id IS NULL"), :position, :id) }
+
+    def personal?
+      user_id.present?
+    end
+
+    def work_package_type_scope?
+      all_work_package_types? || specific_work_package_types?
+    end
   end
 end

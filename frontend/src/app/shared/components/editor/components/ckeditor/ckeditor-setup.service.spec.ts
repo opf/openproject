@@ -31,6 +31,7 @@ import { fireEvent, waitFor, within } from '@testing-library/dom';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { CKEditorSetupService, ICKEditorType } from './ckeditor-setup.service';
+import { AiActionsService } from 'core-app/core/ai-actions/ai-actions.service';
 import type { ICKEditorInstance } from './ckeditor.types';
 import autosavePackage from '@ckeditor/ckeditor5-autosave/package.json';
 import corePackage from '@ckeditor/ckeditor5-core/package.json';
@@ -43,6 +44,7 @@ describe('CKEditorSetupService with the vendored editor', () => {
   let service:CKEditorSetupService;
   let wrapper:HTMLDivElement;
   let editor:ICKEditorInstance|undefined;
+  let aiActions:{ register:ReturnType<typeof vi.fn> };
   const storageKey = 'op-20399-editor-spec';
   const revisionKey = `op_ckeditor_rev_u1_${storageKey}`;
 
@@ -61,9 +63,11 @@ describe('CKEditorSetupService with the vendored editor', () => {
         helpers: {},
       } },
     });
+    aiActions = { register: vi.fn() };
     TestBed.configureTestingModule({
       providers: [
         CKEditorSetupService,
+        { provide: AiActionsService, useValue: aiActions },
         { provide: PathHelperService, useValue: { textFormattingHelp: () => '/help', wikiPath: undefined } },
         { provide: ConfigurationService, useValue: { allowedLinkProtocols: [] } },
       ],
@@ -99,6 +103,12 @@ describe('CKEditorSetupService with the vendored editor', () => {
     await created.destroy();
     expect(created.state).toBe('destroyed');
     editor = undefined;
+  });
+
+  it('registers the editor with the Assistant, so that its actions can be refreshed', async () => {
+    editor = await service.create(wrapper, { type: 'full', macros: false, storageKey }, 'Original text');
+
+    expect(aiActions.register).toHaveBeenCalledWith(editor);
   });
 
   it.each([

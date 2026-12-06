@@ -279,4 +279,34 @@ RSpec.describe AI::TextTransforms::Execution,
     expect(gateway.calls).to be_empty
     expect(events).to eq([[1, "error", { "message" => "The text assistant is not available.", "reason" => "not_available" }]])
   end
+
+  context "with a run of an instruction" do
+    let(:run) { create(:ai_text_transform_run, :instructed) }
+
+    it "streams the instruction's result" do
+      execute(AI::TextTransforms::FakeGateway.new(deltas: %w[a]))
+
+      expect(run).to be_succeeded
+    end
+
+    it "fails with not_available when user-defined actions were disallowed meanwhile",
+       with_settings: { ai_text_actions_user_defined: false } do
+      gateway = AI::TextTransforms::FakeGateway.new(deltas: %w[a])
+
+      execute(gateway)
+
+      expect(run).to be_failed
+      expect(gateway.calls).to be_empty
+    end
+  end
+
+  context "with a run of another user's personal action" do
+    let(:run) { create(:ai_text_transform_run, action: create(:ai_text_action, :personal)) }
+
+    it "fails with not_available" do
+      execute(AI::TextTransforms::FakeGateway.new(deltas: %w[a]))
+
+      expect(run).to be_failed
+    end
+  end
 end

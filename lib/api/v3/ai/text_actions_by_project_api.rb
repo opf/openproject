@@ -42,10 +42,12 @@ module API
 
           get do
             context = ::AI::TextTransforms::Context.for_new_work_package(project: @project, type: @type)
-            actions = ::AI::TextTransforms::Availability.new.actions_for(context)
+            availability = ::AI::TextTransforms::Availability.new(user: current_user)
+            actions = availability.actions_for(context)
+            instructions_allowed = availability.instructions.available?
             self_link = api_v3_paths.ai_text_actions_by_project(@project.id, type_id: @type.id)
 
-            TextActionCollectionRepresenter.new(actions, self_link:, current_user:)
+            TextActionCollectionRepresenter.new(actions, self_link:, current_user:, instructions_allowed:)
           end
         end
       end
