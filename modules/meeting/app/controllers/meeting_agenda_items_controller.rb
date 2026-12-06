@@ -46,13 +46,13 @@ class MeetingAgendaItemsController < ApplicationController
   before_action :set_meeting
   before_action :set_agenda_item_type, only: %i[new create]
   before_action :set_meeting_agenda_item,
-                except: %i[new cancel_new create drop]
-  before_action :set_droppable_agenda_item, only: %i[drop]
+                except: %i[new cancel_new create drop move_to_backlog move_to_current_meeting]
+  before_action :set_droppable_agenda_item, only: %i[drop move_to_backlog move_to_current_meeting]
   before_action :set_current_occurrence,
                 only: %i[new cancel_new edit cancel_edit create update destroy move_to_section_dialog
                          convert_to_work_package]
   before_action :set_presentation_mode,
-                only: %i[new cancel_new edit cancel_edit create update destroy drop move_to_section_dialog
+                only: %i[new cancel_new edit cancel_edit create update destroy move_to_backlog move_to_section_dialog
                          convert_to_work_package move_to_next_meeting move_to_next_meeting_dialog]
   before_action :check_recurring_meeting_param,
                 only: %i[move_to_next_meeting move_to_next_meeting_dialog duplicate_in_next_meeting
@@ -194,19 +194,35 @@ class MeetingAgendaItemsController < ApplicationController
   end
 
   def drop
-    return respond_with_refused_move(I18n.t(:error_invalid_list_move_anchor)) unless menu_move? || valid_drop_request?
+    return respond_with_refused_move(I18n.t(:error_invalid_list_move_anchor)) unless valid_drop_request?
+
+    respond_to_agenda_move(drop_agenda_item(list_id: drop_params[:list_id], prev_id: drop_params[:prev_id]))
+  end
+
+  def move_to_backlog
+    backlog = @meeting.backlog
+    return refuse_move_to_backlog(I18n.t(:text_meeting_without_backlog)) if backlog.nil?
+    return refuse_move_to_backlog(I18n.t(:text_agenda_item_already_in_backlog)) if @meeting_agenda_item.in_backlog?
 
     previous_index = presentation_previous_index
-    call = menu_move? ? move_by_menu : drop_agenda_item
+    call = append_agenda_item(backlog)
 
     if call.failure?
-      respond_with_refused_move(call.message)
+      refuse_move_to_backlog(call.message)
     elsif @presentation_mode
       advance_presentation_after_move(previous_index, t(:text_agenda_item_moved_to_backlog))
     else
-      update_agenda_after_move_via_turbo_stream
-      respond_with_turbo_streams
+      respond_to_agenda_move(call)
     end
+  end
+
+  def move_to_current_meeting
+    return respond_with_refused_move(I18n.t(:text_agenda_item_not_in_backlog)) unless @meeting_agenda_item.in_backlog?
+
+    section = @meeting.sections.last
+    call = section ? append_agenda_item(section) : update_agenda_item(meeting: @meeting, meeting_section: nil)
+
+    respond_to_agenda_move(call)
   end
 
   def move_to_next_meeting_dialog
@@ -343,7 +359,7 @@ class MeetingAgendaItemsController < ApplicationController
     meeting_section = section_scope.find_by(id: params[:meeting_agenda_item][:meeting_section_id])
     @meeting = meeting_section.meeting unless meeting_section.backlog?
 
-    respond_to_move(update_agenda_item(meeting_section:))
+    respond_to_section_move(update_agenda_item(meeting_section:))
   end
 
   private
@@ -548,41 +564,39 @@ class MeetingAgendaItemsController < ApplicationController
     respond_with_turbo_streams
   end
 
-  def drop_agenda_item
+  def drop_agenda_item(list_id:, prev_id:)
     ::MeetingAgendaItems::DropService
       .new(user: current_user, meeting_agenda_item: @meeting_agenda_item, page_meeting: @meeting)
-      .call(list_id: drop_params[:list_id], prev_id: drop_params[:prev_id])
+      .call(list_id:, prev_id:)
   end
 
-  def menu_move?
-    %w[to_backlog to_current].include?(params[:type])
-  end
-
-  def move_by_menu
-    to_backlog = params[:type] == "to_backlog"
-    destination = to_backlog ? @meeting.backlog : @meeting.sections.last
-    if destination.nil?
-      return ServiceResult.failure(message: I18n.t(:error_invalid_list_move_anchor)) if to_backlog
-
-      return update_agenda_item(meeting: @meeting, meeting_section: nil)
-    end
-
-    append_agenda_item(destination)
-  end
-
-  def append_agenda_item(destination)
+  def append_agenda_item(section)
     ::MeetingAgendaItems::DropService
       .new(user: current_user, meeting_agenda_item: @meeting_agenda_item, page_meeting: @meeting)
-      .call(list_id: destination.id.to_s, prev_id: destination.agenda_items.last&.id.to_s)
+      .call(list_id: section.id.to_s, append: true)
   end
 
-  def respond_to_move(call)
+  def refuse_move_to_backlog(message)
+    return respond_with_refused_move(message) unless @presentation_mode
+
+    render_error_flash_message_via_turbo_stream(message:)
+    respond_with_turbo_streams(status: :unprocessable_content)
+  end
+
+  def respond_to_section_move(call)
     if call.success?
       update_agenda_after_move_via_turbo_stream
     else
       generic_call_failure_response(call)
     end
 
+    respond_with_turbo_streams
+  end
+
+  def respond_to_agenda_move(call)
+    return respond_with_refused_move(call.message) if call.failure?
+
+    update_agenda_after_move_via_turbo_stream
     respond_with_turbo_streams
   end
 
