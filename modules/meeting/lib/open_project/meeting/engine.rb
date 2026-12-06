@@ -96,11 +96,11 @@ module OpenProject::Meeting
                    require: :member
         permission :manage_agendas,
                    {
-                     meeting_agenda_items: %i[new cancel_new create edit cancel_edit update destroy drop move
+                     meeting_agenda_items: %i[new cancel_new create edit cancel_edit update destroy drop
                                               move_to_next_meeting move_to_next_meeting_dialog
                                               duplicate_in_next_meeting duplicate_in_next_meeting_dialog
                                               move_to_section move_to_section_dialog],
-                     meeting_sections: %i[new cancel_new create edit cancel_edit update destroy drop move
+                     meeting_sections: %i[new cancel_new create edit cancel_edit update destroy drop
                                           clear_backlog clear_backlog_dialog]
                    },
                    permissible_on: :project, # TODO: Change this to :meeting when MeetingRoles are available

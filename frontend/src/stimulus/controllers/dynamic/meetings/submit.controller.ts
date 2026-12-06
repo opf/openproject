@@ -116,6 +116,15 @@ export default class extends ApplicationController {
     this.handleClick(url.toString(), method);
   }
 
+  move(event:Event):void {
+    event.preventDefault();
+
+    const target = event.currentTarget as HTMLElement;
+    const url = new URL(target.dataset.href!, window.location.origin);
+
+    void this.sendRequest(url.toString(), target.dataset.method ?? 'PUT');
+  }
+
   private handleClick(url:string, method:string):void {
     if (hasUnsavedChanges(this.element)) {
       if (window.confirm(I18n.t('js.text_are_you_sure_to_cancel'))) {
