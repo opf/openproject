@@ -26,7 +26,7 @@
 //++
 
 import { TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs';
+import { firstValueFrom, Observable, of, Subject, throwError } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { States } from 'core-app/core/states/states.service';
 import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
@@ -54,6 +54,10 @@ describe('WorkPackagesListService', () => {
   let service:WorkPackagesListService;
   let querySpace:IsolatedQuerySpace;
   let load:ReturnType<typeof vi.fn>;
+  let loadWithParams:ReturnType<typeof vi.fn>;
+  let find:ReturnType<typeof vi.fn>;
+  let initialize:ReturnType<typeof vi.fn>;
+  let restoreQuery:ReturnType<typeof vi.fn>;
 
   const formFor = (href:string) => ({ href }) as QueryFormResource;
   const queryFor = (href:string) => ({ $links: { update: { href } } }) as unknown as QueryResource;
@@ -64,9 +68,14 @@ describe('WorkPackagesListService', () => {
 
   beforeEach(async () => {
     load = vi.fn();
+    loadWithParams = vi.fn();
+    find = vi.fn();
+    initialize = vi.fn();
+    restoreQuery = vi.fn();
 
-    const apiV3ServiceStub = { queries: { form: { load } } };
+    const apiV3ServiceStub = { queries: { find, form: { load, loadWithParams } } };
     const wpStatesInitializationStub = {
+      initialize,
       updateStatesFromForm: vi.fn((_query:QueryResource, form:QueryFormResource) => {
         querySpace?.queryForm.putValue(form);
       }),
@@ -84,11 +93,11 @@ describe('WorkPackagesListService', () => {
         { provide: I18nService, useValue: { t: (key:string) => key } },
         { provide: PaginationService, useValue: {} },
         { provide: SubmenuService, useValue: {} },
-        { provide: ToastService, useValue: {} },
-        { provide: UrlParamsHelperService, useValue: {} },
+        { provide: ToastService, useValue: { addError: vi.fn() } },
+        { provide: UrlParamsHelperService, useValue: { buildV3GetQueryFromJsonParams: () => ({ pageSize: 20 }) } },
         { provide: UrlParamsService, useValue: {} },
         { provide: WorkPackageViewPaginationService, useValue: {} },
-        { provide: WorkPackagesListInvalidQueryService, useValue: {} },
+        { provide: WorkPackagesListInvalidQueryService, useValue: { restoreQuery } },
         { provide: WorkPackagesQueryViewService, useValue: {} },
         WorkPackagesListService,
       ],
@@ -146,6 +155,71 @@ describe('WorkPackagesListService', () => {
 
       expect(load).toHaveBeenCalledTimes(2);
       expect(retried).toBe(form);
+    });
+  });
+
+  describe('recovering from a query that fails to load', () => {
+    const loadedQuery = (href:string) => ({ $links: { update: { href } }, results: {} }) as unknown as QueryResource;
+    const settled = () => new Promise((resolve) => { setTimeout(resolve); });
+
+    let listRequests:Subject<QueryResource>[];
+    let defaultQuery:Subject<QueryResource>;
+    let recoveryForm:Subject<[QueryFormResource, QueryResource]>;
+
+    const nextListRequest = () => {
+      const request = new Subject<QueryResource>();
+      listRequests.push(request);
+      return request;
+    };
+
+    beforeEach(() => {
+      listRequests = [];
+      defaultQuery = new Subject();
+      recoveryForm = new Subject();
+      find.mockImplementation((params:{ pageSize?:number }) => (params.pageSize === 0 ? defaultQuery : nextListRequest()));
+      loadWithParams.mockReturnValue(recoveryForm);
+      load.mockReturnValue(of([formFor('/api/v3/queries/form'), {}]));
+    });
+
+    it('restores the default query with the form of the faulty query', async () => {
+      const form = formFor('/api/v3/queries/1/form');
+      const restored = loadedQuery('/api/v3/queries/1/form');
+      const loaded = firstValueFrom(service.fromQueryParams({ query_id: '1' }));
+
+      listRequests[0].error(new Error('Invalid query'));
+      recoveryForm.next([form, restored]);
+      recoveryForm.complete();
+      defaultQuery.next(restored);
+      defaultQuery.complete();
+
+      expect(await loaded).toBe(restored);
+      expect(listRequests).toHaveLength(1);
+      expect(restoreQuery).toHaveBeenCalledWith(restored, form);
+      expect(restored.results).toMatchObject({ total: 0, pageSize: 20 });
+      expect(restored.id).toBe('1');
+      expect(initialize).toHaveBeenCalledWith(restored, restored.results);
+    });
+
+    it('does not apply a recovery that a newer request has overtaken', async () => {
+      const newer = loadedQuery('/api/v3/queries/2/form');
+      service.fromQueryParams({ query_id: '1' }).subscribe({ error: () => undefined });
+      listRequests[0].error(new Error('Invalid query'));
+
+      const loaded = firstValueFrom(service.fromQueryParams({ query_id: '2' }));
+      listRequests[1].next(newer);
+      listRequests[1].complete();
+      await loaded;
+
+      recoveryForm.next([formFor('/api/v3/queries/1/form'), loadedQuery('/api/v3/queries/1/form')]);
+      recoveryForm.complete();
+      await settled();
+      defaultQuery.next(loadedQuery('/api/v3/queries/1/form'));
+      defaultQuery.complete();
+      await settled();
+
+      expect(initialize).toHaveBeenCalledTimes(1);
+      expect(initialize).toHaveBeenCalledWith(newer, newer.results);
+      expect(restoreQuery).not.toHaveBeenCalled();
     });
   });
 });

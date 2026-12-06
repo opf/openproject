@@ -36,9 +36,9 @@ import { UrlParamsHelperService } from 'core-app/features/work-packages/componen
 import { UrlParamsService } from 'core-app/core/navigation/url-params.service';
 import { ToastService } from 'core-app/shared/components/toaster/toast.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
-import { firstValueFrom, from, Observable, of, lastValueFrom } from 'rxjs';
+import { firstValueFrom, Observable, of, lastValueFrom } from 'rxjs';
 import { input } from '@openproject/reactivestates';
-import { catchError, mergeMap, share, switchMap, take, map } from 'rxjs/operators';
+import { catchError, first, mergeMap, share, switchMap, take, map, tap } from 'rxjs/operators';
 import {
   WorkPackageViewPaginationService,
 } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-pagination.service';
@@ -134,7 +134,7 @@ export class WorkPackagesListService {
       catchError((error:ErrorResource) => {
         // Load a default query
         const queryProps = this.UrlParamsHelper.buildV3GetQueryFromJsonParams(decodedProps);
-        return from(this.handleQueryLoadingError(error, queryProps, queryParams.query_id, projectIdentifier));
+        return this.recoverFaultyQuery(error, queryProps, queryParams.query_id, projectIdentifier);
       }),
     );
   }
@@ -475,28 +475,27 @@ export class WorkPackagesListService {
     return this.querySpace.query.value!;
   }
 
-  private handleQueryLoadingError(
+  private recoverFaultyQuery(
     error:ErrorResource,
     queryProps:Record<string, unknown>,
     queryId?:string|null,
     projectIdentifier?:string|null,
-  ):Promise<QueryResource> {
+  ):Observable<QueryResource> {
     this.toastService.addError(this.I18n.t('js.work_packages.faulty_query.description'), error.message);
 
-    return new Promise((resolve, reject) => {
-      firstValueFrom(
-        this
+    return this
+      .apiV3Service
+      .queries
+      .form
+      .loadWithParams(queryProps, queryId, projectIdentifier)
+      .pipe(
+        first(),
+        switchMap(([form, _]) => this
           .apiV3Service
           .queries
-          .form
-          .loadWithParams(queryProps, queryId, projectIdentifier),
-      )
-        .then(([form, _]) => {
-          lastValueFrom(this
-            .apiV3Service
-            .queries
-            .find({ pageSize: 0 }, undefined, projectIdentifier), { defaultValue: undefined })
-            .then((query:QueryResource) => {
+          .find({ pageSize: 0 }, undefined, projectIdentifier)
+          .pipe(
+            tap((query:QueryResource) => {
               this.wpListInvalidQueryService.restoreQuery(query, form);
 
               query.results.pageSize = queryProps.pageSize as number;
@@ -508,13 +507,9 @@ export class WorkPackagesListService {
 
               this.wpStatesInitialization.initialize(query, query.results);
               this.wpStatesInitialization.updateStatesFromForm(query, form);
-
-              resolve(query);
-            })
-            .catch(reject);
-        })
-        .catch(reject);
-    });
+            }),
+          )),
+      );
   }
 
   private createQueryAndView(query:QueryResource, form:QueryFormResource|undefined, viewType = this.wpQueryView.viewType) {
