@@ -29,36 +29,36 @@ export function isOpenProjectCustomElement(node:EventTarget | null):node is HTML
   return node instanceof HTMLElement && node.tagName.startsWith('OPCE-');
 }
 
-// populateInputsFromDataset reads the data attributes only on construction. Elements listed
-// here re-render on input changes, so changed data attributes are assigned to their inputs.
-// Other elements are left as they are.
-// TODO: Signal inputs rendered as plain attributes (e.g. chart-data on opce-velocity-chart) are
-// still not refreshed. Copying the attributes named in customElements.get(tag).observedAttributes
-// with setAttribute is enough for them, as Angular Elements passes those to setInput.
-// TODO: Migrate the @Input fields read by populateInputsFromDataset (e.g. OpPrincipalComponent)
-// to signal inputs rendered as plain attributes. That removes the need for
-// ALLOWED_OPENPROJECT_CUSTOM_ELEMENTS and the JSON.parse assignment below.
-const ALLOWED_OPENPROJECT_CUSTOM_ELEMENTS = ['opce-principal'];
+export const ATTRIBUTE_INPUTS_MARKER = 'opAttributeInputs';
 
-export function refreshOpenProjectCustomElement(element:HTMLElement, newElement:HTMLElement):void {
-  if (!ALLOWED_OPENPROJECT_CUSTOM_ELEMENTS.includes(element.localName)) return;
+interface AttributeInputsElementClass extends CustomElementConstructor {
+  [ATTRIBUTE_INPUTS_MARKER]:true;
+  observedAttributes:readonly string[];
+}
 
-  Object.keys(element.dataset).forEach((key) => {
-    if (!(key in newElement.dataset)) delete element.dataset[key];
-  });
+export function markAttributeInputs(constructor:CustomElementConstructor):void {
+  Object.defineProperty(constructor, ATTRIBUTE_INPUTS_MARKER, { value: true });
+}
 
-  // Angular elements define their inputs as accessors on the element prototype.
-  const inputs = Object.getPrototypeOf(element) as object;
-  Object.entries(newElement.dataset).forEach(([key, value]) => {
-    if (element.dataset[key] === value) return;
+export function hasAttributeInputs(constructor:CustomElementConstructor | undefined):constructor is AttributeInputsElementClass {
+  return !!constructor
+    && ATTRIBUTE_INPUTS_MARKER in constructor
+    && constructor[ATTRIBUTE_INPUTS_MARKER] === true
+    && 'observedAttributes' in constructor
+    && Array.isArray(constructor.observedAttributes);
+}
 
-    element.dataset[key] = value;
-    if (Object.hasOwn(inputs, key)) {
-      try {
-        (element as unknown as Record<string, unknown>)[key] = JSON.parse(value!);
-      } catch (error) {
-        console.error(`Couldn't parse the ${key} input of ${element.localName}:`, value, error);
-      }
+export function refreshAttributeInputs(element:HTMLElement, newElement:HTMLElement):void {
+  const constructor = customElements.get(element.localName);
+  if (!hasAttributeInputs(constructor)) return;
+
+  constructor.observedAttributes.forEach((name) => {
+    const value = newElement.getAttribute(name);
+
+    if (value === null) {
+      element.removeAttribute(name);
+    } else if (element.getAttribute(name) !== value) {
+      element.setAttribute(name, value);
     }
   });
 }
