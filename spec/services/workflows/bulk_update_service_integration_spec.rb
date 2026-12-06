@@ -56,6 +56,44 @@ RSpec.describe Workflows::BulkUpdateService, "integration", type: :model do
     described_class.new(role:, workflow:, tab:)
   end
 
+  describe "the default status" do
+    let(:default) { create(:status) }
+    let(:workflow) { create(:named_workflow, default_status: default) }
+
+    def default_transition_for(role)
+      Workflows::StatusTransition.where(workflow:, role:, old_status: default, new_status: default,
+                                        author: false, assignee: false)
+    end
+
+    subject(:save_matrix) { described_class.new(role:, workflow:, tab: "always").call(matrix) }
+
+    context "for a role saving its transitions" do
+      let(:matrix) { { status1.id.to_s => { status2.id.to_s => "1" } } }
+
+      it "stays reachable from itself" do
+        expect { save_matrix }.to change { default_transition_for(role).exists? }.from(false).to(true)
+      end
+    end
+
+    context "when the submitted matrix leaves it out of a role with transitions on another tab" do
+      let(:matrix) { {} }
+
+      before { create(:status_transition, workflow:, role:, old_status: status1, new_status: status2, author: true) }
+
+      it "stays reachable from itself" do
+        expect { save_matrix }.to change { default_transition_for(role).exists? }.from(false).to(true)
+      end
+    end
+
+    context "for a role left without any transition" do
+      let(:matrix) { {} }
+
+      it "is not added" do
+        expect { save_matrix }.not_to change { Workflows::StatusTransition.where(workflow:, role:).count }.from(0)
+      end
+    end
+  end
+
   describe "#call" do
     let(:params) { {} }
 

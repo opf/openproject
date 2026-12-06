@@ -413,6 +413,7 @@ en:
       status:
         category: "Category"
         default_done_ratio: "% Complete"
+        defaulting_workflows: "Workflows"
         excluded_from_totals: "Exclude from calculation of totals in hierarchy"
         is_readonly: "Work package read-only"
       status/category:
@@ -603,6 +604,7 @@ en:
       work_package_version:
         kind: "Kind"
       workflow:
+        default_status: "Default status"
         description: "Description"
         name: "Name"
         type_variants: "Types and variants using this workflow"
@@ -983,8 +985,13 @@ en:
               working_days_are_missing: "At least one day of the week must be defined as a working day."
         status:
           attributes:
+            base:
+              restrict_dependent_destroy:
+                has_many: "Unable to delete a status that is the default of a workflow. Choose another default for those workflows first."
             default_done_ratio:
               inclusion: "must be between 0 and 100."
+            is_readonly:
+              readonly_workflow_default: "cannot be set while the status is the default of a workflow."
           readonly_default_exlusive: "can not be activated for statuses that are marked default."
         time_entry:
           attributes:
@@ -1144,6 +1151,10 @@ en:
           is_not_a_valid_target_for_time_entries: "Work package #%{id} is not a valid target for reassigning the time entries."
           readonly_status: "The work package is in a readonly status so its attributes cannot be changed."
           target_versions_only_allow_single_value: "Target Versions can only hold a single value."
+        workflow:
+          attributes:
+            default_status:
+              readonly: "cannot be a read-only status."
       template:
         body: "Please check the following fields:"
         header:
@@ -2435,6 +2446,7 @@ en:
       status_button: "Status"
       statuses_dialog:
         caption: "Add or remove statuses you would like to associate with this type. Removing a status will also delete the workflow associated with it."
+        default_included: "The default status %{name} is always included."
         label: "Statuses enabled for this type"
         title: "Statuses"
       statuses_removal_dialog:
@@ -8833,6 +8845,9 @@ en:
         label: "Copy from"
         placeholder: "Select a workflow…"
       copy_title: "Copy workflow %{name}"
+      default_status:
+        caption: "New work packages start in this status. It is always part of the workflow."
+        label: "Default status"
       description:
         caption: "Add a short description about where and how will this workflow be used."
         label: "Description"
@@ -8844,6 +8859,7 @@ en:
       matrix_check_uncheck_all_in_col_label_html: "Toggle transitions from all old statuses to <em>%{new_status}</em>"
       matrix_check_uncheck_all_in_row_label_html: "Toggle transitions from <em>%{old_status}</em> to all new statuses"
       matrix_checkbox_label: "Allow transition from %{old_status} to %{new_status}"
+      matrix_default_transition_tooltip: "Workflow’s default status transition is always on."
       matrix_uncheck_all_label: "Disallow all transitions"
       name:
         caption: "Pick a name that will let you identify this workflow later in other places."

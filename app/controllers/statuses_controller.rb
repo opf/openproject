@@ -73,16 +73,8 @@ class StatusesController < ApplicationController
   end
 
   def destroy
-    status = Status.find(params[:id])
-    if status.is_default?
-      flash[:error] = I18n.t(:error_unable_delete_default_status)
-    else
-      status.destroy
-      flash[:notice] = I18n.t(:notice_successful_delete)
-    end
-    redirect_to action: "index", status: :see_other
-  rescue StandardError
-    flash[:error] = I18n.t(:error_unable_delete_status)
+    type, message = destroy_status
+    flash[type] = message
     redirect_to action: "index", status: :see_other
   end
 
@@ -101,6 +93,19 @@ class StatusesController < ApplicationController
   end
 
   protected
+
+  def destroy_status
+    status = Status.find(params.expect(:id))
+    if status.is_default?
+      [:error, I18n.t(:error_unable_delete_default_status)]
+    elsif status.destroy
+      [:notice, I18n.t(:notice_successful_delete)]
+    else
+      [:error, status.errors.full_messages.to_sentence]
+    end
+  rescue StandardError
+    [:error, I18n.t(:error_unable_delete_status)]
+  end
 
   def render_move_success
     @query = Queries::Statuses::StatusQuery.new(user: current_user)

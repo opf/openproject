@@ -47,6 +47,81 @@ RSpec.describe Workflows::MatrixContext do
                                old_status_id: old_status.id, new_status_id: new_status.id, **flags)
   end
 
+  describe "#default_status" do
+    subject(:context) { described_class.new(workflow: Workflow.find(workflow.id), **options) }
+
+    before do
+      Workflow.where(id: workflow.id).update_all(default_status_id: nil)
+      allow(Status).to receive(:default).and_call_original
+    end
+
+    it "is looked up once, however many cells ask for it, while the workflow stores none" do
+      3.times { context.default_status }
+
+      expect(Status).to have_received(:default).once
+    end
+  end
+
+  describe "the workflow's default status" do
+    before { workflow.update!(default_status: status_c) }
+
+    describe "#statuses" do
+      subject(:statuses) { context.statuses }
+
+      it "is listed for a role without transitions" do
+        expect(statuses).to include(status_c)
+      end
+
+      context "when the requested statuses leave it out" do
+        let(:options) do
+          { role_ids: [role.id], status_ids: [status_a.id], displayed_status_ids: [status_a.id, status_c.id] }
+        end
+
+        it "is kept" do
+          expect(statuses).to contain_exactly(status_a, status_c)
+        end
+      end
+
+      context "for a read-only matrix of a role without transitions" do
+        let(:options) { { role_ids: [role.id], readonly: true } }
+
+        it "is left out" do
+          expect(statuses).to be_empty
+        end
+      end
+    end
+
+    describe "#removed_displayed_status_ids" do
+      subject(:removed_displayed_status_ids) { context.removed_displayed_status_ids }
+
+      let(:options) do
+        { role_ids: [role.id], status_ids: [status_a.id], displayed_status_ids: [status_a.id, status_c.id] }
+      end
+
+      it "never reports it, even when the requested statuses leave it out" do
+        expect(removed_displayed_status_ids).not_to include(status_c.id)
+      end
+    end
+
+    describe "#added_status_ids" do
+      subject(:added_status_ids) { context.added_status_ids }
+
+      context "on a tab that only lacks its mandatory transition" do
+        let(:options) { { tab: "author", role_ids: [role.id], status_ids: [status_a.id, status_b.id] } }
+
+        before do
+          create_transition(old_status: status_c, new_status: status_c)
+          create_transition(old_status: status_a, new_status: status_b, author: true)
+        end
+
+        it "does not report it as newly added" do
+          expect(added_status_ids).to be_empty
+          expect(context).not_to be_status_changes
+        end
+      end
+    end
+  end
+
   describe "#tab" do
     it "defaults to the always tab when none was requested" do
       expect(context.tab).to eq("always")

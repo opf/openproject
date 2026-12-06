@@ -598,10 +598,12 @@ RSpec.describe Query,
 
     context "with filters" do
       before do
+        # Building the query creates its project's workflow, which needs the real statuses.
+        query.filters.clear
+
         allow(Status)
           .to receive_messages(all: [valid_status], exists?: true)
 
-        query.filters.clear
         query.add_filter("status_id", "=", values)
 
         query.valid_subset!
