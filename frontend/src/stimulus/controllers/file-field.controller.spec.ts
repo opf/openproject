@@ -174,6 +174,20 @@ describe('File field controller', () => {
     expect(changeListener).toHaveBeenCalledOnce();
   });
 
+  it('keeps all dropped files when the input accepts multiple attachments', async () => {
+    await mount();
+    fileInput().multiple = true;
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file('first.pdf'));
+    dataTransfer.items.add(file('second.pdf'));
+
+    dropBox().dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer }));
+    await ctx.nextFrame();
+
+    expect(Array.from(fileInput().files ?? [], (attachment) => attachment.name)).toEqual(['first.pdf', 'second.pdf']);
+    expect(target('filename').textContent).toEqual('first.pdf, second.pdf');
+  });
+
   describe('restricting dropped files to the accept attribute', () => {
     it('ignores a dropped file that does not match an image/* accept pattern', async () => {
       await mount('image/*');

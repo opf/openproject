@@ -43,6 +43,7 @@ module ::TypesHelper
       type_tab("defaults", edit_variant_defaults_path(project, variant), aspect: TypeVariant::DEFAULTS),
       variants_tab,
       type_tab("form_configuration", edit_variant_form_configuration_path(project, variant), aspect: nil),
+      service_management_tab(project, variant),
       type_tab("workflow", edit_variant_workflow_path(project, variant), aspect: nil),
       type_tab("project_attributes", edit_variant_project_attributes_path(project, variant),
                aspect: TypeVariant::PROJECT_ATTRIBUTES),
@@ -55,6 +56,14 @@ module ::TypesHelper
 
   def type_tab(name, path, aspect:, label: I18n.t("types.edit.#{name}.tab"), **extra)
     { name:, path:, label:, aspect:, **extra }
+  end
+
+  def service_management_tab(project, variant)
+    return unless OpenProject::FeatureDecisions.respond_to?(:service_portal_active?) &&
+                  OpenProject::FeatureDecisions.service_portal_active?
+
+    type_tab("service_management", edit_variant_service_management_path(project, variant),
+             aspect: nil, label: I18n.t("itsm.service_portal.configuration.title"))
   end
 
   def tab_variant
