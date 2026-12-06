@@ -125,7 +125,7 @@ describe('WorkPackageSingleViewBase', () => {
       providers: [
         { provide: SchemaCacheService, useValue: { ensureLoaded } },
         { provide: ApiV3Service, useValue: apiV3Service },
-        { provide: OpTitleService, useValue: { setFirstPart: () => undefined } },
+        { provide: OpTitleService, useValue: { hasFirstPart: () => false, setFirstPart: () => undefined } },
         { provide: States, useValue: {} },
         { provide: I18nService, useValue: { t: () => '' } },
         { provide: KeepTabService, useValue: {} },
