@@ -91,20 +91,23 @@ export class HalResourceService {
   }
 
   private performRequest<T extends HalResource>(method:HTTPSupportedMethods, href:string, config:HTTPClientOptions):Observable<T> {
-    return this.http.request(method, href, config)
-      .pipe(
-        map((response:unknown) => this.createHalResource<T>(response)),
-        catchError((error:unknown) => {
-          // Only a failed request is a HAL error; an error building the
-          // resource from a response is a bug and stays as it is.
-          if (!(error instanceof HttpErrorResponse)) {
-            return throwError(() => error);
-          }
+    return this.requestSource(method, href, config)
+      .pipe(map((response:unknown) => this.createHalResource<T>(response)));
+  }
 
-          whenDebugging(() => console.error(`Failed to ${method} ${href}: ${error.name}`));
-          return this.createErrorObservable(error);
-        }),
-      );
+  private requestSource(method:HTTPSupportedMethods, href:string, config:HTTPClientOptions):Observable<unknown> {
+    return this.http.request(method, href, config).pipe(this.failingAsHalError(method, href));
+  }
+
+  private failingAsHalError<T>(method:HTTPSupportedMethods, href:string) {
+    return catchError<T, Observable<never>>((error:unknown) => {
+      if (!(error instanceof HttpErrorResponse)) {
+        return throwError(() => error);
+      }
+
+      whenDebugging(() => console.error(`Failed to ${method} ${href}: ${error.name}`));
+      return this.createErrorObservable(error);
+    });
   }
 
   /**
@@ -116,14 +119,22 @@ export class HalResourceService {
    * @returns {Promise<HalResource>}
    */
   public get<T extends HalResource>(href:string, params?:HTTPClientParamMap, headers?:HTTPClientHeaders):Observable<T> {
-    const config:HTTPClientOptions = {
+    return this.performRequest('get', href, this.getConfig(params, headers));
+  }
+
+  public getText(href:string, params?:HTTPClientParamMap, headers?:HTTPClientHeaders):Observable<string> {
+    return this.http
+      .get(href, { ...this.getConfig(params, headers), responseType: 'text' })
+      .pipe(this.failingAsHalError('get', href));
+  }
+
+  private getConfig(params?:HTTPClientParamMap, headers?:HTTPClientHeaders):HTTPClientOptions {
+    return {
       headers,
       params: new HttpParams({ encoder: new URLParamsEncoder(), fromObject: params }),
       withCredentials: true,
       responseType: 'json',
     };
-
-    return this.performRequest('get', href, config);
   }
 
   /**
@@ -325,11 +336,19 @@ export class HalResourceService {
   private createErrorObservable(error:HttpErrorResponse):Observable<never> {
     let resource:ErrorResource|null = null;
 
-    const body:unknown = error.error;
+    const body = typeof error.error === 'string' ? this.parsedOrNull(error.error) : error.error as unknown;
     if (typeof body === 'object' && (body as ErrorWithType)?._type) {
-      resource = this.createHalResource<ErrorResource>(error.error);
+      resource = this.createHalResource<ErrorResource>(body);
     }
 
     return throwError(() => new HalError(error, resource));
+  }
+
+  private parsedOrNull(text:string):unknown {
+    try {
+      return JSON.parse(text);
+    } catch {
+      return null;
+    }
   }
 }

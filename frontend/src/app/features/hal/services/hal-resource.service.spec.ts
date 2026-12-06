@@ -31,6 +31,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { firstValueFrom } from 'rxjs';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { OpenprojectHalModule } from 'core-app/features/hal/openproject-hal.module';
+import { ErrorResource } from 'core-app/features/hal/resources/error-resource';
 import { HalError } from './hal-error';
 import { HalResourceService } from './hal-resource.service';
 
@@ -66,5 +67,46 @@ describe('HalResourceService requests', () => {
 
     await expect(request).rejects.not.toBeInstanceOf(HalError);
     await expect(request).rejects.toBeInstanceOf(Error);
+  });
+
+  describe('getText', () => {
+    it('emits the response body as text', async () => {
+      const request = firstValueFrom(service.getText('/api/v3/statuses/1'));
+      http.expectOne('/api/v3/statuses/1').flush('{"_type":"Status","id":1}');
+
+      expect(await request).toBe('{"_type":"Status","id":1}');
+    });
+
+    it('sends the given params', () => {
+      service.getText('/api/v3/statuses', { pageSize: '5' }).subscribe();
+      const request = http.expectOne((candidate) => candidate.url === '/api/v3/statuses');
+
+      expect(request.request.params.get('pageSize')).toBe('5');
+      request.flush('{}');
+    });
+
+    it('turns a failed request into a HAL error carrying the error resource', async () => {
+      const request = firstValueFrom(service.getText('/api/v3/statuses/1'));
+      http.expectOne('/api/v3/statuses/1').flush(
+        '{"_type":"Error","errorIdentifier":"urn:openproject-org:api:v3:errors:InvalidQuery","message":"Invalid"}',
+        { status: 422, statusText: 'Unprocessable Entity' },
+      );
+
+      const error = await request.catch((caught:unknown) => caught);
+
+      expect(error).toBeInstanceOf(HalError);
+      expect((error as HalError).resource).toBeInstanceOf(ErrorResource);
+      expect((error as HalError).resource?.message).toBe('Invalid');
+    });
+
+    it('turns a failed request without a JSON body into a HAL error without a resource', async () => {
+      const request = firstValueFrom(service.getText('/api/v3/statuses/1'));
+      http.expectOne('/api/v3/statuses/1').flush('<html>Bad gateway</html>', { status: 502, statusText: 'Bad Gateway' });
+
+      const error = await request.catch((caught:unknown) => caught);
+
+      expect(error).toBeInstanceOf(HalError);
+      expect((error as HalError).resource).toBeNull();
+    });
   });
 });
