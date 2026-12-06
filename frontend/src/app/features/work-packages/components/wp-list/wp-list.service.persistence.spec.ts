@@ -57,6 +57,8 @@ import { WorkPackageViewIncludeSubprojectsService } from 'core-app/features/work
 import { WorkPackageViewBaselineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-baseline.service';
 import { PaginationService } from 'core-app/shared/components/table-pagination/pagination-service';
 import { ToastService } from 'core-app/shared/components/toaster/toast.service';
+import { WorkPackageListLoader } from 'core-app/features/work-packages/components/wp-list/work-package-list-loader';
+import { WorkPackageListRequest } from 'core-app/features/work-packages/components/wp-list/work-package-list-request';
 import { WorkPackagesListService } from './wp-list.service';
 import { WorkPackagesQueryViewService } from './wp-query-view.service';
 import { WorkPackageStatesInitializationService } from './wp-states-initialization.service';
@@ -117,7 +119,7 @@ describe('WorkPackagesListService captured persistence', () => {
   const postRequest = vi.fn();
   const viewRequest = vi.fn();
   const reloadRequest = vi.fn();
-  const findRequest = vi.fn();
+  const reloadedWith = () => (reloadRequest.mock.calls[0][0] as WorkPackageListRequest).params;
   const loadForm = vi.fn();
   let navigate:ReturnType<typeof vi.spyOn>;
   let changes:unknown[];
@@ -143,12 +145,11 @@ describe('WorkPackagesListService captured persistence', () => {
     reload = new Subject<QueryResource>();
     formReload = new Subject<[QueryFormResource, QueryResource]>();
     formPreparation = new Subject<[QueryFormResource, QueryResource]>();
-    endpointRequest.mockReturnValue({ patch: patchRequest, parameterised: reloadRequest, order: { get: () => Promise.resolve({}) } });
+    endpointRequest.mockReturnValue({ patch: patchRequest, order: { get: () => Promise.resolve({}) } });
     patchRequest.mockReturnValue(patch);
     postRequest.mockReturnValue(post);
     viewRequest.mockReturnValue(view);
     reloadRequest.mockReturnValue(reload);
-    findRequest.mockReturnValue(reload);
     loadForm.mockImplementation((resource:QueryResource) => resource === queryA ? formPreparation : formReload);
     await TestBed.configureTestingModule({
       providers: [
@@ -174,6 +175,7 @@ describe('WorkPackagesListService captured persistence', () => {
         { provide: DayResourceService, useValue: { requireNonWorkingYears$: () => of([]) } },
         { provide: CurrentUserService, useValue: { userId: '1' } },
         { provide: ToastService, useValue: toast },
+        { provide: WorkPackageListLoader, useValue: { load: reloadRequest } },
         { provide: SubmenuService, useValue: menu },
         {
           provide: ApiV3Service,
@@ -181,10 +183,13 @@ describe('WorkPackagesListService captured persistence', () => {
             queries: {
               id: endpointRequest,
               post: postRequest,
-              find: findRequest,
+              default: { path: '/api/v3/queries/default' },
               form: { load: loadForm },
             },
             views: { post: viewRequest },
+            withOptionalProject: (project?:string|null) => ({
+              queries: { default: { path: project ? `/api/v3/projects/${project}/queries/default` : '/api/v3/queries/default' } },
+            }),
             work_packages: { cache: { updateWorkPackage: () => undefined }, requireAll: () => Promise.resolve([]) },
           },
         },
@@ -323,9 +328,9 @@ describe('WorkPackagesListService captured persistence', () => {
     post.next(created);
     view.next({} as IView);
     await persisting;
-    expect(reloadRequest).toHaveBeenCalledWith(expect.objectContaining({ offset: 1, pageSize: 50 }));
-    expect(reloadRequest.mock.calls[0][0]).not.toHaveProperty('pa');
-    expect(reloadRequest.mock.calls[0][0]).not.toHaveProperty('pp');
+    expect(reloadedWith()).toMatchObject({ offset: 1, pageSize: 50 });
+    expect(reloadedWith()).not.toHaveProperty('pa');
+    expect(reloadedWith()).not.toHaveProperty('pp');
   }
 
   it('retains the captured creation page size when settings change before the save returns', async () => {
@@ -337,7 +342,8 @@ describe('WorkPackagesListService captured persistence', () => {
     view.next({} as IView);
     await persisting;
     expect(endpointRequest).toHaveBeenCalledExactlyOnceWith('3');
-    expect(reloadRequest).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ offset: 1, pageSize: 50 }));
+    expect(reloadRequest).toHaveBeenCalledOnce();
+    expect(reloadedWith()).toMatchObject({ offset: 1, pageSize: 50 });
   });
 
   it('abandons create reload after navigation during the query request', async () => {
@@ -406,7 +412,8 @@ describe('WorkPackagesListService captured persistence', () => {
     const persisting = prepared.persist();
     patch.next(queryA);
     await persisting;
-    expect(findRequest).toHaveBeenCalledExactlyOnceWith({ pageSize: 50 }, undefined, '9');
+    expect(reloadRequest).toHaveBeenCalledOnce();
+    expect(reloadRequest.mock.calls[0][0]).toMatchObject({ href: '/api/v3/projects/9/queries/default', params: { pageSize: 50 } });
     expect(changes).toEqual(['1']);
     leave();
     reload.next(loaded);
