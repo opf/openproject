@@ -247,6 +247,25 @@ describe('SchemaCacheService', () => {
     expect(get).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps a forced load\'s response when an older pending load answers first', async () => {
+    const schemaB2 = schema('B2');
+    const earlier = new Subject<SchemaResource>();
+    const forced = new Subject<SchemaResource>();
+    vi.spyOn(halResourceService, 'get')
+      .mockReturnValueOnce(earlier)
+      .mockReturnValueOnce(forced);
+    write(schema('A'));
+    visit();
+
+    void service.ensureLoaded(href);
+    service.requireAndStream(href, true).subscribe();
+    earlier.next(schema('B1'));
+    forced.next(schemaB2);
+    await flush();
+
+    expect(service.state(href).value).toBe(schemaB2);
+  });
+
   it('does not let a load started before a visit satisfy the next visit', async () => {
     const schemaB2 = schema('B2');
     const first = new Subject<SchemaResource>();

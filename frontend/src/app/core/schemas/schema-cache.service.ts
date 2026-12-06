@@ -206,7 +206,11 @@ export class SchemaCacheService extends StateCacheService<SchemaResource> {
     const writes = this.writes.get(href) ?? 0;
     const done = this.load(href).pipe(
       tap((schema:SchemaResource) => {
-        if (generation === this.visitGeneration && writes === (this.writes.get(href) ?? 0)) {
+        if (
+          generation === this.visitGeneration
+          && writes === (this.writes.get(href) ?? 0)
+          && this.loads.get(href)?.done === done
+        ) {
           this.putValue(href, schema);
         }
       }),
