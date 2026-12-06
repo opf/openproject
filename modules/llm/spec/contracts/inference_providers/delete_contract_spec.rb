@@ -27,31 +27,31 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module LlmConnections
-  class DisconnectService
-    def initialize(connection)
-      @connection = connection
-    end
+require "spec_helper"
+require_module_spec_helper
+require "contracts/shared/model_contract_shared_context"
 
-    def call
-      result = OpenProject::Mutex.with_advisory_lock_transaction(connection) do
-        next ServiceResult.failure(result: connection) if connection.reload.configured_from_env?
+RSpec.describe InferenceProviders::DeleteContract, :check_errors_i18n do
+  include_context "ModelContract shared context"
 
-        clear_api_key
-        Setting.llm_features_enabled = false if Setting.llm_features_enabled_writable?
-        ServiceResult.success(result: connection)
-      end
+  let(:provider) { create(:inference_provider) }
+  let(:contract) { described_class.new(provider, current_user) }
 
-      Llm::HealthCheckJob.toggle_cron_job if result.success?
-      result
-    end
+  it_behaves_like "contract is valid for active admins and invalid for regular users"
 
-    private
+  context "when one of its models is in use" do
+    let(:current_user) { build_stubbed(:admin) }
 
-    attr_reader :connection
+    before { create(:semantic_index, llm_model: create(:llm_model, inference_provider: provider)) }
 
-    def clear_api_key
-      connection.update_columns(api_key: nil, env_provisioned_at: nil, env_fingerprint: nil, updated_at: Time.current)
-    end
+    include_examples "contract is invalid", base: :in_use
+  end
+
+  context "when the models of another provider are in use" do
+    let(:current_user) { build_stubbed(:admin) }
+
+    before { create(:llm_feature_binding, llm_model: create(:llm_model)) }
+
+    include_examples "contract is valid"
   end
 end

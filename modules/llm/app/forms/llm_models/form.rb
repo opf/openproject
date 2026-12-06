@@ -34,7 +34,7 @@ module LlmModels
     form do |f|
       # A refresh restores the identifier of a discovered model. Renaming one
       # entered by hand cascades; see LlmModels::UpdateService.
-      if new_record? || (model.manual? && !model.llm_connection.env_named_default?(model))
+      if new_record? || (model.manual? && !LlmConnection.current.env_named_default?(model))
         f.text_field(
           name: :external_id,
           label: LlmModel.human_attribute_name(:external_id),
