@@ -592,7 +592,7 @@ da:
     label_to_do_work_packages: ikke startet
     label_today: I dag
     label_total_amount: 'I alt: %{amount}'
-    label_total_progress: 'Samlet fremdrift: %{percent} %'
+    label_total_progress: 'Samlet fremdrift: %{percent}%'
     label_total_sum: I alt
     label_unwatch: Stop med at følge
     label_unwatch_work_package: Stop med at følge arbejdspakke

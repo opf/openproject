@@ -124,7 +124,7 @@ da:
           model_missing: Modellen %{model} tilbydes ikke længere af forbindelsen.
           no_connection: Der er ikke konfigureret nogen aktiv LLM-forbindelse.
           pgvector_missing: Udvidelsen pgvector er ikke installeret. Installer den, og kør migreringerne igen for at starte indekseringen.
-        progress: "%{percentage} % færdig"
+        progress: "%{percentage}% færdig"
       menu:
         delete: Slet
         locked_while_active: Kan ikke slettes, mens det er aktivt.
