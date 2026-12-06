@@ -154,7 +154,7 @@ gem "ttfunk", "~> 1.7.0" # remove after https://github.com/prawnpdf/prawn/issues
 # prawn implicitly depends on matrix gem no longer in ruby core with 3.1
 gem "matrix", "~> 0.4.3"
 
-gem "mcp", "~> 1.10.0"
+gem "mcp", "~> 1.11.0"
 
 gem "meta-tags", "~> 2.24.0"
 
@@ -239,7 +239,6 @@ gem "opentelemetry-instrumentation-action_pack", require: false
 gem "opentelemetry-instrumentation-action_view", require: false
 gem "opentelemetry-instrumentation-active_job", require: false
 gem "opentelemetry-instrumentation-active_record", require: false
-gem "opentelemetry-instrumentation-active_storage", require: false
 gem "opentelemetry-instrumentation-active_support", require: false
 gem "opentelemetry-instrumentation-aws_sdk", require: false
 gem "opentelemetry-instrumentation-dalli", require: false
@@ -310,7 +309,7 @@ group :test do
   gem "capybara", "~> 3.40.0"
   gem "capybara_accessible_selectors", git: "https://github.com/citizensadvice/capybara_accessible_selectors", tag: "v0.16.0"
   gem "capybara-screenshot", "~> 1.0.17"
-  gem "cuprite", "~> 0.20.1"
+  gem "cuprite", "~> 0.21.0"
   gem "rspec-wait"
   gem "selenium-devtools"
   gem "selenium-webdriver", "~> 4.53"
@@ -402,7 +401,7 @@ end
 
 group :development, :test, :i18n_tasks do
   # i18n-tasks helps find and manage missing and unused translations.
-  gem "i18n-tasks", "~> 1.1.0", require: false
+  gem "i18n-tasks", "~> 1.2.1", require: false
 end
 
 group :danger do
@@ -411,7 +410,7 @@ group :danger do
 end
 
 # API gems
-gem "grape", "~> 4.0.1"
+gem "grape", "~> 4.1.0"
 gem "grape_logging", "~> 3.0.1"
 gem "roar", "~> 1.2.0"
 

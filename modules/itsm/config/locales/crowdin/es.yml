@@ -115,15 +115,37 @@ es:
         received: hemos recibido su solicitud «%{subject}» y la hemos registrado como %{id}.
         reply: Para añadir información a su solicitud, responda a este correo electrónico.
     project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: 'La dirección de correo electrónico de este buzón se utilizará para establecer la cabecera `reply_to` de los correos electrónicos salientes.
+
+            '
+          incoming_email: Correo electrónico entrante
+          incoming_email_description: 'Configure un buzón IMAP como correo electrónico entrante. Tenga en cuenta que OpenProject deja los correos electrónicos no procesables en la bandeja de entrada y es responsabilidad de los administradores del proyecto procesar los correos electrónicos restantes.
+
+            '
+        outgoing_mail_configuration_form_component:
+          outgoing_email: Correo electrónico saliente
+          outgoing_email_description: Configure los detalles de un servidor SMTP como correos electrónicos salientes.
+          sender_email_caption: 'Configure los detalles de un servidor SMTP como correos electrónicos salientes.
+
+            '
+      helpdesk_component:
+        helpdesk_disabled: 'La dirección de correo electrónico de este buzón será visible como la dirección de envío para los correos electrónicos salientes.
+
+          '
+        mail_server_configuration_missing: 'La funcionalidad de mesa de ayuda está deshabilitada para toda la instancia. Póngase en contacto con su administrador del sistema.
+
+          '
+        mailbox_configuration: La configuración de los servidores de correo IMAP y SMTP está incompleta o falta. Póngase en contacto con su administrador del sistema.
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
-      mailbox_configuration: Mailbox configuration
+        description: Configure un buzón IMAP para los correos electrónicos entrantes.
+        edit: Editar configuración de correo entrante
+        title: Correo electrónico entrante
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
+        description: Configure un buzón SMTP para los correos electrónicos salientes.
+        edit: Editar configuración de correo saliente
+        title: Correo electrónico saliente
   label_email_without_subject: "(sin asunto)"
   label_helpdesk: Servicio de asistencia
   label_helpdesk_role: Servicio de asistencia

@@ -30,9 +30,7 @@
 module Admin::Import::Jira
   class RowComponent < OpPrimer::BorderBoxRowComponent
     def name
-      render(Primer::Beta::Link.new(href: admin_import_jira_path(model), font_weight: :bold)) do
-        model.name || model.url
-      end
+      render(Primer::Beta::Link.new(href: admin_import_jira_path(model), font_weight: :bold)) { model.name }
     end
 
     def last_change

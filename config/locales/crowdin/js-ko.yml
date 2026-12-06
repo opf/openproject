@@ -969,6 +969,8 @@ ko:
         addition_label: 비교 기간 내에서 보기에 추가됨
         column_incompatible: 이 열은 기준선 모드에서 변경 사항을 표시하지 않습니다.
         modification_label: 비교 기간 내에서 수정됨
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: 비교 기간 내에서 보기에서 제거됨
       bulk_actions:
         delete: 대량 삭제

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { get, initOpenProjectApi, instancePathOf, instanceUrl, post } from '../../../../lib/services/openProjectApi/client';
+import { get, initOpenProjectApi, instancePathOf, instancePathOfLink, instanceUrl, post } from '../../../../lib/services/openProjectApi/client';
 import { OpenProjectApiError } from '../../../../lib/services/openProjectApi/errors';
 import { calledUrl, mockResponse } from './fetchStubs';
 
@@ -19,6 +19,25 @@ describe('baseUrl', () => {
     expect(instancePathOf('https://example.com/wp/42')).toBe('/wp/42');
     expect(instancePathOf('https://example.com.evil.org/wp/42')).toBeNull();
     expect(instancePathOf('https://other.example.com/wp/42')).toBeNull();
+  });
+});
+
+describe('instancePathOfLink', () => {
+  it('takes the path of an API link once, from under the path the instance is installed at', () => {
+    initOpenProjectApi({ baseUrl: 'https://example.com/openproject' });
+    expect(instancePathOfLink('/openproject/api/v3/statuses')).toBe('/api/v3/statuses');
+    expect(instancePathOfLink('https://example.com/openproject/api/v3/statuses')).toBe('/api/v3/statuses');
+  });
+
+  it('takes the path of an API link of an instance at the root of its host', () => {
+    initOpenProjectApi({ baseUrl: 'https://example.com' });
+    expect(instancePathOfLink('/api/v3/statuses')).toBe('/api/v3/statuses');
+  });
+
+  it('takes no path of a link out of the instance', () => {
+    initOpenProjectApi({ baseUrl: 'https://example.com/openproject' });
+    expect(instancePathOfLink('/api/v3/statuses')).toBeNull();
+    expect(instancePathOfLink('https://other.example.org/openproject/api/v3/statuses')).toBeNull();
   });
 });
 

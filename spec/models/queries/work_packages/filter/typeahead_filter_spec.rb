@@ -454,6 +454,15 @@ RSpec.describe Queries::WorkPackages::Filter::TypeaheadFilter do
         end
       end
 
+      context "when searching for a term matching both a meta status category and a status name" do
+        let(:values) { ["do"] }
+
+        it "returns work packages matching either the category or the status name" do
+          expect(subject).to include(to_do_work_package, closed_work_package)
+          expect(subject).not_to include(in_progress_work_package)
+        end
+      end
+
       context "with different locale", :settings_reset do
         around do |example|
           I18n.with_locale(:de) do
@@ -469,6 +478,18 @@ RSpec.describe Queries::WorkPackages::Filter::TypeaheadFilter do
             expect(subject).not_to include(in_progress_work_package, closed_work_package)
           end
         end
+      end
+    end
+
+    context "when searching for a term containing regular expression metacharacters" do
+      shared_let(:parenthesis_work_package) do
+        create(:work_package, project:, status: to_do_status, subject: "Login (unable to connect")
+      end
+
+      let(:values) { ["(unable"] }
+
+      it "returns work packages with the literal term in the subject" do
+        expect(subject).to contain_exactly(parenthesis_work_package)
       end
     end
 

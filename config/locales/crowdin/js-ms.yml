@@ -969,6 +969,8 @@ ms:
         addition_label: Ditambah ke paparan dalam tempoh masa perbandingan
         column_incompatible: Kolum ini tidak menunjukkan perubahan dalam mod asas.
         modification_label: Diubah suai dalam tempoh masa perbandingan
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Dikeluarkan dari paparan dalam tempoh masa perbandingan
       bulk_actions:
         delete: Pemadaman pukal

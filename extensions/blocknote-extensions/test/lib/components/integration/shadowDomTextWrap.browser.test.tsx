@@ -9,7 +9,7 @@ const proseMirrorWrapRules = (shadowRoot:ShadowRoot) => Array.from(shadowRoot.st
   .filter((rule):rule is CSSStyleRule => rule instanceof CSSStyleRule)
   .filter((rule) => rule.selectorText === '.ProseMirror');
 
-describe('paragraph text wrapping inside a shadow root', () => {
+describe('paragraph text wrapping inside a shadow root', { tags: ['webkit'] }, () => {
   it('wraps an unbreakable word instead of growing the paragraph past the editor', async () => {
     let editor:any;
     const { shadowRoot } = await renderEditorInShadowDom({ onEditor: (createdEditor) => { editor = createdEditor; } });

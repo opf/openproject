@@ -969,6 +969,8 @@ zh-CN:
         addition_label: 在比较时间段内添加到视图
         column_incompatible: 此列在基线模式下不显示更改。
         modification_label: 在比较时间段内修改
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: 在比较时间段内从视图删除
       bulk_actions:
         delete: 批量删除

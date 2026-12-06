@@ -81,6 +81,12 @@ export interface HalResource {
   _links?:{ self?:HalLink; ancestors?:HalLink[]; parent?:HalLink };
 }
 
+export interface HalElement {
+  _type?:string;
+  _links?:Record<string, HalLink | HalLink[] | null | undefined>;
+  [key:string]:unknown;
+}
+
 export interface HalCollection<T> {
   total?:number;
   count?:number;

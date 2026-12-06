@@ -1671,6 +1671,7 @@ sv:
         projects: Projekt
         server_url: Server-URL
       configuration:
+        edit: Edit configuration
         new: Ny konfiguration
         title: Jira-konfiguration
       connection_check:
@@ -1768,7 +1769,6 @@ sv:
         history: Historik
         import_blocked_error: En annan Jira-importkörning pågår eller väntar på granskning. Slutför eller återställ den innan du startar en ny import.
         index:
-          button_edit_configuration: Redigera konfiguration
           button_import_run: Importkörning
           description: Du kan importera olika datauppsättningar vid varje importkörning. Det går att ångra en import direkt efteråt i granskningsläget, men inte efter att den har slutförts.
         jobs:
@@ -1825,6 +1825,7 @@ sv:
           JiraRevertImportJob:
             title: Reverting this Jira import run
         project_identifier_taken: 'Du försöker importera ett projekt med en identifierare som redan används: %{taken_identifier}. Uppdatera projektidentifieraren i Jira och klicka sedan på Försök igen.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: En Jira-importkörning kan inte tas bort medan den körs
         side_panel:
           open_history: Öppna körningshistoriken
@@ -1851,6 +1852,7 @@ sv:
           reverting: Återställer
         step_not_available: Den här åtgärden är inte tillgänglig i importkörningens aktuella tillstånd.
         title: Importkörning
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Avbryt
@@ -4298,6 +4300,7 @@ sv:
   label_delete_project: Ta bort projekt
   label_delete_user: Radera användare
   label_deleted: raderad
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(raderat anpassat fält)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(borttaget alternativ)"

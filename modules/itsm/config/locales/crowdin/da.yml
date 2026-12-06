@@ -115,11 +115,33 @@ da:
         received: Vi har modtaget din henvendelse "%{subject}" og registreret den som %{id}.
         reply: Svar på denne e-mail for at tilføje oplysninger til din henvendelse.
     project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: 'Postkassens e-mailadresse bruges i headeren `reply_to` i udgående e-mails.
+
+            '
+          incoming_email: Indgående e-mail
+          incoming_email_description: 'Konfigurer en IMAP-postkasse til indgående e-mail. Bemærk, at OpenProject lader e-mails, der ikke kan behandles, blive i indbakken, og at det er projektadministratorernes ansvar at behandle de resterende e-mails.
+
+            '
+        outgoing_mail_configuration_form_component:
+          outgoing_email: Udgående e-mail
+          outgoing_email_description: Konfigurer oplysningerne om en SMTP-server til udgående e-mail.
+          sender_email_caption: 'Postkassens e-mailadresse vises som afsenderadresse i udgående e-mails.
+
+            '
+      helpdesk_component:
+        helpdesk_disabled: 'Helpdesk-funktionen er slået fra for hele installationen. Kontakt din systemadministrator.
+
+          '
+        mail_server_configuration_missing: 'Konfigurationen af IMAP- og SMTP-mailservere er ufuldstændig eller mangler. Kontakt din systemadministrator.
+
+          '
+        mailbox_configuration: Konfiguration af postkasser
       incoming_mail_configuration_component:
         description: Konfigurer en IMAP-postkasse til indgående e-mails.
         edit: Rediger konfigurationen af indgående e-mail
         title: Indgående e-mail
-      mailbox_configuration: Konfiguration af postkasser
       outgoing_mail_configuration_component:
         description: Konfigurer en SMTP-postkasse til udgående e-mails.
         edit: Rediger konfigurationen af udgående e-mail

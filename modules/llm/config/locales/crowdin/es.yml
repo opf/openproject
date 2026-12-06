@@ -17,7 +17,7 @@ es:
         llm_features_enabled: Habilitar LLM para esta instancia
       llm_feature_binding:
         feature_key: Función
-        model: Modelo
+        llm_model: Model
         semantic_index: Índice semántico
       llm_model:
         admin_context_window: Ventana de contexto
@@ -26,6 +26,7 @@ es:
         capability_structured_output: Salida estructurada
         capability_vision: Visión
         display_name: Nombre para mostrar
+        embedding_vector_dimensions: Dimensions
         manual: Introducido manualmente
         raw_metadata: Metadatos
         external: Nombre del modelo
@@ -34,7 +35,7 @@ es:
         description: Descripción
         embedding_vector_dimensions: Dimensiones
         llm_feature_bindings: Configuración de funciones
-        model: Modelo
+        llm_model: Model
         state: Estado
         title: Nombre para mostrar
     errors:
@@ -70,8 +71,8 @@ es:
           attributes:
             feature_key:
               not_registered: no pertenece a una función de IA conocida.
-            model_id:
-              not_available: no lo ofrece el servidor LLM configurado.
+            llm_model_id:
+              not_available: is not offered by the configured LLM server.
             semantic_index:
               not_for_chat_feature: solo se aplica a funciones que crean incrustaciones.
         llm_model:
@@ -79,6 +80,7 @@ es:
             base:
               configured_from_env: El entorno configura este modelo como predeterminado, por lo que no se puede eliminar ni renombrar aquí.
               discovered: Solo se pueden eliminar los modelos introducidos manualmente. El servidor LLM gestiona los modelos de los que informa.
+              in_use: "%{model} cannot be removed while it is in use: %{uses}."
             external_id:
               conflicting_capabilities: tiene aserciones de capacidad almacenadas que entran en conflicto con las de este modelo.
         semantic_index:
@@ -86,8 +88,8 @@ es:
             base:
               active: El índice semántico está activo. Active primero otro índice semántico.
               locked_while_indexing: no se puede cambiar mientras se está indexando.
-            model_id:
-              not_offered: no es un modelo de incrustación ofrecido por el servidor LLM configurado.
+            llm_model_id:
+              not_offered: is not an embedding model offered by the configured LLM server.
   admin:
     semantic_indexes:
       activate:
@@ -225,8 +227,9 @@ es:
         success: Se han guardado los modelos predeterminados.
       destroy:
         description: El modelo ya no se ofrecerá a las funciones de IA.
-        description_bound: "%{features} utilizan actualmente este modelo. Esas funciones dejarán de funcionar hasta que se seleccione otro modelo."
         heading: "¿Eliminar %{model}?"
+        in_use: "%{model} cannot be removed while it is in use: %{uses}."
+        in_use_heading: Model in use
         success: Se ha eliminado %{model}.
         title: Eliminar modelo
       edit:
@@ -235,6 +238,8 @@ es:
         context_window: Ventana de contexto
         context_window_caption: Cuántos tokens acepta este modelo. Déjelo en blanco si no lo sabe.
         context_window_known: Déjelo en blanco para usar %{value}, %{source}.
+        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
+        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
         display_name_caption: Un nombre descriptivo opcional que se muestra en lugar del ID del modelo.
         external_id_caption: El nombre del modelo exactamente como lo espera el servidor.
         model_type: Tipo de modelo
@@ -250,6 +255,7 @@ es:
         blank_description: El servidor no ha devuelto ningún modelo. Actualice la lista una vez que el servidor sea accesible o añada uno manualmente.
         blank_title: No hay modelos disponibles
         context_window: Ventana de contexto
+        dimensions: Dimensions
         filter_label: Filtrar modelos
         identifier: Modelo
         kind: Tipo
@@ -270,6 +276,8 @@ es:
         success: Se ha actualizado la lista de modelos.
       update:
         success: Se ha actualizado %{model}.
+      uses:
+        semantic_index: Semantic index "%{title}"
   attributes:
     semantic_similarity: Similitud
   label_search_by_meaning: Buscar por significado

@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef } from 'react';
-import { MAX_SEARCH_RESULTS, useWorkPackageSearch } from '../../hooks/useWorkPackageSearch';
+import { useWorkPackageSearch } from '../../hooks/useWorkPackageSearch';
 import { createHashWpMenuComponent } from './HashWpMenu';
 import { isHashWpQuery } from './types';
 import { canOpenHashMenu, hashTargetFor } from './hashTrigger';
@@ -60,7 +60,7 @@ export function useHashWpMenu(editor:AnyEditor) {
       await cacheColors();
 
       try {
-        const results = (await search(query)).slice(0, MAX_SEARCH_RESULTS);
+        const results = await search(query);
 
         if (latestQueryRef.current !== query) return [];
         searchStateRef.current = { query, results, error: null };

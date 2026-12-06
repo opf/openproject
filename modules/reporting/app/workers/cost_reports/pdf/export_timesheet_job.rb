@@ -27,8 +27,6 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "active_storage/filename"
-
 class CostReports::PDF::ExportTimesheetJob < Exports::ExportJob
   self.model = ::CostReport
 

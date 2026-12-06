@@ -581,9 +581,9 @@ de:
     label_show_in_menu: Ansicht im Seitenmenü anzeigen
     label_sort_by: Sortieren nach
     label_sort_higher: Nach oben verschieben
-    label_sort_highest: Nach oben verschieben
+    label_sort_highest: Nach ganz oben verschieben
     label_sort_lower: Nach unten verschieben
-    label_sort_lowest: Nach unten verschieben
+    label_sort_lowest: Nach ganz unten verschieben
     label_sorted_by: sortiert nach
     label_sorting: Sortierung
     label_spent_time: Aufgewendete Zeit
@@ -980,6 +980,8 @@ de:
         addition_label: Innerhalb des Vergleichszeitraums zur Ansicht hinzugefügt
         column_incompatible: Diese Spalte zeigt keine Änderungen im Basislinien-Modus.
         modification_label: Innerhalb des Vergleichszeitraums geändert
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Innerhalb des Vergleichszeitraums aus der Ansicht entfernt
       bulk_actions:
         delete: Arbeitspakete löschen
