@@ -1158,6 +1158,34 @@ describe('Sortable lists item controller', () => {
       expect(fixture.querySelector('[id^="sortable-lists-drag-handle-instructions"]')).toBeNull();
     });
 
+    it('binds a handle that a render without a morph put in place of the registered one', async () => {
+      const { row, article } = renderBacklogsRow();
+      await ctx.nextFrame();
+      vi.mocked(draggable).mockClear();
+
+      const replacement = document.createElement('div');
+      replacement.setAttribute('data-sortable-lists--item-target', 'handle');
+      article.replaceWith(replacement);
+      await ctx.nextFrame();
+
+      expect(vi.mocked(draggable)).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({
+        element: row,
+        dragHandle: replacement,
+      }));
+    });
+
+    it('keeps its registration when a morph reorders the handle within the row', async () => {
+      const { row, article } = renderBacklogsRow();
+      row.appendChild(document.createElement('span'));
+      await ctx.nextFrame();
+      vi.mocked(draggable).mockClear();
+
+      row.appendChild(article);
+      await ctx.nextFrame();
+
+      expect(vi.mocked(draggable)).not.toHaveBeenCalled();
+    });
+
     it('does not intercept keyboard events on the card handle', async () => {
       const { row, article } = renderBacklogsRow();
       const event = new KeyboardEvent('keydown', {
