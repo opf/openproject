@@ -38,6 +38,8 @@ import { ToastService } from 'core-app/shared/components/toaster/toast.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { firstValueFrom, Observable, of, lastValueFrom } from 'rxjs';
 import { input } from '@openproject/reactivestates';
+import { WorkPackageListLoader } from 'core-app/features/work-packages/components/wp-list/work-package-list-loader';
+import { WorkPackageListRequest } from 'core-app/features/work-packages/components/wp-list/work-package-list-request';
 import { catchError, first, mergeMap, share, switchMap, take, map, tap } from 'rxjs/operators';
 import {
   WorkPackageViewPaginationService,
@@ -45,8 +47,6 @@ import {
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { CurrentUserService } from 'core-app/core/current-user/current-user.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
-import { ApiV3QueriesPaths } from 'core-app/core/apiv3/endpoints/queries/apiv3-queries-paths';
-import { ApiV3QueryPaths, default_excludes } from 'core-app/core/apiv3/endpoints/queries/apiv3-query-paths';
 import { PaginationService } from 'core-app/shared/components/table-pagination/pagination-service';
 import { ErrorResource } from 'core-app/features/hal/resources/error-resource';
 import { QueryFormResource } from 'core-app/features/hal/resources/query-form-resource';
@@ -83,6 +83,7 @@ export class WorkPackagesListService {
   protected wpListInvalidQueryService = inject(WorkPackagesListInvalidQueryService);
   protected wpQueryView = inject(WorkPackagesQueryViewService);
   protected submenuService = inject(SubmenuService);
+  private readonly listLoader = inject(WorkPackageListLoader);
 
   protected readonly currentUser = inject(CurrentUserService);
 
@@ -122,20 +123,10 @@ export class WorkPackagesListService {
   private streamQueryRequest(queryParams:{ query_id?:string|null, query_props?:string|null }, projectIdentifier?:string):Observable<QueryResource> {
     const decodedProps = this.getCurrentQueryProps(queryParams);
     const queryData = this.UrlParamsHelper.buildV3GetQueryFromJsonParams(decodedProps);
-    const stream = this
-      .apiV3Service
-      .queries
-      .find(
-        {...queryData, exclude: default_excludes.join(',')},
-        queryParams.query_id, projectIdentifier
-      );
+    const request = WorkPackageListRequest.for(this.apiV3Service, queryData, queryParams.query_id, projectIdentifier);
 
-    return stream.pipe(
-      catchError((error:ErrorResource) => {
-        // Load a default query
-        const queryProps = this.UrlParamsHelper.buildV3GetQueryFromJsonParams(decodedProps);
-        return this.recoverFaultyQuery(error, queryProps, queryParams.query_id, projectIdentifier);
-      }),
+    return this.listLoader.load(request).pipe(
+      catchError((error:ErrorResource) => this.recoverFaultyQuery(error, queryData, queryParams.query_id, projectIdentifier)),
     );
   }
 
@@ -221,15 +212,7 @@ export class WorkPackagesListService {
   public loadQueryFromExisting(query:QueryResource, additionalParams:object, projectIdentifier?:string):Observable<QueryResource> {
     const params = this.UrlParamsHelper.buildV3GetQueryFromQueryResource(query, additionalParams);
 
-    let path:ApiV3QueriesPaths|ApiV3QueryPaths;
-
-    if (query.id) {
-      path = this.apiV3Service.queries.id(query.id);
-    } else {
-      path = this.apiV3Service.withOptionalProject(projectIdentifier).queries;
-    }
-
-    return path.parameterised(params);
+    return this.listLoader.load(WorkPackageListRequest.for(this.apiV3Service, params, query.id, projectIdentifier));
   }
 
   /**
@@ -341,6 +324,7 @@ export class WorkPackagesListService {
     isCurrent:(expectedQuery?:QueryResource) => boolean,
   ):Promise<PreparedQuerySave> {
     const api = this.apiV3Service;
+    const listLoader = this.listLoader;
     const wasPersisted = isPersistedResource(query);
     const endpoint = wasPersisted ? api.queries.id(query) : undefined;
     const viewType = wasPersisted ? undefined : this.wpQueryView.viewType;
@@ -378,7 +362,9 @@ export class WorkPackagesListService {
         window.location.href = href;
         return;
       }
-      const fallback = await firstValueFrom(api.queries.find({ pageSize: pagination.pageSize }, undefined, projectIdentifier));
+      const fallback = await firstValueFrom(
+        listLoader.load(WorkPackageListRequest.for(api, { pageSize: pagination.pageSize }, undefined, projectIdentifier)),
+      );
       if (!isCurrent()) return;
       const [fallbackForm] = await firstValueFrom(api.queries.form.load(fallback));
       if (!isCurrent()) return;
