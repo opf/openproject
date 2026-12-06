@@ -175,6 +175,23 @@ RSpec.describe "Admin work package custom field projects", :skip_csrf, type: :ra
       end
     end
 
+    context "with a custom field without a list of values" do
+      let(:custom_field) { create(:boolean_wp_custom_field, types: [feature]) }
+
+      it "does not show the projects tab" do
+        get edit_admin_settings_work_package_custom_field_path(custom_field)
+
+        expect(response).to have_http_status(:ok)
+        expect(page).to have_no_link(I18n.t(:label_project_plural), href: projects_path)
+      end
+
+      it "does not find the projects" do
+        get projects_path
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
     context "with only additional project values allowed" do
       let(:custom_field) do
         create(:list_wp_custom_field, types: [feature], possible_values: %w[A B], allow_additional_project_values: true)

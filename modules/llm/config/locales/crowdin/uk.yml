@@ -17,7 +17,7 @@ uk:
         llm_features_enabled: Увімкнути LLM для цього екземпляра
       llm_feature_binding:
         feature_key: Характеристика
-        model: Модель
+        llm_model: Model
         semantic_index: Семантичний індекс
       llm_model:
         admin_context_window: Контекстне вікно
@@ -26,6 +26,7 @@ uk:
         capability_structured_output: Структурований вивід
         capability_vision: Розпізнавання зображень
         display_name: Коротке ім’я
+        embedding_vector_dimensions: Dimensions
         manual: Введено вручну
         raw_metadata: Метадані
         external: Назва моделі
@@ -34,7 +35,7 @@ uk:
         description: Опис
         embedding_vector_dimensions: Розмірність
         llm_feature_bindings: Налаштування функцій
-        model: Модель
+        llm_model: Model
         state: Стан
         title: Коротке ім’я
     errors:
@@ -70,8 +71,8 @@ uk:
           attributes:
             feature_key:
               not_registered: не відповідає жодній відомій функції ШІ.
-            model_id:
-              not_available: недоступна на налаштованому сервері LLM.
+            llm_model_id:
+              not_available: is not offered by the configured LLM server.
             semantic_index:
               not_for_chat_feature: застосовується лише до функцій, що створюють векторні представлення.
         llm_model:
@@ -79,6 +80,7 @@ uk:
             base:
               configured_from_env: Цю модель задано в середовищі як типову, тому тут її не можна видалити чи перейменувати.
               discovered: Видаляти можна лише моделі, введені вручну. Моделями, про які повідомляє сервер LLM, керує сам сервер.
+              in_use: "%{model} cannot be removed while it is in use: %{uses}."
             external_id:
               conflicting_capabilities: має збережені відомості про підтримувані можливості, що суперечать відомостям про можливості цієї моделі.
         semantic_index:
@@ -86,8 +88,8 @@ uk:
             base:
               active: Цей семантичний індекс активний. Спочатку активуйте інший семантичний індекс.
               locked_while_indexing: Не можна змінити під час індексування.
-            model_id:
-              not_offered: не є моделлю векторних представлень, доступною на налаштованому сервері LLM.
+            llm_model_id:
+              not_offered: is not an embedding model offered by the configured LLM server.
   admin:
     semantic_indexes:
       activate:
@@ -227,8 +229,9 @@ uk:
         success: Типові моделі збережено.
       destroy:
         description: Модель більше не буде доступна для функцій ШІ.
-        description_bound: 'Зараз цю модель використовують такі функції: %{features}. Вони перестануть працювати, доки не буде вибрано іншу модель.'
         heading: Видалити %{model}?
+        in_use: "%{model} cannot be removed while it is in use: %{uses}."
+        in_use_heading: Model in use
         success: Модель %{model} видалено.
         title: Видалити модель
       edit:
@@ -237,6 +240,8 @@ uk:
         context_window: Контекстне вікно
         context_window_caption: Кількість токенів, яку може прийняти модель. Якщо вона невідома, залиште поле порожнім.
         context_window_known: Залиште поле порожнім, щоб використовувати %{value}, %{source}.
+        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
+        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
         display_name_caption: Необов’язкова зрозуміла назва, що відображається замість ідентифікатора моделі.
         external_id_caption: Введіть назву моделі саме в тому вигляді, у якому її приймає сервер.
         model_type: Тип моделі
@@ -252,6 +257,7 @@ uk:
         blank_description: Сервер не повідомив про жодну модель. Оновіть список, щойно сервер стане доступним, або додайте модель вручну.
         blank_title: Немає доступних моделей
         context_window: Контекстне вікно
+        dimensions: Dimensions
         filter_label: Фільтрувати моделі
         identifier: Модель
         kind: Тип
@@ -272,6 +278,8 @@ uk:
         success: Список моделей оновлено.
       update:
         success: Модель %{model} оновлено.
+      uses:
+        semantic_index: Semantic index "%{title}"
   attributes:
     semantic_similarity: Подібність
   label_search_by_meaning: Шукати за змістом

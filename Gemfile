@@ -69,7 +69,7 @@ gem "awesome_nested_set", "~> 3.9.0"
 gem "closure_tree", "~> 9.8.0"
 gem "rubytree", "~> 2.2.2"
 
-gem "addressable", "~> 2.9.2"
+gem "addressable", "~> 2.10.0"
 
 # Remove whitespace from model input
 gem "auto_strip_attributes", "~> 3.0"
@@ -137,7 +137,7 @@ gem "browser", "~> 6.2.0"
 gem "okcomputer", "~> 1.20.0"
 
 # Lograge to provide sane and non-verbose logging
-gem "lograge", "~> 0.15.1"
+gem "lograge", "~> 0.16.0"
 
 # Structured warnings to selectively disable them in production
 gem "structured_warnings", "~> 0.5.0"
@@ -154,7 +154,7 @@ gem "ttfunk", "~> 1.7.0" # remove after https://github.com/prawnpdf/prawn/issues
 # prawn implicitly depends on matrix gem no longer in ruby core with 3.1
 gem "matrix", "~> 0.4.3"
 
-gem "mcp", "~> 1.9.0"
+gem "mcp", "~> 1.11.0"
 
 gem "meta-tags", "~> 2.24.0"
 
@@ -199,7 +199,7 @@ gem "web-push", "~> 3.1"
 
 gem "aws-sdk-core", "~> 3.269"
 # File upload via fog + screenshots on travis
-gem "aws-sdk-s3", "~> 1.243"
+gem "aws-sdk-s3", "~> 1.244"
 
 gem "openproject-token", "~> 8.17.0"
 
@@ -239,7 +239,6 @@ gem "opentelemetry-instrumentation-action_pack", require: false
 gem "opentelemetry-instrumentation-action_view", require: false
 gem "opentelemetry-instrumentation-active_job", require: false
 gem "opentelemetry-instrumentation-active_record", require: false
-gem "opentelemetry-instrumentation-active_storage", require: false
 gem "opentelemetry-instrumentation-active_support", require: false
 gem "opentelemetry-instrumentation-aws_sdk", require: false
 gem "opentelemetry-instrumentation-dalli", require: false
@@ -260,7 +259,7 @@ gem "openproject-primer_view_components", "~> 0.97.0"
 gem "view_component", "~> 4.25.0"
 
 # Lookbook
-gem "lookbook", "2.3.15"
+gem "lookbook", "2.3.17"
 
 gem "inline_svg", "~> 1.10.0"
 
@@ -286,7 +285,7 @@ group :test do
   gem "rspec", "~> 3.13.2"
   gem "simplecov", "~> 1.3.2", require: false
   # also add to development group, so 'spec' rake task gets loaded
-  gem "rspec-rails", "~> 8.0.4", group: :development
+  gem "rspec-rails", "~> 8.1.0", group: :development
 
   # Retry failures within the same environment
   gem "retriable", "~> 4.2.0"
@@ -310,10 +309,10 @@ group :test do
   gem "capybara", "~> 3.40.0"
   gem "capybara_accessible_selectors", git: "https://github.com/citizensadvice/capybara_accessible_selectors", tag: "v0.16.0"
   gem "capybara-screenshot", "~> 1.0.17"
-  gem "cuprite", "~> 0.19.0"
+  gem "cuprite", "~> 0.21.0"
   gem "rspec-wait"
   gem "selenium-devtools"
-  gem "selenium-webdriver", "~> 4.52"
+  gem "selenium-webdriver", "~> 4.53"
 
   gem "fuubar", "~> 2.5.0", require: false
   gem "timecop", "~> 0.9.0"
@@ -402,16 +401,16 @@ end
 
 group :development, :test, :i18n_tasks do
   # i18n-tasks helps find and manage missing and unused translations.
-  gem "i18n-tasks", "~> 1.1.0", require: false
+  gem "i18n-tasks", "~> 1.2.1", require: false
 end
 
 group :danger do
   gem "danger", "~> 9.6.1", require: false
-  gem "git", "~> 5.7.1", require: false
+  gem "git", "~> 6.0.0", require: false
 end
 
 # API gems
-gem "grape", "~> 4.0.1"
+gem "grape", "~> 4.1.0"
 gem "grape_logging", "~> 3.0.1"
 gem "roar", "~> 1.2.0"
 

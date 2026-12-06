@@ -128,7 +128,9 @@ RSpec.describe "authorization for BCF api",
 
     logout
 
-    page.driver.basic_authorize("foo", "bar")
+    page.driver.browser.network.authorize(user: "foo", password: "bar") do |request, _index, _total|
+      request.continue
+    end
 
     # While not being logged in and without a token, the api cannot be accessed
     visit("/api/bcf/2.1/projects/#{project.id}")

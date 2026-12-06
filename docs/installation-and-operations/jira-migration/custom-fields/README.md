@@ -11,8 +11,9 @@ The Jira Migrator automatically detects custom fields that are actually used in 
 creates matching OpenProject custom fields for them. 
 Fields that exist in Jira but contain no values in any imported issue are ignored.
 
-All newly created custom fields are placed in a **Jira import** group in the work package form configuration and 
-are not assigned to any existing project by default.
+All newly created custom fields are placed in a **Jira import** group in the form of the imported project's own 
+variant of the type (see [Issue type](../field-mapping/) in the field mapping). The type's default stays unchanged, 
+so the fields do not appear in other projects using the same type.
 
 ## Supported field types
 
@@ -49,7 +50,7 @@ Jira custom field types not listed above are skipped. This includes, but is not 
 
 If a field is skipped, its values are not imported and no OpenProject custom field is created for it.
 
-The Jira Story Points field is a regular Number field and is imported as a Float custom field named "Story Points", like any Number field with values on the imported issues. Its values do not go into OpenProject's own story points, so backlogs and burndown charts show no story points. See [Agile data that is currently not migrated](../field-mapping/#agile-data-that-is-currently-not-migrated).
+The Jira Story Points field is a regular Number field and is imported as a Float custom field named "Story Points", like any Number field with values on the imported issues. Its values do not go into OpenProject's own story points, so backlogs and burndown charts show no story points. See [Agile data that is currently not migrated](../sprints-and-agile-data/#agile-data-that-is-currently-not-migrated).
 
 ## Field type details and edge cases
 

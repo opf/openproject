@@ -1671,6 +1671,7 @@ hy:
         projects: Նախագծեր
         server_url: Սերվերի URL
       configuration:
+        edit: Edit configuration
         new: Նոր կազմաձևում
         title: Jira-ի կազմաձևում
       connection_check:
@@ -1768,7 +1769,6 @@ hy:
         history: Պատմություն
         import_blocked_error: Jira-ի մեկ այլ ներմուծման գործարկում ընթացքի մեջ է կամ սպասում է վերանայման։ Խնդրում ենք ավարտել կամ հետ շրջել այն՝ նախքան նոր ներմուծում սկսելը։
         index:
-          button_edit_configuration: Խմբագրել կազմաձևումը
           button_import_run: Ներմուծման գործարկում
           description: Դուք կարող եք յուրաքանչյուր ներմուծման գործարկման ընթացքում ներմուծել տվյալների տարբեր հավաքածուներ։ Ներմուծման գործարկումը հնարավոր է հետարկել անմիջապես դրանից հետո՝ վերանայման ռեժիմում, սակայն ոչ վերջնականացումից հետո։
         jobs:
@@ -1825,6 +1825,7 @@ hy:
           JiraRevertImportJob:
             title: Reverting this Jira import run
         project_identifier_taken: Դուք փորձում եք ներմուծել նախագիծ, որի նույնացուցիչն արդեն օգտագործվում է՝ %{taken_identifier}։ Խնդրում ենք թարմացնել նախագծի նույնացուցիչը Jira-ում, ապա սեղմել Կրկին փորձել կոճակը։
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Jira-ի ներմուծման գործարկումը հնարավոր չէ հեռացնել, քանի դեռ այն ընթացքի մեջ է
         side_panel:
           open_history: Բացել գործարկումների պատմությունը
@@ -1851,6 +1852,7 @@ hy:
           reverting: Հետարկվում է
         step_not_available: This action is not available for the current state of the import run.
         title: Ներմուծման գործարկում
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Abort
@@ -4296,6 +4298,7 @@ hy:
   label_delete_project: Ջնջել նախագիծը
   label_delete_user: Ջնջել օգտատիրոջը
   label_deleted: ջնջված
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(ջնջված հատուկ դաշտ)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(ջնջված ընտրանք)"

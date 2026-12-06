@@ -978,6 +978,8 @@
         addition_label: Lagt til for visning i tidsperioden for sammenligning
         column_incompatible: Denne kolonnen viser ikke endringer i baseline modus.
         modification_label: Endret i perioden for sammenligning
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Fjernet fra visning i tidsperioden for sammenligning
       bulk_actions:
         delete: Bulk slette

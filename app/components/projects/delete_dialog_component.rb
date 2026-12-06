@@ -44,8 +44,8 @@ module Projects
 
     def id = "delete-project-dialog"
 
-    def render_subproject_list(**options)
-      content_tag(:ul, options) do
+    def render_subproject_list(**)
+      content_tag(:ul, class: "pl-4", **) do
         safe_join(
           subprojects.map do |subproject|
             content_tag(:li, subproject.name)

@@ -33,13 +33,27 @@ module ITSM
     class HelpdeskComponent < ApplicationComponent
       include OpPrimer::ComponentHelpers
 
-      attr_reader :wizard
-
       alias_method :project, :model
 
-      def initialize(model, wizard:)
+      options wizard: nil,
+              wizard_step: nil
+
+      def initialize(*, **)
         super
-        @wizard = wizard
+
+        raise ArgumentError, "wizard is required" if wizard.nil?
+      end
+
+      def show_configuration?
+        !(helpdesk_disabled? || mail_server_configuration_missing?)
+      end
+
+      def helpdesk_disabled?
+        !Setting.helpdesk_enabled?
+      end
+
+      def mail_server_configuration_missing?
+        MailServer.imap.none? || MailServer.smtp.none?
       end
     end
   end

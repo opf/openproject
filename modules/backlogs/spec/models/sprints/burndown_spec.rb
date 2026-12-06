@@ -54,12 +54,13 @@ RSpec.describe Sprints::Burndown do
   let(:sprint_start) { at_hour(first_monday, 9) }
   let(:now) { at_hour(first_wednesday, 12) }
 
+  let(:sprint_status) { :active }
   let(:started_at) { sprint_start }
   let(:completed_at) { nil }
   let(:finish_date) { second_friday }
 
   let(:sprint) do
-    create(:sprint, project:, start_date: first_monday, finish_date:, started_at:, completed_at:)
+    create(:sprint, sprint_status, project:, start_date: first_monday, finish_date:, started_at:, completed_at:)
   end
 
   current_user { create(:user, member_with_roles: { project => role }) }
@@ -128,6 +129,7 @@ RSpec.describe Sprints::Burndown do
     end
 
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { at_hour(first_monday - 7.days, 12) }
 
@@ -221,6 +223,7 @@ RSpec.describe Sprints::Burndown do
     end
 
     context "when the sprint was completed before its planned finish date" do
+      let(:sprint_status) { :completed }
       let(:completed_at) { at_hour(first_thursday, 17) }
 
       it "stops where the sprint did, short of zero" do
@@ -288,7 +291,7 @@ RSpec.describe Sprints::Burndown do
     context "with a sprint spanning only non-working days" do
       let(:now) { at_hour(saturday, 12) }
       let(:sprint) do
-        create(:sprint, project:, start_date: saturday, finish_date: saturday, started_at: at_hour(saturday, 0))
+        create(:sprint, :active, project:, start_date: saturday, finish_date: saturday, started_at: at_hour(saturday, 0))
       end
 
       it "declines nowhere rather than dividing by zero" do
@@ -297,6 +300,7 @@ RSpec.describe Sprints::Burndown do
     end
 
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { at_hour(first_monday - 7.days, 12) }
 
@@ -328,12 +332,14 @@ RSpec.describe Sprints::Burndown do
     end
 
     context "when the sprint has not started" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
 
       it { expect(burndown.projection).to be_empty }
     end
 
     context "when the sprint has been completed" do
+      let(:sprint_status) { :completed }
       let(:completed_at) { at_hour(first_tuesday, 17) }
 
       it { expect(burndown.projection).to be_empty }
@@ -408,6 +414,7 @@ RSpec.describe Sprints::Burndown do
     end
 
     context "when the sprint has not started yet" do
+      let(:sprint_status) { :in_planning }
       let(:started_at) { nil }
       let(:now) { at_hour(first_monday - 7.days, 12) }
 
@@ -455,6 +462,7 @@ RSpec.describe Sprints::Burndown do
     end
 
     context "when the sprint was completed before the weekend it was planned across" do
+      let(:sprint_status) { :completed }
       let(:completed_at) { at_hour(first_thursday, 17) }
 
       it "paints no band past where the chart closes" do

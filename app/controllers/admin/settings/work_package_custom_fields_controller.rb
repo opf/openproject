@@ -36,6 +36,7 @@ module Admin
 
       # Redeclaring :find_custom_field by name would drop the base controller's callback for its own actions.
       before_action(only: %i[projects forms types_and_variants]) { find_custom_field }
+      before_action :require_project_specific_values_support, only: :projects
 
       def index
         super
@@ -81,6 +82,10 @@ module Admin
       end
 
       protected
+
+      def require_project_specific_values_support
+        render_404 unless @custom_field.project_specific_values_supported?
+      end
 
       def projects_query
         ParamsToQueryService

@@ -1671,6 +1671,7 @@ ca:
         projects: Projectes
         server_url: URL del servidor
       configuration:
+        edit: Edit configuration
         new: Configuració nova
         title: Configuració de Jira
       connection_check:
@@ -1768,7 +1769,6 @@ ca:
         history: Historial
         import_blocked_error: Hi ha una altra execució d'importació de Jira en curs o pendent de revisió. Completeu-la o reverteu-la abans d'iniciar una importació nova.
         index:
-          button_edit_configuration: Edita la configuració
           button_import_run: Execució d'importació
           description: Podeu importar conjunts de dades diferents a cada execució d'importació. Es pot desfer una execució d'importació just després, en el mode de revisió, però no un cop finalitzada.
         jobs:
@@ -1825,6 +1825,7 @@ ca:
           JiraRevertImportJob:
             title: S'està revertint aquesta execució de la importació de Jira
         project_identifier_taken: 'Esteu intentant importar un projecte amb un identificador que ja s''utilitza: %{taken_identifier}. Actualitzeu l''identificador del projecte a Jira i feu clic a «Torna-ho a provar».'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: No es pot eliminar una execució d'importació de Jira mentre s'està executant
         side_panel:
           open_history: Obre l'historial d'execucions
@@ -1851,6 +1852,7 @@ ca:
           reverting: S'està revertint
         step_not_available: Aquesta acció no està disponible en l'estat actual de l'execució de la importació.
         title: Execució d'importació
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Traça de l'aplicació
           button_abort: Interromp
@@ -4296,6 +4298,7 @@ ca:
   label_delete_project: Eliminar projecte
   label_delete_user: Eliminar usuari
   label_deleted: suprimit
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(camp personalitzat suprimit)"
   label_deleted_custom_item: "(valor suprimit)"
   label_deleted_custom_option: "(opció eliminada)"

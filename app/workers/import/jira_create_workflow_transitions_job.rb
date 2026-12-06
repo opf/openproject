@@ -48,12 +48,11 @@ module Import
 
     private
 
-    # TODO: needs to be adjusted in JIM-336 to operate on the variant
     def workflows_of_imported_types(jira_import_id)
-      type_ids = JiraOpenProjectReference
-                   .where(jira_import_id:, op_entity_class: Type.name)
-                   .select("op_entity_id::bigint")
-      Workflow.where(id: TypeVariant.default_variant.where(type_id: type_ids).select(:workflow_id))
+      workflow_ids = JiraOpenProjectReference
+        .where(jira_import_id:, op_entity_class: Workflow.name, uses_existing: false)
+        .select("op_entity_id::bigint")
+      Workflow.where(id: workflow_ids)
     end
   end
 end

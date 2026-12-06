@@ -17,7 +17,7 @@ ca:
         llm_features_enabled: Activa els LLM per a aquesta instància
       llm_feature_binding:
         feature_key: Funcionalitat
-        model: Model
+        llm_model: Model
         semantic_index: Índex semàntic
       llm_model:
         admin_context_window: Finestra de context
@@ -26,6 +26,7 @@ ca:
         capability_structured_output: Sortida estructurada
         capability_vision: Visió
         display_name: Nom visible
+        embedding_vector_dimensions: Dimensions
         manual: Introduït manualment
         raw_metadata: Metadades
         external: Nom del model
@@ -34,7 +35,7 @@ ca:
         description: Descripció
         embedding_vector_dimensions: Dimensions
         llm_feature_bindings: Configuració de funcionalitats
-        model: Model
+        llm_model: Model
         state: Estat
         title: Nom visible
     errors:
@@ -70,8 +71,8 @@ ca:
           attributes:
             feature_key:
               not_registered: no pertany a cap funcionalitat d'IA coneguda.
-            model_id:
-              not_available: no l'ofereix el servidor LLM configurat.
+            llm_model_id:
+              not_available: is not offered by the configured LLM server.
             semantic_index:
               not_for_chat_feature: només s'aplica a les funcionalitats que creen incrustacions.
         llm_model:
@@ -79,6 +80,7 @@ ca:
             base:
               configured_from_env: L'entorn configura aquest model com a model per defecte, de manera que no es pot eliminar ni canviar-ne el nom aquí.
               discovered: Només es poden eliminar els models introduïts manualment. El servidor LLM gestiona els models que comunica.
+              in_use: "%{model} cannot be removed while it is in use: %{uses}."
             external_id:
               conflicting_capabilities: té desades declaracions de capacitats que entren en conflicte amb les d'aquest model.
         semantic_index:
@@ -86,8 +88,8 @@ ca:
             base:
               active: L'índex semàntic està actiu. Primer activeu un altre índex semàntic.
               locked_while_indexing: no es pot canviar mentre s'està indexant.
-            model_id:
-              not_offered: no és un model d'incrustació que ofereixi el servidor LLM configurat.
+            llm_model_id:
+              not_offered: is not an embedding model offered by the configured LLM server.
   admin:
     semantic_indexes:
       activate:
@@ -225,8 +227,9 @@ ca:
         success: S'han desat els models per defecte.
       destroy:
         description: El model deixarà d'oferir-se a les funcionalitats d'IA.
-        description_bound: Actualment, aquest model el fan servir %{features}. Aquestes funcionalitats deixaran de funcionar fins que se seleccioni un altre model.
         heading: Voleu eliminar %{model}?
+        in_use: "%{model} cannot be removed while it is in use: %{uses}."
+        in_use_heading: Model in use
         success: S'ha eliminat %{model}.
         title: Elimina el model
       edit:
@@ -235,6 +238,8 @@ ca:
         context_window: Finestra de context
         context_window_caption: Quants tokens accepta aquest model. Deixeu-ho en blanc si no ho sabeu.
         context_window_known: Deixeu-ho en blanc per fer servir %{value}, %{source}.
+        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
+        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
         display_name_caption: Un nom descriptiu opcional que es mostra en lloc de l'ID del model.
         external_id_caption: El nom del model exactament com l'espera el servidor.
         model_type: Tipus de model
@@ -250,6 +255,7 @@ ca:
         blank_description: El servidor no ha informat de cap model. Actualitzeu la llista quan el servidor sigui accessible, o afegiu-ne un manualment.
         blank_title: No hi ha cap model disponible
         context_window: Finestra de context
+        dimensions: Dimensions
         filter_label: Filtra els models
         identifier: Model
         kind: Tipus
@@ -270,6 +276,8 @@ ca:
         success: S'ha actualitzat la llista de models.
       update:
         success: S'ha actualitzat %{model}.
+      uses:
+        semantic_index: Semantic index "%{title}"
   attributes:
     semantic_similarity: Similitud
   label_search_by_meaning: Cerca per significat
