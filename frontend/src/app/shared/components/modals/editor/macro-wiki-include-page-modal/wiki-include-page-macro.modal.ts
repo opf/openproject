@@ -52,7 +52,6 @@ export class WikiIncludePageMacroModalComponent extends OpModalComponent impleme
     page: this.I18n.t('js.editor.macro.wiki_page_include.page'),
     button_save: this.I18n.t('js.button_save'),
     button_cancel: this.I18n.t('js.button_cancel'),
-    close_popup: this.I18n.t('js.close_popup_title'),
   };
 
   constructor() {

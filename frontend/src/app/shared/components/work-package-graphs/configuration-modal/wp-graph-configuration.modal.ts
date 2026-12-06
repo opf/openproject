@@ -61,7 +61,6 @@ export class WpGraphConfigurationModalComponent extends OpModalComponent impleme
 
   public text = {
     title: this.I18n.t('js.chart.modal_title'),
-    closePopup: this.I18n.t('js.close_popup_title'),
 
     applyButton: this.I18n.t('js.modals.button_apply'),
     cancelButton: this.I18n.t('js.modals.button_cancel'),

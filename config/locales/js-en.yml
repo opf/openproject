@@ -225,7 +225,6 @@ en:
     close_filter_title: "Close filter"
     close_form_title: "Close form"
 
-    close_popup_title: "Close popup"
     custom_actions:
       date:
         current_date: "Current date"

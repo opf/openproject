@@ -107,7 +107,6 @@ export class AddListModalComponent extends OpModalComponent implements OnInit {
     button_add: this.I18n.t('js.button_add'),
     button_create: this.I18n.t('js.button_create'),
     button_cancel: this.I18n.t('js.button_cancel'),
-    close_popup: this.I18n.t('js.close_popup_title'),
 
     free_board: this.I18n.t('js.boards.board_type.free'),
     free_board_text: this.I18n.t('js.boards.board_type.free_text'),
