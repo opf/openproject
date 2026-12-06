@@ -73,6 +73,15 @@ RSpec.describe "Create repository", :js do
       button.click
 
       expect(page).to have_no_css("#repository--checkout-instructions")
+
+      button.click
+      expect(page).to have_css("#repository--checkout-instructions")
+
+      within("#repository--checkout-instructions") { click_button(accessible_name: "Close") }
+      expect(page).to have_no_css("#repository--checkout-instructions")
+
+      button.click
+      expect(page).to have_css("#repository--checkout-instructions")
     end
   end
 end

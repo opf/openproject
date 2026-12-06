@@ -26,30 +26,30 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 <% if @instructions.available? %>
-<div id="repository--checkout-instructions"
-     class="op-toast -info persistent-toggle--toaster"
-     hidden>
-  <%= render(
-        Primer::Beta::IconButton.new(
-          icon: :x,
-          scheme: :invisible,
-          aria: { label: t(:button_close) },
-          classes: "op-toast--close"
-        )
-      ) %>
-  <div class="op-toast--content">
-    <p>
-    <%= simple_format instructions.instructions %>
-    <% if instructions.manages_permissions? %>
-      <br>
-      <span><%= t("repositories.checkout.access_permission") %>:</span>
+  <% if instructions.manages_permissions? %>
+    <% permission = capture do %>
+      <%= t("repositories.checkout.access_permission") %>:
       <strong><%= t("repositories.checkout.access.#{instructions.permission}") %></strong>
     <% end %>
-    </p>
-  </div>
-</div>
+  <% end %>
+  <%= render(
+        Primer::Alpha::Banner.new(
+          id: "repository--checkout-instructions",
+          icon: :info,
+          dismiss_scheme: :hide,
+          dismiss_label: t(:button_close),
+          description: permission,
+          classes: "persistent-toggle--toaster",
+          hidden: true
+        )
+      ) do %>
+    <% instructions.instructions.split(/\R{2,}/).each_with_index do |paragraph, index| %>
+      <% if index.positive? %><br><br><% end %>
+      <%= simple_format(paragraph, {}, wrapper_tag: :span) %>
+    <% end %>
+  <% end %>
 <% elsif @instructions.supported_but_not_enabled? %>
-  <%= render(Primer::Alpha::Banner.new(scheme: :warning, icon: :alert, dismiss_scheme: :hide)) do %>
+  <%= render(Primer::Alpha::Banner.new(scheme: :warning, icon: :alert, dismiss_scheme: :hide, dismiss_label: t(:button_close))) do %>
     <%= t("repositories.checkout.not_available") %>
   <% end %>
 <% end %>
