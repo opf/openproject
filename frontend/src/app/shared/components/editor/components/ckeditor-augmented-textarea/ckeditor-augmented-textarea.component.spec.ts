@@ -25,8 +25,13 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { Component, ComponentRef, Input } from '@angular/core';
+import { JsonPipe } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { onTestFinished, vi } from 'vitest';
+
+import { defineTestCustomElement, TestCustomElement } from 'core-app/shared/helpers/angular/custom-element.spec-helper';
+import { ICKEditorContext } from 'core-app/shared/components/editor/components/ckeditor/ckeditor.types';
 
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
@@ -83,7 +88,7 @@ describe('CkeditorAugmentedTextareaComponent', () => {
     document.body.append(container);
     onTestFinished(() => container.remove());
     component.element = container.querySelector('#editor')!;
-    component.textAreaId = 'meeting_agenda_item.notes';
+    fixture.componentRef.setInput('textAreaId', 'meeting_agenda_item.notes');
     component.wrappedTextArea = container.querySelector('textarea')!;
 
     (component as unknown as { setLabel():void }).setLabel();
@@ -121,5 +126,150 @@ describe('CkeditorAugmentedTextareaComponent', () => {
       expect(saveForm).not.toHaveBeenCalled();
       expect(sync).toHaveBeenCalledTimes(1);
     });
+  });
+});
+
+@Component({
+  selector: 'op-ckeditor',
+  template: '<span class="context">{{ context | json }}</span>',
+  imports: [JsonPipe],
+})
+class OpCkeditorStubComponent {
+  @Input() context:ICKEditorContext;
+
+  @Input() content:string;
+}
+
+@Component({ selector: 'op-attachments', template: '' })
+class OpAttachmentsStubComponent {
+  @Input() resource:unknown;
+
+  @Input() destroyImmediately:boolean;
+}
+
+describe('CkeditorAugmentedTextareaComponent as a custom element', () => {
+  const createHalResource = vi.fn((json:Record<string, unknown>) => ({ ...json }));
+  const resource = { id: '5', attachments: { elements: [] } };
+  let custom:TestCustomElement;
+  let textArea:HTMLTextAreaElement;
+
+  async function define(attributes:Record<string, string|null> = {}) {
+    custom = await defineTestCustomElement(CkeditorAugmentedTextareaComponent, { 'text-area-id': 'editor_text', ...attributes });
+  }
+
+  const instance = () => (custom.element as unknown as {
+    ngElementStrategy:{ componentRef:ComponentRef<CkeditorAugmentedTextareaComponent> };
+  }).ngElementStrategy.componentRef.instance;
+  const context = () => JSON.parse(custom.element.querySelector('op-ckeditor .context')?.textContent ?? 'null') as ICKEditorContext;
+
+  beforeEach(() => {
+    createHalResource.mockClear();
+    textArea = document.createElement('textarea');
+    textArea.id = 'editor_text';
+    textArea.name = 'page[text]';
+    document.body.append(textArea);
+
+    const registerFormSubmitListener = vi.spyOn(
+      CkeditorAugmentedTextareaComponent.prototype as unknown as { registerFormSubmitListener():void },
+      'registerFormSubmitListener',
+    ).mockImplementation(() => undefined);
+    const registerRefreshSyncListener = vi.spyOn(
+      CkeditorAugmentedTextareaComponent.prototype as unknown as { registerRefreshSyncListener():void },
+      'registerRefreshSyncListener',
+    ).mockImplementation(() => undefined);
+    onTestFinished(() => {
+      registerFormSubmitListener.mockRestore();
+      registerRefreshSyncListener.mockRestore();
+      custom?.element.remove();
+      textArea.remove();
+    });
+
+    TestBed.configureTestingModule({
+      declarations: [CkeditorAugmentedTextareaComponent],
+      imports: [OpCkeditorStubComponent, OpAttachmentsStubComponent],
+      providers: [
+        { provide: PathHelperService, useValue: {} },
+        { provide: HalResourceService, useValue: { createHalResource } },
+        { provide: ToastService, useValue: {} },
+        { provide: I18nService, useValue: { t: (key:string) => key } },
+        { provide: States, useValue: {} },
+      ],
+    });
+  });
+
+  it('wraps the textarea given by text-area-id', async () => {
+    await define();
+
+    expect(textArea).not.toBeVisible();
+    expect(context()).toMatchObject({ type: 'full', field: 'page[text]', removePlugins: [], additionalToolbarItems: [] });
+    expect(context().macros).toBeUndefined();
+    expect(instance().turboMode()).toBe(false);
+  });
+
+  it('passes preview-context, storage-key and editor-type to the editor', async () => {
+    await define({ 'preview-context': '/api/v3/projects/1', 'storage-key': 'wiki-1', 'editor-type': 'constrained' });
+
+    expect(context()).toMatchObject({ previewContext: '/api/v3/projects/1', storageKey: 'wiki-1', type: 'constrained' });
+  });
+
+  it('falls back to the full editor for an unknown editor-type', async () => {
+    await define({ 'editor-type': 'fancy' });
+
+    expect(context().type).toBe('full');
+  });
+
+  it('parses remove-plugins and additional-toolbar-items JSON arrays', async () => {
+    await define({ 'remove-plugins': '["Table"]', 'additional-toolbar-items': '["horizontalLine"]' });
+
+    expect(context()).toMatchObject({ removePlugins: ['Table'], additionalToolbarItems: ['horizontalLine'] });
+  });
+
+  it.each([
+    ['', true],
+    ['true', true],
+    ['wiki', 'wiki'],
+    ['resource', 'resource'],
+    ['none', 'none'],
+    ['["OPMacroToc"]', ['OPMacroToc']],
+    [' wiki ', 'wiki'],
+    ['\n  ["OPMacroToc"]', ['OPMacroToc']],
+  ])('reads macros="%s"', async (value, expected) => {
+    await define({ macros: value });
+
+    expect(context().macros).toEqual(expected);
+  });
+
+  it('leaves macros out with macros="false"', async () => {
+    await define({ macros: 'false' });
+
+    expect(context().macros).toBeUndefined();
+  });
+
+  it('turns on turbo mode with turbo-mode', async () => {
+    await define({ 'turbo-mode': '' });
+
+    expect(instance().turboMode()).toBe(true);
+  });
+
+  it('builds a HalResource from the resource JSON and lists its attachments', async () => {
+    await define({ resource: JSON.stringify(resource) });
+
+    expect(createHalResource).toHaveBeenCalledWith(resource, true);
+    expect(context().resource).toEqual(resource);
+    expect(custom.element.querySelector('op-attachments')).not.toBeNull();
+    expect(custom.element.querySelector('fieldset')).not.toBeNull();
+  });
+
+  it('hides the attachments with show-attachments="false"', async () => {
+    await define({ resource: JSON.stringify(resource), 'show-attachments': 'false' });
+
+    expect(custom.element.querySelector('op-attachments')).toBeNull();
+  });
+
+  it('renders Primer attachments with primerized', async () => {
+    await define({ resource: JSON.stringify(resource), primerized: '' });
+
+    expect(custom.element.querySelector('.FormControl-label')).toHaveTextContent('js.label_attachments');
+    expect(custom.element.querySelector('fieldset')).toBeNull();
   });
 });

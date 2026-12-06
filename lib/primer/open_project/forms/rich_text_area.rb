@@ -32,7 +32,10 @@ module Primer
     module Forms
       # :nodoc:
       class RichTextArea < Primer::Forms::BaseComponent
-        include AngularHelper
+        EDITOR_INPUTS = %i[
+          text_area_id preview_context macros remove_plugins additional_toolbar_items resource
+          turbo_mode editor_type show_attachments primerized storage_key
+        ].freeze
 
         delegate :builder, :form, to: :@input
 
@@ -50,6 +53,23 @@ module Primer
             else
               builder.field_id(@input.name)
             end
+        end
+
+        private
+
+        def editor_tag
+          CustomElementHelper::TagBuilder.new(@view_context).opce_ckeditor_augmented_textarea(
+            **editor_inputs,
+            class: @input.classes,
+            data: @rich_text_data
+          )
+        end
+
+        def editor_inputs
+          options = @rich_text_options.to_h.transform_keys { |key| key.to_s.underscore.to_sym }.slice(*EDITOR_INPUTS)
+          inputs = { text_area_id: @text_area_id, macros: false, turbo_mode: true }.merge(options)
+          inputs[:resource] = inputs[:resource]&.to_json
+          inputs
         end
       end
     end

@@ -37,7 +37,8 @@ import {
 import type { ToolbarConfigItem } from '@ckeditor/ckeditor5-core';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 
-export type ICKEditorType = 'full'|'constrained';
+export const CKEDITOR_TYPES = ['full', 'constrained'] as const;
+export type ICKEditorType = typeof CKEDITOR_TYPES[number];
 
 // What editor authors pass; resolveMacros() turns it into an ICKEditorResolvedMacros value.
 // The wiki-link macros are appended to any array result when a wiki provider is available.

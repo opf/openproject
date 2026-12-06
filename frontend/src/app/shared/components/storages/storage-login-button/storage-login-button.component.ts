@@ -25,50 +25,53 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, ElementRef, Input, OnInit, inject } from '@angular/core';
+import { Component, ElementRef, computed, inject, input } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
 import { v4 as uuidv4 } from 'uuid';
 
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { IStorageLoginInput } from 'core-app/shared/components/storages/storage-login-button/storage-login-input';
 import { storageLocaleString } from 'core-app/shared/components/storages/functions/storages.functions';
-import { populateInputsFromDataset } from 'core-app/shared/components/dataset-inputs';
+import { jsonAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
 
 
 @Component({
   selector: 'op-storage-login-button',
   templateUrl: 'storage-login-button.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
 })
-export class StorageLoginButtonComponent implements OnInit {
+export class StorageLoginButtonComponent {
   elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly i18n = inject(I18nService);
   private readonly cookieService = inject(CookieService);
 
-  @Input() input:IStorageLoginInput;
+  readonly input = input<IStorageLoginInput|null>(null, { transform: jsonAttribute<IStorageLoginInput|null>(null) });
 
-  label:string;
+  readonly label = computed(() => {
+    const login = this.input();
+    if (!login) {
+      return '';
+    }
 
-  constructor() {
-    populateInputsFromDataset(this);
-  }
-
-  ngOnInit():void {
-    const storageType = this.i18n.t(storageLocaleString(this.input.storageType));
-    this.label = this.i18n.t('js.storages.login', { storageType });
-  }
+    const storageType = this.i18n.t(storageLocaleString(login.storageType));
+    return this.i18n.t('js.storages.login', { storageType });
+  });
 
   public login():void {
+    const login = this.input();
+    if (!login) {
+      return;
+    }
+
     const nonce = uuidv4();
-    this.setAuthorizationCallbackCookie(nonce);
-    window.location.href = StorageLoginButtonComponent.authorizationFailureActionUrl(this.input.authorizationLink.href, nonce);
+    this.setAuthorizationCallbackCookie(nonce, login.storageId);
+    window.location.href = StorageLoginButtonComponent.authorizationFailureActionUrl(login.authorizationLink.href, nonce);
   }
 
-  private setAuthorizationCallbackCookie(nonce:string):void {
+  private setAuthorizationCallbackCookie(nonce:string, storageId:IStorageLoginInput['storageId']):void {
     this.cookieService.set(
       `oauth_state_${nonce}`,
-      JSON.stringify({ href: window.location.href, integrationId: this.input.storageId }),
+      JSON.stringify({ href: window.location.href, integrationId: storageId }),
       {
         path: '/',
         expires: 1/24, // roughly 1 hour
