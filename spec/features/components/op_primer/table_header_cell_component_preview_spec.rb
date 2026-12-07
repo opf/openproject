@@ -39,7 +39,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponentPreview, :component_preview, :j
         const th = [...document.querySelectorAll("th")].find((cell) => cell.textContent.includes("Status"));
         const rect = th.getBoundingClientRect();
         const element = document.elementFromPoint(rect.right - 3, rect.bottom - 3);
-        return element.closest("a")?.classList.contains("table-header-cell");
+        return element.closest("a")?.classList.contains("table-header-cell--action");
       })()
     JS
 

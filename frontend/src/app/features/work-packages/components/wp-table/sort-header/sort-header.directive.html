@@ -1,66 +1,64 @@
-<div class="table-header-cell" [class.table-header-cell_no-padding]="displayMenu() && columnType() !== 'sort'">
-  @switch (columnType()) {
-    @case ('sort') {
-      <span class="draggable-table--sort-header"></span>
-    }
-    @default {
-      <span class="table-header-cell--content">
-        @if (displayMenu()) {
-          <op-action-menu align="end"
-            [anchor]="headerCell"
-            [label]="headerColumn().name"
-            [items]="items()"
-            (opening)="onMenuOpening()"
-            (closed)="onMenuClosed($event)">
-            @if (columnType() === 'relation') {
-              <button opActionMenuTrigger
-                type="button"
-                tabindex="-1"
-                class="wp-table--column-menu-button table-header-cell--action"
-                opTooltip
-                [label]="columnName()"
-                [description]="headerColumn().name === columnName() ? undefined : headerColumn().name"
-                [tooltipWhenTruncated]="headerColumn().name === columnName() ? '' : undefined">
-                <op-icon icon-classes="icon-context icon-relations relations-header--icon" />
-                <span class="wp-table--column-menu-name">{{ columnName() }}</span>
-                <ng-container [opOcticonOutlet]="sortIcon()" iconClass="wp-table--column-sort-indicator" />
-                <svg triangle-down-icon size="small" class="wp-table--column-menu-indicator"></svg>
-              </button>
-            } @else {
-              <button opActionMenuTrigger
-                type="button"
-                tabindex="-1"
-                class="wp-table--column-menu-button table-header-cell--action"
-                [attr.lang]="locale()"
-                [attr.aria-label]="headerColumn().name">
-                @if (showHierarchyGlyph()) {
-                  <svg op-hierarchy-icon size="small" class="wp-table--column-menu-glyph"></svg>
-                }
-                <span class="wp-table--column-menu-name">{{ headerColumn().name }}</span>
-                <ng-container [opOcticonOutlet]="sortIcon()" iconClass="wp-table--column-sort-indicator" />
-                <svg triangle-down-icon size="small" class="wp-table--column-menu-indicator"></svg>
-              </button>
-            }
-          </op-action-menu>
-        } @else if (columnType() === 'relation') {
-          <span class="wp-table--column-menu-name" [attr.title]="headerColumn().name">
-            <op-icon icon-classes="icon-context icon-relations relations-header--icon" />
-            {{ columnName() }}
-          </span>
-        } @else {
-          @if (showHierarchyGlyph()) {
-            <svg op-hierarchy-icon size="small" class="wp-table--column-menu-glyph"></svg>
-          }
-          <span class="wp-table--column-menu-name"
-            [attr.lang]="locale()">{{ headerColumn().name }}</span>
-          <ng-container [opOcticonOutlet]="sortIcon()" iconClass="wp-table--column-sort-indicator" />
-        }
-        @if (baselineIncompatible()) {
-          <span class="table-header-cell--error-indicator" [attr.title]="text.baselineIncompatible">
-            <svg alert-icon size="small"></svg>
-          </span>
-        }
-      </span>
-    }
+@switch (columnType()) {
+  @case ('sort') {
+    <span class="draggable-table--sort-header"></span>
   }
-</div>
+  @default {
+    <span class="table-header-cell--content" [class.table-header-cell--content_no-padding]="displayMenu()">
+      @if (displayMenu()) {
+        <op-action-menu align="end"
+          [anchor]="headerCell"
+          [label]="headerColumn().name"
+          [items]="items()"
+          (opening)="onMenuOpening()"
+          (closed)="onMenuClosed($event)">
+          @if (columnType() === 'relation') {
+            <button opActionMenuTrigger
+              type="button"
+              tabindex="-1"
+              class="wp-table--column-menu-button table-header-cell--action"
+              opTooltip
+              [label]="columnName()"
+              [description]="headerColumn().name === columnName() ? undefined : headerColumn().name"
+              [tooltipWhenTruncated]="headerColumn().name === columnName() ? '' : undefined">
+              <op-icon icon-classes="icon-context icon-relations relations-header--icon" />
+              <span class="wp-table--column-menu-name">{{ columnName() }}</span>
+              <ng-container [opOcticonOutlet]="sortIcon()" iconClass="wp-table--column-sort-indicator" />
+              <svg triangle-down-icon size="small" class="wp-table--column-menu-indicator"></svg>
+            </button>
+          } @else {
+            <button opActionMenuTrigger
+              type="button"
+              tabindex="-1"
+              class="wp-table--column-menu-button table-header-cell--action"
+              [attr.lang]="locale()"
+              [attr.aria-label]="headerColumn().name">
+              @if (showHierarchyGlyph()) {
+                <svg op-hierarchy-icon size="small" class="wp-table--column-menu-glyph"></svg>
+              }
+              <span class="wp-table--column-menu-name">{{ headerColumn().name }}</span>
+              <ng-container [opOcticonOutlet]="sortIcon()" iconClass="wp-table--column-sort-indicator" />
+              <svg triangle-down-icon size="small" class="wp-table--column-menu-indicator"></svg>
+            </button>
+          }
+        </op-action-menu>
+      } @else if (columnType() === 'relation') {
+        <span class="wp-table--column-menu-name" [attr.title]="headerColumn().name">
+          <op-icon icon-classes="icon-context icon-relations relations-header--icon" />
+          {{ columnName() }}
+        </span>
+      } @else {
+        @if (showHierarchyGlyph()) {
+          <svg op-hierarchy-icon size="small" class="wp-table--column-menu-glyph"></svg>
+        }
+        <span class="wp-table--column-menu-name"
+          [attr.lang]="locale()">{{ headerColumn().name }}</span>
+        <ng-container [opOcticonOutlet]="sortIcon()" iconClass="wp-table--column-sort-indicator" />
+      }
+      @if (baselineIncompatible()) {
+        <span class="table-header-cell--error-indicator" [attr.title]="text.baselineIncompatible">
+          <svg alert-icon size="small"></svg>
+        </span>
+      }
+    </span>
+  }
+}

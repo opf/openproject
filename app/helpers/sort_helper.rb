@@ -295,9 +295,9 @@ module SortHelper
   #   <%= sort_header_tag('id', title: 'Sort by contact ID') %>
   #
   #   Generates (for the users controller and if the table is sorted by the column)
-  #     <th aria-label="Id" aria-sort="ascending" title="Ascending sorted by &quot;Id&quot;">
-  #       <a rel="nofollow" target="_top" class="table-header-cell" href="/users?sort=id:desc%3Adesc">
-  #         <div class="table-header-cell--content">
+  #     <th aria-label="Id" aria-sort="ascending" title="Ascending sorted by &quot;Id&quot;" class="table-header-cell">
+  #       <a rel="nofollow" target="_top" class="table-header-cell--action" href="/users?sort=id:desc%3Adesc">
+  #         <div class="table-header-cell--content table-header-cell--content_no-padding">
   #           Id <svg class="octicon octicon-sort-asc table-header-cell--sort-indicator">…</svg>
   #         </div>
   #       </a>
