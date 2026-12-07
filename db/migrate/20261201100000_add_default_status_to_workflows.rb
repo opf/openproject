@@ -36,24 +36,6 @@ class AddDefaultStatusToWorkflows < ActiveRecord::Migration[8.1]
       UPDATE workflows
       SET default_status_id = (SELECT id FROM statuses WHERE is_default LIMIT 1)
     SQL
-
-    execute <<~SQL.squish
-      INSERT INTO workflows_status_transitions (workflow_id, role_id, old_status_id, new_status_id, author, assignee)
-      SELECT DISTINCT workflows.id, transitions.role_id, workflows.default_status_id, workflows.default_status_id,
-                      false, false
-      FROM workflows
-      INNER JOIN workflows_status_transitions transitions ON transitions.workflow_id = workflows.id
-      WHERE workflows.default_status_id IS NOT NULL
-        AND NOT EXISTS (
-          SELECT 1 FROM workflows_status_transitions existing
-          WHERE existing.workflow_id = workflows.id
-            AND existing.role_id = transitions.role_id
-            AND existing.old_status_id = workflows.default_status_id
-            AND existing.new_status_id = workflows.default_status_id
-            AND existing.author = false
-            AND existing.assignee = false
-        )
-    SQL
   end
 
   def down

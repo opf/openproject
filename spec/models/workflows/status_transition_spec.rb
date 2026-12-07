@@ -147,44 +147,6 @@ RSpec.describe Workflows::StatusTransition do
       end
     end
 
-    context "when the target workflow has another default status" do
-      subject(:copy) { described_class.copy(source_workflow, role, target_workflow, role_target) }
-
-      let(:target_default) { create(:status) }
-
-      before do
-        target_workflow.update!(default_status: target_default)
-        create(:status_transition, old_status: status0, new_status: status1, workflow: source_workflow, role:)
-      end
-
-      it "lets the target role stay in the target's default status" do
-        expect { copy }
-          .to change {
-            described_class.exists?(workflow: target_workflow, role: role_target,
-                                    old_status: target_default, new_status: target_default)
-          }.from(false).to(true)
-      end
-    end
-
-    context "when copying a role's transitions in every workflow onto a new role" do
-      subject(:copy_from_role) { role_target.workflow_status_transitions.copy_from_role(role) }
-
-      let(:source_default) { create(:status) }
-
-      before do
-        source_workflow.update!(default_status: source_default)
-        create(:status_transition, old_status: status0, new_status: status1, workflow: source_workflow, role:)
-      end
-
-      it "lets the new role stay in each workflow's default status" do
-        expect { copy_from_role }
-          .to change {
-            described_class.exists?(workflow: source_workflow, role: role_target,
-                                    old_status: source_default, new_status: source_default)
-          }.from(false).to(true)
-      end
-    end
-
     context "when copying from one role to another of the same workflow" do
       let!(:workflow_src) do
         create(:status_transition,

@@ -37,13 +37,9 @@ RSpec.describe AddDefaultStatusToWorkflows, type: :model do
   end
 
   shared_let(:global_default) { create(:default_status) }
-  shared_let(:other_status) { create(:status) }
-  shared_let(:role) { create(:project_role) }
-  shared_let(:configured) { create(:named_workflow) }
-  shared_let(:empty) { create(:named_workflow) }
+  shared_let(:workflows) { create_list(:named_workflow, 2) }
 
   before do
-    create(:status_transition, workflow: configured, role:, old_status: global_default, new_status: other_status)
     ActiveRecord::Migration.suppress_messages { described_class.new.down }
     Workflow.reset_column_information
   end
@@ -54,16 +50,6 @@ RSpec.describe AddDefaultStatusToWorkflows, type: :model do
     # Bare call: the column does not exist before the migration, so there is no state to compare against.
     migrate
 
-    expect(Workflow.where(id: [configured, empty]).pluck(:default_status_id)).to all(eq(global_default.id))
-  end
-
-  it "lets the roles a workflow configures stay in its default status" do
-    expect { migrate }
-      .to change { configured.status_transitions.exists?(role:, old_status: global_default, new_status: global_default) }
-      .from(false).to(true)
-  end
-
-  it "adds no transition to a workflow without any" do
-    expect { migrate }.not_to change { empty.status_transitions.count }.from(0)
+    expect(Workflow.where(id: workflows).pluck(:default_status_id)).to all(eq(global_default.id))
   end
 end

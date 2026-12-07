@@ -83,15 +83,6 @@ class Workflow < ApplicationRecord
 
   def effective_default_status = default_status || Status.default
 
-  def ensure_default_transition
-    status = effective_default_status
-    return if new_record? || status.nil?
-
-    transition = { workflow_id: id, old_status_id: status.id, new_status_id: status.id, author: false, assignee: false }
-    rows = status_transitions.distinct.pluck(:role_id).map { |role_id| { role_id:, **transition } }
-    Workflows::StatusTransition.insert_all(rows, unique_by: :wkfs_unique_transition) if rows.any?
-  end
-
   def in_use? = type_variants.exists?
 
   def replacement_targets = self.class.in_display_order.where.not(id:)

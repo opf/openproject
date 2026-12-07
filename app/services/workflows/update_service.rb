@@ -32,11 +32,5 @@ module Workflows
     protected
 
     def default_contract_class = UpdateContract
-
-    def after_perform(service_call)
-      model.ensure_default_transition if model.saved_change_to_default_status_id?
-
-      service_call
-    end
   end
 end

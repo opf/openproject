@@ -91,7 +91,6 @@ class Workflows::StatusTransition < ApplicationRecord
                    target_workflow,
                    target_role)
         end
-        target_workflow.ensure_default_transition
       end
     end
   end
