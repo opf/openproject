@@ -45,6 +45,10 @@ RSpec.describe Repositories::Gitlab::NotificationHandler::MergeRequestHook do
   let(:gitlab_action) { "open" }
   let(:mr_state) { "opened" }
   let(:mr_draft) { false }
+  let(:merge_commit_sha) { nil }
+  let(:squash_commit_sha) { nil }
+  let(:last_commit_sha) { "da1560886d4f094c3e6c9ef40349f7d38b5d27d7" }
+  let(:merged_at) { nil }
   let(:labels) { [] }
 
   let(:payload) do
@@ -74,7 +78,11 @@ RSpec.describe Repositories::Gitlab::NotificationHandler::MergeRequestHook do
         "id" => 1004,
         "iid" => 4,
         "url" => gitlab_html_url,
-        "updated_at" => Time.current.iso8601
+        "updated_at" => Time.current.iso8601,
+        "merge_commit_sha" => merge_commit_sha,
+        "merged_at" => merged_at,
+        "squash_commit_sha" => squash_commit_sha,
+        "last_commit" => { "id" => last_commit_sha }
       },
       "labels" => labels,
       "project" => { "id" => 1 },
@@ -172,6 +180,8 @@ RSpec.describe Repositories::Gitlab::NotificationHandler::MergeRequestHook do
   context "when the MR was merged" do
     let(:gitlab_action) { "merge" }
     let(:mr_state) { "merged" }
+    let(:merge_commit_sha) { "279484c09fbe69ededfced8c1bb6e6d24616b468" }
+    let(:merged_at) { "2024-03-05 10:15:00 UTC" }
 
     let(:comment) do
       "**MR Merged:** Merge request 4 [A MR title](http://79dfcd98b723/root/hot_do/-/merge_requests/4) for " \
@@ -181,6 +191,37 @@ RSpec.describe Repositories::Gitlab::NotificationHandler::MergeRequestHook do
 
     it_behaves_like "adding a comment"
     it_behaves_like "calls the merge request upsert service"
+
+    it "stores the merge commit and the time of the merge" do
+      merge_request = process.reload
+      expect(merge_request.merge_commit_sha).to eq("279484c09fbe69ededfced8c1bb6e6d24616b468")
+      expect(merge_request.merged_at).to eq(Time.zone.parse("2024-03-05 10:15:00 UTC"))
+    end
+
+    context "when the MR was squashed and merged by fast-forward" do
+      let(:merge_commit_sha) { nil }
+      let(:squash_commit_sha) { "86aa3f2a6bd0ae3dfd55d1d48b9c7be9c6a8bd16" }
+
+      it "stores the squash commit as merge commit" do
+        expect(process.reload.merge_commit_sha).to eq("86aa3f2a6bd0ae3dfd55d1d48b9c7be9c6a8bd16")
+      end
+    end
+
+    context "when the MR was merged by fast-forward" do
+      let(:merge_commit_sha) { nil }
+
+      it "stores the last commit of the MR as merge commit" do
+        expect(process.reload.merge_commit_sha).to eq("da1560886d4f094c3e6c9ef40349f7d38b5d27d7")
+      end
+    end
+
+    context "when the MR was squashed and merged with a merge commit" do
+      let(:squash_commit_sha) { "86aa3f2a6bd0ae3dfd55d1d48b9c7be9c6a8bd16" }
+
+      it "stores the merge commit as merge commit" do
+        expect(process.reload.merge_commit_sha).to eq("279484c09fbe69ededfced8c1bb6e6d24616b468")
+      end
+    end
 
     context "when the work package is already known to the merge request" do
       let!(:merge_request) do
@@ -198,6 +239,14 @@ RSpec.describe Repositories::Gitlab::NotificationHandler::MergeRequestHook do
           work_packages: [work_package]
         )
       end
+    end
+  end
+
+  context "when the MR is not merged" do
+    it "stores neither a merge commit nor the time of the merge" do
+      merge_request = process.reload
+      expect(merge_request.merge_commit_sha).to be_nil
+      expect(merge_request.merged_at).to be_nil
     end
   end
 
