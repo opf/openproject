@@ -50,8 +50,9 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     it "renders the sort link as the root element of the header" do
       expect(rendered).to have_css(
         "th > a.table-header-cell[href='/projects?sort=name']" \
-        "[rel='nofollow'][target='_top'][title='Sort by name'][data-turbo-stream='true']"
+        "[title='Sort by name'][data-turbo-stream='true']"
       )
+      expect(rendered).to have_no_css("a[rel], a[target]")
       expect(rendered).to have_css("a > .table-header-cell--content", exact_text: "Name", normalize_ws: true)
       expect(rendered).to have_no_css("div.table-header-cell")
     end

@@ -296,7 +296,7 @@ module SortHelper
   #
   #   Generates (for the users controller and if the table is sorted by the column)
   #     <th aria-label="Id" aria-sort="ascending" title="Ascending sorted by &quot;Id&quot;">
-  #       <a class="table-header-cell" href="/users?sort=id:desc%3Adesc">
+  #       <a rel="nofollow" target="_top" class="table-header-cell" href="/users?sort=id:desc%3Adesc">
   #         <div class="table-header-cell--content">
   #           Id <svg class="octicon octicon-sort-asc table-header-cell--sort-indicator">…</svg>
   #         </div>
@@ -309,7 +309,7 @@ module SortHelper
 
     if sortable
       arguments[:href] = url_for(sort_by_options(column, nil, header[:default_order], allowed_params:, param: header[:param]))
-      arguments[:link_arguments] = { title: options[:title], **header.slice(:lang, :data) }
+      arguments[:link_arguments] = { rel: "nofollow", target: "_top", title: options[:title], **header.slice(:lang, :data) }
     end
 
     render OpPrimer::TableHeaderCellComponent.new(**arguments)

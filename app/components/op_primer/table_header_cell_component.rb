@@ -73,9 +73,7 @@ module OpPrimer
     def outer_arguments
       return { class: outer_class } unless href
 
-      { rel: "nofollow", target: "_top" }
-        .merge(@link_arguments)
-        .merge(href:, class: class_names(outer_class, @link_arguments[:class]))
+      @link_arguments.merge(href:, class: class_names(outer_class, @link_arguments[:class]))
     end
 
     def outer_class
