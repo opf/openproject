@@ -102,6 +102,13 @@
     border-bottom-left-radius: 0
     border-bottom-right-radius: 0
 
+  // Upstream pulls the header over the box edge with its own default-colored
+  // border, which would hide a border color set on the box (e.g. `border_color: :attention`).
+  &[class*="color-border-"] > .Box-header
+    border-top-color: inherit
+    border-left-color: inherit
+    border-right-color: inherit
+
 .op-border-box-list-header
   display: grid
   grid-template-columns: minmax(0, 1fr) auto auto auto

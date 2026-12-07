@@ -663,6 +663,61 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
     end
   end
 
+  describe "leftover marker" do
+    let(:leftover_border) { ".Box.color-border-attention-emphasis#sprint_#{sprint.id}" }
+
+    context "when the sprint is owned by the project" do
+      it "renders the default border" do
+        expect(rendered_component).to have_css(".Box#sprint_#{sprint.id}")
+        expect(rendered_component).to have_no_css(leftover_border)
+      end
+
+      it "renders the title in the default color" do
+        expect(rendered_component).to have_css("h4", text: "Sprint 1")
+        expect(rendered_component).to have_no_css("h4.color-fg-muted")
+      end
+    end
+
+    context "when the sprint is a leftover in the project" do
+      let(:sprint) { create(:sprint, project: create(:project)) }
+
+      before do
+        create(:work_package, project:, type: type_feature, status: default_status,
+                              priority: default_priority, sprint:)
+      end
+
+      it "renders the attention border" do
+        expect(rendered_component).to have_css(leftover_border)
+      end
+
+      it "renders the title muted" do
+        expect(rendered_component).to have_css("h4.color-fg-muted", text: sprint.name)
+      end
+    end
+
+    context "when the leftover sprint ids are passed in" do
+      subject(:rendered_component) do
+        render_inline(described_class.new(sprint:, project:, current_user: user, leftover_sprint_ids:))
+      end
+
+      context "and they include the sprint" do
+        let(:leftover_sprint_ids) { [sprint.id] }
+
+        it "renders the attention border" do
+          expect(rendered_component).to have_css(leftover_border)
+        end
+      end
+
+      context "and they do not include the sprint" do
+        let(:leftover_sprint_ids) { [] }
+
+        it "renders the default border" do
+          expect(rendered_component).to have_no_css(leftover_border)
+        end
+      end
+    end
+  end
+
   describe "dates" do
     let(:start_date) { Date.new(2025, 1, 15) }
     let(:finish_date) { Date.new(2025, 1, 29) }

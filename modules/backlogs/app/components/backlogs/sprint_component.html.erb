@@ -42,7 +42,8 @@ See COPYRIGHT and LICENSE files for more details.
         },
         params: backlog_filter_params,
         current_user:,
-        test_selector: "sprint-#{sprint.id}"
+        test_selector: "sprint-#{sprint.id}",
+        **list_border_arguments
       )
     ) do |list|
   %>

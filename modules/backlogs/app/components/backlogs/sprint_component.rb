@@ -36,10 +36,11 @@ module Backlogs
     include ContainerComponentHelper
     include Redmine::I18n
 
-    attr_reader :sprint, :project, :work_packages, :current_user, :active_sprints, :visible_sprint_ids
+    attr_reader :sprint, :project, :work_packages, :current_user, :active_sprints, :visible_sprint_ids,
+                :leftover_sprint_ids
 
     def initialize(sprint:, project:, work_packages: nil, current_user: User.current,
-                   active_sprints: nil, visible_sprint_ids: nil)
+                   active_sprints: nil, visible_sprint_ids: nil, leftover_sprint_ids: nil)
       super()
 
       @sprint = sprint
@@ -47,6 +48,7 @@ module Backlogs
       @current_user = current_user
       @active_sprints = active_sprints
       @visible_sprint_ids = visible_sprint_ids
+      @leftover_sprint_ids = leftover_sprint_ids
       @work_packages = work_packages || sprint.work_packages_for(project)
                                               .includes(:status, :type, :assigned_to, :priority, :parent)
     end
@@ -56,6 +58,16 @@ module Backlogs
     end
 
     private
+
+    def leftover?
+      return @leftover if defined?(@leftover)
+
+      @leftover = leftover_sprint_ids ? leftover_sprint_ids.include?(sprint.id) : sprint.leftover_in?(project)
+    end
+
+    def list_border_arguments
+      leftover? ? { border_color: :attention_emphasis } : {}
+    end
 
     def displayed_dates
       @displayed_dates ||= ::Sprints::DisplayedDates.new(sprint)
@@ -116,9 +128,10 @@ module Backlogs
     end
 
     def title_arguments
-      return {} if goal_text.blank?
-
-      { aria: { describedby: sprint_goal_id } }
+      arguments = {}
+      arguments[:color] = :muted if leftover?
+      arguments[:aria] = { describedby: sprint_goal_id } if goal_text.present?
+      arguments
     end
 
     def story_points_total
