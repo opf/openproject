@@ -12,6 +12,8 @@ it:
       models:
         grids/grid:
           end_before_start: il valore finale deve essere più grande del valore iniziale.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: è fuori dalla griglia.
           overlaps: sovrapposizione.
     models:
@@ -31,8 +33,8 @@ it:
         title: Membri
         view_all_members: Visualizza tutti i membri
         x_more:
-          one: e un altro membro.
-          other: e altri %{count} membri.
+          one: e %{count} membro in più.
+          other: e %{count} membri in più.
       news:
         no_results: Niente di nuovo da segnalare.
       not_available: Questo widget non è disponibile.

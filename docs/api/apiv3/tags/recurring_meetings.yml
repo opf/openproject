@@ -1,0 +1,8 @@
+---
+description: |-
+  A recurring meeting defines a schedule (frequency, interval and end condition) from which individual meeting
+  occurrences are created. Each recurring meeting has a template meeting whose agenda and attributes are copied
+  into new occurrences. Occurrences can be listed as upcoming, open, past or cancelled.
+
+  The properties and links of the resources are documented in the `RecurringMeetingModel` and `RecurringMeetingOccurrenceModel` schemas.
+name: Recurring meetings

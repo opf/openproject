@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require "spec_helper"
 
@@ -66,7 +65,7 @@ RSpec.describe Sprints::Scopes::NativeToSprintSource do
         end
 
         context "when the cross-project sprint is completed" do
-          let!(:completed_sprint) { create(:sprint, project: other_project, status: "completed") }
+          let!(:completed_sprint) { create(:sprint, :completed, project: other_project) }
           let!(:work_package) { create(:work_package, project:, sprint: completed_sprint) }
 
           it "returns only the project's own sprint" do

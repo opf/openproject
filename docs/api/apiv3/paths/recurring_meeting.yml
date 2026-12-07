@@ -4,7 +4,7 @@ get:
   summary: Get a recurring meeting
   operationId: get_recurring_meeting
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: Retrieve an individual recurring meeting series as identified by the id parameter.
   parameters:
     - description: Recurring meeting identifier
@@ -41,7 +41,7 @@ patch:
   summary: Update recurring meeting
   operationId: update_recurring_meeting
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: |-
     Updates the given recurring meeting series by applying the attributes provided in the body.
     If schedule-related attributes (frequency, interval, startTime, endAfter, etc.) are changed,
@@ -112,7 +112,7 @@ delete:
   summary: Delete recurring meeting
   operationId: delete_recurring_meeting
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: |-
     Deletes the entire recurring meeting series, including the template meeting and all
     scheduled occurrences that have not yet been instantiated. Already-created meeting

@@ -48,7 +48,7 @@ pt-BR:
   documents:
     active_editors: Editores ativos
     active_editors_count:
-      one: 1 editor ativo
+      one: "%{count} editor ativo"
       other: "%{count} editores ativos"
     admin:
       collaboration_settings:
@@ -64,9 +64,9 @@ pt-BR:
           invalid_scheme: Deve usar um protocolo WebSocket (ws:// ou wss://).
           label: URL do servidor Hocuspocus
         page_header:
-          description: |-
+          description_html: |-
             Quando ativada, a colaboração em tempo real permite que vários usuários editem um documento simultaneamente.
-            Para funcionar, é necessário ter um %{hocuspocus_server_link} em funcionamento.
+            Para funcionar, é necessário ter um [servidor Hocuspocus](hocuspocus_server_link) em funcionamento.
       disable_text_collaboration_dialog:
         confirmation_checkbox_message: Entendo que posso perder dados permanentemente
         confirmation_message: Todos os documentos existentes podem se tornar inacessíveis. Faça isso apenas se tiver certeza de que deseja desabilitar a colaboração em tempo real e o editor BlockNote nesta instância.
@@ -81,6 +81,12 @@ pt-BR:
         primary_action: Habilitar colaboração em tempo real
         success: A colaboração em tempo real foi habilitada.
     button_add_type: Tipo
+    collaboration_token:
+      errors:
+        collaboration_disabled: A colaboração em tempo real não está ativada.
+        collaboration_token_not_allowed: Solicitações autenticadas com um token de colaboração não podem solicitar tokens de colaboração.
+        invalid_previous_token: O token de colaboração anterior é inválido, já foi revogado ou não pertence a este documento e usuário.
+        not_collaborative: O documento não suporta colaboração em tempo real.
     delete_dialog:
       confirmation_message_html: Isso excluirá permanentemente este documento e todos os anexos. Tem certeza de que deseja fazer isso?
       heading: Excluir este documento?
@@ -102,7 +108,7 @@ pt-BR:
       heading: As categorias de arquivos agora são chamadas de “Tipos de documento”
       primary_action: Configurar tipos de documento
       secondary_action: Saiba mais sobre o módulo Documentos
-    document_type_actions: Ações do tipo de Documento
+    document_type_actions: Ações do tipo de documento
     documents_list_blank_slate:
       description: Não há documentos nesta visualização. Você pode clicar no botão abaixo para adicionar um.
       heading: Ainda não há documentos
@@ -116,7 +122,7 @@ pt-BR:
       currently_offline: Você está offline no momento.
     label_attachment_author: Autor do anexo
     label_categories: Categorias
-    last_updated_at: Última gravação %{time}.
+    last_updated_at_html: Última gravação %{time}.
     menu:
       all: Todos os documentos
       collaboration_settings: Colaboração em tempo real
@@ -142,7 +148,7 @@ pt-BR:
     text_collaboration_disabled_notice:
       description: |-
         Não foi possível abrir o documento porque a colaboração de texto em tempo real está desativada.
-        Entre em contato com o administrador para ativar a colaboração de texto em tempo real se você quiser acessar este documento.
+        Entre em contato com o administrador para solicitar a ativação da colaboração de texto em tempo real e acessar este documento.
   enumeration_doc_categories: Categorias de documento
   label_document_added: Documento adicionado
   label_document_category: Categoria

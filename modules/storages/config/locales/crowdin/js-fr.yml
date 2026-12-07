@@ -26,12 +26,12 @@ fr:
         select: Sélectionner les fichiers
         select_all: Tout sélectionner
         selection:
-          zero: Sélectionner les fichiers à lier
-          one: Lier un fichier
-          other: Lier %{count} fichiers
+          none: Sélectionner les fichiers à lier
+          one: Lier %{count} fichier
+          other: Lier %{count} fichiers
         success_create:
-          one: Un lien de fichier a été créé avec succès.
-          other: "%{count} liens de fichier ont été créés avec succès."
+          one: "%{count} lien de fichier a été créé."
+          other: "%{count} liens de fichiers ont été créés."
         tooltip:
           not_found: Impossible de trouver ce fichier.
           not_logged_in: Veuillez vous connecter au stockage pour accéder à ce fichier.
@@ -54,7 +54,7 @@ fr:
 
               '
       files:
-        already_existing_body: 'Un fichier avec le nom « %{fileName} » existe déjà à l''emplacement où vous essayez de importer ce fichier. Que voulez-vous faire ?
+        already_existing_body: 'Un fichier avec le nom « %{fileName} » existe déjà à l''emplacement où vous essayez de importer ce fichier. Que voulez-vous faire ?
 
           '
         already_existing_header: Ce fichier existe déjà
@@ -77,7 +77,7 @@ fr:
         upload_keep_both: Garder les deux
         upload_replace: Remplacer
       information:
-        authentication_error: 'Erreur : la requête à %{storageType} n''a pas pu être authentifiée.'
+        authentication_error: 'Erreur : la requête à %{storageType} n''a pas pu être authentifiée.'
         connection_error: 'Certains paramètres de %{storageType} ne fonctionnent pas. Veuillez contacter votre administrateur %{storageType}.
 
           '

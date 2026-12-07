@@ -1,0 +1,389 @@
+---
+ko:
+  activerecord:
+    attributes:
+      llm_capability_verdict:
+        capability: 기능
+        model_id: 모델
+        state: 상태
+      llm_connection:
+        api_format: API 형식
+        api_key: API 키
+        base_url: 호스트 URL
+        default_chat_model: 기본 채팅 모델
+        default_embedding_model: 기본 임베딩 모델
+        env_fingerprint: 적용된 환경 구성
+        env_provisioned_at: 환경에서 적용됨
+        llm_features_enabled: 이 인스턴스에 LLM 활성화
+      llm_feature_binding:
+        feature_key: 기능
+        model: 모델
+        semantic_index: 시맨틱 색인
+      llm_model:
+        admin_context_window: 컨텍스트 윈도우
+        capability_function_calling: 도구 호출
+        capability_reasoning: 추론
+        capability_structured_output: 구조화된 출력
+        capability_vision: 비전
+        display_name: 표시 이름
+        manual: 직접 입력됨
+        raw_metadata: 메타데이터
+        external: 모델 이름
+      semantic_index:
+        context_token_length: 컨텍스트 길이
+        description: 설명
+        embedding_vector_dimensions: 차원
+        llm_feature_bindings: 기능 구성
+        model: 모델
+        state: 상태
+        title: 표시 이름
+    errors:
+      messages:
+        semantic_search_unavailable: "- 현재 사용할 수 없습니다."
+      models:
+        llm_connection:
+          attributes:
+            api_format:
+              not_supported: 개별 시크릿 키 또는 리전과 같이 OpenProject에 저장할 수 없는 자격 증명이 필요합니다.
+            api_key:
+              invalid_api_key: "- LLM 서버에 의해 거부되었습니다."
+            base:
+              singleton: 하나의 LLM 연결만 활성화할 수 있습니다.
+            base_url:
+              cannot_be_connected_to: "- 연결할 수 없습니다. LLM 서버가 실행 중이며 OpenProject에서 연결 가능한지 확인하세요."
+              models_endpoint_missing: "- 이 주소에 모델 목록이 없으므로 API 키도 확인할 수 없습니다. URL을 확인해 주시기 바랍니다. 특히 URL에 API 버전 세그먼트(예: https://example.com/v1)가 포함되어 있는지 확인하세요."
+              not_openai_compatible: "- 올바른 모델 목록을 반환하지 않았습니다. URL이 API 버전 세그먼트(예: https://example.com/v1)를 포함하여 OpenAI API 호환 엔드포인트를 가리키는지 확인하세요."
+              request_timed_out: "- 제때 응답하지 않았습니다. LLM 서버에 연결할 수 있고 과부하 상태가 아닌지 확인하세요."
+              ssl_error: "- 보안 연결을 통해 연결할 수 없습니다. LLM 서버의 TLS 인증서를 확인하거나, 서버에서 TLS를 제공하지 않는 경우 http:// URL을 사용하세요."
+              ssrf_filtered: "- 차단된 주소로 확인됩니다. LLM 서버가 내부 네트워크에서 실행되는 경우 %{env_name} 환경 변수를 통해 해당 IP를 허용하세요."
+            custom_headers:
+              invalid: "- 헤더 이름을 일반 텍스트 값에 매핑해야 합니다."
+            default_chat_model_id:
+              cannot_chat: "- LLM 서버에 따르면 임베딩 모델이며 채팅에 사용할 수 없습니다."
+              not_available: "- 구성된 LLM 서버에 의해 제공되지 않습니다."
+            default_embedding_model_id:
+              cannot_embed: "- LLM 서버에 따르면 임베딩을 생성하지 않는 것으로 알려져 있습니다."
+              not_available: "- 구성된 LLM 서버에 의해 제공되지 않습니다."
+            llm_features_enabled:
+              requires_connection: "- 연결을 구성하기 전에는 켤 수 없습니다."
+        llm_feature_binding:
+          attributes:
+            feature_key:
+              not_registered: "- 알려진 AI 기능에 속하지 않습니다."
+            model_id:
+              not_available: "- 구성된 LLM 서버에 의해 제공되지 않습니다."
+            semantic_index:
+              not_for_chat_feature: "- 임베딩을 생성하는 기능에만 적용됩니다."
+        llm_model:
+          attributes:
+            base:
+              configured_from_env: 환경에서 이 모델을 기본값으로 구성하므로 여기에서 삭제하거나 이름을 변경할 수 없습니다.
+              discovered: 직접 입력한 모델만 삭제할 수 있습니다. LLM 서버가 보고하는 모델은 해당 서버에서 관리합니다.
+            external_id:
+              conflicting_capabilities: "- 이 모델의 기능 선언과 충돌하는 기능 선언이 저장되어 있습니다."
+        semantic_index:
+          attributes:
+            base:
+              active: 시맨틱 색인이 활성화되어 있습니다. 먼저 다른 시맨틱 색인을 활성화하세요.
+              locked_while_indexing: "- 색인이 생성되는 동안에는 변경할 수 없습니다."
+            model_id:
+              not_offered: "- 구성된 LLM 서버에서 제공하는 임베딩 모델이 아닙니다."
+  admin:
+    semantic_indexes:
+      activate:
+        body_html: 시맨틱 검색에서 즉시 <b>%{title}</b>을(를) 사용합니다.
+        body_switch_html: 시맨틱 검색이 <b>%{current}</b> 색인에서 <b>%{title}</b> 색인으로 즉시 전환됩니다. 기존 %{current} 색인은 준비 상태로 유지되며 다시 활성화할 수 있습니다.
+        button: 활성화
+        confirm: 활성화
+        success: 이제 "%{title}" 색인이 활성 시맨틱 색인입니다.
+        title: '"%{title}" 활성화?'
+      active: 활성
+      box:
+        empty_description: 작업 패키지를 의미 기반으로 찾을 수 있도록 새 시맨틱 색인을 생성합니다.
+        empty_title: 아직 시맨틱 색인 없음
+        new: 시맨틱 색인
+        title: 시맨틱 색인
+      destroy:
+        description: 시맨틱 색인과 해당 설정이 제거됩니다. 이 작업은 취소할 수 없습니다.
+        heading: "%{title} 삭제?"
+        title: 시맨틱 색인 삭제
+      dialog:
+        edit_title: '"%{title}" 편집'
+        new_title: 새 시맨틱 색인
+      form:
+        context_token_length_caption: 작업 패키지당 임베딩되는 최대 토큰 수입니다.
+        embedding_vector_dimensions_caption: 선택한 모델과 일치해야 합니다.
+        immutable: 모델, 컨텍스트 길이 및 차원은 생성 후 변경할 수 없습니다. 다른 매개변수를 사용하려면 새 시맨틱 색인을 생성하세요.
+        model_caption: 임베딩을 생성하는 것으로 알려진 모델만 제공됩니다.
+        option_unqualified: "%{model}(더 이상 적합하지 않음)"
+      indexing:
+        failed_requests:
+          other: "%{count}개 요청이 실패했습니다."
+        not_ready:
+          model_missing: 연결에서 %{model} 모델을 더 이상 제공하지 않습니다.
+          no_connection: 활성 LLM 연결이 구성되어 있지 않습니다.
+          pgvector_missing: pgvector 확장이 설치되지 않았습니다. 색인 생성을 시작하려면 pgvector를 설치하고 마이그레이션을 다시 실행하세요.
+        progress: "%{percentage}% 완료"
+      menu:
+        delete: 삭제
+        locked_while_active: 활성 상태인 동안에는 삭제할 수 없습니다.
+        locked_while_indexing: 색인 생성 중에는 삭제할 수 없습니다.
+      start_indexing:
+        button:
+          failed: 색인 생성 다시 시도
+          not_indexed: 색인 생성 시작
+          ready: 색인 다시 생성
+        not_indexable: 이 시맨틱 색인은 이미 색인 생성 중입니다.
+        started: '"%{title}" 색인 생성이 시작되었습니다.'
+      states:
+        failed: 실패
+        indexing: 색인 생성 중
+        not_indexed: 색인 생성되지 않음
+        ready: 준비 완료
+      stop_indexing:
+        button: 중지
+        not_indexing: 이 시맨틱 색인은 색인 생성 중이 아닙니다.
+        stopped: '"%{title}" 색인 생성이 중지되었습니다.'
+    llm_connections:
+      header_description: OpenProject를 LLM 서버에 연결하고 제공되는 모델을 검토합니다.
+      delete_api_key:
+        configured_from_env: 이 연결은 환경을 통해 구성되었으므로 여기에서 변경할 수 없습니다.
+        description: OpenProject에서 요청 시 더 이상 API 키를 전송하지 않습니다. 서버에서 인증을 요구하지 않는 경우에만 기능이 계속 작동합니다. 언제든지 새 키를 입력할 수 있습니다.
+        heading: 저장된 API 키를 제거하시겠습니까?
+        menu_label: API 키 제거
+        success: API 키가 제거되었습니다.
+        title: API 키 제거
+      disabled_notice: 이 인스턴스에 LLM 기능이 꺼져 있습니다. 먼저 여기에서 켜세요.
+      disconnect:
+        configured_from_env: 이 연결은 환경을 통해 구성되었으므로 여기에서 변경할 수 없습니다.
+        description: OpenProject에서 LLM 서버 사용을 중지합니다. 다시 연결할 때까지 AI 기능을 사용할 수 없습니다.
+        heading: LLM 서버와의 연결을 끊으시겠습니까?
+        keeps_bindings: '각 기능에 대해 선택된 모델이 유지됩니다: %{features}.'
+        keeps_models: 수동으로 추가한 모델을 포함한 모델 목록이 유지됩니다.
+        keeps_settings: 엔드포인트 및 API 형식은 유지됩니다. 저장된 API 키만 제거됩니다.
+        menu_label: 연결 끊기
+        success: OpenProject가 LLM 서버와의 연결을 끊었습니다.
+        title: 연결 끊기
+      form:
+        api_format_caption: 서버가 지원하는 API입니다. 대부분의 게이트웨이 및 자체 호스팅 서버에는 OpenAI를 선택하세요.
+        api_key_caption: OpenProject가 인증에 사용하는 키입니다. 서버에 인증이 필요하지 않은 경우 비워 두세요.
+        api_key_caption_discarded: 입력한 키가 저장되지 않았으며 다시 표시되지 않습니다. 저장하려면 한 번 더 입력하거나, 저장된 키를 유지하려면 비워 두세요.
+        api_key_caption_env: 이 키는 환경에서 가져옵니다.
+        api_key_remove: 키 제거
+        base_url_caption: '서버의 기본 URL입니다(예: https://example.com/v1).'
+        env_applied: "%{time}에 환경에서 적용되었습니다. 변경된 변수는 다음에 데이터베이스 시드가 실행될 때 적용됩니다."
+        env_changed: "%{time}에 적용된 이후 환경 변수가 변경되었습니다. 아래 값은 데이터베이스 시드가 다시 실행될 때까지 계속 사용됩니다."
+        env_pending: 환경 변수가 이 연결을 구성하지만 아직 적용되지 않았습니다. 다음 데이터베이스 시드 실행 시 아래 값을 대체하고 이 페이지를 잠급니다.
+        label_connecting: LLM 서버에 연결 중…
+        llm_features_enabled_caption: 이 기능을 끄면 LLM 기반 AI 기능이 모두 작동하지 않게 됩니다. 연결 설정은 그대로 유지됩니다.
+        server_description: AI 기능에서 사용할 수 있도록, %{api_format} API를 지원하는 서버에 OpenProject를 연결합니다. 아래 호스트 URL에 따라 연결할 서버가 결정됩니다.
+        server_group: 서버
+      tabs:
+        connection: 연결
+        features: 기능 구성
+        models: 모델
+      update:
+        disabled: 저장되었습니다. 이 인스턴스에 LLM 기능이 꺼져 있습니다.
+        no_models: '저장되었지만 아직 저장된 모델이 없습니다. 서버가 모델 목록을 제공하지 않거나 엔드포인트에 API 버전 세그먼트(예: /v1)가 누락되었습니다. 모델 탭에서 목록을 새로 고치세요.'
+        success: LLM 서버에 연결되었습니다.
+    llm_feature_bindings:
+      dangling: LLM 서버에서 %{model} 모델을 더 이상 제공하지 않습니다. 다른 모델을 선택할 때까지 이 기능은 실행되지 않습니다.
+      form:
+        model_caption_ruled_out: 이 기능에 필요한 역량이 부족한 것으로 알려진 모델은 제공되지 않습니다.
+      inherit_with_default: 기본값 사용(%{model})
+      inherit_without_default: 기본값 사용(설정되지 않음)
+      option_unqualified: "%{model}(이 기능에 더 이상 적합하지 않음)"
+      update:
+        model_incapable: "%{feature}의 모델이 저장되었지만, 서버에서 %{capability} 기능을 지원하지 않는다고 방금 보고했습니다. 다른 모델을 선택하거나, 확실한 경우 해당 모델의 기능을 직접 지정하세요."
+        success: "%{feature}의 모델이 저장되었습니다."
+    llm_health_status:
+      create:
+        success: '검사가 실행되었습니다: 통과 %{passed}개, 경고 %{warnings}개, 실패 %{failures}개.'
+      create_health_status_report:
+        success: 검사가 실행되었습니다.
+      show:
+        blankslate_description: OpenProject가 LLM 서버에 연결할 수 있는지, API 키를 수락하는지, 모든 AI 기능에 사용 가능한 모델이 있는지 확인하려면 검사를 실행하세요.
+        blankslate_heading: 이 연결은 아직 검사되지 않았습니다
+        download: 보고서 다운로드
+        last_check: '마지막 검사: %{datetime}.'
+        run_checks: 검사 실행
+        running: 검사 실행 중...
+        summary: 통과 %{passed}개, 경고 %{warnings}개, 실패 %{failures}개.
+        title: 상태
+    llm_models:
+      configured_from_env: 환경에서 이 모델을 기본값으로 구성하므로 여기에서 삭제하거나 이름을 바꿀 수 없습니다.
+      create:
+        success: "%{model} 모델이 추가되었습니다."
+      defaults:
+        chat_caption: 임베딩 모델은 제공되지 않습니다.
+        description: 모델을 직접 선택하지 않는 AI 기능에서 사용됩니다.
+        embedding_caption: 임베딩을 생성하는 것으로 알려진 모델만 제공됩니다. 모델 유형에 대해 [자세히 알아보세요](docs_url).
+        embedding_none: 임베딩을 생성하는 것으로 알려진 모델이 없습니다. 임베딩을 생성하는 모델을 알고 있다면 아래 목록에서 해당 모델을 열고 유형을 임베딩 모델로 설정하세요.
+        embedding_option_unqualified: "%{model}(임베딩을 생성하는 것으로 알려져 있지 않음)"
+        heading: 기본 모델
+        success: 기본 모델이 저장되었습니다.
+      destroy:
+        description: 이 모델은 더 이상 AI 기능에 제공되지 않습니다.
+        description_bound: "%{features}에서 이 모델을 현재 사용하고 있습니다. 다른 모델을 선택할 때까지 해당 기능의 작동이 중지됩니다."
+        heading: "%{model} 제거?"
+        success: "%{model} 모델이 제거되었습니다."
+        title: 모델 제거
+      edit:
+        description: OpenProject에서 이 모델을 사용하는 방식을 편집합니다.
+      form:
+        context_window: 컨텍스트 윈도우
+        context_window_caption: 이 모델이 허용하는 토큰 수입니다. 모르는 경우 비워 두세요.
+        context_window_known: "%{value}, %{source} 값을 사용하려면 비워 두세요."
+        display_name_caption: 모델 ID 대신 표시되는 선택적 표시 이름입니다.
+        external_id_caption: 서버에서 예상하는 정확한 모델 이름입니다.
+        model_type: 모델 유형
+        model_type_caption: 채팅 모델은 요청에 응답합니다. 임베딩 모델은 검색을 위해 텍스트를 벡터로 변환합니다. [자세히 알아보기](docs_url).
+        model_type_chat: 채팅 모델
+        model_type_embedding: 임베딩 모델
+        model_type_unspecified: 지정되지 않음
+        state_inherited: 서버에서 상속(%{state})
+        state_supported: 지원됨
+        state_unsupported: 지원되지 않음
+      index:
+        add_model: 모델
+        blank_description: 서버에서 보고한 모델이 없습니다. 서버에 연결할 수 있게 되면 목록을 새로 고치거나 직접 추가하세요.
+        blank_title: 사용 가능한 모델 없음
+        context_window: 컨텍스트 윈도우
+        filter_label: 모델 필터링
+        identifier: 모델
+        kind: 유형
+        refresh: 모델 새로 고침
+        source: 소스
+        source_discovered: 서버
+        source_discovered_description: 서버에서 보고함
+        source_manual: 수동
+        source_manual_description: 관리자가 수동으로 추가함
+        source_withdrawn: 철회됨
+        source_withdrawn_description: 서버에서 더 이상 보고하지 않음
+        stale_warning: 모델 목록을 마지막으로 새로 고친 후 연결 설정이 변경되어 목록이 최신 상태가 아닐 수 있습니다. 정확한 확인을 위해 모델을 새로 고치세요.
+      new:
+        description: 이 서버에서 사용할 수 있지만 공개하지 않는 모델의 이름을 지정하고 수행 가능한 기능을 설명하세요.
+        title: 모델 추가
+      refresh:
+        failure: 모델 목록을 새로 고칠 수 없습니다. LLM 서버에 계속 연결할 수 있는지 확인하세요.
+        success: 모델 목록을 새로 고쳤습니다.
+      update:
+        success: "%{model} 모델이 업데이트되었습니다."
+  attributes:
+    semantic_similarity: 유사도
+  label_search_by_meaning: 의미로 검색
+  llm:
+    api_formats:
+      anthropic: Anthropic
+      azure: Azure OpenAI
+      bedrock: AWS Bedrock
+      deepseek: DeepSeek
+      gemini: Google Gemini
+      gpustack: GPUStack
+      mistral: Mistral
+      ollama: Ollama
+      openai: OpenAI
+      openrouter: OpenRouter
+      perplexity: Perplexity
+      vertexai: Google Vertex AI
+      xai: xAI
+    capabilities:
+      embeddings:
+        label: 임베딩
+      function_calling:
+        label: 도구 호출
+      reasoning:
+        label: 추론
+      structured_output:
+        label: 구조화된 출력
+      vision:
+        label: 비전
+    context_window_sources:
+      registry: 이 모델에 대해 공개된 수치
+      server: 서버에서 보고함
+    features:
+      description_assistant:
+        caption: 교정, 재작성, 구조화 등 사용자가 작업 패키지 설명에 적용하는 텍스트 작업을 실행합니다.
+        caption_with_link: 교정, 재작성, 구조화 등 사용자가 작업 패키지 설명에 적용하는 [텍스트 작업](text_actions_url)을 실행합니다.
+        label: 텍스트 어시스턴트
+      semantic_search:
+        caption: 키워드가 아닌 의미를 기반으로 찾을 수 있도록 작업 패키지를 색인화합니다.
+        label: 시맨틱 검색
+    health_checks:
+      configuration:
+        api_format_supported: 엔드포인트 형식을 사용할 수 있습니다
+        base_url_present: 엔드포인트가 구성되었습니다
+        credentials_present: API 키가 저장되었습니다
+        enabled: 연결이 켜져 있습니다
+        feature_flag: AI 기능이 켜져 있습니다
+        header: 구성
+      errors:
+        api_key_missing: 저장된 API 키가 없습니다. LLM 서버에 인증이 필요하지 않은 경우에만 유효합니다.
+        catalogue_never_fetched: 서버에서 모델 목록을 가져온 적이 없습니다.
+        catalogue_stale: "%{fetched_at}에 모델 목록을 마지막으로 가져왔으며, 서버에서 제공하는 내용과 더 이상 일치하지 않을 수 있습니다."
+        catalogue_stale_settings: 모델 목록을 마지막으로 새로 고친 후 연결 설정이 변경되었습니다. 모델 탭에서 모델을 새로 고치세요.
+        chat_failed: 서버가 %{model}에 대한 요청을 거부했으며, 상태는 %{status}입니다.
+        connection_disabled: 연결이 구성되었지만 꺼져 있으므로, 어떤 기능도 이 연결을 사용하지 않습니다.
+        connection_error: 서버에 연결할 수 없습니다. 서버가 실행 중이며 OpenProject에서 연결 가능한지 확인하세요.
+        default_model_missing: 서버에서 %{model} 모델을 더 이상 제공하지 않습니다.
+        default_model_unset: 모델 탭에서 기본 모델을 선택하지 않았으므로 각 기능은 자체 선택 모델을 대신 사용합니다.
+        empty_completion: "%{model} 모델에서 빈 메시지로 응답했습니다."
+        feature_flag_off: LLM 연결 기능이 꺼져 있으므로 아직 연결이 사용되지 않습니다.
+        features_incapable: '선택한 모델이 다음을 제공하지 않아 %{features} 기능을 실행할 수 없습니다: %{capabilities}.'
+        features_model_missing: "%{features} 기능이 서버에서 더 이상 제공하지 않는 모델을 가리킵니다."
+        features_unbound: 아직 %{features} 기능에 선택된 모델이 없습니다.
+        invalid_api_key: 서버에서 저장된 API 키를 거부했습니다.
+        model_not_served: 서버에 %{model}에 대한 경로가 없습니다(404). 해당 모델이 여전히 계정에 제공되고 있는지, 그리고 호스트 URL에 API 버전 세그먼트가 포함되어 있는지 확인하세요.
+        models_endpoint_missing: '서버에 이 주소의 모델 목록이 없으므로 API 키도 확인할 수 없습니다. URL에 API 버전 세그먼트(예: https://example.com/v1)가 포함되어 있는지 확인하세요.'
+        no_model_to_test: 테스트할 수 있는 모델이 없습니다. 먼저 모델을 추가하거나 기본 모델을 선택하세요.
+        no_models: 서버에서 모델 목록을 공개하지 않습니다. 서버가 목록을 제공하지 않거나 엔드포인트에 API 버전 세그먼트가 누락되었습니다. 모델을 수동으로 추가할 수 있으며, 추론 검사를 통해 엔드포인트가 올바른지 확인할 수 있습니다.
+        no_models_endpoint: 서버가 모델 목록을 제공하지 않으므로 API 키를 확인할 수 없습니다. 추론 검사를 실행하여 확인하세요.
+        not_configured: 엔드포인트가 구성되지 않았습니다.
+        not_openai_compatible: 엔드포인트에서 올바른 모델 목록을 반환하지 않았습니다. API 버전 세그먼트를 포함하여 OpenAI API 호환 엔드포인트를 가리키고 있는지 확인하세요.
+        request_timed_out: 서버가 제때 응답하지 않았습니다.
+        semantic_index_model_missing: 활성 시맨틱 색인 "%{title}" 항목은 서버에서 더 이상 제공하지 않는 %{model} 모델로 구축되었습니다. 의미 기반 검색이 계속 작동하도록 다른 시맨틱 색인을 활성화하세요.
+        server_error: 서버가 %{status} 상태로 응답했습니다.
+        ssrf_filtered: 엔드포인트가 차단된 주소로 확인됩니다.
+        unsupported_api_format: "%{api_format} 형식에는 OpenProject가 저장할 수 없는 자격 증명이 필요합니다."
+      features:
+        active_semantic_index_intact: 활성 시맨틱 색인에 해당 모델이 여전히 있습니다
+        bindings_resolvable: 모든 기능에는 사용 가능한 모델이 있습니다
+        header: AI 기능
+      inference:
+        chat_round_trip: 서버가 요청에 응답합니다
+        header: 추론
+      models:
+        catalogue_fresh: 모델 목록은 최신 상태입니다
+        catalogue_present: 모델을 사용할 수 있습니다
+        default_chat_model: 기본 채팅 모델
+        default_embedding_model: 기본 임베딩 모델
+        header: 모델
+      server:
+        credentials_accepted: 서버가 API 키를 수락합니다
+        header: 서버
+        reachable: 서버에 연결할 수 있습니다
+    health_report_kinds:
+      full: 추론 요청을 포함한 전체 검사입니다.
+      without_inference: 예약된 검사와 같이 추론 요청 없이 검사했습니다. 추론 요청을 포함하려면 검사를 실행하세요.
+    model_kinds:
+      chat: 채팅
+      embedding: 임베딩
+    pgvector:
+      admin_check: 데이터베이스 확장 pgvector 활성화됨(선택 사항)
+      unavailable: 데이터베이스에 pgvector 확장이 설정되지 않아 시맨틱 검색을 사용할 수 없습니다. PostgreSQL용 pgvector를 설치하고 데이터베이스 마이그레이션을 다시 실행하세요. [자세히 알아보기](docs_url)
+    verdict_states:
+      supported: 지원됨
+      unknown: 확인되지 않음
+      unsupported: 지원되지 않음
+  llm_connections:
+    side_panel:
+      health_status_component:
+        last_check: '마지막 검사: %{datetime}.'
+        never_checked: 이 연결은 아직 검사되지 않았습니다.
+        open_report: 전체 상태 보고서 열기
+        run_checks: 지금 검사 실행
+        running: 검사 실행 중...
+        title: 상태
+  menus:
+    admin:
+      llm_connection: LLM 설정

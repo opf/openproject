@@ -1,0 +1,154 @@
+---
+pt-PT:
+  activerecord:
+    attributes:
+      itsm/email_message:
+        direction: Direção
+        from_address: De
+        journal: Registo
+        message_id: ID da mensagem
+        status: Estado
+        subject: Assunto
+      itsm/email_thread:
+        recipients: Destinatários
+        requester_email: E-mail de quem solicita
+        requester_name: Nome de quem solicita
+        work_package: Pacote de trabalho
+      itsm/incoming_mailbox:
+        active: Ativo
+        aliases: Endereços de e-mail conhecidos
+        email: Endereço de e-mail
+        mail_server: Servidor IMAP
+        password: Palavra-passe
+        project: Projeto
+        username: Nome de utilizador
+      itsm/mail_server:
+        encryption: Encriptação
+        host: Nome do servidor
+        incoming_mailboxes: Caixas de correio de entrada
+        name: Nome
+        outgoing_mailboxes: Caixas de correio de saída
+        port: Porta
+        protocol: Protocolo
+      itsm/outgoing_mailbox:
+        mail_server: Servidor SMTP
+        password: Palavra-passe
+        project: Projeto
+        sender_email: E-mail do remetente
+        sender_name: Nome do remetente
+        username: Nome de utilizador
+    errors:
+      models:
+        itsm/email_message:
+          delivery_failed: Não foi possível enviar o e-mail.
+          delivery_rejected: O servidor SMTP rejeitou o e-mail.
+          not_delivered: O e-mail não foi enviado porque todos os destinatários estão bloqueados ou o limite de e-mails foi atingido.
+          unexpected_error: Não foi possível enviar o e-mail devido a um erro inesperado.
+        itsm/email_thread:
+          address_not_allowed: O endereço do servidor SMTP não é permitido.
+          no_outgoing_mailbox: O projeto não tem caixa de correio de saída.
+          too_many_confirmations: Foram enviadas demasiadas confirmações recentemente à pessoa requerente.
+          unreachable: Não foi possível contactar o servidor SMTP.
+        itsm/incoming_mailbox:
+          attributes:
+            base:
+              address_not_allowed: O servidor de correio resolve para um endereço bloqueado. Se funcionar numa rede interna, permita o respetivo IP através da variável de ambiente OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.
+              authentication_failed: 'O servidor de correio rejeitou o início de sessão: %{server_message}'
+              fetch_in_progress: A caixa de correio já está a ser verificada.
+              inactive: A caixa de correio está em pausa.
+              processing_failed: Não foi possível processar os e-mails. Permanecem na caixa de correio e será feita uma nova tentativa. Consulte os registos do trabalhador do OpenProject para obter mais detalhes.
+              server_error: 'O servidor de correio devolveu um erro: %{server_message}'
+              timeout: O servidor de correio deixou de responder.
+              tls_failed: Não foi possível estabelecer uma ligação segura ao servidor de correio. Verifique o respetivo certificado.
+              unreachable: Não foi possível contactar o servidor de correio.
+              work_package_not_created: Não foi possível criar um pacote de trabalho a partir de um e-mail, por exemplo devido a um campo personalizado obrigatório sem valor predefinido. O e-mail permanece na caixa de correio e será feita uma nova tentativa. Consulte os registos do trabalhador do OpenProject para mais detalhes.
+    models:
+      itsm/email_message:
+        one: Mensagem de e-mail
+        other: Mensagens de e-mail
+      itsm/email_thread:
+        one: Conversa de e-mail
+        other: Conversas de e-mail
+      itsm/helpdesk_role:
+        one: Cargo do serviço de apoio
+        other: Cargos do serviço de apoio
+      itsm/incoming_mailbox:
+        one: Caixa de correio de entrada
+        other: Caixas de correio de entrada
+      itsm/mail_server:
+        one: Servidor de correio
+        other: Servidores de correio
+      itsm/outgoing_mailbox:
+        one: Caixa de correio de saída
+        other: Caixas de correio de saída
+  itsm:
+    admin:
+      description: Ativa a funcionalidade de criar pacotes de trabalho através do envio de e-mails com um servidor IMAP e de responder aos mesmos com um servidor SMTP.
+      enable_helpdesk: Ativar o serviço de apoio nesta instância
+      helpdesk_not_enabled: 'Não foi possível ativar o serviço de apoio, porque não foi possível criar o respetivo cargo ou utilizador: %{reason}'
+      helpdesk_set_by_environment: A funcionalidade de serviço de apoio é definida por uma variável de ambiente e não pode ser alterada aqui.
+      imap_server_configuration_component:
+        description: Configure o servidor IMAP para transformar os e-mails recebidos em pacotes de trabalho.
+        edit: Editar configuração do servidor IMAP
+        title: Configuração do servidor IMAP
+      mail_servers: Servidores de correio
+      port: Porta
+      server_configuration_form:
+        encryption: Encriptação
+        imap:
+          instruction: 'Configure o servidor IMAP para transformar os e-mails recebidos em pacotes de trabalho. Tenha em atenção que o OpenProject não tem nenhum mecanismo para impedir a falsificação de e-mails (spoofing); certifique-se de que o servidor de correio configurado efetua verificações SPF, DKIM e DMARC e coloca em quarentena os e-mails que falhem essas verificações.
+
+            '
+          title: Configuração do servidor IMAP
+        name: Nome do servidor
+        port: Porta do servidor
+        smtp:
+          instruction: Configure o servidor SMTP para responder a e-mails diretamente a partir da atividade dos pacotes de trabalho.
+          title: Configuração do servidor SMTP
+      smtp_server_configuration_component:
+        description: Configure o servidor SMTP para responder a e-mails diretamente a partir da atividade dos pacotes de trabalho.
+        edit: Editar configuração do servidor SMTP
+        title: Configuração do servidor SMTP
+    helpdesk_mailer:
+      confirmation:
+        greeting: Olá, %{name},
+        received: recebemos o seu pedido "%{subject}" e registámo-lo como %{id}.
+        reply: Para adicionar informações ao seu pedido, responda a este e-mail.
+    project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
+
+            '
+          incoming_email: Incoming email
+          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+
+            '
+        outgoing_mail_configuration_form_component:
+          outgoing_email: Outgoing email
+          outgoing_email_description: Configure an SMTP server details as outcoming emails.
+          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
+
+            '
+      helpdesk_component:
+        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+
+          '
+        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
+
+          '
+        mailbox_configuration: Mailbox configuration
+      incoming_mail_configuration_component:
+        description: Configure an IMAP mailbox for incoming emails.
+        edit: Edit incoming mail configuration
+        title: Incoming email
+      outgoing_mail_configuration_component:
+        description: Configure an SMTP mailbox for outgoing emails.
+        edit: Edit outgoing mail configuration
+        title: Outgoing email
+  label_email_without_subject: "(sem assunto)"
+  label_helpdesk: Centro de apoio
+  label_helpdesk_role: Serviço de apoio
+  label_helpdesk_user: Serviço de apoio
+  permission_manage_helpdesk: Gerir centro de apoio
+  project_module_helpdesk: Centro de apoio

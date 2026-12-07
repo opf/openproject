@@ -516,12 +516,12 @@ ko:
                     # 목표
 
                     *   초기 BIM 모델 모델링
-                    *   전체 프로젝트 팀을 위한 BIM 모델 만들기
+                    *   전체 프로젝트 팀을 위한 BIM 모델 생성
 
                     # 설명
 
-                    *   고객으로부터 수집된 데이터에 따라 초기 모델이 모델링됩니다.
-                    *   모델은 LOD 매트릭스에 따라 모델링되며 필요한 정보를 포함합니다.
+                    *   고객으로부터 수집된 데이터에 따라 초기 모델이 모델링됩니다
+                    *   모델은 LOD 매트릭스에 따라 모델링되어야 하며 필요한 정보를 포함해야 합니다
                     *   ...
                 item_1:
                   subject: 초기, 내부 모델 확인 및 수정
@@ -538,7 +538,7 @@ ko:
                   subject: 초기 BIM 모델 제출
                   description: 이 유형은 계층적으로 &quot;충돌&quot; 및 &quot;요청&quot; 유형의 부모이므로 일반 메모를 나타냅니다.
             item_4:
-              subject: 모델링, 첫 번째 사이클
+              subject: 모델링, 첫 번째 주기
               description: 이 유형은 계층적으로 &quot;충돌&quot; 및 &quot;요청&quot; 유형의 부모이므로 일반 메모를 나타냅니다.
               children:
                 item_0:
@@ -546,12 +546,12 @@ ko:
                   description: |-
                     # 목표
 
-                    *   내부 모델 개발/해답 제시를 위한 토대 마련
-                    *   외부 모델을 사용하여 내부 모델 개발
+                    *   내부 모델 개발/답변 제공을 위한 기반 마련
+                    *   외부 모델을 활용하여 내부 모델 개발
 
                     # 설명
 
-                    *   외부 모델은 BIM 플랫폼에서 참조되므로 내부 모델 모델링에 사용됩니다.
+                    *   외부 모델이 BIM 플랫폼에서 참조되어 내부 모델을 모델링하는 데 사용됩니다
                     *   ...
                 item_1:
                   subject: BIM 모델 모델링
@@ -602,19 +602,19 @@ ko:
                   subject: 조정 완료, 첫 번째 사이클
                   description: 이 유형은 계층적으로 &quot;충돌&quot; 및 &quot;요청&quot; 유형의 부모이므로 일반 메모를 나타냅니다.
             item_6:
-              subject: 모델링 및 조정, 두 번째 사이클
+              subject: 모델링 및 조정, 두 번째 주기
               description: "## 목표\r\n\r\n*   ...\r\n\r\n## 설명\r\n\r\n* \\  ..."
             item_7:
-              subject: 모델링 및 조정, ... 사이클
+              subject: 모델링 및 조정, ... 주기
               description: 이 유형은 계층적으로 &quot;충돌&quot; 및 &quot;요청&quot; 유형의 부모이므로 일반 메모를 나타냅니다.
             item_8:
-              subject: 모델링 및 조정, (n - 1) 사이클
+              subject: 모델링 및 조정, (n-1)번째 주기
               description: "## 목표\r\n\r\n*   ...\r\n\r\n## 설명\r\n\r\n* \\  ..."
             item_9:
-              subject: 모델링 및 조정, n번째 사이클
+              subject: 모델링 및 조정 n번째 주기
               description: 이 유형은 계층적으로 &quot;충돌&quot; 및 &quot;요청&quot; 유형의 부모이므로 일반 메모를 나타냅니다.
             item_10:
-              subject: 모델링 및 조정 완료, n번째 사이클
+              subject: 모델링 및 조정 완료, n번째 주기
               description: 이 유형은 계층적으로 &quot;충돌&quot; 및 &quot;요청&quot; 유형의 부모이므로 일반 메모를 나타냅니다.
             item_11:
               subject: 건설 단계의 모델 사용

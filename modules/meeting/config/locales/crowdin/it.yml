@@ -24,13 +24,14 @@ it:
   activerecord:
     attributes:
       meeting:
+        agenda_sorting_mode: Modalità di ordinamento
         duration: Durata
         end_time: Ora di fine
         location: Luogo
         notes: Note
         notify: Invia notifiche
         participant:
-          one: 1 partecipante
+          one: "%{count} partecipante"
           other: "%{count} partecipanti"
         participants: Partecipanti
         participants_added: 'Partecipanti aggiunti:'
@@ -88,14 +89,18 @@ it:
         invalid_time_format: 'non è un tempo valido. Formato richiesto: HH: mm'
       models:
         meeting_agenda_item:
+          meeting_closed: La riunione è chiusa. Non è più possibile spostare i punti all’ordine del giorno.
+          meeting_is_template: Non è possibile trasferire i punti all'ordine del giorno del modello alla riunione successiva.
+          not_in_recurring_series: Il punto all’ordine del giorno non appartiene a una riunione ricorrente.
           section_not_belong_to_meeting: La sezione non appartiene alla stessa riunione.
           user_invalid: non è un partecipante valido.
+          vote_based_sorting_required: Per votare, attiva l'ordinamento dei punti all'ordine del giorno in base ai voti.
         meeting_participant:
           user_invalid: non è un partecipante valido.
         recurring_meeting:
           must_cover_existing_meetings:
             format: "%{message}"
-            one: C'è una riunione aperta nella serie che non è coperta dal nuovo programma. Adatta il programma per includere tutte le riunioni esistenti.
+            one: La nuova pianificazione non include %{count} riunione aperta della serie. Modifica la pianificazione per includere tutte le riunioni esistenti.
             other: Ci sono %{count} riunioni aperte nella serie che non sono coperte dal nuovo programma. Adatta il programma per includere tutte le riunioni esistenti.
         recurring_meeting_interim_response:
           not_an_occurrence: non è un orario di occorrenza valido per questa riunione ricorrente
@@ -152,6 +157,10 @@ it:
     meeting_agenda_opened: Agenda riunione aperta
     meeting_minutes: Verbali riunione modificati
     meeting_minutes_created: Verbale riunione creato
+  journals:
+    cause_descriptions:
+      system_update:
+        meeting_journal_sync: La cronologia della riunione è stata sincronizzata automaticamente con lo stato attuale della riunione. Da ora in poi la cronologia include le sezioni dell’ordine del giorno e gli esiti.
   label_add_work_package_to_meeting_dialog_button: Aggiungi alla riunione
   label_add_work_package_to_meeting_dialog_title: Seleziona riunione
   label_add_work_package_to_meeting_section_label: Sezione
@@ -160,6 +169,8 @@ it:
   label_agenda_backlog_clear_title: Ripulire il backlog dell'ordine del giorno?
   label_agenda_item_actions: Azioni all'ordine del giorno
   label_agenda_item_add: Aggiungi punto all'ordine del giorno
+  label_agenda_item_add_above: Aggiungi elemento sopra
+  label_agenda_item_add_below: Aggiungi elemento sotto
   label_agenda_item_add_notes: Aggiungi nota
   label_agenda_item_add_outcome: Aggiungi risultato
   label_agenda_item_convert_to_work_package: Converti in macro-attività
@@ -167,6 +178,7 @@ it:
   label_agenda_item_duplicate: Duplica
   label_agenda_item_duplicate_in_next: Duplica nella prossima riunione
   label_agenda_item_duplicate_in_next_title: Duplicare nella prossima riunione?
+  label_agenda_item_include_outcomes: Includi gli esiti
   label_agenda_item_move: Sposta
   label_agenda_item_move_down: Sposta giu
   label_agenda_item_move_to_backlog: Sposta nel backlog
@@ -230,7 +242,7 @@ it:
   label_meeting_last_updated: Ultimo aggiornamento
   label_meeting_minutes: Verbali
   label_meeting_more:
-    one: C'è un'altra riunione.
+    one: C’è %{count} altra riunione.
     other: Ci sono altre %{count} riunioni.
   label_meeting_new: Nuova riunione
   label_meeting_new_dynamic: Nuova riunione una tantum
@@ -276,10 +288,10 @@ it:
   label_recurring_meeting_delete: Elimina ricorrenza
   label_recurring_meeting_duplicate: Duplica come riunione singola
   label_recurring_meeting_more:
-    one: C'è un'altra riunione programmata (%{schedule}).
+    one: C'è %{count} altra riunione programmata (%{schedule}).
     other: Ci sono altre %{count} riunioni programmate (%{schedule}).
   label_recurring_meeting_more_past:
-    one: C'è un'altra riunione passata.
+    one: C'è %{count} altra riunione passata.
     other: Ci sono altre %{count} riunioni passate.
   label_recurring_meeting_new: Nuova riunione ricorrente
   label_recurring_meeting_next_occurrence: Occorrenza successiva
@@ -310,6 +322,25 @@ it:
   label_view_meeting_series: Visualizza la serie di riunioni
   label_write_outcome: Scrivi risultato
   meeting:
+    agenda_sorting:
+      change: Cambia modalità di ordinamento
+      current_mode: 'Modalità attuale: %{mode}.'
+      invalid_reaction: Per i punti all’ordine del giorno sono ammessi solo voti favorevoli e contrari.
+      manual: Manuale
+      manual_description: Puoi disporre manualmente i punti all’ordine del giorno come preferisci, trascinandoli verso l’alto o verso il basso.
+      manual_order_disabled: I punti all’ordine del giorno sono ordinati in base ai voti. Passa all’ordinamento manuale per cambiarne l’ordine.
+      remove_thumbs_down: Rimuovi il voto contrario
+      remove_thumbs_up: Rimuovi il voto favorevole
+      sidebar_title: Ordinamento dell’ordine del giorno
+      sorted_by_votes: I punti all'ordine del giorno sono stati ordinati in base ai voti.
+      thumbs_down: Vota contro
+      thumbs_up: Vota a favore
+      title: Modalità di ordinamento
+      vote_based: In base ai voti
+      vote_based_description: 'Chi partecipa può votare a favore o contro i punti all’ordine del giorno. I punti con più voti compaiono in cima alla rispettiva sezione. Le sezioni restano ordinate manualmente.
+
+        '
+      votes: 'Voti: %{count}'
     attachments:
       onetime_template: Questi file allegati saranno inclusi in tutte le riunioni future che utilizzano questo modello.
       series_template: Questi file allegati saranno inclusi in tutte le prossime riunioni della serie.
@@ -317,6 +348,9 @@ it:
     blankslate:
       desc: Puoi creare una nuova riunione o modificare i criteri di filtro
       title: Non ci sono riunioni da visualizzare
+    cancel:
+      reason_caption: Se le notifiche sono attive, il motivo verrà incluso nell’email di annullamento inviata a chi partecipa.
+      reason_label: Motivo dell’annullamento
     copied: 'Copiato dalla riunione #%{id}'
     copy:
       agenda: Copia ordine del giorno
@@ -360,6 +394,7 @@ it:
         header: 'Cancellata: riunione "%{title}"'
         header_occurrence: 'Cancellata: occorrenza della riunione "%{title}"'
         header_series: 'Cancellata: serie di riunioni "%{title}"'
+        reason: Motivo dell’annullamento
         summary: "'%{title}' è stata annullata da %{actor} oppure ti hanno rimosso come partecipante"
         summary_occurrence: Un'occorrenza di '%{title}' è stata annullata da %{actor}, oppure ti hanno rimosso come partecipante
         summary_series: La serie di riunioni '%{title}' è stata annullata da %{actor} oppure ti hanno rimosso come partecipante
@@ -484,6 +519,7 @@ it:
       no_items: Nessun punto all'ordine del giorno
       no_items_flash: Non ci sono punti all'ordine del giorno da presentare.
       previous: Precedente
+      slide_progress: Diapositiva %{current}/%{total}
       title: Modalità Presentazione
       total_items: "%{current} di %{total}"
     types:
@@ -560,13 +596,13 @@ it:
     caption:
       ends_on: Ciò porta a una serie che si conclude il giorno %{date}
       occurrences:
-        one: Questo genera 1 occorrenza futura
-        other: Questo genera %{count} occorrenze future
+        one: Questa pianificazione prevede %{count} riunione futura
+        other: Questa pianificazione prevede %{count} riunioni future
       occurrences_capped: Questo genera più di %{count} occorrenze future
     day_of_month_skipping_info: I mesi con meno di %{monthly_day} giorni verranno saltati
     delete_dialog:
       confirmation_message_html:
-        one: 'Eliminando <strong>%{title}</strong> eliminerai anche un''occorrenza di questa serie. Questa azione non è reversibile. Procedi con cautela.
+        one: 'Eliminando <strong>%{title}</strong>, verrà eliminata anche %{count} riunione della serie. Questa azione è irreversibile. Procedi con cautela.
 
           '
         other: 'Eliminando <strong>%{title}</strong> cancellerai tutte le %{count} occorrenze in questa serie. Questa azione non è reversibile. Procedi con cautela.
@@ -631,7 +667,7 @@ it:
       error_no_next: Non ci sono ricorrenze successive per questa riunione.
       error_template_draft: Il modello per la serie di riunioni è ancora in fase di bozza.
       first_already_exists: La prima occorrenza di questa serie di riunioni è già istanziata.
-      first_created: 'La prima riunione è stata creata con successo dal modello. Tutte le riunioni future saranno create automaticamente al momento della ricorrenza precedente.
+      first_created: 'La prima riunione è stata creata a partire dal modello. Ogni riunione successiva verrà creata automaticamente alla data e all’ora della riunione precedente.
 
         '
       infoline: Questa riunione fa parte di una serie di riunioni ricorrenti.
@@ -693,9 +729,10 @@ it:
   text_agenda_item_dialog_skipping_closed_many: "%{count} riunioni chiuse"
   text_agenda_item_dialog_skipping_closed_one: riunione chiusa il %{date}
   text_agenda_item_dialog_skipping_note: 'Nota: salta %{details}.'
-  text_agenda_item_duplicate_in_next_meeting: Vuoi davvero aggiungere una copia di questo punto all'ordine del giorno della prossima riunione, il giorno %{date} alle ore %{time}? I risultati non verranno duplicati.
+  text_agenda_item_duplicate_in_next_meeting: Vuoi copiare questo punto nell'ordine del giorno della prossima riunione, prevista per il giorno %{date} alle ore %{time}?
   text_agenda_item_duplicated_in_next_meeting: Punto all'ordine del giorno duplicato nella prossima riunione, il giorno %{date}
   text_agenda_item_move_next_meeting: Questo punto sarà spostato alla prossima riunione il giorno %{date} alle ore %{time}.
+  text_agenda_item_moved_to_backlog: Punto all’ordine del giorno spostato nel backlog
   text_agenda_item_moved_to_next_meeting: Punto all'ordine del giorno spostato alla prossima riunione, il giorno %{date}
   text_agenda_item_no_available_occurrence: Non sono disponibili occorrenze imminenti.
   text_agenda_item_no_notes: Nessuna nota fornita

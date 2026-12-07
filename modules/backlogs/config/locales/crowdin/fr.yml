@@ -16,7 +16,7 @@
 #GNU General Public License for more details.
 #You should have received a copy of the GNU General Public License
 #along with this program; if not, write to the Free Software
-#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
 #See COPYRIGHT and LICENSE files for more details.
 #++
 ---
@@ -26,6 +26,7 @@ fr:
       project:
         allow_multiple_active_sprints: Autoriser plusieurs sprints actifs
         backlog_excluded_types: Types de lots de travaux exclus
+        estimation_unit: Unité
         sprint_sharing: Partage de sprint
         statuses_considered_closed: Statuts considérés comme fermés
       sprint:
@@ -33,6 +34,11 @@ fr:
         finish_date: Date de fin
         goal: Objectif du sprint
         name: Nom du sprint
+        origin: Origine
+        origin_host: Hôte d'origine
+        origin_id: ID d'origine
+        origin_source: Source d'origine
+        origin_url: URL d'origine
         sharing: Partage
         statuses:
           active: Actif
@@ -52,6 +58,7 @@ fr:
       messages:
         cannot_start_while_receiving_shared_sprints: ne peut pas démarrer tant que le projet reçoit des sprints partagés.
         dates_required: Les dates de début et de fin sont requises pour démarrer le sprint.
+        finish_date_in_past: ne peut pas être démarré tant que la date de fin prévue est dans le passé.
         must_be_in_planning: doit être en phase de planification pour démarrer.
         only_one_active_sprint_allowed: un seul sprint actif est autorisé par projet.
       models:
@@ -59,21 +66,21 @@ fr:
           attributes:
             allow_multiple_active_sprints:
               locked_by_multiple_active_sprints: ne peut pas être modifié tant que plusieurs sprints sont en cours.
-              requires_no_sharing: ne peut être activé que lorsque le partage de sprint est défini sur « Ne pas partager ».
+              requires_no_sharing: ne peut être activé que lorsque le partage de sprint est défini sur « Ne pas partager ».
             sprint_sharing:
-              active_or_borrowed_sprint_blocks_receiving: ne peut pas être défini comme « Recevoir », car le projet possède un sprint actif ou emprunté. Commencez par clôturer les lots de travaux ou annuler leur affectation.
-              locked_by_multiple_active_sprints: ne peut pas être modifié tant que plusieurs sprints sont actifs.
-              share_all_projects_already_taken: ne peut pas être défini, car le projet « %{name} » partage déjà ses sprints avec tous les projets.
+              active_or_borrowed_sprint_blocks_receiving: ne peut pas être défini sur « Recevoir des sprints partagés », car le projet possède un sprint actif ou emprunté. Commencez par fermer les lots de travaux ou par les retirer du sprint.
+              locked_by_multiple_active_sprints: ne peut pas être modifié tant que l'option « Autoriser plusieurs sprints actifs » est activée.
+              share_all_projects_already_taken: ne peut pas être défini, car le projet « %{name} » partage déjà ses sprints avec tous les projets.
               share_all_projects_already_taken_anonymous: ne peut pas être défini, car un autre projet partage déjà ses sprints avec tous les projets.
-              work_packages_still_linked_to_shared_sprints: ne peut pas être modifié car des lots de travaux sont encore liés à des sprints partagés. Retirez-les d'abord de ces sprints.
-          receiving_sprints: reçoit des sprints partagés. Il n'est pas possible de créer ses propres sprints.
+              work_packages_still_linked_to_shared_sprints: ne peut pas être modifié, car des lots de travaux sont encore liés à des sprints partagés. Retirez-les d'abord de ces sprints.
+          receiving_sprints: reçoit des sprints partagés. Il ne peut pas créer ses propres sprints.
         sprint:
           attributes:
             base:
               format: "%{message}"
               unfinished_work_packages:
-                one: Il y a un lot de travaux qui n'a pas été achevé dans ce sprint.
-                other: Il y a %{count} lots de travaux qui n'ont pas été achevés dans ce sprint.
+                one: Il y a %{count} lot de travaux qui n'a pas été mené à bien au cours de ce sprint.
+                other: Il y a %{count} lots de travaux qui n'ont pas été menés à bien au cours de ce sprint.
             status:
               not_active: n'est pas actif et ne peut donc pas être fermé.
         sprint_goal:
@@ -86,8 +93,8 @@ fr:
               can_only_contain_work_packages_of_current_sprint: ne peut contenir que des ID de lots de travaux du sprint actuel.
               must_block_at_least_one_work_package: doit contenir l'ID d'au moins un ticket.
             sprint:
-              not_assignable: n'est pas assignable, car il est déjà terminée ou il n'est pas partagé avec le projet.
-              not_eligible_for_moving: n'est pas un sprint actif dans le projet qui contient le sprint duquel le lot de travaux est déplacé.
+              not_assignable: n'est pas assignable, car il n'est pas partagé avec le projet ou il est déjà terminé.
+              not_eligible_for_moving: n'est pas un sprint actif du projet qui contient le sprint d'où le lot de travaux est déplacé.
             version_id:
               task_version_must_be_the_same_as_story_version: doit être identique à la version de l'histoire parente.
           backlog_bucket_xor_sprint: ne peut pas être affecté à la fois à un sprint et à un bucket de backlog.
@@ -105,7 +112,7 @@ fr:
     add_existing_work_package_dialog_component:
       title_without_container: Ajouter un lot de travaux existant
     administration_blankslate:
-      text: Nous remanions actuellement le module Backlogs. Les paramètres d'administration des sprints et des backlogs seront bientôt disponibles ici. Les paramètres au niveau du projet restent disponibles.
+      text: Nous remanions actuellement le module Backlogs. Les paramètres d'administration des sprints et des backlogs seront bientôt visibles ici. Les paramètres au niveau du projet restent disponibles.
       title: Les paramètres d'administration du backlog évoluent
     backlog_component:
       button_new_backlog_bucket: Nouveau bucket de backlog
@@ -124,28 +131,29 @@ fr:
       action_menu:
         add_existing_work_package: Ajouter un lot de travaux existant
         add_new_work_package: Ajouter un nouveau lot de travaux
-        delete_backlog_bucket: Supprimer un bucket de backlog
-        edit_backlog_bucket: Modifier le backlog en attente
+        delete_backlog_bucket: Supprimer le bucket de backlog
+        edit_backlog_bucket: Modifier le bucket de backlog
       blankslate_description: Faites glisser les éléments ici pour les ajouter
-      blankslate_title: Le backlog est vide
+      blankslate_title: Le bucket de backlog est vide
       drop_zone_label: Déposez ici pour ajouter cet élément
-      label_actions: Actions de la corbeille du backlog
+      label_actions: Actions du bucket de backlog
     bucket_destroy_modal_component:
-      details: Le bucket de backlog « %{name} » sera supprimé et tous les lots de travaux seront déplacés vers la boîte de réception du backlog. Aucun lot de travaux ne sera supprimé.
+      details: Le bucket de backlog « %{name} » sera supprimé et tous les lots de travaux seront déplacés vers la boîte de réception du backlog. Aucun lot de travaux ne sera supprimé.
       title: Supprimer le bucket de backlog ?
-    burndown_chart:
-      show:
-        blankslate_description: Définissez les dates de début et de fin du sprint afin de générer un graphique burndown.
-        blankslate_title: Aucune donnée de burndown disponible
+    created_resolved_chart:
+      series:
+        created: Créés
+        resolved: Résolus
+    estimation_unit: Unités
     excluded_work_package_types_caption: 'Choisissez les types de lots de travaux à masquer dans le backlog. Les éléments des types sélectionnés n''apparaîtront pas automatiquement dans le backlog, ce qui permet de le concentrer sur le travail pertinent pour votre équipe. Par exemple, des types comme les epics ou les jalons, gérés à un niveau supérieur, peuvent être masqués afin de conserver dans le backlog les éléments sur lesquels l''équipe peut agir.
 
       '
     finish_sprint_dialog_component:
       actions:
-        move_to_bottom_of_backlog: Déplacez-les en bas du backlog
+        move_to_bottom_of_backlog: Les déplacer en bas du backlog
         move_to_sprint: Les déplacer vers un autre sprint
         move_to_top_of_backlog: Les déplacer en haut du backlog
-      body: "%{message} Que souhaitez-vous faire de ces lots de travaux ?"
+      body: "%{message} Que souhaitez-vous en faire ?"
       button_complete_sprint: Terminer le sprint
       legend: Action pour les lots de travaux inachevés
       select_sprint_label: Sélectionner un sprint
@@ -159,8 +167,8 @@ fr:
       drop_zone_label: Déposez ici pour ajouter cet élément
       label_actions: Actions de la boîte de réception
       show_more:
-        one: Afficher 1 élément supplémentaire
-        other: Afficher %{count} éléments supplémentaires
+        one: Afficher %{count} élément supplémentaire
+        other: Afficher %{count} éléments supplémentaires
       title: Boîte de réception
     index_subheader_component:
       label_search_by_subject: Rechercher des lots de travaux par objet
@@ -182,8 +190,11 @@ fr:
     rebuild: Reconstruire
     rebuild_positions: Reconstruire les positions
     remaining_hours: Travail restant
+    selected_work_packages_component:
+      label:
+        one: "%{count} lot de travaux sélectionné"
+        other: "%{count} lots de travaux sélectionnés"
     sharing: Partage de sprint
-    show_burndown_chart: Graphique burndown
     sprint_component:
       action_menu:
         add_existing_work_package: Ajouter un lot de travaux existant
@@ -196,7 +207,8 @@ fr:
       label_complete_sprint: Terminer le sprint
       label_start_sprint: Démarrer le sprint
       start_sprint_disabled_reason_active_sprint: Un autre sprint est déjà en cours.
-      start_sprint_disabled_reason_missing_dates: Les dates de début et de fin sont nécessaires pour lancer le sprint.
+      start_sprint_disabled_reason_finish_date_in_past: La date de fin prévue est dans le passé. Corrigez d'abord les dates du sprint.
+      start_sprint_disabled_reason_missing_dates: Les dates de début et de fin sont requises pour démarrer le sprint.
       start_sprint_disabled_reason_receiving_shared_sprints: Les sprints propres à ce projet ne peuvent pas démarrer tant qu'il reçoit des sprints partagés.
       start_sprint_disabled_reason_shared_sprint: Ce sprint provient d'un autre projet qui ne prend pas en charge plusieurs sprints actifs.
     sprint_form:
@@ -206,64 +218,277 @@ fr:
       shared_sprint_info_banner: Il s'agit d'un sprint partagé. Les modifications seront répercutées dans tous les projets qui l'utilisent.
       shared_sprint_warning_banner: Il s'agit d'un sprint partagé. Vous ne disposez pas des autorisations nécessaires pour le modifier.
     sprint_reports:
+      header_infoline_component:
+        planned_html: 'Planifié : %{range}'
+        started_at: 'Heure de début :'
+      navigation_component:
+        next: Suivant
+        previous: Précédent
       page_header_component:
         breadcrumb: Rapport
         title: Rapport de %{sprint}
+      report_unavailable_blankslate_component:
+        missing_dates:
+          description: Les dates de début et de fin du sprint sont nécessaires pour afficher le rapport.
+          heading: Dates du sprint manquantes
+        planned_dates_in_past:
+          description: Le sprint était planifié, mais il n'a jamais été exécuté. Remplacez ses dates de début et de fin prévues par des dates futures pour afficher le rapport de sprint.
+          heading: Les dates prévues du sprint sont passées
+      widgets:
+        burndown_chart:
+          blankslate:
+            no_estimated_hours:
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              heading: Aucun travail à afficher
+            no_story_points:
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              heading: Aucun travail à afficher
+            not_started:
+              description: Le graphique burndown s'affichera ici après le démarrage du sprint.
+              heading: Aucun travail à afficher
+            not_started_without_estimated_hours:
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
+              heading: No work to display
+            not_started_without_story_points:
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
+              heading: No work to display
+            too_long:
+              description: La durée du sprint dépasse la limite d'un an de la période couverte par le graphique burndown.
+              heading: Aucun graphique à afficher
+          series:
+            guideline: Ligne idéale
+            projection:
+              story_points: Story points restants (projection)
+              time: Temps estimé restant (projection)
+            remaining:
+              story_points: Story points restants
+              time: Temps estimé restant
+          title: Graphique burndown
+        burnup_chart:
+          blankslate:
+            no_estimated_hours:
+              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              heading: Aucun travail à afficher
+            no_story_points:
+              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              heading: Aucun travail à afficher
+            not_started:
+              description: Le graphique burnup s'affichera ici après le démarrage du sprint.
+              heading: Aucun travail à afficher
+            not_started_without_estimated_hours:
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
+              heading: No work to display
+            not_started_without_story_points:
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
+              heading: No work to display
+            too_long:
+              description: La durée du sprint dépasse la limite d'un an de la période couverte par le graphique burnup.
+              heading: Aucun graphique à afficher
+          series:
+            completed: Travail terminé
+            guideline: Ligne idéale
+            projection: Périmètre de travail total (projection)
+            scope: Périmètre de travail total
+          title: Graphique burnup
+        created_resolved_chart:
+          blankslate:
+            no_work:
+              description: Le graphique des éléments créés et résolus s'affichera ici dès qu'un lot de travaux aura été créé ou résolu pendant le sprint.
+              heading: Aucun travail à afficher
+            too_long:
+              description: La durée du sprint dépasse la limite d'un an de la période couverte par le graphique des éléments créés et résolus.
+              heading: Aucun graphique à afficher
+          title: Lots de travaux créés et résolus
+        epic_progress:
+          blankslate:
+            no_epics:
+              description: Le graphique de progression des epics apparaîtra ici dès que le sprint contiendra des lots de travaux liés à un epic.
+              heading: Aucun epic à afficher
+          card:
+            progress:
+              story_points:
+                one: "%{resolved}/%{count} story point"
+                other: "%{resolved}/%{count} story points"
+              time: "%{resolved}/%{count}"
+              work_packages:
+                one: "%{resolved}/%{count} lot de travaux"
+                other: "%{resolved}/%{count} lots de travaux"
+            progress_label:
+              story_points:
+                one: "%{epic} : %{resolved} sur %{count} story point terminé"
+                other: "%{epic} : %{resolved} sur %{count} story points terminés"
+              time: "%{epic} : %{resolved} sur %{count} de travail terminé"
+              work_packages:
+                one: "%{epic} : %{resolved} sur %{count} lot de travaux terminé"
+                other: "%{epic} : %{resolved} sur %{count} lots de travaux terminés"
+            work_package_completed: "(%{percentage})"
+          title: Progression des epics
+        velocity_chart:
+          average:
+            one: 'Moyenne du sprint précédent :'
+            other: 'Moyenne des %{count} sprints précédents :'
+          average_legend: Moyenne
+          committed: Engagé
+          completed: Terminé
+          story_points: "%{value} SP"
+          summary:
+            story_points:
+              one: Diagramme à barres représentant les story points engagés et réalisés lors du dernier sprint.
+              other: Diagramme à barres représentant les story points engagés et réalisés au cours des %{count} derniers sprints.
+            time:
+              one: Diagramme à barres représentant le temps estimé engagé et réalisé lors du dernier sprint.
+              other: Diagramme à barres représentant le temps estimé engagé et réalisé au cours des %{count} derniers sprints.
+          summary_average: 'Vélocité moyenne : %{average}.'
+          title: Graphique de vélocité
+          velocity: "%{sprint} :"
+          y_axis_title:
+            story_points: Story points
+            time: Temps estimé
+        work_package_graph:
+          blankslate:
+            no_work:
+              description: Le graphique des lots de travaux s'affichera ici dès qu'un lot de travaux aura été ajouté au sprint.
+              heading: Aucun travail à afficher
+          summary:
+            completed: 'Diagramme à barres des lots de travaux du sprint à sa clôture, par statut : %{description}.'
+            current: 'Diagramme à barres des lots de travaux actuellement dans le sprint, par statut : %{description}.'
+          title: Graphique des lots de travaux
+        work_package_overview:
+          blocks:
+            changed_after_start:
+              change_html: "+%{added} %{divider} -%{removed}"
+              heading: Modification du périmètre
+              story_points_change_html: "+%{added} %{divider} -%{removed} story points"
+            completed:
+              heading: Terminés
+            initially_planned:
+              heading: Initialement prévus
+            unfinished:
+              heading: Non terminés
+          breakdown_block:
+            blocks:
+              show_all: Tout afficher
+              show_all_label: 'Tout afficher : %{heading}'
+          closed_work_packages: Lots de travaux fermés
+          completed_estimated_time: Temps estimé terminé
+          completed_story_points: Story points terminés
+          progress_summary:
+            story_points:
+              one: "%{percentage} (%{resolved} sur %{count} story point)"
+              other: "%{percentage} (%{resolved} sur %{count} story points)"
+            time: "%{percentage} (%{resolved} sur %{count})"
+            work_packages:
+              one: "%{percentage} (%{resolved} sur %{count} lot de travaux)"
+              other: "%{percentage} (%{resolved} sur %{count} lots de travaux)"
+          title: Lots de travaux dans le sprint
+        work_package_table:
+          added:
+            blankslate:
+              empty:
+                description: Work packages that were added after the sprint starts will appear here.
+              not_started:
+                description: Les lots de travaux ajoutés apparaîtront ici après le démarrage du sprint.
+            title: Augmentation du périmètre après le démarrage du sprint
+          blankslate:
+            heading: Aucun lot de travaux à afficher
+          completed:
+            blankslate:
+              empty:
+                description: Les lots de travaux terminés pendant le sprint apparaîtront ici.
+              not_started:
+                description: Les lots de travaux terminés apparaîtront ici après le démarrage du sprint.
+            title: Travail terminé
+          removed:
+            blankslate:
+              empty:
+                description: Work packages that were removed after the sprint starts will appear here.
+              not_started:
+                description: Les lots de travaux retirés apparaîtront ici après le démarrage du sprint.
+            title: Réduction du périmètre après le démarrage du sprint
+          unfinished:
+            blankslate:
+              empty:
+                description: Tous les lots de travaux de ce sprint sont terminés.
+                heading: Bravo, tout est terminé !
+              not_started:
+                description: Les lots de travaux non terminés apparaîtront ici après le démarrage du sprint.
+            title: Travail non terminé
     sprints:
+      date_cell_component:
+        planned: "(planifié)"
       row_component:
         action_menu:
           edit_sprint: Modifier le sprint
           sprint_report: Rapport de sprint
     sprints_component:
       blankslate:
-        create_and_manage_description_html: Pour commencer à planifier votre sprint, créez-en un ici ou rendez-vous sur %{settings_link} pour recevoir les sprints d'un autre projet.
+        create_and_manage_description_html: Pour commencer à planifier votre sprint, créez-en un ici ou accédez aux %{settings_link} pour recevoir les sprints d'un autre projet.
         create_description_text: Pour commencer à planifier votre sprint, créez-en un ici.
-        manage_description_html: Pour commencer à planifier votre sprint, accédez aux %{settings_link} pour trouver les sprints d'un autre projet.
+        manage_description_html: Pour commencer à planifier votre sprint, accédez aux %{settings_link} pour recevoir les sprints d'un autre projet.
         no_actions_description_text: Il n'y a pas encore de sprints disponibles pour ce projet.
         receive_and_manage_description_html: Ce projet reçoit des sprints d'un autre projet. Gérez cela dans les %{settings_link}.
         receive_description_text: Ce projet reçoit des sprints partagés d'un autre projet, mais aucun n'est disponible pour le moment.
         settings_link_text: paramètres du projet
         title: Il n'y a pas encore de sprints
       button_new_sprint: Nouveau sprint
-    statuses_considered_closed_caption: 'Choisissez les statuts qui représentent un état fermé ou terminé dans votre flux de travail. Ils seront traités comme l''état « Fermé » dans les rapports (par exemple, burndown) et la planification de sprint. Par exemple, des statuts tels que Terminé, Résolu ou Ne sera pas corrigé peuvent tous représenter un élément de travail fermé dans votre processus.
+    statuses_considered_closed_caption: 'Choisissez les statuts qui représentent un état fermé ou terminé dans votre flux de travail. Ils seront considérés comme l''état « Fermé » dans les rapports (p. ex. graphique burndown) et la planification de sprint. Par exemple, des statuts tels que Terminé, Résolu ou Ne sera pas corrigé peuvent tous représenter un élément de travail fermé dans votre processus.
 
       '
     story_points:
-      one: "%{count} story point"
-      other: "%{count} story points"
+      one: "%{count} story point"
+      other: "%{count} story points"
     types_and_statuses: Types et statuts
     unassigned: Non assigné
     user_preference:
-      button_update_backlogs: Mettre à jour le module des backlogs
-      header_backlogs: Module des backlogs
+      button_update_backlogs: Mettre à jour le module Backlogs
+      header_backlogs: Module Backlogs
     work_package_card_menu_component:
       action_menu:
-        copy_url_to_clipboard: Copier l'URL dans le presse-papiers
         copy_work_package_id: Copier l'ID du lot de travaux
         move_menu: Déplacer vers la position
         move_to_backlog_bucket: Déplacer vers un bucket de backlog
-        move_to_inbox: Déplacer vers le backlog d'entrée
+        move_to_inbox: Déplacer vers la boîte de réception du backlog
         move_to_sprint: Déplacer vers le sprint
+        no_batch_actions: Aucune action disponible pour les lots de travaux sélectionnés.
+        stale_selection: La sélection a changé. Actualisez-la avant de déplacer des lots de travaux.
     work_package_is_closed: Le lot de travaux est fait lorsque
     work_packages:
       add_existing_dialog:
         invalid_target: La destination à laquelle vous essayez d'ajouter cet élément n'est pas valide.
         target_not_found: Le sprint ou le backlog auquel vous essayez d'ajouter des éléments n'a pas été trouvé.
+      batch_update_service:
+        mixed_projects: Tous les lots de travaux traités ensemble doivent appartenir au même projet.
+        stale_batch: Au moins un lot de travaux a été modifié pendant la préparation du déplacement. Vérifiez les positions actuelles et réessayez.
+        stale_predecessor: Le lot de travaux après lequel l'insertion devait avoir lieu a été déplacé ailleurs. Vérifiez les positions actuelles et réessayez.
+        unavailable_target: La liste de destination n'est plus disponible. Rechargez la page et réessayez.
+        unexpected_failure: Les lots de travaux n'ont pas pu être déplacés. Réessayez.
       move:
         moved_announcement: "%{label} a été déplacé vers %{list}, à la position %{position} sur %{total}"
+      move_collection:
+        invalid_ids: La liste des lots de travaux à déplacer n'est pas valide.
+        member_failed: "%{work_package} : %{reason}"
+        moved_announcement:
+          one: "%{count} lot de travaux déplacé vers %{list}, à la position %{first} sur %{total}"
+          other: "%{count} lots de travaux déplacés vers %{list}, aux positions %{first} à %{last} sur %{total}"
+        too_many_work_packages: Il est impossible de déplacer plus de %{max} lots de travaux à la fois.
+        work_packages_not_found: Au moins un lot de travaux est introuvable dans ce projet.
+      move_to_bucket_dialog:
+        no_available_destinations: Aucun bucket de backlog n'est disponible pour ces lots de travaux.
+      move_to_sprint_dialog:
+        no_available_destinations: Aucun sprint n'est disponible pour ces lots de travaux.
       update_service:
-        invalid_target_type: 'list_type doit être l''une des valeurs suivantes : backlog_bucket avec un list_id, sprint avec un list_id ou inbox sans list_id.'
+        invalid_target_type: 'list_type doit être l''une des valeurs suivantes : backlog_bucket avec un list_id, sprint avec un list_id ou inbox sans list_id.'
         missing_target: list_type ou list_id doit être présent.
-  burndown:
-    story_points: Story points
-    story_points_ideal: Story points (idéal)
   ee:
     features:
       multiple_active_sprints: Plusieurs sprints actifs
+      sprint_report_pro_widgets: Rapport de sprint complet
       sprint_sharing: Partage de sprint
     upsell:
       multiple_active_sprints:
         description: Menez plusieurs sprints en parallèle pour les différentes équipes de votre projet afin de bénéficier d'un meilleur contrôle et d'une plus grande flexibilité.
+      sprint_report_pro_widgets:
+        description: Ajoutez davantage de graphiques, personnalisez votre rapport et accédez à des données détaillées sur la planification du travail de votre équipe.
       sprint_sharing:
         description: Partagez des sprints entre les projets pour aligner les équipes et coordonner le travail dans des environnements agiles à l'échelle (SAFe).
   label_all_sprints: Tous les sprints
@@ -283,20 +508,22 @@ fr:
   notice_successful_finish: Le sprint est terminé.
   notice_successful_start: Le sprint a démarré.
   notice_unsuccessful_finish: Le sprint n'a pas pu être terminé.
-  notice_unsuccessful_finish_with_reason: 'Le sprint n''a pas pu être achevé : %{reason}'
-  notice_unsuccessful_start: Le sprint n'a pas pu démarrer.
+  notice_unsuccessful_finish_with_reason: 'Le sprint n''a pas pu être terminé : %{reason}'
+  notice_unsuccessful_start: Le sprint n'a pas pu être démarré.
   notice_unsuccessful_start_with_reason: 'Le sprint n''a pas pu être démarré : %{reason}'
-  notice_work_package_invisible_after_move: 'Le lot de travaux a été déplacé vers %{backlog}, mais il n''est pas visible, car son type ou son statut est exclu du backlog.
+  notice_work_package_invisible_after_move:
+    one: 'Le lot de travaux a été déplacé vers %{backlog}, mais il n''est pas visible, car son type ou son statut est exclu du backlog.
 
-    '
+      '
+    other: "%{count} lots de travaux ont été déplacés vers %{backlog}, mais ne sont pas visibles, car leur type ou leur statut est exclu du backlog.\n"
   permission_create_sprints: Créer des sprints
-  permission_manage_sprint_items: Gérer les éléments du sprint
-  permission_select_backlog_types_and_statuses: Sélectionner les types et les statuts du backlog
-  permission_select_backlog_types_and_statuses_explanation: 'Permet de choisir les types de lots de travaux à masquer dans le backlog. Permet également de définir quels statuts représentent un état fermé ou terminé dans le flux de travail du projet.
+  permission_manage_backlogs_configuration: Gérer la configuration des backlogs
+  permission_manage_backlogs_configuration_explanation: 'Permet de configurer le module Backlogs, notamment : choisir les types de lots de travaux à masquer dans le backlog, définir les statuts qui représentent un état clôturé ou terminé dans le flux de travail du projet et sélectionner l''unité de la vélocité.
 
     '
+  permission_manage_sprint_items: Gérer les éléments du sprint
   permission_share_sprint: Partager le sprint
-  permission_start_complete_sprint: Commencer/terminer le sprint
+  permission_start_complete_sprint: Démarrer/terminer le sprint
   permission_view_sprints: Voir les sprints
   plugin_openproject_backlogs:
     description: Ce module ajoute des fonctionnalités permettant aux équipes agiles de travailler avec OpenProject dans le cadre de projets Scrum.
@@ -307,6 +534,18 @@ fr:
       backlog_buckets: Buckets de backlog
       sprints: Sprints
     settings:
+      backlog_estimation_unit:
+        estimation_unit: Unité
+        options:
+          none:
+            caption: Le nombre de lots de travaux sera utilisé comme unité par défaut dans les graphiques. Certains graphiques des rapports de sprint ne s'afficheront pas.
+            label: Aucune
+          story_points:
+            caption: Les cartes et les graphiques afficheront les story points.
+            label: Story points
+          time:
+            caption: The cards and charts will display estimated time.
+            label: Estimated time
       backlog_sharing:
         options:
           no_sharing:
@@ -318,7 +557,7 @@ fr:
             warning: Ce projet ne peut utiliser que des sprints partagés par d'autres projets. Les sprints inutilisés créés dans ce projet par le passé ne seront plus visibles.
           share_all_projects:
             caption: Les sprints créés dans ce projet seront disponibles pour tous les projets de cette instance. Si vous sélectionnez cette option, elle ne sera plus disponible pour les autres projets.
-            disabled_caption: Option non disponible, car le projet « %{name} » partage actuellement ses sprints avec tous les projets et un seul projet peut le faire.
+            disabled_caption: Option non disponible, car le projet « %{name} » partage actuellement ses sprints avec tous les projets et un seul projet peut le faire.
             disabled_caption_anonymous: Option non disponible, car un autre projet partage actuellement ses sprints avec tous les projets et un seul projet peut le faire.
             label: Tous les projets
           share_subprojects:
@@ -327,14 +566,17 @@ fr:
             label: Sous-projets
         sprint_sharing: Partager les sprints
       backlogs:
+        estimation_unit_form_component:
+          description: Sélectionnez, pour l'effort, la vélocité et la capacité, l'unité de mesure par défaut qui correspond au flux de travail de votre équipe agile. Ces valeurs s'afficheront dans le backlog et dans les rapports de sprint.
+          heading: Unité par défaut de la vélocité, de l'effort et de la capacité
         multiple_active_sprints:
           description: Par défaut, un seul sprint peut être actif à la fois par projet. Vous pouvez modifier ce paramètre afin que plusieurs sprints puissent être actifs en parallèle dans ce projet.
           heading: Nombre de sprints actifs
         multiple_active_sprints_component:
           cannot_turn_off: Plusieurs sprints sont actuellement actifs. Pour revenir à un seul sprint actif à la fois, assurez-vous d'abord qu'un sprint au maximum est actif.
-          not_available_html: 'Il n''est pas possible d''avoir plusieurs sprints actifs lorsque l''une des options suivantes est activée : <a href=%{sprint_sharing_url}>partage de sprints</a> ou réception de sprints.'
+          not_available_html: 'Il n''est pas possible d''avoir plusieurs sprints actifs lorsque l''une des options suivantes est activée : <a href=%{sprint_sharing_url}>partage de sprints</a> ou réception de sprints.'
         sharing_form_component:
-          disabled_due_to_multiple_active_sprints: Le partage de sprints n'est pas disponible lorsque plusieurs sprints sont actifs.
+          disabled_due_to_multiple_active_sprints: Le partage de sprints n'est pas disponible lorsque l'option « Autoriser plusieurs sprints actifs » est activée.
           sharing_description: Ce projet peut soit partager ses propres sprints, soit recevoir des sprints partagés, soit gérer les sprints de manière indépendante (sans partage).
           sharing_fallback_description: En l'absence d'une formule Enterprise Corporate, les options de partage sont limitées aux sprints propres au projet. Le paramètre actuellement actif reste inchangé.
   query_fields:
