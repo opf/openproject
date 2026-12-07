@@ -77,6 +77,7 @@ get:
       headers: {}
   tags:
     - Sprints
+    - Projects
   description: |-
     List sprints in the project. The sprints might be ones native to the project or shared with it. This endpoint supports pagination and filtering.
   operationId: list_sprints_in_project

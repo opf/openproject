@@ -27,7 +27,7 @@
 
 // vi.doMock is not hoisted above imports, unlike vi.mock, so the subject
 // below is imported dynamically further down, after these calls run.
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/element/adapter', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter', () => ({
   draggable: vi.fn(() => vi.fn()),
   dropTargetForElements: vi.fn(() => vi.fn()),
   monitorForElements: vi.fn(() => vi.fn()),
@@ -40,22 +40,22 @@ vi.doMock('@atlaskit/pragmatic-drag-and-drop-auto-scroll/element', () => ({
 // This spec mounts the real item controller, which pulls in these three
 // modules. Stub them so its Pragmatic side effects stay inert; nothing
 // here reads them back.
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/combine', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/combine', () => ({
   combine: vi.fn((...cleanups:(() => void)[]) => vi.fn(() => {
     cleanups.forEach((cleanup) => cleanup());
   })),
 }));
 
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/prevent-unhandled', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled', () => ({
   preventUnhandled: { start: vi.fn(), stop: vi.fn() },
 }));
 
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview', () => ({
   setCustomNativeDragPreview: vi.fn(),
 }));
 
-import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import type { monitorForElements as monitorForElementsFn } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge';
+import type { monitorForElements as monitorForElementsFn } from '@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter';
 import { usePlatform } from 'core-common/testing/platform';
 import { fireEvent, waitFor } from '@testing-library/dom';
 import { type Mock, type MockInstance } from 'vitest';
@@ -99,7 +99,7 @@ describe('Sortable lists controller', () => {
   let announceSpy:MockInstance<typeof LiveRegionElement.prototype.announce>;
 
   beforeAll(async () => {
-    ({ monitorForElements } = await import('@atlaskit/pragmatic-drag-and-drop/element/adapter'));
+    ({ monitorForElements } = await import('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter'));
     ({ default: SortableListsController } = await import('./sortable-lists.controller'));
     ({ sortableDragSourceData, sortableListData } = await import('./sortable-lists/drag-and-drop'));
   });
@@ -1074,7 +1074,7 @@ describe('Sortable lists controller', () => {
       // ensures the hand-over callbacks have fired.
       await ctx.nextFrame();
 
-      const { dropTargetForElements, draggable } = vi.mocked(await import('@atlaskit/pragmatic-drag-and-drop/element/adapter'));
+      const { dropTargetForElements, draggable } = vi.mocked(await import('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter'));
       const { autoScrollForElements } = vi.mocked(await import('@atlaskit/pragmatic-drag-and-drop-auto-scroll/element'));
       return {
         ...fixtureElements,

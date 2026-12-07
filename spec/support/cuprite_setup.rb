@@ -195,9 +195,8 @@ def configure_remote_chrome(options)
     raise "Both CHROME_URL and CHROME_WS_URL were passed. Only one can be accepted at a time."
   end
 
-  # Browserless requires non-flattened sessions: https://github.com/rubycdp/ferrum/issues/540
-  return options.merge(url: ENV["CHROME_URL"], flatten: false) if ENV["CHROME_URL"].present?
-  return options.merge(ws_url: ENV["CHROME_WS_URL"], flatten: false) if ENV["CHROME_WS_URL"].present?
+  return options.merge(url: ENV["CHROME_URL"]) if ENV["CHROME_URL"].present?
+  return options.merge(ws_url: ENV["CHROME_WS_URL"]) if ENV["CHROME_WS_URL"].present?
 
   options
 end

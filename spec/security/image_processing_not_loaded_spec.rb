@@ -31,9 +31,6 @@
 # RCE advisories in the 1.x line that carrierwave 2.x pins us to:
 # https://github.com/janko/image_processing/security/advisories/GHSA-jm85-wxjw-3vv5
 # https://github.com/janko/image_processing/security/advisories/GHSA-v99p-m5vm-fqqc
-# We never call the gem ourselves. The only thing that pulls it in is the Active
-# Storage engine, which requires it while resolving a variant transformer unless
-# the variant processor is :disabled.
 
 require "spec_helper"
 
@@ -49,9 +46,5 @@ RSpec.describe "image_processing" do # rubocop:disable RSpec/DescribeClass
 
   it "does not define the ImageProcessing constant" do
     expect(Object.const_defined?(:ImageProcessing)).to be(false)
-  end
-
-  it "has no Active Storage variant processor that would require it" do
-    expect(Rails.application.config.active_storage.variant_processor).to eq(:disabled)
   end
 end

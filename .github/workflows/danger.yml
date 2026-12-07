@@ -17,8 +17,9 @@ jobs:
     runs-on: [ubuntu-latest]
     timeout-minutes: 10
     permissions:
-      contents: read
-      pull-requests: write
+      contents: read # read content
+      pull-requests: write # write a PR comment
+      issues: read # read links from PR API
     env:
       BUNDLE_ONLY: danger
     steps:
@@ -27,7 +28,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - uses: ruby/setup-ruby@v1.343.0
+      - uses: ruby/setup-ruby@v1.345.0
         with:
           bundler-cache: true
 

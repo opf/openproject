@@ -60,4 +60,13 @@ RSpec.describe Queries::Projects::CustomFieldContext do
       expect { described_class.find_custom_field(0) }.to have_a_query_limit(0)
     end
   end
+
+  describe ".custom_fields" do
+    shared_let(:list_custom_fields) { create_list(:list_project_custom_field, 3) }
+
+    it "loads the options of all list custom fields in a single query" do
+      expect { described_class.custom_fields.each(&:possible_values_options) }
+        .to have_a_query_limit(2)
+    end
+  end
 end

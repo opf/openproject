@@ -9,7 +9,7 @@ keywords: pmflex, PM², PM2,
 
 > [!NOTE]
 >
-> OpenProject is continuously enhanced with every monthly release to better support project management. Teams using PM² and PMflex also benefit from this continuous stream of automation and UX improvements. This use case description was updated for [OpenProject 17.7](../../release-notes/17-7-0/) and incorporates feedback from the PM² Community.
+> OpenProject is continuously enhanced with every monthly release to better support project management. Teams using PM² and PMflex also benefit from this continuous stream of automation and UX improvements. This use case description was updated for [OpenProject 17.7](../../release-notes/17/17-7-0/) and incorporates feedback from the PM² Community.
 
 # Implementing PM² and PMflex project management in OpenProject
 

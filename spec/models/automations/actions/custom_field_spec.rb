@@ -396,7 +396,7 @@ RSpec.describe Automations::Actions::CustomField do
 
       before do
         allow(scope)
-          .to receive(:references)
+          .to receive(:preload)
                 .with(:project)
                 .and_return(versions)
 
@@ -544,7 +544,7 @@ RSpec.describe Automations::Actions::CustomField do
 
       before do
         allow(scope)
-          .to receive(:references)
+          .to receive(:preload)
                 .with(:project)
                 .and_return(versions)
 

@@ -17,7 +17,7 @@ de:
         llm_features_enabled: LLMs für diese Instanz aktivieren
       llm_feature_binding:
         feature_key: Feature
-        model: Modell
+        llm_model: Model
         semantic_index: Semantischer Index
       llm_model:
         admin_context_window: Kontextfenster
@@ -26,6 +26,7 @@ de:
         capability_structured_output: Strukturierte Ausgabe
         capability_vision: Vision
         display_name: Anzeigename
+        embedding_vector_dimensions: Dimensions
         manual: Manuell eingegeben
         raw_metadata: Metadaten
         external: Modellname
@@ -34,7 +35,7 @@ de:
         description: Beschreibung
         embedding_vector_dimensions: Dimensionen
         llm_feature_bindings: Funktionskonfiguration
-        model: Modell
+        llm_model: Model
         state: Status
         title: Anzeigename
     errors:
@@ -70,8 +71,8 @@ de:
           attributes:
             feature_key:
               not_registered: gehört zu keiner bekannten KI-Funktion.
-            model_id:
-              not_available: wird vom konfigurierten LLM-Server nicht angeboten.
+            llm_model_id:
+              not_available: is not offered by the configured LLM server.
             semantic_index:
               not_for_chat_feature: gilt nur für Funktionen, die Embeddings erzeugen.
         llm_model:
@@ -79,6 +80,7 @@ de:
             base:
               configured_from_env: Die Umgebung konfiguriert dieses Modell als Standard, daher kann es hier nicht entfernt oder umbenannt werden.
               discovered: Es können nur manuell eingegebene Modelle entfernt werden. Der LLM-Server verwaltet die von ihm gemeldeten Modelle.
+              in_use: "%{model} cannot be removed while it is in use: %{uses}."
             external_id:
               conflicting_capabilities: hat gespeicherte Fähigkeitsangaben, die im Widerspruch zu denen dieses Modells stehen.
         semantic_index:
@@ -86,8 +88,8 @@ de:
             base:
               active: Der semantische Index ist aktiv. Aktivieren Sie zuerst einen anderen semantischen Index.
               locked_while_indexing: kann während der Indizierung nicht geändert werden.
-            model_id:
-              not_offered: ist kein Embedding-Modell, das vom konfigurierten LLM-Server angeboten wird.
+            llm_model_id:
+              not_offered: is not an embedding model offered by the configured LLM server.
   admin:
     semantic_indexes:
       activate:
@@ -225,8 +227,9 @@ de:
         success: Die Standardmodelle wurden gespeichert.
       destroy:
         description: Das Modell wird nicht mehr für KI-Funktionen angeboten.
-        description_bound: Dieses Modell wird derzeit von %{features} verwendet. Diese Funktionen stehen nicht mehr zur Verfügung, bis ein anderes Modell ausgewählt wird.
         heading: "%{model} entfernen?"
+        in_use: "%{model} cannot be removed while it is in use: %{uses}."
+        in_use_heading: Model in use
         success: "%{model} wurde entfernt."
         title: Modell entfernen
       edit:
@@ -235,6 +238,8 @@ de:
         context_window: Kontextfenster
         context_window_caption: Wie viele Token dieses Modell akzeptiert. Leer lassen, wenn Sie es nicht wissen.
         context_window_known: Leer lassen, um %{value}, %{source} zu verwenden.
+        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
+        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
         display_name_caption: Ein optionaler, verständlicher Name, der anstelle der Modell-ID angezeigt wird.
         external_id_caption: Der Modellname genau so, wie er vom Server erwartet wird.
         model_type: Modelltyp
@@ -250,6 +255,7 @@ de:
         blank_description: Der Server hat keine Modelle gemeldet. Aktualisieren Sie die Liste, sobald der Server erreichbar ist, oder fügen Sie manuell ein Modell hinzu.
         blank_title: Keine Modelle verfügbar
         context_window: Kontextfenster
+        dimensions: Dimensions
         filter_label: Modelle filtern
         identifier: Modell
         kind: Typ
@@ -270,6 +276,8 @@ de:
         success: Die Modellliste wurde aktualisiert.
       update:
         success: "%{model} wurde aktualisiert."
+      uses:
+        semantic_index: Semantic index "%{title}"
   attributes:
     semantic_similarity: Ähnlichkeit
   label_search_by_meaning: Suche gemäß Bedeutung

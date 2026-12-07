@@ -17,7 +17,7 @@ fr:
         llm_features_enabled: Activer les LLM pour cette instance
       llm_feature_binding:
         feature_key: Fonctionnalité
-        model: Modèle
+        llm_model: Model
         semantic_index: Index sémantique
       llm_model:
         admin_context_window: Fenêtre de contexte
@@ -26,6 +26,7 @@ fr:
         capability_structured_output: Sortie structurée
         capability_vision: Vision
         display_name: Nom d'affichage
+        embedding_vector_dimensions: Dimensions
         manual: Saisi manuellement
         raw_metadata: Métadonnées
         external: Nom du modèle
@@ -34,7 +35,7 @@ fr:
         description: Description
         embedding_vector_dimensions: Dimensions
         llm_feature_bindings: Configuration des fonctionnalités
-        model: Modèle
+        llm_model: Model
         state: Statut
         title: Nom d'affichage
     errors:
@@ -70,8 +71,8 @@ fr:
           attributes:
             feature_key:
               not_registered: n'appartient à aucune fonctionnalité d'IA connue.
-            model_id:
-              not_available: n'est pas proposé par le serveur LLM configuré.
+            llm_model_id:
+              not_available: is not offered by the configured LLM server.
             semantic_index:
               not_for_chat_feature: ne s'applique qu'aux fonctionnalités qui créent des embeddings.
         llm_model:
@@ -79,6 +80,7 @@ fr:
             base:
               configured_from_env: L'environnement configure ce modèle par défaut ; il ne peut donc pas être supprimé ni renommé ici.
               discovered: Seuls les modèles saisis manuellement peuvent être supprimés. Le serveur LLM gère les modèles qu'il signale.
+              in_use: "%{model} cannot be removed while it is in use: %{uses}."
             external_id:
               conflicting_capabilities: est associé à des assertions de capacités enregistrées qui entrent en conflit avec celles de ce modèle.
         semantic_index:
@@ -86,8 +88,8 @@ fr:
             base:
               active: L'index sémantique est actif. Activez d'abord un autre index sémantique.
               locked_while_indexing: ne peut pas être modifié pendant son indexation.
-            model_id:
-              not_offered: n'est pas un modèle d'embedding proposé par le serveur LLM configuré.
+            llm_model_id:
+              not_offered: is not an embedding model offered by the configured LLM server.
   admin:
     semantic_indexes:
       activate:
@@ -225,8 +227,9 @@ fr:
         success: Les modèles par défaut ont été enregistrés.
       destroy:
         description: Le modèle ne sera plus proposé aux fonctionnalités d'IA.
-        description_bound: Ce modèle est actuellement utilisé par %{features}. Toute fonctionnalité concernée cessera de fonctionner tant qu'un autre modèle n'aura pas été sélectionné.
         heading: Retirer %{model} ?
+        in_use: "%{model} cannot be removed while it is in use: %{uses}."
+        in_use_heading: Model in use
         success: Le modèle %{model} a été retiré.
         title: Retirer le modèle
       edit:
@@ -235,6 +238,8 @@ fr:
         context_window: Fenêtre de contexte
         context_window_caption: Nombre de jetons acceptés par ce modèle. Laissez ce champ vide si vous ne le connaissez pas.
         context_window_known: Laissez ce champ vide pour utiliser %{value}, %{source}.
+        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
+        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
         display_name_caption: Un nom convivial facultatif affiché à la place de l'identifiant du modèle.
         external_id_caption: Le nom du modèle exactement tel que le serveur l'attend.
         model_type: Type de modèle
@@ -250,6 +255,7 @@ fr:
         blank_description: Le serveur n'a indiqué aucun modèle. Actualisez la liste une fois le serveur joignable ou ajoutez-en un manuellement.
         blank_title: Aucun modèle disponible
         context_window: Fenêtre de contexte
+        dimensions: Dimensions
         filter_label: Filtrer les modèles
         identifier: Modèle
         kind: Type
@@ -270,6 +276,8 @@ fr:
         success: La liste des modèles a été actualisée.
       update:
         success: Le modèle %{model} a été mis à jour.
+      uses:
+        semantic_index: Semantic index "%{title}"
   attributes:
     semantic_similarity: Similarité
   label_search_by_meaning: Rechercher par signification

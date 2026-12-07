@@ -4,7 +4,7 @@ get:
   summary: List repository branches of a work package
   operationId: list_work_package_repository_branches
   tags:
-    - Work Packages
+    - Work packages
     - Repositories
   description: |-
     Returns a paginated collection of the repository branches linked to the given work package.

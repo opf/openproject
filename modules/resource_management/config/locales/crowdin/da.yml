@@ -116,7 +116,7 @@ da:
       overbooking:
         description: Den valgte bruger, %{user}, ville blive fordelt ud over sin arbejdstid i perioden.
         overtime_summary_html: Fordelingen tilføjer %{hours} mellem %{start_date} og %{end_date} <strong>og giver %{overtime} overtid mellem %{overtime_start_date} og %{overtime_end_date}</strong>.
-        schedule_availability: "%{schedule} (%{factor} % til rådighed for projektarbejde)"
+        schedule_availability: "%{schedule} (%{factor}% til rådighed for projektarbejde)"
         schedule_change: til %{date}, derefter %{schedule}
         schedule_note: Brugeren arbejder %{schedule}.
         submit: Fordel overtid
@@ -249,7 +249,7 @@ da:
         label: Udnyttelse
       working_hours:
         blank: Ingen arbejdstid konfigureret
-        schedule_availability_compact: "%{schedule} (%{factor} % til rådighed)"
+        schedule_availability_compact: "%{schedule} (%{factor}% til rådighed)"
         schedule_change_compact: til %{date}, %{schedule}
     user_timeline:
       blank:

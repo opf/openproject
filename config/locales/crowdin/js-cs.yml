@@ -1000,6 +1000,8 @@ cs:
         addition_label: Přidáno k zobrazení ve srovnávacím období
         column_incompatible: Tento sloupec nezobrazuje změny v režimu Baseline.
         modification_label: Upraveno ve srovnávacím období
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: 'Odstraněno ze zobrazení ve srovnávacím období '
       bulk_actions:
         delete: Hromadné odstranění

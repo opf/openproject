@@ -978,6 +978,8 @@ hy:
         addition_label: Ավելացվել է տեսքին համեմատության ժամանակահատվածում
         column_incompatible: Այս սյունակը Ելակետի ռեժիմում փոփոխությունները չի ցուցադրում։
         modification_label: Փոփոխվել է համեմատության ժամանակահատվածում
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Հեռացվել է տեսքից համեմատության ժամանակահատվածում
       bulk_actions:
         delete: Զանգվածային ջնջում
