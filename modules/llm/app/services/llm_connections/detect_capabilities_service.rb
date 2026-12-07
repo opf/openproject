@@ -52,8 +52,7 @@ module LlmConnections
     def detect(model_id)
       return ServiceResult.success(result: existing_admin_verdict(model_id)) if admin_asserted?(model_id)
 
-      result = probe.call(model_id)
-      ServiceResult.success(result: record(model_id, result))
+      ServiceResult.success(result: record_all(model_id, probe_for(model_id))[:embeddings])
     end
 
     # Pre-colors the model list after a connect, without spending a request per
@@ -64,9 +63,9 @@ module LlmConnections
       recorded = []
 
       candidates.each do |model_id|
-        result = probe.call(model_id)
-        recorded << record(model_id, result)
-        break if server_wide_failure?(result)
+        results = probe_for(model_id)
+        recorded << record_all(model_id, results)[:embeddings]
+        break if server_wide_failure?(results[:embeddings])
       end
 
       ServiceResult.success(result: recorded.compact)
@@ -124,21 +123,29 @@ module LlmConnections
       result.state == :unknown && Llm::Probes::EmbeddingsProbe.server_wide?(result.detail["reason"])
     end
 
+    def probe_for(model_id)
+      probe.call(model_id, skip_custom_dimensions: admin_asserted?(model_id, capability: :custom_dimensions))
+    end
+
+    def record_all(model_id, results)
+      results.to_h { |capability, result| [capability, record(model_id, result, capability:)] }
+    end
+
     # An administrator knows things about their deployment that a probe cannot
     # determine, so their assertion is never overwritten by re-detection.
-    def admin_asserted?(model_id)
-      verdicts.for_model(model_id).for_capability(:embeddings).sticky.exists?
+    def admin_asserted?(model_id, capability: :embeddings)
+      verdicts.for_model(model_id).for_capability(capability).sticky.exists?
     end
 
     def existing_admin_verdict(model_id)
       verdicts.for_model(model_id).for_capability(:embeddings).first
     end
 
-    def record(model_id, result)
+    def record(model_id, result, capability: :embeddings)
       verdicts.transaction do
         break unless provider_still_stored?
 
-        verdict = claim(model_id)
+        verdict = claim(model_id, capability)
         # A refresh deletes probe verdicts and may have done so right after the
         # insert, leaving nothing to record against.
         break if verdict.nil?
@@ -167,16 +174,16 @@ module LlmConnections
     # FOR UPDATE has no row to lock before the first probe of a model, and a
     # synchronous detection can run alongside the background pass: inserting
     # through the unique index lands both on the same row.
-    def claim(model_id)
+    def claim(model_id, capability)
       verdicts.insert_all([{ inference_provider_id: provider.id,
                              model_id:,
-                             capability: "embeddings",
+                             capability: capability.to_s,
                              state: "unknown",
                              source: "probe",
                              checked_at: Time.current }],
                           unique_by: %i[inference_provider_id model_id capability])
 
-      verdicts.for_model(model_id).for_capability(:embeddings).lock.first
+      verdicts.for_model(model_id).for_capability(capability).lock.first
     end
 
     def verdicts

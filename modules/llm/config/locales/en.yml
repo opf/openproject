@@ -344,6 +344,8 @@ en:
       vertexai: "Google Vertex AI"
       xai: "xAI"
     capabilities:
+      custom_dimensions:
+        label: "Custom dimensions"
       embeddings:
         label: "Embeddings"
       function_calling:
