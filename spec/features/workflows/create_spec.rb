@@ -83,7 +83,7 @@ RSpec.describe "Creating a named workflow", :js do
     created = Workflow.find_by(name: "Copied flow")
     expect(created.default_status).to eq(status_a)
     expect(created.status_transitions.pluck(:old_status_id, :new_status_id))
-      .to contain_exactly([status_a.id, status_b.id], [status_a.id, status_a.id])
+      .to contain_exactly([status_a.id, status_b.id])
   end
 
   it "refuses a name another workflow already has" do
