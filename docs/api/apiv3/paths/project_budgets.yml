@@ -88,6 +88,7 @@ get:
       headers: {}
   tags:
     - Budgets
+    - Projects
   description: ''
   operationId: get_budgets_of_a_project
   summary: view Budgets of a Project

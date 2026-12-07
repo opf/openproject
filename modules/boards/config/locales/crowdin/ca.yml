@@ -3,8 +3,8 @@ ca:
   activerecord:
     models:
       boards/grid:
-        one: Board
-        other: Boards
+        one: Tauler
+        other: Taulers
   boards:
     board_type_attributes:
       assignee: Assignat a
@@ -42,10 +42,10 @@ ca:
   ee:
     upsell:
       board_view:
-        description: T'agradaria automatitzar els teus processos de treball amb taulells? Els taulells avançats són una extensió de l'edició Enterprise. Si us plau, actualitza a un pla de pagament.
+        description: Voleu automatitzar els vostres fluxos de treball amb taulers? Els taulers avançats són un complement Enterprise. Passeu a un pla de pagament.
   permission_manage_board_views: Administra els taulells
   permission_show_board_views: Veure els taulells
   plugin_openproject_boards:
-    description: Provides board views.
-    name: OpenProject Boards
+    description: Proporciona vistes de tauler.
+    name: Taulers d'OpenProject
   project_module_board_view: Taulells

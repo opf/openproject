@@ -38,4 +38,13 @@ Rails.application.routes.draw do
       end
     end
   end
+
+  resources :projects, only: %i[] do
+    namespace :settings do
+      resource :helpdesk, controller: "/itsm/project_settings/helpdesk", only: %i[show] do
+        post :create_incoming_mailbox
+        post :create_outgoing_mailbox
+      end
+    end
+  end
 end

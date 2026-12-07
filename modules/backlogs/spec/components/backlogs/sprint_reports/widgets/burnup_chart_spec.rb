@@ -43,7 +43,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::BurnupChart, type: :component d
   let(:now) { monday.in_time_zone + 3.days + 12.hours }
 
   let(:sprint) do
-    create(:sprint, project:, start_date: monday, finish_date: second_friday, started_at: monday.in_time_zone + 9.hours)
+    create(:sprint, :active, project:, start_date: monday, finish_date: second_friday, started_at: monday.in_time_zone + 9.hours)
   end
 
   current_user { create(:user, member_with_roles: { project => role }) }
@@ -122,42 +122,42 @@ RSpec.describe Backlogs::SprintReports::Widgets::BurnupChart, type: :component d
     end
   end
 
-  context "when the sprint never received a work package" do
-    it "renders a blankslate instead of the chart" do
+  context "when the sprint holds no work package" do
+    it "asks for estimated work packages, so that both conditions are known upfront" do
       expect(rendered_component).to have_no_element(:"opce-burnup-chart")
       expect(rendered_component).to have_css(".blankslate", text: "No work to display")
       expect(rendered_component).to have_css(
         ".blankslate-description",
-        exact_text: "The burnup chart will appear here once the sprint has received a work package with estimated story points."
+        exact_text: "The burnup chart will appear here once the sprint contains work packages with estimated story points."
       )
     end
   end
 
-  context "when the sprint only held story points before the charted window" do
+  context "when the sprint only held work packages before the charted window" do
     before do
       create(:work_package, project:, story_points: 5,
                             journals: { monday.in_time_zone - 2.days => { sprint_id: sprint.id },
                                         monday.in_time_zone - 1.day => {} })
     end
 
-    it "renders a blankslate instead of the chart" do
+    it "asks for estimated work packages" do
       expect(rendered_component).to have_no_element(:"opce-burnup-chart")
       expect(rendered_component).to have_css(
         ".blankslate-description",
-        exact_text: "The burnup chart will appear here once the sprint has received a work package with estimated story points."
+        exact_text: "The burnup chart will appear here once the sprint contains work packages with estimated story points."
       )
     end
   end
 
-  context "when the sprint only received work packages without story points" do
+  context "when the sprint holds work packages without story points" do
     before { create(:work_package, project:, sprint:, story_points: nil) }
 
-    it "renders a blankslate instead of the chart" do
+    it "asks for story points" do
       expect(rendered_component).to have_no_element(:"opce-burnup-chart")
       expect(rendered_component).to have_css(".blankslate", text: "No work to display")
       expect(rendered_component).to have_css(
         ".blankslate-description",
-        exact_text: "The burnup chart will appear here once the sprint has received a work package with estimated story points."
+        exact_text: "The burnup chart will appear here once the sprint contains work packages with estimated story points."
       )
     end
   end
@@ -165,62 +165,116 @@ RSpec.describe Backlogs::SprintReports::Widgets::BurnupChart, type: :component d
   context "when the project estimates in time", with_flag: { project_settings_estimation_unit: true } do
     before { project.estimation_unit = "time" }
 
-    context "when the sprint never received a work package" do
-      it "renders a blankslate asking for a work time estimate" do
+    context "when the sprint holds work packages without a work estimate" do
+      before { create(:work_package, project:, sprint:, story_points: 3, estimated_hours: nil) }
+
+      it "asks for estimated time" do
         expect(rendered_component).to have_no_element(:"opce-burnup-chart")
         expect(rendered_component).to have_css(
           ".blankslate-description",
-          exact_text: "The burnup chart will appear here once the sprint has received a work package with work time estimate."
+          exact_text: "The burnup chart will appear here once the sprint contains work packages with estimated time."
+        )
+      end
+    end
+
+    context "when the sprint holds no work package" do
+      it "asks for work packages carrying an estimated time" do
+        expect(rendered_component).to have_css(
+          ".blankslate-description",
+          exact_text: "The burnup chart will appear here once the sprint contains work packages with estimated time."
         )
       end
     end
   end
 
-  context "when the current date is before the sprint's start date and the sprint never received a work package" do
+  context "when the current date is before the sprint's start date" do
     let(:now) { monday.in_time_zone - 2.hours }
-    let(:sprint) { create(:sprint, project:, start_date: monday, finish_date: second_friday) }
+    let(:sprint) { create(:sprint, :in_planning, project:, start_date: monday, finish_date: second_friday) }
 
-    it "renders a blankslate instead of the chart" do
-      expect(rendered_component).to have_no_element(:"opce-burnup-chart")
-      expect(rendered_component).to have_css(".blankslate", text: "No work to display")
-      expect(rendered_component).to have_css(
-        ".blankslate-description",
-        exact_text: "The burnup chart will appear here after the sprint starts."
-      )
+    context "when the sprint holds work packages with story points" do
+      before { create(:work_package, project:, sprint:, story_points: 3) }
+
+      it "names the start date alone" do
+        expect(rendered_component).to have_no_element(:"opce-burnup-chart")
+        expect(rendered_component).to have_css(".blankslate", text: "No work to display")
+        expect(rendered_component).to have_css(
+          ".blankslate-description",
+          exact_text: "The burnup chart will appear here after the sprint starts."
+        )
+      end
+
+      context "when the sprint was started early" do
+        let(:sprint) do
+          create(:sprint, :active, project:, start_date: monday, finish_date: second_friday, started_at: now - 1.hour)
+        end
+
+        it "renders the chart" do
+          expect(rendered_component).to have_element(:"opce-burnup-chart")
+        end
+      end
+    end
+
+    context "when the sprint holds work packages without story points" do
+      before { create(:work_package, project:, sprint:, story_points: nil) }
+
+      it "names the start date and the missing story points" do
+        expect(rendered_component).to have_css(
+          ".blankslate-description",
+          exact_text: "The burnup chart will appear here after the sprint starts, " \
+                      "once the sprint contains work packages with estimated story points."
+        )
+      end
+    end
+
+    context "when the sprint holds no work package" do
+      it "names the start date and the estimated work packages it will need" do
+        expect(rendered_component).to have_css(
+          ".blankslate-description",
+          exact_text: "The burnup chart will appear here after the sprint starts, " \
+                      "once the sprint contains work packages with estimated story points."
+        )
+      end
+    end
+
+    context "when the project estimates in time", with_flag: { project_settings_estimation_unit: true } do
+      before do
+        project.estimation_unit = "time"
+        create(:work_package, project:, sprint:, story_points: 3, estimated_hours: nil)
+      end
+
+      it "names the start date and the missing estimated time" do
+        expect(rendered_component).to have_css(
+          ".blankslate-description",
+          exact_text: "The burnup chart will appear here after the sprint starts, " \
+                      "once the sprint contains work packages with estimated time."
+        )
+      end
     end
   end
 
-  context "when the current date is before the sprint's start date" do
+  context "when the sprint was never started and is planned to finish today" do
     let(:now) { monday.in_time_zone - 2.hours }
-    let(:sprint) { create(:sprint, project:, start_date: monday, finish_date: second_friday) }
+    let(:sprint) { create(:sprint, :in_planning, project:, start_date: monday - 7.days, finish_date: monday - 1.day) }
 
-    before { create(:work_package, project:, sprint:, story_points: 3) }
+    before do
+      create(:work_package, :created_in_past, project:, sprint:, status: open_status, story_points: 3,
+                                              created_at: (monday - 7.days).in_time_zone + 9.hours)
+    end
 
     it "renders a blankslate instead of the chart" do
       expect(rendered_component).to have_no_element(:"opce-burnup-chart")
-      expect(rendered_component).to have_css(".blankslate", text: "No work to display")
       expect(rendered_component).to have_css(
         ".blankslate-description",
         exact_text: "The burnup chart will appear here after the sprint starts."
       )
     end
 
-    context "when the sprint was started early" do
-      let(:sprint) do
-        create(:sprint, project:, start_date: monday, finish_date: second_friday, started_at: now - 1.hour)
-      end
-
-      it "renders the chart" do
-        expect(rendered_component).to have_element(:"opce-burnup-chart")
-      end
-    end
-
-    context "with a viewer for whom the start date has already begun" do
+    context "with a viewer for whom the planned finish date has already passed" do
       current_user do
         create(:user, member_with_roles: { project => role }, preferences: { time_zone: "Asia/Tokyo" })
       end
 
-      it "renders the chart" do
+      it "renders the chart over the planned dates" do
         expect(rendered_component).to have_element(:"opce-burnup-chart")
       end
     end
@@ -228,7 +282,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::BurnupChart, type: :component d
 
   context "when the sprint takes more than a year" do
     let(:sprint) do
-      create(:sprint, project:, start_date: monday, finish_date: monday + 13.months, started_at: monday.in_time_zone + 9.hours)
+      create(:sprint, :active, project:, start_date: monday, finish_date: monday + 13.months)
     end
 
     before { create(:work_package, project:, sprint:) }

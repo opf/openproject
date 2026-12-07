@@ -48,7 +48,7 @@ get:
       description: Returned if the capability does not exist.
       headers: {}
   tags:
-    - Actions & Capabilities
+    - Actions & capabilities
   description: ''
   operationId: get_capabilities
   summary: View capabilities

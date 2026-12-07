@@ -30,6 +30,8 @@
 require "spec_helper"
 
 RSpec.describe "Projects phase definition settings", :js do
+  include_context "with axe on Cuprite"
+
   shared_let(:initiating_stage) { create(:project_phase_definition, name: "Initiating") }
   shared_let(:executing_stage) do
     create(:project_phase_definition, name: "Executing", start_gate: true, start_gate_name: "Ready to Execute")
@@ -58,6 +60,14 @@ RSpec.describe "Projects phase definition settings", :js do
       definitions_page.expect_listed(["Initiating", "Executing"])
 
       definitions_page.expect_no_controls
+    end
+
+    it "is accessible" do
+      definitions_page.visit!
+
+      definitions_page.expect_listed(["Initiating", "Executing"])
+      expect(page).to have_heading "Phases", level: 3, count: 1
+      expect(page).to be_axe_clean
     end
   end
 

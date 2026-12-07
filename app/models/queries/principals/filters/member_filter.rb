@@ -28,13 +28,7 @@
 #++
 
 class Queries::Principals::Filters::MemberFilter < Queries::Principals::Filters::PrincipalFilter
-  def allowed_values
-    Project.active.pluck(:name, :id)
-  end
-
-  def type
-    :list_optional
-  end
+  include Queries::Filters::Shared::ProjectFilter::Optional
 
   def self.key
     :member
@@ -43,9 +37,9 @@ class Queries::Principals::Filters::MemberFilter < Queries::Principals::Filters:
   def apply_to(query_scope)
     case operator
     when "="
-      query_scope.visible.in_project(values)
+      query_scope.visible.in_project(value_objects)
     when "!"
-      query_scope.visible.not_in_project(values)
+      query_scope.visible.not_in_project(value_objects)
     when "*"
       member_included_scope(query_scope).where.not(members: { id: nil })
     when "!*"

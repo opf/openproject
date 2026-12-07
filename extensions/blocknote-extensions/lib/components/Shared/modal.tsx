@@ -1,9 +1,10 @@
-import { useEffect, type ReactNode, type RefObject } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { StyleSheetManager } from 'styled-components';
 import { XIcon } from '@primer/octicons-react';
-import { Header, HeaderTitle, IconButton, Overlay, Panel } from './atoms';
+import { Body, BodyContent, Header, HeaderTitle, IconButton, Overlay, Panel } from './atoms';
+import { useGrowthTransition } from './useGrowthTransition';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -20,20 +21,40 @@ interface FullPagePortalProps {
   children:React.ReactNode;
 }
 
-const FullPagePortal = ({ anchorEl, carriedVariables = [], children }:FullPagePortalProps) => createPortal(
-  <StyleSheetManager target={document.head}>
-    <div
-      data-color-scheme={colorSchemeOf(anchorEl)}
-      style={{
-        '--bn-font-family': fontFamilyOf(anchorEl),
-        ...variablesOf(anchorEl, carriedVariables),
-      } as React.CSSProperties}
-    >
-      {children}
-    </div>
-  </StyleSheetManager>,
-  document.body
-);
+const FullPagePortal = ({ anchorEl, carriedVariables = [], children }:FullPagePortalProps) => {
+  useRerenderOnceConnected(anchorEl);
+
+  return createPortal(
+    <StyleSheetManager target={document.head}>
+      <div
+        data-color-scheme={colorSchemeOf(anchorEl)}
+        style={{
+          '--bn-font-family': fontFamilyOf(anchorEl),
+          ...variablesOf(anchorEl, carriedVariables),
+        } as React.CSSProperties}
+      >
+        {children}
+      </div>
+    </StyleSheetManager>,
+    document.body
+  );
+};
+
+// Since BlockNote 0.57 a node view renders before ProseMirror attaches its DOM,
+// so the editor's styles can only be read from the anchor a frame later.
+function useRerenderOnceConnected(anchorEl?:HTMLElement | null):void {
+  const [, setConnected] = useState(false);
+
+  useEffect(() => {
+    if (!anchorEl || anchorEl.isConnected) return undefined;
+
+    let frame = requestAnimationFrame(function check() {
+      if (anchorEl.isConnected) setConnected(true);
+      else frame = requestAnimationFrame(check);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [anchorEl]);
+}
 
 function colorSchemeOf(anchorEl?:HTMLElement | null):string | undefined {
   return anchorEl?.closest('[data-color-scheme]')?.getAttribute('data-color-scheme') ?? undefined;
@@ -92,6 +113,23 @@ function keepFocusInside(panel:HTMLElement | null, event:React.KeyboardEvent):vo
   }
 }
 
+interface ModalBodyRefs {
+  bodyRef:RefObject<HTMLDivElement | null>;
+  contentRef:RefObject<HTMLDivElement | null>;
+}
+
+const ModalBodyContext = createContext<ModalBodyRefs | null>(null);
+
+export const ModalBody = ({ children }:{ children:ReactNode }) => {
+  const refs = useContext(ModalBodyContext);
+
+  return (
+    <Body ref={refs?.bodyRef}>
+      <BodyContent ref={refs?.contentRef}>{children}</BodyContent>
+    </Body>
+  );
+};
+
 interface ModalProps {
   anchorEl?:HTMLElement | null;
   carriedVariables?:string[];
@@ -113,7 +151,11 @@ export const Modal = ({
   children,
 }:ModalProps) => {
   const { t } = useTranslation();
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const bodyRefs = useMemo(() => ({ bodyRef, contentRef }), []);
   usePageScrollLock();
+  useGrowthTransition({ panelRef, bodyRef, contentRef });
   useEffect(() => { panelRef.current?.focus(); }, [panelRef]);
 
   const dismiss = () => {
@@ -140,7 +182,7 @@ export const Modal = ({
               <XIcon size={16} />
             </IconButton>
           </Header>
-          {children}
+          <ModalBodyContext.Provider value={bodyRefs}>{children}</ModalBodyContext.Provider>
         </Panel>
       </Overlay>
     </FullPagePortal>

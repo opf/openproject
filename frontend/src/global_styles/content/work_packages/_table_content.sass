@@ -59,6 +59,11 @@
   &.wp-table--sums-row:empty
     height: 0
 
+#empty-row-notification op-no-results
+  position: sticky
+  inset-inline-start: 0
+  max-inline-size: 100cqi
+
 .wp-table--sum-container
   font-weight: var(--base-text-weight-bold)
   padding: 3px 6px
@@ -230,7 +235,6 @@ html:not(.-browser-mobile)
 
   th:hover &,
   th:focus-visible &,
-  tr:focus-visible > th &,
   .wp-table--column-menu-button:focus-visible &,
   [aria-expanded="true"] &
     visibility: visible

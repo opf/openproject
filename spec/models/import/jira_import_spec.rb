@@ -121,37 +121,6 @@ RSpec.describe Import::JiraImport do
     end
   end
 
-  describe "#failed_connection_check" do
-    let(:report) do
-      failure = HealthReport::Result.failure(:administrator, :not_administrator, nil)
-      jira.health_reports.create!(results: [HealthReport::ResultGroup.new(key: :authorization, results: [failure])])
-    end
-
-    before do
-      allow(Import::JiraImportStateMachine).to receive(:enqueued_job_id).and_return("stubbed-job-id")
-      jira_import.transition_to!(:instance_meta_fetching)
-    end
-
-    it "is the report of the connection check that stopped the run" do
-      jira_import.transition_to!(:instance_meta_error, error: "failed", failed_connection_check_id: report.id)
-
-      expect(jira_import.failed_connection_check).to eq(report)
-    end
-
-    it "is nil when the run failed for another reason" do
-      jira_import.transition_to!(:instance_meta_error, error: "failed")
-
-      expect(jira_import.failed_connection_check).to be_nil
-    end
-
-    it "is nil once the run moved on" do
-      jira_import.transition_to!(:instance_meta_error, error: "failed", failed_connection_check_id: report.id)
-      jira_import.transition_to!(:instance_meta_fetching)
-
-      expect(jira_import.failed_connection_check).to be_nil
-    end
-  end
-
   describe "#destroy_jira_objects" do
     let!(:jira_project) { create(:jira_project, jira_import:) }
     let!(:jira_field) { create(:jira_field, jira_import:) }
@@ -258,12 +227,9 @@ RSpec.describe Import::JiraImport do
     end
 
     context "when reference does not exist" do
-      before { allow(Rails.logger).to receive(:error) }
-
-      it "raises a RecordNotFound and logs the missing reference" do
+      it "raises a RecordNotFound" do
         expect { jira_import.find_op_leg!(jira_version) }
           .to raise_error(ActiveRecord::RecordNotFound, message)
-        expect(Rails.logger).to have_received(:error).with(message)
       end
     end
   end

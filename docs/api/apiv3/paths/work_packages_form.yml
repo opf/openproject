@@ -4,7 +4,7 @@ post:
   summary: Form for creating a Work Package
   operationId: validate_work_package_create_form
   tags:
-    - Work Packages
+    - Work packages
   description: |-
     When calling this endpoint, the client provides a single object containing the properties and links to be
     created, in the body. The input is validated and a schema response is returned. If the validation errors of the

@@ -4,6 +4,8 @@ import {
   mockAttributeWorkPackage,
   mockMilestoneSchema,
   mockMilestoneWorkPackage,
+  mockSpentUnits,
+  SPENT_UNITS_HREF,
 } from './workPackageAttributes';
 
 // A single red pixel.
@@ -386,6 +388,8 @@ export const handlers = [
       ? new HttpResponse(MIRA_AVATAR, { headers: { 'Content-Type': 'image/png' } })
       : new HttpResponse(null, { status: 404 })
   ),
+
+  http.get(`http://localhost:3000${SPENT_UNITS_HREF}`, () => HttpResponse.json(mockSpentUnits)),
 
   http.get('http://localhost:3000/api/v3/work_packages/:id', ({ params }) =>
     HttpResponse.json(workPackageFor(String(params.id)))

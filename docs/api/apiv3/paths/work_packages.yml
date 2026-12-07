@@ -4,7 +4,7 @@ get:
   summary: List work packages
   operationId: list_work_packages
   tags:
-    - Work Packages
+    - Work packages
   description: Returns a collection of work packages.
   parameters:
     - description: Page number inside the requested collection.
@@ -88,6 +88,9 @@ get:
         Filters that take work packages as values (e.g. `id`, `parent`, `ancestor` and the relation filters)
         accept numeric ids and project-based identifiers (e.g. `PROJ-42`), also mixed.
         Former identifiers of a work package match as well. Identifiers match exactly.
+
+        The `project` filter accepts numeric ids and project identifiers (e.g. `PROJ`), also mixed.
+        Former identifiers of a project match as well. Project identifiers match regardless of case.
       example: '[{ "type_id": { "operator": "=", "values": ["1", "2"] }}]'
       in: query
       name: filters
@@ -179,7 +182,7 @@ post:
   summary: Create Work Package
   operationId: create_work_package
   tags:
-    - Work Packages
+    - Work packages
   description: |-
     When calling this endpoint the client provides a single object, containing at least the properties and links that are required, in the body.
     The required fields of a WorkPackage can be found in its schema, which is embedded in the respective form.

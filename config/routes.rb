@@ -89,15 +89,6 @@ Rails.application.routes.draw do
     get "openproject-metadata", to: "openproject_metadata#show"
   end
 
-  # In case assets are actually delivered by a node server (e.g. in test env)
-  # forward requests to the proxy
-  if FrontendAssetHelper.assets_proxied?
-    match "/assets/frontend/*appendix",
-          to: redirect("#{FrontendAssetHelper.cli_proxy}/assets/frontend/%{appendix}", status: 307),
-          format: false,
-          via: :all
-  end
-
   # Shared route concerns
   # TODO: Add description how to configure controller to support shares
   concern :shareable do
@@ -176,14 +167,22 @@ Rails.application.routes.draw do
       resource :projects, controller: "projects_tab", only: %i[edit] do
         collection do
           post :enable_all, to: "projects_tab#enable_all_projects"
+        end
 
-          get :new_link
-          get :tree
-          post :link
-          delete :unlink
+        scope module: :projects_tab do
+          resource :link, only: %i[new create destroy] do
+            scope module: :links do
+              resource :deletion, only: %i[new]
+              resources :candidates, only: %i[index]
+            end
+          end
 
-          get :new_switch
-          post :switch
+          resource :switch, only: %i[new create] do
+            resource :confirmation, only: %i[new], module: :switches
+            resource :impact, only: %i[create], module: :switches
+          end
+
+          resource :menu, only: %i[show]
         end
       end
     end
@@ -397,8 +396,13 @@ Rails.application.routes.draw do
 
   resources :form_configurations,
             path: "forms",
-            only: %i[edit update destroy],
+            only: %i[create edit update destroy],
             controller: "form_configurations/form_configurations" do
+    collection do
+      get :configure_dialog
+      post :configure
+    end
+
     member do
       get :edit_dialog
       get :reset_dialog
@@ -599,10 +603,25 @@ Rails.application.routes.draw do
           resources :types, only: %i[index new create destroy] do
             resource :switch, only: %i[new create], controller: "types/switches" do
               resource :impact, only: :create, controller: "types/switches/impacts"
+              resource :confirmation, only: :new, controller: "types/switches/confirmations"
             end
           end
           resource :categories, only: %i[show update]
-          resource :custom_fields, only: %i[show]
+          resources :custom_fields, only: %i[index] do
+            resources :values,
+                      controller: "custom_fields/values",
+                      only: %i[index new create edit update destroy] do
+              member do
+                post :toggle
+                post :make_global
+                get :deletion_dialog
+              end
+              collection do
+                post :enable_all
+                post :disable_all
+              end
+            end
+          end
         end
         resource :work_packages_import, only: %i[show create], controller: "work_packages_import" do
           member do
@@ -1301,6 +1320,8 @@ Rails.application.routes.draw do
 
     # move bulk of wps
     get "move/new" => "work_packages/moves#new", on: :collection, as: "new_move"
+    get "move/dialog" => "work_packages/moves#move_dialog", on: :collection, as: "move_dialog"
+    post "move/confirm" => "work_packages/moves#confirm_move", on: :collection, as: "confirm_move"
     post "move/refresh_form" => "work_packages/moves#refresh_form", on: :collection, as: "refresh_form_move"
     post "move" => "work_packages/moves#create", on: :collection, as: "move"
     # move individual wp

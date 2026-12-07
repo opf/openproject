@@ -89,8 +89,6 @@ module Import
 
       message = "Reference was expected to be found, but it was not. #{jira_leg.class} with id #{jira_leg.id}"
 
-      Rails.logger.error message
-
       raise ActiveRecord::RecordNotFound, message
     end
 
@@ -109,11 +107,6 @@ module Import
 
     def last_changed_at
       last_transition&.created_at || updated_at
-    end
-
-    def failed_connection_check
-      report_id = last_transition&.metadata&.dig("failed_connection_check_id")
-      HealthReport.find_by(id: report_id) if report_id
     end
 
     # rubocop:disable-next Metrics/AbcSize
