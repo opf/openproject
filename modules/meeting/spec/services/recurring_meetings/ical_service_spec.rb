@@ -59,9 +59,6 @@ RSpec.describe RecurringMeetings::ICalService, type: :model do # rubocop:disable
   let(:series_event) { parsed_events.detect { |evt| evt.recurrence_id.nil? } }
   let(:series_ical) { series_event.to_ical }
 
-  let(:standard_zone) { Icalendar::Calendar.parse(result).first.timezones.first.standards.first }
-  let(:daylight_zone) { Icalendar::Calendar.parse(result).first.timezones.first.daylights.first }
-
   before do
     template.update!(
       location: "https://example.com/meet/important-meeting",
