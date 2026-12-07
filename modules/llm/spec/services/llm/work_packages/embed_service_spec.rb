@@ -125,6 +125,17 @@ RSpec.describe Llm::WorkPackages::EmbedService,
     expect(WorkPackageEmbedding.exists?(work_package_id: work_package.id)).to be(true)
   end
 
+  it "stores nothing when the semantic index is deleted during the call" do
+    allow(session_double).to receive(:embed) do
+      semantic_index.destroy!
+      embedding_double
+    end
+
+    expect { service.call }.not_to raise_error
+
+    expect(WorkPackageEmbedding.count).to eq(0)
+  end
+
   context "when the server refuses the text" do
     let(:refusal) { Llm::Errors::ContextLengthError.new("too large", status: 400) }
 

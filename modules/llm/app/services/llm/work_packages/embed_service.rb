@@ -99,6 +99,8 @@ module Llm
           WorkPackageEmbedding.upsert_all(rows, unique_by: %i[semantic_index_id work_package_id])
         end
       rescue ActiveRecord::InvalidForeignKey
+        return unless SemanticIndex.exists?(semantic_index.id)
+
         existing_ids = WorkPackage.where(id: rows.pluck(:work_package_id)).ids
         upsert(rows.select { |row| existing_ids.include?(row[:work_package_id]) })
       end
