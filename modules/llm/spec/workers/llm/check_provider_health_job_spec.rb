@@ -59,6 +59,27 @@ RSpec.describe Llm::CheckProviderHealthJob, :llm_server_helpers, :webmock,
     expect { described_class.perform_now(0) }.not_to change(HealthReport, :count)
   end
 
+  it "lets an unexpected error fail the job" do
+    allow(Llm::Validators::ConnectionValidator).to receive(:new).and_raise("unexpected")
+
+    expect { described_class.perform_now(provider.id) }.to raise_error("unexpected")
+  end
+
+  context "without the deep check, as the schedule runs it" do
+    it "does not spend a completion" do
+      described_class.perform_now(provider.id, deep: false)
+
+      expect(WebMock).not_to have_requested(:post, "#{base_url}/chat/completions")
+      expect(Llm::Validators::ConnectionValidator.report_kind(provider.latest_health_report)).to eq(:without_inference)
+    end
+
+    it "still reports what the free checks found" do
+      described_class.perform_now(provider.id, deep: false)
+
+      expect(provider.latest_health_report.group("server").result_for("reachable").state).to eq(:success)
+    end
+  end
+
   it "keeps a single run waiting per provider however often it is enqueued", with_good_job: described_class do
     other = create(:inference_provider)
 

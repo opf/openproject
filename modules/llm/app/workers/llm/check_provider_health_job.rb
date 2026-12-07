@@ -34,11 +34,11 @@ module Llm
     good_job_control_concurrency_with(enqueue_limit: 1, perform_limit: 1,
                                       key: -> { "#{self.class.name}-#{arguments.first}" })
 
-    def perform(inference_provider_id)
+    def perform(inference_provider_id, deep: true)
       provider = InferenceProvider.find_by(id: inference_provider_id)
       return if provider.nil?
 
-      provider.deep_health_check = true
+      provider.deep_health_check = deep
       Llm::Validators::ConnectionValidator.new(provider).call.save!
     end
   end

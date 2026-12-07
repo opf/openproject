@@ -157,7 +157,7 @@ RSpec.describe "Inference provider health status", :llm_server_helpers, :skip_cs
     # The scheduled check leaves inference out, and its report can supersede a
     # failed full check, so the page has to say which of the two it shows.
     it "says when the report comes without an inference request" do
-      Llm::HealthCheckJob.perform_now
+      perform_enqueued_jobs { Llm::HealthCheckJob.perform_now }
 
       get inference_provider_health_status_report_path(provider)
 
