@@ -4,7 +4,7 @@ get:
   summary: List work package reminders
   operationId: list_work_package_reminders
   tags:
-    - Work Packages
+    - Work packages
     - Reminders
   description: |-
     Gets a list of your upcoming reminders for this work package.
@@ -75,7 +75,7 @@ post:
   summary: Create a work package reminder
   operationId: create_work_package_reminder
   tags:
-    - Work Packages
+    - Work packages
     - Reminders
   description: |-
     Creates a new reminder for the specified work package.

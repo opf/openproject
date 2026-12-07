@@ -55,6 +55,7 @@ get:
       headers: {}
   tags:
     - Labels
+    - Workspaces
   description: |-
     Returns a paginated collection of all labels, ordered by relevance for the given workspace:
     labels already used on work packages of the workspace come first, followed by the remaining labels.

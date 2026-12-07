@@ -100,18 +100,17 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
       working_days_changed_message(cause["changed_days"])
     when "status_changed"
       status_changed_message
-    when "progress_mode_changed_to_status_based"
-      progress_mode_changed_to_status_based_message
-    when "total_percent_complete_mode_changed_to_work_weighted_average"
-      total_percent_complete_mode_changed_to_work_weighted_average_message
-    when "total_percent_complete_mode_changed_to_simple_average"
-      total_percent_complete_mode_changed_to_simple_average_message
+    when "type_changed"
+      type_changed_message
+    when "progress_mode_changed_to_status_based",
+      "total_percent_complete_mode_changed_to_work_weighted_average",
+      "total_percent_complete_mode_changed_to_simple_average",
+      "work_package_parent_deleted"
+      I18n.t("journals.cause_descriptions.#{cause['type']}")
     when "import"
       import_message
     when "label_deleted"
       label_deleted_message
-    when "work_package_parent_deleted"
-      I18n.t("journals.cause_descriptions.work_package_parent_deleted")
     else
       related_work_package_changed_message
     end
@@ -185,16 +184,13 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
     end
   end
 
-  def progress_mode_changed_to_status_based_message
-    I18n.t("journals.cause_descriptions.progress_mode_changed_to_status_based")
+  def type_changed_message
+    I18n.t("journals.cause_descriptions.type_changed", type: type_name(cause["new_type_id"]))
   end
 
-  def total_percent_complete_mode_changed_to_work_weighted_average_message
-    I18n.t("journals.cause_descriptions.total_percent_complete_mode_changed_to_work_weighted_average")
-  end
-
-  def total_percent_complete_mode_changed_to_simple_average_message
-    I18n.t("journals.cause_descriptions.total_percent_complete_mode_changed_to_simple_average")
+  def type_name(id)
+    name = Type.find_by(id:)&.name || I18n.t(:label_deleted_type)
+    html? ? ERB::Util.html_escape(name) : name
   end
 
   def import_message
