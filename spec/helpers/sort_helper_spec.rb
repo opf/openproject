@@ -154,6 +154,17 @@ RSpec.describe SortHelper do
       expect(link.text.strip).to eq("Id")
     end
 
+    context "when not sortable" do
+      let(:options) { { sortable: false } }
+
+      it "renders a plain header named by its caption, without a link or a sort title" do
+        expect(header["aria-label"]).to eq("Id")
+        expect(header["title"]).to be_nil
+        expect(link).to be_nil
+        expect(header.at_css("div.table-header-cell").text.strip).to eq("Id")
+      end
+    end
+
     context "when sorting by the column" do
       let(:sort_key) { "id" }
 
@@ -247,6 +258,10 @@ RSpec.describe SortHelper do
       expect(header["aria-label"]).to eq("Id")
       expect(header["sortable"]).to be_nil
       expect(header["aria-sort"]).to be_nil
+    end
+
+    it "marks the menu button as the header's action, so it fills the header" do
+      expect(Nokogiri::HTML(output)).to have_css("th > div.table-header-cell button#menu-id-button.table-header-cell--action")
     end
 
     context "when sorted by the column" do

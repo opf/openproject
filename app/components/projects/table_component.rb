@@ -112,12 +112,6 @@ module Projects
       {}
     end
 
-    def deactivate_class_on_lft_sort
-      if sorted_by_lft?
-        "spot-link_inactive"
-      end
-    end
-
     def href_only_when_not_sort_lft
       unless sorted_by_lft?
         projects_path(

@@ -284,6 +284,7 @@ module SortHelper
   # attribute, rendered by the OpPrimer::TableHeaderCellComponent.
   #
   # Options:
+  #   :sortable    Whether the header links to sorting by the column (defaults to true).
   #   :caption     The displayed link name (defaults to titleized column name).
   #   :title       The tag's 'title' attribute (defaults to 'Sort by :caption').
   #
@@ -302,15 +303,16 @@ module SortHelper
   #       </a>
   #     </th>
   #
-  def sort_header_tag(column, allowed_params: nil, **options)
-    header = extract_sort_header_options!(column, options, with_title: true)
-    href = url_for(sort_by_options(column, nil, header[:default_order], allowed_params:, param: header[:param]))
+  def sort_header_tag(column, sortable: true, allowed_params: nil, **options)
+    header = extract_sort_header_options!(column, options, with_title: sortable)
+    arguments = header_cell_arguments(column, header[:caption], options)
 
-    render OpPrimer::TableHeaderCellComponent.new(
-      href:,
-      link_arguments: { title: options[:title], **header.slice(:lang, :data) },
-      **header_cell_arguments(column, header[:caption], options)
-    )
+    if sortable
+      arguments[:href] = url_for(sort_by_options(column, nil, header[:default_order], allowed_params:, param: header[:param]))
+      arguments[:link_arguments] = { title: options[:title], **header.slice(:lang, :data) }
+    end
+
+    render OpPrimer::TableHeaderCellComponent.new(**arguments)
   end
 
   # Returns a clickable column header. When clicked, an action menu with multiple possible actions will
@@ -321,7 +323,8 @@ module SortHelper
   def sort_header_with_action_menu(column, all_columns, filter_column_mapping = {}, allowed_params: nil, **options)
     header = extract_sort_header_options!(column.attribute, options)
 
-    render OpPrimer::TableHeaderCellComponent.new(**header_cell_arguments(column.attribute, header[:caption], options)) do
+    render OpPrimer::TableHeaderCellComponent.new(padded: false,
+                                                  **header_cell_arguments(column.attribute, header[:caption], options)) do
       action_menu(column, all_columns, header[:caption], header[:default_order], filter_column_mapping,
                   allowed_params:, **header.slice(:param, :lang, :data, :sortable))
     end
@@ -392,7 +395,7 @@ module SortHelper
     # the action menu.
     content_args = html_options.merge(rel: :nofollow, param: nil)
 
-    render Primer::Alpha::ActionMenu.new(menu_id: "menu-#{attribute}") do |menu|
+    render Primer::Alpha::ActionMenu.new(menu_id: "menu-#{attribute}", display: :flex, flex: 1) do |menu|
       action_button(menu, column, caption, favorite: column == :favorited)
 
       # Some columns are not sortable or do not offer a suitable filter. Omit those actions for them.
@@ -405,13 +408,13 @@ module SortHelper
   end
 
   def action_button(menu, column, caption, favorite: false)
-    additional_menu_classes = ["generic-table--action-menu-button",
+    additional_menu_classes = ["generic-table--action-menu-button table-header-cell--action",
                                column.respond_to?(:action_menu_classes) ? column.action_menu_classes : nil]
                                 .compact
                                 .join(" ")
 
     menu.with_show_button(scheme: :link, color: :default, text_transform: :uppercase,
-                          underline: false, display: :inline_flex,
+                          underline: false, display: :inline_flex, align_content: :start,
                           classes: additional_menu_classes) do |button|
       if favorite
         # This column only shows an icon, no text.

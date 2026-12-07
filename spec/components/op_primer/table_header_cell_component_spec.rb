@@ -131,17 +131,28 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     end
   end
 
-  context "without highlight_on_hover" do
-    it "highlights the header on hover" do
-      expect(rendered).to have_no_css(".table-header-cell_no-highlighting")
+  context "with an icon" do
+    let(:arguments) { { caption: "Hierarchy", icon: :"op-hierarchy", href: "/projects?sort=lft", order: :asc } }
+
+    it "shows the icon in place of the caption, keeping the caption as the accessible name" do
+      expect(rendered).to have_css("th[aria-label='Hierarchy'][aria-sort='ascending'] > a.table-header-cell")
+      expect(rendered).to have_octicon(:"op-hierarchy")
+      expect(rendered).to have_css(".sr-only", exact_text: "Hierarchy")
+      expect(rendered).to have_no_css(".table-header-cell--sort-indicator")
     end
-  end
 
-  context "with highlight_on_hover: false" do
-    let(:arguments) { { caption: "Name", highlight_on_hover: false } }
+    it "uses the icon only layout" do
+      expect(rendered).to have_css(".table-header-cell.table-header-cell_no-padding")
+      expect(rendered).to have_css(".table-header-cell--content.table-header-cell--content_icon-only")
+    end
 
-    it "adds the no-highlighting modifier to the outer element" do
-      expect(rendered).to have_css(".table-header-cell.table-header-cell_no-highlighting")
+    context "with content" do
+      let(:arguments) { { caption: "Hierarchy", icon: :"op-hierarchy" } }
+      let(:content) { "Custom content" }
+
+      it "raises an error" do
+        expect { rendered }.to raise_error(ArgumentError)
+      end
     end
   end
 

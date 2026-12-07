@@ -30,15 +30,17 @@
 module OpPrimer
   # @logical_path OpenProject/Primer
   class TableHeaderCellComponentPreview < ViewComponent::Preview
-    # Sortable headers render a link as their root element. The header the table
-    # is currently sorted by shows the sort direction. Headers without a `href`
-    # cannot be sorted and render a plain `div`.
+    # Sortable headers render a link as their root element and highlight on hover.
+    # The header the table is currently sorted by shows the sort direction. Headers
+    # without a `href` cannot be sorted and render a plain `div`. An `icon` replaces
+    # the visible caption, which stays the header's accessible name.
     # @label Default
     def default
       render_with_template(
         template: "op_primer/table_header_cell_component_preview/table",
         locals: {
           headers: [
+            TableHeaderCellComponent.new(caption: "Hierarchy", icon: :"op-hierarchy", href: "#"),
             TableHeaderCellComponent.new(caption: "Name", href: "#", order: :asc),
             TableHeaderCellComponent.new(caption: "Status", href: "#"),
             TableHeaderCellComponent.new(caption: "Created on", href: "#"),
@@ -48,8 +50,9 @@ module OpPrimer
       )
     end
 
-    # Content passed as a block replaces the caption and the sort indicator,
-    # for example an action menu or an icon.
+    # Content passed as a block replaces the caption and the sort indicator, for
+    # example an action menu. An interactive element in the content with the
+    # `table-header-cell--action` class fills the header and highlights on hover.
     # @label With custom content
     def with_custom_content
       render_with_template(template: "op_primer/table_header_cell_component_preview/with_custom_content")
@@ -59,8 +62,8 @@ module OpPrimer
     # @param caption [String]
     # @param sortable [Boolean]
     # @param order [Symbol] select [none, asc, desc]
-    # @param highlight_on_hover [Boolean]
-    def playground(caption: "Name", sortable: true, order: :none, highlight_on_hover: true)
+    # @param icon [Symbol] select [none, op-hierarchy, star-fill]
+    def playground(caption: "Name", sortable: true, order: :none, icon: :none)
       render_with_template(
         template: "op_primer/table_header_cell_component_preview/table",
         locals: {
@@ -68,7 +71,7 @@ module OpPrimer
             TableHeaderCellComponent.new(caption:,
                                          href: sortable ? "#" : nil,
                                          order: order.to_sym == :none ? nil : order,
-                                         highlight_on_hover:)
+                                         icon: icon.to_sym == :none ? nil : icon.to_sym)
           ]
         }
       )
