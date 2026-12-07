@@ -85,7 +85,7 @@ describe('WidgetTimeEntriesProjectComponent rendering', () => {
         { provide: PathHelperService, useValue: { timeEntryEditDialog: (id:string) => `/time_entries/${id}/edit` } },
         { provide: ConfirmDialogService, useValue: { confirm } },
         { provide: TurboRequestsService, useValue: { request } },
-        { provide: GridAreaService, useValue: { isEditable: false } },
+        { provide: GridAreaService, useValue: { isEditable: () => false } },
         { provide: GridDragAndDropService, useValue: {} },
         { provide: GridRemoveWidgetService, useValue: {} },
       ],
