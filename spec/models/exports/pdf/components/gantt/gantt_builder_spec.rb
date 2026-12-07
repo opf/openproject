@@ -125,23 +125,16 @@ RSpec.describe Exports::PDF::Components::Gantt::GanttBuilder do
       context "with #{builder_name}" do
         let(:builder_class) { Exports::PDF::Components::Gantt.const_get(builder_name) }
 
-        it "builds one page of text columns stretched to the page width, without date columns" do
+        it "builds one page of text columns at their measured widths, without date columns" do
           page = pages.first
 
           expect(pages.size).to eq(1)
           expect(page.columns).to be_empty
           expect(page.header_cells).to be_empty
-          expect(page.text_columns.last.right).to be_within(0.001).of(page_width)
+          expect(page.text_columns.last.right).to be < (page_width * 0.3)
+          expect(page.width).to be_within(0.001).of(page.text_columns.last.right)
           expect(page.rows.map(&:shape)).to all(be_nil)
         end
-      end
-    end
-
-    context "without a stretchable text column" do
-      let(:column_names) { %i[id start_date due_date] }
-
-      it "keeps the measured text column widths" do
-        expect(pages.first.text_columns.last.right).to be < (page_width * 0.3)
       end
     end
 
@@ -203,25 +196,22 @@ RSpec.describe Exports::PDF::Components::Gantt::GanttBuilder do
   context "when the chart fits on one page" do
     let(:days) { 3 }
 
-    it "keeps the date column width and stretches the first stretchable text column" do
+    it "keeps the measured text and date column widths and leaves the rest of the page blank", :aggregate_failures do
       page = pages.first
 
       expect(pages.size).to eq(1)
-      expect(page.width).to be_within(0.001).of(page_width)
+      expect(page.columns.size).to eq(days)
       expect(page.columns.map(&:width).uniq.size).to eq(1)
       expect(page.columns.first.width).to be < 40
-      expect(text_area_width(page)).to be > (page_width - (3 * 40))
+      expect(text_area_width(page)).to be < (page_width * 0.3)
+      expect(page.width).to be_within(0.001).of(text_area_width(page) + (days * page.columns.first.width))
     end
 
-    context "without a stretchable text column" do
-      let(:column_names) { %i[id start_date due_date] }
+    context "on a large page" do
+      let(:paper_size) { "A0" }
 
-      it "stretches the date columns instead" do
-        page = pages.first
-
-        expect(page.width).to be_within(0.001).of(page_width)
-        expect(text_area_width(page)).to be < (page_width * 0.3)
-        expect(page.columns.first.width).to be > (page_width / 2 / 3)
+      it "keeps the text area at its measured width" do
+        expect(text_area_width(pages.first)).to be < 300
       end
     end
   end

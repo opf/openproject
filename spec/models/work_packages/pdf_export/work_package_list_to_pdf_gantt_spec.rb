@@ -205,17 +205,17 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
       # show_calls
       milestone = [
         [:set_color_for_nonstroking_and_special, 1.0, 0.0, 0.0], # red milestone polygon
-        [:begin_new_subpath, 697.04762, 395.86],
-        [:append_line, 703.71429, 402.52667],
-        [:append_line, 710.38095, 395.86],
-        [:append_line, 703.71429, 389.19333],
-        [:append_line, 697.04762, 395.86],
+        [:begin_new_subpath, 306.7379, 384.0],
+        [:append_line, 313.40457, 390.66667],
+        [:append_line, 320.07124, 384.0],
+        [:append_line, 313.40457, 377.33333],
+        [:append_line, 306.7379, 384.0],
         [:close_subpath]
       ]
       expect(include_calls?(milestone, pdf[:calls])).to be true
       task = [
         [:set_color_for_nonstroking_and_special, 1.0, 1.0, 0.0], # yellow rectangle
-        [:append_rectangle, 622.28571, 414.86, 32.57143, 10.0],
+        [:append_rectangle, 231.976, 403.0, 32.57143, 10.0],
         [:fill_path_with_nonzero]
       ]
       expect(include_calls?(task, pdf[:calls])).to be true
@@ -346,17 +346,17 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
       # show_calls
       milestone = [
         [:set_color_for_nonstroking_and_special, 1.0, 0.0, 0.0], # red milestone polygon
-        [:begin_new_subpath, 697.04762, 275.86],
-        [:append_line, 703.71429, 282.52667],
-        [:append_line, 710.38095, 275.86],
-        [:append_line, 703.71429, 269.19333],
-        [:append_line, 697.04762, 275.86],
+        [:begin_new_subpath, 580.86933, 264.0],
+        [:append_line, 587.536, 270.66667],
+        [:append_line, 594.20267, 264.0],
+        [:append_line, 587.536, 257.33333],
+        [:append_line, 580.86933, 264.0],
         [:close_subpath]
       ]
       expect(include_calls?(milestone, pdf[:calls])).to be true
       task = [
         [:set_color_for_nonstroking_and_special, 1.0, 1.0, 0.0], # yellow rectangle
-        [:append_rectangle, 361.71429, 414.86, 32.57143, 10.0],
+        [:append_rectangle, 245.536, 403.0, 32.57143, 10.0],
         [:fill_path_with_nonzero]
       ]
       expect(include_calls?(task, pdf[:calls])).to be true
@@ -381,17 +381,17 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
       # show_calls
       milestone = [
         [:set_color_for_nonstroking_and_special, 1.0, 0.0, 0.0], # red milestone polygon
-        [:begin_new_subpath, 697.04762, 395.86],
-        [:append_line, 703.71429, 402.52667],
-        [:append_line, 710.38095, 395.86],
-        [:append_line, 703.71429, 389.19333],
-        [:append_line, 697.04762, 395.86],
+        [:begin_new_subpath, 306.7379, 384.0],
+        [:append_line, 313.40457, 390.66667],
+        [:append_line, 320.07124, 384.0],
+        [:append_line, 313.40457, 377.33333],
+        [:append_line, 306.7379, 384.0],
         [:close_subpath]
       ]
       expect(include_calls?(milestone, pdf[:calls])).to be true
       task = [
         [:set_color_for_nonstroking_and_special, 1.0, 1.0, 0.0], # yellow rectangle
-        [:append_rectangle, 622.28571, 342.86, 32.57143, 10.0],
+        [:append_rectangle, 231.976, 331.0, 32.57143, 10.0],
         [:fill_path_with_nonzero]
       ]
       expect(include_calls?(task, pdf[:calls])).to be true

@@ -36,7 +36,6 @@ module Exports::PDF::Components::Gantt
     MEASURE_SLACK = 1.0
     CELL_FONT_SIZE = 8
     HEADER_FONT_SIZE = 9
-    STRETCHABLE_KINDS = %i[subject simple_text].freeze
 
     LayoutColumn = Struct.new(:column, :caption, :kind, :width, :left, :natural_width) do
       def right = left + width
@@ -72,15 +71,6 @@ module Exports::PDF::Components::Gantt
       update_lefts
     end
 
-    def stretch(extra_width)
-      target = columns.find { |column| stretchable?(column) }
-      return false if target.nil?
-
-      target.width += extra_width
-      update_lefts
-      true
-    end
-
     def total_width
       columns.sum(&:width)
     end
@@ -110,10 +100,6 @@ module Exports::PDF::Components::Gantt
 
     def cell_width(text)
       @pdf.width_of(text, size: CELL_FONT_SIZE) + (PADDING_H * 2) + MEASURE_SLACK
-    end
-
-    def stretchable?(layout_column)
-      STRETCHABLE_KINDS.include?(layout_column.kind)
     end
 
     def max_area(page_width, date_column_width)

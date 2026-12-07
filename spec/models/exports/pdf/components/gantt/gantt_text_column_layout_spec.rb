@@ -198,24 +198,6 @@ RSpec.describe Exports::PDF::Components::Gantt::GanttTextColumnLayout do
     end
   end
 
-  describe "#stretch" do
-    it "widens the first stretchable column and keeps the layout contiguous" do
-      subject_width = width_of(:subject)
-
-      expect(layout.stretch(100.0)).to be(true)
-      expect(width_of(:subject)).to eq(subject_width + 100.0)
-      expect(layout.columns.last.right).to be_within(0.001).of(layout.total_width)
-    end
-
-    context "without a stretchable column" do
-      let(:column_names) { %i[id start_date due_date] }
-
-      it "does nothing" do
-        expect { expect(layout.stretch(100.0)).to be(false) }.not_to change(layout, :total_width)
-      end
-    end
-  end
-
   describe "#value" do
     it "returns the PDF formatted value" do
       expect(layout.value(work_packages.first, query_columns.find { |c| c.name == :subject })).to eq("Short")

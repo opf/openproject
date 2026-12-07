@@ -56,26 +56,12 @@ module Exports::PDF::Components::Gantt
       dates = collect_column_dates(work_packages)
       entries = build_gantt_entries(work_packages)
       adjust_to_pages
-      page_groups = build_page_groups(entries, dates)
+      page_groups = build_pages(entries, dates)
       build_dep_lines(page_groups) if @draw_gantt_lines
       page_groups.flat_map(&:pages)
     end
 
     private
-
-    # Builds the page groups
-    # @param [Array<WorkPackage>] entries
-    # @param [Array<Date>] dates
-    # @return [Array<GanttDataPageGroup>]
-    def build_page_groups(entries, dates)
-      page_groups = build_pages(entries, dates)
-      if page_groups[0].pages.length == 1
-        # if there are not enough columns for even the first page of horizontal pages => distribute space to all columns
-        distribute_to_first_page(page_groups[0].pages.first.columns.length)
-        page_groups = build_pages(entries, dates)
-      end
-      page_groups
-    end
 
     # Create list of row entries for the gantt chart, including group placeholders
     # @param [Array<WorkPackage>] work_packages
@@ -127,20 +113,6 @@ module Exports::PDF::Components::Gantt
       gant_rows_height = @pdf.bounds.height - @header_row_height
       @rows_per_page = (gant_rows_height / GANTT_ROW_HEIGHT).floor
       @header_row_height = @pdf.bounds.height - (@rows_per_page * GANTT_ROW_HEIGHT)
-    end
-
-    # if there are not enough columns for more horizontal pages,
-    # the first stretchable text column fills the page, else the date columns do
-    def distribute_to_first_page(nr_of_columns)
-      init_defaults
-      free_width = @pdf.bounds.width - @text_area_width - (nr_of_columns * @column_width)
-      if @text_layout.stretch(free_width)
-        @text_area_width = @text_layout.total_width
-      elsif nr_of_columns.positive?
-        @column_width = (@pdf.bounds.width - @text_area_width) / nr_of_columns
-      end
-      @nr_columns_first_page = nr_of_columns
-      @nr_columns = nr_of_columns
     end
 
     # if the query is grouped, insert placeholders "rows" for the group headers
@@ -734,7 +706,7 @@ module Exports::PDF::Components::Gantt
     # @return [GanttDataRow]
     def build_row(entry, row_index, columns, with_text_column)
       top = @header_row_height + (row_index * GANTT_ROW_HEIGHT)
-      text_lines = with_text_column ? build_row_text_lines(entry, top, columns) : []
+      text_lines = with_text_column ? build_row_text_lines(entry, top) : []
       GanttDataRow.new(row_index, entry.id, build_row_shape(entry, top, columns), text_lines,
                        columns.first&.left || 0, top, GANTT_ROW_HEIGHT, entry.group?)
     end
@@ -753,10 +725,9 @@ module Exports::PDF::Components::Gantt
     # Builds the text cells of a row, or the group title for a group row
     # @param [GanttDataEntry] entry
     # @param [Float] top
-    # @param [Array<GanttDataColumn>] columns
     # @return [Array<GanttDataText>]
-    def build_row_text_lines(entry, top, columns)
-      return [build_group_row_title(entry, top, columns)] if entry.group?
+    def build_row_text_lines(entry, top)
+      return [build_group_row_title(entry, top)] if entry.group?
 
       @text_layout.columns.map do |layout_column|
         build_text_cell(@text_layout.value(entry.work_package, layout_column.column),
@@ -764,9 +735,9 @@ module Exports::PDF::Components::Gantt
       end
     end
 
-    # Group rows have no bars, so the title may run on into the chart area of its row
-    def build_group_row_title(entry, top, columns)
-      build_text_cell(entry.subject, 0, columns.last&.right || @text_area_width, top, 1)
+    # Group rows have no bars, so the title may run on into the chart area of its row, up to the page edge
+    def build_group_row_title(entry, top)
+      build_text_cell(entry.subject, 0, @pdf.bounds.width, top, 1)
     end
 
     def build_text_cell(text, left, right, top, max_lines)
