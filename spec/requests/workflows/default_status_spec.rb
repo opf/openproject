@@ -146,7 +146,7 @@ RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request d
     def offered = JSON.parse(dialog.find("[data-items]", visible: :all)["data-items"]).pluck("name")
 
     it "says it is always included" do
-      expect(dialog).to have_text("The default status In progress is always included.")
+      expect(dialog).to have_text("The default status 'In progress' is always included.")
     end
 
     it "does not offer to remove it" do
