@@ -1,12 +1,17 @@
+// Tables adjust their header cells by setting these properties on an ancestor:
+//   --table-header-cell-block-size
+//   --table-header-cell-padding-inline-start
+//   --table-header-cell-padding-inline-end
+//   --table-header-cell-content-max-inline-size
 .table-header-cell,
 .table-header-cell--action
-  block-size: var(--generic-table--header-height)
+  block-size: var(--table-header-cell-block-size, var(--generic-table--header-height))
   padding-block: 0
-  padding-inline: 6px 12px
+  padding-inline: var(--table-header-cell-padding-inline-start, 6px) var(--table-header-cell-padding-inline-end, 12px)
 
 .table-header-cell
   display: block
-  line-height: var(--generic-table--header-height)
+  line-height: var(--table-header-cell-block-size, var(--generic-table--header-height))
 
   &_no-padding
     padding: 0
@@ -31,14 +36,14 @@ a.table-header-cell:hover,
   inline-size: 100%
   block-size: 100%
   min-inline-size: 40px
-  max-inline-size: 300px
+  max-inline-size: var(--table-header-cell-content-max-inline-size, 300px)
 
   &_icon-only
     min-inline-size: initial
     justify-content: center
 
-  th.-max &
-    max-inline-size: none
+th.-max
+  --table-header-cell-content-max-inline-size: none
 
 .table-header-cell--sort-indicator
   flex: 0 0 auto
