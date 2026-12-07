@@ -110,7 +110,7 @@ class SemanticIndex < ApplicationRecord
 
   def searchable?
     OpenProject::Llm::Pgvector.available? &&
-      WorkPackageEmbedding.where(semantic_index_id: id).where.not(embedding: nil).exists?
+      WorkPackageEmbedding.for_semantic_index(self).where.not(embedding: nil).exists?
   end
 
   def index_jobs = GoodJob::Job.where(concurrency_key: Llm::IndexWorkPackagesJob.concurrency_key(id))

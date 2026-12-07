@@ -58,10 +58,34 @@ RSpec.describe WorkPackageEmbedding do
   end
 
   it "stores embeddings narrower than the column" do
-    create(:work_package_embedding, embedding: [0.1, 0.2, 0.3])
-    create(:work_package_embedding, embedding: Array.new(1536, 0.1))
+    semantic_index = create(:semantic_index)
+    create(:work_package_embedding, semantic_index:, embedding: [0.1, 0.2, 0.3])
+    create(:work_package_embedding, semantic_index:, embedding: Array.new(1536, 0.1))
 
-    expect(described_class.count).to eq(2)
+    expect(described_class.for_slot(semantic_index.slot).count).to eq(2)
+  end
+
+  describe ".for_slot" do
+    it "stores the embeddings of a slot in its own table" do
+      create(:work_package_embedding, semantic_index: create(:semantic_index, slot: 2))
+
+      expect([1, 2, 3].map { described_class.for_slot(it).count }).to eq([0, 1, 0])
+    end
+
+    it "rejects slots without a table" do
+      expect { described_class.for_slot(6) }.to raise_error(KeyError)
+    end
+  end
+
+  describe ".clear_slot" do
+    it "deletes the embeddings of the slot only" do
+      create(:work_package_embedding, semantic_index: create(:semantic_index, slot: 1))
+      create(:work_package_embedding, semantic_index: create(:semantic_index, slot: 2))
+
+      described_class.clear_slot(1)
+
+      expect([1, 2].map { described_class.for_slot(it).count }).to eq([0, 1])
+    end
   end
 
   it "stores a missing embedding as NULL" do
@@ -76,7 +100,7 @@ RSpec.describe WorkPackageEmbedding do
 
     let(:sql) do
       described_class.work_package_ids_within_search_distance_sql(vector,
-                                                                  semantic_index_id: semantic_index.id,
+                                                                  slot: semantic_index.slot,
                                                                   work_packages: WorkPackage.all,
                                                                   limit: 10)
     end
@@ -89,10 +113,14 @@ RSpec.describe WorkPackageEmbedding do
       expect(sql).to end_with("ORDER BY distance + 0")
     end
 
+    it "searches the table of the slot" do
+      expect(sql).to include("FROM \"work_package_embeddings_#{semantic_index.slot}\"")
+    end
+
     context "when searching exactly" do
       let(:sql) do
         described_class.work_package_ids_within_search_distance_sql(vector,
-                                                                    semantic_index_id: semantic_index.id,
+                                                                    slot: semantic_index.slot,
                                                                     work_packages: WorkPackage.all,
                                                                     limit: 10,
                                                                     exact: true)
@@ -108,6 +136,12 @@ RSpec.describe WorkPackageEmbedding do
 
         expect(described_class.connection.select_values(sql)).to eq([near.work_package_id])
       end
+    end
+  end
+
+  describe ".distance_to_work_package_sql" do
+    it "looks up the distance in the table of the slot" do
+      expect(described_class.distance_to_work_package_sql("[1]", slot: 3)).to include("FROM work_package_embeddings_3")
     end
   end
 

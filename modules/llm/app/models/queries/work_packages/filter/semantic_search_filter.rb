@@ -68,8 +68,8 @@ class Queries::WorkPackages::Filter::SemanticSearchFilter <
     Llm::WorkPackages::SemanticSearch.query_vector(values.first)
   end
 
-  def semantic_index_id
-    Llm::WorkPackages::SemanticSearch.active_semantic_index&.id
+  def slot
+    Llm::WorkPackages::SemanticSearch.active_semantic_index&.slot
   end
 
   # Cached for correct pagination, the total count must come from the same search as the page.
@@ -78,10 +78,10 @@ class Queries::WorkPackages::Filter::SemanticSearchFilter <
   def nearest_work_package_ids
     candidates = candidate_work_packages
 
-    RequestStore.fetch([:semantic_search_work_package_ids, semantic_index_id, vector, candidates.to_sql]) do
+    RequestStore.fetch([:semantic_search_work_package_ids, slot, vector, candidates.to_sql]) do
       exact = exact_search?(candidates)
       sql = WorkPackageEmbedding.work_package_ids_within_search_distance_sql(vector,
-                                                                             semantic_index_id:,
+                                                                             slot:,
                                                                              work_packages: candidates,
                                                                              limit: search_limit,
                                                                              exact:)
@@ -103,7 +103,7 @@ class Queries::WorkPackages::Filter::SemanticSearchFilter <
 
   def exact_search_candidate_cap
     [EXACT_SEARCH_CANDIDATE_FLOOR,
-     WorkPackageEmbedding.estimated_count * search_limit / WorkPackageEmbedding::HNSW_MAX_SCAN_TUPLES].max
+     WorkPackageEmbedding.estimated_count(slot:) * search_limit / WorkPackageEmbedding::HNSW_MAX_SCAN_TUPLES].max
   end
 
   # Mirrors how Query::Results combines the filters, so that the LIMIT of the nearest

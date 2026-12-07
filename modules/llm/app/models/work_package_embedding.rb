@@ -28,6 +28,8 @@
 #++
 
 class WorkPackageEmbedding < ApplicationRecord
+  self.abstract_class = true
+
   DIMENSIONS = 4000
   MAX_SEARCH_DISTANCE = 0.5
   SEARCH_LIMIT = 40
@@ -36,6 +38,18 @@ class WorkPackageEmbedding < ApplicationRecord
 
   belongs_to :semantic_index
   belongs_to :work_package
+
+  SLOT_CLASSES = SemanticIndex::SLOTS.index_with do |slot|
+    const_set(:"Slot#{slot}", Class.new(self) { self.table_name = "work_package_embeddings_#{slot}" })
+  end.freeze
+
+  def self.for_slot(slot) = SLOT_CLASSES.fetch(slot)
+
+  def self.for_semantic_index(semantic_index) = for_slot(semantic_index.slot).where(semantic_index:)
+
+  def self.clear_slot(slot)
+    connection.truncate(for_slot(slot).table_name)
+  end
 
   def self.vector_literal(vector)
     values = Array(vector).map { Float(it) }
@@ -48,7 +62,7 @@ class WorkPackageEmbedding < ApplicationRecord
   end
 
   def embedding=(vector)
-    super(vector.nil? ? nil : self.class.vector_literal(vector))
+    self[:embedding] = vector.nil? ? nil : self.class.vector_literal(vector)
   end
 
   # The distance threshold must stay outside the materialized CTE: inside it, the
@@ -59,10 +73,11 @@ class WorkPackageEmbedding < ApplicationRecord
   # Additionally, moving the distance threshold outside the CTE helps the query planner.
   # (see: https://github.com/pgvector/pgvector/issues/1032)
   # The + 0 of an exact search keeps the planner from using the HNSW index.
-  def self.work_package_ids_within_search_distance_sql(vector_literal, semantic_index_id:, work_packages:,
+  def self.work_package_ids_within_search_distance_sql(vector_literal, slot:, work_packages:,
                                                        limit: SEARCH_LIMIT, exact: false)
     distance = sanitize_sql_array(["embedding <=> ?", vector_literal])
-    nearest = where(semantic_index_id:, work_package_id: work_packages.select(:id))
+    nearest = for_slot(slot)
+                .where(work_package_id: work_packages.select(:id))
                 .select(:work_package_id, "#{distance} AS distance")
                 .order(Arel.sql(exact ? "(#{distance}) + 0" : "distance"))
                 .limit(limit.to_i)
@@ -80,17 +95,18 @@ class WorkPackageEmbedding < ApplicationRecord
     end
   end
 
-  def self.estimated_count
+  def self.estimated_count(slot:)
     connection.select_value(<<~SQL.squish).to_i
-      SELECT reltuples::bigint FROM pg_class WHERE oid = to_regclass(#{connection.quote(table_name)})
+      SELECT reltuples::bigint FROM pg_class WHERE oid = to_regclass(#{connection.quote(for_slot(slot).table_name)})
     SQL
   end
 
-  def self.distance_to_work_package_sql(vector_literal, semantic_index_id:)
-    sanitize_sql_array([<<~SQL.squish, { semantic_index_id:, vector_literal: }])
+  def self.distance_to_work_package_sql(vector_literal, slot:)
+    table_name = for_slot(slot).table_name
+
+    sanitize_sql_array([<<~SQL.squish, { vector_literal: }])
       (SELECT embedding <=> :vector_literal FROM #{table_name}
-       WHERE #{table_name}.semantic_index_id = :semantic_index_id
-         AND #{table_name}.work_package_id = #{WorkPackage.table_name}.id)
+       WHERE #{table_name}.work_package_id = #{WorkPackage.table_name}.id)
     SQL
   end
 end

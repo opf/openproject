@@ -84,7 +84,7 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticSearchFilter do
       instance.where
 
       expect(WorkPackageEmbedding).to have_received(:work_package_ids_within_search_distance_sql)
-        .with(anything, hash_including(limit: WorkPackageEmbedding::SEARCH_LIMIT, semantic_index_id: semantic_index.id))
+        .with(anything, hash_including(limit: WorkPackageEmbedding::SEARCH_LIMIT, slot: semantic_index.slot))
     end
 
     it "searches exactly when there are few candidates" do

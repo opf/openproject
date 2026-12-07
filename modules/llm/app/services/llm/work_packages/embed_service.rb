@@ -95,8 +95,9 @@ module Llm
       def upsert(rows)
         return if rows.empty?
 
-        WorkPackageEmbedding.transaction(requires_new: true) do
-          WorkPackageEmbedding.upsert_all(rows, unique_by: %i[semantic_index_id work_package_id])
+        embeddings = WorkPackageEmbedding.for_slot(semantic_index.slot)
+        embeddings.transaction(requires_new: true) do
+          embeddings.upsert_all(rows, unique_by: :work_package_id)
         end
       rescue ActiveRecord::InvalidForeignKey
         return unless SemanticIndex.exists?(semantic_index.id)

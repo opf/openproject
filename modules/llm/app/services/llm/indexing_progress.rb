@@ -57,8 +57,8 @@ module Llm
 
     attr_reader :semantic_index
 
-    def embeddings = WorkPackageEmbedding.where(semantic_index:)
+    def embeddings = WorkPackageEmbedding.for_semantic_index(semantic_index)
 
-    def embeddings_table = WorkPackageEmbedding.arel_table
+    def embeddings_table = embeddings.arel_table
   end
 end

@@ -237,7 +237,7 @@ RSpec.describe Llm::IndexWorkPackagesJob,
       end
 
       def embedded_work_package_ids
-        WorkPackageEmbedding.where(semantic_index: active_index).where.not(embedding: nil).pluck(:work_package_id)
+        WorkPackageEmbedding.for_semantic_index(active_index).where.not(embedding: nil).pluck(:work_package_id)
       end
 
       shared_examples "records it until its text changes" do
@@ -295,7 +295,7 @@ RSpec.describe Llm::IndexWorkPackagesJob,
         GoodJob.perform_inline
         active_index.reload
 
-        expect(WorkPackageEmbedding.where(semantic_index: active_index).pluck(:work_package_id))
+        expect(WorkPackageEmbedding.for_semantic_index(active_index).pluck(:work_package_id))
           .to match_array(work_packages.map(&:id))
         expect(active_index.error_message).to be_nil
       end
