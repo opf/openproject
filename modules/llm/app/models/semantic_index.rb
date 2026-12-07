@@ -88,6 +88,16 @@ class SemanticIndex < ApplicationRecord
                                           previous&.context_window)
     self.embedding_vector_dimensions = prefilled(embedding_vector_dimensions, llm_model&.dimensions,
                                                  previous&.dimensions)
+    adopt_custom_dimensions_support if llm_model
+  end
+
+  def adopt_custom_dimensions_support
+    self.send_dimensions = llm_model.custom_dimensions_state != "unsupported"
+    self.embedding_vector_dimensions = llm_model.dimensions unless send_dimensions?
+  end
+
+  def requested_dimensions
+    embedding_vector_dimensions if send_dimensions?
   end
 
   def indexing? = index_job_pending? || indexing_batch_running?

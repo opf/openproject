@@ -74,6 +74,16 @@ RSpec.describe SemanticIndex do
       expect(semantic_index).to have_attributes(context_token_length: 4096, embedding_vector_dimensions: 512)
     end
 
+    it "takes the model's own dimensions when it does not support custom dimensions" do
+      create(:llm_capability_verdict, inference_provider: provider, model_id: second_model.external_id,
+                                      capability: "custom_dimensions", state: "unsupported")
+      semantic_index.assign_attributes(llm_model: second_model, embedding_vector_dimensions: 512)
+
+      semantic_index.prefill_from_model(previous: first_model)
+
+      expect(semantic_index).to have_attributes(embedding_vector_dimensions: 768, send_dimensions: false)
+    end
+
     it "leaves a value empty when the chosen model does not know it" do
       semantic_index.prefill_from_model(previous: nil)
       semantic_index.llm_model = create(:llm_model, inference_provider: provider)
@@ -147,6 +157,28 @@ RSpec.describe SemanticIndex do
 
       expect(semantic_index).not_to be_valid
       expect(semantic_index.errors.details[:slot]).to include(a_hash_including(error: :inclusion))
+    end
+  end
+
+  describe "#requested_dimensions" do
+    it "is the index's dimensions while it sends them" do
+      semantic_index = build(:semantic_index, embedding_vector_dimensions: 512, send_dimensions: true)
+
+      expect(semantic_index.requested_dimensions).to eq(512)
+    end
+
+    it "is nil while it does not" do
+      semantic_index = build(:semantic_index, embedding_vector_dimensions: 512, send_dimensions: false)
+
+      expect(semantic_index.requested_dimensions).to be_nil
+    end
+
+    it "does not follow a later change of the model's support" do
+      semantic_index = create(:semantic_index, model_identifier: "bge-m3", embedding_vector_dimensions: 512)
+      provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "custom_dimensions")
+                .update!(state: "unsupported")
+
+      expect(semantic_index.reload.requested_dimensions).to eq(512)
     end
   end
 

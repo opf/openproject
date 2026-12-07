@@ -73,6 +73,14 @@ RSpec.describe Llm::WorkPackages::EmbedService,
     expect(Llm::WorkPackages::EmbeddableText).to have_received(:for).with(work_package, context_window: 512)
   end
 
+  it "leaves the dimensions out for an index that does not send them" do
+    semantic_index.update_columns(send_dimensions: false)
+
+    service.call
+
+    expect(session_double).to have_received(:embed).with(anything, model: "bge-m3", dimensions: nil)
+  end
+
   it "stores the embedding in the Semantic Index" do
     service.call
 

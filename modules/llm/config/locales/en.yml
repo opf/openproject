@@ -101,6 +101,9 @@ en:
               limit_reached: "At most %{count} semantic indexes can exist. Delete one to create another."
               locked_while_indexing: "cannot be changed while it is being indexed."
             llm_model_id:
+              custom_dimensions_unknown: "could not be checked for custom dimensions support. Set it in the model's settings."
+              dimensions_too_large: "has fixed vectors of %{size} dimensions, more than the %{maximum} that can be stored."
+              dimensions_unknown: "has fixed dimensions that are unknown. Set them in the model's settings."
               locked_while_indexing: "cannot be changed while the semantic index is being indexed."
               not_offered: "is not an embedding model offered by any inference provider."
     models:

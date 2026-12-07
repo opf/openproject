@@ -76,4 +76,91 @@ RSpec.describe SemanticIndexes::CreateContract do
       expect(contract.errors.details[:slot]).to include(error: :error_readonly)
     end
   end
+
+  describe "the model's custom dimensions support" do
+    let(:current_user) { build_stubbed(:admin) }
+    let(:semantic_index) do
+      build(:semantic_index, :slot_assigned_by_system, model_identifier: "bge-m3", embedding_vector_dimensions: 512)
+    end
+
+    def support(state) = custom_dimensions_verdict.update!(state:)
+
+    def custom_dimensions_verdict
+      provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "custom_dimensions")
+    end
+
+    def measure(size)
+      provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "embeddings")
+                .update!(detail: { "dimensions" => size })
+    end
+
+    it "is valid while supported" do
+      expect(contract.validate).to be(true)
+    end
+
+    it "is invalid while unknown" do
+      custom_dimensions_verdict.destroy!
+
+      expect(contract.validate).to be(false)
+      expect(contract.errors.details[:llm_model_id]).to include(error: :custom_dimensions_unknown)
+    end
+
+    it "is invalid while a probe could not tell" do
+      support("unknown")
+
+      expect(contract.validate).to be(false)
+      expect(contract.errors.details[:llm_model_id]).to include(error: :custom_dimensions_unknown)
+    end
+
+    context "when unsupported" do
+      before { support("unsupported") }
+
+      it "is valid with the model's own dimensions known" do
+        measure(512)
+
+        expect(contract.validate).to be(true)
+      end
+
+      it "is invalid while the model's own dimensions are unknown" do
+        expect(contract.validate).to be(false)
+        expect(contract.errors.details[:llm_model_id]).to include(error: :dimensions_unknown)
+      end
+
+      it "is invalid when the model's own dimensions are larger than can be stored" do
+        measure(WorkPackageEmbedding::DIMENSIONS + 96)
+
+        expect(contract.validate).to be(false)
+        expect(contract.errors.details[:llm_model_id])
+          .to include(error: :dimensions_too_large, size: WorkPackageEmbedding::DIMENSIONS + 96,
+                      maximum: WorkPackageEmbedding::DIMENSIONS)
+      end
+    end
+  end
+
+  describe "creating through the service" do
+    let(:current_user) { create(:admin) }
+
+    def create_index(**attributes)
+      SemanticIndexes::CreateService.new(user: current_user)
+                                    .call(title: "Index", llm_model_id: provider.models.find_by!(external_id: "bge-m3").id,
+                                          context_token_length: 512, **attributes)
+    end
+
+    it "sends the dimensions for a model that supports custom dimensions" do
+      result = create_index(embedding_vector_dimensions: 256)
+
+      expect(result.result).to have_attributes(send_dimensions: true, embedding_vector_dimensions: 256)
+    end
+
+    it "takes the model's own dimensions for a model that does not" do
+      provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "custom_dimensions")
+                .update!(state: "unsupported")
+      provider.models.find_by!(external_id: "bge-m3").update!(embedding_vector_dimensions: 1024)
+
+      result = create_index(embedding_vector_dimensions: 256)
+
+      expect(result).to be_success
+      expect(result.result).to have_attributes(send_dimensions: false, embedding_vector_dimensions: 1024)
+    end
+  end
 end
