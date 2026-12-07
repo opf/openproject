@@ -59,7 +59,7 @@ const EMPTY_MILESTONES:ProjectMilestoneData[] = [];
 const EMPTY_SPRINTS:ProjectSprintData[] = [];
 
 @Component({
-  selector: 'opce-project-timeline-graph',
+  selector: 'op-project-timeline-graph',
   templateUrl: './project-timeline-graph.component.html',
   styleUrls: ['./project-timeline-graph.component.sass'],
   encapsulation: ViewEncapsulation.None,

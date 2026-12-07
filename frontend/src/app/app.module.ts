@@ -209,14 +209,16 @@ import { WorkPackageFullViewEntryComponent } from 'core-app/features/work-packag
 import { WorkPackageViewPageEntryComponent } from 'core-app/features/work-packages/routing/wp-view-page/wp-view-page-entry.component';
 import { MyPageComponent } from './features/my-page/my-page.component';
 import { DashboardComponent } from './features/overview/dashboard.component';
-import { BurndownChartComponent } from './features/backlogs/burndown-chart.component';
-import { BurnupChartComponent } from './features/backlogs/burnup-chart.component';
-import { CreatedResolvedComponent } from './features/backlogs/created-resolved-chart.component';
-import { VelocityChartComponent } from './features/backlogs/velocity-chart.component';
-import { SprintWorkPackageGraphComponent } from './features/backlogs/sprint-work-package-graph.component';
-import { BudgetByCostTypeComponent } from './shared/components/budget-graphs/overview/budget-by-cost-type.component';
-import { ActualCostsComponent } from './shared/components/budget-graphs/overview/actual-costs.component';
-import { ProjectTimelineGraphComponent } from './shared/components/project-timeline-graph/project-timeline-graph.component';
+import {
+  DeferredActualCostsComponent,
+  DeferredBudgetByCostTypeComponent,
+  DeferredBurndownChartComponent,
+  DeferredBurnupChartComponent,
+  DeferredCreatedResolvedChartComponent,
+  DeferredProjectTimelineGraphComponent,
+  DeferredSprintWorkPackageGraphComponent,
+  DeferredVelocityChartComponent,
+} from './shared/components/deferred-elements/deferred-elements';
 
 export function initializeServices(injector:Injector) {
   return () => {
@@ -429,13 +431,13 @@ export class OpenProjectModule implements DoBootstrap {
 
     registerCustomElement('opce-my-page', MyPageComponent, { injector });
     registerCustomElement('opce-dashboard', DashboardComponent, { injector });
-    registerCustomElement('opce-burndown-chart', BurndownChartComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-burnup-chart', BurnupChartComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-created-resolved-chart', CreatedResolvedComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-velocity-chart', VelocityChartComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-sprint-work-package-graph', SprintWorkPackageGraphComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-budget-by-cost-type', BudgetByCostTypeComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-actual-costs', ActualCostsComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-project-timeline-graph', ProjectTimelineGraphComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-burndown-chart', DeferredBurndownChartComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-burnup-chart', DeferredBurnupChartComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-created-resolved-chart', DeferredCreatedResolvedChartComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-velocity-chart', DeferredVelocityChartComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-sprint-work-package-graph', DeferredSprintWorkPackageGraphComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-budget-by-cost-type', DeferredBudgetByCostTypeComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-actual-costs', DeferredActualCostsComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-project-timeline-graph', DeferredProjectTimelineGraphComponent, { injector }, { attributeInputs: true });
   }
 }

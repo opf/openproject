@@ -47,7 +47,7 @@ import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2
 const EMPTY_PIE_CHART_DATA:ChartData<'pie'> = { labels: [], datasets: [] };
 
 @Component({
-  selector: 'opce-budget-by-cost-type',
+  selector: 'op-budget-by-cost-type',
   templateUrl: './budget-by-cost-type.component.html',
   imports: [BaseChartDirective],
   providers: [provideCharts(withDefaultRegisterables(PrimerColorsPlugin))],
