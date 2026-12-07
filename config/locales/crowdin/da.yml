@@ -1103,8 +1103,8 @@ da:
               descendants_would_cross_projects: 'kan ikke ændres: En eller flere underordnede ville blive tilbage i et andet projekt end deres overordnede, og det er ikke tilladt, når relationer mellem arbejdspakker på tværs af projekter er slået fra.'
             remaining_hours:
               cant_exceed_work: kan ikke være større end Arbejde.
-              must_be_empty_when_work_is_empty_and_percent_complete_is_100p: skal være tomt, når Arbejde er tomt, og % færdigt er 100 %.
-              must_be_set_to_zero_hours_when_work_is_set_and_percent_complete_is_100p: skal være 0 t, når Arbejde er angivet, og % færdigt er 100 %.
+              must_be_empty_when_work_is_empty_and_percent_complete_is_100p: skal være tomt, når Arbejde er tomt, og % færdigt er 100%.
+              must_be_set_to_zero_hours_when_work_is_set_and_percent_complete_is_100p: skal være 0 t, når Arbejde er angivet, og % færdigt er 100%.
               must_be_set_when_work_and_percent_complete_are_set: er obligatorisk, når Arbejde og % færdigt er angivet.
               must_be_set_when_work_is_set: er obligatorisk, når Arbejde er angivet.
               not_a_number: er ikke en gyldig varighed.
@@ -1671,6 +1671,7 @@ da:
         projects: Projekter
         server_url: Serverens URL
       configuration:
+        edit: Rediger konfiguration
         new: Ny konfiguration
         title: Jira-konfiguration
       connection_check:
@@ -1768,7 +1769,6 @@ da:
         history: Historik
         import_blocked_error: En anden importkørsel fra Jira er i gang eller venter på gennemsyn. Gør den færdig, eller tilbagefør den, før du starter en ny import.
         index:
-          button_edit_configuration: Rediger konfiguration
           button_import_run: Importkørsel
           description: Du kan importere forskellige datasæt i hver importkørsel. En importkørsel kan fortrydes, mens den er i gennemsyns-tilstand, men ikke efter at den er godkendt.
         jobs:
@@ -1825,6 +1825,7 @@ da:
           JiraRevertImportJob:
             title: Tilbagefører denne importkørsel fra Jira
         project_identifier_taken: 'Du forsøger at importere et projekt med et id, der allerede er i brug: %{taken_identifier}. Ret projektets id i Jira, og klik så på Prøv igen.'
+        project_variants_not_allowed: Typen "%{type}" tillader ikke projektspecifikke varianter. Tillad dem i typens indstillinger, og prøv importen igen.
         remove_error: En importkørsel fra Jira kan ikke fjernes, mens den kører
         side_panel:
           open_history: Åbn kørselshistorikken
@@ -1851,6 +1852,7 @@ da:
           reverting: Tilbagefører
         step_not_available: Handlingen er ikke tilgængelig i importkørslens nuværende tilstand.
         title: Importkørsel
+        type_variant_description: Importeret fra Jira-projektet %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Afbryd
@@ -4060,7 +4062,7 @@ da:
       progress_mode_changed_to_status_based: Beregning af fremdrift sat til statusbaseret
       status_excluded_from_totals_set_to_false_message: indgår nu i hierarkiets totaler
       status_excluded_from_totals_set_to_true_message: indgår nu ikke i hierarkiets totaler
-      status_percent_complete_changed: "% færdigt ændret fra %{old_value} % til %{new_value} %"
+      status_percent_complete_changed: "% færdigt ændret fra %{old_value}% til %{new_value}%"
       system_update:
         file_links_journal: 'Fra nu af vises aktivitet om fil-links (filer i eksterne lagre) her på fanen Aktivitet. Følgende er aktivitet om links, der fandtes i forvejen:
 
@@ -4300,6 +4302,7 @@ da:
   label_delete_project: Slet projekt
   label_delete_user: Slet bruger
   label_deleted: slettet
+  label_deleted_category: "(slettet kategori)"
   label_deleted_custom_field: "(slettet brugerdefineret felt)"
   label_deleted_custom_item: "(slettet værdi)"
   label_deleted_custom_option: "(slettet valgmulighed)"
@@ -6741,7 +6744,7 @@ da:
   setting_percent_complete_on_status_closed: "% færdigt, når status er lukket"
   setting_percent_complete_on_status_closed_no_change: Ingen ændring
   setting_percent_complete_on_status_closed_no_change_caption_html: Værdien af <i>% færdigt</i> ændres ikke, selv når en arbejdspakke lukkes.
-  setting_percent_complete_on_status_closed_set_100p: Sæt automatisk til 100 %
+  setting_percent_complete_on_status_closed_set_100p: Sæt automatisk til 100%
   setting_percent_complete_on_status_closed_set_100p_caption: En lukket arbejdspakke regnes for færdig.
   setting_plain_text_mail: Simpel tekst mails (ingen HTML)
   setting_project_gantt_query: Gantt-visning for projektporteføljen

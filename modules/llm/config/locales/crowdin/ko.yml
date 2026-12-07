@@ -17,7 +17,7 @@ ko:
         llm_features_enabled: 이 인스턴스에 LLM 활성화
       llm_feature_binding:
         feature_key: 기능
-        model: 모델
+        llm_model: Model
         semantic_index: 시맨틱 색인
       llm_model:
         admin_context_window: 컨텍스트 윈도우
@@ -26,6 +26,7 @@ ko:
         capability_structured_output: 구조화된 출력
         capability_vision: 비전
         display_name: 표시 이름
+        embedding_vector_dimensions: Dimensions
         manual: 직접 입력됨
         raw_metadata: 메타데이터
         external: 모델 이름
@@ -34,7 +35,7 @@ ko:
         description: 설명
         embedding_vector_dimensions: 차원
         llm_feature_bindings: 기능 구성
-        model: 모델
+        llm_model: Model
         state: 상태
         title: 표시 이름
     errors:
@@ -70,8 +71,8 @@ ko:
           attributes:
             feature_key:
               not_registered: "- 알려진 AI 기능에 속하지 않습니다."
-            model_id:
-              not_available: "- 구성된 LLM 서버에 의해 제공되지 않습니다."
+            llm_model_id:
+              not_available: is not offered by the configured LLM server.
             semantic_index:
               not_for_chat_feature: "- 임베딩을 생성하는 기능에만 적용됩니다."
         llm_model:
@@ -79,6 +80,7 @@ ko:
             base:
               configured_from_env: 환경에서 이 모델을 기본값으로 구성하므로 여기에서 삭제하거나 이름을 변경할 수 없습니다.
               discovered: 직접 입력한 모델만 삭제할 수 있습니다. LLM 서버가 보고하는 모델은 해당 서버에서 관리합니다.
+              in_use: "%{model} cannot be removed while it is in use: %{uses}."
             external_id:
               conflicting_capabilities: "- 이 모델의 기능 선언과 충돌하는 기능 선언이 저장되어 있습니다."
         semantic_index:
@@ -86,8 +88,8 @@ ko:
             base:
               active: 시맨틱 색인이 활성화되어 있습니다. 먼저 다른 시맨틱 색인을 활성화하세요.
               locked_while_indexing: "- 색인이 생성되는 동안에는 변경할 수 없습니다."
-            model_id:
-              not_offered: "- 구성된 LLM 서버에서 제공하는 임베딩 모델이 아닙니다."
+            llm_model_id:
+              not_offered: is not an embedding model offered by the configured LLM server.
   admin:
     semantic_indexes:
       activate:
@@ -224,8 +226,9 @@ ko:
         success: 기본 모델이 저장되었습니다.
       destroy:
         description: 이 모델은 더 이상 AI 기능에 제공되지 않습니다.
-        description_bound: "%{features}에서 이 모델을 현재 사용하고 있습니다. 다른 모델을 선택할 때까지 해당 기능의 작동이 중지됩니다."
         heading: "%{model} 제거?"
+        in_use: "%{model} cannot be removed while it is in use: %{uses}."
+        in_use_heading: Model in use
         success: "%{model} 모델이 제거되었습니다."
         title: 모델 제거
       edit:
@@ -234,6 +237,8 @@ ko:
         context_window: 컨텍스트 윈도우
         context_window_caption: 이 모델이 허용하는 토큰 수입니다. 모르는 경우 비워 두세요.
         context_window_known: "%{value}, %{source} 값을 사용하려면 비워 두세요."
+        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
+        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
         display_name_caption: 모델 ID 대신 표시되는 선택적 표시 이름입니다.
         external_id_caption: 서버에서 예상하는 정확한 모델 이름입니다.
         model_type: 모델 유형
@@ -249,6 +254,7 @@ ko:
         blank_description: 서버에서 보고한 모델이 없습니다. 서버에 연결할 수 있게 되면 목록을 새로 고치거나 직접 추가하세요.
         blank_title: 사용 가능한 모델 없음
         context_window: 컨텍스트 윈도우
+        dimensions: Dimensions
         filter_label: 모델 필터링
         identifier: 모델
         kind: 유형
@@ -269,6 +275,8 @@ ko:
         success: 모델 목록을 새로 고쳤습니다.
       update:
         success: "%{model} 모델이 업데이트되었습니다."
+      uses:
+        semantic_index: Semantic index "%{title}"
   attributes:
     semantic_similarity: 유사도
   label_search_by_meaning: 의미로 검색

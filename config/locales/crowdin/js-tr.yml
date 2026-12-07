@@ -978,6 +978,8 @@ tr:
         addition_label: Karşılaştırma süresi içinde görüntülenmek üzere eklendi
         column_incompatible: Bu sütun Temel moddaki değişiklikleri göstermez.
         modification_label: Karşılaştırma dönemi içinde değiştirildi
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Karşılaştırma süresi içinde görünümden kaldırıldı
       bulk_actions:
         delete: Toplu silme

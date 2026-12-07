@@ -1895,6 +1895,7 @@ uk:
         projects: Проєкти
         server_url: URL-адреса сервера
       configuration:
+        edit: Edit configuration
         new: Нова конфігурація
         title: Конфігурація Jira
       connection_check:
@@ -1992,7 +1993,6 @@ uk:
         history: Історія
         import_blocked_error: Зараз виконується або очікує на перевірку ще один цикл імпорту Jira. Завершіть або скасуйте його, якщо потрібно почати новий імпорт.
         index:
-          button_edit_configuration: Змінити конфігурацію
           button_import_run: Цикл імпорту
           description: Ви можете переносити різні набори даних у різних циклах імпорту. Цикл імпорту можна скасувати відразу після виконання в режимі перевірки, але не після завершення.
         jobs:
@@ -2049,6 +2049,7 @@ uk:
           JiraRevertImportJob:
             title: Скасування цього імпорту з Jira
         project_identifier_taken: 'Ви намагаєтесь імпортувати проєкт з ідентифікатором, який уже використовується: %{taken_identifier}. Будь ласка, оновіть ідентифікатор проєкту в Jira, а потім натисніть на кнопку «Повторити спробу».'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Цикл імпорту Jira не можна видалити, поки він виконується
         side_panel:
           open_history: Відкрити історію циклів
@@ -2075,6 +2076,7 @@ uk:
           reverting: Скасування внесених змін
         step_not_available: Ця дія недоступна для поточного статусу процесу імпорту.
         title: Цикл імпорту
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Трасування застосунку
           button_abort: Перервати
@@ -4626,6 +4628,7 @@ uk:
   label_delete_project: Видалити проект
   label_delete_user: Видалити користувача
   label_deleted: 'вилучено '
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(видалено спеціальне поле)"
   label_deleted_custom_item: "(видалене значення)"
   label_deleted_custom_option: "(параметр видалення)"

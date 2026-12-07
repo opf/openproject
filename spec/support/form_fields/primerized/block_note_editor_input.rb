@@ -177,9 +177,7 @@ module FormFields
         # capybara does not yet support getting content directly
         # on shadow roots
         page.evaluate_script(<<~JS)
-          document.querySelector('op-block-note')
-            .shadowRoot
-            .innerHTML;
+          document.querySelector('op-block-note')?.shadowRoot?.innerHTML ?? '';
         JS
       end
 

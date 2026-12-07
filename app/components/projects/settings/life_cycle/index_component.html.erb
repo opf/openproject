@@ -30,7 +30,7 @@
           empty_state_behavior: :dynamic
         )
       ) do |list|
-        list.with_header(title: I18n.t("projects.settings.life_cycle.section_header")) do |header|
+        list.with_header(title: I18n.t("projects.settings.life_cycle.section_header"), title_tag: :h3) do |header|
           header.with_action_button(
             tag: :a,
             href: enable_all_project_settings_life_cycle_steps_path(project_id: project),

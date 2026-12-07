@@ -4,6 +4,7 @@ import {
   findAttribute,
   formattedHtmlOf,
   formatAttributeValue,
+  linkedCollectionHref,
   listAttributes,
   principalsOf,
   sortByLabel,
@@ -12,7 +13,13 @@ import {
 } from '../../../../lib/components/WorkPackageAttribute/attributes';
 import type { FormatOptions } from '../../../../lib/components/WorkPackageAttribute/attributes';
 import type { WorkPackage } from '../../../../lib/openProjectTypes';
-import { mockAttributeSchema, mockAttributeWorkPackage, mockMilestoneSchema } from '../../../mocks/workPackageAttributes';
+import {
+  mockAttributeSchema,
+  mockAttributeWorkPackage,
+  mockMilestoneSchema,
+  mockSpentUnits,
+  SPENT_UNITS_HREF,
+} from '../../../mocks/workPackageAttributes';
 
 const workPackage = mockAttributeWorkPackage as unknown as WorkPackage;
 const options:FormatOptions = {
@@ -24,6 +31,8 @@ const options:FormatOptions = {
   no: 'No',
   days: (count:number) => `${count} days`,
 };
+
+const spentUnits = findAttribute(mockAttributeSchema, 'Spent units')!;
 
 function valueOf(reference:string) {
   return formatAttributeValue(workPackage, findAttribute(mockAttributeSchema, reference)!, options);
@@ -68,7 +77,7 @@ describe('listAttributes', () => {
     expect(attributes.map((attribute) => attribute.key)).toEqual([
       'subject', 'description', 'duration', 'startDate', 'dueDate', 'estimatedTime', 'percentageDone', 'createdAt',
       'assignee', 'responsible', 'type', 'status', 'priority', 'targetVersions',
-      'customField1', 'customField2', 'customField3', 'customField4', 'customField5',
+      'customField1', 'customField2', 'customField3', 'customField4', 'customField5', 'costsByType',
     ]);
   });
 
@@ -214,6 +223,53 @@ describe('formatAttributeValue', () => {
   it('formats in the given locale', () => {
     const attribute = findAttribute(mockAttributeSchema, 'Budget share')!;
     expect(formatAttributeValue(workPackage, attribute, { ...options, locale: 'de' })).toBe('0,25');
+  });
+
+  describe('of a linked collection', () => {
+    const elements = mockSpentUnits._embedded.elements;
+
+    it('shows the spent units per cost type', () => {
+      expect(formatAttributeValue(workPackage, spentUnits, options, elements)).toBe('1 Work phone, 2.5 Car kilometers');
+    });
+
+    it('formats the units in the given locale', () => {
+      expect(formatAttributeValue(workPackage, spentUnits, { ...options, locale: 'de' }, elements))
+        .toBe('1 Work phone, 2,5 Car kilometers');
+    });
+
+    it('keeps every digit of the units, without the noise of summing floats', () => {
+      const units = (spentUnits:number) => [{ spentUnits, _links: { costType: { href: '/api/v3/cost_types/2', title: 'Car kilometers' } } }];
+
+      expect(formatAttributeValue(workPackage, spentUnits, options, units(0.0004))).toBe('0.0004 Car kilometers');
+      expect(formatAttributeValue(workPackage, spentUnits, options, units(1.23456))).toBe('1.23456 Car kilometers');
+      expect(formatAttributeValue(workPackage, spentUnits, { ...options, locale: 'de' }, units(1234.5678)))
+        .toBe('1.234,5678 Car kilometers');
+      expect(formatAttributeValue(workPackage, spentUnits, options, units(0.1 + 0.2))).toBe('0.3 Car kilometers');
+    });
+
+    it('shows elements of another kind by their title', () => {
+      const titled = [{ _links: { self: { href: '/api/v3/things/1', title: 'Thing' } } }, { name: 'Other' }];
+
+      expect(formatAttributeValue(workPackage, spentUnits, options, titled)).toBe('Thing, Other');
+    });
+
+    it('shows an empty or not yet loaded collection as empty', () => {
+      expect(formatAttributeValue(workPackage, spentUnits, options, [])).toBe(EMPTY_VALUE);
+      expect(formatAttributeValue(workPackage, spentUnits, options)).toBe(EMPTY_VALUE);
+    });
+  });
+});
+
+describe('linkedCollectionHref', () => {
+  it('tells where a collection the work package only links to is found', () => {
+    expect(linkedCollectionHref(workPackage, spentUnits)).toBe(SPENT_UNITS_HREF);
+  });
+
+  it('gives nothing for other attributes or a collection the user may not see', () => {
+    const unlinked = { ...workPackage, _links: { ...workPackage._links, costsByType: undefined } } as WorkPackage;
+
+    expect(linkedCollectionHref(workPackage, findAttribute(mockAttributeSchema, 'status')!)).toBeUndefined();
+    expect(linkedCollectionHref(unlinked, spentUnits)).toBeUndefined();
   });
 });
 

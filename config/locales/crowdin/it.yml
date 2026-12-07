@@ -1671,6 +1671,7 @@ it:
         projects: Progetti
         server_url: URL del server
       configuration:
+        edit: Edit configuration
         new: Nuova configurazione
         title: Configurazione Jira
       connection_check:
@@ -1768,7 +1769,6 @@ it:
         history: Cronologia
         import_blocked_error: Un'altra importazione Jira è attualmente in corso o in attesa di revisione. Completala o annullala prima di iniziare una nuova importazione.
         index:
-          button_edit_configuration: Modifica configurazione
           button_import_run: Importa esecuzione
           description: È possibile importare diversi set di dati a ogni importazione. È possibile annullare un'importazione subito dopo in modalità di revisione, ma non dopo la finalizzazione.
         jobs:
@@ -1825,6 +1825,7 @@ it:
           JiraRevertImportJob:
             title: Annullamento di questa importazione da Jira
         project_identifier_taken: 'Stai tentando di importare un progetto con un identificatore già utilizzato: %{taken_identifier}. Aggiorna l''identificatore del progetto in Jira e poi fai clic su Riprova.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Un'importazione di Jira non può essere rimossa mentre è in esecuzione
         side_panel:
           open_history: Apri la cronologia delle esecuzioni
@@ -1851,6 +1852,7 @@ it:
           reverting: Ripristino
         step_not_available: Questa azione non è disponibile nello stato attuale dell'esecuzione dell'importazione.
         title: Importa esecuzione
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Traccia dell'applicazione
           button_abort: Interrompi
@@ -4298,6 +4300,7 @@ it:
   label_delete_project: Elimina progetto
   label_delete_user: Elimina utente
   label_deleted: cancellato
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(campo personalizzato eliminato)"
   label_deleted_custom_item: "(valore eliminato)"
   label_deleted_custom_option: "(opzione eliminata)"

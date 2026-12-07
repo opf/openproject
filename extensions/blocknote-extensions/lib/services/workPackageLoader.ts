@@ -1,9 +1,14 @@
-import type { HalLink, WorkPackage, WorkPackageSchema } from '../openProjectTypes';
+import type { HalElement, HalLink, WorkPackage, WorkPackageSchema } from '../openProjectTypes';
 import { OpenProjectApiError } from './openProjectApi/errors';
-import { fetchWorkPackages, type WorkPackageBatch } from './openProjectApi/workPackages';
+import { fetchLinkedCollection, fetchWorkPackages, type WorkPackageBatch } from './openProjectApi/workPackages';
 
 interface LoadedBatch {
   workPackages:Map<number, WorkPackage>;
+  schemas:Map<string, WorkPackageSchema>;
+}
+
+interface LoadedWorkPackage {
+  workPackage:WorkPackage;
   schemas:Map<string, WorkPackageSchema>;
 }
 
@@ -14,7 +19,9 @@ interface PendingBatch {
 
 const cache = new Map<number, WorkPackage>();
 const schemaCache = new Map<string, WorkPackageSchema>();
-const inFlight = new Map<number, Promise<WorkPackage>>();
+const inFlight = new Map<number, Promise<LoadedWorkPackage>>();
+const collectionCache = new Map<string, HalElement[]>();
+const collectionsInFlight = new Map<string, Promise<HalElement[]>>();
 let nextBatch:PendingBatch | null = null;
 
 export function cachedWorkPackage(id:number):WorkPackage | undefined {
@@ -30,6 +37,8 @@ export function clearWorkPackageCache():void {
   cache.clear();
   schemaCache.clear();
   inFlight.clear();
+  collectionCache.clear();
+  collectionsInFlight.clear();
   nextBatch = null;
 }
 
@@ -75,34 +84,58 @@ function workPackageIn(batch:LoadedBatch, id:number):WorkPackage {
   return workPackage;
 }
 
-export function loadWorkPackage(id:number):Promise<WorkPackage> {
-  const cached = cache.get(id);
-  if (cached) return Promise.resolve(cached);
-
-  const pending = inFlight.get(id);
-  if (pending) return pending;
-
-  const loaded = joinNextBatch(id)
-    // One broken work package fails the whole batch, so only that one may end up showing the error.
-    .catch(() => loadBatch([id]))
-    .then((batch) => ({ workPackage: workPackageIn(batch, id), schemas: batch.schemas }));
-  const load = loaded.then(({ workPackage }) => workPackage);
-
-  inFlight.set(id, load);
+function track<Key, Loaded>(
+  inFlight:Map<Key, Promise<Loaded>>,
+  key:Key,
+  load:Promise<Loaded>,
+  store:(loaded:Loaded) => void,
+):Promise<Loaded> {
+  inFlight.set(key, load);
   // A load the cache was cleared under must not refill it.
-  const isCurrent = () => inFlight.get(id) === load;
-  loaded.then(
-    ({ workPackage, schemas }) => {
+  const isCurrent = () => inFlight.get(key) === load;
+  load.then(
+    (loaded) => {
       if (!isCurrent()) return;
 
-      cache.set(id, workPackage);
-      schemas.forEach((schema, href) => schemaCache.set(href, schema));
-      inFlight.delete(id);
+      store(loaded);
+      inFlight.delete(key);
     },
     () => {
-      if (isCurrent()) inFlight.delete(id);
+      if (isCurrent()) inFlight.delete(key);
     }
   );
 
   return load;
+}
+
+export function loadWorkPackage(id:number):Promise<WorkPackage> {
+  const cached = cache.get(id);
+  if (cached) return Promise.resolve(cached);
+
+  const loaded = inFlight.get(id) ?? track(
+    inFlight,
+    id,
+    joinNextBatch(id)
+      // One broken work package fails the whole batch, so only that one may end up showing the error.
+      .catch(() => loadBatch([id]))
+      .then((batch) => ({ workPackage: workPackageIn(batch, id), schemas: batch.schemas })),
+    ({ workPackage, schemas }) => {
+      cache.set(id, workPackage);
+      schemas.forEach((schema, href) => schemaCache.set(href, schema));
+    },
+  );
+
+  return loaded.then(({ workPackage }) => workPackage);
+}
+
+export function cachedLinkedCollection(href:string):HalElement[] | undefined {
+  return collectionCache.get(href);
+}
+
+export function loadLinkedCollection(href:string):Promise<HalElement[]> {
+  const cached = collectionCache.get(href);
+  if (cached) return Promise.resolve(cached);
+
+  return collectionsInFlight.get(href)
+    ?? track(collectionsInFlight, href, fetchLinkedCollection(href), (elements) => collectionCache.set(href, elements));
 }

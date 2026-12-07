@@ -96,7 +96,6 @@ RSpec.describe "Burndown chart widget", :js, with_flag: :sprint_reports do
              project:,
              name: "Sprint 42",
              start_date: Date.yesterday,
-             started_at: 1.day.ago,
              finish_date: Date.tomorrow)
     end
 

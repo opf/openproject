@@ -136,7 +136,12 @@ RSpec.describe "Jira instance configuration", :js do
       expect(page).to have_text("Jira instance name can't be blank")
     end
 
-    it "has extra configuration options" do
+    it "shows the full breadcrumb and has extra configuration options" do
+      within("nav[aria-label='Breadcrumb']") do
+        expect(page).to have_link("My Jira", href: "/admin/import/jira/#{jira.id}")
+        expect(page).to have_text("Edit configuration")
+      end
+
       expect(page).to have_unchecked_field("Exclude resolution fields for this configuration")
 
       check "Exclude resolution fields for this configuration"

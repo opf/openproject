@@ -557,6 +557,467 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 
 <!-- BEGIN SECURITY FIXES AUTOMATED SECTION -->
 
+## Security fixes
+
+
+
+### GHSA-27jp-hjcf-93cf - Resource planner user timeline shows subjects of work packages in projects the viewer cannot see
+
+The user timeline of the resource planner shows all allocations of the listed users, including allocations for work packages in other projects. The allocation bars include the work package subject and status, even when the viewer cannot see the work package.
+
+
+
+A user with the "View resource planners" permission in one project can read the subjects of work packages in projects where they are not a member.
+
+
+
+This report has been responsibly disclosed by GitHub user Humbertosp through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-27jp-hjcf-93cf](https://github.com/opf/openproject/security/advisories/GHSA-27jp-hjcf-93cf)
+
+
+
+### GHSA-3q65-cpc8-6355 - Read-only meeting member can create a hidden backlog section
+
+When creating a meeting section through the API, the permission check skipped sections flagged as a backlog. A user who could only view a meeting, without the "Manage agendas" permission, could create additional backlog sections by sending `backlog: true` to `POST /api/v3/meeting_sections`. These sections are not shown on the agenda and cannot be deleted, so they could only be used to add junk records to a meeting. No meeting content could be read or changed.
+
+
+
+The `backlog` flag can no longer be set through the API. Backlog sections are only created internally when a meeting is created. Changing the flag on existing sections is rejected as well.
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-3q65-cpc8-6355](https://github.com/opf/openproject/security/advisories/GHSA-3q65-cpc8-6355)
+
+
+
+### GHSA-3xx9-fqmg-gw57 - Log injection through the username of failed logins
+
+OpenProject writes the submitted username of a failed login into the application log without escaping line breaks.
+
+
+
+An unauthenticated attacker can send a username that contains line breaks and add log lines of their choice, for example fake entries for successful logins. This can mislead administrators and log analysis tools.
+
+
+
+This report has been responsibly disclosed by GitHub user turboflexer through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-3xx9-fqmg-gw57](https://github.com/opf/openproject/security/advisories/GHSA-3xx9-fqmg-gw57)
+
+
+
+### GHSA-4g5v-28rv-9h9c - Meeting agenda item can move to a meeting of a project the user cannot access
+
+This report has been independently disclosed by GitHub users gputier and ling101w through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-4g5v-28rv-9h9c](https://github.com/opf/openproject/security/advisories/GHSA-4g5v-28rv-9h9c)
+
+
+
+### GHSA-4jpw-84wr-35vm - Project attribute help texts disclose private-project-only custom field data and attachment contents to unauthorized users
+
+The attribute help text API (/api/v3/help\_texts), the help text dialog and the custom option endpoint (/api/v3/custom\_options/:id) did not check whether the user may see the custom field behind a help text or option. A logged-in user with no project memberships could read the following data. Anonymous users could read the same data on instances where login is not required, except for attached files.
+
+
+
+
+
+\- Help texts, captions and field names of project custom fields that are admin-only or are only enabled in projects the user cannot see.
+
+\- Files attached to those help texts.
+
+\- The option labels of admin-only project and work package list custom fields.
+
+
+
+Custom field values were never disclosed
+
+
+
+This report has been responsibly disclosed by GitHub users [GEONWOOHAN](https://github.com/GEONWOOHAN), [QwQP0](https://github.com/QwQP0), [minnnjuuu](https://github.com/minnnjuuu) and [love09010224](https://github.com/love09010224) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-4jpw-84wr-35vm](https://github.com/opf/openproject/security/advisories/GHSA-4jpw-84wr-35vm)
+
+
+
+### GHSA-5qfr-cpv9-23fw - Meeting and recurring meeting API allows changing the author to any user ID
+
+The meetings and recurring meetings API accepts a new `author` link when a meeting is updated. OpenProject does not check that the author stays the same, that the user is visible to the requester, or that the user exists.
+
+
+
+A user with the "Edit meetings" permission can set the author of a meeting to another member, to a user outside the project, to the system user, or to a user ID that does not exist. This misattributes meetings and leaves records with an author that points to no user.
+
+
+
+This report has been responsibly disclosed by GitHub users GEONWOOHAN, QwQP0, minnnjuuu and love09010224 through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-5qfr-cpv9-23fw](https://github.com/opf/openproject/security/advisories/GHSA-5qfr-cpv9-23fw)
+
+
+
+### GHSA-6hgf-96x8-5q6q - Wiki page link with an unresolvable identifier breaks the wiki page links API
+
+When OpenProject cannot resolve any of the wiki page links in a list, it builds an invalid SQL query and the request fails with a server error. This happens for a link to a page that does not exist, was deleted, or is not visible to the reader.
+
+
+
+A user with the "Manage wiki page links" permission can add such a link to a work package. After that, the wiki page links of the work package cannot be loaded for any user until the link is removed.
+
+
+
+This report has been responsibly disclosed by GitHub user [turboflexer](https://github.com/turboflexer) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-6hgf-96x8-5q6q](https://github.com/opf/openproject/security/advisories/GHSA-6hgf-96x8-5q6q)
+
+
+
+### GHSA-8cmf-hvc8-pc75 - Auto-login tokens stay valid after an administrator password reset or an email change
+
+OpenProject removes the "Stay logged in" tokens of a user when the user changes their own password. It does not remove them when an administrator sets a new password for the user, through the user form or the API, or when the user changes their email address.
+
+
+
+When auto-login is enabled, an attacker who already has a user's auto-login cookie keeps access to the account after these changes. Locking the user still ends the access.
+
+
+
+This report has been responsibly disclosed by GitHub user Hama1cco through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-8cmf-hvc8-pc75](https://github.com/opf/openproject/security/advisories/GHSA-8cmf-hvc8-pc75)
+
+
+
+### GHSA-8w3p-gv4j-478w - Six GHSA-hg98 sibling mailer leaks: notification emails render referenced resources with the sender's permissions
+
+Work package references such as `##OP-1234`, and references to projects, users, documents, meetings, forum messages, groups and wiki pages, were resolved with the permissions of whichever user was current at render time instead of the recipient&#x27;s. Affected emails: news created, news comments, forum messages and mentions, new documents, admin announcements, project creation and creation wizard confirmations, and the admin-configured email header and footer.&nbsp;
+
+
+
+A recipient could have received the subject, type and status of a work package, or the name of a private project, that they cannot view in the application.
+
+
+
+This report has been responsibly disclosed by GitHub user [AlaBYahya](https://github.com/AlaBYahya) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-8w3p-gv4j-478w](https://github.com/opf/openproject/security/advisories/GHSA-8w3p-gv4j-478w)
+
+
+
+### GHSA-95w7-p5jc-mq6w - With enforced 2FA, a stale session flag lets an attacker who knows a password register an own 2FA device for the victim and log in
+
+Fixed a two-factor authentication (2FA) bypass on OpenProject instances that enforce 2FA. An attacker who knew a user’s password could bypass the user’s existing second factor, sign in, and add an authentication device to the account.
+
+
+
+This report has been responsibly disclosed by GitHub user [phr4nky](https://github.com/phr4nky) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-95w7-p5jc-mq6w](https://github.com/opf/openproject/security/advisories/GHSA-95w7-p5jc-mq6w)
+
+
+
+### GHSA-c863-hjph-wgxg - Non-editable user custom fields remain writable through the API
+
+Administrators can configure user custom fields so that users cannot edit them on their own account, for example for an employee ID. This restriction was only enforced by the account settings page. Through the API (`PATCH /api/v3/users/me`) and the onboarding settings, users could still set values for these fields on their own account.
+
+
+
+The restriction is now enforced for all ways of updating a user. Users can only change their own values for custom fields that are marked as editable. Administrators and users with the global permission to create or manage users can still change all fields.
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-c863-hjph-wgxg](https://github.com/opf/openproject/security/advisories/GHSA-c863-hjph-wgxg)
+
+
+
+### GHSA-f2g6-vjcp-29xq - Stored XSS in project custom-field comments
+
+Comments on project attributes were rendered as HTML instead of plain text when shown as a column in the project list. A user allowed to edit project attribute comments could store HTML and CSS that was then rendered for everyone viewing the project list with that column, for example to change the page's appearance. Script execution was prevented by the Content Security Policy, as injected scripts do not carry the required nonce.
+
+
+
+Project attribute comments are now always escaped and shown as plain text in the project list.
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-f2g6-vjcp-29xq](https://github.com/opf/openproject/security/advisories/GHSA-f2g6-vjcp-29xq)
+
+
+
+### GHSA-ghh9-9qg3-hpq2 - Known Crass CSS sanitizer bypass remains reachable in OpenProject
+
+OpenProject sanitizes inline `style` attributes in formatted text, such as work package descriptions, using the Crass CSS parser. Crass 1.0.7 mis-tokenized certain malformed `url()` values, so CSS properties that are normally stripped, such as `position: fixed`, could survive sanitization. A user allowed to edit formatted text could use this to place an element over the whole page for other users viewing it, for example to hide or spoof parts of the interface. No script execution was possible.
+
+
+
+Crass has been updated to version 1.0.8, which fixes the underlying issue ([GHSA-pq4g-8rxf-4g29](https://github.com/rgrove/crass/security/advisories/GHSA-pq4g-8rxf-4g29) / CVE-2026-116695).
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-ghh9-9qg3-hpq2](https://github.com/opf/openproject/security/advisories/GHSA-ghh9-9qg3-hpq2)
+
+
+
+### GHSA-gmv8-48mh-c22w - Public cost reports of other projects can be opened by ID
+
+The cost report page loads a saved report by its ID if the report is public or belongs to the user. It does not check that the report belongs to the current project or to a project the user can access.
+
+
+
+A user with a time or cost viewing permission in any project can open public cost reports of other projects and read their name and filter configuration. Cost and time values stay limited by the user's own permissions.
+
+
+
+This report has been responsibly disclosed by GitHub user dmitrymaranik through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-gmv8-48mh-c22w](https://github.com/opf/openproject/security/advisories/GHSA-gmv8-48mh-c22w)
+
+
+
+### GHSA-h2gr-2496-4756 - Internal comments are exported through the BCF export
+
+The BIM edition&#x27;s BCF XML export and the BCF 2.1 comments API returned a work package&#x27;s internal comments without checking the &#x60;view\_internal\_comments&#x60; permission. Any user with &#x60;view\_linked\_issues&#x60; could read the text, author and timestamp of internal comments on BCF issues. The BCF topic&#x27;s &#x60;modified\_author&#x60; could also expose the author of an internal comment. In the BIM edition, the Non member and Anonymous roles have &#x60;view\_linked\_issues&#x60; by default. On public projects, this means logged-in users who are not project members could read internal comments, and so could anonymous visitors if authentication is not required. Only instances with the Internal comments Enterprise add-on enabled are affected.
+
+
+
+The BCF endpoints now do not expose internal comments.
+
+
+
+This report has been responsibly disclosed by EZO Labs Security (GitHub [superbot-helper](https://github.com/superbot-helper); [https://ezolabs.net](https://ezolabs.net/), [tony@ezolabs.net](mailto:tony@ezolabs.net)) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-h2gr-2496-4756](https://github.com/opf/openproject/security/advisories/GHSA-h2gr-2496-4756)
+
+
+
+### GHSA-hm9j-pvp8-5jwf - Email change without step-up (web /my/settings and API /api/v3/users/me) enables session-ride → email → password-reset takeover — follow-up to CVE-2026-44733
+
+API endpoints to change user mail addresses were not properly guarded by re-entering the user&#x27;s password
+
+
+
+This report has been responsibly disclosed by GitHub user [soloway-alt](https://github.com/soloway-alt) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-hm9j-pvp8-5jwf](https://github.com/opf/openproject/security/advisories/GHSA-hm9j-pvp8-5jwf)
+
+
+
+### GHSA-hq94-pmr3-h24r - Internal comments leak through the comment filter and the search
+
+The API filter &quot;comment&quot; incorrectly matched internal comments, allowing users to identify whether a hidden comment with a specific content (that had to be known in advance) did exist.
+
+
+
+This report has been responsibly disclosed by GitHub user gputier through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-hq94-pmr3-h24r](https://github.com/opf/openproject/security/advisories/GHSA-hq94-pmr3-h24r)
+
+
+
+### GHSA-hxxx-g3gp-2mmx - Repository URL check accepts relative paths: a project admin can run commands on the server through an attacker-written git directory
+
+A user with the &quot;Manage repository&quot; project permission, which grants extensive control over a project&#x27;s repository settings, could get around the check that keeps Git repositories from pointing at directories OpenProject manages. The check only covered absolute paths and file URLs, so relative paths and URLs with unknown schemes skipped it. Such a user could point the repository at a directory whose content they control inside OpenProject&#x27;s checkout directory. When a diff or annotation was viewed in the repository browser, Git applied that directory&#x27;s configuration, which could run arbitrary commands on the server as the OpenProject application user.
+
+
+
+For users of the repository module, this functionality is considered a High severity (7.2). Due to the required privileged permissions of Managed Repository, we treat this as a non critical-path vulnerability that does not warrant a pre-announcement.
+
+
+
+This report has been responsibly disclosed by GitHub user [phr4nky](https://github.com/phr4nky) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-hxxx-g3gp-2mmx](https://github.com/opf/openproject/security/advisories/GHSA-hxxx-g3gp-2mmx)
+
+
+
+### GHSA-ppmw-74cv-cr98 - Attachments on other users' work package comments can be deleted and added with `edit_own_work_package_comments` (Reader role)
+
+This report has been responsibly disclosed by GitHub user [phr4nky](https://github.com/phr4nky) through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-ppmw-74cv-cr98](https://github.com/opf/openproject/security/advisories/GHSA-ppmw-74cv-cr98)
+
+
+
+### GHSA-rg3v-wmh9-hhq6 - Users with "Manage Members" permission can elevate themselves by giving themselves more roles
+
+Users that have the _Manage Members_ permission are supposed to manage all members inside a project and assign roles. There is no logic in place that checks that only those roles can be assigned that only give permissions that the user themselves has. So this can be used by a user with _Manage Members_ to elevate their own permissions up to a full project administrator.
+
+
+
+This has actually been working as intended, ever since it was implemented. _Manage Members_ should only be granted to people who can do full management of the project. The problem was, that this was not properly communicated to users.
+
+
+
+To remedy this problem, the description of the permission in Role Management and the documentation for administrators have be reworked to more clearly point out that this is intended behavior and that the _Manage Members_ permission should only be granted with care.
+
+
+
+This issue was responsibly reported by GitHub user [SAJAL GUPTA.](https://github.com/Codiologies)
+
+
+
+For more information, please see the [GitHub advisory #GHSA-rg3v-wmh9-hhq6](https://github.com/opf/openproject/security/advisories/GHSA-rg3v-wmh9-hhq6)
+
+
+
+### GHSA-vhcm-j4w9-7rr4 - Moving a recurring meeting to another project leaves its template and occurrences in the old project
+
+When a recurring meeting is moved to another project through the API, only the series moves. Its template and its existing occurrences stay in the original project, and new occurrences are also created there.
+
+
+
+After the move, users who have meeting permissions only in the new project can read, change and delete the template and occurrences that remain in the original project through the series. The move itself requires the "Edit meetings" permission in both projects.
+
+
+
+This report has been responsibly disclosed by GitHub users GEONWOOHAN, QwQP0, minnnjuuu and love09010224 through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-vhcm-j4w9-7rr4](https://github.com/opf/openproject/security/advisories/GHSA-vhcm-j4w9-7rr4)
+
+
+
+### GHSA-vmfv-x222-v344 - Principal member filter reveals private-project membership of otherwise visible users
+
+The principals API (`/api/v3/principals`) allows filtering by project membership. This filter accepted any project ID without checking whether the requesting user could see that project. By filtering for a private project, a user could find out which of the users they already know through other shared projects are also members of that private project. The members of the private project could not be listed in full, and no roles or project content were disclosed.
+
+
+
+The membership filter now only takes projects into account that are visible to the requesting user. Filtering for a project the user cannot see behaves the same as filtering for a project that does not exist.
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-vmfv-x222-v344](https://github.com/opf/openproject/security/advisories/GHSA-vmfv-x222-v344)
+
+
+
+### GHSA-w5j7-48mg-xfph - Anonymous visitors can edit the shared Anonymous profile when public access is enabled
+
+On instances that allow access without logging in, anonymous visitors could change the name of the built-in Anonymous user through the API (`PATCH /api/v3/users/me`), as the update treated it like a user editing their own profile. As this account is shared by all anonymous visitors, the changed name was shown to everyone, for example in activities.
+
+
+
+Built-in accounts, such as the Anonymous user, the System user and the deleted user placeholder, can no longer be updated.
+
+
+
+This report has been responsibly disclosed by Georg Ph. E. Heise of [Lufthansa Industry Solutions GmbH](https://www.lufthansa-industry-solutions.com/).
+
+
+
+For more information, please see the [GitHub advisory #GHSA-w5j7-48mg-xfph](https://github.com/opf/openproject/security/advisories/GHSA-w5j7-48mg-xfph)
+
+
+
+### GHSA-wc93-w836-rgxm - Project copy duplicates public queries of other projects referenced by overview widgets
+
+When a project is copied, OpenProject also copies the queries that are referenced by widgets on the project overview and boards. It loads these queries by ID without checking that they belong to the source project or are visible to the copying user.
+
+
+
+A user who can edit an overview widget and copy the project can reference a public query of another project and get a copy of it in the new project. This discloses the query&#x27;s name, filters, columns and manual sort order.
+
+
+
+This is caused by the dashboard accepting any query as a parameter. It should only accept the calling user&#x27;s own queries within the same project.
+
+
+
+This report has been responsibly disclosed by GitHub users GEONWOOHAN, QwQP0, minnnjuuu and love09010224 through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-wc93-w836-rgxm](https://github.com/opf/openproject/security/advisories/GHSA-wc93-w836-rgxm)
+
+
+
+### GHSA-whr5-wq86-jc59 - Project phase definition link is shared between users through the representer cache
+
+The work package API response contains a link to the project phase definition when the user has the "View project phases" permission. The response is cached, and the cache key does not include the user's permissions.
+
+
+
+After a user with this permission loads a work package, users without it get the cached response with the phase link. In the other direction, users with the permission can get a response without the link.
+
+
+
+This report has been responsibly disclosed by GitHub user turboflexer through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-whr5-wq86-jc59](https://github.com/opf/openproject/security/advisories/GHSA-whr5-wq86-jc59)
+
+
+
+### GHSA-xffq-c939-hm39 - Script URL schemes in allowed link protocols are kept in rendered links
+
+Administrators can add custom link protocols in the &quot;Allowed link protocols&quot; setting. The setting also accepts `javascript` and `vbscript`, and the formatter then keeps links with these schemes in rendered text.
+
+
+
+When an administrator has added such a scheme, any user who can edit a formatted text field can store a script link. The Content Security Policy blocks it in the web interface, but other places that render the same HTML, such as emails or API clients, are not protected by it.
+
+
+
+This report has been responsibly disclosed by GitHub user prvazsahnazarov through GitHub advisories.
+
+
+
+For more information, please see the [GitHub advisory #GHSA-xffq-c939-hm39](https://github.com/opf/openproject/security/advisories/GHSA-xffq-c939-hm39)
+
+
 <!-- END SECURITY FIXES AUTOMATED SECTION -->
 <!--more-->
 
@@ -566,27 +1027,19 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 
 <!-- BEGIN AUTOMATED SECTION -->
 
-- Feature: Burndown chart \[[#40132](https://community.openproject.org/wp/40132)\]
-- Feature: Provide sprint reports for active and completed sprints \[[#71891](https://community.openproject.org/wp/71891)\]
-- Feature: Epic progress chart \[[#76462](https://community.openproject.org/wp/76462)\]
-- Feature: AI Text Assistant \[[#69622](https://community.openproject.org/wp/69622)\]
-- Feature: Labels for work packages \[[#32181](https://community.openproject.org/wp/32181)\]
-- Feature: Trash bin for deleted work packages \[[#40015](https://community.openproject.org/wp/40015)\]
-- Feature: GitLab code activity in work packages tab \[[#79704](https://community.openproject.org/wp/79704)\]
-- Feature: Unify integration of source code management tools \[[#80928](https://community.openproject.org/wp/80928)\]
-- Feature: Create work packages by sending emails to helpdesk address \[[#60505](https://community.openproject.org/wp/60505)\]
-- Feature: Jira Migrator imports relationships between work items. \[[#72423](https://community.openproject.org/wp/72423)\]
-- Feature: Add support for additional Jira versions including Jira Server \[[#78182](https://community.openproject.org/wp/78182)\]
-- Feature: Work package import from CSV \[[#24449](https://community.openproject.org/wp/24449)\]
-- Feature: Automation to create PM²/PMflex artefacts \[[#69055](https://community.openproject.org/wp/69055)\]
-- Feature: SquashTM-OpenProject integration phase 1 \[[#72787](https://community.openproject.org/wp/72787)\]
+- Feature: Add LLM connection settings to admin AI configuration \[[#66020](https://community.openproject.org/wp/66020)\]
+- Feature: Admin UI: manage description assistant actions \[[#77781](https://community.openproject.org/wp/77781)\]
+- Feature: CKEditor dropdown to trigger AI-Actions \[[#77784](https://community.openproject.org/wp/77784)\]
+- Feature: Show results of AI-Actions in AI result popover \[[#79020](https://community.openproject.org/wp/79020)\]
+- Feature: Text actions enterprise banner in admin settings \[[#81265](https://community.openproject.org/wp/81265)\]
+- Feature: Remove toggle in text assistant admin settings \[[#82348](https://community.openproject.org/wp/82348)\]
+- Feature: MCP tool get\_work\_package\_form for creating and updating work packages \[[#82734](https://community.openproject.org/wp/82734)\]
+- Feature: Release MCP for Community Edition \[[#83041](https://community.openproject.org/wp/83041)\]
 - Feature: Introduce burnup charts \[[#71381](https://community.openproject.org/wp/71381)\]
 - Feature: Provide created vs. resolved chart \[[#71764](https://community.openproject.org/wp/71764)\]
 - Feature: Provide velocity charts \[[#71903](https://community.openproject.org/wp/71903)\]
-- Feature: Add possibility to order backlog buckets and sprints manually \[[#73610](https://community.openproject.org/wp/73610)\]
 - Feature: Multi-select cards within backlog and sprints \[[#73729](https://community.openproject.org/wp/73729)\]
 - Feature: Project setting for choosing unit of velocity, effort and capacity \[[#74098](https://community.openproject.org/wp/74098)\]
-- Feature: Seed data for backlogs demo project \[[#74169](https://community.openproject.org/wp/74169)\]
 - Feature: Sprint report page with burndown chart widget  \[[#76118](https://community.openproject.org/wp/76118)\]
 - Feature: Sprint goal on sprint report page \[[#76120](https://community.openproject.org/wp/76120)\]
 - Feature: Work package overview on sprint report page \[[#76308](https://community.openproject.org/wp/76308)\]
@@ -597,22 +1050,14 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Provide epic progress chart within the sprint report \[[#78522](https://community.openproject.org/wp/78522)\]
 - Feature: Enterprise banner on reports page \[[#78620](https://community.openproject.org/wp/78620)\]
 - Feature: Use the sprint completion date (and time) over the planned sprint end date on charts of the reporting page \[[#78631](https://community.openproject.org/wp/78631)\]
-- Feature: Seed data for agile reporting \[[#79016](https://community.openproject.org/wp/79016)\]
-- Feature: Make selection and context actions in Backlogs fully accessible to assistive technology \[[#80733](https://community.openproject.org/wp/80733)\]
+- Feature: Display a loading state when the backlog frame is filtered/refreshed \[[#79465](https://community.openproject.org/wp/79465)\]
 - Feature: Modify the bucket\_ids and sprint\_ids filter format to align it with the other backlog filters \[[#80898](https://community.openproject.org/wp/80898)\]
 - Feature: Scope change on work package overview widget counting story point changes \[[#80966](https://community.openproject.org/wp/80966)\]
-- Feature: Screenreader compatible description of charts \[[#81787](https://community.openproject.org/wp/81787)\]
+- Feature: Blankslates for backlogs reporting charts \[[#81952](https://community.openproject.org/wp/81952)\]
 - Feature: Support read-only work packages tables on sprint report page \[[#82247](https://community.openproject.org/wp/82247)\]
 - Feature: Display actual start and finish dates in the UI \[[#82445](https://community.openproject.org/wp/82445)\]
-- Feature: Add LLM connection settings to admin AI configuration \[[#66020](https://community.openproject.org/wp/66020)\]
-- Feature: Admin UI: manage description assistant actions \[[#77781](https://community.openproject.org/wp/77781)\]
-- Feature: CKEditor dropdown to trigger AI-Actions \[[#77784](https://community.openproject.org/wp/77784)\]
-- Feature: Show results of AI-Actions in AI result popover \[[#79020](https://community.openproject.org/wp/79020)\]
-- Feature: Work package type template available through the MCP \[[#80724](https://community.openproject.org/wp/80724)\]
-- Feature: Documentation link at the work package type template setting \[[#80894](https://community.openproject.org/wp/80894)\]
-- Feature: Text actions enterprise banner in admin settings \[[#81265](https://community.openproject.org/wp/81265)\]
-- Feature: Project Phases and Project initiation request data available via MCP \[[#81327](https://community.openproject.org/wp/81327)\]
-- Feature: Remove toggle in text assistant admin settings \[[#82348](https://community.openproject.org/wp/82348)\]
+- Feature: Force enabling the boards module if backlogs is enabled \[[#82716](https://community.openproject.org/wp/82716)\]
+- Feature: Work packages status graph  \[[#83175](https://community.openproject.org/wp/83175)\]
 - Feature: Administrators can define and manage global type variants \[[#76542](https://community.openproject.org/wp/76542)\]
 - Feature: Reuse a type&#39;s workflow \[[#76543](https://community.openproject.org/wp/76543)\]
 - Feature: Reuse a type&#39;s form configuration \[[#76544](https://community.openproject.org/wp/76544)\]
@@ -638,6 +1083,7 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Variants Tab under a type lists all variants \[[#78510](https://community.openproject.org/wp/78510)\]
 - Feature: Central overview of all workflows \[[#78586](https://community.openproject.org/wp/78586)\]
 - Feature: New design for configuration modes (inherited/manual) and showing dependent types \[[#78792](https://community.openproject.org/wp/78792)\]
+- Feature: Dialog/Page for variant switch preview \[[#78998](https://community.openproject.org/wp/78998)\]
 - Feature: Rename Custom Actions to Automations without additional functionality \[[#75927](https://community.openproject.org/wp/75927)\]
 - Feature: Rename &quot;Form configuration&quot; to &quot;Form&quot; \[[#79202](https://community.openproject.org/wp/79202)\]
 - Feature: Add a purpose description to every aspect of type or variant configuration \[[#79204](https://community.openproject.org/wp/79204)\]
@@ -649,7 +1095,6 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Allow mandatory work package fields per type \[[#79589](https://community.openproject.org/wp/79589)\]
 - Feature: On the custom field, show which forms, types &amp; variants use this field \[[#79727](https://community.openproject.org/wp/79727)\]
 - Feature: Allow deletion of types if they are active in a project, but not used in work packages \[[#79770](https://community.openproject.org/wp/79770)\]
-- Feature: Combine hierarchy and list into a single &quot;List custom field&quot; \[[#80362](https://community.openproject.org/wp/80362)\]
 - Feature: Implement Allow-list approach for customizing List, Hierarchy and Weighted fields \[[#80363](https://community.openproject.org/wp/80363)\]
 - Feature: Handle deletion of named workflows  \[[#80516](https://community.openproject.org/wp/80516)\]
 - Feature: New design for switching between reusing workflow and creating a new workflow \[[#80577](https://community.openproject.org/wp/80577)\]
@@ -662,10 +1107,13 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Implement Block-list approach for customizing List, Hierarchy and Weighted fields \[[#81978](https://community.openproject.org/wp/81978)\]
 - Feature: Confirm switching of multiple variants \[[#81919](https://community.openproject.org/wp/81919)\]
 - Feature: Consistent behavior of project-specific forms and workflows \[[#82224](https://community.openproject.org/wp/82224)\]
+- Feature: Add description field to types and variants \[[#82325](https://community.openproject.org/wp/82325)\]
+- Feature: Design tweaks v2 \[[#82683](https://community.openproject.org/wp/82683)\]
+- Feature: Support IFC4x3\_ADD2 standard \[[#60353](https://community.openproject.org/wp/60353)\]
 - Feature: Create work package via search in a document \[[#78338](https://community.openproject.org/wp/78338)\]
-- Feature: Create work package link block via hash command \[[#79399](https://community.openproject.org/wp/79399)\]
-- Feature: Support new datetime custom field in create work package dialog \[[#81766](https://community.openproject.org/wp/81766)\]
-- Feature: Activity tab: Auto-mark all work package notifications as read when you write a new comment \[[#57359](https://community.openproject.org/wp/57359)\]
+- Feature: Create work package link block via hash command (####) \[[#79399](https://community.openproject.org/wp/79399)\]
+- Feature: Slash command for work package attributes \[[#80086](https://community.openproject.org/wp/80086)\]
+- Feature: Support new datetime custom field type in create work package dialog \[[#81766](https://community.openproject.org/wp/81766)\]
 - Feature: Improve accessibility (keyboard navigation &amp; screen reader support) for WPs in BlockNote \[[#77296](https://community.openproject.org/wp/77296)\]
 - Feature: Labels API \[[#79592](https://community.openproject.org/wp/79592)\]
 - Feature: Labels for work package show page \[[#79596](https://community.openproject.org/wp/79596)\]
@@ -675,13 +1123,12 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Support labels in auto-generated subjects \[[#79964](https://community.openproject.org/wp/79964)\]
 - Feature: Labels administration \[[#79965](https://community.openproject.org/wp/79965)\]
 - Feature: Labels for MCP server \[[#79971](https://community.openproject.org/wp/79971)\]
+- Feature: Enable Labels in production \[[#79972](https://community.openproject.org/wp/79972)\]
 - Feature: Enable advanced table support in BlockNote on documents \[[#81052](https://community.openproject.org/wp/81052)\]
 - Feature: Anchors at headings, and possibility to copy link to some section at the document  \[[#80174](https://community.openproject.org/wp/80174)\]
-- Feature: Use semantic identifiers by default \[[#81986](https://community.openproject.org/wp/81986)\]
-- Feature: Show a branded offline page in the installed application when the connection drops \[[#81176](https://community.openproject.org/wp/81176)\]
-- Feature: Install OpenProject as a desktop application from the browser \[[#81302](https://community.openproject.org/wp/81302)\]
-- Feature: Show the unread notification count on the installed application&#39;s icon \[[#81303](https://community.openproject.org/wp/81303)\]
 - Feature: API v3: allow filtering work packages by their semantic identifier (e.g. PROJ-42) in the id filter \[[#82068](https://community.openproject.org/wp/82068)\]
+- Feature: Add a &quot;Copy ID&quot; option to the work package more menu \[[#72513](https://community.openproject.org/wp/72513)\]
+- Feature: Markdown rendering for work packages \[[#79388](https://community.openproject.org/wp/79388)\]
 - Feature: Introduce a standard query that we can use in the cost reports \[[#59964](https://community.openproject.org/wp/59964)\]
 - Feature: Primerize time tracking project settings \[[#61300](https://community.openproject.org/wp/61300)\]
 - Feature: Fine-tune structure of time log form \[[#61312](https://community.openproject.org/wp/61312)\]
@@ -705,7 +1152,6 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Make selection and existing context actions in the Work Packages table fully accessible to keyboard and assistive-technology users \[[#80153](https://community.openproject.org/wp/80153)\]
 - Feature: Primerize announcement page \[[#80344](https://community.openproject.org/wp/80344)\]
 - Feature: Primerize plugin pages in the administration \[[#80346](https://community.openproject.org/wp/80346)\]
-- Feature: Port KeybindingHint component from Primer React \[[#80734](https://community.openproject.org/wp/80734)\]
 - Feature: Project hover card \[[#80883](https://community.openproject.org/wp/80883)\]
 - Feature: Provide move context menu actions in the Work Packages table \[[#80979](https://community.openproject.org/wp/80979)\]
 - Feature: Provide drag-and-drop styling for sortable groups of Border Boxes \[[#80982](https://community.openproject.org/wp/80982)\]
@@ -718,17 +1164,23 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Redesign application header with new primary blue \[[#81366](https://community.openproject.org/wp/81366)\]
 - Feature: Align border radius of UI elements in the work package view with Primer style (6px) \[[#81367](https://community.openproject.org/wp/81367)\]
 - Feature: Use color picker when designing the application in the administration \[[#81435](https://community.openproject.org/wp/81435)\]
-- Feature: ♿🚹🌐🤝 Audit every component and page for accessibility with AXe \[[#80717](https://community.openproject.org/wp/80717)\]
+- Feature: ♿🚹🌐🤝 Audit core components and some main pages with axe \[[#80717](https://community.openproject.org/wp/80717)\]
 - Feature: Improve file uploading UX through the app \[[#81633](https://community.openproject.org/wp/81633)\]
+- Feature: Use Primer tooltips instead of \`title\` on Angular buttons and links \[[#82069](https://community.openproject.org/wp/82069)\]
 - Feature: Preview highlighting colors and check contrast \[[#81127](https://community.openproject.org/wp/81127)\]
+- Feature: Use Primer Blankslate for Angular no-results states \[[#82732](https://community.openproject.org/wp/82732)\]
+- Feature: Align work package table styling with Primer Pagination component \[[#82994](https://community.openproject.org/wp/82994)\]
+- Feature: Change the PageHeader description text on the Type index page \[[#79562](https://community.openproject.org/wp/79562)\]
 - Feature: Introduce commits list \[[#79736](https://community.openproject.org/wp/79736)\]
 - Feature: Improve merge requests list \[[#79737](https://community.openproject.org/wp/79737)\]
 - Feature: Improve issues list \[[#79738](https://community.openproject.org/wp/79738)\]
 - Feature: Display linked GitLab branches on work packages GitLab tab \[[#79739](https://community.openproject.org/wp/79739)\]
+- Feature: Support for multiple Repository instances of same type \[[#79743](https://community.openproject.org/wp/79743)\]
 - Feature: Create a new UI for GitLab tab \[[#79760](https://community.openproject.org/wp/79760)\]
 - Feature: Generalize storage and display of metadata to be provider-agnostic \[[#80929](https://community.openproject.org/wp/80929)\]
 - Feature: New admin UI for Github and Gitlab \[[#81426](https://community.openproject.org/wp/81426)\]
 - Feature: Origin Key and Origin Internal ID for imported work packages  \[[#68610](https://community.openproject.org/wp/68610)\]
+- Feature: Migrate sprint assignments of work packages including required sprints and sprint attributes \[[#72426](https://community.openproject.org/wp/72426)\]
 - Feature: Support migration inline images in descriptions \[[#72811](https://community.openproject.org/wp/72811)\]
 - Feature: Jira Migrator  imports parent-child relationships (subtasks) \[[#73994](https://community.openproject.org/wp/73994)\]
 - Feature: Jira Migrator imports issue links as relationships \[[#73995](https://community.openproject.org/wp/73995)\]
@@ -737,8 +1189,6 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Support JIRA \`Resolution\` and \`Resolution Date\` fields \[[#78021](https://community.openproject.org/wp/78021)\]
 - Feature: Migrate watchers  \[[#78618](https://community.openproject.org/wp/78618)\]
 - Feature: Support Basic Auth in Jira Migrator \[[#78976](https://community.openproject.org/wp/78976)\]
-- Feature: Jira importer imports web links / remote links \[[#79505](https://community.openproject.org/wp/79505)\]
-- Feature: Update migrator after hierarchy and list custom fields were combined \[[#80413](https://community.openproject.org/wp/80413)\]
 - Feature: Jira connection test and run should check that PAT is an admin PAT \[[#80959](https://community.openproject.org/wp/80959)\]
 - Feature: Import user&#39;s time zone from Jira \[[#81890](https://community.openproject.org/wp/81890)\]
 - Feature: Support migration of custom datetime fields \[[#81891](https://community.openproject.org/wp/81891)\]
@@ -760,12 +1210,10 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Add new Custom Field Type: DateTime \[[#39102](https://community.openproject.org/wp/39102)\]
 - Feature: Add icon to &quot;include projects&quot; button in toolbar \[[#49709](https://community.openproject.org/wp/49709)\]
 - Feature: Avatars for groups \[[#52565](https://community.openproject.org/wp/52565)\]
-- Feature: All open view with default sort order to show the latest on top (ID descending) \[[#57962](https://community.openproject.org/wp/57962)\]
 - Feature: Dark mode: Improve visibility of relations in Gantt chart \[[#61478](https://community.openproject.org/wp/61478)\]
 - Feature: Relocate administration of custom fields for work packages \[[#62183](https://community.openproject.org/wp/62183)\]
 - Feature: Improve and modernize the login screen / dropdown \[[#63849](https://community.openproject.org/wp/63849)\]
 - Feature: Filter for status of past meetings \[[#64232](https://community.openproject.org/wp/64232)\]
-- Feature: Built-in types that are available in all installations \[[#66428](https://community.openproject.org/wp/66428)\]
 - Feature: Display full work package name for column titles on boards \[[#66468](https://community.openproject.org/wp/66468)\]
 - Feature: Allow CollapsibleSection to be locked in the open state \[[#67183](https://community.openproject.org/wp/67183)\]
 - Feature: Meeting presentation mode: Indicate change of presenter \[[#69653](https://community.openproject.org/wp/69653)\]
@@ -783,92 +1231,138 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Feature: Add quick filters to Project settings &gt; Versions page \[[#80157](https://community.openproject.org/wp/80157)\]
 - Feature: Clear work package selection with Escape instead of Ctrl/Cmd+D \[[#80722](https://community.openproject.org/wp/80722)\]
 - Feature: Primerize custom fields index pages \[[#81050](https://community.openproject.org/wp/81050)\]
-- Feature: Migrate the AttributeHelpText page to Primer \[[#81149](https://community.openproject.org/wp/81149)\]
-- Feature: What&#39;s new in: a popover to inform users about new features in every new release \[[#81195](https://community.openproject.org/wp/81195)\]
-- Feature: Add a user setting that inline edit fields only get edited when double clicking \[[#81255](https://community.openproject.org/wp/81255)\]
-- Feature: API endpoint for work package PDF generation \[[#81263](https://community.openproject.org/wp/81263)\]
-- Feature: Enable turbo navigation for submenus \[[#81274](https://community.openproject.org/wp/81274)\]
-- Feature: Remove project summary page/link from work package default filters. \[[#81290](https://community.openproject.org/wp/81290)\]
-- Feature: Vote-based ranking of meeting agenda items \[[#81162](https://community.openproject.org/wp/81162)\]
-- Feature: Browse forums with new UX and pagination system \[[#81142](https://community.openproject.org/wp/81142)\]
-- Feature: Create a work package from a conversation \[[#81200](https://community.openproject.org/wp/81200)\]
-- Feature: Mark a topic as solved \[[#81202](https://community.openproject.org/wp/81202)\]
-- Feature: Mention a team member in a message \[[#81230](https://community.openproject.org/wp/81230)\]
-- Feature: Change avatar to emoji or custom letters and color \[[#77207](https://community.openproject.org/wp/77207)\]
-- Feature: Improve OAuth application creation \[[#77238](https://community.openproject.org/wp/77238)\]
-- Feature: Use placeholder users for resource allocations \[[#78798](https://community.openproject.org/wp/78798)\]
-- Feature: Show resource allocations in work package details \[[#79546](https://community.openproject.org/wp/79546)\]
-- Feature: My Work section for personal day planning based on resource allocations \[[#79547](https://community.openproject.org/wp/79547)\]
-- Feature: Create global resource planners \[[#79552](https://community.openproject.org/wp/79552)\]
-- Feature: Also put overscheduled hours in the My Work allocation plan \[[#81067](https://community.openproject.org/wp/81067)\]
-- Feature: Relations tab: Auto-scroll to a newly-created child \[[#61143](https://community.openproject.org/wp/61143)\]
-- Feature: New design for project status badge \[[#58452](https://community.openproject.org/wp/58452)\]
-- Feature: Add &quot;Portfolio&quot; and &quot;Program&quot; icons to the &quot;Include subprojects&quot; modal \[[#69700](https://community.openproject.org/wp/69700)\]
-- Feature: States for project lifecycle phases \[[#80964](https://community.openproject.org/wp/80964)\]
-- Feature: Support multiple selection in weighted lists \[[#82433](https://community.openproject.org/wp/82433)\]
-- Feature: Show correct whiteboard icon for whiteboards in file tabs \[[#74136](https://community.openproject.org/wp/74136)\]
-- Feature: Admin UI for SquashTM \[[#78163](https://community.openproject.org/wp/78163)\]
-- Feature: SquashTM tab on work packages \[[#78164](https://community.openproject.org/wp/78164)\]
-- Feature: SquashTM projects settings \[[#82200](https://community.openproject.org/wp/82200)\]
-- Feature: UX improvements for edit and create actions of wiki pages \[[#77859](https://community.openproject.org/wp/77859)\]
+- Feature: AI Text Assistant \[[#69622](https://community.openproject.org/wp/69622)\]
+- Feature: New frontend and structure for the colors and design section of the administration based on the Design system \[[#56338](https://community.openproject.org/wp/56338)\]
+- Feature: Labels for work packages \[[#32181](https://community.openproject.org/wp/32181)\]
+- Feature: GitLab code activity in work packages tab \[[#79704](https://community.openproject.org/wp/79704)\]
+- Feature: Add support for additional Jira versions including Jira Server \[[#78182](https://community.openproject.org/wp/78182)\]
+- Feature: Work package import from CSV \[[#24449](https://community.openproject.org/wp/24449)\]
+- Bugfix: Rename Text transform actions to Text assistant in the administration \[[#80893](https://community.openproject.org/wp/80893)\]
+- Bugfix: &quot;Remove key&quot; button next to the stored API key field on the LLM connection page looks out of place \[[#82342](https://community.openproject.org/wp/82342)\]
+- Bugfix: LLM Settings caption changes \[[#82346](https://community.openproject.org/wp/82346)\]
+- Bugfix: Wrong reasoning settings for AI Assistant actions \[[#83171](https://community.openproject.org/wp/83171)\]
+- Bugfix: AI PopOver sparkle icon is purple and larger than the title \[[#83320](https://community.openproject.org/wp/83320)\]
+- Bugfix: AI result pane drag grip sits in the footer instead of the header \[[#83352](https://community.openproject.org/wp/83352)\]
+- Bugfix: AI result pane has width handles on its left and right edges \[[#83355](https://community.openproject.org/wp/83355)\]
+- Bugfix: AI result pane opens too wide and not aligned with the activity tab \[[#83358](https://community.openproject.org/wp/83358)\]
+- Bugfix: AI result pane stops showing the result partway \[[#83504](https://community.openproject.org/wp/83504)\]
+- Bugfix: AI result pane does not scroll with long results \[[#83505](https://community.openproject.org/wp/83505)\]
+- Bugfix: Fix ai prompting failures \[[#83619](https://community.openproject.org/wp/83619)\]
+- Bugfix: Assistant button tooltip shows &quot;Assistant&quot; instead of the action it runs \[[#83726](https://community.openproject.org/wp/83726)\]
+- Bugfix: Assistant button leaves no room for formatting buttons in narrow editors \[[#83727](https://community.openproject.org/wp/83727)\]
+- Bugfix: Result pane behind modal \[[#83877](https://community.openproject.org/wp/83877)\]
+- Bugfix: AI actions dropdown missing in editor when creating a work package via the global create button \[[#83878](https://community.openproject.org/wp/83878)\]
+- Bugfix: Text actions fail on models where reasoning cannot be disabled \[[#84050](https://community.openproject.org/wp/84050)\]
 - Bugfix: Starting a sprint fails with HTTP 422 and generic error banner \[[#75958](https://community.openproject.org/wp/75958)\]
-- Bugfix: &quot;Search&quot; placeholder is missing on the dropdown on sprints and backlog buckets \[[#76641](https://community.openproject.org/wp/76641)\]
-- Bugfix: Display deleted custom field journals in the Project activities \[[#78432](https://community.openproject.org/wp/78432)\]
 - Bugfix: Display the correct activity message when the user doesn&#39;t have the permission to see admin only custom field journals. \[[#78439](https://community.openproject.org/wp/78439)\]
 - Bugfix: Work package table in baseline mode between two dates is not in readonly mode \[[#79028](https://community.openproject.org/wp/79028)\]
-- Bugfix: Historic/baseline WP cache shares store with current records \[[#79767](https://community.openproject.org/wp/79767)\]
 - Bugfix: Project attribute removed from projects after update of attribute section in administration \[[#79591](https://community.openproject.org/wp/79591)\]
 - Bugfix: Boards, Sprints and backlog buckets should be sorted by name naturally \[[#80041](https://community.openproject.org/wp/80041)\]
 - Bugfix: &quot;Shared with user&quot; filter only offers project members as options \[[#80712](https://community.openproject.org/wp/80712)\]
 - Bugfix: Sprint report automatically opens when we move a wp to a sprint if sprint report was previously opened \[[#80946](https://community.openproject.org/wp/80946)\]
 - Bugfix: Sprint report: reference dates are missing on View all link \[[#81170](https://community.openproject.org/wp/81170)\]
+- Bugfix: Unassigning a user in work package split view does not update the row in backlog / sprint \[[#81360](https://community.openproject.org/wp/81360)\]
 - Bugfix: Remove grey background in project phase date input fields. \[[#81429](https://community.openproject.org/wp/81429)\]
-- Bugfix: Work packages graph widget switches to decimal scale with a few work packages. \[[#82036](https://community.openproject.org/wp/82036)\]
+- Bugfix: Work Packages graph widget switches to decimal scale with a few work packages. \[[#82036](https://community.openproject.org/wp/82036)\]
 - Bugfix: Velocity chart: information are incorrect when sprint is In planning mode \[[#82411](https://community.openproject.org/wp/82411)\]
 - Bugfix: Sprint report initially planned is incorrect when sprint finished with incomplete work packages. \[[#82432](https://community.openproject.org/wp/82432)\]
 - Bugfix: Velocity chart: story points are not bolded on two places \[[#82443](https://community.openproject.org/wp/82443)\]
+- Bugfix: Backlogs: overflow in complete sprint modal when sprint title is too long \[[#82446](https://community.openproject.org/wp/82446)\]
 - Bugfix: Sprint reporting: when sprint is in planning and starts today, reports show wrong number of wps \[[#82480](https://community.openproject.org/wp/82480)\]
 - Bugfix: Velocity chart is hidden when the sprint doesn&#39;t have dates, unlike other reports that do show with blankslates \[[#82507](https://community.openproject.org/wp/82507)\]
-- Bugfix: Fix description of tools so that LLM understand that filters can be an array of IDs \[[#75407](https://community.openproject.org/wp/75407)\]
-- Bugfix: Position of extra actions relative to the SubHeader \[[#80397](https://community.openproject.org/wp/80397)\]
-- Bugfix: Rename Text transform actions to Text actions in the administration \[[#80893](https://community.openproject.org/wp/80893)\]
-- Bugfix: &quot;Remove key&quot; button next to the stored API key field on the LLM connection page looks out of place \[[#82342](https://community.openproject.org/wp/82342)\]
-- Bugfix: LLM Settings caption changes \[[#82346](https://community.openproject.org/wp/82346)\]
+- Bugfix: Spacing error on sprint report quick navigation \[[#82639](https://community.openproject.org/wp/82639)\]
+- Bugfix: Text ellipsis being displayed unnecessarily in the sprint bucket (looks like a menu) \[[#82900](https://community.openproject.org/wp/82900)\]
+- Bugfix: Work packages graph widget not time bound \[[#83134](https://community.openproject.org/wp/83134)\]
+- Bugfix: Choose consistent name for work/estimated time/work time estimate \[[#83182](https://community.openproject.org/wp/83182)\]
+- Bugfix: Backlogs: when planned start and finish dates are in the past and we start the sprint today, the past finish date is kept  \[[#83336](https://community.openproject.org/wp/83336)\]
+- Bugfix: Visual design of the dates in the sprint report page header \[[#83485](https://community.openproject.org/wp/83485)\]
+- Bugfix: Created vs. resolved chart has no accessible name \[[#83570](https://community.openproject.org/wp/83570)\]
+- Bugfix: Blankslate for Epic progress chart shows wrong title \[[#83593](https://community.openproject.org/wp/83593)\]
+- Bugfix: Blankslates for burnup/burndown charts don&#39;t have enough information for planned sprints without wps \[[#83598](https://community.openproject.org/wp/83598)\]
+- Bugfix: Sprints with planned dates in the past that are &quot;in planning&quot; should not show a sprint report \[[#83706](https://community.openproject.org/wp/83706)\]
+- Bugfix: Batch drag shows two count badges in Chrome on macOS \[[#83725](https://community.openproject.org/wp/83725)\]
+- Bugfix: Boards: card drag preview has extra white padding \[[#83735](https://community.openproject.org/wp/83735)\]
+- Bugfix: Boards: empty space in the first line of cards on boards without a status selector \[[#83739](https://community.openproject.org/wp/83739)\]
+- Bugfix: Boards: card highlight color overlaps the focus ring \[[#83744](https://community.openproject.org/wp/83744)\]
+- Bugfix: Boards: &quot;Add card&quot; button is not aligned with the cards \[[#83749](https://community.openproject.org/wp/83749)\]
+- Bugfix: Password managers offer to fill name fields in dialogs (Backlogs) \[[#83750](https://community.openproject.org/wp/83750)\]
+- Bugfix: Board: removing an unsaved new card creates the work package anyway \[[#83723](https://community.openproject.org/wp/83723)\]
 - Bugfix: Enabling a variant via the Types -&gt; Projects tab shows a 500 error \[[#78245](https://community.openproject.org/wp/78245)\]
-- Bugfix: Seeded roles cannot be moved \[[#80020](https://community.openproject.org/wp/80020)\]
-- Bugfix: Wrong banner on project variant form page \[[#82227](https://community.openproject.org/wp/82227)\]
 - Bugfix: Accumulation of labels of type/variant form wizard step look stuffy on regular sized screens \[[#82248](https://community.openproject.org/wp/82248)\]
 - Bugfix: In read-only workflow table, the status blankslate is weird \[[#82285](https://community.openproject.org/wp/82285)\]
+- Bugfix: In WP type creation wizard, &#39;Enable for all projects&#39; toggle shows turbo error \[[#82737](https://community.openproject.org/wp/82737)\]
+- Bugfix: Labels spacing issues on types index table \[[#82750](https://community.openproject.org/wp/82750)\]
+- Bugfix: User can select project specific variant outside of the project where it was created \[[#82753](https://community.openproject.org/wp/82753)\]
+- Bugfix: Missing &#39;Migrated&#39; labels and segmented control on Project Settings &gt; Work packages page \[[#82760](https://community.openproject.org/wp/82760)\]
+- Bugfix: Missing danger dialog when switching from block to allow list when project settings exist \[[#82767](https://community.openproject.org/wp/82767)\]
+- Bugfix: Advanced filters do not filter on Workflow and Form page \[[#82963](https://community.openproject.org/wp/82963)\]
+- Bugfix: Editing name and description of Forms/Workflows does not redirect to index page after save \[[#82967](https://community.openproject.org/wp/82967)\]
+- Bugfix: Our custom field index page still has &quot;Contained in type&quot; \[[#83055](https://community.openproject.org/wp/83055)\]
+- Bugfix: Global administrators see all options in normal project contexts \[[#83092](https://community.openproject.org/wp/83092)\]
+- Bugfix: Cost Queries do not restrict custom field list/hierarchy options according to block-/allowlist \[[#83149](https://community.openproject.org/wp/83149)\]
+- Bugfix: Form and Workflow radio buttons to use existing/configure new end up in invalid state \[[#83605](https://community.openproject.org/wp/83605)\]
+- Bugfix: Update Automations enterprise banner to say &#39;Automations&#39; instead of &#39;Custom actions&#39; \[[#83787](https://community.openproject.org/wp/83787)\]
+- Bugfix: Deleting a variant always redirects to the index page \[[#83461](https://community.openproject.org/wp/83461)\]
+- Bugfix: .deb and .rpm package broken after .NET removal \[[#83770](https://community.openproject.org/wp/83770)\]
 - Bugfix: Unable to close dropdown for required custom fields (except for clicking anywhere else) \[[#80062](https://community.openproject.org/wp/80062)\]
 - Bugfix: Documents: In create work package modal, automatic subject placeholder text is cut off on small screens \[[#80569](https://community.openproject.org/wp/80569)\]
+- Bugfix: Documents: double tap necessary in some cases on iOS \[[#80571](https://community.openproject.org/wp/80571)\]
 - Bugfix: Translations missing after repo &amp; Crowdin move \[[#81662](https://community.openproject.org/wp/81662)\]
 - Bugfix: Wrong selection when /wp is called between work package link cards \[[#81980](https://community.openproject.org/wp/81980)\]
-- Bugfix: Duplicate blue outline when selecting a WP link card with arrow keys \[[#81981](https://community.openproject.org/wp/81981)\]
+- Bugfix: Duplicate blue outline when selecting a WP link with arrow keys \[[#81981](https://community.openproject.org/wp/81981)\]
 - Bugfix: Blue selection square sometimes when cursor is beneath work package links \[[#81985](https://community.openproject.org/wp/81985)\]
-- Bugfix: Copy+Paste of work package link card includes only 3 hashes \[[#82031](https://community.openproject.org/wp/82031)\]
+- Bugfix: Context for attributes menu should look like work package link context menu \[[#82173](https://community.openproject.org/wp/82173)\]
+- Bugfix: Work package attributes should get blue outline on selection \[[#82176](https://community.openproject.org/wp/82176)\]
+- Bugfix: Date and time need to be formatted according to user settings \[[#82333](https://community.openproject.org/wp/82333)\]
+- Bugfix: Documents: create new work package modal doesn&#39;t load the Project when it&#39;s a portfolio/program \[[#82735](https://community.openproject.org/wp/82735)\]
+- Bugfix: Add work package attribute modal should not close on outside click after values are filled in \[[#82906](https://community.openproject.org/wp/82906)\]
+- Bugfix: Block work package attributes inserted in the middle of a line should split it \[[#82908](https://community.openproject.org/wp/82908)\]
+- Bugfix: Dropdown for attribute selection should be sorted and searchable \[[#82974](https://community.openproject.org/wp/82974)\]
+- Bugfix: Documents: create work package option opens on top instead of the bottom in certain cases \[[#83113](https://community.openproject.org/wp/83113)\]
+- Bugfix: Modal dialog should not jump when changing the size \[[#83349](https://community.openproject.org/wp/83349)\]
+- Bugfix: Screenreader content differs from screen text \[[#83353](https://community.openproject.org/wp/83353)\]
+- Bugfix: CKEditor: Markdown source view does not have soft wrapping and max-height is inconsistent \[[#57831](https://community.openproject.org/wp/57831)\]
 - Bugfix: User doesn&#39;t see system updates in their chosen language \[[#64273](https://community.openproject.org/wp/64273)\]
 - Bugfix: Error when creating a new work package after uploading an attachment to the previous one that was opened in details view \[[#67980](https://community.openproject.org/wp/67980)\]
 - Bugfix: Documents: editors list cut off on mobile \[[#69750](https://community.openproject.org/wp/69750)\]
 - Bugfix: User has to click on the active editors hyperlink to close the list \[[#71363](https://community.openproject.org/wp/71363)\]
+- Bugfix: Documents: Cursor isn&#39;t visible on mobile while editing (it&#39;s under keyboard) \[[#72656](https://community.openproject.org/wp/72656)\]
 - Bugfix: Documents: tooltip on user&#39;s cursor cut off \[[#75682](https://community.openproject.org/wp/75682)\]
 - Bugfix: &quot;Changes were retracted&quot; info should not have a &#39;edit&#39; option \[[#66118](https://community.openproject.org/wp/66118)\]
 - Bugfix: Updating a document title does not update the browser page title \[[#77618](https://community.openproject.org/wp/77618)\]
 - Bugfix: Searching for a project by its identifier in the project selector or filter should find the correct result \[[#78292](https://community.openproject.org/wp/78292)\]
-- Bugfix: Project identifier field does not autocapitalize input \[[#78435](https://community.openproject.org/wp/78435)\]
+- Bugfix: Project identifier field does not autocapitalise input \[[#78435](https://community.openproject.org/wp/78435)\]
 - Bugfix: Unable to add emoji reactions to/open the action menu for activity comments sometimes \[[#80079](https://community.openproject.org/wp/80079)\]
 - Bugfix: PDF export WorkPackages::ExportJob#perform : undefined method &#39;version&#39; for an instance of WorkPackage \[[#80056](https://community.openproject.org/wp/80056)\]
+- Bugfix: Documents: Text in the tiny work package link preview cannot be selected and copied on mobile \[[#80913](https://community.openproject.org/wp/80913)\]
 - Bugfix: IntegerOutOf64BitRange on GET::API::V3::WorkPackages::WorkPackagesAPI#/work\_packages/ \[[#80938](https://community.openproject.org/wp/80938)\]
 - Bugfix: Pasting image in a description displays a broken link \[[#80962](https://community.openproject.org/wp/80962)\]
 - Bugfix: Numeric ids are shown instead of semantic ones in baseline view between two past dates \[[#81169](https://community.openproject.org/wp/81169)\]
+- Bugfix: Copying from a document to Github pastes contents twice \[[#81173](https://community.openproject.org/wp/81173)\]
 - Bugfix: Observed-in versions keep current values when a baseline request ends at a historic timestamp \[[#81735](https://community.openproject.org/wp/81735)\]
 - Bugfix: Long names overflow in the list of editors \[[#81940](https://community.openproject.org/wp/81940)\]
+- Bugfix: Documents: toolbar missing / not styled correctly on mobile \[[#82738](https://community.openproject.org/wp/82738)\]
+- Bugfix: Labels are not vertically centered in the BorderBox Table \[[#82892](https://community.openproject.org/wp/82892)\]
+- Bugfix: Labels: Rename dialog can have long overflowing titles \[[#82893](https://community.openproject.org/wp/82893)\]
+- Bugfix: User unable to see/add labels on the shared work package with edit rights \[[#82954](https://community.openproject.org/wp/82954)\]
+- Bugfix: CKEditor has some styling regressions after upgrade to v49 \[[#82989](https://community.openproject.org/wp/82989)\]
+- Bugfix: Copy work package ID icon is not the same on different places \[[#83235](https://community.openproject.org/wp/83235)\]
+- Bugfix: Numeric ID instead of the semantic one on the epic progress chart when the sprint is completed \[[#83550](https://community.openproject.org/wp/83550)\]
+- Bugfix: Search matches content of internal comments even without authorization \[[#81031](https://community.openproject.org/wp/81031)\]
+- Bugfix: Error 500 with &quot;Duplicate in another project&quot; \[[#83327](https://community.openproject.org/wp/83327)\]
 - Bugfix: Changing default past rate does not update budget/cost report as expected \[[#49669](https://community.openproject.org/wp/49669)\]
 - Bugfix: Cost report opens with preselected work package filter everywhere (once it was opened from Estimates and time section) \[[#51853](https://community.openproject.org/wp/51853)\]
 - Bugfix: Moving a WorkPackage from one Project to another does not update the user&#39;s hourly rate \[[#79968](https://community.openproject.org/wp/79968)\]
 - Bugfix: No hint when using a user in a budget and no rate is set up \[[#80065](https://community.openproject.org/wp/80065)\]
-- Bugfix: \[Accessibility\] Color blind users cannot distinguish the overview graph bars \[[#64237](https://community.openproject.org/wp/64237)\]
+- Bugfix: Errors are not properly shown when logging time for a user that does not have access to a WP \[[#82493](https://community.openproject.org/wp/82493)\]
+- Bugfix: ArgumentError in  CostReportsController#index \[[#82660](https://community.openproject.org/wp/82660)\]
+- Bugfix: NoMethodError in  TimeEntriesController#update \[[#82662](https://community.openproject.org/wp/82662)\]
+- Bugfix: My Time Stack view breaks with many small entries in each day (aka Mir has too many small time entries) \[[#82912](https://community.openproject.org/wp/82912)\]
+- Bugfix: ActiveRecord::RecordInvalid in  Reporting::CostReportsController#update \[[#83031](https://community.openproject.org/wp/83031)\]
+- Bugfix: &quot;My time&quot; page renders invisible text over a white background in dark high contrast color mode \[[#83094](https://community.openproject.org/wp/83094)\]
+- Bugfix: When not rendering a column or row, we do not show any headers in Cost Report \[[#83489](https://community.openproject.org/wp/83489)\]
+- Bugfix: My spent time widget on My Page needs scrolling \[[#83695](https://community.openproject.org/wp/83695)\]
 - Bugfix: \[Accessibility\] Card should be saved when leaving focus \[[#64238](https://community.openproject.org/wp/64238)\]
-- Bugfix: Unnecessary loading indicator and success message on going from team planner to work packages list \[[#76534](https://community.openproject.org/wp/76534)\]
 - Bugfix: Updating the &#39;Custom touch icon&#39; actually update the &#39;Custom favicon&#39; \[[#79757](https://community.openproject.org/wp/79757)\]
 - Bugfix: Help menu is not available in the mobile header \[[#80029](https://community.openproject.org/wp/80029)\]
 - Bugfix: Work package subject is missing from the heading hierarchy \[[#80030](https://community.openproject.org/wp/80030)\]
@@ -876,50 +1370,84 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Bugfix: Emails do not show correct heading tag \[[#81279](https://community.openproject.org/wp/81279)\]
 - Bugfix: Left side panel logo is duplicated in dark mode  \[[#81401](https://community.openproject.org/wp/81401)\]
 - Bugfix: Change html title for project list \[[#81533](https://community.openproject.org/wp/81533)\]
-- Bugfix: Highlighting dots are squeezed on the global search \[[#81627](https://community.openproject.org/wp/81627)\]
 - Bugfix: Screenreader announces work package IDs twice in the work package table \[[#81736](https://community.openproject.org/wp/81736)\]
 - Bugfix: Long workflow names cause controls to overflow on the type workflow tab \[[#82167](https://community.openproject.org/wp/82167)\]
+- Bugfix: ActionMenu closes when a sub-menu closes with ArrowLeft or Escape \[[#82910](https://community.openproject.org/wp/82910)\]
+- Bugfix: Nest Rails widget Blankslate headings under the widget title \[[#82990](https://community.openproject.org/wp/82990)\]
+- Bugfix: Column header hover hides the keyboard focus ring of the table header row \[[#82992](https://community.openproject.org/wp/82992)\]
+- Bugfix: ActionMenu steals focus back from an element clicked or tabbed to while it closes \[[#82993](https://community.openproject.org/wp/82993)\]
+- Bugfix: Empty WP form section shows &#39;Drag attributes here&#39; \[[#83019](https://community.openproject.org/wp/83019)\]
+- Bugfix: Default colors have changed for avatars \[[#83029](https://community.openproject.org/wp/83029)\]
+- Bugfix: Board cards are missing the border radius \[[#83030](https://community.openproject.org/wp/83030)\]
+- Bugfix: BCF viewer split view ignores the j/k table shortcuts \[[#83039](https://community.openproject.org/wp/83039)\]
+- Bugfix: ActionMenu: ArrowRight opens a disabled sub-menu item \[[#83048](https://community.openproject.org/wp/83048)\]
+- Bugfix: Project list highlights are still showing the old blue \[[#83053](https://community.openproject.org/wp/83053)\]
+- Bugfix: Select arrows are misplaced \[[#83108](https://community.openproject.org/wp/83108)\]
+- Bugfix: UX: Visual display of gates creates too much noise \[[#83109](https://community.openproject.org/wp/83109)\]
+- Bugfix: Sortable Lists Drag handle alignment \[[#83160](https://community.openproject.org/wp/83160)\]
+- Bugfix: Duplicated text in project phase status menu \[[#83231](https://community.openproject.org/wp/83231)\]
+- Bugfix: Work package circle status indicator appears squished in narrow views/modals in the autocompleter \[[#83277](https://community.openproject.org/wp/83277)\]
+- Bugfix: Column highlighting flickers when moving pointer between ActionMenu items \[[#83281](https://community.openproject.org/wp/83281)\]
+- Bugfix: Dropdown menus on work package pages cannot be operated with arrow keys \[[#83307](https://community.openproject.org/wp/83307)\]
+- Bugfix: Angular-rendered toolbar buttons (e.g. on work packages page) are larger than Primer equivalents \[[#83310](https://community.openproject.org/wp/83310)\]
+- Bugfix: Drop modal stays open when an ActionMenu button is clicked \[[#83376](https://community.openproject.org/wp/83376)\]
+- Bugfix: Embedded tables: no spacing between the inline create footer and the last row \[[#83382](https://community.openproject.org/wp/83382)\]
+- Bugfix: Inline create footer links in work package tables do not use Octicons \[[#83392](https://community.openproject.org/wp/83392)\]
+- Bugfix: Reopening inline create after cancelling shows no Subject field \[[#83397](https://community.openproject.org/wp/83397)\]
+- Bugfix: Inline create Cancel is misaligned in embedded tables and announced as a link \[[#83422](https://community.openproject.org/wp/83422)\]
+- Bugfix: Gantt chart is not displayed \[[#83597](https://community.openproject.org/wp/83597)\]
+- Bugfix: Rename “open” phase state for clarity \[[#83673](https://community.openproject.org/wp/83673)\]
+- Bugfix: Work packages list: some icons are still not Octicons \[[#83745](https://community.openproject.org/wp/83745)\]
+- Bugfix: Set reminder menu has lost its heading \[[#83748](https://community.openproject.org/wp/83748)\]
+- Bugfix: Updating the form configuration does not update the WP form \[[#84083](https://community.openproject.org/wp/84083)\]
 - Bugfix: &quot;Target&quot; and &quot;Observed in&quot; version form fields behave differently  \[[#79524](https://community.openproject.org/wp/79524)\]
+- Bugfix: Correct phrasing on the delete label dialog \[[#83946](https://community.openproject.org/wp/83946)\]
 - Bugfix: Certain hooks not supported as System Hook \[[#79769](https://community.openproject.org/wp/79769)\]
 - Bugfix: Gitlab integration is missing some statuses \[[#79405](https://community.openproject.org/wp/79405)\]
 - Bugfix: KeyError: key not found: object\_kind in Webhooks::Incoming::HooksController#handle\_hook in (Gitlab webhook) \[[#79404](https://community.openproject.org/wp/79404)\]
 - Bugfix: Fix the format of the GitLab Commit Text in the OpenProject Comments \[[#58270](https://community.openproject.org/wp/58270)\]
-- Bugfix: Import aborts if user name with , is encountered \[[#78609](https://community.openproject.org/wp/78609)\]
+- Bugfix: The &quot;Due Date&quot; field of Jira make the migration of the project fail \[[#78145](https://community.openproject.org/wp/78145)\]
 - Bugfix: Statuses not properly cleaned up when reverting import \[[#79206](https://community.openproject.org/wp/79206)\]
-- Bugfix: Jira import errors are not legible in dark mode \[[#79584](https://community.openproject.org/wp/79584)\]
-- Bugfix: Alignment issues on Jira import tables \[[#79587](https://community.openproject.org/wp/79587)\]
 - Bugfix: Import fails with unique constraint violation \[[#80036](https://community.openproject.org/wp/80036)\]
 - Bugfix: Headerless tables are not converted \[[#80836](https://community.openproject.org/wp/80836)\]
 - Bugfix: Race condition when creating statuses \[[#80910](https://community.openproject.org/wp/80910)\]
+- Bugfix: Jira migration fails with PostgreSQL statement timeouts during work package creation \[[#81010](https://community.openproject.org/wp/81010)\]
 - Bugfix: Jira API logging fails with Encoding::CompatibilityError \[[#81259](https://community.openproject.org/wp/81259)\]
+- Bugfix: Jira migration:  Migration custom fields of type &quot;text area&quot; results in content of empty string \[[#81324](https://community.openproject.org/wp/81324)\]
 - Bugfix: Custom field values are silently dropped when a type&#39;s form configuration changes in the same request or job \[[#81726](https://community.openproject.org/wp/81726)\]
-- Bugfix: Wrong advice from Jira migrator in case of project identifier conflict \[[#81729](https://community.openproject.org/wp/81729)\]
 - Bugfix: Jira migrator creates a new numbered custom field on every import run instead of reusing the one it created before \[[#81730](https://community.openproject.org/wp/81730)\]
 - Bugfix: Jira due date is automatically adjusted to the next working day on migration \[[#82256](https://community.openproject.org/wp/82256)\]
-- Bugfix: Jira configuration form is fully reset when PAT is removed \[[#82259](https://community.openproject.org/wp/82259)\]
+- Bugfix: Imported Jira sub-tasks have &quot;Update on&quot; set to the import date \[[#82975](https://community.openproject.org/wp/82975)\]
+- Bugfix: Parallel import of multiple projects fails with &quot;Name has already been taken&quot; \[[#83066](https://community.openproject.org/wp/83066)\]
+- Bugfix: Unable to revert Jira import run if finalization cannot complete \[[#83179](https://community.openproject.org/wp/83179)\]
+- Bugfix: Jira migrator crashes on comments and worklogs without an author \[[#83539](https://community.openproject.org/wp/83539)\]
+- Bugfix: Too many custom fields appear in work packages \[[#83860](https://community.openproject.org/wp/83860)\]
+- Bugfix: Parallel import of multiple projects fails with &quot;PG::QueryCancelled&quot; \[[#83963](https://community.openproject.org/wp/83963)\]
+- Bugfix: Relationship name migrated from Jira incorrect \[[#83999](https://community.openproject.org/wp/83999)\]
+- Bugfix: &quot;Meeting has been updated by someone else&quot; info appearing although it was only me \[[#64331](https://community.openproject.org/wp/64331)\]
 - Bugfix: Changing meeting status should not be proposed if &quot;Edit meeting&quot; permission is missing \[[#80291](https://community.openproject.org/wp/80291)\]
 - Bugfix: Allow invited users to be added as meeting participants \[[#81017](https://community.openproject.org/wp/81017)\]
 - Bugfix: Deleting a WP agenda item meeting outcome doesn&#39;t remove the WP activity entry \[[#81464](https://community.openproject.org/wp/81464)\]
 - Bugfix: Cannot create a meeting series via the new global create option \[[#81973](https://community.openproject.org/wp/81973)\]
-- Bugfix: Work package label and attribute not aligned \[[#34799](https://community.openproject.org/wp/34799)\]
+- Bugfix: &#39;0&#39; is not a valid input for interval. Please pass a positive integer. at /recurring\_meetings/humanize\_schedule \[[#82658](https://community.openproject.org/wp/82658)\]
+- Bugfix: NoMethodError in RecurringMeetingsController#end\_series  \[[#82661](https://community.openproject.org/wp/82661)\]
+- Bugfix: Styling changes of sidebar actions \[[#83032](https://community.openproject.org/wp/83032)\]
+- Bugfix: Outcome draft in meeting presentation mode is lost when another user updates the meeting \[[#83333](https://community.openproject.org/wp/83333)\]
+- Bugfix: &#39;Move agenda item to next meeting&#39; API endpoint doesn&#39;t allow selecting a section \[[#83363](https://community.openproject.org/wp/83363)\]
+- Bugfix: Remove backlog from the section drop down on &#39;Move to next meeting&#39; dialog \[[#83527](https://community.openproject.org/wp/83527)\]
+- Bugfix: Unsaved agenda item title is lost on Turbo navigation \[[#84011](https://community.openproject.org/wp/84011)\]
 - Bugfix: Example missing in Create Time Entry API documentation \[[#38751](https://community.openproject.org/wp/38751)\]
-- Bugfix: Subject is shown incorrectly when its a mix of RTL and LTR \[[#44068](https://community.openproject.org/wp/44068)\]
 - Bugfix: Aria label for internal comments is misleading \[[#64012](https://community.openproject.org/wp/64012)\]
 - Bugfix: Code highlighting is broken in dark mode \[[#67468](https://community.openproject.org/wp/67468)\]
-- Bugfix: Keyboard navigation in Treeview partially broken \[[#68235](https://community.openproject.org/wp/68235)\]
 - Bugfix: Meetings API: duration indicated as number instead of ISO 8601 duration \[[#68582](https://community.openproject.org/wp/68582)\]
-- Bugfix: APIv3 indicates fields accepting a Principal as type User \[[#70047](https://community.openproject.org/wp/70047)\]
-- Bugfix: Unable to change date after type change \[[#72720](https://community.openproject.org/wp/72720)\]
+- Bugfix: Duplicate work package title in html meta title tag \[[#73250](https://community.openproject.org/wp/73250)\]
 - Bugfix: Export WP list to CSV open the CSV in new tab when using S3 storage \[[#74374](https://community.openproject.org/wp/74374)\]
-- Bugfix: Long WP type name breaks layout in several cases \[[#76673](https://community.openproject.org/wp/76673)\]
 - Bugfix: Related work package table configuration shows two non-clickable tabs \[[#77073](https://community.openproject.org/wp/77073)\]
-- Bugfix: GitLab integration shows wrong pusher name in push notifications (always shows integration user instead of actual commit author) \[[#77322](https://community.openproject.org/wp/77322)\]
 - Bugfix: Branding logo still displayed after being removed \[[#78622](https://community.openproject.org/wp/78622)\]
 - Bugfix: XLS export produces cells with General type. \[[#78984](https://community.openproject.org/wp/78984)\]
 - Bugfix: Migration from 17.3.1 to 17.8 fails \[[#79482](https://community.openproject.org/wp/79482)\]
+- Bugfix: Text Selection Blocked in Work Package Subject Field (Firefox) \[[#79565](https://community.openproject.org/wp/79565)\]
 - Bugfix: Wrong forum link on the “My Activity” page \[[#79880](https://community.openproject.org/wp/79880)\]
-- Bugfix: PDF export fails with S3/Fog attachment storage \[[#80134](https://community.openproject.org/wp/80134)\]
-- Bugfix: ActiveRecord::RecordNotUnique on POST::Webhooks::Incoming::HooksController#handle\_hook \[[#80323](https://community.openproject.org/wp/80323)\]
 - Bugfix: Unable to create backup with PostgreSQL 18: mismatch pg\_dump version with postgres server version \[[#80330](https://community.openproject.org/wp/80330)\]
 - Bugfix: PDF export: some fields are visible in the file but invisible on the work package itself \[[#80331](https://community.openproject.org/wp/80331)\]
 - Bugfix: 500er when accessing budget details page \[[#80076](https://community.openproject.org/wp/80076)\]
@@ -927,52 +1455,11 @@ Read more: [Work package forms system admin guide](../../system-admin-guide/mana
 - Bugfix: Wiki module&#39;s sidebar&#39;s font color changed after software update \[[#80523](https://community.openproject.org/wp/80523)\]
 - Bugfix: Border Box Table rows push the action menu off screen for long names on phones \[[#80579](https://community.openproject.org/wp/80579)\]
 - Bugfix: Archived projects should be clearly distinguishable when adding projects in projects selector \[[#80610](https://community.openproject.org/wp/80610)\]
-- Bugfix: Logos of OP predefined themes should only be used in light standard theme \[[#80710](https://community.openproject.org/wp/80710)\]
 - Bugfix: Collapsing a hierarchy in one embedded table hides rows in another \[[#80729](https://community.openproject.org/wp/80729)\]
 - Bugfix: Keyboard context menu includes an unselected work package in bulk actions \[[#80730](https://community.openproject.org/wp/80730)\]
 - Bugfix: Switching a work-package table to cards after resizing throws a timeline error \[[#80731](https://community.openproject.org/wp/80731)\]
 - Bugfix: Collapsed group shows its sums row again after a column change \[[#81082](https://community.openproject.org/wp/81082)\]
 - Bugfix: Context menu opens for the unsaved inline-create row \[[#81083](https://community.openproject.org/wp/81083)\]
-- Bugfix: Baseline: version filters match current instead of historic versions \[[#81089](https://community.openproject.org/wp/81089)\]
-- Bugfix: Flickering of page and menu bar when changing to any page \[[#81209](https://community.openproject.org/wp/81209)\]
-- Bugfix: Annoying spinner in the global search input. \[[#81225](https://community.openproject.org/wp/81225)\]
-- Bugfix: Autocompleter (ng-select) caret does not take up full height \[[#81269](https://community.openproject.org/wp/81269)\]
-- Bugfix: SSRF protection errors not understandable to users \[[#81342](https://community.openproject.org/wp/81342)\]
-- Bugfix: SAML Metadata cannot be easily refreshed \[[#81364](https://community.openproject.org/wp/81364)\]
-- Bugfix: Storages: Manually managed folder not shown after it&#39;s configured \[[#81388](https://community.openproject.org/wp/81388)\]
-- Bugfix: Storages: Error label shown after disabling AMPF \[[#81389](https://community.openproject.org/wp/81389)\]
-- Bugfix: Use of \`OPENPROJECT\_DATABASE\_\_CIPHER\_\_KEY\` has no support for long secrets \[[#81416](https://community.openproject.org/wp/81416)\]
-- Bugfix: Disabled menu items are difficult to distinguish visually \[[#81433](https://community.openproject.org/wp/81433)\]
-- Bugfix: Import from CSV: Inconsistent capitalization/pluralization rules in Import summary \[[#81529](https://community.openproject.org/wp/81529)\]
-- Bugfix: Import from CSV: Unclear message when user lacking permissions to assign versions tries to assign one \[[#81530](https://community.openproject.org/wp/81530)\]
-- Bugfix: Import from CSV: not all errors are shown at once \[[#81540](https://community.openproject.org/wp/81540)\]
-- Bugfix: Import from CSV: impossible to import a work package with a mandatory custom field \[[#81558](https://community.openproject.org/wp/81558)\]
-- Bugfix: Recurring meeting keeps a stale first occurrence after its schedule changes \[[#81601](https://community.openproject.org/wp/81601)\]
-- Bugfix: Repository browser ignores the selected tag \[[#81602](https://community.openproject.org/wp/81602)\]
-- Bugfix: Board list &quot;Click to remove this list&quot; link is not keyboard accessible \[[#81603](https://community.openproject.org/wp/81603)\]
-- Bugfix: Import from CSV: imported work packages are ordered by ID descending \[[#81634](https://community.openproject.org/wp/81634)\]
-- Bugfix: Generated avatars with 2 emojis do not properly scale in small sizes \[[#81642](https://community.openproject.org/wp/81642)\]
-- Bugfix: Baseline: choosing &quot;-&quot; keeps the time input visible \[[#81649](https://community.openproject.org/wp/81649)\]
-- Bugfix: PDF export shows restricted attributes of related work packages \[[#81653](https://community.openproject.org/wp/81653)\]
-- Bugfix: Not possible to open all meetings of a meeting series \[[#81663](https://community.openproject.org/wp/81663)\]
-- Bugfix: Slow project overview page due to members widget loading data slowly  \[[#81738](https://community.openproject.org/wp/81738)\]
-- Bugfix: Pages flash the light theme before switching to the OS-synced dark theme \[[#81752](https://community.openproject.org/wp/81752)\]
-- Bugfix: Fix further accessibility issues in Angular templates detected by ESLint \[[#81906](https://community.openproject.org/wp/81906)\]
-- Bugfix: wrong button for +work package in Forum on small screens \[[#81959](https://community.openproject.org/wp/81959)\]
-- Bugfix: Boards: some long titles are not correctly truncated \[[#81983](https://community.openproject.org/wp/81983)\]
-- Bugfix: Boards: long titles are cut off on Firefox (Ubuntu only) \[[#81993](https://community.openproject.org/wp/81993)\]
-- Bugfix: Keyboard focus stops on invisible elements in the work package list toolbar \[[#82205](https://community.openproject.org/wp/82205)\]
-- Bugfix: Access keys not usable (Chromium Browser) \[[#82415](https://community.openproject.org/wp/82415)\]
-- Bugfix: Template defects in project include list, sort dialog, custom text and graphs \[[#82438](https://community.openproject.org/wp/82438)\]
-- Bugfix: Group sums are typed as numbers but carry durations \[[#82464](https://community.openproject.org/wp/82464)\]
-- Bugfix: Resource allocations that were for a placeholder user and then get staffed to a real user lose staffing on edit \[[#81024](https://community.openproject.org/wp/81024)\]
-- Bugfix: Resource Allocations are not destroyed when the work package is deleted \[[#81072](https://community.openproject.org/wp/81072)\]
-- Bugfix: Staff member allocation date field in resource management module prevents selecting a single day \[[#81171](https://community.openproject.org/wp/81171)\]
-- Bugfix: Storage health page needs browser reload to be displayed correctly \[[#80562](https://community.openproject.org/wp/80562)\]
-- Bugfix: Old Entra OIDC providers unable to login \[[#80973](https://community.openproject.org/wp/80973)\]
-- Bugfix: SetAttributesService for OIDC sets invalid default issuer \[[#80974](https://community.openproject.org/wp/80974)\]
-- Bugfix: NameError when hiding an inactive SharePoint managed folder \[[#81038](https://community.openproject.org/wp/81038)\]
-- Bugfix: Can&#39;t connect from XWiki to OpenProject with credentials seeded from environment \[[#81344](https://community.openproject.org/wp/81344)\]
 
 <!-- END AUTOMATED SECTION -->
 <!-- Warning: Anything above this line will be automatically removed by the release script -->

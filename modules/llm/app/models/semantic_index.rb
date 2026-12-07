@@ -32,6 +32,7 @@ class SemanticIndex < ApplicationRecord
 
   INDEXABLE_STATES = %w[not_indexed failed ready].freeze
 
+  belongs_to :llm_model
   has_many :llm_feature_bindings, dependent: :restrict_with_error
 
   enum :state, {
@@ -42,7 +43,7 @@ class SemanticIndex < ApplicationRecord
   }
 
   validates :title, presence: true
-  validates :model_id, presence: true, length: { maximum: LlmModel::MAX_EXTERNAL_ID_LENGTH }
+  validates :llm_model_id, presence: true
   validates :embedding_vector_dimensions,
             numericality: { only_integer: true, greater_than: 0,
                             less_than_or_equal_to: WorkPackageEmbedding::DIMENSIONS }
@@ -72,6 +73,13 @@ class SemanticIndex < ApplicationRecord
     GoodJob::BatchRecord.find_by(id: indexing_batch_id)
   end
 
+  def prefill_from_model(previous:)
+    self.context_token_length = prefilled(context_token_length, llm_model&.context_window,
+                                          previous&.context_window)
+    self.embedding_vector_dimensions = prefilled(embedding_vector_dimensions, llm_model&.dimensions,
+                                                 previous&.dimensions)
+  end
+
   def indexable? = INDEXABLE_STATES.include?(state)
 
   def searchable? = !not_indexed?
@@ -97,6 +105,10 @@ class SemanticIndex < ApplicationRecord
   end
 
   private
+
+  def prefilled(current, from_model, from_previous_model)
+    current.blank? || current == from_previous_model.to_i ? from_model : current
+  end
 
   def transition_from_indexing!(**attributes)
     with_lock do

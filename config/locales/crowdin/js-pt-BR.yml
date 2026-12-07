@@ -978,6 +978,8 @@ pt-BR:
         addition_label: Adicionado à exibição dentro do período de comparação
         column_incompatible: Esta coluna não exibe alterações no modo de linha base.
         modification_label: Modificado dentro do período de comparação
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removido da exibição dentro do período de comparação
       bulk_actions:
         delete: Exclusão em massa

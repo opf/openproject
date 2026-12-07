@@ -17,7 +17,7 @@ zh-CN:
         llm_features_enabled: 为此实例启用 LLM
       llm_feature_binding:
         feature_key: 功能
-        model: 模型
+        llm_model: Model
         semantic_index: 语义索引
       llm_model:
         admin_context_window: 上下文窗口
@@ -26,6 +26,7 @@ zh-CN:
         capability_structured_output: 结构化输出
         capability_vision: 视觉
         display_name: 显示名称
+        embedding_vector_dimensions: Dimensions
         manual: 手动输入
         raw_metadata: 元数据
         external: 模型名称
@@ -34,7 +35,7 @@ zh-CN:
         description: 描述
         embedding_vector_dimensions: 维度
         llm_feature_bindings: 功能配置
-        model: 模型
+        llm_model: Model
         state: 状态
         title: 显示名称
     errors:
@@ -70,8 +71,8 @@ zh-CN:
           attributes:
             feature_key:
               not_registered: 不属于已知的 AI 功能。
-            model_id:
-              not_available: 不由已配置的 LLM 服务器提供。
+            llm_model_id:
+              not_available: is not offered by the configured LLM server.
             semantic_index:
               not_for_chat_feature: 仅适用于创建嵌入向量的功能。
         llm_model:
@@ -79,6 +80,7 @@ zh-CN:
             base:
               configured_from_env: 环境已将此模型配置为默认模型，因此无法在此处删除或重命名。
               discovered: 仅可删除手动输入的模型。LLM 服务器会管理其报告的模型。
+              in_use: "%{model} cannot be removed while it is in use: %{uses}."
             external_id:
               conflicting_capabilities: 其下存储的能力断言与此模型的能力断言冲突。
         semantic_index:
@@ -86,8 +88,8 @@ zh-CN:
             base:
               active: 该语义索引处于有效状态。请先激活其他语义索引。
               locked_while_indexing: 正在建立索引时无法更改。
-            model_id:
-              not_offered: 不是已配置的 LLM 服务器提供的嵌入向量模型。
+            llm_model_id:
+              not_offered: is not an embedding model offered by the configured LLM server.
   admin:
     semantic_indexes:
       activate:
@@ -224,8 +226,9 @@ zh-CN:
         success: 默认模型已保存。
       destroy:
         description: 将不再向 AI 功能提供该模型。
-        description_bound: 此模型当前正由 %{features} 使用。在选择其他模型之前，这些功能将停止使用。
         heading: 是否移除 %{model}？
+        in_use: "%{model} cannot be removed while it is in use: %{uses}."
+        in_use_heading: Model in use
         success: "%{model} 已移除。"
         title: 移除模型
       edit:
@@ -234,6 +237,8 @@ zh-CN:
         context_window: 上下文窗口
         context_window_caption: 此模型接受的 token 数量。如果您不知道，请留空。
         context_window_known: 留空将使用 %{value} (%{source})。
+        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
+        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
         display_name_caption: 代替模型 ID 显示的可选友好名称。
         external_id_caption: 与服务器预期完全一致的模型名称。
         model_type: 模型类型
@@ -249,6 +254,7 @@ zh-CN:
         blank_description: 服务器未报告任何模型。请在服务器可访问后刷新列表，或手动添加一个模型。
         blank_title: 无可用模型
         context_window: 上下文窗口
+        dimensions: Dimensions
         filter_label: 筛选模型
         identifier: 模型
         kind: 类型
@@ -269,6 +275,8 @@ zh-CN:
         success: 模型列表已刷新。
       update:
         success: "%{model} 已更新。"
+      uses:
+        semantic_index: Semantic index "%{title}"
   attributes:
     semantic_similarity: 相似度
   label_search_by_meaning: 按含义搜索

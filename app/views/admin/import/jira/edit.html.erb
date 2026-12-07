@@ -26,17 +26,18 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<% html_title t(:label_administration), Import::Jira.model_name, @jira.url %>
+<% html_title t(:label_administration), Import::Jira.model_name, @jira.name %>
 
 <%=
   render(Primer::OpenProject::PageHeader.new) do |header|
-    header.with_title { @jira.name || @jira.url }
+    header.with_title { @jira.name }
     header.with_breadcrumbs(
       [
         { href: admin_index_path, text: t(:label_administration) },
         { href: admin_import_path, text: t(:"admin.import.title") },
         { href: admin_import_jira_index_path, text: I18n.t(:"admin.jira.title") },
-        @jira.name || @jira.url
+        { href: admin_import_jira_path(@jira), text: @jira.name },
+        t(:"admin.jira.configuration.edit")
       ]
     )
   end
