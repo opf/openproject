@@ -219,7 +219,7 @@ RSpec.describe SortHelper do
     let(:action_menu) do
       # The resulting HTML is too big to assert in detail. We will only check some key parts to ensure it is
       # an action menu with the expected content.
-      Nokogiri::HTML(output).at_css("th .generic-table--sort-header action-menu")
+      Nokogiri::HTML(output).at_css("th .table-header-cell--content action-menu")
     end
 
     subject(:output) do
@@ -256,8 +256,8 @@ RSpec.describe SortHelper do
         html = Nokogiri::HTML(output)
 
         expect(html.at_css("th")["aria-sort"]).to eq("ascending")
-        expect(html).to have_css("th .generic-table--sort-header.sort.asc")
-        expect(html).to have_css("button#menu-id-button .generic-table--sort-indicator")
+        expect(html).to have_css("th .table-header-cell--content.sort.asc")
+        expect(html).to have_css("button#menu-id-button .table-header-cell--sort-indicator")
       end
     end
 
@@ -268,8 +268,8 @@ RSpec.describe SortHelper do
       it "renders an icon only header" do
         html = Nokogiri::HTML(output)
 
-        expect(html).to have_css("th > .generic-table--sort-header-outer.generic-table--header_no-padding")
-        expect(html).to have_css(".generic-table--sort-header.generic-table--header_centered")
+        expect(html).to have_css("th > .table-header-cell.table-header-cell_no-padding")
+        expect(html).to have_css(".table-header-cell--content.table-header-cell--content_icon-only")
       end
     end
 
@@ -288,7 +288,7 @@ RSpec.describe SortHelper do
     end
 
     it "shows no sort direction in the column header" do
-      expect(action_menu.at_css("button#menu-id-button")).to have_no_css(".generic-table--sort-indicator")
+      expect(action_menu.at_css("button#menu-id-button")).to have_no_css(".table-header-cell--sort-indicator")
     end
 
     it "renders the sorting actions as unchecked radio items" do

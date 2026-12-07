@@ -49,11 +49,11 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
 
     it "renders the sort link as the root element of the header" do
       expect(rendered).to have_css(
-        "th > a.generic-table--sort-header-outer[href='/projects?sort=name']" \
+        "th > a.table-header-cell[href='/projects?sort=name']" \
         "[rel='nofollow'][target='_top'][title='Sort by name'][data-turbo-stream='true']"
       )
-      expect(rendered).to have_css("a > .generic-table--sort-header", exact_text: "Name", normalize_ws: true)
-      expect(rendered).to have_no_css("div.generic-table--sort-header-outer")
+      expect(rendered).to have_css("a > .table-header-cell--content", exact_text: "Name", normalize_ws: true)
+      expect(rendered).to have_no_css("div.table-header-cell")
     end
 
     context "with link arguments for the component's own attributes" do
@@ -64,7 +64,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
 
       it "keeps the sort href and outer class, and lets the other attributes through" do
         expect(rendered).to have_css(
-          "th > a.generic-table--sort-header-outer.extra[href='/projects?sort=name'][target='_self']"
+          "th > a.table-header-cell.extra[href='/projects?sort=name'][target='_self']"
         )
       end
     end
@@ -80,7 +80,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
 
   context "without a href" do
     it "renders a static header" do
-      expect(rendered).to have_css("th > div.generic-table--sort-header-outer > .generic-table--sort-header",
+      expect(rendered).to have_css("th > div.table-header-cell > .table-header-cell--content",
                                    exact_text: "Name", normalize_ws: true)
       expect(rendered).to have_no_link
     end
@@ -89,7 +89,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
   context "when not sorted by the column" do
     it "renders neither a sort class, a sort indicator nor aria-sort" do
       expect(rendered).to have_no_css(".sort")
-      expect(rendered).to have_no_css(".generic-table--sort-indicator")
+      expect(rendered).to have_no_css(".table-header-cell--sort-indicator")
       expect(rendered).to have_no_css("th[aria-sort]")
     end
   end
@@ -99,7 +99,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
       let(:arguments) { { caption: "Name", href: "/projects", order: } }
 
       it "adds the sort class, the sort indicator and aria-sort" do
-        expect(rendered).to have_css(".generic-table--sort-header.sort.#{order}", text: "Name")
+        expect(rendered).to have_css(".table-header-cell--content.sort.#{order}", text: "Name")
         expect(rendered).to have_octicon(:"sort-#{order}")
         expect(rendered).to have_css("th[aria-sort='#{order == :asc ? 'ascending' : 'descending'}']")
       end
@@ -110,7 +110,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     let(:arguments) { { caption: "Name", order: "desc" } }
 
     it "adds the sort class" do
-      expect(rendered).to have_css(".generic-table--sort-header.sort.desc")
+      expect(rendered).to have_css(".table-header-cell--content.sort.desc")
     end
   end
 
@@ -127,7 +127,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     let(:content) { "Custom content" }
 
     it "renders the content directly in place of the caption and the sort indicator" do
-      expect(rendered).to have_css("th > div.generic-table--sort-header-outer > .generic-table--sort-header",
+      expect(rendered).to have_css("th > div.table-header-cell > .table-header-cell--content",
                                    exact_text: "Custom content", normalize_ws: true)
       expect(rendered).to have_no_octicon(:"sort-asc")
     end
@@ -135,7 +135,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
 
   context "without highlight_on_hover" do
     it "highlights the header on hover" do
-      expect(rendered).to have_no_css(".generic-table--sort-header-outer_no-highlighting")
+      expect(rendered).to have_no_css(".table-header-cell_no-highlighting")
     end
   end
 
@@ -143,7 +143,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     let(:arguments) { { caption: "Name", highlight_on_hover: false } }
 
     it "adds the no-highlighting modifier to the outer element" do
-      expect(rendered).to have_css(".generic-table--sort-header-outer.generic-table--sort-header-outer_no-highlighting")
+      expect(rendered).to have_css(".table-header-cell.table-header-cell_no-highlighting")
     end
   end
 
@@ -151,8 +151,8 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     let(:arguments) { { caption: "Name", padded: false } }
 
     it "removes the outer element's padding without the other icon only classes" do
-      expect(rendered).to have_css(".generic-table--sort-header-outer.generic-table--header_no-padding")
-      expect(rendered).to have_no_css(".generic-table--header_centered")
+      expect(rendered).to have_css(".table-header-cell.table-header-cell_no-padding")
+      expect(rendered).to have_no_css(".table-header-cell--content_icon-only")
     end
   end
 
@@ -160,8 +160,8 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     let(:arguments) { { caption: "Favorite", icon_only: true, padded: true } }
 
     it "keeps the outer element's padding" do
-      expect(rendered).to have_no_css(".generic-table--header_no-padding")
-      expect(rendered).to have_css(".generic-table--header_centered")
+      expect(rendered).to have_no_css(".table-header-cell_no-padding")
+      expect(rendered).to have_css(".table-header-cell--content_icon-only")
     end
   end
 
@@ -169,9 +169,9 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     let(:arguments) { { caption: "Favorite", icon_only: true } }
 
     it "adds the icon only classes" do
-      expect(rendered).to have_css(".generic-table--sort-header-outer.generic-table--header_no-padding")
+      expect(rendered).to have_css(".table-header-cell.table-header-cell_no-padding")
       expect(rendered).to have_css(
-        ".generic-table--sort-header.generic-table--header_centered.generic-table--header_no-min-width"
+        ".table-header-cell--content.table-header-cell--content_icon-only"
       )
     end
   end

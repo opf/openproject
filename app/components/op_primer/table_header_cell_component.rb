@@ -78,15 +78,15 @@ module OpPrimer
     end
 
     def outer_class
-      class_names("generic-table--sort-header-outer",
-                  "generic-table--sort-header-outer_no-highlighting" => !@highlight_on_hover,
-                  "generic-table--header_no-padding" => !@padded)
+      class_names("table-header-cell",
+                  "table-header-cell_no-highlighting" => !@highlight_on_hover,
+                  "table-header-cell_no-padding" => !@padded)
     end
 
-    def inner_class
-      class_names("generic-table--sort-header",
+    def content_class
+      class_names("table-header-cell--content",
                   "sort #{order}" => order,
-                  "generic-table--header_centered generic-table--header_no-min-width" => @icon_only)
+                  "table-header-cell--content_icon-only" => @icon_only)
     end
   end
 end

@@ -1,6 +1,6 @@
 <%= content_tag(:th, **th_arguments) do %>
   <%= content_tag(outer_tag, **outer_arguments) do %>
-    <div class="<%= inner_class %>">
+    <div class="<%= content_class %>">
       <% if content? %>
         <%= content %>
       <% else %>

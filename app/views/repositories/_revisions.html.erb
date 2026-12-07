@@ -61,20 +61,12 @@ See COPYRIGHT and LICENSE files for more details.
             <% end %>
             <th>
               <div class="generic-table--empty-header">
-                <div class="generic-table--header">
-                  <span>
-                    <%= t(:description_compare_changeset_from) %>
-                  </span>
-                </div>
+                <span class="sr-only"><%= t(:description_compare_changeset_from) %></span>
               </div>
             </th>
             <th>
               <div class="generic-table--empty-header">
-                <div class="generic-table--header">
-                  <span>
-                    <%= t(:description_compare_changeset_to) %>
-                  </span>
-                </div>
+                <span class="sr-only"><%= t(:description_compare_changeset_to) %></span>
               </div>
             </th>
             <%= render OpPrimer::TableHeaderCellComponent.new(caption: t(:label_date)) %>

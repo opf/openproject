@@ -173,7 +173,7 @@ describe('SortHeaderDirective', () => {
     it('repaints the baseline warning when baseline mode changes', async () => {
       const { mounted, host } = mount(updatedAt);
       const baseline = mounted.debugElement.injector.get(WorkPackageViewBaselineService);
-      const warning = () => host.querySelector('.generic-table--sort-header--error-indicator');
+      const warning = () => host.querySelector('.table-header-cell--error-indicator');
       expect(warning()).toBeNull();
 
       baseline.update(['2026-10-01']);
