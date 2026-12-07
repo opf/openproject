@@ -29,6 +29,7 @@
 
 class SemanticIndex < ApplicationRecord
   MAX_BATCH_SIZE = 1000
+  SLOTS = (1..5)
 
   belongs_to :llm_model
   has_many :llm_feature_bindings, dependent: :nullify
@@ -43,6 +44,12 @@ class SemanticIndex < ApplicationRecord
   validates :context_token_length, numericality: { only_integer: true, greater_than: 0 }
   validates :batch_size,
             numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: MAX_BATCH_SIZE }
+  validates :slot, inclusion: { in: SLOTS }, uniqueness: true, allow_nil: true
+  validate :slot_assigned
+
+  def self.free_slot = (SLOTS.to_a - pluck(:slot)).first
+
+  def self.limit_reached? = free_slot.nil?
 
   def self.semantic_search_binding
     semantic_search_bindings.first_or_initialize
@@ -115,4 +122,8 @@ class SemanticIndex < ApplicationRecord
   end
 
   def index_job_pending? = index_jobs.exists?(finished_at: nil)
+
+  def slot_assigned
+    errors.add(:base, :limit_reached, count: SLOTS.size) if slot.nil?
+  end
 end

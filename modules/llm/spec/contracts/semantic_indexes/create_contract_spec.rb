@@ -35,7 +35,7 @@ RSpec.describe SemanticIndexes::CreateContract do
   include_context "ModelContract shared context"
   include_context "with an embedding model offered"
 
-  let(:semantic_index) { build(:semantic_index) }
+  let(:semantic_index) { build(:semantic_index, :slot_assigned_by_system) }
   let(:contract) { described_class.new(semantic_index, current_user) }
 
   it_behaves_like "contract is valid for active admins and invalid for regular users"
@@ -63,6 +63,17 @@ RSpec.describe SemanticIndexes::CreateContract do
     it "is valid and keeps the value" do
       expect(contract.validate).to be(true)
       expect(semantic_index.automatic_updates).to be(false)
+    end
+  end
+
+  context "with a slot set by the user" do
+    let(:current_user) { build_stubbed(:admin) }
+
+    before { semantic_index.slot = 2 }
+
+    it "is invalid" do
+      expect(contract.validate).to be(false)
+      expect(contract.errors.details[:slot]).to include(error: :error_readonly)
     end
   end
 end
