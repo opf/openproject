@@ -36,7 +36,7 @@ Jira and OpenProject use different permission models, so there is no one-to-one 
 ### Users
 
 - **Only involved users are imported.** A Jira user is imported if they appear in an imported issue, for example as creator, reporter, assignee, watcher, author of a comment, attachment or worklog, in the change history, or as an @mention. The migrator does not import your whole Jira user directory, and users who hold a project role but never appear in an imported issue are not imported.
-- **Existing accounts are reused.** A Jira user is matched to an existing OpenProject user by email address. If no account matches, a new local account is created.
+- **Existing accounts are reused.** A Jira user is matched to an existing OpenProject user by email address. Users are not matched by login, even if Jira and OpenProject use the same usernames. If no account matches, a new local account is created.
 - **New accounts are locked until you approve the import.** On approval, only accounts that are active in Jira are unlocked. Users who are disabled in Jira stay locked, so they keep their name on their work but don't count towards your Enterprise license. Reused accounts are never changed.
 - **Users that Jira cannot return** (for example accounts deleted from Jira) are replaced by OpenProject's **Deleted user** in the imported data.
 - **Passwords are not migrated.** New accounts get a random password and need a password reset or invitation after the import.
@@ -80,12 +80,14 @@ If OpenProject authenticates users against LDAP:
 - **Accounts created by the migrator are local accounts.** They are not linked to your LDAP connection and can't log in through LDAP. If a Jira username equals an LDAP login, the migrated account takes that login, and the person's LDAP login fails until an administrator fixes the account. See the [Post-Migration checklist](../post-migration-checklist/).
 - **Accounts that already exist in OpenProject are reused**, matched by email address. If LDAP users exist in OpenProject before the import, for example through [LDAP group synchronization](../../../system-admin-guide/authentication/ldap-connections/ldap-group-synchronization/) with user creation enabled, the migrator links the Jira data to them instead of creating local accounts. Users who are only created on their first LDAP login don't exist yet at the time of the import.
 
+The same applies to single sign-on (OpenID Connect or SAML): if accounts are only created on a user's first login, users who haven't logged in yet don't exist at the time of the import. The migrator then creates a local account for them, which isn't linked to your identity provider. Provision these users in advance, for example through LDAP group synchronization or SCIM.
+
 If you use [LDAP group synchronization](../../../system-admin-guide/authentication/ldap-connections/ldap-group-synchronization/):
 
 - **Group names are unique.** OpenProject doesn't allow two groups with the same name. A synchronization filter that finds an LDAP group takes over an existing OpenProject group with that name, including a group created by the migrator, instead of creating a second one. A manually configured synchronized group can be linked to any existing group.
 - **The synchronization only removes members it added itself.** Users that the migrator added to a synchronized group stay in it, even if they are not in the LDAP group, until they are removed manually.
 - **The synchronization matches users by login.** An account created by the migrator only counts as the same person if its login equals the LDAP login. Accounts whose login was changed during the import to resolve a collision (for example `name+JIRAKEY`) are not recognized.
-- **Nested LDAP groups are not supported** by the LDAP group synchronization. Synchronized groups only contain direct members.
+- **Nested LDAP groups are not supported** by the LDAP group synchronization. Synchronized groups only contain direct members. Support is requested in [OP-7450](https://community.openproject.org/projects/OP/work_packages/OP-7450).
 
 ### Users and groups from SCIM in OpenProject
 
