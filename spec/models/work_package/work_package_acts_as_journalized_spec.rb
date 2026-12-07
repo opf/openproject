@@ -1125,7 +1125,7 @@ RSpec.describe WorkPackage do
                          "type" => "The good cause",
                          "some_reference" => 42
                        },
-                       expect_new_journal: false
+                       expect_new_journal: true
     end
 
     context "on adding a different cause within aggregation time" do
@@ -1312,7 +1312,7 @@ RSpec.describe WorkPackage do
                          "type" => "The good cause",
                          "some_reference" => 42
                        },
-                       expect_new_journal: false
+                       expect_new_journal: true
     end
 
     context "on mixed journal cause, notes and attribute adding within aggregation time as a different user" do

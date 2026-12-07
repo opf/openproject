@@ -595,6 +595,36 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
           expect(work_package.reload.journals.last.cause).to eq("type" => "work_package_parent_deleted")
         end
       end
+
+      context "with the status changed afterwards in a separate update within the aggregation time" do
+        let(:status_update) do
+          described_class
+            .new(user:, model: work_package.reload)
+            .call(status: closed_status, send_notifications: false)
+        end
+
+        before do
+          create(:workflow, type: other_type, role:, old_status: default_status, new_status: closed_status)
+        end
+
+        it "keeps the type change and its cause in a journal of its own" do
+          expect(subject).to be_success
+          expect(status_update).to be_success
+
+          type_change_journal, status_change_journal = work_package.reload.journals.last(2)
+
+          expect(type_change_journal.cause)
+            .to eq("type" => "type_changed", "old_type_id" => type.id, "new_type_id" => other_type.id)
+          expect(type_change_journal.details)
+            .to include("type_id" => [type.id, other_type.id],
+                        "status_id" => [non_default_status.id, default_status.id])
+
+          expect(status_change_journal.cause).to be_empty
+          expect(status_change_journal.details)
+            .to include("status_id" => [default_status.id, closed_status.id])
+          expect(status_change_journal.details).not_to include("type_id")
+        end
+      end
     end
   end
 
