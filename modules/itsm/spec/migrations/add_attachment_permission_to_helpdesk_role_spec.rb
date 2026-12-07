@@ -28,7 +28,7 @@
 #++
 
 require "spec_helper"
-require Rails.root.join("modules/itsm/db/migrate/20261124100000_add_attachment_permission_to_helpdesk_role")
+require Rails.root.join("modules/itsm/db/migrate/20261207100000_add_attachment_permission_to_helpdesk_role")
 
 RSpec.describe AddAttachmentPermissionToHelpdeskRole, type: :model do
   subject(:migrate) { ActiveRecord::Migration.suppress_messages { described_class.migrate(direction) } }
