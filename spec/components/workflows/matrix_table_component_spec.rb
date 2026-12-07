@@ -91,7 +91,8 @@ RSpec.describe Workflows::MatrixTableComponent, type: :component do
     end
 
     it "says why on hover or keyboard focus" do
-      tooltip = rendered_component.css("tool-tip").find { it.text.strip == "Workflow’s default status transition is always on." }
+      text = "New work packages start in this status. It is always part of the workflow."
+      tooltip = rendered_component.css("tool-tip").find { it.text.strip == text }
       anchor = rendered_component.at_css("##{tooltip['for']}")
 
       expect(anchor["tabindex"]).to eq("0")
