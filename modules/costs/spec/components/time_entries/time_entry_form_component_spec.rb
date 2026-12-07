@@ -92,6 +92,70 @@ RSpec.describe TimeEntries::TimeEntryFormComponent, type: :component do
     end
   end
 
+  describe "reducing remaining work" do
+    let(:logged_time_reduces_remaining_work) { "ask" }
+    let(:time_entry_reduces_remaining_work_by_default) { true }
+    let(:project) do
+      build_stubbed(:project, logged_time_reduces_remaining_work:, time_entry_reduces_remaining_work_by_default:)
+    end
+    let(:checkbox_label) { TimeEntry.human_attribute_name(:reduce_remaining_work) }
+
+    it "preselects the project default for a new time entry" do
+      expect(rendered_component).to have_checked_field(checkbox_label)
+    end
+
+    context "when time entries do not reduce remaining work by default" do
+      let(:time_entry_reduces_remaining_work_by_default) { false }
+
+      it "leaves the checkbox unchecked for a new time entry" do
+        expect(rendered_component).to have_unchecked_field(checkbox_label)
+      end
+    end
+
+    context "when editing a time entry that reduces remaining work" do
+      let(:time_entry) do
+        build_stubbed(:time_entry, entity: work_package, project:, remaining_work_reduction_in_minutes: 60)
+      end
+      let(:time_entry_reduces_remaining_work_by_default) { false }
+
+      it "checks the checkbox" do
+        expect(rendered_component).to have_checked_field(checkbox_label)
+      end
+    end
+
+    context "when editing a time entry that does not reduce remaining work" do
+      let(:time_entry) do
+        build_stubbed(:time_entry, entity: work_package, project:, remaining_work_reduction_in_minutes: nil)
+      end
+
+      it "leaves the checkbox unchecked" do
+        expect(rendered_component).to have_unchecked_field(checkbox_label)
+      end
+    end
+
+    context "when the user explicitly chose not to reduce remaining work" do
+      before { time_entry.reduce_remaining_work = false }
+
+      it "keeps the choice" do
+        expect(rendered_component).to have_unchecked_field(checkbox_label)
+      end
+    end
+
+    context "when logged time always reduces remaining work" do
+      let(:logged_time_reduces_remaining_work) { "always" }
+
+      it "does not show the checkbox" do
+        expect(rendered_component).to have_no_field(checkbox_label)
+      end
+    end
+
+    context "in status-based progress mode", with_settings: { work_package_done_ratio: "status" } do
+      it "does not show the checkbox" do
+        expect(rendered_component).to have_no_field(checkbox_label)
+      end
+    end
+  end
+
   context "when the time entry has no user", with_settings: { allow_tracking_start_and_end_times: true } do
     let(:time_entry) { build(:time_entry, :with_start_and_end_time, entity: work_package, project:, user: nil) }
 

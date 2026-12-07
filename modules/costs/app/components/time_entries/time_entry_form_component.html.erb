@@ -45,6 +45,9 @@ See COPYRIGHT and LICENSE files for more details.
                 TimeEntries::EntityForm.new(form, visible: show_work_package, limit_to_project_id: limit_to_project_id)
               )
             end
+            if show_remaining_work_choice?
+              body.with_row { render(TimeEntries::RemainingWorkForm.new(form)) }
+            end
             body.with_row { render(TimeEntries::ActivityForm.new(form)) }
             body.with_row { render(TimeEntries::CommentsForm.new(form)) }
             body.with_row { render(TimeEntries::CustomFieldsForm.new(form)) }
