@@ -26,7 +26,6 @@
 #++
 
 require "open_project/plugins"
-require_relative "patches/api/work_package_representer"
 
 module OpenProject::GithubIntegration
   class Engine < ::Rails::Engine
@@ -69,51 +68,10 @@ module OpenProject::GithubIntegration
                    {},
                    permissible_on: %i[work_package project])
       end
-
-      menu :work_package_split_view,
-           :github,
-           { tab: :github },
-           if: ->(project) {
-             User.current.allowed_in_project?(:show_github_content, project)
-           },
-           skip_permissions_check: true,
-           badge: ->(work_package:, **) {
-             work_package.github_pull_requests.count
-           },
-           before: :watchers,
-           caption: :project_module_github
-    end
-
-    extend_api_response(:v3, :work_packages, :work_package,
-                        &::OpenProject::GithubIntegration::Patches::API::WorkPackageRepresenter.extension)
-
-    add_api_path :github_pull_requests_by_work_package do |id|
-      "#{work_package(id)}/github_pull_requests"
-    end
-
-    add_api_path :github_user do |id|
-      "github_users/#{id}"
-    end
-
-    add_api_path :github_check_run do |id|
-      "github_check_run/#{id}"
-    end
-
-    add_api_endpoint "API::V3::WorkPackages::WorkPackagesAPI", :id do
-      mount ::API::V3::GithubPullRequests::GithubPullRequestsByWorkPackageAPI
-    end
-
-    add_api_endpoint "API::V3::Root" do
-      mount ::API::V3::GithubPullRequests::GithubPullRequestsAPI
     end
 
     add_cron_jobs do
-      jobs = {
-        "Cron::ClearOldPullRequestsJob": {
-          cron: "25 1 * * *", # runs at 1:25 nightly
-          class: ::Cron::ClearOldPullRequestsJob.name
-        }
-      }
+      jobs = {}
 
       # Enabling the feature flag at runtime won't enable
       # the cron job. So if you want this feature, enable it
