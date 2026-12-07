@@ -1,8 +1,3 @@
-// Tables adjust their header cells by setting these properties on an ancestor:
-//   --table-header-cell-block-size
-//   --table-header-cell-padding-inline-start
-//   --table-header-cell-padding-inline-end
-//   --table-header-cell-content-max-inline-size
 .table-header-cell,
 .table-header-cell--action
   block-size: var(--table-header-cell-block-size, var(--generic-table--header-height))
@@ -41,9 +36,6 @@ a.table-header-cell:hover,
   &_icon-only
     min-inline-size: initial
     justify-content: center
-
-th.-max
-  --table-header-cell-content-max-inline-size: none
 
 .table-header-cell--sort-indicator
   flex: 0 0 auto
