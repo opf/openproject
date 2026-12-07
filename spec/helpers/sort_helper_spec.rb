@@ -151,6 +151,8 @@ RSpec.describe SortHelper do
       expect(header["aria-sort"]).to be_nil
       expect(link["href"]).to eq("/work_packages?sort=sort_criteria_params")
       expect(link["title"]).to eq('Sort by "Id"')
+      expect(link["rel"]).to eq("nofollow")
+      expect(link["target"]).to eq("_top")
       expect(link.text.strip).to eq("Id")
     end
 

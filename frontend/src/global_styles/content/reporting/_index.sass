@@ -15,6 +15,9 @@
 .tablesorter-header
   cursor: pointer
 
+  &:hover > .table-header-cell
+    background: var(--bgColor-muted)
+
 .tablesorter-headerDesc .table-header-cell--content
   &:after
     @include sort-icons

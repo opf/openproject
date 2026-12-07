@@ -40,6 +40,7 @@ $table-timeline--compact-row-height: 28px
 
   // Align with section header
   .wp-table--table-header:first-child .table-header-cell,
+  .wp-table--table-header:first-child .table-header-cell--action,
   .wp-table--cell-td:first-child .inline-edit--display-field,
   .wp-inline-create--add-link i:before
     padding-left: 0
@@ -78,7 +79,8 @@ $table-timeline--compact-row-height: 28px
         background-color: var(--codeMirror-selection-bgColor)
 
     thead,
-    .table-header-cell
+    .table-header-cell,
+    .table-header-cell--action
       line-height: $table-timeline--compact-row-height
       height: $table-timeline--compact-row-height
       border-bottom: none
