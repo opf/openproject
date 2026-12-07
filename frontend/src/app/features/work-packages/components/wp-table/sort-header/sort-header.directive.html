@@ -22,7 +22,7 @@
                 [description]="headerColumn().name === columnName() ? undefined : headerColumn().name"
                 [tooltipWhenTruncated]="headerColumn().name === columnName() ? '' : undefined">
                 <op-icon icon-classes="icon-context icon-relations relations-header--icon" />
-                <span class="wp-table--column-menu-name" [class.sort]="directionClass() !== ''" [class.asc]="directionClass() === 'asc'" [class.desc]="directionClass() === 'desc'">{{ columnName() }}</span>
+                <span class="wp-table--column-menu-name">{{ columnName() }}</span>
                 <ng-container [opOcticonOutlet]="sortIcon()" iconClass="wp-table--column-sort-indicator" />
                 <svg triangle-down-icon size="small" class="wp-table--column-menu-indicator"></svg>
               </button>
@@ -36,7 +36,7 @@
                 @if (showHierarchyGlyph()) {
                   <svg op-hierarchy-icon size="small" class="wp-table--column-menu-glyph"></svg>
                 }
-                <span class="wp-table--column-menu-name" [class.sort]="directionClass() !== ''" [class.asc]="directionClass() === 'asc'" [class.desc]="directionClass() === 'desc'">{{ headerColumn().name }}</span>
+                <span class="wp-table--column-menu-name">{{ headerColumn().name }}</span>
                 <ng-container [opOcticonOutlet]="sortIcon()" iconClass="wp-table--column-sort-indicator" />
                 <svg triangle-down-icon size="small" class="wp-table--column-menu-indicator"></svg>
               </button>
@@ -52,8 +52,7 @@
             <svg op-hierarchy-icon size="small" class="wp-table--column-menu-glyph"></svg>
           }
           <span class="wp-table--column-menu-name"
-            [attr.lang]="locale()"
-            [class.sort]="directionClass() !== ''" [class.asc]="directionClass() === 'asc'" [class.desc]="directionClass() === 'desc'">{{ headerColumn().name }}</span>
+            [attr.lang]="locale()">{{ headerColumn().name }}</span>
           <ng-container [opOcticonOutlet]="sortIcon()" iconClass="wp-table--column-sort-indicator" />
         }
         @if (baselineIncompatible()) {

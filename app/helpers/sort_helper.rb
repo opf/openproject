@@ -296,7 +296,7 @@ module SortHelper
   #   Generates (for the users controller and if the table is sorted by the column)
   #     <th aria-label="Id" aria-sort="ascending" title="Ascending sorted by &quot;Id&quot;">
   #       <a class="table-header-cell" href="/users?sort=id:desc%3Adesc">
-  #         <div class="table-header-cell--content sort asc">
+  #         <div class="table-header-cell--content">
   #           Id <svg class="octicon octicon-sort-asc table-header-cell--sort-indicator">…</svg>
   #         </div>
   #       </a>

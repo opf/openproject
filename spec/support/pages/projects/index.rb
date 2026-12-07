@@ -455,7 +455,8 @@ module Pages
       def expect_sort_order_via_table_header(column_name, direction:)
         raise ArgumentError, "direction should be :asc or :desc" unless %i[asc desc].include?(direction)
 
-        find(".table-header-cell--content .#{direction} .Button-label", text: column_name.upcase)
+        expect(page).to have_selector(:columnheader, text: column_name.upcase,
+                                                     aria: { sort: direction == :asc ? "ascending" : "descending" })
       end
 
       def set_page_size(size)
