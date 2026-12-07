@@ -112,13 +112,20 @@ module Projects
       {}
     end
 
-    def href_only_when_not_sort_lft
-      unless sorted_by_lft?
-        projects_path(
+    def hierarchy_header_arguments
+      arguments = { id: "project-table--hierarchy-header", caption: t(:label_project_hierarchy), icon: :"op-hierarchy" }
+      return arguments.merge(order: :asc) if sorted_by_lft?
+
+      arguments.merge(
+        href: projects_path(
           sortBy: JSON.dump([%w[lft asc]]),
           **helpers.projects_query_params.slice(*helpers.projects_query_param_names_for_sort)
-        )
-      end
+        ),
+        link_arguments: {
+          title: t(:label_sort_by, value: %("#{t(:label_project_hierarchy)}")),
+          data: { turbo_stream: true }
+        }
+      )
     end
 
     def order_options(select, turbo: false)

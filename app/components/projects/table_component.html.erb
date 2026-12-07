@@ -48,17 +48,7 @@ See COPYRIGHT and LICENSE files for more details.
               <tr>
                 <% columns.each do |column| %>
                   <% if column.attribute == :hierarchy %>
-                    <%= render OpPrimer::TableHeaderCellComponent.new(
-                          id: "project-table--hierarchy-header",
-                          caption: t(:label_project_hierarchy),
-                          icon: :"op-hierarchy",
-                          href: href_only_when_not_sort_lft,
-                          order: (:asc if sorted_by_lft?),
-                          link_arguments: {
-                            title: t(:label_sort_by, value: %("#{t(:label_project_hierarchy)}")),
-                            data: { turbo_stream: true }
-                          }
-                        ) %>
+                    <%= render OpPrimer::TableHeaderCellComponent.new(**hierarchy_header_arguments) %>
                   <% else %>
                     <% if use_quick_action_table_headers? %>
                       <%= quick_action_table_header column, order_options(column, turbo: true) %>

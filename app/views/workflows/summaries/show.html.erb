@@ -44,7 +44,7 @@ See COPYRIGHT and LICENSE files for more details.
             <tr>
               <th><div class="generic-table--empty-header"></div></th>
               <% @roles.each do |role| %>
-                <%= render OpPrimer::TableHeaderCellComponent.new("aria-label": role.name) do %>
+                <%= render OpPrimer::TableHeaderCellComponent.new(caption: role.name) do %>
                   <%= content_tag(role.builtin? ? "em" : "span", h(role.name)) %>
                 <% end %>
               <% end %>
