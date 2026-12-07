@@ -43,9 +43,6 @@ RSpec.describe InferenceProviders::UpdateContract, :check_errors_i18n, :llm_serv
 
   it_behaves_like "contract is valid for active admins and invalid for regular users"
 
-  # Without the changed-attributes guard every unrelated save -- and every form
-  # render that builds a model through SetAttributesService -- would fire an
-  # outbound request at the LLM server.
   context "with a new title" do
     before { provider.title = "Renamed" }
 
