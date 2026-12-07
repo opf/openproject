@@ -279,19 +279,6 @@ RSpec.describe SortHelper do
       end
     end
 
-    context "with the favorited column" do
-      let(:id_column) { Queries::Projects::Selects::Favorited.new(:favorited) }
-      let(:options) { { param: :json, sortable: true, caption: "Favorite" } }
-
-      it "renders an icon only header" do
-        html = Nokogiri::HTML(output)
-
-        expect(html).to have_css(
-          "th > .table-header-cell--content.table-header-cell--content_no-padding.table-header-cell--content_icon-only"
-        )
-      end
-    end
-
     it "does not render an icon by default" do
       expect(action_menu.at_css(".generic-table--action-menu-button .Button-leadingVisual")).to be_blank
     end

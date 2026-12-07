@@ -347,7 +347,7 @@ module SortHelper
   end
 
   def header_cell_arguments(column, caption, th_options)
-    { caption:, order: order_string(column), icon_only: column == :favorited, **th_options }
+    { caption:, order: order_string(column), **th_options }
   end
 
   def sort_key(key)
