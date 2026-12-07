@@ -145,6 +145,16 @@ RSpec.describe MeetingAgendaItems::DropService do
       end
     end
 
+    context "when the item fails its validations on the move" do
+      before { meeting_agenda_item.update_column(:duration_in_minutes, 2000) }
+
+      it "fails with each validation message once and leaves the item in place", :aggregate_failures do
+        expect(service_call).to be_failure
+        expect(service_call.message).to eq("Duration must be less than or equal to 1440.")
+        expect(meeting_agenda_item.reload.meeting_section).to eq(section_one)
+      end
+    end
+
     context "when the anchor is the item itself" do
       let(:list_id) { section_one.id }
       let(:prev_id) { meeting_agenda_item.id }

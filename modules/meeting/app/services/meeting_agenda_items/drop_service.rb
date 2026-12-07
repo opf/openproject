@@ -85,7 +85,7 @@ module MeetingAgendaItems
                                       current_section: target_section,
                                       old_section: @old_section })
     rescue ActiveRecord::RecordInvalid => e
-      failure(e.record.errors.full_messages.to_sentence)
+      ServiceResult.failure(result: @meeting_agenda_item, errors: e.record.errors)
     end
 
     def move_under_lock
