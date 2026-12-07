@@ -43,6 +43,6 @@ RSpec.describe OpPrimer::TableHeaderCellComponentPreview, :component_preview, :j
       })()
     JS
 
-    expect(element_in_padding).to eq("generic-table--sort-header-outer")
+    expect(element_in_padding).to eq("table-header-cell")
   end
 end

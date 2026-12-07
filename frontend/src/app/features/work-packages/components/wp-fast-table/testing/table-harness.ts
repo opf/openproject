@@ -802,8 +802,8 @@ function fillProductionMarkup(wrapper:HTMLElement, query:QueryResource, configur
   const columns = query.columns as unknown as { id:string, name:string, sortable?:boolean }[];
   const headerCells = columns.map(({ id, name, sortable }) => `
     <th class="wp-table--table-header${navigable}">
-      <div class="generic-table--sort-header-outer">
-        <span class="generic-table--sort-header"><button type="button" id="${id}" class="wp-table--column-menu-button"${tabindex}${sortable === false ? ' data-sortable="false"' : ''}>${name}</button></span>
+      <div class="table-header-cell">
+        <span class="table-header-cell--content"><button type="button" id="${id}" class="wp-table--column-menu-button"${tabindex}${sortable === false ? ' data-sortable="false"' : ''}>${name}</button></span>
       </div>
     </th>`).join('');
   const hasConfigurationCell = configuration.columnMenuEnabled || configuration.actionsColumnEnabled;

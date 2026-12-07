@@ -40,7 +40,7 @@ module OpPrimer
       end
 
       def call
-        render Primer::Beta::Octicon.new(icon: :"sort-#{@order}", size: :small, classes: "generic-table--sort-indicator")
+        render Primer::Beta::Octicon.new(icon: :"sort-#{@order}", size: :small, classes: "table-header-cell--sort-indicator")
       end
     end
   end

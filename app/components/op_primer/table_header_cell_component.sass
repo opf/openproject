@@ -1,11 +1,8 @@
-// The Angular work package table and time entries widget reuse these classes
-// without the component, so they must stay global.
-.generic-table--sort-header-outer
+.table-header-cell
   display: block
   line-height: var(--generic-table--header-height)
   height: var(--generic-table--header-height)
-  padding: 0 12px 0 6px
-  z-index: 1
+  padding-inline: 6px 12px
 
   &:hover
     background: var(--bgColor-muted)
@@ -13,32 +10,31 @@
   &_no-highlighting:hover
     background: initial
 
-  &.generic-table--header_no-padding
+  &_no-padding
     padding: 0
 
-.generic-table--sort-header
+.table-header-cell--content
   @include text-shortener
-  width: 100%
-  min-width: 40px
-  max-width: 300px
+
   display: flex
+  inline-size: 100%
+  min-inline-size: 40px
+  max-inline-size: 300px
 
-  &.generic-table--header_no-min-width
-    min-width: initial
-
-  &.generic-table--header_centered
+  &_icon-only
+    min-inline-size: initial
     justify-content: center
 
   th.-max &
-    max-width: none
+    max-inline-size: none
 
   & > a
-    flex: 1 1
-    width: 100%
-    font-weight: var(--base-text-weight-bold)
     @include text-shortener
 
-.generic-table--sort-indicator
+    flex: 1 1 100%
+    font-weight: var(--base-text-weight-bold)
+
+.table-header-cell--sort-indicator
   flex: 0 0 auto
   align-self: center
   margin-inline-start: var(--base-size-12)

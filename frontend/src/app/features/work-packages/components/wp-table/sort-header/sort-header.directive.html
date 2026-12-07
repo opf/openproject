@@ -1,10 +1,10 @@
-<div class="generic-table--sort-header-outer">
+<div class="table-header-cell">
   @switch (columnType()) {
     @case ('sort') {
       <span class="draggable-table--sort-header"></span>
     }
     @default {
-      <span class="generic-table--sort-header">
+      <span class="table-header-cell--content">
         @if (displayMenu()) {
           <op-action-menu align="end"
             [anchor]="headerCell"
@@ -57,7 +57,7 @@
           <ng-container [opOcticonOutlet]="sortIcon()" iconClass="wp-table--column-sort-indicator" />
         }
         @if (baselineIncompatible()) {
-          <span class="generic-table--sort-header--error-indicator" [attr.title]="text.baselineIncompatible">
+          <span class="table-header-cell--error-indicator" [attr.title]="text.baselineIncompatible">
             <svg alert-icon size="small"></svg>
           </span>
         }

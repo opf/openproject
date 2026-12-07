@@ -39,7 +39,7 @@ $table-timeline--compact-row-height: 28px
     height: 100%
 
   // Align with section header
-  .wp-table--table-header:first-child .generic-table--sort-header-outer,
+  .wp-table--table-header:first-child .table-header-cell,
   .wp-table--cell-td:first-child .inline-edit--display-field,
   .wp-inline-create--add-link i:before
     padding-left: 0
@@ -63,8 +63,7 @@ $table-timeline--compact-row-height: 28px
   .work-package-table--container
     overflow: visible
 
-    .generic-table--header,
-    .generic-table--sort-header
+    .table-header-cell--content
       font-size: 12px
 
   .work-packages-embedded-view--grid-view
@@ -79,7 +78,7 @@ $table-timeline--compact-row-height: 28px
         background-color: var(--codeMirror-selection-bgColor)
 
     thead,
-    .generic-table--sort-header-outer
+    .table-header-cell
       line-height: $table-timeline--compact-row-height
       height: $table-timeline--compact-row-height
       border-bottom: none
