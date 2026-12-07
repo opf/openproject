@@ -48,7 +48,7 @@ controller with a double underscore and the rest with single ones:
 
 | Event | Cancelable | Detail | Meaning |
 | --- | --- | --- | --- |
-| `sortable-lists:before-move` | yes | `items` (`type`, `id` pairs), `listType`, `listId`, `previousItemId` | dispatched on the root before a drag or menu move changes the DOM; `preventDefault()` abandons the move without a request |
+| `sortable-lists:before-move` | yes | `items` (`type`, `id` pairs), `listType`, `listId`, `previousItemId` | dispatched on the root before a drag or menu move changes the DOM, but not for one that leaves the items where they are; `preventDefault()` abandons the move without a request |
 
 ### `sortable-lists--list`
 

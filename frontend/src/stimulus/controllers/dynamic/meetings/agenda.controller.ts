@@ -36,6 +36,8 @@ const isCollapsible = (node:EventTarget|null):node is CollapsibleElement => node
 export default class AgendaController extends Controller<HTMLElement> {
   private readonly collapsedBeforeMorph = new WeakMap<Element, boolean>();
 
+  private discardConfirmed = false;
+
   // A move answers with a morph of the agenda and a redraw of the meeting
   // header, which close open editors anywhere on the meeting page.
   confirmMove(event:Event):void {
@@ -44,9 +46,18 @@ export default class AgendaController extends Controller<HTMLElement> {
     }
 
     if (window.confirm(I18n.t('js.text_are_you_sure_to_cancel'))) {
-      window.OpenProject.pageState = 'pristine';
+      this.discardConfirmed = true;
     } else {
       event.preventDefault();
+    }
+  }
+
+  // The server signals once a move's response has closed the open editors. A
+  // no-op or a failed request closes none, so the page stays edited until then.
+  resetAfterReconcile():void {
+    if (this.discardConfirmed) {
+      this.discardConfirmed = false;
+      window.OpenProject.pageState = 'pristine';
     }
   }
 

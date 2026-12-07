@@ -67,7 +67,7 @@ describe('Meetings agenda controller', () => {
   async function mountAgenda(rows:string, extra = '') {
     await ctx.mount(`
       <div data-controller="meetings--agenda"
-           data-action="sortable-lists:before-move->meetings--agenda#confirmMove turbo:before-morph-element->meetings--agenda#beforeMorph turbo:before-morph-attribute->meetings--agenda#keepMenuReady turbo:morph-element->meetings--agenda#afterMorph">
+           data-action="sortable-lists:before-move->meetings--agenda#confirmMove op-dispatched:meetings:agenda-reconciled@document->meetings--agenda#resetAfterReconcile turbo:before-morph-element->meetings--agenda#beforeMorph turbo:before-morph-attribute->meetings--agenda#keepMenuReady turbo:morph-element->meetings--agenda#afterMorph">
         <ul id="agenda-list">${rows}</ul>
         ${extra}
       </div>
@@ -136,13 +136,27 @@ describe('Meetings agenda controller', () => {
       expect(confirm).toHaveBeenCalledOnce();
     });
 
-    it('moves once the user discards unsaved input', async () => {
+    const reconcile = () => document.dispatchEvent(new CustomEvent('op-dispatched:meetings:agenda-reconciled'));
+
+    it('moves once the user discards unsaved input, and resets the page once the server reconciled', async () => {
       vi.spyOn(window, 'confirm').mockReturnValue(true);
       await mountAgenda(editRow('1'));
       window.OpenProject.pageState = 'edited';
 
       expect(requestMove().defaultPrevented).toBe(false);
+      expect(window.OpenProject.pageState).toBe('edited');
+
+      reconcile();
       expect(window.OpenProject.pageState).toBe('pristine');
+    });
+
+    it('keeps the page edited when a reconciliation follows no confirmed discard', async () => {
+      await mountAgenda(editRow('1'));
+      window.OpenProject.pageState = 'edited';
+
+      reconcile();
+
+      expect(window.OpenProject.pageState).toBe('edited');
     });
   });
 

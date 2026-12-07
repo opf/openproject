@@ -33,6 +33,7 @@ module Meetings
     include OpPrimer::ComponentHelpers
 
     AGENDA_ID = "meetings-show-component-agenda"
+    AGENDA_RECONCILED_EVENT = "op-dispatched:meetings:agenda-reconciled"
 
     def initialize(meeting:, state: :show)
       super
@@ -57,7 +58,8 @@ module Meetings
         action: "sortable-lists:before-move->meetings--agenda#confirmMove " \
                 "turbo:before-morph-element->meetings--agenda#beforeMorph " \
                 "turbo:before-morph-attribute->meetings--agenda#keepMenuReady " \
-                "turbo:morph-element->meetings--agenda#afterMorph",
+                "turbo:morph-element->meetings--agenda#afterMorph " \
+                "#{AGENDA_RECONCILED_EVENT}@document->meetings--agenda#resetAfterReconcile",
         sortable_lists_move_url_templates_value: move_url_templates.to_json,
         sortable_lists_sortable_lists__list_outlet: "##{AGENDA_ID} [data-controller~='sortable-lists--list']",
         sortable_lists_sortable_lists__item_outlet: "##{AGENDA_ID} [data-controller~='sortable-lists--item']"

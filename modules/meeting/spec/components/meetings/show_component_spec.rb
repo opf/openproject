@@ -50,7 +50,8 @@ RSpec.describe Meetings::ShowComponent, type: :component do
       "sortable-lists:before-move->meetings--agenda#confirmMove",
       "turbo:before-morph-element->meetings--agenda#beforeMorph",
       "turbo:before-morph-attribute->meetings--agenda#keepMenuReady",
-      "turbo:morph-element->meetings--agenda#afterMorph"
+      "turbo:morph-element->meetings--agenda#afterMorph",
+      "op-dispatched:meetings:agenda-reconciled@document->meetings--agenda#resetAfterReconcile"
     )
     expect(root["data-sortable-lists-sortable-lists--list-outlet"])
       .to eq("#meetings-show-component-agenda [data-controller~='sortable-lists--list']")

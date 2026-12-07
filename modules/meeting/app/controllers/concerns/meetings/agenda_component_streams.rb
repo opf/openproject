@@ -499,6 +499,7 @@ module Meetings
         update_new_button_via_turbo_stream(meeting:)
         update_header_component_via_turbo_stream(meeting:)
         update_sidebar_details_component_via_turbo_stream(meeting:)
+        dispatch_event_via_turbo_stream(Meetings::ShowComponent::AGENDA_RECONCILED_EVENT)
       end
 
       def respond_with_refused_move(message, meeting: @meeting)

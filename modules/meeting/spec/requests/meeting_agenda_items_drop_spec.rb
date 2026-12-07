@@ -76,7 +76,8 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
     expect(response.body).to include(
       '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
       '<turbo-stream action="update" target="meeting-sections-backlogs-container-component" method="morph">',
-      '<turbo-stream action="update" target="meeting-agenda-items-new-button-component">'
+      '<turbo-stream action="update" target="meeting-agenda-items-new-button-component">',
+      'event-name="op-dispatched:meetings:agenda-reconciled"'
     )
     expect(response.body.index("meeting-agenda-item-#{third_item.id}"))
       .to be < response.body.index("meeting-agenda-item-#{first_item.id}")
@@ -93,7 +94,8 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
       I18n.t(:error_invalid_list_move_anchor),
       '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
       '<turbo-stream action="update" target="meeting-sections-backlogs-container-component" method="morph">',
-      '<turbo-stream action="update" target="meeting-agenda-items-new-button-component">'
+      '<turbo-stream action="update" target="meeting-agenda-items-new-button-component">',
+      'event-name="op-dispatched:meetings:agenda-reconciled"'
     )
     expect(item_ids(section_one)).to eq([first_item.id, second_item.id])
   end
