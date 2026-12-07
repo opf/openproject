@@ -32,7 +32,7 @@ module Exports::PDF::Components::Gantt
     TEXT_AREA_MAX_RATIO = 0.8
     MIN_COLUMN_WIDTH = 30.0
     PADDING_H = 3.0
-    # Prawn's line wrapping needs a little room beyond the measured width, or exact fits wrap
+    # Prawn's line wrapping needs a little room beyond the measured width, as it wraps exact fits
     MEASURE_SLACK = 1.0
     CELL_FONT_SIZE = 8
     HEADER_FONT_SIZE = 9
