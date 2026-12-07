@@ -143,6 +143,79 @@ RSpec.describe WorkPackages::JournalTimeline do
     end
   end
 
+  describe "#transitions" do
+    subject(:transitions) do
+      described_class.new(filters, ticks:, user:)
+                     .transitions(created: {}, resolved: { status_id: closed.id })
+                     .pluck(:at, :created, :resolved)
+    end
+
+    shared_let(:project) { create(:project) }
+    shared_let(:other_project) { create(:project) }
+    shared_let(:open) { create(:status) }
+    shared_let(:closed) { create(:closed_status) }
+
+    let(:filters) { Journal::WorkPackageJournal.where(project_id: project.id) }
+
+    it "reports a work package joining the set" do
+      create(:work_package, project:, journals: { tuesday - 1.hour => { status_id: open.id } })
+
+      expect(transitions).to eq [[tuesday - 1.hour, 1, 0]]
+    end
+
+    it "reports one leaving it, by the journal that ended" do
+      create(:work_package, project:, journals: { sunday => {}, tuesday - 1.hour => { project_id: other_project.id } })
+
+      expect(transitions).to eq [[tuesday - 1.hour, -1, 0]]
+    end
+
+    it "reports each condition by its own count" do
+      create(:work_package, project:, journals: { sunday => { status_id: open.id },
+                                                  tuesday - 1.hour => { status_id: closed.id },
+                                                  wednesday - 1.hour => { status_id: open.id } })
+
+      expect(transitions).to contain_exactly([tuesday - 1.hour, 0, 1], [wednesday - 1.hour, 0, -1])
+    end
+
+    it "reports no change for an edit that leaves the work package matching" do
+      create(:work_package, project:, journals: { sunday => { story_points: 3 }, tuesday - 1.hour => { story_points: 8 } })
+
+      expect(transitions).to be_empty
+    end
+
+    it "says nothing of a work package that spans the whole interval" do
+      create(:work_package, project:, journals: { sunday - 90.days => {} })
+
+      expect(transitions).to be_empty
+    end
+
+    it "leaves out what the user may not see" do
+      create(:work_package, project:, journals: { tuesday - 1.hour => {} })
+
+      expect(described_class.new(filters, ticks:, user: create(:user)).transitions(created: {})).to be_empty
+    end
+
+    it "leaves out changes outside the interval the ticks span" do
+      create(:work_package, project:, journals: { wednesday + 1.day => {} })
+
+      expect(transitions).to be_empty
+    end
+
+    # The interval opens on the first tick, whose count is the baseline the rest is read
+    # against, so a journal that began there was already part of it.
+    it "leaves out a change falling on the first tick" do
+      create(:work_package, project:, journals: { monday => {} })
+
+      expect(transitions).to be_empty
+    end
+
+    context "without any ticks" do
+      let(:ticks) { [] }
+
+      it { is_expected.to be_empty }
+    end
+  end
+
   describe "filters" do
     shared_let(:project) { create(:project) }
     shared_let(:other_project) { create(:project) }

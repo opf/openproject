@@ -29,8 +29,9 @@
 #++
 
 # A set of work package journals measured over a ChartWindow's ticks, as the ChartPoints a chart
-# draws. What is measured is the caller's: +counts+ for how many there were, +sums+ for what they
-# held, +estimates+ for whichever of the two the project's estimation unit asks for.
+# draws. What is measured is the caller's: +counts+ for how many there were, +net_counts+ for how
+# far their number moved, +sums+ for what they held, +estimates+ for whichever of counts and sums
+# the project's estimation unit asks for.
 #
 # Every tick gets a point. A tick the query returned nothing for measured zero rather than
 # nothing at all, which is what keeps a series dense enough for the chart to step between its
@@ -46,11 +47,27 @@ module Sprints
     end
 
     def counts(journals)
-      points(timeline(journals).group(:tick).count)
+      points(timeline(journals).relation.group(:tick).count)
+    end
+
+    # Per named condition, how far the number of work packages matching it moved since the
+    # window opened, as a running total of the ones that joined and left. Every series starts at
+    # zero: the count the window opened with is the baseline it is read against.
+    #
+    #     net_counts(journals, created: {}, resolved: { status_id: closed_ids })
+    #     # => { created: [ChartPoint, ...], resolved: [ChartPoint, ...] }
+    def net_counts(journals, **conditions)
+      deltas = deltas_per_tick(journals, conditions)
+
+      conditions.keys.index_with do |name|
+        moved = 0.0
+
+        ticks.map { ChartPoint.new(at: it, value: moved += deltas[[name, it]]) }
+      end
     end
 
     def sums(journals, column)
-      points(timeline(journals).group(:tick).sum(column))
+      points(timeline(journals).relation.group(:tick).sum(column))
     end
 
     def estimates(journals, project)
@@ -77,8 +94,21 @@ module Sprints
       ticks.map { ChartPoint.new(at: it, value: (measured[it.to_i] || 0).to_f) }
     end
 
+    # A change is reported by the tick closing the stretch it happened in: the first one at or
+    # after it.
+    def deltas_per_tick(journals, conditions)
+      names = conditions.keys
+
+      timeline(journals).transitions(**conditions).pluck(:at, *names)
+        .each_with_object(Hash.new(0.0)) do |(at, *deltas), sums|
+          tick = ticks.bsearch { it >= at }
+
+          names.zip(deltas).each { |name, delta| sums[[name, tick]] += delta }
+        end
+    end
+
     def timeline(journals)
-      WorkPackages::JournalTimeline.new(journals, ticks:, user:).relation
+      WorkPackages::JournalTimeline.new(journals, ticks:, user:)
     end
   end
 end

@@ -65,11 +65,78 @@ class WorkPackages::JournalTimeline
     from(ticked_journals)
   end
 
+  # How the number of work packages matching each of the named +conditions+ moved over the
+  # interval the ticks span, without sampling any tick: one row per instant at which any of them
+  # changed, carrying +at+ and, per name, by how much. An empty condition stands for every
+  # work package the journals hold.
+  #
+  #     timeline.transitions(created: {}, resolved: { status_id: closed_ids })
+  #       .pluck(:at, :created, :resolved)  # => [[Time, 1, 0], [Time, 0, 1], ...]
+  #
+  # Consecutive journals of a work package matching the same condition are merged first, so an
+  # edit that leaves it matching is no change. What is left out is how many matched when the
+  # interval opened, which is why these say how far a count moved rather than what it stood at.
+  def transitions(**conditions)
+    return Entry.unscoped.none if ticks.empty? || conditions.empty?
+
+    Entry.unscoped.from(Arel.sql("(#{transitions_sql(conditions)}) #{Entry.table_name}"))
+  end
+
   private
 
   def journal_class = Journal::WorkPackageJournal
 
   def from(scope) = Entry.unscoped.from(Arel.sql("(#{scope.to_sql}) #{Entry.table_name}"))
+
+  def transitions_sql(conditions)
+    names = conditions.keys.map { connection.quote_column_name(it) }
+
+    <<~SQL.squish
+      WITH periods AS (#{periods_sql(conditions.values, names)}),
+           changes AS (#{changes_sql(names)})
+      SELECT at, #{names.map { "sum(#{it}) AS #{it}" }.join(', ')}
+        FROM changes
+       WHERE #{changes_interval_condition}
+       GROUP BY at
+      HAVING #{names.map { "sum(#{it}) <> 0" }.join(' OR ')}
+    SQL
+  end
+
+  def periods_sql(conditions, names)
+    <<~SQL.squish
+      SELECT #{conditions.zip(names).map { |condition, name| periods_select(condition, name) }.join(', ')}
+        FROM (#{visible_journals.to_sql}) #{Entry.table_name}
+       GROUP BY work_package_id
+    SQL
+  end
+
+  def periods_select(condition, name)
+    filter = " FILTER (WHERE #{condition_sql(condition)})" if condition.present?
+
+    "range_agg(validity_period)#{filter} AS #{name}"
+  end
+
+  def changes_sql(names) = names.flat_map { boundaries_selects(it, names) }.join(" UNION ALL ")
+
+  def changes_interval_condition = sanitize("at > :from AND at <= :to", from: ticks.min, to: ticks.max)
+
+  def boundaries_selects(name, names)
+    deltas = ->(delta) { names.map { "#{it == name ? delta : 0} AS #{it}" }.join(", ") }
+
+    [
+      "SELECT lower(period) AS at, #{deltas.(1)} FROM periods, unnest(periods.#{name}) AS boundaries(period)",
+      "SELECT upper(period) AS at, #{deltas.(-1)} FROM periods, unnest(periods.#{name}) AS boundaries(period) " \
+      "WHERE NOT upper_inf(period)"
+    ]
+  end
+
+  def condition_sql(condition)
+    connection.unprepared_statement do
+      connection.to_sql(Entry.unscoped.where(condition).where_clause.ast)
+    end
+  end
+
+  def connection = journal_class.connection
 
   # Spreading last keeps the row-multiplying step off the visibility check.
   def ticked_journals
