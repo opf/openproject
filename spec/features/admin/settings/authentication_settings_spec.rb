@@ -196,5 +196,27 @@ RSpec.describe "Authentication Settings", :js do
       registration_page.expect_self_registration_selected(:automatic_activation)
       registration_page.expect_visible_unsupervised_self_registration_warning
     end
+
+    it "allows changing the email login option" do
+      registration_page.visit!
+
+      expect(registration_page).to have_unchecked_field "Use email as login"
+
+      check "Use email as login"
+      registration_page.save
+      Setting.clear_cache
+      registration_page.reload!
+
+      expect(Setting.email_login?).to be(true)
+      expect(registration_page).to have_checked_field "Use email as login"
+
+      uncheck "Use email as login"
+      registration_page.save
+      Setting.clear_cache
+      registration_page.reload!
+
+      expect(Setting.email_login?).to be(false)
+      expect(registration_page).to have_unchecked_field "Use email as login"
+    end
   end
 end
