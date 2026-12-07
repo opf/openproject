@@ -123,6 +123,23 @@ RSpec.describe CustomFields::DeleteService, with_settings: { journal_aggregation
     end
   end
 
+  context "when a project only has an empty comment for the field" do
+    let(:custom_field) do
+      create(:string_project_custom_field, :has_comment, projects: [project, project_without_value])
+    end
+
+    before do
+      create(:custom_comment, customized: project_without_value, custom_field:, text: "")
+    end
+
+    it "leaves out that project" do
+      service_call
+
+      expect(CustomFields::JournalizeProjectDeletionJob)
+        .to have_been_enqueued.with(project_ids: [project.id], user_id: admin.id)
+    end
+  end
+
   context "when the custom field cannot be destroyed" do
     before { allow(custom_field).to receive(:destroy).and_return(false) }
 
