@@ -163,7 +163,7 @@ RSpec.describe SortHelper do
         expect(header["aria-label"]).to eq("Id")
         expect(header["title"]).to be_nil
         expect(link).to be_nil
-        expect(header.at_css("div.table-header-cell").text.strip).to eq("Id")
+        expect(header.at_css(".table-header-cell--content").text.strip).to eq("Id")
       end
     end
 
@@ -263,7 +263,9 @@ RSpec.describe SortHelper do
     end
 
     it "marks the menu button as the header's action, so it fills the header" do
-      expect(Nokogiri::HTML(output)).to have_css("th > div.table-header-cell button#menu-id-button.table-header-cell--action")
+      expect(Nokogiri::HTML(output)).to have_css(
+        "th.table-header-cell > .table-header-cell--content_no-padding button#menu-id-button.table-header-cell--action"
+      )
     end
 
     context "when sorted by the column" do
@@ -284,8 +286,9 @@ RSpec.describe SortHelper do
       it "renders an icon only header" do
         html = Nokogiri::HTML(output)
 
-        expect(html).to have_css("th > .table-header-cell.table-header-cell_no-padding")
-        expect(html).to have_css(".table-header-cell--content.table-header-cell--content_icon-only")
+        expect(html).to have_css(
+          "th > .table-header-cell--content.table-header-cell--content_no-padding.table-header-cell--content_icon-only"
+        )
       end
     end
 

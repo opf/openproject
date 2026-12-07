@@ -801,10 +801,8 @@ function fillProductionMarkup(wrapper:HTMLElement, query:QueryResource, configur
   const navigable = ' wp-table--navigable-cell';
   const columns = query.columns as unknown as { id:string, name:string, sortable?:boolean }[];
   const headerCells = columns.map(({ id, name, sortable }) => `
-    <th class="wp-table--table-header${navigable}">
-      <div class="table-header-cell table-header-cell_no-padding">
-        <span class="table-header-cell--content"><button type="button" id="${id}" class="wp-table--column-menu-button table-header-cell--action"${tabindex}${sortable === false ? ' data-sortable="false"' : ''}>${name}</button></span>
-      </div>
+    <th class="table-header-cell wp-table--table-header${navigable}">
+      <span class="table-header-cell--content table-header-cell--content_no-padding"><button type="button" id="${id}" class="wp-table--column-menu-button table-header-cell--action"${tabindex}${sortable === false ? ' data-sortable="false"' : ''}>${name}</button></span>
     </th>`).join('');
   const hasConfigurationCell = configuration.columnMenuEnabled || configuration.actionsColumnEnabled;
   const configurationCell = !hasConfigurationCell ? '' : `

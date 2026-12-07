@@ -63,25 +63,24 @@ module OpPrimer
     # derived from the cell's contents, which can include an action menu's trigger text and
     # is uppercased by the `text-transform` styling.
     def th_arguments
-      { "aria-label": caption.presence, "aria-sort": ARIA_SORT[order] }.compact.merge(@th_arguments)
+      { "aria-label": caption.presence, "aria-sort": ARIA_SORT[order] }
+        .compact
+        .merge(@th_arguments)
+        .merge(class: class_names("table-header-cell", @th_arguments[:class]))
     end
 
-    def outer_tag
-      href ? :a : :div
-    end
-
-    def outer_arguments
-      return { class: outer_class } unless href
-
-      @link_arguments.merge(href:, class: class_names(outer_class, @link_arguments[:class]))
-    end
-
-    def outer_class
-      class_names("table-header-cell", "table-header-cell_no-padding" => !@padded)
+    def link_arguments
+      @link_arguments.merge(
+        href:,
+        class: class_names("table-header-cell--action",
+                           { "table-header-cell--action_no-padding" => !@padded },
+                           @link_arguments[:class])
+      )
     end
 
     def content_class
       class_names("table-header-cell--content",
+                  "table-header-cell--content_no-padding" => href || !@padded,
                   "table-header-cell--content_icon-only" => @icon_only)
     end
   end

@@ -1,15 +1,18 @@
-.table-header-cell,
-.table-header-cell--action
-  block-size: var(--table-header-cell-block-size, var(--generic-table--header-height))
-  padding-block: 0
-  padding-inline: var(--table-header-cell-padding-inline-start, 6px) var(--table-header-cell-padding-inline-end, 12px)
+:root
+  --table-header-cell-block-size: var(--generic-table--header-height)
+  --table-header-cell-padding-inline-start: 6px
+  --table-header-cell-padding-inline-end: 12px
+  --table-header-cell-content-max-inline-size: 300px
 
-.table-header-cell
-  display: block
-  line-height: var(--table-header-cell-block-size, var(--generic-table--header-height))
+.table-header-cell--content,
+.table-header-cell--action
+  block-size: var(--table-header-cell-block-size)
+  padding-block: 0
+  padding-inline: var(--table-header-cell-padding-inline-start) var(--table-header-cell-padding-inline-end)
+  line-height: var(--table-header-cell-block-size)
 
   &_no-padding
-    padding: 0
+    padding-inline: 0
 
 .table-header-cell--action
   display: flex
@@ -19,9 +22,8 @@
   min-inline-size: 0
   border-radius: 0
 
-a.table-header-cell:hover,
-.table-header-cell--action:hover
-  background: var(--bgColor-muted)
+  &:hover
+    background: var(--bgColor-muted)
 
 .table-header-cell--content
   @include text-shortener
@@ -29,9 +31,8 @@ a.table-header-cell:hover,
   display: flex
   align-items: center
   inline-size: 100%
-  block-size: 100%
   min-inline-size: 40px
-  max-inline-size: var(--table-header-cell-content-max-inline-size, 300px)
+  max-inline-size: var(--table-header-cell-content-max-inline-size)
 
   &_icon-only
     min-inline-size: initial

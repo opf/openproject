@@ -30,10 +30,10 @@
 module OpPrimer
   # @logical_path OpenProject/Primer
   class TableHeaderCellComponentPreview < ViewComponent::Preview
-    # Sortable headers render a link as their root element and highlight on hover.
+    # Sortable headers render a link that fills the header cell and highlights on hover.
     # The header the table is currently sorted by shows the sort direction. Headers
-    # without a `href` cannot be sorted and render a plain `div`. An `icon` replaces
-    # the visible caption, which stays the header's accessible name.
+    # without a `href` cannot be sorted and render their caption without a link. An
+    # `icon` replaces the visible caption, which stays the header's accessible name.
     # @label Default
     def default
       render_with_template(
