@@ -32,7 +32,7 @@ The following Jira custom field types are imported:
 | URL                          | Link (URL)             |  
 | User picker                  | User                   |
 | Multi-user picker            | User                   |               
-| Cascading select             | Hierarchy or List      | 
+| Cascading select             | List with nested items | 
 | Labels                       | List                   | 
 
 Read more about [OpenProject custom field formats](../../../system-admin-guide/custom-fields/#custom-field-formats) and 
@@ -65,13 +65,11 @@ A single Jira checkbox field can result in multiple OpenProject custom fields.
 
 ### Cascading select
 
-Jira cascading select fields have two import modes depending on your OpenProject edition:
+Jira cascading select fields are imported as a **List** custom field with nested items, in every OpenProject edition.
+The full parent-child tree is preserved. A selected value of `Animals > Cat` is stored as the `Cat` item under the `Animals` parent.
 
-- **Enterprise edition (custom field hierarchies are enabled)**: The field is imported as an OpenProject **Hierarchy** custom field. 
-  The full parent-child tree is preserved. A selected value of `Animals > Cat` is stored as the `Cat` item under the `Animals` parent.
-- **Community edition**: The field is imported as a **List** custom field. 
-  The option list is flattened and each level is stored as a full path string. For example, `Animals > Cat` produces both `Animals` and `Animals / Cat` as separate list options. 
-  The selected value on each issue becomes the deepest matching path.
+Without the Enterprise custom field hierarchies add-on, the imported tree can be used, filtered and its items renamed,
+reordered or deleted, but new sub-items cannot be added and items cannot be moved to another parent.
 
 ### Date Time Picker
 
