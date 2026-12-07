@@ -47,7 +47,7 @@ module Sprints
     end
 
     def counts(journals)
-      points(timeline(journals).relation.group(:tick).count)
+      points(timeline(journals).collapsed.group(:tick).count)
     end
 
     # Per named condition, how far the number of work packages matching it moved since the
@@ -67,7 +67,7 @@ module Sprints
     end
 
     def sums(journals, column)
-      points(timeline(journals).relation.group(:tick).sum(column))
+      points(timeline(journals).collapsed(column).group(:tick).sum(column))
     end
 
     def estimates(journals, project)

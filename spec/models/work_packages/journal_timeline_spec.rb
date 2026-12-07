@@ -143,6 +143,41 @@ RSpec.describe WorkPackages::JournalTimeline do
     end
   end
 
+  describe "#collapsed" do
+    shared_let(:project) { create(:project) }
+
+    let(:timeline) { described_class.new(filters, ticks:, user:) }
+
+    it "counts a work package once per tick across edits to columns not asked for" do
+      create(:work_package, project:, journals: { sunday => { subject: "A" },
+                                                  tuesday - 1.hour => { subject: "B" },
+                                                  wednesday - 1.hour => { subject: "C" } })
+
+      expect(timeline.collapsed.group(:tick).count).to eq(monday => 1, tuesday => 1, wednesday => 1)
+    end
+
+    it "keeps the value in effect at each tick of a column asked for" do
+      create(:work_package, project:, journals: { sunday => { story_points: 5 },
+                                                  tuesday - 1.hour => { story_points: 8 },
+                                                  wednesday - 1.hour => { story_points: 5 } })
+
+      expect(timeline.collapsed(:story_points).group(:tick).sum(:story_points))
+        .to eq(monday => 5, tuesday => 8, wednesday => 5)
+    end
+
+    it "leaves out what the user may not see" do
+      create(:work_package, project:, journals: { sunday => {} })
+
+      expect(described_class.new(filters, ticks:, user: create(:user)).collapsed.group(:tick).count).to be_empty
+    end
+
+    context "without any ticks" do
+      let(:ticks) { [] }
+
+      it { expect(timeline.collapsed).to be_empty }
+    end
+  end
+
   describe "#transitions" do
     subject(:transitions) do
       described_class.new(filters, ticks:, user:)

@@ -62,7 +62,22 @@ class WorkPackages::JournalTimeline
   def relation
     return Entry.unscoped.none if ticks.empty?
 
-    from(ticked_journals)
+    from(ticked(visible_journals))
+  end
+
+  # Like +relation+, but carrying only +work_package_id+ and the given +columns+, for
+  # aggregating over them:
+  #
+  #     timeline.collapsed.group(:tick).count
+  #     timeline.collapsed(:story_points).group(:tick).sum(:story_points)
+  #
+  # A work package's journals are merged wherever none of +columns+ changed before the ticks
+  # are spread, which is what keeps a sprint with thousands of journals among a few dozen work
+  # packages cheap.
+  def collapsed(*columns)
+    return Entry.unscoped.none if ticks.empty?
+
+    from(ticked(merged_journals(columns)))
   end
 
   # How the number of work packages matching each of the named +conditions+ moved over the
@@ -139,10 +154,16 @@ class WorkPackages::JournalTimeline
   def connection = journal_class.connection
 
   # Spreading last keeps the row-multiplying step off the visibility check.
-  def ticked_journals
-    from(visible_journals)
+  def ticked(scope)
+    from(scope)
       .joins(ticks_join)
       .select("ticks.tick", "#{Entry.table_name}.*")
+  end
+
+  def merged_journals(columns)
+    from(visible_journals)
+      .select(:work_package_id, *columns, "unnest(range_agg(validity_period)) AS validity_period")
+      .group(:work_package_id, *columns)
   end
 
   # Visibility is decided per journal rather than per work package; see
