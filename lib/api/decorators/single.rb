@@ -110,6 +110,14 @@ module API
       def model_required?
         true
       end
+
+      def to_json(*)
+        class_name = self.class.name.presence || self.class.superclass.name
+
+        TRACER.in_span("#{class_name} representer to_json") do
+          super
+        end
+      end
     end
   end
 end

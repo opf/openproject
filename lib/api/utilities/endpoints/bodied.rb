@@ -85,11 +85,13 @@ module API
           -> do
             request = self # proc is executed in the context of the grape request
             endpoint.before_hook&.(request:)
-            params = endpoint.parse(request)
-            call = endpoint.process(request, params)
+            params = TRACER.in_span("api parse") { endpoint.parse(request) }
+            call = TRACER.in_span("api process") { endpoint.process(request, params) }
 
-            endpoint.render(request, call) do
-              status endpoint.success_status
+            TRACER.in_span("api render prepare") do
+              endpoint.render(request, call) do
+                status endpoint.success_status
+              end
             end
           end
         end

@@ -31,6 +31,7 @@ module OpenProject
   module OpenTelemetry
     module_function
 
+    # NOTE: TRACER will be a no-op tracer, unless opentelemetry_enabled?
     TRACER = ::OpenTelemetry.tracer_provider.tracer(name: "openproject", version: OpenProject::VERSION.to_s)
 
     def enabled?
