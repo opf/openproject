@@ -71,6 +71,35 @@ RSpec.describe TypeVariant do
     end
   end
 
+  describe "#uses_status?" do
+    subject(:uses_status) { variant.uses_status?(status) }
+
+    let(:variant) { bug.default_variant }
+    let(:workflow_default) { create(:status) }
+
+    before { variant.workflow.update!(default_status: workflow_default) }
+
+    context "with a status of its transitions" do
+      let(:status) { create(:status) }
+
+      before { create(:status_transition, workflow: variant.workflow, old_status: status, new_status: workflow_default) }
+
+      it { is_expected.to be(true) }
+    end
+
+    context "with its workflow's default status, which no transition uses" do
+      let(:status) { workflow_default }
+
+      it { is_expected.to be(true) }
+    end
+
+    context "with a status its workflow does not have" do
+      let(:status) { create(:status) }
+
+      it { is_expected.to be(false) }
+    end
+  end
+
   describe "#default_status" do
     subject(:default_status) { variant.default_status }
 

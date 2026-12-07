@@ -73,10 +73,9 @@ module Projects
           hidden_custom_field_counts[custom_field_id(field)]
         end
 
-        # Work packages whose status the target's workflow cannot move them out of. Assignable
-        # statuses come from the effective type's workflow and always include the current one,
-        # so a status with no transition leaves a work package with itself as its only choice:
-        # frozen, with no error to explain it. This is why the report gives these top billing.
+        # Work packages whose status the target's workflow does not have. They keep it, but their
+        # only way on is the workflow's default status, with no error to explain it. This is why
+        # the report gives these top billing.
         def missing_statuses
           @missing_statuses ||= begin
             counts = work_packages

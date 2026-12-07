@@ -180,6 +180,8 @@ class TypeVariant < ApplicationRecord
 
   def default_status = workflow&.effective_default_status
 
+  def uses_status?(status) = statuses.exists?(status.id)
+
   def replacement_pattern_defined_for?(attribute)
     enabled_patterns.key?(attribute)
   end

@@ -766,9 +766,17 @@ module WorkPackages
       return current_status if closed_version_and_status?(status)
 
       statuses = new_statuses_by_workflow(status).or(current_status)
+      statuses = statuses.or(Status.where(id: model.default_status)) if outside_workflow?(status)
       statuses = statuses.not_closed if model.blocked?
 
       statuses
+    end
+
+    # A status the workflow does not have, e.g. kept from another project's workflow on a move,
+    # has no transition out of it; the default status is its way into the workflow.
+    def outside_workflow?(status)
+      variant = model.type_variant
+      variant&.workflow_id.present? && !variant.uses_status?(status)
     end
 
     def closed_version_and_status?(status = model.status)
