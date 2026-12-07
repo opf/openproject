@@ -55,7 +55,7 @@ import { ProjectTimelineTooltipPopover } from './project-timeline-tooltip.popove
 export type { ProjectTimelineItem } from './project-timeline-item.builder';
 
 @Component({
-  selector: 'opce-project-timeline-graph',
+  selector: 'op-project-timeline-graph',
   templateUrl: './project-timeline-graph.component.html',
   styleUrls: ['./project-timeline-graph.component.sass'],
   changeDetection: ChangeDetectionStrategy.OnPush,

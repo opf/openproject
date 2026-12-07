@@ -34,7 +34,7 @@ import { WpGraphConfigurationFiltersTabComponent } from 'core-app/shared/compone
 import { WpGraphConfigurationSettingsTabComponent } from 'core-app/shared/components/work-package-graphs/configuration-modal/tabs/settings-tab.component';
 import { WpGraphConfigurationFiltersTabInnerComponent } from 'core-app/shared/components/work-package-graphs/configuration-modal/tabs/filters-tab-inner.component';
 import { WpGraphConfigurationSettingsTabInnerComponent } from 'core-app/shared/components/work-package-graphs/configuration-modal/tabs/settings-tab-inner.component';
-import { WorkPackageEmbeddedGraphComponent } from 'core-app/shared/components/work-package-graphs/embedded/wp-embedded-graph.component';
+import { DeferredWpEmbeddedGraphComponent } from 'core-app/shared/components/deferred-elements/deferred-elements';
 import { WorkPackageOverviewGraphComponent } from 'core-app/shared/components/work-package-graphs/overview/wp-overview-graph.component';
 import { OpenprojectTabsModule } from 'core-app/shared/components/tabs/openproject-tabs.module';
 
@@ -49,7 +49,7 @@ import { OpenprojectTabsModule } from 'core-app/shared/components/tabs/openproje
     OpenprojectTabsModule,
 
     // Embedded graphs
-    WorkPackageEmbeddedGraphComponent,
+    DeferredWpEmbeddedGraphComponent,
   ],
   declarations: [
     // Modals
@@ -67,7 +67,7 @@ import { OpenprojectTabsModule } from 'core-app/shared/components/tabs/openproje
     WpGraphConfigurationModalComponent,
 
     // Embedded graphs
-    WorkPackageEmbeddedGraphComponent,
+    DeferredWpEmbeddedGraphComponent,
     WorkPackageOverviewGraphComponent,
   ]
 })
