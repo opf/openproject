@@ -31,7 +31,6 @@ module Llm
   class CheckProviderHealthJob < ApplicationJob
     include GoodJob::ActiveJobExtensions::Concurrency
 
-    # The default key is the class name, which would swallow another provider's job.
     good_job_control_concurrency_with(enqueue_limit: 1, perform_limit: 1,
                                       key: -> { "#{self.class.name}-#{arguments.first}" })
 

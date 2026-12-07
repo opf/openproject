@@ -56,8 +56,6 @@ RSpec.describe Llm::PruneHealthReportsJob do
     expect(HealthReport.exists?(recent.id)).to be(true)
   end
 
-  # Age alone is not enough: a provider checked once a year ago should still
-  # show that check rather than nothing at all.
   it "keeps the newest reports even when they are old" do
     oldest = report(created_at: 200.days.ago)
 

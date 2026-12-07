@@ -39,10 +39,6 @@ class InferenceProvider < ApplicationRecord
 
   scope :by_title, -> { order(:title, :id) }
 
-  # Only trailing whitespace and slashes are removed. The /v1 segment is
-  # deliberately not added or stripped: silently rewriting an administrator's
-  # URL makes the eventual failure harder to diagnose, so a wrong shape is
-  # reported by the probe instead.
   normalizes :base_url, with: ->(url) { url.strip.chomp("/") }
 
   validates :base_url, presence: true
@@ -97,8 +93,6 @@ class InferenceProvider < ApplicationRecord
     nil
   end
 
-  # Every model that can be addressed today: discovered and still offered, plus
-  # anything an administrator entered by hand.
   def available_model_ids
     models.active.by_identifier.pluck(:external_id)
   end

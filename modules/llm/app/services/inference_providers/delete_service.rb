@@ -31,7 +31,6 @@ module InferenceProviders
   class DeleteService < ::BaseServices::Delete
     private
 
-    # The last provider going leaves the scheduled health check nothing to do.
     def after_perform(service_call)
       super.tap { ::Llm::HealthCheckJob.toggle_cron_job if service_call.success? }
     end

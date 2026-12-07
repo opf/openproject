@@ -80,8 +80,6 @@ module Admin
 
     def save_switch(enabled)
       result = update_switch(enabled)
-      # Switching the AI features on or off decides whether the scheduled health
-      # check has anything to do.
       Llm::HealthCheckJob.toggle_cron_job
 
       if result.success?

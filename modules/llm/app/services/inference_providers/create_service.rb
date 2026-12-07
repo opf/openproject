@@ -31,8 +31,6 @@ module InferenceProviders
   class CreateService < ::BaseServices::Create
     private
 
-    # In the background, because a large catalogue would keep the save waiting.
-    # Afterwards the list is only refreshed by hand.
     def after_perform(service_call)
       super.tap do
         next unless service_call.success?

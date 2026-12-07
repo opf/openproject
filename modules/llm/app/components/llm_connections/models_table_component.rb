@@ -48,12 +48,10 @@ module LlmConnections
 
     attr_reader :provider
 
-    # Rows ask this about themselves, so it is loaded once for the table.
     def connection = @connection ||= LlmConnection.current
 
     def has_footer? = false
 
-    # Pagination links drop every parameter that is not allowed here.
     def pagination_params = { allowed_params: %w[filters sortBy inference_provider_id] }
 
     # Without this the row's button_links are never rendered.

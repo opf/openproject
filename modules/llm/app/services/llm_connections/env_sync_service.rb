@@ -75,7 +75,6 @@ module LlmConnections
 
     attr_reader :config
 
-    # The result carries the provider, which is what the seeder asks about.
     def apply_to(connection)
       provider_for_environment.bind do |provider|
         write({ llm_features_enabled: }, model: connection)
