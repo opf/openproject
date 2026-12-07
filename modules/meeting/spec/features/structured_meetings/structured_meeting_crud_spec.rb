@@ -164,7 +164,7 @@ RSpec.describe "Meetings CRUD",
     show_page.expect_item_edit_field_error(wp_item, "Work package can't be blank.")
     show_page.cancel_edit_form(wp_item)
 
-    # Reordering while an agenda item is edited keeps the edit state and its input
+    # Shows a confirmation dialog when trying to reorder while editing an agenda item
     show_page.assert_agenda_order! "Updated title", "Second", "Important task"
 
     show_page.edit_agenda_item(second, save: false) do
@@ -172,16 +172,24 @@ RSpec.describe "Meetings CRUD",
       fill_in_rich_text "Notes", with: "Notes for the agenda item"
     end
 
-    wait_for_turbo_stream do
+    dismiss_confirm do
       show_page.select_action(wp_item, I18n.t(:label_sort_highest))
     end
 
-    show_page.assert_agenda_order! "Important task", "Updated title"
-    show_page.expect_item_edit_title(second, "Second edited")
-    show_page.cancel_edit_form(second)
-    show_page.assert_agenda_order! "Important task", "Updated title", "Second"
+    show_page.assert_agenda_order! "Updated title", "Important task"
+    show_page.expect_item_edit_form(second, visible: true)
 
-    # Reordering does not show a dialog
+    # Accepting the confirmation reorders items and closes the edit state
+    wait_for_turbo_stream do
+      accept_confirm do
+        show_page.select_action(wp_item, I18n.t(:label_sort_highest))
+      end
+    end
+
+    show_page.assert_agenda_order! "Important task", "Updated title", "Second"
+    show_page.expect_item_edit_form(second, visible: false)
+
+    # After accepting the confirmation dialog, subsequent reordering should not show the dialog again
     expect do
       accept_confirm do
         show_page.select_action(second, I18n.t(:label_sort_highest))
@@ -443,11 +451,10 @@ RSpec.describe "Meetings CRUD",
           fill_in "Duration", with: "25"
         end
 
-        # reordering sections keeps the unsaved new item form
-        wait_for_turbo_stream do
+        # a confirmation prevents losing unsaved edit state when reordering sections
+        dismiss_confirm do
           show_page.select_section_action(second_section, "Move to top")
         end
-        expect(page).to have_field("Title", with: "First item")
 
         click_on "Cancel"
 

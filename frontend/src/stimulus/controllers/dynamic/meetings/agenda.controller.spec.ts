@@ -27,6 +27,7 @@
 
 import * as Turbo from '@hotwired/turbo';
 import { waitFor } from '@testing-library/dom';
+import { OpenProject } from 'core-app/core/setup/globals/openproject';
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
 import AgendaController from './agenda.controller';
 
@@ -60,13 +61,13 @@ describe('Meetings agenda controller', () => {
 
   const editRow = (id:string) => `
     <li id="item-${id}">
-      <div data-meetings--agenda-target="editor"><input type="text" aria-label="Title ${id}"></div>
+      <div><input type="text" aria-label="Title ${id}"></div>
     </li>`;
 
   async function mountAgenda(rows:string, extra = '') {
     await ctx.mount(`
       <div data-controller="meetings--agenda"
-           data-action="turbo:before-morph-element->meetings--agenda#beforeMorph turbo:before-morph-attribute->meetings--agenda#keepMenuReady turbo:morph-element->meetings--agenda#afterMorph">
+           data-action="sortable-lists:before-move->meetings--agenda#confirmMove turbo:before-morph-element->meetings--agenda#beforeMorph turbo:before-morph-attribute->meetings--agenda#keepMenuReady turbo:morph-element->meetings--agenda#afterMorph">
         <ul id="agenda-list">${rows}</ul>
         ${extra}
       </div>
@@ -84,50 +85,60 @@ describe('Meetings agenda controller', () => {
 
   const rowIds = () => Array.from(ctx.container.querySelectorAll('#agenda-list > li')).map((row) => row.id);
 
-  describe('morphing around open editors', () => {
-    it('moves an open editor into the server order without touching it', async () => {
-      await mountAgenda(showRow('1', 'First') + editRow('2') + showRow('3', 'Third'));
-      const editor = ctx.screen.getByRole<HTMLInputElement>('textbox', { name: 'Title 2' });
-      editor.value = 'typed';
+  describe('confirming a move', () => {
+    const requestMove = () => {
+      const event = new CustomEvent('sortable-lists:before-move', { cancelable: true, bubbles: true });
+      ctx.container.querySelector('#agenda-list')!.dispatchEvent(event);
+      return event;
+    };
 
-      await morph('agenda-list', `${showRow('2', 'Second')}${showRow('1', 'First renamed')}${showRow('3', 'Third')}`);
+    let originalOpenProject:OpenProject;
 
-      expect(rowIds()).toEqual(['item-2', 'item-1', 'item-3']);
-      expect(ctx.screen.getByRole('textbox', { name: 'Title 2' })).toBe(editor);
-      expect(editor).toHaveValue('typed');
-      expect(ctx.container.querySelector('#show-2')).toBeNull();
-      expect(ctx.container.querySelector('#show-1')).toHaveTextContent('First renamed');
+    beforeEach(() => {
+      originalOpenProject = window.OpenProject;
+      window.OpenProject = new OpenProject();
     });
 
-    it('keeps an open editor the server render does not contain', async () => {
-      await mountAgenda(`${showRow('1', 'First')}<div id="relative-form"><div data-meetings--agenda-target="editor"><input type="text" aria-label="New item"></div></div>${showRow('2', 'Second')}`);
-
-      await morph('agenda-list', `${showRow('2', 'Second')}${showRow('1', 'First')}`);
-
-      expect(ctx.screen.getByRole('textbox', { name: 'New item' })).toBeInTheDocument();
-      expect(ctx.container.querySelector('#item-1')).toHaveTextContent('First');
-      expect(ctx.container.querySelector('#item-2')).toHaveTextContent('Second');
+    afterEach(() => {
+      vi.restoreAllMocks();
+      window.OpenProject = originalOpenProject;
     });
 
-    it('drops an open editor along with a record the server no longer renders', async () => {
-      await mountAgenda(`
-        ${showRow('1', 'First')}
-        <li id="section-2" data-sortable-lists--item-id-value="2">
-          <div id="new-item-2"><div data-meetings--agenda-target="editor"><input type="text" aria-label="New item"></div></div>
-        </li>`);
+    it('moves without asking when nothing is unsaved', async () => {
+      const confirm = vi.spyOn(window, 'confirm');
+      await mountAgenda(editRow('1'));
 
-      await morph('agenda-list', showRow('1', 'First'));
-
-      expect(rowIds()).toEqual(['item-1']);
-      expect(ctx.screen.queryByRole('textbox', { name: 'New item' })).toBeNull();
+      expect(requestMove().defaultPrevented).toBe(false);
+      expect(confirm).not.toHaveBeenCalled();
     });
 
-    it('morphs rows without an open editor', async () => {
-      await mountAgenda(showRow('1', 'First') + showRow('2', 'Second'));
+    it('abandons the move when the user keeps unsaved input', async () => {
+      vi.spyOn(window, 'confirm').mockReturnValue(false);
+      await mountAgenda(editRow('1'));
+      ctx.screen.getByRole<HTMLInputElement>('textbox', { name: 'Title 1' }).value = 'typed';
+
+      expect(requestMove().defaultPrevented).toBe(true);
+    });
+
+    it('moves once the user discards unsaved input', async () => {
+      vi.spyOn(window, 'confirm').mockReturnValue(true);
+      await mountAgenda(editRow('1'));
+      window.OpenProject.pageState = 'edited';
+
+      expect(requestMove().defaultPrevented).toBe(false);
+      expect(window.OpenProject.pageState).toBe('pristine');
+    });
+  });
+
+  describe('morphing the agenda', () => {
+    it('takes the server order and closes an open editor the server renders in show state', async () => {
+      await mountAgenda(showRow('1', 'First') + editRow('2'));
 
       await morph('agenda-list', `${showRow('2', 'Second')}${showRow('1', 'First')}`);
 
       expect(rowIds()).toEqual(['item-2', 'item-1']);
+      expect(ctx.screen.queryByRole('textbox', { name: 'Title 2' })).toBeNull();
+      expect(ctx.container.querySelector('#show-2')).toHaveTextContent('Second');
     });
   });
 

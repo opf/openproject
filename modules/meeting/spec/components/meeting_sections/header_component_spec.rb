@@ -83,9 +83,8 @@ RSpec.describe MeetingSections::HeaderComponent, type: :component do
         page
       end
 
-      it "keeps the drag handle and marks the form as an open editor", :aggregate_failures do
+      it "keeps the drag handle" do
         expect(subject).to have_css(".DragHandle[data-sortable-lists--item-target='handle']")
-        expect(subject).to have_css("form[data-meetings--agenda-target='editor']")
       end
     end
   end

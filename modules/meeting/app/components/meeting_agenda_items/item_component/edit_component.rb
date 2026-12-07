@@ -48,7 +48,7 @@ module MeetingAgendaItems
     end
 
     def call
-      render(Primer::Box.new(pl: 3, data: { meetings__agenda_target: "editor" })) do
+      render(Primer::Box.new(pl: 3)) do
         render(
           MeetingAgendaItems::FormComponent.new(
             meeting: @meeting_agenda_item.meeting,

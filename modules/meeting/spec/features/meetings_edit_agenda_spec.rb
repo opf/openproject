@@ -94,7 +94,7 @@ RSpec.describe "Meetings edit agenda", :js do
     end
   end
 
-  it "keeps unsaved changes in agenda item forms through moves without asking (Bug #68654)" do
+  it "correctly tracks unsaved changes in agenda item forms (Bug #68654)" do
     show_page.add_agenda_item do
       fill_in "Title", with: "First Item"
     end
@@ -110,21 +110,25 @@ RSpec.describe "Meetings edit agenda", :js do
     second_item = MeetingAgendaItem.find_by(title: "Second Item")
 
     show_page.select_action(second_item, "Edit")
-    show_page.expect_item_edit_form(second_item)
 
-    page.within("#meeting-agenda-items-form-component-#{second_item.id}") do
-      fill_in "Title", with: "Modified Second Item"
-    end
-
+    # No confirmation when title isn't changed
     expect do
-      accept_confirm(wait: 2) do
+      accept_confirm do
         show_page.select_action(first_item, I18n.t(:label_sort_lowest))
       end
     end.to raise_error(Capybara::ModalNotFound)
 
-    # The open form moves along with the agenda and keeps its input
-    expect(page).to have_css("#meeting-agenda-item-#{second_item.id} + #meeting-agenda-item-#{first_item.id}")
-    wait_for { [second_item.reload.position, first_item.reload.position] }.to eq([1, 2])
-    show_page.expect_item_edit_title(second_item, "Modified Second Item")
+    show_page.assert_agenda_order! "Second Item", "First Item"
+
+    second_item.reload
+
+    show_page.edit_agenda_item(second_item, save: false) do
+      fill_in "Title", with: "Modified Second Item"
+    end
+
+    # Confirmation when title is changed
+    dismiss_confirm do
+      show_page.select_action(first_item, I18n.t(:label_sort_highest))
+    end
   end
 end

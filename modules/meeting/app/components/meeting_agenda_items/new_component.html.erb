@@ -1,7 +1,7 @@
 <%=
   component_wrapper do
     unless @hidden
-      render(Primer::Box.new(border: :top, data: { meetings__agenda_target: "editor" })) do
+      render(Primer::Box.new(border: :top)) do
         render(Primer::Box.new(p: 3)) do
           render(
             MeetingAgendaItems::FormComponent.new(

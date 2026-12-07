@@ -64,7 +64,7 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
     element.first("[data-sortable-lists--item-target~='handle']")
   end
 
-  def drag_item(item, before: nil, after: nil, into: nil)
+  def drag_item(item, before: nil, after: nil, into: nil, await_response: true)
     target, edge =
       if before then [find(item_selector(before)), :top]
       elsif after then [find(item_selector(after)), :bottom]
@@ -72,7 +72,7 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
         [find("#meeting_section_#{into.id}-list", visible: :all).ancestor(".Box"), :bottom]
       end
 
-    drag_via_handle(handle: drag_handle(find(item_selector(item))), target:, edge:)
+    drag_via_handle(handle: drag_handle(find(item_selector(item))), target:, edge:, await_response:)
   end
 
   def drag_section(section, before: nil, after: nil)
@@ -81,13 +81,17 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
     drag_via_handle(handle: drag_handle(find(section_selector(section))), target:, edge:)
   end
 
-  def drag_via_handle(handle:, target:, edge:)
+  # A drag that opens a confirmation must not wait for the response inside the
+  # dialog's block: the open alert fails any script the wait evaluates.
+  def drag_via_handle(handle:, target:, edge:, await_response: true)
     rect = target.native.rect
     offset = [6, rect.height / 4].min
     offset_y = { top: offset - (rect.height / 2), bottom: (rect.height / 2) - offset }.fetch(edge, 0).round
+    drag = -> { perform_native_drag(source: handle, target:, offset_x: 0, offset_y:) }
 
-    wait_for_turbo_stream { perform_native_drag(source: handle, target:, offset_x: 0, offset_y:) }
+    return drag.call unless await_response
 
+    wait_for_turbo_stream(&drag)
     expect(page).to have_no_css("[data-pdnd-honey-pot]", wait: 2, visible: :all)
   end
 
@@ -163,51 +167,42 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
     expect_sections_in_order(section3, section2, section1)
   end
 
-  it "keeps open editors through section moves and lets dragging go on" do
-    page.driver.browser.manage.window.resize_to(1920, 2400)
-    section3 = create(:meeting_section, meeting:, title: "Section 3")
-    create(:meeting_agenda_item, meeting:, meeting_section: section3, title: "Fourth item")
-    show_page.visit!
-
+  it "closes open editors without unsaved input on a move and lets dragging go on" do
     show_page.select_action(first_item, "Edit")
     show_page.expect_item_edit_form(first_item)
     show_page.open_add_item_relative(third_item, position: :below)
     expect(page).to have_css("#meeting-agenda-items-new-component-relative-#{third_item.id}-below form")
-    show_page.select_section_action(section3, I18n.t(:label_section_rename))
-    expect(page).to have_field("Title", with: "Section 3")
 
-    drag_section(section3, before: section1)
-    expect_sections_in_order(section3, section1, section2)
+    expect do
+      accept_confirm(wait: 2) { drag_section(section2, before: section1) }
+    end.to raise_error(Capybara::ModalNotFound)
+    expect_sections_in_order(section2, section1)
 
-    show_page.expect_item_edit_form(first_item)
-    expect(page).to have_css("#meeting-agenda-items-new-component-relative-#{third_item.id}-below form")
-    expect(page).to have_field("Title", with: "Section 3")
-
-    drag_section(section1, after: section2)
-    expect_sections_in_order(section3, section2, section1)
-    show_page.expect_item_edit_form(first_item)
+    show_page.expect_item_edit_form(first_item, visible: false)
+    expect(page).to have_no_css("#meeting-agenda-items-new-component-relative-#{third_item.id}-below form")
 
     drag_item(third_item, after: second_item)
     expect_items_in_order(section1, first_item, second_item, third_item)
-    show_page.expect_item_edit_form(first_item)
   end
 
-  it "moves without asking while a form holds unsaved input, and keeps that input" do
+  it "asks before a move discards unsaved input" do
     show_page.add_agenda_item_to_section(section: section2, save: false) do
       fill_in "Title", with: "Draft"
     end
 
-    drag_item(second_item, before: first_item)
+    dismiss_confirm { drag_item(second_item, before: first_item, await_response: false) }
+    expect_items_in_order(section1, first_item, second_item)
+    expect(page).to have_field("Title", with: "Draft")
+
+    accept_confirm { drag_item(second_item, before: first_item, await_response: false) }
     expect_items_in_order(section1, second_item, first_item)
     wait_for { positions(second_item, first_item) }.to eq([1, 2])
+    expect(page).to have_no_field("Title", with: "Draft")
 
-    drag_section(section2, before: section1)
+    expect do
+      accept_confirm(wait: 2) { drag_section(section2, before: section1) }
+    end.to raise_error(Capybara::ModalNotFound)
     expect_sections_in_order(section2, section1)
-    wait_for { positions(section2, section1) }.to eq([1, 2])
-
-    within("#meeting-sections-show-component-#{section2.id}") do
-      expect(page).to have_field("Title", with: "Draft")
-    end
   end
 
   it "takes the server's agenda after a refused drop and keeps dragging" do
@@ -225,7 +220,7 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
     wait_for { positions(second_item, first_item) }.to eq([1, 2])
   end
 
-  it "keeps adding disabled under an open new item form when a drop is refused" do
+  it "closes an open new item form and enables adding again when a drop is refused" do
     show_page.add_agenda_item(save: false) { nil }
     expect_main_add_button(disabled: true)
 
@@ -233,8 +228,8 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
     drag_item(first_item, after: third_item)
 
     expect(page).to have_text(I18n.t(:error_invalid_list_move_anchor))
-    expect(page).to have_css("#meeting-agenda-items-form-component-new")
-    expect_main_add_button(disabled: true)
+    expect(page).to have_no_css("#meeting-agenda-items-form-component-new")
+    expect_main_add_button(disabled: false)
   end
 
   it "shows the meeting as closed when a drop is refused because it was closed elsewhere" do

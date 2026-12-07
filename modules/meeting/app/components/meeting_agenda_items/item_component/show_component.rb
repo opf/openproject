@@ -416,7 +416,7 @@ module MeetingAgendaItems
       menu.with_item(label: I18n.t(:label_agenda_item_move_to_backlog),
                      tag: :button,
                      content_arguments: { data: {
-                       action: "click->meetings--submit#move",
+                       action: "click->meetings--submit#intercept",
                        href: drop_project_meeting_agenda_item_path(
                          page_meeting.project,
                          page_meeting,
@@ -436,7 +436,7 @@ module MeetingAgendaItems
       menu.with_item(label: I18n.t(:label_agenda_item_move_to_current_meeting),
                      tag: :button,
                      content_arguments: { data: {
-                       action: "click->meetings--submit#move",
+                       action: "click->meetings--submit#intercept",
                        href: drop_project_meeting_agenda_item_path(
                          page_meeting.project,
                          page_meeting,

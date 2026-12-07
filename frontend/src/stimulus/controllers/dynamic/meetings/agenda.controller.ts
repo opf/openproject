@@ -28,35 +28,30 @@
 import { Controller } from '@hotwired/stimulus';
 import type { TurboBeforeMorphAttributeEvent, TurboBeforeMorphElementEvent, TurboMorphElementEvent } from '@hotwired/turbo';
 import type { CollapsibleElement } from '@openproject/primer-view-components/app/components/primer/open_project/collapsible';
+import { hasUnsavedChanges } from '../../../helpers/meetings-helpers';
 
 const isCollapsible = (node:EventTarget|null):node is CollapsibleElement => node instanceof Element
   && node.matches('collapsible-header, collapsible-section');
 
-const RECORD_SELECTOR = '[data-sortable-lists--item-id-value]';
-
-// Agenda moves answer with morphs of the whole agenda. Open editors survive
-// them: Idiomorph still moves a kept element into the server's order by its
-// id, but leaves its attributes and children alone.
 export default class AgendaController extends Controller<HTMLElement> {
-  static targets = ['editor'];
-
-  declare readonly editorTargets:HTMLElement[];
-
   private readonly collapsedBeforeMorph = new WeakMap<Element, boolean>();
 
-  beforeMorph(event:TurboBeforeMorphElementEvent):void {
-    const { target } = event;
-    if (!(target instanceof Element)) {
+  // A move answers with a morph of the agenda, which closes open editors.
+  confirmMove(event:Event):void {
+    if (!hasUnsavedChanges(this.element)) {
       return;
     }
 
-    // Idiomorph asks the same question before removing an element, then
-    // without a new element.
-    const removal = (event.detail.newElement as Element|undefined) === undefined;
-    if (removal ? this.containsEditor(target) : this.hostsEditor(target)) {
+    if (window.confirm(I18n.t('js.text_are_you_sure_to_cancel'))) {
+      window.OpenProject.pageState = 'pristine';
+    } else {
       event.preventDefault();
-    } else if (isCollapsible(target)) {
-      this.collapsedBeforeMorph.set(target, target.collapsed);
+    }
+  }
+
+  beforeMorph(event:TurboBeforeMorphElementEvent):void {
+    if (isCollapsible(event.target)) {
+      this.collapsedBeforeMorph.set(event.target, event.target.collapsed);
     }
   }
 
@@ -82,22 +77,5 @@ export default class AgendaController extends Controller<HTMLElement> {
       && event.target instanceof Element && event.target.matches('action-menu')) {
       event.preventDefault();
     }
-  }
-
-  // An editor inside a record the server no longer renders (e.g. a default
-  // section deleted along with its last item) goes with that record.
-  private containsEditor(element:Element):boolean {
-    return this.editorTargets.some((editor) => {
-      if (!element.contains(editor)) {
-        return false;
-      }
-
-      const record = editor.closest(RECORD_SELECTOR);
-      return record === null || !element.contains(record);
-    });
-  }
-
-  private hostsEditor(element:Element):boolean {
-    return this.editorTargets.some((editor) => editor === element || editor.parentElement === element);
   }
 }

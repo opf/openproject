@@ -1,5 +1,5 @@
 <%=
-  component_wrapper(data: { meetings__agenda_target: "editor" }) do
+  component_wrapper do
     render(
       MeetingAgendaItems::Outcomes::FormComponent.new(
         meeting: @meeting,

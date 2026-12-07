@@ -495,6 +495,7 @@ module Meetings
 
       def update_agenda_after_section_move_via_turbo_stream(meeting: @meeting)
         morph_list_via_turbo_stream(meeting:)
+        update_new_button_via_turbo_stream(meeting:)
         update_header_component_via_turbo_stream(meeting:)
         update_sidebar_details_component_via_turbo_stream(meeting:)
       end
@@ -512,8 +513,6 @@ module Meetings
           update_agenda_after_section_move_via_turbo_stream(meeting:)
         end
         update_sidebar_state_component_via_turbo_stream(meeting:)
-        # Not for an open meeting: the button would render enabled even under an open new-item form.
-        update_new_button_via_turbo_stream(meeting:) if meeting.closed?
         respond_with_turbo_streams(status: :unprocessable_content)
       end
 
