@@ -144,7 +144,8 @@ RSpec.describe "Project attributes activity", :js, with_settings: { journal_aggr
     let!(:admin_only_comment_cf) do
       create(:string_project_custom_field, :has_comment, :admin_only, projects: [cf_project])
     end
-    # Deleted after being changed: its journal entries can no longer resolve a CustomField record.
+    # Deleted through the service after being changed, which journals the removal.
+    # Its journal entries can no longer resolve a CustomField record.
     # Its admin_only flag is gone with it, so only admins get to see the change.
     let!(:deleted_cf) { create(:string_project_custom_field, projects: [cf_project]) }
     let(:activity_page) { Pages::Projects::Activity.new(cf_project) }
@@ -166,7 +167,9 @@ RSpec.describe "Project attributes activity", :js, with_settings: { journal_aggr
       cf_project.update!(custom_comments: { admin_only_comment_cf.id => "initial admin comment" })
       cf_project.update!(custom_comments: { admin_only_comment_cf.id => "updated admin comment" })
       cf_project.update!(custom_field_values: { "#{deleted_cf.id}": "value before deletion" })
-      deleted_cf.destroy
+      perform_enqueued_jobs do
+        CustomFields::DeleteService.new(user: create(:admin), model: deleted_cf).call
+      end
     end
 
     context "when the user lacks view_project_attributes" do
@@ -180,7 +183,7 @@ RSpec.describe "Project attributes activity", :js, with_settings: { journal_aggr
         expect(page).to have_no_text(comment_cf.name)
         expect(page).to have_no_text(admin_only_cf.name)
         expect(page).to have_no_text(admin_only_comment_cf.name)
-        expect(page).to have_text(I18n.t(:text_journal_permission_denied), count: 9)
+        expect(page).to have_text(I18n.t(:text_journal_permission_denied), count: 10)
         expect(page).to have_no_text(I18n.t(:"journals.changes_retracted"))
       end
     end
@@ -197,7 +200,7 @@ RSpec.describe "Project attributes activity", :js, with_settings: { journal_aggr
         expect(page).to have_text(comment_cf.name)
         expect(page).to have_no_text(admin_only_cf.name)
         expect(page).to have_no_text(admin_only_comment_cf.name)
-        expect(page).to have_text(I18n.t(:text_journal_permission_denied), count: 5)
+        expect(page).to have_text(I18n.t(:text_journal_permission_denied), count: 6)
         expect(page).to have_no_text(I18n.t(:"journals.changes_retracted"))
       end
     end
@@ -214,6 +217,7 @@ RSpec.describe "Project attributes activity", :js, with_settings: { journal_aggr
         expect(page).to have_text(admin_only_cf.name)
         expect(page).to have_text(admin_only_comment_cf.name)
         expect(page).to have_text("(deleted custom field) set to value before deletion")
+        expect(page).to have_text("(deleted custom field) deleted (value before deletion)")
         expect(page).to have_no_text(I18n.t(:"journals.changes_retracted"))
       end
     end

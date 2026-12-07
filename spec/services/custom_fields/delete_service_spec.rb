@@ -153,7 +153,6 @@ RSpec.describe CustomFields::DeleteService, with_settings: { journal_aggregation
     let(:custom_field) { create(:user_custom_field) }
 
     before do
-      Project.find(project.id).custom_values.delete_all
       create(:custom_value, customized: editor, custom_field:, value: "30")
     end
 
