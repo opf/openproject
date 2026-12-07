@@ -29,6 +29,7 @@
 
 require_relative "../../lib_static/open_project/opentelemetry"
 require_relative "../../lib_static/open_project/opentelemetry/excon_hash_query"
+require_relative "../../lib_static/open_project/opentelemetry/grape_formatter_instrumentation"
 
 Rails.application.configure do
   if OpenProject::Configuration.opentelemetry_enabled?
@@ -96,6 +97,9 @@ Rails.application.configure do
     end
 
     OpenProject::OpenTelemetry::ExconHashQuery.apply!
+    # wrap Grape's formatter middleware to measure the trace the complete
+    # serialization time.
+    Grape::Middleware::Formatter.prepend(OpenProject::OpenTelemetry::GrapeFormatterInstrumentation)
 
     # Extend the core log delegator
     handler = OpenProject::OpenTelemetry.method(:exception_handler)
