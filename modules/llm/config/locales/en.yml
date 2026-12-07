@@ -180,6 +180,7 @@ en:
         title: "Delete semantic index"
       dialog:
         edit_title: "Edit \"%{title}\""
+        limit_reached: "At most %{count} semantic indexes can exist. Delete one to create another."
         new_title: "New semantic index"
       form:
         automatic_updates_caption: "When enabled the index will automatically update in the background without requiring user action."

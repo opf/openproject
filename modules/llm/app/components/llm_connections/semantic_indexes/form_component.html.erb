@@ -27,6 +27,10 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
 <%= component_wrapper(data: wrapper_data) do %>
+  <% if model.errors[:base].any? %>
+    <%= render(Primer::Alpha::Banner.new(scheme: :danger, icon: :stop, mb: 3)) { model.errors.full_messages_for(:base).to_sentence } %>
+  <% end %>
+
   <% if locked? %>
     <%= render(Primer::Alpha::Banner.new(scheme: :warning, icon: :lock, mb: 3)) { banner_text } %>
   <% end %>

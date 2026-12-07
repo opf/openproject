@@ -167,4 +167,16 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(page).to have_text(semantic_index.errors.full_messages_for(:title).first)
     end
   end
+
+  context "with an error on the semantic index as a whole" do
+    let(:semantic_index) { build(:semantic_index) }
+
+    before { semantic_index.errors.add(:base, :limit_reached, count: 5) }
+
+    it "renders the error message above the form" do
+      rendered_component
+
+      expect(page).to have_css(".Banner", text: "At most 5 semantic indexes can exist.")
+    end
+  end
 end

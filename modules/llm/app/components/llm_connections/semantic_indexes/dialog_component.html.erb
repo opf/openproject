@@ -38,26 +38,36 @@ See COPYRIGHT and LICENSE files for more details.
     d.with_header(variant: :large)
 
     d.with_body do
-      render(LlmConnections::SemanticIndexes::FormComponent.new(semantic_index))
+      if limit_reached?
+        render(Primer::Alpha::Banner.new(scheme: :warning, icon: :alert, test_selector: "llm-semantic-index--limit-reached")) do
+          t("admin.semantic_indexes.dialog.limit_reached", count: SemanticIndex::SLOTS.size)
+        end
+      else
+        render(LlmConnections::SemanticIndexes::FormComponent.new(semantic_index))
+      end
     end
 
     d.with_footer do
-      component_collection do |buttons|
-        buttons.with_component(
-          Primer::Beta::Button.new(data: { close_dialog_id: DIALOG_ID })
-        ) do
-          t(:button_cancel)
-        end
+      if limit_reached?
+        render(Primer::Beta::Button.new(data: { close_dialog_id: DIALOG_ID })) { t(:button_close) }
+      else
+        component_collection do |buttons|
+          buttons.with_component(
+            Primer::Beta::Button.new(data: { close_dialog_id: DIALOG_ID })
+          ) do
+            t(:button_cancel)
+          end
 
-        buttons.with_component(
-          Primer::Beta::Button.new(
-            scheme: :primary,
-            form: LlmConnections::SemanticIndexes::FormComponent::FORM_ID,
-            type: :submit,
-            test_selector: "llm-semantic-index--submit"
-          )
-        ) do
-          button_caption
+          buttons.with_component(
+            Primer::Beta::Button.new(
+              scheme: :primary,
+              form: LlmConnections::SemanticIndexes::FormComponent::FORM_ID,
+              type: :submit,
+              test_selector: "llm-semantic-index--submit"
+            )
+          ) do
+            button_caption
+          end
         end
       end
     end
