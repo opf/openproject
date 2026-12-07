@@ -67,11 +67,13 @@ RSpec.describe "Meeting section drops", :skip_csrf, type: :rails_request do
     expect(section_ids).to eq([second_section.id, third_section.id, first_section.id])
   end
 
-  it "morphs the agenda in canonical order", :aggregate_failures do
+  it "morphs the agenda and the backlog, the agenda in canonical order", :aggregate_failures do
     drop(third_section, { list_type: "meeting_section", list_id: "", prev_id: "" })
 
-    expect(response.body)
-      .to include('<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">')
+    expect(response.body).to include(
+      '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
+      '<turbo-stream action="update" target="meeting-sections-backlogs-container-component" method="morph">'
+    )
     expect(response.body.index("meeting-sections-show-component-#{third_section.id}"))
       .to be < response.body.index("meeting-sections-show-component-#{first_section.id}")
   end
@@ -92,16 +94,19 @@ RSpec.describe "Meeting section drops", :skip_csrf, type: :rails_request do
     expect(section_ids).to eq([first_section.id, second_section.id, third_section.id])
   end
 
-  it "422s without mutation in a closed meeting, streaming the agenda without its sortable data", :aggregate_failures do
+  it "422s without mutation in a closed meeting, streaming the agenda and backlog without sortable data",
+     :aggregate_failures do
     meeting.update_column(:state, Meeting.states[:closed])
 
     drop(first_section, { list_type: "meeting_section", list_id: "", prev_id: third_section.id.to_s })
 
     expect(response).to have_http_status(:unprocessable_content)
     expect(section_ids).to eq([first_section.id, second_section.id, third_section.id])
-    expect(response.body)
-      .to include('<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">')
-    expect(response.body).not_to include("sortable-lists--item", "meeting-sections-backlogs-container-component")
+    expect(response.body).to include(
+      '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
+      '<turbo-stream action="update" target="meeting-sections-backlogs-container-component" method="morph">'
+    )
+    expect(response.body).not_to include("sortable-lists--item")
     expect(response.body).to include(I18n.t(:text_meeting_not_editable_anymore))
   end
 

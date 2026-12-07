@@ -493,25 +493,17 @@ module Meetings
         update_list_via_turbo_stream
       end
 
-      def update_agenda_after_section_move_via_turbo_stream(meeting: @meeting)
+      def update_agenda_after_move_via_turbo_stream(meeting: @meeting)
         morph_list_via_turbo_stream(meeting:)
+        morph_backlog_via_turbo_stream(meeting:)
         update_new_button_via_turbo_stream(meeting:)
         update_header_component_via_turbo_stream(meeting:)
         update_sidebar_details_component_via_turbo_stream(meeting:)
       end
 
-      def update_agenda_after_move_via_turbo_stream(meeting: @meeting)
-        update_agenda_after_section_move_via_turbo_stream(meeting:)
-        morph_backlog_via_turbo_stream(meeting:)
-      end
-
-      def respond_with_refused_move(message, meeting: @meeting, backlog: true)
+      def respond_with_refused_move(message, meeting: @meeting)
         render_error_flash_message_via_turbo_stream(message:)
-        if backlog
-          update_agenda_after_move_via_turbo_stream(meeting:)
-        else
-          update_agenda_after_section_move_via_turbo_stream(meeting:)
-        end
+        update_agenda_after_move_via_turbo_stream(meeting:)
         update_sidebar_state_component_via_turbo_stream(meeting:)
         respond_with_turbo_streams(status: :unprocessable_content)
       end

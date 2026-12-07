@@ -146,7 +146,7 @@ class MeetingSectionsController < ApplicationController
 
     if @meeting_section.move_after_anchor(drop_params[:prev_id], scope: @meeting.sections)
       @meeting.save_journals
-      update_agenda_after_section_move_via_turbo_stream
+      update_agenda_after_move_via_turbo_stream
       respond_with_turbo_streams
     else
       refuse_section_move(:error_invalid_list_move_anchor)
@@ -215,7 +215,7 @@ class MeetingSectionsController < ApplicationController
   end
 
   def refuse_section_move(message_key)
-    respond_with_refused_move(I18n.t(message_key), backlog: false)
+    respond_with_refused_move(I18n.t(message_key))
   end
 
   def toggle_params
