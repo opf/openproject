@@ -36,9 +36,10 @@ const isCollapsible = (node:EventTarget|null):node is CollapsibleElement => node
 export default class AgendaController extends Controller<HTMLElement> {
   private readonly collapsedBeforeMorph = new WeakMap<Element, boolean>();
 
-  // A move answers with a morph of the agenda, which closes open editors.
+  // A move answers with a morph of the agenda and a redraw of the meeting
+  // header, which close open editors anywhere on the meeting page.
   confirmMove(event:Event):void {
-    if (!hasUnsavedChanges(this.element)) {
+    if (!hasUnsavedChanges(this.meetingPage)) {
       return;
     }
 
@@ -67,6 +68,10 @@ export default class AgendaController extends Controller<HTMLElement> {
     if (collapsed !== undefined && collapsed !== target.collapsed) {
       target.collapsed = collapsed;
     }
+  }
+
+  private get meetingPage():HTMLElement {
+    return this.element.closest<HTMLElement>('[data-controller~="meetings--submit"]') ?? this.element;
   }
 
   // Primer marks an action menu ready once it connects. A morph keeps the

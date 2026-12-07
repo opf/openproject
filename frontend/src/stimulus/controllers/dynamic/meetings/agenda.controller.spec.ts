@@ -120,6 +120,22 @@ describe('Meetings agenda controller', () => {
       expect(requestMove().defaultPrevented).toBe(true);
     });
 
+    it('asks about unsaved input elsewhere on the meeting page, such as the header', async () => {
+      const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+      await ctx.mount(`
+        <div data-controller="meetings--submit">
+          <header><input type="text" aria-label="Meeting title" value="Weekly"></header>
+          <div data-controller="meetings--agenda" data-action="sortable-lists:before-move->meetings--agenda#confirmMove">
+            <ul id="agenda-list">${showRow('1', 'First')}</ul>
+          </div>
+        </div>
+      `);
+      ctx.screen.getByRole<HTMLInputElement>('textbox', { name: 'Meeting title' }).value = 'Weekly sync';
+
+      expect(requestMove().defaultPrevented).toBe(true);
+      expect(confirm).toHaveBeenCalledOnce();
+    });
+
     it('moves once the user discards unsaved input', async () => {
       vi.spyOn(window, 'confirm').mockReturnValue(true);
       await mountAgenda(editRow('1'));
