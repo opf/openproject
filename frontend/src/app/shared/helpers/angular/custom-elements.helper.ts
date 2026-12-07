@@ -73,10 +73,18 @@ function watchForTags(names:readonly string[], onSeen:(name:string) => void) {
     onSeen(name);
   };
 
-  document
-    .body
-    .querySelectorAll<HTMLElement>(selector)
-    .forEach((el) => notifyIfPending(el.tagName.toLowerCase()));
+  // Takes a `root` so a frame's rescan only searches that frame, not the whole page.
+  const scanWithin = (root:Element) => {
+    if (root.matches(selector)) {
+      notifyIfPending(root.tagName.toLowerCase());
+    }
+
+    root
+      .querySelectorAll<HTMLElement>(selector)
+      .forEach((el) => notifyIfPending(el.tagName.toLowerCase()));
+  };
+
+  scanWithin(document.body);
 
   if (pending.size === 0) {
     return;
@@ -102,6 +110,46 @@ function watchForTags(names:readonly string[], onSeen:(name:string) => void) {
   });
 
   observer.observe(document.body, { childList: true, subtree: true });
+
+  // Backup for the MutationObserver: a Turbo render doesn't always trigger it reliably.
+  // Re-scan after these Turbo events too, once the new content is already in the DOM.
+  // turbo:load/turbo:render fire on full page visits, so a full-page scan is cheap here.
+  const onFullPageEvent = () => {
+    if (pending.size === 0) {
+      return;
+    }
+
+    scanWithin(document.body);
+
+    if (pending.size === 0) {
+      stopRescanning();
+    }
+  };
+
+  // turbo:frame-load fires once per <turbo-frame>, which can happen a lot on one
+  // page, so each rescan only looks inside that one frame, not the whole page.
+  const onFrameLoad = (event:Event) => {
+    if (pending.size === 0 || !(event.target instanceof Element)) {
+      return;
+    }
+
+    scanWithin(event.target);
+
+    if (pending.size === 0) {
+      stopRescanning();
+    }
+  };
+
+  function stopRescanning() {
+    observer.disconnect();
+    document.removeEventListener('turbo:load', onFullPageEvent);
+    document.removeEventListener('turbo:render', onFullPageEvent);
+    document.removeEventListener('turbo:frame-load', onFrameLoad);
+  }
+
+  document.addEventListener('turbo:load', onFullPageEvent);
+  document.addEventListener('turbo:render', onFullPageEvent);
+  document.addEventListener('turbo:frame-load', onFrameLoad);
 }
 
 /**
