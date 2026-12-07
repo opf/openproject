@@ -45,6 +45,15 @@ module Llm
       raise translate(e)
     end
 
+    def answer(system:, user:, timeout:)
+      text = complete(system:, user:, timeout:) { nil }.content.to_s
+      raise AI::TextTransforms::Errors::Upstream, "empty completion" if text.strip.empty?
+
+      text
+    rescue Llm::Errors::Error => e
+      raise translate(e)
+    end
+
     private
 
     class ReasoningRejected < StandardError; end

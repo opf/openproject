@@ -49,6 +49,17 @@ module AI
         def done?
           state == "done"
         end
+
+        def form_params
+          { request_id: pane.request_id, scope: pane.scope, **pane.context_ids }
+        end
+
+        def pane_form(id:, url:, method:, fields: form_params, &block)
+          form_with(url:, method:, id:) do
+            hidden = fields.map { |name, value| hidden_field_tag(name, value, id: nil) }
+            safe_join(block ? [*hidden, capture(&block)] : hidden)
+          end
+        end
       end
     end
   end

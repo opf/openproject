@@ -43,7 +43,7 @@ RSpec.describe AI::TextAction do
 
     it "allows only the defined values" do
       expect(described_class.usage_scopes.keys)
-        .to contain_exactly("everywhere", "all_work_package_types", "specific_work_package_types")
+        .to contain_exactly("everywhere", "all_work_package_types", "specific_work_package_types", "work_package_comments")
     end
 
     it "adds a validation error for unknown values" do
@@ -101,6 +101,13 @@ RSpec.describe AI::TextAction do
       expect(action).not_to be_valid
       expect(action.errors[:injects_type_template]).to be_present
     end
+
+    it "must be absent for the work package comments scope" do
+      action = build(:ai_text_action, :in_comments, injects_type_template: true)
+
+      expect(action).not_to be_valid
+      expect(action.errors[:injects_type_template]).to be_present
+    end
   end
 
   describe ".ordered" do
@@ -118,6 +125,52 @@ RSpec.describe AI::TextAction do
       create(:ai_text_action, active: false)
 
       expect(described_class.active).to contain_exactly(active)
+    end
+  end
+
+  describe "personal actions" do
+    shared_let(:owner) { create(:user) }
+    shared_let(:other_user) { create(:user) }
+
+    let!(:instance_action) { create(:ai_text_action) }
+    let!(:own_action) { create(:ai_text_action, user: owner) }
+    let!(:foreign_action) { create(:ai_text_action, user: other_user) }
+
+    it "is personal only with an owner" do
+      expect(instance_action).not_to be_personal
+      expect(own_action).to be_personal
+    end
+
+    it "scopes instance actions" do
+      expect(described_class.instance).to contain_exactly(instance_action)
+    end
+
+    it "scopes the personal actions of a user" do
+      expect(described_class.personal_for(owner)).to contain_exactly(own_action)
+    end
+
+    it "scopes the actions visible to a user" do
+      expect(described_class.visible_to(owner)).to contain_exactly(instance_action, own_action)
+    end
+
+    it "orders personal actions before instance actions" do
+      expect(described_class.visible_to(owner).personal_first).to eq([own_action, instance_action])
+    end
+
+    it "keeps a separate position list per owner" do
+      second_own_action = create(:ai_text_action, user: owner)
+      second_instance_action = create(:ai_text_action)
+
+      expect([instance_action, second_instance_action].map(&:position)).to eq([1, 2])
+      expect([own_action, second_own_action].map(&:position)).to eq([1, 2])
+      expect(foreign_action.position).to eq(1)
+    end
+
+    it "is deleted with its owner" do
+      owner.destroy
+
+      expect(described_class.where(id: own_action.id)).not_to exist
+      expect(described_class.where(id: instance_action.id)).to exist
     end
   end
 end

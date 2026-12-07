@@ -48,10 +48,12 @@ module Admin
       end
 
       def form_target
+        paths = Paths.for(model.personal?)
+
         if model.new_record?
-          { method: :post, url: admin_text_actions_path }
+          { method: :post, url: paths.index }
         else
-          { method: :patch, url: admin_text_action_path(model) }
+          { method: :patch, url: paths.show(model) }
         end
       end
     end

@@ -111,8 +111,11 @@ post:
 
         * `feature_disabled`: the feature flag `ai_text_actions` is off
         * `llm_unavailable`: no LLM connection is ready
-        * `unknown_action`: no action with the given id exists
+        * `unknown_action`: no action with the given id exists, or it is another user's personal action
         * `action_inactive`: the action is deactivated
+        * `user_defined_disabled`: the action is a personal action and user-defined actions are disallowed
+        * `area_mismatch`: the action is scoped to another editor than the one the context stands for,
+          for example an action scoped to work package comments that runs on a description
         * `context_required`: the action is scoped to work package types but no context was given
         * `type_mismatch`: the action is not enabled for the work package's type
         * `template_missing`: the action injects the type template but the type has none

@@ -59,6 +59,7 @@ To create a new text action, click **+ Action** and fill in the form:
   - **Everywhere:** In all rich text editors, including comments, wiki pages, and custom fields.
   - **All work package types:** Only in work package descriptions.
   - **Specific work package types:** Only in the descriptions of the selected work package types. All variants of a selected type are included automatically.
+  - **Work package comments:** Only in work package comments.
 
 Click **Create** to add the action to the list.
 
@@ -73,6 +74,15 @@ To edit a text action, click its name or select **Edit** in the **More** (**…*
 
 To delete a text action, select **Delete** in the **More** (**…**) menu.
 
+### Allow user-defined actions
+
+With **Allow user-defined actions** at the top of the page, you decide whether users can write their own instructions in the text assistant and save them as personal actions. The setting is turned on by default.
+
+- **Own instructions:** Users type an instruction in the result popover and run it on their text, without saving it.
+- **Personal actions:** Users save an instruction as a personal action. Personal actions are only visible to the user who created them, also not to administrators. Users manage them under _My account_ > _Text assistant_.
+
+When you turn the setting off, users can no longer write their own instructions, and their personal actions are hidden. The personal actions are kept and are available again when you turn the setting back on.
+
 ## Use the text assistant
 
 Users can run text actions in OpenProject's rich text editors. Every editor in which at least one action is available shows an **Assistant** button in the toolbar:
@@ -83,7 +93,12 @@ Users can run text actions in OpenProject's rich text editors. Every editor in w
 Which actions are listed depends on where you write:
 
 - In **work package descriptions**, you see all actions that can run for that work package, including actions limited to work packages or to specific work package types.
-- In **other editors**, such as comments, wiki pages, forums, and meetings, you only see actions that are available **Everywhere**.
+- In **work package comments**, you see the actions available **Everywhere** and the actions for **Work package comments**.
+- In **other editors**, such as wiki pages, forums, and meetings, you only see actions that are available **Everywhere**.
+
+Your personal actions are listed under **Your actions**, before the actions of your administrator.
+
+If user-defined actions are allowed, the list starts with **Write your own instruction…**. It opens the popover with a field for your instruction. Press **Run** or Ctrl+Enter (Cmd+Enter on macOS) to run it on your text.
 
 The **Assistant** button is not shown if no action is available, if no LLM connection is configured, or in editors you are not allowed to edit.
 
@@ -96,6 +111,11 @@ When the result is ready, you can:
 - **Replace:** Apply the result. If you selected text, only the selected text is replaced. Otherwise, the whole text in the editor is replaced.
 - **Copy:** Copy the result to your clipboard.
 - **Discard:** Close the popover without changing your text.
+
+For your own instruction, the popover also offers:
+
+- **Edit:** Change the instruction and run it again. The previous result stays visible until the new one starts. The instruction always runs on your original text.
+- **Save as action:** Save the instruction as a personal action. OpenProject suggests a name, and **Change** opens the action in _My account_ in a new tab, where you can rename it or change its scope.
 
 You can drag the popover to another position, for example to see the text underneath. If the action fails, the popover shows an error message.
 

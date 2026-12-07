@@ -174,6 +174,26 @@ RSpec.describe "Admin text actions", :skip_csrf,
       expect(action).not_to be_injects_type_template
     end
 
+    it "creates an action for work package comments without types or template injection" do
+      post admin_text_actions_path,
+           params: {
+             ai_text_action: {
+               label: "Reply to reporter",
+               prompt: "Write a friendly reply.",
+               usage_scope: "work_package_comments",
+               injects_type_template: "1",
+               type_ids: ["", type.id.to_s]
+             }
+           }
+
+      expect(response).to redirect_to(admin_text_actions_path)
+
+      action = AI::TextAction.find_by!(label: "Reply to reporter")
+      expect(action).to be_work_package_comments
+      expect(action.types).to be_empty
+      expect(action).not_to be_injects_type_template
+    end
+
     it "rejects a specific scope without types" do
       post admin_text_actions_path,
            params: {
@@ -298,6 +318,88 @@ RSpec.describe "Admin text actions", :skip_csrf,
     end
   end
 
+  describe "POST /admin/text_actions/toggle_user_defined", :settings_reset do
+    it "renders the setting toggle on the list page, switched on by default" do
+      get admin_text_actions_path
+
+      expect(page).to have_test_selector("toggle-ai-text-actions-user-defined")
+      expect(Setting.ai_text_actions_user_defined?).to be(true)
+    end
+
+    it "disallows user-defined actions and re-renders the toggle" do
+      post toggle_user_defined_admin_text_actions_path, params: { value: "0" }, headers: turbo_stream_headers
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+      expect(response.body).to include('target="text_actions_user_defined_setting"')
+      expect(Setting.ai_text_actions_user_defined?).to be(false)
+    end
+
+    it "allows user-defined actions again" do
+      Setting.ai_text_actions_user_defined = false
+
+      post toggle_user_defined_admin_text_actions_path, params: { value: "1" }, headers: turbo_stream_headers
+
+      expect(response).to have_http_status(:ok)
+      expect(Setting.ai_text_actions_user_defined?).to be(true)
+    end
+
+    context "when the setting is set by an environment variable" do
+      before do
+        allow(Setting).to receive(:ai_text_actions_user_defined_writable?).and_return(false)
+      end
+
+      it "renders the toggle disabled with an explanation" do
+        get admin_text_actions_path
+
+        expect(response.body).to include(
+          I18n.t("admin.text_actions.user_defined_setting_component.set_by_environment")
+        )
+      end
+    end
+  end
+
+  describe "personal actions" do
+    shared_let(:owner) { create(:user) }
+
+    let!(:instance_action) { create(:ai_text_action, label: "Instance action") }
+    let!(:personal_action) { create(:ai_text_action, label: "Personal action", user: owner) }
+
+    it "are not listed" do
+      get admin_text_actions_path
+
+      expect(response.body).to include("Instance action")
+      expect(response.body).not_to include("Personal action")
+    end
+
+    it "cannot be edited" do
+      get edit_admin_text_action_path(personal_action)
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "cannot be toggled" do
+      post toggle_admin_text_action_path(personal_action), params: { value: "0" }
+
+      expect(response).to have_http_status(:not_found)
+      expect(personal_action.reload).to be_active
+    end
+
+    it "cannot be deleted" do
+      delete admin_text_action_path(personal_action)
+
+      expect(response).to have_http_status(:not_found)
+      expect(AI::TextAction.where(id: personal_action.id)).to exist
+    end
+
+    it "are not touched when disabling all actions" do
+      put disable_all_admin_text_actions_path, headers: turbo_stream_headers
+
+      expect(instance_action.reload).not_to be_active
+      expect(personal_action.reload).to be_active
+    end
+  end
+
   context "when not an admin" do
     let!(:action) { create(:ai_text_action) }
 
@@ -312,6 +414,12 @@ RSpec.describe "Admin text actions", :skip_csrf,
       post toggle_admin_text_action_path(action), params: { value: "0" }
       expect(response).to have_http_status(:forbidden)
       expect(action.reload).to be_active
+    end
+
+    it "forbids changing the user-defined actions setting" do
+      post toggle_user_defined_admin_text_actions_path, params: { value: "0" }
+      expect(response).to have_http_status(:forbidden)
+      expect(Setting.ai_text_actions_user_defined?).to be(true)
     end
   end
 

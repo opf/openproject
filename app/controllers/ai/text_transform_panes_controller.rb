@@ -34,26 +34,54 @@ module AI
 
     ACCEPTED_EVENT = "op-dispatched:ai-text-transform:accepted"
     CLOSED_EVENT = "op-dispatched:ai-text-transform:closed"
+    ACTIONS_CHANGED_EVENT = "op-dispatched:ai-text-actions:changed"
+    PANE = AI::TextTransforms::ResultPaneComponent
 
     before_action :require_login
     before_action :require_ai_text_actions_feature
-    authorization_checked! :create, :show, :destroy, :apply, :cancel
+    authorization_checked! :create, :show, :destroy, :apply, :cancel, :compose, :stop, :save_action
     before_action :validate_pane_params, except: %i[destroy cancel]
-    before_action :find_run, only: %i[show apply cancel]
-    before_action :find_retried_run, only: :create
-    before_action :resolve_context, only: %i[create apply]
+    before_action :find_run, only: %i[show apply cancel stop save_action]
+    before_action :find_retried_run, :find_rerun_source, only: :create
+    before_action :resolve_context, only: %i[create apply compose stop save_action]
 
     def show
       run.fail_if_stalled!
-      return head(:no_content) if unchanged?
+      return head(:no_content) if unchanged? || (run.cancelled? && run.instruction?)
 
       run.cancelled? ? close_pane : update_sections
       respond_with_turbo_streams unless performed?
     end
 
     def create
-      append_to_body_via_turbo_stream(component: AI::TextTransforms::ResultPaneComponent.new(pane: start_run))
+      append_to_body_via_turbo_stream(component: PANE.new(pane: start_run))
 
+      respond_with_turbo_streams
+    end
+
+    def compose
+      append_to_body_via_turbo_stream(component: PANE.new(pane: composing_pane))
+
+      respond_with_turbo_streams
+    end
+
+    def stop
+      return head(:unprocessable_content) unless run.instruction?
+
+      run.request_cancel!
+      update_sections_of(stopped_pane, sections: [PANE::Instruction, PANE::Body, PANE::Footer])
+
+      respond_with_turbo_streams
+    end
+
+    def save_action
+      return head(:unprocessable_content) unless run.instruction? && run.succeeded?
+      return head(:forbidden) unless AI::TextTransforms::Availability.user_defined_allowed?
+
+      call = AI::TextActions::SaveInstructionService.new(user: current_user, run:).call
+      return head(:unprocessable_content) if call.failure?
+
+      announce_saved_action(call.result)
       respond_with_turbo_streams
     end
 
@@ -81,7 +109,7 @@ module AI
 
     private
 
-    attr_reader :run, :retried_run
+    attr_reader :run, :retried_run, :rerun_source
 
     def own_runs
       AI::TextTransformRun.where(user: current_user)
@@ -97,6 +125,13 @@ module AI
 
       @retried_run = own_runs.failed.find_by(uuid: pane_params[:retry_of])
       head :not_found unless retried_run
+    end
+
+    def find_rerun_source
+      return unless pane_params[:rerun_of]
+
+      @rerun_source = own_runs.where.not(instruction: nil).find_by(uuid: pane_params[:rerun_of])
+      head :not_found unless rerun_source
     end
 
     def pane_params
@@ -138,27 +173,68 @@ module AI
     end
 
     def start_run
-      action, content = run_source
-      call = AI::TextTransforms::CreateRun.new(user: current_user, action:, context:, content:).call
-      call.success? ? pane_for(call.result) : rejected_pane(call.errors, action)
+      source = run_source
+      rerun_source&.request_cancel!
+      call = AI::TextTransforms::CreateRun.new(user: current_user, context:, **source).call
+      call.success? ? pane_for(call.result) : rejected_pane(call.errors, source[:action], instruction: source[:instruction])
     end
 
     def run_source
-      return [retried_run.action, retried_run.input] if retried_run
+      return retried_source if retried_run
+      return { instruction: pane_params[:instruction], content: rerun_source.input } if rerun_source
 
-      [AI::TextAction.find_by(id: pane_params[:action_id]), pane_params[:input].to_s]
+      requested_source.merge(content: pane_params[:input].to_s)
+    end
+
+    def retried_source
+      { action: retried_run.action, instruction: retried_run.instruction, content: retried_run.input }
+    end
+
+    def requested_source
+      return { instruction: pane_params[:instruction] } if pane_params[:instruction]
+
+      { action: AI::TextAction.visible_to(current_user).find_by(id: pane_params[:action_id]) }
+    end
+
+    def composing_pane
+      if !AI::TextTransforms::Availability.new(user: current_user).instructions.available?
+        rejected_message(I18n.t("activerecord.errors.models.ai/text_transform_run.attributes.base.instruction_not_available"))
+      elsif pane_params[:input].blank?
+        rejected_message(I18n.t("ai.text_transform.pane.input_blank"))
+      else
+        AI::TextTransforms::ResultPaneState.composing(input: pane_params[:input], **pane_identity)
+      end
+    end
+
+    def announce_saved_action(action)
+      update_sections_of(pane_for(run.reload), sections: [PANE::Instruction])
+      render_live_region_update_message(message: I18n.t("ai.text_transform.pane.saved_as", label: action.label))
+      dispatch_event_via_turbo_stream(ACTIONS_CHANGED_EVENT)
+    end
+
+    def stopped_pane
+      return pane_for(run) if run.terminal? && !run.cancelled?
+
+      AI::TextTransforms::ResultPaneState.composing(instruction: run.instruction, source_run: run, **pane_identity)
+    end
+
+    def pane_identity
+      { scope: pane_params[:scope], request_id:, context: }
     end
 
     def pane_for(pane_run)
       AI::TextTransforms::ResultPaneState.new(run: pane_run, scope: pane_params[:scope], request_id:, context:)
     end
 
-    def rejected_pane(errors, action)
+    def rejected_pane(errors, action, instruction: nil)
       AI::TextTransforms::ResultPaneState.rejected(message: errors.full_messages.first,
                                                    label: action&.label.to_s,
-                                                   scope: pane_params[:scope],
-                                                   request_id:,
-                                                   context:)
+                                                   instruction:,
+                                                   **pane_identity)
+    end
+
+    def rejected_message(message)
+      AI::TextTransforms::ResultPaneState.rejected(message:, label: "", instruction: "", **pane_identity)
     end
 
     def update_sections
@@ -166,9 +242,13 @@ module AI
       return if performed?
 
       pane = pane_for(run)
-      [AI::TextTransforms::ResultPaneComponent::Body, AI::TextTransforms::ResultPaneComponent::Footer].each do |section|
-        update_via_turbo_stream(component: section.new(pane:))
-      end
+      sections = [PANE::Body, PANE::Footer]
+      sections.unshift(PANE::Instruction) if pane.instruction_pane? && pane_params[:state] != pane.state
+      update_sections_of(pane, sections:)
+    end
+
+    def update_sections_of(pane, sections:)
+      sections.each { |section| update_via_turbo_stream(component: section.new(pane:)) }
     end
 
     def close_pane

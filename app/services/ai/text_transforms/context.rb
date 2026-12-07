@@ -30,29 +30,44 @@
 module AI
   module TextTransforms
     class Context
-      attr_reader :work_package, :project, :type
+      COMMENTS = "comments"
 
-      def self.for_work_package(work_package)
-        new(work_package:, project: work_package.project, type: work_package.type)
+      attr_reader :work_package, :project, :type, :area
+
+      def self.for_work_package(work_package, area: :work_package_description)
+        new(work_package:, project: work_package.project, type: work_package.type, area:)
       end
 
       def self.for_new_work_package(project:, type:)
-        new(work_package: nil, project:, type:)
+        new(work_package: nil, project:, type:, area: :work_package_description)
       end
 
       def self.none
-        new(work_package: nil, project: nil, type: nil)
+        new(work_package: nil, project: nil, type: nil, area: :other_editors)
       end
 
-      def initialize(work_package:, project:, type:)
+      def initialize(work_package:, project:, type:, area:)
         @work_package = work_package
         @project = project
         @type = type
+        @area = area
+      end
+
+      def description?
+        area == :work_package_description
+      end
+
+      def comments?
+        area == :work_package_comments
+      end
+
+      def work_package_area?
+        description? || comments?
       end
 
       def ids
         if work_package
-          { work_package_id: work_package.id }
+          { work_package_id: work_package.id, **(comments? ? { area: COMMENTS } : {}) }
         elsif project
           { project_id: project.id, type_id: type.id }
         else

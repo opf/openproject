@@ -717,6 +717,11 @@ BEGIN
   IF pg_temp.column_exists('repositories', 'password') THEN
     UPDATE repositories SET login = NULL, password = NULL;
   END IF;
+  IF pg_temp.column_exists('ai_text_actions', 'user_id') THEN
+    DELETE FROM ai_text_actions WHERE user_id IS NOT NULL;
+    GET DIAGNOSTICS affected = ROW_COUNT;
+    RAISE NOTICE 'Deleted personal text actions: %', affected;
+  END IF;
 
   DELETE FROM projects p
   WHERE EXISTS (SELECT FROM projects a WHERE a.lft <= p.lft AND a.rgt >= p.rgt AND NOT a.public);

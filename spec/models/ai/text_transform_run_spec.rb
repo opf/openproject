@@ -36,6 +36,48 @@ RSpec.describe AI::TextTransformRun do
   it { is_expected.to validate_presence_of(:input) }
   it { is_expected.to validate_length_of(:input).is_at_most(described_class::MAX_INPUT_LENGTH) }
 
+  describe "action and instruction" do
+    it "is valid with an instruction instead of an action" do
+      expect(build(:ai_text_transform_run, :instructed)).to be_valid
+    end
+
+    it "requires either an action or an instruction" do
+      run = build(:ai_text_transform_run, action: nil)
+
+      expect(run).not_to be_valid
+      expect(run.errors.symbols_for(:base)).to include(:action_or_instruction)
+    end
+
+    it "does not take both an action and an instruction" do
+      run = build(:ai_text_transform_run, instruction: "Shorten this.")
+
+      expect(run).not_to be_valid
+      expect(run.errors.symbols_for(:base)).to include(:action_or_instruction)
+    end
+
+    it "is guarded by the database as well" do
+      run = create(:ai_text_transform_run)
+
+      expect { run.update_columns(instruction: "Shorten this.") }.to raise_error(ActiveRecord::StatementInvalid)
+    end
+
+    it "limits the length of the instruction" do
+      run = build(:ai_text_transform_run, :instructed, instruction: "x" * (described_class::MAX_INSTRUCTION_LENGTH + 1))
+
+      expect(run).not_to be_valid
+      expect(run.errors.symbols_for(:instruction)).to include(:too_long)
+    end
+
+    it "forgets the action it was saved as once that action is deleted" do
+      saved_action = create(:ai_text_action, :personal)
+      run = create(:ai_text_transform_run, :instructed, saved_action:)
+
+      saved_action.destroy!
+
+      expect(run.reload.saved_action).to be_nil
+    end
+  end
+
   describe "status" do
     it "defaults to queued" do
       expect(described_class.new.status).to eq("queued")

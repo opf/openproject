@@ -67,6 +67,10 @@ export default class OpShowWhenValueSelectedController extends ApplicationContro
       return el.dataset.notValue === value;
     }
 
+    if (el.dataset.values) {
+      return !el.dataset.values.split(' ').includes(value);
+    }
+
     return !(el.dataset.value === value);
   }
 }

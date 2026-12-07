@@ -30,16 +30,20 @@
 module AI
   module TextTransforms
     class FakeGateway < Gateway
-      attr_reader :calls
+      attr_reader :calls, :answer_calls
 
-      def initialize(ready: true, deltas: [], error: nil, raise_after: nil, before_each: -> {})
+      def initialize(ready: true, deltas: [], error: nil, raise_after: nil, before_each: -> {},
+                     answer: "Generated name", answer_error: nil)
         super()
         @ready = ready
         @deltas = deltas
         @error = error
         @raise_after = raise_after
         @before_each = before_each
+        @answer = answer
+        @answer_error = answer_error
         @calls = []
+        @answer_calls = []
       end
 
       def readiness
@@ -58,6 +62,13 @@ module AI
         end
 
         @deltas.join
+      end
+
+      def answer(system:, user:, timeout:)
+        @answer_calls << { system:, user:, timeout: }
+        raise @answer_error if @answer_error
+
+        @answer
       end
     end
   end

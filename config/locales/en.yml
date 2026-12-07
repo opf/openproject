@@ -106,6 +106,8 @@ en:
         error_message: "Error message"
         finished_at: "Finished at"
         input: "Input"
+        instruction: "Instruction"
+        saved_action: "Saved action"
         status: "Status"
         system_prompt: "System prompt"
         user: "User"
@@ -704,6 +706,8 @@ en:
         ai/text_transform_run:
           attributes:
             base:
+              action_or_instruction: "Either an action or an instruction is required."
+              instruction_not_available: "Your own instructions are not available."
               not_available: "This action is not available."
         attachment:
           attributes:
@@ -2379,7 +2383,7 @@ en:
         label_caption: "This is the name that will be visible to users in the editor."
         select_types: "Select types"
         types_caption: "Add work package types for which this action should be available. All available variants will automatically be included."
-        usage_scope_caption: "You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types."
+        usage_scope_caption: "You can limit where this action is visible: everywhere (including comments, wikis and custom fields), in work package comments only, for all work package types or for certain work package types."
       index:
         description: "The text assistant gives users LLM-powered actions to help them write, organize and review their work package description text. Here, you can create new actions using your own prompts and instructions."
         label_add_action: "Action"
@@ -2392,6 +2396,10 @@ en:
         disabled_warning: "All text actions are disabled. The text editor will not show the text action options at all."
         label_disable_all: "Disable all"
         label_enable_all: "Enable all"
+        personal_blank_slate:
+          description: "Save an instruction from the text assistant or add an action here to see it in this list."
+          title: "No personal actions yet"
+        personal_disabled_warning: "All your personal actions are disabled. The text assistant will not show them."
         title: "Action"
       new:
         title: "New text action"
@@ -2405,6 +2413,10 @@ en:
         all_work_package_types: "All work package types"
         everywhere: "Everywhere"
         specific_work_package_types: "Specific work package types"
+        work_package_comments: "Work package comments"
+      user_defined_setting_component:
+        caption: "Users can run their own instructions in the text assistant and save them as personal actions that only they can see."
+        set_by_environment: "This setting is set by an environment variable and cannot be changed here."
     workflows:
       blankslate:
         description: "Add statuses to start configuring workflows for this role"
@@ -2468,18 +2480,34 @@ en:
         upstream_error: "The AI service returned an error."
       pane:
         cancel: "Cancel"
+        change: "Change"
         close: "Close"
+        compose_hint_document: "The instruction runs on the whole text."
+        compose_hint_selection: "The instruction runs on the selected text."
         copy: "Copy"
         discard: "Discard"
+        edit: "Edit"
         editor_gone: "The editor is no longer open, so the text cannot be replaced. You can still copy it."
+        expired: "This result is no longer available. Close it and start again."
         failed_title: "Generation failed"
         generating: "Generating…"
+        input_blank: "There is no text to work on. Write some text first, then try again."
+        instruction_label: "Instruction"
+        instruction_placeholder: "Describe what to do with the text, for example: Shorten this to three sentences."
+        instruction_title: "Your instruction"
         mentions_converted: >-
           New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
           After Replace, you can mention them again in the editor.
+        previous_result: "Previous result"
         replace: "Replace"
         request_failed: "The request failed. Close the result and try again."
+        run: "Run"
+        save_as_action: "Save as action"
+        saved_as: "Saved as %{label}."
+        saved_as_html: "Saved as <strong>%{label}</strong>"
         selection_gone: "The selected text is no longer there, so it cannot be replaced. You can still copy it."
+        show_less: "Show less"
+        show_more: "Show more"
         stopped_description: "The response was blocked before it finished, so the partial text was discarded."
         stopped_title: "Generation stopped"
         title: "AI result"
@@ -5396,6 +5424,8 @@ en:
       mcp_configurations: "Model Context Protocol (MCP)"
       push_notifications: "Browser notifications"
       text_actions: "Text assistant"
+    my:
+      text_actions: "Text assistant"
     quick_add:
       label: "Add…"
 
@@ -5435,6 +5465,15 @@ en:
     password_confirmation_dialog:
       confirmation_required: "You need to enter your account password to confirm this change."
       title: "Confirm your password to continue"
+    text_actions:
+      index:
+        description: "Your personal actions for the text assistant. Only you can see and run them. They are listed before the actions your administrator provides."
+        disallowed: "Your administrator has turned off user-defined actions. Your personal actions are kept and will be available again once user-defined actions are allowed."
+        label_add_action: "Action"
+        label_aria_add_action: "Add personal action"
+        section_title: "Personal actions"
+      new:
+        title: "New personal action"
     timer:
       stop: "Stop"
       tracking: "Time tracking"
@@ -5882,10 +5921,18 @@ en:
     errors:
       ai_text_transform_pane:
         rules:
+          area:
+            without_work_package: "must be given together with a work package."
+          instruction:
+            blank: "must not be blank."
+            with_action: "must not be combined with an action."
           project_id:
             with_work_package: "must not be combined with a work package."
+          rerun_of:
+            with_input: "must not be combined with an input."
+            without_instruction: "must be given together with an instruction."
           retry_of:
-            with_action: "must not be combined with an action or input."
+            with_action: "must not be combined with an action, input or instruction."
           type_id:
             without_project: "must be given together with a project."
       array?: "must be an array."
@@ -6784,6 +6831,7 @@ en:
     <br/>
     Example: %{example_code}
 
+  setting_ai_text_actions_user_defined: "Allow user-defined actions"
   setting_allowed_link_protocols: "Allowed link protocols"
   setting_allowed_link_protocols_text_html: >-
     Allow these protocols to be rendered as links in work package descriptions, long text fields and comments.

@@ -42,11 +42,36 @@
 
   // The gradient may not show in forced colors, so a border marks more content below. It keeps one width, so that the cue never resizes the scroll area.
   @media (forced-colors: active)
-    .Box-body
+    .op-ai-result-pane--scroll
       border-bottom: var(--base-size-4) solid Canvas
 
       &.op-ai-result-pane--more-below
         border-bottom-color: CanvasText
+
+  &--scroll
+    min-height: 0
+
+  &--instruction
+    flex: 0 1 auto
+    max-height: 50%
+    overflow: auto
+    padding: var(--base-size-12) var(--base-size-16)
+    border-bottom: var(--borderWidth-thin) solid var(--borderColor-muted)
+
+  &--instruction-text
+    white-space: pre-wrap
+    overflow-wrap: anywhere
+    display: -webkit-box
+    -webkit-box-orient: vertical
+    -webkit-line-clamp: 2
+    overflow: hidden
+
+    &_expanded
+      display: block
+      -webkit-line-clamp: unset
+
+  &--previous
+    opacity: .55
 
   &--grip
     display: inline-flex

@@ -39,9 +39,19 @@ See COPYRIGHT and LICENSE files for more details.
           render(Primer::Alpha::Banner.new(scheme: :warning)) { label(:mentions_converted) }
         end
       end
+      if state == "composing"
+        body.with_row(test_selector: "ai-text-transform-compose-hint") do
+          render(Primer::Beta::Text.new(color: :muted)) { label(:"compose_hint_#{pane.scope}") }
+        end
+      end
+      if pane.editable?
+        body.with_row(mb: 2, hidden: true, data: target(:editingOnly)) do
+          render(Primer::Beta::Text.new(color: :muted, font_size: :small, font_weight: :semibold)) { label(:previous_result) }
+        end
+      end
       if text?
         body.with_row do
-          render(Primer::BaseComponent.new(tag: :div, classes: "op-uc-container")) { output }
+          render(Primer::BaseComponent.new(tag: :div, classes: "op-uc-container", data: target(:output))) { output }
         end
       end
     end

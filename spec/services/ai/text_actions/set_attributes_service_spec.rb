@@ -59,6 +59,15 @@ RSpec.describe AI::TextActions::SetAttributesService, type: :model do
       expect(model).not_to be_injects_type_template
     end
 
+    it "drops the types and the template injection for the work package comments scope" do
+      result = instance.call(base_params.merge(usage_scope: "work_package_comments", type_ids: [type.id.to_s],
+                                               injects_type_template: true))
+
+      expect(result).to be_success
+      expect(model.types).to be_empty
+      expect(model).not_to be_injects_type_template
+    end
+
     it "keeps the template injection for work package scopes" do
       result = instance.call(base_params.merge(usage_scope: "all_work_package_types", injects_type_template: true))
 

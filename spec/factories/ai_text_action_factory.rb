@@ -32,6 +32,18 @@ FactoryBot.define do
     sequence(:label) { |n| "Text action #{n}" }
     prompt { "Transform the given text." }
 
+    trait :personal do
+      user
+    end
+
+    trait :in_descriptions do
+      usage_scope { "all_work_package_types" }
+    end
+
+    trait :in_comments do
+      usage_scope { "work_package_comments" }
+    end
+
     trait :for_specific_types do
       usage_scope { "specific_work_package_types" }
       types { [build(:type)] }

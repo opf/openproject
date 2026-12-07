@@ -49,7 +49,7 @@ module AI
       attr_reader :pane
 
       def error_banner
-        return unless pane.run
+        return if pane.rejection
 
         render(Primer::BaseComponent.new(tag: :div, hidden: true, mb: 3, role: :alert, classes: "op-ai-result-pane--error",
                                          test_selector: "ai-text-transform-pane-error",
@@ -69,6 +69,7 @@ module AI
           ai_text_transform_pane_editor_gone_value: label(:editor_gone),
           ai_text_transform_pane_selection_gone_value: label(:selection_gone),
           ai_text_transform_pane_request_failed_value: label(:request_failed),
+          ai_text_transform_pane_expired_value: label(:expired),
           **action(close: "keydown.esc",
                    keepInViewport: "resize@window",
                    submitStarted: "turbo:submit-start",

@@ -43,6 +43,10 @@ module Admin
 
       private
 
+      def paths
+        @paths ||= Paths.for(text_action.personal?)
+      end
+
       def scope_text
         if text_action.specific_work_package_types?
           t(".scope_specific_work_package_types", count: text_action.types.size)

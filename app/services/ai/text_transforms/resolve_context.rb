@@ -31,12 +31,16 @@
 module AI
   module TextTransforms
     class ResolveContext
+      COMMENT_PERMISSIONS = %i[add_work_package_comments edit_own_work_package_comments edit_work_packages].freeze
+
       def initialize(user:)
         @user = user
       end
 
-      def call(work_package_id: nil, project_id: nil, type_id: nil)
-        if work_package_id
+      def call(work_package_id: nil, project_id: nil, type_id: nil, area: nil)
+        if work_package_id && area == Context::COMMENTS
+          comments_context(work_package_id)
+        elsif work_package_id
           work_package_context(work_package_id)
         elsif project_id
           new_work_package_context(project_id, type_id)
@@ -55,6 +59,18 @@ module AI
         return forbidden(work_package) unless user.allowed_in_work_package?(:edit_work_packages, work_package)
 
         ServiceResult.success(result: Context.for_work_package(work_package))
+      end
+
+      def comments_context(id)
+        work_package = WorkPackage.visible(user).find_by(id:)
+        return not_found(WorkPackage) unless work_package
+        return forbidden(work_package) unless may_comment?(work_package)
+
+        ServiceResult.success(result: Context.for_work_package(work_package, area: :work_package_comments))
+      end
+
+      def may_comment?(work_package)
+        COMMENT_PERMISSIONS.any? { |permission| user.allowed_in_work_package?(permission, work_package) }
       end
 
       def new_work_package_context(project_id, type_id)

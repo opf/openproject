@@ -586,6 +586,19 @@ RSpec.describe Principals::DeleteJob, type: :model do
           expect(AI::TextTransformRunEvent.where(run_id: run.id)).not_to exist
         end
       end
+
+      describe "personal AI text actions" do
+        let!(:personal_action) { create(:ai_text_action, :for_specific_types, user: principal) }
+        let!(:instance_action) { create(:ai_text_action) }
+
+        before { job }
+
+        it "removes the user's personal actions and keeps instance actions" do
+          expect(AI::TextAction.exists?(personal_action.id)).to be(false)
+          expect(AI::TextActionType.where(ai_text_action_id: personal_action.id)).not_to exist
+          expect(AI::TextAction.exists?(instance_action.id)).to be(true)
+        end
+      end
     end
 
     context "with a group" do

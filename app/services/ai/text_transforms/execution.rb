@@ -59,8 +59,13 @@ module AI
 
       attr_reader :run, :gateway, :clock, :buffer, :text
 
+      def runnable?
+        availability = Availability.new(user: run.user, gateway:)
+        (run.action ? availability.runnable(run.action) : availability.instructions).available?
+      end
+
       def perform_run
-        return fail_run(:not_available) unless Availability.new(gateway:).runnable(run.action).available?
+        return fail_run(:not_available) unless runnable?
 
         return unless run.start!
 

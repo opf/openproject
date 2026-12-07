@@ -33,12 +33,18 @@ module AI
     ACTIVE_STATUSES = %w[queued running].freeze
     STALLED_AFTER = (AI::TextTransforms::Execution::BUDGET + 60).seconds
     MAX_INPUT_LENGTH = 100_000
+    MAX_INSTRUCTION_LENGTH = 10_000
 
     belongs_to :user
     belongs_to :action,
                class_name: "AI::TextAction",
                foreign_key: :ai_text_action_id,
-               inverse_of: false
+               inverse_of: false,
+               optional: true
+    belongs_to :saved_action,
+               class_name: "AI::TextAction",
+               inverse_of: false,
+               optional: true
     has_many :events,
              class_name: "AI::TextTransformRunEvent",
              inverse_of: :run,
@@ -56,6 +62,8 @@ module AI
 
     validates :system_prompt, presence: true
     validates :input, presence: true, length: { maximum: MAX_INPUT_LENGTH }
+    validates :instruction, length: { maximum: MAX_INSTRUCTION_LENGTH }
+    validate :validate_action_or_instruction
 
     before_save :stamp_finished_at, if: -> { status_changed? && terminal? }
 
@@ -133,6 +141,10 @@ module AI
     end
 
     private
+
+    def validate_action_or_instruction
+      errors.add(:base, :action_or_instruction) if action.present? == instruction.present?
+    end
 
     def last_activity
       [(updated_at unless cancel_requested?), events.maximum(:created_at)].compact.max || created_at

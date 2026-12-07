@@ -121,8 +121,9 @@ module API
             "#{root}/ai_text_actions"
           end
 
-          def self.ai_text_actions_by_work_package(id)
-            "#{work_package(id)}/ai_text_actions"
+          def self.ai_text_actions_by_work_package(id, area: nil)
+            path = "#{work_package(id)}/ai_text_actions"
+            area ? "#{path}?area=#{area}" : path
           end
 
           def self.ai_text_actions_by_project(id, type_id:)

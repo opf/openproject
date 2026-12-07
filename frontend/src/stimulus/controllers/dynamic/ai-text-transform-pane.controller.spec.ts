@@ -1112,6 +1112,176 @@ describe('AiTextTransformPaneController', () => {
 
       expect(button('Cancel')).toHaveFocus();
     });
+
+    describe('instructions', () => {
+      const RUN_FORM_ID = 'ai-text-transform-pane-run';
+      const STOP_FORM_ID = 'ai-text-transform-pane-stop';
+      const fieldActions = [
+        'input->ai-text-transform-pane#instructionChanged',
+        'keydown.ctrl+enter->ai-text-transform-pane#runInstruction',
+        'keydown.meta+enter->ai-text-transform-pane#runInstruction',
+      ].join(' ');
+
+      const runForm = (value = '') => `
+        <form id="${RUN_FORM_ID}">
+          <textarea name="instruction" aria-label="Instruction" data-ai-text-transform-pane-target="instructionField"
+                    data-action="${fieldActions}">${value}</textarea>
+        </form>`;
+      const field = () => ctx.screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Instruction' });
+      const runButton = () => ctx.screen.getByRole('button', { name: 'Run' });
+
+      async function mountComposing(value = ''):Promise<void> {
+        pane().insertAdjacentHTML('beforeend', `
+          <div data-testid="error-banner" hidden data-ai-text-transform-pane-target="error">
+            <span data-ai-text-transform-pane-target="errorMessage"></span>
+          </div>
+          ${runForm(value)}
+          <div id="footer">
+            <span hidden data-ai-text-transform-pane-target="state" data-state="composing" data-run=""
+                  data-seq="0" data-request-id="${REQUEST_ID}" data-poll-url=""></span>
+            <form id="${CLOSE_FORM_ID}"></form>
+            <button type="submit" form="${CLOSE_FORM_ID}">Cancel</button>
+            <button type="submit" form="${RUN_FORM_ID}">Run</button>
+          </div>`);
+        await ctx.nextFrame();
+      }
+
+      async function mountDone():Promise<void> {
+        pane().insertAdjacentHTML('beforeend', `
+          <div data-testid="error-banner" hidden data-ai-text-transform-pane-target="error">
+            <span data-ai-text-transform-pane-target="errorMessage"></span>
+          </div>
+          <div data-ai-text-transform-pane-target="viewingOnly">
+            <p>Fix the grammar.</p>
+            <button type="button" data-ai-text-transform-pane-target="editButton"
+                    data-action="click->ai-text-transform-pane#edit">Edit</button>
+          </div>
+          <div hidden data-ai-text-transform-pane-target="editingOnly">${runForm('Fix the grammar.')}</div>
+          <div data-testid="output" data-ai-text-transform-pane-target="output">Login works.</div>
+          <div id="footer">
+            <span hidden data-ai-text-transform-pane-target="state" data-state="done" data-run="${RUN}"
+                  data-seq="1" data-request-id="${REQUEST_ID}" data-poll-url="${POLL_URL}"></span>
+            <form id="${CLOSE_FORM_ID}"></form>
+            <form id="${APPLY_FORM_ID}"></form>
+            <span data-ai-text-transform-pane-target="viewingOnly">
+              <button type="submit" form="${CLOSE_FORM_ID}">Discard</button>
+              <button type="submit" form="${APPLY_FORM_ID}">Replace</button>
+            </span>
+            <span hidden data-ai-text-transform-pane-target="editingOnly">
+              <button type="button" data-action="click->ai-text-transform-pane#cancelEdit">Cancel</button>
+              <button type="submit" form="${RUN_FORM_ID}">Run</button>
+            </span>
+          </div>`);
+        await ctx.nextFrame();
+      }
+
+      it('focuses the instruction field while composing', async () => {
+        await mountComposing();
+
+        expect(field()).toHaveFocus();
+      });
+
+      it('enables Run only while the instruction is not blank', async () => {
+        await mountComposing();
+        expect(runButton()).toBeDisabled();
+
+        fireEvent.input(field(), { target: { value: 'Shorten this.' } });
+        expect(runButton()).toBeEnabled();
+
+        fireEvent.input(field(), { target: { value: '   ' } });
+        expect(runButton()).toBeDisabled();
+      });
+
+      it('runs the instruction with Ctrl+Enter and Cmd+Enter, but not while it is blank', async () => {
+        await mountComposing();
+        const form = document.getElementById(RUN_FORM_ID) as HTMLFormElement;
+        const requestSubmit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
+
+        fireEvent.keyDown(field(), { key: 'Enter', ctrlKey: true });
+        expect(requestSubmit).not.toHaveBeenCalled();
+
+        field().value = 'Shorten this.';
+        fireEvent.keyDown(field(), { key: 'Enter', ctrlKey: true });
+        fireEvent.keyDown(field(), { key: 'Enter', metaKey: true });
+        expect(requestSubmit).toHaveBeenCalledTimes(2);
+      });
+
+      it('makes the instruction read-only while it is sent and editable again when that fails', async () => {
+        await mountComposing('Shorten this.');
+
+        submit('turbo:submit-start', RUN_FORM_ID);
+        expect(field().readOnly).toBe(true);
+        expect(runButton()).toBeDisabled();
+
+        submit('turbo:submit-end', RUN_FORM_ID, { success: false, fetchResponse: { statusCode: 500 } });
+        expect(field().readOnly).toBe(false);
+        expect(runButton()).toBeEnabled();
+        expect(errorBanner()).toHaveTextContent('Request failed');
+      });
+
+      it('says that the result expired when the earlier run is gone', async () => {
+        wrapper()!.dataset.aiTextTransformPaneExpiredValue = 'Result expired';
+        await mountComposing('Shorten this.');
+
+        submit('turbo:submit-start', RUN_FORM_ID);
+        submit('turbo:submit-end', RUN_FORM_ID, { success: false, fetchResponse: { statusCode: 404 } });
+
+        expect(errorBanner()).toHaveTextContent('Result expired');
+      });
+
+      it('edits the instruction below a dimmed previous result and cancels the edit', async () => {
+        await mountDone();
+
+        fireEvent.click(button('Edit'));
+        expect(field()).toBeVisible();
+        expect(field()).toHaveFocus();
+        expect(byTestId('output')).toHaveClass('op-ai-result-pane--previous');
+        expect(ctx.screen.queryByRole('button', { name: 'Replace' })).toBeNull();
+
+        fireEvent.input(field(), { target: { value: 'Make it friendly.' } });
+        fireEvent.click(button('Cancel'));
+
+        expect(button('Replace')).toBeVisible();
+        expect(byTestId('output')).not.toHaveClass('op-ai-result-pane--previous');
+        expect(button('Edit')).toHaveFocus();
+        fireEvent.click(button('Edit'));
+        expect(field().value).toBe('Fix the grammar.');
+      });
+
+      it('leaves the edit with Escape instead of closing the pane', async () => {
+        await mountDone();
+        const closeForm = document.getElementById(CLOSE_FORM_ID) as HTMLFormElement;
+        const requestSubmit = vi.spyOn(closeForm, 'requestSubmit').mockImplementation(() => undefined);
+
+        fireEvent.click(button('Edit'));
+        fireEvent.keyDown(field(), { key: 'Escape' });
+
+        expect(requestSubmit).not.toHaveBeenCalled();
+        expect(button('Replace')).toBeVisible();
+
+        pressEscape();
+        expect(requestSubmit).toHaveBeenCalledTimes(1);
+      });
+
+      it('drops the answer to a poll that was in flight when a run was stopped', async () => {
+        await mountRun('generating');
+        footer().insertAdjacentHTML('beforeend', `<form id="${STOP_FORM_ID}"></form>`);
+        let resolvePoll:(response:Response) => void = () => undefined;
+        poll.mockImplementationOnce(() => new Promise((resolve) => { resolvePoll = resolve; }));
+        pane().insertAdjacentHTML('beforeend', '<div id="stream-target"></div>');
+
+        await vi.advanceTimersByTimeAsync(400);
+        submit('turbo:submit-start', STOP_FORM_ID);
+        const response = new Response(null, { status: 200 });
+        vi.spyOn(response, 'text').mockResolvedValue(appendStream('late'));
+        resolvePoll(response);
+        await settle();
+
+        expect(document.getElementById('late')).toBeNull();
+        await vi.advanceTimersByTimeAsync(5000);
+        expect(poll).toHaveBeenCalledTimes(1);
+      });
+    });
   });
 });
 

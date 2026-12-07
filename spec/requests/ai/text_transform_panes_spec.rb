@@ -125,6 +125,26 @@ RSpec.describe "AI text transform panes", :skip_csrf, type: :rails_request,
       expect(response.body).to include('action="append"', "Inactive", "Generation failed")
     end
 
+    it "starts a run of the user's own personal action" do
+      own = create(:ai_text_action, label: "Mine", user:)
+
+      post ai_text_transform_panes_path, params: start_params.merge(action_id: own.id), headers: stream
+
+      expect(AI::TextTransformRun.sole).to have_attributes(action: own, user:)
+      expect(response.body).to include("Mine")
+    end
+
+    it "does not run another user's personal action" do
+      foreign = create(:ai_text_action, label: "Someone else's action", user: create(:user))
+
+      post ai_text_transform_panes_path, params: start_params.merge(action_id: foreign.id), headers: stream
+
+      expect(response).to have_http_status(:ok)
+      expect(AI::TextTransformRun.count).to eq(0)
+      expect(response.body).to include("Generation failed")
+      expect(response.body).not_to include("Someone else&#39;s action")
+    end
+
     context "without the permission to edit the work package" do
       current_user { create(:user, member_with_permissions: { project => %i[view_work_packages] }) }
 
@@ -133,6 +153,31 @@ RSpec.describe "AI text transform panes", :skip_csrf, type: :rails_request,
 
         expect(response).to have_http_status(:forbidden)
         expect(AI::TextTransformRun.count).to eq(0)
+      end
+    end
+
+    context "in a comment of the work package" do
+      current_user { create(:user, member_with_permissions: { project => %i[view_work_packages add_work_package_comments] }) }
+
+      let(:comment_params) { start_params.merge(area: "comments") }
+
+      it "starts a run without the permission to edit the work package and keeps the area in the pane" do
+        post ai_text_transform_panes_path, params: comment_params, headers: stream
+
+        expect(response).to have_http_status(:ok)
+        expect(AI::TextTransformRun.count).to eq(1)
+        expect(response.body).to include('name="area" value="comments"')
+      end
+
+      it "does not run an action that is not shown in comments" do
+        action.update!(usage_scope: "all_work_package_types")
+
+        post ai_text_transform_panes_path, params: comment_params, headers: stream
+
+        expect(AI::TextTransformRun.count).to eq(0)
+        expect(response.body).to include("Generation failed")
+      ensure
+        action.update!(usage_scope: "everywhere")
       end
     end
 
@@ -168,6 +213,260 @@ RSpec.describe "AI text transform panes", :skip_csrf, type: :rails_request,
 
         expect(response).to have_http_status(:unauthorized)
         expect(AI::TextTransformRun.count).to eq(0)
+      end
+    end
+  end
+
+  describe "instructions" do
+    let(:instruction) { "Shorten this to one sentence." }
+
+    def instructed_run(status, *events)
+      create(:ai_text_transform_run, :instructed, status, user:, input: "Login page dont work.").tap do |run|
+        events.each.with_index(1) { |(kind, payload), seq| create(:ai_text_transform_run_event, run:, seq:, kind:, payload:) }
+      end
+    end
+
+    describe "POST compose" do
+      it "appends a composing pane that carries the input and creates no run" do
+        post compose_ai_text_transform_panes_path, params: pane_params.merge(input: "Login page dont work."), headers: stream
+
+        expect(response).to have_http_status(:ok)
+        expect(AI::TextTransformRun.count).to eq(0)
+        expect(response.body).to include('action="append"', 'targets="body"', 'data-state="composing"',
+                                         I18n.t("ai.text_transform.pane.instruction_title"),
+                                         'name="instruction"', 'name="input" value="Login page dont work."',
+                                         %(name="work_package_id" value="#{work_package.id}"),
+                                         I18n.t("ai.text_transform.pane.compose_hint_selection"))
+        expect(response.body).not_to include('name="rerun_of"')
+      end
+
+      it "renders a rejected pane when user-defined actions are disallowed",
+         with_settings: { ai_text_actions_user_defined: false } do
+        post compose_ai_text_transform_panes_path, params: pane_params.merge(input: "Login page dont work."), headers: stream
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Generation failed", "Your own instructions are not available.")
+        expect(response.body).not_to include('name="instruction"')
+      end
+
+      it "renders a rejected pane without input" do
+        post compose_ai_text_transform_panes_path, params: pane_params, headers: stream
+
+        expect(response.body).to include(I18n.t("ai.text_transform.pane.input_blank"))
+      end
+
+      context "without the permission to edit the work package" do
+        current_user { create(:user, member_with_permissions: { project => %i[view_work_packages] }) }
+
+        it "is forbidden" do
+          post compose_ai_text_transform_panes_path, params: pane_params.merge(input: "Text"), headers: stream
+
+          expect(response).to have_http_status(:forbidden)
+        end
+      end
+    end
+
+    describe "POST create with an instruction" do
+      it "starts a run of the instruction without an action" do
+        expect do
+          post ai_text_transform_panes_path,
+               params: pane_params.merge(instruction:, input: "Login page dont work."), headers: stream
+        end.to have_enqueued_job(AI::TextTransformJob)
+
+        run = AI::TextTransformRun.sole
+        expect(run).to have_attributes(action: nil, instruction:, input: "Login page dont work.", status: "queued")
+        expect(run.system_prompt).to end_with(instruction)
+        expect(response.body).to include('data-state="generating"', I18n.t("ai.text_transform.pane.instruction_title"),
+                                         'data-test-selector="ai-text-transform-instruction"', instruction)
+      end
+
+      it "runs a new instruction on the input of an earlier run and keeps the request" do
+        earlier = instructed_run(:succeeded, ["completed", { "text" => "Login fails." }])
+
+        post ai_text_transform_panes_path,
+             params: pane_params.merge(instruction: "Make it friendlier.", rerun_of: earlier.uuid), headers: stream
+
+        rerun = AI::TextTransformRun.where.not(id: earlier.id).sole
+        expect(rerun).to have_attributes(instruction: "Make it friendlier.", input: earlier.input, user:)
+        expect(response.body).to include(%(data-request-id="#{request_id}"))
+      end
+
+      it "cancels the earlier run when it is still running" do
+        earlier = instructed_run(:running)
+
+        post ai_text_transform_panes_path,
+             params: pane_params.merge(instruction: "Make it friendlier.", rerun_of: earlier.uuid), headers: stream
+
+        expect(earlier.reload.cancel_requested).to be(true)
+      end
+
+      it "does not rerun another user's run" do
+        other = create(:ai_text_transform_run, :instructed, :succeeded)
+
+        post ai_text_transform_panes_path,
+             params: pane_params.merge(instruction: "Make it friendlier.", rerun_of: other.uuid), headers: stream
+
+        expect(response).to have_http_status(:not_found)
+      end
+
+      it "does not rerun the run of an action" do
+        action_run = run_with_events(:succeeded)
+
+        post ai_text_transform_panes_path,
+             params: pane_params.merge(instruction: "Make it friendlier.", rerun_of: action_run.uuid), headers: stream
+
+        expect(response).to have_http_status(:not_found)
+      end
+
+      it "repeats a failed run with its instruction" do
+        failed = instructed_run(:failed, ["error", { "reason" => "upstream_error", "message" => "Failed." }])
+
+        post ai_text_transform_panes_path, params: pane_params.merge(retry_of: failed.uuid), headers: stream
+
+        expect(AI::TextTransformRun.where.not(id: failed.id).sole)
+          .to have_attributes(action: nil, instruction: failed.instruction, input: failed.input)
+      end
+
+      it "rejects an instruction together with an action" do
+        post ai_text_transform_panes_path,
+             params: pane_params.merge(instruction:, action_id: action.id, input: "Text"), headers: stream
+
+        expect(response).to have_http_status(:bad_request)
+      end
+
+      it "renders a rejected pane when user-defined actions are disallowed",
+         with_settings: { ai_text_actions_user_defined: false } do
+        post ai_text_transform_panes_path, params: pane_params.merge(instruction:, input: "Text"), headers: stream
+
+        expect(AI::TextTransformRun.count).to eq(0)
+        expect(response.body).to include("Your own instructions are not available.", instruction)
+      end
+    end
+
+    describe "POST stop" do
+      it "cancels the run and turns the pane back into the instruction field without closing it" do
+        run = instructed_run(:running)
+
+        post stop_ai_text_transform_pane_path(run.uuid), params: pane_params, headers: stream
+
+        expect(run.reload.cancel_requested).to be(true)
+        expect(response.body).to include('target="ai-text-transforms-result-pane-component-instruction"',
+                                         'data-state="composing"', %(name="rerun_of" value="#{run.uuid}"),
+                                         instruction)
+        expect(response.body).not_to include(AI::TextTransformPanesController::CLOSED_EVENT)
+      end
+
+      it "shows the result of a run that finished meanwhile" do
+        run = instructed_run(:succeeded, ["completed", { "text" => "Login fails." }])
+
+        post stop_ai_text_transform_pane_path(run.uuid), params: pane_params, headers: stream
+
+        expect(response.body).to include('data-state="done"', "Login fails.")
+      end
+
+      it "does not stop the run of an action" do
+        run = run_with_events(:running)
+
+        post stop_ai_text_transform_pane_path(run.uuid), params: pane_params, headers: stream
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(run.reload.cancel_requested).to be(false)
+      end
+    end
+
+    describe "POST save_action" do
+      let(:gateway) { AI::TextTransforms::FakeGateway.new(answer: "Shorten to one sentence") }
+
+      before do
+        allow(AI::TextTransforms::Gateway).to receive(:build).and_return(gateway)
+      end
+
+      it "saves the instruction as a personal action and refreshes the dropdowns" do
+        run = instructed_run(:succeeded, ["completed", { "text" => "Login fails." }])
+
+        post save_action_ai_text_transform_pane_path(run.uuid), params: pane_params, headers: stream
+
+        action = AI::TextAction.personal_for(user).sole
+        expect(action).to have_attributes(label: "Shorten to one sentence", prompt: instruction)
+        expect(response.body).to include('target="ai-text-transforms-result-pane-component-instruction"',
+                                         'data-test-selector="ai-text-transform-saved-action"',
+                                         "<strong>Shorten to one sentence</strong>",
+                                         edit_my_text_action_path(action),
+                                         AI::TextTransformPanesController::ACTIONS_CHANGED_EVENT,
+                                         'action="liveRegion"')
+        expect(response.body).not_to include('data-test-selector="ai-text-transform-save-instruction"')
+      end
+
+      it "saves the instruction only once" do
+        run = instructed_run(:succeeded, ["completed", { "text" => "Login fails." }])
+
+        2.times { post save_action_ai_text_transform_pane_path(run.uuid), params: pane_params, headers: stream }
+
+        expect(AI::TextAction.personal_for(user).count).to eq(1)
+      end
+
+      it "does not save a run that is not done" do
+        run = instructed_run(:running)
+
+        post save_action_ai_text_transform_pane_path(run.uuid), params: pane_params, headers: stream
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(AI::TextAction.count).to eq(1)
+      end
+
+      it "does not save another user's run" do
+        other = create(:ai_text_transform_run, :instructed, :succeeded)
+
+        post save_action_ai_text_transform_pane_path(other.uuid), params: pane_params, headers: stream
+
+        expect(response).to have_http_status(:not_found)
+      end
+
+      it "is forbidden while user-defined actions are disallowed", with_settings: { ai_text_actions_user_defined: false } do
+        run = instructed_run(:succeeded, ["completed", { "text" => "Login fails." }])
+
+        post save_action_ai_text_transform_pane_path(run.uuid), params: pane_params, headers: stream
+
+        expect(response).to have_http_status(:forbidden)
+        expect(AI::TextAction.personal_for(user)).to be_empty
+      end
+    end
+
+    describe "GET show" do
+      it "offers to save the instruction once the run is done" do
+        run = instructed_run(:succeeded, ["completed", { "text" => "Login fails." }])
+
+        get ai_text_transform_pane_path(run.uuid, **pane_params, state: "generating"), headers: stream
+
+        expect(response.body).to include('data-test-selector="ai-text-transform-save-instruction"',
+                                         save_action_ai_text_transform_pane_path(run.uuid))
+      end
+
+      it "updates the instruction once the run is done" do
+        run = instructed_run(:succeeded, ["completed", { "text" => "Login fails." }])
+
+        get ai_text_transform_pane_path(run.uuid, **pane_params, state: "generating"), headers: stream
+
+        expect(response.body).to include('target="ai-text-transforms-result-pane-component-instruction"',
+                                         'data-test-selector="ai-text-transform-edit-instruction"',
+                                         %(name="rerun_of" value="#{run.uuid}"))
+      end
+
+      it "leaves the instruction alone while the run streams" do
+        run = instructed_run(:running, ["text_delta", { "delta" => "Login" }])
+
+        get ai_text_transform_pane_path(run.uuid, **pane_params, state: "generating"), headers: stream
+
+        expect(response.body).to include('target="ai-text-transforms-result-pane-component-body"')
+        expect(response.body).not_to include('target="ai-text-transforms-result-pane-component-instruction"')
+      end
+
+      it "does not close the pane for a stopped instruction" do
+        run = instructed_run(:cancelled)
+
+        get ai_text_transform_pane_path(run.uuid, **pane_params, state: "generating"), headers: stream
+
+        expect(response).to have_http_status(:no_content)
       end
     end
   end
@@ -513,6 +812,24 @@ RSpec.describe "AI text transform panes", :skip_csrf, type: :rails_request,
       get ai_text_transform_pane_path(run.uuid, **pane_params), headers: stream
 
       expect(response.body.scan('name="authenticity_token"').size).to eq(2)
+    end
+
+    it "renders the close, apply, run and save forms of a done instruction with authenticity tokens" do
+      run = create(:ai_text_transform_run, :instructed, :succeeded, user:)
+      create(:ai_text_transform_run_event, run:, seq: 1, kind: "completed", payload: { "text" => "Done." })
+
+      get ai_text_transform_pane_path(run.uuid, **pane_params, state: "generating"), headers: stream
+
+      expect(response.body.scan('name="authenticity_token"').size).to eq(4)
+    end
+
+    it "renders no save form once the instruction is saved" do
+      run = create(:ai_text_transform_run, :instructed, :succeeded, user:, saved_action: create(:ai_text_action, user:))
+      create(:ai_text_transform_run_event, run:, seq: 1, kind: "completed", payload: { "text" => "Done." })
+
+      get ai_text_transform_pane_path(run.uuid, **pane_params, state: "generating"), headers: stream
+
+      expect(response.body.scan('name="authenticity_token"').size).to eq(3)
     end
 
     it "refuses to close a pane without a valid token" do

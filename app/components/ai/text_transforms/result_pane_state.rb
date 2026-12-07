@@ -30,33 +30,78 @@
 module AI
   module TextTransforms
     class ResultPaneState
-      STATES = %w[generating done failed stopped cancelled].freeze
+      STATES = %w[composing generating done failed stopped cancelled].freeze
 
-      attr_reader :run, :scope, :request_id, :context, :rejection
+      Composition = Data.define(:instruction, :input, :source_run)
+
+      attr_reader :run, :scope, :request_id, :context, :rejection, :composition
 
       delegate :work_package, :project, to: :context
       delegate :ids, to: :context, prefix: true
       delegate :mentions_converted?, to: :applicable
 
-      def self.rejected(message:, label:, scope:, request_id:, context: Context.none)
-        new(run: nil, scope:, request_id:, label:, context:, rejection: message)
+      def self.rejected(message:, label:, scope:, request_id:, context: Context.none, instruction: nil)
+        new(run: nil, scope:, request_id:, label:, context:, rejection: message, instruction:)
       end
 
-      def initialize(run:, scope:, request_id:, context: Context.none, label: nil, rejection: nil)
+      def self.composing(scope:, request_id:, context: Context.none, instruction: "", input: nil, source_run: nil)
+        new(run: nil, scope:, request_id:, context:, composition: Composition.new(instruction:, input:, source_run:))
+      end
+
+      def initialize(run:, scope:, request_id:, context: Context.none, label: nil, rejection: nil,
+                     instruction: nil, composition: nil)
         @run = run
         @scope = scope
         @request_id = request_id
         @context = context
         @label = label
         @rejection = rejection
+        @instruction = instruction
+        @composition = composition
       end
 
       def label
+        return I18n.t("ai.text_transform.pane.instruction_title") if instruction_pane?
+
         (@label || run&.action&.label).to_s
       end
 
       def state
-        @state ||= run ? run_state : "failed"
+        @state ||= if composition
+                     "composing"
+                   elsif run
+                     run_state
+                   else
+                     "failed"
+                   end
+      end
+
+      def instruction_pane?
+        composition.present? || !@instruction.nil? || run&.instruction?
+      end
+
+      def instruction
+        (composition&.instruction || @instruction || run&.instruction).to_s
+      end
+
+      def compose_input
+        composition&.input
+      end
+
+      def rerun_of
+        composition ? composition.source_run&.uuid : run&.uuid
+      end
+
+      def editable?
+        !!run&.instruction? && state == "done"
+      end
+
+      def saved_action
+        run&.saved_action
+      end
+
+      def savable?
+        editable? && saved_action.nil? && Availability.user_defined_allowed?
       end
 
       def retryable?
@@ -83,7 +128,7 @@ module AI
       end
 
       def uuid
-        run&.uuid || "rejected"
+        run&.uuid || composition&.source_run&.uuid || "rejected"
       end
 
       private

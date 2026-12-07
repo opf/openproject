@@ -30,11 +30,14 @@ import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import {
+  AI_TEXT_ACTIONS_CHANGED_EVENT,
   AI_TEXT_TRANSFORM_ACCEPTED_EVENT,
   AI_TEXT_TRANSFORM_APPLIED_EVENT,
   AI_TEXT_TRANSFORM_CLOSED_EVENT,
   AiActionsService,
   IAiActionsEditor,
+  INSTRUCTION_ENTRY_ID,
+  MANAGE_ENTRY_ID,
 } from 'core-app/core/ai-actions/ai-actions.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
@@ -48,12 +51,13 @@ const halCollection = (elements:unknown[]) => ({
   _embedded: { elements },
 });
 
-const halAction = (id:number, label:string, position:number) => ({
+const halAction = (id:number, label:string, position:number, personal = false) => ({
   _type: 'AITextAction',
   id,
   label,
   position,
   injectsTypeTemplate: false,
+  personal,
   _links: { self: { href: `/api/v3/ai_text_actions/${id}`, title: label } },
 });
 
@@ -68,6 +72,18 @@ const existingWorkPackage = {
 
 const newWorkPackage = { ...existingWorkPackage, id: 'new' };
 
+const newComment = {
+  id: null,
+  _type: 'Activity',
+  $links: { workPackage: { href: '/api/v3/work_packages/123' } },
+};
+
+const existingComment = {
+  id: '9',
+  _type: 'Activity::Comment',
+  workPackage: { href: '/api/v3/work_packages/124' },
+};
+
 const projectedWorkPackage = {
   id: 'new',
   _type: 'WorkPackage',
@@ -76,9 +92,18 @@ const projectedWorkPackage = {
   $links: { type: { href: '/api/v3/types/45' } },
 };
 
-const fixGrammar = { id: 1, label: 'Fix grammar', position: 1, injectsTypeTemplate: false };
-const makeConcise = { id: 2, label: 'Make concise', position: 2, injectsTypeTemplate: false };
-const sortIntoTemplate = { id: 3, label: 'Sort into template', position: 3, injectsTypeTemplate: true };
+const fixGrammar = { id: 1, label: 'Fix grammar', position: 1, injectsTypeTemplate: false, personal: false };
+const makeConcise = { id: 2, label: 'Make concise', position: 2, injectsTypeTemplate: false, personal: false };
+const sortIntoTemplate = { id: 3, label: 'Sort into template', position: 3, injectsTypeTemplate: true, personal: false };
+const instructionEntry = {
+  id: INSTRUCTION_ENTRY_ID,
+  label: 'js.editor.ai_actions.write_instruction',
+  position: 0,
+  injectsTypeTemplate: false,
+  personal: false,
+  sticky: false,
+} as const;
+const manageEntry = { ...instructionEntry, id: MANAGE_ENTRY_ID, label: 'js.editor.ai_actions.manage' } as const;
 
 interface IFakeMarker {
   name:string;
@@ -214,6 +239,53 @@ describe('AiActionsService', () => {
       expect(actions[0]).toEqual(fixGrammar);
     });
 
+    it('lists the personal actions before the instance actions, each ordered by position', async () => {
+      const promise = service.actionsFor(existingWorkPackage, 'description');
+
+      httpMock.expectOne('/api/v3/work_packages/123/ai_text_actions').flush(halCollection([
+        halAction(1, 'Fix grammar', 1),
+        halAction(7, 'Shorten', 2, true),
+        halAction(2, 'Summarize', 2),
+        halAction(8, 'Friendly reply', 1, true),
+      ]));
+
+      const actions = await promise;
+      expect(actions.map((action) => action.label)).toEqual(['Friendly reply', 'Shorten', 'Fix grammar', 'Summarize']);
+      expect(actions.map((action) => action.personal)).toEqual([true, true, false, false]);
+      expect(actions.map((action) => 'group' in action && action.group)).toEqual([
+        'js.editor.ai_actions.group_personal',
+        'js.editor.ai_actions.group_personal',
+        'js.editor.ai_actions.group_instance',
+        'js.editor.ai_actions.group_instance',
+      ]);
+    });
+
+    it('lists the actions without headings while the user has no personal actions', async () => {
+      const promise = service.actionsFor(existingWorkPackage, 'description');
+
+      httpMock.expectOne('/api/v3/work_packages/123/ai_text_actions').flush(halCollection([halAction(1, 'Fix grammar', 1)]));
+
+      expect(await promise).toEqual([fixGrammar]);
+    });
+
+    it('offers to write an instruction first and to manage the personal actions last when instructions are allowed', async () => {
+      const promise = service.actionsFor(existingWorkPackage, 'description');
+
+      httpMock
+        .expectOne('/api/v3/work_packages/123/ai_text_actions')
+        .flush({ ...halCollection([halAction(1, 'Fix grammar', 1)]), instructionsAllowed: true });
+
+      expect(await promise).toEqual([instructionEntry, fixGrammar, manageEntry]);
+    });
+
+    it('offers to write an instruction even without any action', async () => {
+      const promise = service.actionsFor(undefined, undefined);
+
+      httpMock.expectOne('/api/v3/ai_text_actions').flush({ ...halCollection([]), instructionsAllowed: true });
+
+      expect(await promise).toEqual([instructionEntry, manageEntry]);
+    });
+
     it('lists the actions of a new work package through its project and type', async () => {
       const promise = service.actionsFor(newWorkPackage, 'description');
 
@@ -232,6 +304,25 @@ describe('AiActionsService', () => {
         .flush(halCollection([halAction(3, 'Sort into template', 1)]));
 
       expect((await promise).map((action) => action.id)).toEqual([3]);
+    });
+
+    it.each([
+      ['a new comment', newComment, '/api/v3/work_packages/123/ai_text_actions?area=comments'],
+      ['an edited comment', existingComment, '/api/v3/work_packages/124/ai_text_actions?area=comments'],
+    ])('lists the actions offered in the comments of the work package for %s', async (_, resource, url) => {
+      const promise = service.actionsFor(resource, 'journal[notes]');
+
+      httpMock.expectOne(url).flush(halCollection([halAction(1, 'Fix grammar', 1)]));
+
+      expect((await promise).map((action) => action.id)).toEqual([1]);
+    });
+
+    it('lists the actions offered everywhere for a comment without its work package', async () => {
+      const promise = service.actionsFor({ id: null, _type: 'Activity' }, 'journal[notes]');
+
+      httpMock.expectOne('/api/v3/ai_text_actions').flush(halCollection([]));
+
+      expect(await promise).toEqual([]);
     });
 
     it('resolves to no actions for a new work package without project or type', async () => {
@@ -316,6 +407,56 @@ describe('AiActionsService', () => {
     });
   });
 
+  describe('refreshing the actions of the editors', () => {
+    type IListener = (event:unknown, data?:unknown) => void;
+
+    function registeredEditor() {
+      const listeners = new Map<string, IListener[]>();
+      const editor = {
+        state: 'ready',
+        on: vi.fn((name:string, listener:IListener) => listeners.set(name, [...(listeners.get(name) ?? []), listener])),
+        fire: vi.fn((name:string, data?:unknown) => listeners.get(name)?.forEach((listener) => listener({}, data))),
+      };
+      service.register(editor as unknown as IAiActionsEditor);
+      return editor;
+    }
+
+    it('asks every registered editor to load its actions again once they changed', () => {
+      const first = registeredEditor();
+      const second = registeredEditor();
+
+      document.dispatchEvent(new CustomEvent(AI_TEXT_ACTIONS_CHANGED_EVENT));
+
+      expect(first.fire).toHaveBeenCalledWith('op:ai-actions:context-changed', undefined);
+      expect(second.fire).toHaveBeenCalledWith('op:ai-actions:context-changed', undefined);
+    });
+
+    it('sends the resource of the last context change again', () => {
+      const editor = registeredEditor();
+      editor.fire('op:ai-actions:context-changed', { resource: projectedWorkPackage });
+      editor.fire.mockClear();
+
+      service.refreshActions();
+
+      expect(editor.fire).toHaveBeenCalledWith('op:ai-actions:context-changed', { resource: projectedWorkPackage });
+    });
+
+    it('forgets editors that were destroyed', () => {
+      const destroyed = registeredEditor();
+      const unregistered = registeredEditor();
+      destroyed.state = 'destroyed';
+      unregistered.fire('destroy');
+      destroyed.fire.mockClear();
+      unregistered.fire.mockClear();
+
+      service.refreshActions();
+      service.refreshActions();
+
+      expect(destroyed.fire).not.toHaveBeenCalled();
+      expect(unregistered.fire).not.toHaveBeenCalled();
+    });
+  });
+
   describe('defaultAction', () => {
     const storageKey = 'openproject.ai_actions.last_action_id';
 
@@ -346,6 +487,16 @@ describe('AiActionsService', () => {
       window.localStorage.setItem(storageKey, '99');
 
       expect(service.defaultAction([fixGrammar, makeConcise])).toBe(fixGrammar);
+    });
+
+    it('is the first action rather than the instruction entry while none was run yet', () => {
+      expect(service.defaultAction([instructionEntry, fixGrammar, manageEntry])).toBe(fixGrammar);
+    });
+
+    it('is never the entry to write an instruction or to manage the actions', () => {
+      window.localStorage.setItem(storageKey, INSTRUCTION_ENTRY_ID);
+
+      expect(service.defaultAction([instructionEntry, fixGrammar, manageEntry])).toBe(fixGrammar);
     });
 
     it('is the first action when the browser storage is unavailable', () => {
@@ -384,6 +535,42 @@ describe('AiActionsService', () => {
         input: 'Login page dont work.',
         work_package_id: '123',
       });
+    });
+
+    it('opens the personal actions in a new tab instead of requesting a pane', async () => {
+      const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+
+      await service.run(manageEntry, fakeEditor('description').asEditor, existingWorkPackage);
+
+      expect(open).toHaveBeenCalledWith('/my/text_actions', '_blank', 'noopener');
+      expect(turboRequests.request).not.toHaveBeenCalled();
+    });
+
+    it('does not remember an instruction as the action run last', async () => {
+      window.localStorage.removeItem('openproject.ai_actions.last_action_id');
+
+      await service.run(instructionEntry, fakeEditor('description').asEditor, existingWorkPackage);
+
+      expect(window.localStorage.getItem('openproject.ai_actions.last_action_id')).toBeNull();
+    });
+
+    it('opens the pane to compose an instruction without an action', async () => {
+      await service.run(instructionEntry, fakeEditor('description').asEditor, existingWorkPackage);
+
+      const [url] = turboRequests.request.mock.calls[0] as [string];
+      expect(url).toBe('/ai/text_transform_panes/compose');
+      expect(requestBody()).toEqual({
+        request_id: expect.stringMatching(/^[0-9a-f-]{36}$/) as string,
+        scope: 'document',
+        input: 'Login page dont work.',
+        work_package_id: '123',
+      });
+    });
+
+    it('sends the work package and the comments area for a comment', async () => {
+      await service.run(fixGrammar, fakeEditor('journal[notes]').asEditor, newComment);
+
+      expect(requestBody()).toMatchObject({ work_package_id: '123', area: 'comments' });
     });
 
     it('sends project and type for a new work package', async () => {

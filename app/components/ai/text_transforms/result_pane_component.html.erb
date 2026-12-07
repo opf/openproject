@@ -52,7 +52,22 @@ See COPYRIGHT and LICENSE files for more details.
                 end
               end
             end
-            box.with_body(flex: 1, overflow: :auto, p: 0, data: target(:scroll)) { render(Body.new(pane:)) }
+            box.with_body(flex: 1, overflow: :hidden, p: 0, display: :flex, direction: :column) do
+              safe_join(
+                [
+                  render(Instruction.new(pane:)),
+                  render(
+                    Primer::BaseComponent.new(
+                      tag: :div,
+                      flex: 1,
+                      overflow: :auto,
+                      classes: "op-ai-result-pane--scroll",
+                      data: target(:scroll)
+                    )
+                  ) { render(Body.new(pane:)) }
+                ]
+              )
+            end
             box.with_footer(bg: :subtle) { safe_join([error_banner, render(Footer.new(pane:))].compact) }
           end,
           *RESIZE_HANDLES.map do |edge, icon|

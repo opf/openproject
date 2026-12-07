@@ -36,10 +36,12 @@ module API
             authorize_logged_in
 
             context = ::AI::TextTransforms::Context.none
-            actions = ::AI::TextTransforms::Availability.new.actions_for(context)
+            availability = ::AI::TextTransforms::Availability.new(user: current_user)
+            actions = availability.actions_for(context)
+            instructions_allowed = availability.instructions.available?
             self_link = api_v3_paths.ai_text_actions
 
-            TextActionCollectionRepresenter.new(actions, self_link:, current_user:)
+            TextActionCollectionRepresenter.new(actions, self_link:, current_user:, instructions_allowed:)
           end
         end
       end

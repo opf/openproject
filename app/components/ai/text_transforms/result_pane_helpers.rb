@@ -34,6 +34,9 @@ module AI
       CLOSE_FORM_ID = "ai-text-transform-pane-close"
       APPLY_FORM_ID = "ai-text-transform-pane-apply"
       RETRY_FORM_ID = "ai-text-transform-pane-retry"
+      RUN_FORM_ID = "ai-text-transform-pane-run"
+      STOP_FORM_ID = "ai-text-transform-pane-stop"
+      SAVE_FORM_ID = "ai-text-transform-pane-save"
       APPLIED_EVENT = "op:ai-text-transform:applied"
 
       private
@@ -47,7 +50,11 @@ module AI
       end
 
       def action(**events_by_name)
-        { action: events_by_name.map { |name, event| "#{event}->#{STIMULUS_CONTROLLER}##{name}" }.join(" ") }
+        descriptors = events_by_name.flat_map do |name, events|
+          Array(events).map { |event| "#{event}->#{STIMULUS_CONTROLLER}##{name}" }
+        end
+
+        { action: descriptors.join(" ") }
       end
     end
   end

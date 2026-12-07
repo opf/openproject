@@ -12,11 +12,15 @@ get:
     scoped to the work package's type. Actions that inject the type template are listed only when
     the work package's type, as configured in its project, has a default description.
 
-    The collection is empty when the feature flag `ai_text_actions` is off, when the
-    administrative setting is off or when no LLM connection is ready. An empty collection means
+    With `area=comments`, lists the actions for the comments of the work package instead: actions usable
+    everywhere and actions scoped to work package comments.
+
+    The collection is empty when the feature flag `ai_text_actions` is off or when no LLM connection
+    is ready. An empty collection means
     "assistant not available".
 
-    **Required permission:** edit work packages
+    **Required permission:** edit work packages, or for `area=comments` one of add comments,
+    edit own comments and edit work packages
   parameters:
     - description: Work package id
       example: 42
@@ -25,6 +29,15 @@ get:
       required: true
       schema:
         type: integer
+    - description: The editor the actions are listed for. Leave it out for the description.
+      example: comments
+      in: query
+      name: area
+      required: false
+      schema:
+        type: string
+        enum:
+          - comments
   responses:
     '200':
       description: OK
@@ -46,7 +59,8 @@ get:
       description: |-
         Returned if the client does not have sufficient permissions.
 
-        **Required permission:** edit work packages
+        **Required permission:** edit work packages, or for `area=comments` one of add comments,
+        edit own comments and edit work packages
 
         *Note that you will only receive this error, if you are at least allowed to see the corresponding work package.*
     '404':

@@ -35,7 +35,7 @@ RSpec.describe AI::TextTransforms::CreateRun,
   shared_let(:action) { create(:ai_text_action, prompt: "Fix grammar only.") }
 
   let(:gateway) { AI::TextTransforms::FakeGateway.new }
-  let(:availability) { AI::TextTransforms::Availability.new(gateway:) }
+  let(:availability) { AI::TextTransforms::Availability.new(user:, gateway:) }
   let(:context) { AI::TextTransforms::Context.none }
   let(:content) { "Login page dont work." }
 
@@ -77,6 +77,34 @@ RSpec.describe AI::TextTransforms::CreateRun,
       expect(call).to be_failure
       expect(AI::TextTransformRun.count).to eq(0)
       expect(call.errors.details[:base]).to eq([{ error: :not_available, reason: :unknown_action }])
+    end
+  end
+
+  context "with an instruction" do
+    subject(:call) do
+      described_class.new(user:, instruction: "Shorten this to one sentence.", context:, content:, availability:).call
+    end
+
+    it "stores the instruction in the prompt without an action" do
+      expect { call }.to have_enqueued_job(AI::TextTransformJob)
+
+      expect(call.result).to have_attributes(
+        action: nil,
+        instruction: "Shorten this to one sentence.",
+        system_prompt: "#{AI::TextTransforms::Prompt::SCAFFOLD}\n\nShorten this to one sentence."
+      )
+    end
+
+    it "creates nothing while user-defined actions are disallowed", with_settings: { ai_text_actions_user_defined: false } do
+      expect { call }.not_to have_enqueued_job(AI::TextTransformJob)
+
+      expect(call.errors.details[:base])
+        .to eq([{ error: :instruction_not_available, reason: :user_defined_disabled }])
+    end
+
+    it "refuses an action together with an instruction" do
+      expect { described_class.new(user:, action:, instruction: "Shorten.", context:, content:) }
+        .to raise_error(ArgumentError)
     end
   end
 

@@ -13,8 +13,8 @@ get:
     that inject the type template are listed only when the type, as configured in the project,
     has a default description.
 
-    The collection is empty when the feature flag `ai_text_actions` is off, when the
-    administrative setting is off or when no LLM connection is ready. An empty collection means
+    The collection is empty when the feature flag `ai_text_actions` is off or when no LLM connection
+    is ready. An empty collection means
     "assistant not available".
 
     **Required permission:** add work packages

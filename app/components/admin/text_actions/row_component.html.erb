@@ -42,7 +42,7 @@ See COPYRIGHT and LICENSE files for more details.
         title_container.with_column(pt: 1, mr: 2) do
           render(
             Primer::Beta::Link.new(
-              href: edit_admin_text_action_path(text_action),
+              href: paths.edit(text_action),
               font_weight: :bold,
               test_selector: "text-action-name"
             )
@@ -67,7 +67,7 @@ See COPYRIGHT and LICENSE files for more details.
         render(
           Primer::Alpha::ToggleSwitch.new(
             checked: text_action.active,
-            src: toggle_admin_text_action_path(text_action),
+            src: paths.toggle(text_action),
             csrf_token: form_authenticity_token,
             size: :small,
             status_label_position: :start,
@@ -94,7 +94,7 @@ See COPYRIGHT and LICENSE files for more details.
           menu.with_item(
             label: t(:button_edit),
             tag: :a,
-            href: edit_admin_text_action_path(text_action)
+            href: paths.edit(text_action)
           ) do |item|
             item.with_leading_visual_icon(icon: :pencil)
           end
@@ -108,7 +108,7 @@ See COPYRIGHT and LICENSE files for more details.
           menu.with_item(
             label: t(:button_delete),
             scheme: :danger,
-            href: deletion_dialog_admin_text_action_path(text_action),
+            href: paths.deletion_dialog(text_action),
             content_arguments: { data: { controller: "async-dialog" } }
           ) do |item|
             item.with_leading_visual_icon(icon: :trash)

@@ -46,6 +46,8 @@ See COPYRIGHT and LICENSE files for more details.
       variant: :large,
       video: "enterprise/text_assistant.mp4"
     ) do %>
+  <%= render(Admin::TextActions::UserDefinedSettingComponent.new) %>
+
   <%=
     render(Primer::Beta::Subhead.new) do |subhead|
       subhead.with_heading(tag: :h2, size: :medium) { t(".section_title") }

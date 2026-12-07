@@ -40,10 +40,13 @@ module AI
 
       Messages = Data.define(:system, :user)
 
-      def self.build(action:, context:, content:)
-        system = "#{SCAFFOLD}\n\n#{action.prompt}"
-        template = context.template
-        system = "#{system}\n\n#{TEMPLATE_INTRO}\n#{template}" if action.injects_type_template? && template
+      def self.injects_template?(action, context)
+        !!action&.injects_type_template? && context.description? && context.template.present?
+      end
+
+      def self.build(context:, content:, action: nil, instruction: nil)
+        system = "#{SCAFFOLD}\n\n#{action ? action.prompt : instruction}"
+        system = "#{system}\n\n#{TEMPLATE_INTRO}\n#{context.template}" if injects_template?(action, context)
 
         Messages.new(system:, user: content)
       end

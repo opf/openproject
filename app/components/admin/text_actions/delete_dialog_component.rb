@@ -36,7 +36,7 @@ module Admin
 
       def form_arguments
         {
-          action: admin_text_action_path(model),
+          action: Paths.for(model.personal?).show(model),
           method: :delete
         }
       end

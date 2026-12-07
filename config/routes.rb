@@ -517,9 +517,15 @@ Rails.application.routes.draw do
 
   namespace :ai do
     resources :text_transform_panes, only: %i[create show destroy], param: :uuid do
+      collection do
+        post :compose
+      end
+
       member do
         post :apply
         post :cancel
+        post :stop
+        post :save_action
       end
     end
   end
@@ -1242,6 +1248,7 @@ Rails.application.routes.draw do
       collection do
         put :enable_all
         put :disable_all
+        post :toggle_user_defined
       end
     end
 
@@ -1526,6 +1533,19 @@ Rails.application.routes.draw do
   end
 
   namespace :my do
+    resources :text_actions, except: :show do
+      member do
+        get :deletion_dialog
+        post :toggle
+        put :drop
+      end
+
+      collection do
+        put :enable_all
+        put :disable_all
+      end
+    end
+
     resources :access_tokens, only: %i[index] do
       collection do
         get :dialog

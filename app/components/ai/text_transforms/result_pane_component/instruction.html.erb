@@ -1,0 +1,123 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%= component_wrapper(class: "op-ai-result-pane--instruction") do %>
+  <% if composing? %>
+    <%= run_form(test_selector: "ai-text-transform-instruction-field") %>
+  <% else %>
+    <%=
+      flex_layout(data: target(:viewingOnly)) do |viewing|
+        viewing.with_row do
+          render(
+            Primer::Beta::Text.new(
+              tag: :p,
+              mb: 0,
+              classes: "op-ai-result-pane--instruction-text",
+              id: "ai-text-transform-instruction-text",
+              test_selector: "ai-text-transform-instruction",
+              data: target(:instructionText)
+            )
+          ) { pane.instruction }
+        end
+        viewing.with_row(mt: 1, flex_layout: true, align_items: :center) do |actions|
+          actions.with_column(mr: 2) do
+            render(
+              Primer::Beta::Button.new(
+                scheme: :link,
+                hidden: true,
+                aria: { expanded: false, controls: "ai-text-transform-instruction-text" },
+                data: {
+                  **target(:instructionToggle),
+                  **action(toggleInstruction: :click),
+                  show_more: label(:show_more),
+                  show_less: label(:show_less)
+                }
+              )
+            ) { label(:show_more) }
+          end
+          if pane.editable?
+            actions.with_column(mr: 2) do
+              render(
+                Primer::Beta::Button.new(
+                  scheme: :invisible,
+                  size: :small,
+                  test_selector: "ai-text-transform-edit-instruction",
+                  data: { **target(:editButton), **action(edit: :click) }
+                )
+              ) do |button|
+                button.with_leading_visual_icon(icon: :pencil)
+                label(:edit)
+              end
+            end
+          end
+          if pane.savable?
+            actions.with_column do
+              render(
+                Primer::Beta::Button.new(
+                  scheme: :invisible,
+                  size: :small,
+                  type: :submit,
+                  form: SAVE_FORM_ID,
+                  test_selector: "ai-text-transform-save-instruction"
+                )
+              ) do |button|
+                button.with_leading_visual_icon(icon: :bookmark)
+                label(:save_as_action)
+              end
+            end
+          elsif pane.saved_action
+            actions.with_column(test_selector: "ai-text-transform-saved-action") do
+              render(Primer::Beta::Text.new(color: :muted, font_size: :small)) do
+                safe_join(
+                  [
+                    render(Primer::Beta::Octicon.new(icon: :check, color: :success, mr: 1)),
+                    t("ai.text_transform.pane.saved_as_html", label: pane.saved_action.label),
+                    " · ",
+                    render(
+                      Primer::Beta::Link.new(
+                        href: edit_my_text_action_path(pane.saved_action),
+                        target: "_blank",
+                        rel: "noopener"
+                      )
+                    ) { label(:change) }
+                  ]
+                )
+              end
+            end
+          end
+        end
+      end
+    %>
+    <%= pane_form(id: SAVE_FORM_ID, url: save_action_ai_text_transform_pane_path(pane.uuid), method: :post) if pane.savable? %>
+    <% if pane.editable? %>
+      <%= content_tag(:div, hidden: true, data: target(:editingOnly)) do %>
+        <%= run_form(test_selector: "ai-text-transform-instruction-field") %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>
