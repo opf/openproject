@@ -53,6 +53,7 @@ RSpec.describe Queries::Projects::Filters::IdFilter do
     let(:model) { Project }
     let(:attribute) { :id }
     let(:valid_values) { ["42"] }
+    let(:invalid_values) { [""] }
   end
 
   describe "#project_ids" do
@@ -77,7 +78,10 @@ RSpec.describe Queries::Projects::Filters::IdFilter do
     context "with the identifier of a project the user cannot see" do
       let(:values) { [create(:project).identifier] }
 
-      it { expect(instance).not_to be_valid }
+      it "drops the identifier and is valid" do
+        expect(instance.project_ids).to eq([])
+        expect(instance).to be_valid
+      end
     end
   end
 end

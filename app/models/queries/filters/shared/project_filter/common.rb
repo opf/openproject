@@ -41,6 +41,11 @@ module Queries::Filters::Shared::ProjectFilter::Common
       @allowed_values ||= ::Project.visible.pluck(:id).map { |id| [id, id.to_s] }
     end
 
+    # Unresolved identifiers match nothing, the same as unknown numeric ids.
+    def project_ids
+      super.reject { identifier?(it) }
+    end
+
     def where
       operator_strategy.sql_for_field(project_ids, self.class.model.table_name, key)
     end

@@ -55,6 +55,7 @@ RSpec.describe Queries::Documents::Filters::ProjectFilter do
     let(:attribute) { :project_id }
     let(:model) { Document }
     let(:valid_values) { [project1.id.to_s] }
+    let(:invalid_values) { [""] }
   end
 
   describe "#project_ids" do
@@ -99,9 +100,9 @@ RSpec.describe Queries::Documents::Filters::ProjectFilter do
       let(:invisible_project) { create(:project) }
       let(:values) { [invisible_project.identifier] }
 
-      it "does not resolve the identifier and is invalid" do
-        expect(instance.project_ids).to eq([invisible_project.identifier])
-        expect(instance).not_to be_valid
+      it "drops the identifier and is valid" do
+        expect(instance.project_ids).to eq([])
+        expect(instance).to be_valid
       end
     end
   end

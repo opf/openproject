@@ -132,13 +132,26 @@ RSpec.describe "API v3 documents resource" do
       context "with an unknown project identifier" do
         let(:filter_value) { "does-not-exist" }
 
-        it "returns 400 Bad Request" do
+        it "returns no documents" do
           expect(subject.status)
-            .to be(400)
+            .to be(200)
 
           expect(subject.body)
-            .to be_json_eql("urn:openproject-org:api:v3:errors:InvalidQuery".to_json)
-            .at_path("errorIdentifier")
+            .to be_json_eql(0.to_json)
+            .at_path("total")
+        end
+      end
+
+      context "with an unknown project identifier and the not equals operator" do
+        let(:filters) { [{ project: { operator: "!", values: ["does-not-exist"] } }] }
+
+        it "returns all visible documents" do
+          expect(subject.status)
+            .to be(200)
+
+          expect(subject.body)
+            .to be_json_eql(1.to_json)
+            .at_path("total")
         end
       end
     end

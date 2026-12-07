@@ -55,5 +55,6 @@ RSpec.describe Queries::News::Filters::ProjectFilter do
     let(:attribute) { :project_id }
     let(:model) { News }
     let(:valid_values) { [project1.id.to_s] }
+    let(:invalid_values) { [""] }
   end
 end

@@ -31,11 +31,5 @@
 module Queries::Filters::Strategies
   module ResolvedProjectIds
     def values = filter.project_ids
-
-    private
-
-    def error_message
-      :inclusion
-    end
   end
 end

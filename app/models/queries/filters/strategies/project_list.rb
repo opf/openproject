@@ -29,7 +29,7 @@
 
 module Queries::Filters::Strategies
   class ProjectList < List
-    def values = filter.project_ids
+    include ResolvedProjectIds
 
     def valid_values!
       allowed = allowed_ids.to_set

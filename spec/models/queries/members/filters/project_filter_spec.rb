@@ -39,6 +39,7 @@ RSpec.describe Queries::Members::Filters::ProjectFilter do
     let(:attribute) { :project_id }
     let(:model) { Member }
     let(:valid_values) { ["1"] }
+    let(:invalid_values) { [""] }
   end
 
   describe "the global sentinel" do
@@ -66,10 +67,14 @@ RSpec.describe Queries::Members::Filters::ProjectFilter do
       end
     end
 
-    context "when combined with a non numeric project id" do
+    context "when combined with an unknown project identifier" do
       let(:values) { [described_class::GLOBAL_VALUE, "not-an-id"] }
 
-      it { expect(instance).not_to be_valid }
+      it { expect(instance).to be_valid }
+
+      it "matches only the global memberships" do
+        expect(instance.where).to eq("members.project_id IS NULL")
+      end
     end
 
     context "when combined with a project identifier" do

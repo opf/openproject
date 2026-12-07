@@ -106,12 +106,7 @@ RSpec.describe "API v3 Project resource index", content_type: :json do
     context "with the identifier of a project the user cannot see" do
       let(:filters) { [{ id: { operator: "=", values: [other_project.identifier] } }] }
 
-      it "rejects the filter" do
-        expect(response).to have_http_status(:bad_request)
-        expect(response.body)
-          .to be_json_eql("urn:openproject-org:api:v3:errors:InvalidQuery".to_json)
-          .at_path("errorIdentifier")
-      end
+      it_behaves_like "API V3 collection response", 0, 0, "Project"
     end
   end
 
