@@ -65,6 +65,22 @@ RSpec.describe Queries::Principals::Filters::MemberFilter do
         end
       end
 
+      context "for a visible project given by its identifier" do
+        let(:values) { [visible_project.identifier] }
+
+        it "returns the members of the project" do
+          expect(subject).to contain_exactly(current_user, user_in_both_projects)
+        end
+      end
+
+      context "for a project hidden from the current user given by its identifier" do
+        let(:values) { [hidden_project.identifier] }
+
+        it "returns no principals" do
+          expect(subject).to be_empty
+        end
+      end
+
       context "for a project hidden from the current user" do
         let(:values) { [hidden_project.id.to_s] }
 

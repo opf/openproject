@@ -63,7 +63,7 @@ get:
         - precedes
         - principal_base
         - priority
-        - project
+        - project: Accepts project IDs and project identifiers, also mixed. A project that does not exist or that you cannot see makes the query invalid.
         - relatable
         - relates
         - required

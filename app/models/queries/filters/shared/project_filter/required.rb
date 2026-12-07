@@ -39,11 +39,7 @@ module Queries::Filters::Shared::ProjectFilter::Required
     end
 
     def type_strategy
-      # Instead of getting the IDs of all the projects a user is allowed
-      # to see we only check that the value is an integer.  Non valid ids
-      # will then simply create an empty result but will not cause any
-      # harm.
-      @type_strategy ||= ::Queries::Filters::Strategies::IntegerList.new(self)
+      @type_strategy ||= ::Queries::Filters::Strategies::ProjectListRequired.new(self)
     end
   end
 end

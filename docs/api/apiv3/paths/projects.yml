@@ -29,7 +29,7 @@ get:
         + available_project_attributes: filters projects based on the activated project project attributes.
         + created_at: based on the time the project was created
         + favorited: based on the favorited property of the project
-        + id: based on projects' id.
+        + id: based on projects' id. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
         + latest_activity_at: based on the time the last activity was registered on a project.
         + name_and_identifier: based on both the name and the identifier.
         + parent_id: filters projects by their parent.

@@ -39,5 +39,6 @@ RSpec.describe Queries::Queries::Filters::ProjectFilter do
     let(:attribute) { :project_id }
     let(:model) { Query }
     let(:valid_values) { ["1"] }
+    let(:invalid_values) { [""] }
   end
 end
