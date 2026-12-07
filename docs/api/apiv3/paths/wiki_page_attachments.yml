@@ -77,6 +77,7 @@ get:
         That's why a 404 is returned here, even if a 403 might be more appropriate.*
       headers: {}
   tags:
+    - Wiki pages
     - Attachments
   description: ''
   operationId: list_attachments_by_wiki_page
@@ -252,6 +253,7 @@ post:
         * Sending a file that is too large
       headers: {}
   tags:
+    - Wiki pages
     - Attachments
   description: |-
     Adds an attachment with the wiki page as its container.

@@ -4,7 +4,7 @@ get:
   summary: View day
   operationId: get_day
   tags:
-    - Work Schedule
+    - Work schedule
   description: |-
     View the day information for a given date.
   parameters:

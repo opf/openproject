@@ -4,7 +4,7 @@ get:
   summary: View a personal non-working time record
   operationId: get_user_non_working_time
   tags:
-    - User Working Times
+    - User working times
   description: |-
     Returns a single personal non-working time record for the given user.
 
@@ -65,7 +65,7 @@ patch:
   summary: Update a personal non-working time record
   operationId: update_user_non_working_time
   tags:
-    - User Working Times
+    - User working times
   description: |-
     Updates the given personal non-working time record.
 
@@ -166,7 +166,7 @@ delete:
   summary: Delete a personal non-working time record
   operationId: delete_user_non_working_time
   tags:
-    - User Working Times
+    - User working times
   description: |-
     Removes the personal non-working time record for the given user.
 

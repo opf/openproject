@@ -747,6 +747,13 @@ RSpec.describe "BCF 2.1 topics resource", content_type: :json do
     let(:status) do
       create(:status)
     end
+    let(:work_package) do
+      create(:work_package,
+             assigned_to: assignee,
+             due_date: Time.zone.today,
+             project:,
+             status:)
+    end
     let(:other_status) do
       create(:status).tap do |s|
         member = current_user.members.detect { |m| m.project_id == project.id }
@@ -788,10 +795,6 @@ RSpec.describe "BCF 2.1 topics resource", content_type: :json do
     end
 
     before do
-      # Create the existing topic while the project still only has the type its factory gave it.
-      # Enabling `type` first would make FactoryBot assign that type to the WP (lower
-      # position than the type created later), so a PUT with topic_type: type
-      # would not change type_id and then fail status-transition validation.
       bcf_issue
 
       [type, default_type].uniq.each do |enabled_type|
@@ -829,7 +832,7 @@ RSpec.describe "BCF 2.1 topics resource", content_type: :json do
           modified_date: work_package&.updated_at&.iso8601(3),
           description:,
           authorization: {
-            topic_status: [other_status.name, status.name],
+            topic_status: [status.name, other_status.name],
             topic_actions: %w[update updateRelatedTopics updateFiles createViewpoint]
           }
         }

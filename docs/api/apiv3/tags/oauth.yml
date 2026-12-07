@@ -1,4 +1,9 @@
 ---
 description: |-
-  TBD
+  OAuth 2 applications and client credentials are used to integrate OpenProject with other services. 
+  An OAuth application lets the integrated service act as an OAuth 2 client of OpenProject, while OAuth
+  client credentials allow OpenProject to act as an OAuth 2 client of the integrated service.
+  
+  The properties and links of the resources are documented in the `OAuthApplicationReadModel` and
+  `OAuthClientCredentialsReadModel` schemas.
 name: OAuth 2

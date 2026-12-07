@@ -4,7 +4,7 @@ delete:
   summary: Cancel an occurrence
   operationId: cancel_recurring_meeting_occurrence
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: |-
     Cancels the occurrence at the given `start_time` for this recurring meeting series.
     A `ScheduledMeeting` record is created (or updated) with `cancelled: true`.
