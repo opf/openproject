@@ -58,7 +58,8 @@ RSpec.describe API::V3::Relations::RelationPaginatedCollectionRepresenter do
                                eager_load: relations,
                                preload: relations,
                                order: relations,
-                               order_values: [])
+                               order_values: [],
+                               eager_loading?: true)
       end
     end
   end
