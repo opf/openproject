@@ -61,6 +61,7 @@ import { CurrentProjectService } from 'core-app/core/current-project/current-pro
 import { CurrentUserService } from 'core-app/core/current-user/current-user.service';
 import { HalEventsService } from '../hal/services/hal-events.service';
 import { AiActionsService } from 'core-app/core/ai-actions/ai-actions.service';
+import { CustomElementRegistryService } from 'core-app/shared/helpers/angular/custom-element-registry.service';
 /**
  * Plugin context bridge for plugins outside the CLI compiler context
  * in order to access services and parts of the core application
@@ -100,6 +101,7 @@ export class OpenProjectPluginContext {
     currentProject: this.injector.get(CurrentProjectService),
     currentUser: this.injector.get(CurrentUserService),
     aiActions: this.injector.get(AiActionsService),
+    customElementRegistry: this.injector.get(CustomElementRegistryService),
   };
 
   public readonly helpers = {

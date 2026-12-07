@@ -27,7 +27,7 @@
 
 import { Component, Injector } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { registerCustomElementsOnDemand, registerLazyCustomElementsOnDemand } from './custom-elements.helper';
+import { registerCustomElement } from './custom-elements.helper';
 
 // A trivial standalone component just to give createCustomElement() valid
 // component metadata to reflect on - its selector and template are irrelevant,
@@ -35,130 +35,23 @@ import { registerCustomElementsOnDemand, registerLazyCustomElementsOnDemand } fr
 @Component({ selector: 'op-test-stub-component', template: '', standalone: true })
 class StubComponent {}
 
-// MutationObserver callbacks are scheduled as a microtask rather than running
-// inline with the mutation; two microtask hops are enough to flush it (see
-// drag-and-drop.service.spec.ts for the same pattern).
-async function settle():Promise<void> {
-  await new Promise<void>((resolve) => { queueMicrotask(resolve); });
-  await new Promise<void>((resolve) => { queueMicrotask(resolve); });
-}
-
-describe('registerCustomElementsOnDemand', () => {
+describe('registerCustomElement', () => {
   let injector:Injector;
-  let container:HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({}).compileComponents();
     injector = TestBed.inject(Injector);
-    container = document.createElement('div');
-    document.body.appendChild(container);
   });
 
-  afterEach(() => {
-    container.remove();
+  it('defines the tag as a custom element', () => {
+    registerCustomElement('op-test-define-a', StubComponent, { injector });
+
+    expect(customElements.get('op-test-define-a')).toBeDefined();
   });
 
-  it('registers only the tags already present in the DOM', () => {
-    container.innerHTML = '<op-test-present-a></op-test-present-a>';
+  it('does not throw when called again for an already-registered tag', () => {
+    registerCustomElement('op-test-define-b', StubComponent, { injector });
 
-    registerCustomElementsOnDemand(
-      [
-        { name: 'op-test-present-a', component: StubComponent },
-        { name: 'op-test-absent-a', component: StubComponent },
-      ],
-      injector,
-    );
-
-    expect(customElements.get('op-test-present-a')).toBeDefined();
-    expect(customElements.get('op-test-absent-a')).toBeUndefined();
-  });
-
-  it('registers a tag once it is added to the DOM later', async () => {
-    registerCustomElementsOnDemand(
-      [{ name: 'op-test-later-a', component: StubComponent }],
-      injector,
-    );
-    expect(customElements.get('op-test-later-a')).toBeUndefined();
-
-    container.innerHTML = '<op-test-later-a></op-test-later-a>';
-    await settle();
-
-    expect(customElements.get('op-test-later-a')).toBeDefined();
-  });
-
-  it('registers a tag nested inside a newly added wrapper element', async () => {
-    registerCustomElementsOnDemand(
-      [{ name: 'op-test-nested-a', component: StubComponent }],
-      injector,
-    );
-
-    const wrapper = document.createElement('div');
-    wrapper.innerHTML = '<op-test-nested-a></op-test-nested-a>';
-    container.appendChild(wrapper);
-    await settle();
-
-    expect(customElements.get('op-test-nested-a')).toBeDefined();
-  });
-
-  it('stops observing once every tag has been registered', async () => {
-    registerCustomElementsOnDemand(
-      [{ name: 'op-test-disconnect-a', component: StubComponent }],
-      injector,
-    );
-
-    container.innerHTML = '<op-test-disconnect-a></op-test-disconnect-a>';
-    await settle();
-    expect(customElements.get('op-test-disconnect-a')).toBeDefined();
-
-    // With no pending tags left, adding an unrelated element must not throw
-    // even though the observer should have disconnected itself by now.
-    expect(() => {
-      container.innerHTML += '<div></div>';
-    }).not.toThrow();
-  });
-});
-
-describe('registerLazyCustomElementsOnDemand', () => {
-  let injector:Injector;
-  let container:HTMLElement;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({}).compileComponents();
-    injector = TestBed.inject(Injector);
-    container = document.createElement('div');
-    document.body.appendChild(container);
-  });
-
-  afterEach(() => {
-    container.remove();
-  });
-
-  it('loads and registers a tag already present in the DOM', async () => {
-    container.innerHTML = '<op-test-lazy-present-a></op-test-lazy-present-a>';
-
-    registerLazyCustomElementsOnDemand(
-      [{ name: 'op-test-lazy-present-a', loadComponent: () => Promise.resolve(StubComponent) }],
-      injector,
-    );
-    expect(customElements.get('op-test-lazy-present-a')).toBeUndefined();
-
-    await settle();
-    expect(customElements.get('op-test-lazy-present-a')).toBeDefined();
-  });
-
-  it('loads and registers a tag added to the DOM later', async () => {
-    registerLazyCustomElementsOnDemand(
-      [{ name: 'op-test-lazy-later-a', loadComponent: () => Promise.resolve(StubComponent) }],
-      injector,
-    );
-
-    container.innerHTML = '<op-test-lazy-later-a></op-test-lazy-later-a>';
-    // One extra hop beyond settle()'s own two: the MutationObserver callback
-    // itself consumes a microtask checkpoint before loadComponent()'s promise
-    // can resolve and run its own .then().
-    await settle();
-    await settle();
-
-    expect(customElements.get('op-test-lazy-later-a')).toBeDefined();
+    expect(() => registerCustomElement('op-test-define-b', StubComponent, { injector })).not.toThrow();
   });
 });

@@ -26,7 +26,7 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<opce-persistent-toggle data-identifier="repository.checkout_instructions"></opce-persistent-toggle>
+<opce-persistent-toggle data-controller="angular-component" data-identifier="repository.checkout_instructions"></opce-persistent-toggle>
 
 <%= render(Repositories::PageHeaderComponent.new(repository: @repository, empty: empty, path: @path, rev: @rev, project: @project)) %>
 <% if @instructions && @instructions.available? %>

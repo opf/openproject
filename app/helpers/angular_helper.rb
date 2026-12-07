@@ -38,7 +38,9 @@ module AngularHelper
                .transform_keys { |k| k.to_s.underscore.dasherize }
                .transform_values(&:to_json)
 
-    options[:data] = options.fetch(:data, {}).merge(inputs)
+    data = options.fetch(:data, {}).merge(inputs)
+    data[:controller] = [data[:controller], "angular-component"].compact.join(" ")
+    options[:data] = data
     options[:class] ||= [options[:class], "op-angular-component"]
                           .compact
                           .join(" ")

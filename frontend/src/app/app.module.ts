@@ -82,7 +82,7 @@ import { OpUploadService } from 'core-app/core/upload/upload.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { FogUploadService } from 'core-app/core/upload/fog-upload.service';
 import { LocalUploadService } from 'core-app/core/upload/local-upload.service';
-import { registerCustomElementsOnDemand, registerLazyCustomElementsOnDemand } from 'core-app/shared/helpers/angular/custom-elements.helper';
+import { CustomElementRegistryService } from 'core-app/shared/helpers/angular/custom-element-registry.service';
 import {
   EmbeddedTablesMacroComponent,
 } from 'core-app/features/work-packages/components/wp-table/embedded/embedded-tables-macro.component';
@@ -343,10 +343,16 @@ export class OpenProjectModule implements DoBootstrap {
   ngDoBootstrap(appRef:ApplicationRef) {
     document.body.classList.add('__ng2-bootstrap-has-run');
     this.registerCustomElements(appRef.injector);
+    // Only now, since the plugin context's customElementRegistry service must
+    // already be fully populated before any Stimulus controller can see it -
+    // OpenprojectPluginsModule's own constructor runs too early for that (see
+    // its publish() doc comment).
+    appRef.injector.get(OpenprojectPluginsModule).publish();
   }
 
   private registerCustomElements(injector:Injector) {
-    registerCustomElementsOnDemand(
+    const registry = injector.get(CustomElementRegistryService);
+    registry.registerEager(
       [
       { name: 'opce-macro-embedded-table', component: EmbeddedTablesMacroComponent },
       { name: 'opce-embedded-work-package-table', component: WorkPackageEmbeddedTableEntryComponent },
@@ -400,10 +406,9 @@ export class OpenProjectModule implements DoBootstrap {
       { name: 'opce-zen-mode-toggle-button', component: ZenModeButtonComponent },
       { name: 'opce-colors-autocompleter', component: ColorsAutocompleterComponent },
       ],
-      injector,
     );
 
-    registerLazyCustomElementsOnDemand(
+    registry.registerLazy(
       [
         { name: 'opce-board-view', loadComponent: () => import('core-app/features/boards/board/board-partitioned-page/board-entry.component').then((m) => m.BoardEntryComponent) },
         { name: 'opce-team-planner-view', loadComponent: () => import('core-app/features/team-planner/team-planner/team-planner-entry.component').then((m) => m.TeamPlannerEntryComponent) },
@@ -418,7 +423,6 @@ export class OpenProjectModule implements DoBootstrap {
         { name: 'opce-actual-costs', loadComponent: () => import('core-app/shared/components/budget-graphs/overview/actual-costs.component').then((m) => m.ActualCostsComponent) },
         { name: 'opce-project-timeline-graph', loadComponent: () => import('core-app/shared/components/project-timeline-graph/project-timeline-graph.component').then((m) => m.ProjectTimelineGraphComponent) },
       ],
-      injector,
     );
   }
 }

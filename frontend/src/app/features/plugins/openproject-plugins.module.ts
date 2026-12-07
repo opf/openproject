@@ -36,11 +36,23 @@ import { debugLog } from 'core-app/shared/helpers/debug_output';
   ],
 })
 export class OpenprojectPluginsModule {
+  private readonly pluginContext:OpenProjectPluginContext;
+
   constructor() {
     const injector = inject(Injector);
 
     debugLog('Registering OpenProject plugin context');
-    const pluginContext = new OpenProjectPluginContext(injector);
-    window.OpenProject.pluginContext.putValue(pluginContext);
+    this.pluginContext = new OpenProjectPluginContext(injector);
+  }
+
+  /**
+   * Makes the plugin context resolvable via `window.OpenProject.getPluginContext()`.
+   * Called explicitly from `ngDoBootstrap()`, once everything the context exposes (e.g.
+   * the custom element registry) is actually ready - this module's own constructor runs
+   * too early for that, as part of Angular's module tree construction, before
+   * `ngDoBootstrap()` even starts.
+   */
+  publish():void {
+    window.OpenProject.pluginContext.putValue(this.pluginContext);
   }
 }

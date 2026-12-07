@@ -59,11 +59,11 @@ See COPYRIGHT and LICENSE files for more details.
     </p>
   </div>
 </noscript>
-<opce-toasts-container></opce-toasts-container>
+<opce-toasts-container data-controller="angular-component"></opce-toasts-container>
 <%= render partial: "layouts/flashes" %>
-<opce-modal-overlay></opce-modal-overlay>
+<opce-modal-overlay data-controller="angular-component"></opce-modal-overlay>
 <live-region></live-region>
-<opce-spot-drop-modal-portal></opce-spot-drop-modal-portal>
+<opce-spot-drop-modal-portal data-controller="angular-component"></opce-spot-drop-modal-portal>
 <div id="wrapper" class="<%= initial_classes %>">
   <%# Classic (non-module) so it runs before first paint on full loads and Turbo visits alike. %>
   <%= nonced_javascript_tag do %>
@@ -101,7 +101,7 @@ See COPYRIGHT and LICENSE files for more details.
         class="main-menu"
         data-controller="menus--main"
         aria-label="<%= t(:label_main_menu) %>">
-        <opce-main-menu-resizer></opce-main-menu-resizer>
+        <opce-main-menu-resizer data-controller="angular-component"></opce-main-menu-resizer>
         <div id="menu-sidebar">
           <div class="main-menu--top-container">
             <%= render(Primer::OpenProject::FlexLayout.new(align_items: :center, pt: 3)) do |flex|
