@@ -72,7 +72,7 @@ module Llm
         when "http_404" then fail_check(:embedding_round_trip, :model_not_served, context: { model: })
         when "unexpected_body" then warn_check(:embedding_round_trip, :empty_completion, context: { model: })
         when /\Ahttp_(\d+)\z/
-          fail_check(:embedding_round_trip, :chat_failed, context: { model:, status: Regexp.last_match(1) })
+          fail_check(:embedding_round_trip, :embedding_failed, context: { model:, status: Regexp.last_match(1) })
         else fail_check(:embedding_round_trip, :connection_error)
         end
       end

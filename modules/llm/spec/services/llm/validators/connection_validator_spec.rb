@@ -224,8 +224,8 @@ RSpec.describe Llm::Validators::ConnectionValidator, :llm_server_helpers, :webmo
     {
       "rejects the key" => [{ status: 401 }, :invalid_api_key],
       "has no route for the model" => [{ status: 404 }, :model_not_served],
-      "refuses the request" => [{ status: 400 }, :chat_failed],
-      "fails" => [{ status: 500 }, :chat_failed]
+      "refuses the request" => [{ status: 400 }, :embedding_failed],
+      "fails" => [{ status: 500 }, :embedding_failed]
     }.each do |situation, (response, code)|
       it "fails with #{code} when the server #{situation}" do
         stub_request(:post, embeddings_url).to_return(body: "{}", **response)

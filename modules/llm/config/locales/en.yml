@@ -376,6 +376,7 @@ en:
         connection_disabled: "The provider is configured, but LLM features are switched off, so no feature will use it."
         connection_error: "The server could not be reached. Please ensure it is running and reachable from OpenProject."
         default_model_missing: "%{model} is no longer offered by the server."
+        embedding_failed: "The server refused an embedding request for %{model} with status %{status}."
         empty_completion: "%{model} answered with an empty message."
         feature_flag_off: "The LLM feature flag is switched off, so this provider is not used yet."
         features_incapable: "%{features} cannot run, because the chosen model does not provide: %{capabilities}."
