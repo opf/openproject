@@ -161,7 +161,7 @@ PATH
   remote: modules/meeting
   specs:
     openproject-meeting (1.0.0)
-      icalendar (>= 2.11.2, < 2.15.0)
+      icalendar (>= 2.14.0, < 2.15.0)
 
 PATH
   remote: modules/my_page
