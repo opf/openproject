@@ -69,7 +69,7 @@ RSpec.describe InferenceProviders::CreateContract, :check_errors_i18n, :llm_serv
     include_examples "contract is invalid", api_key: :invalid_api_key
   end
 
-  context "when the server cannot be reached" do
+  context "when the server does not answer in time" do
     let!(:models_request) { mock_llm_models_response(base_url, timeout: true) }
 
     include_examples "contract is invalid", base_url: :request_timed_out
@@ -115,22 +115,20 @@ RSpec.describe InferenceProviders::CreateContract, :check_errors_i18n, :llm_serv
     # The address is checked whatever dialect the server speaks. RubyLLM carries
     # inference for these formats over a Faraday stack that is not filtered, so
     # this save-time check is the only guard they get.
-    context "when the host is blocked by the SSRF policy" do
+    context "when the host is blocked by the SSRF policy, even without a probe" do
       before { allow_llm_host("something.else") }
 
       include_examples "contract is invalid", base_url: :ssrf_filtered
     end
   end
 
-  context "with a gateway that serves the model list in OpenAI shape" do
+  context "with another format that discovers models from the server" do
     let(:base_url) { "https://openrouter.ai/api/v1" }
     let(:provider) { build(:inference_provider, api_format: "openrouter", base_url:) }
 
-    before { stub_llm_dns }
-
     include_examples "contract is valid"
 
-    it "probes the base URL" do
+    it "probes the server exactly once" do
       contract.validate
 
       expect(models_request).to have_been_made.once

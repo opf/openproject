@@ -48,7 +48,7 @@ RSpec.describe InferenceProviders::UpdateService, :llm_server_helpers, :webmock 
   context "without a title" do
     let(:params) { { title: "" } }
 
-    it "falls back to the host and port" do
+    it "falls back to the host" do
       expect(result).to be_success
 
       expect(provider.reload.title).to eq("example.com")

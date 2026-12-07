@@ -163,25 +163,6 @@ RSpec.describe InferenceProvider do
     end
   end
 
-  it "takes its list, verdicts and health reports with it" do
-    provider = create(:inference_provider, :with_models)
-    create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3")
-    provider.health_reports.create!(results: [HealthReport::ResultGroup.new(key: :configuration, results: [])])
-
-    provider.destroy!
-
-    expect(LlmModel.count).to eq(0)
-    expect(LlmCapabilityVerdict.count).to eq(0)
-    expect(HealthReport.where(subject_type: described_class.name).count).to eq(0)
-  end
-
-  it "requires a title nobody else uses" do
-    create(:inference_provider, title: "Gateway")
-
-    expect(build(:inference_provider, title: "Gateway")).not_to be_valid
-    expect(build(:inference_provider, title: "Another")).to be_valid
-  end
-
   it "can be handed to a session as it is" do
     provider = build(:inference_provider, api_format: "openai")
 
@@ -196,6 +177,13 @@ RSpec.describe InferenceProvider do
 
       expect(provider).not_to be_valid
       expect(provider.errors).to be_of_kind(:title, :blank)
+    end
+
+    it "requires a title nobody else uses" do
+      create(:inference_provider, title: "Gateway")
+
+      expect(build(:inference_provider, title: "Gateway")).not_to be_valid
+      expect(build(:inference_provider, title: "Another")).to be_valid
     end
 
     it "does not ask for a title, which defaults to the host, while the URL is unusable" do

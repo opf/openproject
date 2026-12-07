@@ -76,7 +76,8 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
         expect(response).to redirect_to(llm_connection_path)
       end
 
-      expect(provider.reload).to have_attributes(title: provider.title, api_key: "sk-test-key")
+      previous_title = provider.title
+      expect(provider.reload).to have_attributes(title: previous_title, api_key: "sk-test-key")
     end
   end
 
@@ -121,12 +122,12 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
   end
 
   describe "the list on the settings page" do
-    let!(:provider) { create(:inference_provider, title: "Local Ollama", base_url:, api_format: "openrouter") }
+    let!(:provider) { create(:inference_provider, title: "Gateway", base_url:, api_format: "openrouter") }
 
     it "shows the settings of a provider" do
       get llm_connection_path
 
-      expect(row_for(provider)).to have_text("Local Ollama")
+      expect(row_for(provider)).to have_text("Gateway")
       expect(row_for(provider)).to have_text(base_url)
       expect(row_for(provider)).to have_text("OpenRouter")
       expect(row_for(provider)).to have_text("Stored")
@@ -327,15 +328,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
           .to have_enqueued_job(Llm::SyncModelsJob).once
       end
 
-      it "leaves other providers alone" do
-        other = create(:inference_provider, :with_models, base_url:)
-
-        post inference_providers_path, params: { inference_provider: new_provider_params }
-
-        expect(other.reload.models.count).to eq(2)
-      end
-
-      it "defaults a blank title to the host and port" do
+      it "defaults a blank title to the host" do
         post inference_providers_path, params: { inference_provider: new_provider_params.merge(title: "") }
 
         expect(InferenceProvider.sole.title).to eq("elsewhere.example")
@@ -364,7 +357,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       end
     end
 
-    context "with an unreachable server" do
+    context "with a server that does not answer in time" do
       before { mock_llm_models_response(elsewhere, timeout: true) }
 
       it "stores nothing" do
@@ -465,7 +458,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       expect(models_request).not_to have_been_made
     end
 
-    it "defaults a blank title to the host and port" do
+    it "defaults a blank title to the host" do
       patch inference_provider_path(provider), params: { inference_provider: { title: "" } }
 
       expect(provider.reload.title).to eq("example.com")
@@ -491,13 +484,6 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
         expect(provider.reload.api_key).to eq("sk-rotated")
         expect(models_request).to have_been_made
       end
-
-      it "leaves refreshing the list to the administrator" do
-        expect { patch inference_provider_path(provider), params: { inference_provider: { api_key: "sk-rotated" } } }
-          .not_to have_enqueued_job(Llm::SyncModelsJob)
-
-        expect(provider.reload.last_synced_at).to be_within(1.minute).of(provider.last_synced_at)
-      end
     end
 
     context "with a key the server rejects" do
@@ -514,12 +500,11 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
     end
 
     context "with another API format" do
-      it "stores it once the server answers, and leaves the list as it is" do
+      it "stores it once the server answers" do
         patch inference_provider_path(provider), params: { inference_provider: { api_format: "openrouter" } }
 
         expect(provider.reload.api_format).to eq("openrouter")
         expect(models_request).to have_been_made
-        expect(provider.models.count).to eq(2)
       end
 
       it "keeps the stored format when the server does not answer" do

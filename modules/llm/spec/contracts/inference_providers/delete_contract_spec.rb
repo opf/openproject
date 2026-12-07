@@ -34,22 +34,19 @@ require "contracts/shared/model_contract_shared_context"
 RSpec.describe InferenceProviders::DeleteContract, :check_errors_i18n do
   include_context "ModelContract shared context"
 
+  let(:current_user) { build_stubbed(:admin) }
   let(:provider) { create(:inference_provider) }
   let(:contract) { described_class.new(provider, current_user) }
 
   it_behaves_like "contract is valid for active admins and invalid for regular users"
 
   context "when one of its models is in use" do
-    let(:current_user) { build_stubbed(:admin) }
-
     before { create(:semantic_index, llm_model: create(:llm_model, inference_provider: provider)) }
 
     include_examples "contract is invalid", base: :in_use
   end
 
   context "when the models of another provider are in use" do
-    let(:current_user) { build_stubbed(:admin) }
-
     before { create(:llm_feature_binding, llm_model: create(:llm_model)) }
 
     include_examples "contract is valid"

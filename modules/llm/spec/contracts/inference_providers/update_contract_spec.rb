@@ -100,7 +100,7 @@ RSpec.describe InferenceProviders::UpdateContract, :check_errors_i18n, :llm_serv
     it "checks the server again" do
       contract.validate
 
-      expect(models_request).to have_been_made
+      expect(models_request).to have_been_made.once
     end
 
     context "when the server does not answer" do

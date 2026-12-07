@@ -78,7 +78,10 @@ RSpec.describe InferenceProviders::CreateService, :llm_server_helpers, :webmock 
     context "with credentials in the URL" do
       let(:base_url) { "https://user:secret@example.com/v1?key=secret" }
 
-      before { stub_request(:get, %r{example\.com/v1}).to_return(status: 200, body: { data: [] }.to_json) }
+      before do
+        stub_request(:get, %r{\Ahttps://(?:user:secret@)?example\.com(?::443)?/v1(?:[/?]|\z)})
+          .to_return(status: 200, body: { data: [] }.to_json)
+      end
 
       it "leaves them out" do
         expect(result).to be_success
