@@ -26,11 +26,13 @@
 //++
 
 import { CommonModule } from '@angular/common';
+import { Component, Directive, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import { within } from '@testing-library/dom';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
+import { onTestFinished } from 'vitest';
 import { BehaviorSubject, firstValueFrom, of } from 'rxjs';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
@@ -62,6 +64,15 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { OpIconComponent } from 'core-app/shared/components/icon/icon.component';
 import { NoResultsActionDirective, NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
+import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
+
+@Component({ selector: 'op-add-existing-pane', template: '' })
+class AddExistingPaneStubComponent {}
+
+@Directive({ selector: '[opTeamPlannerViewSelectDropdown]' })
+class ViewSelectStubDirective {
+  readonly viewOptions = input<unknown>();
+}
 
 describe('TeamPlannerComponent resource and event contracts', () => {
   const filters = new BehaviorSubject<QueryFilterInstanceResource[]>([]);
@@ -80,7 +91,8 @@ describe('TeamPlannerComponent resource and event contracts', () => {
     onCardClicked.mockClear();
     filters.next([]);
     TestBed.configureTestingModule({
-      imports: [CommonModule, OpenprojectHalModule, FullCalendarModule, NoResultsComponent, NoResultsActionDirective],
+      imports: [CommonModule, OpenprojectHalModule, FullCalendarModule, NoResultsComponent, NoResultsActionDirective,
+        AddExistingPaneStubComponent, ViewSelectStubDirective, OpTooltipDirective],
       declarations: [TeamPlannerComponent, OpIconComponent],
       providers: [
         provideHttpClient(),
@@ -203,6 +215,37 @@ describe('TeamPlannerComponent resource and event contracts', () => {
     expect(headingRect.right).toBeLessThanOrEqual(statusRect.right);
     expect(headingRect.top).toBeGreaterThanOrEqual(statusRect.top);
     expect(headingRect.bottom).toBeLessThanOrEqual(statusRect.bottom);
+  });
+
+  it('keeps the empty state readable when resizing with Add existing open', async () => {
+    const { innerWidth, innerHeight } = window;
+    onTestFinished(() => page.viewport(innerWidth, innerHeight));
+    await page.viewport(1280, 844);
+    TestBed.overrideProvider(DeviceService, { useValue: { isMobile: false } });
+    vi.spyOn(TeamPlannerComponent.prototype, 'currentViewTitle', 'get').mockReturnValue('Work week');
+    const { fixture, host, view } = renderPlanner();
+    fixture.componentInstance.text.noData = 'Add assignees to set up your team planner.';
+    fixture.componentInstance.showAddExistingPane.next(true);
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(view.getByRole('status')).toHaveTextContent('Add assignees to set up your team planner.'));
+    await fixture.whenStable();
+    const pane = host.querySelector('op-add-existing-pane');
+    expect(pane).toBeVisible();
+
+    await page.viewport(390, 844);
+    await fixture.whenStable();
+    const heading = view.getByRole('heading', { name: 'Add assignees to set up your team planner.' });
+    const status = view.getByRole('status');
+    const headingRect = heading.getBoundingClientRect();
+    const statusRect = status.getBoundingClientRect();
+    expect(pane).not.toBeVisible();
+    expect(statusRect.width).toBeGreaterThan(300);
+    expect(headingRect.height).toBeLessThan(100);
+    expect(headingRect.left).toBeGreaterThanOrEqual(statusRect.left);
+    expect(headingRect.right).toBeLessThanOrEqual(statusRect.right);
+
+    await page.viewport(1280, 844);
+    expect(pane).toBeVisible();
   });
 
   it('looks up only persisted selected principals in their original order', async () => {

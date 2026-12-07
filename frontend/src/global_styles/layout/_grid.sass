@@ -261,6 +261,12 @@ $block-grid-max-size: 6 !default
     &, .grid-content
       overflow: visible
 
+  &_stacked-on-mobile
+    flex-direction: column
+
+    @include breakpoint(md)
+      flex-direction: row
+
   &_double-column
     flex-wrap: wrap
 

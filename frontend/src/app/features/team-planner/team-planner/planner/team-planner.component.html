@@ -5,7 +5,7 @@
   @if ((calendarOptions$ | async) && !isMobile) {
     <button
       #addExistingToggle
-      class="button op-team-planner--add-existing-toggle"
+      class="button op-team-planner--add-existing-toggle hidden-for-mobile"
       [ngClass]="{'-active': (showAddExistingPane | async)}"
       opTooltip
       [description]="text.add_existing_title"
@@ -19,7 +19,7 @@
       </span>
     </button>
     @if ((showAddExistingPane | async)) {
-      <op-add-existing-pane class="op-team-planner--add-existing-pane"
+      <op-add-existing-pane class="op-team-planner--add-existing-pane hidden-for-mobile"
         data-test-selector="add-existing-pane"
          />
     }

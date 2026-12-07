@@ -29,7 +29,7 @@ See COPYRIGHT and LICENSE files for more details.
 <% projects = Project.active.order(Arel.sql("lft")) %>
 <% memberships = @group.memberships %>
 
-<div class="grid-block grid-block_visible-overflow">
+<div class="grid-block grid-block_visible-overflow grid-block_stacked-on-mobile">
   <div class="grid-content">
     <% if @group.memberships.any? %>
       <div class="generic-table--container">
