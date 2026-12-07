@@ -199,7 +199,7 @@ RSpec.describe "API v3 Work package resource",
       end
 
       context "with an identifier and an id" do
-        let(:values) { ["TEST_PROJECT", second_project.id.to_s] }
+        let(:values) { [project.identifier.swapcase, second_project.id.to_s] }
 
         before { get path }
 
