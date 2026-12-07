@@ -19,14 +19,6 @@ Release date: 2026-12-03
 
 [Release Notes](18-0-1/)
 
-
-## 17.9.10
-
-Release date: 2026-12-03
-
-[Release Notes](17-9-10/)
-
-
 ## 18.0.0
 
 Release date: 2026-12-02
