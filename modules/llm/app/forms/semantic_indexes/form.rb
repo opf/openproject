@@ -83,9 +83,10 @@ module SemanticIndexes
         type: :number,
         min: 1,
         label: SemanticIndex.human_attribute_name(:embedding_vector_dimensions),
-        caption: I18n.t("admin.semantic_indexes.form.embedding_vector_dimensions_caption"),
+        caption: dimensions_caption,
         required: true,
         disabled: locked,
+        readonly: fixed_dimensions?,
         input_width: :small
       )
 
@@ -135,10 +136,33 @@ module SemanticIndexes
       locked ? {} : { hiddenFieldAction: REFRESH_ON_CHANGE }
     end
 
-    def option_label(option)
-      return option.model.name if option.qualifies
+    def custom_dimensions_state = model.llm_model&.custom_dimensions_state
 
-      I18n.t("admin.semantic_indexes.form.option_unqualified", model: option.model.name)
+    def fixed_dimensions? = !locked && custom_dimensions_state == "unsupported"
+
+    def dimensions_caption
+      key = if locked || model.llm_model.nil? then "embedding_vector_dimensions_caption"
+            elsif custom_dimensions_state == "supported" then "dimensions_custom_caption"
+            elsif custom_dimensions_state == "unsupported" then "dimensions_fixed_caption"
+            else "dimensions_unknown_caption"
+            end
+
+      I18n.t("admin.semantic_indexes.form.#{key}")
+    end
+
+    def option_label(option)
+      llm_model = option.model
+      # provider is picked in its own field, so the label must not repeat it
+      name = llm_model.name
+      return I18n.t("admin.semantic_indexes.form.option_unqualified", model: name) unless option.qualifies
+      return I18n.t("admin.semantic_indexes.form.option_too_large", model: name) if too_large?(llm_model)
+
+      name
+    end
+
+    def too_large?(llm_model)
+      llm_model.custom_dimensions_state == "unsupported" &&
+        llm_model.dimensions.to_i > WorkPackageEmbedding::DIMENSIONS
     end
   end
 end

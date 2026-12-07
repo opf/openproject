@@ -55,6 +55,14 @@ module LlmConnections
       ServiceResult.success(result: record_all(model_id, probe_for(model_id))[:embeddings])
     end
 
+    # Unlike #detect, also probes a model an administrator declared an embedding
+    # model, as that is the only way to learn its dimensions.
+    #
+    # @return [ServiceResult] carrying the verdicts by capability
+    def detect_dimensions(model_id)
+      ServiceResult.success(result: record_all(model_id, probe_for(model_id)))
+    end
+
     # Pre-colors the model list after a connect, without spending a request per
     # model. Everything not probed stays unknown, which never blocks.
     #
@@ -137,6 +145,14 @@ module LlmConnections
       verdicts.for_model(model_id).for_capability(capability).sticky.exists?
     end
 
+    def keep_measured_dimensions(verdict, result)
+      if verdict.capability == "embeddings" && verdict.supported? && result.state == :supported
+        verdict.update!(detail: verdict.detail.merge(result.detail))
+      end
+
+      verdict
+    end
+
     def existing_admin_verdict(model_id)
       verdicts.for_model(model_id).for_capability(:embeddings).first
     end
@@ -151,7 +167,7 @@ module LlmConnections
         break if verdict.nil?
         # Re-checked under the row lock: a probe runs for seconds, and an
         # administrator may have asserted the capability in the meantime.
-        break verdict if verdict.source_admin?
+        break keep_measured_dimensions(verdict, result) if verdict.source_admin?
         # A probe that learned nothing must not soften a definite verdict:
         # only :unsupported blocks, so downgrading it to :unknown on a transient
         # failure would quietly make a rejected model usable again.

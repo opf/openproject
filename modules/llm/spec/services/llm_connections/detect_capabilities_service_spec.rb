@@ -228,6 +228,27 @@ RSpec.describe LlmConnections::DetectCapabilitiesService, :llm_server_helpers, :
     end
   end
 
+  describe "#detect_dimensions" do
+    before do
+      create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3", capability: "embeddings",
+                                      state: "supported", source: "admin")
+      mock_llm_embeddings_response(base_url, dimensions: 4, answer_with_dimensions_from_request: true)
+    end
+
+    it "probes a model an administrator declared an embedding model" do
+      service.detect_dimensions("bge-m3")
+
+      expect(custom_dimensions_verdict("bge-m3")).to have_attributes(state: "supported", source: "probe")
+    end
+
+    it "keeps the administrator's verdict, adding the measured dimensions" do
+      service.detect_dimensions("bge-m3")
+
+      expect(embeddings_verdict("bge-m3")).to have_attributes(state: "supported", source: "admin", dimensions: 4)
+      expect(provider.models.find_by!(external_id: "bge-m3").dimensions).to eq(4)
+    end
+  end
+
   describe "#detect_likely_embedding_models" do
     before { mock_llm_embeddings_response(base_url) }
 

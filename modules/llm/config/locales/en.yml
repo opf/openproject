@@ -190,10 +190,14 @@ en:
         automatic_updates_caption: "When enabled the index will automatically update in the background without requiring user action."
         batch_size_caption: "Number of work packages sent to the embedding API per request."
         context_token_length_caption: "Maximum number of tokens embedded per work package."
+        dimensions_custom_caption: "This model supports custom dimensions."
+        dimensions_fixed_caption: "Fixed by the model, which does not support custom dimensions."
+        dimensions_unknown_caption: "Custom dimensions support could not be checked. Set it in the model's settings."
         embedding_vector_dimensions_caption: "Must match the selected model."
         fixed_parameters: "Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters."
         locked_while_indexing: "Model, context length and dimensions can't be changed while the semantic index is being indexed."
         model_caption: "Only models known to create embeddings are offered."
+        option_too_large: "%{model} (vectors too large)"
         option_unqualified: "%{model} (no longer eligible)"
       indexing:
         failed_work_packages:
