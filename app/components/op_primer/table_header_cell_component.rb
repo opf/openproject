@@ -29,7 +29,6 @@
 
 module OpPrimer
   class TableHeaderCellComponent < ApplicationComponent
-    ORDERS = [nil, :asc, :desc].freeze
     ARIA_SORT = { asc: "ascending", desc: "descending" }.freeze
 
     attr_reader :caption
@@ -45,7 +44,7 @@ module OpPrimer
       @link_arguments = link_arguments
       @th_arguments = th_arguments
 
-      raise ArgumentError, "order must be one of #{ORDERS.inspect}" unless ORDERS.include?(@order)
+      raise ArgumentError, "order must be nil or one of #{ARIA_SORT.keys.inspect}" unless @order.nil? || ARIA_SORT.key?(@order)
       raise ArgumentError, "link arguments need a href" if link_arguments.present? && href.nil?
     end
 
