@@ -95,6 +95,8 @@ export default class extends Controller {
     this.run?.abort();
     this.run = null;
 
+    // TODO(COMMS-649 debug): remove temporary logging
+    console.log('[evict] disconnect()');
     this.deleteCacheWhenFullySynced();
     this.releaseSessionResources();
 
@@ -106,17 +108,33 @@ export default class extends Controller {
     }
   }
 
-  private readonly onPageHide = ():void => {
+  private readonly onPageHide = (event:PageTransitionEvent):void => {
+    // TODO(COMMS-649 debug): remove temporary logging
+    console.log('[evict] pagehide', { persisted: event.persisted });
     this.deleteCacheWhenFullySynced();
   };
 
   private deleteCacheWhenFullySynced():void {
     const provider = this.cacheProvider;
+    // TODO(COMMS-649 debug): remove temporary logging
+    console.log('[evict] guard', {
+      hasCache: !!this.cache,
+      hasProvider: !!provider,
+      owned: !!provider && provider === this.ownedProvider,
+      refusal: this.refusal,
+    });
     if (!this.cache || !provider || provider !== this.ownedProvider || this.refusal) return;
 
     const synced = provider.configuration.websocketProvider.status === WebSocketStatus.Connected
       && provider.isSynced
       && !provider.hasUnsyncedChanges;
+    // TODO(COMMS-649 debug): remove temporary logging
+    console.log('[evict] sync', {
+      status: provider.configuration.websocketProvider.status,
+      isSynced: provider.isSynced,
+      unsynced: provider.hasUnsyncedChanges,
+      synced,
+    });
     if (!synced) return;
 
     this.cache.evictNow();

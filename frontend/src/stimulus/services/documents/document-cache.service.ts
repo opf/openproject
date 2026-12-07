@@ -241,8 +241,17 @@ export class DocumentCache {
   private static deleteDatabase(name:string):Promise<void> {
     return DocumentCache.bounded((finish) => {
       const request = indexedDB.deleteDatabase(name);
-      request.onsuccess = finish;
-      request.onerror = finish;
+      // TODO(COMMS-649 debug): remove temporary logging
+      console.log('[evict] deleteDatabase', name);
+      request.onsuccess = () => {
+        console.log('[evict] deleteDatabase success', name);
+        finish();
+      };
+      request.onerror = () => {
+        console.log('[evict] deleteDatabase error', name, request.error);
+        finish();
+      };
+      request.onblocked = () => console.log('[evict] deleteDatabase blocked', name);
     });
   }
 
