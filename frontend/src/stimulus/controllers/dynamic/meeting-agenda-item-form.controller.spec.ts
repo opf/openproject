@@ -95,4 +95,32 @@ describe('Meeting agenda item form controller', () => {
 
     expect(presenter).toHaveAttribute('data-initial-value', '');
   });
+
+  describe('when the form is moved to another parent', () => {
+    let csrfMeta:HTMLMetaElement;
+
+    beforeEach(() => {
+      csrfMeta = document.createElement('meta');
+      csrfMeta.name = 'csrf-token';
+      csrfMeta.content = 'token-123';
+      document.head.appendChild(csrfMeta);
+    });
+
+    afterEach(() => {
+      csrfMeta.remove();
+    });
+
+    it('reconnects without error and still reads the CSRF token', async () => {
+      await renderForm({ initialPresenterId: '', presenterValue: '' });
+      const form = ctx.container.querySelector('[data-controller="meeting-agenda-item-form"]')!;
+      const newParent = document.createElement('div');
+      ctx.container.appendChild(newParent);
+
+      newParent.appendChild(form);
+      await ctx.nextFrame();
+
+      const controller = ctx.getController<MeetingAgendaItemFormControllerType>('meeting-agenda-item-form', form);
+      expect(controller.csrfToken).toBe('token-123');
+    });
+  });
 });

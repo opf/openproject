@@ -35,7 +35,7 @@ export default class HierarchyItemController extends Controller {
 
   private currentHover:HTMLElement | null;
 
-  connect() {
+  initialize() {
     useMeta(this, { suffix: false });
   }
 
@@ -46,7 +46,7 @@ export default class HierarchyItemController extends Controller {
     if (event.dataTransfer) {
       event.dataTransfer.setDragImage(element, 25, 25);
       event.dataTransfer.effectAllowed = 'move';
-      event.dataTransfer.setData('application/dragkey', element.dataset.hierarchyItemId || '');
+      event.dataTransfer.setData('application/dragkey', element.dataset.hierarchyItemId ?? '');
     }
   }
 

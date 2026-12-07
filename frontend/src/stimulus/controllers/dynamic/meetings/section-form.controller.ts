@@ -40,8 +40,11 @@ export default class extends Controller {
   static metaNames = ['csrf-token'];
   declare readonly csrfToken:string;
 
-  connect():void {
+  initialize():void {
     useMeta(this, { suffix: false });
+  }
+
+  connect():void {
     this.focusInput();
   }
 
