@@ -29,5 +29,21 @@
 
 module SemanticIndexes
   class CreateService < ::BaseServices::Create
+    protected
+
+    def after_persist(service_result)
+      activate_if_first_created(service_result.result)
+      service_result
+    end
+
+    private
+
+    def activate_if_first_created(semantic_index)
+      return if SemanticIndex.where.not(id: semantic_index.id).exists?
+
+      binding = SemanticIndex.semantic_search_binding
+      binding.semantic_index = semantic_index
+      binding.save
+    end
   end
 end

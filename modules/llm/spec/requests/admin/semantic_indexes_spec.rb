@@ -208,6 +208,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(SemanticIndex.sole).to have_attributes(title: "Nomic small", llm_model: embedding_model,
                                                     embedding_vector_dimensions: 768,
                                                     context_token_length: 2048, state: "not_indexed")
+      expect(SemanticIndex.sole).to be_active
     end
 
     it "re-renders the form with errors" do
