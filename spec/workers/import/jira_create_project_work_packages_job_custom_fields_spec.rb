@@ -757,8 +757,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
     end
   end
 
-  describe "cascading select / nestable list field (com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect)",
-           with_ee: [:custom_field_hierarchies] do
+  describe "cascading select / nestable list field (com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect)" do
     # Jira value: option-with-child -> hierarchy item.
     let!(:jira_field) do
       create(:jira_field, jira_import:,
@@ -819,70 +818,6 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
       value = imported_wp.send(cf.attribute_getter)
       expect(value).to be_a(CustomField::Hierarchy::Item)
       expect(value.label).to eq("Security")
-    end
-  end
-
-  describe "cascading select without enterprise - fallback to multi-value list" do
-    # Without EE the cascading select becomes a flat multi-value list containing
-    # every node (root + children) as an option. The selected value is imported
-    # as all nodes on the selected path (parent + child).
-    let!(:jira_field) do
-      create(:jira_field, jira_import:,
-                          origin_id: "customfield_10266",
-                          payload: {
-                            "id" => "customfield_10266",
-                            "name" => "CF Cascading",
-                            "schema" => {
-                              "type" => "option-with-child",
-                              "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect",
-                              "customId" => 10266
-                            },
-                            "contextGroups" => [
-                              global_context.merge(
-                                "allowedValues" => [
-                                  { "id" => "10150", "value" => "Critical",
-                                    "children" => [
-                                      { "id" => "10151", "value" => "Security" },
-                                      { "id" => "10152", "value" => "Performance" }
-                                    ] },
-                                  { "id" => "10153", "value" => "Major",
-                                    "children" => [
-                                      { "id" => "10154", "value" => "Data Loss" }
-                                    ] }
-                                ]
-                              )
-                            ]
-                          })
-    end
-    let!(:jira_issue) do
-      create(:jira_issue, jira_import:,
-                          origin_id: "10200",
-                          jira_project:,
-                          payload: issue_payload)
-    end
-
-    before { import_project }
-
-    it "creates a multi-value 'list' custom field" do
-      cf = WorkPackageCustomField.find_by!(name: "CF Cascading")
-      expect(cf.field_format).to eq("list")
-      expect(cf.multi_value).to be true
-    end
-
-    it "populates all tree nodes as path-based list options" do
-      cf = WorkPackageCustomField.find_by!(name: "CF Cascading")
-      expect(cf.possible_values.pluck(:label)).to contain_exactly(
-        "Critical",
-        "Critical / Security",
-        "Critical / Performance",
-        "Major",
-        "Major / Data Loss"
-      )
-    end
-
-    it "sets the selected path (parent + child) as path-based list values on the work package" do
-      # Fixture selects Critical > Security -> chain is ["Critical", "Critical / Security"]
-      expect(cf_value("CF Cascading")).to contain_exactly("Critical", "Critical / Security")
     end
   end
 
@@ -1052,7 +987,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
     end
   end
 
-  describe "all custom field types in a single import run", with_ee: [:custom_field_hierarchies] do
+  describe "all custom field types in a single import run" do
     # Registers all field types at once and verifies the correct number of
     # OP custom fields are created:
     let!(:jira_fields) do
@@ -1356,7 +1291,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
       end
     end
 
-    context "with a cascading select field", with_ee: [:custom_field_hierarchies] do
+    context "with a cascading select field" do
       let!(:jira_field) do
         create(:jira_field, jira_import:,
                             origin_id: "customfield_10266",

@@ -194,7 +194,7 @@ module Import
         when "list" then convert_list_value(raw_value, custom_field)
         when "user" then convert_user_value(raw_value)
         when "hierarchy" then convert_hierarchy_value(raw_value, custom_field)
-        else convert_fallback_value(raw_value)
+        else raw_value
         end
       end
 
@@ -251,28 +251,15 @@ module Import
 
       def jira_field_multi_value?
         schema = jira_field.payload["schema"] || {}
-        return true if schema["type"] == "option-with-child"
-
         schema["type"] == "array" && JIRA_ARRAY_ITEMS_TO_OP_FORMAT.key?(schema["items"])
       end
 
       def list_field_option_values
-        allowed = context_group_allowed_values
-        if cascading_select_as_list?
-          flatten_cascading_allowed_values(allowed)
-        else
-          allowed.pluck("value").compact.map { |value| option_label(value) }.compact_blank.uniq
-        end
+        context_group_allowed_values.pluck("value").compact.map { |value| option_label(value) }.compact_blank.uniq
       end
 
       def option_label(value)
         value.to_s.strip
-      end
-
-      def cascading_select_as_list?
-        schema = jira_field.payload["schema"] || {}
-        schema["custom"].to_s.end_with?(":cascadingselect") &&
-          !EnterpriseToken.allows_to?(:custom_field_hierarchies)
       end
 
       # Recursively collects every node as a full path label at every level of the cascading tree.
@@ -298,7 +285,21 @@ module Import
       end
 
       def compatible_candidates
-        candidate_custom_fields.select { |cf| cf.field_format == created_field_format && compatible_multi_value?(cf) }
+        candidate_custom_fields.select do |cf|
+          cf.field_format == created_field_format && compatible_multi_value?(cf) && compatible_nesting?(cf)
+        end
+      end
+
+      # Earlier versions imported cascading selects without Enterprise as flat lists with path labels like "A / B",
+      # which match the needed paths but have no child items to assign.
+      def compatible_nesting?(custom_field)
+        return true unless format == "hierarchy" && cascading_children?
+
+        custom_field.nested_items?
+      end
+
+      def cascading_children?
+        context_group_allowed_values.any? { |value| Array(value["children"]).any? }
       end
 
       def compatible_multi_value?(custom_field)
@@ -379,7 +380,7 @@ module Import
         if type == "array"
           JIRA_ARRAY_ITEMS_TO_OP_FORMAT.fetch(schema["items"], "string")
         elsif custom_suffix == "cascadingselect"
-          EnterpriseToken.allows_to?(:custom_field_hierarchies) ? "hierarchy" : "list"
+          "hierarchy"
         else
           JIRA_CUSTOM_SUFFIX_TO_OP_FORMAT[custom_suffix] || JIRA_TYPE_TO_OP_FORMAT.fetch(type, "string")
         end
@@ -400,17 +401,11 @@ module Import
       end
 
       def convert_list_value(raw_value, custom_field)
-        if cascading_select_as_list? && raw_value.is_a?(Hash)
-          convert_cascading_list_value(raw_value, custom_field)
-        elsif raw_value.is_a?(Array)
+        if raw_value.is_a?(Array)
           convert_array_list_value(raw_value, custom_field)
         else
           convert_single_list_value(raw_value, custom_field)
         end
-      end
-
-      def convert_cascading_list_value(raw_value, custom_field)
-        extract_cascading_chain(raw_value).filter_map { |label| custom_field.value_of(label) }
       end
 
       def convert_array_list_value(raw_value, custom_field)
@@ -427,17 +422,6 @@ module Import
 
       def extract_list_label(value)
         option_label(value.is_a?(Hash) ? value["value"] : value)
-      end
-
-      # Walks the parent -> child chain of a cascading select value, returning
-      # full path labels from root down to the deepest selected child.
-      # E.g. {value: "Animals", child: {value: "Cat"}} -> ["Animals", "Animals / Cat"]
-      def extract_cascading_chain(value, parent_path: nil)
-        return [] unless value.is_a?(Hash) && value["value"].present?
-
-        label = option_label(value["value"])
-        full_path = parent_path ? "#{parent_path} / #{label}" : label
-        [full_path] + extract_cascading_chain(value["child"], parent_path: full_path)
       end
 
       def populate_hierarchy_items(custom_field)
@@ -468,17 +452,6 @@ module Import
       def insert_hierarchy_item(service, contract, parent, label)
         result = service.insert_item(contract_class: contract, parent:, label:)
         result.success? ? result.value! : nil
-      end
-
-      # Fallback for scalar formats (string, float, date, link). Hash values
-      # (e.g. cascading selects without enterprise) are converted to a readable
-      # "Parent - Child" string instead of their Ruby Hash#to_s representation.
-      def convert_fallback_value(raw_value)
-        return raw_value unless raw_value.is_a?(Hash)
-
-        label = raw_value["value"].to_s
-        child_label = raw_value.dig("child", "value")
-        child_label.present? ? "#{label} - #{child_label}" : label
       end
 
       def convert_hierarchy_value(raw_value, custom_field)

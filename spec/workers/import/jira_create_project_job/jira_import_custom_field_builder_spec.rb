@@ -176,7 +176,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       it { is_expected.to eq("list") }
     end
 
-    context "with a cascading select field (hierarchy, enterprise enabled)", with_ee: [:custom_field_hierarchies] do
+    context "with a cascading select field" do
       let(:jira_field) do
         jira_field_for(name: "CF Cascading",
                        schema: { "type" => "option-with-child",
@@ -185,18 +185,9 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       end
 
       it { is_expected.to eq("hierarchy") }
-    end
 
-    context "with a cascading select field (no enterprise)" do
-      let(:jira_field) do
-        jira_field_for(name: "CF Cascading",
-                       schema: { "type" => "option-with-child",
-                                 "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect",
-                                 "customId" => 10266 })
-      end
-
-      it "falls back to a multi-value list" do
-        expect(subject).to eq("list")
+      it "creates a list" do
+        expect(described_class.new(jira_field).custom_field_settings.last).to eq("list")
       end
     end
 
@@ -407,17 +398,14 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       end
     end
 
-    context "with a cascading select field without enterprise (list fallback)" do
+    context "with a cascading select field" do
       let(:context_group) do
         {
           "projects" => [],
           "issuetypes" => [],
           "allowedValues" => [
             { "id" => "10150", "value" => "Critical",
-              "children" => [{ "id" => "10151", "value" => "Security" },
-                             { "id" => "10152", "value" => "Performance" }] },
-            { "id" => "10153", "value" => "Major",
-              "children" => [{ "id" => "10154", "value" => "Data Loss" }] }
+              "children" => [{ "id" => "10151", "value" => "Security" }] }
           ]
         }
       end
@@ -427,20 +415,8 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
                                  "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect" })
       end
 
-      subject(:params) { described_class.new(jira_field, context_group:).custom_field_parameters }
-
-      it "is multi_value" do
-        expect(params[:multi_value]).to be true
-      end
-
-      it "flattens all tree nodes as path-based possible_values" do
-        expect(params[:possible_values]).to contain_exactly(
-          "Critical",
-          "Critical / Security",
-          "Critical / Performance",
-          "Major",
-          "Major / Data Loss"
-        )
+      it "leaves the items to the post processing and stays single-value" do
+        expect(described_class.new(jira_field, context_group:).custom_field_parameters).to eq({})
       end
     end
 
@@ -657,7 +633,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       end
     end
 
-    context "with a cascading select field (hierarchy)", with_ee: [:custom_field_hierarchies] do
+    context "with a cascading select field (hierarchy)" do
       let(:jira_field) do
         jira_field_for(name: "CF Cascading",
                        schema: { "type" => "option-with-child",
@@ -748,37 +724,9 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
         end
       end
     end
-
-    context "with a cascading select falling back to list (no enterprise)" do
-      let(:jira_field) do
-        jira_field_for(name: "CF Cascading",
-                       schema: { "type" => "option-with-child",
-                                 "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect" })
-      end
-      let(:builder) { described_class.new(jira_field) }
-      let(:critical_option)          { instance_double(CustomField::Hierarchy::Item, id: 1) }
-      let(:critical_security_option) { instance_double(CustomField::Hierarchy::Item, id: 2) }
-      let(:major_option)             { instance_double(CustomField::Hierarchy::Item, id: 3) }
-
-      before do
-        allow(custom_field).to receive(:value_of).with("Critical").and_return(critical_option)
-        allow(custom_field).to receive(:value_of).with("Critical / Security").and_return(critical_security_option)
-        allow(custom_field).to receive(:value_of).with("Major").and_return(major_option)
-      end
-
-      it "extracts the parent + child chain as path-based list values" do
-        raw = { "id" => "10150", "value" => "Critical", "child" => { "id" => "10151", "value" => "Security" } }
-        expect(builder.convert_value(raw, custom_field)).to eq([critical_option, critical_security_option])
-      end
-
-      it "extracts a parent-only selection as a single-element array" do
-        raw = { "id" => "10153", "value" => "Major" }
-        expect(builder.convert_value(raw, custom_field)).to eq([major_option])
-      end
-    end
   end
 
-  describe "#custom_field_post_processing", with_ee: [:custom_field_hierarchies] do
+  describe "#custom_field_post_processing" do
     let(:context_group) do
       {
         "projects" => [],
@@ -994,7 +942,7 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
       end
     end
 
-    context "with a cascading select field", with_ee: [:custom_field_hierarchies] do
+    context "with a cascading select field" do
       def hierarchy_builder(allowed_values)
         schema = { "type" => "option-with-child",
                    "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:cascadingselect" }
@@ -1020,6 +968,25 @@ RSpec.describe Import::JiraCreateProjectJob::JiraImportCustomFieldBuilder do
         hierarchy_cf_with([{ "value" => "Critical" }])
 
         expect(hierarchy_builder([{ "value" => "Minor" }]).find_existing_custom_field).to be_nil
+      end
+
+      context "when a flat list with path labels from an earlier import exists" do
+        def flat_cf_with(labels)
+          create(:list_wp_custom_field, name: "Impact", multi_value: true, possible_values: labels)
+        end
+
+        it "does not reuse it for children it cannot hold" do
+          flat_cf_with(["Critical", "Critical / Security"])
+          builder = hierarchy_builder([{ "value" => "Critical", "children" => [{ "value" => "Security" }] }])
+
+          expect(builder.find_existing_custom_field).to be_nil
+        end
+
+        it "reuses it when the cascading field has no children" do
+          existing = flat_cf_with(%w[Critical Minor])
+
+          expect(hierarchy_builder([{ "value" => "Minor" }]).find_existing_custom_field).to eq(existing)
+        end
       end
     end
   end
