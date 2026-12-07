@@ -38,8 +38,8 @@ RSpec.describe Sprints::Scopes::Assignable do
   shared_let(:in_planning_sprint_in_other_project) { create(:sprint, :in_planning, project: other_project) }
   shared_let(:active_sprint_in_other_project) { create(:sprint, :active, project: other_project) }
   shared_let(:completed_sprint_in_other_project) { create(:sprint, :completed, project: other_project) }
-  # WPs only exist so that the sharing aspect is (rudimentarily) tested.
-  # It is not the goal of this spec to retest the whole of .for_project
+  # These WPs turn the sprints of other_project into leftover sprints in project.
+  # It is not the goal of this spec to retest the whole of .leftover_for
   shared_let(:wp_in_other_project_in_planning_sprint) do
     create(:work_package, sprint: in_planning_sprint_in_other_project, project:)
   end
@@ -56,13 +56,11 @@ RSpec.describe Sprints::Scopes::Assignable do
   end
 
   context "when the user has permission to view sprints in the project" do
-    it "returns sprints that are in_planning or active and shared or native to the project" do
+    it "returns the project's own sprints that are in_planning or active, excluding leftover sprints" do
       expect(Sprint.assignable(project:,
                                user:))
         .to contain_exactly(in_planning_sprint_in_project,
-                            active_sprint_in_project,
-                            in_planning_sprint_in_other_project,
-                            active_sprint_in_other_project)
+                            active_sprint_in_project)
     end
 
     it "returns sprints that are in_planning or active and native to the project" do
@@ -100,6 +98,20 @@ RSpec.describe Sprints::Scopes::Assignable do
         expect(Sprint.assignable(project: receiving_project,
                                  user:))
           .to contain_exactly(in_planning_sprint_in_sharing_project)
+      end
+
+      context "when work packages of the receiving project are in its own sprint" do
+        let!(:own_sprint) { create(:sprint, :in_planning, project: receiving_project) }
+
+        before do
+          create(:work_package, project: receiving_project, sprint: own_sprint)
+        end
+
+        it "does not return the own sprint, as it is a leftover" do
+          expect(Sprint.assignable(project: receiving_project,
+                                   user:))
+            .to contain_exactly(in_planning_sprint_in_sharing_project)
+        end
       end
     end
 

@@ -34,10 +34,12 @@ module Sprints::Scopes::Assignable
     # Sprints that work packages of the project can be assigned to.
     # Viewing sprints in the project covers all of its sprints, including the ones
     # shared into it, so there is no need for the more expensive .visible scope.
+    # Leftover sprints (see .leftover_for) are excluded, which leaves the open
+    # sprints of the project's sprint source.
     def assignable(project:, user: User.current)
       return none unless user.allowed_in_project?(:view_sprints, project)
 
-      for_project(project).not_completed
+      native_to_sprint_source(project).not_completed
     end
   end
 end

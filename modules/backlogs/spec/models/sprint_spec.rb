@@ -111,6 +111,13 @@ RSpec.describe Sprint do
         expect(sprint.errors[:status]).to include("only one active sprint is allowed per project.")
       end
 
+      it "allows an active sprint when an active leftover sprint is in the project" do
+        leftover_sprint = create(:sprint, :active, project: create(:project))
+        create(:work_package, project:, sprint: leftover_sprint)
+
+        expect(sprint).to be_valid
+      end
+
       it "allows updating an existing active sprint" do
         sprint.save!
         sprint.name = "Updated Sprint"
@@ -363,8 +370,54 @@ RSpec.describe Sprint do
         create(:work_package, project:, sprint: unrelated_sprint)
       end
 
-      it "returns true when sprint is visible via work package assignment" do
-        expect(unrelated_sprint.shared_with?(project)).to be true
+      it "returns false, as the sprint is a leftover in the project" do
+        expect(unrelated_sprint.shared_with?(project)).to be false
+      end
+    end
+  end
+
+  describe "#leftover_in?" do
+    let(:other_project) { create(:project) }
+
+    context "when the sprint is owned by the project" do
+      let(:sprint) { create(:sprint, project:) }
+
+      before { create(:work_package, project:, sprint:) }
+
+      it "returns false" do
+        expect(sprint.leftover_in?(project)).to be false
+      end
+    end
+
+    context "when the sprint is shared with the project" do
+      let(:sharing_project) { create(:project, sprint_sharing: "share_all_projects") }
+      let(:receiver_project) { create(:project, sprint_sharing: "receive_shared") }
+      let(:sprint) { create(:sprint, project: sharing_project) }
+
+      before { create(:work_package, project: receiver_project, sprint:) }
+
+      it "returns false" do
+        expect(sprint.leftover_in?(receiver_project)).to be false
+      end
+    end
+
+    context "when the sprint is only visible via work package assignment" do
+      let(:sprint) { create(:sprint, project: other_project) }
+
+      before { create(:work_package, project:, sprint:) }
+
+      it "returns true" do
+        expect(sprint.leftover_in?(project)).to be true
+      end
+    end
+
+    context "when the sprint is only visible via work package assignment but completed" do
+      let(:sprint) { create(:sprint, :completed, project: other_project) }
+
+      before { create(:work_package, project:, sprint:) }
+
+      it "returns false" do
+        expect(sprint.leftover_in?(project)).to be false
       end
     end
   end
