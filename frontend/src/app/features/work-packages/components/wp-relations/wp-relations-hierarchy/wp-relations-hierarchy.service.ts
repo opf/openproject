@@ -77,7 +77,7 @@ export class WorkPackageRelationsHierarchyService {
         // the minimal response currently doesn't contain anything, so we
         // skip updating the cache.
         if (options.response != 'minimal') {
-          this
+          void this
             .apiV3Service
             .work_packages
             .cache
