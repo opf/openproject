@@ -256,7 +256,6 @@ RSpec.describe SortHelper do
         html = Nokogiri::HTML(output)
 
         expect(html.at_css("th")["aria-sort"]).to eq("ascending")
-        expect(html).to have_css("th .table-header-cell--content.sort.asc")
         expect(html).to have_css("button#menu-id-button .table-header-cell--sort-indicator")
       end
     end

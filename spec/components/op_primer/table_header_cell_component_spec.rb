@@ -87,8 +87,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
   end
 
   context "when not sorted by the column" do
-    it "renders neither a sort class, a sort indicator nor aria-sort" do
-      expect(rendered).to have_no_css(".sort")
+    it "renders neither a sort indicator nor aria-sort" do
       expect(rendered).to have_no_css(".table-header-cell--sort-indicator")
       expect(rendered).to have_no_css("th[aria-sort]")
     end
@@ -98,8 +97,7 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     context "when sorted #{order} by the column" do
       let(:arguments) { { caption: "Name", href: "/projects", order: } }
 
-      it "adds the sort class, the sort indicator and aria-sort" do
-        expect(rendered).to have_css(".table-header-cell--content.sort.#{order}", text: "Name")
+      it "adds the sort indicator and aria-sort" do
         expect(rendered).to have_octicon(:"sort-#{order}")
         expect(rendered).to have_css("th[aria-sort='#{order == :asc ? 'ascending' : 'descending'}']")
       end
@@ -109,8 +107,8 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
   context "with an order given as a string" do
     let(:arguments) { { caption: "Name", order: "desc" } }
 
-    it "adds the sort class" do
-      expect(rendered).to have_css(".table-header-cell--content.sort.desc")
+    it "accepts it" do
+      expect(rendered).to have_css("th[aria-sort='descending']")
     end
   end
 

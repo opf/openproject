@@ -85,7 +85,6 @@ module OpPrimer
 
     def content_class
       class_names("table-header-cell--content",
-                  "sort #{order}" => order,
                   "table-header-cell--content_icon-only" => @icon_only)
     end
   end
