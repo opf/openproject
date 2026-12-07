@@ -95,5 +95,31 @@ RSpec.describe "API v3 Sprint resource", content_type: :json do
         let(:elements) { [sprint] }
       end
     end
+
+    context "with a definingWorkspace filter by project identifier regardless of case" do
+      let(:filters) { [{ definingWorkspace: { operator: "=", values: [project.identifier.upcase] } }] }
+
+      it_behaves_like "API V3 collection response", 1, 1, "Sprint" do
+        let(:elements) { [sprint] }
+      end
+    end
+
+    context "with a definingWorkspace filter mixing an identifier and an id" do
+      let(:filters) do
+        [{ definingWorkspace: { operator: "=", values: [project.identifier, other_project.id.to_s] } }]
+      end
+
+      it_behaves_like "API V3 collection response", 2, 2, "Sprint" do
+        let(:elements) { [other_sprint, sprint] }
+      end
+    end
+
+    context "with a definingWorkspace filter by the identifier of a project the user cannot see" do
+      let(:filters) do
+        [{ definingWorkspace: { operator: "=", values: [project_without_permission.identifier] } }]
+      end
+
+      it_behaves_like "API V3 collection response", 0, 0, "Sprint"
+    end
   end
 end
