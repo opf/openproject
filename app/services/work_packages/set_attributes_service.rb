@@ -117,6 +117,7 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     reassign_invalid_status_if_type_changed
     set_templated_description
     set_cause_for_readonly_attributes
+    set_cause_for_status_change_by_type
   end
 
   def derivable_date_attribute
@@ -550,5 +551,13 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     return unless work_package.changes.keys.intersect?(%w(created_at updated_at author))
 
     work_package.journal_cause = Journal::CausedByDefaultAttributeWritten.new
+  end
+
+  def set_cause_for_status_change_by_type
+    return if work_package.new_record? || work_package.journal_cause.present?
+    return unless work_package.type_id_changed? && work_package.status_id_changed?
+
+    work_package.journal_cause = Journal::CausedByTypeChange.new(old_type_id: work_package.type_id_was,
+                                                                 new_type_id: work_package.type_id)
   end
 end

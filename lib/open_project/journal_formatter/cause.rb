@@ -100,6 +100,8 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
       working_days_changed_message(cause["changed_days"])
     when "status_changed"
       status_changed_message
+    when "type_changed"
+      type_changed_message
     when "progress_mode_changed_to_status_based"
       progress_mode_changed_to_status_based_message
     when "total_percent_complete_mode_changed_to_work_weighted_average"
@@ -183,6 +185,17 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
     in ["excluded_from_totals", [false, true]]
       I18n.t("journals.cause_descriptions.status_excluded_from_totals_set_to_true_message")
     end
+  end
+
+  def type_changed_message
+    I18n.t("journals.cause_descriptions.type_changed",
+           old_type: type_name(cause["old_type_id"]),
+           new_type: type_name(cause["new_type_id"]))
+  end
+
+  def type_name(id)
+    name = Type.find_by(id:)&.name || I18n.t(:label_deleted_type)
+    html? ? ERB::Util.html_escape(name) : name
   end
 
   def progress_mode_changed_to_status_based_message

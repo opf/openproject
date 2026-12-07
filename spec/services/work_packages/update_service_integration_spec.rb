@@ -569,9 +569,31 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     context "when changing only the type" do
       let(:attributes) { { type: other_type } }
 
-      it "keeps the status" do
+      it "keeps the status without a cause on the journal" do
         expect(subject).to be_success
         expect(work_package.reload).to have_attributes(type: other_type, status: default_status)
+        expect(work_package.journals.last.cause).to be_empty
+      end
+    end
+
+    context "when changing only the type to one the status is not valid for" do
+      let(:work_package) { create(:work_package, subject: "work_package", status: non_default_status) }
+      let(:attributes) { { type: other_type } }
+
+      it "updates the status and records the type change as the cause on the journal" do
+        expect(subject).to be_success
+        expect(work_package.reload).to have_attributes(type: other_type, status: default_status)
+        expect(work_package.journals.last.cause)
+          .to eq("type" => "type_changed", "old_type_id" => type.id, "new_type_id" => other_type.id)
+      end
+
+      context "with a cause given by the caller" do
+        let(:attributes) { { type: other_type, journal_cause: Journal::CausedByWorkPackageParentDeletion.new } }
+
+        it "keeps that cause" do
+          expect(subject).to be_success
+          expect(work_package.reload.journals.last.cause).to eq("type" => "work_package_parent_deleted")
+        end
       end
     end
   end

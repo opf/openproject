@@ -512,6 +512,51 @@ RSpec.describe OpenProject::JournalFormatter::Cause do
     it_behaves_like "XSS-proof rendering of status name"
   end
 
+  context "when a type change is the cause" do
+    shared_let(:old_type) { create(:type, name: "Task") }
+    shared_let(:new_type) { create(:type, name: "Milestone") }
+    subject(:cause) do
+      {
+        "type" => "type_changed",
+        "old_type_id" => old_type.id,
+        "new_type_id" => new_type.id
+      }
+    end
+
+    it do
+      expect(cause).to render_html_variant("<strong>Status updated</strong> " \
+                                           "because the type changed from Task to Milestone")
+    end
+
+    it do
+      expect(cause).to render_raw_variant("Status updated because the type changed from Task to Milestone")
+    end
+
+    context "when a type has been deleted" do
+      before do
+        cause["old_type_id"] = 0
+      end
+
+      it do
+        expect(cause).to render_raw_variant("Status updated because the type changed from (deleted type) to Milestone")
+      end
+    end
+
+    context "when a type name contains HTML" do
+      before do
+        cause["new_type_id"] = create(:type, name: "<script>alert('xss')</script>").id
+      end
+
+      it "escapes the type name when rendering HTML" do
+        expect(cause).to render_html_variant(a_string_including("&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;"))
+      end
+
+      it "does not escape the type name when rendering raw text" do
+        expect(cause).to render_raw_variant(a_string_including("<script>alert('xss')</script>"))
+      end
+    end
+  end
+
   context "when cause is a system update: change of progress calculation mode from disabled to work-based" do
     subject(:cause) do
       {
