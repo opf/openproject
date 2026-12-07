@@ -33,7 +33,7 @@ bundle exec rake db:seed
 bundle exec rake openproject:plugins:register_frontend
 bundle exec rake assets:export_locales
 
-rm -rf "/home/${USER}/openproject/tmp/*"
+bundle exec rake tmp:clear
 
 cd "${DEVCONTAINER_DIR}/../frontend"
 npm i
