@@ -27,13 +27,13 @@
 
 // vi.doMock is not hoisted above imports, unlike vi.mock, so the subject
 // below is imported dynamically further down, after these calls run.
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/element/adapter', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter', () => ({
   draggable: vi.fn(() => vi.fn()),
   dropTargetForElements: vi.fn(() => vi.fn()),
   monitorForElements: vi.fn(() => vi.fn()),
 }));
 
-import type { dropTargetForElements as dropTargetForElementsFn } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import type { dropTargetForElements as dropTargetForElementsFn } from '@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter';
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
 import type ListControllerType from './list.controller';
 import type { sortableDragSourceData as sortableDragSourceDataFn, SortableListsRoot } from './drag-and-drop';
@@ -53,7 +53,7 @@ describe('Sortable lists list controller', () => {
   let fixture:HTMLElement;
 
   beforeAll(async () => {
-    ({ dropTargetForElements } = await import('@atlaskit/pragmatic-drag-and-drop/element/adapter'));
+    ({ dropTargetForElements } = await import('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter'));
     ({ default: ListController } = await import('./list.controller'));
     ({ sortableDragSourceData } = await import('./drag-and-drop'));
   });
