@@ -298,46 +298,13 @@ RSpec.describe "LLM connection administration",
 
       within_test_selector("llm-inference-provider-dialog") do
         expect(page).to have_field("Host URL", disabled: true, with: elsewhere)
-        expect(page).to have_field("saved_api_key", disabled: true, with: "*********")
+        expect(page).to have_field("API key", with: Settings::Definition::SECRET_PLACEHOLDER)
         fill_in "Display name", with: "Renamed"
         find_test_selector("llm-inference-provider--submit").click
       end
 
       expect(page).to have_text("Renamed")
       expect(stored.reload.api_key).to eq("sk-elsewhere")
-    end
-
-    it "removes the key of a provider, keeping the provider" do
-      visit llm_connection_path
-
-      choose_row_action(stored, I18n.t("admin.inference_providers.delete_api_key.menu_label"))
-
-      within_test_selector("llm-inference-provider--delete-api-key-dialog") do
-        # The muted description and the danger button label Primer renders around
-        # our content miss the 4.5:1 contrast ratio, app-wide.
-        expect(page).to be_axe_clean.skipping("color-contrast")
-        click_on I18n.t("admin.inference_providers.delete_api_key.title")
-      end
-
-      expect(page).to have_text(I18n.t("admin.inference_providers.delete_api_key.success"))
-      expect(stored.reload).to have_attributes(api_key: nil, base_url: elsewhere)
-    end
-
-    it "removes the key from inside the edit dialog" do
-      visit llm_connection_path
-
-      choose_row_action(stored, I18n.t(:button_edit))
-
-      within_test_selector("llm-inference-provider-dialog") do
-        find_test_selector("llm-inference-provider--remove-api-key").click
-      end
-
-      within_test_selector("llm-inference-provider--delete-api-key-dialog") do
-        click_on I18n.t("admin.inference_providers.delete_api_key.title")
-      end
-
-      expect(page).to have_text(I18n.t("admin.inference_providers.delete_api_key.success"))
-      expect(stored.reload.api_key).to be_nil
     end
 
     it "deletes the last provider and returns to the form" do

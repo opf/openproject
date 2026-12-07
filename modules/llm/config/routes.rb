@@ -42,8 +42,6 @@ Rails.application.routes.draw do
       member do
         get :edit_dialog, defaults: { format: :turbo_stream }
         get :deletion_dialog, defaults: { format: :turbo_stream }
-        get :delete_api_key_dialog, defaults: { format: :turbo_stream }
-        delete :api_key, action: :delete_api_key
       end
 
       resource :health_status_report, only: %i[show create], controller: "admin/llm_health_status" do

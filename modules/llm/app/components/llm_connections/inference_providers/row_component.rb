@@ -108,7 +108,6 @@ module LlmConnections
           menu.with_show_button(icon: "kebab-horizontal", "aria-label": I18n.t(:label_more), scheme: :invisible, size: :small)
 
           edit_item(menu)
-          delete_api_key_item(menu) if inference_provider.api_key_stored?
           menu.with_divider
           run_health_check_item(menu)
           results_item(menu)
@@ -125,20 +124,6 @@ module LlmConnections
           content_arguments: { data: { controller: "async-dialog" } }
         ) do |item|
           item.with_leading_visual_icon(icon: :pencil)
-        end
-      end
-
-      def delete_api_key_item(menu)
-        menu.with_item(
-          label: I18n.t("admin.inference_providers.delete_api_key.menu_label"),
-          tag: :a,
-          href: delete_api_key_dialog_inference_provider_path(inference_provider),
-          content_arguments: {
-            data: { controller: "async-dialog" },
-            test_selector: "llm-inference-provider--delete-api-key-#{inference_provider.id}"
-          }
-        ) do |item|
-          item.with_leading_visual_icon(icon: :key)
         end
       end
 

@@ -89,16 +89,6 @@ module Admin
       end
     end
 
-    def delete_api_key_dialog
-      respond_with_dialog LlmConnections::InferenceProviders::DeleteApiKeyDialogComponent.new(@inference_provider)
-    end
-
-    def delete_api_key
-      @inference_provider.remove_api_key!
-
-      redirect_with(notice: t(".success"))
-    end
-
     private
 
     def require_feature
@@ -127,11 +117,11 @@ module Admin
       redirect_to llm_connection_path, status: :see_other
     end
 
-    # A blank API key is dropped: the form never renders a stored key, so a
-    # blank field means none was typed. Removing a key has its own action.
+    # The form stands in for a stored key with a placeholder, which comes back
+    # unchanged unless a new key was typed or the field was emptied.
     def inference_provider_params(attributes)
       permitted = params.expect(inference_provider: attributes)
-      permitted.delete(:api_key) if permitted[:api_key].blank?
+      permitted.delete(:api_key) if permitted[:api_key] == ::Settings::Definition::SECRET_PLACEHOLDER
       permitted
     end
   end

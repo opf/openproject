@@ -48,10 +48,11 @@ export default class extends Controller {
   }
 
   // Turbo caches the rendered page for the back button. Without this the typed
-  // API key would be restored into the DOM on navigating back.
+  // API key would be restored into the DOM on navigating back. The rendered
+  // value comes back instead of nothing: an emptied field removes a stored key.
   private clearSecrets = ():void => {
     this.secretInputTargets.forEach((input:HTMLInputElement) => {
-      input.value = '';
+      input.value = input.defaultValue;
     });
   };
 
