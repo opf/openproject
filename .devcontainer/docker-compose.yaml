@@ -8,6 +8,8 @@ include:
   - ./services/clamav/docker-compose.yaml
   - ./services/xwiki/docker-compose.yaml
 volumes:
+  bundle: {}
+  openproject-tmp: {}
   postgresql-data: {}
 networks:
   openproject: {}
@@ -47,6 +49,8 @@ services:
       - ../:/home/dev/openproject:z
       - /tmp/.X11-unix:/tmp/.X11-unix:z
       - cacert:/tls:ro,z
+      - bundle:/usr/local/bundle:z
+      - openproject-tmp:/home/dev/openproject/tmp:z
     environment:
       SSL_CERT_FILE: /tls/ca-certificates.crt
 
