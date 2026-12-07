@@ -457,7 +457,7 @@ describe('status menu inside a single card', () => {
           useValue: {
             changeFor: () => change,
             save: () => Promise.resolve(),
-            temporaryEditResource: () => ({ values$: () => of(workPackage) }),
+            observeTemporaryEditResource: () => of(workPackage),
             typedState: () => ({ hasValue: () => false }),
           },
         },
