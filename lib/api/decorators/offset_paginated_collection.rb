@@ -90,7 +90,19 @@ module API
       protected
 
       def total_count(models)
-        models.count(:id)
+        # First page? And we KNOW we have less results then the per page limit?
+        # We just count paged_ids.
+        if @per_page > 0 && @page == 1 && @paged_ids && @paged_ids.size < @per_page
+          ids = paged_ids(models)
+
+          if models.eager_loading?
+            ids.uniq!
+          end
+
+          ids.size
+        else
+          models.count(:id)
+        end
       end
 
       private
@@ -131,13 +143,17 @@ module API
         end
       end
 
+      def paged_ids(models)
+        @paged_ids = models.pluck(:id)
+      end
+
       def eager_loaded_paged_models(models)
         # Whenever eager loading and limit is combined, rails switches to issuing two SQL statement.
         # This is done to avoid the potential duplicate records added by a 'LEFT JOIN' messing with the LIMIT.
         # What is unfortunate is that both statements will have the complete where conditions included.
         # This can be quite costly, especially when the where conditions are complex.
         # To avoid this, we fetch the ids and then fetch the actual records reapplying the order.
-        ids = models.pluck(:id)
+        ids = paged_ids(models)
 
         models
           .model
