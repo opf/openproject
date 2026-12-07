@@ -174,4 +174,39 @@ RSpec.describe Backlogs::SprintsComponent, type: :component do
       end
     end
   end
+
+  describe "leftover banner" do
+    let(:banner_text) do
+      "One or more sprints in this project are in conflict with the sprint sharing settings. " \
+        "Please resolve this by moving the contained work packages to the backlog or an eligible sprint."
+    end
+    let(:own_sprint) { create(:sprint, project:) }
+    let(:leftover_sprint) { create(:sprint, project: create(:project)) }
+
+    before do
+      create(:work_package, project:, sprint: leftover_sprint)
+      render_component
+    end
+
+    context "when a shown sprint is a leftover" do
+      let(:sprints) { [own_sprint, leftover_sprint] }
+
+      it "renders the warning banner above the sprints" do
+        expect(page).to have_test_selector("op-sprints--leftover-banner", text: banner_text)
+        expect(page).to have_css(".Banner--warning", text: banner_text)
+        expect(page).to have_xpath(
+          "//*[@data-test-selector='op-sprints--leftover-banner']/following::*[@id='sprint_#{own_sprint.id}']"
+        )
+      end
+    end
+
+    context "when no shown sprint is a leftover" do
+      let(:sprints) { [own_sprint] }
+
+      it "does not render the warning banner" do
+        expect(page).to have_css("h3", text: "Sprints")
+        expect(page).to have_no_test_selector("op-sprints--leftover-banner")
+      end
+    end
+  end
 end

@@ -468,6 +468,7 @@ en:
         settings_link_text: "project settings"
         title: "No sprints present yet"
       button_new_sprint: "New sprint"
+      leftover_banner: "One or more sprints in this project are in conflict with the sprint sharing settings. Please resolve this by moving the contained work packages to the backlog or an eligible sprint."
     statuses_considered_closed_caption: >
       Choose the statuses that represent a closed or finished state in your workflow.
       These will be treated as the "Closed" state across reporting (e.g. burndown) and sprint planning.
