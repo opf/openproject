@@ -31,6 +31,7 @@ permissions:
 
 jobs:
   dependency-review:
+    if: github.repository == 'opf/openproject'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
