@@ -46,18 +46,18 @@
 # A single tick is the frozen-snapshot case and needs no separate code path.
 #
 # Every condition on a journalized column belongs in the constructor rather than chained onto
-# the result: filters there run before the visibility check and before the row-multiplying tick
-# spread, whereas anything chained afterwards runs after both. They belong on the journalized
+# the result: filters there run alongside the visibility check and before the row-multiplying
+# tick spread, whereas anything chained afterwards runs after both. They belong on the journalized
 # columns rather than on the current work_packages row, because membership is historic -- a work
 # package moved out of a sprint drops out of the series from that point onwards.
 class WorkPackages::JournalTimeline
-  def initialize(filters = Journal::WorkPackageJournal.all, ticks:, user: User.current)
-    @filters = filters
+  def initialize(journals = Journal::WorkPackageJournal.all, ticks:, user: User.current)
+    @journals = journals
     @ticks = Array(ticks)
     @user = user
   end
 
-  attr_reader :filters, :ticks, :user
+  attr_reader :journals, :ticks, :user
 
   def relation
     return Entry.unscoped.none if ticks.empty?
@@ -78,23 +78,12 @@ class WorkPackages::JournalTimeline
       .select("ticks.tick", "#{Entry.table_name}.*")
   end
 
-  # Project permission is decided per row, against the journal's own project_id, so that
-  # moving a work package between projects neither reveals nor hides earlier values. A share
-  # carries no validity period and so grants the whole timeline.
-  # Using the WorkPackage.visible scope, which checks for both project based permission as well as shares
-  # would include all journals of a work package that was ever in a project the user has a membership in.
+  # Visibility is decided per journal rather than per work package; see
+  # Journal::WorkPackageJournal.allowed_to. WorkPackage.visible would include all journals of a
+  # work package that was ever in a project the user has a membership in.
   def visible_journals
-    journals = from(filtered_journals)
-
-    # The .or might be a potential performance bottleneck.
-    # Oftentimes, using a UNION is more performant. Requires measuring to know.
     journals
-      .where(project_id: Project.allowed_to(user, :view_work_packages))
-      .or(journals.where(work_package_id: WorkPackage.allowed_to_via_share_only(user, :view_work_packages)))
-  end
-
-  def filtered_journals
-    filters
+      .allowed_to(user, :view_work_packages)
       .joins(:journal)
       .where(interval_condition)
       .select(journal_selects)

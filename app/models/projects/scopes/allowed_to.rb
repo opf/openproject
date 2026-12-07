@@ -67,11 +67,11 @@ module Projects::Scopes
                                   allowed_to_non_member_relation(user, permissions).select(*non_member_selects).arel)
       end
 
+      private
+
       # Memberships granting +permissions+ to +user+, of the kinds listed in +entity_types+:
       # nil for project-wide memberships, a class name such as "WorkPackage" for memberships
-      # on a single entity. Listing only the latter yields the shares alone.
-      #
-      # Public as it is also used in WorkPackages.allowed_to_via_shares_only.
+      # on a single entity.
       def allowed_to_member_relation(user, permissions, entity_types = [nil])
         Member
           .where(member_conditions(user, entity_types))
@@ -80,8 +80,6 @@ module Projects::Scopes
           .joins(:roles)
           .joins(allowed_to_role_permission_join(permissions))
       end
-
-      private
 
       def allowed_to_non_member_relation(user, permissions)
         joins(allowed_to_enabled_module_join(permissions))

@@ -42,7 +42,7 @@ module WorkPackages::Scopes
         return none if permissions.empty?
 
         if user.admin? && permissions.all?(&:grant_to_admin?)
-          admin_allowed_to(permissions)
+          admin_allowed_to(user, permissions)
         elsif user.anonymous?
           anonymous_allowed_to(user, permissions)
         else
@@ -52,19 +52,9 @@ module WorkPackages::Scopes
 
       private
 
-      def admin_allowed_to(permissions)
-        where(id: allowed_to_admin_relation(permissions))
-      end
+      def allowed_to_with_work_package_id = all
 
-      def anonymous_allowed_to(user, permissions)
-        where(project_id: Project.allowed_to(user, permissions))
-      end
-
-      def logged_in_non_admin_allowed_to(user, permissions)
-        project_ids, work_package_ids = member_project_and_work_package_ids(user, permissions)
-
-        where(arel_table[:project_id].in(project_ids).or(arel_table[:id].in(work_package_ids)))
-      end
+      def allowed_to_work_package_id = arel_table[:id]
 
       def member_project_and_work_package_ids(user, permissions)
         member_projects = Project
@@ -84,6 +74,21 @@ module WorkPackages::Scopes
                                             .partition { |_, entity_id| entity_id.nil? }
 
         [project_rows.map(&:first).uniq, work_package_rows.map(&:last).uniq]
+      end
+
+      def admin_allowed_to(_user, permissions)
+        where(id: allowed_to_admin_relation(permissions))
+      end
+
+      def anonymous_allowed_to(user, permissions)
+        where(project_id: Project.allowed_to(user, permissions))
+      end
+
+      def logged_in_non_admin_allowed_to(user, permissions)
+        project_ids, work_package_ids = member_project_and_work_package_ids(user, permissions)
+
+        allowed_to_with_work_package_id
+          .where(arel_table[:project_id].in(project_ids).or(allowed_to_work_package_id.in(work_package_ids)))
       end
 
       def allowed_to_admin_relation(permissions)
