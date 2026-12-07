@@ -25,10 +25,8 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import {
-  type Edge,
-  extractClosestEdge,
-} from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
+import { extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/extract-closest-edge';
+import { type Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/types';
 // Pragmatic drives native drag/drop through an invisible, pointer-tracking
 // overlay (a "honey pot") that works around a real cross-browser bug:
 // browsers incorrectly keep native "hover" active at the drag's start
@@ -36,7 +34,7 @@ import {
 // resolve to that overlay instead of the element actually under the
 // pointer; this helper reads past it the same way Pragmatic's own target
 // resolution (lifecycle-manager) does.
-import { getElementFromPointWithoutHoneypot } from '@atlaskit/pragmatic-drag-and-drop/private/get-element-from-point-without-honey-pot';
+import { getElementFromPointWithoutHoneypot } from '@atlaskit/pragmatic-drag-and-drop/get-element-from-point-without-honey-pot';
 import { type DragLocationHistory } from '@atlaskit/pragmatic-drag-and-drop/types';
 import { type SelectionItem } from 'core-common/batch-selection';
 import { type DragSession } from './drag-session';

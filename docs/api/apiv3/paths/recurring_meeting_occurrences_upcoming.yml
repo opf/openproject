@@ -4,7 +4,7 @@ get:
   summary: List upcoming occurrences of a recurring meeting
   operationId: list_recurring_meeting_occurrences_upcoming
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: |-
     Returns a collection of upcoming occurrences for the given recurring meeting.
     The list merges computed occurrences from the recurrence schedule (via IceCube) with

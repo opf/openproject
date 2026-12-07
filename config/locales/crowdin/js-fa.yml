@@ -308,6 +308,7 @@ fa:
         only_start: از %{from} به وقت محلی شما.
         two_values: "%{from} - %{to} به وقت محلی شما."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: تنظیمات پیشرفته
       load_error_message: هنگام بارگذاری فرم خطایی رخ داد
@@ -977,6 +978,8 @@ fa:
         addition_label: در بازه زمانی مقایسه به نما اضافه شده
         column_incompatible: این ستون تغییرات را در حالت خط مبنا نشان نمی‌دهد.
         modification_label: تغییرکرده در بازه زمانی مقایسه
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: در بازه زمانی مقایسه از نما حذف شده
       bulk_actions:
         delete: حذف گروهی
@@ -984,6 +987,7 @@ fa:
         edit: ویرایش گروهی
         move: تغییر گروهی پروژه
       button_clear: پاک‌کردن
+      button_edit_subject: Edit subject
       comment_added: دیدگاه با موفقیت اضافه شد.
       comment_send_failed: خطایی رخ داد. دیدگاه ارسال نشد.
       comment_updated: دیدگاه با موفقیت به‌روزرسانی شد.

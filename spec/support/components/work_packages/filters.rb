@@ -118,7 +118,7 @@ module Components
           end
         end
 
-        wait_for_network_idle(duration: 0.3) if using_cuprite?
+        wait_for_network_idle(interval: 0.3) if using_cuprite?
       end
 
       def open_available_filter_list

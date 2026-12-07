@@ -26,14 +26,14 @@ pl:
       action_menu:
         menu_label:
           one: Działania pakietu roboczego
-          few: Actions for %{count} selected work packages
-          many: Actions for %{count} selected work packages
-          other: Actions for %{count} selected work packages
+          few: Działania dotyczące %{count} wybranych pakietów roboczych
+          many: Działania dotyczące %{count} wybranych pakietów roboczych
+          other: Działania dotyczące %{count} wybranego pakietu roboczego
       announcements:
         batch_too_large: Nie można przenieść %{count} pakietów roboczych naraz. Wybierz nie więcej niż %{max}.
         fallback_item_label: Pakiet roboczy
         fallback_list_name: inna lista
-        menu_scope_changed: The menu selection has changed. Reopen the menu before moving work packages.
+        menu_scope_changed: Wybór menu się zmienił. Otwórz menu ponownie przed przeniesieniem pakietów roboczych.
         move_failed_check_position: Przeniesienie nie powiodło się. Sprawdź bieżącą pozycję pakietu roboczego.
         move_failed_check_positions_batch:
           other: Przeniesienie nie powiodło się. Sprawdź bieżące pozycje pakietów roboczych.
@@ -52,45 +52,45 @@ pl:
         not_selectable: Wybór pozostaje bez zmian. Ten pakiet roboczy nie ma wpływu na kolejność pozycji na tej liście.
         range_blocked: Wybór pozostaje bez zmian. Ten zakres zawiera pakiet roboczy, który nie ma wpływu na kolejność pozycji na tej liście.
         range_restarted:
-          one: Could not extend the range. %{count} work package selected.
-          few: Nie można rozszerzyć zakresu. Wybrano %{count} pakiety robocze.
-          many: Nie można rozszerzyć zakresu. Wybrano %{count} pakietów roboczych.
-          other: Nie można rozszerzyć zakresu. Wybrano %{count} pakietu roboczego.
+          one: Nie udało się rozszerzyć zakresu. Wybrano %{count} pakiet roboczy.
+          few: Nie udało się rozszerzyć zakresu. Wybrano %{count} pakiety robocze.
+          many: Nie udało się rozszerzyć zakresu. Wybrano %{count} pakietów roboczych.
+          other: Nie udało się rozszerzyć zakresu. Wybrano %{count} pakietu roboczego.
         range_unavailable: Wybór pozostaje bez zmian. Rozwiń tę listę, aby wybrać ten zakres.
         selected:
-          one: "%{count} work package selected."
+          one: Wybrano %{count} pakiet roboczy.
           few: Wybrano %{count} pakiety robocze.
           many: Wybrano %{count} pakietów roboczych.
           other: Wybrano %{count} pakietu roboczego.
     burndown_chart:
       chart_label: Wykres spalania (burndown)
     burnup_chart:
-      chart_label: Burnup chart
+      chart_label: Wykres postępu
     created_resolved_chart:
-      chart_label: Created vs. resolved chart
+      chart_label: Wykres porównujący utworzone i rozpoznane pakiety robocze
       work_packages: Pakiety robocze
     sprint_charts:
       column_with_unit: "%{label} (%{unit})"
-      description_summary: "%{label} data: %{from} – %{to}. %{values}."
+      description_summary: 'Dane %{label}: %{from}–%{to}. %{values}.'
       description_value: "%{label}: %{value}"
       non_working_day: Dzień nieroboczy
       unit:
-        story_points: story points
+        story_points: punkty historii
       value_with_unit:
         story_points:
-          one: "%{value} story point"
-          few: "%{value} story points"
-          many: "%{value} story points"
-          other: "%{value} story points"
+          one: "%{value} punkt historyjki"
+          few: "%{value} punkty historyjek"
+          many: "%{value} punktów historii"
+          other: "%{value} punktu historii"
       y_axis_title:
         story_points: Punkty historii
         time: Szacowany czas
     sprint_work_package_graph:
-      chart_label: Work packages by status chart
-      count_column: Work packages
+      chart_label: Wykres pakietów roboczych według statusu
+      count_column: Pakiety robocze
       status_column: Status
     velocity_chart:
-      chart_label: Velocity chart
+      chart_label: Wykres prędkości
       sprint_column: Sprint
     work_packages:
       properties:

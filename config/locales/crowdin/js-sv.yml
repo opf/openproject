@@ -308,6 +308,7 @@ sv:
         only_start: Från %{from} i din lokala tid.
         two_values: "%{from}–%{to} i din lokala tid."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Avancerade inställningar
       load_error_message: Det uppstod ett fel vid inläsningen av formuläret
@@ -977,6 +978,8 @@ sv:
         addition_label: Tillagd att visa inom jämförelseperioden
         column_incompatible: Den här kolumnen visar inte ändringar i baslinjeläge.
         modification_label: Ändrad inom jämförelseperioden
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Borttagen från vyn inom jämförelseperioden
       bulk_actions:
         delete: Massborttagning
@@ -984,6 +987,7 @@ sv:
         edit: Massredigering
         move: Massändring av projekt
       button_clear: Rensa
+      button_edit_subject: Edit subject
       comment_added: Kommentaren lades till.
       comment_send_failed: Ett fel har inträffat. Kommentaren kunde inte läggas till.
       comment_updated: Kommentaren har uppdaterats.

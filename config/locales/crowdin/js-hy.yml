@@ -308,6 +308,7 @@ hy:
         only_start: "%{from}-ից Ձեր տեղական ժամանակով։"
         two_values: "%{from} - %{to} Ձեր տեղական ժամանակով։"
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Ընդլայնված կարգավորումներ
       load_error_message: Ձևը բեռնելիս սխալ առաջացավ
@@ -977,6 +978,8 @@ hy:
         addition_label: Ավելացվել է տեսքին համեմատության ժամանակահատվածում
         column_incompatible: Այս սյունակը Ելակետի ռեժիմում փոփոխությունները չի ցուցադրում։
         modification_label: Փոփոխվել է համեմատության ժամանակահատվածում
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Հեռացվել է տեսքից համեմատության ժամանակահատվածում
       bulk_actions:
         delete: Զանգվածային ջնջում
@@ -984,6 +987,7 @@ hy:
         edit: Զանգվածային խմբագրում
         move: Նախագծի զանգվածային փոփոխություն
       button_clear: Մաքրել
+      button_edit_subject: Edit subject
       comment_added: Մեկնաբանությունը հաջողությամբ ավելացվել է։
       comment_send_failed: Սխալ է տեղի ունեցել։ Չհաջողվեց ուղարկել մեկնաբանությունը։
       comment_updated: Մեկնաբանությունը հաջողությամբ թարմացվել է։

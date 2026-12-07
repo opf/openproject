@@ -308,6 +308,7 @@ ru:
         only_start: С %{from} по вашему местному времени.
         two_values: "%{from} - %{to} по вашему местному времени."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Расширенные настройки
       load_error_message: Произошла ошибка при загрузке формы
@@ -997,6 +998,8 @@ ru:
         addition_label: Добавлено для просмотра в период сравнения
         column_incompatible: В этом столбце не отображаются изменения в базовом режиме.
         modification_label: Изменено в период времени сравнения
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Удалено из просмотра в период сравнения
       bulk_actions:
         delete: Массовое удаление
@@ -1004,6 +1007,7 @@ ru:
         edit: Массовое изменение
         move: Массовое изменение проекта
       button_clear: Очистить
+      button_edit_subject: Edit subject
       comment_added: Комментарий успешно добавлен.
       comment_send_failed: Произошла ошибка. Не удалось отправить комментарий.
       comment_updated: Комментарий успешно обновлен.

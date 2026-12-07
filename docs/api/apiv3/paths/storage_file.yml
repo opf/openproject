@@ -4,7 +4,7 @@ get:
   summary: Get a file of a storage.
   operationId: get_storage_file
   tags:
-    - File links
+    - Storages
   description: |-
     Gets a single file from a storage identified by its remote id.
   parameters:

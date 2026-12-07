@@ -308,6 +308,7 @@ zh-TW:
         only_start: 從您的當地時間 %{from} 開始。
         two_values: "%{from} - %{to}（以您的當地時間為基準）。"
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: 進階設定
       load_error_message: 加載表單時出錯
@@ -968,6 +969,8 @@ zh-TW:
         addition_label: 在比較時間段內添加到視圖
         column_incompatible: 此列在基線模式下不顯示更改。
         modification_label: 在比較時間段內修改
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: 在比較時間段內從視圖刪除
       bulk_actions:
         delete: 整批刪除
@@ -975,6 +978,7 @@ zh-TW:
         edit: 整批編輯
         move: 專案整批變動
       button_clear: 清除
+      button_edit_subject: Edit subject
       comment_added: 留言成功
       comment_send_failed: 發生錯誤。無法留言。
       comment_updated: 留言已成功更新。

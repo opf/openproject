@@ -34,8 +34,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::WorkPackageOverview, type: :com
   let(:sprint) do
     build_stubbed(:sprint, :active, project:,
                                     start_date: 1.week.ago.to_date,
-                                    finish_date: 1.week.from_now.to_date,
-                                    started_at: 1.week.ago)
+                                    finish_date: 1.week.from_now.to_date)
   end
 
   let(:breakdown) { Sprints::WorkPackageBreakdown.new(sprint:, project:) }
@@ -326,10 +325,9 @@ RSpec.describe Backlogs::SprintReports::Widgets::WorkPackageOverview, type: :com
     let(:type_feature) { create(:type_feature) }
     let(:issue_open) { create(:status, name: "Open", is_default: true) }
     let(:sprint) do
-      create(:sprint, project:,
-                      start_date: Time.zone.today - 5.days,
-                      finish_date: Time.zone.today + 5.days,
-                      started_at: 5.days.ago)
+      create(:sprint, :active, project:,
+                               start_date: Time.zone.today - 5.days,
+                               finish_date: Time.zone.today + 5.days)
     end
 
     let!(:work_package) do

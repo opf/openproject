@@ -29,11 +29,20 @@
 
 require_relative "boot"
 
-require "rails/all"
+require "rails"
+require "active_record/railtie"
+# require "active_storage/engine"
+require "action_controller/railtie"
+require "action_view/railtie"
+require "action_mailer/railtie"
+require "active_job/railtie"
+require "action_cable/engine"
+# require "action_mailbox/engine"
+# require "action_text/engine"
+require "rails/test_unit/railtie"
 require "active_support"
 require "active_support/dependencies"
 require "core_extensions"
-require "sprockets/railtie"
 require "view_component"
 require "primer/view_components"
 require "primer/view_components/engine"
@@ -119,7 +128,7 @@ module OpenProject
                                     if: lambda { |_env, _code, headers, _body|
                                       # Firefox fails to properly decode gzip attachments
                                       # We thus avoid deflating if sending gzip already.
-                                      content_type = headers["Content-Type"]
+                                      content_type = headers["content-type"]
                                       content_type != "application/x-gzip"
                                     }
 

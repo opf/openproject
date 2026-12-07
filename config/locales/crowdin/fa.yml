@@ -954,6 +954,7 @@ fa:
           must_not_point_to_openproject_directory: نباید به دایرکتوری مخزنی که توسط OpenProject مدیریت می‌شود اشاره کند.
           no_directory: دایرکتوری نیست.
           not_available: ارائه‌دهنده SCM در دسترس نیست
+          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
           not_whitelisted: طبق پیکربندی مجاز نیست.
         role:
           attributes:
@@ -1096,6 +1097,8 @@ fa:
               not_a_valid_parent: نامعتبر است.
             priority_id:
               only_active_priorities_allowed: باید فعال باشد.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: نمی‌تواند بیشتر از کار باشد.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: وقتی کار خالی و ٪ تکمیل ۱۰۰٪ است باید خالی باشد.
@@ -1666,6 +1669,7 @@ fa:
         projects: پروژه‌ها
         server_url: نشانی سرور
       configuration:
+        edit: Edit configuration
         new: پیکربندی جدید
         title: پیکربندی Jira
       connection_check:
@@ -1763,7 +1767,6 @@ fa:
         history: تاریخچه
         import_blocked_error: یک اجرای Import دیگر از Jira هم‌اکنون در حال انجام یا منتظر بازبینی است. پیش از شروع Import جدید، آن را تکمیل یا برگردانید.
         index:
-          button_edit_configuration: ویرایش پیکربندی
           button_import_run: اجرای Import
           description: در هر اجرای Import می‌توانید مجموعه متفاوتی از داده‌ها را وارد کنید. لغو Import بلافاصله در حالت بازبینی ممکن است، اما پس از نهایی‌سازی دیگر ممکن نیست.
         jobs:
@@ -1789,6 +1792,8 @@ fa:
             title: Create sprints
           JiraCreateUsersJob:
             title: ایجاد کاربران
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: دریافت پیوست‌های بسته‌های کاری «%{jira_project_name}»
           JiraFetchCustomFieldJob:
@@ -1818,6 +1823,7 @@ fa:
           JiraRevertImportJob:
             title: بازگرداندن تغییرات این اجرای واردسازی از Jira
         project_identifier_taken: 'در حال واردکردن پروژه‌ای با شناسه از قبل استفاده‌شده هستید: %{taken_identifier}. لطفاً شناسه پروژه را در Jira به‌روزرسانی کرده و سپس روی تلاش مجدد کلیک کنید.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: اجرای Import از Jira در حال اجرا قابل حذف نیست
         side_panel:
           open_history: بازکردن تاریخچه اجرا
@@ -1844,6 +1850,7 @@ fa:
           reverting: در حال بازگردانی
         step_not_available: این عملیات در وضعیت فعلی فرایند واردسازی در دسترس نیست.
         title: اجرای Import
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: ردیابی اجرای برنامه
           button_abort: لغو
@@ -1911,6 +1918,7 @@ fa:
               label_import_data: در حال Import
               label_progress: Import در حال انجام است...
               label_resolution_statuses_explanation: وضعیت‌های اضافی حاصل از ترکیب وضعیت و نتیجه حل مسئله (مثلاً «انجام‌شده - رفع‌شده»)
+              label_sprint_explanation: Sprints that contain at least one issue
               label_users_import_explanation: کاربران درگیر در پروژه‌های انتخاب‌شده، همراه با عضویت گروه‌ها
               title: واردکردن داده‌ها
             fetch_data:
@@ -2055,12 +2063,14 @@ fa:
     labels:
       delete_dialog_component:
         confirmation: می‌دانم که این عملیات برگشت‌پذیر نیست
-        description_html: این کار برچسب <strong>%{name}</strong> را از همه بسته‌های کاری در همه پروژه‌ها حذف می‌کند.
         heading: این برچسب حذف شود؟
         title: این برچسب حذف شود؟
+        usage_description_html:
+          one: This will remove the label <strong>%{name}</strong> from %{count} work package that currently uses it. Are you sure you want to delete it?
+          other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
         create_title: ایجاد برچسب
-        rename_title: تغییر نام «%{name}»
+        rename_label_title: Rename label
       index:
         description: همه کاربرانی که امکان ویرایش بسته‌های کاری را دارند می‌توانند آزادانه بسته‌های کاری را با برچسب‌های موجود علامت‌گذاری کنند یا فوراً برچسب جدید بسازند. این شامل همه برچسب‌هایی است که کاربران در تمام پروژه‌ها ساخته‌اند.
       row_component:
@@ -2412,6 +2422,7 @@ fa:
       errors:
         connection_failed: دسترسی به سرویس هوش مصنوعی ممکن نشد.
         context_too_long: متن برای مدل هوش مصنوعی بیش از حد طولانی است. آن را کوتاه کنید و دوباره تلاش کنید.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: دستیار متن در دسترس نیست.
         rate_limited: سرویس هوش مصنوعی مشغول است. کمی بعد دوباره تلاش کنید.
         timeout: سرویس هوش مصنوعی در زمان مقرر پاسخ نداد.
@@ -2597,6 +2608,7 @@ fa:
     public: عمومی
     reason: دلیل
     recipient: گیرنده
+    reporter: Reporter
     required: الزامی
     responsible: مسئول نهایی
     role: نقش
@@ -2940,7 +2952,8 @@ fa:
         remember_items_and_projects: Remember to set values for this custom field, and to make sure it is used in at least one project.
       projects:
         additional_values_disabled_notice: Project admins can no longer add values to this custom field. Existing project-specific values stay available.
-        additional_values_disabled_project_notice: Project admins can no longer add values to this custom field. However, existing project-specific values are still available and can be enabled or disabled.
+        additional_values_disabled_project_notice: Project admins can no longer add values to this custom field. However, existing project-specific values stay available.
+        available_values: Available values
         configure: پیکربندی مقادیر ویژه پروژه برای %{project}
         delete_value_dialog:
           description: This action will irreversibly remove the value from %{project}. Any assigned values will be permanently deleted.
@@ -2971,16 +2984,19 @@ fa:
         quick_filter:
           all: همه پروژه‌ها
           with_project_specific_values: دارای مقادیر ویژه پروژه
+        required_value_notice: Cannot be disabled because a child project-specific value is enabled
         types_column: نمایش‌داده‌شده در نوع
         value_actions: Value actions
         value_dialog:
           edit_title: Edit value
           name: Name
-          name_caption: Only available in %{project}.
+          name_caption_html: Only available in <strong>%{project}</strong>.
           parent: Add to parent
+          short_caption: Optionally pick a shorter name or code for this value.
           title: Add project-specific value
           title_with_parent: Add project-specific value to “%{parent}”
           top_level: Top level
+          weight_caption: Each value has a weight associated with it.
         values_empty_state:
           description: برای انتخاب مقادیر قابل استفاده در این پروژه، به این فیلد سفارشی مقدار اضافه کنید.
           title: این فیلد سفارشی هنوز هیچ مقداری ندارد
@@ -3067,16 +3083,17 @@ fa:
       project_admins:
         additional_values_caption: Added values are only available in the project they were created in. You can make them available to all projects later.
         remaining_values_count:
-          one: 1 project-specific value
+          one: "%{count} project-specific value"
           other: "%{count} project-specific values"
         remaining_values_warning:
-          one: 1 project already has %{values}. They remain available in that project but project admins can no longer add new ones unless ‘%{setting}’ is checked.
+          one: "%{count} project already has %{values}. They remain available in that project but project admins can no longer add new ones unless ‘%{setting}’ is checked."
           other: "%{count} projects already have %{values}. They remain available in those projects but project admins can no longer add new ones unless ‘%{setting}’ is checked."
         value_management_caption: Project admins can enable or disable certain values for their project. All global values will be visible to them.
       switch_warning:
         all: همه مقادیر در همه پروژه‌ها در دسترس خواهند بود.
         allow: تا زمانی که مقادیر را برای هر پروژه جداگانه و به‌صورت دستی فعال نکنید، هیچ مقداری در هیچ پروژه‌ای در دسترس نخواهد بود.
         block: همه مقادیر در همه پروژه‌ها در دسترس خواهند بود، مگر آنکه آن‌ها را در پروژه‌های مشخص به‌صورت دستی غیرفعال کنید.
+      value_with_project: "%{value} (%{project})"
     reorder_alphabetical: مرتب‌سازی مقادیر بر اساس حروف الفبا
     reorder_confirmation: 'هشدار: ترتیب فعلی مقادیر موجود و همه مقادیر ذخیره‌نشده از دست خواهند رفت. مطمئنید می‌خواهید ادامه دهید؟'
     semantic_keys:
@@ -3413,8 +3430,8 @@ fa:
       capture_external_links:
         description: با ثبت پیوندهای خارجی و هشدار پیش از بازدید کاربران، از حملات مهندسی اجتماعی جلوگیری کنید.
       custom_actions:
-        description: اقدام‌های سفارشی میانبرهای یک‌کلیکی برای مجموعه‌ای از اقدامات از پیش تعریف‌شده‌اند که می‌توانید براساس وضعیت، نقش، نوع یا پروژه روی بسته‌های کاری مشخص در دسترس قرار دهید.
-        title: اقدام‌های سفارشی
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: فیلدهای سفارشی سلسله‌مراتبی با استفاده از فهرست‌های انتخاب چندسطحی امکان سازمان‌دهی ساختارهای سلسله‌مراتبی در بسته‌های کاری و پروژه‌ها را فراهم می‌کنند.
       customize_life_cycle:
@@ -3950,40 +3967,36 @@ fa:
     blocks:
       community: جامعه OpenProject
       new_features:
-        '17_9':
-          new_features_list:
-            line_0: بسته‌های کاری را مستقیماً در اسناد ایجاد کنید.
-            line_1: بسته‌های کاری را در بک‌لاگ‌ها جستجو و فیلتر کنید.
-            line_2: هنگام حذف یک بسته کاری، انتخاب کنید که زیرمجموعه‌ها حفظ شوند یا خیر.
-            line_3: از سرور MCP برای ثبت زمان، جستجوی بسته‌های کاری بر اساس شناسه نمایشی آن‌ها و موارد بیشتر استفاده کنید (طرح Professional).
-            line_4: کار برنامه‌ریزی‌شده را به ساعت، روز، هفته یا ماه وارد کنید.
-            line_5: هنگام استفاده از Jira Migrator پیشرفت واردسازی را مشاهده کنید.
-            line_6: از هشدارهای تاریخ در نسخه Community استفاده کنید.
-          new_features_title: 'این نسخه شامل قابلیت‌ها و بهبودهای جدید متنوعی است، از جمله:
-
-            '
         '18_0':
           new_features_list:
             line_0:
-              description: استفاده با فرم‌ها و گردش‌کارهای مشترک و ویژه هر پروژه
+              description: Customize types with shared or project-specific workflows and forms.
               title: گونه‌های نوع
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
             line_1:
-              description: گزارش‌های اسپرینت، از جمله نمودارهای جدید متعدد
-              title: گزارش‌دهی چابک
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
+              title: Agile reporting
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
             line_2:
-              description: خلاصه‌کردن متن، تغییر قالب‌ها و استفاده از الگوها
-              title: عملیات متنی هوش مصنوعی
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
+              title: AI Text Assistant
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
             line_3:
-              description: ایجاد و استفاده مجدد از برچسب‌ها
-              title: برچسب‌ها
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Organize and find related work packages more easily.
+              title: Work package labels
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
             line_4:
-              description: پیکربندی فیلدهای سفارشی برای هر پروژه یا واگذاری مدیریت آن‌ها
-              title: مقادیر ویژه هر پروژه
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
+              title: Extended resource management
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+            line_5:
+              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
+              title: Enhanced accessibility
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
+            line_6:
+              description: Connect external AI assistants to OpenProject.
+              title: MCP Server released to Community
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
           new_features_title: 'این نسخه شامل قابلیت‌ها و بهبودهای جدید متنوعی است، از جمله:
 
             '
@@ -4259,6 +4272,10 @@ fa:
   label_custom_field_default_type: نوع خالی
   label_custom_field_new: فیلد سفارشی جدید
   label_custom_field_plural: فیلدهای سفارشی
+  label_custom_field_values_all: All custom fields
+  label_custom_field_values_customizable: Customizable in this project
+  label_custom_field_values_customized: Customized in this project
+  label_custom_field_values_uniform: Same values in all projects
   label_custom_pdf_export_settings: تنظیمات سفارشی خروجی PDF
   label_custom_style: طراحی
   label_custom_style_description: ظاهر OpenProject را با انتخاب پوسته، رنگ‌های پیش‌فرض برنامه و ظاهر خروجی‌ها مطابق سلیقه خود تنظیم کنید.
@@ -4281,6 +4298,7 @@ fa:
   label_delete_project: حذف پروژه
   label_delete_user: حذف کاربر
   label_deleted: حذف‌شده
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(فیلد سفارشی حذف‌شده)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(گزینه حذف‌شده)"
@@ -6166,9 +6184,18 @@ fa:
         changes_text: 'از نسخه 18.0، فیلدهای سفارشی دیگر برای هر پروژه فعال یا غیرفعال نمی‌شوند. آن‌ها بخشی از فرم‌هایی هستند که انواع و گونه‌ها از آن‌ها استفاده می‌کنند. فهرست زیر فیلدهای سفارشی بسته‌های کاری این پروژه و گونه‌های شامل آن‌ها را نشان می‌دهد.
 
           '
+        column_format: Format
         column_name: فیلد سفارشی
-        column_variants: گونه‌ها
+        column_types: Displayed in type
         no_results_title_text: در حال حاضر هیچ فیلد سفارشی در دسترس نیست.
+        project_specific_values_count:
+          one: "%{count} project-specific value"
+          other: "%{count} project-specific values"
+        search_label: Search custom fields
+        values_description: 'Choose which values of %{custom_field} your team can use in %{project}. Global values are shared with other projects and managed by administrators. Project-specific values are only available in this project.
+
+          '
+        values_filter: Values
       forums:
         no_results_content_text: ایجاد انجمن جدید
         no_results_title_text: در حال حاضر هیچ انجمنی برای پروژه وجود ندارد.
@@ -7135,7 +7162,7 @@ fa:
       status_color_text: |
         برای تخصیص یا تغییر رنگ این وضعیت کلیک کنید.
         این رنگ در دکمه وضعیت نمایش داده می‌شود و می‌تواند برای برجسته‌سازی بسته‌های کاری در جدول استفاده شود.
-      status_default_text: بسته‌های کاری جدید به‌طور پیش‌فرض روی این نوع تنظیم می‌شوند. این نوع نمی‌تواند فقط‌خواندنی باشد.
+      status_default_text: New work packages are by default set to this status. They cannot be read-only.
       status_excluded_from_totals_text: |-
         این گزینه را فعال کنید تا بسته‌های کاری با این وضعیت از مجموع‌های کار،
         کار باقی‌مانده و ٪ تکمیل در سلسله‌مراتب حذف شوند.
@@ -7442,6 +7469,7 @@ fa:
       placeholder_description: این مرحله به‌زودی در دسترس خواهد بود.
       progress_label: مرحله %{number} از %{total}
       start:
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
         next_heading: بعد چه اتفاقی می‌افتد؟
         submit: شروع
         type:
@@ -7551,6 +7579,7 @@ fa:
         delete_group: حذف بخش
         drag_to_activate: برای فعال‌کردن، فیلدها را از اینجا Drag کنید
         drag_to_reorder: برای تغییر ترتیب Drag کنید
+        edit_custom_field: Edit custom field
         edit_query: ویرایش Query
         empty_group_hint: ویژگی‌ها را اینجا Drag کنید
         exclusions:
@@ -8204,6 +8233,10 @@ fa:
       undeletable_descendants_warning_html:
         one: به دلیل نداشتن مجوز لازم در %{projects} نمی‌توانید %{count} فرزند را حذف کنید. حفظ می‌شود، ولی رابطه سلسله‌مراتبی آن برداشته می‌شود.
         other: به دلیل نداشتن مجوز لازم در %{projects} نمی‌توانید %{count} فرزند را حذف کنید. حفظ می‌شوند، ولی روابط سلسله‌مراتبی آن‌ها برداشته می‌شوند.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8417,6 +8450,18 @@ fa:
         '
       no_common_statuses_exists: هیچ وضعیتی برای همه بسته‌های کاری انتخاب‌شده مشترکاً در دسترس نیست. وضعیت آن‌ها قابل تغییر نیست.
       unsupported_for_multiple_projects: انتقال/کپی گروهی برای بسته‌های کاری چند پروژه پشتیبانی نمی‌شود
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: گردش‌کارها را در بخش مدیریت پیکربندی کنید.

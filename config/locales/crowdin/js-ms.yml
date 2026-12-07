@@ -308,6 +308,7 @@ ms:
         only_start: Dari %{from} dalam masa tempatan anda.
         two_values: "%{from} - %{to} dalam masa tempatan anda."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Tetapan lanjutan
       load_error_message: Terdapat ralat semasa memuatkan borang
@@ -968,6 +969,8 @@ ms:
         addition_label: Ditambah ke paparan dalam tempoh masa perbandingan
         column_incompatible: Kolum ini tidak menunjukkan perubahan dalam mod asas.
         modification_label: Diubah suai dalam tempoh masa perbandingan
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Dikeluarkan dari paparan dalam tempoh masa perbandingan
       bulk_actions:
         delete: Pemadaman pukal
@@ -975,6 +978,7 @@ ms:
         edit: Edit pukal
         move: Perubahan projek secara pukal
       button_clear: Kosongkan
+      button_edit_subject: Edit subject
       comment_added: Komen telah berjaya ditambahkan.
       comment_send_failed: Ralat telah berlaku. Tidak dapat menghantar komen.
       comment_updated: Komen telah berjaya dikemas kini.

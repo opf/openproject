@@ -48,7 +48,7 @@ RSpec.shared_context "with mobile screen size" do |width, height|
     # Change browser size
     # and refresh the page
     if using_cuprite?
-      page.driver.resize(width || 500, height || 1000)
+      page.current_window.resize_to(width || 500, height || 1000)
       page.driver.refresh
     else
       page.driver.browser.manage.window.resize_to(width || 500, height || 1000)
@@ -58,7 +58,7 @@ RSpec.shared_context "with mobile screen size" do |width, height|
 
   after do
     if using_cuprite?
-      page.driver.resize(width_before, height_before)
+      page.current_window.resize_to(width_before, height_before)
     else
       page.driver.browser.manage.window.resize_to(width_before, height_before)
     end

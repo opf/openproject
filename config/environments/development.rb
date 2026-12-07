@@ -63,9 +63,6 @@ Rails.application.configure do
     config.cache_store = :null_store
   end
 
-  # Store uploaded files on the local file system (see config/storage.yml for options).
-  config.active_storage.service = :local
-
   # Don't perform caching for Action Mailer in development
   config.action_mailer.perform_caching = false
 
@@ -96,10 +93,6 @@ Rails.application.configure do
 
   # Highlight code that enqueued background job in logs.
   config.active_job.verbose_enqueue_logs = true
-
-  # Disable compression and asset digests, but disable debug
-  config.assets.debug = false
-  config.assets.digest = false
 
   # Suppress logger output for asset requests.
   config.assets.quiet = true unless config.log_level == :debug

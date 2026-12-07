@@ -308,6 +308,7 @@ da:
         only_start: Fra %{from} i din lokale tid.
         two_values: "%{from} - %{to} i din lokale tid."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Avancerede indstillinger
       load_error_message: Der opstod en fejl under indlæsning af formularen
@@ -596,7 +597,7 @@ da:
     label_to_do_work_packages: ikke startet
     label_today: I dag
     label_total_amount: 'I alt: %{amount}'
-    label_total_progress: 'Samlet fremdrift: %{percent} %'
+    label_total_progress: 'Samlet fremdrift: %{percent}%'
     label_total_sum: I alt
     label_unwatch: Stop med at følge
     label_unwatch_work_package: Stop med at følge arbejdspakke
@@ -977,6 +978,8 @@ da:
         addition_label: Tilføjet til visningen i sammenligningsperioden
         column_incompatible: Kolonnen viser ikke ændringer i Baseline-tilstand.
         modification_label: Ændret i sammenligningsperioden
+        previous_date_tooltip: 'Tidligere dato: %{date}'
+        previous_dates_tooltip: 'Tidligere datoer: %{start_date} - %{finish_date}'
         removal_label: Fjernet fra visningen i sammenligningsperioden
       bulk_actions:
         delete: Slet valgte
@@ -984,6 +987,7 @@ da:
         edit: Rediger valgte
         move: Skift projekt for valgte
       button_clear: Ryd
+      button_edit_subject: Rediger emne
       comment_added: Kommentaren blev tilføjet.
       comment_send_failed: Der opstod en fejl. Kommentaren kunne ikke sendes.
       comment_updated: Kommentaren blev opdateret.

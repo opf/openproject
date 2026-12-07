@@ -29,11 +29,78 @@
 
 require "capybara/cuprite"
 
-module CupriteCdpLogger
+# Every Cuprite browser in the process records the CDP messages it receives
+# into one sink, so examples that open named sessions are checked as well.
+# Ferrum's own log is left alone: its format and filters are settings for
+# debugging.
+module CupriteCdpMessages
+  # Ferrum's WebSocket threads record while examples read from the main
+  # thread, so every access goes through the mutex.
+  class Sink
+    # `connection` tells apart the WebSockets of a browser that does not
+    # flatten its sessions, whose messages come without a `sessionId`.
+    Entry = Data.define(:sequence, :connection, :text)
+
+    def initialize
+      @mutex = Mutex.new
+      @entries = []
+      @last_sequence = 0
+    end
+
+    def record(connection, text)
+      @mutex.synchronize do
+        @entries << Entry.new(sequence: @last_sequence += 1, connection:, text:)
+      end
+      nil
+    end
+
+    def cursor
+      @mutex.synchronize { @last_sequence }
+    end
+
+    def since(cursor)
+      @mutex.synchronize { @entries.select { it.sequence > cursor } }
+    end
+
+    def drain
+      @mutex.synchronize do
+        entries = @entries
+        @entries = []
+        entries
+      end
+    end
+  end
+
   class << self
-    attr_accessor :logger
+    def sink
+      @sink ||= Sink.new
+    end
+
+    def clear
+      sink.drain
+      nil
+    end
+
+    # Messages are recorded before Ferrum hands them on, so a round trip to
+    # each page records what Chrome sent before the response.
+    def flush
+      Capybara.send(:session_pool).each_value do |session|
+        next unless session.driver.is_a?(Capybara::Cuprite::Driver)
+
+        session.driver.browser.page.command("Runtime.evaluate", expression: "0", timeout: 1)
+      rescue Ferrum::Error
+        nil
+      end
+    end
   end
 end
+
+Ferrum::Client::WebSocket.prepend(Module.new do
+  def on_message(event)
+    CupriteCdpMessages.sink.record(object_id, event.data)
+    super
+  end
+end)
 
 def headful_mode?
   ActiveRecord::Type::Boolean.new.cast(ENV.fetch("OPENPROJECT_TESTING_NO_HEADLESS", nil))
@@ -79,9 +146,6 @@ def register_better_cuprite(language, name: :"better_cuprite_#{language}")
     end
 
     options = configure_remote_chrome(options)
-
-    CupriteCdpLogger.logger = StringIO.new
-    options = options.merge(logger: CupriteCdpLogger.logger)
 
     browser_options = {
       "disable-dev-shm-usage": nil,
@@ -131,65 +195,35 @@ def configure_remote_chrome(options)
     raise "Both CHROME_URL and CHROME_WS_URL were passed. Only one can be accepted at a time."
   end
 
-  # Browserless requires non-flattened sessions: https://github.com/rubycdp/ferrum/issues/540
-  return options.merge(url: ENV["CHROME_URL"], flatten: false) if ENV["CHROME_URL"].present?
-  return options.merge(ws_url: ENV["CHROME_WS_URL"], flatten: false) if ENV["CHROME_WS_URL"].present?
+  return options.merge(url: ENV["CHROME_URL"]) if ENV["CHROME_URL"].present?
+  return options.merge(ws_url: ENV["CHROME_WS_URL"]) if ENV["CHROME_WS_URL"].present?
 
   options
 end
 
-# Backport https://github.com/rubycdp/ferrum/pull/629 until it is released.
-Ferrum::Client::Subscriber.prepend(Module.new do
-  private
-
-  def call(message)
-    method, session_id, params = message.values_at("method", "sessionId", "params")
-    event = Ferrum::SessionClient.event_name(method, session_id)
-
-    total = @on[event]&.size.to_i
-    @on[event]&.each_with_index do |block, index|
-      block.call(params, index, total)
-    rescue StandardError => e
-      warn("Ferrum: #{event} callback raised #{e.class}: #{e.message}\n  #{e.backtrace&.first}")
-    end
-  end
-end)
-
+# Cuprite 0.21 calls create_target with new_window:, but Ferrum 0.21 does not accept it yet.
+# Remove once Ferrum >= 0.22 is used.
 Ferrum::Context.prepend(Module.new do
   def create_target(new_window: false)
     return super() unless new_window
 
-    target_id = @client.command("Target.createTarget", browserContextId: @id, url: "about:blank", newWindow: true)["targetId"]
-
-    new_pending = Concurrent::IVar.new
-    pending = @pendings.put_if_absent(target_id, new_pending) || new_pending
-    resolved = pending.value(@client.protocol_timeout)
-    raise Ferrum::NoSuchTargetError unless resolved
-
-    @pendings.delete(target_id)
-    @targets[target_id]
+    options = { browserContextId: @id } unless implicit?
+    deadline = Ferrum::Deadline.wrap(@client.timeout)
+    response = @client.command("Target.createTarget", timeout: deadline,
+                                                      url: "about:blank", newWindow: true, **Hash(options))
+    @targets.await(response["targetId"], deadline) || raise(Ferrum::NoSuchTargetError)
   end
 end)
 
 Capybara::Cuprite::Driver.prepend(Module.new do
   # A new tab hides the previous tab, and a hidden page does not render
   # Turbo stream responses. Open a window, as Selenium does.
-  def open_new_window
-    target = browser.default_context.create_target(new_window: true)
-    target.maybe_sleep_if_new_window
-    target.page = Capybara::Cuprite::Page.new(target.client, context_id: target.context_id, target_id: target.id)
-    target.page
+  def open_new_window(_kind = :tab)
+    super(:window)
   end
 end)
 
 Capybara::Cuprite::Browser.prepend(Module.new do
-  # Ferrum tracks out-of-process iframes as browser targets. Cuprite exposes all
-  # targets as Capybara window handles, so Chrome's PDF viewer can look like
-  # three newly opened windows even though the application clicked once.
-  def window_handles
-    targets.values.reject(&:iframe?).map(&:id)
-  end
-
   def reset
     super
   rescue Ferrum::TimeoutError, Ferrum::DeadBrowserError, Ferrum::NoSuchTargetError, Ferrum::BrowserError

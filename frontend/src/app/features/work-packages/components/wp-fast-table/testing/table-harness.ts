@@ -112,7 +112,7 @@ import { IntegerDisplayField } from 'core-app/shared/components/fields/display/f
 import { IFieldSchema } from 'core-app/shared/components/fields/field.base';
 import { onDestroySafely } from 'core-app/shared/helpers/angular/owned-ui-cleanup';
 import { internalContextMenuColumn, internalSortColumn } from '../builders/internal-sort-columns';
-import { isNavigableColumn, navigableCellClassName } from '../handlers/state/keyboard/roving-tabindex';
+import { isNavigableColumn, navigableCellClassName, outsideGridAttribute } from '../handlers/state/keyboard/roving-tabindex';
 import { QueryColumn } from 'core-app/features/work-packages/components/wp-query/query-column';
 import { WorkPackageViewSelectionGesturesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-selection-gestures.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
@@ -816,7 +816,7 @@ function fillProductionMarkup(wrapper:HTMLElement, query:QueryResource, configur
   if (configuration.inlineCreateEnabled) {
     wrapper.querySelector('tbody.work-package--results-tbody')!.closest('table')!.insertAdjacentHTML(
       'beforeend',
-      '<tbody wpInlineCreate><tr><td><button type="button" class="Button Button--link Button--medium">Create new work package</button></td></tr></tbody>',
+      `<tbody wpInlineCreate ${outsideGridAttribute}><tr><td><button type="button" class="Button Button--link Button--medium">Create new work package</button></td></tr></tbody>`,
     );
   }
   const augmentedColumns = [
@@ -838,6 +838,7 @@ function inlineCreateBodyOf(dom:ReturnType<typeof buildDom>):HTMLTableSectionEle
 
   const body = document.createElement('tbody');
   body.setAttribute('wpInlineCreate', '');
+  body.setAttribute(outsideGridAttribute, '');
   const totalsBody = table.querySelector(':scope > tbody:has(> tr.wp-table--sums-row)');
   (totalsBody ?? dom.tbody).after(body);
   return body;

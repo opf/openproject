@@ -26,9 +26,9 @@ ko:
     costs:
       widgets:
         actual_costs:
-          chart_label: Actual costs by month chart
+          chart_label: 월별 실제 비용 차트
           chart_month: "%{month}: %{values}"
-          chart_summary: 'Actual costs by month: %{months}.'
+          chart_summary: '월별 실제 비용: %{months}.'
           chart_value: "%{label}: %{value}"
     label_hour: 시간
     label_hours: 시간

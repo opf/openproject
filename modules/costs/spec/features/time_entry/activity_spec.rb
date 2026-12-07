@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -28,6 +30,8 @@
 require "spec_helper"
 
 RSpec.describe "Time entry activity", :js do
+  include_context "with axe on Cuprite"
+
   shared_let(:admin) { create(:admin) }
   let(:project) { create(:project) }
 
@@ -78,6 +82,15 @@ RSpec.describe "Time entry activity", :js do
     within("[data-test-selector='project-time-entry-activity-#{activity.id}']") do
       expect_unchecked_state
     end
+  end
+
+  it "is accessible on the project settings page" do
+    create(:time_entry_activity, name: "Development")
+
+    visit project_settings_time_entry_activities_path(project)
+
+    expect(page).to have_heading "Time tracking activities", level: 3, count: 1
+    expect(page).to be_axe_clean.within(".Box-header")
   end
 
   def expect_checked_state

@@ -27,6 +27,8 @@ You can create many work packages at once by uploading a CSV file. Existing work
 
 To open the import page, go to **Project settings** in your project and select **Work packages importer** in the sidebar.
 
+![Import work packages page in the project settings of OpenProject, with a link to download the template, the requirements for the CSV file, and the upload area](openproject_user_guide_wp_import_page.png)
+
 Start from the template. The **Download the template** link on the import page gives you a CSV file with the exact column headers this project accepts and two example lines. Replace the examples with your own, keep the header line, and save the file as **CSV UTF-8**.
 
 The file must be a UTF-8 or UTF-16 encoded `.csv` file. Comma, semicolon and tab are all accepted as separators, and the separator is detected from the header line, so a file exported by a spreadsheet application in any locale can be uploaded as it is. A value that contains the separator, a line break or a quotation mark has to be quoted, which spreadsheet applications do for you.

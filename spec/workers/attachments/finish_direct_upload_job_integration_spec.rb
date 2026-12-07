@@ -160,6 +160,21 @@ RSpec.describe Attachments::FinishDirectUploadJob, "integration", :with_direct_u
       expect(staged_direct_upload(pending_attachment)).to be_nil
     end
 
+    context "when the attachment is stored remotely" do
+      before do
+        allow(Attachment)
+          .to receive(:pending_direct_upload)
+          .and_return(FogAttachment.where(id: pending_attachment.id))
+      end
+
+      it "keeps the stored file and deletes the staged upload" do
+        Rails.application.executor.wrap { job.perform(pending_attachment.id) }
+
+        expect(FogAttachment.find(pending_attachment.id).file.file).to exist
+        expect(staged_direct_upload(pending_attachment)).to be_nil
+      end
+    end
+
     it "deletes the staged upload only after the transaction is committed" do
       baseline_transactions = ActiveRecord::Base.connection.open_transactions
       transactions_at_deletion = nil

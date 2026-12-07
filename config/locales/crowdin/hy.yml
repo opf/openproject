@@ -956,6 +956,7 @@ hy:
           must_not_point_to_openproject_directory: չպետք է ուղղորդի OpenProject-ի կողմից կառավարվող պահոցի պանակին։
           no_directory: պանակ չէ։
           not_available: SCM մատակարարը հասանելի չէ
+          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
           not_whitelisted: թույլատրված չէ կազմաձևմամբ։
         role:
           attributes:
@@ -1098,6 +1099,8 @@ hy:
               not_a_valid_parent: անվավեր է։
             priority_id:
               only_active_priorities_allowed: պետք է լինի ակտիվ։
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: չի կարող մեծ լինել Աշխատանքից։
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: պետք է դատարկ լինի, երբ Աշխատանքը դատարկ է և Կատարման %-ը 100% է։
@@ -1668,6 +1671,7 @@ hy:
         projects: Նախագծեր
         server_url: Սերվերի URL
       configuration:
+        edit: Edit configuration
         new: Նոր կազմաձևում
         title: Jira-ի կազմաձևում
       connection_check:
@@ -1765,7 +1769,6 @@ hy:
         history: Պատմություն
         import_blocked_error: Jira-ի մեկ այլ ներմուծման գործարկում ընթացքի մեջ է կամ սպասում է վերանայման։ Խնդրում ենք ավարտել կամ հետ շրջել այն՝ նախքան նոր ներմուծում սկսելը։
         index:
-          button_edit_configuration: Խմբագրել կազմաձևումը
           button_import_run: Ներմուծման գործարկում
           description: Դուք կարող եք յուրաքանչյուր ներմուծման գործարկման ընթացքում ներմուծել տվյալների տարբեր հավաքածուներ։ Ներմուծման գործարկումը հնարավոր է հետարկել անմիջապես դրանից հետո՝ վերանայման ռեժիմում, սակայն ոչ վերջնականացումից հետո։
         jobs:
@@ -1791,6 +1794,8 @@ hy:
             title: Create sprints
           JiraCreateUsersJob:
             title: Create users
+          JiraCreateWorkflowTransitionsJob:
+            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
@@ -1820,6 +1825,7 @@ hy:
           JiraRevertImportJob:
             title: Reverting this Jira import run
         project_identifier_taken: Դուք փորձում եք ներմուծել նախագիծ, որի նույնացուցիչն արդեն օգտագործվում է՝ %{taken_identifier}։ Խնդրում ենք թարմացնել նախագծի նույնացուցիչը Jira-ում, ապա սեղմել Կրկին փորձել կոճակը։
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Jira-ի ներմուծման գործարկումը հնարավոր չէ հեռացնել, քանի դեռ այն ընթացքի մեջ է
         side_panel:
           open_history: Բացել գործարկումների պատմությունը
@@ -1846,6 +1852,7 @@ hy:
           reverting: Հետարկվում է
         step_not_available: This action is not available for the current state of the import run.
         title: Ներմուծման գործարկում
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Abort
@@ -1913,6 +1920,7 @@ hy:
               label_import_data: Ներկայումս ներմուծվում է
               label_progress: Ներմուծումն ընթացքի մեջ է...
               label_resolution_statuses_explanation: Additional statuses combining status and resolution (e.g. "Done - Fixed")
+              label_sprint_explanation: Sprints that contain at least one issue
               label_users_import_explanation: Ընտրված նախագծերում ներգրավված օգտատերերը (ներառյալ խմբային անդամակցությունները)
               title: Ներմուծել տվյալները
             fetch_data:
@@ -2057,12 +2065,14 @@ hy:
     labels:
       delete_dialog_component:
         confirmation: I understand that this action is not reversible
-        description_html: This will remove the label <strong>%{name}</strong> from all work packages in all projects.
         heading: Delete this label?
         title: Delete this label?
+        usage_description_html:
+          one: This will remove the label <strong>%{name}</strong> from %{count} work package that currently uses it. Are you sure you want to delete it?
+          other: This will remove the label <strong>%{name}</strong> from %{count} work packages that currently use it. Are you sure you want to delete it?
       dialog_component:
         create_title: Create label
-        rename_title: Rename "%{name}"
+        rename_label_title: Rename label
       index:
         description: All users able to edit work packages can freely tag work packages with either existing labels or create new ones instantly. This includes all labels created by users across all projects.
       row_component:
@@ -2412,6 +2422,7 @@ hy:
       errors:
         connection_failed: The AI service could not be reached.
         context_too_long: The text is too long for the AI model. Shorten it and try again.
+        interrupted: Generating the text was interrupted before it finished.
         not_available: The text assistant is not available.
         rate_limited: The AI service is busy. Try again in a moment.
         timeout: The AI service did not respond in time.
@@ -2597,6 +2608,7 @@ hy:
     public: Հանրային
     reason: Պատճառ
     recipient: Ստացող
+    reporter: Reporter
     required: Պարտադիր
     responsible: Հաշվետու
     role: Դեր
@@ -2940,7 +2952,8 @@ hy:
         remember_items_and_projects: Remember to set values for this custom field, and to make sure it is used in at least one project.
       projects:
         additional_values_disabled_notice: Project admins can no longer add values to this custom field. Existing project-specific values stay available.
-        additional_values_disabled_project_notice: Project admins can no longer add values to this custom field. However, existing project-specific values are still available and can be enabled or disabled.
+        additional_values_disabled_project_notice: Project admins can no longer add values to this custom field. However, existing project-specific values stay available.
+        available_values: Available values
         configure: Configure project-specific values for %{project}
         delete_value_dialog:
           description: This action will irreversibly remove the value from %{project}. Any assigned values will be permanently deleted.
@@ -2971,16 +2984,19 @@ hy:
         quick_filter:
           all: All projects
           with_project_specific_values: With project-specific values
+        required_value_notice: Cannot be disabled because a child project-specific value is enabled
         types_column: Displayed in type
         value_actions: Value actions
         value_dialog:
           edit_title: Edit value
           name: Name
-          name_caption: Only available in %{project}.
+          name_caption_html: Only available in <strong>%{project}</strong>.
           parent: Add to parent
+          short_caption: Optionally pick a shorter name or code for this value.
           title: Add project-specific value
           title_with_parent: Add project-specific value to “%{parent}”
           top_level: Top level
+          weight_caption: Each value has a weight associated with it.
         values_empty_state:
           description: Add values to this custom field to choose which of them are available in this project.
           title: This custom field has no values yet
@@ -3069,16 +3085,17 @@ hy:
       project_admins:
         additional_values_caption: Added values are only available in the project they were created in. You can make them available to all projects later.
         remaining_values_count:
-          one: 1 project-specific value
+          one: "%{count} project-specific value"
           other: "%{count} project-specific values"
         remaining_values_warning:
-          one: 1 project already has %{values}. They remain available in that project but project admins can no longer add new ones unless ‘%{setting}’ is checked.
+          one: "%{count} project already has %{values}. They remain available in that project but project admins can no longer add new ones unless ‘%{setting}’ is checked."
           other: "%{count} projects already have %{values}. They remain available in those projects but project admins can no longer add new ones unless ‘%{setting}’ is checked."
         value_management_caption: Project admins can enable or disable certain values for their project. All global values will be visible to them.
       switch_warning:
         all: All values will be available in all projects.
         allow: No values will be available to any project unless you manually activate them in each project individually.
         block: All values will be available in all projects unless you manually deactivate them in individual projects.
+      value_with_project: "%{value} (%{project})"
     reorder_alphabetical: Վերադասավորել արժեքներն այբբենական կարգով
     reorder_confirmation: Նախազգուշացում՝ հասանելի արժեքների ընթացիկ դասավորությունը, ինչպես նաև բոլոր չպահպանված արժեքները կկորչեն։ Համոզվա՞ծ եք, որ ցանկանում եք շարունակել։
     semantic_keys:
@@ -3413,8 +3430,8 @@ hy:
       capture_external_links:
         description: Կանխեք սոցիալական ինժեներիայի հարձակումները՝ հայտնաբերելով արտաքին հղումները և նախազգուշացնելով դրանց մասին, նախքան օգտատերերն այցելեն դրանք։
       custom_actions:
-        description: Հատուկ գործողությունները մեկ սեղմումով դյուրանցումներ են դեպի նախապես սահմանված գործողությունների խումբ, որոնք Դուք կարող եք հասանելի դարձնել որոշակի աշխատանքային փաթեթներում՝ ըստ կարգավիճակի, դերի, տեսակի կամ նախագծի։
-        title: Հատուկ գործողություններ
+        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
+        title: Automations
       custom_field_hierarchies:
         description: Հիերարխիայի հատուկ դաշտերը թույլ են տալիս կազմակերպել հիերարխիկ կառուցվածքներ աշխատանքային փաթեթներում և նախագծերում՝ օգտագործելով բազմամակարդակ ընտրության ցանկեր։
       customize_life_cycle:
@@ -3950,40 +3967,36 @@ hy:
     blocks:
       community: OpenProject համայնք
       new_features:
-        '17_9':
-          new_features_list:
-            line_0: Create work packages directly in Documents.
-            line_1: Search and filter work packages in Backlogs.
-            line_2: Choose whether to keep descendants when deleting a work package.
-            line_3: Use the MCP Server to track time, search work packages by their display ID, and more (Professional plan).
-            line_4: Enter planned labor in hours, days, weeks, or months.
-            line_5: See the import progress when using the Jira Migrator.
-            line_6: Use Date alerts in the Community Edition.
-          new_features_title: 'The release contains various new features and improvements, such as:
-
-            '
         '18_0':
           new_features_list:
             line_0:
-              description: Use with shared and project-specific workflows and forms
+              description: Customize types with shared or project-specific workflows and forms.
               title: Type variants
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#work-package-types-and-variants-workflows-and-forms
             line_1:
-              description: Sprint reports, including many new charts
-              title: Agile Reporting
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Track sprint progress (Community edition) and gain deeper insights with Created vs. Resolved and Epic progress charts (Professional plan).
+              title: Agile reporting
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#agile-planning-and-reporting
             line_2:
-              description: Summarize text, change formats, base it on templates
-              title: AI Text Actions
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Proofread, rewrite, and structure text directly in OpenProject (Professional plan).
+              title: AI Text Assistant
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
             line_3:
-              description: Create and reuse tags
-              title: Labels
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Organize and find related work packages more easily.
+              title: Work package labels
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#labels-for-work-packages
             line_4:
-              description: Configure or delegate custom fields per project
-              title: Project-specific values
-              url: https://www.openproject.org/docs/release-notes/18-0-0/
+              description: Plan resources across projects and with placeholder users and manage work package allocations and personal day planning (Premium plan).
+              title: Extended resource management
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#resource-management-and-personal-planning
+            line_5:
+              description: Benefit from improved keyboard navigation, screen reader support, and color contrast checking.
+              title: Enhanced accessibility
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#accessibility
+            line_6:
+              description: Connect external AI assistants to OpenProject.
+              title: MCP Server released to Community
+              url: https://www.openproject.org/docs/release-notes/18-0-0/#ai-text-assistant-and-mcp-server
           new_features_title: 'The release contains various new features and improvements, such as:
 
             '
@@ -4259,6 +4272,10 @@ hy:
   label_custom_field_default_type: Դատարկ տեսակ
   label_custom_field_new: Նոր հատուկ դաշտ
   label_custom_field_plural: Հատուկ դաշտեր
+  label_custom_field_values_all: All custom fields
+  label_custom_field_values_customizable: Customizable in this project
+  label_custom_field_values_customized: Customized in this project
+  label_custom_field_values_uniform: Same values in all projects
   label_custom_pdf_export_settings: PDF արտահանման հատուկ կարգավորումներ
   label_custom_style: Ձևավորում
   label_custom_style_description: Ընտրեք, թե ինչպիսի տեսք ունենա OpenProject-ը Ձեզ համար՝ թեմաների միջոցով, ընտրեք հավելվածում օգտագործվող Ձեր կանխադրված գույները և արտահանումների տեսքը։
@@ -4281,6 +4298,7 @@ hy:
   label_delete_project: Ջնջել նախագիծը
   label_delete_user: Ջնջել օգտատիրոջը
   label_deleted: ջնջված
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(ջնջված հատուկ դաշտ)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(ջնջված ընտրանք)"
@@ -6166,9 +6184,18 @@ hy:
         changes_text: 'Starting with version 18.0, custom fields are no longer enabled or disabled for each project. They are part of forms, which types and variants use. The list below shows the custom fields on the work packages of this project, and the variants that include them.
 
           '
+        column_format: Format
         column_name: Custom field
-        column_variants: Variants
+        column_types: Displayed in type
         no_results_title_text: Ներկայումս հասանելի հատուկ դաշտեր չկան։
+        project_specific_values_count:
+          one: "%{count} project-specific value"
+          other: "%{count} project-specific values"
+        search_label: Search custom fields
+        values_description: 'Choose which values of %{custom_field} your team can use in %{project}. Global values are shared with other projects and managed by administrators. Project-specific values are only available in this project.
+
+          '
+        values_filter: Values
       forums:
         no_results_content_text: Ստեղծել նոր ֆորում
         no_results_title_text: Ներկայումս նախագծում ֆորումներ չկան։
@@ -7133,7 +7160,7 @@ hy:
       status_color_text: |
         Սեղմեք՝ այս կարգավիճակի գույնը նշանակելու կամ փոխելու համար։
         Այն ցուցադրվում է կարգավիճակի կոճակում և կարող է օգտագործվել աղյուսակում աշխատանքային փաթեթներն ընդգծելու համար։
-      status_default_text: Նոր աշխատանքային փաթեթներն ըստ կանխադրման սահմանվում են այս տեսակին։ Դրանք չեն կարող լինել միայն ընթերցելի։
+      status_default_text: New work packages are by default set to this status. They cannot be read-only.
       status_excluded_from_totals_text: |-
         Նշեք այս ընտրանքը՝ այս կարգավիճակով աշխատանքային փաթեթները հիերարխիայում Աշխատանք,
         Մնացած աշխատանք և Կատարման % դաշտերի ընդհանուր գումարներից բացառելու համար։
@@ -7440,6 +7467,7 @@ hy:
       placeholder_description: Այս քայլը շուտով հասանելի կլինի։
       progress_label: Քայլ %{number} %{total}-ից
       start:
+        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
         next_heading: What happens next?
         submit: Start
         type:
@@ -7549,6 +7577,7 @@ hy:
         delete_group: Ջնջել բաժինը
         drag_to_activate: Ակտիվացնելու համար քաշեք դաշտերն այստեղից
         drag_to_reorder: Քաշեք՝ վերադասավորելու համար
+        edit_custom_field: Edit custom field
         edit_query: Խմբագրել հարցումը
         empty_group_hint: Քաշեք հատկանիշներն այստեղ
         exclusions:
@@ -8202,6 +8231,10 @@ hy:
       undeletable_descendants_warning_html:
         one: You are not able to delete %{count} descendant because you lack the necessary permissions in %{projects}. It will be preserved but the hierarchical relation will be removed.
         other: You are not able to delete %{count} descendants because you lack the necessary permissions in %{projects}. These will be preserved but any hierarchical relations will be removed.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8415,6 +8448,18 @@ hy:
         '
       no_common_statuses_exists: Բոլոր ընտրված աշխատանքային փաթեթների համար հասանելի կարգավիճակ չկա։ Դրանց կարգավիճակը հնարավոր չէ փոխել։
       unsupported_for_multiple_projects: Զանգվածային տեղափոխումը/պատճենումը չի աջակցվում մի քանի նախագծերի աշխատանքային փաթեթների համար
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Կազմաձևեք աշխատանքային հոսքերը ադմինիստրավորման բաժնում։

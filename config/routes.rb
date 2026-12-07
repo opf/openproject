@@ -89,15 +89,6 @@ Rails.application.routes.draw do
     get "openproject-metadata", to: "openproject_metadata#show"
   end
 
-  # In case assets are actually delivered by a node server (e.g. in test env)
-  # forward requests to the proxy
-  if FrontendAssetHelper.assets_proxied?
-    match "/assets/frontend/*appendix",
-          to: redirect("#{FrontendAssetHelper.cli_proxy}/assets/frontend/%{appendix}", status: 307),
-          format: false,
-          via: :all
-  end
-
   # Shared route concerns
   # TODO: Add description how to configure controller to support shares
   concern :shareable do
@@ -1329,6 +1320,8 @@ Rails.application.routes.draw do
 
     # move bulk of wps
     get "move/new" => "work_packages/moves#new", on: :collection, as: "new_move"
+    get "move/dialog" => "work_packages/moves#move_dialog", on: :collection, as: "move_dialog"
+    post "move/confirm" => "work_packages/moves#confirm_move", on: :collection, as: "confirm_move"
     post "move/refresh_form" => "work_packages/moves#refresh_form", on: :collection, as: "refresh_form_move"
     post "move" => "work_packages/moves#create", on: :collection, as: "move"
     # move individual wp

@@ -47,6 +47,12 @@ module Pages
           "/projects/#{project.identifier}/settings/work_packages/types"
         end
 
+        def filter_by_name(name)
+          label = I18n.t("types.index.filter")
+          click_button(accessible_name: label) unless page.has_field?(label, wait: 0)
+          fill_in label, with: name
+        end
+
         def expect_type_row(variant, variant_name: nil)
           row = find_row(variant)
 
@@ -86,6 +92,15 @@ module Pages
           within(find_row(variant)) { find(".op-border-box-list-header action-menu > button").click }
         end
 
+        def open_variant_menu(variant)
+          within(find_variant_row(variant)) { find("action-menu > button").click }
+        end
+
+        def delete_project_variant(variant)
+          open_variant_menu(variant)
+          click_on I18n.t(:button_delete)
+        end
+
         def choose_switch_target(target)
           wait_for_turbo_stream { within(switch_dialog) { select target, from: "New type or variant" } }
         end
@@ -123,6 +138,10 @@ module Pages
 
         def find_row(variant)
           page.find("[data-test-selector='project-types-row-#{variant.id}']")
+        end
+
+        def find_variant_row(variant)
+          page.find("[data-test-selector='project-types-variant-#{variant.id}']")
         end
       end
     end

@@ -41,7 +41,6 @@ module Import
       I18n.t(:"admin.jira.run.jobs.#{self.class.to_s.demodulize}.title", jira_project_name:)
     end
 
-    # rubocop:disable-next Metrics/AbcSize
     def progress
       jira_import = Import::JiraImport.find(arguments[0])
       cursor = jira_import.get_job_cursor(self)
@@ -88,7 +87,26 @@ module Import
 
       return if current_wp.nil?
 
+      lock_linked_issue_pairs(jira_issue, issue_links)
       issue_links.each { |link| process_link(link, current_wp) }
+    end
+
+    # The jobs of both projects may import a cross-project link at the same time. Sorted to avoid deadlocks.
+    def lock_linked_issue_pairs(jira_issue, issue_links)
+      issue_links
+        .filter_map { |link| linked_issue_id(link) }
+        .map { |linked_issue_id| [jira_issue.origin_id, linked_issue_id].sort }
+        .uniq
+        .sort
+        .each { |issue_pair| lock_issue_pair(issue_pair) }
+    end
+
+    def linked_issue_id(link)
+      link.dig("outwardIssue", "id") || link.dig("inwardIssue", "id")
+    end
+
+    def lock_issue_pair(issue_pair)
+      Relation.with_advisory_lock!("jira_issue_link_#{issue_pair.join('_')}", transaction: true, blocking: true)
     end
 
     def process_link(link, current_wp)
@@ -155,8 +173,12 @@ module Import
     def build_description(jira_link_type, from_wp, to_wp)
       return nil if JIRA_TO_OP_RELATIONS_MAPPING.key?(jira_link_type["name"])
 
-      # Format: "TO-ID is tested by FROM-ID" (using the inward label from Jira)
-      "#{to_wp.formatted_id} #{jira_link_type['inward']} #{from_wp.formatted_id}"
+      outward = "#{from_wp.formatted_id} #{jira_link_type['outward']} #{to_wp.formatted_id}"
+      return outward if jira_link_type["outward"] == jira_link_type["inward"]
+
+      # OpenProject shows the same description on both work packages, so both Jira link labels are kept.
+      inward = "#{to_wp.formatted_id} #{jira_link_type['inward']} #{from_wp.formatted_id}"
+      "#{outward} / #{inward}"
     end
 
     def create_relation(from_wp, to_wp, relation_type:, description:)

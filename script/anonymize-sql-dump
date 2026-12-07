@@ -21,7 +21,7 @@ done
 [ -f "$DUMPFILE" ] || { echo "Dump file $DUMPFILE does not exist"; exit 1; }
 command -v docker >/dev/null || { echo "This script needs docker"; exit 1; }
 
-POSTGRES_IMAGE=pgvector/pgvector:pg17-trixie
+POSTGRES_IMAGE=openproject/postgres:17
 POSTGRES_CONTAINER="anonymize-sql-dump-postgres-$$"
 NETWORK="anonymize-sql-dump-$$"
 
@@ -503,6 +503,7 @@ INSERT INTO table_manifest SELECT unnest(ARRAY[
   'wiki_pages',
   'wiki_redirects',
   'wikis',
+  'work_package_category_journals',
   'work_package_hierarchies',
   'work_package_journals',
   'work_package_semantic_aliases',

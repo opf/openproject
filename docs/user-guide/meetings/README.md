@@ -24,7 +24,7 @@ Meetings in OpenProject allow you to manage and document your project meetings, 
 | [Meeting features](meeting-features/)               | Features that apply to all meetings.                      |
 | [Meetings FAQs](meetings-faq/)                      | Frequently asked questions about meetings in OpenProject. |
 
-### Common tasks
+## Common tasks
 
 | Task | Where to find it |
 | --- | --- |
@@ -65,7 +65,7 @@ Meetings will be grouped based on the meeting start time into the following grou
 
 ![Meetings overview in openproject global modules](openproject_userguide_meetings_overview.png)
 
-![](openproject_userguide_meetings_overview_continued.png)
+![Meetings overview in openproject global modules continued](openproject_userguide_meetings_overview_continued.png)
 
 ### Meetings filters
 

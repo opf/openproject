@@ -379,6 +379,7 @@ RSpec.describe WorkPackages::SetAttributesService,
     end
 
     context "with an invalid value that is not part of the type.statuses for a new work package" do
+      let(:default_status) { create(:default_status) }
       let(:invalid_status) { create(:status) }
       let(:type) { create(:type) }
       let(:call_attributes) { { status: invalid_status, type: } }
@@ -499,6 +500,30 @@ RSpec.describe WorkPackages::SetAttributesService,
     context "when updating author via attributes" do
       let(:call_attributes) { expected_attributes }
       let(:expected_attributes) { { author: other_user } }
+
+      it_behaves_like "service call"
+    end
+  end
+
+  context "for reporter" do
+    let(:work_package) { new_work_package }
+
+    context "with no value passed" do
+      let(:call_attributes) { {} }
+      let(:expected_attributes) { {} }
+
+      it_behaves_like "service call" do
+        it "leaves the reporter empty" do
+          expect(subject.result.reporter).to be_nil
+          expect(subject.result.changed_by_system).not_to have_key("reporter_id")
+        end
+      end
+    end
+
+    context "with a user passed" do
+      let(:reporter) { build_stubbed(:user) }
+      let(:call_attributes) { { reporter: } }
+      let(:expected_attributes) { call_attributes }
 
       it_behaves_like "service call"
     end
