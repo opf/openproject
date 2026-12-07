@@ -4,7 +4,7 @@ get:
   summary: List hourly rates of a principal
   operationId: list_principal_hourly_rates
   tags:
-    - Hourly Rates
+    - Hourly rates
   description: |-
     Lists the hourly rates of the given principal that are visible to the requesting user,
     ordered by `validFrom` descending.
@@ -50,7 +50,7 @@ post:
   summary: Create an hourly rate for a principal
   operationId: create_principal_hourly_rate
   tags:
-    - Hourly Rates
+    - Hourly rates
   description: |-
     Creates an hourly rate for the given principal, taking effect from `validFrom`.
 

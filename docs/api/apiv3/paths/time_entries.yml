@@ -4,7 +4,7 @@ get:
   summary: List time entries
   operationId: list_time_entries
   tags:
-    - Time Entries
+    - Time entries
   description: |-
     Lists time entries. The time entries returned depend on the filters
     provided and also on the permission of the requesting user.
@@ -94,7 +94,7 @@ get:
 post:
   summary: Create time entry
   tags:
-    - Time Entries
+    - Time entries
   description: |-
     Creates a new time entry applying the attributes provided in the body.
     Please note that while there is a fixed set of attributes, custom fields can extend

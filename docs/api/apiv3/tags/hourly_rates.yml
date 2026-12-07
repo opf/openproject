@@ -1,5 +1,5 @@
 ---
-name: Hourly Rates
+name: Hourly rates
 description: |-
   An hourly rate defines what an hour of work by a principal (a user or a placeholder user) costs.
   It applies from its `validFrom` date until a later rate of the same kind takes effect.

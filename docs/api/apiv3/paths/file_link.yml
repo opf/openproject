@@ -4,7 +4,7 @@ get:
   summary: Gets a file link.
   operationId: get_file_link
   tags:
-    - File Links
+    - File links
   description: |-
     Gets a single file link resource of a work package.
   parameters:
@@ -40,7 +40,7 @@ delete:
   summary: Removes a file link.
   operationId: delete_file_link
   tags:
-    - File Links
+    - File links
   description: |-
     Removes a file link on a work package.
 

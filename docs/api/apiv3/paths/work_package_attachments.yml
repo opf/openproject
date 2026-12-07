@@ -35,7 +35,7 @@ get:
         That's why a 404 is returned here, even if a 403 might be more appropriate.*
   tags:
     - Attachments
-    - Work Packages
+    - Work packages
   description: ''
   operationId: list_work_package_attachments
   summary: List attachments by work package
@@ -124,7 +124,7 @@ post:
         * Sending a file that is too large
   tags:
     - Attachments
-    - Work Packages
+    - Work packages
   description: |-
     To add an attachment to a work package, a client needs to issue a request of type `multipart/form-data`
     with exactly two parts.

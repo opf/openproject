@@ -5,7 +5,7 @@ post:
   operationId: prepare_wiki_page_attachment_upload
   tags:
     - Attachments
-    - Wiki Pages
+    - Wiki pages
   description: |-
     Prepares a direct upload of an attachment for the given wiki page, to be performed by the
     client without the file content passing through the OpenProject server. See

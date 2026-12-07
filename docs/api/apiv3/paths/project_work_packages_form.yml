@@ -5,7 +5,7 @@ post:
   deprecated: true
   operationId: validate_project_work_package_create_form
   tags:
-    - Work Packages
+    - Work packages
     - Projects
   description: |-
     This endpoint allows you to validation a new work package creation body in a specific project. It works similarly

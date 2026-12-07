@@ -8,4 +8,4 @@ description: |-
   and to download it directly on the storage.
 
   The properties and links of the resource are documented in the `FileLinkReadModel` and `FileLinkOriginDataModel` schemas.
-name: File Links
+name: File links

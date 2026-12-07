@@ -5,7 +5,7 @@ delete:
   operationId: delete_placeholder_user
   description: Set the specified placeholder user to deleted status.
   tags:
-    - Placeholder Users
+    - Placeholder users
     - Principals
   parameters:
     - description: Placeholder user id
@@ -51,7 +51,7 @@ get:
   operationId: get_placeholder_user
   description: Return the placeholder user resource.
   tags:
-    - Placeholder Users
+    - Placeholder users
     - Principals
   parameters:
     - description: The placeholder user id
@@ -89,7 +89,7 @@ patch:
   summary: Update placeholder user
   operationId: update_placeholder_user
   tags:
-    - Placeholder Users
+    - Placeholder users
     - Principals
   description: |-
     Updates the placeholder user's writable attributes.

@@ -4,7 +4,7 @@ post:
   summary: Form for creating Work Packages in a Workspace
   operationId: validate_workspace_work_package_create_form
   tags:
-    - Work Packages
+    - Work packages
     - Workspaces
   description: |-
     This endpoint allows you to validation a new work package creation body in a specific workspace. It works similarly

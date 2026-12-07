@@ -5,4 +5,4 @@ description: |-
   `manage_placeholder_user` permission.
 
   The properties and links of the resource are documented in the `PlaceholderUserModel` schema.
-name: Placeholder Users
+name: Placeholder users

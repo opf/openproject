@@ -5,7 +5,7 @@ post:
   operationId: prepare_work_package_attachment_upload
   tags:
     - Attachments
-    - Work Packages
+    - Work packages
   description: |-
     Prepares a direct upload of an attachment for the given work package, to be performed by the
     client without the file content passing through the OpenProject server. See
