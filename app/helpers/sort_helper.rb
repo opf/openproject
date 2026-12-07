@@ -305,9 +305,10 @@ module SortHelper
   #
   def sort_header_tag(column, sortable: true, allowed_params: nil, **options)
     header = extract_sort_header_options!(column, options, with_title: sortable)
-    arguments = header_cell_arguments(column, header[:caption], options)
+    arguments = { caption: header[:caption], **options }
 
     if sortable
+      arguments[:order] = order_string(column)
       arguments[:href] = url_for(sort_by_options(column, nil, header[:default_order], allowed_params:, param: header[:param]))
       arguments[:link_arguments] = { rel: "nofollow", target: "_top", title: options[:title], **header.slice(:lang, :data) }
     end
@@ -323,8 +324,8 @@ module SortHelper
   def sort_header_with_action_menu(column, all_columns, filter_column_mapping = {}, allowed_params: nil, **options)
     header = extract_sort_header_options!(column.attribute, options)
 
-    render OpPrimer::TableHeaderCellComponent.new(padded: false,
-                                                  **header_cell_arguments(column.attribute, header[:caption], options)) do
+    render OpPrimer::TableHeaderCellComponent.new(caption: header[:caption], order: order_string(column.attribute),
+                                                  padded: false, **options) do
       action_menu(column, all_columns, header[:caption], header[:default_order], filter_column_mapping,
                   allowed_params:, **header.slice(:param, :lang, :data, :sortable))
     end
@@ -344,10 +345,6 @@ module SortHelper
       data: options.delete(:data) || {},
       sortable: options.delete(:sortable) || false
     }
-  end
-
-  def header_cell_arguments(column, caption, th_options)
-    { caption:, order: order_string(column), **th_options }
   end
 
   def sort_key(key)

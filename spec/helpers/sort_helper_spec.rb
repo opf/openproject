@@ -165,6 +165,16 @@ RSpec.describe SortHelper do
         expect(link).to be_nil
         expect(header.at_css(".table-header-cell--content").text.strip).to eq("Id")
       end
+
+      context "without sort criteria, as in a table that cannot be sorted" do
+        let(:sort_criteria) { nil }
+
+        it "renders the plain header" do
+          expect(header["aria-label"]).to eq("Id")
+          expect(header["aria-sort"]).to be_nil
+          expect(link).to be_nil
+        end
+      end
     end
 
     context "when sorting by the column" do
