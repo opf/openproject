@@ -53,7 +53,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.343.0
+        uses: ruby/setup-ruby@v1.345.0
         with:
           bundler-cache: true
 

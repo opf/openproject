@@ -4142,6 +4142,7 @@ ja:
   label_delete_project: プロジェクトを削除
   label_delete_user: ユーザーを削除
   label_deleted: 削除された
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "（削除されたカスタムフィールド）"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(削除されたオプション)"

@@ -176,7 +176,7 @@ gem "ice_cube", "~> 0.17.0"
 group :production do
   # we use dalli as standard memcache client
   # requires memcached 1.6+
-  gem "dalli", "~> 5.3.2"
+  gem "dalli", "~> 5.4.0"
   gem "redis", "~> 6.0.0"
 end
 
@@ -239,7 +239,6 @@ gem "opentelemetry-instrumentation-action_pack", require: false
 gem "opentelemetry-instrumentation-action_view", require: false
 gem "opentelemetry-instrumentation-active_job", require: false
 gem "opentelemetry-instrumentation-active_record", require: false
-gem "opentelemetry-instrumentation-active_storage", require: false
 gem "opentelemetry-instrumentation-active_support", require: false
 gem "opentelemetry-instrumentation-aws_sdk", require: false
 gem "opentelemetry-instrumentation-dalli", require: false
@@ -310,7 +309,7 @@ group :test do
   gem "capybara", "~> 3.40.0"
   gem "capybara_accessible_selectors", git: "https://github.com/citizensadvice/capybara_accessible_selectors", tag: "v0.16.0"
   gem "capybara-screenshot", "~> 1.0.17"
-  gem "cuprite", "~> 0.20.1"
+  gem "cuprite", "~> 0.21.0"
   gem "rspec-wait"
   gem "selenium-devtools"
   gem "selenium-webdriver", "~> 4.53"

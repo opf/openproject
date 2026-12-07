@@ -186,11 +186,7 @@ export default class InternalCommentController extends BaseController {
   }
 
   private persistInternalState(mode:HTMLElement):void {
-    try {
-      localStorage.setItem(this.storageKey, JSON.stringify(mode.dataset.value));
-    } catch (error) {
-      window.ErrorReporter.captureException(error as Error);
-    }
+    window.OpenProject.guardedLocalStorage(this.storageKey, JSON.stringify(mode.dataset.value));
   }
 
   private rescueInternalState():void {
@@ -202,18 +198,33 @@ export default class InternalCommentController extends BaseController {
   private restoreInternalState():void {
     if (!this.hasModeMenuTarget) return;
 
+    const storedState = window.OpenProject.guardedLocalStorage(this.storageKey);
+    if (typeof storedState !== 'string') return;
+
+    // The state only carries over a single navigation or reload, and a corrupt
+    // value must not be parsed again on every reconnect.
+    this.forgetInternalState();
+
+    const storedMode = this.parseInternalState(storedState);
+    if (storedMode === undefined) return;
+
+    this.selectMode(this.modeItems.find((mode) => mode.dataset.value === storedMode));
+  }
+
+  private forgetInternalState():void {
     try {
-      const storedState = localStorage.getItem(this.storageKey);
-      if (storedState !== null) {
-        const storedMode = JSON.parse(storedState) as unknown;
-        this.selectMode(this.modeItems.find((mode) => mode.dataset.value === storedMode));
-        // Remove the stored state after restoration to ensure the internal comment state
-        // is only persisted temporarily (e.g., across a single navigation or reload).
-        // This prevents stale state from being applied unintentionally in future sessions.
-        localStorage.removeItem(this.storageKey);
-      }
-    } catch (error) {
-      window.ErrorReporter.captureException(error as Error);
+      localStorage.removeItem(this.storageKey);
+    } catch {
+      // Storage is unavailable; nothing to forget.
+    }
+  }
+
+  private parseInternalState(storedState:string):string|undefined {
+    try {
+      const parsed:unknown = JSON.parse(storedState);
+      return typeof parsed === 'string' ? parsed : undefined;
+    } catch {
+      return undefined;
     }
   }
 

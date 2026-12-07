@@ -34,7 +34,7 @@ sv:
         finish_date: Slutdatum
         goal: Sprintmål
         name: Sprintnamn
-        origin: Origin
+        origin: Ursprung
         origin_host: Origin host
         origin_id: Origin ID
         origin_source: Origin source

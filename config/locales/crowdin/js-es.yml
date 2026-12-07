@@ -976,6 +976,8 @@ es:
         addition_label: Añadido a la vista dentro del periodo de comparación
         column_incompatible: Esta columna no muestra los cambios en el modo de Referencia.
         modification_label: Modificado dentro del periodo de comparación
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Eliminado de la vista dentro del periodo de tiempo de comparación
       bulk_actions:
         delete: Eliminación en masa

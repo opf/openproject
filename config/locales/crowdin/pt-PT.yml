@@ -4302,6 +4302,7 @@ pt-PT:
   label_delete_project: Apagar projeto
   label_delete_user: Apagar utilizador
   label_deleted: eliminado
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(campo personalizado apagado)"
   label_deleted_custom_item: "(valor eliminado)"
   label_deleted_custom_option: "(opção eliminada)"

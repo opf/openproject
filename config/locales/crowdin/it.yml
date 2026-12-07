@@ -4300,6 +4300,7 @@ it:
   label_delete_project: Elimina progetto
   label_delete_user: Elimina utente
   label_deleted: cancellato
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(campo personalizzato eliminato)"
   label_deleted_custom_item: "(valore eliminato)"
   label_deleted_custom_option: "(opzione eliminata)"

@@ -4154,6 +4154,7 @@ ko:
   label_delete_project: 프로젝트 삭제
   label_delete_user: 사용자 삭제
   label_deleted: 삭제됨
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(삭제된 사용자 지정 필드)"
   label_deleted_custom_item: "(삭제된 값)"
   label_deleted_custom_option: "(삭제된 옵션)"

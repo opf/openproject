@@ -4300,6 +4300,7 @@ fr:
   label_delete_project: Supprimer le projet
   label_delete_user: Supprimer l'utilisateur
   label_deleted: supprimé
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(champs personnalisés supprimés)"
   label_deleted_custom_item: "(valeur supprimée)"
   label_deleted_custom_option: "(option supprimée)"

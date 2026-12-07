@@ -4948,6 +4948,7 @@ ar:
   label_delete_project: Delete project
   label_delete_user: Delete user
   label_deleted: محذوف
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(حذف حقل مخصص)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(deleted option)"

@@ -4294,6 +4294,7 @@ es:
   label_delete_project: Eliminar proyecto
   label_delete_user: Eliminar usuario
   label_deleted: borrado
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(campo personalizado borrado)"
   label_deleted_custom_item: "(valor eliminado)"
   label_deleted_custom_option: "(opción eliminada)"

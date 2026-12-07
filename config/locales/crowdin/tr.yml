@@ -4308,6 +4308,7 @@ tr:
   label_delete_project: Projeyi sil
   label_delete_user: Kullanıcıyı sil
   label_deleted: silindi
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(özel alan silindi)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(silinen seçenek)"

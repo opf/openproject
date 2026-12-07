@@ -4628,6 +4628,7 @@ uk:
   label_delete_project: Видалити проект
   label_delete_user: Видалити користувача
   label_deleted: 'вилучено '
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(видалено спеціальне поле)"
   label_deleted_custom_item: "(видалене значення)"
   label_deleted_custom_option: "(параметр видалення)"

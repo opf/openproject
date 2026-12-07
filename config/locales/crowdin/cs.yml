@@ -4628,6 +4628,7 @@ cs:
   label_delete_project: Odstranit projekt
   label_delete_user: Odstranit uživatele
   label_deleted: Smazáno
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(odstraněno vlastní pole)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(deleted option)"

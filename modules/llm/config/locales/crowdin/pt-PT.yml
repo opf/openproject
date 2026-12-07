@@ -17,7 +17,7 @@ pt-PT:
         llm_features_enabled: Ativar LLMs para esta instância
       llm_feature_binding:
         feature_key: Funcionalidade
-        model: Modelo
+        llm_model: Model
         semantic_index: Índice semântico
       llm_model:
         admin_context_window: Janela de contexto
@@ -26,6 +26,7 @@ pt-PT:
         capability_structured_output: Saída estruturada
         capability_vision: Visão
         display_name: Nome a apresentar
+        embedding_vector_dimensions: Dimensions
         manual: Introduzido manualmente
         raw_metadata: Metadados
         external: Nome do modelo
@@ -34,7 +35,7 @@ pt-PT:
         description: Descrição
         embedding_vector_dimensions: Dimensões
         llm_feature_bindings: Configuração de funcionalidade
-        model: Modelo
+        llm_model: Model
         state: Estado
         title: Nome a apresentar
     errors:
@@ -70,8 +71,8 @@ pt-PT:
           attributes:
             feature_key:
               not_registered: não pertence a uma funcionalidade de IA conhecida.
-            model_id:
-              not_available: não é oferecido pelo servidor LLM configurado.
+            llm_model_id:
+              not_available: is not offered by the configured LLM server.
             semantic_index:
               not_for_chat_feature: aplica-se apenas a funcionalidades que criam incorporações.
         llm_model:
@@ -79,6 +80,7 @@ pt-PT:
             base:
               configured_from_env: O ambiente configura este modelo como predefinido, por isso não pode ser removido nem renomeado aqui.
               discovered: Só é possível remover modelos introduzidos manualmente. O servidor LLM gere os modelos que comunica.
+              in_use: "%{model} cannot be removed while it is in use: %{uses}."
             external_id:
               conflicting_capabilities: tem afirmações de capacidades guardadas que entram em conflito com as deste modelo.
         semantic_index:
@@ -86,8 +88,8 @@ pt-PT:
             base:
               active: O índice semântico está ativo. Ative primeiro outro índice semântico.
               locked_while_indexing: não pode ser alterado enquanto é indexado.
-            model_id:
-              not_offered: não é um modelo de incorporação oferecido pelo servidor LLM configurado.
+            llm_model_id:
+              not_offered: is not an embedding model offered by the configured LLM server.
   admin:
     semantic_indexes:
       activate:
@@ -225,8 +227,9 @@ pt-PT:
         success: Os modelos predefinidos foram guardados.
       destroy:
         description: O modelo deixará de ser oferecido às funcionalidades de IA.
-        description_bound: Este modelo está a ser utilizado por %{features}. Essas funcionalidades deixarão de funcionar até ser selecionado outro modelo.
         heading: Remover %{model}?
+        in_use: "%{model} cannot be removed while it is in use: %{uses}."
+        in_use_heading: Model in use
         success: "%{model} foi removido."
         title: Remover modelo
       edit:
@@ -235,6 +238,8 @@ pt-PT:
         context_window: Janela de contexto
         context_window_caption: Número de tokens aceites por este modelo. Deixe em branco se não souber.
         context_window_known: Deixe em branco para utilizar %{value}, %{source}.
+        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
+        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
         display_name_caption: Um nome amigável opcional mostrado em vez do ID do modelo.
         external_id_caption: O nome do modelo exatamente como o servidor o espera.
         model_type: Tipo de modelo
@@ -250,6 +255,7 @@ pt-PT:
         blank_description: O servidor não comunicou nenhum modelo. Atualize a lista quando o servidor estiver acessível ou adicione um manualmente.
         blank_title: Nenhum modelo disponível
         context_window: Janela de contexto
+        dimensions: Dimensions
         filter_label: Filtrar modelos
         identifier: Modelo
         kind: Tipo
@@ -270,6 +276,8 @@ pt-PT:
         success: A lista de modelos foi atualizada.
       update:
         success: "%{model} foi atualizado."
+      uses:
+        semantic_index: Semantic index "%{title}"
   attributes:
     semantic_similarity: Semelhança
   label_search_by_meaning: Pesquisar por significado

@@ -42,11 +42,17 @@ class LlmModel < ApplicationRecord
   MAX_EXTERNAL_ID_LENGTH = 512
 
   belongs_to :llm_connection
+  has_many :feature_bindings, class_name: "LlmFeatureBinding", dependent: :restrict_with_error
+  has_many :semantic_indexes, dependent: :restrict_with_error
 
   validates :external_id,
             presence: true,
             length: { maximum: MAX_EXTERNAL_ID_LENGTH },
             uniqueness: { scope: :llm_connection_id }
+
+  validates :embedding_vector_dimensions,
+            numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: WorkPackageEmbedding::DIMENSIONS },
+            allow_nil: true
 
   scope :active, -> { where(active: true) }
   scope :discovered, -> { where(manual: false) }
@@ -56,6 +62,16 @@ class LlmModel < ApplicationRecord
   # display_name is an administrator's; the name the server or the registry
   # reported is metadata, so a refresh updates one and never the other.
   def name = display_name.presence || raw_metadata["name"].presence || external_id
+
+  def in_use? = uses.any?
+
+  def uses
+    indexes = semantic_indexes.pluck(:title).map { |title| I18n.t("admin.llm_models.uses.semantic_index", title:) }
+    features = feature_bindings.map { |binding| binding.feature&.label || binding.feature_key }
+    defaults = connection_defaults.map { |attribute| LlmConnection.human_attribute_name(attribute) }
+
+    indexes + features + defaults
+  end
 
   def connection_defaults
     CONNECTION_DEFAULTS.select { |attribute| llm_connection.public_send(attribute) == id }
@@ -96,6 +112,10 @@ class LlmModel < ApplicationRecord
                         else
                           raw_metadata.merge("admin_context_window" => Integer(value, exception: false) || value)
                         end
+  end
+
+  def dimensions(verdict = verdict_for(:embeddings))
+    embedding_vector_dimensions || verdict&.dimensions
   end
 
   # Capability assertions are stored as verdicts, not columns. These virtual

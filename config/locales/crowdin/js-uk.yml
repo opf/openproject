@@ -996,6 +996,8 @@ uk:
         addition_label: Додано до подання з періодом для порівняння
         column_incompatible: Цей стовпець не відображає зміни в режимі перегляду вихідного рівня.
         modification_label: Змінено в межах періоду для порівняння
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Вилучено з подання з періодом для порівняння
       bulk_actions:
         delete: Масове видалення
