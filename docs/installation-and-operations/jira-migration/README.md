@@ -41,7 +41,7 @@ The Jira Migrator is currently in beta and supports the following data:
 - Issue links (blocks, relates to, duplicates, etc.)
 - Logged work (worklogs) as time entries
 - A subset of custom fields (see [Custom fields migration](./custom-fields/))
-- Involved users and groups
+- Involved users and groups (see [Users, groups, roles and permissions](./users-groups-permissions/))
 - Statuses
 - Types
 
