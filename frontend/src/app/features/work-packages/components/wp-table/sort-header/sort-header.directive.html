@@ -1,4 +1,4 @@
-<div class="table-header-cell">
+<div class="table-header-cell" [class.table-header-cell_no-padding]="displayMenu() && columnType() !== 'sort'">
   @switch (columnType()) {
     @case ('sort') {
       <span class="draggable-table--sort-header"></span>
@@ -16,7 +16,7 @@
               <button opActionMenuTrigger
                 type="button"
                 tabindex="-1"
-                class="wp-table--column-menu-button"
+                class="wp-table--column-menu-button table-header-cell--action"
                 opTooltip
                 [label]="columnName()"
                 [description]="headerColumn().name === columnName() ? undefined : headerColumn().name"
@@ -30,7 +30,7 @@
               <button opActionMenuTrigger
                 type="button"
                 tabindex="-1"
-                class="wp-table--column-menu-button"
+                class="wp-table--column-menu-button table-header-cell--action"
                 [attr.lang]="locale()"
                 [attr.aria-label]="headerColumn().name">
                 @if (showHierarchyGlyph()) {

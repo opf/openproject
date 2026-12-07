@@ -1,23 +1,35 @@
+.table-header-cell,
+.table-header-cell--action
+  block-size: var(--generic-table--header-height)
+  padding-block: 0
+  padding-inline: 6px 12px
+
 .table-header-cell
   display: block
   line-height: var(--generic-table--header-height)
-  height: var(--generic-table--header-height)
-  padding-inline: 6px 12px
-
-  &:hover
-    background: var(--bgColor-muted)
-
-  &_no-highlighting:hover
-    background: initial
 
   &_no-padding
     padding: 0
+
+.table-header-cell--action
+  display: flex
+  flex: 1 1 auto
+  align-items: center
+  inline-size: 100%
+  min-inline-size: 0
+  border-radius: 0
+
+a.table-header-cell:hover,
+.table-header-cell--action:hover
+  background: var(--bgColor-muted)
 
 .table-header-cell--content
   @include text-shortener
 
   display: flex
+  align-items: center
   inline-size: 100%
+  block-size: 100%
   min-inline-size: 40px
   max-inline-size: 300px
 

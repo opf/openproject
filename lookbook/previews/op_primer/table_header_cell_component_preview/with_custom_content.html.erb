@@ -3,18 +3,16 @@
     <table class="generic-table">
       <thead>
         <tr>
-          <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Favorite", icon_only: true) do %>
-            <%= render Primer::Beta::Octicon.new(icon: "star-fill", color: :subtle, "aria-label": "Favorite") %>
-          <% end %>
-          <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Name", order: :desc) do %>
-            <%= render Primer::Alpha::ActionMenu.new(menu_id: "sort-header-preview-menu") do |menu| %>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: "Name", order: :desc, padded: false) do %>
+            <%= render Primer::Alpha::ActionMenu.new(menu_id: "sort-header-preview-menu", display: :flex, flex: 1) do |menu| %>
               <% menu.with_show_button(
                    scheme: :link,
                    color: :default,
                    text_transform: :uppercase,
                    underline: false,
                    display: :inline_flex,
-                   classes: "generic-table--action-menu-button"
+                   align_content: :start,
+                   classes: "generic-table--action-menu-button table-header-cell--action"
                  ) do |button| %>
                 <% button.with_trailing_action_icon(icon: :"triangle-down") %>
                 Name
@@ -27,7 +25,6 @@
       </thead>
       <tbody>
         <tr>
-          <td>★</td>
           <td>Name value</td>
         </tr>
       </tbody>
