@@ -771,3 +771,44 @@ describe('OpActionMenuComponent with a tooltip on its trigger', () => {
     await waitFor(() => expect(tooltip().matches(':popover-open')).toBe(true));
   });
 });
+
+@Component({
+  imports: [OpActionMenuComponent, OpActionMenuTriggerDirective],
+  template: `
+    <div style="display: flex; justify-content: flex-end; width: 400px">
+      <op-action-menu [items]="items" label="Column menu" align="end">
+        <button opActionMenuTrigger>Status</button>
+      </op-action-menu>
+    </div>
+  `,
+})
+class EndAlignedHostComponent {
+  readonly items:OpContextMenuItem[] = [
+    { linkText: 'Sort', onClick: () => true },
+    { linkText: 'Insert a column to the left of this one', onClick: () => true },
+  ];
+}
+
+describe('OpActionMenuComponent positioning', () => {
+  let fixture:ComponentFixture<EndAlignedHostComponent>;
+
+  const trigger = () => screen.getByRole('button', { name: 'Status' });
+  const menu = () => screen.getByRole('menu', { name: 'Column menu', hidden: true });
+  const overlay = () => menu().closest<HTMLElement>('anchored-position')!;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [EndAlignedHostComponent] }).compileComponents();
+    fixture = TestBed.createComponent(EndAlignedHostComponent);
+    await fixture.whenStable();
+  });
+
+  it('opens flush with its trigger when last placed close to the viewport edge', async () => {
+    overlay().style.left = '300px';
+
+    fireEvent.click(trigger());
+    await waitFor(() => expect(menu()).toContainElement(document.activeElement as HTMLElement));
+    await settlePopover();
+
+    expect(Math.round(overlay().getBoundingClientRect().right)).toBe(Math.round(trigger().getBoundingClientRect().right));
+  });
+});
