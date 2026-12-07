@@ -72,7 +72,7 @@ ca:
             feature_key:
               not_registered: no pertany a cap funcionalitat d'IA coneguda.
             llm_model_id:
-              not_available: is not offered by the configured LLM server.
+              not_available: no l'ofereix el servidor LLM configurat.
             semantic_index:
               not_for_chat_feature: només s'aplica a les funcionalitats que creen incrustacions.
         llm_model:
@@ -80,7 +80,7 @@ ca:
             base:
               configured_from_env: L'entorn configura aquest model com a model per defecte, de manera que no es pot eliminar ni canviar-ne el nom aquí.
               discovered: Només es poden eliminar els models introduïts manualment. El servidor LLM gestiona els models que comunica.
-              in_use: "%{model} cannot be removed while it is in use: %{uses}."
+              in_use: 'No es pot eliminar %{model} mentre es fa servir: %{uses}.'
             external_id:
               conflicting_capabilities: té desades declaracions de capacitats que entren en conflicte amb les d'aquest model.
         semantic_index:
@@ -89,7 +89,7 @@ ca:
               active: L'índex semàntic està actiu. Primer activeu un altre índex semàntic.
               locked_while_indexing: no es pot canviar mentre s'està indexant.
             llm_model_id:
-              not_offered: is not an embedding model offered by the configured LLM server.
+              not_offered: no és un model d'incrustació que ofereixi el servidor LLM configurat.
   admin:
     semantic_indexes:
       activate:
@@ -228,8 +228,8 @@ ca:
       destroy:
         description: El model deixarà d'oferir-se a les funcionalitats d'IA.
         heading: Voleu eliminar %{model}?
-        in_use: "%{model} cannot be removed while it is in use: %{uses}."
-        in_use_heading: Model in use
+        in_use: 'No es pot eliminar %{model} mentre es fa servir: %{uses}.'
+        in_use_heading: Model en ús
         success: S'ha eliminat %{model}.
         title: Elimina el model
       edit:
@@ -238,8 +238,8 @@ ca:
         context_window: Finestra de context
         context_window_caption: Quants tokens accepta aquest model. Deixeu-ho en blanc si no ho sabeu.
         context_window_known: Deixeu-ho en blanc per fer servir %{value}, %{source}.
-        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
-        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
+        dimensions_caption: Quants nombres té cada vector. Deixeu-ho en blanc si no ho sabeu.
+        dimensions_known: Deixeu-ho en blanc per fer servir %{value}, el valor mesurat en comprovar les capacitats del model.
         display_name_caption: Un nom descriptiu opcional que es mostra en lloc de l'ID del model.
         external_id_caption: El nom del model exactament com l'espera el servidor.
         model_type: Tipus de model
@@ -277,7 +277,7 @@ ca:
       update:
         success: S'ha actualitzat %{model}.
       uses:
-        semantic_index: Semantic index "%{title}"
+        semantic_index: Índex semàntic «%{title}»
   attributes:
     semantic_similarity: Similitud
   label_search_by_meaning: Cerca per significat

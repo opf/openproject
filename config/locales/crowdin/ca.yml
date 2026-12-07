@@ -1100,7 +1100,7 @@ ca:
             priority_id:
               only_active_priorities_allowed: ha de ser activa.
             project_id:
-              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
+              descendants_would_cross_projects: 'no es pot canviar: un o més descendents quedarien en un projecte diferent del del seu pare, cosa que no es permet mentre les relacions de paquets de treball entre projectes estiguin desactivades.'
             remaining_hours:
               cant_exceed_work: no pot ser superior a Treball.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: ha d'estar en blanc quan Treball està en blanc i % completat és 100%.
@@ -1671,7 +1671,7 @@ ca:
         projects: Projectes
         server_url: URL del servidor
       configuration:
-        edit: Edit configuration
+        edit: Edita la configuració
         new: Configuració nova
         title: Configuració de Jira
       connection_check:
@@ -1795,7 +1795,7 @@ ca:
           JiraCreateUsersJob:
             title: Crea usuaris
           JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
+            title: Crea les transicions del flux de treball de «JiraMember»
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Baixa els fitxers adjunts dels paquets de treball de «%{jira_project_name}»
           JiraFetchCustomFieldJob:
@@ -1825,7 +1825,7 @@ ca:
           JiraRevertImportJob:
             title: S'està revertint aquesta execució de la importació de Jira
         project_identifier_taken: 'Esteu intentant importar un projecte amb un identificador que ja s''utilitza: %{taken_identifier}. Actualitzeu l''identificador del projecte a Jira i feu clic a «Torna-ho a provar».'
-        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
+        project_variants_not_allowed: El tipus «%{type}» no permet variants específiques del projecte. Permeteu-les a la configuració del tipus i torneu a provar la importació.
         remove_error: No es pot eliminar una execució d'importació de Jira mentre s'està executant
         side_panel:
           open_history: Obre l'historial d'execucions
@@ -1852,7 +1852,7 @@ ca:
           reverting: S'està revertint
         step_not_available: Aquesta acció no està disponible en l'estat actual de l'execució de la importació.
         title: Execució d'importació
-        type_variant_description: Imported from Jira project %{project_name}
+        type_variant_description: Importat del projecte de Jira %{project_name}
         wizard:
           application_trace: Traça de l'aplicació
           button_abort: Interromp
@@ -2424,7 +2424,7 @@ ca:
       errors:
         connection_failed: No s'ha pogut connectar amb el servei d'IA.
         context_too_long: El text és massa llarg per al model d'IA. Escurceu-lo i torneu-ho a provar.
-        interrupted: Generating the text was interrupted before it finished.
+        interrupted: La generació del text s'ha interromput abans d'acabar.
         not_available: L'assistent de text no està disponible.
         rate_limited: El servei d'IA està ocupat. Torneu-ho a provar d'aquí a un moment.
         timeout: El servei d'IA no ha respost a temps.
@@ -4298,7 +4298,7 @@ ca:
   label_delete_project: Eliminar projecte
   label_delete_user: Eliminar usuari
   label_deleted: suprimit
-  label_deleted_category: "(deleted category)"
+  label_deleted_category: "(categoria suprimida)"
   label_deleted_custom_field: "(camp personalitzat suprimit)"
   label_deleted_custom_item: "(valor suprimit)"
   label_deleted_custom_option: "(opció eliminada)"
@@ -8224,8 +8224,8 @@ ca:
         other: No podeu suprimir %{count} descendents perquè no teniu els permisos necessaris a %{projects}. Es conservaran, però s'eliminaran totes les relacions jeràrquiques.
     bulk_move_dialog:
       descendants_choice:
-        heading: The selected work packages have descendants. Do you want to move them as well?
-        self_only_label: Move just the selected work packages
+        heading: Els paquets de treball seleccionats tenen descendents. Voleu moure'ls també?
+        self_only_label: Mou només els paquets de treball seleccionats
     datepicker_modal:
       banner:
         description:
@@ -8441,16 +8441,16 @@ ca:
       unsupported_for_multiple_projects: Moure o copiar en massa no està soportat per paquets de treball de múltiples projectes
     move_dialog:
       descendants_choice:
-        heading: This work package has descendants. Do you want to move them as well?
-        self_only_label: Move just this work package
+        heading: Aquest paquet de treball té descendents. Voleu moure'ls també?
+        self_only_label: Mou només aquest paquet de treball
     move_dialog_shared:
       descendants_choice:
-        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
-        title: Move all descendants too?
-        with_descendants_caption: Child work packages will also be moved to the new project.
-        with_descendants_label: Include all descendants
-      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
-      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
+        self_only_caption: Els paquets de treball fills es quedaran al projecte actual, però aquest continuarà sent-ne el pare.
+        title: Voleu moure també tots els descendents?
+        with_descendants_caption: Els paquets de treball fills també es mouran al projecte nou.
+        with_descendants_label: Inclou tots els descendents
+      permission_banner: Només es mouran els paquets de treball que tingueu permís per editar. La resta es quedaran al projecte actual.
+      same_project_required_notice: Les relacions de paquets de treball entre projectes estan desactivades, de manera que també es mouran tots els descendents. El moviment fallarà si no teniu permís per moure'ls tots.
     sharing:
       missing_workflow_warning:
         link_message: Configura els fluxos de treball a l'administració.
