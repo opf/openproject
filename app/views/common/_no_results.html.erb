@@ -30,7 +30,9 @@ See COPYRIGHT and LICENSE files for more details.
     blankslate.with_visual_icon(icon: :info)
     blankslate.with_heading(tag: title_tag).with_content(title_text)
     if action_text.present? && action_url.present?
-      blankslate.with_primary_action(href: url_for(action_url)).with_content(action_text)
+      blankslate.with_description do
+        render(Primer::Beta::Link.new(href: url_for(action_url))) { action_text }
+      end
     end
   end
 %>

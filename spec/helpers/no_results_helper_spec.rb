@@ -53,13 +53,14 @@ RSpec.describe NoResultsHelper do
       expect(helper.no_results_box).to have_css 'svg.octicon-info[aria-hidden="true"]'
     end
 
-    it "contains the title and content link" do
+    it "renders the action as a regular link" do
       no_results_box = helper.no_results_box(action_url: root_path,
                                              display_action: true)
 
       expect(no_results_box).to have_text "Nothing here!"
       expect(no_results_box).to have_link "Add some foo", href: "/"
-      expect(no_results_box).to have_css ".blankslate-action" do |action|
+      expect(no_results_box).to have_css "a.Link", text: "Add some foo"
+      expect(no_results_box).to have_css "h3 + p.blankslate-description" do |action|
         expect(action).to have_link "Add some foo", href: "/"
       end
     end
@@ -68,14 +69,14 @@ RSpec.describe NoResultsHelper do
       no_results_box = helper.no_results_box(action_url: root_path, display_action: false)
 
       expect(no_results_box).to have_no_link "Add some foo"
-      expect(no_results_box).to have_no_css ".blankslate-action"
+      expect(no_results_box).to have_no_css "p"
     end
 
     it "omits the action without a URL" do
       no_results_box = helper.no_results_box(display_action: true)
 
       expect(no_results_box).to have_no_link "Add some foo"
-      expect(no_results_box).to have_no_css ".blankslate-action"
+      expect(no_results_box).to have_no_css "p"
     end
 
     it "supports Rails URL options for the action" do
@@ -90,7 +91,7 @@ RSpec.describe NoResultsHelper do
                                              display_action: true,
                                              custom_action_text: "")
 
-      expect(no_results_box).to have_no_css ".blankslate-action"
+      expect(no_results_box).to have_no_css "p"
     end
 
     it "contains title and content_link with custom text" do

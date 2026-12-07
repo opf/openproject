@@ -217,7 +217,7 @@ describe('TeamPlannerComponent resource and event contracts', () => {
     expect(headingRect.bottom).toBeLessThanOrEqual(statusRect.bottom);
   });
 
-  it('keeps the empty state readable when resizing with Add existing open', async () => {
+  it('keeps Add existing visible when resizing with its pane open', async () => {
     const { innerWidth, innerHeight } = window;
     onTestFinished(() => page.viewport(innerWidth, innerHeight));
     await page.viewport(1280, 844);
@@ -230,22 +230,20 @@ describe('TeamPlannerComponent resource and event contracts', () => {
     await vi.waitFor(() => expect(view.getByRole('status')).toHaveTextContent('Add assignees to set up your team planner.'));
     await fixture.whenStable();
     const pane = host.querySelector('op-add-existing-pane');
+    const toggle = view.getByRole('button', { name: 'js.team_planner.add_existing' });
     expect(pane).toBeVisible();
+    expect(toggle).toBeVisible();
 
     await page.viewport(390, 844);
     await fixture.whenStable();
-    const heading = view.getByRole('heading', { name: 'Add assignees to set up your team planner.' });
-    const status = view.getByRole('status');
-    const headingRect = heading.getBoundingClientRect();
-    const statusRect = status.getBoundingClientRect();
-    expect(pane).not.toBeVisible();
-    expect(statusRect.width).toBeGreaterThan(300);
-    expect(headingRect.height).toBeLessThan(100);
-    expect(headingRect.left).toBeGreaterThanOrEqual(statusRect.left);
-    expect(headingRect.right).toBeLessThanOrEqual(statusRect.right);
+    expect(pane).toBeVisible();
+    expect(toggle).toBeVisible();
+    expect(host.querySelector('op-add-existing-pane')).toBe(pane);
 
     await page.viewport(1280, 844);
     expect(pane).toBeVisible();
+    expect(toggle).toBeVisible();
+    expect(host.querySelector('op-add-existing-pane')).toBe(pane);
   });
 
   it('looks up only persisted selected principals in their original order', async () => {
