@@ -1168,6 +1168,56 @@ RSpec.describe WorkPackage do
                        expect_new_journal: false
     end
 
+    context "on changes caused by a child within aggregation time after a journal caused by a child" do
+      shared_let(:child) { create(:work_package) }
+      shared_let(:journable) do
+        create(:work_package,
+               subject: "Initial subject",
+               journals: {
+                 10.minutes.ago => { user: },
+                 4.minutes.ago => { user:, cause: Journal::CausedByWorkPackageChildChange.new(child).to_hash }
+               })
+      end
+
+      before do
+        journable.subject = "Changed subject"
+      end
+
+      context "when caused by the same child" do
+        before do
+          journable.journal_cause = Journal::CausedByWorkPackageChildChange.new(child)
+        end
+
+        it "aggregates into the preceding journal and keeps the cause" do
+          expect { journable.save! }
+            .not_to change { journable.journals.reload.count }
+
+          expect(journable.last_journal.cause)
+            .to eq("type" => "work_package_children_changed_times", "work_package_id" => child.id)
+          expect(journable.last_journal.details["subject"])
+            .to eq(["Initial subject", "Changed subject"])
+        end
+      end
+
+      context "when caused by a different child" do
+        shared_let(:other_child) { create(:work_package) }
+
+        before do
+          journable.journal_cause = Journal::CausedByWorkPackageChildChange.new(other_child)
+        end
+
+        it "creates a new journal and keeps the cause of the preceding one" do
+          expect { journable.save! }
+            .to change { journable.journals.reload.count }.by(1)
+
+          expect(journable.journals[-2].cause)
+            .to eq("type" => "work_package_children_changed_times", "work_package_id" => child.id)
+          expect(journable.last_journal.cause)
+            .to eq("type" => "work_package_children_changed_times", "work_package_id" => other_child.id)
+        end
+      end
+    end
+
     context "on changes without a cause within aggregation time after a journal with a cause" do
       shared_let(:journable) do
         create(:work_package,
