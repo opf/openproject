@@ -28,6 +28,8 @@
 #++
 
 class Queries::Projects::Filters::ParentFilter < Queries::Projects::Filters::Base
+  include Queries::Filters::Shared::ProjectIds
+
   def type
     :list_optional
   end
@@ -38,5 +40,11 @@ class Queries::Projects::Filters::ParentFilter < Queries::Projects::Filters::Bas
 
   def allowed_values
     @allowed_values ||= ::Project.visible.pluck(:id).map { |id| [id, id.to_s] }
+  end
+
+  private
+
+  def type_strategy
+    @type_strategy ||= ::Queries::Filters::Strategies::StrictProjectListOptional.new(self)
   end
 end

@@ -120,6 +120,82 @@ RSpec.describe "API v3 Project resource index", content_type: :json do
     it_behaves_like "API V3 collection response", 1, 1, "Project" do
       let(:elements) { [project] }
     end
+
+    context "with the project identifier in a different case" do
+      let(:filters) do
+        [{ ancestor: { operator: "=", values: [parent_project.identifier.upcase] } }]
+      end
+
+      it_behaves_like "API V3 collection response", 1, 1, "Project" do
+        let(:elements) { [project] }
+      end
+    end
+
+    context "with an identifier and an id" do
+      let(:filters) do
+        [{ ancestor: { operator: "=", values: [parent_project.identifier, project.id.to_s] } }]
+      end
+
+      it_behaves_like "API V3 collection response", 1, 1, "Project" do
+        let(:elements) { [project] }
+      end
+    end
+
+    context "with the identifier of a project the user cannot see" do
+      let(:filters) do
+        [{ ancestor: { operator: "=", values: [other_project.identifier] } }]
+      end
+
+      it_behaves_like "API V3 collection response", 0, 0, "Project"
+    end
+  end
+
+  context "when filtering for project by parent" do
+    let(:projects) { [project, other_project, parent_project] }
+
+    let(:filters) do
+      [{ parent_id: { operator: "=", values: [parent_project.identifier.upcase] } }]
+    end
+
+    it_behaves_like "API V3 collection response", 1, 1, "Project" do
+      let(:elements) { [project] }
+    end
+
+    context "with an identifier and an id" do
+      let(:filters) do
+        [{ parent_id: { operator: "=", values: [parent_project.identifier, project.id.to_s] } }]
+      end
+
+      it_behaves_like "API V3 collection response", 1, 1, "Project" do
+        let(:elements) { [project] }
+      end
+    end
+
+    context "with the identifier of a project the user cannot see" do
+      let(:filters) do
+        [{ parent_id: { operator: "=", values: [other_project.identifier] } }]
+      end
+
+      it "rejects the filter" do
+        expect(last_response).to have_http_status(:bad_request)
+        expect(last_response.body)
+          .to be_json_eql("urn:openproject-org:api:v3:errors:InvalidQuery".to_json)
+          .at_path("errorIdentifier")
+      end
+    end
+
+    context "with the id of a project the user cannot see" do
+      let(:filters) do
+        [{ parent_id: { operator: "=", values: [other_project.id.to_s] } }]
+      end
+
+      it "rejects the filter" do
+        expect(last_response).to have_http_status(:bad_request)
+        expect(last_response.body)
+          .to be_json_eql("urn:openproject-org:api:v3:errors:InvalidQuery".to_json)
+          .at_path("errorIdentifier")
+      end
+    end
   end
 
   context "with filtering by capability action" do
