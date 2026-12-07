@@ -159,6 +159,32 @@ RSpec.describe Exports::PDF::Components::Gantt::GanttTextColumnLayout do
       end
     end
 
+    context "with fixed-width columns" do
+      let(:subject_text) { "A very long subject " * 20 }
+      let(:layout_options) { { max_area_ratio: 0.5 } }
+      let(:fixed_columns) { layout.columns.reject { |column| column.column.name == :subject } }
+      let(:fixed_width) { fixed_columns.sum(&:natural_width) }
+      let(:page_width) { (fixed_width + text_area) / 0.5 }
+
+      context "when the text columns fit at their minimum width" do
+        let(:text_area) { min_width + 10 }
+
+        it "keeps the fixed-width columns at their natural width and trims only the text columns", :aggregate_failures do
+          expect(fixed_columns.map(&:width)).to eq(fixed_columns.map(&:natural_width))
+          expect(width_of(:subject)).to be_within(0.001).of(text_area)
+        end
+      end
+
+      context "when the text columns do not fit at their minimum width" do
+        let(:text_area) { min_width - 10 }
+
+        it "trims the fixed-width columns as well", :aggregate_failures do
+          expect(layout.total_width).to be <= fixed_width + text_area + 0.001
+          expect(fixed_columns.sum(&:width)).to be < fixed_width
+        end
+      end
+    end
+
     context "with a ratio larger than the page minus one date column" do
       let(:layout_options) { { max_area_ratio: 1.0 } }
       let(:subject_text) { "A very long subject " * 20 }

@@ -38,7 +38,7 @@ module Exports::PDF::Components::Gantt
     HEADER_FONT_SIZE = 9
     STRETCHABLE_KINDS = %i[subject simple_text].freeze
 
-    LayoutColumn = Struct.new(:column, :caption, :kind, :width, :left) do
+    LayoutColumn = Struct.new(:column, :caption, :kind, :width, :left, :natural_width) do
       def right = left + width
     end
 
@@ -56,15 +56,19 @@ module Exports::PDF::Components::Gantt
     end
 
     def measure(work_packages)
-      @natural_widths = columns.map { |column| natural_width(column, work_packages) }
+      columns.each { |column| column.natural_width = natural_width(column, work_packages) }
       self
     end
 
-    # Columns keep their natural width when all fit; otherwise only the widest columns are
-    # trimmed, all to the same width, so the text area fits into its share of the page.
+    # Columns keep their natural width when all fit; otherwise only the widest trimmable columns
+    # are trimmed, all to the same width, so the text area fits into its share of the page.
     def fit(page_width, date_column_width)
-      level = trim_level(max_area(page_width, date_column_width))
-      columns.zip(@natural_widths).each { |column, width| column.width = [width, level].min }
+      max_area = max_area(page_width, date_column_width)
+      trimmable = trimmable_columns(max_area)
+      level = trim_level(max_area, trimmable)
+      columns.each do |column|
+        column.width = trimmable.include?(column) ? [column.natural_width, level].min : column.natural_width
+      end
       update_lefts
     end
 
@@ -116,10 +120,18 @@ module Exports::PDF::Components::Gantt
       [page_width * @max_area_ratio, page_width - date_column_width].min
     end
 
-    # The width all wider columns are trimmed to, so the sum of widths fits into max_area
-    def trim_level(max_area)
-      remaining = max_area
-      sorted_widths = @natural_widths.sort
+    # Fixed-width values would wrap when trimmed, so they are only trimmed
+    # if the text columns cannot fit at their minimum width
+    def trimmable_columns(max_area)
+      text_columns, fixed_columns = columns.partition { |column| column.kind != :fixed }
+      text_area = max_area - fixed_columns.sum(&:natural_width)
+      text_area < text_columns.size * MIN_COLUMN_WIDTH ? columns : text_columns
+    end
+
+    # The width all wider trimmable columns are trimmed to, so the sum of widths fits into max_area
+    def trim_level(max_area, trimmable)
+      remaining = max_area - (columns - trimmable).sum(&:natural_width)
+      sorted_widths = trimmable.map(&:natural_width).sort
       sorted_widths.each_with_index do |width, index|
         wider_count = sorted_widths.size - index
         return [remaining / wider_count, MIN_COLUMN_WIDTH].max if width * wider_count > remaining
