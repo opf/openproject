@@ -153,7 +153,8 @@ RSpec.describe Projects::CopyService, "with project-specific custom field values
     context "with a view filtering on the option" do
       subject(:service_call) do
         described_class.new(source:, user: admin)
-                       .call(target_project_params: { name: "Copy", identifier: attributes_for(:project)[:identifier] }, only: %w[queries])
+                       .call(target_project_params: { name: "Copy", identifier: attributes_for(:project)[:identifier] },
+                             only: %w[queries])
       end
 
       before do
@@ -236,7 +237,8 @@ RSpec.describe Projects::CopyService, "with project-specific custom field values
     context "with a view filtering on the items" do
       subject(:service_call) do
         described_class.new(source:, user: admin)
-                       .call(target_project_params: { name: "Copy", identifier: attributes_for(:project)[:identifier] }, only: %w[queries])
+                       .call(target_project_params: { name: "Copy", identifier: attributes_for(:project)[:identifier] },
+                             only: %w[queries])
       end
 
       before do
