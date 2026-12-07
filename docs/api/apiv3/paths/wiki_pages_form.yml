@@ -1,0 +1,10 @@
+# /api/v3/wiki_pages/form
+---
+post:
+  summary: Create wiki page form
+  operationId: validate_wiki_page_create_form
+  tags:
+  - Wiki Pages
+  responses:
+    '200':
+      description: OK

@@ -1,0 +1,63 @@
+# frozen_string_literal: true
+
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
+class WikiPages::DeleteService < BaseServices::Delete
+  def call(todo: nil, reassign_to_id: nil)
+    @todo = todo.presence || (model.descendants.none? ? "nullify" : nil)
+    @reassign_to = model.wiki.pages.find_by(id: reassign_to_id)
+
+    super()
+  end
+
+  private
+
+  attr_reader :todo, :reassign_to
+
+  def contract_options
+    super.merge(todo:, reassign_to:)
+  end
+
+  def persist(service_result)
+    process_descendants
+    super
+  end
+
+  def process_descendants
+    return if model.descendants.none?
+
+    case todo
+    when "nullify"
+      # acts_as_tree nullifies parent_id on children when the page is destroyed.
+    when "destroy"
+      model.descendants.each(&:destroy)
+    when "reassign"
+      model.children.each { |child| child.update_attribute(:parent, reassign_to) }
+    end
+  end
+end
