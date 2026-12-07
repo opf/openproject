@@ -8,7 +8,7 @@ get:
 
     A branch is list of all ancestors, starting with the root item and finishing with the item itself.
   tags:
-    - Custom Fields
+    - Custom fields
   parameters:
     - name: id
       description: The custom field item's unique identifier

@@ -4,7 +4,7 @@ get:
   summary: Lists all non working days
   operationId: list_non_working_days
   tags:
-    - Work Schedule
+    - Work schedule
   description: |-
     Lists all one-time non working days, such as holidays.
     It does not lists the non working weekdays, such as each Saturday, Sunday.

@@ -291,4 +291,4 @@ description: |-
   puts "The work package matches the query filters at the baseline time." if baseline_attributes.dig("_meta", "matchesFilters")
   puts "The work package matches the query filters at the current time." if work_package.dig("_meta", "matchesFilters")
   ```
-name: Baseline Comparisons
+name: Baseline comparisons
