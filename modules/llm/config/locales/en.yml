@@ -28,6 +28,7 @@ en:
         semantic_index: "Semantic Index"
       llm_model:
         admin_context_window: "Context window"
+        capability_custom_dimensions: "Custom dimensions"
         capability_function_calling: "Tool calling"
         capability_reasoning: "Reasoning"
         capability_structured_output: "Structured output"
@@ -284,6 +285,7 @@ en:
         context_window: "Context window"
         context_window_caption: "How many tokens this model accepts. Leave blank if you do not know."
         context_window_known: "Leave blank to use %{value}, %{source}."
+        custom_dimensions_caption: "Whether features can request vectors with custom dimensions."
         dimensions_caption: "How many numbers each vector has. Leave blank if you do not know."
         dimensions_known: "Leave blank to use %{value}, measured when the model's capabilities were checked."
         display_name_caption: "An optional friendly name shown instead of the model id."
