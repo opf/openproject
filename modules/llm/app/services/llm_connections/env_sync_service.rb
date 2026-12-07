@@ -28,18 +28,10 @@
 #++
 
 module LlmConnections
-  # Stores a provider holding the environment's configuration, reusing one with the
-  # same values or creating one, and sets the default models it names.
-  #
-  # Uses EnvironmentUpdateContract, which lifts the "configured from environment
-  # is read-only" guard. It and InferenceProviders::EnvironmentCreateContract,
-  # crucially, do not probe the LLM server: the container running the seed may
-  # well start before the server does.
+  # Applies the LLM settings from the environment. Finds the provider that has
+  # the environment's URL, key and headers, or creates it, and sets the default
+  # models the environment names.
   class EnvSyncService
-    # A JSON string from the environment variable, since nested variable names
-    # cannot spell a header name such as api-version, or a Hash from
-    # configuration.yml. Anything that is not an object is passed on unparsed
-    # for LlmConnection's validation to refuse.
     def self.custom_headers(value)
       return {} if value.nil? || value == ""
       return value unless value.is_a?(String)
@@ -92,16 +84,12 @@ module LlmConnections
         .call(**provider_settings)
     end
 
-    # The fetch queued on creation can have given up on a server that was not up
-    # yet. A list that exists is only refreshed by hand.
     def reuse(provider)
       ::Llm::SyncModelsJob.perform_later(provider.id) if provider.last_synced_at.nil?
 
       ServiceResult.success(result: provider)
     end
 
-    # The headers are compared here because +where+ takes a hash value for a table
-    # reference. The format is no part of it, since no variable sets one.
     def stored_provider
       InferenceProvider
         .where(provider_settings.slice(:base_url, :api_key))
@@ -120,8 +108,6 @@ module LlmConnections
       }
     end
 
-    # Unlike the provider's values, the features switch has its own variable, so
-    # an absent key leaves it as it is.
     def llm_features_enabled
       return Setting.llm_features_enabled? unless config.key?(:enabled)
 
@@ -140,10 +126,6 @@ module LlmConnections
       @env_provisioned_at ||= Time.current
     end
 
-    # The environment names a model, and on a fresh installation nothing has
-    # asked the server for a catalogue yet, so the row it must reference is
-    # entered here the way an administrator would enter it by hand. A row the
-    # server reported is claimed the same way.
     def default_model_references(provider)
       { default_chat_model_id: model_row_id(provider, config[:default_chat_model]),
         default_embedding_model_id: model_row_id(provider, config[:default_embedding_model]) }

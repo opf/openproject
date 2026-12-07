@@ -134,7 +134,7 @@ class InferenceProvider < ApplicationRecord
     health_reports.order(created_at: :asc).last
   end
 
-  # Feeds the downloadable health report. Deliberately excludes api_key *and*
+  # Feeds the downloadable health report. Excludes api_key and
   # custom_headers: a gateway header routinely carries a second credential, as
   # can the userinfo or query string of base_url.
   def non_confidential_configuration

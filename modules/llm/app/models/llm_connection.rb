@@ -79,7 +79,7 @@ class LlmConnection < ApplicationRecord
     # Whether LLM-backed features may run right now. This is the predicate
     # sibling features gate on; see #77783.
     #
-    # Deliberately does not ask whether a provider was ever reached: one
+    # Does not ask whether a provider was ever reached: one
     # provisioned from the environment is never probed, and must still count.
     def available?
       OpenProject::FeatureDecisions.llm_connection_active? &&

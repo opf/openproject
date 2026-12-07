@@ -31,7 +31,7 @@ module InferenceProviders
   # Validations that hold for every write, including provisioning from the
   # environment.
   #
-  # The server probe must NOT move here: a validates line cannot be un-declared
+  # The server probe must not move here: a validates line cannot be un-declared
   # by a subclass, and an outbound request during seeding would fail the boot of
   # a container whose LLM server has not started yet.
   class BaseContract < ::ModelContract

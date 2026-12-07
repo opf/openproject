@@ -28,10 +28,6 @@
 #++
 
 module LlmConnections
-  # Lists the models the remote server reported, read from the cached catalogue.
-  #
-  # Rendering never issues an HTTP request: the catalogue is refreshed explicitly
-  # through the "Refresh models" action.
   class ModelsTableComponent < OpPrimer::BorderBoxTableComponent
     columns :identifier, :kind, :context_window, :dimensions, :source
 
@@ -39,8 +35,6 @@ module LlmConnections
 
     mobile_columns :identifier
 
-    # The provider is passed in rather than derived from the first row: with a
-    # paginated, filtered list a page can legitimately be empty.
     def initialize(provider:, **)
       super(**)
       @provider = provider
@@ -59,7 +53,6 @@ module LlmConnections
 
     def mobile_title = I18n.t("admin.llm_connections.tabs.models")
 
-    # The row class is otherwise derived by convention as LlmConnections::RowComponent.
     def row_class = ModelsRowComponent
 
     def headers
@@ -72,15 +65,12 @@ module LlmConnections
       ]
     end
 
-    # Built once for the whole table so each row does not query for its own
-    # verdict. Rows reach this through their +table+ accessor.
     def embeddings_verdicts
       @embeddings_verdicts ||= provider.capability_verdicts.for_capability(:embeddings).index_by(&:model_id)
     end
 
     def blank_title = I18n.t("admin.llm_models.index.blank_title")
 
-    # A fetch that failed and one still running look the same from here.
     def blank_description
       I18n.t("admin.llm_models.index.blank_description#{'_unfetched' if provider.last_synced_at.nil?}")
     end
