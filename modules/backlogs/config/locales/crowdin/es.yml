@@ -238,7 +238,7 @@ es:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              description: El gráfico de trabajo pendiente aparecerá aquí una vez que el sprint contenga paquetes de trabajo abiertos con tiempo estimado.
               heading: No hay trabajo para mostrar
             no_story_points:
               description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
@@ -247,7 +247,7 @@ es:
               description: El gráfico de burndown aparecerá aquí después de que comience el sprint.
               heading: No hay trabajo para mostrar
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
+              description: El gráfico de trabajo pendiente aparecerá aquí después de que comience el sprint, una vez que el sprint contenga paquetes de trabajo abiertos con tiempo estimado.
               heading: No work to display
             not_started_without_story_points:
               description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
@@ -267,7 +267,7 @@ es:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              description: El gráfico de avance aparecerá aquí una vez que el sprint contenga paquetes de trabajo con tiempo estimado.
               heading: No hay trabajo para mostrar
             no_story_points:
               description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
@@ -276,7 +276,7 @@ es:
               description: El gráfico de burnup aparecerá aquí después de que comience el sprint.
               heading: No hay trabajo para mostrar
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
+              description: El gráfico de avance aparecerá aquí después de que comience el sprint, una vez que el sprint contenga paquetes de trabajo con tiempo estimado.
               heading: No work to display
             not_started_without_story_points:
               description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
@@ -547,8 +547,8 @@ es:
             caption: Las tarjetas y los gráficos mostrarán los puntos de historia.
             label: Puntos de historia
           time:
-            caption: The cards and charts will display estimated time.
-            label: Estimated time
+            caption: Las tarjetas y los gráficos mostrarán el tiempo estimado.
+            label: Tiempo estimado
       backlog_sharing:
         options:
           no_sharing:

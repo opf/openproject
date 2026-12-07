@@ -53,6 +53,7 @@ extend-ignore-re = [
   "[\\w./-]+\\.(png|jpe?g|gif|webp)", # image file names; renames are follow-ups
   "GssapiSSLonly", # Apache directive
   "eazyBI", # product name
+  "ITZBund", # German federal IT service provider
   "\\(BA\\)", # Business Analyst
   "icon-correct-high-postioning-rules", # Sass mixin; follow-up
   "cachable-apiv3-(resource|collection)", # file names; follow-up

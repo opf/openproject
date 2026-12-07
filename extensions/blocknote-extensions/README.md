@@ -15,7 +15,8 @@ This repo is split into two parts:
 
 | OpenProject version | BlockNote extensions version |
 |---|---|
-| 18.0 | 0.3.4 |
+| 18.1 | 0.3.6 |
+| 18.0 | 0.3.5 |
 | 17.9 | 0.3.1 |
 | 17.8 | 0.2.3 | 
 
@@ -180,6 +181,24 @@ npm i ./openproject-blocknote-extensions-<VERSION>.tgz
 ```
 
 This should make sure that the package is available for OpenProject even if running on a container.
+
+## Tests
+
+```sh
+npm test                      # unit and browser tests
+npm run test:browser:chromium # all browser tests in Chromium
+npm run test:browser:webkit   # browser tests tagged `webkit` in WebKit (Safari's engine)
+```
+
+Browser tests run in Chromium. To also run a test in WebKit, e.g. for a bug that only affects
+Safari, tag it:
+
+```ts
+it('outlines the chip', { tags: ['webkit'] }, async () => { /* ... */ });
+```
+
+A tag on a `describe` applies to all tests in it. WebKit is installed with
+`npx playwright install webkit`.
 
 ### Changelog
 

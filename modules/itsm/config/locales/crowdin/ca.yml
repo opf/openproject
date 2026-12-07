@@ -115,15 +115,37 @@ ca:
         received: hem rebut la vostra sol·licitud «%{subject}» i l'hem registrada amb el número %{id}.
         reply: Per afegir informació a la vostra sol·licitud, responeu a aquest correu electrònic.
     project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: 'L''adreça de correu electrònic d''aquesta bústia s''utilitzarà per establir la capçalera `reply_to` dels correus electrònics sortints.
+
+            '
+          incoming_email: Correu entrant
+          incoming_email_description: 'Configureu una bústia IMAP com a correu entrant. Tingueu en compte que OpenProject deixa a la safata d''entrada els correus electrònics que no es poden processar i que els administradors del projecte són els responsables de processar els que hi quedin.
+
+            '
+        outgoing_mail_configuration_form_component:
+          outgoing_email: Correu sortint
+          outgoing_email_description: Configureu les dades d'un servidor SMTP per al correu sortint.
+          sender_email_caption: 'L''adreça de correu electrònic d''aquesta bústia es mostrarà com a adreça del remitent dels correus electrònics sortints.
+
+            '
+      helpdesk_component:
+        helpdesk_disabled: 'La funcionalitat de servei d''assistència està desactivada per a tota la instància. Poseu-vos en contacte amb l''administrador del sistema.
+
+          '
+        mail_server_configuration_missing: 'La configuració dels servidors de correu IMAP i SMTP és incompleta o no existeix. Poseu-vos en contacte amb l''administrador del sistema.
+
+          '
+        mailbox_configuration: Configuració de la bústia
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
-      mailbox_configuration: Mailbox configuration
+        description: Configureu una bústia IMAP per als correus electrònics entrants.
+        edit: Edita la configuració del correu entrant
+        title: Correu entrant
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
+        description: Configureu una bústia SMTP per als correus electrònics sortints.
+        edit: Edita la configuració del correu sortint
+        title: Correu sortint
   label_email_without_subject: "(sense assumpte)"
   label_helpdesk: Servei d'assistència
   label_helpdesk_role: Servei d'assistència

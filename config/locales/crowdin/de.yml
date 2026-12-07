@@ -1671,6 +1671,7 @@ de:
         projects: Projekte
         server_url: Server-URL
       configuration:
+        edit: Edit configuration
         new: Neue Konfiguration
         title: Jira-Konfiguration
       connection_check:
@@ -1768,7 +1769,6 @@ de:
         history: Historie
         import_blocked_error: Ein anderer Jira-Importlauf wird gerade durchgeführt oder wartet auf die Überprüfung. Bitte schließen Sie ihn ab oder machen Sie ihn rückgängig, bevor Sie einen neuen Import starten.
         index:
-          button_edit_configuration: Konfiguration bearbeiten
           button_import_run: Importlauf
           description: Sie können bei jedem Importlauf verschiedene Datensätze importieren. Es ist möglich, einen Importlauf unmittelbar danach rückgängig zu machen, aber nicht nach dem Abschluss-Schritt.
         jobs:
@@ -1825,6 +1825,7 @@ de:
           JiraRevertImportJob:
             title: Import wird rückgängig gemacht
         project_identifier_taken: 'Sie versuchen ein Projekt mit einem bereits verwendeten Identifikator zu importieren: %{taken_identifier}. Bitte aktualisieren Sie die Projektkennung in Jira und klicken Sie dann auf Wiederholen.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Ein Jira-Import kann nicht entfernt werden während er läuft
         side_panel:
           open_history: Importverlauf öffnen
@@ -1851,6 +1852,7 @@ de:
           reverting: Rückgängig machen
         step_not_available: Diese Aktion ist für den aktuellen Status des Importvorgangs nicht verfügbar.
         title: Importlauf
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Anwendungsablauf
           button_abort: Abbrechen
@@ -4298,6 +4300,7 @@ de:
   label_delete_project: Projekt löschen
   label_delete_user: Benutzer löschen
   label_deleted: gelöscht
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(gelöschtes benutzerdefiniertes Feld)"
   label_deleted_custom_item: "(gelöschter Wert)"
   label_deleted_custom_option: "(gelöschte Option)"
@@ -5165,7 +5168,7 @@ de:
     title: Passwortänderung nicht möglich
   mail_subject_account_activation_request: Antrag auf %{value} Kontoaktivierung
   mail_subject_backup_ready: Ihr Backup steht bereit
-  mail_subject_backup_token_reset: Backup-Token zurücksetzen
+  mail_subject_backup_token_reset: Backup-Token zurückgesetzt
   mail_subject_incoming_email_error: Eine E-Mail, die Sie an OpenProject gesendet haben, konnte nicht verarbeitet werden
   mail_subject_lost_password: Ihr %{value} Kennwort
   mail_subject_register: Ihre %{value} Kontoaktivierung

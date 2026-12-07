@@ -969,6 +969,8 @@ ja:
         addition_label: 比較期間内に表示するように追加しました
         column_incompatible: この列はベースラインモードの変更を表示しません。
         modification_label: 比較期間内に変更されました
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: 比較期間内にビューから削除されました
       bulk_actions:
         delete: 一括削除

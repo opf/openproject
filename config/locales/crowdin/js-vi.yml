@@ -969,6 +969,8 @@ vi:
         addition_label: Thêm vào chế độ xem trong khoảng thời gian so sánh
         column_incompatible: Cột này không hiển thị các thay đổi trong chế độ Đường cơ sở.
         modification_label: Được sửa đổi trong khoảng thời gian so sánh
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Đã bị xóa khỏi chế độ xem trong khoảng thời gian so sánh
       bulk_actions:
         delete: Xoá hàng loạt

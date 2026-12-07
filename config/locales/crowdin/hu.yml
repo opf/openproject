@@ -1705,6 +1705,7 @@ hu:
         projects: Projektek
         server_url: Server URL
       configuration:
+        edit: Edit configuration
         new: New configuration
         title: Jira configuration
       connection_check:
@@ -1802,7 +1803,6 @@ hu:
         history: Előzmények
         import_blocked_error: Another Jira import run is currently in progress or awaiting review. Please complete or revert it before starting a new import.
         index:
-          button_edit_configuration: Konfiguráció szerkesztése
           button_import_run: Importálás futtatása
           description: Minden importálási művelet során különböző adatkészleteket importálhat. Az importálási műveletet közvetlenül azután visszavonhatja az ellenőrzési módban, de a véglegesítés után már nem.
         jobs:
@@ -1859,6 +1859,7 @@ hu:
           JiraRevertImportJob:
             title: Reverting this Jira import run
         project_identifier_taken: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please update the project identifier in Jira then click on Retry.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: A Jira import run cannot be removed while it is running
         side_panel:
           open_history: Open the run history
@@ -1885,6 +1886,7 @@ hu:
           reverting: Reverting
         step_not_available: This action is not available for the current state of the import run.
         title: Importálás futtatása
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Abort
@@ -4356,6 +4358,7 @@ hu:
   label_delete_project: Projekt törlése
   label_delete_user: Felhasználó törlése
   label_deleted: Törölve
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(egyéni mező törölve)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(opció törlése)"

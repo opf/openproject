@@ -978,6 +978,8 @@ fa:
         addition_label: در بازه زمانی مقایسه به نما اضافه شده
         column_incompatible: این ستون تغییرات را در حالت خط مبنا نشان نمی‌دهد.
         modification_label: تغییرکرده در بازه زمانی مقایسه
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: در بازه زمانی مقایسه از نما حذف شده
       bulk_actions:
         delete: حذف گروهی

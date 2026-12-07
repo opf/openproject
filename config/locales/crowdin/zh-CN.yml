@@ -1561,6 +1561,7 @@ zh-CN:
         projects: 项目
         server_url: 服务器 URL
       configuration:
+        edit: Edit configuration
         new: 新配置
         title: Jira 配置
       connection_check:
@@ -1658,7 +1659,6 @@ zh-CN:
         history: 历史记录
         import_blocked_error: 另一个 Jira 导入运行当前正在执行或等待审核。请先完成或撤消当前运行，然后再开始新的导入。
         index:
-          button_edit_configuration: 编辑配置
           button_import_run: 导入运行
           description: 每次导入运行都可以导入不同的数据集。可以在审核模式后立即撤消导入运行，但不能在完成后撤消。
         jobs:
@@ -1715,6 +1715,7 @@ zh-CN:
           JiraRevertImportJob:
             title: 正在撤消此次 Jira 导入运行
         project_identifier_taken: 您尝试导入的项目所使用的标识符 %{taken_identifier} 已经用过。请在 Jira 中更新项目标识符，然后点击“重试”。
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: 无法移除正在运行的 Jira 导入运行
         side_panel:
           open_history: 打开运行历史记录
@@ -1741,6 +1742,7 @@ zh-CN:
           reverting: 正在撤消
         step_not_available: 此操作对导入运行的当前状态不可用。
         title: 导入运行
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: 应用程序跟踪
           button_abort: 中止
@@ -4143,6 +4145,7 @@ zh-CN:
   label_delete_project: 删除项目
   label_delete_user: 删除用户
   label_deleted: 已删除
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "（删除自定义字段）"
   label_deleted_custom_item: "（已删除的值）"
   label_deleted_custom_option: "（删除的选项）"

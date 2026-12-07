@@ -189,7 +189,7 @@ describe('SearchDropdown', () => {
     await expect.element(page.getByText('Error. Unable to load content.')).toBeVisible();
   });
 
-  it('keeps the keyboard on the last shown result when the search returns more', async () => {
+  it('keeps the keyboard on the last result when arrowing down past it', async () => {
     const onSelect = vi.fn();
     worker.use(
       http.get(WORK_PACKAGES_ENDPOINT, () =>
@@ -206,18 +206,8 @@ describe('SearchDropdown', () => {
     await userEvent.keyboard('{Enter}');
 
     expect(onSelect).toHaveBeenCalledExactlyOnceWith(
-      expect.objectContaining({ subject: 'Scrollable result 5' })
+      expect.objectContaining({ subject: `Scrollable result ${manyWorkPackages.length}` })
     );
-  });
-
-  it('limits results to 5 items maximum', async () => {
-    render(searchDropdown());
-
-    await userEvent.type(page.getByRole('searchbox'), 'any');
-    await expect.element(page.getByText('Fix login bug')).toBeVisible();
-
-    const items = page.getByTestId('dropdown-item');
-    expect((await items.all()).length).toBeLessThanOrEqual(5);
   });
 
   describe('offering to create a work package', () => {

@@ -2111,6 +2111,7 @@ ar:
         projects: Projects
         server_url: Server URL
       configuration:
+        edit: Edit configuration
         new: New configuration
         title: Jira configuration
       connection_check:
@@ -2208,7 +2209,6 @@ ar:
         history: History
         import_blocked_error: Another Jira import run is currently in progress or awaiting review. Please complete or revert it before starting a new import.
         index:
-          button_edit_configuration: Edit configuration
           button_import_run: Import run
           description: You can import different sets of data with each import run. It is possible to undo an import run immediately after in review mode but not after finalizing.
         jobs:
@@ -2265,6 +2265,7 @@ ar:
           JiraRevertImportJob:
             title: Reverting this Jira import run
         project_identifier_taken: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please update the project identifier in Jira then click on Retry.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: A Jira import run cannot be removed while it is running
         side_panel:
           open_history: Open the run history
@@ -2291,6 +2292,7 @@ ar:
           reverting: Reverting
         step_not_available: This action is not available for the current state of the import run.
         title: Import run
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Abort
@@ -4946,6 +4948,7 @@ ar:
   label_delete_project: Delete project
   label_delete_user: Delete user
   label_deleted: محذوف
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(حذف حقل مخصص)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(deleted option)"

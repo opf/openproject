@@ -11,7 +11,7 @@
               test_selector: "op-admin-oauth--built-in-applications"
             )
           ) do |list|
-            list.with_header(title: t("oauth.header.builtin_applications"))
+            list.with_header(title: t("oauth.header.builtin_applications"), title_tag: :h3)
 
             @built_in_applications.each do |application|
               list.with_item { render(OAuth::Applications::ApplicationRowComponent.new(application:)) }
@@ -30,7 +30,7 @@
             mb: 4
           )
         ) do |list|
-          list.with_header(title: t("oauth.header.other_applications"))
+          list.with_header(title: t("oauth.header.other_applications"), title_tag: :h3)
 
           @other_applications.each do |application|
             list.with_item { render(OAuth::Applications::ApplicationRowComponent.new(application:)) }

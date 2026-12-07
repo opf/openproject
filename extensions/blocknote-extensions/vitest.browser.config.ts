@@ -43,9 +43,13 @@ export default defineConfig({
       enabled: true,
       provider: playwright(),
       headless: true,
-      instances: [{ browser: 'chromium' }],
+      instances: [
+        { browser: 'chromium', name: 'chromium' },
+        { browser: 'webkit', name: 'webkit' },
+      ],
       locators: { exact: false },
     },
     include: ['test/**/*.browser.test.tsx'],
+    tags: [{ name: 'webkit', description: 'Also runs in WebKit (Safari\'s engine)' }],
   },
 });

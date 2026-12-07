@@ -978,6 +978,8 @@ ca:
         addition_label: Afegit a la vista en el període de temps de la comparació
         column_incompatible: Aquesta columna no mostra els canvis en el mode de línia de base.
         modification_label: Modificat dins del període de temps de la comparació
+        previous_date_tooltip: 'Data anterior: %{date}'
+        previous_dates_tooltip: 'Dates anteriors: %{start_date} - %{finish_date}'
         removal_label: Eliminat de la vista en el període de temps de la comparació
       bulk_actions:
         delete: Eliminació massiva
