@@ -4039,7 +4039,7 @@ en:
         Work values of child work packages are ignored.
       total_percent_complete_mode_changed_to_work_weighted_average: >-
         Child work packages without Work are ignored.
-      type_changed: "because the type changed from %{old_type} to %{new_type}"
+      type_changed: "to the default status of type %{type}"
       unaccessable_work_package_changed: by changes to a related work package
       work_package_children_changed_times: by changes to child %{link}
       work_package_children_changed_values: by changing values within child work package %{link}

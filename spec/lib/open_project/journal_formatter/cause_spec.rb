@@ -524,21 +524,20 @@ RSpec.describe OpenProject::JournalFormatter::Cause do
     end
 
     it do
-      expect(cause).to render_html_variant("<strong>Status updated</strong> " \
-                                           "because the type changed from Task to Milestone")
+      expect(cause).to render_html_variant("<strong>Status updated</strong> to the default status of type Milestone")
     end
 
     it do
-      expect(cause).to render_raw_variant("Status updated because the type changed from Task to Milestone")
+      expect(cause).to render_raw_variant("Status updated to the default status of type Milestone")
     end
 
-    context "when a type has been deleted" do
+    context "when the type has been deleted" do
       before do
-        cause["old_type_id"] = 0
+        cause["new_type_id"] = 0
       end
 
       it do
-        expect(cause).to render_raw_variant("Status updated because the type changed from (deleted type) to Milestone")
+        expect(cause).to render_raw_variant("Status updated to the default status of type (deleted type)")
       end
     end
 

@@ -188,9 +188,7 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
   end
 
   def type_changed_message
-    I18n.t("journals.cause_descriptions.type_changed",
-           old_type: type_name(cause["old_type_id"]),
-           new_type: type_name(cause["new_type_id"]))
+    I18n.t("journals.cause_descriptions.type_changed", type: type_name(cause["new_type_id"]))
   end
 
   def type_name(id)
