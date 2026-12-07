@@ -258,7 +258,7 @@ export class DraggableAutocompleteComponent implements OnInit, AfterViewInit {
   }
 
   private get remainingSlots():number {
-    if (typeof this.maxItems !== 'number') {
+    if (this.maxItems === null) {
       return Infinity;
     }
 
