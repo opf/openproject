@@ -54,7 +54,7 @@ module CustomFields
       return [] unless model.is_a?(ProjectCustomField)
 
       project_ids_with_values = model.custom_values.where.not(value: [nil, ""]).pluck(:customized_id)
-      project_ids_with_comments = model.comments.where.not(text: [nil, ""]).pluck(:customized_id)
+      project_ids_with_comments = model.comments.where.not(text: "").pluck(:customized_id)
 
       project_ids_with_values | project_ids_with_comments
     end
