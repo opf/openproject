@@ -69,6 +69,7 @@ class Sprint < ApplicationRecord
   validates :finish_date,
             comparison: { greater_than_or_equal_to: :start_date },
             if: :date_range_set?
+  validates :started_at, presence: true, if: :completed?
 
   validate :validate_only_one_active_sprint, if: -> { active? && !allow_multiple_active_sprints? }
 

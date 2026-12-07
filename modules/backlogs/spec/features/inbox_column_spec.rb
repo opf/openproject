@@ -286,7 +286,7 @@ RSpec.describe "Inbox column in sprint planning view", :js do
             select sprint.name, from: "list_id"
 
             # Before saving the selection, simulate that another user completed the sprint
-            sprint.update!(completed_at: Time.zone.now)
+            sprint.update!(started_at: 1.hour.ago, completed_at: Time.zone.now)
 
             click_button "Move"
           end

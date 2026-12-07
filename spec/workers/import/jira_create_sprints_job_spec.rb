@@ -215,6 +215,40 @@ RSpec.describe Import::JiraCreateSprintsJob do
       expect(Rails.logger).to have_received(:warn).with(a_string_including('"closed" is imported as active'))
     end
 
+    it "imports a closed sprint without activation time as started at its start" do
+      stage_issue(demo, 1)
+      stage_sprint(1, state: "closed", startDate: "2026-11-02T09:00:00.000Z", endDate: "2026-11-16T17:00:00.000Z",
+                      completeDate: "2026-11-16T12:34:56.789Z")
+
+      perform
+
+      expect(created_sprint(1)).to have_attributes(status: "completed",
+                                                   started_at: Time.zone.parse("2026-11-02T09:00:00.000Z"),
+                                                   completed_at: Time.zone.parse("2026-11-16T12:34:56.789Z"))
+    end
+
+    it "imports a closed sprint without activation time and start as started at its completion" do
+      stage_issue(demo, 1)
+      stage_sprint(1, state: "closed", completeDate: "2026-11-16T12:34:56.789Z")
+
+      perform
+
+      expect(created_sprint(1)).to have_attributes(status: "completed",
+                                                   started_at: Time.zone.parse("2026-11-16T12:34:56.789Z"),
+                                                   completed_at: Time.zone.parse("2026-11-16T12:34:56.789Z"))
+    end
+
+    it "imports a closed sprint without dates with its timestamps" do
+      stage_issue(demo, 1)
+      stage_sprint(1, state: "closed", activatedDate: "2026-11-02T12:34:56.789Z", completeDate: "2026-11-16T12:34:56.789Z")
+
+      perform
+
+      expect(created_sprint(1)).to have_attributes(status: "completed", start_date: nil, finish_date: nil,
+                                                   started_at: Time.zone.parse("2026-11-02T12:34:56.789Z"),
+                                                   completed_at: Time.zone.parse("2026-11-16T12:34:56.789Z"))
+    end
+
     it "does not warn about sprints whose Jira state matches" do
       allow(Rails.logger).to receive(:warn)
       stage_issue(demo, 1, 2, 3)
