@@ -38,6 +38,8 @@ module ITSM
 
       def icon = :"op-mail-sent"
 
+      def confirmation_description = I18n.t("itsm.reply_channel.confirmation_description")
+
       def available?(work_package:, user:)
         ReplyAvailability.new(work_package:, user:).available?
       end

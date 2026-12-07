@@ -148,6 +148,9 @@ en:
         edit: Edit outgoing mail configuration
         title: Outgoing email
     reply_channel:
+      confirmation_description: >-
+        Your comment will be visible to anyone who can access this work package
+        and will be emailed to the requester and the recipients. Are you sure you want to do this?
       delivered_label: Sent to the recipients by email
       label: Reply to recipients
   label_email_without_subject: "(no subject)"

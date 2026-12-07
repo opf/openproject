@@ -36,7 +36,7 @@ module WorkPackages
         include OpTurbo::Streamable
         include WorkPackages::ActivitiesTab::StimulusControllers
 
-        Mode = Data.define(:key, :label, :icon, :highlight_class, :internal)
+        Mode = Data.define(:key, :label, :icon, :highlight_class, :internal, :confirmation_description)
 
         def initialize(work_package:, filter:, last_server_timestamp:, journal: nil, form_hidden_initially: true)
           super
@@ -83,7 +83,8 @@ module WorkPackages
             label: t("activities.work_packages.activity_tab.public_comment"),
             icon: :comment,
             highlight_class: nil,
-            internal: false
+            internal: false,
+            confirmation_description: nil
           )
         end
 
@@ -93,7 +94,8 @@ module WorkPackages
             label: t("activities.work_packages.activity_tab.internal_comment"),
             icon: :lock,
             highlight_class: nil,
-            internal: true
+            internal: true,
+            confirmation_description: nil
           )
         end
 
@@ -104,7 +106,8 @@ module WorkPackages
               label: channel.label,
               icon: channel.icon,
               highlight_class: "work-packages-activities-tab-journals-new-component--journal-notes-body__delivered-comment",
-              internal: false
+              internal: false,
+              confirmation_description: channel.confirmation_description
             )
           end
         end
@@ -121,6 +124,7 @@ module WorkPackages
           {
             highlight_class: mode.highlight_class,
             internal: mode.internal,
+            confirmation_description: mode.confirmation_description,
             test_selector: "op-work-package-journal-comment-mode-#{mode.key}"
           }
         end

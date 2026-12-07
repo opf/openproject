@@ -335,6 +335,9 @@ RSpec.describe "Work package internal comments",
 
       activity_tab.open_new_comment_editor
       activity_tab.expect_comment_mode("Internal comment")
+
+      key = "work-package-#{work_package.id}-internal-comment-state"
+      expect(page.evaluate_script("localStorage.getItem(#{key.to_json})")).to be_nil
     end
 
     it "isolates checkbox state between different work packages" do

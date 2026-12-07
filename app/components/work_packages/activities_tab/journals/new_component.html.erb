@@ -151,7 +151,9 @@
     ) do |dialog|
       dialog.with_confirmation_message do |message|
         message.with_heading(tag: :h2) { I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.title") }
-        message.with_description_content(I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.description"))
+        message.with_description(data: { "#{internal_comment_stimulus_controller}-target": "confirmationDescription" }) do
+          I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.description")
+        end
       end
     end
   %>

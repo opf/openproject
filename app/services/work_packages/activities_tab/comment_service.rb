@@ -47,7 +47,7 @@ module WorkPackages
         AddWorkPackageNoteService
           .new(user:, work_package:)
           .call(note_body(internal:), send_notifications:, internal:)
-          .on_success { channel&.deliver(it.result) }
+          .on_success { deliver(it.result) }
       end
 
       def update(journal)
@@ -70,6 +70,12 @@ module WorkPackages
 
       def internal
         mode == INTERNAL_MODE
+      end
+
+      def deliver(journal)
+        channel&.deliver(journal)
+      rescue StandardError => e
+        OpenProject.logger.error("Delivering comment #{journal.id} through #{mode} failed", exception: e)
       end
 
       def channel

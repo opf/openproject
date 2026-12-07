@@ -80,6 +80,20 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
       expect(channel).to have_received(:deliver).with(journal)
     end
 
+    context "when the delivery fails" do
+      before do
+        allow(channel).to receive(:deliver).and_raise(StandardError, "SMTP is down")
+        allow(OpenProject.logger).to receive(:error)
+      end
+
+      it "keeps the written comment and logs the error" do
+        result = service(journal: { notes: "hi", mode: "email_reply" }).add
+
+        expect(result).to be_success
+        expect(OpenProject.logger).to have_received(:error).with(/email_reply failed/, exception: an_instance_of(StandardError))
+      end
+    end
+
     context "when the comment cannot be written" do
       let(:add_result) { ServiceResult.failure }
 

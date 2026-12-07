@@ -34,12 +34,14 @@ export default class InternalCommentController extends BaseController {
   declare readonly workPackagesActivitiesTabEditorOutlet:EditorController;
   private get editorOutlet() { return this.workPackagesActivitiesTabEditorOutlet; }
 
-  static targets = ['confirmationDialog', 'modeMenu', 'formContainer', 'learnMoreLink'];
+  static targets = ['confirmationDialog', 'confirmationDescription', 'modeMenu', 'formContainer', 'learnMoreLink'];
   declare readonly confirmationDialogTarget:HTMLDialogElement;
+  declare readonly confirmationDescriptionTarget:HTMLElement;
   declare readonly modeMenuTarget:HTMLElement;
   declare readonly formContainerTarget:HTMLElement;
   declare readonly learnMoreLinkTarget:HTMLAnchorElement;
   declare hasModeMenuTarget:boolean;
+  declare hasConfirmationDescriptionTarget:boolean;
   declare hasLearnMoreLinkTarget:boolean;
 
   static classes = ['highlight', 'hidden'];
@@ -51,6 +53,8 @@ export default class InternalCommentController extends BaseController {
   };
 
   declare isInternalValue:boolean;
+
+  private defaultConfirmationDescription:string|null = null;
 
   connect():void {
     super.connect();
@@ -90,7 +94,7 @@ export default class InternalCommentController extends BaseController {
       if (editorData.length === 0) return;
 
       if (!currentValue && previousValue) {
-        const confirmed = await this.askForConfirmation();
+        const confirmed = await this.askForConfirmation(this.selectedMode);
 
         if (confirmed) {
           this.editorOutlet.focusEditor();
@@ -169,7 +173,8 @@ export default class InternalCommentController extends BaseController {
     }
   }
 
-  private askForConfirmation():Promise<boolean> {
+  private askForConfirmation(mode:HTMLElement|undefined):Promise<boolean> {
+    this.showConfirmationDescriptionOf(mode);
     this.confirmationDialogTarget.returnValue = ''; // Reset the return value on every confirmation dialog
     this.confirmationDialogTarget.showModal();
 
@@ -185,8 +190,15 @@ export default class InternalCommentController extends BaseController {
     });
   }
 
+  private showConfirmationDescriptionOf(mode:HTMLElement|undefined):void {
+    if (!this.hasConfirmationDescriptionTarget) return;
+
+    this.defaultConfirmationDescription ??= this.confirmationDescriptionTarget.textContent;
+    this.confirmationDescriptionTarget.textContent = mode?.dataset.confirmationDescription ?? this.defaultConfirmationDescription;
+  }
+
   private persistInternalState(mode:HTMLElement):void {
-    window.OpenProject.guardedLocalStorage(this.storageKey, JSON.stringify(mode.dataset.value));
+    window.OpenProject.guardedLocalStorage(this.storageKey, JSON.stringify(this.isInternal(mode)));
   }
 
   private rescueInternalState():void {
@@ -201,14 +213,12 @@ export default class InternalCommentController extends BaseController {
     const storedState = window.OpenProject.guardedLocalStorage(this.storageKey);
     if (typeof storedState !== 'string') return;
 
+    if (this.parseInternalState(storedState)) this.selectInternalMode();
+
     // The state only carries over a single navigation or reload, and a corrupt
-    // value must not be parsed again on every reconnect.
+    // value must not be parsed again on every reconnect. Selecting a mode
+    // stores it again, so this has to come after.
     this.forgetInternalState();
-
-    const storedMode = this.parseInternalState(storedState);
-    if (storedMode === undefined) return;
-
-    this.selectMode(this.modeItems.find((mode) => mode.dataset.value === storedMode));
   }
 
   private forgetInternalState():void {
@@ -219,10 +229,10 @@ export default class InternalCommentController extends BaseController {
     }
   }
 
-  private parseInternalState(storedState:string):string|undefined {
+  private parseInternalState(storedState:string):boolean|undefined {
     try {
       const parsed:unknown = JSON.parse(storedState);
-      return typeof parsed === 'string' ? parsed : undefined;
+      return typeof parsed === 'boolean' ? parsed : undefined;
     } catch {
       return undefined;
     }
