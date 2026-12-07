@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { booleanAttribute, ChangeDetectionStrategy, Component, contentChild, Directive, inject, input } from '@angular/core';
+import { booleanAttribute, Component, contentChild, Directive, inject, input } from '@angular/core';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { DynamicIconName } from 'core-app/shared/components/primer/dynamic-icon-map';
 import {
@@ -53,7 +53,6 @@ export class NoResultsActionDirective {}
     BlankslateActionComponent,
   ],
   host: { class: 'd-block' },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NoResultsComponent {
   private readonly i18n = inject(I18nService);
