@@ -34,15 +34,13 @@ module OpPrimer
 
     attr_reader :caption
 
-    def initialize(caption: nil, href: nil, order: nil, icon: nil, icon_only: !icon.nil?, padded: !icon_only,
-                   link_arguments: {}, **th_arguments)
+    def initialize(caption: nil, href: nil, order: nil, icon: nil, padded: icon.nil?, link_arguments: {}, **th_arguments)
       super()
 
       @caption = caption
       @href = href
       @order = order&.to_sym
       @icon = icon
-      @icon_only = icon_only
       @padded = padded
       @link_arguments = link_arguments
       @th_arguments = th_arguments
@@ -82,7 +80,7 @@ module OpPrimer
     def content_class
       class_names("table-header-cell--content",
                   "table-header-cell--content_no-padding" => href || !@padded,
-                  "table-header-cell--content_icon-only" => @icon_only)
+                  "table-header-cell--content_icon-only" => icon.present?)
     end
   end
 end

@@ -176,23 +176,12 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
     end
   end
 
-  context "with icon_only and padded: true" do
-    let(:arguments) { { caption: "Favorite", icon_only: true, padded: true } }
+  context "with an icon and padded: true" do
+    let(:arguments) { { caption: "Hierarchy", icon: :"op-hierarchy", padded: true } }
 
-    it "keeps the content's padding" do
+    it "keeps the content's padding with the icon only layout" do
       expect(rendered).to have_no_css(".table-header-cell--content_no-padding")
-      expect(rendered).to have_css(".table-header-cell--content_icon-only")
-    end
-  end
-
-  context "with icon_only" do
-    let(:arguments) { { caption: "Favorite", icon_only: true } }
-
-    it "adds the icon only classes" do
-      expect(rendered).to have_css(".table-header-cell--content.table-header-cell--content_no-padding")
-      expect(rendered).to have_css(
-        ".table-header-cell--content.table-header-cell--content_icon-only"
-      )
+      expect(rendered).to have_css(".table-header-cell--content.table-header-cell--content_icon-only")
     end
   end
 
