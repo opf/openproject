@@ -81,6 +81,14 @@ RSpec.describe OpPrimer::TableHeaderCellComponent, type: :component do
   end
 
   context "without a href" do
+    context "with link arguments" do
+      let(:arguments) { { caption: "Name", link_arguments: { title: "Sort by name" } } }
+
+      it "raises an error, as there is no link to apply them to" do
+        expect { rendered }.to raise_error(ArgumentError)
+      end
+    end
+
     it "renders a static header" do
       expect(rendered).to have_css("th.table-header-cell > .table-header-cell--content",
                                    exact_text: "Name", normalize_ws: true)

@@ -414,7 +414,7 @@ module SortHelper
                                 .join(" ")
 
     menu.with_show_button(scheme: :link, color: :default, text_transform: :uppercase,
-                          underline: false, display: :inline_flex, align_content: :start,
+                          underline: false, align_content: :start,
                           classes: additional_menu_classes) do |button|
       if favorite
         # This column only shows an icon, no text.

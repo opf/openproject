@@ -48,6 +48,7 @@ module OpPrimer
       @th_arguments = th_arguments
 
       raise ArgumentError, "order must be one of #{ORDERS.inspect}" unless ORDERS.include?(@order)
+      raise ArgumentError, "link arguments need a href" if link_arguments.present? && href.nil?
     end
 
     def before_render
