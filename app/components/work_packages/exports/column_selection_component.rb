@@ -56,7 +56,7 @@ module WorkPackages
       end
 
       def available_columns
-        @available_columns = query
+        @available_columns ||= query
                                .displayable_columns
                                .reject { |column| excluded_column?(column) }
                                .sort_by(&:caption)
