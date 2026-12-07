@@ -50,8 +50,9 @@ RSpec.describe "API v3 work packages semantic search", content_type: :json,
   let(:semantic_index) { create(:semantic_index, state: "ready") }
 
   before do
+    create(:inference_provider, :with_models)
     create(:llm_feature_binding,
-           llm_connection: create(:llm_connection, :with_models),
+           llm_connection: LlmConnection.current,
            feature_key: "semantic_search",
            semantic_index:)
     create(:work_package_embedding, work_package: similar_wp, semantic_index:, embedding: [0.1, 0.2, 0.3])
