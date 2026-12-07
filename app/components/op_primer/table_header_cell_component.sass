@@ -1,14 +1,13 @@
 :root
   --table-header-cell-block-size: var(--generic-table--header-height)
   --table-header-cell-padding-inline-start: 6px
-  --table-header-cell-padding-inline-end: 12px
   --table-header-cell-content-max-inline-size: 300px
 
 .table-header-cell--content,
 .table-header-cell--action
   block-size: var(--table-header-cell-block-size)
   padding-block: 0
-  padding-inline: var(--table-header-cell-padding-inline-start) var(--table-header-cell-padding-inline-end)
+  padding-inline: var(--table-header-cell-padding-inline-start) 12px
   line-height: var(--table-header-cell-block-size)
 
   &_no-padding
