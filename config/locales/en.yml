@@ -2513,7 +2513,7 @@ en:
       status_button: "Status"
       statuses_dialog:
         caption: "Add or remove statuses you would like to associate with this type. Removing a status will also delete the workflow associated with it."
-        default_included: "The default status %{name} is always included."
+        default_included: "The default status '%{name}' is always included."
         label: "Statuses enabled for this type"
         title: "Statuses"
       statuses_removal_dialog:
