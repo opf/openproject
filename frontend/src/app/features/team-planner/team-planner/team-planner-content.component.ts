@@ -25,13 +25,12 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { TeamPlannerModule } from 'core-app/features/team-planner/team-planner/team-planner.module';
 
 @Component({
   selector: 'op-team-planner-content',
   imports: [TeamPlannerModule],
   template: '<op-team-planner-page><op-team-planner /></op-team-planner-page>',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TeamPlannerContentComponent {}

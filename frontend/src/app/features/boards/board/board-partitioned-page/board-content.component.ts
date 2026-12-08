@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, Injector, inject, input } from '@angular/core';
+import { Component, Injector, inject, input } from '@angular/core';
 import { OpenprojectBoardsModule } from 'core-app/features/boards/openproject-boards.module';
 import { BoardConfigurationService } from 'core-app/features/boards/board/configuration-modal/board-configuration.service';
 import { BoardActionsRegistryService } from 'core-app/features/boards/board/board-actions/board-actions-registry.service';
@@ -40,7 +40,6 @@ import { QueryUpdatedService } from 'core-app/features/boards/board/query-update
   selector: 'op-board-content',
   imports: [OpenprojectBoardsModule],
   template: '<board-partitioned-page [boardId]="boardId()"><board-list-container [boardId]="boardId()" /></board-partitioned-page>',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     BoardConfigurationService,
     BoardStatusActionService,

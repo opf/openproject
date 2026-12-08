@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import type { ChartOptions } from 'chart.js';
 import type {
   WorkPackageEmbeddedGraphDataset,
@@ -49,7 +49,6 @@ const HOST_STYLES = ':host\n  display: block';
   imports: [BurndownChartComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-burndown-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeferredBurndownChartComponent {
   readonly chartData = input.required<string>();
@@ -60,7 +59,6 @@ export class DeferredBurndownChartComponent {
   imports: [BurnupChartComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-burnup-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeferredBurnupChartComponent {
   readonly chartData = input.required<string>();
@@ -71,7 +69,6 @@ export class DeferredBurnupChartComponent {
   imports: [CreatedResolvedComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-created-resolved-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeferredCreatedResolvedChartComponent {
   readonly chartData = input.required<string>();
@@ -82,7 +79,6 @@ export class DeferredCreatedResolvedChartComponent {
   imports: [VelocityChartComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-velocity-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeferredVelocityChartComponent {
   readonly chartData = input.required<string>();
@@ -93,7 +89,6 @@ export class DeferredVelocityChartComponent {
   imports: [SprintWorkPackageGraphComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-sprint-work-package-graph [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeferredSprintWorkPackageGraphComponent {
   readonly chartData = input.required<string>();
@@ -104,7 +99,6 @@ export class DeferredSprintWorkPackageGraphComponent {
   imports: [BudgetByCostTypeComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-budget-by-cost-type [chartData]="chartData()" [currency]="currency()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeferredBudgetByCostTypeComponent {
   readonly chartData = input.required<string>();
@@ -116,7 +110,6 @@ export class DeferredBudgetByCostTypeComponent {
   imports: [ActualCostsComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-actual-costs [chartData]="chartData()" [currency]="currency()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeferredActualCostsComponent {
   readonly chartData = input.required<string>();
@@ -130,7 +123,6 @@ export class DeferredActualCostsComponent {
   template: `@defer (on viewport; prefetch on idle) {
     <op-project-timeline-graph [phasesData]="phasesData()" [milestonesData]="milestonesData()" [sprintsData]="sprintsData()" />
   } @placeholder { <div class="op-deferred-element--placeholder"></div> }`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeferredProjectTimelineGraphComponent {
   readonly phasesData = input.required<string>();
@@ -145,7 +137,6 @@ export class DeferredProjectTimelineGraphComponent {
   template: `@defer (on viewport; prefetch on idle) {
     <op-wp-embedded-graph [datasets]="datasets()" [chartOptions]="chartOptions()" [chartType]="chartType()" />
   } @placeholder { <div class="op-deferred-element--placeholder"></div> }`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeferredWpEmbeddedGraphComponent {
   readonly datasets = input<WorkPackageEmbeddedGraphDataset[]>([]);
