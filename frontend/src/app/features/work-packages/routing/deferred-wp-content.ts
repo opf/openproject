@@ -125,13 +125,15 @@ export class WorkPackageFullCopyContentComponent {
   selector: 'op-wp-embedded-table-content',
   imports: [OpenprojectWorkPackagesModule],
   template: `
-    <wp-embedded-table [queryProps]="queryProps()"
+    <wp-embedded-table [queryId]="queryId()"
+                       [queryProps]="queryProps()"
                        [initialLoadingIndicator]="initialLoadingIndicator()"
                        [configuration]="configuration()" />
   `,
 })
 export class WorkPackageEmbeddedTableContentComponent {
-  readonly queryProps = input.required<Partial<QueryRequestParams>>();
+  readonly queryId = input<string>();
+  readonly queryProps = input<Partial<QueryRequestParams>>({});
   readonly configuration = input.required<WorkPackageTableConfigurationObject>();
   readonly initialLoadingIndicator = input(true);
 }

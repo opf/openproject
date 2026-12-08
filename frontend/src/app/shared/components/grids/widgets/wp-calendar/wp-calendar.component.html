@@ -15,9 +15,7 @@
       </div>
     }
     @if (context.hasCapability === true) {
-      <op-wp-calendar [showMeetings]="true"
-        [static]="true"
-       />
+      <op-deferred-wp-calendar-widget />
     }
   }
 </div>

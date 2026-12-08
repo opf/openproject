@@ -30,11 +30,12 @@ import { stringAttribute } from 'core-app/shared/helpers/angular/attribute-input
 import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
+import { CalendarPageContentComponent } from 'core-app/features/calendar/deferred-calendar-content';
 
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  template: '<op-wp-calendar-page [queryId]="queryId()"><op-wp-calendar /></op-wp-calendar-page>',
-  standalone: false,
+  imports: [CalendarPageContentComponent],
+  template: '@defer (on immediate) { <op-wp-calendar-page-content [queryId]="queryId()" /> }',
 })
 export class CalendarEntryComponent implements OnDestroy {
   readonly queryId = input('', { transform: stringAttribute('') });
