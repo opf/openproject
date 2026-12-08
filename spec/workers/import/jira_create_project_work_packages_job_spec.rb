@@ -37,10 +37,12 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
 
   let(:resolution_date_cf) { create(:wp_custom_field, name: "Resolution Date (2)", field_format: "datetime") }
   let(:environment_cf) { create(:wp_custom_field, name: "Environment", field_format: "text") }
+  let(:votes_cf) { create(:wp_custom_field, name: "Votes migrated from Jira", field_format: "int") }
 
   def stage_5_system_field_cfs
     jira_import.update!(system_field_custom_fields: { "resolutiondate" => resolution_date_cf.id,
-                                                      "environment" => environment_cf.id })
+                                                      "environment" => environment_cf.id,
+                                                      "votes" => votes_cf.id })
   end
 
   describe "#perform" do
@@ -1161,6 +1163,43 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
           create_work_packages
           work_package = WorkPackage.find("DPPP-6")
           expect(work_package.type_variant.custom_field_ids).not_to include(environment_cf.id)
+        end
+      end
+
+      context "with the votes field" do
+        context "when an issue has votes" do
+          let(:jira_issue_payload) do
+            super().tap { |payload| payload["fields"]["votes"]["votes"] = 3 }
+          end
+
+          it "stores the number of votes" do
+            create_work_packages
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.send(votes_cf.attribute_getter)).to eq(3)
+          end
+
+          context "when nobody voted on some issues" do
+            let!(:jira_issue2) do
+              payload = jira_issue_payload.deep_dup
+              payload["id"] = "10406"
+              payload["key"] = "DPPP-7"
+              payload["fields"]["votes"]["votes"] = 0
+              create(:jira_issue, jira_import:, origin_id: "10406", jira_project:, payload:)
+            end
+
+            it "adds the field to their type and leaves it empty" do
+              create_work_packages
+              work_package = WorkPackage.find("DPPP-7")
+              expect(work_package.type_variant.custom_field_ids).to include(votes_cf.id)
+              expect(work_package.send(votes_cf.attribute_getter)).to be_nil
+            end
+          end
+        end
+
+        it "does not add the field when nobody voted" do
+          create_work_packages
+          work_package = WorkPackage.find("DPPP-6")
+          expect(work_package.type_variant.custom_field_ids).not_to include(votes_cf.id)
         end
       end
 
