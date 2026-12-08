@@ -70,6 +70,15 @@ RSpec.describe Statuses::RowComponent, type: :component do
       it "labels it beside the name" do
         expect(rendered_component).to have_test_selector("label-is-default", text: "Default")
       end
+
+      it "explains the label on hover or keyboard focus" do
+        text = "Preselected as the default status of new workflows. Work packages without a workflow start in this status."
+        tooltip = rendered_component.css("tool-tip").find { it.text.strip == text }
+        anchor = rendered_component.at_css("##{tooltip['for']}")
+
+        expect(anchor["tabindex"]).to eq("0")
+        expect(anchor.at_css("[data-test-selector='label-is-default']")).to be_present
+      end
     end
 
     context "when the status is not the default one" do
