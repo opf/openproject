@@ -75,10 +75,10 @@ ro:
         text: |
           Checkout the demo projects to get started with some examples.
 
-          * [(Demo) Construction project]({{opSetting:base_url}}/projects/demo-construction-project): Planning, BIM process, BCF management, and constructing, all at a glance.
-              * [(Demo) Planning & constructing]({{opSetting:base_url}}/projects/demo-planning-constructing-project): Classical planning and construction management.
-              * [(Demo) Bim project]({{opSetting:base_url}}/projects/demo-bim-project): BIM process and coordination.
-                  * [(Demo) BCF management]({{opSetting:base_url}}/projects/demo-bcf-management-project): BCF management.
+          * [(Demo) Construction project]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project): Planning, BIM process, BCF management, and constructing, all at a glance.
+              * [(Demo) Planning & constructing]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): Classical planning and construction management.
+              * [(Demo) Bim project]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): BIM process and coordination.
+                  * [(Demo) BCF management]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project): BCF management.
 
           Also, you can create a blank [new project]({{opSetting:base_url}}/projects/new).
 
@@ -120,25 +120,25 @@ ro:
                 options:
                   name: Începe
                   text: |
-                    Ne bucurăm că v-ați alăturat! Îți sugerăm să încerci câteva lucruri pentru a începe în OpenProject.
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Dar înainte de a vă arunca direct în el, trebuie să știți că acest proiect exemplar este împărțit în două proiecte diferite:
+                    But before you jump right into it, you should know that this exemplary project is split up into two different projects:
 
-                    1.  [Proiect de construcție]({{opSetting:base_url}}/projects/demo-planning-constructing-project): Aici veți găsi rolurile clasice, unele fluxuri de lucru și pachete de lucru pentru proiectul de construcție.
-                    2.  [Crearea modelului BIM]({{opSetting:base_url}}/projects/demo-bim-project): Acest proiect oferă de asemenea roluri, fluxuri de lucru și pachete de lucru, dar mai ales în contextul BIM.
+                    1.  [Construction project]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): Here you will find the classical roles, some workflows and work packages for your construction project.
+                    2.  [Creating BIM Model]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): This project also offers roles, workflows and work packages but especially in the BIM context.
 
-                    Încercați următorii pași:_
+                    _Try the following steps:_
 
-                    1.  _Invitați noi membri în proiectul dvs._: → Accesați [Members]({{opSetting:base_url}}/projects/demo-construction-project/members) în navigarea proiectului.
-                    2.  _Vezi lucrările din proiectele tale_: → Mergi la [Pachete de lucru]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) în navigarea proiectului.
-                    3.  _Creați un nou pachet de lucru_: → Mergeți la [Pachete de lucru → Creați]({{opSetting:base_url}}/projects/demo-construction-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    4.  _Creați și actualizați un grafic Gantt_: → Accesați [Gantt chart]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) în navigarea proiectului.
-                    5.  _Activați alte module_: → Accesați [Setări proiect → Module]({{opSetting:base_url}}/projects/demo-construction-project/settings/modules).
-                    6.  _Check out the tile view to get an overview of your BCF issues:_ → Mergeți la [Work packages]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    7.  _Agile working? Check out our brand new boards:_ → Mergeți la [Boards]({{opSetting:base_url}}/projects/demo-construction-project/boards)
+                    1.  _Invite new members to your project_: → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/members) in the project navigation.
+                    2.  _View the work in your projects_: → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    3.  _Create a new work package_: → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _Create and update a Gantt chart_: → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    5.  _Activate further modules_: → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/settings/modules).
+                    6.  _Check out the tile view to get an overview of your BCF issues:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    7.  _Agile working? Check out our brand new boards:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/boards)
 
-                    Aici veți găsi [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Vă rugăm să ne anunțați dacă aveți întrebări sau aveți nevoie de asistență. Contactați-ne: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membri
@@ -179,21 +179,21 @@ ro:
                 options:
                   name: Noțiuni de bază
                   text: |
-                    Ne bucurăm că v-ați alăturat! Vă sugerăm să încercați câteva lucruri pentru a începe în OpenProject.
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Aici veți găsi rolurile clasice, câteva fluxuri de lucru și pachete de lucru pentru proiectul dvs. de construcție.
+                    Here you will find the classical roles, some workflows and work packages for your construction project.
 
-                    _Încercați următorii pași:_
+                    _Try the following steps:_
 
-                    1.  _Invitați noi membri în proiectul dvs.:_ → Mergeți la [Membri]({{opSetting:base_url}}/projects/demo-planning-constructing-project/members) în navigarea proiectului.
-                    2.  _Vezi lucrările din proiectele tale:_ → Mergi la [Pachete de lucru]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) în navigarea proiectului.
-                    3.  _Creați un nou pachet de lucru:_ → Accesați [Pachete de lucru → Creați]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    4.  _Creați și actualizați o diagramă Gantt:_ → Accesați [Gantt chart]({{opSetting:base_url}}/projects/demo-planning-constructing-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) în navigarea proiectului.
-                    5.  _Activați alte module:_ → Accesați [Setări proiect → Module]({{opSetting:base_url}}/projects/demo-planning-constructing-project/settings/modules).
-                    6.  _Lucrați agile? Creați o nouă tablă:_ → Mergeți la [Tabele]({{opSetting:base_url}}/projects/demo-planning-constructing-project/boards)
+                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/members) in the project navigation.
+                    2.  _View the work in your projects:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    3.  _Create a new work package:_ → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    5.  _Activate further modules:_ → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/settings/modules).
+                    6.  _Working agile? Create a new board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/boards)
 
-                    Aici veți găsi [Ghidurile utilizatorului](https://www.openproject.org/docs/user-guide/).
-                    Vă rugăm să ne anunțați dacă aveți întrebări sau aveți nevoie de asistență. Contactați-ne: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membri
@@ -209,7 +209,7 @@ ro:
               description: |-
                 The project kick off initializes the start of the project in your company. Everybody being part of this project should be invited to the kick off for a first briefing.
 
-                The next step could be checking out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/demo-construction-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
+                The next step could be checking out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
             item_1:
               subject: Basic evaluation
               description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
@@ -433,24 +433,24 @@ ro:
                 options:
                   name: Noțiuni de bază
                   text: |
-                    Ne bucurăm că v-ați alăturat! Vă sugerăm să încercați câteva lucruri pentru a începe în OpenProject.
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Acest proiect demo oferă roluri, fluxuri de lucru și pachete de lucru care sunt specializate pentru BIM.
+                    This demo project offers roles, workflows and work packages that are specialized for BIM.
 
-                    _Tentați următorii pași:_
+                    _Try the following steps:_
 
-                    1.  _Invitați noi membri în proiectul dvs.:_ → Mergeți la [Members]({{opSetting:base_url}}/projects/demo-bim-project/members) în navigarea proiectului.
-                    2.  _Încărcați și vizualizați modele 3D în format IFC:_ → Mergeți la [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) în navigarea proiectului.
-                    3.  _Crearea și gestionarea problemelor BCF legate direct în modelul IFC:_ → Accesați [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → Creați.
-                    4.  _Vezi lucrările din proiectele tale:_ → Mergi la [Pachete de lucru]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) în navigarea proiectului.
-                    5.  _Creați un nou pachet de lucru:_ → Accesați [Pachete de lucru → Creați]({{opSetting:base_url}}/projects/demo-bim-project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    6.  _Creați și actualizați o diagramă Gantt:_ → Accesați [Gantt chart]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) în navigarea proiectului.
-                    7.  _Activați alte module:_ → Accesați [Setări proiect → Module]({{opSetting:base_url}}/projects/demo-bim-project/settings/modules).
-                    8.  _Verificați vizualizarea în formă de țiglă pentru a obține o imagine de ansamblu a problemelor dvs. BCF: _ → Accesați [Pachete de lucru]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    9.  Lucrați agile? Creați o nouă tablă:_ → Mergeți la [Tabele]({{opSetting:base_url}}/projects/demo-bim-project/boards)
+                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/members) in the project navigation.
+                    2.  _Upload and view 3D-models in IFC format:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) in the project navigation.
+                    3.  _Create and manage BCF issues linked directly in the IFC model:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Create.
+                    4.  _View the work in your projects:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    5.  _Create a new work package:_ → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    6.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
+                    7.  _Activate further modules:_ → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/settings/modules).
+                    8.  _Check out the tile view to get an overview of your BCF issues:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    9.  _Working agile? Create a new board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/boards)
 
-                    Aici veți găsi [Ghidurile utilizatorului](https://www.openproject.org/docs/user-guide/).
-                    Vă rugăm să ne anunțați dacă aveți întrebări sau aveți nevoie de asistență. Contactați-ne: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membri
@@ -466,7 +466,7 @@ ro:
               description: |-
                 The project Kickoff initializes the start of the project in your company. The whole project team should be invited to the Kickoff for a first briefing.
 
-                The next step could be to check out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/demo-bim-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
+                The next step could be to check out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
             item_1:
               subject: Project preparation
               description: This type is hierarchically a parent of the types &quot;Clash&quot; and &quot;Request&quot;, thus represents a general note.
@@ -709,23 +709,23 @@ ro:
                 options:
                   name: Noțiuni de bază
                   text: |
-                    Ne bucurăm că v-ați alăturat! Vă sugerăm să încercați câteva lucruri pentru a începe în OpenProject.
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Acest proiect demo prezintă funcționalitățile de gestionare a BCF.
+                    This demo project shows BCF management functionalities.
 
-                    _Tentați următorii pași:_
+                    _Try the following steps:_
 
-                    1.  _Invitați noi membri în proiectul dvs.:_ → Accesați [Members]({{opSetting:base_url}}/projects/demo-bcf-management-project/members?show_add_members=true) în navigarea proiectului.
-                    2.  _Încărcați și vizualizați modele 3D în format IFC:_ → Mergeți la [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) în navigarea proiectului.
-                    3.  _Crearea și gestionarea problemelor BCF legate direct în modelul IFC:_ → Accesați [BCF]({{opSetting:base_url}}/projects/demo-bim-project/bcf) → Creați.
-                    4.  _ Vizualizați fișierele BCF din proiect: _ → Accesați [BCF]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) în navigarea proiectului.
-                    5.  _Încărcați fișierele BCF:_ → Mergeți la [BCF → Import.]({{opSetting:base_url}}/projects/demo-bcf-management-project/issues/upload)
-                    6.  _Creați și actualizați o diagramă Gantt:_ → Accesați [Gantt chart]({{opSetting:base_url}}/projects/demo-bcf-management-project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) în navigarea proiectului.
-                    7.  _Activați alte module:_ → Accesați [Setări proiect → Module.]({{opSetting:base_url}}/projects/demo-bcf-management-project/settings/modules)
-                    8.  _Îți place abordarea agilă? Creați un board:_ → Accesați [Boards]({{opSetting:base_url}}/projects/demo-bcf-management-project/boards).
+                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/members?show_add_members=true) in the project navigation.
+                    2.  _Upload and view 3D-models in IFC format:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) in the project navigation.
+                    3.  _Create and manage BCF issues linked directly in the IFC model:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Create.
+                    4.  _View the BCF files in your project:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) in the project navigation.
+                    5.  _Load your BCF files:_ → Go to [BCF → Import.]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/issues/upload)
+                    6.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) in the project navigation.
+                    7.  _Activate further modules:_ → Go to [Project settings → Modules.]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/settings/modules)
+                    8.  _You love the agile approach? Create a board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/boards).
 
-                    Aici veți găsi [Ghidurile utilizatorului](https://www.openproject.org/docs/user-guide/).
-                    Vă rugăm să ne anunțați dacă aveți întrebări sau aveți nevoie de asistență. Contactați-ne: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Membri

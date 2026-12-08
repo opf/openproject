@@ -609,6 +609,7 @@ pt-BR:
         blocked_domain: não é permitido. Use um endereço de e-mail de outro domínio.
         cannot_delete_mapping: é obrigatório. Não pode ser excluído.
         cant_link_a_work_package_with_a_descendant: Um pacote de trabalho não pode ser vinculado a uma das suas subtarefas.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Esta relação vai criar uma dependência circular.
         configured_via_env: A configuração deste objeto é gerenciada por variáveis de ambiente e não pode ser alterada em tempo de execução.
         confirmation: não coincide com %{attribute}.
@@ -4076,6 +4077,7 @@ pt-BR:
         totals_removed_from_childless_work_packages: Os totais de trabalho e progresso foram removidos automaticamente para pacotes de trabalho que não são principais com a <a href="%{href}" target="_blank">atualização de versão</a>. Esta é uma tarefa de manutenção e pode ser ignorada com segurança.
       total_percent_complete_mode_changed_to_simple_average: Os valores de trabalho dos pacotes de trabalho filhos são ignorados.
       total_percent_complete_mode_changed_to_work_weighted_average: Pacotes de trabalho infantil sem Trabalho são ignorados.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: por alterações a um pacote de trabalho relacionado
       work_package_children_changed_times: por alterações ao secundário %{link}
       work_package_children_changed_values: ao alterar valores no pacote de trabalho filho %{link}
@@ -4114,6 +4116,7 @@ pt-BR:
       system_update: 'Atualização do sistema OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: O cálculo dos totais de % de conclusão agora é feito com base na média simples dos valores de % de conclusão.
       total_percent_complete_mode_changed_to_work_weighted_average: O cálculo dos totais de % de conclusão agora é ponderado pelo Trabalho.
+      type_changed: Status updated
       work_package_children_changed_values: Atualizado automaticamente
       work_package_duplicate_closed: 'Pacote de trabalho duplicado atualizado:'
       work_package_parent_deleted: Pai removido
@@ -4307,6 +4310,7 @@ pt-BR:
   label_deleted_custom_item: "(valor excluído)"
   label_deleted_custom_option: "(opção excluída)"
   label_deleted_label: "(rótulo excluído)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(versão excluída)"
   label_departments: Organização
   label_departments_description_html: 'Defina a estrutura da sua empresa criando departamentos e subdepartamentos de forma hierárquica. Isso permite refletir as linhas de reporte e manter uma visão clara e estruturada da sua organização no OpenProject. Você também pode importar uma estrutura organizacional existente por meio da [sincronização de departamento LDAP](ldap_docs_article).

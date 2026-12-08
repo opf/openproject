@@ -609,6 +609,7 @@ tr:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: zorunlu. Silinemez.
         cant_link_a_work_package_with_a_descendant: İş paketi alt görevlerinden birine bağlanamaz.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Bu ilişki döngüsel bağımlılık oluşturacak.
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: "%{attribute} eşleşmiyor."
@@ -4082,6 +4083,7 @@ tr:
         totals_removed_from_childless_work_packages: Work and progress totals automatically removed for non-parent work packages with <a href="%{href}" target="_blank">version update</a>. This is a maintenance task and can be safely ignored.
       total_percent_complete_mode_changed_to_simple_average: Work values of child work packages are ignored.
       total_percent_complete_mode_changed_to_work_weighted_average: Child work packages without Work are ignored.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: by changes to a related work package
       work_package_children_changed_times: by changes to child %{link}
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -4120,6 +4122,7 @@ tr:
       system_update: 'OpenProject sistem güncellemesi:'
       total_percent_complete_mode_changed_to_simple_average: Calculation of % Complete totals now based on a simple average of only % Complete values.
       total_percent_complete_mode_changed_to_work_weighted_average: Tamamlanan % toplamlarının hesaplanması artık İşe göre ağırlıklandırılıyor.
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 'Mükerrer iş paketi güncellendi:'
       work_package_parent_deleted: Parent removed
@@ -4313,6 +4316,7 @@ tr:
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(silinen seçenek)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organization
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).

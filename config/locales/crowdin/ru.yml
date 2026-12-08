@@ -609,6 +609,7 @@ ru:
         blocked_domain: не допускается. Пожалуйста, используйте адрес электронной почты из другого домена.
         cannot_delete_mapping: требуется. Невозможно удалить.
         cant_link_a_work_package_with_a_descendant: Пакет работ не может быть связан с одной из своих подзадач.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Это отношение создаст циклическую зависимость.
         configured_via_env: Настройки данного объекта управляются с помощью переменных среды и не могут быть изменены во время выполнения.
         confirmation: не совпадает со значением поля %{attribute}.
@@ -4400,6 +4401,7 @@ ru:
         totals_removed_from_childless_work_packages: При <a href="%{href}" target="_blank">обновлении версии</a> автоматически удаляются итоги работы и прогресса для неродительских пакетов работ. Это задача по обслуживанию, и её можно смело игнорировать.
       total_percent_complete_mode_changed_to_simple_average: Значения Работы дочерних пакетов работ игнорируются.
       total_percent_complete_mode_changed_to_work_weighted_average: Дочерние пакеты работ без Работы игнорируются.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: внесением изменений в связанный пакет работ
       work_package_children_changed_times: внесением изменений в дочерний элемент %{link}
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -4438,6 +4440,7 @@ ru:
       system_update: 'Обновление системы OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: Вычисление общего % завершения теперь осуществляется по среднему арифметическому значений % завершения.
       total_percent_complete_mode_changed_to_work_weighted_average: Вычисление общего % завершения теперь осуществляется по средневзвешенным значениям Предполагаемого времени.
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 'Дубликат пакета работ обновлён:'
       work_package_parent_deleted: Родитель удален
@@ -4631,6 +4634,7 @@ ru:
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(удалённая опция)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(удаленная версия)"
   label_departments: Департаменты
   label_departments_description_html: 'Определите структуру вашей компании, создав подразделения в соответствии с Вашей иерархией подразделений. Это позволит вам отразить структуру подчиненности и обеспечить наглядный и четкий обзор вашей организации в OpenProject. Вы также можете импортировать существующую организационную структуру с помощью [синхронизации отделов по LDAP](ldap_docs_article).

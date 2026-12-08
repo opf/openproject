@@ -609,6 +609,7 @@ fa:
         blocked_domain: مجاز نیست. لطفاً از نشانی ایمیل مربوط به دامنه‌ای دیگر استفاده کنید.
         cannot_delete_mapping: الزامی است و قابل حذف نیست.
         cant_link_a_work_package_with_a_descendant: یک بسته کاری نمی‌تواند به یکی از زیرکارهای خود پیوند داده شود.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: این رابطه یک وابستگی دوری ایجاد می‌کند.
         configured_via_env: پیکربندی این شیء از طریق متغیرهای محیطی مدیریت می‌شود و هنگام اجرا قابل تغییر نیست.
         confirmation: با %{attribute} مطابقت ندارد.
@@ -4072,6 +4073,7 @@ fa:
         totals_removed_from_childless_work_packages: مقادیر کار و مجموع پیشرفت برای بسته‌های کاری غیرِوالد با <a href="%{href}" target="_blank">به‌روزرسانی نسخه</a> به‌طور خودکار حذف شدند. این یک وظیفه نگهداری است و می‌توانید با خیال راحت آن را نادیده بگیرید.
       total_percent_complete_mode_changed_to_simple_average: مقادیر کار بسته‌های کاری فرزند نادیده گرفته می‌شوند.
       total_percent_complete_mode_changed_to_work_weighted_average: بسته‌های کاری فرزند بدون کار نادیده گرفته می‌شوند.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: به‌دلیل تغییرات یک بسته کاری مرتبط
       work_package_children_changed_times: به‌دلیل تغییرات فرزند %{link}
       work_package_children_changed_values: با تغییر مقادیر در بسته کاری فرزند %{link}
@@ -4110,6 +4112,7 @@ fa:
       system_update: 'به‌روزرسانی سیستم OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: محاسبه مجموع ٪ تکمیل اکنون براساس میانگین ساده فقط مقادیر ٪ تکمیل انجام می‌شود.
       total_percent_complete_mode_changed_to_work_weighted_average: محاسبه مجموع ٪ تکمیل اکنون براساس کار وزن‌دهی می‌شود.
+      type_changed: Status updated
       work_package_children_changed_values: به‌روزرسانی خودکار
       work_package_duplicate_closed: 'بسته کاری تکثیرشده به‌روزرسانی شد:'
       work_package_parent_deleted: والد حذف شد
@@ -4303,6 +4306,7 @@ fa:
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(گزینه حذف‌شده)"
   label_deleted_label: "(برچسب حذف‌شده)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(نسخه حذف‌شده)"
   label_departments: سازمان
   label_departments_description_html: 'ساختار شرکت خود را با ایجاد واحدهای سازمانی و زیرواحدها به‌صورت سلسله‌مراتبی تعریف کنید. این کار امکان بازتاب خطوط گزارش‌دهی و حفظ نمایی شفاف و ساختاریافته از سازمان در OpenProject را فراهم می‌کند. همچنین می‌توانید ساختار سازمانی موجود را از طریق [همگام‌سازی واحدهای سازمانی LDAP](ldap_docs_article) وارد کنید.
