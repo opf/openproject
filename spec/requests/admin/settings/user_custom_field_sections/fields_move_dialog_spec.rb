@@ -35,7 +35,7 @@ RSpec.describe "User custom field section fields move dialog", type: :rails_requ
   shared_let(:section_c) { create(:user_custom_field_section, name: "Section C") }
   shared_let(:cf) { create(:user_custom_field, user_custom_field_section: section_a) }
 
-  def dialog = Capybara.string(Nokogiri::HTML5.fragment(response.body).css("template").inner_html)
+  def dialog = turbo_stream_templates
 
   def get_dialog(key)
     get move_dialog_admin_settings_user_custom_field_section_field_path(key),
