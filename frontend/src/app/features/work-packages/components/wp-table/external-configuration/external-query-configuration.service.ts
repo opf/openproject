@@ -69,8 +69,10 @@ export class ExternalQueryConfigurationService {
   /**
    * Open a Modal reference and append it to the portal
    */
-  public async show(data:Partial<QueryConfigurationLocals>):Promise<void> {
+  public async show(data:Partial<QueryConfigurationLocals>, signal?:AbortSignal):Promise<void> {
     const component = await this.externalQueryConfigurationComponent();
+    if (signal?.aborted) return;
+
     this.detach();
 
     // Create a portal for the given component class and render it

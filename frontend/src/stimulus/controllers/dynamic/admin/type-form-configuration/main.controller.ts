@@ -54,6 +54,8 @@ export default class TypeFormConfigurationController extends Controller {
 
   private filterFrame?:number;
 
+  private connection = new AbortController();
+
   initialize() {
     useAngularServices(this);
   }
@@ -66,7 +68,12 @@ export default class TypeFormConfigurationController extends Controller {
     });
   }
 
+  connect() {
+    this.connection = new AbortController();
+  }
+
   disconnect() {
+    this.connection.abort();
     if (this.filterFrame !== undefined) {
       cancelAnimationFrame(this.filterFrame);
       this.filterFrame = undefined;
@@ -183,12 +190,12 @@ export default class TypeFormConfigurationController extends Controller {
 
       const currentQuery = JSON.parse(queryJson) as unknown;
 
-      externalRelationQueryConfiguration.show({
+      await externalRelationQueryConfiguration.show({
         currentQuery,
         callback,
         disabledTabs: ['display-settings', 'timelines'],
         hideDisabledTabs: true,
-      });
+      }, this.connection.signal);
     } catch (error) {
       notifications.addError(error instanceof Error ? error.message : String(error));
     }
