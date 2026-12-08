@@ -44,6 +44,10 @@
   &.inline-label .inplace-edit--controls
     right: 33px
 
+  // WebKit misplaces floats inside an inline custom-element host (COMMS-1159).
+  > edit-field-controls
+    display: block
+
 // Styles for the Save | Cancel controls below textareas
 .inplace-edit--controls
   width: 80px
