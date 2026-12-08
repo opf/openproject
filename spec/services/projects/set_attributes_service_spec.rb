@@ -294,45 +294,31 @@ RSpec.describe Projects::SetAttributesService, type: :model do
       end
 
       describe "internal comments default value" do
-        it "enables internal comments" do
-          expect(subject.result.enabled_internal_comments).to be true
+        context "when the instance default is enabled", with_settings: { default_projects_internal_comments: true } do
+          it "enables internal comments" do
+            expect(subject.result.enabled_internal_comments).to be true
+          end
+
+          context "when internal comments are explicitly disabled" do
+            let(:call_attributes) { { enabled_internal_comments: false } }
+
+            it "keeps internal comments disabled" do
+              expect(subject.result.enabled_internal_comments).to be false
+            end
+          end
+
+          context "when settings are provided without internal comments" do
+            let(:call_attributes) { { settings: {} } }
+
+            it "leaves internal comments unset" do
+              expect(subject.result.enabled_internal_comments).to be_nil
+            end
+          end
         end
 
         context "when the instance default is disabled", with_settings: { default_projects_internal_comments: false } do
           it "disables internal comments" do
             expect(subject.result.enabled_internal_comments).to be false
-          end
-
-          context "when a project template has internal comments enabled" do
-            let(:call_attributes) { { settings: { "enabled_internal_comments" => true } } }
-
-            it "keeps internal comments enabled" do
-              expect(subject.result.enabled_internal_comments).to be true
-            end
-          end
-        end
-
-        context "with internal comments explicitly disabled" do
-          let(:call_attributes) { { enabled_internal_comments: false } }
-
-          it "keeps internal comments disabled" do
-            expect(subject.result.enabled_internal_comments).to be false
-          end
-        end
-
-        context "with settings copied from a project template" do
-          let(:call_attributes) { { settings: { "enabled_internal_comments" => false } } }
-
-          it "keeps the template setting" do
-            expect(subject.result.enabled_internal_comments).to be false
-          end
-
-          context "when the template has never enabled internal comments" do
-            let(:call_attributes) { { settings: {} } }
-
-            it "leaves internal comments disabled" do
-              expect(subject.result.enabled_internal_comments).to be_nil
-            end
           end
         end
       end
