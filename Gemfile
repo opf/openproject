@@ -185,7 +185,7 @@ gem "rails-i18n", "~> 8.1.0"
 
 gem "propshaft", "~> 1.3.2"
 
-gem "puma", "~> 8.0"
+gem "puma", "~> 8.1"
 gem "puma-plugin-statsd", "~> 2.7"
 gem "rack-timeout", "~> 0.7.0", require: "rack/timeout/base"
 
