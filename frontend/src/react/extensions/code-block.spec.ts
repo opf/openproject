@@ -29,6 +29,7 @@ import { BlockNoteEditor, BlockNoteSchema, PartialBlock } from '@blocknote/core'
 import { createCodeBlockSpec } from './code-block';
 
 const schema = BlockNoteSchema.create().extend({ blockSpecs: { codeBlock: createCodeBlockSpec() } });
+const cleanups:(() => void)[] = [];
 
 function mountCodeBlock(props:{ language?:string }) {
   const element = document.createElement('div');
@@ -36,11 +37,19 @@ function mountCodeBlock(props:{ language?:string }) {
   const initialContent = [{ type: 'codeBlock', props, content: 'puts 1' }] as PartialBlock<typeof schema.blockSchema>[];
   const editor = BlockNoteEditor.create({ schema, initialContent });
   editor.mount(element);
+  cleanups.push(() => {
+    editor.unmount();
+    element.remove();
+  });
 
   return { editor, select: element.querySelector<HTMLSelectElement>('[data-content-type="codeBlock"] select')! };
 }
 
 describe('createCodeBlockSpec', () => {
+  afterEach(() => {
+    cleanups.splice(0).forEach((cleanup) => cleanup());
+  });
+
   it('offers the supported languages', () => {
     const { select } = mountCodeBlock({ language: 'ruby' });
 

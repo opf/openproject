@@ -51,6 +51,8 @@ export function createCodeBlockSpec() {
     ...spec,
     implementation: {
       ...spec.implementation,
+      // BlockNote throws on languages missing from supportedLanguages (e.g. `js`, `go`), breaking the whole document.
+      // https://github.com/TypeCellOS/BlockNote/issues/3485
       render(this:ThisParameterType<CodeBlockRender>, ...[block, editor]:Parameters<CodeBlockRender>) {
         const language = supportedLanguageId(block.props.language);
         return render.call(this, { ...block, props: { ...block.props, language } }, editor);
