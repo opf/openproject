@@ -7504,6 +7504,9 @@ en:
       view_workflows_button: "View workflows"
     index:
       could_not_be_moved: "Status could not be moved."
+      default_workflows_count:
+        one: "Default status of %{count} workflow"
+        other: "Default status of %{count} workflows"
       headers:
         is_closed: "Closed"
         is_readonly: "Read-only"

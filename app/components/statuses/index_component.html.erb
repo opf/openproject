@@ -37,7 +37,8 @@ See COPYRIGHT and LICENSE files for more details.
         render(
           Statuses::TableComponent.new(
             rows: statuses, query:,
-            workflow_counts: Status.workflow_counts(statuses)
+            workflow_counts: Status.workflow_counts(statuses),
+            default_workflow_counts: Status.default_workflow_counts(statuses)
           )
         )
       end
