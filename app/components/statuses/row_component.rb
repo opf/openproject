@@ -135,10 +135,20 @@ module Statuses
       end
     end
 
+    # A label can be neither focused nor hovered from the keyboard, so the tooltip hangs on a
+    # focusable wrapper.
     def default_label
-      render(Primer::Beta::Label.new(scheme: :primary, test_selector: "label-is-default")) do
-        t(:label_default)
-      end
+      anchor_id = "status-#{status.id}-default"
+
+      safe_join(
+        [
+          render(Primer::BaseComponent.new(tag: :span, id: anchor_id, tabindex: 0, display: :inline_flex)) do
+            render(Primer::Beta::Label.new(scheme: :primary, test_selector: "label-is-default")) { t(:label_default) }
+          end,
+          render(Primer::Alpha::Tooltip.new(for_id: anchor_id, type: :description,
+                                            text: t("statuses.index.default_tooltip"), direction: :s))
+        ]
+      )
     end
 
     def first_item? = status.position == 1
