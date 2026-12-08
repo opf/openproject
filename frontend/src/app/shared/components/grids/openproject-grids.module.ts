@@ -32,7 +32,6 @@ import { OpenprojectModalModule } from 'core-app/shared/components/modal/modal.m
 import { OpenprojectCalendarModule } from 'core-app/features/calendar/openproject-calendar.module';
 import { FormsModule } from '@angular/forms';
 import { DragDropModule } from '@angular/cdk/drag-drop';
-import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
 import { WidgetWpCalendarComponent } from 'core-app/shared/components/grids/widgets/wp-calendar/wp-calendar.component';
 import {
   WidgetTimeEntriesCurrentUserComponent,
@@ -85,7 +84,6 @@ import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.di
 
     OpSharedModule,
     OpenprojectModalModule,
-    OpenprojectWorkPackagesModule,
     OpenprojectWorkPackageGraphsModule,
     OpenprojectCalendarModule,
     OpenprojectTimeEntriesModule,

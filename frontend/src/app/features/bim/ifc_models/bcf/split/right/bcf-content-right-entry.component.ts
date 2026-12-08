@@ -25,10 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
-import {
-  WorkPackageIsolatedQuerySpaceDirective,
-} from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { WorkPackagesListService } from 'core-app/features/work-packages/components/wp-list/wp-list.service';
 import {
   WorkPackageStatesInitializationService,
@@ -53,14 +50,12 @@ import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destr
  */
 @Component({
   selector: 'op-bcf-content-right-entry',
-  hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
   standalone: false,
   providers: [
     BcfViewService,
     QueryParamListenerService,
   ],
   template: '<op-bcf-content-right />',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BcfContentRightEntryComponent extends UntilDestroyedMixin implements OnInit, OnDestroy {
   private readonly wpListService = inject(WorkPackagesListService);

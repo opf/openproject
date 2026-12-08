@@ -36,7 +36,7 @@ import {
 } from '@angular/core';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
-import {
+import type {
   WorkPackageTableConfigurationObject,
 } from 'core-app/features/work-packages/components/wp-table/wp-table-configuration';
 import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
@@ -47,9 +47,12 @@ import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destr
 import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
-import { QueryRequestParams } from 'core-app/features/work-packages/components/wp-query/url-params-helper';
+import type { QueryRequestParams } from 'core-app/features/work-packages/components/wp-query/url-params-helper';
 import { booleanAttributeOr, enumAttribute, stringAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
+import {
+  WorkPackageEmbeddedTableContentComponent,
+} from 'core-app/features/work-packages/routing/deferred-wp-content';
 
 const SEARCH_SCOPES = ['all', 'current_project', ''] as const;
 type SearchScope = typeof SEARCH_SCOPES[number];
@@ -59,11 +62,12 @@ type SearchMode = typeof SEARCH_MODES[number];
 @Component({
   selector: 'opce-global-search-work-packages',
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
+  imports: [WorkPackageEmbeddedTableContentComponent],
   template: `
-    <wp-embedded-table [queryProps]="queryProps"
-                       [configuration]="tableConfiguration" />
+    @defer (on immediate) {
+      <op-wp-embedded-table-content [queryProps]="queryProps" [configuration]="tableConfiguration" />
+    }
   `,
-  standalone: false,
 })
 export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin implements OnInit, OnDestroy {
   readonly searchTerm = input('', { transform: stringAttribute('') });

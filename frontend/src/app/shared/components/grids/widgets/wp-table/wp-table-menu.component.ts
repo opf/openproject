@@ -26,9 +26,6 @@
 //++
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import {
-  WpTableConfigurationModalComponent,
-} from 'core-app/features/work-packages/components/wp-table/configuration-modal/wp-table-configuration.modal';
 import { WidgetWpSetMenuComponent } from 'core-app/shared/components/grids/widgets/menu/wp-set-menu.component';
 import { CurrentUserService } from 'core-app/core/current-user/current-user.service';
 import { firstValueFrom } from 'rxjs';
@@ -46,7 +43,10 @@ import { firstValueFrom } from 'rxjs';
 export class WidgetWpTableMenuComponent extends WidgetWpSetMenuComponent {
   readonly currentUser = inject(CurrentUserService);
 
-  protected configurationComponent = WpTableConfigurationModalComponent;
+  protected async loadConfigurationComponent() {
+    const { WpTableConfigurationModalComponent } = await import('core-app/features/work-packages/components/wp-table/configuration-modal/wp-table-configuration.modal');
+    return WpTableConfigurationModalComponent;
+  }
 
   protected configurationAllowed():Promise<boolean> {
     return firstValueFrom(

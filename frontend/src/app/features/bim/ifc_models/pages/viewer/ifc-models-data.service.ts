@@ -67,7 +67,7 @@ function emptyIfcModelData():IFCModelData {
   };
 }
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class IfcModelsDataService {
   private data:IFCModelData = emptyIfcModelData();
   private rawData:string|undefined;

@@ -39,7 +39,6 @@ import { IanCenterService } from 'core-app/features/in-app-notifications/center/
 import {
   InAppNotificationEntryComponent,
 } from 'core-app/features/in-app-notifications/entry/in-app-notification-entry.component';
-import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
 import { IconModule } from 'core-app/shared/components/icon/icon.module';
 import {
   OpenprojectContentLoaderModule,
@@ -71,7 +70,6 @@ import { InAppNotificationStatusComponent } from './entry/status/in-app-notifica
     CommonModule,
     IconModule,
     OpenprojectPrincipalRenderingModule,
-    OpenprojectWorkPackagesModule,
     OpenprojectContentLoaderModule,
     ScrollingModule,
     OpTooltipDirective,

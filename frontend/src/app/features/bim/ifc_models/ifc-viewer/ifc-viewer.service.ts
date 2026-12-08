@@ -107,7 +107,7 @@ export type XeokitBimViewer = Controller&{
  */
 type BimViewerConstructor = new (server:unknown, elements:XeokitElements) => XeokitBimViewer;
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class IFCViewerService extends ViewerBridgeService {
   public shouldShowViewer = true;
 

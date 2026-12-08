@@ -133,5 +133,5 @@ export class WorkPackageFullCopyContentComponent {
 export class WorkPackageEmbeddedTableContentComponent {
   readonly queryProps = input.required<Partial<QueryRequestParams>>();
   readonly configuration = input.required<WorkPackageTableConfigurationObject>();
-  readonly initialLoadingIndicator = input.required<boolean>();
+  readonly initialLoadingIndicator = input(true);
 }

@@ -29,7 +29,6 @@ import { NgModule } from '@angular/core';
 
 import { OpSharedModule } from 'core-app/shared/shared.module';
 import { IconModule } from 'core-app/shared/components/icon/icon.module';
-import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
 import { IFCViewerPageComponent } from 'core-app/features/bim/ifc_models/pages/viewer/ifc-viewer-page.component';
 import { IfcViewerEntryComponent } from 'core-app/features/bim/ifc_models/pages/viewer/ifc-viewer-entry.component';
 import {
@@ -41,10 +40,8 @@ import {
 import {
   BimManageIfcModelsButtonComponent,
 } from 'core-app/features/bim/ifc_models/toolbar/manage-ifc-models-button/bim-manage-ifc-models-button.component';
-import { IFCViewerService } from 'core-app/features/bim/ifc_models/ifc-viewer/ifc-viewer.service';
 import { OpenprojectFieldsModule } from 'core-app/shared/components/fields/openproject-fields.module';
 import { BcfListComponent } from 'core-app/features/bim/ifc_models/bcf/list/bcf-list.component';
-import { IfcModelsDataService } from 'core-app/features/bim/ifc_models/pages/viewer/ifc-models-data.service';
 import { OpenprojectBcfModule } from 'core-app/features/bim/bcf/openproject-bcf.module';
 import { OpenprojectHalModule } from 'core-app/features/hal/openproject-hal.module';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
@@ -55,19 +52,17 @@ import {
   BcfContentRightEntryComponent,
 } from 'core-app/features/bim/ifc_models/bcf/split/right/bcf-content-right-entry.component';
 
+import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
+
 @NgModule({
   imports: [
     OpSharedModule,
+    OpenprojectWorkPackagesModule,
     OpenprojectFieldsModule,
     OpenprojectHalModule,
     OpenprojectBcfModule,
-    OpenprojectWorkPackagesModule,
     IconModule,
     OpTooltipDirective,
-  ],
-  providers: [
-    IFCViewerService,
-    IfcModelsDataService,
   ],
   declarations: [
     // Pages
@@ -86,6 +81,10 @@ import {
     BcfViewToggleDropdownDirective,
 
     IFCViewerComponent,
+  ],
+  exports: [
+    IfcViewerEntryComponent,
+    BcfContentRightEntryComponent,
   ],
 })
 export class OpenprojectIFCModelsModule {
