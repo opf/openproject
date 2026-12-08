@@ -80,6 +80,20 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     end
   end
 
+  context "without an enterprise token", with_ee: false do
+    it "redirects the dialogs to the semantic search page" do
+      get new_dialog_semantic_indexes_path
+
+      expect(response).to redirect_to(semantic_search_path)
+    end
+
+    it "redirects the write actions to the semantic search page without creating" do
+      expect { post semantic_indexes_path, params: valid_params }.not_to change(SemanticIndex, :count)
+
+      expect(response).to redirect_to(semantic_search_path)
+    end
+  end
+
   describe "as a non-admin" do
     before { login_as create(:user) }
 

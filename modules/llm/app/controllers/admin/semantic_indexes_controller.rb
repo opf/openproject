@@ -37,6 +37,11 @@ module Admin
     before_action :require_feature
     before_action :require_admin
     before_action :require_available
+
+    guard_enterprise_feature(:semantic_search) do
+      redirect_to semantic_search_path, status: :see_other
+    end
+
     before_action :find_semantic_index,
                   only: %i[edit_dialog update deletion_dialog destroy
                            toggle_automatic_indexing activation_dialog activate]
