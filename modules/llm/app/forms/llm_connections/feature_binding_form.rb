@@ -33,14 +33,13 @@ module LlmConnections
 
     # Primer::Forms::Base.new assigns the builder itself and calls this with the
     # remaining keywords, so the builder must not appear in the signature.
-    def initialize(choice:, options:, inherit_label:, feature_key:, models_left_out: false, refreshed: false)
+    def initialize(choice:, options:, inherit_label:, feature_key:, models_left_out: false)
       super()
       @choice = choice
       @model_options = options
       @inherit_label = inherit_label
       @feature_key = feature_key
       @models_left_out = models_left_out
-      @refreshed = refreshed
     end
 
     form do |f|
@@ -64,7 +63,7 @@ module LlmConnections
 
     private
 
-    attr_reader :choice, :model_options, :inherit_label, :feature_key, :models_left_out, :refreshed
+    attr_reader :choice, :model_options, :inherit_label, :feature_key, :models_left_out
 
     def model_autocompleter(form)
       choice_autocompleter(form,
@@ -74,7 +73,7 @@ module LlmConnections
                            options: model_options.map { |option| [option_label(option), option.model] },
                            selected: choice.model,
                            blank_label: inherit_label,
-                           focusDirectly: refreshed,
+                           focusDirectly: choice.awaiting_model?,
                            data: { test_selector: "llm-feature-binding--model-#{feature_key}" })
     end
 

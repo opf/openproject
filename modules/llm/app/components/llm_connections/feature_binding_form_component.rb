@@ -33,20 +33,19 @@ module LlmConnections
     include OpPrimer::ComponentHelpers
     include OpTurbo::Streamable
 
-    def initialize(feature:, connection:, binding: nil, picked_provider_id: nil, refreshed: false)
+    def initialize(feature:, connection:, binding: nil, picked_provider_id: nil)
       super(feature)
       @feature = feature
       @connection = connection
       @binding = binding
       @picked_provider_id = picked_provider_id
-      @refreshed = refreshed
     end
 
     def wrapper_uniq_by = feature.key
 
     private
 
-    attr_reader :feature, :connection, :binding, :picked_provider_id, :refreshed
+    attr_reader :feature, :connection, :binding, :picked_provider_id
 
     def wrapper_data
       {

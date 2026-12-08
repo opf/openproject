@@ -62,8 +62,7 @@ module Admin
           feature:,
           connection: @connection,
           binding: build_binding(feature),
-          picked_provider_id: params.dig(:llm_feature_binding, :provider_id),
-          refreshed: true
+          picked_provider_id: params.dig(:llm_feature_binding, :provider_id)
         )
       )
       respond_with_turbo_streams
