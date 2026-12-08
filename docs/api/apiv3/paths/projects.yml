@@ -25,14 +25,14 @@ get:
         Currently supported filters are:
 
         + active: based on the active property of the project
-        + ancestor: filters projects by their ancestor. A project is not considered to be its own ancestor. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
+        + ancestor: filters projects by their ancestor. A project is not considered to be its own ancestor. Accepts project IDs and project identifiers, see [project filters](https://www.openproject.org/docs/api/filters/#project-filters).
         + available_project_attributes: filters projects based on the activated project project attributes.
         + created_at: based on the time the project was created
         + favorited: based on the favorited property of the project
-        + id: based on projects' id. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
+        + id: based on projects' id. Accepts project IDs and project identifiers, see [project filters](https://www.openproject.org/docs/api/filters/#project-filters).
         + latest_activity_at: based on the time the last activity was registered on a project.
         + name_and_identifier: based on both the name and the identifier.
-        + parent_id: filters projects by their parent. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see makes the query invalid.
+        + parent_id: filters projects by their parent. Accepts project IDs and project identifiers. A project that does not exist or that you cannot see makes the query invalid, see [project filters](https://www.openproject.org/docs/api/filters/#project-filters).
         + principal: based on members of the project.
         + project_phase_any: based on the project phases active in a project.
         + project_status_code: based on status code of the project

@@ -17,7 +17,7 @@ get:
         Currently supported filters are:
 
         - type: filters principals by their type (*User*, *Group*, *PlaceholderUser*).
-        - member: filters principals by the projects they are members in. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
+        - member: filters principals by the projects they are members in. Accepts project IDs and project identifiers, see [project filters](https://www.openproject.org/docs/api/filters/#project-filters).
         - name: filters principals by the user or group name.
         - any_name_attribute: filters principals by the user or group first- and last name, email or login.
         - status: filters principals by their status number (active = *1*, registered = *2*, locked = *3*, invited = *4*)

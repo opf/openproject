@@ -79,6 +79,29 @@ description: |-
 
   The availability of filters depend on the endpoint you're querying and will be listed in each endpoint definition. For work packages, you can also [start using filters in the work packages module](https://community.openproject.org/projects/openproject/work_packages) to build your query and then simply copy the URL from your browser to get the resulting filter values and their operators.
 
+  ## Project filters
+
+  Filters that select projects accept numeric project IDs and project identifiers, e.g. `SDT`. You can mix both kinds of values in one filter:
+
+  ```json
+  [
+    { "project": { "operator": "=", "values": ["SDT", "7"] } }
+  ]
+  ```
+
+  Project identifiers match regardless of case. Former identifiers of a project match as well.
+
+  A project that does not exist or that you cannot see either matches nothing or makes the query invalid. This depends on the filter, not on whether you give an ID or an identifier. When it matches nothing, it adds no results with the `=` operator and excludes nothing with the `!` operator.
+
+  | Filter                                   | Endpoints                                                                                               | Unknown or invisible project |
+  | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------- |
+  | `project`                                | documents, news, time entries, meetings, recurring meetings, memberships, views, notifications, queries | matches nothing              |
+  | `member`                                 | users, principals                                                                                       | matches nothing              |
+  | `id`, `ancestor`, `portfolio`, `program` | projects, workspaces, portfolios, programs                                                              | matches nothing              |
+  | `definingWorkspace`                      | sprints                                                                                                 | matches nothing              |
+  | `project`                                | work packages                                                                                           | makes the query invalid      |
+  | `parent_id`                              | projects, workspaces, portfolios, programs                                                              | makes the query invalid      |
+
   ## Available operators
 
   The following table is a list of all available operators. Not all endpoints and parameters support all values, but this list serves as a lookup table for identifying and using the operators. When building a filter object, you use the **symbol** listed below.
