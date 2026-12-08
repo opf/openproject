@@ -173,6 +173,8 @@ module Projects
                   .with_latest_activity
       end
 
+      scope = with_work_package_statistics(scope)
+
       if has_custom_field_column?
         scope = scope
                   .includes(:custom_values,
@@ -180,6 +182,12 @@ module Projects
       end
 
       helpers.paginate_within_bounds(scope.includes(:enabled_modules))
+    end
+
+    def with_work_package_statistics(scope)
+      return scope unless Queries::Projects::Selects::WorkPackageStatistic.selected_in?(query)
+
+      scope.with_work_package_statistics
     end
 
     def projects_with_levels_order_sensitive(projects, &)
