@@ -204,7 +204,7 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
 
           refuse_new_websockets
           close_tracked_websockets
-          wait_for { page.evaluate_script("window.openSockets.every((socket) => socket.readyState !== WebSocket.OPEN)") }
+          wait_for { page.evaluate_script("window.openSockets.every((socket) => socket.readyState === WebSocket.CLOSED)") }
             .to be(true)
 
           click_link project.name
