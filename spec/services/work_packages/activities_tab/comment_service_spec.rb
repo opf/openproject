@@ -52,8 +52,8 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
   end
 
   describe "#add" do
-    it "writes the raw notes for a public comment and notifies by default" do
-      service(journal: { notes: "hi", mode: "public" }).add
+    it "writes the raw notes for a regular comment and notifies by default" do
+      service(journal: { notes: "hi", mode: "regular" }).add
 
       expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
       expect(sanitizer).not_to have_received(:sanitize)
@@ -66,13 +66,13 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
       expect(add_service).to have_received(:call).with("sanitized", send_notifications: true, internal: true)
     end
 
-    it "writes a public comment when no mode is given" do
+    it "writes a regular comment when no mode is given" do
       service(journal: { notes: "hi" }).add
 
       expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
     end
 
-    it "writes a public comment and delivers it through the channel named by the mode" do
+    it "writes a regular comment and delivers it through the channel named by the mode" do
       service(journal: { notes: "hi", mode: "email_reply" }).add
 
       expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
@@ -105,20 +105,20 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
     end
 
     it "honors an explicit notify=false flag" do
-      service(journal: { notes: "hi", mode: "public" }, notify: "false").add
+      service(journal: { notes: "hi", mode: "regular" }, notify: "false").add
 
       expect(add_service).to have_received(:call).with("hi", send_notifications: false, internal: false)
     end
   end
 
   describe "#update" do
-    let(:public_journal) { build_stubbed(:work_package_journal, internal: false) }
+    let(:regular_journal) { build_stubbed(:work_package_journal, internal: false) }
     let(:internal_journal) { build_stubbed(:work_package_journal, internal: true) }
 
-    it "writes the raw notes when the comment is public" do
-      service(journal: { notes: "edit" }).update(public_journal)
+    it "writes the raw notes for a regular comment" do
+      service(journal: { notes: "edit" }).update(regular_journal)
 
-      expect(Journals::UpdateService).to have_received(:new).with(model: public_journal, user:)
+      expect(Journals::UpdateService).to have_received(:new).with(model: regular_journal, user:)
       expect(update_service).to have_received(:call).with(notes: "edit")
       expect(sanitizer).not_to have_received(:sanitize)
     end

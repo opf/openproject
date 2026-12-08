@@ -70,17 +70,17 @@ module WorkPackages
         end
 
         def comment_modes
-          @comment_modes ||= [public_mode, (internal_mode if adding_internal_comment_allowed?), *channel_modes].compact
+          @comment_modes ||= [regular_mode, (internal_mode if adding_internal_comment_allowed?), *channel_modes].compact
         end
 
         def selecting_comment_mode?
           comment_modes.many?
         end
 
-        def public_mode
+        def regular_mode
           Mode.new(
-            key: CommentService::PUBLIC_MODE,
-            label: t("activities.work_packages.activity_tab.public_comment"),
+            key: CommentService::REGULAR_MODE,
+            label: t("activities.work_packages.activity_tab.regular_comment"),
             icon: :comment,
             highlight_class: nil,
             internal: false,

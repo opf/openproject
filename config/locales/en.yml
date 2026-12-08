@@ -1497,7 +1497,7 @@ en:
         label_who: Who?
         no_results_description_text: 'Choose "Show everything" to show all activity and comments'
         no_results_title_text: No activity to display
-        public_comment: Public comment
+        regular_comment: Regular comment
         unsaved_changes_confirmation_message: "Are you sure you want to dismiss your comment? The content that you have written will be lost."
 
   activity:

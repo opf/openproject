@@ -34,7 +34,7 @@ module WorkPackages
     # flags. Callers handle the returned ServiceResult; this owns how a comment is
     # written.
     class CommentService
-      PUBLIC_MODE = "public"
+      REGULAR_MODE = "regular"
       INTERNAL_MODE = "internal"
 
       def initialize(work_package:, user:, params:)
@@ -83,7 +83,7 @@ module WorkPackages
       end
 
       def mode
-        journal_params[:mode].presence || PUBLIC_MODE
+        journal_params[:mode].presence || REGULAR_MODE
       end
 
       def send_notifications
