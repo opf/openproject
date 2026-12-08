@@ -149,7 +149,7 @@ RSpec.describe "Setting up several inference providers",
     expect(page).to have_test_selector("llm-semantic-index--box", text: "Docs")
     expect(SemanticIndex.sole.llm_model.inference_provider).to eq(first)
 
-    on_tab "Inference providers"
+    visit llm_connection_path
 
     choose_row_action(second, I18n.t("admin.inference_providers.menu.delete"))
 

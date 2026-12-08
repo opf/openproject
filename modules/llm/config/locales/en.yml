@@ -444,4 +444,5 @@ en:
   menus:
     admin:
       llm_connection: "LLM settings"
+      semantic_search: "Semantic search"
   setting_llm_features_enabled: "Enable LLMs for this instance"

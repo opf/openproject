@@ -52,7 +52,7 @@ RSpec.describe "Semantic index administration",
   end
 
   it "fills in what the chosen model knows and keeps what was typed" do
-    visit llm_feature_bindings_path
+    visit semantic_search_path
     find_test_selector("llm-semantic-index--new-button").click
 
     within_test_selector("llm-semantic-index-dialog") do
