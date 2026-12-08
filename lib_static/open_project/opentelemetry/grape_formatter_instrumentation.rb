@@ -32,7 +32,7 @@ module OpenProject
   module OpenTelemetry
     module GrapeFormatterInstrumentation
       def format_response(*)
-        TRACER.in_span("api render/formatter") do
+        TRACER.in_span("API formatter") do
           super
         end
       end
