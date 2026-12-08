@@ -351,6 +351,13 @@ en:
         semantic_index: "Semantic index \"%{title}\""
   attributes:
     semantic_similarity: "Similarity"
+  ee:
+    features:
+      semantic_search: "Semantic search"
+    upsell:
+      semantic_search:
+        description: "Find work packages by meaning, not just keywords. Describe what you're looking for in your own words."
+        title: "Semantic search"
   label_search_by_meaning: "Search by meaning"
   llm:
     api_formats:

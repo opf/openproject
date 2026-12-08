@@ -40,16 +40,22 @@ See COPYRIGHT and LICENSE files for more details.
   end
 %>
 
-<% unless @feature.available? %>
-  <%= render(
-        Primer::Alpha::Banner.new(
-          scheme: :warning,
-          icon: :alert,
-          test_selector: "llm-semantic-search--pgvector-unavailable"
-        )
-      ) do %>
-    <%= link_translate("llm.pgvector.unavailable", links: { docs_url: OpenProject::Llm::Pgvector::DOCS_URL }) %>
+<%= with_enterprise_banner_guard(
+      :semantic_search,
+      variant: :large,
+      video: "enterprise/text_assistant.mp4"
+    ) do %>
+  <% unless @feature.available? %>
+    <%= render(
+          Primer::Alpha::Banner.new(
+            scheme: :warning,
+            icon: :alert,
+            test_selector: "llm-semantic-search--pgvector-unavailable"
+          )
+        ) do %>
+      <%= link_translate("llm.pgvector.unavailable", links: { docs_url: OpenProject::Llm::Pgvector::DOCS_URL }) %>
+    <% end %>
   <% end %>
-<% end %>
 
-<%= render(LlmConnections::SemanticIndexes::BoxComponent.new) %>
+  <%= render(LlmConnections::SemanticIndexes::BoxComponent.new) %>
+<% end %>
