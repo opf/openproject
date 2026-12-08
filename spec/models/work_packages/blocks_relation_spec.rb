@@ -63,6 +63,13 @@ RSpec.describe WorkPackage, "blocks/blocked_by relations" do
         expect(work_package).not_to be_blocked
         expect(work_package.blockers).to be_empty
       end
+
+      it "is blocked when judged by the open status it had before" do
+        open_status = create(:status)
+
+        expect(work_package).to be_blocked(open_status)
+        expect(work_package.blockers(open_status)).to include blocker
+      end
     end
   end
 end

@@ -1741,7 +1741,7 @@ RSpec.describe WorkPackages::BaseContract do
       end
 
       it "removes closed statuses if blocked" do
-        allow(work_package).to receive(:blocked?).and_return(true)
+        allow(work_package).to receive(:blocked?).with(current_status).and_return(true)
 
         expected = base_scope.not_closed.order_by_position
 

@@ -233,9 +233,9 @@ class WorkPackage < ApplicationRecord
   end
 
   # RELATIONS
-  def blockers
+  def blockers(in_status = status)
     # return work_packages that block me
-    return WorkPackage.none if closed?
+    return WorkPackage.none if in_status.nil? || in_status.closed?
 
     blocking_relations = Relation.blocks.where(to_id: self)
 
@@ -244,9 +244,11 @@ class WorkPackage < ApplicationRecord
       .with_status_open
   end
 
-  # Returns true if this work package is blocked by another work package that is still open
-  def blocked?
-    blockers.exists?
+  # Returns true if this work package is blocked by another work package that is still open.
+  # Pass the status to judge by when it is not the assigned one,
+  # e.g. the previous status while a status change is being validated.
+  def blocked?(in_status = status)
+    blockers(in_status).exists?
   end
 
   def to_s = to_fs

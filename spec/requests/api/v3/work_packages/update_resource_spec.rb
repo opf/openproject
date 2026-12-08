@@ -326,6 +326,62 @@ RSpec.describe "API v3 Work package resource",
           end
         end
 
+        context "when blocked by an open work package" do
+          let!(:workflow) do
+            create(:workflow,
+                   type_id: work_package.type.id,
+                   old_status: work_package.status,
+                   new_status: target_status,
+                   role: current_user.memberships[0].roles[0])
+          end
+          let!(:relation) do
+            create(:relation,
+                   from: create(:work_package, project:),
+                   to: work_package,
+                   relation_type: Relation::TYPE_BLOCKS)
+          end
+
+          context "when closing it" do
+            let(:target_status) { closed_status }
+
+            include_context "patch request"
+
+            it_behaves_like "constraint violation" do
+              let(:message) do
+                error = I18n.t("activerecord.errors.models.work_package.attributes.status_id.status_transition_invalid")
+
+                "Status #{error}"
+              end
+            end
+
+            it "keeps the work package open" do
+              expect(work_package.reload.status).not_to be_closed
+            end
+          end
+
+          context "when moving it to another open status" do
+            include_context "patch request"
+
+            it { expect(response).to have_http_status(:ok) }
+          end
+
+          context "when it is already closed and moves to another closed status" do
+            let(:work_package) do
+              create(:work_package, project:, status: closed_status)
+            end
+            let(:target_status) { create(:closed_status) }
+
+            include_context "patch request"
+
+            it { expect(response).to have_http_status(:ok) }
+
+            it "responds with updated work package status" do
+              expect(subject.body).to be_json_eql(target_status.name.to_json)
+                                        .at_path("_embedded/status/name")
+            end
+          end
+        end
+
         context "wrong resource" do
           let(:status_link) { api_v3_paths.user current_user.id }
 
