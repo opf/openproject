@@ -38,7 +38,6 @@ import { OpSharedModule } from 'core-app/shared/shared.module';
 import { OpSpotModule } from 'core-app/spot/spot.module';
 import { OpDragScrollDirective } from 'core-app/shared/directives/op-drag-scroll/op-drag-scroll.directive';
 import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
-import { OpenprojectBoardsModule } from 'core-app/features/boards/openproject-boards.module';
 import { OpenprojectBimModule } from 'core-app/features/bim/openproject-bim.module';
 import { OpenprojectAttachmentsModule } from 'core-app/shared/components/attachments/openproject-attachments.module';
 import { OpenprojectEditorModule } from 'core-app/shared/components/editor/openproject-editor.module';
@@ -153,7 +152,6 @@ import {
   BcfContentRightEntryComponent,
 } from 'core-app/features/bim/ifc_models/bcf/split/right/bcf-content-right-entry.component';
 import { TeamPlannerEntryComponent } from 'core-app/features/team-planner/team-planner/team-planner-entry.component';
-import { TeamPlannerModule } from 'core-app/features/team-planner/team-planner/team-planner.module';
 import {
   StorageLoginButtonComponent,
 } from 'core-app/shared/components/storages/storage-login-button/storage-login-button.component';
@@ -296,7 +294,6 @@ export function initializeServices(injector:Injector) {
     OpenprojectWorkPackagesModule,
 
     // Boards
-    OpenprojectBoardsModule,
 
     // BIM/BCF
     OpenprojectBimModule,
@@ -306,7 +303,6 @@ export function initializeServices(injector:Injector) {
     // Calendar module
     OpenprojectCalendarModule,
     // Team Planner module
-    TeamPlannerModule,
 
     // MyPage
     OpenprojectMyPageModule,

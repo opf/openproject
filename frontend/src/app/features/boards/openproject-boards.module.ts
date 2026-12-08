@@ -43,7 +43,6 @@ import { VersionBoardHeaderComponent } from 'core-app/features/boards/board/boar
 import { DynamicModule } from 'ng-dynamic-component';
 import { BoardPartitionedPageComponent } from 'core-app/features/boards/board/board-partitioned-page/board-partitioned-page.component';
 import { BoardListContainerComponent } from 'core-app/features/boards/board/board-partitioned-page/board-list-container.component';
-import { BoardEntryComponent } from 'core-app/features/boards/board/board-partitioned-page/board-entry.component';
 import { BoardsMenuButtonComponent } from 'core-app/features/boards/board/toolbar-menu/boards-menu-button.component';
 import { AssigneeBoardHeaderComponent } from 'core-app/features/boards/board/board-actions/assignee/assignee-board-header.component';
 import { SubprojectBoardHeaderComponent } from 'core-app/features/boards/board/board-actions/subproject/subproject-board-header.component';
@@ -68,7 +67,6 @@ import { OpenprojectEnterpriseModule } from 'core-app/features/enterprise/openpr
   declarations: [
     BoardPartitionedPageComponent,
     BoardListContainerComponent,
-    BoardEntryComponent,
     BoardListComponent,
     BoardInlineAddAutocompleterComponent,
     BoardHighlightingTabComponent,
@@ -84,6 +82,10 @@ import { OpenprojectEnterpriseModule } from 'core-app/features/enterprise/openpr
     SubprojectBoardHeaderComponent,
     SubtasksBoardHeaderComponent,
     StatusBoardHeaderComponent,
+  ],
+  exports: [
+    BoardPartitionedPageComponent,
+    BoardListContainerComponent,
   ],
 })
 export class OpenprojectBoardsModule {

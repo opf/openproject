@@ -29,11 +29,12 @@ import { Component, OnDestroy } from '@angular/core';
 import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
+import { TeamPlannerContentComponent } from './team-planner-content.component';
 
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  template: '<op-team-planner-page><op-team-planner /></op-team-planner-page>',
-  standalone: false,
+  imports: [TeamPlannerContentComponent],
+  template: '@defer (on immediate) { <op-team-planner-content /> }',
 })
 export class TeamPlannerEntryComponent implements OnDestroy {
   constructor() {
