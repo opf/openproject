@@ -31,9 +31,10 @@ class SemanticIndex < ApplicationRecord
   class InvalidTransitionError < StandardError; end
 
   INDEXABLE_STATES = %w[not_indexed failed ready].freeze
+  MAX_BATCH_SIZE = 1000
 
   belongs_to :llm_model
-  has_many :llm_feature_bindings, dependent: :restrict_with_error
+  has_many :llm_feature_bindings, dependent: :nullify
 
   enum :state, {
     not_indexed: "not_indexed",
@@ -48,13 +49,15 @@ class SemanticIndex < ApplicationRecord
             numericality: { only_integer: true, greater_than: 0,
                             less_than_or_equal_to: WorkPackageEmbedding::DIMENSIONS }
   validates :context_token_length, numericality: { only_integer: true, greater_than: 0 }
+  validates :batch_size,
+            numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: MAX_BATCH_SIZE }
 
   def self.semantic_search_binding
     semantic_search_bindings.first_or_initialize
   end
 
   def self.semantic_search_bindings
-    LlmConnection.active_connection.feature_bindings.where(feature_key: "semantic_search")
+    LlmConnection.current.feature_bindings.where(feature_key: "semantic_search")
   end
 
   def self.active

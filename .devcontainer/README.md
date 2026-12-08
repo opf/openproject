@@ -24,6 +24,9 @@ For VS Code, you will need the
 
 See the [Microsoft documentation](https://code.visualstudio.com/docs/devcontainers/containers) for details.
 
+All dev containers install the recommended extensions for Ruby (Ruby LSP), ERB (Herb LSP), TypeScript (ESLint),
+Angular templates and EditorConfig.
+
 > [!TIP]
 > If starting the dev container fails right away, you may have run into a known permission clash between `docker buildx`
 > and the current Dev Containers extension. It generates files in system temp, which the Docker tooling then promptly

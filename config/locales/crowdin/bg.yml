@@ -609,6 +609,7 @@ bg:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: е необходимо. Не може да бъде изтрит.
         cant_link_a_work_package_with_a_descendant: Работния пакет не може да бъде свързан с една от неговите подзадачи.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Тази връзка ще доведе до циклична зависимост.
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: не съвпада с %{attribute}.
@@ -4074,6 +4075,7 @@ bg:
         totals_removed_from_childless_work_packages: Автоматично премахване на общите суми за работа и напредък за работни пакети, които не са родителски, при <a href="%{href}" target="_blank">актуализиране на версията</a>. Това е задача по поддръжката и може спокойно да бъде пренебрегната.
       total_percent_complete_mode_changed_to_simple_average: Work values of child work packages are ignored.
       total_percent_complete_mode_changed_to_work_weighted_average: Child work packages without Work are ignored.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: чрез промени в свързан работен пакет
       work_package_children_changed_times: чрез промени в под-родителския %{link}
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -4112,6 +4114,7 @@ bg:
       system_update: 'Актуализация на системата OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: Calculation of % Complete totals now based on a simple average of only % Complete values.
       total_percent_complete_mode_changed_to_work_weighted_average: Calculation of % Complete totals now weighted by Work.
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 'Duplicate work package updated:'
       work_package_parent_deleted: Parent removed
@@ -4305,6 +4308,7 @@ bg:
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(deleted option)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organization
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).

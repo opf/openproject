@@ -74,6 +74,17 @@ module SemanticIndexes
         disabled: locked,
         input_width: :small
       )
+
+      f.text_field(
+        name: :batch_size,
+        type: :number,
+        min: 1,
+        max: SemanticIndex::MAX_BATCH_SIZE,
+        label: SemanticIndex.human_attribute_name(:batch_size),
+        caption: I18n.t("admin.semantic_indexes.form.batch_size_caption"),
+        required: true,
+        input_width: :small
+      )
     end
 
     private
@@ -110,9 +121,9 @@ module SemanticIndexes
     end
 
     def option_label(option)
-      return option.model.external_id if option.qualifies
+      return option.model.name_with_provider if option.qualifies
 
-      I18n.t("admin.semantic_indexes.form.option_unqualified", model: option.model.external_id)
+      I18n.t("admin.semantic_indexes.form.option_unqualified", model: option.model.name_with_provider)
     end
   end
 end

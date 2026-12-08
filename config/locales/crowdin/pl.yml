@@ -609,6 +609,7 @@ pl:
         blocked_domain: jest niedozwolony. Użyj adresu e-mail z innej domeny.
         cannot_delete_mapping: jest wymagane. Nie można usunąć.
         cant_link_a_work_package_with_a_descendant: Zestaw zadań nie może być powiązany z jego podzadaniami.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Ta relacja może wytworzyć zależność cykliczną.
         configured_via_env: Konfiguracją tego obiektu zarządza się za pomocą zmiennych środowiskowych i nie można jej zmienić w czasie wykonania.
         confirmation: nie pasuje do %{attribute}.
@@ -4394,6 +4395,7 @@ pl:
         totals_removed_from_childless_work_packages: Sumy pracy i postępu są automatycznie usuwane dla pakietów pracy innych niż nadrzędne wraz z <a href="%{href}" target="_blank">aktualizacją wersji</a>. Jest to zadanie konserwacyjne i można je bezpiecznie zignorować.
       total_percent_complete_mode_changed_to_simple_average: Wartości parametru Praca podrzędnych pakietów roboczych są ignorowane.
       total_percent_complete_mode_changed_to_work_weighted_average: Podrzędne pakiety robocze bez parametru Praca są ignorowane.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: poprzez zmiany powiązanego pakietu roboczego
       work_package_children_changed_times: przez zmiany elementu podrzędnego %{link}
       work_package_children_changed_values: w wyniku zmiany wartości w podrzędnym pakiecie roboczym %{link}
@@ -4432,6 +4434,7 @@ pl:
       system_update: 'Aktualizacja systemu OpenProjekt:'
       total_percent_complete_mode_changed_to_simple_average: Obliczanie % Ukończenia opiera się teraz na średniej arytmetycznej % Ukończenia.
       total_percent_complete_mode_changed_to_work_weighted_average: Obliczanie % Ukończenia jest teraz ważone parametrem Praca.
+      type_changed: Status updated
       work_package_children_changed_values: Zaktualizowano automatycznie
       work_package_duplicate_closed: 'Zaktualizowano zduplikowany pakiet roboczy:'
       work_package_parent_deleted: Element nadrzędny został usunięty
@@ -4625,6 +4628,7 @@ pl:
   label_deleted_custom_item: "(usunięta wartość)"
   label_deleted_custom_option: "(opcja usunięta)"
   label_deleted_label: "(usunięta etykieta)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(usunięta wersja)"
   label_departments: Organizacja
   label_departments_description_html: 'Zdefiniuj strukturę swojej firmy, tworząc działy i poddziały w sposób hierarchiczny. Pozwala to na odzwierciedlenie linii podległości i utrzymanie przejrzystego, uporządkowanego przeglądu organizacji w OpenProject. Można również zaimportować istniejącą strukturę organizacji poprzez [synchronizację działów LDAP](ldap_docs_article).

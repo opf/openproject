@@ -38,11 +38,11 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
   shared_let(:admin) { create(:admin) }
 
   let(:turbo_headers) { { "Accept" => "text/vnd.turbo-stream.html" } }
-  let(:embedding_model) { connection.models.find_by!(external_id: "bge-m3") }
-  let(:chat_model) { connection.models.find_by!(external_id: "qwen3.6-27b") }
+  let(:embedding_model) { provider.models.find_by!(external_id: "bge-m3") }
+  let(:chat_model) { provider.models.find_by!(external_id: "qwen3.6-27b") }
   let(:valid_params) do
     { semantic_index: { title: "Nomic small", description: "Trial", llm_model_id: embedding_model.id,
-                        embedding_vector_dimensions: 768, context_token_length: 2048 } }
+                        embedding_vector_dimensions: 768, context_token_length: 2048, batch_size: 50 } }
   end
 
   before { login_as admin }
@@ -155,7 +155,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(response.body).to include(I18n.t("admin.semantic_indexes.dialog.new_title"))
 
       items = Nokogiri::HTML(response.parsed_body).at_css("opce-autocompleter")["data-items"]
-      expect(JSON.parse(items).pluck("name")).to contain_exactly("bge-m3")
+      expect(JSON.parse(items).pluck("name")).to contain_exactly("bge-m3 @ #{provider.title}")
     end
   end
 
@@ -207,7 +207,10 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(response).to redirect_to(llm_feature_bindings_path)
       expect(SemanticIndex.sole).to have_attributes(title: "Nomic small", llm_model: embedding_model,
                                                     embedding_vector_dimensions: 768,
-                                                    context_token_length: 2048, state: "not_indexed")
+                                                    context_token_length: 2048,
+                                                    batch_size: 50,
+                                                    state: "not_indexed")
+      expect(SemanticIndex.sole).to be_active
     end
 
     it "re-renders the form with errors" do
@@ -245,10 +248,18 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(semantic_index.reload).to have_attributes(title: "Qwen3 production", description: "Production index")
     end
 
+    it "updates the embedding batch size" do
+      patch semantic_index_path(semantic_index),
+            params: { semantic_index: { batch_size: 10 } }
+
+      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(semantic_index.reload.batch_size).to eq(10)
+    end
+
     it "moves the semantic index to another embedding model, keeping its state" do
-      other_model = create(:llm_model, llm_connection: connection, external_id: "bge-m3-elsewhere")
-      connection.capability_verdicts.create!(model_id: other_model.external_id, capability: "embeddings",
-                                             state: "supported", source: "probe", checked_at: Time.current)
+      other_model = create(:llm_model, inference_provider: provider, external_id: "bge-m3-elsewhere")
+      provider.capability_verdicts.create!(model_id: other_model.external_id, capability: "embeddings",
+                                           state: "supported", source: "probe", checked_at: Time.current)
       semantic_index.update!(state: "ready")
 
       patch semantic_index_path(semantic_index), params: { semantic_index: { llm_model_id: other_model.id } }
@@ -343,6 +354,18 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     end
   end
 
+  describe "the list on the feature configuration page" do
+    let!(:semantic_index) { create(:semantic_index, title: "Docs") }
+
+    it "names the inference provider of each semantic index next to its model" do
+      get llm_feature_bindings_path
+
+      row = page.find("[data-test-selector='llm-semantic-index--row-#{semantic_index.id}']")
+      expect(row).to have_text(semantic_index.llm_model.inference_provider.title)
+      expect(row).to have_text(semantic_index.llm_model.external_id)
+    end
+  end
+
   describe "activation" do
     let!(:current) { create(:semantic_index, title: "Qwen3 baseline", state: "ready") }
     let!(:candidate) { create(:semantic_index, title: "Nomic small", state: "ready") }
@@ -367,7 +390,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(candidate_row).to have_test_selector("llm-semantic-index--activate-#{candidate.id}")
     end
 
-    it "names both Semantic Indexes in the confirmation dialog" do
+    it "names both semantic indexes in the confirmation dialog" do
       get activation_dialog_semantic_index_path(candidate), headers: turbo_headers
 
       expect(response).to have_http_status(:ok)
@@ -383,11 +406,14 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(SemanticIndex.semantic_search_binding.semantic_index).to eq(candidate)
     end
 
-    it "refuses to delete the active semantic index" do
+    it "deletes the active semantic index and switches off semantic search" do
       delete semantic_index_path(current)
 
-      expect(flash[:error]).to include(I18n.t("activerecord.errors.models.semantic_index.attributes.base.active"))
-      expect(SemanticIndex.exists?(current.id)).to be(true)
+      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(flash[:notice]).to eq(I18n.t(:notice_successful_delete))
+      expect(SemanticIndex.exists?(current.id)).to be(false)
+      expect(SemanticIndex.active).to be_nil
+      expect(connection.feature_bindings.find_by(feature_key: "semantic_search").semantic_index_id).to be_nil
     end
   end
 

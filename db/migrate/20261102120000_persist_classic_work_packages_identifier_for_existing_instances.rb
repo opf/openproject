@@ -22,25 +22,23 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program. If not, see <https://www.gnu.org/licenses/>.
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module LlmConnections
-  # Confirms removing the stored API key.
-  #
-  # No confirmation checkbox: the key itself can simply be pasted again.
-  class DeleteApiKeyDialogComponent < ApplicationComponent
-    include OpTurbo::Streamable
-    include OpPrimer::ComponentHelpers
-
-    TEST_SELECTOR = "llm-connection--delete-api-key-dialog"
-
-    alias_method :connection, :model
-
-    def form_arguments
-      { action: url_helpers.api_key_llm_connection_path, method: :delete }
-    end
+# Instances upgrading from before 17.3 have no stored work_packages_identifier and would
+# otherwise fall back to the semantic default without their projects being converted.
+class PersistClassicWorkPackagesIdentifierForExistingInstances < ActiveRecord::Migration[8.1]
+  def up
+    execute <<~SQL.squish
+      INSERT INTO settings (name, value, updated_at)
+      SELECT 'work_packages_identifier', 'classic', NOW()
+      WHERE EXISTS (SELECT 1 FROM projects)
+        AND NOT EXISTS (SELECT 1 FROM settings WHERE name = 'work_packages_identifier')
+    SQL
   end
+
+  def down; end
 end

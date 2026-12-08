@@ -28,30 +28,33 @@
 #++
 
 module LlmConnections
-  class DisconnectService
-    def initialize(connection)
-      @connection = connection
-    end
+  module InferenceProviders
+    class BoxComponent < ApplicationComponent
+      include OpPrimer::ComponentHelpers
+      include OpTurbo::Streamable
 
-    def call
-      result = OpenProject::Mutex.with_advisory_lock_transaction(connection) do
-        next ServiceResult.failure(result: connection) if connection.reload.configured_from_env?
+      POLL_INTERVAL_MS = 2000
 
-        clear_api_key
-        Setting.llm_features_enabled = false if Setting.llm_features_enabled_writable?
-        ServiceResult.success(result: connection)
+      options :inference_providers
+
+      def rows = inference_providers
+
+      def activity
+        @activity ||= Llm::ProviderActivity.new(inference_providers)
       end
 
-      Llm::HealthCheckJob.toggle_cron_job if result.success?
-      result
-    end
+      def wrapper_data_attrs
+        data = { test_selector: "llm-inference-provider--box" }
+        return { data: } unless activity.any?
 
-    private
-
-    attr_reader :connection
-
-    def clear_api_key
-      connection.update_columns(api_key: nil, env_provisioned_at: nil, env_fingerprint: nil, updated_at: Time.current)
+        data.merge!(
+          controller: "poll-for-changes",
+          poll_for_changes_url_value: status_inference_providers_path,
+          poll_for_changes_interval_value: POLL_INTERVAL_MS,
+          poll_for_changes_reference_value: activity.reference
+        )
+        { data: }
+      end
     end
   end
 end
