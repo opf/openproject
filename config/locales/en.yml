@@ -7724,6 +7724,8 @@ en:
   total_progress: "Total progress"
 
   tree_view:
+    default_error_text: "Something went wrong"
+    default_retry_button_label: "Retry"
     label_empty_sub_tree: "No items"
 
   types:
