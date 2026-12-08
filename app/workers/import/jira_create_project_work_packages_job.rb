@@ -78,6 +78,7 @@ module Import
 
       setup_system_field_custom_fields(jira_project)
       @sprint_field = Import::JiraIssueSprintField.from_staged_fields(@jira_import)
+      @story_points_field = Import::JiraAgileFields::StoryPoints.from_staged_fields(@jira_import)
 
       cursor ||= @jira_import.get_job_cursor(self)
       enumerator_builder.active_record_on_records(
@@ -404,6 +405,7 @@ module Import
             target_versions:,
             observed_in_versions:,
             sprint: sprint_for(jira_issue),
+            story_points: @story_points_field.value(jira_issue),
             start_date: nil,
             due_date:,
             # Otherwise SetAttributesService moves the due date to the next working day.

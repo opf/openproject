@@ -104,6 +104,7 @@ module Import
       end
 
       def build_registry_entries_for_field(jira_field)
+        return [] if Import::JiraAgileFields::StoryPoints.field?(jira_field)
         return [] unless JiraImportCustomFieldBuilder.supported?(jira_field)
 
         if multicheckbox_field?(jira_field)
