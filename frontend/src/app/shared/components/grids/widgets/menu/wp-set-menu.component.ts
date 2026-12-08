@@ -35,8 +35,8 @@ import type { OpModalComponent } from 'core-app/shared/components/modal/modal.co
 import { OpContextMenuItem } from 'core-app/shared/components/op-context-menu/op-context-menu.types';
 
 @Directive()
-export abstract class WidgetWpSetMenuComponent extends WidgetAbstractMenuComponent {
-  protected abstract loadConfigurationComponent():Promise<ComponentType<OpModalComponent>>;
+export abstract class WidgetWpSetMenuComponent<M extends OpModalComponent = OpModalComponent> extends WidgetAbstractMenuComponent {
+  protected abstract loadConfigurationComponent():Promise<ComponentType<M>>;
 
   readonly opModalService = inject(OpModalService);
 
@@ -69,7 +69,7 @@ export abstract class WidgetWpSetMenuComponent extends WidgetAbstractMenuCompone
     };
   }
 
-  protected configurationClosed(_modal:OpModalComponent):void {}
+  protected configurationClosed(_modal:M):void {}
 
   protected configurationAllowed():Promise<boolean> {
     return Promise.resolve(true);

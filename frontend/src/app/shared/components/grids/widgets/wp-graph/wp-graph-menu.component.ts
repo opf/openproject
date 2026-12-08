@@ -39,7 +39,7 @@ import { WidgetWpSetMenuComponent } from 'core-app/shared/components/grids/widge
   // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
   changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class WidgetWpGraphMenuComponent extends WidgetWpSetMenuComponent {
+export class WidgetWpGraphMenuComponent extends WidgetWpSetMenuComponent<WpGraphConfigurationModalComponent> {
   protected async loadConfigurationComponent() {
     const { WpGraphConfigurationModalComponent } = await import('core-app/shared/components/work-package-graphs/configuration-modal/wp-graph-configuration.module');
     return WpGraphConfigurationModalComponent;
