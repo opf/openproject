@@ -25,10 +25,13 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
+import {
+  WorkPackageViewPageContentComponent,
+} from 'core-app/features/work-packages/routing/deferred-wp-content';
 
 /**
  * An entry component to be rendered by Rails for the plain work packages list
@@ -39,13 +42,12 @@ import {
  */
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  standalone: false,
+  imports: [WorkPackageViewPageContentComponent],
   template: `
-    <wp-view-page>
-      <wp-list-view />
-    </wp-view-page>
+    @defer (on immediate) {
+      <op-wp-view-page-content />
+    }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WorkPackageViewPageEntryComponent {
   constructor() {

@@ -30,6 +30,9 @@ import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
 import { stringAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
+import {
+  WorkPackageFullViewContentComponent,
+} from 'core-app/features/work-packages/routing/deferred-wp-content';
 
 /**
  * An entry component to be rendered by Rails which opens an isolated query space
@@ -37,12 +40,11 @@ import { stringAttribute } from 'core-app/shared/helpers/angular/attribute-input
  */
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  standalone: false,
+  imports: [WorkPackageFullViewContentComponent],
   template: `
-    <op-wp-full-view
-      [workPackageId]="workPackageId()"
-      [activeTab]="activeTab()"
-    ></op-wp-full-view>
+    @defer (on immediate) {
+      <op-wp-full-view-content [workPackageId]="workPackageId()" [activeTab]="activeTab()" />
+    }
   `,
 })
 export class WorkPackageFullViewEntryComponent {

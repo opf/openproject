@@ -30,6 +30,9 @@ import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
 import { optionalStringAttribute, stringAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
+import {
+  WorkPackageSplitCreateContentComponent,
+} from 'core-app/features/work-packages/routing/deferred-wp-content';
 
 const splitCreateBodyClass = 'router--work-packages-partitioned-split-view-new';
 
@@ -45,12 +48,11 @@ let splitCreateInstanceCount = 0;
  */
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  standalone: false,
+  imports: [WorkPackageSplitCreateContentComponent],
   template: `
-    <wp-new-split-view
-      [stateParams]="{ projectPath: projectIdentifier(), type: type(), parent_id: parentId() }"
-      [resizerClass]="resizerClass()"
-    />
+    @defer (on immediate) {
+      <op-wp-split-create-content [projectIdentifier]="projectIdentifier()" [type]="type()" [parentId]="parentId()" [resizerClass]="resizerClass()" />
+    }
   `,
 })
 export class WorkPackageSplitCreateEntryComponent implements AfterViewInit, OnDestroy {

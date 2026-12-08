@@ -30,6 +30,9 @@ import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
 import { optionalStringAttribute, stringAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
+import {
+  WorkPackageFullCopyContentComponent,
+} from 'core-app/features/work-packages/routing/deferred-wp-content';
 
 /**
  * An entry component to be rendered by Rails which opens an isolated query space
@@ -37,11 +40,11 @@ import { optionalStringAttribute, stringAttribute } from 'core-app/shared/helper
  */
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  standalone: false,
+  imports: [WorkPackageFullCopyContentComponent],
   template: `
-    <wp-copy-full-view
-      [stateParams]="{ type: type(), parent_id: parentId(), projectPath: projectIdentifier(), copiedFromWorkPackageId: copiedFromWorkPackageId() }"
-    ></wp-copy-full-view>
+    @defer (on immediate) {
+      <op-wp-full-copy-content [type]="type()" [copiedFromWorkPackageId]="copiedFromWorkPackageId()" [parentId]="parentId()" [projectIdentifier]="projectIdentifier()" />
+    }
   `,
 })
 export class WorkPackageFullCopyEntryComponent {

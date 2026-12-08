@@ -34,9 +34,6 @@ import {
   WorkPackageEmbeddedTableComponent,
 } from 'core-app/features/work-packages/components/wp-table/embedded/wp-embedded-table.component';
 import {
-  WorkPackageEmbeddedTableEntryComponent,
-} from 'core-app/features/work-packages/components/wp-table/embedded/wp-embedded-table-entry.component';
-import {
   WorkPackageTablePaginationComponent,
 } from 'core-app/features/work-packages/components/wp-table/table-pagination/wp-table-pagination.component';
 import {
@@ -160,9 +157,6 @@ import {
 import {
   WorkPackageNewFullViewComponent,
 } from 'core-app/features/work-packages/components/wp-new/wp-new-full-view.component';
-import {
-  EmbeddedTablesMacroComponent,
-} from 'core-app/features/work-packages/components/wp-table/embedded/embedded-tables-macro.component';
 import { OpenprojectEditorModule } from 'core-app/shared/components/editor/openproject-editor.module';
 import {
   WorkPackageTableSumsRowController,
@@ -217,9 +211,6 @@ import {
 import {
   WorkPackageViewPageComponent,
 } from 'core-app/features/work-packages/routing/wp-view-page/wp-view-page.component';
-import {
-  WorkPackageViewPageEntryComponent,
-} from 'core-app/features/work-packages/routing/wp-view-page/wp-view-page-entry.component';
 import {
   WorkPackageSettingsButtonComponent,
 } from 'core-app/features/work-packages/components/wp-buttons/wp-settings-button/wp-settings-button.component';
@@ -360,20 +351,11 @@ import {
 import {
   WorkPackageShareModalComponent,
 } from 'core-app/features/work-packages/components/wp-share-modal/wp-share.modal';
-import {
-  WorkPackageSplitViewEntryComponent,
-} from 'core-app/features/work-packages/routing/wp-split-view/wp-split-view-entry.component';
 import { OpWpDatePickerModalComponent } from 'core-app/shared/components/datepicker/wp-date-picker-modal/wp-date-picker.modal';
 import { OpenprojectEnterpriseModule } from 'core-app/features/enterprise/openproject-enterprise.module';
 import {
   WorkPackageReminderContextMenuDirective,
 } from 'core-app/features/work-packages/components/wp-buttons/wp-reminder-button/wp-reminder-context-menu.directive';
-import { WorkPackageFullCopyEntryComponent } from 'core-app/features/work-packages/routing/wp-full-copy/wp-full-copy-entry.component';
-import { WorkPackageFullCreateEntryComponent } from 'core-app/features/work-packages/routing/wp-full-create/wp-full-create-entry.component';
-import { WorkPackageFullViewEntryComponent } from 'core-app/features/work-packages/routing/wp-full-view/wp-full-view-entry.component';
-import {
-  WorkPackageSplitCreateEntryComponent,
-} from 'core-app/features/work-packages/routing/wp-split-create/wp-split-create-entry.component';
 import { WorkPackageProjectAttributesTabComponent } from 'core-app/features/work-packages/components/wp-single-view-tabs/project-attributes-tab/op-project-attributes-tab.component';
 
 import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
@@ -426,7 +408,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
     // Routing
     PartitionedQuerySpacePageComponent,
     WorkPackageViewPageComponent,
-    WorkPackageViewPageEntryComponent,
 
     // WP list side
     WorkPackageListViewComponent,
@@ -443,7 +424,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
 
     // Embedded table
     WorkPackageEmbeddedTableComponent,
-    WorkPackageEmbeddedTableEntryComponent,
 
     // External query configuration
     ExternalQueryConfigurationComponent,
@@ -531,8 +511,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
     // Split view
     WorkPackageDetailsViewButtonComponent,
     WorkPackageSplitViewComponent,
-    WorkPackageSplitViewEntryComponent,
-    WorkPackageSplitCreateEntryComponent,
     WorkPackageBreadcrumbComponent,
     WorkPackageSplitViewToolbarComponent,
     WorkPackageWatcherButtonComponent,
@@ -542,9 +520,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
 
     // Full view
     WorkPackagesFullViewComponent,
-    WorkPackageFullViewEntryComponent,
-    WorkPackageFullCopyEntryComponent,
-    WorkPackageFullCreateEntryComponent,
 
     // Modals
     WpTableConfigurationModalComponent,
@@ -568,7 +543,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
 
     // CKEditor macros which could not be included in the
     // editor module to avoid circular dependencies
-    EmbeddedTablesMacroComponent,
     WpButtonMacroModalComponent,
 
     // Card view
@@ -587,10 +561,15 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
     OpWpDatePickerModalComponent,
   ],
   exports: [
+    WorkPackageNewSplitViewComponent,
+    WorkPackagesFullViewComponent,
+    WorkPackageViewPageComponent,
+    WorkPackageListViewComponent,
+    WorkPackageNewFullViewComponent,
+    WorkPackageCopyFullViewComponent,
     WorkPackagesTableComponent,
     WorkPackageTablePaginationComponent,
     WorkPackageEmbeddedTableComponent,
-    WorkPackageEmbeddedTableEntryComponent,
     WorkPackageCardViewComponent,
     WorkPackageSingleCardComponent,
     WorkPackageFilterButtonComponent,
