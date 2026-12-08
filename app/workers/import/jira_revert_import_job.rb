@@ -111,22 +111,18 @@ module Import
                                     revert_step: @revert_step }.compact)
     end
 
-    # rubocop:disable-next Metrics/AbcSize
     def delete_projects
       hand_over_sprints_reused_by_other_imports
-      Import::JiraOpenProjectReference
-        .where(jira_import_id: @jira_import.id, uses_existing: false)
-        .where(op_entity_class: "Project")
-        .find_each do |ref|
-          with_log_context(jira_object_type: "project", jira_object_id_or_name: ref.op_entity_id) do
-            Rails.logger.debug "Deleting project"
-            op_leg = ref.op_leg
-            service_call = ::Projects::DeleteService.new(user: @user, model: op_leg).call
-            raise service_call.message if service_call.failure?
-          rescue Import::JiraOpenProjectReference::LegNotFoundError
-            Rails.logger.warn "OpenProject project no longer exists, skipping its deletion"
-          end
+      created_references("Project").find_each do |ref|
+        with_log_context(jira_object_type: "project", jira_object_id_or_name: ref.op_entity_id) do
+          Rails.logger.debug "Deleting project"
+          op_leg = ref.op_leg
+          service_call = ::Projects::DeleteService.new(user: @user, model: op_leg).call
+          raise service_call.message if service_call.failure?
+        rescue Import::JiraOpenProjectReference::LegNotFoundError
+          Rails.logger.warn "OpenProject project no longer exists, skipping its deletion"
         end
+      end
     end
 
     # Deleting the owning project would destroy the sprint and unassign it from the work packages of the
@@ -146,16 +142,13 @@ module Import
     end
 
     def created_project_ids
-      Import::JiraOpenProjectReference
-        .where(jira_import_id: @jira_import.id, uses_existing: false, op_entity_class: "Project")
+      created_references("Project")
         .pluck(:op_entity_id)
         .map(&:to_i)
     end
 
     def sprint_ids_reused_by_other_imports
-      own_sprint_ids = Import::JiraOpenProjectReference
-        .where(jira_import_id: @jira_import.id, op_entity_class: "Sprint")
-        .select(:op_entity_id)
+      own_sprint_ids = @jira_import.references.where(op_entity_class: "Sprint").select(:op_entity_id)
       Import::JiraOpenProjectReference
         .where(op_entity_class: "Sprint", op_entity_id: own_sprint_ids)
         .where.not(jira_import_id: @jira_import.id)
@@ -216,11 +209,7 @@ module Import
     end
 
     def created_references(op_entity_class)
-      Import::JiraOpenProjectReference.where(
-        jira_import_id: @jira_import.id,
-        uses_existing: false,
-        op_entity_class:
-      )
+      @jira_import.references.created.where(op_entity_class:)
     end
 
     def with_reference_log_context(ref, &)
@@ -230,111 +219,92 @@ module Import
 
     # rubocop:disable-next Metrics/AbcSize
     def delete_types_statuses_and_issue_priorities
-      Import::JiraOpenProjectReference
-        .where(jira_import_id: @jira_import.id, uses_existing: false)
-        .where(op_entity_class: ["Type", "IssuePriority", "Status"])
-        .find_each do |ref|
-          with_log_context(jira_object_type: REF_OBJECT_TYPES.fetch(ref.op_entity_class),
-                           jira_object_id_or_name: ref.op_entity_id) do
-            op_leg = ref.op_leg
+      created_references(WORK_PACKAGE_ASSOCIATIONS.keys).find_each do |ref|
+        with_log_context(jira_object_type: REF_OBJECT_TYPES.fetch(ref.op_entity_class),
+                         jira_object_id_or_name: ref.op_entity_id) do
+          op_leg = ref.op_leg
 
-            # delete_projects runs first, so any work package left is from outside this import
-            next if WorkPackage.exists?(WORK_PACKAGE_ASSOCIATIONS.fetch(ref.op_entity_class) => op_leg)
+          # delete_projects runs first, so any work package left is from outside this import
+          next if WorkPackage.exists?(WORK_PACKAGE_ASSOCIATIONS.fetch(ref.op_entity_class) => op_leg)
 
-            Rails.logger.debug { "Deleting #{ref.op_entity_class}" }
-            op_leg.destroy!
-          rescue Import::JiraOpenProjectReference::LegNotFoundError
-            Rails.logger.warn "OpenProject #{ref.op_entity_class} no longer exists, skipping its deletion"
-          end
+          Rails.logger.debug { "Deleting #{ref.op_entity_class}" }
+          op_leg.destroy!
+        rescue Import::JiraOpenProjectReference::LegNotFoundError
+          Rails.logger.warn "OpenProject #{ref.op_entity_class} no longer exists, skipping its deletion"
         end
+      end
     end
 
     def delete_users
-      Import::JiraOpenProjectReference
-        .where(jira_import_id: @jira_import.id, uses_existing: false)
-        .where(op_entity_class: "User")
-        .find_each do |ref|
-          with_log_context(jira_object_type: "user", jira_object_id_or_name: ref.op_entity_id) do
-            Rails.logger.debug "Deleting user"
-            op_leg = ref.op_leg
-            # EmptyContract is used to make deletion not dependent on Setting.users_deletable_by_admins
-            service_call = ::Users::DeleteService.new(user: @user, model: op_leg, contract_class: EmptyContract).call
-            raise service_call.message if service_call.failure?
-          rescue Import::JiraOpenProjectReference::LegNotFoundError
-            Rails.logger.warn "OpenProject user no longer exists, skipping its deletion"
-          end
+      created_references("User").find_each do |ref|
+        with_log_context(jira_object_type: "user", jira_object_id_or_name: ref.op_entity_id) do
+          Rails.logger.debug "Deleting user"
+          op_leg = ref.op_leg
+          # EmptyContract is used to make deletion not dependent on Setting.users_deletable_by_admins
+          service_call = ::Users::DeleteService.new(user: @user, model: op_leg, contract_class: EmptyContract).call
+          raise service_call.message if service_call.failure?
+        rescue Import::JiraOpenProjectReference::LegNotFoundError
+          Rails.logger.warn "OpenProject user no longer exists, skipping its deletion"
         end
+      end
     end
 
     def delete_groups
-      Import::JiraOpenProjectReference
-        .where(jira_import_id: @jira_import.id, uses_existing: false)
-        .where(op_entity_class: "Group")
-        .find_each do |ref|
-          with_log_context(jira_object_type: "group", jira_object_id_or_name: ref.op_entity_id) do
-            Rails.logger.debug "Deleting group"
-            op_leg = ref.op_leg
-            service_call = ::Groups::DeleteService.new(user: @user, model: op_leg).call
-            raise service_call.message if service_call.failure?
-          rescue Import::JiraOpenProjectReference::LegNotFoundError
-            Rails.logger.warn "OpenProject group no longer exists, skipping its deletion"
-          end
+      created_references("Group").find_each do |ref|
+        with_log_context(jira_object_type: "group", jira_object_id_or_name: ref.op_entity_id) do
+          Rails.logger.debug "Deleting group"
+          op_leg = ref.op_leg
+          service_call = ::Groups::DeleteService.new(user: @user, model: op_leg).call
+          raise service_call.message if service_call.failure?
+        rescue Import::JiraOpenProjectReference::LegNotFoundError
+          Rails.logger.warn "OpenProject group no longer exists, skipping its deletion"
         end
+      end
     end
 
     def delete_project_roles
-      Import::JiraOpenProjectReference
-        .where(jira_import_id: @jira_import.id, uses_existing: false)
-        .where(op_entity_class: "ProjectRole")
-        .find_each do |ref|
-          with_log_context(jira_object_type: "projectRole", jira_object_id_or_name: ref.op_entity_id) do
-            Rails.logger.debug "Deleting project role"
-            op_leg = ref.op_leg
-            service_call = ::Roles::DeleteService.new(user: @user, model: op_leg).call
-            raise service_call.message if service_call.failure?
-          rescue Import::JiraOpenProjectReference::LegNotFoundError
-            Rails.logger.warn "OpenProject project role no longer exists, skipping its deletion"
-          end
+      created_references("ProjectRole").find_each do |ref|
+        with_log_context(jira_object_type: "projectRole", jira_object_id_or_name: ref.op_entity_id) do
+          Rails.logger.debug "Deleting project role"
+          op_leg = ref.op_leg
+          service_call = ::Roles::DeleteService.new(user: @user, model: op_leg).call
+          raise service_call.message if service_call.failure?
+        rescue Import::JiraOpenProjectReference::LegNotFoundError
+          Rails.logger.warn "OpenProject project role no longer exists, skipping its deletion"
         end
+      end
     end
 
     def delete_custom_fields
-      Import::JiraOpenProjectReference
-        .where(jira_import_id: @jira_import.id, uses_existing: false)
-        .where(op_entity_class: "WorkPackageCustomField")
-        .find_each do |ref|
-          with_log_context(jira_object_type: "customField", jira_object_id_or_name: ref.op_entity_id) do
-            Rails.logger.debug "Deleting custom field"
-            op_leg = ref.op_leg
-            op_leg.destroy!
-          rescue Import::JiraOpenProjectReference::LegNotFoundError
-            Rails.logger.warn "OpenProject custom field no longer exists, skipping its deletion"
-          end
+      created_references("WorkPackageCustomField").find_each do |ref|
+        with_log_context(jira_object_type: "customField", jira_object_id_or_name: ref.op_entity_id) do
+          Rails.logger.debug "Deleting custom field"
+          op_leg = ref.op_leg
+          op_leg.destroy!
+        rescue Import::JiraOpenProjectReference::LegNotFoundError
+          Rails.logger.warn "OpenProject custom field no longer exists, skipping its deletion"
         end
+      end
     end
 
-    # rubocop:disable-next Metrics/AbcSize
     def delete_labels
-      Import::JiraOpenProjectReference
-        .where(jira_import_id: @jira_import.id, uses_existing: false)
-        .where(op_entity_class: "Label")
-        .find_each do |ref|
-          with_log_context(jira_object_type: "label", jira_object_id_or_name: ref.op_entity_id) do
-            op_leg = ref.op_leg
-            # label is used by something outside this import run, keep it
-            next if op_leg.labelings.exists?
+      created_references("Label").find_each do |ref|
+        with_log_context(jira_object_type: "label", jira_object_id_or_name: ref.op_entity_id) do
+          op_leg = ref.op_leg
+          # label is used by something outside this import run, keep it
+          next if op_leg.labelings.exists?
 
-            Rails.logger.debug "Deleting label"
-            service_call = ::Labels::DeleteService.new(user: @user, model: op_leg).call
-            raise service_call.message if service_call.failure?
-          rescue Import::JiraOpenProjectReference::LegNotFoundError
-            Rails.logger.warn "OpenProject label no longer exists, skipping its deletion"
-          end
+          Rails.logger.debug "Deleting label"
+          service_call = ::Labels::DeleteService.new(user: @user, model: op_leg).call
+          raise service_call.message if service_call.failure?
+        rescue Import::JiraOpenProjectReference::LegNotFoundError
+          Rails.logger.warn "OpenProject label no longer exists, skipping its deletion"
         end
+      end
     end
 
     def delete_references
-      Import::JiraOpenProjectReference.where(jira_import_id: @jira_import.id).delete_all
+      @jira_import.references.delete_all
     end
 
     def delete_jira_objects

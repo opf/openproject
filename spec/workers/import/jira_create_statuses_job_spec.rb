@@ -32,7 +32,7 @@ require "spec_helper"
 RSpec.describe Import::JiraCreateStatusesJob do
   include_context "with a jira demo issue"
 
-  let(:references) { Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "Status") }
+  let(:references) { jira_import.references.where(op_entity_class: "Status") }
 
   describe "#perform" do
     it "creates a status per jira status the issues use, in the matching category, and references it" do

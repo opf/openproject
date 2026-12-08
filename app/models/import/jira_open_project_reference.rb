@@ -36,6 +36,63 @@ module Import
 
     belongs_to :jira_import, class_name: "Import::JiraImport"
 
+    scope :created, -> { where(uses_existing: false) }
+    scope :for_jira_leg, ->(jira_leg) { where(jira_entity_class: jira_leg.class.to_s, jira_entity_id: jira_leg.id) }
+
+    def self.add(op_leg:, jira_leg:, uses_existing:)
+      insert_all(
+        [
+          { op_entity_id: op_leg.id,
+            op_entity_class: op_leg.class.to_s,
+            jira_entity_id: jira_leg&.id,
+            jira_entity_class: jira_leg&.class&.to_s,
+            uses_existing: }
+        ],
+        unique_by: %i[jira_import_id op_entity_id op_entity_class]
+      )
+    end
+
+    def self.find_op_leg(jira_leg)
+      for_jira_leg(jira_leg).first&.op_leg
+    end
+
+    def self.find_op_leg!(jira_leg)
+      op_leg = find_op_leg(jira_leg)
+
+      return op_leg if op_leg
+
+      message = "Reference was expected to be found, but it was not. #{jira_leg.class} with id #{jira_leg.id}"
+
+      raise ActiveRecord::RecordNotFound, message
+    end
+
+    def self.find_op_leg_by_name!(klass, name)
+      named(klass, name).where(id: op_leg_ids(klass)).first!
+    end
+
+    def self.find_or_create_op_leg_by_name(klass, name, jira_leg:)
+      key = "jira_import_create_#{klass.name.underscore}_#{name.downcase}"
+
+      transaction do
+        OpenProject::Mutex.with_advisory_lock(klass, key, blocking: true, transaction: true) do
+          existing = named(klass, name).first
+          Rails.logger.debug { existing ? "Found existing #{klass.name}" : "Creating #{klass.name}" }
+          record = existing || yield
+          add(op_leg: record, jira_leg:, uses_existing: existing.present?)
+          record
+        end
+      end
+    end
+
+    # Ignores case, like the unique indexes on the names of types, statuses and priorities.
+    def self.named(klass, name) = klass.where("LOWER(name) = LOWER(?)", name)
+    private_class_method :named
+
+    def self.op_leg_ids(klass)
+      where(op_entity_class: klass.name).select("op_entity_id::bigint")
+    end
+    private_class_method :op_leg_ids
+
     def op_leg
       op_entity_class&.constantize&.find(op_entity_id)
     rescue ActiveRecord::RecordNotFound

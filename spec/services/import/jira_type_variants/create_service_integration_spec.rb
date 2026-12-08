@@ -38,8 +38,6 @@ RSpec.describe Import::JiraTypeVariants::CreateService, "integration" do
   let(:base_variant) { type.default_variant }
   let(:service) { described_class.new(user:, jira_import:) }
 
-  let(:references) { Import::JiraOpenProjectReference.where(jira_import:) }
-
   subject(:call) { service.call(type:, project:) }
 
   it "creates a project-owned type variant with own form and workflow and references for them" do

@@ -32,9 +32,7 @@ require "spec_helper"
 RSpec.describe Import::JiraCreateLabelsJob do
   include_context "with a jira demo issue"
 
-  def references
-    Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "Label")
-  end
+  let(:references) { jira_import.references.where(op_entity_class: "Label") }
 
   describe "#perform" do
     let(:jira_issue_payload) do
@@ -44,34 +42,35 @@ RSpec.describe Import::JiraCreateLabelsJob do
     it "creates a label per distinct jira label of the import" do
       allow(Rails.logger).to receive(:warn)
 
-      expect { create_labels }.to change(Label, :count).by(2)
+      expect { described_class.perform_now(jira_import.id) }.to change(Label, :count).by(2)
 
       expect(Label.pluck(:name)).to contain_exactly("backend", "urgent")
       expect(Rails.logger).not_to have_received(:warn).with(/Merging jira label/)
     end
 
     it "authors the labels as the system user" do
-      create_labels
+      described_class.perform_now(jira_import.id)
 
       expect(Label.distinct.pluck(:author_id)).to eq([User.system.id])
     end
 
     it "references the created labels so the revert can remove them" do
-      create_labels
+      described_class.perform_now(jira_import.id)
 
       expect(references.pluck(:uses_existing)).to eq([false, false])
       expect(references.map { |ref| ref.op_leg.name }).to contain_exactly("backend", "urgent")
     end
 
     it "creates nothing new when the import is run again" do
-      create_labels
+      described_class.perform_now(jira_import.id)
 
-      expect { create_labels }.to not_change(Label, :count).and not_change(references, :count)
+      expect { described_class.perform_now(jira_import.id) }
+        .to not_change(Label, :count).and not_change(references, :count)
     end
 
     it "keeps its own labels revertable when the import is run again" do
-      create_labels
-      create_labels
+      described_class.perform_now(jira_import.id)
+      described_class.perform_now(jira_import.id)
 
       expect(references.pluck(:uses_existing)).to eq([false, false])
     end
@@ -82,7 +81,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
       end
 
       it "rolls the label back, so a retry cannot mistake it for a pre-existing one" do
-        expect { create_labels }.to raise_error("reference write failed")
+        expect { described_class.perform_now(jira_import.id) }.to raise_error("reference write failed")
 
         expect(Label.count).to eq(0)
       end
@@ -101,7 +100,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
       it "creates it once, ignoring case" do
         allow(Rails.logger).to receive(:warn)
 
-        expect { create_labels }.to change(Label, :count).by(2)
+        expect { described_class.perform_now(jira_import.id) }.to change(Label, :count).by(2)
 
         expect(Rails.logger).to have_received(:warn)
           .with('Merging jira labels differing only in case into "backend": Backend')
@@ -125,7 +124,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
         let(:frequent_variant) { "Backend" }
 
         it "keeps the more frequent spelling" do
-          create_labels
+          described_class.perform_now(jira_import.id)
 
           expect(Label.pluck(:name)).to eq(["Backend"])
         end
@@ -136,7 +135,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
         let(:frequent_variant) { "backend" }
 
         it "keeps the more frequent spelling" do
-          create_labels
+          described_class.perform_now(jira_import.id)
 
           expect(Label.pluck(:name)).to eq(["backend"])
         end
@@ -149,7 +148,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
       it "reuses it instead of creating a second one" do
         allow(Rails.logger).to receive(:warn)
 
-        expect { create_labels }.to change(Label, :count).by(1)
+        expect { described_class.perform_now(jira_import.id) }.to change(Label, :count).by(1)
 
         expect(Label.named("backend").first).to eq(existing_label)
         expect(Rails.logger).to have_received(:warn)
@@ -157,15 +156,15 @@ RSpec.describe Import::JiraCreateLabelsJob do
       end
 
       it "references it as pre-existing, so the revert leaves it alone" do
-        create_labels
+        described_class.perform_now(jira_import.id)
 
         expect(references.where(uses_existing: true).map(&:op_leg)).to eq([existing_label])
         expect(references.where(uses_existing: false).map { |ref| ref.op_leg.name }).to eq(["urgent"])
       end
 
       it "still references it as pre-existing when the import is run again" do
-        create_labels
-        create_labels
+        described_class.perform_now(jira_import.id)
+        described_class.perform_now(jira_import.id)
 
         expect(references.where(uses_existing: true).map(&:op_leg)).to eq([existing_label])
       end
@@ -180,7 +179,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
       end
 
       it "creates the shared label once" do
-        expect { create_labels }.to change(Label, :count).by(2)
+        expect { described_class.perform_now(jira_import.id) }.to change(Label, :count).by(2)
 
         expect(Label.named("backend").count).to eq(1)
       end
@@ -195,7 +194,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
       end
 
       it "ignores them" do
-        create_labels
+        described_class.perform_now(jira_import.id)
 
         expect(Label.named("elsewhere")).to be_empty
       end
@@ -205,7 +204,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
       let(:jira_issue_payload) { super().tap { |payload| payload["fields"]["labels"] = [] } }
 
       it "creates nothing" do
-        expect { create_labels }.not_to change(Label, :count)
+        expect { described_class.perform_now(jira_import.id) }.not_to change(Label, :count)
       end
     end
 
@@ -213,7 +212,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
       let(:jira_issue_payload) { super().tap { |payload| payload["fields"].delete("labels") } }
 
       it "creates nothing" do
-        expect { create_labels }.not_to change(Label, :count)
+        expect { described_class.perform_now(jira_import.id) }.not_to change(Label, :count)
       end
     end
 
@@ -223,7 +222,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
       end
 
       it "creates nothing" do
-        expect { create_labels }.not_to change(Label, :count)
+        expect { described_class.perform_now(jira_import.id) }.not_to change(Label, :count)
       end
     end
 
@@ -233,7 +232,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
       end
 
       it "squishes them and skips the ones left empty" do
-        expect { create_labels }.to change(Label, :count).by(1)
+        expect { described_class.perform_now(jira_import.id) }.to change(Label, :count).by(1)
 
         expect(Label.pluck(:name)).to eq(["backend"])
       end

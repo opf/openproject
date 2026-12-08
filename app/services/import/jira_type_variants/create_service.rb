@@ -31,8 +31,6 @@
 module Import
   module JiraTypeVariants
     class CreateService
-      include Import::JiraOpenProjectReferenceCreation
-
       def initialize(user:, jira_import:)
         @user = user
         @jira_import = jira_import
@@ -99,7 +97,7 @@ module Import
       end
 
       def store_reference(record)
-        create_reference!(op_leg: record, jira_leg: nil, jira_import:, uses_existing: false)
+        jira_import.references.add(op_leg: record, jira_leg: nil, uses_existing: false)
       end
     end
   end

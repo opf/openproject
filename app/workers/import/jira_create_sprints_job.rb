@@ -29,7 +29,6 @@
 
 module Import
   class JiraCreateSprintsJob < ProgressableJob
-    include JiraOpenProjectReferenceCreation
     include JiraJobUtils
     include JiraJobLogging
 
@@ -82,8 +81,7 @@ module Import
       existing_sprint = earlier_imported_sprint(jira_sprint)
       sprint = existing_sprint || create_sprint(jira_sprint, counts)
       counts.each_key { |jira_project_id| enable_backlogs(op_project(jira_project_id)) }
-      create_reference!(op_leg: sprint, jira_leg: jira_sprint, jira_import: @jira_import,
-                        uses_existing: existing_sprint.present?)
+      @jira_import.references.add(op_leg: sprint, jira_leg: jira_sprint, uses_existing: existing_sprint.present?)
     end
 
     def earlier_imported_sprint(jira_sprint)
@@ -143,7 +141,7 @@ module Import
 
     def op_project(jira_project_id)
       @op_projects ||= {}
-      @op_projects[jira_project_id] ||= @jira_import.find_op_leg!(staged_project(jira_project_id))
+      @op_projects[jira_project_id] ||= @jira_import.references.find_op_leg!(staged_project(jira_project_id))
     end
 
     def staged_project(jira_project_id)

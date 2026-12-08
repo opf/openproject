@@ -61,7 +61,7 @@ module Import
     def find_or_create_type(origin_id, name)
       jira_leg = Import::JiraIssueType.find_by!(origin_id:, jira_import_id: @jira_import.id)
 
-      @jira_import.find_or_create_op_leg_by_name(Type, name, jira_leg:) do
+      @jira_import.references.find_or_create_op_leg_by_name(Type, name, jira_leg:) do
         create_type(name)
       end
     end

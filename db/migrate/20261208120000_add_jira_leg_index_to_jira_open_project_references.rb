@@ -27,22 +27,10 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Import
-  module JiraOpenProjectReferenceCreation
-    module_function
-
-    def create_reference!(op_leg:, jira_leg:, jira_import:, uses_existing:)
-      Import::JiraOpenProjectReference.insert_all(
-        [
-          { op_entity_id: op_leg.id,
-            op_entity_class: op_leg.class.to_s,
-            jira_entity_id: jira_leg&.id,
-            jira_entity_class: jira_leg&.class&.to_s,
-            jira_import_id: jira_import.id,
-            uses_existing: }
-        ],
-        unique_by: %i[jira_import_id op_entity_id op_entity_class]
-      )
-    end
+class AddJiraLegIndexToJiraOpenProjectReferences < ActiveRecord::Migration[8.1]
+  def change
+    add_index :jira_open_project_references,
+              %i[jira_import_id jira_entity_class jira_entity_id],
+              name: "index_jira_open_project_references_on_jira_leg"
   end
 end

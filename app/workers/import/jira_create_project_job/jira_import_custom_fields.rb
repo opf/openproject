@@ -373,7 +373,7 @@ module Import
         with_log_context(jira_object_type: "customField", jira_object_id_or_name: custom_field.name) do
           Rails.logger.debug "Reusing custom field"
         end
-        create_reference!(op_leg: custom_field, jira_leg: jira_field, jira_import: @jira_import, uses_existing: true)
+        @jira_import.references.add(op_leg: custom_field, jira_leg: jira_field, uses_existing: true)
         custom_field
       end
 
@@ -385,7 +385,7 @@ module Import
           error_name: jira_field.payload["name"],
           **builder.custom_field_parameters
         )
-        create_reference!(op_leg: custom_field, jira_leg: jira_field, jira_import: @jira_import, uses_existing: false)
+        @jira_import.references.add(op_leg: custom_field, jira_leg: jira_field, uses_existing: false)
         builder.custom_field_post_processing(custom_field)
         custom_field
       end
@@ -417,7 +417,7 @@ module Import
           field_format:,
           error_name: name
         )
-        create_reference!(op_leg: custom_field, jira_leg: nil, jira_import: @jira_import, uses_existing: false)
+        @jira_import.references.add(op_leg: custom_field, jira_leg: nil, uses_existing: false)
         custom_field
       end
 

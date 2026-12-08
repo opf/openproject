@@ -29,7 +29,6 @@
 
 module Import
   class JiraCreateLabelsJob < ApplicationJob
-    include Import::JiraOpenProjectReferenceCreation
     include Import::JiraJobLogging
 
     self.jira_object_type = "label"
@@ -79,7 +78,7 @@ module Import
 
         raise service_call.message if service_call.failure?
 
-        create_reference!(op_leg: service_call.result, jira_leg: nil, jira_import: @jira_import, uses_existing: false)
+        @jira_import.references.add(op_leg: service_call.result, jira_leg: nil, uses_existing: false)
       end
     end
 
@@ -94,7 +93,7 @@ module Import
         Rails.logger.warn "Merging jira label \"#{name}\" into existing OpenProject label \"#{label.name}\" " \
                           "differing only in case"
       end
-      create_reference!(op_leg: label, jira_leg: nil, jira_import: @jira_import, uses_existing: true)
+      @jira_import.references.add(op_leg: label, jira_leg: nil, uses_existing: true)
     end
   end
 end

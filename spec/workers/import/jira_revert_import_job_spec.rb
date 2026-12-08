@@ -373,13 +373,13 @@ RSpec.describe Import::JiraRevertImportJob do
     it "deletes all references of the import, including the ones for pre-existing entities" do
       job.send(:delete_references)
 
-      expect(Import::JiraOpenProjectReference.where(jira_import_id: jira_import.id)).to be_empty
+      expect(jira_import.references).to be_empty
     end
 
     it "keeps the references of other imports" do
       job.send(:delete_references)
 
-      expect(Import::JiraOpenProjectReference.where(jira_import_id: other_import.id).count).to eq(1)
+      expect(other_import.references.count).to eq(1)
     end
   end
 

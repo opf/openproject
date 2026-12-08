@@ -29,7 +29,6 @@
 
 module Import
   class JiraCreateUsersJob < ProgressableJob
-    include JiraOpenProjectReferenceCreation
     include JiraJobLogging
 
     self.jira_object_type = "user"
@@ -79,11 +78,7 @@ module Import
       Rails.logger.debug "Creating user"
       # A retried run re-processes every Jira user. Without this the OP user created by the
       # previous attempt is seen as a login/email collision and a duplicate is created.
-      already_imported = Import::JiraOpenProjectReference.exists?(
-        jira_import_id: @jira_import.id,
-        jira_entity_class: Import::JiraUser.to_s,
-        jira_entity_id: jira_user.id
-      )
+      already_imported = @jira_import.references.for_jira_leg(jira_user).exists?
       return import_user_groups(jira_user) if already_imported
 
       user_attrs = jira_user.to_op_attributes
@@ -92,12 +87,7 @@ module Import
                .call(user_attrs)
 
       call.on_success do |_result|
-        create_reference!(
-          op_leg: call.result,
-          jira_leg: jira_user,
-          jira_import: @jira_import,
-          uses_existing: false
-        )
+        @jira_import.references.add(op_leg: call.result, jira_leg: jira_user, uses_existing: false)
       end
       call.on_failure do |_result|
         handle_create_user_failure(call, user_attrs, jira_user)
@@ -120,7 +110,7 @@ module Import
         if jira_user_already_referenced?(user)
           handle_referenced_user_mail_conflict(user_attrs, jira_user)
         else
-          create_reference!(op_leg: user, jira_leg: jira_user, jira_import: @jira_import, uses_existing: true)
+          @jira_import.references.add(op_leg: user, jira_leg: jira_user, uses_existing: true)
         end
         return
       end
@@ -138,12 +128,7 @@ module Import
       unique_mail, reusable_user = resolve_jira_email(user_attrs[:mail], jira_user.origin_id)
       if reusable_user
         Rails.logger.warn "Email '#{user_attrs[:mail]}' already in use by an unreferenced OpenProject user, reusing it"
-        create_reference!(
-          op_leg: reusable_user,
-          jira_leg: jira_user,
-          jira_import: @jira_import,
-          uses_existing: true
-        )
+        @jira_import.references.add(op_leg: reusable_user, jira_leg: jira_user, uses_existing: true)
       else
         overrides = {
           mail: unique_mail,
@@ -159,15 +144,11 @@ module Import
                 "(#{user_attrs.except(:password)}): #{new_call.message}"
         end
 
-        create_reference!(
-          op_leg: new_call.result,
-          jira_leg: jira_user,
-          jira_import: @jira_import,
-          uses_existing: false
-        )
+        @jira_import.references.add(op_leg: new_call.result, jira_leg: jira_user, uses_existing: false)
       end
     end
 
+    # rubocop:disable-next Metrics/AbcSize
     def handle_referenced_user_login_conflict(user_attrs, jira_user)
       unique_login = resolve_jira_login(user_attrs[:login], jira_user.origin_id)
       Rails.logger.warn "Login '#{user_attrs[:login]}' already taken, using '#{unique_login}' instead"
@@ -179,43 +160,28 @@ module Import
               "(#{user_attrs.except(:password)}): #{new_call.message}"
       end
 
-      create_reference!(
-        op_leg: new_call.result,
-        jira_leg: jira_user,
-        jira_import: @jira_import,
-        uses_existing: false
-      )
+      @jira_import.references.add(op_leg: new_call.result, jira_leg: jira_user, uses_existing: false)
     end
 
     def import_user_groups(jira_user)
+      member_id = @jira_import.references.for_jira_leg(jira_user).pick(:op_entity_id)
       jira_user.payload["groups"]["items"].pluck("name").each do |group_name|
-        import_user_group(group_name, jira_user)
+        import_user_group(group_name, member_id)
       end
     end
 
-    # rubocop:disable-next Metrics/AbcSize
-    def import_user_group(group_name, jira_user)
+    def import_user_group(group_name, member_id)
       with_log_context(jira_object_type: "group", jira_object_id_or_name: group_name) do
         Rails.logger.debug "Creating group"
         call = Groups::CreateService
                  .new(user: User.system, contract_class: EmptyContract)
                  .call(name: group_name)
         call.on_success do |result|
-          create_reference!(
-            op_leg: result.result,
-            jira_leg: nil,
-            jira_import: @jira_import,
-            uses_existing: false
-          )
+          @jira_import.references.add(op_leg: result.result, jira_leg: nil, uses_existing: false)
         end
         call.on_failure do |_result|
           handle_create_group_failure(call, group_name)
         end
-        member_id = Import::JiraOpenProjectReference.where(
-          jira_import_id: @jira_import.id,
-          jira_entity_id: jira_user.id,
-          jira_entity_class: jira_user.class.to_s
-        ).pick(:op_entity_id)
         group = Group.find_by!(name: group_name)
         Groups::AddUsersService
           .new(group, current_user: User.system)
@@ -228,20 +194,14 @@ module Import
 
       group = Group.where(name: group_name).first
       if group.present?
-        create_reference!(
-          op_leg: group,
-          jira_leg: nil,
-          jira_import: @jira_import,
-          uses_existing: true
-        )
+        @jira_import.references.add(op_leg: group, jira_leg: nil, uses_existing: true)
       else
         raise "Existing Group is expected to be found. Group name: #{group_name}"
       end
     end
 
     def jira_user_already_referenced?(op_user)
-      Import::JiraOpenProjectReference.exists?(
-        jira_import_id: @jira_import.id,
+      @jira_import.references.exists?(
         jira_entity_class: Import::JiraUser.to_s,
         op_entity_id: op_user.id,
         op_entity_class: op_user.class.to_s

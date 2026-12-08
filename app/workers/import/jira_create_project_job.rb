@@ -29,7 +29,6 @@
 
 module Import
   class JiraCreateProjectJob < ApplicationJob
-    include Import::JiraOpenProjectReferenceCreation
     include Import::JiraJobUtils
     include Import::JiraJobLogging
 
@@ -90,7 +89,7 @@ module Import
             scope: nil }
         end
         FriendlyId::Slug.insert_all(insert_data, unique_by: %i[slug sluggable_type scope]) if insert_data.present?
-        create_reference!(op_leg: project, jira_leg: jira_project, jira_import: @jira_import, uses_existing: false)
+        @jira_import.references.add(op_leg: project, jira_leg: jira_project, uses_existing: false)
         return project
       end
 

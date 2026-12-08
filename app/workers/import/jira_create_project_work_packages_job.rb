@@ -29,7 +29,6 @@
 
 module Import
   class JiraCreateProjectWorkPackagesJob < ProgressableJob
-    include Import::JiraOpenProjectReferenceCreation
     include ::Import::JiraCreateProjectJob::JiraImportCustomFields
     include Import::JiraJobUtils
     include Import::JiraJobLogging
@@ -63,10 +62,7 @@ module Import
       @project_role = Role.find_by!(name: "JiraMember")
       @custom_field_registry = build_custom_field_registry
 
-      @project = JiraOpenProjectReference.find_by!(
-        jira_entity_id: jira_project.id,
-        jira_entity_class: jira_project.class.to_s
-      ).op_leg
+      @project = @jira_import.references.find_op_leg!(jira_project)
 
       setup_system_field_custom_fields(jira_project)
       @sprint_field = Import::JiraIssueSprintField.from_staged_fields(@jira_import)
@@ -174,7 +170,7 @@ module Import
 
     def find_op_leg_by_name!(klass, name)
       @op_legs_by_name ||= {}
-      @op_legs_by_name[[klass, name]] ||= @jira_import.find_op_leg_by_name!(klass, name)
+      @op_legs_by_name[[klass, name]] ||= @jira_import.references.find_op_leg_by_name!(klass, name)
     end
 
     def ensure_type_has_custom_fields(type_variant, jira_issue)
@@ -275,7 +271,7 @@ module Import
           .then do |origin_ids|
             Import::JiraVersion
               .where(jira_import: @jira_import, origin_id: origin_ids)
-              .filter_map { |jira_version| @jira_import.find_op_leg(jira_version) }
+              .filter_map { |jira_version| @jira_import.references.find_op_leg(jira_version) }
           end
       observed_in_versions =
         jira_issue.payload["fields"]["versions"]
@@ -283,7 +279,7 @@ module Import
           .then do |origin_ids|
             Import::JiraVersion
               .where(jira_import: @jira_import, origin_id: origin_ids)
-              .filter_map { |jira_version| @jira_import.find_op_leg(jira_version) }
+              .filter_map { |jira_version| @jira_import.references.find_op_leg(jira_version) }
           end
 
       service_call =
@@ -344,7 +340,7 @@ module Import
                                                on_duplicate: :skip,
                                                unique_by: :identifier)
 
-      create_reference!(op_leg: work_package, jira_leg: jira_issue, jira_import: @jira_import, uses_existing: false)
+      @jira_import.references.add(op_leg: work_package, jira_leg: jira_issue, uses_existing: false)
       create_work_package_history(work_package, jira_issue, project, attachment_paths_by_name)
       create_watchers(work_package, jira_issue, project)
       work_package
@@ -367,7 +363,7 @@ module Import
       @sprints_by_origin_id ||= {}
       @sprints_by_origin_id.fetch(origin_id) do
         jira_sprint = Import::JiraSprint.find_by(jira_import: @jira_import, origin_id:)
-        @sprints_by_origin_id[origin_id] = jira_sprint && @jira_import.find_op_leg(jira_sprint)
+        @sprints_by_origin_id[origin_id] = jira_sprint && @jira_import.references.find_op_leg(jira_sprint)
       end
     end
 
@@ -420,7 +416,7 @@ module Import
             payload:
           )
 
-        create_reference!(op_leg: attachment, jira_leg: jira_attachment, jira_import: @jira_import, uses_existing: false)
+        @jira_import.references.add(op_leg: attachment, jira_leg: jira_attachment, uses_existing: false)
 
         attachment.id
       end
