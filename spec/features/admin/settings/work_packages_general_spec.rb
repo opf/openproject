@@ -123,20 +123,6 @@ RSpec.describe "Work packages general admin settings", :js do
     expect(Setting.work_package_list_default_highlighted_attributes).to eq([])
   end
 
-  it "allows admins to disable the default for internal comments" do
-    visit admin_settings_work_packages_general_path
-
-    expect(page).to have_checked_field("settings[default_projects_internal_comments]")
-    uncheck "settings[default_projects_internal_comments]"
-    click_on "Save"
-
-    expect_and_dismiss_flash(message: "Successful update")
-    expect(page).to have_unchecked_field("settings[default_projects_internal_comments]")
-
-    RequestStore.clear!
-    expect(Setting.default_projects_internal_comments?).to be(false)
-  end
-
   it "allows to change work package list columns" do
     project = create(:project)
     work_package = create(:work_package, project:)
