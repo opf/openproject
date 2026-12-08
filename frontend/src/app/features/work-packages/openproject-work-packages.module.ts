@@ -205,8 +205,6 @@ import {
 import {
   WorkPackageEditActionsBarComponent,
 } from 'core-app/features/work-packages/components/edit-actions-bar/wp-edit-actions-bar.component';
-import { HalResource } from 'core-app/features/hal/resources/hal-resource';
-import { WorkPackageChangeset } from 'core-app/features/work-packages/components/wp-edit/work-package-changeset';
 import {
   WorkPackageSingleCardComponent,
 } from 'core-app/features/work-packages/components/wp-card-view/wp-single-card/wp-single-card.component';
@@ -281,7 +279,6 @@ import {
   WorkPackageCopyFullViewComponent,
 } from 'core-app/features/work-packages/components/wp-copy/wp-copy-full-view.component';
 import { OpenprojectTabsModule } from 'core-app/shared/components/tabs/openproject-tabs.module';
-import { TimeEntryChangeset } from 'core-app/features/work-packages/helpers/time-entries/time-entry-changeset';
 
 import { OpAttachmentsComponent } from 'core-app/shared/components/attachments/attachments.component';
 import {
@@ -662,17 +659,5 @@ export class OpenprojectWorkPackagesModule {
     });
 
     hookService.register('workPackageAttachmentListComponent', () => OpAttachmentsComponent);
-
-    /** Return specialized work package changeset for editing service */
-    hookService.register('halResourceChangesetClass', (resource:HalResource) => {
-      switch (resource._type) {
-        case 'WorkPackage':
-          return WorkPackageChangeset;
-        case 'TimeEntry':
-          return TimeEntryChangeset;
-        default:
-          return null;
-      }
-    });
   }
 }

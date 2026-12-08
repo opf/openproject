@@ -207,6 +207,7 @@ import { WorkPackageFullViewEntryComponent } from 'core-app/features/work-packag
 import { WorkPackageViewPageEntryComponent } from 'core-app/features/work-packages/routing/wp-view-page/wp-view-page-entry.component';
 import { MyPageComponent } from './features/my-page/my-page.component';
 import { DashboardComponent } from './features/overview/dashboard.component';
+import { provideResourceChangesetHooks } from 'core-app/features/work-packages/resource-changeset-hooks';
 import { CURRENT_USER_INITIALIZER } from 'core-app/core/current-user/current-user.module';
 import { SHARED_INITIALIZER } from 'core-app/shared/shared.module';
 import { VIEWER_BRIDGE_SERVICE_PROVIDER } from 'core-app/features/bim/bcf/openproject-bcf.module';
@@ -349,6 +350,7 @@ export function initializeServices(injector:Injector) {
   ],
   providers: [
     CURRENT_USER_INITIALIZER,
+    provideResourceChangesetHooks(),
     SHARED_INITIALIZER,
     { provide: States, useValue: new States() },
     { provide: HTTP_INTERCEPTORS, useClass: OpenProjectHeaderInterceptor, multi: true },
