@@ -95,7 +95,6 @@ module LlmConnections
       temperature_options.kind.in?(%i[range free_text]) && Setting.ai_text_assistant_temperature_writable?
     end
 
-    # A stored default above the bound of the current provider stays saveable, as it is only validated when it changes.
     def temperature_max
       return if temperature_options.max.nil?
 

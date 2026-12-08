@@ -143,7 +143,6 @@ module AI
         @temperature_options ||= AI::TextTransforms::Gateway.build.temperature_options
       end
 
-      # A stored value above the bound of the current provider stays saveable, as it is only validated when it changes.
       def temperature_max(stored)
         return if temperature_options.max.nil?
 

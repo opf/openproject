@@ -707,6 +707,7 @@ en:
         ai/text_action:
           attributes:
             temperature:
+              model_not_offered: "could not be tested because the LLM server does not offer the selected model."
               not_allowed: "cannot be set because the model does not allow a custom temperature."
               out_of_range: "must be between %{min} and %{max}."
               rejected: "is not accepted by the model."

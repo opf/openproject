@@ -44,32 +44,11 @@ module AI
       private
 
       def temperature_within_model_range
-        return if model.temperature.nil? || !model.temperature_changed? || !model.temperature.finite?
+        temperature = model.temperature
+        return if temperature.nil? || !model.temperature_changed? || !temperature.finite? || temperature.negative?
 
-        validate_temperature_for(AI::TextTransforms::Gateway.build.temperature_options)
-      end
-
-      def validate_temperature_for(options)
-        case options.kind
-        when :range then validate_temperature_range(options)
-        when :free_text then validate_temperature_check unless model.temperature.negative?
-        when :unsupported then errors.add(:temperature, :not_allowed)
-        end
-      end
-
-      def validate_temperature_check
-        check = AI::TextTransforms::Gateway.build.check_temperature(model.temperature)
-        return if check.accepted?
-
-        return errors.add(:temperature, :rejected) if check.rejected?
-
-        errors.add(:temperature, :unchecked, reason: check.reason_message)
-      end
-
-      def validate_temperature_range(options)
-        return if (options.min..options.max).cover?(model.temperature)
-
-        errors.add(:temperature, :out_of_range, min: options.min, max: options.max)
+        key, options = AI::TextTransforms::SettingsCheck.new.temperature_problem(temperature)
+        errors.add(:temperature, key, **options) if key
       end
     end
   end

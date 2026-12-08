@@ -29,7 +29,6 @@
 
 module Llm
   module Probes
-    # Determines whether a server accepts a temperature for a model.
     class TemperatureProbe < RequestParameterProbe
       REFUSAL = /temperature/i
 

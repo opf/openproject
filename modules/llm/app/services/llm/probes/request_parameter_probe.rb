@@ -29,11 +29,8 @@
 
 module Llm
   module Probes
-    # Determines whether a server accepts a request parameter for a model, by sending a request with it.
-    #
-    # An accepted request shows that the server takes the value, not that the model changes its
-    # behavior: vLLM, llama.cpp and Ollama drop parameters they do not understand. Only a 400 that
-    # names the parameter counts as a refusal, anything else says nothing about the value.
+    # An accepted request does not show that the model uses the value: vLLM, llama.cpp and Ollama
+    # drop parameters they do not understand.
     class RequestParameterProbe
       PROBE_INPUT = "Reply with OK."
       MAX_OUTPUT_TOKENS = 16
@@ -44,7 +41,8 @@ module Llm
       end
 
       def self.refused?(error)
-        error.instance_of?(Llm::Errors::InvalidInputError) && error.status == 400 && error.cause&.message.to_s.match?(self::REFUSAL)
+        error.instance_of?(Llm::Errors::InvalidInputError) && error.status == 400 &&
+          error.cause&.message.to_s.match?(self::REFUSAL)
       end
 
       def initialize(connection)

@@ -28,11 +28,6 @@
 #++
 
 module Llm
-  # Whether a model takes a custom temperature, and within which bounds.
-  #
-  # For a model the RubyLLM registry knows, the bounds are the range of the provider, as the registry
-  # lists none per model. For a model it does not know, any number from zero is offered, and a value
-  # is tested with a short request when it is saved.
   class TemperatureControl
     RANGES = { "anthropic" => 0.0..1.0, "mistral" => 0.0..1.5 }.freeze
     DEFAULT_RANGE = 0.0..2.0

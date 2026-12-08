@@ -163,7 +163,7 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
       expect(gateway.check_temperature(0.5)).to be_rejected
       expect(WebMock).to(have_requested(:post, completions).with do |request|
         body = JSON.parse(request.body)
-        body["temperature"] == 0.5 && body["reasoning_effort"] == "low"
+        body["temperature"].to_s == "0.5" && body["reasoning_effort"] == "low"
       end)
     end
 

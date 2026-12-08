@@ -67,9 +67,7 @@ module Llm
       return super if control.nil?
       return ThinkingCheck.new(state: :accepted, reason: nil) unless control.free_text?
 
-      probe = Llm::Probes::TemperatureProbe.new(resolution.model.inference_provider,
-                                                thinking: ->(chat) { thinking_control.apply(chat, thinking) })
-      result = probe.call(resolution.model_id, value)
+      result = temperature_probe(thinking).call(resolution.model_id, value)
       ThinkingCheck.new(state: result.state, reason: result.reason)
     end
 
@@ -120,6 +118,11 @@ module Llm
       value = Setting.ai_text_assistant_thinking
       temperature_control.apply(thinking_control.apply(chat, value), temperature,
                                 thinking: thinking_control.enabled?(value))
+    end
+
+    def temperature_probe(thinking)
+      Llm::Probes::TemperatureProbe.new(resolution.model.inference_provider,
+                                        thinking: ->(chat) { thinking_control.apply(chat, thinking) })
     end
 
     def probe_thinking(value)
