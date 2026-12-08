@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -35,9 +34,15 @@ RSpec.describe "Projects", "creation", :js do
 
   current_user { create(:admin) }
 
-  shared_let(:project) { create(:project, name: "Foo project", identifier: "foo-project") }
+  shared_let(:project) do
+    create(:project, name: "Foo project", identifier: Project.suggest_identifier("Foo project"))
+  end
 
   let(:projects_page) { Pages::Projects::Index.new }
+
+  def expect_project_path(name)
+    expect(page).to have_current_path %r{/projects/#{Project.find_by!(name:).identifier}/?}
+  end
 
   before do
     projects_page.visit!
@@ -68,8 +73,8 @@ RSpec.describe "Projects", "creation", :js do
 
     expect_and_dismiss_flash type: :success, message: "Successful creation."
 
-    expect(page).to have_current_path /\/projects\/foo-bar\/?/
-    expect(page).to have_content "Foo bar"
+    expect_project_path("Foo bar")
+    expect(page).to have_text "Foo bar"
   end
 
   it "redirects to the parent project page when users cancels while creating subproject" do
@@ -135,10 +140,9 @@ RSpec.describe "Projects", "creation", :js do
 
     expect_and_dismiss_flash type: :success, message: "Successful creation."
 
-    expect(page).to have_current_path /\/projects\/foo-project-1\/?/
-
-    project = Project.last
-    expect(project.identifier).to eq "foo-project-1"
+    new_project = Project.last
+    expect(new_project.identifier).not_to eq project.identifier
+    expect(page).to have_current_path %r{/projects/#{new_project.identifier}/?}
   end
 
   it "does not create a project when the name is not present" do
@@ -197,8 +201,8 @@ RSpec.describe "Projects", "creation", :js do
 
       expect_and_dismiss_flash type: :success, message: "Successful creation."
 
-      expect(page).to have_current_path /\/projects\/foo-bar\/?/
-      expect(page).to have_content "Foo bar"
+      expect_project_path("Foo bar")
+      expect(page).to have_text "Foo bar"
 
       project = Project.last
       expect(project.name).to eq "Foo bar"
@@ -212,7 +216,7 @@ RSpec.describe "Projects", "creation", :js do
     include_context "ng-select-autocomplete helpers"
 
     shared_let(:public_project) do
-      create(:project, name: "Public Pr", identifier: "public-pr", public: true)
+      create(:project, name: "Public Pr", public: true)
     end
 
     shared_let(:versions) do
@@ -265,8 +269,8 @@ RSpec.describe "Projects", "creation", :js do
 
       expect_and_dismiss_flash type: :success, message: "Successful creation."
 
-      expect(page).to have_current_path /\/projects\/foo-bar\/?/
-      expect(page).to have_content "Foo bar"
+      expect_project_path("Foo bar")
+      expect(page).to have_text "Foo bar"
 
       project = Project.last
       expect(project.name).to eq "Foo bar"
@@ -281,8 +285,8 @@ RSpec.describe "Projects", "creation", :js do
 
     expect(page).to have_heading "New project"
 
-    expect(page).to have_no_content "Active"
-    expect(page).to have_no_content "Identifier"
+    expect(page).to have_no_text "Active"
+    expect(page).to have_no_text "Identifier"
   end
 
   context "with optional and required custom fields" do
@@ -397,15 +401,17 @@ RSpec.describe "Projects", "creation", :js do
         click_on "Continue"
 
         # Step 3: Fill in required custom field
+        page.find("body", text: "3 of 3")
         fill_in "Required Foo", with: "Required value"
+        page.find_field("Required Foo", with: "Required value")
       end
 
       it "enables custom fields with provided values and for_all fields for this project" do
-        click_on "Complete"
+        wait_for_turbo { click_on "Complete" }
 
         expect_and_dismiss_flash type: :success, message: "Successful creation."
 
-        expect(page).to have_current_path /\/projects\/foo-bar\/?/
+        expect_project_path("Foo bar")
 
         project = Project.last
 
@@ -431,7 +437,7 @@ RSpec.describe "Projects", "creation", :js do
 
           expect_and_dismiss_flash type: :success, message: "Successful creation."
 
-          expect(page).to have_current_path /\/projects\/foo-bar\/?/
+          expect_project_path("Foo bar")
 
           project = Project.last
 
@@ -446,11 +452,11 @@ RSpec.describe "Projects", "creation", :js do
         it "does enable custom fields with default values if overwritten with a new value" do
           fill_in "Foo with default value", with: "foo"
 
-          click_on "Complete"
-
-          expect(page).to have_current_path /\/projects\/foo-bar\/?/
+          wait_for_turbo { click_on "Complete" }
 
           expect_and_dismiss_flash type: :success, message: "Successful creation."
+
+          expect_project_path("Foo bar")
 
           project = Project.last
 
@@ -474,15 +480,16 @@ RSpec.describe "Projects", "creation", :js do
 
         context "with an admin user" do
           it "shows invisible fields in the form and allows their activation" do
-            expect(page).to have_content "Text for Admins only"
+            expect(page).to have_text "Text for Admins only"
 
             fill_in "Text for Admins only", with: "foo"
+            expect(page).to have_field("Text for Admins only", with: "foo")
 
-            click_on "Complete"
+            wait_for_turbo { click_on "Complete" }
 
             expect_and_dismiss_flash type: :success, message: "Successful creation."
 
-            expect(page).to have_current_path /\/projects\/foo-bar\/?/
+            expect_project_path("Foo bar")
 
             project = Project.last
 
@@ -500,13 +507,13 @@ RSpec.describe "Projects", "creation", :js do
           it "does not show invisible fields in the form and thus not activates the invisible field" do
             pending "Admin-only project attributes currently prevent users from creating projects (OP#64479)"
 
-            expect(page).to have_no_content "Text for Admins only"
+            expect(page).to have_no_text "Text for Admins only"
 
             click_on "Complete"
 
             expect_and_dismiss_flash type: :success, message: "Successful creation."
 
-            expect(page).to have_current_path /\/projects\/foo-bar\/?/
+            expect_project_path("Foo bar")
 
             project = Project.last
 
@@ -550,11 +557,11 @@ RSpec.describe "Projects", "creation", :js do
 
       expect_and_dismiss_flash type: :success, message: "Successful creation."
 
-      expect(page).to have_current_path %r{/projects/project-without-step-3/?}
-      expect(page).to have_content "Project without step 3"
+      expect_project_path("Project without step 3")
+      expect(page).to have_text "Project without step 3"
 
       # The required_not_for_all field should NOT be activated for the new project
-      new_project = Project.find_by(name: "Project without step 3")
+      new_project = Project.find_by!(name: "Project without step 3")
       expect(new_project.project_custom_field_ids).not_to include(required_not_for_all_custom_field.id)
     end
   end
@@ -658,7 +665,7 @@ RSpec.describe "Projects", "creation", :js do
       parent_autocompleter.find("input").set("")
 
       dropdown = search_autocomplete(parent_autocompleter,
-                                     query: "foo-project",
+                                     query: project.identifier,
                                      results_selector: ".ng-dropdown-panel-items")
 
       within(dropdown) do

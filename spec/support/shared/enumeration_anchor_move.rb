@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -95,7 +94,7 @@ RSpec.shared_examples "an anchor-only enumeration move endpoint" do
 
       move(first_record, instance_exec(&params_builder))
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(ordered_names).to eq(original_order)
       expect(response.body).to include(I18n.t(:error_invalid_list_move_anchor))
     end
@@ -115,7 +114,7 @@ RSpec.shared_examples "an anchor-only enumeration move endpoint" do
           params: instance_exec(&params_builder).to_json,
           headers: { "CONTENT_TYPE" => "application/json", "ACCEPT" => "text/vnd.turbo-stream.html" }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(ordered_names).to eq(original_order)
       expect(response.body).to include(I18n.t(:error_invalid_list_move_anchor))
     end
@@ -128,7 +127,7 @@ RSpec.shared_examples "an enumeration move endpoint refusing sibling-class ancho
 
     put move_path(first_record), params: { list_type:, list_id: "", prev_id: sibling_record.id.to_s }, as: :turbo_stream
 
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response).to have_http_status(:unprocessable_content)
     expect(ordered_names).to eq(original_order)
   end
 end

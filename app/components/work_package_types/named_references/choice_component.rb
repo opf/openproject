@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -50,7 +49,7 @@ module WorkPackageTypes
 
       def options = offers_new? ? [existing_option, new_option] : [existing_option]
 
-      def offers_new? = model_class.project_owned? || variant.project_id.nil?
+      def offers_new? = variant.project_id.nil?
 
       def group_data
         { controller: "mode-switch-radio", action: "change->mode-switch-radio#select" }
@@ -96,18 +95,25 @@ module WorkPackageTypes
 
       def record_id = variant[model_class.variant_reflection.foreign_key]
 
-      def started_id = helpers.params[:"started_#{model_class.variant_reflection.foreign_key}"].presence&.to_i
+      def started_id = DiscardStartedService.id_in(helpers.params, model_class)
 
       def candidates
         @candidates ||= begin
-          scope = model_class.available_in(variant.project).in_display_order
+          scope = model_class.in_display_order.where.not(id: started_id)
           scope = scope.where.not(id: record_id) unless reuses_existing?
           scope.to_a
         end
       end
 
       def dialog_path(action)
-        variant_reference_path(helpers.variant_scope_project, variant, model_class, action:, **{ back_url: }.compact)
+        variant_reference_path(helpers.variant_scope_project, variant, model_class, action:, **dialog_params)
+      end
+
+      def dialog_params
+        {
+          back_url:,
+          **DiscardStartedService.params_for(model_class, started_id)
+        }.compact
       end
     end
   end

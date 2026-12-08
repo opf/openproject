@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { lastValueFrom } from 'rxjs';
 import { ApplicationRef, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, InjectionToken, Injector, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { WorkPackageViewColumnsService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-columns.service';
@@ -44,9 +45,10 @@ import { ComponentType } from '@angular/cdk/portal';
 import { WorkPackageNotificationService } from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { QueryFormResource } from 'core-app/features/hal/resources/query-form-resource';
+import { TabDefinition } from 'core-app/shared/components/tabs/tab.interface';
 import { QueryResource } from 'core-app/features/hal/resources/query-resource';
 
-export const WpTableConfigurationModalPrependToken = new InjectionToken<ComponentType<any>>('WpTableConfigurationModalPrependComponent');
+export const WpTableConfigurationModalPrependToken = new InjectionToken<ComponentType<unknown>>('WpTableConfigurationModalPrependComponent');
 
 @Component({
   templateUrl: './wp-table-configuration.modal.html',
@@ -106,7 +108,7 @@ export class WpTableConfigurationModalComponent extends OpModalComponent impleme
 
     this.loadingIndicator.indicator('modal').promise = this.loadForm()
       .then(() => {
-        const initialTabName = this.locals.initialTab;
+        const initialTabName = this.locals.initialTab as string|undefined;
         const initialTab = this.availableTabs.find((el) => el.id === initialTabName);
         this.switchTo(initialTab || this.availableTabs[0]);
         this.cdRef.detectChanges();
@@ -126,8 +128,11 @@ export class WpTableConfigurationModalComponent extends OpModalComponent impleme
     return this.tabPortalHost.currentTab;
   }
 
-  public switchTo(tab:TabInterface):void {
-    this.tabPortalHost.switchTo(tab);
+  public switchTo(tab:TabDefinition):void {
+    const definition = this.availableTabs.find((available) => available.id === tab.id);
+    if (definition) {
+      this.tabPortalHost.switchTo(definition);
+    }
   }
 
   public saveChanges():void {
@@ -155,12 +160,11 @@ export class WpTableConfigurationModalComponent extends OpModalComponent impleme
 
   protected loadForm() {
     const query = this.querySpace.query.value!;
-    return this
+    return lastValueFrom(this
       .apiV3Service
       .queries
       .form
-      .load(query)
-      .toPromise()
+      .load(query), { defaultValue: undefined })
       .then(([form, _]:[QueryFormResource, QueryResource]) => {
         this.wpStatesInitialization.updateStatesFromForm(query, form);
 

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -33,7 +32,8 @@ require "spec_helper"
 RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProjectJob, SendCopyProjectStatusEmailJob] do
   shared_let(:admin) { create(:admin) }
   shared_let(:user_de) { create(:admin, language: :de) }
-  let(:params) { { name: "Copy", identifier: "copy" } }
+  let(:copy_identifier) { attributes_for(:project)[:identifier] }
+  let(:params) { { name: "Copy", identifier: copy_identifier } }
   let(:mail_double) { double("Mail::Message", deliver: true) } # rubocop:disable RSpec/VerifiedDoubles
 
   before { allow(mail_double).to receive(:deliver_later) }
@@ -64,7 +64,7 @@ RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProject
       }
     end
 
-    let(:params) { { name: "Copy", identifier: "copy" } }
+    let(:params) { { name: "Copy", identifier: copy_identifier } }
 
     it "copies the project and invalid work packages without reporting any errors", :aggregate_failures do
       copy_job = nil
@@ -85,7 +85,7 @@ RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProject
       # expect to create a status
       expect(copy_job.job_status).to be_present
       expect(copy_job.job_status[:status]).to eq "success"
-      expect(copy_job.job_status[:payload]["redirect"]).to include "/projects/copy"
+      expect(copy_job.job_status[:payload]["redirect"]).to include "/projects/#{copy_identifier}"
 
       expected_link = { "href" => "/api/v3/projects/#{copied_project.id}", "title" => copied_project.name }
       expect(copy_job.job_status[:payload]["_links"]["project"]).to eq(expected_link)
@@ -135,7 +135,7 @@ RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProject
       }
     end
 
-    let(:params) { { name: "Copy", identifier: "copy" } }
+    let(:params) { { name: "Copy", identifier: copy_identifier } }
 
     before do
       type.default_variant.custom_field_ids |= [custom_field.id]
@@ -157,7 +157,7 @@ RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProject
       # expect to create a status
       expect(copy_job.job_status).to be_present
       expect(copy_job.job_status[:status]).to eq "success"
-      expect(copy_job.job_status[:payload]["redirect"]).to include "/projects/copy"
+      expect(copy_job.job_status[:payload]["redirect"]).to include "/projects/#{copy_identifier}"
 
       expected_link = { "href" => "/api/v3/projects/#{copied_project.id}", "title" => copied_project.name }
       expect(copy_job.job_status[:payload]["_links"]["project"]).to eq(expected_link)
@@ -205,6 +205,7 @@ RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProject
     before do
       allow(User).to receive(:current).and_return(admin)
       allow(Projects::CopyService).to receive(:new).and_return(->(*) { raise "Gen. Failure reporting for duty!" })
+      allow(OpenProject.logger).to receive(:error)
     end
 
     it "renders a error when unexpected errors occur" do
@@ -225,6 +226,9 @@ RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProject
       expect(copy_job.job_status[:status]).to eq "failure"
       expect(copy_job.job_status[:message]).to include "Cannot copy project #{source_project.name}"
       expect(copy_job.job_status[:payload]).to eq("title" => "Copy project")
+      expect(OpenProject.logger)
+        .to have_received(:error)
+        .with("Failed to finish copy project job", exception: an_instance_of(RuntimeError))
     end
   end
 
@@ -300,7 +304,7 @@ RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProject
         end
       end
 
-      subject(:copied_project) { Project.find_by(identifier: "copy") }
+      subject(:copied_project) { Project.find_by(identifier: copy_identifier) }
 
       describe "user without add_subprojects permission in parent" do
         include_context "on copy project" do
@@ -325,7 +329,7 @@ RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProject
       end
 
       describe "user without add_subprojects permission in parent and when explicitly setting that parent" do
-        let(:params) { { name: "Copy", identifier: "copy", parent_id: project.id } }
+        let(:params) { { name: "Copy", identifier: copy_identifier, parent_id: project.id } }
 
         include_context "on copy project" do
           let(:project_to_copy) { subproject }
@@ -454,7 +458,7 @@ RSpec.describe CopyProjectJob, type: :model, with_good_job_batches: [CopyProject
     let(:source_project) { create(:project) }
     let(:job_args) do
       {
-        target_project_params: { name: "Copy", identifier: "copy" },
+        target_project_params: { name: "Copy", identifier: copy_identifier },
         associations_to_copy: [],
         skip_custom_field_validation: true
       }

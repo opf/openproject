@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require "spec_helper"
 
@@ -74,9 +73,11 @@ RSpec.describe "Turbo frame-missing fallback", :js do
       body: "<html><body><h1>Internal error</h1></body></html>"
     }
 
-    inject_frame(id: "op-20215-frame", src: failing_path)
+    expect_browser_errors(/did not contain the expected <turbo-frame id="op-20215-frame">/) do
+      inject_frame(id: "op-20215-frame", src: failing_path)
 
-    expect(page).to have_css("turbo-frame#op-20215-frame", text: "Content missing")
+      expect(page).to have_css("turbo-frame#op-20215-frame", text: "Content missing")
+    end
     expect(page).to have_heading "Active projects"
     expect(page).to have_current_path(projects_path)
     expect(requests[failing_path]).to eq(1)
@@ -106,9 +107,11 @@ RSpec.describe "Turbo frame-missing fallback", :js do
     inject_frame(id: "op-20215-frame", src: new_project_path)
     expect(page).to have_heading "New project"
 
-    inject_frame(id: "op-20215-second-frame", src: new_project_path)
+    expect_browser_errors(/did not contain the expected <turbo-frame id="op-20215-second-frame">/) do
+      inject_frame(id: "op-20215-second-frame", src: new_project_path)
 
-    expect(page).to have_css("turbo-frame#op-20215-second-frame", text: "Content missing")
+      expect(page).to have_css("turbo-frame#op-20215-second-frame", text: "Content missing")
+    end
     expect(page).to have_heading "New project"
     expect(page).to have_current_path(new_project_path)
     expect(requests[new_project_path]).to eq(2)

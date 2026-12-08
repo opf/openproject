@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -44,6 +43,29 @@ module Wikis
             let(:auth_strategy) { xwiki_provider.auth_strategy_for(user).value! }
 
             subject(:query) { described_class.new(model: xwiki_provider) }
+
+            context "when XWiki returns a server error", vcr: "xwiki/browse_pages_existing_identifier" do
+              let(:xwiki_url) do
+                "https://xwiki.local/rest/wikis/xwiki//spaces/Cheesy+Info/spaces/Brie/pages/WebHome/children?hierarchy=nestedpages"
+              end
+
+              let(:parent_identifier) { "31778" }
+
+              before { stub_request(:get, xwiki_url).and_return(status: 500) }
+
+              it "returns a failure" do
+                result = query.call(auth_strategy:, input_data:)
+
+                expect(result).to be_failure
+
+                failure = result.failure
+                expect(failure.code).to eq(:request_failed)
+              end
+
+              it "raises no exceptions" do
+                expect { query.call(auth_strategy:, input_data:) }.not_to raise_error
+              end
+            end
 
             context "when parent identifier is nil", vcr: "xwiki/browse_pages_nil_identifier" do
               let(:parent_identifier) { nil }

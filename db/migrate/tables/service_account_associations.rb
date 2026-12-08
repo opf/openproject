@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -33,7 +32,10 @@ require_relative "base"
 class Tables::ServiceAccountAssociations < Tables::Base
   def self.table(migration)
     create_table migration do |t|
-      t.belongs_to :service_account, null: false, index: { unique: true }
+      t.belongs_to :service_account,
+                   null: false,
+                   index: { unique: true },
+                   foreign_key: { to_table: :users, on_delete: :cascade }
       t.belongs_to :service, null: false, index: false # necessary index covered by composite
       t.string :service_type, null: false
 

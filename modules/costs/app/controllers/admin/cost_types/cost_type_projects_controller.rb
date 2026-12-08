@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -67,7 +66,7 @@ class Admin::CostTypes::CostTypeProjectsController < ApplicationController
       )
     end
 
-    respond_to_with_turbo_streams(status: create_service.success? ? :ok : :unprocessable_entity)
+    respond_to_with_turbo_streams(status: create_service.success? ? :ok : :unprocessable_content)
   end
 
   def destroy
@@ -83,7 +82,7 @@ class Admin::CostTypes::CostTypeProjectsController < ApplicationController
       )
     end
 
-    respond_to_with_turbo_streams(status: delete_service.success? ? :ok : :unprocessable_entity)
+    respond_to_with_turbo_streams(status: delete_service.success? ? :ok : :unprocessable_content)
   end
 
   private
@@ -92,7 +91,8 @@ class Admin::CostTypes::CostTypeProjectsController < ApplicationController
     update_via_turbo_stream(
       component: Admin::CostTypes::CostTypeProjects::TableComponent.new(
         query: available_cost_types_projects_query,
-        params: params.merge({ cost_type: @cost_type, url_for_action: })
+        cost_type: @cost_type,
+        url_for_action:
       )
     )
   end

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -91,7 +90,7 @@ RSpec.describe "GET /projects/:project_id/settings/project_storages/:id/oauth_ac
           "redirect_uri=#{redirect_uri}&response_type=code&state=#{nonce}"
         )
 
-        expect(last_response.cookies["oauth_state_#{nonce}"])
+        expect(last_response.cookies["oauth_state_#{nonce}"].value)
           .to eq([CGI.escape({ href: "http://#{Setting.host_name}/projects/#{project.id}/settings/project_storages/external_file_storages",
                                integrationId: project_storage.storage_id }.to_json)])
       end

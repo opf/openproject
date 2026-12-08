@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require_relative "base"
 
@@ -36,10 +35,12 @@ class Tables::ProjectPhases < Tables::Base
       t.date :start_date, index: true
       t.date :finish_date, index: true
       t.boolean :active, default: false, null: false
-      t.references :project, foreign_key: true
-      t.references :definition, foreign_key: { to_table: :project_phase_definitions }
+      t.references :project, foreign_key: true, null: false
+      t.references :definition, foreign_key: { to_table: :project_phase_definitions }, null: false
 
       t.timestamps
+
+      t.integer :duration, null: true
 
       t.index %i[project_id definition_id], unique: true
     end

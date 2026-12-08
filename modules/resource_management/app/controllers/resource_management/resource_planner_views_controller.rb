@@ -22,11 +22,11 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
+
 module ::ResourceManagement
   class ResourcePlannerViewsController < BaseController
     include OpTurbo::ComponentStream
@@ -82,7 +82,7 @@ module ::ResourceManagement
                .new(user: current_user, model: build_view(view_class:))
                .call(create_params)
 
-      call.success? ? render_create_success(call.result) : render_configure_step(call.result, status: :unprocessable_entity)
+      call.success? ? render_create_success(call.result) : render_configure_step(call.result, status: :unprocessable_content)
     end
 
     def update
@@ -90,7 +90,7 @@ module ::ResourceManagement
                .new(user: current_user, model: @view)
                .call(view_params)
 
-      call.success? ? render_update_success(call.result) : render_edit_step(call.result, status: :unprocessable_entity)
+      call.success? ? render_update_success(call.result) : render_edit_step(call.result, status: :unprocessable_content)
     end
 
     def destroy

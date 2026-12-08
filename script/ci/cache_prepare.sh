@@ -1,6 +1,6 @@
 #!/bin/bash
 #-- copyright
-# OpenProject is a project management system.
+# OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
 # This program is free software; you can redistribute it and/or
@@ -21,10 +21,9 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
-# See doc/COPYRIGHT.rdoc for more details.
+# See COPYRIGHT and LICENSE files for more details.
 #++
 
 set -e
@@ -41,7 +40,7 @@ run "bundle exec rake db:create db:migrate"
 
 run "cd frontend; npm install ; cd -"
 
-run "bundle exec rake assets:precompile assets:clean"
+run "bundle exec rake assets:precompile"
 
 run "cp -rp config/frontend_assets.manifest.json public/assets/frontend_assets.manifest.json"
 

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -56,7 +55,7 @@ module ResourcePlannerViews::UserCardList
     end
 
     def availability
-      @availability ||= ResourceAllocations::Availability.new(user:, allocations:)
+      @availability ||= ResourceAllocations::Availability.new(user:)
     end
 
     def utilization
@@ -141,17 +140,9 @@ module ResourcePlannerViews::UserCardList
       "#{helpers.format_date(allocation.start_date)} - #{helpers.format_date(allocation.end_date)}"
     end
 
-    # The permission lives on the project of the allocated work package, which on
-    # a global planner differs from row to row.
     def editable?(allocation)
-      allocation_project = work_package_for(allocation)&.project
-      return false if allocation_project.nil?
-
-      @editable ||= {}
-      @editable.fetch(allocation_project.id) do
-        @editable[allocation_project.id] =
-          User.current.allowed_in_project?(:allocate_user_resources, allocation_project)
-      end
+      @editable_ids ||= ResourceAllocation.editable_ids(allocations, User.current, project:)
+      @editable_ids.include?(allocation.id)
     end
 
     def overbooked_message

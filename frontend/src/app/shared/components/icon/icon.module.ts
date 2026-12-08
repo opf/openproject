@@ -97,6 +97,7 @@ import {
   DownloadIconComponent,
   FileDirectoryFillIconComponent,
   FileDirectoryOpenFillIconComponent,
+  FilterIconComponent,
   ServerIconComponent,
   FileIconComponent,
   FileMediaIconComponent,
@@ -126,7 +127,8 @@ import {
   ChevronDownIconComponent,
   VersionsIconComponent,
   BriefcaseIconComponent,
-  CircleSlashIconComponent
+  CircleSlashIconComponent,
+  OpIncludeProjectsIconComponent,
 } from '@openproject/octicons-angular';
 
 @NgModule({
@@ -145,6 +147,7 @@ import {
     DownloadIconComponent,
     FileDirectoryFillIconComponent,
     FileDirectoryOpenFillIconComponent,
+    FilterIconComponent,
     FileIconComponent,
     FileMediaIconComponent,
     HomeIconComponent,
@@ -170,6 +173,7 @@ import {
     OpGridMenuIconComponent,
     OpGroupIconComponent,
     OpHierarchyIconComponent,
+    OpIncludeProjectsIconComponent,
     OpNoHierarchyIconComponent,
     OpMarkNextcloudIconComponent,
     OpOrthographicPerspectiveIconComponent,
@@ -254,6 +258,7 @@ import {
     DownloadIconComponent,
     FileDirectoryFillIconComponent,
     FileDirectoryOpenFillIconComponent,
+    FilterIconComponent,
     FileIconComponent,
     FileMediaIconComponent,
     HomeIconComponent,
@@ -279,6 +284,7 @@ import {
     OpGridMenuIconComponent,
     OpGroupIconComponent,
     OpHierarchyIconComponent,
+    OpIncludeProjectsIconComponent,
     OpNoHierarchyIconComponent,
     OpMarkNextcloudIconComponent,
     OpOrthographicPerspectiveIconComponent,

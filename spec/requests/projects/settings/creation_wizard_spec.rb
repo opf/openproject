@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -49,6 +48,36 @@ RSpec.describe "Projects::Settings::CreationWizard",
         action: "update",
         target: Projects::Settings::CreationWizard::SubmissionFormComponent.wrapper_key
       )
+    end
+  end
+
+  describe "POST #toggle_project_custom_field" do
+    shared_let(:visible_cf) { create(:string_project_custom_field, projects: [project]) }
+    shared_let(:admin_only_cf) { create(:string_project_custom_field, :admin_only, projects: [project]) }
+
+    before do
+      user.members.first.roles.first.add_permission!(:view_project_attributes)
+    end
+
+    def toggle(custom_field)
+      post toggle_project_custom_field_project_settings_creation_wizard_path(project),
+           params: { project_custom_field_project_mapping: { custom_field_id: custom_field.id } }
+    end
+
+    def creation_wizard_enabled?(custom_field)
+      custom_field.project_custom_field_project_mappings.find_by(project:).creation_wizard
+    end
+
+    it "toggles a visible project custom field" do
+      expect { toggle(visible_cf) }.to change { creation_wizard_enabled?(visible_cf) }
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "is 404 for an admin only project custom field" do
+      expect { toggle(admin_only_cf) }.not_to change { creation_wizard_enabled?(admin_only_cf) }
+
+      expect(response).to have_http_status(:not_found)
     end
   end
 end

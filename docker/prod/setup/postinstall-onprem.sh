@@ -19,14 +19,14 @@ fi
 apt-get install -y  \
 	memcached \
 	postfix \
-	apache2 \
+	libcap2-bin \
 	supervisor \
 	git subversion \
 	wget
 
 # Install postgres server versions
 for version in $PGVERSION_CHOICES ; do
-	apt-get install -yq --no-install-recommends postgresql-$version
+	apt-get install -yq --no-install-recommends postgresql-$version postgresql-$version-pgvector
 done
 
 # remove any existing cluster
@@ -35,30 +35,9 @@ for version in $PGVERSION_CHOICES ; do
 	rm -rf /var/lib/postgresql/{$version}
 done
 
-echo "PGBIN: $PGBIN"
-
-# create schema_cache.yml and db/structure.sql
-su - postgres -c "$PGBIN/initdb -D /tmp/nulldb -E UTF8"
-su - postgres -c "$PGBIN/pg_ctl -D /tmp/nulldb -l /dev/null -l /tmp/nulldb/log -w start"
-
-# give some more time for DB to start
-sleep 5
-
-echo "create database structure; create user structure with encrypted password 'p4ssw0rd'; grant all privileges on database structure to structure;" | su - postgres -c psql
-# since postgres 15 we need to also explictly grant the user permissions on the public schema
-echo "grant all on schema public to structure;" | su - postgres -c 'psql -d structure'
-
-# dump schema
-DATABASE_URL=postgres://structure:p4ssw0rd@127.0.0.1/structure RAILS_ENV=production bundle exec rake db:migrate db:schema:dump db:schema:cache:dump
-
-# this line requires superuser rights, which is not always available and doesn't matter anyway
-sed -i '/^COMMENT ON EXTENSION/d' db/structure.sql
-
-su - postgres -c "$PGBIN/pg_ctl -D /tmp/nulldb stop"
-rm -rf /tmp/nulldb
-
-a2enmod proxy proxy_http
-rm -f /etc/apache2/sites-enabled/000-default.conf
+setcap cap_net_bind_service=+ep /usr/bin/caddy
+mkdir -p /etc/caddy /var/www/html
+chown "${APP_USER}:${APP_USER}" /etc/caddy
 
 rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 truncate -s 0 /var/log/*log

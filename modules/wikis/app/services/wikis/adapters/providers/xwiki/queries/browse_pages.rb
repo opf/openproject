@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -59,7 +58,7 @@ module Wikis
             end
 
             def get_children_pages(http, parent_identifier)
-              get_parent_canonical_id(http, parent_identifier).fmap { |parent_id| get_children(parent_id, http) }
+              get_parent_canonical_id(http, parent_identifier).bind { |parent_id| get_children(parent_id, http) }
             end
 
             def get_parent_canonical_id(http, identifier)
@@ -76,7 +75,7 @@ module Wikis
                                      query: { hierarchy: "nestedpages" })
 
               handle_response(http.get(request_url)) do |children|
-                fetch_json(children, "pageSummaries")
+                Success(fetch_json(children, "pageSummaries"))
               end
             end
 

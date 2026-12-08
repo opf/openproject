@@ -22,14 +22,17 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
+# See COPYRIGHT and LICENSE files for more details.
+#++
 
 require "spec_helper"
 
 RSpec.describe "Main menu initial state" do
   shared_let(:user) { create(:user) }
+  # My page's default widgets filter by status, which needs a status to exist.
+  shared_let(:default_status) { create(:default_status) }
   let(:user_menu) { Components::UserMenu.new }
 
   context "when rendered on the server" do
@@ -84,7 +87,7 @@ RSpec.describe "Main menu initial state" do
     before { login_as user }
 
     def menu_width_cookie
-      page.driver.cookies["op_main_menu_width"]&.value
+      page.driver.browser.cookies["op_main_menu_width"]&.value
     end
 
     it "persists the state as a cookie and keeps it across a Turbo visit" do
@@ -118,7 +121,7 @@ RSpec.describe "Main menu initial state" do
     end
 
     it "keeps a width that only the cookie remembers" do
-      page.driver.set_cookie("op_main_menu_width", "320")
+      page.driver.browser.cookies.set(name: "op_main_menu_width", value: "320")
       visit root_path
 
       wait_for { stored_menu_state("Width") }.to eq("320")
@@ -127,7 +130,7 @@ RSpec.describe "Main menu initial state" do
     end
 
     it "keeps a collapse that only the cookie remembers" do
-      page.driver.set_cookie("op_main_menu_width", "0")
+      page.driver.browser.cookies.set(name: "op_main_menu_width", value: "0")
       visit root_path
 
       wait_for { stored_menu_state("Collapsed") }.to eq("true")

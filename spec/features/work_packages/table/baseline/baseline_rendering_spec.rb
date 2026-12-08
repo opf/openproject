@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -90,6 +89,8 @@ RSpec.describe "baseline rendering",
 
   shared_let(:version_a) { create(:version, project:, name: "Version A") }
   shared_let(:version_b) { create(:version, project:, name: "Version B") }
+  shared_let(:category_a) { create(:category, project:, name: "Category A") }
+  shared_let(:category_b) { create(:category, project:, name: "Category B") }
 
   shared_let(:wp_bug) do
     create(:work_package,
@@ -119,9 +120,11 @@ RSpec.describe "baseline rendering",
                            assigned_to: assignee,
                            responsible: assignee,
                            priority: default_priority,
+                           category: category_a,
                            subject: "Old subject",
                            start_date: "2023-05-01",
-                           due_date: "2023-05-02")
+                           due_date: "2023-05-02",
+                           estimated_hours: 5)
       work_package.target_version_ids_replacements = [version_a.id]
       work_package.save!
       work_package
@@ -137,7 +140,9 @@ RSpec.describe "baseline rendering",
           assigned_to: user,
           responsible: user,
           priority: high_priority,
-          target_version_ids: [version_b.id]
+          category: category_b,
+          target_version_ids: [version_b.id],
+          estimated_hours: 8
         )
         .on_failure { |result| raise result.message }
         .result
@@ -265,7 +270,7 @@ RSpec.describe "baseline rendering",
     query.timestamps = ["P-2d", "PT0S"]
     query.add_filter("type_id", "=", [type_task.id, type_milestone.id])
     query.column_names =
-      %w[id subject status type start_date due_date version priority assigned_to responsible] +
+      %w[id subject status type start_date due_date version category priority assigned_to responsible estimated_hours] +
         CustomField.pluck(:id).map { |id| "cf_#{id}" }
 
     query
@@ -308,9 +313,23 @@ RSpec.describe "baseline rendering",
                                          startDate: ["2023-05-01", (today - 2.days).iso8601],
                                          dueDate: ["2023-05-02", (today - 1.day).iso8601],
                                          version: ["Version A", "Version B"],
+                                         category: ["Category A", "Category B"],
                                          priority: ["Default", "High priority"],
                                          assignee: ["Assigned User", "Itsa Me"],
-                                         responsible: ["Assigned User", "Itsa Me"]
+                                         responsible: ["Assigned User", "Itsa Me"],
+                                         estimatedTime: %w[5h 8h]
+
+      changed_header = wp_table.row(wp_task_changed).find(:element, :th, scope: "row", role: "rowheader",
+                                                                         accessible_name: "New subject", exact: true)
+      expect(changed_header.style("padding-right")).to eq("padding-right" => "2px")
+      expect(wp_table.table_container)
+        .to have_element(:tr, role: "row", exact: true,
+                              accessible_name: "New subject",
+                              accessible_description: "Modified within the comparison time period")
+      expect(wp_table.table_container)
+        .to have_element(:tr, role: "row", exact: true,
+                              accessible_name: "Bug changed to Task",
+                              accessible_description: "Added to view within the comparison time period")
 
       baseline.expect_changed_attributes wp_task_assigned,
                                          assignee: ["-", "Itsa Me"]
@@ -324,6 +343,9 @@ RSpec.describe "baseline rendering",
                                            (today - 5.days).iso8601,
                                            (today + 1.day).iso8601
                                          ]
+
+      expect(wp_table.table_container)
+        .to have_no_element(:span, title: I18n.t("js.work_packages.baseline.column_incompatible"))
 
       baseline.expect_unchanged_attributes wp_task_changed, :type
       baseline.expect_unchanged_attributes wp_task,

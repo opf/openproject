@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -51,14 +50,14 @@ module ProjectPhases
       @gate = params[:gate]
       return if @gate.in?(%w[start finish])
 
-      render json: { error: "Invalid gate parameter" }, status: :unprocessable_entity
+      render json: { error: "Invalid gate parameter" }, status: :unprocessable_content
     end
 
     def find_phase
       @phase = Project::Phase.where(active: true).eager_load(:definition).find_by(id: params[:id])
       return if @phase
 
-      render json: { error: "Invalid id parameter" }, status: :unprocessable_entity
+      render json: { error: "Invalid id parameter" }, status: :unprocessable_content
     end
   end
 end

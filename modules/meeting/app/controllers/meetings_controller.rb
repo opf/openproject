@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -157,7 +156,7 @@ class MeetingsController < ApplicationController
       respond_to do |format|
         format.html do
           render action: :new,
-                 status: :unprocessable_entity,
+                 status: :unprocessable_content,
                  project_id: @project,
                  locals: { copy_from: @copy_from }
         end
@@ -200,7 +199,7 @@ class MeetingsController < ApplicationController
     @meeting = call.result
     respond_to do |format|
       format.html do
-        render action: :new, status: :unprocessable_entity, project_id: @project, locals: { copy_from: }
+        render action: :new, status: :unprocessable_content, project_id: @project, locals: { copy_from: }
       end
 
       format.turbo_stream do
@@ -230,7 +229,7 @@ class MeetingsController < ApplicationController
       redirect_to action: "show", id: @meeting
     else
       @meeting = call.result
-      render action: :edit, status: :unprocessable_entity
+      render action: :edit, status: :unprocessable_content
     end
   end
 
@@ -239,7 +238,7 @@ class MeetingsController < ApplicationController
 
     # rubocop:disable Rails/ActionControllerFlashBeforeRender
     Meetings::DeleteService
-      .new(model: @meeting, user: User.current)
+      .new(model: @meeting, user: User.current, cancellation_reason: params[:cancellation_reason])
       .call
       .on_success { flash[:notice] = recurring ? I18n.t(:notice_successful_cancel) : I18n.t(:notice_successful_delete) }
       .on_failure { |call| flash[:error] = call.message }
@@ -268,6 +267,24 @@ class MeetingsController < ApplicationController
   end
 
   def details_dialog; end
+
+  def agenda_sorting_dialog
+    respond_with_dialog Meetings::AgendaSortingDialogComponent.new(meeting: @meeting)
+  end
+
+  def update_agenda_sorting
+    call = ::Meetings::UpdateService
+      .new(user: current_user, model: @meeting)
+      .call(params.expect(meeting: %i[agenda_sorting_mode lock_version]))
+
+    if call.success?
+      update_all_via_turbo_stream
+    else
+      update_via_turbo_stream(component: Meetings::AgendaSortingFormComponent.new(meeting: @meeting), status: :bad_request)
+    end
+
+    respond_with_turbo_streams
+  end
 
   def update_title
     @meeting.update(title: meeting_params[:title])
@@ -445,7 +462,7 @@ class MeetingsController < ApplicationController
       respond_with_turbo_streams
     else
       @meeting = call.result
-      render action: :edit, status: :unprocessable_entity
+      render action: :edit, status: :unprocessable_content
     end
   end
 

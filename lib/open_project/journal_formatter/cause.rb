@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -33,7 +32,10 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
   include WorkPackagesHelper
   include OpenProject::StaticRouting::UrlHelpers
   include OpenProject::ObjectLinking
+  include MessagesHelper
   include OpenProject::JournalFormatter::CauseMeetingRendering
+  include OpenProject::JournalFormatter::CauseForumMessageRendering
+  include OpenProject::JournalFormatter::CauseEmailRendering
   include ActionView::Helpers::SanitizeHelper
   include ActionView::Helpers::TranslationHelper
 
@@ -45,6 +47,9 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
 
     return "" if hidden_meeting_cause?
     return combined_meeting_message if meeting_cause?
+    return forum_message_cause_message if forum_message_cause?
+    return email_cause_message if email_cause?
+    return caused_change if comment_retracted_cause?
 
     "#{caused_change} #{cause_description}"
   end
@@ -53,6 +58,10 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
 
   def html?
     @html
+  end
+
+  def comment_retracted_cause?
+    cause["type"] == Journal::CausedByCommentRetraction::TYPE
   end
 
   def caused_change
@@ -91,16 +100,17 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
       working_days_changed_message(cause["changed_days"])
     when "status_changed"
       status_changed_message
-    when "progress_mode_changed_to_status_based"
-      progress_mode_changed_to_status_based_message
-    when "total_percent_complete_mode_changed_to_work_weighted_average"
-      total_percent_complete_mode_changed_to_work_weighted_average_message
-    when "total_percent_complete_mode_changed_to_simple_average"
-      total_percent_complete_mode_changed_to_simple_average_message
+    when "type_changed"
+      type_changed_message
+    when "progress_mode_changed_to_status_based",
+      "total_percent_complete_mode_changed_to_work_weighted_average",
+      "total_percent_complete_mode_changed_to_simple_average",
+      "work_package_parent_deleted"
+      I18n.t("journals.cause_descriptions.#{cause['type']}")
     when "import"
       import_message
-    when "work_package_parent_deleted"
-      I18n.t("journals.cause_descriptions.work_package_parent_deleted")
+    when "label_deleted"
+      label_deleted_message
     else
       related_work_package_changed_message
     end
@@ -126,6 +136,15 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
     html? ? message : Sanitize.fragment(message)
   end
 
+  def label_deleted_message
+    names = cause["label_names"]
+    return if names.blank?
+
+    label_names = names.map { |name| "'#{html? ? h(name) : name}'" }.join(", ")
+
+    I18n.t("journals.cause_descriptions.label_deleted", count: names.size, label_names:)
+  end
+
   def working_days_changed_message(changed_dates)
     day_changes_messages = changed_dates["working_days"].collect do |day, working|
       working_day_change_message(day.to_i, working)
@@ -144,7 +163,7 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
 
   def working_date_change_message(date, working)
     I18n.t("journals.cause_descriptions.working_days_changed.dates.#{working ? :working : :non_working}",
-           date: I18n.l(Date.parse(date)))
+           date: format_date(Date.parse(date)))
   end
 
   def status_changed_message
@@ -165,16 +184,13 @@ class OpenProject::JournalFormatter::Cause < JournalFormatter::Base
     end
   end
 
-  def progress_mode_changed_to_status_based_message
-    I18n.t("journals.cause_descriptions.progress_mode_changed_to_status_based")
+  def type_changed_message
+    I18n.t("journals.cause_descriptions.type_changed", type: type_name(cause["new_type_id"]))
   end
 
-  def total_percent_complete_mode_changed_to_work_weighted_average_message
-    I18n.t("journals.cause_descriptions.total_percent_complete_mode_changed_to_work_weighted_average")
-  end
-
-  def total_percent_complete_mode_changed_to_simple_average_message
-    I18n.t("journals.cause_descriptions.total_percent_complete_mode_changed_to_simple_average")
+  def type_name(id)
+    name = Type.find_by(id:)&.name || I18n.t(:label_deleted_type)
+    html? ? ERB::Util.html_escape(name) : name
   end
 
   def import_message

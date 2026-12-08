@@ -1,5 +1,32 @@
 # frozen_string_literal: true
 
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
 require "spec_helper"
 require "features/page_objects/notification"
 require "support/components/autocompleter/ng_select_autocomplete_helpers"
@@ -296,11 +323,11 @@ RSpec.describe "Duplicate work packages through Rails view", :js do
                          "work_packages.bulk.selected_because_descendants", total: 3, selected: 2
                        ))
           expect_flash(type: :error,
-                       message: "#{work_package.id}: Type #{I18n.t('activerecord.errors.messages.inclusion')}")
+                       message: "#{work_package.display_id}: Type #{I18n.t('activerecord.errors.messages.inclusion')}")
           expect_flash(type: :error,
-                       message: "#{work_package2.id}: Type #{I18n.t('activerecord.errors.messages.inclusion')}")
+                       message: "#{work_package2.display_id}: Type #{I18n.t('activerecord.errors.messages.inclusion')}")
           expect_flash(type: :error, message:
-            "#{child.id} (descendant of selected): Type #{I18n.t('activerecord.errors.messages.inclusion')}")
+            "#{child.display_id} (descendant of selected): Type #{I18n.t('activerecord.errors.messages.inclusion')}")
         end
 
         context "when the limit to move in the frontend is 0",
@@ -320,13 +347,14 @@ RSpec.describe "Duplicate work packages through Rails view", :js do
               .to have_text I18n.t("work_packages.bulk.selected_because_descendants", total: 3, selected: 2)
 
             expect(page)
-              .to have_text "#{work_package.id}: Type #{I18n.t('activerecord.errors.messages.inclusion')}"
+              .to have_text "#{work_package.display_id}: Type #{I18n.t('activerecord.errors.messages.inclusion')}"
 
             expect(page)
-              .to have_text "#{work_package2.id}: Type #{I18n.t('activerecord.errors.messages.inclusion')}"
+              .to have_text "#{work_package2.display_id}: Type #{I18n.t('activerecord.errors.messages.inclusion')}"
 
             expect(page)
-              .to have_text "#{child.id} (descendant of selected): Type #{I18n.t('activerecord.errors.messages.inclusion')}"
+              .to have_text "#{child.display_id} (descendant of selected): " \
+                            "Type #{I18n.t('activerecord.errors.messages.inclusion')}"
           end
         end
       end

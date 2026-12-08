@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -38,14 +37,12 @@ class NewsController < ApplicationController
   before_action :find_news_object, except: %i[new create index]
   before_action :authorize
 
-  accept_key_auth :index
+  accept_rss_key_auth :index
 
-  def index # rubocop:disable Metrics/AbcSize
+  def index
     scope = @project ? @project.news : News.visible
 
-    @news = scope.merge(News.latest_for(current_user, count: 0))
-                  .page(page_param)
-                  .per_page(per_page_param)
+    @news = paginate_within_bounds(scope.merge(News.latest_for(current_user, count: 0)))
 
     respond_to do |format|
       format.html do
@@ -83,7 +80,7 @@ class NewsController < ApplicationController
       redirect_to controller: "/news", action: "index", project_id: @project
     else
       @news = call.result
-      render action: :new, status: :unprocessable_entity
+      render action: :new, status: :unprocessable_content
     end
   end
 
@@ -97,7 +94,7 @@ class NewsController < ApplicationController
       redirect_to project_news_path(@project, @news)
     else
       @news = call.result
-      render action: :edit, status: :unprocessable_entity
+      render action: :edit, status: :unprocessable_content
     end
   end
 

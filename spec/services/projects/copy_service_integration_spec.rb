@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -74,7 +73,7 @@ RSpec.describe(
   let(:instance) { described_class.new(source:, user: current_user) }
   let(:only_args) { nil }
   let(:target_project_params) do
-    { name: "Target Project Name", identifier: "some-identifier" }
+    { name: "Target Project Name", identifier: attributes_for(:project)[:identifier] }
   end
   let(:params) do
     { target_project_params:, only: only_args, send_notifications: }
@@ -202,17 +201,6 @@ RSpec.describe(
           copied = project_copy.project_types.find_by(type: owned_type).variant
 
           expect(copied.workflow).to eq(shared_workflow)
-          expect(copied.workflow).not_to be_project_specific
-        end
-
-        context "when the source variant owns its workflow" do
-          before { owned_variant.update!(workflow: create(:project_owned_workflow, project: source)) }
-
-          it "copies the project", pending: "Blocked until variants reference named workflows" do
-            expect(owned_variant.reload.workflow).to be_project_specific
-
-            expect(subject).to be_success
-          end
         end
       end
 
@@ -220,7 +208,11 @@ RSpec.describe(
         shared_let(:other_type) { create(:type, name: "Chosen type") }
 
         let(:target_project_params) do
-          { "name" => "Copy", "identifier" => "copy", "project_types" => [ProjectType.new(type: other_type)] }
+          {
+            "name" => "Copy",
+            "identifier" => attributes_for(:project)[:identifier],
+            "project_types" => [ProjectType.new(type: other_type)]
+          }
         end
 
         it "uses the caller's types instead of the source's" do
@@ -438,7 +430,6 @@ RSpec.describe(
           end
         end
       end
-
     end
 
     context "when source project has a non-zero wp_sequence_counter",
@@ -459,7 +450,6 @@ RSpec.describe(
       let(:only_args) { all_modules }
       let(:storage1) { source_automatic_project_storage.storage }
       let(:storage2) { source_manual_project_storage.storage }
-      # rubocop:enable RSpec/IndexedLet
 
       shared_let(:source_automatic_project_storage) do
         storage = create(:nextcloud_storage)
@@ -495,7 +485,7 @@ RSpec.describe(
         # Cleared attributes
         expect(project_copy).to be_persisted
         expect(project_copy.name).to eq "Target Project Name"
-        expect(project_copy.identifier).to eq "some-identifier"
+        expect(project_copy.identifier).to eq target_project_params[:identifier]
 
         # Duplicated attributes
         expect(project_copy.description).to eq source.description
@@ -540,7 +530,9 @@ RSpec.describe(
 
           automatic_project_storage_copy = project_copy.project_storages.find_by(storage: storage1)
           expect(project_copy.project_creation_wizard_artifact_export_storage).to eq(automatic_project_storage_copy.id.to_s)
-          expect(project_copy.project_creation_wizard_artifact_export_storage).not_to eq(source.project_creation_wizard_artifact_export_storage)
+          expect(project_copy.project_creation_wizard_artifact_export_storage).not_to(
+            eq(source.project_creation_wizard_artifact_export_storage)
+          )
         end
       end
 
@@ -723,10 +715,8 @@ RSpec.describe(
 
         let(:work_package) { create(:work_package, project: source) }
 
-        # rubocop:disable RSpec/IndexedLet
         let(:work_package2) { create(:work_package, project: source) }
         let(:work_package3) { create(:work_package, project: source) }
-        # rubocop:enable RSpec/IndexedLet
 
         it "does not copy work package budgets" do
           budget = create(:budget, project: source)
@@ -854,6 +844,20 @@ RSpec.describe(
             expect(wp).not_to be_nil
             expect(wp.target_versions).to be_empty
             expect(wp.observed_in_versions).to be_empty
+          end
+        end
+
+        context "with labels" do
+          let(:label) { create(:label) }
+
+          before do
+            create(:labeling, label:, labelable: source_wp)
+          end
+
+          it "copies the labels" do
+            expect(subject).to be_success
+
+            expect(copy_of(source_wp).labels).to contain_exactly(label)
           end
         end
 
@@ -1321,7 +1325,7 @@ RSpec.describe(
       let!(:source_member) { create(:user, member_with_roles: { source => role }) }
       let(:only_args) { nil }
 
-      # rubocop:disable RSpec/MultipleExpectations
+      # rubocop:disable-next RSpec/MultipleExpectations
       it "sets attributes only without copying dependencies" do
         expect(subject).to be_success
 
@@ -1341,7 +1345,7 @@ RSpec.describe(
         expect(project_copy).to be_persisted
         expect(project_copy.name).to eq "Target Project Name"
         expect(project_copy.name).to eq "Target Project Name"
-        expect(project_copy.identifier).to eq "some-identifier"
+        expect(project_copy.identifier).to eq target_project_params[:identifier]
 
         # Duplicated attributes
         expect(project_copy.description).to eq source.description
@@ -1359,7 +1363,6 @@ RSpec.describe(
         expect(member.roles)
           .to contain_exactly(new_project_role)
       end
-      # rubocop:enable RSpec/MultipleExpectations
 
       context "with group memberships" do
         let!(:user) { create(:user) }

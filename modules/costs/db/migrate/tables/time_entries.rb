@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require Rails.root.join("db/migrate/tables/base").to_s
 
@@ -51,7 +50,11 @@ class Tables::TimeEntries < Tables::Base
       t.boolean :ongoing, null: false, default: false, index: true
       t.integer :start_time, null: true
       t.string :time_zone, null: true
+      # The polymorphic reference's index duplicates the one on
+      # entity_type and entity_id below.
+      t.references :entity, polymorphic: true
 
+      t.index %i[entity_type entity_id]
       t.index :activity_id, name: "index_time_entries_on_activity_id"
       t.index :created_at, name: "index_time_entries_on_created_at"
       t.index :work_package_id, name: "time_entries_issue_id" # issue_id for backwards compatibility

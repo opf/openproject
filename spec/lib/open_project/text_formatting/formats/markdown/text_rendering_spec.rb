@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -46,7 +45,7 @@ RSpec.describe "Markdown plain-text rendering" do # rubocop:disable RSpec/Descri
   end
 
   describe "with an inline work-package reference" do
-    shared_let(:project) { create(:project, identifier: "demo") }
+    shared_let(:project) { create(:project) }
     shared_let(:work_package) { create(:work_package, project:, subject: "task") }
     shared_let(:admin) { create(:admin) }
 
@@ -74,7 +73,7 @@ RSpec.describe "Markdown plain-text rendering" do # rubocop:disable RSpec/Descri
   end
 
   describe "with a quickinfo macro reference" do
-    shared_let(:project) { create(:project, identifier: "demo") }
+    shared_let(:project) { create(:project) }
     shared_let(:work_package) { create(:work_package, project:, subject: "task") }
     shared_let(:admin) { create(:admin) }
 
@@ -108,7 +107,7 @@ RSpec.describe "Markdown plain-text rendering" do # rubocop:disable RSpec/Descri
   end
 
   describe "with a work-package mention envelope" do
-    shared_let(:project) { create(:project, identifier: "demo") }
+    shared_let(:project) { create(:project) }
     shared_let(:work_package) { create(:work_package, project:, subject: "task") }
     shared_let(:admin) { create(:admin) }
 

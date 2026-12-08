@@ -32,7 +32,6 @@
 // Active issue
 // https://github.com/Microsoft/TypeScript/issues/10178
 
-/// <reference path="../../node_modules/@types/mousetrap/index.d.ts" />
 /// <reference path="../../node_modules/@types/moment-timezone/index.d.ts" />
 /// <reference path="../../node_modules/@types/urijs/index.d.ts" />
 /// <reference path="../../node_modules/@types/resize-observer-browser/index.d.ts" />
@@ -62,7 +61,7 @@ declare global {
     ng2Injector:Injector;
     OpenProject:OpenProject;
     ErrorReporter:ErrorReporterBase;
-    onboardingTourInstance:any;
+    onboardingTourInstance:import('core-app/core/setup/globals/onboarding/onboarding_tour').EnjoyHintInstance;
     screenfull:Screenfull;
     MiniProfiler?:{ pageTransition:() => void };
   }

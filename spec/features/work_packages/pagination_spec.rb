@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -34,12 +33,14 @@ RSpec.describe "Work package pagination", :js do
   shared_let(:admin) { create(:admin) }
 
   let(:project) do
-    create(:project, name: "project1", identifier: "project1")
+    create(:project, name: "project1")
   end
 
   shared_examples_for "paginated work package list" do
     let!(:work_package_1) { create(:work_package, project:) }
     let!(:work_package_2) { create(:work_package, project:) }
+    let(:hierarchies) { Components::WorkPackages::Hierarchies.new }
+    let(:pagination) { Components::TablePagination.new }
 
     before do
       login_as(admin)
@@ -50,46 +51,48 @@ RSpec.describe "Work package pagination", :js do
     end
 
     it do
-      expect(page).to have_content("All open")
+      expect(page).to have_text("All open")
 
       expect(page).to have_test_selector("op-breadcrumbs--item", text: "Work packages")
       expect(page).to have_css(".op-breadcrumbs--current", text: "All open", aria: { current: "page" })
 
       within(".work-packages-partitioned-query-space--container") do
-        expect(page).to have_content(work_package_1.subject)
-        expect(page).to have_no_content(work_package_2.subject)
+        expect(page).to have_text(work_package_1.subject)
+        expect(page).to have_no_text(work_package_2.subject)
       end
+      hierarchies.disable_via_header
+      wp_table.expect_row_positions(rowcount: 4, rows: [1, 2, 4])
 
-      within(".op-pagination--pages") do
-        find(".op-pagination--item button", text: "2").click
-      end
-
-      within(".work-packages-partitioned-query-space--container") do
-        expect(page).to have_content(work_package_2.subject)
-        expect(page).to have_no_content(work_package_1.subject)
-      end
-
-      within(".op-pagination--options") do
-        find(".op-pagination--item button", text: "50").click
-      end
+      pagination.go_to_page(2)
 
       within(".work-packages-partitioned-query-space--container") do
-        expect(page).to have_content(work_package_1.subject)
-        expect(page).to have_content(work_package_2.subject)
+        expect(page).to have_text(work_package_2.subject)
+        expect(page).to have_no_text(work_package_1.subject)
       end
+      wp_table.expect_row_positions(rowcount: 4, rows: [1, 3, 4])
+
+      pagination.select_per_page(50)
+
+      within(".work-packages-partitioned-query-space--container") do
+        expect(page).to have_text(work_package_1.subject)
+        expect(page).to have_text(work_package_2.subject)
+      end
+      wp_table.expect_row_positions(rowcount: 4, rows: [1, 2, 3, 4])
     end
   end
 
   context "with project scope" do
     it_behaves_like "paginated work package list" do
       let(:path) { project_work_packages_path(project) }
-      let(:expected_path) { "/projects/project1/work_packages" }
+      let(:wp_table) { Pages::WorkPackagesTable.new(project) }
+      let(:expected_path) { "/projects/#{project.identifier}/work_packages" }
     end
   end
 
   context "globally" do
     it_behaves_like "paginated work package list" do
       let(:path) { work_packages_path }
+      let(:wp_table) { Pages::WorkPackagesTable.new }
       let(:expected_path) { "/work_packages" }
     end
   end

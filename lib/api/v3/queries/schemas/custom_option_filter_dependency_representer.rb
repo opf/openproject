@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -37,7 +36,7 @@ module API
                                          has_default: false,
                                          required: true,
                                          values_callback: ->(*) {
-                                           represented.custom_field.custom_options
+                                           visible_custom_options
                                          },
                                          value_representer: CustomOptions::CustomOptionRepresenter,
                                          link_factory: ->(value) {
@@ -50,10 +49,27 @@ module API
                                            value_required?
                                          }
 
+          def json_cache_key
+            super + [visible_options_cache_key]
+          end
+
           private
 
           def type
             "[]CustomOption"
+          end
+
+          # The allowed values of a custom field with project-specific values differ by user.
+          def visible_options_cache_key
+            return unless filter.custom_field.project_specific_values_supported?
+
+            projects = visible_custom_options.filter_map(&:project).uniq
+
+            OpenProject::Cache::CacheKey.expand([visible_custom_options.map(&:id), projects.map(&:cache_key_with_version)])
+          end
+
+          def visible_custom_options
+            @visible_custom_options ||= filter.visible_custom_options.to_a
           end
         end
       end

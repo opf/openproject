@@ -25,17 +25,13 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild, inject } from '@angular/core';
 import { OpModalComponent } from 'core-app/shared/components/modal/modal.component';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 
 @Component({
   templateUrl: './child-pages-macro.modal.html',
   standalone: false,
-  // TODO: This component has been partially migrated to be zoneless-compatible.
-  // After testing, this should be updated to ChangeDetectionStrategy.OnPush.
-  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
-  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class ChildPagesMacroModalComponent extends OpModalComponent implements AfterViewInit {
   readonly I18n = inject(I18nService);
@@ -54,7 +50,7 @@ export class ChildPagesMacroModalComponent extends OpModalComponent implements A
 
   @ViewChild('selectedPageInput', { static: true }) selectedPageInput:ElementRef<HTMLInputElement>;
 
-  public text:any = {
+  public text = {
     title: this.I18n.t('js.editor.macro.child_pages.button'),
     hint: this.I18n.t('js.editor.macro.child_pages.hint'),
     page: this.I18n.t('js.editor.macro.child_pages.page'),
@@ -67,8 +63,8 @@ export class ChildPagesMacroModalComponent extends OpModalComponent implements A
   constructor() {
     super();
 
-    this.selectedPage = this.page = this.locals.page;
-    this.selectedIncludeParent = this.includeParent = this.locals.includeParent;
+    this.selectedPage = this.page = this.locals.page as string;
+    this.selectedIncludeParent = this.includeParent = this.locals.includeParent as boolean;
 
     // We could provide an autocompleter here to get correct page names
   }

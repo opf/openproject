@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -572,6 +571,17 @@ RSpec.describe Journable::HistoricActiveRecordRelation do
 
       it "has the typecasted value matching the journable class's data type" do
         expect(subject).to eq 0
+      end
+    end
+
+    describe "for the semantic identifier", with_settings: { work_packages_identifier: "semantic" } do
+      subject(:historic_work_package) { historic_relation.first }
+
+      before { work_package.update_columns(identifier: "PROJ-7", sequence_number: 7) }
+
+      it "exposes the current semantic identifier", :aggregate_failures do
+        expect(historic_work_package.display_id).to eq "PROJ-7"
+        expect(historic_work_package.to_param).to eq "PROJ-7"
       end
     end
   end

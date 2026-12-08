@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -70,6 +69,15 @@ RSpec.describe "Global resource planner views requests",
       expect(view.parent).to eq(planner)
       expect(view.project).to be_nil
       expect(response.body).to include(resource_planner_view_path(planner, view))
+    end
+
+    it "stores the query with the subproject setting", with_settings: { display_subprojects_work_packages: true } do
+      post resource_planner_views_path(planner),
+           params: { view_class_name: "ResourceWorkPackageList",
+                     view: { name: "All work", filter_mode: "automatic" } },
+           as: :turbo_stream
+
+      expect(Query.find(ResourceWorkPackageList.last.query_id).include_subprojects).to be(true)
     end
   end
 

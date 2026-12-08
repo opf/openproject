@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -321,6 +320,11 @@ default:
   #     - :existing (Existing subversion repositories by URL - local using file:/// or remote
   #                 using one of the supported URL schemes (e.g., https://, svn+ssh:// )
   #     - :managed (Managed repositories, available IF :manages path is set below)
+  #
+  # allowed_local_paths:
+  #   Directories from which existing local repositories may be linked, using a path or a
+  #   file:// URL. Empty by default, which means that no local repository can be linked.
+  #   Does not apply to remote or managed repositories.
   #
   # Exemplary configuration
   #

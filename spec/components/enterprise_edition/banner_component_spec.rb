@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
-# Copyright (C) 2010-2024 the OpenProject GmbH
+# Copyright (C) the OpenProject GmbH
 #
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License version 3.
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require "rails_helper"
 
@@ -274,7 +273,8 @@ RSpec.describe EnterpriseEdition::BannerComponent, type: :component do
 
         expect(component[:class]).to include("op-enterprise-banner_large")
 
-        expect(component).to have_css('video[src$="/enterprise/share-work-package.mp4"]')
+        video_path = ActionController::Base.helpers.video_path("enterprise/share-work-package.mp4")
+        expect(component).to have_css("video[src='#{video_path}']")
       end
     end
 
@@ -290,7 +290,8 @@ RSpec.describe EnterpriseEdition::BannerComponent, type: :component do
 
         expect(component[:class]).to include("op-enterprise-banner_large")
 
-        expect(component).to have_css('img[src$="/enterprise/homescreen.png"]')
+        image_path = ActionController::Base.helpers.image_path("enterprise/homescreen.png")
+        expect(component).to have_css("img[src='#{image_path}']")
       end
     end
 
@@ -304,10 +305,12 @@ RSpec.describe EnterpriseEdition::BannerComponent, type: :component do
 
         component = find_test_selector(component_test_selector)
 
+        light_image_path = ActionController::Base.helpers.image_path("enterprise/homescreen.png")
+        dark_image_path = ActionController::Base.helpers.image_path("enterprise/hierarchies.png")
         expect(component)
-          .to have_css('img.op-enterprise-banner--media_light[src$="/enterprise/homescreen.png"]')
+          .to have_css("img.op-enterprise-banner--media_light[src='#{light_image_path}']")
         expect(component)
-          .to have_css('img.op-enterprise-banner--media_dark[src$="/enterprise/hierarchies.png"]')
+          .to have_css("img.op-enterprise-banner--media_dark[src='#{dark_image_path}']")
       end
     end
 
@@ -393,8 +396,8 @@ RSpec.describe EnterpriseEdition::BannerComponent, type: :component do
       expect(component[:class]).not_to include("op-enterprise-banner_large")
 
       expect(component).to have_css(".op-enterprise-banner--dismiss")
-      expect(component).to have_content("Buy now")
-      expect(component).to have_content("This feature is included in your active Enterprise trial.")
+      expect(component).to have_text("Buy now")
+      expect(component).to have_text("This feature is included in your active Enterprise trial.")
     end
   end
 end

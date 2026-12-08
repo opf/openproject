@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -194,7 +193,7 @@ RSpec.describe API::V3::Activities::ActivitiesByWorkPackageAPI, with_ee: [:inter
           include_context "to create internal comment", internal: true
 
           it "fails with HTTP Unprocessable Entity" do
-            expect(last_response).to have_http_status :unprocessable_entity
+            expect(last_response).to have_http_status :unprocessable_content
           end
 
           it "notes the error" do
@@ -210,7 +209,7 @@ RSpec.describe API::V3::Activities::ActivitiesByWorkPackageAPI, with_ee: [:inter
           include_context "to create internal comment", internal: true, enabled_internal_comments: false
 
           it "fails with HTTP Unprocessable Entity" do
-            expect(last_response).to have_http_status :unprocessable_entity
+            expect(last_response).to have_http_status :unprocessable_content
           end
 
           it "notes the error" do

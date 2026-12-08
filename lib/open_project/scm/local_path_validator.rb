@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -37,7 +36,18 @@ module OpenProject
         path = local_path(value)
         return false if path.blank?
 
-        forbidden_roots.any? { |root| path_within_root?(path, root) }
+        resolved = resolve_symlinks(path)
+        forbidden_roots.any? { |root| path_within_root?(resolved, resolve_symlinks(root)) }
+      end
+
+      def outside_allowed_roots?(value, allowed_roots)
+        path = local_path(value)
+        return false if path.blank?
+
+        resolved = resolve_symlinks(path)
+        allowed_roots.compact_blank.none? do |root|
+          path_within_root?(resolved, resolve_symlinks(File.expand_path(root)))
+        end
       end
 
       def local_path(value)
@@ -46,16 +56,16 @@ module OpenProject
         raw_path = begin
           parsed = URI.parse(value)
           case parsed.scheme&.downcase
-          when "file"
-            # Use the path component extracted by the URI library.
-            # file:////path gives parsed.path = "//path"; we normalise below.
-            parsed.path
           when nil
             # Bare absolute path or an authority-relative reference such as
             # ///path, which Ruby's URI library sometimes rejects as invalid.
             value
+          when "http", "https", "git", "svn", /\Asvn\+/
+            nil
+          else
+            # file:////path gives parsed.path = "//path"; we normalise below.
+            parsed.path
           end
-          # Any other scheme (http, https, git, svn, ssh) => nil => not local.
         rescue URI::Error
           # Malformed URI – treat as a raw string rather than silently ignoring
           # it, so that inputs like ///path cannot bypass the check.
@@ -63,7 +73,6 @@ module OpenProject
         end
 
         return if raw_path.blank?
-        return unless raw_path.start_with?("/")
 
         # Collapse any run of leading slashes down to exactly one.
         #
@@ -71,7 +80,7 @@ module OpenProject
         # implementation-defined meaning, and three or more leading slashes
         # are equivalent to one.  In practice File.expand_path preserves "//",
         # so "//path" would not match against the "/path"-rooted forbidden
-        # roots.  Normalising here closes the remaining bypass vectors:
+        # roots.  Normalizing here closes the remaining bypass vectors:
         #
         #   ///app/repos/foo     (URI::Error rescue path)
         #   file:////app/repos/foo  (parsed.path == "//app/repos/foo")
@@ -94,7 +103,15 @@ module OpenProject
       end
 
       def path_within_root?(path, root)
-        path == root || path.start_with?("#{root}/")
+        path == root || path.start_with?(File.join(root, ""))
+      end
+
+      def resolve_symlinks(path)
+        pathname = Pathname(path)
+        existing = pathname.ascend.find(&:exist?)
+        (existing.realpath + pathname.relative_path_from(existing)).to_s
+      rescue SystemCallError
+        path
       end
     end
   end

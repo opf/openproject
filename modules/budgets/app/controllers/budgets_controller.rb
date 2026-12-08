@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -120,7 +119,7 @@ class BudgetsController < ApplicationController
       flash[:notice] = t(:notice_successful_create)
       redirect_to(params[:continue] ? { action: "new" } : { action: "show", id: @budget })
     else
-      render action: "new", status: :unprocessable_entity, layout: !request.xhr?
+      render action: "new", status: :unprocessable_content, layout: !request.xhr?
     end
   end
 
@@ -134,7 +133,7 @@ class BudgetsController < ApplicationController
       redirect_to(@budget)
     else
       @budget = call.result
-      render action: :edit, status: :unprocessable_entity
+      render action: :edit, status: :unprocessable_content
     end
   rescue ActiveRecord::StaleObjectError
     # Optimistic locking exception
@@ -258,13 +257,13 @@ class BudgetsController < ApplicationController
   end
 
   def visible_sorted_budgets
-    Budget
-      .visible(current_user)
-      .order(sort_clause)
-      .includes(:author)
-      .where(project_id: @project.id)
-      .page(page_param)
-      .per_page(per_page_param)
+    paginate_within_bounds(
+      Budget
+        .visible(current_user)
+        .order(sort_clause)
+        .includes(:author)
+        .where(project_id: @project.id)
+    )
   end
 
   def check_if_workpackages_need_reassignment

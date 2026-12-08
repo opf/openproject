@@ -22,10 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
+#++
 
 require "spec_helper"
 require "rack/test"
@@ -117,7 +117,7 @@ RSpec.describe API::V3::Users::UsersAPI do
         it "returns an error on that attribute" do
           send_request
 
-          expect(last_response).to have_http_status(:unprocessable_entity)
+          expect(last_response).to have_http_status(:unprocessable_content)
 
           expect(last_response.body)
             .to be_json_eql("authSource".to_json)
@@ -277,7 +277,7 @@ RSpec.describe API::V3::Users::UsersAPI do
 
         it "responds with 422 and explains the custom field error" do
           send_request
-          expect(last_response).to have_http_status(:unprocessable_entity)
+          expect(last_response).to have_http_status(:unprocessable_content)
 
           response_body = parse_json(last_response.body)
 
@@ -304,7 +304,7 @@ RSpec.describe API::V3::Users::UsersAPI do
 
         it "responds with 422 and explains the custom field error" do
           send_request
-          expect(last_response).to have_http_status(:unprocessable_entity)
+          expect(last_response).to have_http_status(:unprocessable_content)
 
           response_body = parse_json(last_response.body)
 

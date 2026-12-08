@@ -1,3 +1,10 @@
+---
+sidebar_navigation:
+  title: Continuous testing workflow
+description: Overview of the OpenProject CI pipelines on GitHub Actions and how to debug failures
+keywords: testing, continuous integration, github actions, ci
+---
+
 # Continuous testing workflow
 
 As part of the [development flow at OpenProject](../../../development/#branching-model-and-development-flow), proposed changes to the core application will be made through a GitHub pull request and the entire test suite is automatically evaluated on GitHub Actions. You will see the results as a status on your pull request.
@@ -16,13 +23,16 @@ Here you'll see that the _GitHub Actions_ check has reported an error, which lik
 
 The test suite is [run in parallel](../running-tests-locally/#parallel-testing) to save time. The overall run time of the test suite is around _15 minutes_ on GitHub.
 
-Click on the Details link to see the individual _jobs_ that GitHub executes.
-
-[Here's a link to an exemplary failed test run on GitHub](https://github.com/opf/openproject/pull/9355/checks?check_run_id=2730782867). In this case, one of the feature jobs has reported an error.
+Click on the Details link to see the individual _jobs_ that GitHub executes. The screenshots below show a run in which one of the feature jobs has reported an error.
 
 ![Exemplary failed status details](github-broken-tests-pr-details1.png)
 
-Click on each job and each step to show the [log output for this job](https://github.com/opf/openproject/pull/9355/checks?check_run_id=2730782867). It will contain more information about how many tests failed and will also temporarily provide a screenshot of the browser during the occurrence of the test failure (only if a browser was involved in testing).
+When RSpec specs fail, the summary page of the workflow run lists them in two places:
+
+- **Annotations**: one per failed example, with the spec description and the first lines of the error. They also show inline in the _Files changed_ tab of the pull request when the spec file is part of it.
+- **Failed specs**: a section of the job summary that names the failed suite, the number of failed examples, the number of processes, and the random seed. It contains a command to rerun all failed examples with that seed, followed by each failure with its full error message, backtrace, and rerun command.
+
+Click on each job and each step to show the log output for this job. Each test process prints its output in one block once it has finished, so there may be no output for several minutes. After a failed run, the failures of all processes are printed again under _Failures of all processes_. The log will also temporarily provide a screenshot of the browser during the occurrence of the test failure (only if a browser was involved in testing). When feature specs fail, the _Report failed specs_ step also contains the log of the Hocuspocus collaboration server.
 
 In our example, multiple tests are reported as failing:
 
@@ -42,17 +52,13 @@ Once you know which tests are failing, run them locally to try and reproduce the
 
 How to do this depends on the kind of job that failed.
 
-**Errors in the npm group**
+**Errors in the _Frontend test suite_ workflow**
 
-An error in the _npm_ group means you likely have broken an existing Angular component spec or added an invalid new one. Please see the [Frontend tests](../running-tests-locally/#frontend-tests) section on how to run them.
+The _Frontend test suite_ workflow (`.github/workflows/test-frontend-unit.yml`) typechecks the frontend and runs the frontend specs in Chromium, Firefox and WebKit. An error there means you likely have broken an existing frontend spec, added an invalid new one, or introduced a type error. Please see the [Frontend tests](../running-tests-locally/#frontend-tests) section on how to run them.
 
-**Errors in the units group**
+**Errors in the _Units + Features_ job**
 
-An error in the _units_ group means there is a failing ruby unit test. Please see the [Unit tests](../running-tests-locally/#unit-tests) section on how to run these.
-
-**Errors in the features group**
-
-You will be able to run failing tests locally in a similar fashion for all errors reported in the `units` and `features` jobs. Please see the [System tests](../running-tests-locally/#system-tests) section for more information.
+The _Test suite_ workflow (`.github/workflows/test-core.yml`) runs the RSpec suite in a single _Units + Features_ job: first the _Unit tests_ step, then the _Feature tests_ step. Please see the [Unit tests](../running-tests-locally/#unit-tests) and [System tests](../running-tests-locally/#system-tests) sections on how to run failing specs locally.
 
 **Helper to extract all failing tests**
 
@@ -71,6 +77,15 @@ If you want to run the tests directly to rspec, you can use this command:
 ### Tests failing on GitHub Actions CI and passing locally
 
 Some tests can fail on GitHub actions CI, and pass locally which makes them harder to reproduce, diagnose, and fix.
+
+To reproduce the CI environment:
+
+- Run with `CI=true` to enable CI-specific test configuration, including eager loading.
+- Compare the `OPENPROJECT_*` environment variables with those set by the failing workflow.
+- Reuse the random seed from the failing job, for example `bundle exec rspec --seed 18352`. The _Failed specs_ section of the job summary shows it, and its rerun commands already include it. Use RSpec's `--bisect` option to investigate order-dependent failures.
+- For browser failures, use `OPENPROJECT_TESTING_NO_HEADLESS=1` to [watch the browser locally](../running-tests-locally/#headless-testing).
+
+The [workflow definitions](https://github.com/opf/openproject/tree/dev/.github/workflows) are the source for current job names, timeouts, and commands. All test processes of a step share one random seed, but each step and each run picks a new one; use the seed reported by the failing job.
 
 These are flaky tests and should be fixed as soon as possible as they undermine the trust we have in our test results. [Follow our advice on handling flaky tests](../handling-flaky-tests/) for more information.
 

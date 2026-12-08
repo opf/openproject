@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -44,6 +43,14 @@ RSpec.describe "Gantt routing" do
                      work_package_id: "2",
                      tab: "overview",
                      work_package_split_view: true)
+    end
+
+    it "connects GET /projects/:project_id/gantt/export_dialog to work_packages#export_dialog with the Gantt PDF type" do
+      expect(get("/projects/1/gantt/export_dialog"))
+        .to route_to(controller: "work_packages",
+                     action: "export_dialog",
+                     project_id: "1",
+                     pdf_export_type: "gantt")
     end
 
     it "connects GET /projects/:project_id/gantt/create_new to gantt#split_create" do
@@ -69,6 +76,13 @@ RSpec.describe "Gantt routing" do
                      work_package_id: "5",
                      tab: "overview",
                      work_package_split_view: true)
+    end
+
+    it "connects GET /gantt/export_dialog to work_packages#export_dialog with the Gantt PDF type" do
+      expect(get("/gantt/export_dialog"))
+        .to route_to(controller: "work_packages",
+                     action: "export_dialog",
+                     pdf_export_type: "gantt")
     end
 
     it "connects GET /gantt/create_new to gantt#split_create" do

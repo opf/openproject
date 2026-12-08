@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -321,7 +320,7 @@ RSpec.describe Journable::WithHistoricAttributes,
         let(:query) { build_query }
         let(:search_term) { "original" }
 
-        describe "when the work package did not exist yet at the basline date" do
+        describe "when the work package did not exist yet at the baseline date" do
           let(:timestamps) { [Timestamp.parse("2021-01-01T00:00:00Z"), Timestamp.parse("PT0S")] }
           let(:search_term) { "current" }
 
@@ -816,6 +815,239 @@ RSpec.describe Journable::WithHistoricAttributes,
         it "reports no version change" do
           expect(subject.changed_at_timestamp(Timestamp.parse("2022-01-01T00:00:00Z")))
             .to be_empty
+        end
+      end
+    end
+  end
+
+  describe "labels" do
+    shared_let(:label_a) { create(:label) }
+    shared_let(:label_b) { create(:label) }
+
+    let(:work_package) do
+      create(:work_package,
+             subject: "The labeled work package",
+             project:,
+             journals: {
+               created_at => {},
+               1.day.ago => {}
+             })
+    end
+
+    subject { described_class.wrap(work_package, timestamps:) }
+
+    def update_labels(*labels)
+      work_package.labels = labels
+      work_package.save!
+    end
+
+    def seed_baseline_label_journal(label)
+      create(:journal_label_journal, journal: work_package.journals.first, label:)
+    end
+
+    describe "#at_timestamp" do
+      it "returns the labels from the journal snapshot, not the current ones" do
+        seed_baseline_label_journal(label_a)
+        update_labels(label_a, label_b)
+
+        expect(subject.at_timestamp(Timestamp.parse("2022-01-01T00:00:00Z")).labels)
+          .to contain_exactly(label_a)
+        expect(work_package.reload.labels)
+          .to contain_exactly(label_a, label_b)
+      end
+
+      it "omits snapshotted labels that were deleted since" do
+        update_labels(label_a, label_b)
+        label_b.destroy!
+
+        # 1 hour in the future so the journal written by the update above is
+        # unambiguously in the past, regardless of sub-second timing.
+        expect(subject.at_timestamp(Timestamp.parse(1.hour.from_now.iso8601)).labels)
+          .to contain_exactly(label_a)
+      end
+    end
+
+    describe "#changed_at_timestamp" do
+      context "when a label was added" do
+        it "marks the labels as changed" do
+          update_labels(label_a, label_b)
+
+          expect(subject.changed_at_timestamp(Timestamp.parse("2022-01-01T00:00:00Z")))
+            .to contain_exactly("labels")
+        end
+      end
+
+      context "when one of several labels was removed" do
+        it "marks only the labels as changed" do
+          # Journal rows are stamped by the database clock, so a past removal
+          # can't be journalled directly; seed the baseline snapshot instead.
+          seed_baseline_label_journal(label_a)
+          seed_baseline_label_journal(label_b)
+          update_labels(label_a)
+
+          expect(subject.changed_at_timestamp(Timestamp.parse("2022-01-01T00:00:00Z")))
+            .to contain_exactly("labels")
+          expect(subject.send(:changes_at_timestamp, Timestamp.parse("2022-01-01T00:00:00Z"))["labels"])
+            .to eq([[label_a.id, label_b.id].sort.join(","), label_a.id.to_s])
+        end
+      end
+
+      context "when all labels were removed" do
+        it "marks the labels as changed" do
+          seed_baseline_label_journal(label_a)
+          update_labels
+
+          expect(subject.changed_at_timestamp(Timestamp.parse("2022-01-01T00:00:00Z")))
+            .to contain_exactly("labels")
+          expect(subject.send(:changes_at_timestamp, Timestamp.parse("2022-01-01T00:00:00Z"))["labels"])
+            .to eq([label_a.id.to_s, nil])
+        end
+      end
+
+      context "when the label set is unchanged" do
+        it "reports no label change" do
+          expect(subject.changed_at_timestamp(Timestamp.parse("2022-01-01T00:00:00Z")))
+            .to be_empty
+        end
+      end
+    end
+
+    describe "#changes_at_timestamp" do
+      it "reports the joined old and new label ids" do
+        seed_baseline_label_journal(label_a)
+        update_labels(label_a, label_b)
+
+        expect(subject.send(:changes_at_timestamp, Timestamp.parse("2022-01-01T00:00:00Z"))["labels"])
+          .to eq([label_a.id.to_s, [label_a.id, label_b.id].sort.join(",")])
+      end
+    end
+  end
+
+  describe "categories" do
+    shared_let(:category_a) { create(:category, project:, name: "Alpha") }
+    shared_let(:category_b) { create(:category, project:, name: "Bravo") }
+
+    let(:work_package) do
+      create(:work_package,
+             subject: "The categorized work package",
+             project:,
+             category: category_a,
+             journals: {
+               created_at => {},
+               1.day.ago => {}
+             })
+    end
+    let(:baseline) { Timestamp.parse("2022-01-01T00:00:00Z") }
+    let(:after_update) { Timestamp.parse(1.hour.from_now.iso8601) }
+
+    subject { described_class.wrap(work_package, timestamps:) }
+
+    def update_categories(*categories)
+      work_package.category_ids_replacements = categories.map(&:id)
+      work_package.save!
+    end
+
+    describe "#at_timestamp" do
+      context "when the multiple categories gate is active",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        it "returns the categories from the journal snapshot, not the current ones" do
+          update_categories(category_a, category_b)
+
+          expect(subject.at_timestamp(baseline).categories).to contain_exactly(category_a)
+          expect(work_package.reload.categories).to contain_exactly(category_a, category_b)
+        end
+
+        it "omits snapshotted categories that were deleted since" do
+          update_categories(category_a, category_b)
+          category_b.destroy!
+
+          expect(subject.at_timestamp(after_update).categories).to contain_exactly(category_a)
+        end
+      end
+
+      it "returns the single category from the journal snapshot when the gate is inactive" do
+        work_package.update!(category: category_b)
+
+        historic = subject.at_timestamp(baseline)
+
+        expect(historic.effective_category).to eq(category_a)
+        expect(work_package.reload.effective_category).to eq(category_b)
+      end
+    end
+
+    describe "#changed_at_timestamp" do
+      context "when the single category was swapped" do
+        it "marks both the category and the categories as changed" do
+          work_package.update!(category: category_b)
+
+          expect(subject.changed_at_timestamp(baseline))
+            .to contain_exactly("category_id", "categories")
+          expect(subject.send(:changes_at_timestamp, baseline))
+            .to include("category_id" => [category_b.id, category_a.id],
+                        "categories" => [category_a.id.to_s, category_b.id.to_s])
+        end
+      end
+
+      context "when a category was added alongside the existing one",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        it "marks only the categories as changed" do
+          update_categories(category_a, category_b)
+
+          expect(subject.changed_at_timestamp(baseline)).to contain_exactly("categories")
+          expect(subject.send(:changes_at_timestamp, baseline)["categories"])
+            .to eq([category_a.id.to_s, [category_a.id, category_b.id].sort.join(",")])
+        end
+      end
+
+      context "when the single category was removed" do
+        it "marks both the category and the categories as changed" do
+          work_package.update!(category: nil)
+
+          expect(subject.at_timestamp(baseline).categories).to contain_exactly(category_a)
+          expect(work_package.reload.categories).to be_empty
+          expect(subject.send(:changes_at_timestamp, baseline))
+            .to include("category_id" => [nil, category_a.id],
+                        "categories" => [category_a.id.to_s, nil])
+        end
+      end
+
+      context "when the stored category is not derived from the journaled categories" do
+        let(:work_package) do
+          create(:work_package,
+                 project:,
+                 category: category_a,
+                 journals: {
+                   created_at => { category_id: stored_category.id, category_ids: journaled_category_ids },
+                   1.day.ago => {}
+                 })
+        end
+
+        context "and the journaled set equals the current set" do
+          let(:stored_category) { category_b }
+          let(:journaled_category_ids) { [category_a.id] }
+
+          it "reports no category change" do
+            expect(subject.changed_at_timestamp(baseline)).to be_empty
+          end
+        end
+
+        context "and the journaled set has another primary category than the current set" do
+          let(:stored_category) { category_a }
+          let(:journaled_category_ids) { [category_b.id] }
+
+          it "reports the primary category change derived from the sets" do
+            expect(subject.send(:changes_at_timestamp, baseline))
+              .to include("category_id" => [category_a.id, category_b.id],
+                          "categories" => [category_b.id.to_s, category_a.id.to_s])
+          end
+        end
+      end
+
+      context "when the categories are unchanged" do
+        it "reports no category change" do
+          expect(subject.changed_at_timestamp(baseline)).to be_empty
         end
       end
     end

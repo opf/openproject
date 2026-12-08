@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -110,6 +109,13 @@ module PaginationHelper
   # Paginate an AR relation for the "show more" pagination functionality
   def show_more_pagination(paginator, limit: nil, initial_limit: SHOW_MORE_DEFAULT_LIMIT)
     paginator.paginate(page: 1, per_page: show_more_limit_param(limit:, initial_limit:))
+  end
+
+  def paginate_within_bounds(scope, page: page_param, per_page: per_page_param)
+    paginated = scope.paginate(page:, per_page:)
+    return paginated unless paginated.out_of_bounds?
+
+    scope.paginate(page: paginated.total_pages, per_page:)
   end
 
   private

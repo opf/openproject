@@ -93,7 +93,7 @@ OPENPROJECT_ENTERPRISE_FAIL__FAST=true
 
 OPENPROJECT_ENTERPRISE="{ fail_fast: true }"
 
-# in the old configration.yml it looked like this
+# in the old configuration.yml it looked like this
 
 enterprise:
   fail_fast: true
@@ -128,7 +128,6 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_ADDITIONAL__HOST__NAMES` | `[]` | Additional allowed host names for the application. |
 | `OPENPROJECT_AFTER__FIRST__LOGIN__REDIRECT__URL` | `nil` | URL users logging in for the first time will be redirected to (e.g., a help screen) |
 | `OPENPROJECT_AFTER__LOGIN__DEFAULT__REDIRECT__URL` | `nil` | Override URL to which logged in users are redirected instead of the Home page |
-| `OPENPROJECT_AI__TEXT__TRANSFORM__ACTIONS__ENABLED` | `false` | Enable AI text transform actions in the rich text editor |
 | `OPENPROJECT_AI__TEXT__TRANSFORM__RUN__RETENTION__SECONDS` | `3600` | How long AI text transform runs and their events are kept before a cron job removes them. Applies to finished runs from their finish time and to unfinished runs from their creation time. |
 | `OPENPROJECT_ALLOW__TRACKING__START__AND__END__TIMES` | `false` | Allow start and finish times |
 | `OPENPROJECT_ALLOWED__LINK__PROTOCOLS` | `[]` | Allowed protocols for links in the WYSIWYG editor and formatted texts |
@@ -147,6 +146,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_ATTACHMENT__DEFAULT__CHARSET` | `"utf-8"` | Fallback charset used when serving text attachments whose encoding was not detected on upload |
 | `OPENPROJECT_ATTACHMENT__MAX__SIZE` | `5120` | Attachment max. size |
 | `OPENPROJECT_ATTACHMENT__WHITELIST` | `[]` | Attachment upload whitelist |
+| `OPENPROJECT_ATTACHMENTS__CLEANUP__PERIOD__HOURS` | `2` | Time in hours to wait before deleting up uploaded files that were not cleaned up before |
 | `OPENPROJECT_ATTACHMENTS__GRACE__PERIOD` | `180` | Time in minutes to wait before uploaded files not attached to any container are removed |
 | `OPENPROJECT_ATTACHMENTS__STORAGE` | `:file` | File storage configuration |
 | `OPENPROJECT_ATTACHMENTS__STORAGE__PATH` | `nil` | File storage disk location (only applicable for local file storage) |
@@ -195,12 +195,14 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_CSP__IMG__SRC` | `["*", "data:", "blob:"]` | Allowed sources for the CSP img-src directive. |
 | `OPENPROJECT_CSV__ESCAPE__FORMULAS` | `true` | Escapes cells with single quote in CSV exports that begin with a spreadsheet formula character (e.g., =,@) |
 | `OPENPROJECT_DATABASE__CIPHER__KEY` | `nil` | Encryption key for repository credentials |
+| `OPENPROJECT_DATABASE__ENCRYPTION__KEY` | `nil` | Secret for data that OpenProject encrypts in the database. Defaults to SECRET_KEY_BASE. The encryption key is derived from this value |
+| `OPENPROJECT_DATABASE__ENCRYPTION__PREVIOUS__KEY` | `nil` | Old value of SECRET_KEY_BASE or of the database encryption key, used to decrypt data while you rotate that key |
 | `OPENPROJECT_DATE__FORMAT` | `nil` | Date |
 | `OPENPROJECT_DAYS__PER__MONTH` | `20` | This will define what is considered a “month” when displaying duration in a more natural way (for example, if a month is 20 days, 60 days would be 3 months. |
 | `OPENPROJECT_DEFAULT__AUTO__HIDE__POPUPS` | `true` | Whether to automatically hide success notifications by default |
 | `OPENPROJECT_DEFAULT__COMMENT__SORT__ORDER` | `"asc"` | Default sort order for activities |
 | `OPENPROJECT_DEFAULT__LANGUAGE` | `"en"` | Default language |
-| `OPENPROJECT_DEFAULT__PROJECTS__MODULES` | `["calendar", "board_view", "work_package_tracking", "gantt", "news", "costs"]` | Default enabled modules for new projects |
+| `OPENPROJECT_DEFAULT__PROJECTS__MODULES` | `["work_package_tracking", "news", "costs", "backlogs", "board_view", "meetings", "calendar_view", "gantt"]` | Default enabled modules for new projects |
 | `OPENPROJECT_DEFAULT__PROJECTS__PUBLIC` | `false` | New projects are public by default |
 | `OPENPROJECT_DEFAULT__PROJECTS__WIKI` | `true` | Enable wiki functionality for new projects by default |
 | `OPENPROJECT_DEMO__PROJECTS__AVAILABLE` | `false` |  |
@@ -215,7 +217,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_DISABLE__PASSWORD__CHOICE` | `false` | If enabled a user's password cannot be set to an arbitrary value, but can only be randomized. |
 | `OPENPROJECT_DISABLE__PASSWORD__LOGIN` | `false` | Disable internal logins and instead only allow SSO through OmniAuth. Forces password_login to 'none'. Prefer setting password_login directly. |
 | `OPENPROJECT_DISABLED__MODULES` | `[]` | A list of module names to prevent access to in the application |
-| `OPENPROJECT_DISPLAY__SUBPROJECTS__WORK__PACKAGES` | `true` | Display subprojects work packages on main projects by default |
+| `OPENPROJECT_DISPLAY__SUBPROJECTS__WORK__PACKAGES` | `true` | Display subprojects work packages in main projects by default |
 | `OPENPROJECT_DROP__OLD__SESSIONS__ON__LOGIN` | `false` | Destroy all sessions for current_user on login |
 | `OPENPROJECT_DROP__OLD__SESSIONS__ON__LOGOUT` | `true` | Destroy all sessions for current_user on logout |
 | `OPENPROJECT_DURATION__FORMAT` | `"hours_only"` | Format for displaying durations |
@@ -252,11 +254,13 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_GOOD__JOB__MAX__CACHE` | `10000` |  |
 | `OPENPROJECT_GOOD__JOB__MAX__THREADS` | `20` |  |
 | `OPENPROJECT_GOOD__JOB__QUEUES` | `"*"` |  |
+| `OPENPROJECT_GOOD__JOB__SHUTDOWN__TIMEOUT` | `30` | Seconds that the worker waits for running jobs to finish before it stops them. Set it to less than the time the container platform waits before it kills the worker. |
 | `OPENPROJECT_GRAVATAR__FALLBACK__IMAGE` | `"404"` | Set default gravatar image fallback |
 | `OPENPROJECT_HASHED__TOKEN__PEPPER` | `<randomly generated>` | Pepper used for HMAC-SHA256 hashing of hashed tokens (e.g. API tokens). Auto-initialized on first use. Changing this invalidates all existing hashed tokens. |
 | `OPENPROJECT_HEALTH__CHECKS__AUTHENTICATION__PASSWORD` | `nil` | Add an authentication challenge for the /health_check endpoint |
 | `OPENPROJECT_HEALTH__CHECKS__BACKLOG__THRESHOLD` | `20` | Set threshold of outstanding HTTP requests to fail health check |
 | `OPENPROJECT_HEALTH__CHECKS__JOBS__NEVER__RAN__MINUTES__AGO` | `5` | Set threshold of outstanding background jobs to fail health check |
+| `OPENPROJECT_HELPDESK__ENABLED` | `false` | Enables/disables help desk functionality. |
 | `OPENPROJECT_HIDDEN__MENU__ITEMS` | `{}` | Hide menu items in the menu sidebar for each main menu (such as Administration and Projects). |
 | `OPENPROJECT_HOME__URL` | `nil` | Override default link when clicking on the top menu logo (Homescreen by default). |
 | `OPENPROJECT_HOST__NAME` | `nil` | Host name |
@@ -283,6 +287,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_LDAP__GROUPS__DISABLE__SYNC__JOB` | `false` | Deactivate regular synchronization job for groups in case scheduled as a separate cronjob |
 | `OPENPROJECT_LDAP__USERS__DISABLE__SYNC__JOB` | `false` | Deactivate user attributes synchronization from LDAP |
 | `OPENPROJECT_LDAP__USERS__SYNC__STATUS` | `false` | Enable user status (locked/unlocked) synchronization from LDAP |
+| `OPENPROJECT_LLM__CONNECTION` | `{}` | Configure the connection to an OpenAI-API-compatible LLM server through environment variables |
 | `OPENPROJECT_LLM__FEATURES__ENABLED` | `false` | Enable the AI features backed by the configured LLM connection |
 | `OPENPROJECT_LOG__LEVEL` | `"info"` | Set the OpenProject logger level |
 | `OPENPROJECT_LOG__REQUESTING__USER` | `false` | Log user login, name, and mail address for all requests |
@@ -423,6 +428,8 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_USERS__DELETABLE__BY__ADMINS` | `false` | User accounts deletable by admins |
 | `OPENPROJECT_USERS__DELETABLE__BY__SELF` | `false` | Users allowed to delete their accounts |
 | `OPENPROJECT_WEB` | `{"workers" => 2, "timeout" => 120, "wait_timeout" => 30, "min_threads" => 4, "max_threads" => 16, "term_on_timeout" => 1}` | Web worker count and threads configuration |
+| `OPENPROJECT_WEB__PUSH__ENABLED` | `false` | Browser notifications |
+| `OPENPROJECT_WEB__PUSH__VAPID__PRIVATE__KEY` | `<randomly generated>` | The VAPID private key used to sign browser notification pushes, given as the base64 DER (PKCS#8) encoding of a prime256v1 key. If you leave this unset, OpenProject generates a key the first time it is needed, stores it in the database and lets administrators renew it from the administration page. If you set it through this environment variable, the key is managed by you: the administration page can no longer renew it, and you rotate it by changing the variable. Whichever way the key changes, every existing browser notification subscription becomes invalid. |
 | `OPENPROJECT_WELCOME__ON__HOMESCREEN` | `false` | Display welcome block on homescreen |
 | `OPENPROJECT_WELCOME__TEXT` | `nil` | Welcome block text |
 | `OPENPROJECT_WELCOME__TITLE` | `nil` | Welcome block title |
@@ -432,6 +439,7 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_WORK__PACKAGE__LIST__DEFAULT__COLUMNS` | `["id", "subject", "type", "status", "assigned_to", "priority"]` |  |
 | `OPENPROJECT_WORK__PACKAGE__LIST__DEFAULT__HIGHLIGHTED__ATTRIBUTES` | `["status", "priority", "due_date"]` | Default inline highlighted attributes |
 | `OPENPROJECT_WORK__PACKAGE__LIST__DEFAULT__HIGHLIGHTING__MODE` | `"inline"` | Default highlighting mode |
+| `OPENPROJECT_WORK__PACKAGE__MULTIPLE__CATEGORIES` | `false` | Enable multiple category assignments on work packages. |
 | `OPENPROJECT_WORK__PACKAGE__MULTIPLE__VERSIONS` | `true` | Enable multiple version assignments on work packages. |
 | `OPENPROJECT_WORK__PACKAGE__STARTDATE__IS__ADDDATE` | `false` | Use current date as start date for new work packages |
 | `OPENPROJECT_WORK__PACKAGES__ACTIVITIES__TAB__POLLING__INTERVAL__IN__MS` | `10000` | Interval in milliseconds at which the work package activities tab polls for updates. |

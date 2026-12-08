@@ -43,6 +43,8 @@ export class WidgetHeaderComponent {
 
   @Input() name:string;
 
+  @Input({ required: true }) headingId:string;
+
   @Input() editable = true;
 
   // eslint-disable-next-line @angular-eslint/no-output-on-prefix
@@ -53,6 +55,6 @@ export class WidgetHeaderComponent {
   }
 
   public get isRenameable() {
-    return this.editable && this.layout.isEditable;
+    return this.editable && this.layout.isEditable();
   }
 }

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -104,6 +103,26 @@ RSpec.describe "GET work packages export_dialog", type: :rails_request do
       before { get_export_dialog(other_project) }
 
       include_examples "renders the export dialog"
+    end
+  end
+
+  context "when opened in the Gantt module" do
+    let(:checked_pdf_export_type) do
+      Capybara.string(response.body[%r{<template>(.*)</template>}m, 1].to_s)
+              .find("input[name='pdf_export_type'][checked]", visible: :all)[:value]
+    end
+
+    before do
+      get "/projects/#{query_project.identifier}/gantt/export_dialog", params: { query_id: query.id },
+                                                                       headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    end
+
+    it "preselects the Gantt chart PDF export type", with_ee: %i[gantt_pdf_export] do
+      expect(checked_pdf_export_type).to eq("gantt")
+    end
+
+    it "preselects the table without the enterprise feature", with_ee: [] do
+      expect(checked_pdf_export_type).to eq("table")
     end
   end
 

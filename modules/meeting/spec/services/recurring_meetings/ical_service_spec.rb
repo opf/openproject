@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -37,7 +36,7 @@ RSpec.describe RecurringMeetings::ICalService, type: :model do # rubocop:disable
                   mail: "bob@example.com", preferences: { time_zone: "America/New_York" })
   end
   shared_let(:user2) { create(:user, firstname: "Foo", lastname: "Fooer", mail: "foo@example.com") }
-  shared_let(:project) { create(:project, name: "My Project", identifier: "my-project") }
+  shared_let(:project) { create(:project, name: "My Project") }
 
   shared_let(:series) do
     create(:recurring_meeting,
@@ -59,9 +58,6 @@ RSpec.describe RecurringMeetings::ICalService, type: :model do # rubocop:disable
 
   let(:series_event) { parsed_events.detect { |evt| evt.recurrence_id.nil? } }
   let(:series_ical) { series_event.to_ical }
-
-  let(:standard_zone) { Icalendar::Calendar.parse(result).first.timezones.first.standards.first }
-  let(:daylight_zone) { Icalendar::Calendar.parse(result).first.timezones.first.daylights.first }
 
   before do
     template.update!(

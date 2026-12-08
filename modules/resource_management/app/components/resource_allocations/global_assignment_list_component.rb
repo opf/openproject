@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -36,16 +35,17 @@ module ResourceAllocations
     include OpTurbo::Streamable
     include OpPrimer::ComponentHelpers
 
-    def initialize(sections:, visible_work_package_ids:)
+    def initialize(sections:, visible_work_package_ids:, editable_ids:)
       super
 
       @sections = sections
       @visible_work_package_ids = visible_work_package_ids
+      @editable_ids = editable_ids
     end
 
     private
 
-    attr_reader :sections, :visible_work_package_ids
+    attr_reader :sections, :visible_work_package_ids, :editable_ids
 
     def body_id(project)
       "staffing-project-#{project.id}"
@@ -54,7 +54,7 @@ module ResourceAllocations
     # The rows link back to the global staffing routes, so the assignment dialog
     # returns to this page rather than the project's.
     def table_for(allocations)
-      AssignmentTableComponent.new(rows: allocations, project: nil, visible_work_package_ids:)
+      AssignmentTableComponent.new(rows: allocations, project: nil, visible_work_package_ids:, editable_ids:)
     end
   end
 end

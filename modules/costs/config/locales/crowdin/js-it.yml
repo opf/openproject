@@ -23,6 +23,13 @@
 it:
   js:
     button_log_costs: Registra unità di costo
+    costs:
+      widgets:
+        actual_costs:
+          chart_label: Grafico dei costi effettivi per mese
+          chart_month: "%{month}: %{values}"
+          chart_summary: 'Costi effettivi per mese: %{months}.'
+          chart_value: "%{label}: %{value}"
     label_hour: ora
     label_hours: ore
     text_are_you_sure: Sei sicuro/a?

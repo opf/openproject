@@ -22,12 +22,26 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
+#++
+
 module DevelopmentData
   class ProjectsSeeder < Seeder
+    IDENTIFIERS = {
+      "dev-empty" => "DEV_EMPTY",
+      "dev-work-package-sharing" => "DEV_SHARE",
+      "dev-large" => "DEV_LARGE",
+      "dev-large-child" => "DEV_CHILD",
+      "dev-custom-fields" => "DEV_CF",
+      "dev-forums" => "DEV_FORUM"
+    }.freeze
+
+    def self.identifier(key)
+      mode_identifier(classic: key, semantic: IDENTIFIERS.fetch(key))
+    end
+
     def seed_data!
       # We are relying on the default_projects_modules setting to set the desired project modules
       print_status " ↳ Creating development projects..."
@@ -55,20 +69,20 @@ module DevelopmentData
     end
 
     def project_identifiers
-      %w(dev-empty dev-work-package-sharing dev-large dev-large-child dev-custom-fields)
+      IDENTIFIERS.keys.map { |key| self.class.identifier(key) }
     end
 
     def reset_projects
       Project.where(identifier: project_identifiers).destroy_all
-      project_identifiers.map do |id|
-        project = Project.new project_data(id)
+      IDENTIFIERS.keys.map do |key|
+        project = Project.new project_data(key)
 
-        if id == "dev-large-child"
-          project.parent_id = Project.find_by(identifier: "dev-large").id
+        if key == "dev-large-child"
+          project.parent = seed_data.find_reference(:dev_large)
         end
 
         project.save!
-        seed_data.store_reference(id.underscore.to_sym, project)
+        seed_data.store_reference(key.underscore.to_sym, project)
 
         project
       end
@@ -98,18 +112,18 @@ module DevelopmentData
       end
     end
 
-    def project_data(identifier)
+    def project_data(key)
       {
-        name: project_name(identifier),
-        identifier:,
+        name: project_name(key),
+        identifier: self.class.identifier(key),
         enabled_module_names: project_modules,
         project_types: Type.all.map { |type| ProjectType.new(type:) },
         workspace_type: "project"
       }
     end
 
-    def project_name(identifier)
-      _dev, *parts = identifier.split("-")
+    def project_name(key)
+      _dev, *parts = key.split("-")
       "[dev] #{parts.join(' ').capitalize}"
     end
 

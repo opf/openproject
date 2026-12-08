@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -77,13 +76,13 @@ class MyController < ApplicationController
   def account; end
 
   def update_account
-    write_settings
+    write_settings(user_params.merge(current_password_input: params[:_password_confirmation]))
   end
 
   def locale; end
 
   def update_settings
-    write_settings
+    write_settings(user_params.except("mail"))
   end
 
   def update_email_alerts
@@ -163,10 +162,11 @@ class MyController < ApplicationController
     false
   end
 
-  def write_settings
+  def write_settings(attributes)
     result = Users::UpdateService
                .new(user: current_user, model: current_user)
-               .call(user_params)
+               .with_state(session:)
+               .call(attributes)
 
     if result&.success
       flash[:notice] = notice_account_updated
@@ -179,11 +179,7 @@ class MyController < ApplicationController
   end
 
   def handle_email_changes
-    # If mail changed, expire all other sessions
     if @user.previous_changes["mail"]
-      Users::DropTokensService.new(current_user: @user).call!
-      Sessions::DropOtherSessionsService.call!(@user, session)
-
       flash[:info] = "#{flash[:notice]} #{t(:notice_account_other_session_expired)}"
       flash.delete :notice
     end
@@ -193,20 +189,7 @@ class MyController < ApplicationController
     # The Users::UpdateService updates the user's pref using the UserPreferences::UpdateService
     # which has a contract/schema applied to the values which is why it is ok
     # to blindly allow all scalar values in pref.
-    attributes = permitted_params.user.to_h.merge(params.permit(pref: {}))
-    drop_non_editable_custom_field_values(attributes)
-  end
-
-  # On the self-service account page only custom fields the user is allowed to
-  # edit themselves (editable: true) may be changed. Drop the rest so a crafted
-  # request cannot persist values the UI renders read-only.
-  def drop_non_editable_custom_field_values(attributes)
-    values = attributes["custom_field_values"]
-    return attributes if values.blank?
-
-    editable_ids = current_user.available_custom_fields.select(&:editable?).map { |cf| cf.id.to_s }
-    attributes["custom_field_values"] = values.slice(*editable_ids)
-    attributes
+    permitted_params.user.to_h.merge(params.permit(pref: {}))
   end
 
   def update_global_notification_setting(update_params)

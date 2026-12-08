@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -86,6 +85,17 @@ RSpec.describe Project, "acts_as_journalized" do
     it { expect { project.save! }.not_to change(Journal, :count) }
   end
 
+  context "when a categorized work package shares the project's id" do
+    before do
+      create(:work_package, id: project.id, category: create(:category))
+    end
+
+    it "does not journal categories for an unchanged project save" do
+      expect { project.save! }.not_to change(Journal, :count)
+      expect(Journal::WorkPackageCategoryJournal.where(journal: project.journals)).to be_empty
+    end
+  end
+
   describe "on project update", with_settings: { journal_aggregation_time_minutes: 0 } do
     shared_let(:parent_project) { create(:project) }
 
@@ -94,7 +104,7 @@ RSpec.describe Project, "acts_as_journalized" do
       project.description = "changed project description"
       project.public = !project.public
       project.parent = parent_project
-      project.identifier = "changed-identifier"
+      project.identifier = project.suggest_identifier
       project.active = !project.active
       project.templated = !project.templated
 
@@ -207,6 +217,22 @@ RSpec.describe Project, "acts_as_journalized" do
       it "contains no change for the disabled custom field (removed when fetching)" do
         expect(project.last_journal.details).not_to have_key(custom_field_key)
       end
+    end
+
+    context "when custom field gets deleted" do
+      let(:custom_field) { create(:string_project_custom_field) }
+      let(:expected_change) { [custom_value.value, modified_custom_value.value] }
+
+      before do
+        User.execute_as user do
+          project.update!(custom_values: [custom_value])
+        end
+
+        project.update!(custom_values: [modified_custom_value])
+        custom_field.destroy
+      end
+
+      include_examples "contains the expected change"
     end
 
     context "if custom field is marked for all" do
@@ -354,7 +380,9 @@ RSpec.describe Project, "acts_as_journalized" do
           expect(project.last_journal.details).to eq(
             {
               "project_phase_#{phase1.id}_active" => [nil, true],
-              "project_phase_#{phase2.id}_active" => [nil, false]
+              "project_phase_#{phase1.id}_status" => [nil, "open"],
+              "project_phase_#{phase2.id}_active" => [nil, false],
+              "project_phase_#{phase2.id}_status" => [nil, "open"]
             }
           )
         end
@@ -474,6 +502,36 @@ RSpec.describe Project, "acts_as_journalized" do
       end
     end
 
+    describe "changing status" do
+      let!(:phase1) { create(:project_phase, project:, status: "open") }
+      let!(:phase2) { create(:project_phase, project:, status: "open") }
+      let!(:phase3) { create(:project_phase, project:, status: "open") }
+
+      before do
+        project.save!
+      end
+
+      it "contains the change of the phases that changed" do
+        phase1.update!(status: "completed")
+        phase2.update!(status: "in_progress")
+
+        expect { project.save! }.to change { project.journals.count }.by(1)
+
+        expect(project.last_journal.details).to eq(
+          {
+            "project_phase_#{phase1.id}_status" => %w[open completed],
+            "project_phase_#{phase2.id}_status" => %w[open in_progress]
+          }
+        )
+      end
+
+      it "does not create a journal when the status did not change" do
+        phase1.update!(status: "open")
+
+        expect { project.save! }.not_to change { project.journals.count }
+      end
+    end
+
     describe "combined" do
       let(:phase1) do
         build(:project_phase, project:, active: true, start_date: Date.new(2025, 1, 28), finish_date: Date.new(2025, 1, 29))
@@ -489,8 +547,10 @@ RSpec.describe Project, "acts_as_journalized" do
           {
             "project_phase_#{phase1.id}_active" => [nil, true],
             "project_phase_#{phase1.id}_date_range" => [nil, Date.new(2025, 1, 28)..Date.new(2025, 1, 29)],
+            "project_phase_#{phase1.id}_status" => [nil, "open"],
             "project_phase_#{phase2.id}_active" => [nil, false],
-            "project_phase_#{phase2.id}_date_range" => [nil, Date.new(2025, 1, 30)..Date.new(2025, 1, 31)]
+            "project_phase_#{phase2.id}_date_range" => [nil, Date.new(2025, 1, 30)..Date.new(2025, 1, 31)],
+            "project_phase_#{phase2.id}_status" => [nil, "open"]
           }
         )
       end

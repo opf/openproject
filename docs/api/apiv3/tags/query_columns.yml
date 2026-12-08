@@ -19,4 +19,4 @@ description: |-
   | :--------------: | ------------------------------------------------------ | ----------- | -------------------------------- | -------------------- |
   | id               | Query column id                                        | String      | not null                         | READ                 |
   | name             | Query column name                                      | String      | not null                         | READ                 |
-name: Query Columns
+name: Query columns

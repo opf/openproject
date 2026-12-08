@@ -14,10 +14,16 @@ permissions:
   contents: read
 
 jobs:
+  release-branches:
+    if: github.repository == 'opf/openproject'
+    uses: $/.github/workflows/release-branches.yml
+
   prepare:
+    needs: release-branches
     if: github.repository == 'opf/openproject'
     name: Prepare
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       locales: ${{ steps.list.outputs.locales }}
       ref: ${{ steps.use_input_or_find_latest_release.outputs.ref }}
@@ -25,23 +31,12 @@ jobs:
       - name: Determine git ref to test seeding in
         id: use_input_or_find_latest_release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUT_REF: ${{ inputs.ref }}
-        run: |
-          if [ -n "$INPUT_REF" ]; then
-            echo "ref=$INPUT_REF" >> "$GITHUB_OUTPUT"
-          else
-            BRANCH=$(gh api repos/opf/openproject/branches --paginate --jq '.[].name' | grep '^release/' | sort --version-sort | tail -1)
-            if [ -z "$BRANCH" ]; then
-              echo "Error: no release branch found"
-              exit 1
-            fi
-            echo "Found latest release branch: $BRANCH"
-            echo "ref=$BRANCH" >> "$GITHUB_OUTPUT"
-          fi
+          LATEST_RELEASE_BRANCH: ${{ needs.release-branches.outputs.latest }}
+        run: echo "ref=${INPUT_REF:-$LATEST_RELEASE_BRANCH}" >> "$GITHUB_OUTPUT"
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ steps.use_input_or_find_latest_release.outputs.ref }}
           persist-credentials: false
@@ -73,7 +68,7 @@ jobs:
         edition: [standard, bim]
     services:
       postgres:
-        image: postgres:16
+        image: openproject/postgres:18
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -89,16 +84,21 @@ jobs:
       RAILS_ENV: development
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ needs.prepare.outputs.ref }}
           persist-credentials: false
 
       - name: Install system dependencies
-        run: sudo apt-get update && sudo apt-get install -y libpq-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common libpq-dev
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-18
+          echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@14594264cd68ce8a2345dd349bc3d138a4ef85c8 # v1
+        uses: ruby/setup-ruby@v1.345.0
         with:
           bundler-cache: true
 

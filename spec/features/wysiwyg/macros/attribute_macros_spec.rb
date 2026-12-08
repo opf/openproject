@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -83,7 +82,6 @@ RSpec.describe "Wysiwyg attribute macros", :js do
   shared_let(:project) do
     create(:project,
            :with_internal_wiki,
-           identifier: "some-project",
            types: [type_milestone, type_task],
            enabled_module_names: %w[work_package_tracking],
            parent: parent_project)
@@ -134,7 +132,7 @@ RSpec.describe "Wysiwyg attribute macros", :js do
         expect(page).to have_css("td", text: "Subject")
         expect(page).to have_css("td", text: "Foo Bar")
         expect(page).to have_css("td", text: "Identifier")
-        expect(page).to have_css("td", text: "some-project")
+        expect(page).to have_css("td", text: project.identifier)
         expect(page).to have_css("td", text: "Parent project")
 
         expect(page).to have_css("td", text: "invalid subject Cannot expand macro: Requested resource could not be found")
@@ -210,10 +208,10 @@ RSpec.describe "Wysiwyg attribute macros", :js do
     it "does not runaway" do
       wp_page.visit!
 
-      expect(page).to have_text("Hello from wp")
-      expect(page).to have_text("Hello from milestone")
+      expect(page).to have_text("Hello from wp", wait: 20)
+      expect(page).to have_text("Hello from milestone", wait: 20)
 
-      expect(page).to have_text("This macro is recursively referencing workPackage ##{milestone.id}")
+      expect(page).to have_text("This macro is recursively referencing workPackage ##{milestone.id}", wait: 20)
     end
   end
 end

@@ -22,11 +22,11 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
+
 require "spec_helper"
 
 RSpec.describe Journal do
@@ -34,6 +34,13 @@ RSpec.describe Journal do
     let(:project) { create(:project) }
     let(:work_package) { create(:work_package, project:) }
     let(:model_instance) { create(:work_package_journal, journable: work_package, version: 2) }
+
+    let(:user_with_permission) do
+      create(:user,
+             member_with_permissions: {
+               project => %i[edit_own_work_package_comments edit_work_package_comments]
+             })
+    end
 
     describe "#attachments_visible?" do
       context "with a internal journal" do

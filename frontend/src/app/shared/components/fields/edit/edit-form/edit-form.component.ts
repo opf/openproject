@@ -42,6 +42,7 @@ import { EditingPortalService } from 'core-app/shared/components/fields/edit/edi
 import { ResourceChangesetCommit } from 'core-app/shared/components/fields/edit/services/hal-resource-editing.service';
 import { GlobalEditFormChangesTrackerService } from 'core-app/shared/components/fields/edit/services/global-edit-form-changes-tracker/global-edit-form-changes-tracker.service';
 import { firstValueFrom } from 'rxjs';
+import { runCleanup } from 'core-app/shared/helpers/angular/owned-ui-cleanup';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -53,7 +54,7 @@ import { firstValueFrom } from 'rxjs';
   // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
   changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class EditFormComponent extends EditForm<HalResource> implements OnInit, OnDestroy {
+export class EditFormComponent<T extends HalResource = HalResource> extends EditForm<T> implements OnInit, OnDestroy {
   readonly injector:Injector;
   protected readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private appRef = inject(ApplicationRef);
@@ -62,7 +63,7 @@ export class EditFormComponent extends EditForm<HalResource> implements OnInit, 
   protected readonly I18n = inject(I18nService);
   private globalEditFormChangesTrackerService = inject(GlobalEditFormChangesTrackerService);
 
-  @Input() resource:HalResource;
+  @Input() resource:T;
 
   // eslint-disable-next-line @angular-eslint/no-input-rename
   @Input('inEditMode') initializeEditMode = false;
@@ -70,7 +71,7 @@ export class EditFormComponent extends EditForm<HalResource> implements OnInit, 
   @Input() skippedFields:string[] = [];
 
   // eslint-disable-next-line @angular-eslint/no-output-on-prefix, @angular-eslint/no-output-rename
-  @Output('onSaved') onSavedEmitter = new EventEmitter<{ savedResource:HalResource, isInitial:boolean }>();
+  @Output('onSaved') onSavedEmitter = new EventEmitter<{ savedResource:T, isInitial:boolean }>();
 
   public fields:Record<string, EditableAttributeFieldComponent> = {};
 
@@ -97,18 +98,21 @@ export class EditFormComponent extends EditForm<HalResource> implements OnInit, 
   }
 
   public async activateField(form:EditForm, schema:IFieldSchema, fieldName:string, errors:string[]):Promise<EditFieldHandler> {
-    return this.waitForField(fieldName).then((ctrl) => {
-      ctrl.setActive(true);
-      const container = ctrl.editContainer.nativeElement;
-      return this.editingPortalService.create(
-        container,
+    const ctrl = await this.waitForField(fieldName);
+    ctrl.setActive(true);
+    try {
+      return await this.editingPortalService.create(
+        ctrl.editContainer.nativeElement,
         this.injector,
         form,
         schema,
         fieldName,
         errors,
       );
-    });
+    } catch (error:unknown) {
+      runCleanup(() => ctrl.deactivate());
+      throw error;
+    }
   }
 
   public async reset(fieldName:string, focus = false) {
@@ -117,7 +121,7 @@ export class EditFormComponent extends EditForm<HalResource> implements OnInit, 
     ctrl.deactivate(focus);
   }
 
-  public onSaved(commit:ResourceChangesetCommit) {
+  public onSaved(commit:ResourceChangesetCommit<T>) {
     this.cancel(false);
     this.onSavedEmitter.emit({ savedResource: commit.resource, isInitial: commit.wasNew });
   }

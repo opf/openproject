@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -131,6 +130,11 @@ FactoryBot.define do
                                                 version: version + 1,
                                                 notes: "")
 
+          category_ids = attributes.delete(:category_ids) ||
+                         (attributes.key?(:category_id) && [attributes[:category_id]].compact) ||
+                         work_package.work_package_categories.map(&:category_id)
+          category_attributes = category_ids.map { { category_id: it } }
+
           data_attributes = work_package_attributes
                               .extract!(*Journal::WorkPackageJournal.attribute_names)
                               .symbolize_keys
@@ -145,7 +149,8 @@ FactoryBot.define do
                  **journal_attributes,
                  data: build(:journal_work_package_journal, data_attributes),
                  customizable_journals: work_package_cv_attributes.map { build(:journal_customizable_journal, it) },
-                 work_package_version_journals: version_attributes.map { build(:journal_work_package_version_journal, it) })
+                 work_package_version_journals: version_attributes.map { build(:journal_work_package_version_journal, it) },
+                 work_package_category_journals: category_attributes.map { build(:journal_work_package_category_journal, it) })
         end
 
         work_package.journals.reload

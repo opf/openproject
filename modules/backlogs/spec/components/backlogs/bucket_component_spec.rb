@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -127,7 +126,7 @@ RSpec.describe Backlogs::BucketComponent, type: :component do
 
       it "renders one shared-card row per work package" do
         expect(rendered_component).to have_text("Bucket Work Package")
-        expect(rendered_component).to have_text("##{work_package.id}")
+        expect(rendered_component).to have_text(work_package.formatted_id)
       end
 
       it "renders story points on the work package card" do
@@ -149,8 +148,8 @@ RSpec.describe Backlogs::BucketComponent, type: :component do
 
       it "renders the shared work-package row menu with inbox src" do
         expect(rendered_component).to have_element(
-          "include-fragment",
-          src: menu_project_backlogs_work_package_path(project, work_package)
+          "action-menu",
+          src: menu_project_backlogs_work_packages_path(project, ids: [work_package.id], invoker_id: work_package.id)
         )
       end
 

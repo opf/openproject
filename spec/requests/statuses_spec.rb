@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -47,7 +46,7 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
       it "displays an error" do
         post statuses_path, params: { status: { name: "New status", default_done_ratio: "" } }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response).to render_template("new")
         expect(response.body).to include("% Complete must be between 0 and 100.")
       end
@@ -77,6 +76,12 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
         get statuses_path(per_page: 100)
 
         expect(response.body).to include(*statuses.map(&:name))
+      end
+
+      it "points the move actions at the last page when the requested page is past it" do
+        get statuses_path(page: 9, per_page: 2)
+
+        expect(response.body).to have_element(:form, action: move_status_path(statuses.last, page: 2, per_page: 2))
       end
     end
   end
@@ -138,7 +143,7 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
       it "refuses #{description} without changing order" do
         put move_status_path(third), params: request_params, as: :turbo_stream
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include(I18n.t(:error_invalid_list_move_anchor))
         expect(Status.order(:position).pluck(:name)).to eq(%w[First Second Third])
       end
@@ -147,14 +152,14 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
     it "refuses a self-anchor without changing order" do
       put move_status_path(third), params: drop_params.merge(prev_id: third.id), as: :turbo_stream
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(Status.order(:position).pluck(:name)).to eq(%w[First Second Third])
     end
 
     it "refuses invalid menu directions with the menu error message" do
       put move_status_path(third), params: { move_to: "sideways" }, as: :turbo_stream
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include(I18n.t("statuses.index.could_not_be_moved"))
       expect(Status.order(:position).pluck(:name)).to eq(%w[First Second Third])
     end
@@ -210,19 +215,19 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
         expect(response.body).not_to include("status-row-#{a.id}", "status-row-#{e.id}")
       end
 
-      it "refuses an empty page even if its preceding neighbour exists" do
+      it "refuses an empty page even if its preceding neighbor exists" do
         e.destroy!
 
         put move_status_path(c, page: 3, per_page: 2), params: drop_params, as: :turbo_stream
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(Status.order(:position).pluck(:name)).to eq(%w[A B C D])
       end
 
       it "refuses a page-start anchor that has become the moved status" do
         put move_status_path(b, page: 2, per_page: 2), params: drop_params, as: :turbo_stream
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(Status.order(:position).pluck(:name)).to eq(%w[A B C D E])
       end
 

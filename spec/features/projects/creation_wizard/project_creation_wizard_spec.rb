@@ -22,11 +22,11 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
+
 require "spec_helper"
 
 # This is a feature spec for the project creation wizard, but only when creating
@@ -266,13 +266,13 @@ RSpec.describe "Project creation wizard",
                         query: user_assignee.name
     fill_in "Team Size", with: "5"
 
-    wait_for_turbo { click_button "Complete" }
+    wait_for_turbo(wait: 20) { click_button "Complete" }
     expect(page).to have_text("Project attributes saved and artefact work package created successfully.")
 
     project.reload
+    artifact_work_package = WorkPackage.find(project.project_creation_wizard_artifact_work_package_id)
     expect(page).to have_current_path("/projects/#{project.identifier}/" \
-                                      "work_packages/#{project.project_creation_wizard_artifact_work_package_id}/" \
-                                      "activity")
+                                      "work_packages/#{artifact_work_package.display_id}/activity")
     expect(project.typed_custom_value_for(text_custom_field)).to eq("This is a test project for validation")
     expect(project.typed_custom_value_for(string_custom_field)).to eq("TEST-001")
     expect(project.typed_custom_value_for(list_custom_field)).to eq("Internal")
@@ -386,22 +386,22 @@ RSpec.describe "Project creation wizard",
       click_button "Continue"
       click_link "Project Details"
 
-      select_autocomplete page.find("[data-custom-field-id='#{list_custom_field.id}']"),
+      select_autocomplete -> { page.find("[data-custom-field-id='#{list_custom_field.id}']") },
                           results_selector: "body",
                           query: "Internal"
-      select_autocomplete page.find("[data-custom-field-id='#{user_custom_field.id}']"),
+      select_autocomplete -> { page.find("[data-custom-field-id='#{user_custom_field.id}']") },
                           results_selector: "body",
                           query: user_assignee.name
       fill_in "Team Size", with: "3"
 
-      wait_for_turbo { click_button "Complete" }
+      click_button "Complete"
 
-      expect(page).to have_text("Project attributes saved and artefact work package created successfully.")
+      expect(page).to have_text("Project attributes saved and artefact work package created successfully.", wait: 20)
 
       project.reload
+      artifact_work_package = WorkPackage.find(project.project_creation_wizard_artifact_work_package_id)
       expect(page).to have_current_path("/projects/#{project.identifier}/" \
-                                        "work_packages/#{project.project_creation_wizard_artifact_work_package_id}/" \
-                                        "activity")
+                                        "work_packages/#{artifact_work_package.display_id}/activity")
       expect(project.typed_custom_value_for(text_custom_field)).to eq("Test description")
       expect(project.typed_custom_value_for(string_custom_field)).to eq("TEST-ENABLED")
       expect(project.typed_custom_value_for(list_custom_field)).to eq("Internal")
@@ -481,7 +481,7 @@ RSpec.describe "Project creation wizard",
       select_autocomplete page.find("[data-custom-field-id='#{user_custom_field.id}']"),
                           results_selector: "body",
                           query: user_assignee.name
-      wait_for_turbo { click_button "Complete" }
+      wait_for_turbo(wait: 20) { click_button "Complete" }
 
       # Comment should be saved
       expect(project.reload.send(string_custom_field.comment_attribute_name)).to eq "foo"

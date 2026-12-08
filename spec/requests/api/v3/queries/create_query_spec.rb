@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -145,7 +144,7 @@ RSpec.describe "POST /api/v3/queries",
 
       context "without EE", with_ee: false do
         it "yields a 422 error given a timestamp older than 1 day" do
-          expect(last_response).to have_http_status :unprocessable_entity
+          expect(last_response).to have_http_status :unprocessable_content
           expect(json["message"]).to eq "Timestamps contain forbidden values: #{timestamps.first}"
         end
 
@@ -174,7 +173,7 @@ RSpec.describe "POST /api/v3/queries",
 
         post!
 
-        expect(last_response).to have_http_status :unprocessable_entity
+        expect(last_response).to have_http_status :unprocessable_content
         expect(json["message"]).to eq "Project not found."
       end
 
@@ -183,7 +182,7 @@ RSpec.describe "POST /api/v3/queries",
 
         post!
 
-        expect(last_response).to have_http_status :unprocessable_entity
+        expect(last_response).to have_http_status :unprocessable_content
         expect(json["message"]).to eq "Status Operator is not set to one of the allowed values."
       end
 
@@ -192,7 +191,7 @@ RSpec.describe "POST /api/v3/queries",
 
         post!
 
-        expect(last_response).to have_http_status :unprocessable_entity
+        expect(last_response).to have_http_status :unprocessable_content
         expect(json["message"]).to eq "Statuz filter does not exist."
       end
     end

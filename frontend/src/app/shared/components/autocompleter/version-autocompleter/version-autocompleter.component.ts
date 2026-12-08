@@ -96,24 +96,23 @@ export class VersionAutocompleterComponent extends CreateAutocompleterComponent 
       .apiV3Service
       .versions
       .post(this.getVersionPayload(name))
-      .subscribe(
-        (version) => this.onCreate.emit(version),
-        (error) => {
+      .subscribe({
+        next: (version) => this.onCreate.emit(version),
+        error: (error) => {
           this.closeSelect();
           this.halNotification.handleRawError(error);
         },
-      );
+      });
   }
 
   private getVersionPayload(name:string) {
-    const payload:any = {};
-    payload.name = name;
-    payload._links = {
-      definingProject: {
-        href: this.apiV3Service.projects.id(this.currentProject.id!).path,
+    return {
+      name,
+      _links: {
+        definingProject: {
+          href: this.apiV3Service.projects.id(this.currentProject.id!).path,
+        },
       },
     };
-
-    return payload;
   }
 }

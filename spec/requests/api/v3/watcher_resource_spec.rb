@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -35,7 +34,7 @@ RSpec.describe "API v3 Watcher resource", content_type: :json do
   include Rack::Test::Methods
   include API::V3::Utilities::PathHelper
 
-  shared_let(:project) { create(:project, identifier: "test_project", public: false) }
+  shared_let(:project) { create(:project, public: false) }
   let(:current_user) do
     create(:user, member_with_roles: { project => role })
   end
@@ -135,7 +134,7 @@ RSpec.describe "API v3 Watcher resource", content_type: :json do
 
       expect(ActionMailer::Base.deliveries.first.text_part.body.encoded)
         .to include I18n.t("text_work_package_watcher_added",
-                           id: "##{work_package.id}",
+                           id: work_package.formatted_id,
                            watcher_changer: User.current)
     end
 
@@ -231,7 +230,7 @@ RSpec.describe "API v3 Watcher resource", content_type: :json do
 
         expect(ActionMailer::Base.deliveries.first.text_part.body.encoded)
           .to include I18n.t("text_work_package_watcher_removed",
-                             id: "##{work_package.id}",
+                             id: work_package.formatted_id,
                              watcher_changer: User.current)
       end
 

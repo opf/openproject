@@ -22,9 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
+# See COPYRIGHT and LICENSE files for more details.
+#++
 
 module Statuses
   class RowComponent < OpPrimer::BorderBoxRowComponent
@@ -63,13 +64,30 @@ module Statuses
       end
     end
 
-    def closed = flag_checkmark(:closed, status.is_closed?)
+    def category
+      if status.category
+        render(Primer::Beta::Text.new(color: :subtle, test_selector: "category")) do
+          Status.human_attribute_name("category.#{status.category}")
+        end
+      end
+    end
 
     def readonly = flag_checkmark(:readonly, status.is_readonly?)
+
+    def workflows
+      count = table.workflow_count_for(status)
+      return dash if count.zero?
+
+      render(Primer::Beta::Link.new(href: helpers.status_workflows_filter_path(status))) do
+        t("statuses.index.workflows_count", count:)
+      end
+    end
 
     def button_links = [action_menu]
 
     private
+
+    def dash = render(Primer::Beta::Text.new(color: :muted)) { "-" }
 
     # The cell holds nothing but the icon, so the column caption has to carry its meaning.
     def flag_checkmark(column, flagged)
@@ -143,7 +161,7 @@ module Statuses
     def move_status(menu, move_to, label, icon)
       menu.with_item(label:,
                      tag: :button,
-                     href: move_status_path(status, **page_args.to_h),
+                     href: move_status_path(status, **page_args),
                      form_arguments: { method: :put, inputs: [{ name: "move_to", value: move_to.to_s }] }) do |item|
         item.with_leading_visual_icon(icon:)
       end

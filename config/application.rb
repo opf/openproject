@@ -22,19 +22,27 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require_relative "boot"
 
-require "rails/all"
+require "rails"
+require "active_record/railtie"
+# require "active_storage/engine"
+require "action_controller/railtie"
+require "action_view/railtie"
+require "action_mailer/railtie"
+require "active_job/railtie"
+require "action_cable/engine"
+# require "action_mailbox/engine"
+# require "action_text/engine"
+require "rails/test_unit/railtie"
 require "active_support"
 require "active_support/dependencies"
 require "core_extensions"
-require "sprockets/railtie"
 require "view_component"
 require "primer/view_components"
 require "primer/view_components/engine"
@@ -42,6 +50,17 @@ require "primer/view_components/engine"
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups(:opf_plugins))
+
+# html-pipeline 3.2.4 and Selma 0.5.4 require unbundled debugging gems
+# whenever DEBUG is set, even to "0".
+# https://community.openproject.org/wp/OP-17204
+begin
+  debug_env = ENV.delete("DEBUG")
+  require "selma"
+  require "html_pipeline"
+ensure
+  ENV["DEBUG"] = debug_env unless debug_env.nil?
+end
 
 require_relative "../lib_static/open_project/configuration"
 
@@ -83,7 +102,7 @@ module OpenProject
     # Enable raising on assignment to attr_readonly attributes. The previous
     # behavior would allow assignment but silently not persist changes to the
     # database.
-    # This is a rails 7.1 behaviour.
+    # This is a rails 7.1 behavior.
     # Ideally this should be defined in the `config/initializers/new_framework_defaults_7_1.rb`
     # file, but since there is a bug, that file is not loaded correctly in the production environment.
     # Once [the issue](https://community.openproject.org/wp/59474) is solved, this configuration can
@@ -120,7 +139,7 @@ module OpenProject
                                     if: lambda { |_env, _code, headers, _body|
                                       # Firefox fails to properly decode gzip attachments
                                       # We thus avoid deflating if sending gzip already.
-                                      content_type = headers["Content-Type"]
+                                      content_type = headers["content-type"]
                                       content_type != "application/x-gzip"
                                     }
 
@@ -211,7 +230,7 @@ module OpenProject
     config.good_job.max_threads = OpenProject::Configuration[:good_job_max_threads]
     config.good_job.max_cache = OpenProject::Configuration[:good_job_max_cache]
     config.good_job.enable_cron = OpenProject::Configuration[:good_job_enable_cron]
-    config.good_job.shutdown_timeout = 30
+    config.good_job.shutdown_timeout = OpenProject::Configuration[:good_job_shutdown_timeout]
     config.good_job.smaller_number_is_higher_priority = true
 
     config.action_controller.asset_host = OpenProject::Configuration::AssetHost.value
@@ -223,14 +242,6 @@ module OpenProject
 
     # Enable the Rails 7 cache format
     config.active_support.cache_format_version = 7.1
-
-    # RubyLLM's legacy acts_as API warns on boot unless the new one is chosen,
-    # and the choice has to be made before its railtie reaches ActiveRecord, so
-    # a file in config/initializers would come too late. OpenProject uses the
-    # plain client rather than either ActiveRecord API.
-    config.before_initialize do
-      RubyLLM.configure { |llm| llm.use_new_acts_as = true }
-    end
 
     config.after_initialize do
       Settings::Definition.add_all

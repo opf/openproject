@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -93,6 +92,39 @@ RSpec.describe Queries::WorkPackages::Selects::PropertySelect do
       end
     end
 
+    describe "category and categories columns" do
+      context "with multiple categories enabled",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        it "replaces the category column with the categories column" do
+          names = described_class.instances.map(&:name)
+
+          expect(names).to include :categories
+          expect(names).not_to include :category
+        end
+
+        it "is displayable, sortable and groupable" do
+          column = described_class.instances.find { it.name == :categories }
+
+          expect(column).to be_displayable
+          expect(column).to be_sortable
+          expect(column).to be_groupable
+          expect(column.caption).to eq WorkPackage.human_attribute_name(:categories)
+        end
+      end
+
+      context "with multiple categories disabled",
+              with_flag: { work_package_multiple_categories: false },
+              with_settings: { work_package_multiple_categories: false } do
+        it "keeps the category column" do
+          names = described_class.instances.map(&:name)
+
+          expect(names).to include :category
+          expect(names).not_to include :categories
+        end
+      end
+    end
+
     describe "observed_in_versions column" do
       it "is displayable, sortable and groupable" do
         column = described_class.instances.find { it.name == :observed_in_versions }
@@ -110,6 +142,26 @@ RSpec.describe Queries::WorkPackages::Selects::PropertySelect do
         expect(Array(column.sortable)).to all include("kind = 'observed_in'")
         expect(column.groupable).to include("work_package_versions")
         expect(column.groupable).to include("kind = 'observed_in'")
+      end
+    end
+
+    describe "labels column" do
+      it "is displayable, sortable and groupable" do
+        column = described_class.instances.find { it.name == :labels }
+
+        expect(column).to be_displayable
+        expect(column).to be_sortable
+        expect(column).to be_groupable
+        expect(column.caption).to eq WorkPackage.human_attribute_name(:labels)
+      end
+
+      it "sorts and groups via the labelings join rows, scoped to work packages" do
+        column = described_class.instances.find { it.name == :labels }
+
+        expect(Array(column.sortable)).to all include("labelings")
+        expect(Array(column.sortable)).to all include("labelable_type = 'WorkPackage'")
+        expect(column.groupable).to include("labelings")
+        expect(column.groupable).to include("labelable_type = 'WorkPackage'")
       end
     end
   end

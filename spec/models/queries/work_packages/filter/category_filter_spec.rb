@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -102,6 +101,24 @@ RSpec.describe Queries::WorkPackages::Filter::CategoryFilter do
       it "is true" do
         expect(instance)
           .to be_ar_object_filter
+      end
+    end
+
+    describe "#human_name" do
+      context "with multiple categories disabled",
+              with_flag: { work_package_multiple_categories: false },
+              with_settings: { work_package_multiple_categories: false } do
+        it "is the singular category" do
+          expect(instance.human_name).to eq WorkPackage.human_attribute_name(:category)
+        end
+      end
+
+      context "with multiple categories enabled",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        it "is the plural categories" do
+          expect(instance.human_name).to eq WorkPackage.human_attribute_name(:categories)
+        end
       end
     end
   end

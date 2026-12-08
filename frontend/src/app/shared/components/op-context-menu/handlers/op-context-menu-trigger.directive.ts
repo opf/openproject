@@ -29,12 +29,14 @@ import { AfterViewInit, Directive, ElementRef, inject } from '@angular/core';
 import { OPContextMenuService } from 'core-app/shared/components/op-context-menu/op-context-menu.service';
 import { OpContextMenuHandler } from 'core-app/shared/components/op-context-menu/op-context-menu-handler';
 import { OpContextMenuItem } from 'core-app/shared/components/op-context-menu/op-context-menu.types';
-import Mousetrap from 'mousetrap';
 import { computePosition, ComputePositionReturn, flip, shift } from '@floating-ui/dom';
 
 @Directive({
   selector: '[opContextMenuTrigger]',
   standalone: false,
+  host: {
+    '(keydown.shift.alt.f10)': 'openFromKeyboard($event)',
+  },
 })
 export class OpContextMenuTrigger extends OpContextMenuHandler implements AfterViewInit {
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -59,21 +61,23 @@ export class OpContextMenuTrigger extends OpContextMenuHandler implements AfterV
     this.element.addEventListener('click', (evt) => {
       evt.preventDefault();
 
-      // When clicking the same trigger twice, close the element instead.
-      if (this.opContextMenu.isActive(this)) {
-        this.opContextMenu.close();
-      } else {
-        this.open(evt);
-      }
-    });
-
-    // Open with keyboard combination as well
-    Mousetrap(this.element).bind('shift+alt+f10', (evt:any) => {
-      this.open(evt);
+      if (!this.isAriaDisabled) this.toggle(evt);
     });
   }
 
-  public computePosition(floating:HTMLElement, openerEvent:Event):Promise<ComputePositionReturn> {
+  protected openFromKeyboard(evt:Event):void {
+    if (!this.isAriaDisabled) this.open(evt);
+  }
+
+  protected toggle(evt:MouseEvent):void {
+    if (this.opContextMenu.isActive(this)) {
+      this.opContextMenu.close();
+    } else {
+      this.open(evt);
+    }
+  }
+
+  public computePosition(floating:HTMLElement, _openerEvent:Event):Promise<ComputePositionReturn> {
     return computePosition(this.element, floating, {
       placement: this.placement,
       middleware: [
@@ -81,5 +85,9 @@ export class OpContextMenuTrigger extends OpContextMenuHandler implements AfterV
         shift({ padding: 10 }),
       ],
     });
+  }
+
+  private get isAriaDisabled():boolean {
+    return this.element.getAttribute('aria-disabled') === 'true';
   }
 }

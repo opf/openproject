@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -59,7 +58,7 @@ RSpec.describe "Type ordering", :skip_csrf,
 
   def expect_refused(*names)
     aggregate_failures do
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect_order(*names)
     end
   end
@@ -186,6 +185,12 @@ RSpec.describe "Type ordering", :skip_csrf,
 
       expect_refused("A", "B", "C", "D", "E")
     end
+  end
+
+  it "points the lazy menus at the last page when the requested page is past it" do
+    get types_path(page: 9, per_page: 2)
+
+    expect(response.body).to have_element(src: menu_type_path(type_named("E"), page: 3, per_page: 2))
   end
 
   it "keeps page context in the lazy menu forms", :aggregate_failures do

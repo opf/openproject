@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -67,6 +66,21 @@ RSpec.describe Meetings::JournalAfterPerform, with_settings: { journal_aggregati
         .to change { meeting.journals.count }.by(1)
 
       expect(section_journals.where(section_id: section.id)).to be_empty
+    end
+
+    context "when the deleted section holds agenda items" do
+      shared_let(:agenda_item, reload: false) { create(:meeting_agenda_item, meeting:, meeting_section: section) }
+
+      current_user { user }
+
+      it "journals the removal of its agenda items in the name of the deleting user" do
+        expect { MeetingSections::DeleteService.new(user:, model: section).call }
+          .to change { meeting.journals.count }.by(1)
+
+        journal = meeting.journals.reload.last
+        expect(journal.user).to eq(user)
+        expect(journal.agenda_item_journals.where(agenda_item_id: agenda_item.id)).to be_empty
+      end
     end
   end
 

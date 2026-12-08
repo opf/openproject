@@ -22,15 +22,14 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require "spec_helper"
 
-RSpec.describe "Work package filtering by id", :js, :selenium do
+RSpec.describe "Work package filtering by id", :js do
   let(:project) { create(:project) }
   let(:wp_table) { Pages::WorkPackagesTable.new(project) }
   let(:filters) { Components::WorkPackages::Filters.new }
@@ -71,15 +70,16 @@ RSpec.describe "Work package filtering by id", :js, :selenium do
     wp_table.expect_work_package_listed(work_package)
 
     filters.open
-    filters.expect_filter_by("ID", "is (OR)", ["##{work_package.id} #{work_package.subject}"])
+    filters.expect_filter_by("ID", "is (OR)", ["#{work_package.formatted_id} #{work_package.subject}"])
     filters.remove_filter "id"
     filters.add_filter_by("ID", "is not", [work_package.subject, other_work_package.subject])
 
     wp_table.expect_no_work_package_listed
 
     filters.remove_filter "id"
-    filters.add_filter_by("ID", "is (OR)", [work_package.id.to_s])
-    filters.expect_filter_by("ID", "is (OR)", ["##{work_package.id} #{work_package.subject}"])
+    filters.add_filter_by("ID", "is (OR)", nil)
+    filters.select_value("id", query: work_package.display_id.to_s, select_text: work_package.formatted_id)
+    filters.expect_filter_by("ID", "is (OR)", ["#{work_package.formatted_id} #{work_package.subject}"])
 
     wp_table.expect_work_package_listed(work_package)
   end

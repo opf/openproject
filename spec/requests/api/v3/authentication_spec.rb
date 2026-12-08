@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -135,7 +134,7 @@ RSpec.describe "API V3 Authentication" do
 
     it "uses the request host for the resource metadata" do
       expect(last_response).to have_http_status :unauthorized
-      expect(last_response.header["WWW-Authenticate"]).to eq(
+      expect(last_response.headers["WWW-Authenticate"]).to eq(
         'Bearer realm="OpenProject API", ' \
         'resource_metadata="http://central.example.com/.well-known/oauth-protected-resource", scope="api_v3"'
       )
@@ -172,7 +171,7 @@ RSpec.describe "API V3 Authentication" do
 
       it "returns unauthorized" do
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -186,7 +185,7 @@ RSpec.describe "API V3 Authentication" do
 
       it "returns unauthorized" do
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -200,7 +199,7 @@ RSpec.describe "API V3 Authentication" do
 
       it "returns unauthorized" do
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -220,7 +219,7 @@ RSpec.describe "API V3 Authentication" do
 
       it "returns unauthorized" do
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -234,7 +233,7 @@ RSpec.describe "API V3 Authentication" do
 
       it "returns forbidden" do
         expect(last_response).to have_http_status :forbidden
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -254,7 +253,7 @@ RSpec.describe "API V3 Authentication" do
 
       it "returns unauthorized" do
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
 
@@ -263,7 +262,7 @@ RSpec.describe "API V3 Authentication" do
 
         it "returns unauthorized" do
           expect(last_response).to have_http_status :unauthorized
-          expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+          expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
           expect(JSON.parse(last_response.body)).to eq(error_response_body)
         end
       end
@@ -279,7 +278,7 @@ RSpec.describe "API V3 Authentication" do
 
       it "returns unauthorized" do
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -298,7 +297,7 @@ RSpec.describe "API V3 Authentication" do
 
       it "returns unauthorized" do
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
 
@@ -318,7 +317,7 @@ RSpec.describe "API V3 Authentication" do
 
           it "returns unauthorized" do
             expect(last_response).to have_http_status :unauthorized
-            expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+            expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
             expect(JSON.parse(last_response.body)).to eq(error_response_body)
           end
         end
@@ -353,7 +352,7 @@ RSpec.describe "API V3 Authentication" do
 
       it "returns unauthorized" do
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -373,7 +372,7 @@ RSpec.describe "API V3 Authentication" do
 
       it "returns unauthorized" do
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -388,7 +387,7 @@ RSpec.describe "API V3 Authentication" do
 
       it "returns unauthorized" do
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -433,7 +432,7 @@ RSpec.describe "API V3 Authentication" do
           end
 
           it "returns the WWW-Authenticate header" do
-            expect(last_response.header["WWW-Authenticate"]).to include 'Bearer realm="OpenProject API"'
+            expect(last_response.headers["WWW-Authenticate"]).to include 'Bearer realm="OpenProject API"'
           end
         end
 
@@ -458,7 +457,7 @@ RSpec.describe "API V3 Authentication" do
           end
 
           it "returns the WWW-Authenticate header" do
-            expect(last_response.header["WWW-Authenticate"])
+            expect(last_response.headers["WWW-Authenticate"])
               .to include 'Basic realm="OpenProject API"'
           end
         end
@@ -483,7 +482,7 @@ RSpec.describe "API V3 Authentication" do
           end
 
           it "returns the WWW-Authenticate header" do
-            expect(last_response.header["WWW-Authenticate"])
+            expect(last_response.headers["WWW-Authenticate"])
               .to include 'Bearer realm="OpenProject API"'
           end
         end
@@ -681,7 +680,7 @@ RSpec.describe "API V3 Authentication" do
       get resource
 
       expect(last_response).to have_http_status :ok
-      expect(last_response.header["WWW-Authenticate"]).to be_blank
+      expect(last_response.headers["WWW-Authenticate"]).to be_blank
     end
 
     context "when token is issued by provider not configured in OP" do
@@ -691,7 +690,7 @@ RSpec.describe "API V3 Authentication" do
       it "fails with HTTP 401 Unauthorized" do
         get resource
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -703,7 +702,7 @@ RSpec.describe "API V3 Authentication" do
       it "fails with HTTP 401 Unauthorized" do
         get resource
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -716,7 +715,7 @@ RSpec.describe "API V3 Authentication" do
         get resource
 
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -730,7 +729,7 @@ RSpec.describe "API V3 Authentication" do
         get resource
 
         expect(last_response).to have_http_status :forbidden
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -743,7 +742,7 @@ RSpec.describe "API V3 Authentication" do
         get resource
 
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
 
@@ -765,7 +764,7 @@ RSpec.describe "API V3 Authentication" do
       it "fails with HTTP 401 Unauthorized" do
         get resource
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -777,7 +776,7 @@ RSpec.describe "API V3 Authentication" do
       it "fails with HTTP 401 Unauthorized" do
         get resource
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end
@@ -789,7 +788,7 @@ RSpec.describe "API V3 Authentication" do
       it "fails with HTTP 401 Unauthorized" do
         get resource
         expect(last_response).to have_http_status :unauthorized
-        expect(last_response.header["WWW-Authenticate"]).to eq(expected_www_auth_header)
+        expect(last_response.headers["WWW-Authenticate"]).to eq(expected_www_auth_header)
         expect(JSON.parse(last_response.body)).to eq(error_response_body)
       end
     end

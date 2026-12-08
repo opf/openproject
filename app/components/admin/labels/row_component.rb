@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -44,13 +43,20 @@ module Admin
             test_selector: "label-name",
             classes: "ellipsis",
             w: :fit,
+            vertical_align: :top,
             title: label.name
           )
         ) { label.name }
       end
 
       def usage
-        render(Primer::Beta::Text.new(color: :subtle, test_selector: "label-usage")) { usage_text }
+        if usage_count.zero?
+          render(Primer::Beta::Text.new(color: :subtle, test_selector: "label-usage")) { "-" }
+        else
+          render(Primer::Beta::Link.new(href: labelled_work_packages_path, target: "_blank", test_selector: "label-usage")) do
+            t(".used_in_work_packages", count: usage_count)
+          end
+        end
       end
 
       def button_links
@@ -61,14 +67,17 @@ module Admin
 
       # usage_count is a select-only virtual attribute present only on rows
       # loaded through Label.with_usage_count; label[:usage_count] is nil otherwise.
-      def usage_text
-        count = label[:usage_count].to_i
-        count.zero? ? "-" : t(".used_in_work_packages", count:)
+      def usage_count
+        label[:usage_count].to_i
+      end
+
+      def labelled_work_packages_path
+        helpers.work_packages_path(query_props: { f: [{ n: "label", o: "=", v: [label.id.to_s] }] }.to_json)
       end
 
       def action_menu
         render(Primer::Alpha::ActionMenu.new(anchor_align: :end, test_selector: "label-row-menu")) do |menu|
-          menu.with_show_button(icon: "kebab-horizontal", "aria-label": t(:label_more), scheme: :invisible)
+          menu.with_show_button(icon: "kebab-horizontal", "aria-label": t(:label_more), scheme: :invisible, size: :small)
 
           menu.with_item(
             label: t(:button_rename),

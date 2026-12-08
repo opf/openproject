@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,16 +22,15 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require Rails.root.join("db/migrate/tables/base").to_s
 
 class Tables::MeetingAgendaItems < Tables::Base
-  def self.table(migration) # rubocop:disable Metrics/AbcSize
+  def self.table(migration)
     create_table migration do |t|
       t.references :meeting, foreign_key: true
       t.references :author, foreign_key: { to_table: :users }
@@ -39,8 +38,6 @@ class Tables::MeetingAgendaItems < Tables::Base
       t.text :notes
       t.integer :position
       t.integer :duration_in_minutes
-      t.timestamp :start_time, precision: nil
-      t.timestamp :end_time, precision: nil
       t.timestamp :created_at, precision: nil, null: false
       t.timestamp :updated_at, precision: nil, null: false
       t.references :work_package, index: true

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 module WorkPackages
   module Exports
@@ -38,7 +37,7 @@ module WorkPackages
 
       attr_reader :query, :project, :query_params
 
-      def initialize(query:, project:, title:)
+      def initialize(query:, project:, title:, pdf_export_type: nil)
         super
 
         @query = query
@@ -69,15 +68,18 @@ module WorkPackages
         [
           { id: "pdf", icon: :"op-pdf",
             label: I18n.t("export.dialog.format.options.pdf.label"),
-            component: WorkPackages::Exports::PDF::ExportSettingsComponent,
-            selected: true },
+            component: WorkPackages::Exports::PDF::ExportSettingsComponent },
           { id: "xls", icon: :"op-xls",
             label: I18n.t("export.dialog.format.options.xls.label"),
             component: WorkPackages::Exports::XLS::ExportSettingsComponent },
           { id: "csv", icon: :"op-file-csv",
             label: I18n.t("export.dialog.format.options.csv.label"),
             component: WorkPackages::Exports::CSV::ExportSettingsComponent }
-        ]
+        ].map { |format| format.merge(selected: format[:id] == selected_format) }
+      end
+
+      def selected_format
+        @selected_format ||= @query.export_settings.order(updated_at: :desc).first&.format&.sub(/_.*/, "") || "pdf"
       end
     end
   end

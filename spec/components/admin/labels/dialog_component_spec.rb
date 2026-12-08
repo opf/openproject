@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -64,10 +63,11 @@ RSpec.describe Admin::Labels::DialogComponent, type: :component do
   context "for a persisted label" do
     let(:label) { create(:label, name: "Machine Learning") }
 
-    it "renders the rename title with the label's name" do
+    it "renders a static rename title without the label's name" do
       rendered_component
 
-      expect(page).to have_css("h1", text: 'Rename "Machine Learning"')
+      expect(page).to have_css("h1", text: "Rename label")
+      expect(page).to have_no_css("h1", text: "Machine Learning")
     end
 
     it "submits via a Rename button bound to the form" do

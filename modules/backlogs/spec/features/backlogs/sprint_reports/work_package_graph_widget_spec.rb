@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -45,12 +44,11 @@ RSpec.describe "Work package graph widget", :js, with_flag: :sprint_reports do
   shared_let(:status_closed) { create(:closed_status, name: "Graph widget closed") }
 
   shared_let(:sprint) do
-    create(:sprint,
+    create(:sprint, :active,
            project:,
            name: "Sprint 42",
            start_date: Date.yesterday,
-           finish_date: Date.tomorrow,
-           status: :active)
+           finish_date: Date.tomorrow)
   end
 
   shared_let(:other_sprint) { create(:sprint, project:, name: "Sprint 41") }
@@ -73,21 +71,60 @@ RSpec.describe "Work package graph widget", :js, with_flag: :sprint_reports do
     visit project_backlogs_sprint_report_path(project, sprint)
   end
 
-  it "renders the graph with counts scoped to the sprint, and without the group-by select" do
+  def expect_chart_summary(text)
+    expect(page).to have_css(
+      "opce-sprint-work-package-graph canvas",
+      accessible_name: "Work packages by status chart",
+      accessible_description: text,
+      wait: 20
+    )
+  end
+
+  it "renders the graph with counts scoped to the sprint" do
     visit_sprint_report(sprint)
 
-    expect(page).to have_element(:"opce-wp-overview-graph")
+    expect(page).to have_element(:"opce-sprint-work-package-graph")
 
-    within "opce-wp-overview-graph" do
-      expect(page).to have_css(
-        "#chart-desc",
-        exact_text: "Bar chart showing work packages which are " \
-                    "3 #{status_new.name}; 1 #{status_in_progress.name}; 2 #{status_closed.name}.",
-        visible: :all
+    expect_chart_summary(
+      "Bar chart of the work packages currently in the sprint, by status: " \
+      "3 #{status_new.name}; 1 #{status_in_progress.name}; 2 #{status_closed.name}."
+    )
+    expect(page).to have_table(
+      "Work packages by status chart: data",
+      visible: :all,
+      data_rows: [
+        { "Status" => status_new.name, "Work packages" => "3" },
+        { "Status" => status_in_progress.name, "Work packages" => "1" },
+        { "Status" => status_closed.name, "Work packages" => "2" }
+      ]
+    )
+  end
+
+  context "when the sprint has been completed" do
+    shared_let(:completed_sprint) do
+      create(:sprint, :completed, project:, name: "Sprint 40",
+                                  start_date: 10.days.ago.to_date, finish_date: 3.days.ago.to_date)
+    end
+
+    shared_let(:reopened_work_package) do
+      create(:work_package, project:, sprint: completed_sprint, status: status_new,
+                            journals: { 9.days.ago => { status_id: status_closed.id }, 1.day.ago => {} })
+    end
+
+    it "charts the statuses the work packages held at completion, not since" do
+      visit_sprint_report(completed_sprint)
+
+      expect_chart_summary(
+        "Bar chart of the work packages in the sprint when it was completed, by status: " \
+        "1 #{status_closed.name}."
       )
-
-      # The group-by select is explicitly hidden for this widget.
-      expect(page).to have_no_select
+      expect(page).to have_table(
+        "Work packages by status chart: data",
+        visible: :all,
+        data_rows: [
+          { "Status" => status_closed.name, "Work packages" => "1" }
+        ]
+      )
     end
   end
 end

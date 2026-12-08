@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -35,7 +34,7 @@ RSpec.describe WorkPackage do
     let(:stub_work_package) { build_stubbed(:work_package) }
 
     describe "#event_url" do
-      context "in classic mode" do
+      context "in classic mode", :classic_identifiers do
         let(:expected_url) { { controller: :work_packages, action: :show, id: stub_work_package.id } }
 
         it { expect(stub_work_package.event_url).to eq(expected_url) }

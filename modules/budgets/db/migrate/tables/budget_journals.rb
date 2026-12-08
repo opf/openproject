@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require Rails.root.join("db/migrate/tables/base").to_s
 
@@ -38,6 +37,7 @@ class Tables::BudgetJournals < Tables::Base
       t.string :subject, null: false
       t.text :description
       t.date :fixed_date, null: false
+      t.decimal :base_amount, precision: 20, scale: 2, null: false, default: "0.0"
     end
   end
 end

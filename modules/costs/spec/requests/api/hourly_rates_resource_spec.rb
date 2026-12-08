@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -172,7 +171,7 @@ RSpec.describe "API v3 hourly rates", content_type: :json do
       patch api_v3_paths.hourly_rate(user.id, project_rate.id),
             { _links: { project: { href: api_v3_paths.project(other_project.id) } } }.to_json
 
-      expect(last_response).to have_http_status(:unprocessable_entity)
+      expect(last_response).to have_http_status(:unprocessable_content)
       expect(project_rate.reload.project_id).to eq(project.id)
     end
   end

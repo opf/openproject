@@ -22,15 +22,14 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require "spec_helper"
 
-RSpec.describe Activities::Fetcher, "integration" do
+RSpec.describe Activities::Fetcher, "integration", with_config: { scm: { subversion: { allowed_local_paths: ["/"] } } } do
   shared_let(:user) { create(:user) }
   shared_let(:permissions) do
     %i[view_work_packages view_time_entries view_changesets view_wiki_edits view_internal_comments]

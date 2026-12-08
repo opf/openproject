@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require Rails.root.join("db/migrate/tables/base").to_s
 
@@ -40,8 +39,6 @@ class Tables::MeetingAgendaItemJournals < Tables::Base
       t.text :notes
       t.integer :position
       t.integer :duration_in_minutes
-      t.datetime :start_time
-      t.datetime :end_time
       t.integer :work_package_id
       t.integer :item_type, limit: 1
       t.references :presenter, foreign_key: { to_table: :users }, index: true

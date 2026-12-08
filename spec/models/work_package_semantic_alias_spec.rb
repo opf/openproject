@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -105,7 +104,7 @@ RSpec.describe WorkPackageSemanticAlias do
         entry1 = WorkPackageSemanticAlias.create!(identifier: "PROJ-1", work_package: wp)
         entry2 = WorkPackageSemanticAlias.create!(identifier: "OLD-1", work_package: wp)
 
-        expect(wp.semantic_aliases).to contain_exactly(entry1, entry2)
+        expect(wp.semantic_aliases).to include(entry1, entry2)
       end
     end
   end

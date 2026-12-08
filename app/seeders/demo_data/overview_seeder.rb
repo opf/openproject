@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -63,7 +62,7 @@ module DemoData
     def demo_projects_exist?
       identifiers = []
       seed_data.each_data("projects") do |project_data|
-        identifiers << project_data.lookup("identifier")
+        identifiers << ProjectSeeder.identifier(project_data)
       end
 
       identifiers.all? { |identifier| Project.exists?(identifier:) }
@@ -81,7 +80,7 @@ module DemoData
     end
 
     def find_project(project_data)
-      Project.find_by!(identifier: project_data.lookup("identifier"))
+      Project.find_by!(identifier: ProjectSeeder.identifier(project_data))
     end
 
     def create_overview(overview_data, project_data)

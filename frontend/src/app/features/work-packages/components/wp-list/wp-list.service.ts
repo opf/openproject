@@ -36,9 +36,9 @@ import { UrlParamsHelperService } from 'core-app/features/work-packages/componen
 import { UrlParamsService } from 'core-app/core/navigation/url-params.service';
 import { ToastService } from 'core-app/shared/components/toaster/toast.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
-import { firstValueFrom, from, Observable, of } from 'rxjs';
+import { firstValueFrom, from, Observable, of, lastValueFrom } from 'rxjs';
 import { input } from '@openproject/reactivestates';
-import { catchError, mapTo, mergeMap, share, switchMap, take } from 'rxjs/operators';
+import { catchError, mergeMap, share, switchMap, take, map } from 'rxjs/operators';
 import {
   WorkPackageViewPaginationService,
 } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-pagination.service';
@@ -59,6 +59,10 @@ import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
 export interface QueryDefinition {
   queryParams:{ query_id?:string|null, query_props?:string|null };
   projectIdentifier?:string;
+}
+
+export interface PreparedQuerySave {
+  persist():Promise<QueryResource>;
 }
 
 @Injectable()
@@ -84,6 +88,9 @@ export class WorkPackagesListService {
 
   // We remember the query requests coming in so we can ensure only the latest request is being tended to
   private queryRequests = input<QueryDefinition>();
+
+  // The form request in flight, so concurrent callers join it instead of issuing their own
+  private formLoading:{ href:string|null|undefined, promise:Promise<QueryFormResource> }|undefined;
 
   // This mapped observable requests the latest query automatically.
   private queryLoading = this.queryRequests
@@ -121,7 +128,7 @@ export class WorkPackagesListService {
       .find(queryData, queryParams.query_id, projectIdentifier);
 
     return stream.pipe(
-      catchError((error) => {
+      catchError((error:ErrorResource) => {
         // Load a default query
         const queryProps = this.UrlParamsHelper.buildV3GetQueryFromJsonParams(decodedProps);
         return from(this.handleQueryLoadingError(error, queryProps, queryParams.query_id, projectIdentifier));
@@ -280,12 +287,11 @@ export class WorkPackagesListService {
   public delete() {
     const query = this.currentQuery;
 
-    const promise = this
+    const promise = lastValueFrom(this
       .apiV3Service
       .queries
       .id(query)
-      .delete()
-      .toPromise();
+      .delete(), { defaultValue: undefined });
 
     void promise
       .then(() => {
@@ -302,12 +308,11 @@ export class WorkPackagesListService {
 
     const form = await this.querySpace.queryForm.valuesPromise();
 
-    const promise = this
+    const promise = lastValueFrom(this
       .apiV3Service
       .queries
       .id(query)
-      .patch(query, form)
-      .toPromise();
+      .patch(query, form), { defaultValue: undefined });
 
     void promise
       .then(() => {
@@ -328,6 +333,89 @@ export class WorkPackagesListService {
     return promise;
   }
 
+  public async prepareSave(
+    query:QueryResource,
+    isCurrent:(expectedQuery?:QueryResource) => boolean,
+  ):Promise<PreparedQuerySave> {
+    const api = this.apiV3Service;
+    const wasPersisted = isPersistedResource(query);
+    const endpoint = wasPersisted ? api.queries.id(query) : undefined;
+    const viewType = wasPersisted ? undefined : this.wpQueryView.viewType;
+    const toast = this.toastService;
+    const states = this.states;
+    const initialization = this.wpStatesInitialization;
+    const creationName = this.I18n.t('js.work_packages.default_queries.manually_sorted');
+    const createdMessage = this.I18n.t('js.notice_successful_create');
+    const updatedMessage = this.I18n.t('js.notice_successful_update');
+    const accessible = wasPersisted && (query.public || query.user.id === this.currentUser.userId);
+    const capturedUrl = window.location.href;
+    const pagination = { offset: 1, pageSize: this.wpTablePagination.current.perPage };
+    const projectIdentifier = query.project?.href?.split('/').pop();
+    const currentForm = this.querySpace.queryForm.value;
+    const form = this.querySpace.query.value === query && currentForm && (query.$links.update as CallableHalLink|undefined)?.href === currentForm.href
+      ? currentForm
+      : (await firstValueFrom(api.queries.form.load(query)))[0];
+    const reportFollowUpError = (error:unknown) => toast.addError(error instanceof Error ? error.message : String(error));
+
+    const followCreated = async (saved:QueryResource):Promise<void> => {
+      if (!isCurrent()) return;
+      const loaded = await firstValueFrom(this.loadQueryFromExisting(saved, pagination, projectIdentifier));
+      if (!isCurrent()) return;
+      const [loadedForm] = await firstValueFrom(api.queries.form.load(loaded));
+      if (!isCurrent()) return;
+      this.navigateToQueryOnNonRouterPage(loaded.id);
+      this.reloadSidemenu(loaded.id);
+      initialization.initialize(loaded, loaded.results);
+      if (isCurrent(loaded)) initialization.updateStatesFromForm(loaded, loadedForm);
+    };
+    const followDefault = async ():Promise<void> => {
+      if (!isCurrent()) return;
+      const href = this.defaultViewUrl(capturedUrl);
+      if (href) {
+        window.location.href = href;
+        return;
+      }
+      const fallback = await firstValueFrom(api.queries.find({ pageSize: pagination.pageSize }, undefined, projectIdentifier));
+      if (!isCurrent()) return;
+      const [fallbackForm] = await firstValueFrom(api.queries.form.load(fallback));
+      if (!isCurrent()) return;
+      this.reloadSidemenu(null);
+      initialization.initialize(fallback, fallback.results);
+      if (isCurrent(fallback)) initialization.updateStatesFromForm(fallback, fallbackForm);
+    };
+    const followSaved = (saved:QueryResource):void => {
+      if (!isCurrent()) return;
+      if (accessible) {
+        this.navigateToQueryOnNonRouterPage(saved.id);
+        this.reloadSidemenu(saved.id);
+      } else {
+        void followDefault().catch(reportFollowUpError);
+      }
+    };
+
+    return {
+      persist: async () => {
+        if (endpoint) {
+          const saved = await firstValueFrom(endpoint.patch(query, form));
+          toast.addSuccess(updatedMessage);
+          states.changes.queries.next(saved.id!);
+          try {
+            followSaved(saved);
+          } catch (error:unknown) {
+            reportFollowUpError(error);
+          }
+          return saved;
+        }
+        query.name = creationName;
+        const created = await firstValueFrom(this.createQueryAndView(query, form, viewType));
+        toast.addSuccess(createdMessage);
+        states.changes.queries.next(created.id!);
+        void followCreated(created).catch(reportFollowUpError);
+        return created;
+      },
+    };
+  }
+
   public async createOrSave(query:QueryResource):Promise<unknown> {
     if (!isPersistedResource(query)) {
       return this.create(query, this.I18n.t('js.work_packages.default_queries.manually_sorted'));
@@ -335,7 +423,7 @@ export class WorkPackagesListService {
     return this.save(query);
   }
 
-  public toggleStarred(query:QueryResource):Promise<any> {
+  public toggleStarred(query:QueryResource):Promise<unknown> {
     const promise = this
       .apiV3Service
       .queries
@@ -365,8 +453,16 @@ export class WorkPackagesListService {
         .then((loaded) => this.conditionallyLoadForm(loaded));
     }
 
-    if (!currentForm || (query.$links.update as CallableHalLink|undefined)?.href !== currentForm.href) {
-      return this.loadForm(query);
+    const updateHref = (query.$links.update as CallableHalLink|undefined)?.href;
+
+    if (!currentForm || updateHref !== currentForm.href) {
+      if (!this.formLoading || this.formLoading.href !== updateHref) {
+        const promise = this.loadForm(query).finally(() => { this.formLoading = undefined; });
+        this.formLoading = { href: updateHref, promise };
+        return promise;
+      }
+
+      return this.formLoading.promise;
     }
 
     return Promise.resolve(currentForm);
@@ -393,11 +489,10 @@ export class WorkPackagesListService {
           .loadWithParams(queryProps, queryId, projectIdentifier),
       )
         .then(([form, _]) => {
-          this
+          lastValueFrom(this
             .apiV3Service
             .queries
-            .find({ pageSize: 0 }, undefined, projectIdentifier)
-            .toPromise()
+            .find({ pageSize: 0 }, undefined, projectIdentifier), { defaultValue: undefined })
             .then((query:QueryResource) => {
               this.wpListInvalidQueryService.restoreQuery(query, form);
 
@@ -419,7 +514,7 @@ export class WorkPackagesListService {
     });
   }
 
-  private createQueryAndView(query:QueryResource, form:QueryFormResource|undefined) {
+  private createQueryAndView(query:QueryResource, form:QueryFormResource|undefined, viewType = this.wpQueryView.viewType) {
     return this
       .apiV3Service
       .queries
@@ -427,24 +522,17 @@ export class WorkPackagesListService {
       .pipe(
         switchMap((createdQuery) => this
           .wpQueryView
-          .create(createdQuery)
+          .create(createdQuery, viewType)
           .pipe(
-            mapTo(createdQuery),
+            map(() => createdQuery),
           )),
       );
   }
 
   private navigateToDefaultQuery(query:QueryResource):void {
-    const { pathname } = window.location;
-
-    // Calendars and team planners address the shown query by an :id path segment
-    // (e.g. /calendars/42), so deleting it needs a hard reload onto the 'new'
-    // pseudo-path (the default, unsaved view) rather than an in-place query swap.
-    if (pathname.includes('/calendars/') || pathname.includes('/team_planners/')) {
-      const url = new URL(window.location.href);
-      url.pathname = pathname.replace(/\/[^/]+$/, '/new');
-      url.search = '';
-      window.location.href = url.href;
+    const href = this.defaultViewUrl(window.location.href);
+    if (href) {
+      window.location.href = href;
       return;
     }
 
@@ -457,6 +545,14 @@ export class WorkPackagesListService {
 
     this.states.changes.queries.next(query.id);
     this.reloadSidemenu(null);
+  }
+
+  private defaultViewUrl(href:string):string|undefined {
+    const url = new URL(href);
+    if (!url.pathname.includes('/calendars/') && !url.pathname.includes('/team_planners/')) return undefined;
+    url.pathname = url.pathname.replace(/\/[^/]+$/, '/new');
+    url.search = '';
+    return url.href;
   }
 
   private navigateToQueryOnNonRouterPage(queryId:string|null):void {

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require "spec_helper"
 
@@ -51,6 +50,12 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAtTimestampRepresenter, "render
   let(:version) { build_stubbed(:version) }
   let(:target_versions) { [version] }
   let(:observed_in_versions) { [] }
+  let(:label_a) { build_stubbed(:label) }
+  let(:label_b) { build_stubbed(:label) }
+  let(:labels) { [label_a, label_b] }
+  let(:category_a) { build_stubbed(:category) }
+  let(:category_b) { build_stubbed(:category) }
+  let(:categories) { [category_a, category_b] }
   let(:parent) do
     build_stubbed(:work_package).tap do |wp|
       allow(wp)
@@ -88,7 +93,9 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAtTimestampRepresenter, "render
                   type:,
                   priority:,
                   parent:,
-                  responsible:).tap do |wp|
+                  responsible:,
+                  estimated_hours: 5,
+                  derived_estimated_hours: 8).tap do |wp|
       allow(wp)
         .to receive(:respond_to?)
               .and_call_original
@@ -100,7 +107,10 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAtTimestampRepresenter, "render
         .to receive_messages(available_custom_fields:,
                              custom_field_values: [custom_value],
                              effective_target_versions: target_versions,
-                             effective_observed_in_versions: observed_in_versions)
+                             effective_observed_in_versions: observed_in_versions,
+                             effective_labels: labels,
+                             effective_categories: categories,
+                             effective_category: category_a)
     end
   end
   let(:timestamp) { Timestamp.new(1.day.ago) }
@@ -138,6 +148,8 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAtTimestampRepresenter, "render
         "subject" => work_package.subject,
         "startDate" => work_package.start_date,
         "dueDate" => work_package.due_date,
+        "estimatedTime" => "PT5H",
+        "derivedEstimatedTime" => "PT8H",
         "customField#{custom_field.id}" => "This is a string value",
         "_meta" => {
           "matchesFilters" => true,
@@ -179,6 +191,10 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAtTimestampRepresenter, "render
               "title" => version.name
             }
           ],
+          "category" => {
+            "href" => api_v3_paths.category(category_a.id),
+            "title" => category_a.name
+          },
           "parent" => {
             "displayId" => parent.display_id.to_s,
             "href" => api_v3_paths.work_package(parent.id),
@@ -236,6 +252,17 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAtTimestampRepresenter, "render
     it "renders as expected" do
       expect(subject)
         .to be_json_eql(expected_json)
+    end
+  end
+
+  %w[estimated_hours derived_estimated_hours].each do |attribute|
+    context "with only #{attribute} changed" do
+      let(:attributes_changed_to_baseline) { [attribute] }
+
+      it "renders both own and total work" do
+        expect(subject).to be_json_eql("PT5H".to_json).at_path("estimatedTime")
+        expect(subject).to be_json_eql("PT8H".to_json).at_path("derivedEstimatedTime")
+      end
     end
   end
 
@@ -321,6 +348,73 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAtTimestampRepresenter, "render
     it "renders as expected" do
       expect(subject)
         .to be_json_eql(expected_json)
+    end
+  end
+
+  context "with only the labels changed" do
+    let(:attributes_changed_to_baseline) { %w[labels] }
+
+    let(:expected_json) do
+      {
+        "_meta" => {
+          "matchesFilters" => true,
+          "exists" => true,
+          "timestamp" => timestamp.to_s
+        },
+        "_links" => {
+          "labels" => [
+            { "href" => api_v3_paths.label(label_a.id), "title" => label_a.name },
+            { "href" => api_v3_paths.label(label_b.id), "title" => label_b.name }
+          ],
+          "self" => {
+            "href" => api_v3_paths.work_package(work_package.id, timestamps: timestamp),
+            "title" => work_package.subject
+          },
+          "schema" => {
+            "href" => api_v3_paths.work_package_schema(work_package.project_id, work_package.type_id)
+          }
+        }
+      }.to_json
+    end
+
+    it "renders as expected" do
+      expect(subject)
+        .to be_json_eql(expected_json)
+    end
+  end
+
+  context "with the labels unchanged" do
+    let(:attributes_changed_to_baseline) { %w[subject] }
+
+    it "does not render the labels" do
+      expect(subject).not_to have_json_path("_links/labels")
+    end
+  end
+
+  context "with only the category changed" do
+    let(:attributes_changed_to_baseline) { %w[category_id] }
+
+    it "renders the historic category" do
+      expect(subject)
+        .to be_json_eql({ "href" => api_v3_paths.category(category_a.id), "title" => category_a.name }.to_json)
+        .at_path("_links/category")
+      expect(subject).not_to have_json_path("_links/categories")
+    end
+  end
+
+  context "with only the categories changed",
+          with_flag: { work_package_multiple_categories: true },
+          with_settings: { work_package_multiple_categories: true } do
+    let(:attributes_changed_to_baseline) { %w[categories] }
+
+    it "renders the historic categories" do
+      expect(subject)
+        .to be_json_eql([
+          { "href" => api_v3_paths.category(category_a.id), "title" => category_a.name },
+          { "href" => api_v3_paths.category(category_b.id), "title" => category_b.name }
+        ].to_json)
+        .at_path("_links/categories")
+      expect(subject).not_to have_json_path("_links/category")
     end
   end
 
@@ -564,6 +658,8 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAtTimestampRepresenter, "render
         "subject" => work_package.subject,
         "startDate" => work_package.start_date,
         "dueDate" => work_package.due_date,
+        "estimatedTime" => "PT5H",
+        "derivedEstimatedTime" => "PT8H",
         "_meta" => {
           "matchesFilters" => true,
           "exists" => true,
@@ -604,7 +700,19 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAtTimestampRepresenter, "render
               "title" => version.name
             }
           ],
+          "labels" => [
+            { "href" => api_v3_paths.label(label_a.id), "title" => label_a.name },
+            { "href" => api_v3_paths.label(label_b.id), "title" => label_b.name }
+          ],
+          "categories" => [
+            { "href" => api_v3_paths.category(category_a.id), "title" => category_a.name },
+            { "href" => api_v3_paths.category(category_b.id), "title" => category_b.name }
+          ],
           "observedInVersions" => [],
+          "category" => {
+            "href" => api_v3_paths.category(category_a.id),
+            "title" => category_a.name
+          },
           "parent" => {
             "displayId" => parent.display_id.to_s,
             "href" => api_v3_paths.work_package(parent.id),

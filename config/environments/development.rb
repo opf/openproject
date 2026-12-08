@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -64,9 +63,6 @@ Rails.application.configure do
     config.cache_store = :null_store
   end
 
-  # Store uploaded files on the local file system (see config/storage.yml for options).
-  config.active_storage.service = :local
-
   # Don't perform caching for Action Mailer in development
   config.action_mailer.perform_caching = false
 
@@ -98,10 +94,6 @@ Rails.application.configure do
   # Highlight code that enqueued background job in logs.
   config.active_job.verbose_enqueue_logs = true
 
-  # Disable compression and asset digests, but disable debug
-  config.assets.debug = false
-  config.assets.digest = false
-
   # Suppress logger output for asset requests.
   config.assets.quiet = true unless config.log_level == :debug
 
@@ -121,7 +113,7 @@ Rails.application.configure do
   config.action_mailer.delivery_method = ENV["OPENPROJECT_EMAIL_DELIVERY_METHOD"]&.to_sym || :letter_opener_web
 
   # Set email preview locations to rspec
-  config.action_mailer.preview_paths << Rails.root.join("spec/mailers/previews")
+  config.action_mailer.preview_paths.concat(Rails.root.glob("{,modules/*/}spec/mailers/previews"))
 
   # Used with `bin/safari_browser_stack` for testing Safari on Browser Stack
   # Allow Browser Stack local server when assets are proxied

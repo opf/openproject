@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -68,7 +67,43 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
     visit document_path(document)
 
     expect(page).to have_test_selector("blocknote-document-description")
-    expect(find("op-block-note", visible: false)["project-id"]).to eq(document.project_id.to_s)
+    expect(find("op-block-note", visible: :all)["project-id"]).to eq(document.project_id.to_s)
+  end
+
+  it "loads the BlockNote styles into the page for the mobile formatting toolbar rendered outside the editor" do
+    visit document_path(document)
+    expect(page).to have_test_selector("blocknote-document-description")
+
+    blocknote_stylesheet_url = find("op-block-note", visible: :all)["blocknote-stylesheet-url"]
+    expect(page).to have_css("head link[rel='stylesheet'][href='#{blocknote_stylesheet_url}']", visible: :all, count: 1)
+  end
+
+  it "formats tables with header rows, cell colors and merged cells" do
+    visit document_path(document)
+    expect(page).to have_test_selector("blocknote-document-description")
+
+    editor.insert_table
+    send_keys("Name", :tab, "Status", :tab, "Owner")
+
+    editor.open_table_row_menu
+    editor.click_table_menu_item("Header row")
+    expect(editor.element).to have_css("table th", count: 3)
+
+    editor.open_table_cell_menu(editor.element.find("table th", text: "Status"))
+    editor.pick_table_cell_color("Blue", background: true)
+    editor.open_table_cell_menu(editor.element.find("table th", text: "Owner"))
+    editor.pick_table_cell_color("Red")
+
+    editor.element.first("table td").click
+    send_keys(%i[shift right])
+    editor.click_formatting_toolbar_button("Merge cells")
+
+    page.refresh
+    expect(page).to have_test_selector("blocknote-document-description")
+    expect(editor.element).to have_css("table th", count: 3)
+    expect(editor.element).to have_css("table th[data-background-color='blue']", text: "Status")
+    expect(editor.element).to have_css("table th[data-text-color='red']", text: "Owner")
+    expect(editor.element).to have_css("table td[colspan='2']")
   end
 
   context "when real time text collaboration is disabled",
@@ -111,6 +146,30 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
     end
   end
 
+  context "when inserting math formulas" do
+    it "renders a block equation and stores its LaTeX as a $$ block" do
+      visit document_path(document)
+      expect(page).to have_test_selector("blocknote-document-description")
+
+      editor.insert_block_equation("a^2 + b^2 = c^2")
+
+      expect(editor.element).to have_css("[data-content-type='mathBlock'] .katex-html")
+      expect(editor).to be_katex_stylesheet_applied
+      editor.wait_for_autosave { document.reload.description&.include?("$$\na^2 + b^2 = c^2\n$$") }
+    end
+
+    it "renders an inline equation and stores its LaTeX as a $ span" do
+      visit document_path(document)
+      expect(page).to have_test_selector("blocknote-document-description")
+
+      editor.fill_in("Euler ")
+      editor.insert_inline_equation("e^{i\\pi} + 1 = 0")
+
+      expect(editor.element).to have_css("[data-content-type='paragraph'] .katex-html")
+      editor.wait_for_autosave { document.reload.description&.include?("Euler $e^{i\\pi} + 1 = 0$") }
+    end
+  end
+
   context "when running with a relative_url_root and non-proxied frontend assets",
           js: false,
           with_env: { "OPENPROJECT_DISABLE_DEV_ASSET_PROXY" => "1" } do
@@ -121,7 +180,7 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
     it "renders the BlockNote shadow-DOM stylesheet urls prefixed with the relative url root" do
       visit document_path(document)
 
-      block_note_element = find("op-block-note", visible: false)
+      block_note_element = find("op-block-note", visible: :all)
       expect(block_note_element["blocknote-stylesheet-url"])
         .to match(%r{\A/openproject/assets/frontend/blocknote(.*)\.css\z})
       expect(block_note_element["shadow-dom-stylesheet-url"])
@@ -129,13 +188,13 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
     end
   end
 
-  describe "with op-blocknote-extensions" do
+  describe "with blocknote-extensions" do
     it "renders the BlockNote editor with custom menu entries for work package linking" do
       visit document_path(document)
 
       expect(page).to have_test_selector("blocknote-document-description")
       editor.fill_in("/openproject")
-      expect(editor.content).to have_content("Link existing work package")
+      expect(editor.content).to have_text("Link existing work package")
     end
 
     it "orders results of the work package search by updated at DESC" do
@@ -172,12 +231,13 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
 
         wait_for { editor.search_popover_open? }.to be(false) # search dialog is closed
         expect(editor.element).to have_no_text("Loading")
-        expect(editor.element.text).to match(/LIFE GOALS\s*##{work_package.display_id}\s*Open\s*pet a tiger/)
+        expect(editor.element.text).to match(/LIFE GOALS\s*#{work_package.formatted_id}\s*Open\s*pet a tiger/)
 
         # Capybara's have_link seems not to work in a shadow dom, so it's tested via the property
-        expect(editor.element.find_link(text: "pet a tiger").native.property("href")).to end_with("/wp/#{work_package.id}")
+        expect(editor.element.find_link(text: "pet a tiger").native.property("href"))
+          .to end_with("/wp/#{work_package.display_id}")
 
-        editor.wait_for_autosave { document.reload.description&.include?("[####{work_package.id}](https://openproject.local/wp/#{work_package.id})") }
+        editor.wait_for_autosave { document.reload.description&.include?("[####{work_package.display_id}](https://openproject.local/wp/#{work_package.id})") }
       end
 
       it "inserts an xxs inline link via # notation" do
@@ -190,10 +250,10 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
         expect(editor.element).to have_no_text("#tiger") # wait for work package to load
 
         expect(editor.element).to have_no_text("…") # inline chip loading state
-        expect(editor.element.text).to match(/##{work_package.display_id}/)
+        expect(editor.element.text).to match(/#{work_package.formatted_id}/)
         # xxs chip shows only the ID — no title link
 
-        editor.wait_for_autosave { document.reload.description&.include?("[##{work_package.id}](https://openproject.local/wp/#{work_package.id})") }
+        editor.wait_for_autosave { document.reload.description&.include?("[##{work_package.display_id}](https://openproject.local/wp/#{work_package.id})") }
       end
 
       it "inserts an xs inline link via ## notation" do
@@ -206,12 +266,12 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
         expect(editor.element).to have_no_text("##tiger") # wait for work package to load
 
         expect(editor.element).to have_no_text("…")
-        expect(editor.element.text).to match(/##{work_package.display_id}LIFE GOALSpet a tiger/)
+        expect(editor.element.text).to match(/#{work_package.formatted_id}LIFE GOALSpet a tiger/)
         # Capybara's have_link seems not to work in a shadow dom, so it's tested via the property
         expect(editor.element.find_link(text: "pet a tiger").native.property("href"))
-          .to end_with("/wp/#{work_package.id}")
+          .to end_with("/wp/#{work_package.display_id}")
 
-        editor.wait_for_autosave { document.reload.description&.include?("[###{work_package.id}](https://openproject.local/wp/#{work_package.id})") }
+        editor.wait_for_autosave { document.reload.description&.include?("[###{work_package.display_id}](https://openproject.local/wp/#{work_package.id})") }
       end
 
       it "inserts an s inline link via ### notation" do
@@ -224,12 +284,49 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
         expect(editor.element).to have_no_text("###tiger") # wait for work package to load
 
         expect(editor.element).to have_no_text("…")
-        expect(editor.element.text).to match(/##{work_package.display_id}LIFE GOALSOpenpet a tiger/)
+        expect(editor.element.text).to match(/#{work_package.formatted_id}LIFE GOALSOpenpet a tiger/)
         # Capybara's have_link seems not to work in a shadow dom, so it's tested via the property
         expect(editor.element.find_link(text: "pet a tiger").native.property("href"))
-          .to end_with("/wp/#{work_package.id}")
+          .to end_with("/wp/#{work_package.display_id}")
 
-        editor.wait_for_autosave { document.reload.description&.include?("####{work_package.id}") }
+        editor.wait_for_autosave { document.reload.description&.include?("####{work_package.display_id}") }
+      end
+
+      it "inserts a block card via #### notation" do
+        visit document_path(document)
+        expect(page).to have_test_selector("blocknote-document-description")
+
+        editor.element.send_keys("####tiger")
+        editor.wait_for_shadow_content("pet a tiger")
+        send_keys(:enter)
+        expect(editor.element).to have_no_text("####tiger") # wait for work package to load
+
+        expect(editor.element).to have_no_text("Loading") # the card's loading state, not the chip's "…"
+        # A card leads with the type, where every inline chip leads with the ID
+        expect(editor.element.text).to match(/LIFE GOALS\s*#{work_package.formatted_id}\s*Open\s*pet a tiger/)
+        # Capybara's have_link seems not to work in a shadow dom, so it's tested via the property
+        expect(editor.element.find_link(text: "pet a tiger").native.property("href"))
+          .to end_with("/wp/#{work_package.display_id}")
+
+        editor.wait_for_autosave do
+          document.reload.description
+            &.include?("[####{work_package.display_id}](https://openproject.local/wp/#{work_package.id})")
+        end
+      end
+
+      it "does not search for work packages past #### notation" do
+        visit document_path(document)
+        expect(page).to have_test_selector("blocknote-document-description")
+
+        editor.element.send_keys("#####tiger")
+        # With a menu open this would pick a work package; with none it breaks the
+        # line, and by the time the next words render a search would have answered.
+        send_keys(:enter)
+        send_keys("still typing")
+
+        expect(editor.element).to have_text("still typing")
+        expect(editor.element).to have_text("#####tiger")
+        expect(editor.element).to have_no_text("pet a tiger")
       end
 
       it "allows deleting text with Backspace after inserting an inline work package link (bugfix STC-806)" do
@@ -241,7 +338,7 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
         send_keys(:enter)
         expect(editor.element).to have_no_text("#tiger")
         expect(editor.element).to have_no_text("…")
-        expect(editor.element).to have_text(/##{work_package.display_id}/)
+        expect(editor.element).to have_text(/#{work_package.formatted_id}/)
 
         # Type right after the chip and delete it again with Backspace. Do NOT click / move the caret
         # first — the bug only manifested when typing immediately after insertion (moving the caret
@@ -252,7 +349,7 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
         send_keys(:backspace, :backspace, :backspace)
 
         expect(editor.element).to have_no_text("abc")
-        expect(editor.element).to have_text(/##{work_package.display_id}/)
+        expect(editor.element).to have_text(/#{work_package.formatted_id}/)
       end
 
       describe "CTRL-Z undo behavior" do
@@ -278,12 +375,63 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
           expect(editor.element).to have_no_text("#tiger") # chip replaced autocomplete text
 
           expect(editor.element).to have_no_text("…") # chip finished loading
-          expect(editor.element).to have_text(/##{work_package.display_id}/)
+          expect(editor.element).to have_text(/#{work_package.formatted_id}/)
 
           editor.undo
 
-          expect(editor.element).to have_no_text(/##{work_package.display_id}/)
+          expect(editor.element).to have_no_text(/#{work_package.formatted_id}/)
         end
+      end
+    end
+
+    context "when inserting a work package attribute" do
+      let(:status) { create(:status, name: "Open") }
+      let!(:work_package) do
+        create(:work_package,
+               project: document.project,
+               subject: "pet a tiger",
+               status:,
+               description: "Bring **treats** for the tiger")
+      end
+
+      def pick_attribute(name)
+        fill_in "Work package", with: "tiger"
+        find("[role='option']", text: "pet a tiger").click
+        find_field("Attribute").click
+        find("[role='option']", exact_text: name).click
+      end
+
+      it "inserts the chosen attribute, which the document saves as an attribute macro" do
+        visit document_path(document)
+        expect(page).to have_test_selector("blocknote-document-description")
+
+        editor.open_insert_attribute_dialog
+        within editor.insert_attribute_dialog do
+          pick_attribute("Status")
+          click_on "Label + value"
+          expect(page).to have_text("Status: Open")
+
+          click_on "Insert"
+        end
+
+        expect(editor.element).to have_text("Status: Open")
+        macro = %(workPackageLabel:#{work_package.display_id}:"status": workPackageValue:#{work_package.display_id}:"status")
+        editor.wait_for_autosave { document.reload.description&.include?(macro) }
+      end
+
+      it "inserts the description as a block" do
+        visit document_path(document)
+        expect(page).to have_test_selector("blocknote-document-description")
+
+        editor.open_insert_attribute_dialog
+        within editor.insert_attribute_dialog do
+          pick_attribute("Description")
+          click_on "Insert"
+        end
+
+        expect(editor.element).to have_text("Bring treats for the tiger")
+        macro = %(workPackageValue:#{work_package.display_id}:"description")
+        editor.wait_for_autosave { document.reload.description&.include?(macro) }
       end
     end
 
@@ -359,7 +507,7 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
         expect(work_package.project).to eq(project)
 
         expect(editor.element.find_link(text: "Write the release notes").native.property("href"))
-          .to end_with("/wp/#{work_package.id}")
+          .to end_with("/wp/#{work_package.display_id}")
       end
     end
   end

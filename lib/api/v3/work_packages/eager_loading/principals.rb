@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -33,6 +32,7 @@ module API
         class Principals < Base
           def apply(work_package)
             work_package.author = principal_for(work_package.author_id)
+            work_package.reporter = principal_for(work_package.reporter_id)
             work_package.assigned_to = principal_for(work_package.assigned_to_id)
             work_package.responsible = principal_for(work_package.responsible_id)
           end
@@ -45,6 +45,7 @@ module API
 
           def principals_by_id
             @principals_by_id ||= ::Principal
+                .includes(:preference)
                 .where(id: principal_ids)
                 .to_a
                 .index_by(&:id)
@@ -52,7 +53,7 @@ module API
 
           def principal_ids
             work_packages
-              .pluck(:author_id, :assigned_to_id, :responsible_id)
+              .pluck(:author_id, :reporter_id, :assigned_to_id, :responsible_id)
               .flatten
               .uniq
               .compact

@@ -50,9 +50,7 @@ export const BASELINE_INCOMPATIBLE_FILTERS = [
 ];
 
 export const BASELINE_INCOMPATIBLE_COLUMNS = [
-  'category',
   'updatedAt',
-  'estimatedTime',
   'remainingTime',
   'spentTime',
   'percentageDone',

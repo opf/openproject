@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -45,7 +44,7 @@ module CustomFields
           redirect_to edit_path(custom_field, id: custom_field.id)
         else
           @custom_field = call.result || new_custom_field
-          render action: :new, status: :unprocessable_entity
+          render action: :new, status: :unprocessable_content
         end
       end
 
@@ -69,7 +68,7 @@ module CustomFields
           redirect_to(update_path(tab))
         else
           flash.now[:error] = I18n.t(:notice_unsuccessful_update_with_reason, reason: call.message)
-          render tab == :list_items ? :list_items : :edit, status: :unprocessable_entity
+          render tab == :list_items ? :list_items : :edit, status: :unprocessable_content
         end
       end
 
@@ -87,25 +86,27 @@ module CustomFields
 
       def destroy
         begin
-          @custom_field.destroy
+          @custom_field.destroy!
         rescue StandardError
           flash[:error] = I18n.t(:error_can_not_delete_custom_field)
         end
-        redirect_to index_path(@custom_field, tab: @custom_field.class.name), status: :see_other
+        redirect_to index_path(@custom_field), status: :see_other
       end
 
       def delete_option
-        if @custom_option.destroy
-          num_deleted = delete_custom_values! @custom_option
+        call = ::CustomOptions::DeleteService.new(user: current_user, model: @custom_option).call
 
+        if call.success?
           flash[:notice] = I18n.t(
-            :notice_custom_options_deleted, option_value: @custom_option.value, num_deleted:
+            :notice_custom_options_deleted,
+            option_value: @custom_option.value,
+            num_deleted: call.state.deleted_custom_values_count
           )
         else
-          flash[:error] = @custom_option.errors.full_messages
+          flash[:error] = call.errors.full_messages
         end
 
-        redirect_to list_item_path(@custom_field, id: @custom_field.id), status: :see_other
+        redirect_to list_item_path(@custom_field), status: :see_other
       end
 
       def new_custom_field
@@ -120,12 +121,6 @@ module CustomFields
 
       def find_custom_option
         @custom_option = CustomOption.find params[:option_id]
-      end
-
-      def delete_custom_values!(custom_option)
-        CustomValue
-          .where(custom_field_id: custom_option.custom_field_id, value: custom_option.id)
-          .delete_all
       end
 
       def prepare_custom_option_position

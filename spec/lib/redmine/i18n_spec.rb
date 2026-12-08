@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -34,10 +33,9 @@ module OpenProject
   RSpec.describe I18n, type: :helper do
     include Redmine::I18n
 
-    let(:format) { "%d/%m/%Y" }
-    let(:user) { build_stubbed(:user) }
-
     describe "#format_date with time" do
+      let(:format) { "%d/%m/%Y" }
+
       current_user { build_stubbed(:user, preferences: { time_zone: user_time_zone }) }
 
       describe "with user time zone" do
@@ -107,6 +105,88 @@ module OpenProject
             "<time datetime=\"2025-01-17\">#{helper.format_date(to)}</time>"
 
           expect(helper.format_date_range([nil, to])).to be_html_eql(expected)
+        end
+      end
+    end
+
+    describe "#format_date_range with times" do
+      let(:time) { Time.utc(2025, 1, 16, 9, 30) }
+      let(:date) { Date.new(2025, 1, 29) }
+
+      current_user { build_stubbed(:user) }
+
+      it "gives only the time a title with the full timestamp" do
+        fragment = Capybara.string(helper.format_date_range([time, date]))
+
+        expect(fragment).to have_element(:time, datetime: "2025-01-16T09:30:00Z", title: helper.format_time(time),
+                                                text: helper.format_date(time), exact_text: true)
+        expect(fragment).to have_element(:time, datetime: "2025-01-29")
+      end
+
+      it "renders an open range with the time of day" do
+        expected =
+          "<time datetime=\"2025-01-16T09:30:00Z\">#{helper.format_time(time)}</time>" \
+          "\u00A0\u2013\u00A0"
+
+        expect(helper.format_date_range([time, nil], include_time: true)).to be_html_eql(expected)
+      end
+    end
+
+    describe "#format_date_tag" do
+      let(:user_time_zone) { "Etc/UTC" }
+
+      current_user { build_stubbed(:user, preferences: { time_zone: user_time_zone }) }
+
+      context "with a date" do
+        let(:date) { Date.new(2025, 1, 6) }
+
+        it "renders the date in a time element" do
+          expect(helper.format_date_tag(date))
+            .to be_html_eql("<time datetime=\"2025-01-06\">#{helper.format_date(date)}</time>")
+        end
+
+        it "renders the same when asked to include the time" do
+          expect(helper.format_date_tag(date, include_time: true))
+            .to be_html_eql("<time datetime=\"2025-01-06\">#{helper.format_date(date)}</time>")
+        end
+      end
+
+      context "with nil" do
+        it "returns nil" do
+          expect(helper.format_date_tag(nil)).to be_nil
+        end
+      end
+
+      context "with a time" do
+        let(:time) { Time.utc(2025, 1, 16, 9, 30) }
+
+        it "renders the date and keeps the full timestamp as title" do
+          expected =
+            "<time datetime=\"2025-01-16T09:30:00Z\" title=\"#{helper.format_time(time)}\">" \
+            "#{helper.format_date(time)}</time>"
+
+          expect(helper.format_date_tag(time)).to be_html_eql(expected)
+        end
+
+        it "renders the timestamp without a title when asked to include the time" do
+          expect(helper.format_date_tag(time, include_time: true))
+            .to be_html_eql("<time datetime=\"2025-01-16T09:30:00Z\">#{helper.format_time(time)}</time>")
+        end
+
+        it "includes the time of day in the timestamp" do
+          expect(helper.format_date_tag(time, include_time: true)).to include("09:30")
+        end
+      end
+
+      context "with a time late in the UTC day and a user ahead of UTC" do
+        let(:user_time_zone) { "Asia/Tokyo" }
+        let(:time) { Time.utc(2025, 1, 15, 23, 30) }
+
+        it "renders the user's calendar day" do
+          fragment = Capybara.string(helper.format_date_tag(time))
+
+          expect(fragment).to have_element(:time, text: helper.format_date(Date.new(2025, 1, 16)), exact_text: true)
+          expect(fragment.find("time")[:title]).to include("08:30")
         end
       end
     end
@@ -340,16 +420,25 @@ module OpenProject
 
     describe "#format_date" do
       context "without a date_format setting", with_settings: { date_format: "" } do
-        it "uses the locale formate" do
-          expect(format_date(Date.today))
-            .to eql described_class.l(Date.today)
+        it "uses the locale format" do
+          expect(format_date(Time.zone.today))
+            .to eql described_class.l(Time.zone.today)
         end
       end
 
       context "with a date_format setting", with_settings: { date_format: "%d %m %Y" } do
         it "adheres to the format" do
-          expect(format_date(Date.today))
-            .to eql Date.today.strftime("%d %m %Y")
+          expect(format_date(Time.zone.today))
+            .to eql Time.zone.today.strftime("%d %m %Y")
+        end
+
+        context "with a date_format preference" do
+          current_user { build_stubbed(:user, preferences: { date_format: "%Y-%m-%d" }) }
+
+          it "adheres to the preference" do
+            expect(format_date(Time.zone.today))
+              .to eql Time.zone.today.strftime("%Y-%m-%d")
+          end
         end
       end
 
@@ -357,7 +446,7 @@ module OpenProject
         context "for lang #{lang}" do
           it "raises no error" do
             described_class.with_locale lang do
-              expect { format_date(Date.today) }
+              expect { format_date(Time.zone.today) }
                 .not_to raise_error
             end
           end
@@ -365,7 +454,7 @@ module OpenProject
       end
     end
 
-    describe "#numer_to_human_size" do
+    describe "#number_to_human_size" do
       valid_languages.each do |lang|
         context "for locale #{lang}" do
           it "does not raise an error" do
@@ -426,6 +515,27 @@ module OpenProject
         time_format: "%H:%M",
         date_format: "%Y-%m-%d"
       } do
+        it "renders date and hours" do
+          expect(format_time(now))
+            .to eql "2011-02-20 15:45"
+        end
+
+        it "renders only hours" do
+          expect(format_time(now, include_date: false))
+            .to eql "15:45"
+        end
+      end
+
+      context "with a different user preference" do
+        current_user do
+          build_stubbed(:user,
+                        preferences: {
+                          time_zone: user_time_zone,
+                          date_format: "%Y-%m-%d",
+                          time_format: "%H:%M"
+                        })
+        end
+
         it "renders date and hours" do
           expect(format_time(now))
             .to eql "2011-02-20 15:45"
@@ -498,6 +608,23 @@ module OpenProject
           expect(format_time(now, include_date: false))
             .to eql "15:45"
         end
+      end
+    end
+
+    describe "#format_time_of_day" do
+      # Kathmandu has a +05:45 offset, so a converted clock would read 08:45
+      current_user { build_stubbed(:user, preferences: { time_zone: "Kathmandu" }) }
+
+      let(:time) { Time.new(2026, 10, 2, 23, 0, 0, "-04:00") }
+
+      it "formats the clock time as given without converting its zone" do
+        expect(format_time_of_day(time, format: "%H:%M"))
+          .to eql "23:00"
+      end
+
+      it "falls back to the locale time format when the format is blank" do
+        expect(format_time_of_day(time, format: ""))
+          .to eql "11:00 PM"
       end
     end
 
@@ -596,12 +723,32 @@ module OpenProject
       end
     end
 
+    describe "#date_time_format_example" do
+      it "renders the sample date, independent of the current date" do
+        travel_to(Time.utc(2020, 1, 1)) do
+          expect(date_time_format_example("%d.%m.%Y")).to eq "28.02.2026"
+        end
+      end
+
+      it "renders every allowed date format distinctly" do
+        examples = Settings::Definition[:date_format].allowed.map { date_time_format_example(it) }
+
+        expect(examples).to eq(examples.uniq)
+      end
+
+      it "renders every allowed time format distinctly" do
+        examples = Settings::Definition[:time_format].allowed.map { date_time_format_example(it) }
+
+        expect(examples).to eq(examples.uniq)
+      end
+    end
+
     describe ".l" do
       valid_languages.each do |lang|
         context "for locale #{lang}" do
           it "is not 'default' for a date" do
             described_class.with_locale lang do
-              expect(described_class.l(Date.today, format: :default))
+              expect(described_class.l(Time.zone.today, format: :default))
                 .not_to eq "default"
             end
           end

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -59,6 +58,15 @@ RSpec.describe Queries::Projects::CustomFieldContext do
       described_class.find_custom_field(0)
 
       expect { described_class.find_custom_field(0) }.to have_a_query_limit(0)
+    end
+  end
+
+  describe ".custom_fields" do
+    shared_let(:list_custom_fields) { create_list(:list_project_custom_field, 3) }
+
+    it "loads the options of all list custom fields in a single query" do
+      expect { described_class.custom_fields.each(&:possible_values_options) }
+        .to have_a_query_limit(2)
     end
   end
 end

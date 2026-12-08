@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -45,7 +44,8 @@ RSpec.describe "Work packages identifier admin settings", :js do
     expect(page).to have_css("legend", text: "Work package identifier", wait: 10)
   end
 
-  context "when no projects have problematic identifiers" do
+  context "when no projects have problematic identifiers",
+          with_settings: { work_packages_identifier: "classic" } do
     it "saves the setting without showing a dialog" do
       visit_settings
       choose "Project-based semantic identifiers"
@@ -58,7 +58,9 @@ RSpec.describe "Work packages identifier admin settings", :js do
   end
 
   context "when a project has a problematic identifier" do
-    shared_let(:project) { create(:project, identifier: "bad-id", name: "Bad Project") }
+    shared_let(:project) do
+      create(:project, name: "Bad Project").tap { it.update_column(:identifier, "bad-id") }
+    end
 
     context "when switching from semantic to classic", with_settings: { work_packages_identifier: "semantic" } do
       it "saves without showing the confirmation dialog" do
@@ -77,7 +79,7 @@ RSpec.describe "Work packages identifier admin settings", :js do
       end
     end
 
-    context "when switching to semantic" do
+    context "when switching to semantic", with_settings: { work_packages_identifier: "classic" } do
       before do
         visit_settings
         choose "Project-based semantic identifiers"
@@ -111,11 +113,13 @@ RSpec.describe "Work packages identifier admin settings", :js do
       it "enables the confirm button only after checking the checkbox" do
         click_on "Convert identifiers"
 
-        within "[role=alertdialog]" do
+        within_dialog "Change work package identifiers" do
           expect(page).to have_button("Change identifiers", disabled: true)
 
-          check "I understand that this will permanently change all work package IDs"
+          confirmation = "I understand that this will permanently change all work package IDs"
+          find("label", text: confirmation, exact_text: true).click
 
+          expect(page).to have_checked_field(confirmation)
           expect(page).to have_button("Change identifiers", disabled: false)
         end
       end

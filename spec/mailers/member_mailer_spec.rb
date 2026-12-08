@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -170,7 +169,7 @@ RSpec.describe MemberMailer do
     it_behaves_like "fails for a group"
 
     describe "with a custom message referencing a work package" do
-      shared_let(:persisted_project) { create(:project, identifier: "memberproj") }
+      shared_let(:persisted_project) { create(:project) }
       shared_let(:persisted_principal) { create(:admin) }
       shared_let(:persisted_role) { create(:project_role) }
       shared_let(:persisted_member) do
@@ -200,6 +199,50 @@ RSpec.describe MemberMailer do
 
         it "renders the formatted_id in the html body" do
           expect(html_body).to include("MEMBERPROJ-1")
+        end
+      end
+    end
+
+    describe "with a custom message referencing a work package the recipient cannot see",
+             with_settings: { work_packages_identifier: "classic" } do
+      shared_let(:view_role) { create(:project_role, permissions: %i[view_work_packages]) }
+      shared_let(:shared_project) { create(:project, public: false) }
+      shared_let(:private_project) { create(:project, public: false) }
+      shared_let(:inviter) do
+        create(:user, member_with_roles: { shared_project => view_role, private_project => view_role })
+      end
+      shared_let(:referenced_type) { create(:type, name: "OrchidType") }
+      shared_let(:referenced_status) { create(:status, name: "OrchidStatus") }
+      shared_let(:referenced_work_package) do
+        create(:work_package,
+               project: private_project,
+               type: referenced_type,
+               status: referenced_status,
+               subject: "Orchid bridge subject")
+      end
+
+      let(:message) { "please review #{'###'}#{referenced_work_package.id}" }
+      let(:member) { create(:member, principal: recipient, project: shared_project, roles: [view_role]) }
+      let(:body) { described_class.added_project(inviter, member, message).html_part.body.to_s }
+
+      context "when the recipient cannot view the referenced work package" do
+        let(:recipient) { create(:user) }
+
+        it "keeps a bare reference and omits subject, type, and status" do
+          expect(body).to include("##{referenced_work_package.id}")
+          expect(body).not_to include(referenced_work_package.subject)
+          expect(body).not_to include(referenced_type.name)
+          expect(body).not_to include(referenced_status.name)
+        end
+      end
+
+      context "when the recipient can view the referenced work package" do
+        let(:recipient) { create(:user, member_with_roles: { private_project => view_role }) }
+
+        it "expands subject, type, and status" do
+          expect(body).to include(referenced_work_package.subject)
+          expect(body).to include(referenced_type.name)
+          expect(body).to include(referenced_status.name)
         end
       end
     end

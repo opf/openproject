@@ -3,16 +3,37 @@ uk:
   are_you_sure_delete_avatar: Ви впевнені, що хочете видалити свій avatar?
   avatar_deleted: Аватар успішно видалено.
   avatars:
-    label_avatar: Avatar
+    background_color_hint: Залиште поле порожнім, щоб колір було вибрано автоматично.
+    delete_image: Видалити зображення
+    edit_avatar: Редагувати аватар
+    image_hint: Виберіть зображення у форматі JPG, PNG або GIF. Зображення буде збережено, коли ви натиснете «Зберегти».
+    image_required: Виберіть зображення або інший варіант аватара.
+    label_avatar_text: Текст аватара
+    label_background_color: Колір тла
     label_gravatar: Gravatar
     label_local_avatar: Довільний avatar
+    label_option: Варіант аватара
+    manage_gravatar: Керувати своїм зображенням у Gravatar
+    message_avatar_updated: Avatar успішно змінено.
+    preview: Переглянути знову
+    randomize_color: Вибрати випадковий колір
     settings:
       enable_gravatars: Увімкнути gravatars
       enable_local_avatars: Увімкнути можливість завантажувати особисті avatars
       gravatar_default: Зображення Gravatar за замовчуванням
-    text_avatar_gravatar_html: OpenProject використовує ваш Gravatar, якщо ви зареєстрували його на %{gravatar_url}, або зображення за замовчуванням чи значок, якщо вони доступні.
-    text_avatar_local: Ви також можете завантажити власний аватар, який замінить Gravatar, натиснувши на зображення. Рекомендований розмір зображення — 128 × 128 пікселів.
-    text_avatar_local_only: Ви можете завантажити власний аватар, натиснувши на зображення. Рекомендований розмір зображення — 128 × 128 пікселів.
+    text_avatar_text: Введіть не більше двох символів. Якщо залишити поле порожнім, будуть використані ініціали вашого імені.
+    text_invalid_error: Використовуйте лише видимі символи.
+    text_length_error: Введіть не більше двох символів.
+    types:
+      gravatar:
+        description: Зображення, прив’язане до вашої адреси електронної пошти в Gravatar
+        label: Gravatar
+      image:
+        description: Власне зображення, яке можна завантажити в цей екземпляр OpenProject
+        label: Зображення
+      initials:
+        description: Використовуйте свої ініціали або введіть замість них до двох символів.
+        label: Ініціали
   empty_file_error: Будь ласка, завантажте зображення вірного формату (jpg, png, gif)
   error_image_size: Зображення завелике.
   error_image_upload: Помилка під час збереження зображення.

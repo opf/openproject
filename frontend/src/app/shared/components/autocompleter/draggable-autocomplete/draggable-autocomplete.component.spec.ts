@@ -221,6 +221,124 @@ describe('DraggableAutocompleteComponent', () => {
     expect(removeButton.getAttribute('aria-label')).toBe('label');
   });
 
+  describe('driven from outside the component', () => {
+    function dispatchAdd(options:DraggableOption[]):void {
+      (fixture.nativeElement as HTMLElement).dispatchEvent(
+        new CustomEvent<DraggableOption[]>(DraggableAutocompleteComponent.ADD_EVENT, { detail: options }),
+      );
+      fixture.detectChanges();
+    }
+
+    it('hides the autocompleter input but keeps the drag area', () => {
+      fixture.detectChanges();
+
+      expect(fixture.debugElement.query(By.css('ng-select'))).not.toBeNull();
+      expect(chipTexts()).toEqual(['Alpha', 'Bravo']);
+
+      fixture.componentRef.setInput('inputHidden', true);
+      fixture.detectChanges();
+
+      expect(fixture.debugElement.query(By.css('ng-select'))).toBeNull();
+      expect(chipTexts()).toEqual(['Alpha', 'Bravo']);
+    });
+
+    it('appends options received through the add event', () => {
+      fixture.detectChanges();
+
+      expect(chipTexts()).toEqual(['Alpha', 'Bravo']);
+
+      dispatchAdd([c]);
+
+      expect(chipTexts()).toEqual(['Alpha', 'Bravo', 'Charlie']);
+    });
+
+    it('ignores options it already holds, keeping their position', () => {
+      fixture.detectChanges();
+
+      expect(chipTexts()).toEqual(['Alpha', 'Bravo']);
+
+      dispatchAdd([a, c]);
+
+      expect(chipTexts()).toEqual(['Alpha', 'Bravo', 'Charlie']);
+    });
+
+    it('emits the new selection', () => {
+      const emitted:DraggableOption[][] = [];
+      component.onChange.subscribe((value:DraggableOption[]) => emitted.push(value));
+      fixture.detectChanges();
+
+      expect(emitted).toEqual([]);
+
+      dispatchAdd([c]);
+
+      expect(emitted).toEqual([[a, b, c]]);
+    });
+  });
+
+  describe('with a maximum number of items', () => {
+    const d:DraggableOption = { id: 'd', name: 'Delta' };
+
+    beforeEach(() => {
+      component.options = [a, b, c, d];
+      component.maxItems = 3;
+    });
+
+    it('is unlimited by default', () => {
+      component.maxItems = null;
+      fixture.detectChanges();
+
+      component.select(c);
+      component.select(d);
+
+      expect(component.selected).toEqual([a, b, c, d]);
+      expect(component.limitReached).toBe(false);
+    });
+
+    it('accepts items until the limit is reached', () => {
+      fixture.detectChanges();
+
+      expect(component.limitReached).toBe(false);
+
+      component.select(c);
+
+      expect(component.selected).toEqual([a, b, c]);
+      expect(component.limitReached).toBe(true);
+    });
+
+    it('ignores selections beyond the limit', () => {
+      component.selected = [a, b, c];
+      fixture.detectChanges();
+
+      component.select(d);
+
+      expect(component.selected).toEqual([a, b, c]);
+    });
+
+    it('caps options received through the add event', () => {
+      fixture.detectChanges();
+
+      (fixture.nativeElement as HTMLElement).dispatchEvent(
+        new CustomEvent<DraggableOption[]>(DraggableAutocompleteComponent.ADD_EVENT, { detail: [c, d] }),
+      );
+
+      expect(component.selected).toEqual([a, b, c]);
+    });
+
+    it('makes the input read-only once the limit is reached and editable again after a removal', () => {
+      component.selected = [a, b, c];
+      fixture.detectChanges();
+
+      expect(component.ngSelectComponent.readonly()).toBe(true);
+
+      const removeButton = fixture.debugElement.query(By.css('.op-draggable-autocomplete--remove-item'));
+      (removeButton.nativeElement as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      expect(component.selected).toEqual([b, c]);
+      expect(component.ngSelectComponent.readonly()).toBe(false);
+    });
+  });
+
   describe('reordering through the sortable-lists drop output', () => {
     beforeEach(() => {
       component.selected = [a, b, c];

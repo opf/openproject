@@ -1,11 +1,38 @@
 # frozen_string_literal: true
 
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
 require "spec_helper"
 
 require "features/work_packages/shared_contexts"
 require "features/work_packages/details/inplace_editor/shared_examples"
 
-RSpec.describe "activity comments", :js, :selenium do
+RSpec.describe "activity comments", :js do
   let(:project) { create(:project, public: true) }
   let!(:work_package) do
     create(:work_package,
@@ -117,13 +144,13 @@ RSpec.describe "activity comments", :js, :selenium do
           let!(:wp2) { create(:work_package, project:, subject: "AutoFoo") }
 
           it "can move to the work package by click (Regression #30928)" do
-            activity_tab.type_comment("foo ##{wp2.id}")
+            activity_tab.type_comment("foo ##{wp2.display_id}")
             expect(page).to have_css(".mention-list-item", text: wp2.to_s.strip)
 
             activity_tab.submit_comment
             activity_tab.expect_journal_notes(text: "foo") # check if the comment is saved
 
-            page.find("a.issue", text: wp2.id).click
+            page.find("a.issue", text: wp2.display_id).click
 
             other_wp_page = Pages::FullWorkPackage.new wp2
             other_wp_page.ensure_page_loaded
@@ -158,11 +185,11 @@ RSpec.describe "activity comments", :js, :selenium do
         activity_tab.open_new_comment_editor
 
         # Insert a new reference using the autocompleter
-        activity_tab.get_editor_form_field_element.input_element.send_keys "Single ##{work_package2.id}"
+        activity_tab.get_editor_form_field_element.input_element.send_keys "Single ##{work_package2.display_id}"
         expect(page)
-          .to have_css(".mention-list-item", text: "#{work_package2.type.name} ##{work_package2.id}:")
+          .to have_css(".mention-list-item", text: "#{work_package2.type.name} #{work_package2.formatted_id}:")
 
-        find(".mention-list-item", text: "#{work_package2.type.name} ##{work_package2.id}:").click
+        find(".mention-list-item", text: "#{work_package2.type.name} #{work_package2.formatted_id}:").click
 
         # Insert new text, need to do this separately.
         # No autocompleter used this time.
@@ -178,7 +205,7 @@ RSpec.describe "activity comments", :js, :selenium do
 
         activity_tab.submit_comment
 
-        activity_tab.expect_journal_notes(text: "Single ##{work_package2.id}")
+        activity_tab.expect_journal_notes(text: "Single #{work_package2.formatted_id}")
         expect(page).to have_css(".work-packages-activities-tab-journals-item-component opce-macro-wp-quickinfo", count: 2)
         expect(page).to have_css(
           ".work-packages-activities-tab-journals-item-component opce-macro-wp-quickinfo",

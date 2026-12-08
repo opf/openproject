@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -32,14 +31,13 @@ require "spec_helper"
 require "rack/test"
 
 RSpec.describe API::V3::AI::TextTransformRunsAPI,
-               with_flag: { ai_text_transform_actions: true },
-               with_settings: { ai_text_transform_actions_enabled: true } do
+               with_flag: { ai_text_actions: true } do
   include API::V3::Utilities::PathHelper
 
   shared_let(:type) { create(:type) }
   shared_let(:project) { create(:project, types: [type]) }
   shared_let(:work_package) { create(:work_package, project:, type:) }
-  shared_let(:action) { create(:ai_text_transform_action, prompt: "Fix grammar only.") }
+  shared_let(:action) { create(:ai_text_action, prompt: "Fix grammar only.") }
   shared_let(:user) do
     create(:user, member_with_permissions: { project => %i[view_work_packages edit_work_packages add_work_packages] })
   end
@@ -142,17 +140,11 @@ RSpec.describe API::V3::AI::TextTransformRunsAPI,
       it_behaves_like "action not available", :context_required
     end
 
-    context "when the assistant is disabled", with_settings: { ai_text_transform_actions_enabled: false } do
-      before { post_run(body) }
-
-      it_behaves_like "action not available", :assistant_disabled
-    end
-
     context "with blank content" do
       before { post_run(body.merge(content: "")) }
 
       it "answers 422 with the model error" do
-        expect(last_response).to have_http_status(:unprocessable_entity)
+        expect(last_response).to have_http_status(:unprocessable_content)
         expect(last_response.body).to be_json_eql("Input can't be blank.".to_json).at_path("message")
         expect(AI::TextTransformRun.count).to eq(0)
       end
@@ -246,6 +238,21 @@ RSpec.describe API::V3::AI::TextTransformRunsAPI,
         expect(last_response.body).to have_json_size(3).at_path("events")
         expect(last_response.body).to be_json_eql({ status: "running" }.to_json).at_path("events/0/payload")
         expect(last_response.body).to have_json_path("_links/cancel")
+      end
+    end
+
+    context "with a run whose job stopped writing for longer than the budget allows" do
+      before do
+        quiet = (AI::TextTransformRun::STALLED_AFTER + 1.minute).ago
+        run.update_columns(status: "running", updated_at: quiet)
+        run.events.update_all(created_at: quiet)
+        get api_v3_paths.ai_text_transform_run(run.uuid)
+      end
+
+      it "fails the run as interrupted" do
+        expect(run.reload).to be_failed
+        expect(last_response.body).to be_json_eql("failed".to_json).at_path("status")
+        expect(last_response.body).to be_json_eql("interrupted".to_json).at_path("events/3/payload/reason")
       end
     end
 

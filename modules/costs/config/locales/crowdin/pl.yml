@@ -78,9 +78,11 @@ pl:
               invalid: musi być użytkownikiem lub użytkownikiem zastępczym.
         time_entry:
           attributes:
+            base:
+              cannot_edit_time_entry: Nie masz uprawnień do edycji tego wpisu czasu pracy.
+              cannot_log_for_this_work_package: Nie masz uprawnień do rejestrowania czasu pracy dla tego pakietu roboczego.
             entity:
               blank: Zarejestrowano, ponieważ nie może być pusty.
-              cannot_log_for_this_work_package: Nie masz uprawnień do rejestrowania czasu pracy dla tego pakietu roboczego.
               format: "%{message}"
             hours:
               exceeds_user_working_hours: Liczba zarejestrowanych godzin nie może przekroczyć limitu %{limit} godzin dostępnych w ciągu dnia roboczego użytkownika.
@@ -94,6 +96,9 @@ pl:
             start_time:
               format: "%{message}"
               invalid_time: Nieprawidłowa godzina. Godzina musi mieć wartość od 00:00 do 23:59.
+            user_id:
+              format: "%{message}"
+              no_access_to_entity: Wybrane konto użytkownika nie ma dostępu do tego pakietu roboczego.
           duplicate_ongoing: Działa już inny licznik czasu. Aktywny może być tylko jeden licznik czasu naraz.
         work_package:
           is_not_a_valid_target_for_cost_entries: 'Zestaw zadań #%{id} nie jest poprawnym celem do ponownego rozpisania kosztów.'
@@ -195,9 +200,13 @@ pl:
       cost_types:
         for_all_projects_hint: Ten typ kosztów jest włączony we wszystkich projektach.
         heading: Typy kosztów
+        hint: Wybierz typy kosztów, które mają być wyświetlane w projekcie, gdy członkowie rejestrują koszty.
         in_use_hint: Tego typu kosztu nie można wyłączyć, ponieważ odpowiednie koszty zostały już zarejestrowane w tym projekcie.
         none_active: Żadne typy kosztów nie są obecnie aktywne w tym projekcie.
       time_and_costs: Czas i koszty
+      time_entry_activities:
+        heading: Śledzenie czasu
+        hint: Wybierz czynności śledzenia czasu, które mają być wyświetlane w projekcie, gdy członkowie rejestrują czas pracy.
   costs:
     widgets:
       actual_costs:
@@ -260,7 +269,7 @@ pl:
   label_status_finished: Zakończone
   label_time: Czas
   label_time_entry_activity_form_description: Zmiany tej aktywności wprowadzania czasu zostaną odzwierciedlone we wszystkich projektach, w których jest ona włączona.
-  label_time_entry_custom_field_plural: Time entry custom fields
+  label_time_entry_custom_field_plural: Pola niestandardowe wpisów czasu
   label_time_entry_restrictions: Limity
   label_today_capitalized: Dzisiaj
   label_units: Koszt jednostki

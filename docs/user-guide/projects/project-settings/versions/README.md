@@ -50,6 +50,7 @@ Assuming the version you are creating or editing belongs to **Project B1**:
   ```text
   Project B1  ✓  ← current project
   ```
+
   - **With subprojects**: The version is available in the current project and all of its subprojects, including subprojects nested at lower levels.
 
   ```text
@@ -58,6 +59,7 @@ Assuming the version you are creating or editing belongs to **Project B1**:
   │   └── Project B1a-i ✓
   └── Project B1b     ✓
   ```
+
   - **With project hierarchy**: The version is available in the current project, all of its parent projects, and all of its subprojects. Other projects under the same parent are not included.
 
   ```text
@@ -68,7 +70,8 @@ Assuming the version you are creating or editing belongs to **Project B1**:
       │   └── B1b     ✓
       └── Project B2  ✗
   ```
-  -  **With project tree**: The version is available in all projects that belong to the same project tree. This includes the current project, its parent projects and subprojects, as well as other projects under the same top-level parent and their subprojects.
+
+  - **With project tree**: The version is available in all projects that belong to the same project tree. This includes the current project, its parent projects and subprojects, as well as other projects under the same top-level parent and their subprojects.
 
 In this example, **Project A** and **Project B** have the same top-level parent, **Parent project**, so they and their subprojects are part of the same project tree.
 

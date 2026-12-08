@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -40,13 +39,34 @@ RSpec.describe Admin::Labels::DeleteDialogComponent, type: :component do
   end
 
   let(:label) { create(:label, name: "Machine Learning") }
+  let(:usage_count) { 3 }
+
+  before do
+    usage_count.times { create(:labeling, label:, labelable: create(:work_package)) }
+  end
 
   it "renders the confirmation heading and the description with the label name in bold" do
     rendered_component
 
     expect(page).to have_css("h2", text: "Delete this label?")
-    expect(page).to have_text("This will remove the label Machine Learning from all work packages in all projects.")
+    expect(page).to have_text(
+      "This will remove the label Machine Learning from 3 work packages that currently use it. " \
+      "Are you sure you want to delete it?"
+    )
     expect(page).to have_css("strong", text: "Machine Learning")
+  end
+
+  context "when the label is used by a single work package" do
+    let(:usage_count) { 1 }
+
+    it "uses the singular description" do
+      rendered_component
+
+      expect(page).to have_text(
+        "This will remove the label Machine Learning from 1 work package that currently uses it. " \
+        "Are you sure you want to delete it?"
+      )
+    end
   end
 
   it "renders the required confirmation checkbox" do

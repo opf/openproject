@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -86,8 +85,8 @@ RSpec.describe "Cost report calculations", :js do
   end
 
   it_behaves_like "a project picker searchable by identifier" do
-    let(:target_project) { create(:project, name: "Searched Report Project", identifier: "searched-report-project") }
-    let(:control_project) { create(:project, name: "Unrelated Report Project", identifier: "unrelated-report-project") }
+    let(:target_project) { create(:project, name: "Searched Report Project") }
+    let(:control_project) { create(:project, name: "Unrelated Report Project") }
 
     def search_project(query)
       search_autocomplete(find("opce-project-autocompleter#project_id_select_1"), query:)

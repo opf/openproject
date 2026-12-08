@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -53,9 +52,7 @@ RSpec.describe WorkPackage do
     current_user { user }
 
     context "on creation" do
-      let(:journable) do
-        described_class.new(author: user)
-      end
+      let(:journable) { described_class.new(author: user) }
 
       include_examples "journaled values for",
                        new_values_set: {
@@ -89,7 +86,7 @@ RSpec.describe WorkPackage do
                          "status_id" => [nil, :status],
                          "priority_id" => [nil, :priority],
                          "project_id" => [nil, :project],
-                         "category_id" => [nil, :category],
+                         "categories" => [nil, -> { category.id.to_s }],
                          "target_versions" => [nil, -> { version.id.to_s }],
                          "start_date" => [nil, Date.new(2013, 1, 24)],
                          "due_date" => [nil, Date.new(2013, 1, 31)],
@@ -202,7 +199,7 @@ RSpec.describe WorkPackage do
                          "status_id" => %i[status other_status],
                          "priority_id" => %i[priority other_priority],
                          "project_id" => %i[project other_project],
-                         "category_id" => [nil, :category],
+                         "categories" => [nil, -> { category.id.to_s }],
                          "target_versions" => [-> { version.id.to_s }, -> { other_version.id.to_s }],
                          "start_date" => [Date.new(2026, 1, 9), Date.new(2013, 1, 24)],
                          "due_date" => [nil, Date.new(2013, 1, 31)],
@@ -278,7 +275,7 @@ RSpec.describe WorkPackage do
                          "status_id" => [nil, :other_status],
                          "priority_id" => [nil, :other_priority],
                          "project_id" => [nil, :other_project],
-                         "category_id" => [nil, :category],
+                         "categories" => [nil, -> { category.id.to_s }],
                          "target_versions" => [nil, -> { other_version.id.to_s }],
                          "start_date" => [nil, Date.new(2013, 1, 24)],
                          "due_date" => [nil, Date.new(2013, 1, 31)],
@@ -357,7 +354,7 @@ RSpec.describe WorkPackage do
                          "status_id" => %i[status other_status],
                          "priority_id" => %i[priority other_priority],
                          "project_id" => %i[project other_project],
-                         "category_id" => [nil, :category],
+                         "categories" => [nil, -> { category.id.to_s }],
                          "target_versions" => [-> { version.id.to_s }, -> { other_version.id.to_s }],
                          "start_date" => [Date.new(2026, 1, 9), Date.new(2013, 1, 24)],
                          "due_date" => [nil, Date.new(2013, 1, 31)],
@@ -389,6 +386,26 @@ RSpec.describe WorkPackage do
       include_examples "journaled values for",
                        new_values_set: {
                          "description" => "Changed description"
+                       },
+                       expected_values: {
+                         "description" => ["Initial description", "Changed description"]
+                       },
+                       expect_new_journal: true
+    end
+
+    context "on changes within aggregation time with aggregation skipped" do
+      shared_let(:journable) do
+        create(:work_package,
+               description: "Initial description",
+               journals: {
+                 4.minutes.ago => { user: }
+               })
+      end
+
+      include_examples "journaled values for",
+                       new_values_set: {
+                         "description" => "Changed description",
+                         "journal_skip_aggregation" => true
                        },
                        expected_values: {
                          "description" => ["Initial description", "Changed description"]
@@ -572,6 +589,241 @@ RSpec.describe WorkPackage do
 
           expect(journable.last_journal.details)
             .not_to have_key("version_id")
+        end
+      end
+    end
+
+    context "on category changes", with_settings: { journal_aggregation_time_minutes: 0 } do
+      shared_let(:project) { create(:project) }
+      shared_let(:category) { create(:category, project:, name: "Alpha") }
+      shared_let(:other_category) { create(:category, project:, name: "Beta") }
+
+      let(:journable) { create(:work_package, project:, category:) }
+
+      def snapshot_category_ids(journal)
+        Journal::WorkPackageCategoryJournal.where(journal:).pluck(:category_id)
+      end
+
+      it "snapshots the category on creation" do
+        expect(snapshot_category_ids(journable.last_journal)).to contain_exactly(category.id)
+      end
+
+      it "creates a journal with a matching snapshot when the category changes" do
+        expect { journable.update!(category: other_category) }
+          .to change { journable.journals.count }.by(1)
+
+        expect(snapshot_category_ids(journable.last_journal)).to contain_exactly(other_category.id)
+      end
+
+      it "creates no journal on an unrelated save" do
+        journable
+
+        expect { journable.update!(subject: journable.subject) }
+          .not_to change { journable.journals.count }
+      end
+
+      it "records the change as a single categories detail without a category_id detail" do
+        journable.update!(category: other_category)
+
+        expect(journable.last_journal.details)
+          .to eq("categories" => [category.id.to_s, other_category.id.to_s])
+      end
+
+      context "when the old category has been destroyed" do
+        current_user { create(:user, member_with_permissions: { project => %i[view_work_packages] }) }
+
+        let(:journal) { journable.last_journal }
+
+        before do
+          journable.update!(category: other_category)
+          category.destroy
+        end
+
+        it "renders a placeholder for the old category and the name of the new one" do
+          expect(journal.render_detail(["categories", [category.id.to_s, other_category.id.to_s]]))
+            .to eq(I18n.t(:text_journal_changed_plain,
+                          label: "<strong>Category</strong>",
+                          linebreak: nil,
+                          old: "<i>(deleted category)</i>",
+                          new: "<i>Beta</i>"))
+        end
+      end
+
+      context "with multiple categories enabled",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        def set_categories(categories)
+          journable.category_ids_replacements = categories.map(&:id)
+          journable.save!
+        end
+
+        it "snapshots all live categories" do
+          expect { set_categories([category, other_category]) }
+            .to change { journable.journals.count }.by(1)
+
+          expect(snapshot_category_ids(journable.last_journal))
+            .to contain_exactly(category.id, other_category.id)
+        end
+
+        it "creates a journal when only an additional category changes" do
+          expect { set_categories([category, other_category]) }
+            .to change { journable.journals.count }.by(1)
+          expect(journable.category_id).to eq(category.id)
+        end
+
+        it "records both categories on the new side of the categories detail" do
+          set_categories([category, other_category])
+
+          expect(journable.last_journal.details)
+            .to eq("categories" => [category.id.to_s, [category.id, other_category.id].sort.join(",")])
+        end
+      end
+    end
+
+    context "on label changes", with_settings: { journal_aggregation_time_minutes: 0 } do
+      shared_let(:label) { create(:label) }
+      shared_let(:other_label) { create(:label) }
+
+      shared_let(:journable) do
+        create(:work_package)
+      end
+
+      def set_labels(labels)
+        journable.labelings.destroy_all
+        labels.each { journable.labelings.create!(label: it) }
+        journable.save!
+      end
+
+      context "when setting labels" do
+        it "creates a new journal listing the labels in the details" do
+          expect { set_labels([label, other_label]) }
+            .to change { journable.journals.count }.by(1)
+
+          expect(journable.last_journal.details["labels"])
+            .to eq([nil, [label.id, other_label.id].sort.join(",")])
+        end
+
+        it "journals labels assigned through label_id_replacements in the same save" do
+          journable.label_id_replacements = [label.id, other_label.id]
+
+          expect { journable.save! }
+            .to change { journable.journals.count }.by(1)
+
+          expect(journable.last_journal.details["labels"])
+            .to eq([nil, [label.id, other_label.id].sort.join(",")])
+          expect(Journal::LabelJournal.where(journal: journable.last_journal).pluck(:label_id))
+            .to contain_exactly(label.id, other_label.id)
+        end
+
+        it "touches the journable to match the journal's timestamp" do
+          expect { set_labels([label]) }
+            .to change { journable.reload.updated_at }
+
+          expect(journable.updated_at).to eq(journable.last_journal.updated_at)
+        end
+      end
+
+      context "on work package creation" do
+        it "creates an initial journal listing the labels in the details" do
+          work_package = create(:work_package, labels: [label])
+
+          expect(work_package.journals.count).to eq(1)
+          expect(work_package.last_journal.details["labels"])
+            .to eq([nil, label.id.to_s])
+          expect(Journal::LabelJournal.where(journal_id: work_package.last_journal.id).count)
+            .to eq(1)
+        end
+      end
+
+      context "when replacing a label" do
+        before do
+          set_labels([label])
+        end
+
+        it "creates a new journal with the old and new labels in the details" do
+          expect { set_labels([other_label]) }
+            .to change { journable.journals.count }.by(1)
+
+          expect(journable.last_journal.details["labels"])
+            .to eq([label.id.to_s, other_label.id.to_s])
+        end
+      end
+
+      context "when removing all labels" do
+        before do
+          set_labels([label])
+        end
+
+        it "creates a new journal with an empty new value in the details" do
+          expect { set_labels([]) }
+            .to change { journable.journals.count }.by(1)
+
+          expect(journable.last_journal.details["labels"])
+            .to eq([label.id.to_s, nil])
+        end
+      end
+
+      context "when saving with unchanged labels" do
+        before do
+          set_labels([label])
+        end
+
+        it "creates no journal and does not touch the journable" do
+          expect { set_labels([label]) }
+            .to not_change { journable.journals.count }
+            .and(not_change { journable.reload.updated_at })
+        end
+      end
+
+      context "when another labelable shares the work package's id" do
+        it "journals only the work package's own labels" do
+          Labeling.create!(label:, labelable_type: "Project", labelable_id: journable.id)
+
+          expect { set_labels([other_label]) }
+            .to change { journable.journals.count }.by(1)
+
+          expect(journable.last_journal.details["labels"])
+            .to eq([nil, other_label.id.to_s])
+        end
+      end
+
+      context "within aggregation time", with_settings: { journal_aggregation_time_minutes: 5 } do
+        # The initial journal lies outside the aggregation window so that only
+        # the journals created by the examples can aggregate with each other.
+        shared_let(:journable) do
+          create(:work_package,
+                 subject: "Initial subject",
+                 journals: { 10.minutes.ago => { user: } })
+        end
+
+        context "when changing labels again" do
+          before do
+            set_labels([label])
+          end
+
+          it "aggregates into the previous journal with cumulative details" do
+            expect { set_labels([label, other_label]) }
+              .not_to change { journable.journals.count }
+
+            expect(journable.last_journal.details["labels"])
+              .to eq([nil, [label.id, other_label.id].sort.join(",")])
+          end
+        end
+
+        context "when changing labels shortly after another change" do
+          before do
+            journable.update!(subject: "Changed subject")
+          end
+
+          it "aggregates into one journal capturing both changes" do
+            expect { set_labels([label]) }
+              .not_to change { journable.journals.count }
+
+            expect(journable.last_journal.details["subject"])
+              .to eq(["Initial subject", "Changed subject"])
+            expect(journable.last_journal.details["labels"])
+              .to eq([nil, label.id.to_s])
+          end
         end
       end
     end
@@ -951,33 +1203,30 @@ RSpec.describe WorkPackage do
 
       include_examples "journaled values for",
                        new_values_set: {
-                         "journal_cause" => {
-                           "type" => "The good cause",
-                           "some_reference" => 42
-                         }
+                         "journal_cause" => CauseOfChange::Base.new("The good cause", "some_reference" => 42)
                        },
                        expected_values: {},
                        expected_cause: {
                          "type" => "The good cause",
                          "some_reference" => 42
                        },
-                       expect_new_journal: false
+                       expect_new_journal: true
     end
 
     context "on adding a different cause within aggregation time" do
       shared_let(:journable) do
         create(:work_package,
                journals: {
-                 4.minutes.ago => { user:, cause: "XYZ" }
+                 4.minutes.ago => { user:, cause: { "type" => "import" } }
                })
       end
 
       include_examples "journaled values for",
                        new_values_set: {
-                         "journal_cause" => "ABC"
+                         "journal_cause" => CauseOfChange::Base.new("system_update")
                        },
                        expected_values: {},
-                       expected_cause: "ABC",
+                       expected_cause: { "type" => "system_update" },
                        expect_new_journal: true
     end
 
@@ -987,21 +1236,165 @@ RSpec.describe WorkPackage do
                subject: "Initial subject",
                journals: {
                  10.minutes.ago => { user: },
-                 4.minutes.ago => { user:, cause: "ABC" }
+                 4.minutes.ago => { user:, cause: { "type" => "system_update" } }
                })
       end
 
       # Adding the change to subject here to show that the whole change is aggregated
       include_examples "journaled values for",
                        new_values_set: {
-                         "journal_cause" => "ABC",
+                         "journal_cause" => CauseOfChange::Base.new("system_update"),
                          "subject" => "Changed subject"
                        },
                        expected_values: {
                          "subject" => ["Initial subject", "Changed subject"]
                        },
-                       expected_cause: "ABC",
+                       expected_cause: { "type" => "system_update" },
                        expect_new_journal: false
+    end
+
+    context "on changes caused by a child within aggregation time after a journal caused by a child" do
+      shared_let(:child) { create(:work_package) }
+      shared_let(:journable) do
+        create(:work_package,
+               subject: "Initial subject",
+               journals: {
+                 10.minutes.ago => { user: },
+                 4.minutes.ago => { user:, cause: Journal::CausedByWorkPackageChildChange.new(child).to_hash }
+               })
+      end
+
+      before do
+        journable.subject = "Changed subject"
+      end
+
+      context "when caused by the same child" do
+        before do
+          journable.journal_cause = Journal::CausedByWorkPackageChildChange.new(child)
+        end
+
+        it "aggregates into the preceding journal and keeps the cause" do
+          expect { journable.save! }
+            .not_to change { journable.journals.reload.count }
+
+          expect(journable.last_journal.cause)
+            .to eq("type" => "work_package_children_changed_times", "work_package_id" => child.id)
+          expect(journable.last_journal.details["subject"])
+            .to eq(["Initial subject", "Changed subject"])
+        end
+      end
+
+      context "when caused by a different child" do
+        shared_let(:other_child) { create(:work_package) }
+
+        before do
+          journable.journal_cause = Journal::CausedByWorkPackageChildChange.new(other_child)
+        end
+
+        it "creates a new journal and keeps the cause of the preceding one" do
+          expect { journable.save! }
+            .to change { journable.journals.reload.count }.by(1)
+
+          expect(journable.journals[-2].cause)
+            .to eq("type" => "work_package_children_changed_times", "work_package_id" => child.id)
+          expect(journable.last_journal.cause)
+            .to eq("type" => "work_package_children_changed_times", "work_package_id" => other_child.id)
+        end
+      end
+    end
+
+    context "on changes without a cause within aggregation time after a journal with a cause" do
+      shared_let(:journable) do
+        create(:work_package,
+               subject: "Initial subject",
+               journals: {
+                 10.minutes.ago => { user: },
+                 4.minutes.ago => { user:, cause: { "type" => "system_update" } }
+               })
+      end
+
+      include_examples "journaled values for",
+                       new_values_set: {
+                         "subject" => "Changed subject"
+                       },
+                       expected_values: {
+                         "subject" => ["Initial subject", "Changed subject"]
+                       },
+                       expect_new_journal: true
+
+      it "leaves the cause on the journal it explains" do
+        journable.subject = "Changed subject"
+        journable.save!
+
+        expect(journable.journals.reload[-2].cause).to eq("type" => "system_update")
+      end
+    end
+
+    context "on consecutive label deletions within aggregation time", with_settings: { journal_aggregation_time_minutes: 5 } do
+      shared_let(:journable) do
+        create(:work_package, journals: { 10.minutes.ago => { user: } })
+      end
+
+      def journalize(cause)
+        Journals::CreateService.new(journable, user).call(cause:)
+      end
+
+      before do
+        journalize(Journal::CausedByLabelDeletion.new(label_ids: [1], label_names: ["A"]))
+      end
+
+      it "aggregates consecutive label deletions into one journal listing every label" do
+        expect { journalize(Journal::CausedByLabelDeletion.new(label_ids: [2], label_names: ["B"])) }
+          .not_to change { journable.journals.count }
+
+        expect(journable.journals.reload.last.cause)
+          .to eq("type" => "label_deleted", "label_ids" => [1, 2], "label_names" => %w[A B])
+      end
+
+      it "keeps one name per deleted label when labels share a name" do
+        journalize(Journal::CausedByLabelDeletion.new(label_ids: [2], label_names: ["A"]))
+
+        expect(journable.journals.reload.last.cause)
+          .to eq("type" => "label_deleted", "label_ids" => [1, 2], "label_names" => %w[A A])
+      end
+
+      it "does not aggregate an unrelated cause into the label deletion journal" do
+        expect { journalize(Journal::CausedByWorkPackageParentDeletion.new) }
+          .to change { journable.journals.count }.by(1)
+
+        expect(journable.journals.reload[-2].cause)
+          .to eq("type" => "label_deleted", "label_ids" => [1], "label_names" => ["A"])
+        expect(journable.journals.reload.last.cause)
+          .to eq(Journal::CausedByWorkPackageParentDeletion.new.to_hash)
+      end
+    end
+
+    context "on a comment within aggregation time after a journal with a meeting cause" do
+      let(:meeting_cause) { { "type" => "meeting_agenda_item_added", "meeting_id" => 42 } }
+
+      shared_let(:journable) do
+        create(:work_package,
+               journals: {
+                 10.minutes.ago => { user: },
+                 4.minutes.ago => { user:, cause: { "type" => "meeting_agenda_item_added", "meeting_id" => 42 } }
+               })
+      end
+
+      include_examples "journaled values for",
+                       new_values_set: {
+                         "journal_notes" => "Please prepare the figures"
+                       },
+                       expected_values: {},
+                       expected_notes: "Please prepare the figures",
+                       expect_new_journal: true
+
+      # Meeting causes decide who sees a journal; a comment folded into one would be hidden with it.
+      it "keeps the comment out of the meeting's journal" do
+        journable.journal_notes = "Please prepare the figures"
+        journable.save!
+
+        expect(journable.journals.reload[-2]).to have_attributes(cause: meeting_cause, notes: "")
+      end
     end
 
     context "on mixed journal cause, notes and attribute adding outside of aggregation time" do
@@ -1017,10 +1410,7 @@ RSpec.describe WorkPackage do
                        new_values_set: {
                          "subject" => "Changed subject",
                          "journal_notes" => "Some notes",
-                         "journal_cause" => {
-                           "type" => "The good cause",
-                           "some_reference" => 42
-                         }
+                         "journal_cause" => CauseOfChange::Base.new("The good cause", "some_reference" => 42)
                        },
                        expected_values: {
                          "subject" => ["Initial subject", "Changed subject"]
@@ -1047,10 +1437,7 @@ RSpec.describe WorkPackage do
                        new_values_set: {
                          "subject" => "Changed subject",
                          "journal_notes" => "Some notes",
-                         "journal_cause" => {
-                           "type" => "The good cause",
-                           "some_reference" => 42
-                         }
+                         "journal_cause" => CauseOfChange::Base.new("The good cause", "some_reference" => 42)
                        },
                        expected_values: {
                          "subject" => ["Initial subject", "Changed subject"]
@@ -1060,7 +1447,7 @@ RSpec.describe WorkPackage do
                          "type" => "The good cause",
                          "some_reference" => 42
                        },
-                       expect_new_journal: false
+                       expect_new_journal: true
     end
 
     context "on mixed journal cause, notes and attribute adding within aggregation time as a different user" do
@@ -1077,10 +1464,7 @@ RSpec.describe WorkPackage do
                        new_values_set: {
                          "subject" => "Changed subject",
                          "journal_notes" => "Some notes",
-                         "journal_cause" => {
-                           "type" => "The good cause",
-                           "some_reference" => 42
-                         }
+                         "journal_cause" => CauseOfChange::Base.new("The good cause", "some_reference" => 42)
                        },
                        expected_values: {
                          "subject" => ["Initial subject", "Changed subject"]
@@ -1142,10 +1526,10 @@ RSpec.describe WorkPackage do
 
       include_examples "journaled values for",
                        new_values_set: {
-                         "journal_cause" => "ABC"
+                         "journal_cause" => CauseOfChange::Base.new("system_update")
                        },
                        expected_values: {},
-                       expected_cause: "ABC",
+                       expected_cause: { "type" => "system_update" },
                        expect_new_journal: true
     end
 
@@ -1161,10 +1545,10 @@ RSpec.describe WorkPackage do
 
       include_examples "journaled values for",
                        new_values_set: {
-                         "journal_cause" => "ABC"
+                         "journal_cause" => CauseOfChange::Base.new("system_update")
                        },
                        expected_values: {},
-                       expected_cause: "ABC",
+                       expected_cause: { "type" => "system_update" },
                        expect_new_journal: true,
                        expect_journable_update_at_changed: false
     end
@@ -1496,6 +1880,46 @@ RSpec.describe WorkPackage do
       it "does not return the internal journal regardless of permissions and project setting" do
         expect(journals.map(&:id)).not_to include(internal_note.id)
         expect(journals.map(&:id)).to include(public_note.id)
+      end
+    end
+  end
+
+  describe "#last_loaded_visible_journal", with_ee: %i[internal_comments] do
+    let(:project) { create(:project, enabled_internal_comments: true) }
+    let(:work_package) { create(:work_package, project:) }
+
+    subject(:journal) { described_class.includes(:journals).find(work_package.id).last_loaded_visible_journal(user) }
+
+    before do
+      work_package.add_journal(user: create(:admin), notes: "A public comment", internal: false)
+      work_package.save!(validate: false)
+      work_package.add_journal(user: create(:admin), notes: "An internal comment", internal: true)
+      work_package.save!(validate: false)
+    end
+
+    context "when the user is not allowed to see internal comments" do
+      let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages] }) }
+
+      it "returns the latest public journal" do
+        expect(journal.notes).to eq("A public comment")
+      end
+    end
+
+    context "when the user is allowed to see internal comments" do
+      let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages view_internal_comments] }) }
+
+      it "returns the latest internal journal" do
+        expect(journal.notes).to eq("An internal comment")
+      end
+    end
+
+    context "when the journals are not loaded" do
+      let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages view_internal_comments] }) }
+
+      subject(:journal) { described_class.find(work_package.id).last_loaded_visible_journal(user) }
+
+      it "returns nil" do
+        expect(journal).to be_nil
       end
     end
   end

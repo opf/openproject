@@ -22,15 +22,16 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require "spec_helper"
 
-RSpec.describe SysController, with_settings: { sys_api_enabled: true } do
+RSpec.describe SysController,
+               with_config: { scm: { git: { allowed_local_paths: ["/"] }, subversion: { allowed_local_paths: ["/"] } } },
+               with_settings: { sys_api_enabled: true } do
   let(:commit_role) do
     create(:project_role, permissions: %i[commit_access browse_repository])
   end
@@ -321,6 +322,61 @@ RSpec.describe SysController, with_settings: { sys_api_enabled: true } do
                                       location: "/git" }
 
           expect(response.code).to eq("403")
+        end
+
+        it "responds 403 not allowed for write (push) with a query string" do
+          post "repo_auth", params: { key: api_key,
+                                      repository: project.identifier,
+                                      method: "POST",
+                                      git_smart_http: "1",
+                                      uri: "/git/#{project.identifier}/git-receive-pack?bypass=1",
+                                      location: "/git" }
+
+          expect(response).to have_http_status(:forbidden)
+        end
+
+        it "responds 403 not allowed for write (push) with a percent-encoded path" do
+          post "repo_auth", params: { key: api_key,
+                                      repository: project.identifier,
+                                      method: "POST",
+                                      git_smart_http: "1",
+                                      uri: "/git/#{project.identifier}/git-receive%2Dpack",
+                                      location: "/git" }
+
+          expect(response).to have_http_status(:forbidden)
+        end
+
+        it "responds 403 not allowed for the push advertisement with additional query parameters" do
+          post "repo_auth", params: { key: api_key,
+                                      repository: project.identifier,
+                                      method: "GET",
+                                      git_smart_http: "1",
+                                      uri: "/git/#{project.identifier}/info/refs?service=git-receive-pack&foo=bar",
+                                      location: "/git" }
+
+          expect(response).to have_http_status(:forbidden)
+        end
+
+        it "responds 200 okay dokay for the fetch advertisement" do
+          post "repo_auth", params: { key: api_key,
+                                      repository: project.identifier,
+                                      method: "GET",
+                                      git_smart_http: "1",
+                                      uri: "/git/#{project.identifier}/info/refs?service=git-upload-pack",
+                                      location: "/git" }
+
+          expect(response).to have_http_status(:ok)
+        end
+
+        it "responds 200 okay dokay for fetch" do
+          post "repo_auth", params: { key: api_key,
+                                      repository: project.identifier,
+                                      method: "POST",
+                                      git_smart_http: "1",
+                                      uri: "/git/#{project.identifier}/git-upload-pack",
+                                      location: "/git" }
+
+          expect(response).to have_http_status(:ok)
         end
       end
 

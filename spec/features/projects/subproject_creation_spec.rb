@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -72,10 +71,9 @@ RSpec.describe "Subproject creation", :js do
 
     expect_and_dismiss_flash type: :success, message: "Successful creation."
 
-    expect(page).to have_current_path /\/projects\/foo-child\/?/
-
     child = Project.last
-    expect(child.identifier).to eq "foo-child"
+    expect(child.name).to eq "Foo child"
+    expect(page).to have_current_path %r{/projects/#{child.identifier}/?}
     expect(child.parent).to eq parent_project
   end
 end

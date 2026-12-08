@@ -1,23 +1,26 @@
 $blocknote-max-width: 800px
 $blocknote-side-menu-gutter: 48px // Left lane for BlockNote's side menu (drag handle + "+"); BlockNote doesn't expose this, its own default is 54px
+$heading-link-footprint: calc(var(--base-size-8) + var(--base-size-16) + 2 * var(--base-size-2)) // Start margin + 16px icon + padding of `.op-heading-link`
 
 .document-form--long-description
   .ck-content
     min-height: 30vh
 
-// BlockNote 0.51 stamps `.block-note-editor-container` (the className we
-// pass to <BlockNoteView>) onto BOTH its outer `.bn-container` wrapper AND
-// an inner wrapper without `.bn-container`. Without the `.bn-container`
-// requirement, the rules below cascade onto both elements — `gap: 10px`
-// and `flex-direction: column-reverse` get applied at two nesting levels,
-// which shows up as a few-pixel vertical layout jump whenever the side
-// menu / drag handle re-renders during selection.
+// BlockNote's mobile formatting toolbar and its dropdowns portal into `document.body`, where the
+// sticky mobile page header (`--main-menu-toggler-z-index`) would cover them.
+body > .block-note-editor-container
+  position: relative
+  z-index: calc(var(--main-menu-toggler-z-index) + 1)
+
+// BlockNote stamps `.block-note-editor-container` (the className we pass to
+// <BlockNoteView>) onto an inner wrapper as well, hence `.bn-container`.
+// No `gap` here: since 0.55 BlockNote mounts empty siblings next to
+// `.bn-editor` on selection, and a gap turns each into a vertical jump.
 .block-note-editor-container.bn-container
   align-items: center
   position: relative
   display: flex
-  flex-direction: column-reverse
-  gap: 10px
+  flex-direction: column
   height: 100%
   max-width: none
   padding: 0
@@ -53,6 +56,38 @@ $blocknote-side-menu-gutter: 48px // Left lane for BlockNote's side menu (drag h
 
     .bn-collaboration-cursor__base[data-op-label-below][data-op-label-flipped][data-active] .bn-collaboration-cursor__label
       border-radius: 3px 0 3px 3px
+
+    // The link button `HeadingLinkExtension` puts after every heading.
+    [data-content-type="heading"]
+      scroll-margin-top: var(--base-size-16)
+
+      // The button takes no room in the line, so a heading that fills it does not wrap the
+      // icon onto a line of its own; this reserves its room inside the heading instead, where
+      // the document layout's overflow clipping cannot cut it off.
+      .bn-inline-content
+        padding-inline-end: $heading-link-footprint
+
+    .op-heading-link
+      display: inline-flex
+      margin-inline: var(--base-size-8) calc(-1 * #{$heading-link-footprint})
+      padding: var(--base-size-2)
+      border: 0
+      border-radius: var(--borderRadius-medium)
+      background: none
+      color: var(--fgColor-muted)
+      vertical-align: middle
+      cursor: pointer
+
+      &:hover
+        color: var(--fgColor-default)
+
+    // Touch browsers keep :hover on the last tapped element, so there the button stays visible.
+    @media (hover: hover)
+      .op-heading-link[data-state="copy"]
+        opacity: 0
+
+      [data-content-type="heading"]:hover .op-heading-link
+        opacity: 1
   > .bn-default-styles
     font-family: var(--body-font-family)
 

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -48,6 +47,7 @@ RSpec.shared_examples "BaseServices update service" do
                         contract_class:)
   end
   let(:call_attributes) { { some: "hash" } }
+  let(:contract_options) { {} }
   let(:set_attributes_success) do
     true
   end
@@ -68,7 +68,7 @@ RSpec.shared_examples "BaseServices update service" do
       .with(user:,
             model: model_instance,
             contract_class:,
-            contract_options: {})
+            contract_options:)
       .and_return(service)
 
     allow(service)

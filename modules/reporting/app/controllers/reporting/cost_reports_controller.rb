@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -47,6 +46,7 @@ module Reporting
     before_action :find_report, only: %i[show update rename destroy]
     before_action :build_report, only: %i[index create]
     before_action :narrow_values_only, only: %i[index]
+    before_action :validate_report_query, only: %i[index show create update]
     before_action :set_cost_types, except: %i[available_values]
 
     # The rendering widgets reach for these through method_missing on the
@@ -117,19 +117,21 @@ module Reporting
     # Renders the option tags for the available values of a single filter.
     def available_values
       return head :bad_request if params[:filter_name].blank?
+      return head :not_found if requested_filter_class.nil?
 
-      canvas = ActiveSupport::SafeBuffer.new
-      render_widget Widget::Filters::Option, requested_filter, to: canvas
-
-      render html: canvas, layout: !request.xhr?
+      render Widget::Filters::Option.new(requested_filter, project: @project), layout: !request.xhr?
     end
 
     private
 
     def requested_filter
-      filter_class(params[:filter_name]).new.tap do |filter|
+      requested_filter_class.new.tap do |filter|
         filter.values = requested_filter_values if params[:values].present?
       end
+    end
+
+    def requested_filter_class
+      ::CostQuery::Filter.named(params[:filter_name])
     end
 
     def requested_filter_values
@@ -147,6 +149,7 @@ module Reporting
 
     def find_report
       @report = CostReport.visible(current_user).find(params.expect(:id))
+      return render_404 unless @report.visible?(current_user)
 
       if configured_by_params?
         ::CostReports::ParamsToReport.new(params, project: @project, user: current_user).call(@report)
@@ -165,6 +168,10 @@ module Reporting
       @report = ::CostReports::ParamsToReport.new(params, project: @project, user: current_user).call
     end
 
+    def validate_report_query
+      render_400 unless @report.query.valid?
+    end
+
     def render_or_export_report
       respond_to do |format|
         format.html { render_report }
@@ -180,10 +187,12 @@ module Reporting
     end
 
     def render_table
-      self.response_body = render_widget(Widget::Table, @report)
+      render Widget::Table.new(@report), layout: false
     end
 
     def export(format)
+      return refuse_export if @report.filter_errors.any?
+
       job_id = ::CostReports::ScheduleExportService
                  .new(user: current_user)
                  .call(format:,
@@ -193,11 +202,26 @@ module Reporting
                        cost_types: @cost_types)
                  .result
 
-      if request.headers["Accept"]&.include?("application/json")
+      if json_requested?
         render json: { job_id: }
       else
         redirect_to job_status_path(job_id)
       end
+    end
+
+    def refuse_export
+      message = I18n.t("export.invalid_filters", errors: @report.filter_errors.join(" "))
+
+      if json_requested?
+        render json: { message: }, status: :unprocessable_content
+      else
+        flash[:error] = message
+        redirect_back_or_to reports_path
+      end
+    end
+
+    def json_requested?
+      request.headers["Accept"]&.include?("application/json")
     end
 
     def redirect_to_report
@@ -225,10 +249,6 @@ module Reporting
     def load_all
       ::CostQuery::GroupBy.all
       ::CostQuery::Filter.all
-    end
-
-    def filter_class(name)
-      ::CostQuery::Filter.all.detect { |filter| filter.underscore_name == name }
     end
 
     def make_public?

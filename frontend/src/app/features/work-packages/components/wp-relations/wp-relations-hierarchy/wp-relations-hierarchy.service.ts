@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { lastValueFrom } from 'rxjs';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { States } from 'core-app/core/states/states.service';
 import { Injectable, inject } from '@angular/core';
@@ -32,6 +33,16 @@ import { PathHelperService } from 'core-app/core/path-helper/path-helper.service
 import { WorkPackageNotificationService } from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { HalEventsService } from 'core-app/features/hal/services/hal-events.service';
+import { HalResource } from 'core-app/features/hal/resources/hal-resource';
+
+export interface ChangeParentOptions {
+  reportError?:boolean;
+  notify?:boolean;
+  /** Passed on with the association event, so that the sender can recognize its own change. */
+  origin?:unknown;
+  // request a minimal response from the API
+  response?:'minimal';
+}
 
 @Injectable()
 export class WorkPackageRelationsHierarchyService {
@@ -42,8 +53,8 @@ export class WorkPackageRelationsHierarchyService {
   protected apiV3Service = inject(ApiV3Service);
 
 
-  public changeParent(workPackage:WorkPackageResource, parentId:string|null) {
-    const payload:any = {
+  public changeParent(workPackage:WorkPackageResource, parentId:string|null, options:ChangeParentOptions = {}) {
+    const payload:{ lockVersion:number, _links?:{ parent:{ href:string|null } } } = {
       lockVersion: workPackage.lockVersion,
     };
 
@@ -62,24 +73,37 @@ export class WorkPackageRelationsHierarchyService {
     }
 
     return workPackage
-      .changeParent(payload)
+      .changeParent(payload, ...(options.response == 'minimal' ? [{ Prefer: 'return=minimal' }] : []))
       .then((wp:WorkPackageResource) => {
-        this
-          .apiV3Service
-          .work_packages
-          .cache
-          .updateWorkPackage(wp);
-        this.notificationService.showSave(wp);
+        // the minimal response currently doesn't contain anything, so we
+        // skip updating the cache.
+        if (options.response != 'minimal') {
+          void this
+            .apiV3Service
+            .work_packages
+            .cache
+            .updateWorkPackage(wp);
+        }
+        if (options.notify !== false) {
+          // FIXME: No implementation of HalResourceNotificationService#showSave uses its first argument.
+          //        We should just remove it.
+          if (options.response == 'minimal') {
+            this.notificationService.showSave({} as WorkPackageResource);
+          } else {
+            this.notificationService.showSave(wp);
+           }
+        }
         this.halEvents.push(workPackage, {
           eventType: 'association',
           relatedWorkPackage: parentId,
           relationType: 'parent',
+          origin: options.origin,
         });
 
         return wp;
       })
-      .catch((error) => {
-        this.notificationService.handleRawError(error, workPackage);
+      .catch((error:unknown) => {
+        if (options.reportError !== false) this.notificationService.handleRawError(error, workPackage);
         return Promise.reject(error);
       });
   }
@@ -89,12 +113,11 @@ export class WorkPackageRelationsHierarchyService {
   }
 
   public addExistingChildWp(workPackage:WorkPackageResource, childWpId:string):Promise<WorkPackageResource> {
-    return this
+    return lastValueFrom(this
       .apiV3Service
       .work_packages
       .id(childWpId)
-      .get()
-      .toPromise()
+      .get(), { defaultValue: undefined })
       .then((wpToBecomeChild:WorkPackageResource|undefined) => this.changeParent(wpToBecomeChild!, workPackage.id)
         .then((wp) => {
           // Reload work package
@@ -126,13 +149,17 @@ export class WorkPackageRelationsHierarchyService {
         lockVersion: childWorkPackage.lockVersion,
       }).then((wp) => {
         if (parentWorkPackage) {
-          this
+          void this
             .apiV3Service
             .work_packages
             .id(parentWorkPackage)
             .refresh()
-            .then((wp) => {
-              this.halEvents.push(wp, {
+            .then((parent) => {
+              if (!parent) {
+                return;
+              }
+
+              this.halEvents.push(parent, {
                 eventType: 'association',
                 relatedWorkPackage: null,
                 relationType: 'child',

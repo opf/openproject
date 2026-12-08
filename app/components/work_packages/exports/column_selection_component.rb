@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
 #
@@ -22,25 +22,25 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 module WorkPackages
   module Exports
     class ColumnSelectionComponent < ApplicationComponent
       include WorkPackagesHelper
 
-      attr_reader :export_settings, :query, :id, :caption, :label
+      attr_reader :export_settings, :query, :id, :caption, :label, :max_columns
 
       def initialize(
         export_settings, id, caption,
         label = I18n.t(:"queries.configure_view.columns.input_label"),
         required: true,
         excluded_columns: [],
-        allow_relation_columns: false
+        allow_relation_columns: false,
+        max_columns: nil
       )
         super()
 
@@ -52,10 +52,11 @@ module WorkPackages
         @required = required
         @excluded_columns = excluded_columns.map(&:to_s)
         @allow_relation_columns = allow_relation_columns
+        @max_columns = max_columns
       end
 
       def available_columns
-        @available_columns = query
+        @available_columns ||= query
                                .displayable_columns
                                .reject { |column| excluded_column?(column) }
                                .sort_by(&:caption)
@@ -67,8 +68,11 @@ module WorkPackages
       end
 
       def selected_columns
-        return columns_from_saved_export_settings if export_settings.settings.key?(:columns)
+        columns = export_settings.settings.key?(:columns) ? columns_from_saved_export_settings : default_columns
+        max_columns ? columns.first(max_columns) : columns
+      end
 
+      def default_columns
         query
           .columns
           .reject { |column| excluded_column?(column) }

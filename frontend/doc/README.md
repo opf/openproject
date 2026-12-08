@@ -6,7 +6,7 @@ The OpenProject frontend is located at `frontend/src` and uses the Angular CLI (
 
 - `src/app/` — the legacy Angular application. New work does not go here.
 - `src/common/` — framework-agnostic modules, reachable through the `core-common` alias and importable from both Angular and Stimulus. Code belongs here when it depends on neither framework and both sides need it; a helper only Stimulus controllers use belongs in `src/stimulus/helpers/` instead.
-- `src/stimulus/` — Stimulus controllers, the current approach for new behaviour.
+- `src/stimulus/` — Stimulus controllers, the current approach for new behavior.
 - `src/turbo/` — Turbo integration: stream actions, custom elements and helpers.
 
 ## Angular frontend
@@ -25,6 +25,10 @@ To learn more about how this behavior works in detail, see the asset helper at `
 Production builds are triggered either through the `rake assets:precompile` rake task, which compiles
 the frontend along with the rest of the assets, or by running `npm run build` manually. That script
 builds with `--configuration production`, which enables ahead-of-time compilation.
+
+## Service worker
+
+The service worker is not part of the frontend build. It is its own package with its own build; see [packages/service-worker](../../packages/service-worker/README.md).
 
 ## Tests
 

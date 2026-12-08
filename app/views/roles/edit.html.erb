@@ -20,8 +20,7 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
-along with this program; if not, write to the Free Software
-Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See COPYRIGHT and LICENSE files for more details.
 
@@ -44,7 +43,7 @@ See COPYRIGHT and LICENSE files for more details.
 <% if @role.is_a?(ProjectRole) && Setting.new_project_user_role_id.to_i == @role.id %>
   <%= render(Primer::Alpha::Banner.new(scheme: :warning, icon: :alert, mb: 3)) do %>
     <p><%= t("roles.edit.default_for_new_projects_warning") %></p>
-    <ul>
+    <ul class="pl-4">
       <% ProjectRole::PERMISSIONS_FOR_PROJECT_CREATOR.each do |permission| %>
         <li><%= t("permission_#{permission}") %></li>
       <% end %>

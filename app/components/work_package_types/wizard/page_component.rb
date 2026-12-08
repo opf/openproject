@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -34,12 +33,14 @@ module WorkPackageTypes
       include OpPrimer::ComponentHelpers
       include WorkPackageTypes::VariantRoutes
 
-      def initialize(type:, current_step:, variant: nil, back_url: nil, started_form_configuration_id: nil)
+      def initialize(type:, current_step:, variant: nil, back_url: nil, started_form_configuration_id: nil,
+                     started_workflow_id: nil)
         super(type)
 
         @current_step = current_step
         @back_url = back_url
         @started_form_configuration_id = started_form_configuration_id
+        @started_workflow_id = started_workflow_id
         # Creating a type hands in the type itself, or nothing at all. Settle what the wizard is
         # editing once here, so nothing below has to ask what it was given.
         @variant = variant.is_a?(TypeVariant) ? variant : type.default_variant
@@ -74,14 +75,22 @@ module WorkPackageTypes
         variant_settings_path(nil, type.default_variant)
       end
 
-      def step_title = Steps.title(current_step)
+      def step_title
+        return I18n.t("types.creation_wizard.start.#{adding_variant? ? 'variant' : 'type'}.heading") if current_step == :start
+
+        Steps.title(current_step)
+      end
 
       def step_url
         variant_creation_wizard_path(helpers.variant_scope_project, variant, step: current_step, **carried_params)
       end
 
       def carried_params
-        { back_url:, started_form_configuration_id: @started_form_configuration_id }.compact
+        {
+          back_url:,
+          started_form_configuration_id: @started_form_configuration_id,
+          started_workflow_id: @started_workflow_id
+        }.compact
       end
 
       def step_form_url
@@ -155,7 +164,7 @@ module WorkPackageTypes
         when :project_attributes
           ProjectAttributesStepComponent.new(variant:)
         when :projects
-          WorkPackageTypes::ProjectsComponent.new(type, variant:, projects: Project.all)
+          ProjectsStepComponent.new(variant:, reload_url: step_url)
         when :pdf
           PdfStepComponent.new(variant:)
         else

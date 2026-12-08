@@ -32,8 +32,8 @@ import {
   TriggerActionsEntryComponent,
 } from 'core-app/shared/components/time_entries/edit/trigger-actions-entry.component';
 import { TimeEntryTimerService } from 'core-app/shared/components/time_entries/services/time-entry-timer.service';
+import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
 import { CommonModule } from '@angular/common';
-import { TimerAccountMenuComponent } from 'core-app/shared/components/time_entries/timer/timer-account-menu.component';
 import {
   StopExistingTimerModalComponent,
 } from 'core-app/shared/components/time_entries/timer/stop-existing-timer-modal.component';
@@ -44,10 +44,10 @@ import {
     CommonModule,
     OpSharedModule,
     OpenprojectModalModule,
+    OpTooltipDirective,
   ],
   declarations: [
     TriggerActionsEntryComponent,
-    TimerAccountMenuComponent,
     StopExistingTimerModalComponent,
   ],
   providers: [

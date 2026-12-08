@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -68,6 +67,56 @@ RSpec.describe Import::JiraRevertImportJob do
     it "deletes the referenced project" do
       expect { job.send(:delete_projects) }.to change(Project, :count).by(-1)
       expect(Project).not_to exist(project.id)
+    end
+
+    it "deletes the sprints of the project and unassigns them elsewhere" do
+      sprint = create(:sprint, project:)
+      create(:sprint_goal, sprint:, project:)
+      outside_work_package = create(:work_package, sprint:)
+
+      expect { job.send(:delete_projects) }.to change(Sprint, :count).by(-1).and change(SprintGoal, :count).by(-1)
+      expect(outside_work_package.reload.sprint).to be_nil
+    end
+
+    context "when another import reuses a sprint of the project" do
+      let(:other_import) { create(:jira_import, jira:, author:) }
+      let(:other_project) { create(:project) }
+      let(:sprint) { create(:sprint, project:) }
+      let!(:other_work_package) { create(:work_package, project: other_project, sprint:) }
+
+      before do
+        create(:work_package, project:, sprint:)
+        reference_for(sprint, "Sprint")
+        reference_for(sprint, "Sprint", uses_existing: true, import: other_import)
+      end
+
+      it "moves the sprint to the project still using it" do
+        expect { job.send(:delete_projects) }.not_to change(Sprint, :count)
+        expect(sprint.reload.project).to eq(other_project)
+        expect(other_work_package.reload.sprint).to eq(sprint)
+      end
+
+      context "when the sprint and a sprint of the other project are active" do
+        let(:sprint) do
+          create(:sprint, :active, project: other_project)
+          create(:sprint, :active, project:)
+        end
+
+        it "allows multiple active sprints in the other project" do
+          job.send(:delete_projects)
+
+          expect(sprint.reload.project).to eq(other_project)
+          expect(other_project.reload.allow_multiple_active_sprints?).to be(true)
+        end
+      end
+
+      context "when no work package outside the reverted projects is left in it" do
+        let!(:other_work_package) { nil }
+
+        it "deletes the sprint" do
+          expect { job.send(:delete_projects) }.to change(Sprint, :count).by(-1)
+        end
+      end
     end
 
     context "when the project is already gone" do
@@ -155,6 +204,18 @@ RSpec.describe Import::JiraRevertImportJob do
         job.send(:delete_types_statuses_and_issue_priorities)
 
         expect(Type).to exist(pre_existing_type.id)
+      end
+    end
+
+    context "when they are still used by a work package outside the import" do
+      before { create(:work_package, type:, status:, priority:) }
+
+      it "keeps them" do
+        job.send(:delete_types_statuses_and_issue_priorities)
+
+        expect(Type).to exist(type.id)
+        expect(Status).to exist(status.id)
+        expect(IssuePriority).to exist(priority.id)
       end
     end
   end
@@ -259,6 +320,47 @@ RSpec.describe Import::JiraRevertImportJob do
     end
   end
 
+  describe "#delete_labels" do
+    let(:label) { create(:label) }
+    let!(:reference) { reference_for(label, "Label") }
+
+    it "deletes the referenced label" do
+      expect { job.send(:delete_labels) }.to change(Label, :count).by(-1)
+    end
+
+    context "when the label is already gone" do
+      before { label.destroy }
+
+      it "skips the dangling reference" do
+        expect { job.send(:delete_labels) }.not_to raise_error
+      end
+    end
+
+    context "when the label existed before the import" do
+      let(:pre_existing_label) { create(:label) }
+
+      before { reference_for(pre_existing_label, "Label", uses_existing: true) }
+
+      it "keeps it" do
+        job.send(:delete_labels)
+
+        expect(Label).to exist(pre_existing_label.id)
+      end
+    end
+
+    context "when the label is still attached to a work package outside the import" do
+      let(:work_package) { create(:work_package) }
+
+      before { create(:labeling, label:, labelable: work_package) }
+
+      it "keeps it" do
+        job.send(:delete_labels)
+
+        expect(Label).to exist(label.id)
+      end
+    end
+  end
+
   describe "#delete_references" do
     let(:other_import) { create(:jira_import, jira:, author:) }
 
@@ -305,52 +407,159 @@ RSpec.describe Import::JiraRevertImportJob do
 
       expect(jira_import.get_job_cursor(job)).to eq("delete_references")
     end
+  end
 
-    context "when a step fails" do
-      let!(:reference) { reference_for(create(:project), "Project") }
+  context "when a revert step fails" do
+    let!(:reference) { reference_for(create(:project), "Project") }
+
+    before do
+      transition_to_reverting
+      service = instance_double(Projects::DeleteService,
+                                call: ServiceResult.failure(message: "Something went wrong"))
+      allow(Projects::DeleteService).to receive(:new).and_return(service)
+
+      described_class.perform_now(jira_import.id)
+    end
+
+    it "transitions the import to revert_error, recording the failing step" do
+      expect(jira_import.reload.current_state).to eq("revert_error")
+      expect(jira_import.last_transition.metadata)
+        .to include("error" => "Something went wrong", "revert_step" => "delete_projects")
+    end
+
+    it "stops before the remaining steps" do
+      expect(Import::JiraOpenProjectReference).to exist(reference.id)
+    end
+
+    it "does not record a job cursor" do
+      expect(jira_import.get_job_cursor(job)).to be_nil
+    end
+  end
+
+  context "when the revert's cursor cannot be read" do
+    before do
+      transition_to_reverting
+      allow(Import::JiraImport).to receive(:find).and_return(jira_import)
+      allow(jira_import).to receive(:get_job_cursor).and_raise("Cursor unreadable")
+
+      described_class.perform_now(jira_import.id)
+    end
+
+    it "transitions the import to revert_error without a failing step" do
+      expect(jira_import.reload.current_state).to eq("revert_error")
+      expect(jira_import.last_transition.metadata).to include("error" => "Cursor unreadable")
+      expect(jira_import.last_transition.metadata).not_to have_key("revert_step")
+    end
+  end
+
+  describe "#perform" do
+    let(:project) { create(:project, no_types: true) }
+
+    before { transition_to_reverting }
+
+    context "with type variants" do
+      let(:type) { create(:type) }
+      let(:form_configuration) { create(:form_configuration) }
+      let(:workflow) { create(:named_workflow) }
+      let(:variant) { create(:project_owned_type_variant, type:, project:, form_configuration:, workflow:) }
+
+      subject(:perform) { described_class.perform_now(jira_import.id) }
 
       before do
-        service = instance_double(Projects::DeleteService,
-                                  call: ServiceResult.failure(message: "Something went wrong"))
-        allow(Projects::DeleteService).to receive(:new).and_return(service)
+        create(:project_type, project:, type:, variant:)
+
+        reference_for(project, "Project")
+        reference_for(variant, "TypeVariant")
       end
 
-      it "transitions the import to revert_error, recording the failing step" do
-        catch(:abort) { job.each_iteration(:delete_projects, jira_import.id) }
-
-        expect(jira_import.reload.current_state).to eq("revert_error")
-        expect(jira_import.last_transition.metadata)
-          .to include("error" => "Something went wrong", "revert_step" => "delete_projects")
-      end
-
-      it "aborts the iteration" do
-        aborted = catch(:abort) do
-          job.each_iteration(:delete_projects, jira_import.id)
-          :not_aborted
+      context "when the import created a form and workflow" do
+        before do
+          reference_for(form_configuration, "FormConfiguration")
+          reference_for(workflow, "Workflow")
         end
 
-        expect(aborted).not_to eq(:not_aborted)
+        it "deletes the variant with its form and workflow" do
+          expect { perform }
+            .to change(Project, :count).by(-1)
+            .and change(TypeVariant, :count).by(-1)
+            .and change(FormConfiguration, :count).by(-1)
+            .and change(Workflow, :count).by(-1)
+          expect(jira_import.reload.current_state).to eq("reverted")
+          expect(TypeVariant).not_to exist(variant.id)
+          expect(FormConfiguration).not_to exist(form_configuration.id)
+          expect(Workflow).not_to exist(workflow.id)
+        end
+
+        context "when form and workflow are used elsewhere" do
+          before { create(:project_owned_type_variant, type:, form_configuration:, workflow:) }
+
+          it "keeps the form and workflow" do
+            expect { perform }
+              .to change(Project, :count).by(-1)
+              .and change(TypeVariant, :count).by(-1)
+              .and not_change(FormConfiguration, :count)
+              .and not_change(Workflow, :count)
+            expect(jira_import.reload.current_state).to eq("reverted")
+            expect(TypeVariant).not_to exist(variant.id)
+            expect(FormConfiguration).to exist(form_configuration.id)
+            expect(Workflow).to exist(workflow.id)
+          end
+        end
       end
 
-      it "does not record a job cursor" do
-        catch(:abort) { job.each_iteration(:delete_projects, jira_import.id) }
+      context "when form and workflow are already gone" do
+        before do
+          reference_for(form_configuration, "FormConfiguration")
+          reference_for(workflow, "Workflow")
+          default_variant = type.default_variant
+          variant.update!(form_configuration: default_variant.form_configuration, workflow: default_variant.workflow)
+          form_configuration.reload.destroy!
+          workflow.reload.destroy!
+        end
 
-        expect(jira_import.get_job_cursor(job)).to be_nil
+        it "skips them for the revert" do
+          expect { perform }
+            .to change(Project, :count).by(-1)
+            .and change(TypeVariant, :count).by(-1)
+            .and not_change(FormConfiguration, :count)
+            .and not_change(Workflow, :count)
+          expect(jira_import.reload.current_state).to eq("reverted")
+          expect(TypeVariant).not_to exist(variant.id)
+        end
+      end
+
+      context "when the import used an existing form and workflow" do
+        before do
+          reference_for(form_configuration, "FormConfiguration", uses_existing: true)
+          reference_for(workflow, "Workflow", uses_existing: true)
+        end
+
+        it "keeps the form and workflow" do
+          expect { perform }
+            .to change(Project, :count).by(-1)
+            .and change(TypeVariant, :count).by(-1)
+            .and not_change(FormConfiguration, :count)
+            .and not_change(Workflow, :count)
+          expect(jira_import.reload.current_state).to eq("reverted")
+          expect(TypeVariant).not_to exist(variant.id)
+          expect(FormConfiguration).to exist(form_configuration.id)
+          expect(Workflow).to exist(workflow.id)
+        end
       end
     end
   end
 
   describe "#progress" do
     it "is 0 while no step has been completed" do
-      expect(job.progress).to eq({ current: 0, percentage: 0, total: 8 })
+      expect(job.progress).to eq({ current: 0, percentage: 0, total: 10 })
     end
 
     it "grows with every completed step" do
       jira_import.set_job_cursor(job, :delete_projects)
-      expect(job.progress).to eq({ current: 1, percentage: 12.5, total: 8 })
+      expect(job.progress).to eq({ current: 1, percentage: 10, total: 10 })
 
       jira_import.set_job_cursor(job, :delete_jira_objects)
-      expect(job.progress).to eq({ current: 8, percentage: 100, total: 8 })
+      expect(job.progress).to eq({ current: 10, percentage: 100, total: 10 })
     end
   end
 
@@ -362,11 +571,11 @@ RSpec.describe Import::JiraRevertImportJob do
     end
 
     it "resumes after the last completed step" do
-      jira_import.set_job_cursor(job, :delete_projects)
+      jira_import.set_job_cursor(job, :delete_type_variant_configurations)
 
       enumerator = job.build_enumerator(jira_import.id, cursor: nil)
 
-      expect(enumerator.next).to eq([:delete_types_statuses_and_issue_priorities, 1])
+      expect(enumerator.next).to eq([:delete_types_statuses_and_issue_priorities, 2])
     end
   end
 end

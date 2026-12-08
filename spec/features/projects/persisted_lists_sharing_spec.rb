@@ -22,11 +22,11 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
+
 require "spec_helper"
 
 RSpec.describe "Project list sharing",
@@ -56,8 +56,7 @@ RSpec.describe "Project list sharing",
   shared_let(:project_role) { create(:project_role, permissions: %i[view_work_packages edit_work_packages]) }
   shared_let(:project_where_both_are_members) do
     create(:project,
-           name: "Shared project",
-           identifier: "shared-project") do |project|
+           name: "Shared project") do |project|
       create(:member, project:, user: sharer, roles: [project_role])
       create(:member, project:, user: shared_user, roles: [project_role])
       create(:member, project:, user: wildcard_user, roles: [project_role])
@@ -273,7 +272,10 @@ RSpec.describe "Project list sharing",
             projects_index_page.open_share_dialog
 
             share_dialog.expect_open
-            share_dialog.toggle_public
+            wait_for_turbo_stream(wait: 10) do
+              share_dialog.toggle_public
+            end
+            share_dialog.expect_toggle_public_on
             share_dialog.close
           end
 
@@ -316,7 +318,10 @@ RSpec.describe "Project list sharing",
             projects_index_page.open_share_dialog
 
             share_dialog.expect_open
-            share_dialog.toggle_public
+            wait_for_turbo_stream(wait: 10) do
+              share_dialog.toggle_public
+            end
+            share_dialog.expect_toggle_public_on
             share_dialog.invite_user!(shared_user, "Edit")
             share_dialog.close
           end
@@ -357,7 +362,7 @@ RSpec.describe "Project list sharing",
           visit projects_path(query_id: invalid_list.id)
 
           # The page should load and show the list
-          expect(page).to have_content("Invalid shared list")
+          expect(page).to have_text("Invalid shared list")
 
           # Open the share dialog
           projects_index_page.open_share_dialog

@@ -27,33 +27,43 @@
 
 import { BlockNoteSchema } from "@blocknote/core";
 import { ServerBlockNoteEditor } from "@blocknote/server-util";
+import { getDocument } from "@blocknote/server-util/dom";
 import type { beforeHandleMessagePayload, onAuthenticatePayload, onLoadDocumentPayload, onStoreDocumentPayload, onTokenSyncPayload } from "@hocuspocus/server";
 import { Extension } from "@hocuspocus/server";
 import {
   openProjectWorkPackageStaticBlockSpec,
   openProjectWorkPackageStaticInlineSpec,
-} from "op-blocknote-extensions/server";
+  openProjectWorkPackageAttributeStaticInlineSpec,
+  openProjectWorkPackageAttributeStaticBlockSpec,
+} from "@openproject/blocknote-extensions/server";
 import * as Y from "yjs";
 import { TokenExpired, TokenExpiryMissing, unauthorized } from "../closeEvents";
+import { mathBlockStaticSpec, mathInlineStaticSpec } from "../mathSpecs";
 import { decryptAndValidateToken } from "../services/tokenValidationService";
 import type { ApiResponseDocument } from "../types";
 import { fetchResource } from "../services/resourceService";
+import { createLogger } from "../logger";
 
 export const editorSchema = BlockNoteSchema.create().extend({
   blockSpecs: {
     openProjectWorkPackageBlock: openProjectWorkPackageStaticBlockSpec(),
+    openProjectWorkPackageAttributeBlock: openProjectWorkPackageAttributeStaticBlockSpec(),
+    mathBlock: mathBlockStaticSpec(),
   },
   inlineContentSpecs: {
     openProjectWorkPackageInline: openProjectWorkPackageStaticInlineSpec,
+    openProjectWorkPackageAttributeInline: openProjectWorkPackageAttributeStaticInlineSpec,
+    math: mathInlineStaticSpec,
   },
 });
 
-function printLog(message:string) {
-  console.log(`[${new Date().toISOString()}] ${message}`);
-}
+const authLogger = createLogger("Auth");
+const documentLogger = createLogger("Document");
+
+const serverDocument = getDocument();
 
 export function createEditor() {
-  return ServerBlockNoteEditor.create({ schema: editorSchema });
+  return ServerBlockNoteEditor.create({ schema: editorSchema }, serverDocument);
 }
 
 export class OpenProjectApi implements Extension {
@@ -61,6 +71,16 @@ export class OpenProjectApi implements Extension {
    * Authenticate the user by validating the token and document access
    */
   async onAuthenticate(data: onAuthenticatePayload) {
+    try {
+      await this.authenticate(data);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "Authentication failed";
+      authLogger.error(`Authentication failed for ${data.documentName}: ${reason}`);
+      throw error;
+    }
+  }
+
+  private async authenticate(data: onAuthenticatePayload) {
     const { token, documentName } = data;
     const resourceUrl = documentName;
 
@@ -95,12 +115,12 @@ export class OpenProjectApi implements Extension {
     const { tokenExpiresAt } = data.context;
 
     if (!tokenExpiresAt) {
-      printLog("[beforeHandleMessage] Missing tokenExpiresAt, closing connection");
+      authLogger.warn("Missing tokenExpiresAt, closing connection");
       throw TokenExpiryMissing;
     }
 
     if (tokenExpiresAt <= new Date()) {
-      printLog("[beforeHandleMessage] Token expired, closing connection");
+      authLogger.warn("Token expired, closing connection");
       throw TokenExpired;
     }
   }
@@ -113,7 +133,6 @@ export class OpenProjectApi implements Extension {
     const response = await fetchResource(resourceUrl, data.context.token);
 
     if (response.status != 200) {
-      console.warn(`Error fetching document (${response.status}: ${response.statusText})`);
       return;
     }
 
@@ -133,11 +152,11 @@ export class OpenProjectApi implements Extension {
     const { resourceUrl, readonly } = data.lastContext;
 
     if (!resourceUrl) {
-      console.warn("Missing parameters in context. Skipping store.");
+      documentLogger.warn("Missing parameters in context. Skipping store.");
       return;
     }
     if (readonly) {
-      console.warn("Readonly user cannot make requests to store the document");
+      documentLogger.warn(`Readonly user cannot store ${resourceUrl}`);
       return;
     }
 
@@ -160,7 +179,6 @@ export class OpenProjectApi implements Extension {
     });
 
     if (response.status != 200) {
-      console.warn(`Error storing document (${response.status}: ${response.statusText})`);
       return;
     }
 
@@ -201,11 +219,11 @@ export class OpenProjectApi implements Extension {
         connection.context.readonly = isReadOnly;
       }
 
-      printLog(`[onTokenSync] Resource: ${resourceUrl} Readonly: ${result.readonly}`);
+      authLogger.log(`Token synced for ${resourceUrl} readonly=${result.readonly}`);
     } catch (error) {
       // Explicitly close connection on validation failure
       const reason = error instanceof Error ? error.message : "Token sync failed";
-      printLog(`[onTokenSync] Error: ${reason}`);
+      authLogger.error(`Token sync failed: ${reason}`);
       connection.close(unauthorized(reason));
     }
   }

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -32,12 +31,8 @@ module OpenProject::TextFormatting::Formats
   module Plain
     class Formatter < OpenProject::TextFormatting::Formats::BaseFormatter
       def to_html(text)
-        # OG: We use simple_format here, which calls sanitize under the hood. This is a valid use-case of html_safe.
-        pipeline.to_html(text, context).html_safe
-      end
-
-      def to_document(text)
-        pipeline.to_document text, context
+        # PlainFilter sanitizes via simple_format, so marking the result safe is valid.
+        render(text).to_s.html_safe # rubocop:disable Rails/OutputSafety
       end
 
       def filters

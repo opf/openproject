@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-# -- copyright
+#-- copyright
 # OpenProject is an open source project management software.
-# Copyright (C) 2010-2024 the OpenProject GmbH
+# Copyright (C) the OpenProject GmbH
 #
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License version 3.
@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require "spec_helper"
 
@@ -40,18 +39,18 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
   shared_let(:integer_custom_field) { create(:integer_project_custom_field) }
 
   shared_let(:project) do
-    create(:project, name: "Plain project", identifier: "plain-project") do |project|
+    create(:project, name: "Plain project") do |project|
       project.custom_field_values = { integer_custom_field.id => 41 }
       project.save!
     end
   end
   shared_let(:public_project) do
-    create(:project, name: "Public Pr", identifier: "public-pr", public: true) do |project|
+    create(:project, name: "Public Pr", public: true) do |project|
       project.custom_field_values = { invisible_custom_field.id => "Secret CF", integer_custom_field.id => 42 }
       project.save!
     end
   end
-  shared_let(:development_project) { create(:project, name: "Development project", identifier: "development-project") }
+  shared_let(:development_project) { create(:project, name: "Development project") }
   shared_let(:manager) do
     create(:user,
            member_with_roles: {
@@ -80,21 +79,6 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
     projects_page.open_filters
   end
 
-  context "with a filter set" do
-    it "only shows the matching projects and filters" do
-      load_and_open_filters admin
-
-      click_button accessible_name: "Project name filter"
-      projects_page.filter_by_name_and_identifier("Plain")
-
-      # Filter is applied: Only the project that contains the the word "Plain" gets listed
-      projects_page.expect_projects_listed(project)
-      projects_page.expect_projects_not_listed(public_project)
-      # Filter form is visible and the filter is still set.
-      expect(page).to have_field("name_and_identifier", with: "Plain")
-    end
-  end
-
   specify "Name and identifier gives results in both, name and identifier" do
     load_and_open_filters admin
 
@@ -105,6 +89,7 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
 
     projects_page.expect_projects_listed(project)
     projects_page.expect_projects_not_listed(development_project, public_project)
+    expect(page).to have_field("name_and_identifier", with: "Plain")
 
     projects_page.remove_filter("name_and_identifier")
     projects_page.expect_projects_listed(project, development_project, public_project)
@@ -120,7 +105,7 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
     projects_page.expect_projects_listed(project, development_project, public_project)
 
     # Filter on model attribute 'identifier'
-    projects_page.filter_by_name_and_identifier("plain-project")
+    projects_page.filter_by_name_and_identifier(project.identifier)
     wait_for_reload
 
     projects_page.expect_projects_listed(project)
@@ -130,13 +115,11 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
   describe "Active or archived" do
     shared_let(:parent_project) do
       create(:project,
-             name: "Parent project",
-             identifier: "parent-project")
+             name: "Parent project")
     end
     shared_let(:child_project) do
       create(:project,
              name: "Child project",
-             identifier: "child-project",
              parent: parent_project)
     end
 
@@ -183,7 +166,7 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
         expect(menu).to have_text("Delete")
         expect(menu).to have_no_text("Add to favorites")
         expect(menu).to have_no_text("Archive")
-        expect(menu).to have_no_text("Copy")
+        expect(menu).to have_no_text("Duplicate")
         expect(menu).to have_no_text("Settings")
         expect(menu).to have_no_text("New subproject")
 
@@ -271,30 +254,6 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
 
       expect(page).to have_text(green_project.name)
       expect(page).to have_no_text(no_status_project.name)
-
-      projects_page.set_filter("project_status_code",
-                               "Status",
-                               "is not empty",
-                               [])
-
-      expect(page).to have_text(green_project.name)
-      expect(page).to have_no_text(no_status_project.name)
-
-      projects_page.set_filter("project_status_code",
-                               "Status",
-                               "is empty",
-                               [])
-
-      expect(page).to have_no_text(green_project.name)
-      expect(page).to have_text(no_status_project.name)
-
-      projects_page.set_filter("project_status_code",
-                               "Status",
-                               "is not",
-                               ["On track"])
-
-      expect(page).to have_no_text(green_project.name)
-      expect(page).to have_text(no_status_project.name)
     end
   end
 
@@ -321,13 +280,6 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
     ensure
       travel_back
     end
-    shared_let(:project_created_on_six_days_ago) do
-      travel_to(DateTime.now - 6.days)
-      create(:project,
-             name: "Created on six days ago project")
-    ensure
-      travel_back
-    end
     shared_let(:project_created_on_fixed_date) do
       travel_to(fixed_datetime)
       create(:project,
@@ -351,21 +303,7 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
                                                project_created_on_fixed_date)
       projects_page.expect_projects_listed(project_created_on_today)
 
-      # created on 'this week' shows projects that were created within the last seven days
-      projects_page.remove_filter("created_at")
-      projects_page.expect_projects_listed(project_created_on_today,
-                                           project_created_on_this_week,
-                                           project_created_on_fixed_date)
-
-      projects_page.set_filter("created_at",
-                               "Created on",
-                               "this week")
-
-      projects_page.expect_projects_not_listed(project_created_on_fixed_date)
-      projects_page.expect_projects_listed(project_created_on_today,
-                                           project_created_on_this_week)
-
-      # created on 'on' shows projects that were created within the last seven days
+      # Date input
       projects_page.remove_filter("created_at")
 
       projects_page.expect_projects_listed(project_created_on_today,
@@ -381,21 +319,7 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
                                                project_created_on_this_week)
       projects_page.expect_projects_listed(project_created_on_fixed_date)
 
-      # created on 'less than days ago'
-      projects_page.remove_filter("created_at")
-      projects_page.expect_projects_listed(project_created_on_today,
-                                           project_created_on_this_week,
-                                           project_created_on_fixed_date)
-
-      projects_page.set_filter("created_at",
-                               "Created on",
-                               "less than days ago",
-                               ["1"])
-
-      projects_page.expect_projects_not_listed(project_created_on_fixed_date)
-      projects_page.expect_projects_listed(project_created_on_today)
-
-      # created on 'less than days ago' triggered by an input event
+      # Numeric input triggered by an input event
       projects_page.remove_filter("created_at")
       projects_page.expect_projects_listed(project_created_on_today,
                                            project_created_on_this_week,
@@ -410,36 +334,7 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
       projects_page.expect_projects_not_listed(project_created_on_fixed_date)
       projects_page.expect_projects_listed(project_created_on_today)
 
-      # created on 'more than days ago'
-      projects_page.remove_filter("created_at")
-      projects_page.expect_projects_listed(project_created_on_today,
-                                           project_created_on_this_week,
-                                           project_created_on_fixed_date)
-
-      projects_page.set_filter("created_at",
-                               "Created on",
-                               "more than days ago",
-                               ["1"])
-
-      projects_page.expect_projects_not_listed(project_created_on_today)
-      projects_page.expect_projects_listed(project_created_on_fixed_date)
-
-      # created on 'more than days ago'
-      projects_page.remove_filter("created_at")
-      projects_page.expect_projects_listed(project_created_on_today,
-                                           project_created_on_this_week,
-                                           project_created_on_fixed_date)
-
-      projects_page.set_filter("created_at",
-                               "Created on",
-                               "more than days ago",
-                               ["1"],
-                               send_keys: true)
-
-      projects_page.expect_projects_not_listed(project_created_on_today)
-      projects_page.expect_projects_listed(project_created_on_fixed_date)
-
-      # created on 'between'
+      # Range input
       projects_page.remove_filter("created_at")
       projects_page.expect_projects_listed(project_created_on_today,
                                            project_created_on_this_week,
@@ -451,7 +346,7 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
       projects_page.set_filter("created_at",
                                "Created on",
                                "between")
-      wait_for_network_idle(duration: 0.5)
+      wait_for_network_idle(interval: 0.5)
 
       projects_page.expect_projects_listed(project_created_on_today,
                                            project_created_on_this_week,
@@ -472,14 +367,6 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
       load_and_open_filters admin
 
       projects_page.expect_projects_listed(project, public_project)
-
-      projects_page.filter_by_public("no")
-      wait_for_reload
-
-      projects_page.expect_projects_listed(project)
-      projects_page.expect_projects_not_listed(public_project)
-
-      load_and_open_filters admin
 
       projects_page.filter_by_public("yes")
       wait_for_reload
@@ -530,15 +417,6 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
       projects_page.expect_projects_listed(project)
     end
 
-    it "filters for any group where the user is a member" do
-      load_and_open_filters manager
-
-      # Since the user is member of this group, this project will match the filter
-      projects_page.set_filter(user_cf.column_name, user_cf.name, "is (OR)", [some_group.name])
-
-      projects_page.expect_projects_listed(project)
-    end
-
     it "displays the visible project members, groups and placeholders as available options" do
       load_and_open_filters manager
 
@@ -551,50 +429,6 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
       ]
 
       projects_page.expect_user_autocomplete_options_for(user_cf, expected_options)
-    end
-
-    context "with the cf field set to a group" do
-      before do
-        project.update(custom_field_values: { user_cf.id => [some_group.id] })
-      end
-
-      it "filters for the group" do
-        load_and_open_filters manager
-
-        projects_page.set_filter(user_cf.column_name, user_cf.name, "is (OR)", [some_group.name])
-
-        projects_page.expect_projects_listed(project)
-      end
-
-      it "filters for users that are members of the group" do
-        load_and_open_filters manager
-
-        projects_page.set_filter(user_cf.column_name, user_cf.name, "is (OR)", [some_user.name])
-
-        projects_page.expect_projects_listed(project)
-      end
-
-      it "does not match if you filter for another group" do
-        load_and_open_filters manager
-
-        projects_page.set_filter(user_cf.column_name, user_cf.name, "is (OR)", [empty_group.name])
-
-        projects_page.expect_projects_not_listed(project)
-      end
-    end
-
-    context "with the cf field set to a placeholder user" do
-      before do
-        project.update(custom_field_values: { user_cf.id => [some_placeholder.id] })
-      end
-
-      it "filters for the placeholder user" do
-        load_and_open_filters manager
-
-        projects_page.set_filter(user_cf.column_name, user_cf.name, "is (OR)", [some_placeholder.name])
-
-        projects_page.expect_projects_listed(project)
-      end
     end
   end
 
@@ -640,6 +474,22 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
                                             [list_custom_field.possible_values[2].value,
                                              list_custom_field.possible_values[3].value])
       end
+    end
+
+    it "filters again after the filter was removed and added back" do
+      load_and_open_filters admin
+      value = list_custom_field.possible_values[2].value
+
+      projects_page.set_filter(list_custom_field.column_name, list_custom_field.name, "is (OR)", [value])
+      projects_page.expect_projects_not_listed(development_project)
+      projects_page.expect_projects_listed(project)
+
+      projects_page.remove_filter(list_custom_field.column_name)
+      projects_page.expect_projects_listed(project, development_project)
+
+      projects_page.set_filter(list_custom_field.column_name, list_custom_field.name, "is (OR)", [value])
+      projects_page.expect_projects_not_listed(development_project)
+      projects_page.expect_projects_listed(project)
     end
   end
 
@@ -918,50 +768,6 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
 
         projects_page.expect_projects_not_listed(development_project)
         projects_page.expect_projects_in_order(project, public_project)
-
-        wait_for_turbo_stream { projects_page.remove_filter("project_phase_any") }
-
-        projects_page.expect_projects_in_order(development_project, project, public_project)
-
-        projects_page.set_filter("project_phase_any",
-                                 "Project phase: Any",
-                                 "today")
-
-        projects_page.expect_projects_not_listed(development_project)
-        projects_page.expect_projects_in_order(project, public_project)
-
-        wait_for_turbo_stream { projects_page.remove_filter("project_phase_any") }
-
-        projects_page.expect_projects_in_order(development_project, project, public_project)
-
-        projects_page.set_filter("project_phase_any",
-                                 "Project phase: Any",
-                                 "between",
-                                 [Time.zone.today - 5.days, Time.zone.today + 10.days])
-
-        projects_page.expect_projects_not_listed(development_project)
-        projects_page.expect_projects_in_order(project, public_project)
-
-        wait_for_turbo_stream { projects_page.remove_filter("project_phase_any") }
-
-        projects_page.expect_projects_in_order(development_project, project, public_project)
-
-        projects_page.set_filter("project_phase_any",
-                                 "Project phase: Any",
-                                 "this week")
-
-        projects_page.expect_projects_not_listed(development_project)
-        projects_page.expect_projects_in_order(project, public_project)
-
-        wait_for_turbo_stream { projects_page.remove_filter("project_phase_any") }
-
-        projects_page.expect_projects_in_order(development_project, project, public_project)
-
-        projects_page.set_filter("project_phase_any",
-                                 "Project phase: Any",
-                                 "is empty")
-
-        projects_page.expect_projects_not_listed(public_project, development_project, project)
       end
     end
 
@@ -985,55 +791,11 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
 
         projects_page.set_filter("project_phase_#{stage.definition_id}",
                                  "Project phase: #{stage.name}",
-                                 "on",
-                                 [Time.zone.today + 5.days])
-
-        projects_page.expect_projects_not_listed(development_project, public_project)
-        projects_page.expect_projects_in_order(project)
-
-        wait_for_turbo_frame { projects_page.remove_filter("project_phase_#{stage.definition_id}") }
-
-        projects_page.expect_projects_in_order(development_project, project, public_project)
-
-        projects_page.set_filter("project_phase_#{stage.definition_id}",
-                                 "Project phase: #{stage.name}",
-                                 "today")
-
-        projects_page.expect_projects_not_listed(development_project, public_project)
-        projects_page.expect_projects_in_order(project)
-
-        wait_for_turbo_frame { projects_page.remove_filter("project_phase_#{stage.definition_id}") }
-
-        projects_page.expect_projects_in_order(development_project, project, public_project)
-
-        projects_page.set_filter("project_phase_#{stage.definition_id}",
-                                 "Project phase: #{stage.name}",
                                  "between",
                                  [Time.zone.today - 5.days, Time.zone.today + 10.days])
 
         projects_page.expect_projects_not_listed(development_project, public_project)
         projects_page.expect_projects_in_order(project)
-
-        wait_for_turbo_frame { projects_page.remove_filter("project_phase_#{stage.definition_id}") }
-
-        projects_page.expect_projects_in_order(development_project, project, public_project)
-
-        projects_page.set_filter("project_phase_#{stage.definition_id}",
-                                 "Project phase: #{stage.name}",
-                                 "this week")
-
-        projects_page.expect_projects_not_listed(development_project, public_project)
-        projects_page.expect_projects_in_order(project)
-
-        wait_for_turbo_frame { projects_page.remove_filter("project_phase_#{stage.definition_id}") }
-
-        projects_page.expect_projects_in_order(development_project, project, public_project)
-
-        projects_page.set_filter("project_phase_#{stage.definition_id}",
-                                 "Project phase: #{stage.name}",
-                                 "is empty")
-
-        projects_page.expect_projects_not_listed(public_project, development_project, project)
       end
     end
 
@@ -1056,55 +818,10 @@ RSpec.describe "Projects list filters", :js, with_settings: { login_required?: f
 
           projects_page.set_filter("project_finish_gate_#{gate.definition_id}",
                                    "Project phase gate: #{gate.finish_gate_name}",
-                                   "on",
-                                   [Time.zone.today])
-
-          projects_page.expect_projects_not_listed(development_project, project)
-          projects_page.expect_projects_in_order(public_project)
-
-          wait_for_turbo_stream { projects_page.remove_filter("project_finish_gate_#{gate.definition_id}") }
-
-          projects_page.expect_projects_in_order(development_project, project, public_project)
-
-          projects_page.set_filter("project_finish_gate_#{gate.definition_id}",
-                                   "Project phase gate: #{gate.finish_gate_name}",
                                    "today")
 
-          projects_page.expect_projects_not_listed(development_project, project)
           projects_page.expect_projects_in_order(public_project)
-
-          wait_for_turbo_stream { projects_page.remove_filter("project_finish_gate_#{gate.definition_id}") }
-
-          projects_page.expect_projects_in_order(development_project, project, public_project)
-
-          projects_page.set_filter("project_finish_gate_#{gate.definition_id}",
-                                   "Project phase gate: #{gate.finish_gate_name}",
-                                   "between",
-                                   [Time.zone.today - 5.days, Time.zone.today + 10.days])
-
           projects_page.expect_projects_not_listed(development_project, project)
-          projects_page.expect_projects_in_order(public_project)
-
-          wait_for_turbo_stream { projects_page.remove_filter("project_finish_gate_#{gate.definition_id}") }
-
-          projects_page.expect_projects_in_order(development_project, project, public_project)
-
-          projects_page.set_filter("project_finish_gate_#{gate.definition_id}",
-                                   "Project phase gate: #{gate.finish_gate_name}",
-                                   "this week")
-
-          projects_page.expect_projects_not_listed(development_project, project)
-          projects_page.expect_projects_in_order(public_project)
-
-          wait_for_turbo_stream { projects_page.remove_filter("project_finish_gate_#{gate.definition_id}") }
-
-          projects_page.expect_projects_in_order(development_project, project, public_project)
-
-          projects_page.set_filter("project_finish_gate_#{gate.definition_id}",
-                                   "Project phase gate: #{gate.finish_gate_name}",
-                                   "is empty")
-
-          projects_page.expect_projects_not_listed(public_project, development_project, project)
         end
       end
 

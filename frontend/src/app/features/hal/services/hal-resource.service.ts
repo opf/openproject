@@ -94,7 +94,13 @@ export class HalResourceService {
     return this.http.request(method, href, config)
       .pipe(
         map((response:unknown) => this.createHalResource<T>(response)),
-        catchError((error:HttpErrorResponse) => {
+        catchError((error:unknown) => {
+          // Only a failed request is a HAL error; an error building the
+          // resource from a response is a bug and stays as it is.
+          if (!(error instanceof HttpErrorResponse)) {
+            return throwError(() => error);
+          }
+
           whenDebugging(() => console.error(`Failed to ${method} ${href}: ${error.name}`));
           return this.createErrorObservable(error);
         }),
@@ -302,7 +308,7 @@ export class HalResourceService {
    * @param attribute
    * @returns {any}
    */
-  protected getResourceClassOfAttribute<T extends HalResource = HalResource>(type:string, attribute:string):string|null {
+  protected getResourceClassOfAttribute(type:string, attribute:string):string|null {
     const typeConfig = this.config[type];
     const types = (typeConfig?.attrTypes) || {};
     return types[attribute];
@@ -324,6 +330,6 @@ export class HalResourceService {
       resource = this.createHalResource<ErrorResource>(error.error);
     }
 
-    return throwError(new HalError(error, resource));
+    return throwError(() => new HalError(error, resource));
   }
 }

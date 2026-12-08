@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -40,13 +39,15 @@ module WorkPackageTypes
 
       FORM_IDENTIFIER = "type-wizard-form"
 
-      def initialize(type:, current_step:, variant: nil, back_url: nil, started_form_configuration_id: nil)
+      def initialize(type:, current_step:, variant: nil, back_url: nil, started_form_configuration_id: nil,
+                     started_workflow_id: nil)
         super(type)
 
         @current_step = current_step
         @variant = variant
         @back_url = back_url
         @started_form_configuration_id = started_form_configuration_id
+        @started_workflow_id = started_workflow_id
       end
 
       private
@@ -108,7 +109,11 @@ module WorkPackageTypes
       end
 
       def carried_params
-        { back_url:, started_form_configuration_id: @started_form_configuration_id }.compact
+        {
+          back_url:,
+          started_form_configuration_id: @started_form_configuration_id,
+          started_workflow_id: @started_workflow_id
+        }.compact
       end
 
       def wizard_variant = variant.is_a?(TypeVariant) ? variant : type.default_variant

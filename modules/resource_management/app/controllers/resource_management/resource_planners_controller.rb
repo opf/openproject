@@ -22,11 +22,11 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
+
 module ::ResourceManagement
   class ResourcePlannersController < BaseController
     include OpTurbo::ComponentStream
@@ -43,11 +43,7 @@ module ::ResourceManagement
     before_action :build_resource_planner, only: %i[new]
 
     def index
-      @resource_planners = index_scope
-                             .includes(children: :query)
-                             .order(:name)
-                             .page(page_param)
-                             .per_page(per_page_param)
+      @resource_planners = paginate_within_bounds(index_scope.includes(children: :query).order(:name))
 
       render :index, locals: { menu_name: project_or_global_menu }
     end
@@ -236,7 +232,7 @@ module ::ResourceManagement
           project: @project,
           base_errors: call.errors[:base]
         ),
-        status: :unprocessable_entity
+        status: :unprocessable_content
       )
       respond_with_turbo_streams
     end
@@ -255,7 +251,7 @@ module ::ResourceManagement
           method: :patch,
           include_default_view: false
         ),
-        status: :unprocessable_entity
+        status: :unprocessable_content
       )
       respond_with_turbo_streams
     end

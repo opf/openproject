@@ -22,10 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
+#++
 
 RSpec.shared_context "create placeholder user request context" do
   include API::V3::Utilities::PathHelper
@@ -52,7 +52,7 @@ RSpec.shared_examples "create placeholder user request flow" do
       it "returns an erroneous response" do
         send_request
 
-        expect(last_response).to have_http_status(:unprocessable_entity)
+        expect(last_response).to have_http_status(:unprocessable_content)
         expect(last_response.body)
           .to be_json_eql("urn:openproject-org:api:v3:errors:PropertyConstraintViolation".to_json)
                 .at_path("errorIdentifier")
@@ -76,7 +76,7 @@ RSpec.shared_examples "create placeholder user request flow" do
       it "returns an error" do
         send_request
 
-        expect(last_response).to have_http_status(:unprocessable_entity)
+        expect(last_response).to have_http_status(:unprocessable_content)
         expect(last_response.body)
           .to be_json_eql("urn:openproject-org:api:v3:errors:PropertyConstraintViolation".to_json)
                 .at_path("errorIdentifier")
@@ -94,7 +94,7 @@ RSpec.shared_examples "create placeholder user request flow" do
     it "adds an error that its only available in EE" do
       send_request
 
-      expect(last_response).to have_http_status(:unprocessable_entity)
+      expect(last_response).to have_http_status(:unprocessable_content)
       expect(parsed_response["message"])
         .to eq("Placeholder Users is only available in the OpenProject Enterprise edition.")
 

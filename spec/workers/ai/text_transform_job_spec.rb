@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -45,6 +44,19 @@ RSpec.describe AI::TextTransformJob do
     described_class.perform_now(run.id)
 
     expect(AI::TextTransforms::Execution).not_to have_received(:new)
+  end
+
+  it "fails a run whose previous execution was interrupted, so it ends with an error" do
+    run = create(:ai_text_transform_run, :running)
+    create(:ai_text_transform_run_event, run:, seq: 1, kind: "text_delta", payload: { "delta" => "Partial" })
+    allow(AI::TextTransforms::Execution).to receive(:new)
+
+    described_class.perform_now(run.id)
+
+    expect(AI::TextTransforms::Execution).not_to have_received(:new)
+    expect(run.reload).to have_attributes(status: "failed",
+                                          error_message: "Generating the text was interrupted before it finished.")
+    expect(run.events.order(:seq).last).to have_attributes(kind: "error", payload: include("reason" => "interrupted"))
   end
 
   it "executes a queued run as its user" do

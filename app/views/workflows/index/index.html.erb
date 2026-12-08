@@ -20,8 +20,7 @@ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License
-along with this program; if not, write to the Free Software
-Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 See COPYRIGHT and LICENSE files for more details.
 
@@ -38,18 +37,6 @@ See COPYRIGHT and LICENSE files for more details.
        t(:label_workflow_plural)]
     )
     header.with_description { t("workflows.index.description") }
-
-    header.with_action_button(
-      tag: :a,
-      scheme: :primary,
-      href: configure_dialog_workflows_path,
-      data: { controller: "async-dialog" },
-      mobile_icon: :plus,
-      mobile_label: t("workflows.index.actions.create")
-    ) do |button|
-      button.with_leading_visual_icon(icon: :plus)
-      t("workflows.index.actions.create")
-    end
 
     header.with_action_menu(
       menu_arguments: { anchor_align: :end },

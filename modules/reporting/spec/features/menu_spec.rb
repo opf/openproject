@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -30,7 +29,7 @@ require "spec_helper"
 
 RSpec.describe "project menu" do
   let(:current_user) { create(:admin) }
-  let!(:project) { create(:valid_project, identifier: "ponyo", name: "Ponyo") }
+  let!(:project) { create(:valid_project, name: "Ponyo") }
 
   before do
     allow(User).to receive(:current).and_return current_user
@@ -54,7 +53,7 @@ RSpec.describe "project menu" do
   #
   # This is only relevant for project menu entries, not global ones (`project_id` param is nil)*.
   # Meaning that you have to make sure to force the absolute URL in a project menu entry
-  # by specificying the controller as e.g. '/cost_reports' instead of just 'cost_reports'.
+  # by specifying the controller as e.g. '/cost_reports' instead of just 'cost_reports'.
   #
   # Refer to `engine.rb` to see where the menu entries are declared.
   #
@@ -69,18 +68,18 @@ RSpec.describe "project menu" do
         it "leads to cost reports" do
           find("#main-menu .costs-menu-item", text: "Time and costs").click
 
-          expect(page).to have_current_path("/projects/ponyo/reporting/cost_reports")
+          expect(page).to have_current_path("/projects/#{project.identifier}/reporting/cost_reports")
         end
       end
 
       context "when on the project's activity page" do
-        let(:current_path) { "/projects/ponyo/activity" }
+        let(:current_path) { "/projects/#{project.identifier}/activity" }
 
         it_behaves_like "it leads to the project costs reports"
       end
 
       context "when on the project's calendars" do
-        let(:current_path) { "/projects/ponyo/calendars" }
+        let(:current_path) { "/projects/#{project.identifier}/calendars" }
 
         it_behaves_like "it leads to the project costs reports"
       end

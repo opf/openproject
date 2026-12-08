@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -130,7 +129,7 @@ RSpec.describe WorkPackageMailer do
     end
 
     describe "rendering a journal note containing a WP reference" do
-      shared_let(:persisted_project) { create(:project, identifier: "demo") }
+      shared_let(:persisted_project) { create(:project) }
       shared_let(:persisted_recipient) { create(:admin) }
       shared_let(:referenced_wp) { create(:work_package, project: persisted_project, subject: "child") }
       shared_let(:parent_wp) { create(:work_package, project: persisted_project, subject: "parent") }
@@ -265,7 +264,7 @@ RSpec.describe WorkPackageMailer do
         allow(work_package).to receive(:target_versions).and_return(target_versions)
       end
 
-      context "with multiple versions disabled (legacy behaviour)",
+      context "with multiple versions disabled (legacy behavior)",
               with_settings: { work_package_multiple_versions: false } do
         let(:target_versions) { [version_a] }
 
@@ -286,8 +285,40 @@ RSpec.describe WorkPackageMailer do
       end
     end
 
+    describe "rendering the category detail" do
+      subject(:mail) { described_class.watcher_changed(work_package, recipient, author, "added") }
+
+      let(:project) { create(:project) }
+      let(:work_package) { create(:work_package, project:) }
+      let!(:category_b) { create(:category, project:, name: "Beta") }
+      let!(:category_a) { create(:category, project:, name: "alpha") }
+
+      before do
+        create(:work_package_category, work_package:, category: category_b)
+        create(:work_package_category, work_package:, category: category_a)
+      end
+
+      context "with multiple categories disabled",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: false } do
+        it "labels the row 'Category' and shows the alphabetically first category" do
+          expect(mail.text_part.body.encoded).to include("Category: alpha")
+          expect(mail.html_part.body.encoded).to include("<li>Category: alpha</li>")
+        end
+      end
+
+      context "with multiple categories enabled",
+              with_flag: { work_package_multiple_categories: true },
+              with_settings: { work_package_multiple_categories: true } do
+        it "labels the row 'Categories' and lists all categories ordered by name" do
+          expect(mail.text_part.body.encoded).to include("Categories: alpha, Beta")
+          expect(mail.html_part.body.encoded).to include("<li>Categories: alpha, Beta</li>")
+        end
+      end
+    end
+
     describe "rendering the latest comment containing a WP reference" do
-      shared_let(:persisted_project) { create(:project, identifier: "demo") }
+      shared_let(:persisted_project) { create(:project) }
       shared_let(:persisted_recipient) { create(:admin) }
       shared_let(:referenced_wp) { create(:work_package, project: persisted_project, subject: "child") }
       shared_let(:parent_wp) { create(:work_package, project: persisted_project, subject: "parent") }
@@ -329,8 +360,8 @@ RSpec.describe WorkPackageMailer do
 
     describe "rendering a cross-project WP reference to a recipient without visibility",
              with_settings: { work_packages_identifier: "semantic" } do
-      shared_let(:parent_project) { create(:project, identifier: "parent-proj") }
-      shared_let(:child_project) { create(:project, identifier: "child-proj") }
+      shared_let(:parent_project) { create(:project) }
+      shared_let(:child_project) { create(:project) }
       shared_let(:parent_wp) { create(:work_package, project: parent_project, subject: "parent") }
       shared_let(:child_wp) { create(:work_package, project: child_project, subject: "child") }
       shared_let(:reader_role) { create(:project_role, permissions: %i[view_work_packages]) }
@@ -361,7 +392,7 @@ RSpec.describe WorkPackageMailer do
     end
 
     describe "rendering a quickinfo/detailed macro in the latest comment" do
-      shared_let(:persisted_project) { create(:project, identifier: "demo") }
+      shared_let(:persisted_project) { create(:project) }
       shared_let(:persisted_recipient) { create(:admin) }
       shared_let(:macro_type) { create(:type, name: "Task") }
       shared_let(:macro_status) { create(:status, name: "New") }

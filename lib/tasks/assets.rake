@@ -20,28 +20,20 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require "open_project/assets"
 
-# The ng build task must run before assets:environment task.
-# Otherwise Sprockets cannot find the files that the frontend build produces.
-Rake::Task["assets:precompile"]
-  .clear_prerequisites
-  .enhance(%w[assets:compile_environment assets:prepare_op])
+Rake::Task["assets:precompile"].enhance(%w[assets:prepare_op])
+Rake::Task["assets:clean"].clear
 
 namespace :assets do
-  # In this task, set prerequisites for the assets:precompile task
-  task compile_environment: :prepare_op do
-    # Turn the yarn:install task into a noop.
-    Rake::Task["yarn:install"]
-      .clear
-
-    Rake::Task["assets:environment"].invoke
+  desc "Disabled: Propshaft's clean would delete the Angular build in public/assets/frontend"
+  task :clean do # rubocop:disable Rails/RakeEnvironment
+    puts "assets:clean is disabled. Propshaft would delete the Angular chunks in public/assets/frontend."
   end
 
   desc "Prepare locales and angular assets"
@@ -62,12 +54,22 @@ namespace :assets do
 
     puts "Building angular frontend"
     Dir.chdir Rails.root.join("frontend") do
-      sh("npm run build") do |ok, res|
+      sh("npm run build -- --stats-json") do |ok, res|
         raise "Failed to compile angular frontend: #{res.exitstatus}" if !ok
       end
     end
 
+    stats_path = OpenProject::Assets.frontend_asset_path.join("stats.json")
+    begin
+      OpenProject::Plugins::FrontendLinking.verify_bundle!(stats_path)
+    ensure
+      FileUtils.rm_f(stats_path)
+    end
+
     Rake::Task["assets:rebuild_manifest"].invoke
+
+    puts "Compressing angular frontend assets"
+    sh("node", Rails.root.join("frontend/compress-assets.mjs").to_s, OpenProject::Assets.frontend_asset_path.to_s)
   end
 
   desc "Write angular assets manifest"

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -68,6 +67,7 @@ RSpec.describe WorkPackage do
     it { is_expected.to belong_to(:type) }
     it { is_expected.to belong_to(:status) }
     it { is_expected.to belong_to(:author) }
+    it { is_expected.to belong_to(:reporter).optional }
     it { is_expected.to belong_to(:assigned_to).class_name("Principal").optional }
     it { is_expected.to belong_to(:responsible).class_name("Principal").optional }
     it { is_expected.to belong_to(:project_phase_definition).class_name("Project::PhaseDefinition").optional }
@@ -395,14 +395,14 @@ RSpec.describe WorkPackage do
       create(:status,
              name: "New",
              is_default: true,
-             is_closed: false,
+             category: "to_do",
              default_done_ratio: 50)
     end
     shared_let(:status_assigned) do
       create(:status,
              name: "Assigned",
              is_default: true,
-             is_closed: false,
+             category: "to_do",
              default_done_ratio: 0)
     end
     shared_let(:work_package_new) do
@@ -615,6 +615,23 @@ RSpec.describe WorkPackage do
       let(:groups) { described_class.by_category(project) }
 
       it_behaves_like "group by"
+
+      context "with a work package assigned to multiple categories" do
+        let!(:multi_category_work_package) do
+          create(:work_package, project:, type:, category: category1)
+            .tap { |wp| wp.work_package_categories.create!(category: category2) }
+        end
+
+        def total_for(category)
+          groups.select { |row| row["category_id"].to_i == category.id }
+                .sum { |row| row["total"].to_i }
+        end
+
+        it "counts the work package under each of its categories" do
+          expect(total_for(category1)).to eq(2)
+          expect(total_for(category2)).to eq(2)
+        end
+      end
     end
 
     describe "by assigned to" do
@@ -750,6 +767,29 @@ RSpec.describe WorkPackage do
 
       it "does not return the project" do
         expect(described_class.allowed_target_projects_on_move(user))
+          .to be_empty
+      end
+    end
+  end
+
+  describe ".allowed_target_projects_on_copy" do
+    let(:permissions) { [:copy_work_packages] }
+    let(:user) do
+      create(:user, member_with_permissions: { project => permissions })
+    end
+
+    context "when having the copy_work_packages permission" do
+      it "returns the project" do
+        expect(described_class.allowed_target_projects_on_copy(user))
+          .to contain_exactly(project)
+      end
+    end
+
+    context "when lacking the copy_work_packages permission" do
+      let(:permissions) { [:move_work_packages] }
+
+      it "does not return the project" do
+        expect(described_class.allowed_target_projects_on_copy(user))
           .to be_empty
       end
     end

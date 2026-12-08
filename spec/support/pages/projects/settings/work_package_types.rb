@@ -22,11 +22,10 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
-# ++
+#++
 
 require "support/pages/page"
 
@@ -46,6 +45,12 @@ module Pages
 
         def path
           "/projects/#{project.identifier}/settings/work_packages/types"
+        end
+
+        def filter_by_name(name)
+          label = I18n.t("types.index.filter")
+          click_button(accessible_name: label) unless page.has_field?(label, wait: 0)
+          fill_in label, with: name
         end
 
         def expect_type_row(variant, variant_name: nil)
@@ -72,13 +77,14 @@ module Pages
           open_switch_dialog(variant)
           choose_switch_target(target)
           apply_switch
+          confirm_switch
         end
 
         def open_switch_dialog(variant)
           open_type_menu(variant)
           click_on "Use in this project"
 
-          expect(switch_dialog).to have_select("Variant")
+          expect(switch_dialog).to have_select("New type or variant")
         end
 
         # The type's own menu, not one of the variant rows below it: both live inside the group.
@@ -86,12 +92,29 @@ module Pages
           within(find_row(variant)) { find(".op-border-box-list-header action-menu > button").click }
         end
 
+        def open_variant_menu(variant)
+          within(find_variant_row(variant)) { find("action-menu > button").click }
+        end
+
+        def delete_project_variant(variant)
+          open_variant_menu(variant)
+          click_on I18n.t(:button_delete)
+        end
+
         def choose_switch_target(target)
-          within(switch_dialog) { select target, from: "Variant" }
+          wait_for_turbo_stream { within(switch_dialog) { select target, from: "New type or variant" } }
         end
 
         def apply_switch
-          within(switch_dialog) { click_on "Apply" }
+          wait_for_turbo_stream { within(switch_dialog) { click_on "Apply" } }
+        end
+
+        def confirm_switch
+          wait_for_size_animation_completion("#type-variant-switch-confirm-dialog")
+          within("#type-variant-switch-confirm-dialog") do
+            check "I understand that fields the new variant does not include will be hidden, along with their values"
+            click_on "Switch"
+          end
         end
 
         def expect_switch_impact(text)
@@ -103,7 +126,7 @@ module Pages
         end
 
         def switch_dialog
-          page.find_by_id("project-types-switch-dialog")
+          page.find_by_id("type-variant-switch-dialog")
         end
 
         def expect_no_switch_action(variant)
@@ -115,6 +138,10 @@ module Pages
 
         def find_row(variant)
           page.find("[data-test-selector='project-types-row-#{variant.id}']")
+        end
+
+        def find_variant_row(variant)
+          page.find("[data-test-selector='project-types-variant-#{variant.id}']")
         end
       end
     end

@@ -29,11 +29,11 @@ import {
   draggable,
   dropTargetForElements,
   monitorForElements,
-} from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
-import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
-import { preserveOffsetOnSource } from '@atlaskit/pragmatic-drag-and-drop/element/preserve-offset-on-source';
-import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
-import { preventUnhandled } from '@atlaskit/pragmatic-drag-and-drop/prevent-unhandled';
+} from '@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter';
+import { combine } from '@atlaskit/pragmatic-drag-and-drop/utils/combine';
+import { preserveOffsetOnSource } from '@atlaskit/pragmatic-drag-and-drop/utils/preserve-offset-on-source';
+import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview';
+import { preventUnhandled } from '@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled';
 import type { Input } from '@atlaskit/pragmatic-drag-and-drop/types';
 import { registerAutoScroll, type AutoScrollAllowedAxis } from 'core-common/drag-and-drop/auto-scroll';
 import { clearDropIndicator, renderDropIndicator } from 'core-common/drag-and-drop/drop-indicator';
@@ -45,6 +45,7 @@ import {
   type SortableAxis,
 } from 'core-common/drag-and-drop/reorder';
 import { closestDragBlockingElement } from 'core-common/interactive-element-helper';
+import { suspendDraggableWhileEditing } from 'core-common/drag-and-drop/suspend-draggable-while-editing';
 
 export type CleanupFn = () => void;
 
@@ -349,7 +350,7 @@ export function createSortableRoot(options:SortableRootOptions):SortableRoot {
     const trySettle = ():void => {
       if (completed && (finalized || sameList)) {
         clearDiagnostic();
-        setBusy(false);
+        if (!destroyed) setBusy(false);
       }
     };
 
@@ -532,6 +533,7 @@ export function createSortableRoot(options:SortableRootOptions):SortableRoot {
           },
         } : {}),
       });
+      const editingGuardCleanup = suspendDraggableWhileEditing(element);
 
       // No same-item exclusion here: registering as its own drop target lets
       // the root monitor's self-drop check (not this canDrop) resolve it as
@@ -563,7 +565,7 @@ export function createSortableRoot(options:SortableRootOptions):SortableRoot {
         onDrop: clearIndicator,
       });
 
-      return track(combine(draggableCleanup, dropTargetCleanup, () => {
+      return track(combine(editingGuardCleanup, draggableCleanup, dropTargetCleanup, () => {
         delete element.dataset.dragging;
         clearIndicator();
         itemsForList.delete(element);

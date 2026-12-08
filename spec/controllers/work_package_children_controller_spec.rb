@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -45,7 +44,7 @@ RSpec.describe WorkPackageChildrenController do
       get("new", params: { work_package_id: work_package.id }, as: :turbo_stream)
 
       expect(response).to be_successful
-      expect(response.body).to include("/work_packages/#{work_package.id}/children")
+      expect(response.body).to include("/work_packages/#{work_package.to_param}/children")
     end
 
     context "when the user may manage subtasks but not add work packages" do
@@ -90,7 +89,7 @@ RSpec.describe WorkPackageChildrenController do
            as: :turbo_stream)
 
       # A non-success status is what keeps the Primer dialog from closing, see turbo-event-listeners.ts
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include("Subject can&#39;t be blank")
     end
   end
@@ -103,7 +102,7 @@ RSpec.describe WorkPackageChildrenController do
            as: :turbo_stream)
 
       expect(response).to be_successful
-      expect(response.body).to include("/work_packages/#{work_package.id}/children")
+      expect(response.body).to include("/work_packages/#{work_package.to_param}/children")
     end
   end
 end

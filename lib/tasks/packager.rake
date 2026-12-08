@@ -20,8 +20,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -43,8 +42,7 @@ namespace :packager do
   #
   # Allow scripts to run with environment loaded once,
   # avoids to load the environment multiple times.
-  # Removes older assets
-  task postinstall: [:environment, "assets:clean", "setup:scm"] do
+  task postinstall: [:environment, "setup:scm"] do
     # We need to precompile assets when either
     # 1. packager requested it
     # 2. user requested frontend compilation with RECOMPILE_ANGULAR_ASSETS

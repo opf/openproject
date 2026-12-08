@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -103,7 +102,7 @@ RSpec.describe "ResourceManagement PlaceholderUsers requests",
       it "refuses to create a placeholder nothing can be allocated against" do
         expect { perform }.not_to change(PlaceholderUser, :count)
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include(
           CGI.escapeHTML("#{PlaceholderUser.human_attribute_name(:user_filter)} " \
                          "#{I18n.t('activerecord.errors.messages.blank')}")
@@ -121,7 +120,7 @@ RSpec.describe "ResourceManagement PlaceholderUsers requests",
       it "re-renders the form" do
         expect { perform }.not_to change(PlaceholderUser, :count)
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(response.body).to include("placeholder_user[name]")
       end
     end

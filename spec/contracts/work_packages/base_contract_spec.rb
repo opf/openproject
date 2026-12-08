@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -182,7 +181,7 @@ RSpec.describe WorkPackages::BaseContract do
           .to receive(:effective_target_versions)
           .and_return([version])
         allow(work_package.status)
-          .to receive(:is_closed?)
+          .to receive(:closed?)
           .and_return(true)
       end
 
@@ -212,7 +211,7 @@ RSpec.describe WorkPackages::BaseContract do
           .to receive(:effective_target_versions)
           .and_return([open_version, closed_version])
         allow(work_package.status)
-          .to receive(:is_closed?)
+          .to receive(:closed?)
           .and_return(true)
       end
 
@@ -229,7 +228,7 @@ RSpec.describe WorkPackages::BaseContract do
         allow(work_package)
           .to receive_messages(target_versions: [closed_version], effective_target_versions: [open_version])
         allow(work_package.status)
-          .to receive(:is_closed?)
+          .to receive(:closed?)
           .and_return(true)
       end
 
@@ -314,16 +313,58 @@ RSpec.describe WorkPackages::BaseContract do
         end
       end
 
-      context "when invalid transition but the type changed as well" do
+      context "when the type changed as well" do
         let(:valid_transition_result) { false }
+        let(:status_after_type_change) { new_status }
+        let(:new_type) { build_stubbed(:type) }
+        let(:new_record) { false }
         let(:status_change) do
+          old_status = work_package.status
+          new_type_variant = build_stubbed(:type_variant)
+          allow(new_type_variant)
+            .to receive(:status_after_change_from)
+            .with(old_status)
+            .and_return(status_after_type_change)
+
           work_package.status = new_status
-          work_package.type = build_stubbed(:type)
+          work_package.type = new_type
+          allow(work_package).to receive_messages(type_variant: new_type_variant, new_record?: new_record)
         end
 
-        it "is valid" do
-          expect(subject.errors.symbols_for(:status))
-            .to be_empty
+        context "and the status is the one the type change leads to" do
+          it "is valid" do
+            expect(subject.errors.symbols_for(:status))
+              .to be_empty
+          end
+        end
+
+        context "and the status differs from the one the type change leads to" do
+          let(:status_after_type_change) { build_stubbed(:status) }
+
+          it "is invalid" do
+            expect(subject.errors.symbols_for(:status))
+              .to contain_exactly(:changed_together_with_type)
+          end
+        end
+
+        context "and the work package is new" do
+          let(:status_after_type_change) { build_stubbed(:status) }
+          let(:new_record) { true }
+
+          it "is valid" do
+            expect(subject.errors.symbols_for(:status))
+              .to be_empty
+          end
+        end
+
+        context "and the type does not exist" do
+          let(:status_after_type_change) { build_stubbed(:status) }
+          let(:new_type) { Type::InexistentType.new }
+
+          it "leaves the error to the type" do
+            expect(subject.errors.symbols_for(:status))
+              .to be_empty
+          end
         end
       end
     end
@@ -1691,8 +1732,7 @@ RSpec.describe WorkPackages::BaseContract do
                         .from_status(current_status.id, [role.id], author:, assignee:)
                         .select(:new_status_id)
 
-        Status.where(id: from_workflows)
-          .or(Status.where(id: current_status.id))
+        Status.where(id: from_workflows).or(Status.where(id: current_status.id))
       end
 
       it "returns a scope that returns current_status and those available by workflow" do
@@ -1701,19 +1741,16 @@ RSpec.describe WorkPackages::BaseContract do
       end
 
       it "removes closed statuses if blocked" do
-        allow(work_package)
-          .to receive(:blocked?)
-          .and_return(true)
+        allow(work_package).to receive(:blocked?).and_return(true)
 
-        expected = base_scope.where(is_closed: false).order_by_position
+        expected = base_scope.not_closed.order_by_position
 
-        expect(contract.assignable_statuses.to_sql)
-          .to eql expected.to_sql
+        expect(contract.assignable_statuses.to_sql).to eql expected.to_sql
       end
 
       context "if the current status is closed and the version is closed as well" do
         let(:version) { build_stubbed(:version, status: "closed") }
-        let(:current_status) { build_stubbed(:status, is_closed: true) }
+        let(:current_status) { build_stubbed(:status, category: "closed") }
 
         before do
           allow(work_package)

@@ -22,13 +22,14 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 class Queries::WorkPackages::Filter::ProjectFilter < Queries::WorkPackages::Filter::WorkPackageFilter
+  include Queries::Filters::Shared::ProjectIds
+
   def allowed_values
     @allowed_values ||= begin
       project_values = []
@@ -58,7 +59,7 @@ class Queries::WorkPackages::Filter::ProjectFilter < Queries::WorkPackages::Filt
   end
 
   def value_objects
-    visible_projects.where(id: values.map(&:to_i))
+    visible_projects.where(id: project_ids.map(&:to_i))
   end
 
   def where
@@ -66,6 +67,10 @@ class Queries::WorkPackages::Filter::ProjectFilter < Queries::WorkPackages::Filt
   end
 
   private
+
+  def type_strategy
+    @type_strategy ||= Queries::Filters::Strategies::ProjectList.new(self)
+  end
 
   def visible_projects
     Project.visible.active

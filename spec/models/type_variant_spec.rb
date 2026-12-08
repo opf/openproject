@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -217,6 +216,40 @@ RSpec.describe TypeVariant do
     end
   end
 
+  describe "#status_after_change_from" do
+    let(:variant) { bug.default_variant }
+    let(:in_workflow) { create(:status) }
+    let(:outside_workflow) { create(:status) }
+
+    before { create(:workflow, type: bug, old_status: in_workflow, new_status: in_workflow) }
+
+    context "with a default status" do
+      let!(:default_status) { create(:default_status) }
+
+      it "keeps a status the variant's workflow knows" do
+        expect(variant.status_after_change_from(in_workflow)).to eq(in_workflow)
+      end
+
+      it "falls back to the default status for one it does not know" do
+        expect(variant.status_after_change_from(outside_workflow)).to eq(default_status)
+      end
+    end
+
+    context "without a default status" do
+      it "falls back to a status of the variant's workflow" do
+        expect(variant.status_after_change_from(outside_workflow)).to eq(in_workflow)
+      end
+    end
+
+    context "without a default status and an empty workflow" do
+      let(:variant) { task.default_variant }
+
+      it "has no status to fall back to" do
+        expect(variant.status_after_change_from(outside_workflow)).to be_nil
+      end
+    end
+  end
+
   describe "#migration_targets" do
     let(:variant) { create(:type_variant, type: bug, variant_name: "Hardware") }
     let(:sibling) { create(:type_variant, type: bug, variant_name: "Firmware") }
@@ -259,34 +292,6 @@ RSpec.describe TypeVariant do
         expect(variant.migration_targets).to include(sibling)
         expect(variant.migration_targets).not_to include(owned_by_a)
       end
-    end
-  end
-
-  describe "the workflow a variant references" do
-    shared_let(:project) { create(:project) }
-    shared_let(:other_project) { create(:project) }
-
-    it "may be a global workflow" do
-      variant = build(:project_owned_type_variant, type: bug, project:, variant_name: "Internal",
-                                                   workflow: create(:named_workflow))
-
-      expect(variant).to be_valid
-    end
-
-    it "may not belong to another project" do
-      variant = build(:project_owned_type_variant, type: bug, project:, variant_name: "Internal",
-                                                   workflow: create(:project_owned_workflow, project: other_project))
-
-      expect(variant).not_to be_valid
-      expect(variant.errors).to be_added(:workflow, :not_available_to_this_variant)
-    end
-
-    it "may not belong to a project when the variant is global" do
-      variant = build(:type_variant, type: bug, variant_name: "Hardware",
-                                     workflow: create(:project_owned_workflow, project:))
-
-      expect(variant).not_to be_valid
-      expect(variant.errors).to be_added(:workflow, :not_available_to_this_variant)
     end
   end
 
@@ -346,6 +351,23 @@ RSpec.describe TypeVariant do
       user = create(:user, member_with_permissions: { project => %i[manage_types] })
 
       expect(create(:project_owned_type_variant, type:, project:)).not_to be_configurable_by(user)
+    end
+  end
+
+  describe "description length" do
+    it "accepts a description up to the maximum length" do
+      variant = build(:type_variant, type: bug, variant_name: "Hardware",
+                                     description: "a" * Type::DESCRIPTION_MAX_LENGTH)
+
+      expect(variant).to be_valid
+    end
+
+    it "rejects a description longer than the maximum length" do
+      variant = build(:type_variant, type: bug, variant_name: "Hardware",
+                                     description: "a" * (Type::DESCRIPTION_MAX_LENGTH + 1))
+
+      expect(variant).not_to be_valid
+      expect(variant.errors[:description]).to be_present
     end
   end
 end

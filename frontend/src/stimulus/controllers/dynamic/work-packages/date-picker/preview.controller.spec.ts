@@ -28,7 +28,7 @@
 import { waitFor } from '@testing-library/dom';
 import { vi, type Mock } from 'vitest';
 
-import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
+import { setupStimulusTest, type StimulusTestContext, stubPendingPluginContext, stubPluginContext } from 'core-stimulus/test-helpers';
 import type PreviewControllerType from './preview.controller';
 
 describe('Date picker preview controller', () => {
@@ -36,7 +36,6 @@ describe('Date picker preview controller', () => {
   let PreviewController:typeof PreviewControllerType;
   let utcDateToISODateString:Mock;
   let timezone:{ utcDateToISODateString:Mock, utcDatesToISODateStrings:Mock };
-  let originalOpenProject:typeof window.OpenProject;
 
   beforeAll(async () => {
     ({ default: PreviewController } = await import('./preview.controller'));
@@ -48,10 +47,7 @@ describe('Date picker preview controller', () => {
       utcDateToISODateString,
       utcDatesToISODateStrings: vi.fn((dates:Date[]) => dates.map((date) => date.toISOString().slice(0, 10))),
     };
-    originalOpenProject = window.OpenProject;
-    window.OpenProject = {
-      getPluginContext: () => Promise.resolve({ services: { timezone } }),
-    } as unknown as typeof window.OpenProject;
+    stubPluginContext({ services: { timezone } });
 
     ctx = await setupStimulusTest({
       controllers: { 'work-packages--date-picker--preview': PreviewController },
@@ -60,7 +56,6 @@ describe('Date picker preview controller', () => {
 
   afterEach(() => {
     ctx.dispose();
-    window.OpenProject = originalOpenProject;
     vi.restoreAllMocks();
   });
 
@@ -186,10 +181,7 @@ describe('Date picker preview controller', () => {
   });
 
   it('ignores flatpickr events when disconnected before the context resolves', async () => {
-    let resolveContext!:(context:unknown) => void;
-    window.OpenProject = {
-      getPluginContext: () => new Promise((resolve) => { resolveContext = resolve; }),
-    } as unknown as typeof window.OpenProject;
+    const resolveContext = stubPendingPluginContext();
 
     await renderDialog();
     const root = ctx.container.querySelector('[data-controller="work-packages--date-picker--preview"]')!;
@@ -284,6 +276,15 @@ describe('Date picker preview controller', () => {
     await renderDateForm({ startDate: '2026-06-12', highlighted: 'duration' });
 
     flatpickrDatesChanged([new Date('2026-06-15')]);
+
+    expect(ctx.container.querySelector<HTMLInputElement>('#work_package_start_date')!.value).toBe('2026-06-12');
+    expect(ctx.container.querySelector<HTMLInputElement>('#work_package_due_date')!.value).toBe('2026-06-15');
+  });
+
+  it('uses the start date when duration is highlighted and only a due date exists', async () => {
+    await renderDateForm({ dueDate: '2026-06-15', highlighted: 'duration' });
+
+    flatpickrDatesChanged([new Date('2026-06-12')]);
 
     expect(ctx.container.querySelector<HTMLInputElement>('#work_package_start_date')!.value).toBe('2026-06-12');
     expect(ctx.container.querySelector<HTMLInputElement>('#work_package_due_date')!.value).toBe('2026-06-15');

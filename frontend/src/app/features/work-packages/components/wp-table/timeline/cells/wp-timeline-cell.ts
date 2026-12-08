@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { runCleanup } from 'core-app/shared/helpers/angular/owned-ui-cleanup';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { States } from 'core-app/core/states/states.service';
 import { Injector } from '@angular/core';
@@ -33,7 +34,7 @@ import { LoadingIndicatorService } from 'core-app/core/loading-indicator/loading
 import { HalResourceEditingService } from 'core-app/shared/components/fields/edit/services/hal-resource-editing.service';
 import { HalEventsService } from 'core-app/features/hal/services/hal-events.service';
 import { WorkPackageNotificationService } from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
-import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
+import { lazyInject } from 'core-app/shared/helpers/angular/lazy-inject';
 import { SchemaCacheService } from 'core-app/core/schemas/schema-cache.service';
 import { registerWorkPackageMouseHandler } from './wp-timeline-cell-mouse-handler';
 import { TimelineMilestoneCellRenderer } from './timeline-milestone-cell-renderer';
@@ -43,17 +44,19 @@ import { RenderInfo } from '../wp-timeline';
 import { WorkPackageTimelineTableController } from '../container/wp-timeline-container.directive';
 
 export class WorkPackageTimelineCell {
-  @LazyInject() halEditing:HalResourceEditingService;
+  readonly halEditing = lazyInject(HalResourceEditingService, { injector: () => this.injector });
 
-  @LazyInject() halEvents:HalEventsService;
+  readonly halEvents = lazyInject(HalEventsService, { injector: () => this.injector });
 
-  @LazyInject() notificationService:WorkPackageNotificationService;
+  readonly notificationService = lazyInject(WorkPackageNotificationService, { injector: () => this.injector });
 
-  @LazyInject() states:States;
+  readonly states = lazyInject(States, { injector: () => this.injector });
 
-  @LazyInject() loadingIndicator:LoadingIndicatorService;
+  readonly loadingIndicator = lazyInject(LoadingIndicatorService, { injector: () => this.injector });
 
-  @LazyInject() schemaCache:SchemaCacheService;
+  readonly schemaCache = lazyInject(SchemaCacheService, { injector: () => this.injector });
+
+  private unregisterMouseHandler:() => void = () => undefined;
 
   private wpElement:HTMLDivElement|null = null;
 
@@ -91,7 +94,7 @@ export class WorkPackageTimelineCell {
 
   canConnectRelations():boolean {
     const wp = this.latestRenderInfo.workPackage;
-    if (this.schemaCache.of(wp).isMilestone) {
+    if (this.schemaCache().of(wp).isMilestone) {
       return wp.date != null;
     }
 
@@ -99,10 +102,26 @@ export class WorkPackageTimelineCell {
   }
 
   public clear() {
+    runCleanup(this.unregisterMouseHandler);
+    this.unregisterMouseHandler = () => undefined;
     if (this.cellElement) {
       this.cellElement.innerHTML = '';
     }
 
+    this.wpElement = null;
+  }
+
+  /**
+   * Removes just the cell's own rendered element (and its interaction handler), leaving
+   * sibling content a renderer manages independently - like the baseline bar/connector or
+   * the children-duration bar - untouched. Those self-manage their own lifecycle on the next
+   * render pass, and must survive a work package becoming temporarily non-displayable (e.g.
+   * a milestone losing its date), unlike `clear()`, which fully vacates the cell for reuse.
+   */
+  private clearMainElement() {
+    runCleanup(this.unregisterMouseHandler);
+    this.unregisterMouseHandler = () => undefined;
+    this.wpElement?.remove();
     this.wpElement = null;
   }
 
@@ -114,20 +133,23 @@ export class WorkPackageTimelineCell {
     return this.cellContainer.querySelector<HTMLTableCellElement>(`.${this.classIdentifier}`);
   }
 
-  private lazyInit(renderer:TimelineCellRenderer, renderInfo:RenderInfo):Promise<void> {
+  private lazyInit(renderer:TimelineCellRenderer, renderInfo:RenderInfo):boolean {
     const body = this.workPackageTimeline.timelineBody;
     const cell = this.cellElement;
 
     if (!cell) {
-      return Promise.reject('uninitialized');
+      return false;
     }
 
     const wasRendered = this.wpElement !== null && body.contains(this.wpElement);
 
     // If already rendered with correct shape, ignore
     if (wasRendered && this.elementShape === renderer.type) {
-      return Promise.resolve();
+      return true;
     }
+
+    runCleanup(this.unregisterMouseHandler);
+    this.unregisterMouseHandler = () => undefined;
 
     // Remove the element first if we're redrawing
     if (!renderInfo.isDuplicatedCell) {
@@ -146,14 +168,14 @@ export class WorkPackageTimelineCell {
     if (renderer.canMoveDates(renderInfo.workPackage)) {
       this.wpElement.classList.add('-editable');
 
-      registerWorkPackageMouseHandler(
+      this.unregisterMouseHandler = registerWorkPackageMouseHandler(
         this.injector,
         () => this.latestRenderInfo,
         this.workPackageTimeline,
-        this.halEditing,
-        this.halEvents,
-        this.notificationService,
-        this.loadingIndicator,
+        this.halEditing(),
+        this.halEvents(),
+        this.notificationService(),
+        this.loadingIndicator(),
         cell,
         this.wpElement,
         this.labels,
@@ -162,11 +184,11 @@ export class WorkPackageTimelineCell {
       );
     }
 
-    return Promise.resolve();
+    return true;
   }
 
   private cellRenderer(workPackage:WorkPackageResource):TimelineCellRenderer {
-    if (this.schemaCache.of(workPackage).isMilestone) {
+    if (this.schemaCache().of(workPackage).isMilestone) {
       return this.renderers.milestone;
     }
 
@@ -174,24 +196,28 @@ export class WorkPackageTimelineCell {
   }
 
   public refreshView(renderInfo:RenderInfo) {
+    const table = this.workPackageTimeline.workPackageTable;
+    const alive = () => !this.workPackageTimeline.destroyRef.destroyed && !table.destroyed
+      && this.workPackageTimeline.workPackageTable === table;
+    if (!alive()) return;
     this.latestRenderInfo = renderInfo;
 
     const renderer = this.cellRenderer(renderInfo.workPackage);
 
     // Render initial element if necessary
-    this.lazyInit(renderer, renderInfo)
-      .then(() => {
-        // Render the upgrade from renderInfo
-        const shouldBeDisplayed = renderer.update(
-          this.wpElement!,
-          this.labels,
-          renderInfo,
-        );
+    if (!this.lazyInit(renderer, renderInfo) || !alive() || !this.wpElement) {
+      return;
+    }
 
-        if (!shouldBeDisplayed) {
-          this.clear();
-        }
-      })
-      .catch(() => null);
+    // Render the upgrade from renderInfo
+    const shouldBeDisplayed = renderer.update(
+      this.wpElement,
+      this.labels,
+      renderInfo,
+    );
+
+    if (!shouldBeDisplayed) {
+      this.clearMainElement();
+    }
   }
 }

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -32,6 +31,8 @@ require "spec_helper"
 
 RSpec.describe "Logout",
                :js do
+  # My page's default widgets filter by status, which needs a status to exist.
+  shared_let(:default_status) { create(:default_status) }
   let(:user_password) { "b0B" * 4 }
   let(:user) do
     create(:user,
@@ -65,6 +66,6 @@ RSpec.describe "Logout",
       .to have_current_path /login/
 
     expect(page)
-      .to have_field("Username")
+      .to have_field("Username or email")
   end
 end

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -42,6 +41,11 @@ class Tables::CustomStyles < Tables::Base
       t.string :export_logo, default: nil
       t.string :export_cover, default: nil
       t.string :export_cover_text_color, default: nil
+      t.string :export_footer, default: nil
+      t.string :export_font_regular, null: true
+      t.string :export_font_bold, null: true
+      t.string :export_font_italic, null: true
+      t.string :export_font_bold_italic, null: true
     end
   end
 end

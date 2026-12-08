@@ -3,8 +3,8 @@
 type: object
 description: |-
   A schema for a work package. This schema defines the attributes of a work package.
-  
-  TODO: Incomplete, needs to be updated with the real behaviour of schemas (when does which attribute appear?).
+
+  TODO: Incomplete, needs to be updated with the real behavior of schemas (when does which attribute appear?).
 properties:
   _type:
     type: string
@@ -66,6 +66,8 @@ properties:
     $ref: './schema_property_model.yml'
   author:
     $ref: './schema_property_model.yml'
+  reporter:
+    $ref: './schema_property_model.yml'
   position:
     $ref: './schema_property_model.yml'
   project:
@@ -90,6 +92,8 @@ properties:
     $ref: './schema_property_model.yml'
   category:
     $ref: './schema_property_model.yml'
+  categories:
+    $ref: './schema_property_model.yml'
   version:
     $ref: './schema_property_model.yml'
   targetVersions:
@@ -104,5 +108,5 @@ properties:
           - $ref: './link.yml'
           - description: |-
               This work package schema
-              
+
               **Resource**: Schema

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -71,7 +70,7 @@ module MeetingAgendaItems
     end
 
     def drag_and_drop_enabled?
-      return false if presentation_mode?
+      return false if presentation_mode? || @meeting_agenda_item.vote_based_ordering?
 
       !@meeting.closed? && User.current.allowed_in_project?(:manage_agendas, @meeting.project)
     end
@@ -142,6 +141,33 @@ module MeetingAgendaItems
                      } }) do |item|
         item.with_leading_visual_icon(icon: :pencil)
       end
+    end
+
+    def vote_action_items(menu)
+      return unless voting_enabled?
+
+      MeetingAgendaItem.allowed_emoji_reactions.each do |reaction|
+        menu.with_item(
+          label: "#{EmojiReaction.emoji(reaction)} #{vote_label(reaction)}",
+          href: project_meeting_agenda_item_vote_path(@meeting.project, @meeting, @meeting_agenda_item, reaction:),
+          form_arguments: { method: :post },
+          test_selector: "agenda-item-vote-#{reaction}"
+        )
+      end
+    end
+
+    def voting_enabled?
+      @meeting_agenda_item.votable? && !presentation_mode?
+    end
+
+    def vote_selected?(reaction)
+      @current_vote = @meeting_agenda_item.vote_by(User.current) unless defined?(@current_vote)
+      @current_vote == reaction
+    end
+
+    def vote_label(reaction)
+      label_key = vote_selected?(reaction) ? "remove_#{reaction}" : reaction
+      t("meeting.agenda_sorting.#{label_key}")
     end
 
     def convert_to_work_package_action_item(menu)
@@ -241,7 +267,7 @@ module MeetingAgendaItems
       menu.with_item(label: t("meeting.copy.to_clipboard"),
                      tag: :"clipboard-copy",
                      content_arguments: { value: url }) do |item|
-        item.with_leading_visual_icon(icon: :copy)
+        item.with_leading_visual_icon(icon: :paste)
       end
     end
 
@@ -297,7 +323,7 @@ module MeetingAgendaItems
 
     ##
     # Find the next occurrence that we can move an item to.
-    # Even if meeting.start_time is in the past, its canonical reccurrence_start_time might be in the future.
+    # Even if meeting.start_time is in the past, its canonical recurrence_start_time might be in the future.
     # (when the meeting has been moved earlier than it recurrence time).
     #
     # In order to find the next valid slot, we need to skip:
@@ -320,6 +346,8 @@ module MeetingAgendaItems
     end
 
     def move_actions(menu)
+      return if @meeting_agenda_item.vote_based_ordering?
+
       return unless editable?
 
       move_action_item(menu, :highest, t("label_agenda_item_move_to_top"), "move-to-top") unless first?
@@ -329,7 +357,7 @@ module MeetingAgendaItems
     end
 
     def add_item_action?
-      editable? && !presentation_mode? && !in_backlog?
+      editable? && !presentation_mode? && !in_backlog? && !@meeting_agenda_item.vote_based_ordering?
     end
 
     def add_item_action_items(menu)

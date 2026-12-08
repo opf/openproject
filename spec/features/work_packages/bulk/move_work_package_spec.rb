@@ -1,5 +1,32 @@
 # frozen_string_literal: true
 
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
 require "spec_helper"
 require "features/page_objects/notification"
 require "support/components/autocompleter/ng_select_autocomplete_helpers"
@@ -79,22 +106,25 @@ RSpec.describe "Moving a work package through Rails view", :js do
       let!(:version) { create(:version, project: project2) }
 
       before do
-        expect(child_wp.project_id).to eq(project.id)
+        raise "Child work package is in the wrong project" unless child_wp.project_id == project.id
 
         context_menu.open_for work_package
         context_menu.choose "Move to another project"
 
+        move_dialog = Components::WorkPackages::MoveDialog.new
+        move_dialog.expect_open
+        move_dialog.continue_with_descendants
+
         # On work packages move page
-        expect(page).to have_css("#new_project_id")
-        select_autocomplete page.find_test_selector("new_project_id"),
-                            query: "Target",
-                            select_text: "Target",
-                            results_selector: "body"
-        if using_cuprite?
-          wait_for_network_idle
-        else
-          SeleniumHubWaiter.wait
+        find_by_id("new_project_id")
+        project_autocompleter = -> { page.find_test_selector("new_project_id") }
+        wait_for_turbo_stream(wait: 20) do
+          select_autocomplete project_autocompleter,
+                              query: "Target",
+                              select_text: "Target",
+                              results_selector: "body"
         end
+        expect_current_autocompleter_value(project_autocompleter, "Target")
       end
 
       context "when the limit to move in the frontend is 1",
@@ -121,7 +151,7 @@ RSpec.describe "Moving a work package through Rails view", :js do
           # Clicking the link directly to save the 2 seconds of auto-click
           click_on(I18n.t("job_status_dialog.redirect_link"))
 
-          expect(page).to have_current_path "/projects/#{project2.identifier}/work_packages/#{work_package.id}/activity"
+          expect(page).to have_current_path "/projects/#{project2.identifier}/work_packages/#{work_package.display_id}/activity"
           page.find_by_id("projects-menu", text: "Target")
         end
       end
@@ -174,16 +204,12 @@ RSpec.describe "Moving a work package through Rails view", :js do
         let!(:project2) { create(:project, name: "Target", types: [type2]) }
 
         it "does not moves the work package when the required field is missing" do
-          select "Risk", from: "Type"
+          wait_for_turbo_stream(wait: 20) { select "Risk", from: "Type" }
           expect(page).to have_field(required_cf.name)
-          project_autocompleter = find_test_selector("new_project_id")
+          project_autocompleter = -> { find_test_selector("new_project_id") }
           expect_current_autocompleter_value(project_autocompleter, "Target")
 
-          # Clicking move and follow might be broken due to the location.href
-          # in the refresh-on-form-changes component
-          retry_block do
-            click_on "Move and follow"
-          end
+          click_on "Move and follow"
 
           expect_flash type: :error, message: I18n.t(:"work_packages.bulk.none_could_be_saved", total: 1)
           child_wp.reload
@@ -202,6 +228,46 @@ RSpec.describe "Moving a work package through Rails view", :js do
       it "does not allow to move" do
         context_menu.open_for work_package
         context_menu.expect_no_options "Move to another project"
+      end
+    end
+
+    context "when the child is in a project the user may not move it from" do
+      let(:other_project) { create(:project, name: "Other", types: [type]) }
+      let(:viewer_role) { create(:project_role, permissions: %i[view_work_packages]) }
+      # A regular (non-admin) user, so the missing move_work_packages permission on
+      # other_project actually matters instead of being bypassed by admin rights.
+      let(:mover) do
+        create(:user,
+               firstname: "Manager",
+               lastname: "Guy",
+               member_with_roles: { project => mover_role, project2 => mover_role, other_project => viewer_role })
+      end
+      let(:child_wp) do
+        create(:work_package, author: dev, parent: work_package, project: other_project, type:, status:)
+      end
+
+      it "moves the parent but leaves the child behind in its own project" do
+        context_menu.open_for work_package
+        context_menu.choose "Move to another project"
+
+        move_dialog = Components::WorkPackages::MoveDialog.new
+        move_dialog.expect_open
+        move_dialog.continue_with_descendants
+
+        find_by_id("new_project_id")
+        wait_for_turbo_stream(wait: 20) do
+          select_autocomplete page.find_test_selector("new_project_id"),
+                              query: "Target",
+                              select_text: "Target",
+                              results_selector: "body"
+        end
+
+        click_on "Move and follow"
+        wait_for_reload
+
+        expect(work_package.reload.project_id).to eq(project2.id)
+        expect(child_wp.reload.project_id).to eq(other_project.id)
+        expect(child_wp.reload.parent_id).to eq(work_package.id)
       end
     end
   end
@@ -291,14 +357,19 @@ RSpec.describe "Moving a work package through Rails view", :js do
                           query: project2.name,
                           select_text: project2.name,
                           results_selector: "body"
+
+      move_path = page.current_path
       click_on "Move and follow"
+      page.document.synchronize(30) do
+        raise Capybara::ElementNotFound if page.current_path == move_path
+      end
     end
 
     it "displays an error message explaining which work package could not be moved and why" do
       expect_flash(type: :error,
                    message: I18n.t("work_packages.bulk.could_not_be_saved"))
       expect_flash(type: :error,
-                   message: "#{work_package2.id}: Project #{I18n.t('activerecord.errors.messages.error_readonly')}")
+                   message: "#{work_package2.display_id}: Project #{I18n.t('activerecord.errors.messages.error_readonly')}")
 
       expect_flash(type: :error, message:
         I18n.t("work_packages.bulk.x_out_of_y_could_be_saved",

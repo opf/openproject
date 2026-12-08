@@ -22,22 +22,22 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-# Be sure to restart your server when you modify this file.
-
-# Define an application-wide HTTP permissions policy. For further
-# information see: https://developers.google.com/web/updates/2018/06/feature-policy
-
-# Rails.application.config.permissions_policy do |policy|
-#   policy.camera      :none
-#   policy.gyroscope   :none
-#   policy.microphone  :none
-#   policy.usb         :none
-#   policy.fullscreen  :self
-#   policy.payment     :self, "https://secure.example.com"
-# end
+# Rails' permissions_policy API still emits the legacy Feature-Policy header.
+# https://api.rubyonrails.org/classes/ActionDispatch/PermissionsPolicy.html
+Rails.application.config.action_dispatch.default_headers["Permissions-Policy"] = %w(
+  accelerometer=()
+  camera=()
+  gamepad=()
+  geolocation=()
+  gyroscope=()
+  magnetometer=()
+  microphone=()
+  payment=*
+  serial=()
+  usb=()
+).join(", ")

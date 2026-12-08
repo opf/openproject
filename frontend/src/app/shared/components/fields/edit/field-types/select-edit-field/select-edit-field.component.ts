@@ -26,7 +26,7 @@
 //++
 
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
-import { from, Observable } from 'rxjs';
+import { from, Observable, lastValueFrom } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
@@ -42,6 +42,7 @@ import { HalResourceSortingService } from 'core-app/features/hal/services/hal-re
 import { EditFieldComponent } from '../../edit-field.component';
 import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
 import { EventHandler } from 'ng-dynamic-component';
+import { closeOnOverflowContainerScroll } from 'core-app/shared/components/fields/edit/field-types/close-on-overflow-container-scroll';
 
 export interface ValueOption {
   name:string;
@@ -64,7 +65,7 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
 
   public text:Record<string, string>;
 
-  public appendTo:any = null;
+  public appendTo:string|null|undefined = null;
 
   public referenceOutputs:Record<string, EventHandler> = {
     onCreate: (newElement:HalResource) => this.onCreate(newElement),
@@ -73,11 +74,12 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
     onKeydown: (event:KeyboardEvent) => this.handler.handleUserKeydown(event, true),
     onOpen: () => this.onOpen(),
     onClose: () => this.onClose(),
-    onAfterViewInit: (component:CreateAutocompleterComponent) => this._autocompleterComponent = component,
+    onAfterViewInit: (component:CreateAutocompleterComponent) => { this._autocompleterComponent = component; },
   };
 
   public get selectedOption() {
-    const href = this.value ? this.value.href : null;
+    const value = this.value as HalResource|null|undefined;
+    const href = value ? value.href : null;
     return (this.availableOptions as ValueOption[]).find((o) => o.href === href)!;
   }
 
@@ -96,8 +98,6 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
   protected valuesLoaded = false;
 
   protected _autocompleterComponent:CreateAutocompleterComponent;
-
-  private hiddenOverflowContainer = '.__hidden_overflow_container';
 
   /** Remember the values loading promise which changes as soon as the changeset is updated
    * (e.g., project or type is changed).
@@ -135,7 +135,7 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
 
   protected initialValueLoading() {
     this.valuesLoaded = false;
-    return this.loadValues().toPromise();
+    return lastValueFrom(this.loadValues(), { defaultValue: undefined });
   }
 
   public autocompleterComponent() {
@@ -153,7 +153,7 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
     const { allowedValues } = this.schema;
 
     if (Array.isArray(allowedValues)) {
-      this.setValues(allowedValues);
+      this.setValues(allowedValues as HalResource[]);
       this.valuesLoaded = true;
     } else if (allowedValues && !this.valuesLoaded) {
       return this.loadValuesFromBackend(query);
@@ -172,7 +172,7 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
         if (collection.count === undefined || collection.total === undefined || (!query && collection.total === collection.count) || !this.value) {
           return collection.elements;
         }
-        return collection.elements.concat([this.value]);
+        return collection.elements.concat([this.value as HalResource]);
       }),
       tap((elements) => this.setValues(elements)),
       map(() => this.availableOptions),
@@ -218,10 +218,8 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
     this.handler.handleUserSubmit();
   }
 
-  public onOpen() {
-    document.querySelector(this.hiddenOverflowContainer)!.addEventListener('scroll', () => {
-      this._autocompleterComponent.closeSelect();
-    }, { once: true });
+  public onOpen():void {
+    closeOnOverflowContainerScroll(() => this._autocompleterComponent.closeSelect());
   }
 
   public onClose() {
@@ -284,7 +282,7 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
 
   // Subclasses shall be able to override the filters with which the
   // allowed values are reduced in the backend.
-  protected allowedValuesFilter(query?:string) {
+  protected allowedValuesFilter(_query?:string) {
     return {};
   }
 

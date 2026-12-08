@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -34,6 +33,9 @@ module WorkPackageTypes
     include ::WorkPackageTypes::ConfiguredInScope
     include ::WorkPackageTypes::VariantRoutes
     include OpTurbo::ComponentStream
+    include SortableLists::DropRequestValidation
+
+    configure_drop_request list_type: ::Type::PdfExportTemplates::SORTABLE_LIST_TYPE, list_id_scoped: false
 
     before_action :find_type,
                   only: %i[edit toggle move enable_all disable_all update_artefact_export edit_settings
@@ -77,7 +79,7 @@ module WorkPackageTypes
         render_error_flash_message_via_turbo_stream(
           message: I18n.t("types.edit.export_configuration.artefact_export.invalid_mode")
         )
-        return respond_with_turbo_streams(status: :unprocessable_entity)
+        return respond_with_turbo_streams(status: :unprocessable_content)
       end
 
       @variant.artefact_export_mode = mode
@@ -124,13 +126,18 @@ module WorkPackageTypes
         render_error_flash_message_via_turbo_stream(message: I18n.t(:error_invalid_list_move_anchor))
       end
 
-      respond_with_turbo_streams(status: moved ? :ok : :unprocessable_entity)
+      respond_with_turbo_streams(status: moved ? :ok : :unprocessable_content)
     end
 
     protected
 
     def permitted_settings
-      params.permit(*@template.settings_component.fields).to_h
+      component = @template.settings_component
+      scalar_fields = component.fields - component.array_fields
+      array_field_filters = component.array_fields.index_with { [] }.symbolize_keys
+
+      params.permit(*scalar_fields, **array_field_filters).to_h
+            .transform_values { it.is_a?(Array) ? it.compact_blank : it }
     end
 
     def save_settings!
@@ -165,26 +172,6 @@ module WorkPackageTypes
       moved = @variant.pdf_export_templates.move_after_anchor(@template.id, drop_params[:prev_id])
       @variant.save! if moved
       moved
-    end
-
-    def valid_drop_request?
-      drop_params[:list_type] == sortable_list_type &&
-        unscoped_list_id? &&
-        drop_params.key?(:prev_id)
-    end
-
-    # The raw param is checked because permit cannot tell an absent
-    # value from a filtered-out array or hash.
-    def unscoped_list_id?
-      params[:list_id].nil? || params[:list_id] == ""
-    end
-
-    def drop_params
-      @drop_params ||= params.permit(:list_type, :list_id, :prev_id)
-    end
-
-    def sortable_list_type
-      ::Type::PdfExportTemplates::SORTABLE_LIST_TYPE
     end
 
     def render_404_turbo_stream

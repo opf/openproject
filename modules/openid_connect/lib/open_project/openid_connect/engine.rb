@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -49,12 +48,6 @@ module OpenProject::OpenIDConnect
            caption: ->(*) { I18n.t("openid_connect.menu_title") },
            enterprise_feature: "sso_auth_providers"
     end
-
-    assets %w(
-      openid_connect/auth_provider-azure.png
-      openid_connect/auth_provider-google.png
-      openid_connect/auth_provider-custom.png
-    )
 
     include_module "Sessions::OidcSessionLink", into: "Sessions::UserSession"
     include_module "Groups::OidcGroupLinks", into: "Group"

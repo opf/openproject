@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -31,28 +30,50 @@
 module FormConfigurations
   class FormConfigurationsController < ApplicationController
     include OpTurbo::ComponentStream
+    include FormConfigurations::EditorRecords
+    include WorkPackageTypes::FormConfiguration::LayoutLock
 
     layout "admin"
 
     before_action :require_admin
-    before_action :load_form_configuration
+    before_action :load_form_configuration, except: %i[configure_dialog configure create]
+    before_action :reconcile_editor_records, only: :edit
 
     menu_item :form_configurations
 
     helper_method :form_editor_context
 
+    def configure_dialog
+      respond_with_dialog start_dialog
+    end
+
+    def configure
+      return reject_missing_copy_source if copying_without_a_source?
+
+      respond_with_dialog name_dialog(FormConfiguration.new, copy_from_id: chosen_copy_from_id, ask_copy_source: false)
+    end
+
     def edit; end
+
+    def create
+      service_call = CreateService.new(user: current_user).call(**form_configuration_params)
+      return render_form_errors(service_call.result) unless service_call.success?
+
+      redirect_to edit_form_configuration_path(service_call.result), status: :see_other
+    end
 
     def reset_dialog
       respond_with_dialog WorkPackageTypes::FormConfiguration::ResetDialogComponent.new(context: form_editor_context)
     end
 
     def reset
-      service_call = ::WorkPackageTypes::UpdateService
-        .new(user: current_user,
-             model: @form_configuration,
-             contract_class: ::WorkPackageTypes::UpdateFormConfigurationContract)
-        .call(attribute_groups: [])
+      service_call = with_layout_lock(@form_configuration) do
+        ::WorkPackageTypes::UpdateService
+          .new(user: current_user,
+               model: @form_configuration,
+               contract_class: ::WorkPackageTypes::UpdateFormConfigurationContract)
+          .call(attribute_groups: [])
+      end
 
       if service_call.success?
         flash[:notice] = t(:notice_successful_update)
@@ -60,7 +81,7 @@ module FormConfigurations
         flash[:error] = service_call.errors.full_messages.to_sentence
       end
 
-      redirect_to edit_form_configuration_path(@form_configuration), status: :see_other
+      redirect_back_or_to edit_form_configuration_path(@form_configuration), status: :see_other
     end
 
     def edit_dialog
@@ -72,7 +93,7 @@ module FormConfigurations
                                   .call(**form_configuration_params)
 
       if service_call.success?
-        redirect_to edit_form_configuration_path(@form_configuration), status: :see_other
+        redirect_back_or_to edit_form_configuration_path(@form_configuration), status: :see_other
       else
         render_form_errors(service_call.result)
       end
@@ -99,6 +120,31 @@ module FormConfigurations
     private
 
     def model_class = ::FormConfiguration
+
+    def name_dialog(form_configuration, **)
+      WorkPackageTypes::NamedReferences::NameDialogComponent.new(record: form_configuration, model_class:, **)
+    end
+
+    def start_dialog(error: nil)
+      WorkPackageTypes::NamedReferences::StartDialogComponent.new(model_class:,
+                                                                  url: configure_form_configurations_path,
+                                                                  candidates: FormConfiguration.in_display_order.to_a,
+                                                                  error:)
+    end
+
+    def copying_without_a_source?
+      params[:start] == WorkPackageTypes::NamedReferences::StartForm::COPY && params[:copy_from_id].blank?
+    end
+
+    def reject_missing_copy_source
+      respond_with_dialog start_dialog(error: t("form_configurations.start.copy.missing")), status: :unprocessable_content
+    end
+
+    def chosen_copy_from_id
+      return unless params[:start] == WorkPackageTypes::NamedReferences::StartForm::COPY
+
+      params[:copy_from_id].presence
+    end
 
     def marked_default_from = url_from(request.referer) || edit_form_configuration_path(@form_configuration)
 
@@ -129,13 +175,13 @@ module FormConfigurations
     end
 
     def form_configuration_params
-      params.expect(form_configuration: %i[name description]).to_h.symbolize_keys
+      params.expect(form_configuration: %i[name description copy_from_id]).to_h.symbolize_keys
     end
 
     def render_form_errors(form_configuration)
       update_via_turbo_stream(
         component: WorkPackageTypes::NamedReferences::NameFormComponent.new(record: form_configuration, model_class:),
-        status: :unprocessable_entity
+        status: :unprocessable_content
       )
       respond_with_turbo_streams
     end

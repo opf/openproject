@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -32,6 +31,10 @@ module WorkPackageTypes
   class TypesController < ApplicationController
     include PaginationHelper
     include OpTurbo::ComponentStream
+    include SortableLists::DropRequestValidation
+    include WorkPackageTypes::AdminTypesList
+
+    configure_drop_request list_type: ::Type.model_name.param_key, list_id_scoped: false
 
     layout "admin"
 
@@ -43,9 +46,13 @@ module WorkPackageTypes
     end
 
     def index
-      @expanded_type_id = expanded_type_id
-      @page_args = page_args
-      @types = types_for_index
+      @expanded_type_id = admin_types_expanded_type_id
+      @query = params[:query].presence
+      @created_by_migration = params[:created_by_migration].presence
+      @migrated_variants_exist = TypeVariant.created_by_migration.exists?
+      @types = admin_types_scope
+
+      render layout: false if turbo_frame_request?
     end
 
     def type
@@ -93,21 +100,16 @@ module WorkPackageTypes
     end
 
     def menu
-      render Types::TypeActionsComponent.new(type: @type, page_args:, expanded_type_id:), layout: false
+      page_args = { page: page_param, per_page: per_page_param }
+      render Types::TypeActionsComponent.new(type: @type, page_args:,
+                                             expanded_type_id: admin_types_expanded_type_id, filtered: admin_types_filtered?),
+             layout: false
     end
 
     protected
 
     def find_type
       @type = ::Type.find(params.expect(:id))
-    end
-
-    def types_for_index
-      ::Type
-        .includes(:color, :projects,
-                  variants: [:workflow, { form_configuration: :custom_fields }])
-        .page(page_param)
-        .per_page(per_page_param)
     end
 
     def refuse_deletion
@@ -152,26 +154,14 @@ module WorkPackageTypes
 
     private
 
-    def page_args
-      { page: page_param, per_page: per_page_param }
-    end
-
-    def expanded_type_id
-      Integer(params[:expand].to_s, exception: false)
-    end
-
-    def ordering_component
-      Types::GroupedListComponent.new(types: types_for_index, page_args:, expanded_type_id:)
-    end
-
     def render_ordering_result(moved, error_message:)
       if moved
-        update_via_turbo_stream(component: ordering_component, method: :morph)
+        update_via_turbo_stream(component: admin_types_list_component, method: :morph)
         render_success_flash_message_via_turbo_stream(message: I18n.t(:notice_successful_update))
       else
         render_error_flash_message_via_turbo_stream(message: error_message)
       end
-      respond_with_turbo_streams(status: moved ? :ok : :unprocessable_entity)
+      respond_with_turbo_streams(status: moved ? :ok : :unprocessable_content)
     end
 
     def move_in_direction
@@ -198,26 +188,6 @@ module WorkPackageTypes
 
       predecessor = ::Type.offset(current_page.offset - 1).pick(:id) if current_page.offset.positive?
       @type.move_after_anchor(predecessor, scope: ::Type.all)
-    end
-
-    def valid_drop_request?
-      drop_params[:list_type] == sortable_list_type &&
-        unscoped_list_id? &&
-        drop_params.key?(:prev_id)
-    end
-
-    # The type list carries no list id. The raw param is checked because
-    # permit cannot tell an absent value from a filtered-out array or hash.
-    def unscoped_list_id?
-      params[:list_id].nil? || params[:list_id] == ""
-    end
-
-    def drop_params
-      @drop_params ||= params.permit(:list_type, :list_id, :prev_id)
-    end
-
-    def sortable_list_type
-      ::Type.model_name.param_key
     end
   end
 end

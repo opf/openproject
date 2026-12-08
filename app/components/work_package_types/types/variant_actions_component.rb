@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -38,11 +37,11 @@ module WorkPackageTypes
         "variant-#{variant.id}-action-menu"
       end
 
-      def initialize(variant:, back_url: nil)
+      def initialize(variant:, list_params: {})
         super()
 
         @variant = variant
-        @back_url = back_url
+        @list_params = list_params
       end
 
       def menu_id
@@ -51,7 +50,7 @@ module WorkPackageTypes
 
       private
 
-      attr_reader :variant, :back_url
+      attr_reader :variant, :list_params
 
       def variant_actions(menu)
         configure_action(menu)
@@ -98,7 +97,7 @@ module WorkPackageTypes
       def make_default_action(menu)
         menu.with_item(
           label: t("types.index.make_default"),
-          href: make_default_type_variant_path(type_id: variant.type_id, id: variant.id, back_url:),
+          href: make_default_type_variant_path(type_id: variant.type_id, id: variant.id, **list_params),
           form_arguments: { method: :post }
         ) do |item|
           item.with_leading_visual_icon(icon: :"check-circle")
@@ -108,7 +107,7 @@ module WorkPackageTypes
       def remove_default_action(menu)
         menu.with_item(
           label: t("types.index.remove_default"),
-          href: remove_default_type_variant_path(type_id: variant.type_id, id: variant.id, back_url:),
+          href: remove_default_type_variant_path(type_id: variant.type_id, id: variant.id, **list_params),
           form_arguments: { method: :post }
         ) do |item|
           item.with_leading_visual_icon(icon: :"circle-slash")
@@ -116,30 +115,11 @@ module WorkPackageTypes
       end
 
       def delete_action(menu)
-        if variant.project_types.exists?
-          delete_with_migration_action(menu)
-        else
-          simple_delete_action(menu)
-        end
-      end
-
-      def delete_with_migration_action(menu)
         menu.with_item(
           label: t(:button_delete),
           scheme: :danger,
-          href: deletion_dialog_type_variant_path(type_id: variant.type_id, id: variant.id),
+          href: deletion_dialog_type_variant_path(type_id: variant.type_id, id: variant.id, **list_params),
           content_arguments: { data: { controller: "async-dialog" } }
-        ) do |item|
-          item.with_leading_visual_icon(icon: :trash)
-        end
-      end
-
-      def simple_delete_action(menu)
-        menu.with_item(
-          label: t(:button_delete),
-          scheme: :danger,
-          href: type_variant_path(type_id: variant.type_id, id: variant.id, back_url:),
-          form_arguments: { method: :delete, data: { turbo_confirm: t(:text_are_you_sure) } }
         ) do |item|
           item.with_leading_visual_icon(icon: :trash)
         end

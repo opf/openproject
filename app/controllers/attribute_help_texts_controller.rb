@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -74,7 +73,7 @@ class AttributeHelpTextsController < ApplicationController
     else
       @attribute_help_text = call.result
       flash.now[:error] = call.message || I18n.t("notice_internal_server_error")
-      render action: "new", status: :unprocessable_entity
+      render action: "new", status: :unprocessable_content
     end
   end
 
@@ -88,7 +87,7 @@ class AttributeHelpTextsController < ApplicationController
       redirect_back_or_default(attribute_help_texts_path(tab: @attribute_help_text.attribute_scope))
     else
       flash.now[:error] = call.message || I18n.t("notice_internal_server_error")
-      render action: :edit, status: :unprocessable_entity
+      render action: :edit, status: :unprocessable_content
     end
   end
 
@@ -131,9 +130,7 @@ class AttributeHelpTextsController < ApplicationController
     name = params[:tab] || params[:name] || "WorkPackage"
     submodule = AttributeHelpText.available_types.find { |mod| mod == name }
 
-    if submodule.nil?
-      render_404
-    end
+    return render_404 if submodule.nil?
 
     @attribute_scope = AttributeHelpText.const_get(submodule).to_s
   end

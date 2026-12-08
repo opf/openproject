@@ -251,7 +251,6 @@ export class CkeditorAugmentedTextareaComponent extends UntilDestroyedMixin impl
     this.setLabel();
 
     // Use focusTracker to maintain aria-labelledby as CKEditor re-renders aria-label on every focus/blur event
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call,@typescript-eslint/no-unsafe-member-access
     editor.ui.focusTracker.on('change:isFocused', (_evt:unknown, _name:string, _isFocused:boolean) => {
       this.setLabel();
     });
@@ -330,7 +329,7 @@ export class CkeditorAugmentedTextareaComponent extends UntilDestroyedMixin impl
   }
 
   private setLabel() {
-    const label = document.querySelector<HTMLLabelElement>(`label[for=${this.textAreaId}]`);
+    const label = this.wrappedTextArea.labels?.[0];
     if (!label) {
       console.error(`Please provide a label for the textarea with id ${this.textAreaId}`);
       return;

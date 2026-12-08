@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -108,7 +107,7 @@ RSpec.describe WorkPackages::AutoCompletesController do
         get :index,
             params: {
               project_id: project.id,
-              q: work_package1.id
+              q: work_package1.display_id
             },
             format: :json
       end
@@ -118,7 +117,7 @@ RSpec.describe WorkPackages::AutoCompletesController do
       it_behaves_like "contains expected values"
     end
 
-    describe "returns work package for given ids" do
+    describe "returns work package for given ids", :classic_identifiers do
       # this relies on all expected work packages to have ids that contain the given string
       # we do not want to have work_package3 so we take its id + 1 to create a string
       # we are sure to not be part of work_package3's id.
@@ -184,7 +183,7 @@ RSpec.describe WorkPackages::AutoCompletesController do
         get :index,
             params: {
               project_id: project.id,
-              q: work_package3.id
+              q: work_package3.display_id
             },
             format: :json
       end
@@ -320,7 +319,7 @@ RSpec.describe WorkPackages::AutoCompletesController do
         get :index,
             params: {
               project_id: project.id,
-              q: work_package3.id
+              q: work_package3.display_id
             },
             format: :json
       end

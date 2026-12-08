@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -83,7 +82,7 @@ RSpec.describe "/oauth_clients/:oauth_client_id/ensure_connection endpoint", :we
                 "%2Foauth_clients%2F#{oauth_client.client_id}%2F" \
                 "callback&response_type=code&state=#{nonce}"
               )
-              expect(last_response.cookies["oauth_state_#{nonce}"])
+              expect(last_response.cookies["oauth_state_#{nonce}"].value)
                 .to eq(["%7B%22href%22%3A%22http%3A%2F%2F#{CGI.escape(Setting.host_name)}" \
                         "%2F%22%2C%22integrationId%22%3A%22#{storage.id}%22%7D"])
             end
@@ -104,7 +103,7 @@ RSpec.describe "/oauth_clients/:oauth_client_id/ensure_connection endpoint", :we
                   "%2Foauth_clients%2F#{oauth_client.client_id}%2F" \
                   "callback&response_type=code&state=#{nonce}"
                 )
-                expect(last_response.cookies["oauth_state_#{nonce}"])
+                expect(last_response.cookies["oauth_state_#{nonce}"].value)
                   .to eq(["%7B%22href%22%3A%22http%3A%2F%2F#{CGI.escape(Setting.host_name)}" \
                           "%2F123%22%2C%22integrationId%22%3A%22#{storage.id}%22%7D"])
               end
@@ -124,7 +123,7 @@ RSpec.describe "/oauth_clients/:oauth_client_id/ensure_connection endpoint", :we
                   "%2Foauth_clients%2F#{oauth_client.client_id}%2F" \
                   "callback&response_type=code&state=#{nonce}"
                 )
-                expect(last_response.cookies["oauth_state_#{nonce}"])
+                expect(last_response.cookies["oauth_state_#{nonce}"].value)
                   .to eq(["%7B%22href%22%3A%22http%3A%2F%2F#{CGI.escape(Setting.host_name)}" \
                           "%2F%22%2C%22integrationId%22%3A%22#{storage.id}%22%7D"])
               end

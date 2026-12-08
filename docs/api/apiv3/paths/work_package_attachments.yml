@@ -2,13 +2,13 @@
 ---
 get:
   parameters:
-  - description: ID of the work package whose attachments will be listed
-    example: 1
-    in: path
-    name: id
-    required: true
-    schema:
-      type: integer
+    - description: ID of the work package whose attachments will be listed
+      example: 1
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
   responses:
     '200':
       content:
@@ -35,18 +35,19 @@ get:
         That's why a 404 is returned here, even if a 403 might be more appropriate.*
   tags:
     - Attachments
+    - Work packages
   description: ''
   operationId: list_work_package_attachments
   summary: List attachments by work package
 post:
   parameters:
-  - description: ID of the work package to receive the attachment
-    example: 1
-    in: path
-    name: id
-    required: true
-    schema:
-      type: integer
+    - description: ID of the work package to receive the attachment
+      example: 1
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
   responses:
     '200':
       content:
@@ -123,6 +124,7 @@ post:
         * Sending a file that is too large
   tags:
     - Attachments
+    - Work packages
   description: |-
     To add an attachment to a work package, a client needs to issue a request of type `multipart/form-data`
     with exactly two parts.

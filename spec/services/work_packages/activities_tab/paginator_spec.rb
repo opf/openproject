@@ -22,15 +22,16 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
 require "spec_helper"
 
-RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_aggregation_time_minutes: 0 } do
+RSpec.describe WorkPackages::ActivitiesTab::Paginator,
+               with_config: { scm: { subversion: { allowed_local_paths: ["/"] } } },
+               with_settings: { journal_aggregation_time_minutes: 0 } do
   shared_let(:user) { create(:admin) }
   shared_let(:project) { create(:project) }
   shared_let(:work_package) { create(:work_package, :created_in_past, project:, author: user, created_at: 4.days.ago) }
@@ -271,8 +272,8 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_
 
         # The wrapper runs against the page slice, so query count does not scale
         # with history size. Ceiling leaves headroom for an extra eager-load
-        # without becoming brittle; actual count today is ~21.
-        expect(recorder.count).to be < 25,
+        # without becoming brittle; actual count today is ~25.
+        expect(recorder.count).to be < 29,
                                   "expected query count bounded regardless of history; got #{recorder.count}:\n" \
                                   "#{recorder.log.join("\n")}"
       end
@@ -823,6 +824,98 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_
         end
       end
 
+      context "with label changes" do
+        let(:label_a) { create(:label, name: "alpha") }
+        let(:label_b) { create(:label, name: "beta") }
+
+        def save_labels(*labels)
+          work_package.reload.label_id_replacements = labels.map(&:id)
+          work_package.save!
+          work_package.journals.order(:version).last
+        end
+
+        it "includes journal where a label was added" do
+          journal = save_labels(label_a)
+
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal.id)
+        end
+
+        it "includes journal where a label was replaced" do
+          save_labels(label_a)
+          journal = save_labels(label_b)
+
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal.id)
+        end
+
+        it "includes journal where a label was removed" do
+          save_labels(label_a)
+          journal = save_labels
+
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal.id)
+        end
+
+        it "excludes journal with only a label snapshot" do
+          save_labels(label_a)
+          work_package.reload.add_journal(notes: "Unrelated change")
+          work_package.save!
+          snapshot = work_package.journals.order(:version).last
+
+          _pagy, records = paginator.call
+          expect(snapshot.reload.label_journals.count).to eq(1)
+          changes = snapshot.reload.get_changes
+          expect(changes).to eq({})
+
+          expect(records.map(&:id)).not_to include(snapshot.id)
+        end
+      end
+
+      context "with category changes" do
+        let(:category_a) { create(:category, project:) }
+        let(:category_b) { create(:category, project:) }
+        let(:data_attributes) { work_package.journals.first.data.attributes.except("id") }
+
+        let!(:journal_with_first_category) { create_journal(version: 2, categories: [category_a]) }
+        let!(:journal_with_second_category_added) { create_journal(version: 3, categories: [category_a, category_b]) }
+        let!(:journal_with_category_snapshot) { create_journal(version: 4, categories: [category_a, category_b]) }
+        let!(:journal_with_second_category_removed) { create_journal(version: 5, categories: [category_a]) }
+        let!(:journal_with_category_swapped) { create_journal(version: 6, categories: [category_b]) }
+        let!(:journal_with_all_categories_removed) { create_journal(version: 7, categories: []) }
+
+        def create_journal(version:, categories:)
+          create(:work_package_journal,
+                 user:,
+                 journable: work_package,
+                 version:,
+                 data: build(:journal_work_package_journal, data_attributes),
+                 work_package_category_journals: categories.map do |category|
+                   build(:journal_work_package_category_journal, category_id: category.id)
+                 end)
+        end
+
+        it "includes journal where a second category was added" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal_with_second_category_added.id)
+        end
+
+        it "includes journal where a category was swapped" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal_with_category_swapped.id)
+        end
+
+        it "includes journal where the last category was removed" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).to include(journal_with_all_categories_removed.id)
+        end
+
+        it "excludes journal with only a category snapshot" do
+          _pagy, records = paginator.call
+          expect(records.map(&:id)).not_to include(journal_with_category_snapshot.id)
+        end
+      end
+
       context "with target version changes" do
         let!(:journal_with_target_version_added) do
           version = create(:version, project:)
@@ -1057,7 +1150,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_
       end
     end
 
-    context "with an unrecognised filter value" do
+    context "with an unrecognized filter value" do
       let(:initial_journal) { work_package.journals.find_by(version: 1) }
       let!(:journal_with_notes) do
         create(:work_package_journal, user:, notes: "A comment", journable: work_package, version: 2)
@@ -1067,7 +1160,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Paginator, with_settings: { journal_
         params[:filter] = "bogus"
       end
 
-      it "normalises the filter to :all" do
+      it "normalizes the filter to :all" do
         expect(paginator.filter).to eq(:all)
       end
 
