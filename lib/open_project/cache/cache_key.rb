@@ -43,6 +43,11 @@ module OpenProject
 
         Digest::SHA2.hexdigest(key)
       end
+
+      # reset the version prefix; used for testing
+      def self.reset_version_prefix!
+        @version_part = nil
+      end
     end
   end
 end

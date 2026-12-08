@@ -94,7 +94,7 @@ module OpenProject
       # This is used to explicitly control how OpenProject::Cache::CacheKey calculates
       # the hashed prefix for our cache key.
       def cache_key
-        to_s
+        (to_a + [product_sha]).join(".")
       end
 
       private
