@@ -87,7 +87,8 @@ module OpenProject::Llm
 
       OpenProject::FeatureDecisions.add :semantic_search,
                                         description: "Enables the semantic search AI feature, which indexes work packages " \
-                                                     "as embeddings so they can be found by meaning rather than by keyword."
+                                                     "as embeddings so they can be found by meaning rather than by keyword.",
+                                        force_active: true
     end
 
     initializer "openproject_llm.configuration" do
