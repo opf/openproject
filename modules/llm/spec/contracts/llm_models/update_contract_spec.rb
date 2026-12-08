@@ -35,7 +35,8 @@ RSpec.describe LlmModels::UpdateContract, :check_errors_i18n do
 
   let(:current_user) { build_stubbed(:admin) }
   let(:connection) { create(:llm_connection) }
-  let(:llm_model) { create(:llm_model, :manual, llm_connection: connection, external_id: "hand-typed") }
+  let(:provider) { create(:inference_provider) }
+  let(:llm_model) { create(:llm_model, :manual, inference_provider: provider, external_id: "hand-typed") }
   let(:contract) { described_class.new(llm_model, current_user) }
 
   before { llm_model.display_name = "Hand typed" }
@@ -49,7 +50,7 @@ RSpec.describe LlmModels::UpdateContract, :check_errors_i18n do
   end
 
   context "when renaming a discovered model" do
-    let(:llm_model) { create(:llm_model, llm_connection: connection, external_id: "server-named") }
+    let(:llm_model) { create(:llm_model, inference_provider: provider, external_id: "server-named") }
 
     before { llm_model.external_id = "renamed" }
 
@@ -61,6 +62,12 @@ RSpec.describe LlmModels::UpdateContract, :check_errors_i18n do
       llm_model.update_columns(raw_metadata: { "max_model_len" => 8192 })
       llm_model.admin_context_window = "32768"
     end
+
+    include_examples "contract is valid"
+  end
+
+  context "when setting the dimensions" do
+    before { llm_model.embedding_vector_dimensions = 1024 }
 
     include_examples "contract is valid"
   end

@@ -123,6 +123,17 @@ describe('Filters form focus', () => {
     expect(document.activeElement).toBe(previous);
   });
 
+  it('keeps focus that moved into the row before the deferred focus', async () => {
+    const { controller, row } = await mount(`<input id="expected" ${target}><input id="picker">`, { noValue: true });
+    const picker = ctx.container.querySelector<HTMLInputElement>('#picker')!;
+
+    controller.focusFilterValueIfPossible(row);
+    picker.focus();
+    await vi.advanceTimersByTimeAsync(300);
+
+    expect(document.activeElement).toBe(picker);
+  });
+
   it.each(['removed', 'hidden', 'disabled'])('does not focus a target that becomes %s', async (change) => {
     const { controller, row } = await mount(`<input id="expected" ${target}>`);
     const expected = ctx.container.querySelector<HTMLInputElement>('#expected')!;

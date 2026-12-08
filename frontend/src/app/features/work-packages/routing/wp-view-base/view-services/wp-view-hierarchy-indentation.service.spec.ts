@@ -199,7 +199,7 @@ describe('WorkPackageViewIndentation service', () => {
 
       void service.indent(workPackage);
 
-      await vi.waitFor(() => expect(parentServiceSpy.changeParent).toHaveBeenCalledWith(workPackage, '2345', { notify: false, origin: querySpace }));
+      await vi.waitFor(() => expect(parentServiceSpy.changeParent).toHaveBeenCalledWith(workPackage, '2345', { notify: false, origin: querySpace, response: 'minimal' }));
     });
 
     it('can indent next to a nested predecessor', async () => {
@@ -216,7 +216,7 @@ describe('WorkPackageViewIndentation service', () => {
 
       void service.indent(workPackage);
 
-      await vi.waitFor(() => expect(parentServiceSpy.changeParent).toHaveBeenCalledWith(workPackage, '5555', { notify: false, origin: querySpace }));
+      await vi.waitFor(() => expect(parentServiceSpy.changeParent).toHaveBeenCalledWith(workPackage, '5555', { notify: false, origin: querySpace, response: 'minimal' }));
     });
 
     it('Can indent with a predecessor that shares an ancestor chain', async () => {
@@ -233,7 +233,7 @@ describe('WorkPackageViewIndentation service', () => {
 
       void service.indent(workPackage);
 
-      await vi.waitFor(() => expect(parentServiceSpy.changeParent).toHaveBeenCalledWith(workPackage, '2345', { notify: false, origin: querySpace }));
+      await vi.waitFor(() => expect(parentServiceSpy.changeParent).toHaveBeenCalledWith(workPackage, '2345', { notify: false, origin: querySpace, response: 'minimal' }));
     });
   });
 
@@ -249,7 +249,7 @@ describe('WorkPackageViewIndentation service', () => {
 
       void service.outdent(workPackage);
 
-      await vi.waitFor(() => expect(parentServiceSpy.changeParent).toHaveBeenCalledWith(workPackage, '2345', { notify: false, origin: querySpace }));
+      await vi.waitFor(() => expect(parentServiceSpy.changeParent).toHaveBeenCalledWith(workPackage, '2345', { notify: false, origin: querySpace, response: 'minimal' }));
     });
 
     it('will outdent to null in case of ancestorIds.length < 2', async () => {
@@ -263,7 +263,7 @@ describe('WorkPackageViewIndentation service', () => {
 
       void service.outdent(workPackage);
 
-      await vi.waitFor(() => expect(parentServiceSpy.changeParent).toHaveBeenCalledWith(workPackage, null, { notify: false, origin: querySpace }));
+      await vi.waitFor(() => expect(parentServiceSpy.changeParent).toHaveBeenCalledWith(workPackage, null, { notify: false, origin: querySpace, response: 'minimal' }));
     });
   });
 

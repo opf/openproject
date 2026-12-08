@@ -199,7 +199,7 @@ module CustomFields
         )
       end
 
-      if show_project_specific_value_restriction_field?
+      if model.project_specific_values_supported?
         details_form.radio_button_group(
           name: :project_specific_value_restriction,
           label: label(:project_specific_value_restriction)
@@ -210,7 +210,9 @@ module CustomFields
             label: I18n.t("custom_fields.project_specific_values.all.label"),
             caption: I18n.t("custom_fields.project_specific_values.all.caption"),
             data: mode_switch_cause_data
-          )
+          ) do |radio|
+            project_admin_settings(radio, mode: "all", value: "")
+          end
           group.radio_button(
             value: "allow",
             checked: model.project_specific_value_restriction_allow?,
@@ -218,7 +220,9 @@ module CustomFields
             label: I18n.t("custom_fields.project_specific_values.allow.label"),
             caption: helpers.t("custom_fields.project_specific_values.allow.caption_html"),
             data: mode_switch_cause_data
-          )
+          ) do |radio|
+            project_admin_settings(radio, mode: "allow", value: "allow")
+          end
           group.radio_button(
             value: "block",
             checked: model.project_specific_value_restriction_block?,
@@ -226,7 +230,9 @@ module CustomFields
             label: I18n.t("custom_fields.project_specific_values.block.label"),
             caption: I18n.t("custom_fields.project_specific_values.block.caption"),
             data: mode_switch_cause_data
-          )
+          ) do |radio|
+            project_admin_settings(radio, mode: "block", value: "block")
+          end
         end
 
         details_form.html_content do
@@ -253,11 +259,11 @@ module CustomFields
         )
       end
 
-      if show_editable_field?
+      if show_user_self_editable_field?
         details_form.check_box(
-          name: :editable,
-          label: label(:editable),
-          caption: instructions(:editable)
+          name: :user_self_editable,
+          label: label(:user_self_editable),
+          caption: instructions(:user_self_editable)
         )
       end
 
@@ -350,10 +356,6 @@ module CustomFields
       model.is_a?(WorkPackageCustomField)
     end
 
-    def show_project_specific_value_restriction_field?
-      model.is_a?(WorkPackageCustomField) && %w[list hierarchy weighted_item_list].include?(model.field_format)
-    end
-
     def project_specific_values_enterprise?
       EnterpriseToken.allows_to?(:project_specific_list_values)
     end
@@ -363,7 +365,31 @@ module CustomFields
     end
 
     def mode_switch_cause_data
-      { show_when_value_selected_target: "cause", target_name: "project_specific_value_restriction" }
+      {
+        show_when_value_selected_target: "cause",
+        target_name: "project_specific_value_restriction",
+        action: "admin--project-specific-values#selectMode"
+      }
+    end
+
+    def project_admin_settings(radio, mode:, value:)
+      selected = (model.project_specific_value_restriction || "") == value
+
+      radio.nested_form(
+        hidden: !selected,
+        data: { "admin--project-specific-values-target": "section", value: }
+      ) do |builder|
+        ProjectAdminSettingsForm.new(builder,
+                                     mode:,
+                                     disabled: !selected || !project_specific_values_enterprise?,
+                                     remaining_value_counts:)
+      end
+    end
+
+    def remaining_value_counts
+      return {} if model.new_record?
+
+      @remaining_value_counts ||= model.project_value_counts
     end
 
     def mode_switch_banner(details_form, mode:, value:)
@@ -402,7 +428,7 @@ module CustomFields
       model.admin_only_allowed?
     end
 
-    def show_editable_field?
+    def show_user_self_editable_field?
       model.is_a?(UserCustomField)
     end
 

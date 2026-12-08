@@ -41,10 +41,7 @@ module Import
         call = Workflows::BulkUpdateService
                  .new(role: Role.find(role.id), workflow: Workflow.find(workflow.id), tab: "always")
                  .call(all_status_transitions)
-        if call.failure?
-          Rails.logger.error call.message
-          raise call.message
-        end
+        raise call.message if call.failure?
       end
     end
 

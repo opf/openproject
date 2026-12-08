@@ -28,7 +28,7 @@
 #++
 
 module LlmConnections
-  # The models offerable to a feature.
+  # The models one provider can offer to a feature.
   #
   # A feature is offered the models of its own kind: chat features never see an
   # embedding model, and an embedding feature sees only models known to embed.
@@ -41,46 +41,41 @@ module LlmConnections
   # listed even once it no longer qualifies, flagged, so that opening the page
   # cannot silently blank a working binding.
   class SelectableModelsQuery
-    Option = Data.define(:model_id, :name, :qualifies)
+    Option = Data.define(:model, :qualifies)
 
-    def initialize(connection, feature, bound_model_id: nil)
-      @connection = connection
+    def initialize(provider, feature, bound_model: nil)
+      @provider = provider
       @feature = feature
-      @bound_model_id = bound_model_id
+      @bound_model = bound_model if bound_model&.inference_provider_id == provider.id
     end
 
     def call
-      ids = offerable_model_ids
-      names = connection.models.where(external_id: ids).index_by(&:external_id).transform_values(&:name)
-
-      ids.map do |model_id|
-        Option.new(model_id:, name: names.fetch(model_id, model_id), qualifies: qualifying_ids.include?(model_id))
-      end
+      offerable_models.map { |model| Option.new(model:, qualifies: qualifying_models.include?(model)) }
     end
 
     def models_left_out?
-      (model_ids_of_kind & ruled_out_model_ids).without(bound_model_id).any?
+      (models_of_kind - qualifying_models).without(bound_model).any?
     end
 
     private
 
-    attr_reader :connection, :feature, :bound_model_id
+    attr_reader :provider, :feature, :bound_model
 
-    def offerable_model_ids
-      (qualifying_ids + [bound_model_id]).compact_blank.uniq
+    def offerable_models
+      (qualifying_models + [bound_model]).compact.uniq
     end
 
-    def qualifying_ids
-      @qualifying_ids ||= model_ids_of_kind - ruled_out_model_ids
+    def qualifying_models
+      @qualifying_models ||= models_of_kind.reject { |model| ruled_out_model_ids.include?(model.external_id) }
     end
 
     # Withdrawn models are not offered: both lists are built from the active ones.
-    def model_ids_of_kind
-      feature.embedding? ? connection.embedding_model_ids : connection.chat_model_ids
+    def models_of_kind
+      @models_of_kind ||= (feature.embedding? ? provider.embedding_models : provider.chat_models).to_a
     end
 
     def ruled_out_model_ids
-      @ruled_out_model_ids ||= connection.capability_verdicts.blocking(feature.requires).distinct.pluck(:model_id)
+      @ruled_out_model_ids ||= provider.capability_verdicts.blocking(feature.requires).distinct.pluck(:model_id)
     end
   end
 end

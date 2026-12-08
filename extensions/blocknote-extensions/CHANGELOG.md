@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Changes that are not released yet are collected in [changelog/unreleased](changelog/unreleased).
 
+## [0.3.6]
+
+### Changed
+
+- Show up to 10 work packages instead of 5 when searching for a work package to link with /wp or # ([BNE-150](https://community.openproject.org/wp/BNE-150))
+- Update BlockNote to 0.57.0 ([COMMS-1092](https://community.openproject.org/wp/COMMS-1092))
+- Require BlockNote 0.57.0 or later as a peer dependency ([BNE-213](https://community.openproject.org/wp/BNE-213))
+
+### Fixed
+
+- Moving the cursor away from a clicked work package link or attribute with the arrow keys closes its options and removes its outline ([BNE-202](https://community.openproject.org/wp/BNE-202))
+- Center the text inside the preview field of the insert work package attribute dialog vertically ([BNE-207](https://community.openproject.org/wp/BNE-207))
+- Show the spent units of a work package in work package attributes instead of an empty value ([BNE-208](https://community.openproject.org/wp/BNE-208))
+- Show the whole type of a work package in the Insert work package attribute dialog when there is room for it ([BNE-209](https://community.openproject.org/wp/BNE-209))
+
 ## [0.3.5]
 
 ### Fixed

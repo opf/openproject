@@ -351,7 +351,7 @@ export class OpCkeditorComponent extends UntilDestroyedMixin implements OnInit, 
         );
 
         this.codeMirrorInstance.on('change', this.debouncedEmitter);
-        setTimeout(() => this.codeMirrorInstance!.refresh(), 100);
+        setTimeout(() => this.codeMirrorInstance?.refresh(), 100);
         this.manualMode = true;
       });
   }

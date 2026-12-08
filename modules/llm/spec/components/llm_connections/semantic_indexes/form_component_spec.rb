@@ -37,7 +37,7 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
 
   subject(:rendered_component) do
     with_request_url "/admin/llm_feature_bindings" do
-      render_inline(described_class.new(semantic_index, connection:))
+      render_inline(described_class.new(semantic_index))
     end
   end
 
@@ -50,17 +50,25 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(page).to have_css("form[action='#{semantic_indexes_path}'][method='post']")
     end
 
-    it "offers the connection's embedding models" do
+    it "offers the stored embedding models" do
       rendered_component
 
       autocompleter = page.find("[data-test-selector='llm-semantic-index--model']")
-      expect(autocompleter[:"data-input-name"]).to include("semantic_index[model_id]")
+      expect(autocompleter[:"data-input-name"]).to include("semantic_index[llm_model_id]")
       expect(autocompleter[:"data-items"]).to include("bge-m3")
+    end
+
+    it "refreshes through the collection route" do
+      rendered_component
+
+      expect(page).to have_css("[data-controller='refresh-on-form-changes']" \
+                               "[data-refresh-on-form-changes-turbo-stream-url-value='#{refresh_form_semantic_indexes_path}']")
+      expect(page).to have_css("form[data-refresh-on-form-changes-target='form']")
     end
   end
 
   context "for a persisted semantic index" do
-    let(:semantic_index) { create(:semantic_index, title: "Qwen3 baseline", model_id: "bge-m3") }
+    let(:semantic_index) { create(:semantic_index, title: "Qwen3 baseline", model_identifier: "bge-m3") }
 
     it "patches the semantic index's own route" do
       rendered_component
@@ -69,37 +77,48 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(page).to have_css("input[name='_method'][value='patch']", visible: :all)
     end
 
-    it "shows the model as a disabled field" do
+    it "keeps the model choosable" do
       rendered_component
 
-      expect(page).to have_field(SemanticIndex.human_attribute_name(:model_id), disabled: true, with: "bge-m3")
+      autocompleter = page.find("[data-test-selector='llm-semantic-index--model']")
+      expect(autocompleter[:"data-disabled"]).to eq("false")
+      expect(autocompleter[:"data-items"]).to include("bge-m3")
     end
   end
 
   context "when the parameters are locked" do
     let(:semantic_index) { create(:semantic_index) }
 
-    it "warns that the parameters cannot be changed" do
+    it "warns to only use a compatible model" do
       rendered_component
 
-      expect(page).to have_text(I18n.t("admin.semantic_indexes.form.immutable"))
+      expect(page).to have_text(I18n.t("admin.semantic_indexes.form.fixed_parameters"))
     end
 
-    it "renders the parameter fields disabled" do
+    it "renders the numbers disabled" do
       rendered_component
 
-      expect(page).to have_field(SemanticIndex.human_attribute_name(:model_id), disabled: true)
       expect(page).to have_field(SemanticIndex.human_attribute_name(:context_token_length), disabled: true)
       expect(page).to have_field(SemanticIndex.human_attribute_name(:embedding_vector_dimensions), disabled: true)
-      expect(page).to have_no_css("[data-test-selector='llm-semantic-index--model']")
     end
 
-    it "does not query the selectable models" do
-      allow(LlmConnections::SelectableModelsQuery).to receive(:new).and_call_original
-
+    it "does not refresh" do
       rendered_component
 
-      expect(LlmConnections::SelectableModelsQuery).not_to have_received(:new)
+      expect(page).to have_no_css("[data-controller='refresh-on-form-changes']")
+    end
+  end
+
+  context "when it is being indexed" do
+    let(:semantic_index) { create(:semantic_index, state: :indexing) }
+
+    it "says that the model can't be changed either" do
+      rendered_component
+
+      expect(page).to have_text(I18n.t("admin.semantic_indexes.form.locked_while_indexing"))
+
+      autocompleter = page.find("[data-test-selector='llm-semantic-index--model']")
+      expect(autocompleter[:"data-disabled"]).to eq("true")
     end
   end
 

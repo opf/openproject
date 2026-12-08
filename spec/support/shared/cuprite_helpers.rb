@@ -27,7 +27,7 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-# Wrapper for Cuprite's `page.driver.wait_for_network_idle`
+# Wrapper for Ferrum's `page.driver.browser.network.wait_idle`
 # Used to wait for Network traffic to become idle, helping
 # in specs where AJAX requests are performed by angular components.
 # This is especially helpful as it doesn't depend on DOM elements
@@ -35,7 +35,7 @@
 # requested data is done being fetched.
 def wait_for_network_idle(...)
   if using_cuprite?
-    page.driver.wait_for_network_idle(...)
+    page.driver.browser.network.wait_idle(...)
   else
     warn_about_cuprite_helper_misuse(:wait_for_network_idle)
   end
@@ -43,9 +43,9 @@ end
 
 # Takes the above `wait_for_network_idle` a step further by waiting
 # for the page to be reloaded after some triggering action.
-def wait_for_reload(...)
+def wait_for_reload(timeout = 1)
   if using_cuprite?
-    page.driver.wait_for_reload(...)
+    page.driver.browser.await_navigation(watch: timeout, timeout:) { nil }
   else
     warn_about_cuprite_helper_misuse(:wait_for_reload)
   end
@@ -81,6 +81,9 @@ end
 def hold_or_continue(request, path, holding, held)
   if holding.true? && URI(request.url).path == path
     holding.make_false
+    # Ferrum continues a request that no handler marked as handled, which would
+    # release it before the block gets to look at it.
+    request.status = :held
     held << request
   else
     request.continue
@@ -112,11 +115,11 @@ end
 def wait_for_request(url_pattern, method: "GET", wait: Capybara.default_max_wait_time)
   return yield unless using_cuprite?
 
-  page.driver.clear_network_traffic
+  page.driver.browser.network.clear(:traffic)
   result = yield
 
   page.document.synchronize(wait) do
-    requested = page.driver.network_traffic.any? do |exchange|
+    requested = page.driver.browser.network.traffic.any? do |exchange|
       exchange.finished? && exchange.request&.method == method && exchange.request.url.match?(url_pattern)
     end
     raise Capybara::ExpectationNotMet, "Expected a finished #{method} request to #{url_pattern.inspect}" unless requested

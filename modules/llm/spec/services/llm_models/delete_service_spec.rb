@@ -32,25 +32,25 @@ require_module_spec_helper
 RSpec.describe LlmModels::DeleteService do
   let(:admin) { create(:admin) }
   let(:connection) { create(:llm_connection, :provisioned_from_env, env_fingerprint: "seeded") }
-  let!(:llm_model) { create(:llm_model, :manual, llm_connection: connection, external_id: "bge-m3") }
+  let(:provider) { create(:inference_provider) }
+  let!(:llm_model) { create(:llm_model, :manual, inference_provider: provider, external_id: "bge-m3") }
 
   subject(:result) { described_class.new(user: admin, model: llm_model).call }
 
-  it "removes the model, its verdicts and the defaults that named it" do
-    create(:llm_capability_verdict, llm_connection: connection, model_id: "bge-m3")
-    create(:llm_capability_verdict, llm_connection: connection, model_id: "another")
-    connection.update_columns(default_embedding_model_id: llm_model.id)
+  it "removes the model and its verdicts" do
+    create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3")
+    create(:llm_capability_verdict, inference_provider: provider, model_id: "another")
 
     expect(result).to be_success
     expect(LlmModel.where(id: llm_model.id)).to be_empty
-    expect(connection.capability_verdicts.pluck(:model_id)).to eq(["another"])
-    expect(connection.reload).to have_attributes(default_embedding_model_id: nil, env_provisioned_at: nil)
+    expect(provider.capability_verdicts.pluck(:model_id)).to eq(["another"])
   end
 
-  it "leaves the environment's claim alone when the model is no default" do
-    result
+  it "refuses while it is a connection default" do
+    connection.update_columns(default_embedding_model_id: llm_model.id)
 
-    expect(connection.reload.env_provisioned_at).to be_present
+    expect(result.errors.symbols_for(:base)).to eq([:in_use])
+    expect(connection.reload.default_embedding_model_id).to eq(llm_model.id)
   end
 
   context "when the model was deleted after it was loaded" do
@@ -59,19 +59,19 @@ RSpec.describe LlmModels::DeleteService do
     before do
       loaded_before
       described_class.new(user: admin, model: llm_model).call
-      create(:llm_model, :manual, llm_connection: connection, external_id: "bge-m3")
-      create(:llm_capability_verdict, llm_connection: connection, model_id: "bge-m3")
+      create(:llm_model, :manual, inference_provider: provider, external_id: "bge-m3")
+      create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3")
     end
 
     it "leaves the model re-added under the same identifier alone" do
       expect { described_class.new(user: admin, model: loaded_before).call }
         .to raise_error(ActiveRecord::RecordNotFound)
-      expect(connection.capability_verdicts.for_model("bge-m3")).to exist
+      expect(provider.capability_verdicts.for_model("bge-m3")).to exist
     end
   end
 
   context "for a discovered model" do
-    let!(:llm_model) { create(:llm_model, llm_connection: connection) }
+    let!(:llm_model) { create(:llm_model, inference_provider: provider) }
 
     it "refuses" do
       expect(result.errors.symbols_for(:base)).to eq([:discovered])
@@ -86,7 +86,7 @@ RSpec.describe LlmModels::DeleteService do
     end
 
     it "refuses and keeps the default" do
-      expect(result.errors.symbols_for(:base)).to eq([:configured_from_env])
+      expect(result.errors.symbols_for(:base)).to eq(%i[configured_from_env in_use])
       expect(connection.reload.default_chat_model_id).to eq(llm_model.id)
     end
   end

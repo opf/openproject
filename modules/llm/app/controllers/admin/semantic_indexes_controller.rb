@@ -36,18 +36,17 @@ module Admin
 
     before_action :require_feature
     before_action :require_admin
-    before_action :set_connection
-    before_action :require_enabled_connection
+    before_action :require_available
     before_action :find_semantic_index,
                   only: %i[edit_dialog update deletion_dialog destroy start_indexing stop_indexing
                            activation_dialog activate]
 
     def new_dialog
-      respond_with_dialog LlmConnections::SemanticIndexes::DialogComponent.new(SemanticIndex.new, connection: @connection)
+      respond_with_dialog LlmConnections::SemanticIndexes::DialogComponent.new(SemanticIndex.new)
     end
 
     def edit_dialog
-      respond_with_dialog LlmConnections::SemanticIndexes::DialogComponent.new(@semantic_index, connection: @connection)
+      respond_with_dialog LlmConnections::SemanticIndexes::DialogComponent.new(@semantic_index)
     end
 
     def create
@@ -64,6 +63,19 @@ module Admin
                  .call(semantic_index_params)
 
       respond_to_save(result, notice: t(:notice_successful_update))
+    end
+
+    def refresh_form
+      semantic_index = SemanticIndex.new(semantic_index_params)
+      previous_model = LlmModel.find_by(id: params.dig(:semantic_index, :prefilled_from_model_id))
+      semantic_index.prefill_from_model(previous: previous_model)
+
+      # Turbo moves focus to an autofocus field after a stream replaced the
+      # focused one, which would pull the administrator away from the model select.
+      update_via_turbo_stream(
+        component: LlmConnections::SemanticIndexes::FormComponent.new(semantic_index, autofocus: false)
+      )
+      respond_with_turbo_streams
     end
 
     def deletion_dialog
@@ -150,8 +162,8 @@ module Admin
 
       result.on_failure do
         update_via_turbo_stream(
-          component: LlmConnections::SemanticIndexes::FormComponent.new(result.result, connection: @connection),
-          status: :unprocessable_entity
+          component: LlmConnections::SemanticIndexes::FormComponent.new(result.result),
+          status: :unprocessable_content
         )
         respond_with_turbo_streams
       end
@@ -162,12 +174,8 @@ module Admin
                         OpenProject::FeatureDecisions.semantic_search_active?
     end
 
-    def set_connection
-      @connection = LlmConnection.active_connection
-    end
-
-    def require_enabled_connection
-      return if Setting.llm_features_enabled? && @connection.configured?
+    def require_available
+      return if LlmConnection.available?
 
       flash[:notice] = t("admin.llm_connections.disabled_notice")
       redirect_to llm_connection_path, status: :see_other
@@ -178,7 +186,7 @@ module Admin
     end
 
     def semantic_index_params
-      params.expect(semantic_index: %i[title description model_id embedding_vector_dimensions context_token_length])
+      params.expect(semantic_index: %i[title description llm_model_id embedding_vector_dimensions context_token_length])
     end
   end
 end

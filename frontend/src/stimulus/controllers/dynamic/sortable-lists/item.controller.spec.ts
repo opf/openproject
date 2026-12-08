@@ -27,33 +27,33 @@
 
 // vi.doMock is not hoisted above imports, unlike vi.mock, so the subject
 // below is imported dynamically further down, after these calls run.
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/combine', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/combine', () => ({
   combine: vi.fn((...cleanups:(() => void)[]) => vi.fn(() => {
     cleanups.forEach((cleanup) => cleanup());
   })),
 }));
 
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/element/adapter', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter', () => ({
   draggable: vi.fn(() => vi.fn()),
   dropTargetForElements: vi.fn(() => vi.fn()),
   monitorForElements: vi.fn(() => vi.fn()),
 }));
 
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/prevent-unhandled', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled', () => ({
   preventUnhandled: {
     start: vi.fn(),
     stop: vi.fn(),
   },
 }));
 
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview', () => ({
   setCustomNativeDragPreview: vi.fn(),
 }));
 
-import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import type { draggable as draggableFn, dropTargetForElements as dropTargetForElementsFn } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
-import type { setCustomNativeDragPreview as setCustomNativeDragPreviewFn } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
-import type { preventUnhandled as preventUnhandledType } from '@atlaskit/pragmatic-drag-and-drop/prevent-unhandled';
+import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge';
+import type { draggable as draggableFn, dropTargetForElements as dropTargetForElementsFn } from '@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter';
+import type { setCustomNativeDragPreview as setCustomNativeDragPreviewFn } from '@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview';
+import type { preventUnhandled as preventUnhandledType } from '@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled';
 import { fireEvent, within } from '@testing-library/dom';
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
 import type { ActionEvent } from '@hotwired/stimulus';
@@ -86,9 +86,9 @@ describe('Sortable lists item controller', () => {
   }
 
   beforeAll(async () => {
-    ({ draggable, dropTargetForElements } = await import('@atlaskit/pragmatic-drag-and-drop/element/adapter'));
-    ({ preventUnhandled } = await import('@atlaskit/pragmatic-drag-and-drop/prevent-unhandled'));
-    ({ setCustomNativeDragPreview } = await import('@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview'));
+    ({ draggable, dropTargetForElements } = await import('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter'));
+    ({ preventUnhandled } = await import('@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled'));
+    ({ setCustomNativeDragPreview } = await import('@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview'));
     ({ default: ItemController } = await import('./item.controller'));
     ({ sortableDragSourceData, sortableItemIdentity } = await import('./drag-and-drop'));
   });
@@ -2196,7 +2196,11 @@ describe('Sortable lists item controller', () => {
     // default; the root's tabindex stands in for a consumer that makes the
     // row itself focusable.
     async function renderItem(
-      { mobility, withFocusTarget = false }:{ mobility?:string; withFocusTarget?:boolean } = {},
+      { mobility, withFocusTarget = false, rootDragDisabled }:{
+        mobility?:string;
+        withFocusTarget?:boolean;
+        rootDragDisabled?:boolean;
+      } = {},
     ):Promise<HTMLElement> {
       ctx = await setupStimulusTest({
         controllers: {
@@ -2209,14 +2213,17 @@ describe('Sortable lists item controller', () => {
         ? '<button type="button" data-sortable-lists--item-target="focus">Focus me</button>'
         : '';
 
-      await ctx.mount(`
+      const item = `
         <li
           tabindex="0"
           data-controller="sortable-lists--item"
           data-sortable-lists--item-id-value="1"
           data-sortable-lists--item-type-value="work_package"${mobilityAttr}
         >${focusTargetHtml}</li>
-      `);
+      `;
+      await ctx.mount(rootDragDisabled === undefined
+        ? item
+        : `<ul data-controller="sortable-lists"${rootDragDisabled ? ' data-sortable-lists-drag-disabled' : ''}>${item}</ul>`);
 
       return ctx.container.querySelector<HTMLElement>('[data-controller="sortable-lists--item"]')!;
     }
@@ -2243,6 +2250,18 @@ describe('Sortable lists item controller', () => {
       const item = await renderItem({ mobility: 'fixed' });
 
       expect(item.hasAttribute('data-drop-target-for-element')).toBe(true);
+    });
+
+    it('does not register a draggable when its root disables dragging', async () => {
+      const item = await renderItem({ mobility: 'free', rootDragDisabled: true });
+
+      expect(item).not.toHaveAttribute('draggable');
+    });
+
+    it('registers a draggable when its root leaves dragging enabled', async () => {
+      const item = await renderItem({ mobility: 'free', rootDragDisabled: false });
+
+      expect(item).toHaveAttribute('draggable');
     });
 
     it('treats a missing mobility attribute as free', async () => {

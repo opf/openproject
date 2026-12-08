@@ -111,6 +111,20 @@ export class WorkPackageTimelineCell {
     this.wpElement = null;
   }
 
+  /**
+   * Removes just the cell's own rendered element (and its interaction handler), leaving
+   * sibling content a renderer manages independently - like the baseline bar/connector or
+   * the children-duration bar - untouched. Those self-manage their own lifecycle on the next
+   * render pass, and must survive a work package becoming temporarily non-displayable (e.g.
+   * a milestone losing its date), unlike `clear()`, which fully vacates the cell for reuse.
+   */
+  private clearMainElement() {
+    runCleanup(this.unregisterMouseHandler);
+    this.unregisterMouseHandler = () => undefined;
+    this.wpElement?.remove();
+    this.wpElement = null;
+  }
+
   private get cellContainer() {
     return this.workPackageTimeline.timelineBody;
   }
@@ -202,7 +216,7 @@ export class WorkPackageTimelineCell {
         );
 
         if (!shouldBeDisplayed) {
-          this.clear();
+          this.clearMainElement();
         }
       })
       .catch(() => null);

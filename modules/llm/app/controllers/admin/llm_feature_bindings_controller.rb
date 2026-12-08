@@ -36,7 +36,7 @@ module Admin
     before_action :require_feature
     before_action :require_admin
     before_action :set_connection
-    before_action :require_enabled_connection
+    before_action :require_available
 
     def index
       @features = OpenProject::Llm::Features.enabled
@@ -55,11 +55,11 @@ module Admin
     private
 
     def set_connection
-      @connection = LlmConnection.active_connection
+      @connection = LlmConnection.current
     end
 
-    def require_enabled_connection
-      return if Setting.llm_features_enabled? && @connection.configured?
+    def require_available
+      return if LlmConnection.available?
 
       flash[:notice] = t("admin.llm_connections.disabled_notice")
       redirect_to llm_connection_path, status: :see_other
@@ -105,20 +105,23 @@ module Admin
 
     def build_binding(feature)
       binding = binding_for(feature)
-      binding.model_id = binding_params[:model_id].presence
+      binding.llm_model_id = binding_params[:llm_model_id].presence
       binding
     end
 
     def binding_params
-      @binding_params ||= params.expect(llm_feature_binding: %i[model_id])
+      @binding_params ||= params.expect(llm_feature_binding: %i[llm_model_id])
     end
 
     # The verdict that actually matters is the one for the model an administrator
     # just chose, so it is fetched now rather than left unknown until first use.
     def probe_capabilities(feature, binding)
-      return if feature.requires.empty? || binding.model_id.blank?
+      return if feature.requires.empty? || binding.llm_model.blank?
 
-      LlmConnections::DetectCapabilitiesService.new(@connection).detect(binding.model_id).result
+      LlmConnections::DetectCapabilitiesService
+        .new(binding.llm_model.inference_provider)
+        .detect(binding.llm_model.external_id)
+        .result
     end
   end
 end

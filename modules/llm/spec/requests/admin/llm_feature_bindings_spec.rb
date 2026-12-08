@@ -45,7 +45,8 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
   end
 
   describe "with the feature flag off", with_flag: { llm_connection: false } do
-    let!(:connection) { create(:llm_connection, :with_models, base_url:) }
+    let!(:provider) { create(:inference_provider, :with_models, base_url:) }
+    let(:connection) { LlmConnection.current }
 
     before { login_as admin }
 
@@ -54,14 +55,15 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
       expect(response).to have_http_status(:not_found)
 
       patch llm_feature_binding_path("description_assistant"),
-            params: { llm_feature_binding: { model_id: "qwen3.6-27b" } }
+            params: { llm_feature_binding: { llm_model_id: provider.models.find_by!(external_id: "qwen3.6-27b").id } }
       expect(response).to have_http_status(:not_found)
       expect(connection.feature_bindings).to be_empty
     end
   end
 
   describe "as a non-admin" do
-    let!(:connection) { create(:llm_connection, :with_models, base_url:) }
+    let!(:provider) { create(:inference_provider, :with_models, base_url:) }
+    let(:connection) { LlmConnection.current }
 
     before { login_as create(:user) }
 
@@ -73,7 +75,7 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
 
     it "refuses to store a model" do
       patch llm_feature_binding_path("description_assistant"),
-            params: { llm_feature_binding: { model_id: "qwen3.6-27b" } }
+            params: { llm_feature_binding: { llm_model_id: provider.models.find_by!(external_id: "qwen3.6-27b").id } }
 
       expect(response).to have_http_status(:forbidden)
       expect(connection.feature_bindings).to be_empty
@@ -84,7 +86,7 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
     before { login_as admin }
 
     it "shows the shared header description" do
-      create(:llm_connection, :with_models, base_url:)
+      create(:inference_provider, :with_models, base_url:)
 
       get llm_feature_bindings_path
 
@@ -99,7 +101,7 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
 
     it "sends the administrator to the settings while the features are off",
        with_settings: { llm_features_enabled: false } do
-      create(:llm_connection, :with_models, base_url:)
+      create(:inference_provider, :with_models, base_url:)
 
       get llm_feature_bindings_path
 
@@ -108,7 +110,8 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
     end
 
     context "with a configured connection" do
-      let!(:connection) { create(:llm_connection, :with_models, base_url:) }
+      let!(:provider) { create(:inference_provider, :with_models, base_url:) }
+      let(:connection) { LlmConnection.current }
 
       it "lists every registered feature" do
         get llm_feature_bindings_path
@@ -153,23 +156,24 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
         expect(page).to have_css("[data-test-selector='llm-settings--tabs'] a[href='#{llm_feature_bindings_path}']")
       end
 
-      it "labels the model options with the model name and submits the external id" do
-        connection.models.find_by!(external_id: "qwen3.6-27b").update!(display_name: "Qwen 3.6")
+      it "labels the model options with the model and provider names and submits the row id" do
+        model = provider.models.find_by!(external_id: "qwen3.6-27b")
+        model.update!(display_name: "Qwen 3.6")
 
         get llm_feature_bindings_path
 
         items = page.find("form[action='#{llm_feature_binding_path(:description_assistant)}'] opce-autocompleter")["data-items"]
-        expect(JSON.parse(items)).to include(a_hash_including("id" => "qwen3.6-27b", "name" => "Qwen 3.6"))
+        expect(JSON.parse(items)).to include(a_hash_including("id" => model.id, "name" => "Qwen 3.6 @ #{provider.title}"))
       end
 
       it "names the default model a feature inherits" do
-        default = connection.models.find_by!(external_id: "qwen3.6-27b")
+        default = provider.models.find_by!(external_id: "qwen3.6-27b")
         default.update!(display_name: "Qwen 3.6")
         connection.update!(default_chat_model: default)
 
         get llm_feature_bindings_path
 
-        expect(response.body).to include("Use the default (Qwen 3.6)")
+        expect(response.body).to include("Use the default (Qwen 3.6 @ #{provider.title})")
       end
 
       context "without pgvector" do
@@ -196,33 +200,37 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
   end
 
   describe "PATCH /admin/llm_feature_bindings/:id" do
-    let!(:connection) { create(:llm_connection, :with_models, base_url:) }
+    let!(:provider) { create(:inference_provider, :with_models, base_url:) }
+    let(:connection) { LlmConnection.current }
 
     before { login_as admin }
 
     it "stores the chosen model" do
       patch llm_feature_binding_path("description_assistant"),
-            params: { llm_feature_binding: { model_id: "qwen3.6-27b" } }
+            params: { llm_feature_binding: { llm_model_id: provider.models.find_by!(external_id: "qwen3.6-27b").id } }
 
       expect(response).to have_http_status(:see_other)
-      expect(connection.feature_bindings.find_by(feature_key: "description_assistant").model_id)
+      expect(connection.feature_bindings.find_by(feature_key: "description_assistant").llm_model&.external_id)
         .to eq("qwen3.6-27b")
     end
 
     it "refuses a model the server does not offer" do
+      withdrawn = create(:llm_model, :withdrawn, inference_provider: provider, external_id: "gone")
+
       patch llm_feature_binding_path("description_assistant"),
-            params: { llm_feature_binding: { model_id: "no-such-model" } }
+            params: { llm_feature_binding: { llm_model_id: withdrawn.id } }
 
       expect(connection.feature_bindings.find_by(feature_key: "description_assistant")).to be_nil
-      expect(flash[:error]).to include("is not offered by the configured LLM server")
+      expect(flash[:error]).to include("is not offered by any inference provider")
     end
 
     it "treats a blank choice as inheriting the default" do
-      create(:llm_feature_binding, llm_connection: connection, feature_key: "description_assistant", model_id: "qwen3.6-27b")
+      create(:llm_feature_binding, llm_connection: connection, feature_key: "description_assistant",
+                                   model_identifier: "qwen3.6-27b")
 
-      patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { model_id: "" } }
+      patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: "" } }
 
-      expect(connection.feature_bindings.find_by(feature_key: "description_assistant").model_id).to be_nil
+      expect(connection.feature_bindings.find_by(feature_key: "description_assistant").llm_model&.external_id).to be_nil
     end
 
     # The verdict that matters is the one for the model just chosen, so it is
@@ -233,17 +241,18 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
                              headers: { "Content-Type" => "application/json" },
                              body: { data: [{ embedding: [0.1, 0.2] }] }.to_json)
 
-      patch llm_feature_binding_path("semantic_search"), params: { llm_feature_binding: { model_id: "bge-m3" } }
+      patch llm_feature_binding_path("semantic_search"),
+            params: { llm_feature_binding: { llm_model_id: provider.models.find_by!(external_id: "bge-m3").id } }
 
       expect(request).to have_been_made.once
-      verdict = connection.capability_verdicts.find_by(model_id: "bge-m3", capability: "embeddings")
+      verdict = provider.capability_verdicts.find_by(model_id: "bge-m3", capability: "embeddings")
       expect(verdict.state).to eq("supported")
       expect(verdict.dimensions).to eq(2)
     end
 
     it "does not probe for a feature that requires nothing" do
       patch llm_feature_binding_path("description_assistant"),
-            params: { llm_feature_binding: { model_id: "qwen3.6-27b" } }
+            params: { llm_feature_binding: { llm_model_id: provider.models.find_by!(external_id: "qwen3.6-27b").id } }
 
       expect(a_request(:post, "#{base_url}/embeddings")).not_to have_been_made
     end
@@ -251,7 +260,7 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
     context "when the probe rules out a capability the feature requires" do
       let(:feature_key) { :spec_only_vision_feature }
       let(:verdict) do
-        create(:llm_capability_verdict, llm_connection: connection, model_id: "qwen3.6-27b", capability: "vision",
+        create(:llm_capability_verdict, inference_provider: provider, model_id: "qwen3.6-27b", capability: "vision",
                                         state: "unsupported", source: "probe")
       end
 
@@ -281,24 +290,27 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
       end
 
       it "names the capability the verdict is about" do
-        patch llm_feature_binding_path(feature_key), params: { llm_feature_binding: { model_id: "qwen3.6-27b" } }
+        patch llm_feature_binding_path(feature_key),
+              params: { llm_feature_binding: { llm_model_id: provider.models.find_by!(external_id: "qwen3.6-27b").id } }
 
         expect(flash[:error]).to include("does not support Vision")
       end
     end
 
     it "refuses a request that carries no binding" do
-      create(:llm_feature_binding, llm_connection: connection, feature_key: "description_assistant", model_id: "qwen3.6-27b")
+      create(:llm_feature_binding, llm_connection: connection, feature_key: "description_assistant",
+                                   model_identifier: "qwen3.6-27b")
 
       patch llm_feature_binding_path("description_assistant")
 
       expect(response).to have_http_status(:bad_request)
-      expect(connection.feature_bindings.find_by(feature_key: "description_assistant").model_id)
+      expect(connection.feature_bindings.find_by(feature_key: "description_assistant").llm_model&.external_id)
         .to eq("qwen3.6-27b")
     end
 
     it "404s for a feature that is not registered" do
-      patch llm_feature_binding_path("no_such_feature"), params: { llm_feature_binding: { model_id: "x" } }
+      patch llm_feature_binding_path("no_such_feature"),
+            params: { llm_feature_binding: { llm_model_id: provider.models.find_by!(external_id: "qwen3.6-27b").id } }
 
       expect(response).to have_http_status(:not_found)
     end
