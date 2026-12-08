@@ -37,7 +37,8 @@ module BrowserNetworkHelpers
         window.openSockets = [];
         window.WebSocket = new Proxy(window.WebSocket, {
           construct(target, args) {
-            const socket = new target(...args);
+            // Sockets created while refused point at a closed port, so they fail like an unreachable server.
+            const socket = window.refuseNewWebSockets ? new target("ws://127.0.0.1:9") : new target(...args);
             window.openSockets.push(socket);
             return socket;
           }
@@ -56,6 +57,11 @@ module BrowserNetworkHelpers
     yield
   ensure
     network&.emulate_network_conditions(offline: false, latency: 0, download_throughput: -1, upload_throughput: -1)
+  end
+
+  # Keeps reconnects from succeeding until the page is left. Needs tracking_websockets.
+  def refuse_new_websockets
+    page.execute_script("window.refuseNewWebSockets = true;")
   end
 
   def close_tracked_websockets

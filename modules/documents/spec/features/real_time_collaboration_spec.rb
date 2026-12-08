@@ -191,6 +191,28 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
         editor.fill_in("After going back")
         wait(5).for { document.reload.description }.to include("Saved edit").and include("After going back")
       end
+
+      # Firefox closes the WebSocket before the page is hidden.
+      it "deletes the cached document when the connection closes before the page is left" do
+        tracking_websockets do
+          visit document_path(document)
+          expect(page).to have_test_selector("blocknote-document-description")
+
+          editor.fill_in("Saved edit")
+          editor.wait_for_autosave { document.reload.description&.include?("Saved edit") }
+          wait_for { cached_document_databases }.not_to be_empty
+
+          refuse_new_websockets
+          close_tracked_websockets
+          wait_for { page.evaluate_script("window.openSockets.every((socket) => socket.readyState !== WebSocket.OPEN)") }
+            .to be(true)
+
+          click_link project.name
+          expect(page).to have_no_test_selector("blocknote-document-description")
+
+          wait_for { cached_document_databases }.to be_empty
+        end
+      end
     end
 
     context "when the session is ended" do

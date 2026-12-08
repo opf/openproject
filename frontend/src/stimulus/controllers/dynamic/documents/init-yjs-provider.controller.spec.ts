@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { HocuspocusProvider, HocuspocusProviderWebsocket, WebSocketStatus } from '@hocuspocus/provider';
+import { HocuspocusProvider, HocuspocusProviderWebsocket } from '@hocuspocus/provider';
 import { vi } from 'vitest';
 import * as Y from 'yjs';
 import { LiveCollaborationManager } from 'core-stimulus/helpers/live-collaboration-helpers';
@@ -198,10 +198,11 @@ describe('InitYjsProviderController', () => {
 
   describe('when the user leaves the document', () => {
     const markSynced = (target:HocuspocusProvider = provider) => {
-      target.configuration.websocketProvider.status = WebSocketStatus.Connected;
-      target.isSynced = true;
+      target.synced = true;
       target.unsyncedChanges = 0;
     };
+
+    const loseConnection = () => provider.onClose();
 
     const hidePage = (persisted = false) => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted }));
 
@@ -237,10 +238,6 @@ describe('InitYjsProviderController', () => {
       });
 
       describe('before the provider has synced', () => {
-        beforeEach(() => {
-          markSynced();
-          provider.isSynced = false;
-        });
 
         it('keeps the offline copy', async () => {
           await leave();
@@ -250,10 +247,25 @@ describe('InitYjsProviderController', () => {
         });
       });
 
-      describe('with every edit sent but the connection lost', () => {
+      describe('with every edit sent and the connection lost afterwards', () => {
         beforeEach(() => {
           markSynced();
-          provider.configuration.websocketProvider.status = WebSocketStatus.Disconnected;
+          loseConnection();
+        });
+
+        it('deletes the offline copy', async () => {
+          await leave();
+
+          expect(cache.evictNow).toHaveBeenCalledOnce();
+          expect(cache.close).not.toHaveBeenCalled();
+        });
+      });
+
+      describe('with an edit made after the connection was lost', () => {
+        beforeEach(() => {
+          markSynced();
+          loseConnection();
+          provider.incrementUnsyncedChanges();
         });
 
         it('keeps the offline copy', async () => {
@@ -288,6 +300,13 @@ describe('InitYjsProviderController', () => {
 
         it('deletes the offline copy when the page enters the back/forward cache', () => {
           hidePage(true);
+
+          expect(cache.evictNow).toHaveBeenCalledOnce();
+        });
+
+        it('deletes the offline copy when the browser closed the connection before hiding the page', () => {
+          loseConnection();
+          hidePage();
 
           expect(cache.evictNow).toHaveBeenCalledOnce();
         });
