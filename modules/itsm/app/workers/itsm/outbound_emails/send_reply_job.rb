@@ -29,47 +29,16 @@
 
 module ITSM
   module OutboundEmails
-    class SendReplyJob < ApplicationJob
-      include GoodJob::ActiveJobExtensions::Concurrency
-
-      class DeliveryFailed < StandardError; end
-
-      RETRIED_ERRORS = %i[delivery_failed unreachable].freeze
-
-      queue_with_priority :notification
-
-      good_job_control_concurrency_with(
-        perform_limit: 1,
-        key: -> { "#{self.class.name}-#{arguments.first.id}" }
-      )
-
-      retry_on DeliveryFailed, wait: :polynomially_longer, attempts: 10 do |job, _error|
-        Rails.logger.warn { "Reply for comment #{job.arguments.first.id} not sent after #{job.executions} attempts" }
-      end
-
+    class SendReplyJob < SendEmailJob
       discard_on ActiveJob::DeserializationError
 
-      def perform(journal)
-        return unless ReplyAvailability.new(work_package: journal.journable, user: journal.user).available?
+      def email_name = "Reply"
 
-        Rails.logger.tagged("ITSM", "comment #{journal.id}") do
-          SendReplyService.new.call(journal:).on_failure { not_sent(it) }
-        end
-      end
+      def log_subject(journal) = "comment #{journal.id}"
 
       private
 
-      def not_sent(result)
-        codes = result.errors.symbols_for(:base)
-        reason = ["Reply not sent (#{codes.join(', ')})", server_message(result.result)].compact.join(": ")
-        raise DeliveryFailed, reason if codes.intersect?(RETRIED_ERRORS)
-
-        Rails.logger.warn { reason }
-      end
-
-      def server_message(record)
-        record.error_message if record.is_a?(EmailMessage)
-      end
+      def send_email(journal, retry_later:) = SendReplyService.new.call(journal:, retry_later:)
     end
   end
 end

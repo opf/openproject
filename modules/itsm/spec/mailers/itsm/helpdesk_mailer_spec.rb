@@ -179,5 +179,21 @@ RSpec.describe ITSM::HelpdeskMailer do
         expect(mail.body.encoded).not_to include("<mention")
       end
     end
+
+    context "when the comment refers to files of the work package" do
+      let(:picture) { create(:attachment, container: work_package, filename: "printer.jpg", status: :scanned) }
+      let(:document) { create(:attachment, container: work_package, filename: "manual.pdf") }
+      let(:quarantined) { create(:attachment, container: work_package, filename: "virus.exe", status: :quarantined) }
+      let(:elsewhere) { create(:attachment, filename: "other.pdf") }
+      let(:notes) do
+        [picture, document, quarantined, elsewhere]
+          .map { "[#{it.filename}](/api/v3/attachments/#{it.id}/content)" }
+          .join(" ")
+      end
+
+      it "attaches the files that can be downloaded" do
+        expect(mail.attachments.map(&:filename)).to contain_exactly("printer.jpg", "manual.pdf")
+      end
+    end
   end
 end

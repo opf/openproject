@@ -62,7 +62,7 @@ RSpec.describe "Replying to the recipients of a help desk request", # rubocop:di
                                          cc: ["colleague@customer.example"],
                                          in_reply_to: "request@customer.example")
     expect(delivered.body.encoded).to include("We replaced the toner.")
-    expect(WorkPackages::CommentAudiences.delivered_to(journal)).to be_a(ITSM::OutboundEmails::ReplyAudience)
+    expect(WorkPackages::CommentAudiences.delivery(journal)).to have_attributes(state: :delivered)
   end
 
   context "with a public comment" do
@@ -72,7 +72,7 @@ RSpec.describe "Replying to the recipients of a help desk request", # rubocop:di
       journal = perform_enqueued_jobs { add_comment }.result
 
       expect(ActionMailer::Base.deliveries.select { it.to.include?("requester@customer.example") }).to be_empty
-      expect(WorkPackages::CommentAudiences.delivered_to(journal)).to be_nil
+      expect(WorkPackages::CommentAudiences.delivery(journal)).to be_nil
     end
   end
 

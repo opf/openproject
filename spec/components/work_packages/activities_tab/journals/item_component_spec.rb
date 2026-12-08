@@ -142,12 +142,10 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
 
     context "with a comment posted to an audience outside of OpenProject" do
       let(:notification) { nil }
-      let(:audience) do
-        instance_double(WorkPackages::CommentAudience, key: "letter", label: "Letter", icon: :mail, highlight: :external)
-      end
+      let(:delivery) { WorkPackages::CommentDelivery.new(state: :delivered, label: "Sent by letter", icon: :mail) }
 
       before do
-        allow(WorkPackages::CommentAudiences).to receive(:of).with(journal).and_return(audience)
+        allow(WorkPackages::CommentAudiences).to receive(:delivery).with(journal).and_return(delivery)
       end
 
       it "renders the external-comment state" do
@@ -170,6 +168,16 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
 
         expect(page).to have_no_test_selector("op-journal-regular-icon")
         expect(page).to have_no_css("[class*='__internal-comment'], [class*='__external-comment']")
+      end
+
+      context "when the comment could not be delivered" do
+        let(:delivery) { WorkPackages::CommentDelivery.new(state: :failed, label: "Letter lost", icon: :alert) }
+
+        it "shows the failure on the icon" do
+          rendered_component
+
+          expect(page).to have_css("[aria-label='Letter lost'].color-fg-danger")
+        end
       end
     end
 

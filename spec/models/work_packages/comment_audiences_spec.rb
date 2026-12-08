@@ -37,8 +37,11 @@ RSpec.describe WorkPackages::CommentAudiences do
   let(:letter) do
     instance_double(WorkPackages::CommentAudience,
                     key: "letter",
-                    available?: true)
+                    available?: true,
+                    delivery:,
+                    delivery_changed_journal_ids: [1, 2])
   end
+  let(:delivery) { WorkPackages::CommentDelivery.new(state: :delivered, label: "Sent by letter", icon: :mail) }
 
   before do
     allow(described_class).to receive(:registry).and_return(
@@ -111,35 +114,16 @@ RSpec.describe WorkPackages::CommentAudiences do
     end
   end
 
-  describe ".of" do
-    it "is the regular comment by default" do
-      expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Regular)
+  describe ".delivery" do
+    it "returns how the comment was delivered" do
+      expect(described_class.delivery(journal)).to eq(delivery)
     end
 
-    context "with a comment posted to a registered audience" do
-      let(:reply) { instance_double(WorkPackages::CommentAudience, key: "email_reply") }
-      let(:journal) { build_stubbed(:work_package_journal, audience: :email_reply) }
+    context "when the comment was delivered to no one outside of OpenProject" do
+      let(:delivery) { nil }
 
-      before { described_class.register(reply) }
-
-      it "returns that audience" do
-        expect(described_class.of(journal)).to eq(reply)
-      end
-    end
-
-    context "with a comment posted to an audience that is not registered" do
-      let(:journal) { build_stubbed(:work_package_journal, audience: :email_reply) }
-
-      it "is the regular comment" do
-        expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Regular)
-      end
-    end
-
-    context "with an internal comment" do
-      let(:journal) { build_stubbed(:work_package_journal, audience: :internal) }
-
-      it "returns the internal audience" do
-        expect(described_class.of(journal)).to be_a(WorkPackages::CommentAudiences::Internal)
+      it "returns nothing" do
+        expect(described_class.delivery(journal)).to be_nil
       end
     end
 
@@ -147,8 +131,14 @@ RSpec.describe WorkPackages::CommentAudiences do
       let(:journal) { build_stubbed(:project_journal) }
 
       it "refuses it" do
-        expect { described_class.of(journal) }.to raise_error(ArgumentError, /Project journals/)
+        expect { described_class.delivery(journal) }.to raise_error(ArgumentError, /Project journals/)
       end
+    end
+  end
+
+  describe ".delivery_changed_journal_ids" do
+    it "collects the comments of all audiences whose delivery changed" do
+      expect(described_class.delivery_changed_journal_ids(work_package:, since: 1.minute.ago)).to eq([1, 2])
     end
   end
 end
