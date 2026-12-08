@@ -145,7 +145,7 @@ RSpec.describe Queries::WorkPackages::Filter::ProjectFilter do
   end
 
   describe "with project identifiers as values" do
-    let(:project) { create(:project, identifier: "current_id") }
+    let(:project) { create(:project) }
     let(:other_project) { create(:project) }
     let(:invisible_project) { create(:project) }
     let(:instance) do
@@ -157,11 +157,11 @@ RSpec.describe Queries::WorkPackages::Filter::ProjectFilter do
     end
 
     context "with an identifier and an id" do
-      let(:values) { ["CURRENT_ID", other_project.id.to_s] }
+      let(:values) { [project.identifier.swapcase, other_project.id.to_s] }
 
       it "resolves the identifier and keeps the values as given" do
         expect(instance.project_ids).to eq([project.id.to_s, other_project.id.to_s])
-        expect(instance.values).to eq(["CURRENT_ID", other_project.id.to_s])
+        expect(instance.values).to eq([project.identifier.swapcase, other_project.id.to_s])
       end
 
       it { expect(instance).to be_valid }

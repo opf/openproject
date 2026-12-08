@@ -329,20 +329,22 @@ RSpec.describe Projects::Identifier do
   end
 
   describe ".ids_by_identifier" do
-    let!(:project) { create(:project, identifier: "current-id") }
-    let!(:other_project) { create(:project, identifier: "other-id") }
+    let!(:project) { create(:project) }
+    let!(:other_project) { create(:project) }
 
     before do
       FriendlyId::Slug.create!(sluggable: project, slug: "old-slug")
     end
 
     it "maps current identifiers to project ids" do
-      expect(Project.ids_by_identifier(%w[current-id other-id]))
-        .to eq("current-id" => project.id, "other-id" => other_project.id)
+      expect(Project.ids_by_identifier([project.identifier, other_project.identifier]))
+        .to eq(project.identifier => project.id, other_project.identifier => other_project.id)
     end
 
     it "matches case-insensitively and keys by the supplied value" do
-      expect(Project.ids_by_identifier(%w[CURRENT-ID])).to eq("CURRENT-ID" => project.id)
+      identifier = project.identifier.swapcase
+
+      expect(Project.ids_by_identifier([identifier])).to eq(identifier => project.id)
     end
 
     it "maps former identifiers to the project that held them" do
@@ -350,12 +352,12 @@ RSpec.describe Projects::Identifier do
     end
 
     it "leaves out identifiers that match no project" do
-      expect(Project.ids_by_identifier(%w[current-id unknown])).to eq("current-id" => project.id)
+      expect(Project.ids_by_identifier([project.identifier, "unknown"])).to eq(project.identifier => project.id)
     end
 
     it "only resolves projects within the current scope" do
-      expect(Project.where(id: other_project).ids_by_identifier(%w[current-id old-slug other-id]))
-        .to eq("other-id" => other_project.id)
+      expect(Project.where(id: other_project).ids_by_identifier([project.identifier, "old-slug", other_project.identifier]))
+        .to eq(other_project.identifier => other_project.id)
     end
   end
 end
