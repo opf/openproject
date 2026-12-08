@@ -137,10 +137,10 @@ it:
         commented: Commentato
       custom_field:
         admin_only: Solo amministratore
+        allow_additional_project_values: Chi amministra il progetto può aggiungere valori specifici del progetto
         allow_non_open_versions: Consenti versioni non aperte
         content_right_to_left: Contenuto da destra a sinistra
         default_value: Valore predefinito
-        editable: Modificabile
         field_format: Formato
         formula: Formula
         has_comment: Aggiungere un campo di testo per i commenti
@@ -153,11 +153,18 @@ it:
         min_value: Valore minimo
         multi_value: Consenti selezione multipla
         possible_values: Valori possibili
+        project_level_value_management: Chi amministra il progetto può gestire i valori a livello di progetto
         project_specific_value_restriction: Valori specifici del progetto
         regexp: Espressione regolare
         searchable: Ricercabile
         semantic_key: Significato semantico
+        user_self_editable: Modificabile
         visible_on_user_card: Mostra sulla scheda utente
+      custom_field/hierarchy/item:
+        label: Etichetta
+        parent: Valore padre
+        short: Nome breve
+        weight: Peso
       custom_field/project_specific_value_restriction:
         restriction: Restrizione
       custom_value:
@@ -342,6 +349,9 @@ it:
         custom_field_section: Sezione
       project_type:
         variant: Variante
+      push_subscription:
+        endpoint: Endpoint
+        session_id: Sessione
       query:
         child_work_packages: Macro-attività figlia
         column_names: Colonne
@@ -532,6 +542,7 @@ it:
         ancestor: Discendenti di
         begin_deletion: Inizio cancellazione
         begin_insertion: Inizio inserimento
+        categories: Categorie
         children: Sottoelementi
         derived_done_ratio: Totale % completato
         derived_remaining_hours: Lavoro residuo totale
@@ -718,18 +729,41 @@ it:
               invalid_tokens: Sono consentiti solo valori numerici, operatori, funzioni, parole chiave e attributi del progetto di tipo intero, decimale, valore calcolato ed elenco ponderato.
               multi_value_list_not_aggregated: Gli attributi a selezione multipla (%{custom_fields}) possono essere usati solo all'interno di funzioni di aggregazione.
               not_allowed_custom_fields_referenced: L'attributo %{custom_fields} non può essere utilizzato perché porta a un riferimento circolare; un attributo dipende dall'altro.
+            project_level_value_management:
+              not_available_for_all_values: è disponibile solo quando la disponibilità dei valori è limitata in base al progetto.
             project_specific_value_restriction:
-              not_supported: è disponibile solo per i campi personalizzati delle macro-attività nei formati elenco, gerarchia ed elenco ponderato.
+              not_supported: è disponibile solo per i campi personalizzati delle macro-attività in formato elenco, gerarchia o elenco ponderato.
             required:
               cannot_be_true: non può essere impostato su true.
+            value:
+              parent_only_in_project: non può essere reso disponibile per tutti i progetti perché il suo valore padre è disponibile solo in questo progetto.
+              required_by_project_values: non può essere disattivato perché il progetto ha aggiunto valori al livello sottostante.
           previous_custom_field_recalculation_unprocessed: Il ricalcolo delle modifiche precedenti per questo campo personalizzato non è ancora stato applicato, riprova tra qualche minuto.
           referenced_in_other_fields_html:
             one: "%{name} viene utilizzato nel calcolo degli attributi del progetto %{links}."
             other: "%{name} viene utilizzato nei calcoli degli attributi del progetto: %{links}."
+        custom_field/hierarchy/item:
+          attributes:
+            base:
+              root_item: La radice di una gerarchia non può essere eliminata.
+            label:
+              not_unique: deve essere univoca all'interno dello stesso livello della gerarchia.
+            parent:
+              other_hierarchy: deve appartenere alla stessa gerarchia.
+              other_project: deve essere un valore globale o appartenere allo stesso progetto.
+              own_descendant: non può coincidere con il valore stesso né con uno dei suoi discendenti.
+            project_id:
+              additional_values_not_allowed: non può aggiungere valori a questo campo personalizzato.
+            short:
+              not_unique: deve essere univoco all'interno dello stesso livello della gerarchia.
         custom_fields_project:
           attributes:
             project_ids:
               blank: Seleziona un progetto.
+        custom_option:
+          attributes:
+            project_id:
+              additional_values_not_allowed: non può aggiungere valori a questo campo personalizzato.
         doorkeeper/application:
           attributes:
             redirect_uri:
@@ -775,8 +809,6 @@ it:
             name:
               blank: è obbligatorio. Sei pregato di selezionare un nome.
               not_unique: è già in uso. Sei pregato di selezionare un altro nome.
-        jira:
-          invalid_protocol: Fornisci un protocollo valido (http o https)
         label:
           attributes:
             name:
@@ -840,8 +872,8 @@ it:
               cannot_assign_multiple_variants_of_parent: Nel progetto è possibile abilitare una sola variante di un tipo
               cannot_assign_variant_and_parent: 'Non è possibile assegnare una variante insieme al suo genitore '
               in_use_by_work_packages: 'ancora in uso dalla macro-attività: %{types}'
-              switch_target_blank: Seleziona la variante a cui passare
-              switch_target_identical: Il tipo di destinazione deve essere diverso da quello attualmente utilizzato dal progetto
+              switch_target_blank: Scegli un tipo o una variante che il progetto può usare.
+              switch_target_identical: Il progetto usa già questo tipo o questa variante.
               switch_target_not_in_family: È possibile passare solo a un altro tipo della stessa famiglia
           cannot_be_assigned_to_artefact_work_package: Non è consentito assegnare pacchetti di lavoro all'utenza selezionata.
           foreign_wps_reference_version: Macro-attività in progetti non discendenti contengono riferimenti a versioni del progetto o dei suoi discendenti.
@@ -862,6 +894,10 @@ it:
             variant:
               must_be_owned_by_the_project: non deve essere una variante appartenente a un altro progetto.
               must_belong_to_the_type: deve essere una variante del tipo utilizzato dal progetto.
+        push_subscription:
+          attributes:
+            base:
+              too_many_push_subscriptions: Le notifiche del browser possono essere ricevute contemporaneamente su un massimo di %{count} dispositivi.
         queries/filters/base:
           attributes:
             values:
@@ -921,6 +957,7 @@ it:
           must_not_point_to_openproject_directory: non deve puntare a una directory di repository gestita da OpenProject.
           no_directory: non è una directory.
           not_available: Il gestore SCM non è disponibile
+          not_in_allowed_local_paths: is not inside a directory that is allowed for local repositories.
           not_whitelisted: non è consentito dalla configurazione.
         role:
           attributes:
@@ -1063,6 +1100,8 @@ it:
               not_a_valid_parent: non è valido.
             priority_id:
               only_active_priorities_allowed: deve essere attivo.
+            project_id:
+              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
             remaining_hours:
               cant_exceed_work: non può essere superiore a Lavoro.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: deve essere vuoto quando il Lavoro è vuoto e la % completamento è 100%.
@@ -1087,6 +1126,8 @@ it:
               error_readonly: non si possono impostare perché non hai il permesso di assegnare versioni in questo progetto.
             type:
               cannot_be_milestone_due_to_children: non può essere un traguardo, perché questa macro-attività ha figli.
+          categories_only_allow_single_value: Il campo "Categorie" può contenere un solo valore.
+          category_and_categories_mutually_exclusive: Non puoi impostare contemporaneamente valori diversi per "Categoria" e "Categorie".
           is_not_a_valid_target_for_time_entries: 'La macro-attività #%{id} non può essere utilizzata per riassegnare la cronologia.'
           readonly_status: La macro-attività è in uno stato di sola lettura perciò i suoi attributi non possono essere modificati.
           target_versions_only_allow_single_value: Le versioni obiettivo possono contenere un solo valore.
@@ -1160,8 +1201,8 @@ it:
         one: Campo personalizzato
         other: Campi personalizzati
       custom_field/hierarchy/item:
-        one: Elemento gerarchico
-        other: Elementi gerarchici
+        one: Valore della gerarchia
+        other: Valori della gerarchia
       custom_field_section:
         one: Sezione dei campi personalizzati
         other: Sezioni dei campi personalizzati
@@ -1607,7 +1648,7 @@ it:
         contribution_callout: 'Aiutaci a migliorare il migratore Jira con il tuo feedback e la donazione di dati privati. Puoi [unirti alla community di sviluppo](link) del migratore Jira.
 
           '
-        description: Lo strumento di migrazione da Jira è attualmente in versione beta. Sono supportate le versioni 8.x, 9.x, 10.x e 11.x di Jira Server/Data Center. Al momento le istanze cloud non sono supportate.
+        description: Lo strumento di migrazione da Jira è attualmente in versione beta. Sono supportate le versioni 8.x, 9.x, 10.x e 11.x di Jira Server/Data Center. Jira 8 richiede l'autenticazione di base. Al momento le istanze cloud non sono supportate.
         title: Beta - Provalo!
       basic_auth_password_deleted: La password per l'autenticazione di base è stata eliminata.
       blank:
@@ -1621,7 +1662,6 @@ it:
         connection_timeout: 'La connessione al server Jira è scaduta: %{message}'
         parse_error: 'Impossibile analizzare la risposta dell''API Jira: %{message}'
         ssl_error: 'Errore di connessione SSL al server Jira: %{message}'
-        ssrf_block_doc_link: Consulta la nostra [documentazione](docs_url).
         ssrf_blocked: 'Connessione bloccata: l''host Jira viene risolto in un indirizzo IP privato. Se la tua istanza Jira è in esecuzione su una rete interna, autorizza il suo IP tramite la variabile d''ambiente OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.'
         unsupported_endpoint: L'API Jira non dispone di un endpoint in %{path} (stato %{status})
       columns:
@@ -1632,8 +1672,56 @@ it:
         projects: Progetti
         server_url: URL del server
       configuration:
+        edit: Edit configuration
         new: Nuova configurazione
         title: Configurazione Jira
+      connection_check:
+        authorization:
+          administrator: Permessi di amministrazione di Jira
+          credentials_accepted: Credenziali accettate
+          header: Autorizzazione
+        configuration:
+          credentials_present: Credenziali
+          header: Configurazione
+          url_valid: URL di Jira
+        dialog:
+          button_continue: Continua comunque
+          button_fix: Correggi la configurazione
+          failure:
+            description_html: La configurazione è stata salvata, ma la verifica <strong>%{check}</strong> non è riuscita. Puoi continuare, ma il recupero dei dati non riuscirà finché il problema non sarà risolto.
+            title: Verifica della connessione non riuscita
+          warning:
+            description_html: La configurazione è stata salvata, ma la verifica <strong>%{check}</strong> ha generato un avviso. L'importazione potrebbe non funzionare come previsto. Procedi a tuo rischio.
+            title: Avviso sulla verifica della connessione
+        errors:
+          api_error: Jira ha risposto con il codice di stato HTTP %{status}. Verifica l'URL e assicurati che Jira sia in esecuzione.
+          basic_auth_password_missing: Non è stata inserita alcuna password per l'autenticazione di base.
+          basic_auth_required: Lo strumento di migrazione da Jira richiede l'autenticazione di base per Jira %{version}. Seleziona l'autenticazione di base e inserisci il nome utente e la password di un account con permessi di amministrazione di Jira.
+          basic_auth_username_missing: Non è stato inserito alcun nome utente per l'autenticazione di base.
+          credentials_rejected: Jira ha rifiutato le credenziali. Verifica che siano corrette e che non siano scadute.
+          invalid_response: Il server a questo URL non ha risposto in formato JSON. Verifica l'URL.
+          invalid_url: Inserisci un URL valido che inizi con http:// o https://.
+          not_administrator: L'account Jira associato a queste credenziali non dispone dei permessi di amministrazione. Usa le credenziali di un account con permessi di amministrazione di Jira.
+          not_found: Il server a questo URL non espone un'API di Jira. Verifica l'URL.
+          not_jira: Il server a questo URL non ha risposto come un server Jira. Verifica l'URL.
+          personal_access_token_missing: Non è stato inserito alcun token di accesso personale.
+          ssl_error: Non è stato possibile stabilire una connessione sicura a Jira. Verifica che il certificato di Jira sia valido e considerato attendibile da OpenProject.
+          ssrf_blocked: Il nome host di Jira viene risolto in un indirizzo IP privato che OpenProject blocca. Se Jira è in esecuzione su una rete interna, aggiungi il suo indirizzo IP alla variabile d'ambiente OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST e riavvia OpenProject.
+          timeout: Jira non ha risposto entro il tempo previsto. Verifica l'URL e assicurati che OpenProject possa raggiungere il server Jira.
+          unexpected_error: Jira ha restituito una risposta imprevista per OpenProject. Verifica che l'URL punti a Jira.
+          unknown_version: OpenProject non ha potuto determinare la versione di Jira. L'importazione potrebbe non funzionare come previsto. Procedi a tuo rischio.
+          unreachable: Impossibile raggiungere Jira. Verifica l'URL e assicurati che OpenProject possa raggiungere il server Jira.
+          unsupported_version: Jira %{version} non è una versione supportata. L'importazione potrebbe non funzionare come previsto. Procedi a tuo rischio.
+        form_values_checked: I valori del modulo sono stati verificati, ma non ancora salvati.
+        last_check: 'Ultima verifica: %{datetime}'
+        not_checked: Verifica non ancora eseguita.
+        server:
+          auth_method_supported: Metodo di autenticazione
+          header: Server Jira
+          reachable: Server raggiungibile
+          responds_as_jira: Risponde come server Jira
+          version_supported: Versione supportata
+        title: Verifica della connessione
       description: Utilizza questo strumento per importare dati dalla tua istanza Jira. Puoi configurare più host Jira e scegliere cosa importare a ogni importazione.
       errors:
         cannot_delete_with_imports: Impossibile eliminare l'host Jira con importazioni esistenti
@@ -1678,10 +1766,10 @@ it:
         blank:
           description: Crea un'esecuzione di importazione per iniziare a importare informazioni da questa istanza di Jira
           title: Nessuna importazione ancora impostata
+        connection_check_error: La verifica della connessione non è riuscita, quindi non è stato recuperato alcun dato. Risolvi i problemi segnalati nel pannello laterale, quindi riprova.
         history: Cronologia
         import_blocked_error: Un'altra importazione Jira è attualmente in corso o in attesa di revisione. Completala o annullala prima di iniziare una nuova importazione.
         index:
-          button_edit_configuration: Modifica configurazione
           button_import_run: Importa esecuzione
           description: È possibile importare diversi set di dati a ogni importazione. È possibile annullare un'importazione subito dopo in modalità di revisione, ma non dopo la finalizzazione.
         jobs:
@@ -1737,9 +1825,6 @@ it:
             title: Recupero dei metadati dei progetti selezionati
           JiraRevertImportJob:
             title: Annullamento di questa importazione da Jira
-        not_administrator_error:
-          basic: La configurazione di Jira usa un account senza permessi di amministrazione per l'autenticazione di base. Per completare la migrazione è necessario un account con permessi di amministrazione in Jira. Modifica la configurazione inserendo le credenziali di tale account e riprova.
-          bearer: La configurazione di Jira usa il token di accesso personale di un account senza permessi di amministrazione. Per completare la migrazione è necessario il token di accesso personale di un account con permessi di amministrazione. Modifica la configurazione inserendo un token di questo tipo e riprova.
         project_identifier_taken: 'Stai tentando di importare un progetto con un identificatore già utilizzato: %{taken_identifier}. Aggiorna l''identificatore del progetto in Jira e poi fai clic su Riprova.'
         project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Un'importazione di Jira non può essere rimossa mentre è in esecuzione
@@ -1968,19 +2053,9 @@ it:
               rest_line_text: Creazione di relazioni gerarchiche tra macro-attività a partire dalle sottoattività di altri %{projects_number} progetti
               title: Crea relazioni gerarchiche tra macro-attività a partire dalle sottoattività
       test:
-        api_error: L'API di Jira ha restituito il codice di errore %{status}. Verifica l'URL e le credenziali della tua istanza Jira.
         basic_auth_password_invalid: Password per l'autenticazione di base non valida. Verifica le credenziali nella configurazione.
         basic_auth_username_invalid: Nome utente per l'autenticazione di base non valido. Verifica le credenziali nella configurazione.
-        connection_error: 'Errore di connessione: %{message}'
-        error: Si è verificato un errore imprevisto durante il test della connessione
-        failed: 'Connessione non riuscita: impossibile recuperare le informazioni sul server'
-        invalid_url: Fornisci un URL valido
-        not_administrator:
-          basic: L'account usato per l'autenticazione di base deve avere permessi di amministrazione in Jira.
-          bearer: Il token di accesso personale deve appartenere a un account con permessi di amministrazione.
-        parse_error: Impossibile analizzare la risposta dal server. Il server potrebbe non essere un'istanza Jira valida.
         personal_access_token_invalid: Token di accesso personale (PAT) non valido. Verifica le credenziali nella configurazione.
-        success: Connessione riuscita a %{server} (versione %{version})
       title: Jira Migrator
       user:
         unknown_name: Sconosciuto
@@ -2150,6 +2225,37 @@ it:
           error: Impossibile riordinare la sezione.
         move:
           error: Impossibile riordinare la sezione.
+      push_notifications:
+        checking: Verifica in corso…
+        description: Chi usa OpenProject può installarne una versione sotto forma di app web progressiva (PWA) nei browser moderni. Una volta installata la PWA, è possibile ricevere notifiche native del sistema operativo per le attività in OpenProject.
+        hosts_intro: 'OpenProject invia le notifiche push tramite il servizio usato dal browser di ciascun utente per la sottoscrizione. La verifica qui sotto contatta i servizi push dei principali browser e tutti quelli usati dalle sottoscrizioni esistenti:'
+        http_status: HTTP %{code}
+        key_managed_by_environment: La chiave di firma delle notifiche push è fornita tramite la variabile d'ambiente OPENPROJECT_WEB__PUSH__VAPID__PRIVATE__KEY. Per rinnovarla, modifica la variabile.
+        key_renewed: La chiave di firma delle notifiche push è stata rinnovata. Occorre riattivare le notifiche del browser su ogni dispositivo.
+        key_unreadable: Non è stato possibile leggere la chiave di firma delle notifiche push. Rinnovala per ripristinare le notifiche del browser. Sarà poi necessario riattivarle su ogni dispositivo.
+        reachable: Raggiungibile
+        reasons:
+          connection: Connessione non riuscita
+          filtered: La richiesta è stata bloccata dalla protezione SSRF
+          invalid_host: Il nome host non è valido
+          private_address: Il nome host è stato risolto in un indirizzo privato
+          sample_unresolved: Impossibile risolvere il nome host di prova. Risultato non conclusivo
+          timeout: Nessuna risposta entro %{seconds} secondi
+          tls: Handshake TLS non riuscito
+          unresolved: Impossibile risolvere il nome host
+        renew_key: Rinnova le chiavi
+        renew_key_dialog:
+          confirm_button: Rinnova la chiave
+          confirmation: Ho capito che sarà necessario riattivare le notifiche del browser su ogni dispositivo.
+          description:
+            one: 'OpenProject firma ogni notifica del browser con questa chiave (VAPID) affinché il servizio push del browser possa verificarne l''autenticità. Una nuova chiave disconnette tutti i dispositivi: l''unica sottoscrizione esistente verrà eliminata e chi usa OpenProject dovrà riattivare le notifiche del browser su ogni dispositivo.'
+            other: 'OpenProject firma ogni notifica del browser con questa chiave (VAPID) affinché il servizio push del browser possa verificarne l''autenticità. Una nuova chiave disconnette tutti i dispositivi: verranno eliminate %{count} sottoscrizioni e chi usa OpenProject dovrà riattivare le notifiche del browser su ogni dispositivo.'
+            zero: 'OpenProject firma ogni notifica del browser con questa chiave (VAPID) affinché il servizio push del browser possa verificarne l''autenticità. Una nuova chiave disconnette tutti i dispositivi: anche se non ci sono ancora sottoscrizioni, chi usa OpenProject dovrà riattivare le notifiche del browser su ogni dispositivo.'
+          heading: Rinnovare la chiave di firma delle notifiche push?
+          title: Rinnova le chiavi
+        unreachable: Non raggiungibile
+        verify_reachability: Verifica la raggiungibilità
+        verify_reachability_description: Per verificare se ci sono notifiche, OpenProject invia un messaggio push senza contenuto per riattivare la PWA installata. La PWA usa quindi la sessione dell'account per recuperare il numero di notifiche non lette. I servizi push elencati di seguito possono vedere l'endpoint della sottoscrizione, l'indirizzo e la chiave pubblica di questa istanza e l'ora di invio di ogni messaggio push.
       user_custom_field_sections:
         destroy:
           error: Impossibile eliminare la sezione.
@@ -2358,6 +2464,8 @@ it:
     quarantined_message: È stato rilevato un virus nel file '%{filename}'. È stato messo in quarantena e non è disponibile per il download.
   api_v3:
     attributes:
+      category:
+        deprecated: 'Deprecato: il campo categories sostituirà questo campo a valore singolo. Usa categories sia in lettura sia in scrittura. Finché le categorie multiple sono disattivate, categories accetta al massimo un valore e non puoi inviarlo insieme a category nella stessa richiesta.'
       property: Proprietà
       version:
         deprecated: 'Obsoleto: questo campo a valore singolo verrà sostituito da targetVersions. Usa targetVersions per la lettura e la scrittura. Finché non è abilitato il supporto di più versioni, targetVersions accetta al massimo un valore e non deve essere specificato insieme a version nella stessa richiesta.'
@@ -2503,6 +2611,7 @@ it:
     public: Pubblico
     reason: Motivo
     recipient: Destinatario
+    reporter: Autore della segnalazione
     required: Richiesto
     responsible: Responsabile
     role: Ruolo
@@ -2609,12 +2718,13 @@ it:
   button_actions: Azioni
   button_add: Aggiungi
   button_add_comment: Aggiungi un commento
-  button_add_item_above: Aggiungi elemento sopra
-  button_add_item_below: Aggiungi elemento sotto
+  button_add_item_above: Aggiungi un valore sopra
+  button_add_item_below: Aggiungi un valore sotto
   button_add_member: Aggiungi membro
   button_add_menu_entry: Aggiungi voce di menu
   button_add_non_working_time: Assenze
   button_add_sub_item: Aggiungi sottoelemento
+  button_add_sub_value: Aggiungi un sottovalore
   button_add_watcher: Aggiungi osservatore
   button_all_filters: Tutti i filtri
   button_annotate: Annota
@@ -2819,36 +2929,43 @@ it:
     admin:
       hierarchy:
         subitems:
-          one: "%{count} sottoelemento"
-          other: "%{count} sottoelementi"
-          zero: nessun sottoelemento
+          one: "%{count} sottovalore"
+          other: "%{count} sottovalori"
+          zero: nessun sottovalore
       items:
-        actions: Azioni elemento
+        actions: Azioni sul valore
         blankslate:
           item:
-            description: Aggiungi elementi a questo elenco per creare sottoelementi all'interno di un altro
-            title: Questo elemento non ha alcun livello gerarchico sotto
+            description: Aggiungi valori a questo elenco per creare sottovalori del valore selezionato
+            title: Questo valore non ha livelli gerarchici inferiori
+          project_item:
+            description: Questo valore appartiene al progetto %{project} e non può avere sottovalori globali. Puoi aggiungere sottovalori solo nell'[amministrazione del progetto](project_administration).
           root:
-            description: Inizia aggiungendo elementi al campo personalizzato di tipo gerarchia. Ogni elemento può essere utilizzato per creare una gerarchia sottostante. Per navigare e creare sottoelementi all'interno di una gerarchia, fai clic sull'elemento creato.
-            title: La tua lista di elementi è vuota
+            description: Inizia aggiungendo valori al campo personalizzato di tipo gerarchia. Puoi creare una gerarchia sotto ciascun valore. Fai clic sul valore creato per esplorare la gerarchia e aggiungere sottovalori.
+            title: L'elenco dei valori è vuoto
         delete_dialog:
-          description: Questa azione rimuoverà in modo irreversibile l'elemento e tutte le sue sottovoci. Tutti i valori assegnati saranno eliminati in modo permanente. Se questo campo è obbligatorio, la rimozione degli elementi può causare l'invalidità delle macro-attività esistenti.
-          heading: Eliminare l'elemento campo personalizzato?
-          title: Elimina elemento campo personalizzato
+          description: Questa azione rimuoverà irreversibilmente il valore e tutti i suoi sottovalori. Tutti i valori assegnati verranno eliminati definitivamente. Se il campo è obbligatorio, la rimozione dei valori potrebbe rendere non valide alcune macro-attività esistenti.
+          heading: Eliminare il valore del campo personalizzato?
+          title: Elimina il valore del campo personalizzato
         placeholder:
-          label: Etichetta elemento
+          label: Etichetta del valore
           short: Abbreviazione
           weight: Peso
       notice:
-        remember_items_and_projects: Ricorda di impostare gli elementi per questo campo personalizzato e di verificare che sia in uso in almeno un progetto.
+        remember_items_and_projects: Ricorda di impostare i valori per questo campo personalizzato e di verificare che sia in uso in almeno un progetto.
       projects:
-        changes_heading: Modifiche importanti
-        changes_text: 'A partire dalla versione 18.0, i campi personalizzati non vengono più abilitati o disabilitati a livello di progetto. Vengono inclusi nei moduli, che a loro volta sono utilizzati in diversi tipi e varianti. L''elenco seguente mostra i progetti che utilizzano tipi o varianti con moduli che includono questo campo personalizzato.
-
-          '
+        additional_values_disabled_notice: Chi amministra i progetti non può più aggiungere valori a questo campo personalizzato. I valori specifici del progetto già esistenti restano disponibili.
+        additional_values_disabled_project_notice: Chi amministra il progetto non può più aggiungere valori a questo campo personalizzato. I valori specifici del progetto già esistenti restano comunque disponibili.
+        available_values: Valori disponibili
         configure: Configura i valori specifici del progetto %{project}
+        delete_value_dialog:
+          description: Questa azione rimuoverà irreversibilmente il valore da %{project}. Tutti i valori assegnati verranno eliminati definitivamente.
+          heading: Eliminare il valore specifico del progetto?
+          title: Elimina il valore specifico del progetto
         disable_all: Disabilita tutto
-        editing_values_notice: Stai modificando l'elenco dei valori visibili per questo campo personalizzato nel progetto [%{project}](project_url).
+        edit_value: Modifica il valore
+        editing_values_notice_html: Stai modificando i valori di <strong>%{custom_field}</strong> in [%{project}](project_url).
+        editing_values_project_admins_notice: Anche chi amministra questo progetto può modificare questi valori.
         empty_state:
           description: Aggiungi questo campo personalizzato al modulo di un tipo di macro-attività in uso in un progetto.
           title: Nessun progetto usa questo campo personalizzato
@@ -2861,10 +2978,28 @@ it:
         filter_no_results:
           description: Modifica i filtri per vedere altri progetti.
           title: Nessun progetto corrisponde a questo filtro
+        global_values_column: Valori globali
+        make_available_to_all_projects: Rendi disponibile per tutti i progetti
+        make_available_to_all_projects_confirm: Rendere "%{value}" disponibile per tutti i progetti?
+        new_value: Valore
+        project_admins_manage_notice: Chi amministra i progetti può gestire i valori di questo campo personalizzato nei propri progetti. Qui sotto puoi verificare e modificare i valori di ciascun progetto.
+        project_specific_values_column: Valori specifici del progetto
         quick_filter:
           all: Tutti i progetti
           with_project_specific_values: Con valori specifici del progetto
+        required_value_notice: Non si può disattivare perché è attivo un sottovalore specifico del progetto
         types_column: Visualizzato nel tipo
+        value_actions: Azioni sul valore
+        value_dialog:
+          edit_title: Modifica il valore
+          name: Nome
+          name_caption_html: Disponibile solo in <strong>%{project}</strong>.
+          parent: Aggiungi al valore padre
+          short_caption: Se vuoi, scegli un nome più breve o un codice per questo valore.
+          title: Aggiungi un valore specifico del progetto
+          title_with_parent: Aggiungi un valore specifico del progetto a "%{parent}"
+          top_level: Livello principale
+          weight_caption: A ogni valore è associato un peso.
         values_empty_state:
           description: Aggiungi valori a questo campo personalizzato per scegliere quali rendere disponibili in questo progetto.
           title: Questo campo personalizzato non ha ancora valori
@@ -2896,8 +3031,6 @@ it:
       admin_only:
         all: Spunta la casella per rendere questo campo personalizzato visibile solo agli amministratori. Gli utenti senza diritti di amministratore non saranno in grado di visualizzarlo o modificarlo.
         project: Spunta la casella per rendere questo attributo visibile solo agli amministratori. Gli utenti senza diritti di amministratore non saranno in grado di visualizzarlo o modificarlo.
-      editable:
-        all: Consenti che il campo sia modificabile dagli utenti stessi.
       formula:
         project: Aggiungi valori numerici o digita / per cercare un attributo, un operatore, una funzione o un altro token. Consulta la [documentazione sulla sintassi delle formule](docs_url).
       has_comment:
@@ -2927,6 +3060,8 @@ it:
       searchable:
         all: Includi i valori dei campi quando si utilizza la funzionalità di ricerca globale.
         project: Spunta la casella per rendere questo attributo disponibile come filtro negli elenchi dei progetti.
+      user_self_editable:
+        all: Consenti che il campo sia modificabile dagli utenti stessi.
       visible_on_user_card:
         all: Se selezionata, il valore di questo campo viene mostrato nella scheda informazioni dell'utente quando si passa il puntatore su un utente nell'intera applicazione.
     is_enabled_globally: Abilitato a livello globale
@@ -2948,10 +3083,22 @@ it:
       block:
         caption: Per impostazione predefinita, tutti i valori saranno disponibili in tutti i progetti, ma puoi disattivare manualmente singoli valori per ciascun progetto.
         label: 'Filtro di esclusione: scegli manualmente quali valori disattivare per ciascun progetto'
+      label: Specifico del progetto
+      label_with_project: 'Specifico del progetto: %{project}'
+      project_admins:
+        additional_values_caption: I valori aggiunti sono disponibili solo nel progetto in cui sono stati creati. Puoi renderli disponibili per tutti i progetti in un secondo momento.
+        remaining_values_count:
+          one: "%{count} valore specifico del progetto"
+          other: "%{count} valori specifici del progetto"
+        remaining_values_warning:
+          one: '%{count} progetto ha già %{values}. Questi valori rimangono disponibili in quel progetto, ma chi lo amministra non può aggiungerne di nuovi a meno che l''opzione "%{setting}" non sia selezionata.'
+          other: '%{count} progetti hanno già %{values}. Questi valori rimangono disponibili in quei progetti, ma chi li amministra non può aggiungerne di nuovi a meno che l''opzione "%{setting}" non sia selezionata.'
+        value_management_caption: Chi amministra un progetto può attivare o disattivare singoli valori per il proprio progetto e vedrà tutti i valori globali.
       switch_warning:
         all: Tutti i valori saranno disponibili in tutti i progetti.
         allow: Nessun valore sarà disponibile in alcun progetto a meno che tu non lo attivi manualmente nei singoli progetti.
         block: Tutti i valori saranno disponibili in tutti i progetti, a meno che tu non li disattivi manualmente nei singoli progetti.
+      value_with_project: "%{value} (%{project})"
     reorder_alphabetical: Riordina i valori alfabeticamente
     reorder_confirmation: 'Attenzione: l''ordine attuale dei valori disponibili e tutti i valori non salvati andranno persi. Vuoi continuare?'
     semantic_keys:
@@ -3213,7 +3360,7 @@ it:
       board_view: Schede avanzate
       calculated_values: Valori calcolati
       capture_external_links: Intercetta link esterni
-      custom_actions: Automations
+      custom_actions: Azioni personalizzate
       custom_field_hierarchies: Gerarchie
       customize_life_cycle: Personalizza il ciclo di vita
       define_custom_style: Tema e logo personalizzati
@@ -3354,7 +3501,7 @@ it:
       virus_scanning:
         description: Assicurati che i file caricati in OpenProject vengano scansionati alla ricerca di virus prima di renderli accessibili ad altri utenti.
       weighted_item_lists:
-        description: Gli elenchi ponderati consentono di creare un elenco a cui sono associati valori numerici sottostanti.
+        description: Gli elenchi ponderati consentono di creare un elenco in cui a ogni voce è associato un valore numerico.
       work_package_sharing:
         description: Condividi macro-attività con utenti che non sono membri del progetto.
       work_package_subject_generation:
@@ -3613,6 +3760,7 @@ it:
       save_title: Salva modulo
     index:
       actions:
+        create: Modulo
         edit: Modifica modulo
         menu: Azioni per %{name}
         rename: Modifica nome e descrizione
@@ -4129,6 +4277,10 @@ it:
   label_custom_field_default_type: Tipo vuoto
   label_custom_field_new: Nuovo campo personalizzato
   label_custom_field_plural: Campo personalizzato
+  label_custom_field_values_all: Tutti i campi personalizzati
+  label_custom_field_values_customizable: Personalizzabile in questo progetto
+  label_custom_field_values_customized: Personalizzato in questo progetto
+  label_custom_field_values_uniform: Stessi valori in tutti i progetti
   label_custom_pdf_export_settings: Impostazioni di esportazione PDF personalizzate
   label_custom_style: Progettazione
   label_custom_style_description: Scegli l'aspetto che vuoi dare a OpenProject con i temi, seleziona i colori predefiniti da utilizzare nell'app e l'aspetto delle esportazioni.
@@ -4151,8 +4303,9 @@ it:
   label_delete_project: Elimina progetto
   label_delete_user: Elimina utente
   label_deleted: cancellato
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(campo personalizzato eliminato)"
-  label_deleted_custom_item: "(elemento eliminato)"
+  label_deleted_custom_item: "(valore eliminato)"
   label_deleted_custom_option: "(opzione eliminata)"
   label_deleted_label: "(etichetta eliminata)"
   label_deleted_type: "(deleted type)"
@@ -4292,8 +4445,6 @@ it:
   label_invalid_file_type: Questo tipo di file non è supportato.
   label_invitation: Invito
   label_invite_user: Invita utente
-  label_item: Elemento
-  label_item_plural: Elementi
   label_jira_import: Jira Migrator
   label_journal: Diario
   label_journal_diff: Confronto Descrizione
@@ -4666,6 +4817,7 @@ it:
   label_user_settings: Impostazioni utente
   label_users_settings: Impostazioni utenti
   label_value: Valore
+  label_value_plural: Valori
   label_value_x: 'Valore: %{x}'
   label_version_custom_field_plural: Campi personalizzati delle versioni
   label_version_edit: Modifica versione
@@ -5108,6 +5260,7 @@ it:
       mail_notification: Notifiche email
       mails_and_notifications: Email e notifiche
       mcp_configurations: Modello di protocollo contestuale (MCP - Model Context Protocol)
+      push_notifications: Notifiche del browser
       text_actions: Assistente di scrittura
     quick_add:
       label: Aggiungi…
@@ -5298,9 +5451,36 @@ it:
         title: Notifiche specifiche del progetto
     notifications_and_email:
       tabs:
+        browser_push: Notifiche del browser
         email_reminders: Promemoria email
         notifications: Impostazioni delle notifiche
       title: Notifiche ed email
+    push_notifications:
+      description: Ricevi notifiche push native tramite questo browser quando hai notifiche non lette, anche quando OpenProject non è aperto. Il contenuto delle notifiche rimane in OpenProject e non viene condiviso con il fornitore del servizio di notifica.
+      disable: Disattiva per questo browser
+      enable: Attiva per questo browser
+      no_devices: Nessun dispositivo riceve ancora le notifiche del browser.
+      no_devices_description: Attiva le notifiche del browser su un dispositivo per visualizzarlo qui.
+      revoke: Revoca
+      revoke_confirm: Interrompere l'invio delle notifiche del browser a %{device}?
+      revoke_device: Revoca %{device}
+      revoked: Le notifiche del browser sono state disattivate per quel dispositivo.
+      signed_out: Sessione chiusa
+      signed_out_description: Quando esci da OpenProject su un dispositivo, le notifiche del browser restano sospese fino al prossimo accesso su quel dispositivo. Revoca il dispositivo per interromperle definitivamente.
+      status:
+        blocked: Le impostazioni del browser bloccano le notifiche per questo sito.
+        disabled: Le notifiche del browser non sono attive per questo browser nella sessione corrente.
+        enabled: Le notifiche del browser sono attive per questo browser nella sessione corrente.
+        error: Impossibile modificare le notifiche del browser. Riprova.
+        prompting: In attesa che tu consenta le notifiche nella finestra di richiesta del browser…
+        subscribing: Registrazione del browser presso il relativo servizio push in corso…
+        timeout: Il browser non ha completato in tempo la registrazione al servizio push. Verifica la connessione di rete e riprova.
+        unsupported: Le notifiche del browser non sono disponibili in questo browser.
+      this_session: Questa sessione
+      title: Notifiche del browser
+      try_again: Riprova
+      try_again_label: Riprova a modificare le notifiche per questo browser
+      unavailable: Le notifiche del browser non sono temporaneamente disponibili in questa istanza.
   news:
     index:
       no_results_content_text: Aggiungi una notizia
@@ -5363,7 +5543,7 @@ it:
   notice_no_principals_found: Nessun risultato trovato.
   notice_not_authorized: Non sei autorizzato ad accedere a questa pagina.
   notice_not_authorized_archived_project: Il progetto che stai tentando di accedere è stato archiviato.
-  notice_parent_item_not_found: L'elemento genitore non è stato trovato.
+  notice_parent_item_not_found: Valore padre non trovato.
   notice_password_confirmation_failed: La password inserita non è corretta.
   notice_principals_found_multiple: "Trovati %{number} risultati. \n Premi Tab per evidenziare il primo."
   notice_principals_found_single: "Trovato un solo risultato. \n Premi Tab per evidenziarlo."
@@ -5566,7 +5746,6 @@ it:
       eql?: deve essere uguale a %{left}.
       filled?: deve essere compilato.
       format?: è in un formato non valido.
-      greater_or_equal_zero: deve essere maggiore o uguale a 0.
       gt?: deve essere maggiore di %{num}.
       gteq?: deve essere maggiore o uguale di %{num}.
       hash?: deve essere un hash.
@@ -5579,18 +5758,6 @@ it:
       max_size?: non deve superare %{num} caratteri.
       not_found: non trovato.
       respond_to?: non implementa il metodo richiesto.
-      rules:
-        custom_field:
-          format_not_supported: il formato '%{field_format}' non è supportato.
-        item:
-          not_persisted: deve essere un elemento già esistente.
-          root_item: non può essere un elemento radice.
-        label:
-          not_unique: deve essere unico all'interno dello stesso livello gerarchico.
-        parent:
-          not_descendant: deve essere un discendente della radice gerarchica.
-        short:
-          not_unique: deve essere unico all'interno dello stesso livello gerarchico.
       str?: deve essere una stringa.
       time?: deve essere un orario.
       type?: deve essere %{type}.
@@ -5602,7 +5769,7 @@ it:
       blueprint: Schema del modello
       depth: Profondità
       enabled: Attivata
-      item: Elemento
+      item: Valore
       label: Etichetta
       parent: Genitore
       short: Abbreviazione
@@ -5776,6 +5943,10 @@ it:
   permission_manage_user: Modifica gli utenti
   permission_manage_versions: Gestire le versioni
   permission_manage_wiki: Gestire le pagine wiki
+  permission_manage_work_package_custom_field_values: Gestisci i valori dei campi personalizzati delle macro-attività
+  permission_manage_work_package_custom_field_values_explanation: 'Seleziona quali valori dei campi personalizzati delle macro-attività sono disponibili nel progetto e, se il campo personalizzato lo consente, aggiungi valori disponibili solo in quel progetto.
+
+    '
   permission_manage_work_package_relations: Gestisci le correlazioni tra macro-attività
   permission_manage_working_times: Gestire gli orari di lavoro per tutti gli utenti
   permission_manage_working_times_explanation: 'Consente agli utenti di gestire gli orari di lavoro di tutti gli utenti, inclusi i giorni non lavorativi personali.
@@ -6020,9 +6191,18 @@ it:
         changes_text: 'A partire dalla versione 18.0, i campi personalizzati non si attivano o disattivano più per singolo progetto. Fanno parte dei moduli utilizzati da tipi e varianti. L''elenco seguente mostra i campi personalizzati delle macro-attività di questo progetto e le varianti che li includono.
 
           '
+        column_format: Formato
         column_name: Campo personalizzato
-        column_variants: Varianti
+        column_types: Visualizzato nel tipo
         no_results_title_text: Al momento non sono disponibili dei campi personalizzati.
+        project_specific_values_count:
+          one: "%{count} valore specifico del progetto"
+          other: "%{count} valori specifici del progetto"
+        search_label: Cerca campi personalizzati
+        values_description: 'Scegli quali valori di %{custom_field} può usare il tuo team in %{project}. I valori globali sono condivisi con altri progetti e gestiti da chi amministra l''istanza. I valori specifici del progetto sono disponibili solo in questo progetto.
+
+          '
+        values_filter: Valori
       forums:
         no_results_content_text: Crea un nuovo forum
         no_results_title_text: Al momento non vi sono forum sul progetto.
@@ -6110,7 +6290,13 @@ it:
         project_specific_variant: Variante specifica del progetto
         remove_from_project: Rimuovi dal progetto
         switch:
-          apply: Applica
+          confirm_description: Il passaggio a %{type} nasconde i campi che la nuova configurazione non include. I loro valori vengono conservati, ma non saranno più visibili.
+          confirm_submit: Cambia
+          confirm_title: Cambiare la variante del tipo?
+          confirmation: Ho compreso che i campi non inclusi nella nuova variante verranno nascosti insieme ai loro valori
+          identical:
+            one: Il progetto usa già questo tipo o questa variante.
+            other: I progetti selezionati usano già questo tipo o questa variante.
           impact:
             hidden_description: La variante selezionata non include questi campi. Gli eventuali valori già presenti in questi campi non saranno più visibili.
             hidden_heading: Campi che verranno nascosti
@@ -6129,8 +6315,17 @@ it:
             work_packages:
               one: "%{count} macro-attività userà la nuova configurazione"
               other: "%{count} macro-attività useranno la nuova configurazione"
-          success: Il progetto ora utilizza %{type}.
-          target_label: Variante
+          invalid_target:
+            one: Scegli un tipo o una variante che il progetto possa usare.
+            other: Scegli un tipo o una variante che tutti i progetti selezionati possano usare.
+          listed_projects:
+            one: 'Il seguente progetto passerà alla nuova configurazione:'
+            other: 'I seguenti progetti passeranno alla nuova configurazione:'
+          submit: Applica
+          success:
+            one: Il progetto ora usa %{type}.
+            other: I progetti selezionati ora usano %{type}.
+          target_label: Nuovo tipo o nuova variante
           title: "%{type}: cambia variante"
         type_not_found: Impossibile trovare il tipo selezionato.
         use_in_project: Usa in questo progetto
@@ -6168,6 +6363,25 @@ it:
       status_restored: Connessione ripristinata. Ricaricamento in corso…
       status_still: Sei ancora offline. Riproveremo tra poco.
       title: Offline
+    push:
+      all_read_title: Nessuna notifica da leggere
+      fallback_title: Nuova attività in OpenProject
+      group_title:
+        one: "%{count} aggiornamento"
+        other: "%{count} aggiornamenti"
+      more_title:
+        one: "%{count} altra macro-attività"
+        other: "%{count} altre macro-attività"
+      reasons:
+        assigned: "%{actor} ti ha assegnato la macro-attività"
+        commented: "%{actor} ha commentato"
+        date_alert_due_date: Avviso per la data di scadenza
+        date_alert_start_date: Avviso per la data di inizio
+        mentioned: "%{actor} ti ha menzionato"
+        reminder: Promemoria
+        responsible: "%{actor} ti ha affidato la responsabilità"
+        shared: "%{actor} ha condiviso una macro-attività con te"
+        updated: "%{actor} ha apportato un aggiornamento"
   queries:
     apply_filter: Applica il filtro preconfigurato
     configure_view:
@@ -6608,6 +6822,12 @@ it:
   setting_user_format: Formato del nome utente
   setting_users_deletable_by_admins: Account degli utenti eliminabili dagli amministratori
   setting_users_deletable_by_self: Gli utenti possono eliminare il proprio account
+  setting_web_push_enabled: Notifiche del browser
+  setting_web_push_enabled_caption: Consente a chi ha installato OpenProject come app web progressiva di ricevere notifiche del sistema operativo quando ci sono notifiche non lette in OpenProject.
+  setting_web_push_enabled_false: Non consentire le notifiche del browser
+  setting_web_push_enabled_false_caption: Non è possibile attivare le notifiche del browser nelle impostazioni dell'account, neanche se la PWA è installata
+  setting_web_push_enabled_true: Consenti le notifiche del browser
+  setting_web_push_enabled_true_caption: Chi ha installato la PWA può attivare le notifiche del browser nelle impostazioni dell'account
   setting_welcome_on_homescreen: Mostra il blocco testo di benvenuto nella pagina home
   setting_welcome_text: Blocco di testo di benvenuto
   setting_welcome_title: Blocco di testo del titolo
@@ -7430,12 +7650,23 @@ it:
       project_specific_variant_suffix: "(Variante specifica del progetto)"
       projects:
         actions:
-          confirm_remove: Rimuovere il tipo %{type} da %{project}?
-          remove_from_project: Rimuovi dal progetto
+          remove_from_project: Rimuovi il tipo da questo progetto
+          remove_from_projects: Rimuovi il tipo da questi progetti
           switch_variant: Cambia variante
         add_dialog:
           no_projects_selected: Seleziona almeno un progetto.
           search_placeholder: Cerca progetti
+        bulk_remove:
+          confirmation:
+            one: Ho compreso che questo tipo non sarà più disponibile in questo progetto
+            other: Ho compreso che questo tipo non sarà più disponibile nei progetti selezionati
+          description:
+            one: Questo tipo non sarà più disponibile nel progetto seguente, a meno che il progetto non contenga ancora macro-attività di questo tipo.
+            other: Questo tipo non sarà più disponibile nei progetti seguenti. Resterà disponibile nei progetti che contengono ancora macro-attività di questo tipo.
+          submit: Rimuovi
+          title:
+            one: Rimuovere il tipo "%{type}" da questo progetto?
+            other: Rimuovere il tipo "%{type}" da questi progetti?
         disable_all: Disabilita per tutti i progetti
         empty_state:
           description: Aggiungi un progetto per utilizzare questa configurazione al suo interno.
@@ -7714,6 +7945,7 @@ it:
     sessions:
       browser: Browser
       browser_session: "(Sessione del browser)"
+      browser_with_version: "%{name} (versione %{version})"
       current: Corrente (questo dispositivo)
       deletion_warning: Vuoi davvero revocare questa sessione? Ti disconnetterai da questo dispositivo.
       device: Dispositivo / SO
@@ -8001,6 +8233,10 @@ it:
       undeletable_descendants_warning_html:
         one: Non puoi eliminare %{count} macro-attività discendente perché non disponi dei permessi necessari in %{projects}. Verrà conservata, ma la relazione gerarchica verrà rimossa.
         other: Non puoi eliminare %{count} macro-attività discendenti perché non disponi dei permessi necessari in %{projects}. Verranno conservate, ma tutte le loro relazioni gerarchiche verranno rimosse.
+    bulk_move_dialog:
+      descendants_choice:
+        heading: The selected work packages have descendants. Do you want to move them as well?
+        self_only_label: Move just the selected work packages
     datepicker_modal:
       banner:
         description:
@@ -8214,6 +8450,18 @@ it:
         '
       no_common_statuses_exists: Nessuno stato disponibile per tutte le macro-attività selezionate. Non è possibile cambiare lo stato.
       unsupported_for_multiple_projects: Il comando sposta/copia multiplo non è supportato per macroattività da più progetti
+    move_dialog:
+      descendants_choice:
+        heading: This work package has descendants. Do you want to move them as well?
+        self_only_label: Move just this work package
+    move_dialog_shared:
+      descendants_choice:
+        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
+        title: Move all descendants too?
+        with_descendants_caption: Child work packages will also be moved to the new project.
+        with_descendants_label: Include all descendants
+      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
+      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
     sharing:
       missing_workflow_warning:
         link_message: Configura i flussi di lavoro nell'amministrazione.

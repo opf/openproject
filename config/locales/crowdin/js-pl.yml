@@ -177,6 +177,10 @@ pl:
       remove_from_list: Usuń kartę z listy
     chart:
       axis_criteria: Kryteria osi
+      description:
+        caption: "%{label}: dane"
+        date: Data
+        week: Tydzień od
       errors:
         could_not_load: Nie można załadować danych potrzebnych do wyświetlenia wykresu. Być może brakuje niezbędnych uprawnień.
       modal_title: Konfiguracja wykresu pakietów roboczych
@@ -304,6 +308,7 @@ pl:
         only_start: Od %{from} wg czasu lokalnego.
         two_values: "%{from} - %{to} wg czasu lokalnego."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Zaawansowane ustawienia
       load_error_message: Podczas ładowania formularza wystąpił błąd
@@ -909,6 +914,29 @@ pl:
       unselected_title: Zadanie
     two_factor_authentication:
       label_two_factor_authentication: Uwierzytelnianie dwuskładnikowe
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Działania projektu
+            few: Działania dotyczące %{count} zaznaczonych projektów
+            many: Działania dotyczące %{count} zaznaczonych projektów
+            other: Działania dotyczące %{count} zaznaczonego projektu
+        selection:
+          cleared: Wyczyszczono wybór.
+          not_selectable: Wybór pozostaje niezmieniony. Nie można wybrać tego projektu.
+          range_blocked: Wybór pozostaje niezmieniony. Zakres zawiera projekt, którego nie można wybrać.
+          range_restarted:
+            one: Nie udało się rozszerzyć zakresu. Wybrano %{count} projekt.
+            few: Nie udało się rozszerzyć zakresu. Wybrano %{count} projekty.
+            many: Nie udało się rozszerzyć zakresu. Wybrano %{count} projektów.
+            other: Nie udało się rozszerzyć zakresu. Wybrano %{count} projektu.
+          range_unavailable: Wybór pozostaje bez zmian. Rozwiń tę listę, aby wybrać ten zakres.
+          selected:
+            one: Wybrano %{count} projekt.
+            few: Wybrano %{count} projekty.
+            many: Wybrano %{count} projektów.
+            other: Wybrano %{count} projektu.
     units:
       child_work_packages:
         one: "%{count} podrzędny pakiet roboczy"
@@ -968,6 +996,8 @@ pl:
         addition_label: Dodano do wyświetlania w okresie objętym porównaniem
         column_incompatible: Ta kolumna nie pokazuje zmian w trybie Linia odniesienia.
         modification_label: Zmodyfikowano w okresie objętym porównaniem
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Usunięto z wyświetlania w okresie objętym porównaniem
       bulk_actions:
         delete: Masowe usuwanie

@@ -57,6 +57,7 @@ ko:
               fetch_in_progress: 사서함을 이미 확인하고 있습니다.
               inactive: 사서함이 일시 중지되었습니다.
               processing_failed: 이메일을 처리할 수 없습니다. 이메일은 메일함에 그대로 남아 있으며 다시 시도됩니다. 자세한 내용은 OpenProject 작업자 로그를 확인하세요.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: '메일 서버에서 오류를 반환했습니다: %{server_message}'
               timeout: 메일 서버의 응답이 중단되었습니다.
               tls_failed: 메일 서버와의 보안 연결을 설정할 수 없습니다. 인증서를 확인하십시오.
@@ -141,6 +142,7 @@ ko:
         edit: Edit outgoing mail configuration
         title: Outgoing email
   label_email_without_subject: "(제목 없음)"
+  label_email_without_text: "(no text)"
   label_helpdesk: 헬프 데스크
   label_helpdesk_role: 헬프 데스크
   label_helpdesk_user: 헬프 데스크

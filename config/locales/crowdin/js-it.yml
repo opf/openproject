@@ -177,6 +177,10 @@ it:
       remove_from_list: Rimuovi la carta dall'elenco
     chart:
       axis_criteria: Criteri dell'asse
+      description:
+        caption: "%{label}: dati"
+        date: Data
+        week: Settimana del
       errors:
         could_not_load: I dati per visualizzare il grafico non possono essere caricati. Potrebbero mancare i permessi necessari.
       modal_title: Configurazione grafico macro-attività
@@ -304,6 +308,7 @@ it:
         only_start: Dalle %{from} sul tuo fuso orario.
         two_values: "%{from} - %{to} sul tuo fuso orario."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Impostazioni avanzate
       load_error_message: Si è verificato un errore caricando il modulo
@@ -903,6 +908,23 @@ it:
       unselected_title: Macro-attività
     two_factor_authentication:
       label_two_factor_authentication: Autenticazione a due fattori
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Azioni del progetto
+            other: Azioni per i %{count} progetti selezionati
+        selection:
+          cleared: Selezione rimossa.
+          not_selectable: Selezione invariata. Non puoi selezionare questo progetto.
+          range_blocked: Selezione invariata. L'intervallo contiene un progetto che non puoi selezionare.
+          range_restarted:
+            one: Impossibile estendere l'intervallo. %{count} progetto selezionato.
+            other: Impossibile estendere l'intervallo. %{count} progetti selezionati.
+          range_unavailable: Selezione invariata. Espandi questo elenco per selezionare l'intervallo.
+          selected:
+            one: "%{count} progetto selezionato."
+            other: "%{count} progetti selezionati."
     units:
       child_work_packages:
         one: "%{count} macro-attività figlia"
@@ -956,6 +978,8 @@ it:
         addition_label: Aggiunto alla visualizzazione entro il periodo di confronto
         column_incompatible: Questa colonna non mostra le modifiche nella modalità Base di riferimento.
         modification_label: Modificato entro il periodo di confronto
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Rimosso dalla visualizzazione entro il periodo di confronto
       bulk_actions:
         delete: Eliminazione di massa

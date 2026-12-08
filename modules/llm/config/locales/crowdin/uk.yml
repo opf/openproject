@@ -2,22 +2,26 @@
 uk:
   activerecord:
     attributes:
+      inference_provider:
+        api_format: API format
+        api_key: API key
+        base_url: Host URL
+        custom_headers: Custom headers
+        title: Display name
       llm_capability_verdict:
         capability: Можливість
         model_id: Модель
         state: Стан
       llm_connection:
-        api_format: Формат API
-        api_key: Ключ API
-        base_url: URL-адреса хосту
         default_chat_model: Типова модель чату
         default_embedding_model: Типова модель векторних представлень
         env_fingerprint: Застосована конфігурація середовища
         env_provisioned_at: Застосовано зі змінних середовища
+        identifier: Identifier
         llm_features_enabled: Увімкнути LLM для цього екземпляра
       llm_feature_binding:
         feature_key: Характеристика
-        model: Модель
+        llm_model: Model
         semantic_index: Семантичний індекс
       llm_model:
         admin_context_window: Контекстне вікно
@@ -26,6 +30,7 @@ uk:
         capability_structured_output: Структурований вивід
         capability_vision: Розпізнавання зображень
         display_name: Коротке ім’я
+        embedding_vector_dimensions: Dimensions
         manual: Введено вручну
         raw_metadata: Метадані
         external: Назва моделі
@@ -34,44 +39,44 @@ uk:
         description: Опис
         embedding_vector_dimensions: Розмірність
         llm_feature_bindings: Налаштування функцій
-        model: Модель
+        llm_model: Model
         state: Стан
         title: Коротке ім’я
     errors:
       messages:
         semantic_search_unavailable: наразі недоступний.
       models:
-        llm_connection:
+        inference_provider:
           attributes:
             api_format:
-              not_supported: потребує додаткових параметрів підключення, які OpenProject не може зберігати, наприклад окремого секретного ключа або регіону.
+              not_supported: needs credentials that OpenProject cannot store, such as a separate secret key or region.
             api_key:
-              invalid_api_key: відхилено сервером LLM.
+              invalid_api_key: was rejected by the LLM server.
             base:
-              singleton: Активним може бути лише одне підключення до LLM.
+              in_use: 'This provider can''t be deleted while its models are in use. Delete or move these indexes and choose other models for the rest: %{uses}'
             base_url:
-              cannot_be_connected_to: недоступна. Переконайтеся, що сервер LLM працює й доступний з OpenProject.
-              models_endpoint_missing: не надає списку моделей за цією адресою, тому перевірити ключ API також не вдалося. Перевірте URL-адресу, зокрема наявність у ній сегмента версії API (наприклад, https://example.com/v1).
-              not_openai_compatible: не повернула дійсного списку моделей. Переконайтеся, що URL-адреса вказує на кінцеву точку, сумісну з API OpenAI, і містить сегмент версії API (наприклад, https://example.com/v1).
-              request_timed_out: не відповіла вчасно. Переконайтеся, що сервер LLM доступний і не перевантажений.
-              ssl_error: недоступна через захищене з’єднання. Перевірте сертифікат TLS сервера LLM або скористайтеся URL-адресою з http://, якщо сервер не підтримує TLS.
-              ssrf_filtered: вказує на заблоковану IP-адресу. Якщо сервер LLM працює у внутрішній мережі, дозвольте доступ до його IP-адреси за допомогою змінної середовища %{env_name}.
+              cannot_be_connected_to: could not be reached. Please ensure the LLM server is running and reachable from OpenProject.
+              models_endpoint_missing: has no model list at this address, so the API key could not be verified either. Please check the URL, in particular that it includes the API version segment (for example https://example.com/v1).
+              not_openai_compatible: did not return a valid model list. Please ensure the URL points at an OpenAI-API-compatible endpoint, including the API version segment (for example https://example.com/v1).
+              request_timed_out: did not respond in time. Please ensure the LLM server is reachable and not overloaded.
+              ssl_error: could not be reached over a secure connection. Please check the LLM server's TLS certificate, or use an http:// URL if the server does not offer TLS.
+              ssrf_filtered: resolves to a blocked address. If the LLM server runs on an internal network, allow its IP via the %{env_name} environment variable.
             custom_headers:
-              invalid: мають зіставляти назви заголовків зі значеннями у вигляді звичайного тексту.
+              invalid: must map header names to plain text values.
+        llm_connection:
+          attributes:
             default_chat_model_id:
               cannot_chat: за даними сервера LLM є моделлю векторних представлень і не підходить для чату.
-              not_available: недоступна на налаштованому сервері LLM.
+              not_available: is not offered by any inference provider.
             default_embedding_model_id:
               cannot_embed: за даними сервера LLM не створює векторних представлень.
-              not_available: недоступна на налаштованому сервері LLM.
-            llm_features_enabled:
-              requires_connection: можна ввімкнути лише після налаштування підключення.
+              not_available: is not offered by any inference provider.
         llm_feature_binding:
           attributes:
             feature_key:
               not_registered: не відповідає жодній відомій функції ШІ.
-            model_id:
-              not_available: недоступна на налаштованому сервері LLM.
+            llm_model_id:
+              not_available: is not offered by any inference provider.
             semantic_index:
               not_for_chat_feature: застосовується лише до функцій, що створюють векторні представлення.
         llm_model:
@@ -79,6 +84,7 @@ uk:
             base:
               configured_from_env: Цю модель задано в середовищі як типову, тому тут її не можна видалити чи перейменувати.
               discovered: Видаляти можна лише моделі, введені вручну. Моделями, про які повідомляє сервер LLM, керує сам сервер.
+              in_use: "%{model} cannot be removed while it is in use: %{uses}."
             external_id:
               conflicting_capabilities: має збережені відомості про підтримувані можливості, що суперечать відомостям про можливості цієї моделі.
         semantic_index:
@@ -86,9 +92,69 @@ uk:
             base:
               active: Цей семантичний індекс активний. Спочатку активуйте інший семантичний індекс.
               locked_while_indexing: Не можна змінити під час індексування.
-            model_id:
-              not_offered: не є моделлю векторних представлень, доступною на налаштованому сервері LLM.
+            llm_model_id:
+              locked_while_indexing: cannot be changed while the semantic index is being indexed.
+              not_offered: is not an embedding model offered by any inference provider.
+    models:
+      inference_provider:
+        one: Inference provider
+        few: Inference providers
+        many: Inference providers
+        other: Inference providers
   admin:
+    inference_providers:
+      api_key:
+        none: None
+        stored: Stored
+      box:
+        empty_description: Add an inference provider to connect OpenProject to an LLM server.
+        empty_title: No inference provider yet
+        new: New provider
+        title: Inference providers
+      delete_api_key:
+        description: OpenProject will stop sending an API key to this server. Features will keep working only if the server requires no authentication. You can enter a new key at any time.
+        heading: Remove the stored API key?
+        menu_label: Remove API key
+        success: The API key has been removed.
+        title: Remove API key
+      destroy:
+        description: Its stored settings, including the API key, and its model list will be removed. This cannot be undone.
+        heading: Delete %{title}?
+        title: Delete inference provider
+        use: "%{use} (%{model})"
+      dialog:
+        edit_title: Edit "%{title}"
+        new_title: New inference provider
+      form:
+        api_format_caption: Which API the server speaks. Choose OpenAI for most gateways and self-hosted servers.
+        api_format_caption_stored: Which API the server speaks. After changing it, refresh the model list on the Models tab.
+        api_key_caption: The key OpenProject authenticates with. Leave blank if the server requires no authentication.
+        api_key_caption_discarded: The key you entered was not saved and is not shown again. Enter it once more to save it.
+        api_key_remove: Remove key
+        base_url_caption: The base URL of the server, for example https://example.com/v1.
+        base_url_caption_locked: To use another server, create a new provider.
+        server_description: Connect OpenProject to a server that speaks the %{api_format} API, so AI features can use it. The host URL below decides which server that is.
+        title_caption: Leave blank to use a default for the server.
+      health:
+        caption: Health
+        checking_models: Checking models…
+        failures:
+          one: 1 failure
+          few: "%{count} failures"
+          many: "%{count} failures"
+          other: "%{count} failures"
+        healthy: Healthy
+        never: Not checked yet
+        running_checks: Running checks…
+        warnings:
+          one: 1 warning
+          few: "%{count} warnings"
+          many: "%{count} warnings"
+          other: "%{count} warnings"
+      menu:
+        delete: Delete
+        results: Results
+        run_health_check: Run health check
     semantic_indexes:
       activate:
         body_html: Семантичний пошук одразу використовуватиме <b>%{title}</b>.
@@ -113,7 +179,8 @@ uk:
       form:
         context_token_length_caption: Максимальна кількість токенів, які враховуються під час створення векторного представлення одного пакета робіт.
         embedding_vector_dimensions_caption: Має відповідати вибраній моделі.
-        immutable: Після створення індексу модель, довжину контексту й розмірність змінити не можна. Щоб використати інші параметри, створіть новий семантичний індекс.
+        fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
+        locked_while_indexing: Model, context length and dimensions can't be changed while the semantic index is being indexed.
         model_caption: Доступні лише моделі, для яких відомо, що вони створюють векторні представлення.
         option_unqualified: "%{model} (більше не підходить)"
       indexing:
@@ -123,8 +190,8 @@ uk:
           many: Не вдалося виконати %{count} запитів.
           other: Не вдалося виконати %{count} запиту.
         not_ready:
-          model_missing: Модель %{model} уже недоступна через це підключення.
-          no_connection: Активне підключення до LLM не налаштовано.
+          model_missing: The model %{model} is no longer offered by its inference provider.
+          no_connection: LLM features are switched off, or no inference provider is configured.
           pgvector_missing: Розширення pgvector не встановлено. Щоб почати індексування, установіть його й повторно запустіть міграції.
         progress: Виконано %{percentage}%
       menu:
@@ -148,47 +215,23 @@ uk:
         not_indexing: Індексування цього семантичного індексу не триває.
         stopped: Індексування «%{title}» зупинено.
     llm_connections:
-      header_description: Підключіть OpenProject до сервера LLM і перегляньте доступні на ньому моделі.
-      delete_api_key:
-        configured_from_env: Це підключення налаштовано через змінні середовища, тому його не можна змінити тут.
-        description: OpenProject більше не надсилатиме ключ API із запитами. Функції працюватимуть лише за умови, що сервер не вимагає автентифікації. Новий ключ можна ввести будь-коли.
-        heading: Видалити збережений ключ API?
-        menu_label: Видалити ключ API
-        success: Ключ API видалено.
-        title: Видалити ключ API
-      disabled_notice: Функції LLM вимкнено для цього екземпляра. Спочатку ввімкніть їх тут.
-      disconnect:
-        configured_from_env: Це підключення налаштовано через змінні середовища, тому його не можна змінити тут.
-        description: OpenProject більше не використовуватиме сервер LLM. Функції ШІ будуть недоступні, доки ви не підключитеся знову.
-        heading: Відключитися від сервера LLM?
-        keeps_bindings: 'Вибір моделей для кожної функції буде збережено: %{features}.'
-        keeps_models: Список моделей буде збережено разом із моделями, доданими вручну.
-        keeps_settings: Кінцеву точку й формат API буде збережено. Буде видалено лише збережений ключ API.
-        menu_label: Відключитися
-        success: OpenProject відключено від сервера LLM.
-        title: Відключитися
+      disabled_notice: LLM features need to be switched on and connected to an inference provider. Set that up here first.
       form:
-        api_format_caption: API, який підтримує сервер. Для більшості шлюзів і серверів, розгорнутих самостійно, виберіть OpenAI.
-        api_key_caption: Ключ, за допомогою якого OpenProject проходить автентифікацію. Залиште поле порожнім, якщо сервер не вимагає автентифікації.
-        api_key_caption_discarded: Введений ключ не збережено, і він більше не відображається. Введіть його ще раз, щоб зберегти, або залиште поле порожнім, щоб і надалі використовувати збережений ключ.
-        api_key_caption_env: Ключ отримано зі змінних середовища.
-        api_key_remove: Видалити ключ
-        base_url_caption: Базова URL-адреса сервера, наприклад https://example.com/v1.
-        env_applied: Налаштування зі змінних середовища застосовано %{time}. Нові значення змінних буде застосовано під час наступного заповнення бази даних початковими даними.
-        env_changed: Значення змінних середовища змінилися після того, як їх застосували %{time}. Наведені нижче значення використовуватимуться до наступного заповнення бази даних початковими даними.
-        env_pending: Параметри цього підключення задано змінними середовища, але їх ще не застосовано. Під час наступного заповнення бази даних початковими даними наведені нижче значення буде замінено, а редагування цієї сторінки заблоковано.
+        env_applied: The environment variables were applied on %{time}. The next database seed applies them again.
+        env_changed: The environment variables have changed since they were applied on %{time}. The new values take effect the next time the database is seeded.
+        env_pending: Environment variables configure an inference provider but have not been applied yet. The next database seed applies them.
         label_connecting: Підключення до сервера LLM…
-        llm_features_enabled_caption: Після вимкнення всі функції ШІ на основі LLM перестануть працювати. Налаштування підключення буде збережено.
-        server_description: Підключіть OpenProject до сервера, який підтримує API %{api_format}, щоб функції ШІ могли його використовувати. URL-адреса нижче визначає, до якого сервера підключатися.
+        llm_features_enabled_caption: When turned off, all LLM-backed AI features stop working. The inference providers are kept.
+        llm_features_enabled_caption_env: This switch stays locked while the environment sets it.
         server_group: Сервер
+      header_description: Підключіть OpenProject до сервера LLM і перегляньте доступні на ньому моделі.
       tabs:
-        connection: Підключення
+        connection: Inference providers
         features: Налаштування функцій
         models: Моделі
       update:
         disabled: Збережено. Функції LLM вимкнено для цього екземпляра.
-        no_models: Налаштування збережено, але жодної моделі ще не збережено. Або сервер не надає списку моделей, або в URL-адресі кінцевої точки немає сегмента версії API (наприклад, /v1). Оновіть список на вкладці «Моделі».
-        success: Підключення до сервера LLM встановлено.
+        success: Saved. LLM features are switched on for this instance.
     llm_feature_bindings:
       dangling: Модель %{model} уже недоступна на сервері LLM. Ця функція не працюватиме, доки не буде вибрано іншу модель.
       form:
@@ -206,9 +249,10 @@ uk:
         success: Перевірки завершено.
       show:
         blankslate_description: Запустіть перевірки, щоб дізнатися, чи може OpenProject підключитися до сервера LLM, чи приймає сервер ключ API та чи має кожна функція ШІ придатну модель.
-        blankslate_heading: Це підключення ще не перевірено
+        blankslate_heading: This provider has not been checked yet
         download: Завантажити звіт
         last_check: 'Остання перевірка: %{datetime}.'
+        provider: 'Inference provider: %{title}.'
         run_checks: Запустити перевірки
         running: Перевірки тривають…
         summary: Пройдено — %{passed}, попереджень — %{warnings}, не пройдено — %{failures}.
@@ -227,8 +271,9 @@ uk:
         success: Типові моделі збережено.
       destroy:
         description: Модель більше не буде доступна для функцій ШІ.
-        description_bound: 'Зараз цю модель використовують такі функції: %{features}. Вони перестануть працювати, доки не буде вибрано іншу модель.'
         heading: Видалити %{model}?
+        in_use: "%{model} cannot be removed while it is in use: %{uses}."
+        in_use_heading: Model in use
         success: Модель %{model} видалено.
         title: Видалити модель
       edit:
@@ -237,6 +282,8 @@ uk:
         context_window: Контекстне вікно
         context_window_caption: Кількість токенів, яку може прийняти модель. Якщо вона невідома, залиште поле порожнім.
         context_window_known: Залиште поле порожнім, щоб використовувати %{value}, %{source}.
+        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
+        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
         display_name_caption: Необов’язкова зрозуміла назва, що відображається замість ідентифікатора моделі.
         external_id_caption: Введіть назву моделі саме в тому вигляді, у якому її приймає сервер.
         model_type: Тип моделі
@@ -250,11 +297,14 @@ uk:
       index:
         add_model: Модель
         blank_description: Сервер не повідомив про жодну модель. Оновіть список, щойно сервер стане доступним, або додайте модель вручну.
+        blank_description_unfetched: This provider has no model list yet. It's fetched in the background after a provider is added. If it doesn't appear, use "Refresh models".
         blank_title: Немає доступних моделей
         context_window: Контекстне вікно
+        dimensions: Dimensions
         filter_label: Фільтрувати моделі
         identifier: Модель
         kind: Тип
+        provider_label: Inference provider
         refresh: Оновити список моделей
         source: Джерело
         source_discovered: Сервер
@@ -263,7 +313,6 @@ uk:
         source_manual_description: Додано вручну з правами адміністратора
         source_withdrawn: Вилучено зі списку
         source_withdrawn_description: Сервер більше не включає цю модель до списку
-        stale_warning: Налаштування підключення змінилися після останнього оновлення списку моделей, тому він може бути застарілим. Оновіть список моделей, щоб отримати актуальні дані.
       new:
         description: Укажіть назву моделі, яку сервер може використовувати, але не включає до свого списку, й опишіть її можливості.
         title: Додати модель
@@ -272,6 +321,8 @@ uk:
         success: Список моделей оновлено.
       update:
         success: Модель %{model} оновлено.
+      uses:
+        semantic_index: Semantic index "%{title}"
   attributes:
     semantic_similarity: Подібність
   label_search_by_meaning: Шукати за змістом
@@ -317,24 +368,22 @@ uk:
         api_format_supported: Формат кінцевої точки підтримується
         base_url_present: Кінцеву точку налаштовано
         credentials_present: Ключ API збережено
-        enabled: Підключення ввімкнено
+        enabled: LLM features are switched on
         feature_flag: Функції ШІ ввімкнено
         header: Конфігурація
       errors:
         api_key_missing: Ключ API не збережено. Це допустимо лише тоді, коли сервер LLM не вимагає автентифікації.
         catalogue_never_fetched: Список моделей ще жодного разу не отримано від сервера.
         catalogue_stale: Список моделей востаннє отримано %{fetched_at}, і він може вже не відповідати переліку моделей, доступних на сервері.
-        catalogue_stale_settings: Налаштування підключення змінилися після останнього оновлення списку моделей. Оновіть список на вкладці «Моделі».
         chat_failed: Сервер відхилив запит до моделі %{model} і повернув код стану %{status}.
-        connection_disabled: Підключення налаштовано, але вимкнено, тому жодна функція його не використовуватиме.
+        connection_disabled: The provider is configured, but LLM features are switched off, so no feature will use it.
         connection_error: Не вдалося підключитися до сервера. Переконайтеся, що він працює й доступний з OpenProject.
         default_model_missing: Модель %{model} уже недоступна на сервері.
-        default_model_unset: На вкладці «Моделі» не вибрано типової моделі, тому кожна функція використовує модель, вибрану для неї.
+        embedding_failed: The server refused an embedding request for %{model} with status %{status}.
         empty_completion: Модель %{model} повернула порожнє повідомлення.
-        feature_flag_off: Функцію підключення до LLM вимкнено, тому підключення поки не використовується.
+        feature_flag_off: The LLM feature flag is switched off, so this provider is not used yet.
         features_incapable: 'Не можуть працювати такі функції: %{features}. Вибрана модель не підтримує такі можливості: %{capabilities}.'
         features_model_missing: 'Для таких функцій вибрано модель, якої більше немає на сервері: %{features}.'
-        features_unbound: 'Ще не вибрано модель для таких функцій: %{features}.'
         invalid_api_key: Сервер відхилив збережений ключ API.
         model_not_served: На сервері немає маршруту для моделі %{model} (404). Перевірте, чи модель досі доступна для вашого облікового запису та чи URL-адреса сервера містить сегмент версії API.
         models_endpoint_missing: Сервер не надає списку моделей за цією адресою, тому перевірити ключ API також не вдалося. Перевірте, чи URL-адреса містить сегмент версії API (наприклад, https://example.com/v1).
@@ -354,6 +403,7 @@ uk:
         header: Функції ШІ
       inference:
         chat_round_trip: Сервер відповідає на запит
+        embedding_round_trip: The server answers an embedding request
         header: Інференс
       models:
         catalogue_fresh: Список моделей актуальний
@@ -378,15 +428,7 @@ uk:
       supported: підтримується
       unknown: не перевірено
       unsupported: не підтримується
-  llm_connections:
-    side_panel:
-      health_status_component:
-        last_check: 'Остання перевірка: %{datetime}.'
-        never_checked: Це підключення ще не перевірено.
-        open_report: Відкрити комплексний звіт про стан справності
-        run_checks: Запустити перевірки зараз
-        running: Перевірки тривають…
-        title: Стан справності
   menus:
     admin:
       llm_connection: Налаштування LLM
+  setting_llm_features_enabled: Enable LLMs for this instance

@@ -2,22 +2,26 @@
 zh-CN:
   activerecord:
     attributes:
+      inference_provider:
+        api_format: API format
+        api_key: API key
+        base_url: Host URL
+        custom_headers: Custom headers
+        title: Display name
       llm_capability_verdict:
         capability: 能力
         model_id: 模型
         state: 地区
       llm_connection:
-        api_format: API 格式
-        api_key: API 密钥
-        base_url: 主机 URL
         default_chat_model: 默认聊天模型
         default_embedding_model: 默认嵌入向量模型
         env_fingerprint: 已应用的环境配置
         env_provisioned_at: 已从环境应用
+        identifier: Identifier
         llm_features_enabled: 为此实例启用 LLM
       llm_feature_binding:
         feature_key: 功能
-        model: 模型
+        llm_model: Model
         semantic_index: 语义索引
       llm_model:
         admin_context_window: 上下文窗口
@@ -26,6 +30,7 @@ zh-CN:
         capability_structured_output: 结构化输出
         capability_vision: 视觉
         display_name: 显示名称
+        embedding_vector_dimensions: Dimensions
         manual: 手动输入
         raw_metadata: 元数据
         external: 模型名称
@@ -34,44 +39,44 @@ zh-CN:
         description: 描述
         embedding_vector_dimensions: 维度
         llm_feature_bindings: 功能配置
-        model: 模型
+        llm_model: Model
         state: 状态
         title: 显示名称
     errors:
       messages:
         semantic_search_unavailable: 当前不可用。
       models:
-        llm_connection:
+        inference_provider:
           attributes:
             api_format:
-              not_supported: 需要 OpenProject 无法存储的凭据，例如单独的密钥或区域。
+              not_supported: needs credentials that OpenProject cannot store, such as a separate secret key or region.
             api_key:
-              invalid_api_key: 被 LLM 服务器拒绝。
+              invalid_api_key: was rejected by the LLM server.
             base:
-              singleton: 只有一个 LLM 连接可以处于有效状态。
+              in_use: 'This provider can''t be deleted while its models are in use. Delete or move these indexes and choose other models for the rest: %{uses}'
             base_url:
-              cannot_be_connected_to: 无法访问。请确保 LLM 服务器正在运行且可从 OpenProject 访问。
-              models_endpoint_missing: 在此地址没有模型列表，因此也无法验证 API 密钥。请检查 URL，特别是确保其包含 API 版本段（例如 https://example.com/v1）。
-              not_openai_compatible: 未返回有效的模型列表。请确保 URL 指向兼容 OpenAI API 的端点，并包含 API 版本段（例如 https://example.com/v1）。
-              request_timed_out: 未及时响应。请确保 LLM 服务器可访问且未过载。
-              ssl_error: 无法通过安全连接访问。请检查 LLM 服务器的 TLS 证书，如果服务器不提供 TLS，请使用 http:// URL。
-              ssrf_filtered: 解析为已阻止的地址。如果 LLM 服务器在内部网络上运行，请通过 %{env_name} 环境变量允许其 IP。
+              cannot_be_connected_to: could not be reached. Please ensure the LLM server is running and reachable from OpenProject.
+              models_endpoint_missing: has no model list at this address, so the API key could not be verified either. Please check the URL, in particular that it includes the API version segment (for example https://example.com/v1).
+              not_openai_compatible: did not return a valid model list. Please ensure the URL points at an OpenAI-API-compatible endpoint, including the API version segment (for example https://example.com/v1).
+              request_timed_out: did not respond in time. Please ensure the LLM server is reachable and not overloaded.
+              ssl_error: could not be reached over a secure connection. Please check the LLM server's TLS certificate, or use an http:// URL if the server does not offer TLS.
+              ssrf_filtered: resolves to a blocked address. If the LLM server runs on an internal network, allow its IP via the %{env_name} environment variable.
             custom_headers:
-              invalid: 必须将标头名称映射为纯文本值。
+              invalid: must map header names to plain text values.
+        llm_connection:
+          attributes:
             default_chat_model_id:
               cannot_chat: 属于嵌入向量模型（根据 LLM 服务器），不能用于聊天。
-              not_available: 不由已配置的 LLM 服务器提供。
+              not_available: is not offered by any inference provider.
             default_embedding_model_id:
               cannot_embed: 已知不会创建嵌入向量（根据 LLM 服务器）。
-              not_available: 不由已配置的 LLM 服务器提供。
-            llm_features_enabled:
-              requires_connection: 在配置连接之前无法开启。
+              not_available: is not offered by any inference provider.
         llm_feature_binding:
           attributes:
             feature_key:
               not_registered: 不属于已知的 AI 功能。
-            model_id:
-              not_available: 不由已配置的 LLM 服务器提供。
+            llm_model_id:
+              not_available: is not offered by any inference provider.
             semantic_index:
               not_for_chat_feature: 仅适用于创建嵌入向量的功能。
         llm_model:
@@ -79,6 +84,7 @@ zh-CN:
             base:
               configured_from_env: 环境已将此模型配置为默认模型，因此无法在此处删除或重命名。
               discovered: 仅可删除手动输入的模型。LLM 服务器会管理其报告的模型。
+              in_use: "%{model} cannot be removed while it is in use: %{uses}."
             external_id:
               conflicting_capabilities: 其下存储的能力断言与此模型的能力断言冲突。
         semantic_index:
@@ -86,9 +92,60 @@ zh-CN:
             base:
               active: 该语义索引处于有效状态。请先激活其他语义索引。
               locked_while_indexing: 正在建立索引时无法更改。
-            model_id:
-              not_offered: 不是已配置的 LLM 服务器提供的嵌入向量模型。
+            llm_model_id:
+              locked_while_indexing: cannot be changed while the semantic index is being indexed.
+              not_offered: is not an embedding model offered by any inference provider.
+    models:
+      inference_provider:
+        other: Inference providers
   admin:
+    inference_providers:
+      api_key:
+        none: None
+        stored: Stored
+      box:
+        empty_description: Add an inference provider to connect OpenProject to an LLM server.
+        empty_title: No inference provider yet
+        new: New provider
+        title: Inference providers
+      delete_api_key:
+        description: OpenProject will stop sending an API key to this server. Features will keep working only if the server requires no authentication. You can enter a new key at any time.
+        heading: Remove the stored API key?
+        menu_label: Remove API key
+        success: The API key has been removed.
+        title: Remove API key
+      destroy:
+        description: Its stored settings, including the API key, and its model list will be removed. This cannot be undone.
+        heading: Delete %{title}?
+        title: Delete inference provider
+        use: "%{use} (%{model})"
+      dialog:
+        edit_title: Edit "%{title}"
+        new_title: New inference provider
+      form:
+        api_format_caption: Which API the server speaks. Choose OpenAI for most gateways and self-hosted servers.
+        api_format_caption_stored: Which API the server speaks. After changing it, refresh the model list on the Models tab.
+        api_key_caption: The key OpenProject authenticates with. Leave blank if the server requires no authentication.
+        api_key_caption_discarded: The key you entered was not saved and is not shown again. Enter it once more to save it.
+        api_key_remove: Remove key
+        base_url_caption: The base URL of the server, for example https://example.com/v1.
+        base_url_caption_locked: To use another server, create a new provider.
+        server_description: Connect OpenProject to a server that speaks the %{api_format} API, so AI features can use it. The host URL below decides which server that is.
+        title_caption: Leave blank to use a default for the server.
+      health:
+        caption: Health
+        checking_models: Checking models…
+        failures:
+          other: "%{count} failures"
+        healthy: Healthy
+        never: Not checked yet
+        running_checks: Running checks…
+        warnings:
+          other: "%{count} warnings"
+      menu:
+        delete: Delete
+        results: Results
+        run_health_check: Run health check
     semantic_indexes:
       activate:
         body_html: 语义搜索将立即使用 <b>%{title}</b>。
@@ -113,15 +170,16 @@ zh-CN:
       form:
         context_token_length_caption: 每个工作包嵌入的最大 token 数。
         embedding_vector_dimensions_caption: 必须与所选模型匹配。
-        immutable: 模型、上下文长度和维度在创建后无法更改。要使用不同的参数，请创建新的语义索引。
+        fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
+        locked_while_indexing: Model, context length and dimensions can't be changed while the semantic index is being indexed.
         model_caption: 仅提供已知可创建嵌入向量的模型。
         option_unqualified: "%{model}（不再符合条件）"
       indexing:
         failed_requests:
           other: "%{count} 个请求失败。"
         not_ready:
-          model_missing: 该连接不再提供模型 %{model}。
-          no_connection: 未配置有效 LLM 连接。
+          model_missing: The model %{model} is no longer offered by its inference provider.
+          no_connection: LLM features are switched off, or no inference provider is configured.
           pgvector_missing: 未安装 pgvector 扩展程序。请安装该扩展程序并再次运行迁移，以开始建立索引。
         progress: 已完成 %{percentage}%
       menu:
@@ -145,47 +203,23 @@ zh-CN:
         not_indexing: 此语义索引未在建立索引。
         stopped: 已停止为“%{title}”建立索引。
     llm_connections:
-      header_description: 将 OpenProject 连接到 LLM 服务器并查看其提供的模型。
-      delete_api_key:
-        configured_from_env: 此连接通过环境配置，无法在此处更改。
-        description: OpenProject 将停止通过请求发送 API 密钥。仅当服务器不需要身份验证时，功能才能继续正常使用。您可以随时输入新密钥。
-        heading: 是否移除已存储的 API 密钥？
-        menu_label: 移除 API 密钥
-        success: API 密钥已移除。
-        title: 移除 API 密钥
-      disabled_notice: 此实例的 LLM 功能已关闭。请先在此处开启。
-      disconnect:
-        configured_from_env: 此连接通过环境配置，无法在此处更改。
-        description: OpenProject 将停止使用 LLM 服务器。在您重新连接之前，AI 功能将不可用。
-        heading: 是否断开与 LLM 服务器的连接？
-        keeps_bindings: 保留为每个功能选择的模型：%{features}。
-        keeps_models: 保留模型列表，包括您手动添加的任何模型。
-        keeps_settings: 保留端点和 API 格式。仅移除已存储的 API 密钥。
-        menu_label: 断开连接
-        success: OpenProject 已与 LLM 服务器断开连接。
-        title: 断开连接
+      disabled_notice: LLM features need to be switched on and connected to an inference provider. Set that up here first.
       form:
-        api_format_caption: 服务器使用的 API。对于大多数网关和自托管服务器，请选择 OpenAI。
-        api_key_caption: OpenProject 用于进行身份验证的密钥。如果服务器不需要身份验证，请留空。
-        api_key_caption_discarded: 您输入的密钥未保存，且不会再次显示。请重新输入以进行保存，或留空以保留已存储的密钥。
-        api_key_caption_env: 该密钥来自环境。
-        api_key_remove: 移除密钥
-        base_url_caption: 服务器的基础 URL，例如 https://example.com/v1。
-        env_applied: 已于 %{time} 从环境应用。更改的变量将在下次数据库种子填充时生效。
-        env_changed: 自 %{time} 应用以来，环境变量已更改。在再次进行数据库种子填充之前，将继续使用以下值。
-        env_pending: 环境变量配置了此连接，但尚未应用。下次进行数据库种子填充时将替换以下值并锁定此页面。
+        env_applied: The environment variables were applied on %{time}. The next database seed applies them again.
+        env_changed: The environment variables have changed since they were applied on %{time}. The new values take effect the next time the database is seeded.
+        env_pending: Environment variables configure an inference provider but have not been applied yet. The next database seed applies them.
         label_connecting: 正在联系 LLM 服务器…
-        llm_features_enabled_caption: 关闭后，所有基于 LLM 的 AI 功能都将停止使用。连接设置将保留。
-        server_description: 将 OpenProject 连接到使用 %{api_format} API 的服务器，以便 AI 功能可以使用它。下方的主机 URL 决定了使用哪个服务器。
+        llm_features_enabled_caption: When turned off, all LLM-backed AI features stop working. The inference providers are kept.
+        llm_features_enabled_caption_env: This switch stays locked while the environment sets it.
         server_group: 服务器
+      header_description: 将 OpenProject 连接到 LLM 服务器并查看其提供的模型。
       tabs:
-        connection: 连接
+        connection: Inference providers
         features: 功能配置
         models: 模型
       update:
         disabled: 已保存。已为此实例关闭 LLM 功能。
-        no_models: 已保存，但尚未存储任何模型。可能是服务器未提供模型列表，或者端点缺少 API 版本段（例如 /v1）。请在“模型”标签页上刷新列表。
-        success: 已成功连接到 LLM 服务器。
+        success: Saved. LLM features are switched on for this instance.
     llm_feature_bindings:
       dangling: LLM 服务器不再提供 %{model}。在选择其他模型之前，此功能将不会运行。
       form:
@@ -203,9 +237,10 @@ zh-CN:
         success: 检查已运行。
       show:
         blankslate_description: 运行检查以了解 OpenProject 是否可以访问 LLM 服务器、服务器是否接受 API 密钥，以及每个 AI 功能是否都有可用的模型。
-        blankslate_heading: 尚未检查此连接
+        blankslate_heading: This provider has not been checked yet
         download: 下载报告
         last_check: 上次检查时间：%{datetime}。
+        provider: 'Inference provider: %{title}.'
         run_checks: 运行检查
         running: 正在运行检查…
         summary: "%{passed} 项通过，%{warnings} 项警告，%{failures} 项失败。"
@@ -224,8 +259,9 @@ zh-CN:
         success: 默认模型已保存。
       destroy:
         description: 将不再向 AI 功能提供该模型。
-        description_bound: 此模型当前正由 %{features} 使用。在选择其他模型之前，这些功能将停止使用。
         heading: 是否移除 %{model}？
+        in_use: "%{model} cannot be removed while it is in use: %{uses}."
+        in_use_heading: Model in use
         success: "%{model} 已移除。"
         title: 移除模型
       edit:
@@ -234,6 +270,8 @@ zh-CN:
         context_window: 上下文窗口
         context_window_caption: 此模型接受的 token 数量。如果您不知道，请留空。
         context_window_known: 留空将使用 %{value} (%{source})。
+        dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
+        dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
         display_name_caption: 代替模型 ID 显示的可选友好名称。
         external_id_caption: 与服务器预期完全一致的模型名称。
         model_type: 模型类型
@@ -247,11 +285,14 @@ zh-CN:
       index:
         add_model: 模型
         blank_description: 服务器未报告任何模型。请在服务器可访问后刷新列表，或手动添加一个模型。
+        blank_description_unfetched: This provider has no model list yet. It's fetched in the background after a provider is added. If it doesn't appear, use "Refresh models".
         blank_title: 无可用模型
         context_window: 上下文窗口
+        dimensions: Dimensions
         filter_label: 筛选模型
         identifier: 模型
         kind: 类型
+        provider_label: Inference provider
         refresh: 刷新模型
         source: 源
         source_discovered: 服务器
@@ -260,7 +301,6 @@ zh-CN:
         source_manual_description: 由管理员手动添加
         source_withdrawn: 已撤回
         source_withdrawn_description: 不再由服务器报告
-        stale_warning: 上次刷新模型列表后连接设置已更改，因此列表可能已过期。请刷新模型以确保准确。
       new:
         description: 指定此服务器可以使用但未公布的模型名称，并描述其功能。
         title: 添加模型
@@ -269,6 +309,8 @@ zh-CN:
         success: 模型列表已刷新。
       update:
         success: "%{model} 已更新。"
+      uses:
+        semantic_index: Semantic index "%{title}"
   attributes:
     semantic_similarity: 相似度
   label_search_by_meaning: 按含义搜索
@@ -314,24 +356,22 @@ zh-CN:
         api_format_supported: 端点格式可用
         base_url_present: 端点已配置
         credentials_present: API 密钥已存储
-        enabled: 连接已开启
+        enabled: LLM features are switched on
         feature_flag: AI 功能已开启
         header: 配置
       errors:
         api_key_missing: 未存储 API 密钥。仅当 LLM 服务器不需要身份验证时，此状态才是正确的。
         catalogue_never_fetched: 从未从服务器检索过模型列表。
         catalogue_stale: 模型列表上次检索时间为 %{fetched_at}，可能不再与服务器提供的内容匹配。
-        catalogue_stale_settings: 上次刷新模型列表后连接设置已更改。请在“模型”标签页上刷新模型。
         chat_failed: 服务器拒绝了对 %{model} 的请求，状态为 %{status}。
-        connection_disabled: 连接已配置但已关闭，因此没有功能会使用此连接。
+        connection_disabled: The provider is configured, but LLM features are switched off, so no feature will use it.
         connection_error: 无法访问服务器。请确保该服务器正在运行，且可通过 OpenProject 访问。
         default_model_missing: "%{model} 不再由服务器提供。"
-        default_model_unset: 未在“模型”标签页上选择默认模型，因此各功能将回退到其自身的选择。
+        embedding_failed: The server refused an embedding request for %{model} with status %{status}.
         empty_completion: "%{model} 回复了空消息。"
-        feature_flag_off: LLM 连接功能已关闭，因此尚未使用该连接。
+        feature_flag_off: The LLM feature flag is switched off, so this provider is not used yet.
         features_incapable: "%{features} 无法运行，因为所选模型不提供：%{capabilities}。"
         features_model_missing: "%{features} 指向服务器不再提供的模型。"
-        features_unbound: "%{features} 尚未选择模型。"
         invalid_api_key: 服务器拒绝了已存储的 API 密钥。
         model_not_served: 服务器没有 %{model} 的路由 (404)。请检查该模型是否仍向您的帐户提供，以及主机 URL 是否包含 API 版本段。
         models_endpoint_missing: 服务器在此地址没有模型列表，因此也无法验证 API 密钥。请检查 URL 是否包含 API 版本段（例如 https://example.com/v1）。
@@ -351,6 +391,7 @@ zh-CN:
         header: AI 功能
       inference:
         chat_round_trip: 服务器响应了请求
+        embedding_round_trip: The server answers an embedding request
         header: 推理
       models:
         catalogue_fresh: 模型列表已是最新
@@ -375,15 +416,7 @@ zh-CN:
       supported: 受支持
       unknown: 未验证
       unsupported: 不支持
-  llm_connections:
-    side_panel:
-      health_status_component:
-        last_check: 上次检查时间：%{datetime}。
-        never_checked: 尚未检查此连接。
-        open_report: 打开完整的健康报告
-        run_checks: 立即运行检查
-        running: 正在运行检查…
-        title: 健康状态
   menus:
     admin:
       llm_connection: LLM 设置
+  setting_llm_features_enabled: Enable LLMs for this instance
