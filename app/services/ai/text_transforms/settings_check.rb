@@ -29,8 +29,6 @@
 
 module AI
   module TextTransforms
-    # Tests a setting of the text assistant against its model. An error is the key of the settings
-    # contract and its options.
     class SettingsCheck
       ERROR_SCOPE = "activerecord.errors.models.setting.attributes.base"
 

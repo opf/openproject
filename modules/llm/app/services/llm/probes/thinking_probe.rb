@@ -29,11 +29,8 @@
 
 module Llm
   module Probes
-    # Determines whether a server accepts a thinking value for a model, by sending a request with it.
-    #
-    # An accepted request shows that the server takes the value, not that the model changes its
-    # behavior: vLLM, llama.cpp and Ollama drop parameters they do not understand. Only a 400 that
-    # names the thinking setting counts as a refusal, anything else says nothing about the value.
+    # An accepted request does not show that the model uses the value: vLLM, llama.cpp and Ollama
+    # drop parameters they do not understand.
     class ThinkingProbe
       PROBE_INPUT = "Reply with OK."
       MAX_OUTPUT_TOKENS = 16
@@ -44,7 +41,6 @@ module Llm
         def rejected? = state == :rejected
       end
 
-      # Whether a request failed because the server or RubyLLM refused the thinking setting.
       def self.refused?(error)
         return true if error.cause.is_a?(ArgumentError)
 

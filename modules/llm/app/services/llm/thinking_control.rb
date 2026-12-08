@@ -28,12 +28,6 @@
 #++
 
 module Llm
-  # Turns the text assistant's thinking setting into the thinking request RubyLLM sends.
-  #
-  # The controls a model has (effort values, a toggle or a token budget) come from RubyLLM's
-  # model registry, and a blank setting turns thinking off where the model allows it. For a model
-  # the registry does not know, the administrator names the value the server expects, and a
-  # blank value sends nothing.
   class ThinkingControl
     ON = "on"
     NONE = "none"
@@ -55,7 +49,6 @@ module Llm
 
     def free_text? = options.kind == :free_text
 
-    # Whether a value can be stored for the model: a blank value or "none" (both off), or one of its choices.
     def accepts?(value)
       value = value.to_s.strip
 
@@ -76,7 +69,6 @@ module Llm
 
     attr_reader :connection, :model_id
 
-    # A value the model does not offer counts as off, as the select shows it.
     def apply_known(chat, value)
       if value == ON && options.choices.include?(ON)
         chat.with_thinking(true)
@@ -95,7 +87,7 @@ module Llm
       return @info if defined?(@info)
 
       @info = RubyLLM.models.find(model_id, provider: connection.api_format.to_sym)
-    rescue StandardError
+    rescue RubyLLM::ModelNotFoundError
       @info = nil
     end
 
@@ -107,8 +99,6 @@ module Llm
 
     def off_possible?
       RubyLLM::Thinking::Controls.new(info).disable.present?
-    rescue StandardError
-      false
     end
   end
 end

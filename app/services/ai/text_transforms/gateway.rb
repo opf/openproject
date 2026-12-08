@@ -34,17 +34,12 @@ module AI
         def ready? = ready
       end
 
-      # How the thinking setting is offered: a :select of +choices+ when the model's thinking
-      # controls are known, a :free_text field when they are not, :unsupported when the model
-      # cannot think, and :unavailable while no model can be resolved.
       ThinkingOptions = Data.define(:kind, :choices)
 
-      # What a test request found out about a thinking value: :accepted, :rejected or :inconclusive.
       ThinkingCheck = Data.define(:state, :reason) do
         def accepted? = state == :accepted
         def rejected? = state == :rejected
 
-        # Why a test request gave no clear answer, as the end of a sentence.
         def reason_message
           scope = "admin.text_actions.unchecked_reasons"
           I18n.t(reason.to_s, scope:, default: I18n.t(:default, scope:))

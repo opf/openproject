@@ -47,7 +47,7 @@ RSpec.describe Llm::Probes::ThinkingProbe, :webmock do
       expect(result).to be_accepted
       expect(WebMock).to(have_requested(:post, completions).with do |request|
         body = JSON.parse(request.body)
-        body["reasoning_effort"] == "low" && body["max_completion_tokens"].to_i <= described_class::MAX_OUTPUT_TOKENS
+        body["reasoning_effort"] == "low" && body["max_completion_tokens"] == described_class::MAX_OUTPUT_TOKENS
       end)
     end
   end

@@ -103,7 +103,6 @@ module Admin
       @connection.feature_bindings.find_or_initialize_by(feature_key: feature.key.to_s)
     end
 
-    # Whether the model the feature resolves to changes.
     def assign_model(binding)
       previous_model = binding.resolved_model
       binding.llm_model_id = binding_params[:llm_model_id].presence
@@ -145,7 +144,6 @@ module Admin
       binding_params.slice(*SETTINGS).to_h.symbolize_keys.transform_values { |value| value.to_s.strip }
     end
 
-    # The settings contract reports its errors on base, with a key that starts with the name of the setting.
     def errors_by_setting(errors, settings)
       errors.each_with_object({}) do |error, by_setting|
         field = field_for(error.type, settings.keys.first)
