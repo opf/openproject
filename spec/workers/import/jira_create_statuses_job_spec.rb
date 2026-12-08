@@ -38,7 +38,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
 
   describe "#perform" do
     it "creates a status per jira status the issues use, in the matching category, and references it" do
-      expect { create_statuses }.to change(Status, :count).by(1)
+      expect { described_class.perform_now(jira_import.id) }.to change(Status, :count).by(1)
 
       expect(Status.last.category).to eq("in_progress")
       expect(references.map { [it.op_leg.name, it.jira_leg, it.uses_existing] })
@@ -46,16 +46,17 @@ RSpec.describe Import::JiraCreateStatusesJob do
     end
 
     it "creates nothing new when the import is run again" do
-      create_statuses
+      described_class.perform_now(jira_import.id)
 
-      expect { create_statuses }.to not_change(Status, :count).and(not_change { references.pluck(:uses_existing) })
+      expect { described_class.perform_now(jira_import.id) }
+        .to not_change(Status, :count).and(not_change { references.pluck(:uses_existing) })
     end
 
     context "when a status with the same name already exists in a different case" do
       let!(:existing_status) { create(:status, name: "IN PROGRESS") }
 
       it "reuses it and references it as pre-existing" do
-        expect { create_statuses }.not_to change(Status, :count)
+        expect { described_class.perform_now(jira_import.id) }.not_to change(Status, :count)
 
         expect(references.map { [it.op_leg, it.uses_existing] }).to eq([[existing_status, true]])
       end
@@ -67,7 +68,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
       end
 
       it "creates status with to_do category" do
-        create_statuses
+        described_class.perform_now(jira_import.id)
 
         expect(Status.last.category).to eq("to_do")
       end
@@ -79,7 +80,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
       end
 
       it "creates status with closed category" do
-        create_statuses
+        described_class.perform_now(jira_import.id)
 
         expect(Status.last.category).to eq("closed")
         expect(Status.last).to be_closed
@@ -92,7 +93,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
       end
 
       it "creates status with nil category" do
-        create_statuses
+        described_class.perform_now(jira_import.id)
 
         expect(Status.last.category).to be_nil
       end
@@ -116,7 +117,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
       end
 
       it "creates a status per resolution" do
-        create_statuses
+        described_class.perform_now(jira_import.id)
 
         expect(references.map { [it.op_leg.name, it.jira_leg] })
           .to contain_exactly(["Done - Fixed", jira_status], ["Done - Won't Fix", jira_status])
@@ -126,7 +127,7 @@ RSpec.describe Import::JiraCreateStatusesJob do
         let(:jira) { create(:jira, exclude_resolution_fields: true) }
 
         it "creates the status once, without the resolution" do
-          expect { create_statuses }.to change(Status, :count).by(1)
+          expect { described_class.perform_now(jira_import.id) }.to change(Status, :count).by(1)
 
           expect(Status.last.name).to eq("Done")
         end

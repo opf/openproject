@@ -38,22 +38,23 @@ RSpec.describe Import::JiraCreatePrioritiesJob do
 
   describe "#perform" do
     it "creates a priority per jira priority the issues use and references it with its jira priority" do
-      expect { create_priorities }.to change(IssuePriority, :count).by(1)
+      expect { described_class.perform_now(jira_import.id) }.to change(IssuePriority, :count).by(1)
 
       expect(references.map { [it.op_leg.name, it.jira_leg, it.uses_existing] }).to eq([["Highest", jira_priority, false]])
     end
 
     it "creates nothing new when the import is run again" do
-      create_priorities
+      described_class.perform_now(jira_import.id)
 
-      expect { create_priorities }.to not_change(IssuePriority, :count).and(not_change { references.pluck(:uses_existing) })
+      expect { described_class.perform_now(jira_import.id) }
+        .to not_change(IssuePriority, :count).and(not_change { references.pluck(:uses_existing) })
     end
 
     context "when a priority with the same name already exists in a different case" do
       let!(:existing_priority) { create(:issue_priority, name: "HIGHEST") }
 
       it "reuses it and references it as pre-existing" do
-        expect { create_priorities }.not_to change(IssuePriority, :count)
+        expect { described_class.perform_now(jira_import.id) }.not_to change(IssuePriority, :count)
 
         expect(references.map { [it.op_leg, it.uses_existing] }).to eq([[existing_priority, true]])
       end
@@ -65,7 +66,7 @@ RSpec.describe Import::JiraCreatePrioritiesJob do
       end
 
       it "creates nothing" do
-        expect { create_priorities }.not_to change(IssuePriority, :count)
+        expect { described_class.perform_now(jira_import.id) }.not_to change(IssuePriority, :count)
       end
     end
   end

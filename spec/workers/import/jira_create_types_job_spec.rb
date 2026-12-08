@@ -38,15 +38,16 @@ RSpec.describe Import::JiraCreateTypesJob do
 
   describe "#perform" do
     it "creates a type per jira issue type the issues use and references it with its jira issue type" do
-      expect { create_types }.to change(Type, :count).by(1)
+      expect { described_class.perform_now(jira_import.id) }.to change(Type, :count).by(1)
 
       expect(references.map { [it.op_leg.name, it.jira_leg, it.uses_existing] }).to eq([["Bug", jira_issue_type, false]])
     end
 
     it "creates nothing new when the import is run again" do
-      create_types
+      described_class.perform_now(jira_import.id)
 
-      expect { create_types }.to not_change(Type, :count).and(not_change { references.pluck(:uses_existing) })
+      expect { described_class.perform_now(jira_import.id) }
+        .to not_change(Type, :count).and(not_change { references.pluck(:uses_existing) })
     end
 
     context "when the reference cannot be written" do
@@ -55,7 +56,7 @@ RSpec.describe Import::JiraCreateTypesJob do
       end
 
       it "rolls the type back" do
-        expect { create_types }.to raise_error("reference write failed")
+        expect { described_class.perform_now(jira_import.id) }.to raise_error("reference write failed")
 
         expect(Type.where(name: "Bug")).to be_empty
       end
@@ -71,7 +72,7 @@ RSpec.describe Import::JiraCreateTypesJob do
       end
 
       it "does not create it" do
-        create_types
+        described_class.perform_now(jira_import.id)
 
         expect(Type.where(name: "Epic")).to be_empty
       end
@@ -81,7 +82,7 @@ RSpec.describe Import::JiraCreateTypesJob do
       let!(:existing_type) { create(:type, name: "BUG") }
 
       it "reuses it and references it as pre-existing" do
-        expect { create_types }.not_to change(Type, :count)
+        expect { described_class.perform_now(jira_import.id) }.not_to change(Type, :count)
 
         expect(references.map { [it.op_leg, it.uses_existing] }).to eq([[existing_type, true]])
       end
@@ -91,7 +92,7 @@ RSpec.describe Import::JiraCreateTypesJob do
       before { create(:type, name: "Bug", allow_project_variants: false) }
 
       it "raises an error asking to allow them" do
-        expect { create_types }
+        expect { described_class.perform_now(jira_import.id) }
           .to raise_error('The type "Bug" does not allow project-specific variants. ' \
                           "Allow them in the type's settings, then retry the import.")
       end

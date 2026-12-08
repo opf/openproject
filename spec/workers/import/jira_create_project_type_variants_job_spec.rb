@@ -53,7 +53,7 @@ RSpec.describe Import::JiraCreateProjectTypeVariantsJob do
 
   describe "#perform" do
     it "gives the project its own variant of the types its issues use, with every status transition for JiraMember" do
-      create_project_type_variants
+      described_class.perform_now(jira_import.id, jira_project.id)
 
       status_ids = Status.pluck(:id)
       expect(project.type_variant(type)).to eq(project_variant)
@@ -62,10 +62,10 @@ RSpec.describe Import::JiraCreateProjectTypeVariantsJob do
     end
 
     context "when it runs again" do
-      before { create_project_type_variants }
+      before { described_class.perform_now(jira_import.id, jira_project.id) }
 
       it "keeps the variant and doesn't duplicate its transitions" do
-        expect { create_project_type_variants }
+        expect { described_class.perform_now(jira_import.id, jira_project.id) }
           .to not_change(TypeVariant, :count)
           .and(not_change { transitions_of(project_variant.workflow).size })
       end
@@ -81,7 +81,7 @@ RSpec.describe Import::JiraCreateProjectTypeVariantsJob do
       end
 
       it "leaves that type out of the project" do
-        create_project_type_variants
+        described_class.perform_now(jira_import.id, jira_project.id)
 
         expect(TypeVariant.owned_by(project).map(&:type)).to eq([type])
       end
@@ -91,7 +91,7 @@ RSpec.describe Import::JiraCreateProjectTypeVariantsJob do
       before { type.update!(allow_project_variants: false) }
 
       it "fails without creating a variant" do
-        expect { create_project_type_variants }
+        expect { described_class.perform_now(jira_import.id, jira_project.id) }
           .to raise_error(/allow project-specific variants/)
           .and not_change(TypeVariant, :count)
       end
