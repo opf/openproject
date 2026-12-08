@@ -32,9 +32,7 @@ require "spec_helper"
 RSpec.describe Import::JiraCreateStatusesJob do
   include_context "with a jira demo issue"
 
-  def references
-    Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "Status")
-  end
+  let(:references) { Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "Status") }
 
   describe "#perform" do
     it "creates a status per jira status the issues use, in the matching category, and references it" do
@@ -59,6 +57,24 @@ RSpec.describe Import::JiraCreateStatusesJob do
         expect { described_class.perform_now(jira_import.id) }.not_to change(Status, :count)
 
         expect(references.map { [it.op_leg, it.uses_existing] }).to eq([[existing_status, true]])
+      end
+    end
+
+    context "when two jira statuses differ only in case" do
+      before do
+        create(:jira_status, jira_import:, origin_id: "10001", payload: { "id" => "10001", "name" => "IN PROGRESS" })
+        payload = jira_issue_payload.deep_dup.tap do |p|
+          p["id"] = "10406"
+          p["key"] = "DPPP-7"
+          p["fields"]["status"] = p["fields"]["status"].merge("id" => "10001", "name" => "IN PROGRESS")
+        end
+        create(:jira_issue, jira_import:, origin_id: "10406", jira_project:, payload:)
+      end
+
+      it "creates one status, named after the jira status with the lowest id" do
+        expect { described_class.perform_now(jira_import.id) }.to change(Status, :count).by(1)
+
+        expect(references.map { [it.op_leg.name, it.jira_leg] }).to eq([["In Progress", jira_status]])
       end
     end
 

@@ -237,7 +237,7 @@ RSpec.describe Import::JiraImport do
   describe "#find_op_leg_by_name!" do
     let(:status) { create(:status, name: "In Progress") }
 
-    context "when the import references a record with the name" do
+    context "when the import references a record by name" do
       before do
         create(:jira_open_project_reference, jira_import:, op_entity_class: "Status", op_entity_id: status.id.to_s)
       end
@@ -247,7 +247,7 @@ RSpec.describe Import::JiraImport do
       end
     end
 
-    context "when only another import references a record with the name" do
+    context "when the named reference belongs to another import" do
       let(:other_import) { create(:jira_import, jira:, author:) }
 
       before do

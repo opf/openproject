@@ -68,6 +68,7 @@ module Import
                Arel.sql("payload #>> '{fields,status,name}'"),
                Arel.sql("payload #>> '{fields,status,statusCategory,key}'"),
                Arel.sql("payload #>> '{fields,resolution,name}'"))
+        .sort_by { |origin_id, _name, _category_key, resolution_name| [origin_id.to_i, resolution_name.to_s] }
     end
 
     def find_or_create_status(origin_id, name, category_key)

@@ -35,16 +35,13 @@ RSpec.describe Import::JiraCreateProjectTypeVariantsJob do
   let(:project) { Project.find_by!(identifier: jira_project_key) }
   let(:type) { Type.find_by!(name: "Bug") }
   let(:role) { Role.find_by!(name: "JiraMember") }
+  let(:project_variant) { TypeVariant.owned_by(project).find_by!(type:) }
 
   before do
     create_project_role
     create_types
     create_statuses
     create_project
-  end
-
-  def project_variant
-    TypeVariant.owned_by(project).find_by!(type:)
   end
 
   def transitions_of(workflow)
@@ -71,7 +68,7 @@ RSpec.describe Import::JiraCreateProjectTypeVariantsJob do
       end
     end
 
-    context "when another project's issues use another type" do
+    context "when another project of the import uses another type" do
       before do
         other_jira_project = create(:jira_project, jira_import:, payload: jira_project_payload)
         payload = jira_issue_payload.deep_dup.tap { |p| p["fields"]["issuetype"] = { "id" => "10005", "name" => "Epic" } }

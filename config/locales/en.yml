@@ -2074,7 +2074,7 @@ en:
               rest_line_text: ""
               title: "Create users, groups and memberships"
             "5":
-              rest_line_text: "%{jobs_number} more jobs"
+              rest_line_text: ""
               title: "Create roles, custom fields, types, statuses and priorities"
             "6":
               rest_line_text: "Creating %{projects_number} more projects"

@@ -55,6 +55,7 @@ module Import
         .where(jira_import_id: @jira_import.id)
         .distinct
         .pluck(Arel.sql("payload #>> '{fields,issuetype,id}'"), Arel.sql("payload #>> '{fields,issuetype,name}'"))
+        .sort_by { |origin_id, _name| origin_id.to_i }
     end
 
     def find_or_create_type(origin_id, name)

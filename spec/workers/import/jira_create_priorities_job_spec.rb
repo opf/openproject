@@ -32,9 +32,7 @@ require "spec_helper"
 RSpec.describe Import::JiraCreatePrioritiesJob do
   include_context "with a jira demo issue"
 
-  def references
-    Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "IssuePriority")
-  end
+  let(:references) { Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "IssuePriority") }
 
   describe "#perform" do
     it "creates a priority per jira priority the issues use and references it with its jira priority" do
