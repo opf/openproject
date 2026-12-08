@@ -29,7 +29,9 @@
 
 module WorkPackages
   module CommentChannels
-    BUILT_IN_MODES = [ActivitiesTab::CommentService::REGULAR_MODE, ActivitiesTab::CommentService::INTERNAL_MODE].freeze
+    REGULAR_MODE = "regular"
+    INTERNAL_MODE = "internal"
+    BUILT_IN_MODES = [REGULAR_MODE, INTERNAL_MODE].freeze
 
     class << self
       def register(channel)

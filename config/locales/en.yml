@@ -1475,7 +1475,6 @@ en:
       activity_tab:
         changed: "changed"
         changed_on: "changed on"
-        comment_mode: "Comment type"
         commented: "commented"
         created: "created"
         created_on: "created this on"

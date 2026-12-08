@@ -34,18 +34,18 @@ export default class InternalCommentController extends BaseController {
   declare readonly workPackagesActivitiesTabEditorOutlet:EditorController;
   private get editorOutlet() { return this.workPackagesActivitiesTabEditorOutlet; }
 
-  static targets = ['confirmationDialog', 'confirmationDescription', 'modeMenu', 'formContainer', 'learnMoreLink'];
-  declare readonly confirmationDialogTarget:HTMLDialogElement;
-  declare readonly confirmationDescriptionTarget:HTMLElement;
+  static targets = ['confirmationDialog', 'modeMenu', 'menuIcon', 'modeIcon', 'formContainer', 'learnMoreLink'];
+  declare readonly confirmationDialogTargets:HTMLDialogElement[];
   declare readonly modeMenuTarget:HTMLElement;
+  declare readonly menuIconTarget:SVGElement;
+  declare readonly modeIconTargets:SVGElement[];
   declare readonly formContainerTarget:HTMLElement;
   declare readonly learnMoreLinkTarget:HTMLAnchorElement;
   declare hasModeMenuTarget:boolean;
-  declare hasConfirmationDescriptionTarget:boolean;
+  declare hasMenuIconTarget:boolean;
   declare hasLearnMoreLinkTarget:boolean;
 
-  static classes = ['highlight', 'hidden'];
-  declare readonly highlightClass:string;
+  static classes = ['hidden'];
   declare readonly hiddenClass:string;
 
   static values = {
@@ -53,8 +53,6 @@ export default class InternalCommentController extends BaseController {
   };
 
   declare isInternalValue:boolean;
-
-  private defaultConfirmationDescription:string|null = null;
 
   connect():void {
     super.connect();
@@ -120,8 +118,12 @@ export default class InternalCommentController extends BaseController {
     return mode.dataset.internal === 'true';
   }
 
-  private highlightClassOf(mode:HTMLElement):string|undefined {
-    return this.isInternal(mode) ? this.highlightClass : mode.dataset.highlightClass;
+  private highlight(mode:HTMLElement):void {
+    this.modeItems.forEach((item) => {
+      if (item.dataset.highlightClass) this.formContainerTarget.classList.remove(item.dataset.highlightClass);
+    });
+
+    if (mode.dataset.highlightClass) this.formContainerTarget.classList.add(mode.dataset.highlightClass);
   }
 
   private selectMode(mode:HTMLElement|undefined):void {
@@ -129,10 +131,12 @@ export default class InternalCommentController extends BaseController {
   }
 
   private showIconOf(mode:HTMLElement):void {
-    const icon = mode.querySelector('.ActionListItem-visual--leading svg');
-    const buttonVisual = this.modeMenuTarget.querySelector('.Button-leadingVisual');
+    const icon = this.modeIconTargets.find((candidate) => mode.contains(candidate));
+    if (!icon || !this.hasMenuIconTarget) return;
 
-    if (icon && buttonVisual) buttonVisual.replaceChildren(icon.cloneNode(true));
+    const copy = icon.cloneNode(true) as SVGElement;
+    copy.setAttribute(`data-${this.identifier}-target`, 'menuIcon');
+    this.menuIconTarget.replaceWith(copy);
   }
 
   private toggleLearnMoreLink(isChecked:boolean):void {
@@ -174,27 +178,22 @@ export default class InternalCommentController extends BaseController {
   }
 
   private askForConfirmation(mode:HTMLElement|undefined):Promise<boolean> {
-    this.showConfirmationDescriptionOf(mode);
-    this.confirmationDialogTarget.returnValue = ''; // Reset the return value on every confirmation dialog
-    this.confirmationDialogTarget.showModal();
+    const dialog = this.confirmationDialogTargets.find((candidate) => candidate.dataset.mode === mode?.dataset.mode);
+    if (!dialog) return Promise.resolve(true);
+
+    dialog.returnValue = ''; // Reset the return value on every confirmation dialog
+    dialog.showModal();
 
     return new Promise((resolve) => {
-      const confirmButton = this.confirmationDialogTarget.querySelector('[data-submit-dialog-id]');
+      const confirmButton = dialog.querySelector('[data-submit-dialog-id]');
       confirmButton?.addEventListener('click', () => {
-        this.confirmationDialogTarget.returnValue = 'confirm';
+        dialog.returnValue = 'confirm';
       }, { once: true });
 
-      this.confirmationDialogTarget.addEventListener('close', () => {
-        resolve(this.confirmationDialogTarget.returnValue === 'confirm');
+      dialog.addEventListener('close', () => {
+        resolve(dialog.returnValue === 'confirm');
       }, { once: true });
     });
-  }
-
-  private showConfirmationDescriptionOf(mode:HTMLElement|undefined):void {
-    if (!this.hasConfirmationDescriptionTarget) return;
-
-    this.defaultConfirmationDescription ??= this.confirmationDescriptionTarget.textContent;
-    this.confirmationDescriptionTarget.textContent = mode?.dataset.confirmationDescription ?? this.defaultConfirmationDescription;
   }
 
   private persistInternalState(mode:HTMLElement):void {
@@ -239,10 +238,7 @@ export default class InternalCommentController extends BaseController {
   }
 
   private setInternalStateWithoutPersistence(mode:HTMLElement):void {
-    this.modeItems.forEach((other) => {
-      const highlightClass = this.highlightClassOf(other);
-      if (highlightClass) this.formContainerTarget.classList.toggle(highlightClass, other === mode);
-    });
+    this.highlight(mode);
     this.showIconOf(mode);
     this.toggleLearnMoreLink(this.isInternal(mode));
     this.isInternalValue = this.isInternal(mode);

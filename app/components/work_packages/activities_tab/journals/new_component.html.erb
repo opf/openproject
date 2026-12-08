@@ -79,8 +79,8 @@
                         data: comment_mode_menu_data
                       )
                     ) do |menu|
-                      menu.with_show_button("aria-label": t("activities.work_packages.activity_tab.comment_mode")) do |button|
-                        button.with_leading_visual_icon(icon: comment_modes.first.icon)
+                      menu.with_show_button(test_selector: "op-work-package-journal-comment-mode-button") do |button|
+                        button.with_leading_visual_icon(icon: comment_modes.first.icon, data: comment_mode_icon_data("menuIcon"))
                         button.with_trailing_action_icon(icon: :"triangle-down")
                         comment_modes.first.label
                       end
@@ -92,7 +92,7 @@
                           data: { value: mode.key },
                           content_arguments: { data: comment_mode_item_data(mode) }
                         ) do |item|
-                          item.with_leading_visual_icon(icon: mode.icon)
+                          item.with_leading_visual_icon(icon: mode.icon, data: comment_mode_icon_data("modeIcon"))
                         end
                       end
                     end
@@ -140,21 +140,21 @@
 %>
 
 <% if adding_internal_comment_allowed? %>
-  <%=
-    render(
-      Primer::OpenProject::DangerDialog.new(
-        title: I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.title"),
-        confirm_button_text: I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.confirm_button_text"),
-        data: confirm_dialog_data_attributes,
-        test_selector: "op-work-package-internal-comment-confirmation-dialog"
-      )
-    ) do |dialog|
-      dialog.with_confirmation_message do |message|
-        message.with_heading(tag: :h2) { I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.title") }
-        message.with_description(data: { "#{internal_comment_stimulus_controller}-target": "confirmationDescription" }) do
-          I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.description")
+  <% confirmed_modes.each do |mode| %>
+    <%=
+      render(
+        Primer::OpenProject::DangerDialog.new(
+          title: mode.confirmation.title,
+          confirm_button_text: mode.confirmation.button_text,
+          data: confirm_dialog_data_attributes(mode),
+          test_selector: confirm_dialog_test_selector(mode)
+        )
+      ) do |dialog|
+        dialog.with_confirmation_message do |message|
+          message.with_heading(tag: :h2) { mode.confirmation.title }
+          message.with_description { mode.confirmation.description }
         end
       end
-    end
-  %>
+    %>
+  <% end %>
 <% end %>

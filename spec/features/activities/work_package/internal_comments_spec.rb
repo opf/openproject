@@ -246,7 +246,7 @@ RSpec.describe "Work package internal comments",
         activity_tab.open_new_comment_editor
         expect(page).to have_test_selector("op-work-package-journal-form-element")
 
-        activity_tab.select_comment_mode("Internal comment")
+        activity_tab.select_comment_mode(:internal)
         activity_tab.refocus_editor
         activity_tab.type_comment("@")
 
@@ -269,7 +269,7 @@ RSpec.describe "Work package internal comments",
         activity_tab.type_comment("@Group")
         page.find(".mention-list-item", text: "Group").click
 
-        activity_tab.select_comment_mode("Internal comment")
+        activity_tab.select_comment_mode(:internal)
 
         page.within_test_selector("op-work-package-journal-form-element") do
           expect(page).to have_css("a.mention", count: 1)
@@ -304,7 +304,7 @@ RSpec.describe "Work package internal comments",
         activity_tab.type_comment("@Internal")
         page.first(".mention-list-item", text: "Internal Viewer").click
 
-        activity_tab.select_comment_mode("Internal comment")
+        activity_tab.select_comment_mode(:internal)
 
         page.within_test_selector("op-primer-flash-message") do
           expect(page).to have_text("Something went wrong!!!")
@@ -326,7 +326,7 @@ RSpec.describe "Work package internal comments",
 
     it "persists checkbox state when switching between work package tabs" do
       activity_tab.open_new_comment_editor
-      activity_tab.select_comment_mode("Internal comment")
+      activity_tab.select_comment_mode(:internal)
       activity_tab.expect_comment_mode("Internal comment")
 
       wp_page.switch_to_tab tab: "relations"
@@ -342,7 +342,7 @@ RSpec.describe "Work package internal comments",
 
     it "isolates checkbox state between different work packages" do
       activity_tab.open_new_comment_editor
-      activity_tab.select_comment_mode("Internal comment")
+      activity_tab.select_comment_mode(:internal)
       activity_tab.expect_comment_mode("Internal comment")
 
       second_wp_page.visit!
@@ -367,7 +367,7 @@ RSpec.describe "Work package internal comments",
       JS
 
       activity_tab.open_new_comment_editor
-      activity_tab.select_comment_mode("Internal comment")
+      activity_tab.select_comment_mode(:internal)
       activity_tab.expect_comment_mode("Internal comment")
 
       page.execute_script(<<~JS)
@@ -401,19 +401,19 @@ RSpec.describe "Work package internal comments",
         activity_tab.open_new_comment_editor
 
         aggregate_failures "empty comments do not ask for confirmation" do
-          activity_tab.select_comment_mode("Internal comment")
-          activity_tab.select_comment_mode("Regular comment")
+          activity_tab.select_comment_mode(:internal)
+          activity_tab.select_comment_mode(:regular)
 
           activity_tab.expect_comment_mode("Regular comment")
           expect(page).not_to have_test_selector("op-work-package-internal-comment-confirmation-dialog")
         end
 
-        activity_tab.select_comment_mode("Internal comment")
+        activity_tab.select_comment_mode(:internal)
         activity_tab.refocus_editor
         activity_tab.type_comment("This is an internal comment")
 
         aggregate_failures "non-empty comments ask for confirmation, cancel retains current state" do
-          activity_tab.select_comment_mode("Regular comment")
+          activity_tab.select_comment_mode(:regular)
           activity_tab.expect_internal_comment_confirmation_dialog do
             click_on "Cancel"
           end
@@ -421,7 +421,7 @@ RSpec.describe "Work package internal comments",
         end
 
         aggregate_failures "non-empty comments ask for confirmation, confirm changes the state" do
-          activity_tab.select_comment_mode("Regular comment")
+          activity_tab.select_comment_mode(:regular)
 
           activity_tab.expect_internal_comment_confirmation_dialog do
             click_on "Make public"
@@ -436,10 +436,10 @@ RSpec.describe "Work package internal comments",
       it "retains the correct state" do
         activity_tab.open_new_comment_editor
         activity_tab.type_comment("This is an internal comment")
-        activity_tab.select_comment_mode("Internal comment")
+        activity_tab.select_comment_mode(:internal)
 
         aggregate_failures "check and confirm" do
-          activity_tab.select_comment_mode("Regular comment")
+          activity_tab.select_comment_mode(:regular)
 
           activity_tab.expect_internal_comment_confirmation_dialog do
             click_on "Make public"
@@ -448,8 +448,8 @@ RSpec.describe "Work package internal comments",
         end
 
         aggregate_failures "check, uncheck then cancel" do
-          activity_tab.select_comment_mode("Internal comment")
-          activity_tab.select_comment_mode("Regular comment")
+          activity_tab.select_comment_mode(:internal)
+          activity_tab.select_comment_mode(:regular)
 
           activity_tab.expect_internal_comment_confirmation_dialog do
             click_on "Cancel"

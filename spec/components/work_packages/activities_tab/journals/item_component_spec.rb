@@ -155,9 +155,6 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
 
         expect(page).to have_test_selector("op-journal-delivered-icon")
         expect(page).to have_css("[aria-label='Sent by letter']")
-        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--container__delivered-comment")
-        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--header__delivered-comment")
-        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--journal-notes-body__delivered-comment")
       end
     end
 

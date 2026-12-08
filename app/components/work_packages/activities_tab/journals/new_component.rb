@@ -36,7 +36,8 @@ module WorkPackages
         include OpTurbo::Streamable
         include WorkPackages::ActivitiesTab::StimulusControllers
 
-        Mode = Data.define(:key, :label, :icon, :highlight_class, :internal, :confirmation_description)
+        Mode = Data.define(:key, :label, :icon, :highlight_class, :internal, :confirmation)
+        Confirmation = Data.define(:title, :description, :button_text)
 
         def initialize(work_package:, filter:, last_server_timestamp:, journal: nil, form_hidden_initially: true)
           super
@@ -77,25 +78,33 @@ module WorkPackages
           comment_modes.many?
         end
 
+        def confirmed_modes
+          comment_modes.select(&:confirmation)
+        end
+
         def regular_mode
           Mode.new(
-            key: CommentService::REGULAR_MODE,
+            key: WorkPackages::CommentChannels::REGULAR_MODE,
             label: t("activities.work_packages.activity_tab.regular_comment"),
             icon: :comment,
             highlight_class: nil,
             internal: false,
-            confirmation_description: nil
+            confirmation: Confirmation.new(
+              title: t("activities.work_packages.activity_tab.internal_comment_confirmation.title"),
+              description: t("activities.work_packages.activity_tab.internal_comment_confirmation.description"),
+              button_text: t("activities.work_packages.activity_tab.internal_comment_confirmation.confirm_button_text")
+            )
           )
         end
 
         def internal_mode
           Mode.new(
-            key: CommentService::INTERNAL_MODE,
+            key: WorkPackages::CommentChannels::INTERNAL_MODE,
             label: t("activities.work_packages.activity_tab.internal_comment"),
             icon: :lock,
-            highlight_class: nil,
+            highlight_class: "work-packages-activities-tab-journals-new-component--journal-notes-body__internal-comment",
             internal: true,
-            confirmation_description: nil
+            confirmation: nil
           )
         end
 
@@ -107,7 +116,11 @@ module WorkPackages
               icon: channel.icon,
               highlight_class: "work-packages-activities-tab-journals-new-component--journal-notes-body__delivered-comment",
               internal: false,
-              confirmation_description: channel.confirmation_description
+              confirmation: Confirmation.new(
+                title: channel.confirmation_title,
+                description: channel.confirmation_description,
+                button_text: channel.confirmation_button_text
+              )
             )
           end
         end
@@ -122,21 +135,34 @@ module WorkPackages
 
         def comment_mode_item_data(mode)
           {
+            mode: mode.key,
             highlight_class: mode.highlight_class,
             internal: mode.internal,
-            confirmation_description: mode.confirmation_description,
             test_selector: "op-work-package-journal-comment-mode-#{mode.key}"
           }
+        end
+
+        def comment_mode_icon_data(target)
+          { internal_comment_stimulus_controller("-target") => target }
         end
 
         def learn_more_static_link_url
           ::OpenProject::Static::Links.url_for(:enterprise_features, :internal_comments)
         end
 
-        def confirm_dialog_data_attributes
+        def confirm_dialog_data_attributes(mode)
           {
-            internal_comment_stimulus_controller("-target") => "confirmationDialog"
+            internal_comment_stimulus_controller("-target") => "confirmationDialog",
+            mode: mode.key
           }
+        end
+
+        def confirm_dialog_test_selector(mode)
+          if mode.key == WorkPackages::CommentChannels::REGULAR_MODE
+            "op-work-package-internal-comment-confirmation-dialog"
+          else
+            "op-work-package-comment-confirmation-dialog-#{mode.key}"
+          end
         end
       end
     end

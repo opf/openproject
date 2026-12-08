@@ -40,7 +40,11 @@ module WorkPackages
 
     def icon = raise(SubclassResponsibilityError)
 
+    def confirmation_title = raise(SubclassResponsibilityError)
+
     def confirmation_description = raise(SubclassResponsibilityError)
+
+    def confirmation_button_text = raise(SubclassResponsibilityError)
 
     def available?(work_package:, user:) = false # rubocop:disable Lint/UnusedMethodArgument
 

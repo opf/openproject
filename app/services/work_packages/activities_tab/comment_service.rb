@@ -34,9 +34,6 @@ module WorkPackages
     # flags. Callers handle the returned ServiceResult; this owns how a comment is
     # written.
     class CommentService
-      REGULAR_MODE = "regular"
-      INTERNAL_MODE = "internal"
-
       def initialize(work_package:, user:, params:)
         @work_package = work_package
         @user = user
@@ -69,7 +66,7 @@ module WorkPackages
       end
 
       def internal
-        mode == INTERNAL_MODE
+        mode == CommentChannels::INTERNAL_MODE
       end
 
       def deliver(journal)
@@ -83,7 +80,7 @@ module WorkPackages
       end
 
       def mode
-        journal_params[:mode].presence || REGULAR_MODE
+        journal_params[:mode].presence || CommentChannels::REGULAR_MODE
       end
 
       def send_notifications

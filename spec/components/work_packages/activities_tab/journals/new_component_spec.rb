@@ -1,0 +1,82 @@
+# frozen_string_literal: true
+
+#-- copyright
+# OpenProject is an open source project management software.
+# Copyright (C) the OpenProject GmbH
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License version 3.
+#
+# OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+# Copyright (C) 2006-2013 Jean-Philippe Lang
+# Copyright (C) 2010-2013 the ChiliProject Team
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License
+# as published by the Free Software Foundation; either version 2
+# of the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+#
+# See COPYRIGHT and LICENSE files for more details.
+#++
+
+require "spec_helper"
+
+RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :component, with_ee: %i[internal_comments] do
+  subject(:rendered_component) do
+    render_inline(described_class.new(work_package:, filter: :all, last_server_timestamp: Time.current))
+  end
+
+  let(:project) { create(:project, enabled_internal_comments: true) }
+  let(:work_package) { create(:work_package, project:) }
+  let(:user) do
+    create(:user, member_with_permissions: { project => %i[view_work_packages add_work_package_comments add_internal_comments] })
+  end
+  let(:channel) do
+    instance_double(WorkPackages::CommentChannel,
+                    key: "letter",
+                    label: "Send by letter",
+                    icon: :mail,
+                    confirmation_title: "Send this comment by letter?",
+                    confirmation_description: "Everyone gets a letter.",
+                    confirmation_button_text: "Send letter")
+  end
+
+  before do
+    allow(User).to receive(:current).and_return(user)
+    allow(WorkPackages::CommentChannels).to receive(:available_for).with(work_package:, user:).and_return([channel])
+  end
+
+  it "names the comment type menu by the selected type" do
+    rendered_component
+
+    expect(page).to have_test_selector("op-work-package-journal-comment-mode-button", text: "Regular comment")
+    expect(page).to have_no_css("[data-test-selector='op-work-package-journal-comment-mode-button'][aria-label]")
+  end
+
+  it "marks the icons the menu button shows" do
+    rendered_component
+
+    expect(page).to have_css("svg[data-work-packages--activities-tab--internal-comment-target='menuIcon']", count: 1)
+    expect(page).to have_css("svg[data-work-packages--activities-tab--internal-comment-target='modeIcon']",
+                             count: 3, visible: :all)
+  end
+
+  it "asks with the wording of each type that leaves an internal comment" do
+    rendered_component
+
+    expect(page).to have_test_selector("op-work-package-internal-comment-confirmation-dialog",
+                                       text: "Make this comment public?", visible: :all)
+    expect(page).to have_test_selector("op-work-package-comment-confirmation-dialog-letter",
+                                       text: "Send this comment by letter?", visible: :all)
+    expect(page).to have_css("dialog[data-mode='letter']", text: "Send letter", visible: :all)
+    expect(page).to have_no_css("dialog[data-mode='internal']", visible: :all)
+  end
+end

@@ -46,7 +46,9 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
       key: "email_reply",
       label: "Reply to recipients",
       delivered_label: "Sent to the recipients by email",
+      confirmation_title: "Email this comment to the recipients?",
       confirmation_description: a_string_including("emailed to the requester and the recipients"),
+      confirmation_button_text: "Reply to recipients",
       icon: :"op-mail-sent"
     )
   end
