@@ -84,7 +84,7 @@ module Import
       end
     end
 
-    # Ignores case, like the unique indexes on the names of types, statuses and priorities.
+    # Ignores case, like the unique indexes on the names of types, statuses, priorities and labels.
     def self.named(klass, name) = klass.where("LOWER(name) = LOWER(?)", name)
     private_class_method :named
 
