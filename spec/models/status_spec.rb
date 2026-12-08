@@ -237,5 +237,49 @@ RSpec.describe Status do
       expect(described_class.workflow_counts([status, other_status]))
         .to eq(status.id => 1, other_status.id => 1)
     end
+
+    it "counts a workflow whose default the status is, without transitions" do
+      create(:named_workflow, default_status: status)
+
+      expect(described_class.workflow_counts([status])).to eq(status.id => 1)
+    end
+
+    it "counts a workflow once when the status is both its default and in its transitions" do
+      workflow = create(:named_workflow, default_status: status)
+      create(:status_transition, workflow:, old_status: status, new_status: other_status)
+
+      expect(described_class.workflow_counts([status])).to eq(status.id => 1)
+    end
+  end
+
+  describe ".default_workflow_counts" do
+    let(:status) { create(:status) }
+
+    it "returns an empty hash when given no statuses" do
+      expect(described_class.default_workflow_counts([])).to eq({})
+    end
+
+    it "counts the workflows whose default the status is" do
+      create_list(:named_workflow, 2, default_status: status)
+
+      expect(described_class.default_workflow_counts([status])).to eq(status.id => 2)
+    end
+
+    it "ignores workflows whose transitions merely reference the status" do
+      create(:status_transition, old_status: status)
+
+      expect(described_class.default_workflow_counts([status])).to eq({})
+    end
+  end
+
+  describe "#workflow_count" do
+    let(:status) { create(:status) }
+
+    it "counts a workflow whose default the status is" do
+      create(:named_workflow, default_status: status)
+      create(:status_transition, new_status: status)
+
+      expect(status.workflow_count).to eq(2)
+    end
   end
 end

@@ -83,25 +83,31 @@ class Status < ApplicationRecord
     order(:position)
   end
 
-  # Maps each given status to the number of distinct workflows whose transitions reference it
+  # Maps each given status to the number of distinct workflows that use it: in their
+  # transitions, or as their default, which needs no transition to be part of them.
   def self.workflow_counts(statuses)
     ids = statuses.map(&:id)
     return {} if ids.empty?
 
     workflow_ids = Hash.new { |hash, key| hash[key] = Set.new }
-    Workflows::StatusTransition.touching_statuses(ids)
-      .pluck(:workflow_id, :old_status_id, :new_status_id)
-      .each do |workflow_id, old_id, new_id|
-        workflow_ids[old_id] << workflow_id
-        workflow_ids[new_id] << workflow_id
-      end
+    workflow_status_pairs(ids).each { |workflow_id, status_id| workflow_ids[status_id] << workflow_id }
 
     workflow_ids.slice(*ids).transform_values(&:size)
   end
 
-  def workflow_count
-    Workflows::StatusTransition.touching_statuses(id).distinct.count(:workflow_id)
+  def self.default_workflow_counts(statuses)
+    Workflow.where(default_status_id: statuses.map(&:id)).group(:default_status_id).count
   end
+
+  def self.workflow_status_pairs(ids)
+    transitions = Workflows::StatusTransition.touching_statuses(ids).pluck(:workflow_id, :old_status_id, :new_status_id)
+    defaults = Workflow.where(default_status_id: ids).pluck(:id, :default_status_id)
+
+    transitions.flat_map { |workflow_id, old_id, new_id| [[workflow_id, old_id], [workflow_id, new_id]] } + defaults
+  end
+  private_class_method :workflow_status_pairs
+
+  def workflow_count = self.class.workflow_counts([self]).fetch(id, 0)
 
   def self.can_readonly?
     EnterpriseToken.allows_to?(:readonly_work_packages)
