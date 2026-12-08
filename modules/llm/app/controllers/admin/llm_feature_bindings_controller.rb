@@ -57,7 +57,7 @@ module Admin
       feature = OpenProject::Llm::Features[params[:id]]
       binding = binding_for(feature)
       model_changed = assign_model(binding)
-      return render_errors(feature, binding) unless binding.save
+      return render_errors(feature, binding) unless save_binding(feature, binding)
 
       verdict = probe_capabilities(feature, binding)
       errors = settings_errors(feature, model_changed:)
@@ -184,6 +184,13 @@ module Admin
       LlmConnections::FeatureBindingFormComponent.new(feature:, connection: @connection, binding:, picked_provider_id:)
     end
 
+    def save_binding(feature, binding)
+      return binding.save unless text_assistant?(feature) && binding.resolved_model.nil?
+
+      binding.errors.add(:llm_model_id, :blank)
+      false
+    end
+
     def redirect_with_error(feature, message)
       flash[:error] = message
       redirect_to return_path(feature), status: :see_other
@@ -204,6 +211,8 @@ module Admin
         flash[:error] = t("admin.llm_feature_bindings.update.model_incapable",
                           feature: feature.label,
                           capability: Llm::Capabilities.label(verdict.capability))
+      elsif text_assistant?(feature)
+        flash[:notice] = t("admin.llm_feature_bindings.update.success_text_assistant")
       else
         flash[:notice] = t("admin.llm_feature_bindings.update.success", feature: feature.label)
       end

@@ -65,6 +65,43 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       expect(page).to have_field("llm_feature_binding[ai_text_assistant_temperature]")
     end
 
+    it "marks the provider as required and gives the fields the width of the page" do
+      get admin_text_actions_path
+
+      provider_control = page.find("[data-test-selector='llm-feature-binding--provider-description_assistant']")
+                             .ancestor(".FormControl")
+      expect(provider_control).to have_css(".FormControl-label-required, label span[aria-hidden='true']", text: "*")
+      expect(provider_control).to have_css(".FormControl-input-width--xlarge")
+    end
+
+    it "explains the model with the caption of the text assistant" do
+      create(:llm_feature_binding, llm_connection: connection, feature_key: "description_assistant",
+                                   llm_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
+
+      get admin_text_actions_path
+
+      expect(page).to have_text(OpenProject::Llm::Features[:description_assistant].caption)
+    end
+
+    it "refuses to save no model while the connection has no default" do
+      patch llm_feature_binding_path("description_assistant"),
+            params: { llm_feature_binding: { llm_model_id: "" } },
+            headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include("can&#39;t be blank")
+      expect(connection.feature_bindings.find_by(feature_key: "description_assistant")).to be_nil
+    end
+
+    it "saves the default choice while the connection has a default" do
+      connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
+
+      patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: "" } }
+
+      expect(response).to redirect_to(admin_text_actions_path)
+      expect(flash[:notice]).to eq(I18n.t("admin.llm_feature_bindings.update.success_text_assistant"))
+    end
+
     it "saves and comes back to the page" do
       patch llm_feature_binding_path("description_assistant"),
             params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "low" } }
@@ -208,8 +245,11 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     end
 
     %i[range unsupported].each do |kind|
-      context "when the model changes to one with a #{kind} temperature and the stored temperature is kept",
-              with_settings: { ai_text_assistant_temperature: "1.5" } do
+      context "when the model changes to one with a #{kind} temperature and the stored temperature is kept" do
+        before do
+          Setting.ai_text_assistant_temperature = "1.5"
+        end
+
         let(:temperature_options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind:, min: 0.0, max: 1.0) }
 
         it "saves the model without testing the temperature" do
@@ -233,8 +273,12 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       end
     end
 
-    context "when the model changes, the kept thinking effort does not fit it and the temperature changes",
-            with_settings: { ai_text_assistant_thinking: "low", ai_text_assistant_temperature: "0.3" } do
+    context "when the model changes, the kept thinking effort does not fit it and the temperature changes" do
+      before do
+        Setting.ai_text_assistant_thinking = "low"
+        Setting.ai_text_assistant_temperature = "0.3"
+      end
+
       let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :free_text, choices: []) }
       let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
 
@@ -249,6 +293,8 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     end
 
     it "stores the default temperature" do
+      connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
+
       patch llm_feature_binding_path("description_assistant"),
             params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_temperature: "0.4" } }
 
@@ -256,6 +302,8 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     end
 
     it "renders the entered temperature again with its error when it is outside the range of the model" do
+      connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
+
       patch llm_feature_binding_path("description_assistant"),
             params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_temperature: "3" } },
             headers: { "Accept" => "text/vnd.turbo-stream.html" }
@@ -266,6 +314,8 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     end
 
     it "keeps the stored temperature when it is outside the range of the model" do
+      connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
+
       patch llm_feature_binding_path("description_assistant"),
             params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_temperature: "3" } }
 
@@ -385,8 +435,11 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       end
     end
 
-    context "when the model changes to one that describes its thinking controls",
-            with_settings: { ai_text_assistant_thinking: "bogus" } do
+    context "when the model changes to one that describes its thinking controls" do
+      before do
+        Setting.ai_text_assistant_thinking = "bogus"
+      end
+
       it "keeps the stored value without a test" do
         patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: qwen_id } }
 
@@ -398,6 +451,8 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
 
     context "when neither the model nor the thinking effort changes", with_settings: { ai_text_assistant_thinking: "low" } do
       it "does not test the value again" do
+        connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
+
         patch llm_feature_binding_path("description_assistant"),
               params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_thinking: "low" } }
 
@@ -410,6 +465,8 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :inconclusive, reason: "timeout_error") }
 
       it "does not store the value" do
+        connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
+
         patch llm_feature_binding_path("description_assistant"),
               params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_thinking: "low" } }
 
@@ -481,8 +538,11 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       end
     end
 
-    context "when the model changes to one that cannot think", with_settings: { ai_text_assistant_thinking: "high" } do
-      before { bind("gpt-5.1") }
+    context "when the model changes to one that cannot think" do
+      before do
+        Setting.ai_text_assistant_thinking = "high"
+        bind("gpt-5.1")
+      end
 
       it "saves the model without an error and keeps the stored value" do
         save(create(:llm_model, inference_provider: provider, external_id: "gpt-4.1"))

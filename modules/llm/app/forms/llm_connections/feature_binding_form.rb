@@ -35,7 +35,7 @@ module LlmConnections
     # remaining keywords, so the builder must not appear in the signature.
     def initialize(choice:, options:, inherit_label:, feature_key:, models_left_out: false,
                    thinking_options: nil, temperature_options: nil, settings_errors: {}, submitted_settings: {},
-                   model_caption: nil, model_required: false)
+                   model_caption: nil, model_required: false, input_width: nil)
       super()
       @choice = choice
       @model_options = options
@@ -48,6 +48,7 @@ module LlmConnections
       @submitted_settings = submitted_settings
       @model_caption_text = model_caption
       @model_required = model_required
+      @input_width = input_width
     end
 
     form do |f|
@@ -56,6 +57,9 @@ module LlmConnections
                              label: InferenceProvider.model_name.human,
                              provider: choice.provider,
                              blank_label: inherit_label,
+                             required: model_required,
+                             input_width:,
+                             validation_message: (model_validation_message unless choice.provider),
                              data: { test_selector: "llm-feature-binding--provider-#{feature_key}" })
 
       model_autocompleter(f) if choice.provider
@@ -75,7 +79,8 @@ module LlmConnections
     private
 
     attr_reader :choice, :model_options, :inherit_label, :feature_key, :models_left_out, :thinking_options,
-                :temperature_options, :settings_errors, :submitted_settings, :model_caption_text, :model_required
+                :temperature_options, :settings_errors, :submitted_settings, :model_caption_text, :model_required,
+                :input_width
 
     def temperature_field(form)
       form.text_field(
@@ -121,6 +126,7 @@ module LlmConnections
                            caption: model_caption,
                            validation_message: model_validation_message,
                            required: model_required,
+                           input_width:,
                            options: model_options.map { |option| [option_label(option), option.model] },
                            selected: choice.model,
                            blank_label: inherit_label,

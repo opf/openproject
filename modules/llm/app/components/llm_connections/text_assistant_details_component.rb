@@ -42,26 +42,14 @@ module LlmConnections
     # A model that failed to save is reported on the field, not as one the server stopped offering.
     def dangling? = binding.present? && !binding.changed? && binding.dangling?
 
-    def thinking_options
-      gateway&.thinking_options
-    end
-
-    def temperature_options
-      gateway&.temperature_options
-    end
+    delegate :thinking_options, :temperature_options, to: :gateway
 
     private
 
     attr_reader :settings_errors, :submitted_settings
 
     def gateway
-      return unless settings_available?
-
       @gateway ||= AI::TextTransforms::Gateway.build
-    end
-
-    def settings_available?
-      OpenProject::FeatureDecisions.ai_text_actions_active? && EnterpriseToken.allows_to?(:text_assistant)
     end
   end
 end

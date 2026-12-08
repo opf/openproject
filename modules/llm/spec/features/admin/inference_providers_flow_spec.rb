@@ -32,8 +32,8 @@ require_module_spec_helper
 
 RSpec.describe "Setting up several inference providers",
                :js, :llm_server_helpers, :webmock,
-               with_ee: %i[semantic_search],
-               with_flag: { llm_connection: true, semantic_search: true } do
+               with_ee: %i[semantic_search text_assistant],
+               with_flag: { llm_connection: true, semantic_search: true, ai_text_actions: true } do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
   include_context "with axe on Cuprite"
@@ -121,14 +121,14 @@ RSpec.describe "Setting up several inference providers",
     expect(page).to have_text("llama4-8b")
     expect(page).to have_no_text("qwen3.6-27b")
 
-    on_tab "Feature configuration"
+    visit admin_text_actions_path
 
     choose_model("llm-feature-binding--provider-description_assistant", "Second",
                  "llm-feature-binding--model-description_assistant", "llama4-8b")
     expect(page).to be_axe_clean
     find_test_selector("llm-feature-binding--submit-description_assistant").click
 
-    expect(page).to have_text(I18n.t("admin.llm_feature_bindings.update.success", feature: "Text assistant"))
+    expect(page).to have_text(I18n.t("admin.llm_feature_bindings.update.success_text_assistant"))
     expect(LlmFeatureBinding.find_by!(feature_key: "description_assistant").llm_model.inference_provider).to eq(second)
 
     visit semantic_search_path

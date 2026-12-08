@@ -271,6 +271,7 @@ en:
       update:
         model_incapable: "The model for %{feature} has been saved, but the server just reported that it does not support %{capability}. Pick a different model, or assert the capability on the model if you know better."
         success: "The model for %{feature} has been saved."
+        success_text_assistant: "The settings of the text assistant have been saved."
     llm_health_status:
       create:
         success: "The checks have run: %{passed} passed, %{warnings} warnings, %{failures} failed."
