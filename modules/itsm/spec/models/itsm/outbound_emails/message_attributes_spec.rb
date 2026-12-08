@@ -39,7 +39,7 @@ RSpec.describe ITSM::OutboundEmails::MessageAttributes do
   end
   let(:mailbox) { build(:itsm_outgoing_mailbox, sender_email: "support@example.com", sender_name: "Support") }
 
-  it "builds a queued outbound email from the mailbox to the requester and the recipients" do
+  it "builds a queued outbound email from the mailbox to the requester and the recipients", :classic_identifiers do
     expect(attributes).to include(direction: :outbound,
                                   status: :queued,
                                   error_message: nil,

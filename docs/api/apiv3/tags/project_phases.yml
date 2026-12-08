@@ -28,4 +28,4 @@ description: |-
   | active                 | Indicates whether the project phase is currently active within the project         | Boolean           |                                      | READ                 |
   | createdAt              | Time of creation                                                                   | DateTime          |                                      | READ                 |
   | updatedAt              | Time of the most recent change to the project phase                                | DateTime          |                                      | READ                 |
-name: Project Phases
+name: Project phases

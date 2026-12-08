@@ -57,6 +57,7 @@ es:
               fetch_in_progress: El buzón ya se está comprobando.
               inactive: El buzón está en pausa.
               processing_failed: No se han podido procesar los correos electrónicos. Permanecen en el buzón y se volverá a intentar. Consulte los registros del worker de OpenProject para obtener más detalles.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: 'El servidor de correo ha devuelto un error: %{server_message}'
               timeout: El servidor de correo ha dejado de responder.
               tls_failed: No se ha podido establecer una conexión segura con el servidor de correo. Compruebe su certificado.
@@ -147,6 +148,7 @@ es:
         edit: Editar configuración de correo saliente
         title: Correo electrónico saliente
   label_email_without_subject: "(sin asunto)"
+  label_email_without_text: "(no text)"
   label_helpdesk: Servicio de asistencia
   label_helpdesk_role: Servicio de asistencia
   label_helpdesk_user: Servicio de asistencia

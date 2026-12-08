@@ -34,7 +34,7 @@ module Llm
     # This is the only check that proves a connection works, and the only one
     # available at all for a deployment that publishes no model list. It is also
     # the only one that costs money, so it runs on demand rather than on the
-    # schedule -- see LlmConnection#deep_health_check.
+    # schedule -- see InferenceProvider#deep_health_check.
     class InferenceValidator < HealthReports::ValidatorGroup
       PROMPT = "ping"
 
@@ -43,12 +43,38 @@ module Llm
       private
 
       def validate
+        chat_model = chat_model_id
+        embedding_model = subject.embedding_model_ids.first
+
+        if chat_model.blank? && embedding_model.present?
+          register_checks(:embedding_round_trip)
+          return embedding_round_trip(embedding_model)
+        end
+
         register_checks(:chat_round_trip)
+        return warn_check(:chat_round_trip, :no_model_to_test) if chat_model.blank?
 
-        model_id = chat_model_id
-        return warn_check(:chat_round_trip, :no_model_to_test) if model_id.blank?
+        round_trip(chat_model)
+      end
 
-        round_trip(model_id)
+      # Same request the capability probe sends, so it is read the same way.
+      def embedding_round_trip(model_id)
+        result = Llm::Probes::EmbeddingsProbe.new(subject).call(model_id)
+        return pass_check(:embedding_round_trip) if result.state == :supported
+
+        embedding_failure(model_id, result)
+      end
+
+      def embedding_failure(model, result)
+        case result.detail.fetch("reason") { "http_#{result.detail['http_status']}" }
+        when "unauthorized" then fail_check(:embedding_round_trip, :invalid_api_key)
+        when "timeout_error" then fail_check(:embedding_round_trip, :request_timed_out)
+        when "http_404" then fail_check(:embedding_round_trip, :model_not_served, context: { model: })
+        when "unexpected_body" then warn_check(:embedding_round_trip, :empty_completion, context: { model: })
+        when /\Ahttp_(\d+)\z/
+          fail_check(:embedding_round_trip, :embedding_failed, context: { model:, status: Regexp.last_match(1) })
+        else fail_check(:embedding_round_trip, :connection_error)
+        end
       end
 
       def round_trip(model_id)
@@ -77,11 +103,15 @@ module Llm
         end
       end
 
-      # The configured default first, so the check exercises what features will
-      # actually use rather than an arbitrary entry in the catalogue. Without one,
-      # a model that can chat and is switched on, never one that only embeds.
+      # The configured default first if it is on this provider, so the check
+      # exercises what features will actually use rather than an arbitrary entry
+      # in the catalogue. Without one, a model that can chat and is switched on,
+      # never one that only embeds.
       def chat_model_id
-        subject.default_chat_model&.external_id || subject.chat_model_ids.first
+        default = LlmConnection.current.default_chat_model
+        return default.external_id if default&.inference_provider_id == subject.id
+
+        subject.chat_model_ids.first
       end
 
       # Never retried: a failing check should report the failure, not pay for it

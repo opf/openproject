@@ -33,12 +33,12 @@ RSpec.describe "PWA offline page", :js, with_flag: { progressive_web_app: true }
   let(:network) { page.driver.browser.network }
 
   after do
-    network.emulate_network_conditions(offline: false, latency: 0, download_throughput: -1, upload_throughput: -1)
+    network.offline = false
   end
 
   it "reports that the connection is still down and lets the user retry again" do
     visit "/offline"
-    network.offline_mode
+    network.offline = true
 
     click_on "Retry"
 
@@ -58,7 +58,7 @@ RSpec.describe "PWA offline page", :js, with_flag: { progressive_web_app: true }
 
   it "ignores further clicks while a check is running" do
     visit "/offline"
-    network.emulate_network_conditions(latency: 60_000)
+    network.throttle(latency: 60_000)
 
     click_on "Retry"
     expect(page).to have_button("Retrying…")

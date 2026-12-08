@@ -611,6 +611,7 @@ ms:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: diperlukan. Tidak boleh dipadam.
         cant_link_a_work_package_with_a_descendant: Pakej kerja tidak boleh dipautkan ke salah satu subtugasnya.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Hubungan ini akan mencipta kebergantungan bulat.
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: tidak sepadan dengan %{attribute}.
@@ -3924,6 +3925,7 @@ ms:
         totals_removed_from_childless_work_packages: Jumlah kerja dan perkembangan dipadam untuk pakej kerja bukan induk secara automatik dengan <a href="%{href}" target="_blank">versi kemas kini</a>. Ini ialah tugasan penyelenggaraan dan boleh diabaikan dengan selamat.
       total_percent_complete_mode_changed_to_simple_average: Nilai kerja pakej kerja kanak-kanak diabaikan.
       total_percent_complete_mode_changed_to_work_weighted_average: Pakej kerja kanak-kanak tanpa Kerja diabaikan.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: dengan perubahan pada pakej kerja yang berkaitan
       work_package_children_changed_times: dengan perubahan pada anak %{link}
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -3962,6 +3964,7 @@ ms:
       system_update: 'Kemas kini sistem OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: Pengiraan % Jumlah lengkap sekarang berdasarkan purata mudah hanya % nilai Lengkap.
       total_percent_complete_mode_changed_to_work_weighted_average: Pengiraan % Jumlah lengkap kini ditimbang mengikut Kerja.
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 'Pakej kerja pendua dikemas kini:'
       work_package_parent_deleted: Parent removed
@@ -4155,6 +4158,7 @@ ms:
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(pilihan yang telah dipadam)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organization
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).

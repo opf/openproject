@@ -4,7 +4,7 @@ get:
   summary: List Work Package Schemas
   operationId: list_work_package_schemas
   tags:
-    - Work Packages
+    - Work packages
   description: |-
     List all work package schemas that match the given filters. This endpoint does not return a successful response,
     if no filter is given.

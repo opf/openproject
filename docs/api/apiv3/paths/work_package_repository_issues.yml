@@ -4,7 +4,7 @@ get:
   summary: List repository issues of a work package
   operationId: list_work_package_repository_issues
   tags:
-    - Work Packages
+    - Work packages
     - Repositories
   description: |-
     Returns a paginated collection of the repository issues linked to the given work package.

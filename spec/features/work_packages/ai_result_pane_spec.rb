@@ -107,6 +107,45 @@ RSpec.describe "Editor Assistant result pane",
     expect(work_package.reload.description).to eq("Login page does **not** work.")
   end
 
+  context "with a copy only action" do
+    before { fix_grammar.update!(result_mode: "copy") }
+
+    def stub_clipboard
+      page.execute_script(<<~JS)
+        Object.defineProperty(navigator, "clipboard", {
+          configurable: true,
+          value: { writeText: (text) => { window.copiedText = text; return Promise.resolve(); } }
+        });
+      JS
+    end
+
+    it "copies the generated text without changing the description" do
+      description.activate!
+      run_assistant(within: description.field_container)
+      finish_run
+      stub_clipboard
+
+      page.within_test_selector("ai-text-transform-result") do
+        expect(page).to have_css("strong", text: "not")
+        expect(page).to have_no_button(I18n.t("ai.text_transform.pane.replace"))
+
+        copy = find(:button, I18n.t("ai.text_transform.pane.copy"))
+        copy.click
+
+        expect(copy).to have_text(I18n.t("ai.text_transform.pane.copied"), exact: true)
+        expect(page).to have_css("[data-clipboard-copy-feedback]", text: /\S/, visible: :all)
+        expect(page.evaluate_script("window.copiedText")).to eq("Login page does **not** work.")
+        expect(copy).to match_css(":focus")
+        expect(copy).to have_text(I18n.t("ai.text_transform.pane.copy"), exact: true)
+
+        click_button I18n.t("ai.text_transform.pane.close")
+      end
+      expect(page).not_to have_test_selector("ai-text-transform-result")
+
+      description.ckeditor.expect_value("Login page dont work.")
+    end
+  end
+
   it "replaces only the selected paragraph" do
     description.activate!
     description.ckeditor.set_markdown("Keep this intro.\n\nLogin page dont work.")

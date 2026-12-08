@@ -46,7 +46,6 @@ delete:
         **Required permission:** logged in
   tags:
     - Workspaces
-    - Favorites
   description: |-
     Removes the workspace from the current user's favorites.
   operationId: unfavorite_workspace
@@ -97,7 +96,6 @@ post:
         **Required permission:** logged in
   tags:
     - Workspaces
-    - Favorites
   description: |-
     Adds the workspace to the current user's favorites.
   operationId: favorite_workspace

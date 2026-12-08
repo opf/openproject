@@ -57,6 +57,7 @@ fr:
               fetch_in_progress: La boîte aux lettres est déjà en cours de vérification.
               inactive: La boîte aux lettres est suspendue.
               processing_failed: Les e-mails n'ont pas pu être traités. Ils restent dans la boîte aux lettres et une nouvelle tentative sera effectuée. Consultez les journaux des processus OpenProject pour obtenir plus de détails.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: 'Le serveur de messagerie a renvoyé une erreur : %{server_message}'
               timeout: Le serveur de messagerie a cessé de répondre.
               tls_failed: Impossible d'établir une connexion sécurisée avec le serveur de messagerie. Vérifiez son certificat.
@@ -147,6 +148,7 @@ fr:
         edit: Edit outgoing mail configuration
         title: Outgoing email
   label_email_without_subject: "(sans objet)"
+  label_email_without_text: "(no text)"
   label_helpdesk: Service d'assistance
   label_helpdesk_role: Service d'assistance
   label_helpdesk_user: Service d'assistance
