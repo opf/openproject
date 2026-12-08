@@ -66,14 +66,13 @@ module Admin
     end
 
     def refresh_form
-      semantic_index = SemanticIndex.new(semantic_index_params)
-      previous_model = LlmModel.find_by(id: params.dig(:semantic_index, :prefilled_from_model_id))
-      semantic_index.prefill_from_model(previous: previous_model)
+      semantic_index = params[:id] ? SemanticIndex.find(params.expect(:id)) : SemanticIndex.new
+      assign_choice(semantic_index)
 
       # Turbo moves focus to an autofocus field after a stream replaced the
       # focused one, which would pull the administrator away from the model select.
       update_via_turbo_stream(
-        component: LlmConnections::SemanticIndexes::FormComponent.new(semantic_index, autofocus: false)
+        component: LlmConnections::SemanticIndexes::FormComponent.new(semantic_index, autofocus: false, picked_provider_id:)
       )
       respond_with_turbo_streams
     end
@@ -162,7 +161,7 @@ module Admin
 
       result.on_failure do
         update_via_turbo_stream(
-          component: LlmConnections::SemanticIndexes::FormComponent.new(result.result),
+          component: LlmConnections::SemanticIndexes::FormComponent.new(result.result, picked_provider_id:),
           status: :unprocessable_content
         )
         respond_with_turbo_streams
@@ -183,6 +182,16 @@ module Admin
 
     def find_semantic_index
       @semantic_index = SemanticIndex.find(params.expect(:id))
+    end
+
+    def picked_provider_id = params.dig(:semantic_index, :provider_id)
+
+    def assign_choice(semantic_index)
+      semantic_index.assign_attributes(semantic_index_params)
+      semantic_index.llm_model = LlmConnections::ModelChoice.new(semantic_index.llm_model_id, picked_provider_id).model
+      return if semantic_index.persisted?
+
+      semantic_index.prefill_from_model(previous: LlmModel.find_by(id: params.dig(:semantic_index, :prefilled_from_model_id)))
     end
 
     def semantic_index_params
