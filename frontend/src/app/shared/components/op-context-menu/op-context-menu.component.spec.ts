@@ -45,8 +45,8 @@ describe('OPContextMenuComponent', () => {
   let fixture:ComponentFixture<OPContextMenuComponent>;
 
   const items:OpContextMenuItem[] = [
-    { linkText: 'Cards', title: 'Show card view', onClick: () => true },
-    { linkText: 'Table', href: '/table', title: 'Show table view', onClick: () => true },
+    { linkText: 'Cards', description: 'Show card view', onClick: () => true },
+    { linkText: 'Table', href: '/table', description: 'Show table view', onClick: () => true },
     { linkText: 'Gantt', ariaLabel: 'Gantt chart', disabled: true, onClick: () => true },
     { linkText: 'Archived', hidden: true, onClick: () => true },
   ];
@@ -71,12 +71,12 @@ describe('OPContextMenuComponent', () => {
     await fixture.whenStable();
   });
 
-  it('describes menu items by their title through a tooltip', () => {
+  it('describes menu items by their description through a tooltip', () => {
     expect(menuitem('Cards')).toHaveAccessibleDescription('Show card view');
     expect(menuitem('Table')).toHaveAccessibleDescription('Show table view');
   });
 
-  it('keeps the aria-label and aria-disabled of items without a title', () => {
+  it('keeps the aria-label and aria-disabled of items without a description', () => {
     const gantt = menuitem('Gantt chart');
 
     expect(gantt).toHaveAttribute('aria-disabled', 'true');

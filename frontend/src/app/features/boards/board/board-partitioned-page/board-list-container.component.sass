@@ -64,9 +64,20 @@ $board-list-top-offset: 18px
   &.cdk-drag-placeholder
     @include modifying--placeholder
 
-.boards-list--tooltip
+.boards-list--hidden-warning
+  display: flex
+  flex: 0 0 auto
+  gap: var(--base-size-8)
   align-self: start
-  margin-top: $board-list-top-offset
+  max-width: 16rem
+  margin: $board-list-top-offset 0 0
+  color: var(--fgColor-muted)
+  font-size: var(--text-body-size-small)
+
+.boards-list--hidden-warning-icon
+  flex-shrink: 0
+  margin-top: var(--base-size-2)
+  color: var(--fgColor-attention)
 
 .boards-list--enterprise-banner
   display: block

@@ -5,7 +5,7 @@
     role="menu"
     [attr.aria-label]="locals.label"
     [ngClass]="{'-empty': items.length === 0 }">
-    @for (item of items; track (item.href || item.linkText || item.ariaLabel || item.title || 'item') + ':' + $index) {
+    @for (item of items; track (item.href || item.linkText || item.ariaLabel || item.description || 'item') + ':' + $index) {
       @if (item.isHeader) {
         <li role="none">
           <span
@@ -33,7 +33,7 @@
               [attr.aria-disabled]="item.disabled"
               [attr.aria-label]="item.ariaLabel || item.linkText"
               opTooltip
-              [description]="item.title || undefined"
+              [description]="item.description || undefined"
               (click)="handleClick(item, $event)"
               >
               @if (item.icon) {
@@ -55,7 +55,7 @@
               [attr.aria-disabled]="item.disabled"
               [attr.aria-label]="item.ariaLabel || item.linkText"
               opTooltip
-              [description]="item.title || undefined"
+              [description]="item.description || undefined"
               (click)="handleClick(item, $event)"
               >
               @if (item.icon) {

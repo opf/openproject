@@ -26,27 +26,43 @@
 //++
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CUSTOM_ELEMENTS_SCHEMA, DebugElement } from '@angular/core';
+import { fireEvent, waitFor, within } from '@testing-library/dom';
+import { userEvent } from 'vitest/browser';
 import { AttributeHelpTextComponent } from 'core-app/shared/components/attribute-help-texts/attribute-help-text.component';
-import { By } from '@angular/platform-browser';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
+import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
+import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
 import { AttributeHelpTextsService } from './attribute-help-text.service';
 import { AttributeHelpTextModalService } from './attribute-help-text-modal.service';
 import { QuestionIconComponent } from '@openproject/octicons-angular';
-import { OpIconComponent } from '../icon/icon.component';
 
 describe('AttributeHelpTextComponent', () => {
-  let component:AttributeHelpTextComponent;
   let fixture:ComponentFixture<AttributeHelpTextComponent>;
-  let element:DebugElement;
+  let host:HTMLElement;
 
   const serviceStub = {};
   let modalServiceStub:{ show:ReturnType<typeof vi.fn> };
   const i18nStub = { t: (_scope:string | string[], _options?:Record<string, any>) => 'Show help text' };
+  const pathHelperStub = {
+    attributeHelpTextsShowDialogPath: (id:string|number) => `/attribute_help_texts/${id}/show_dialog`,
+  };
+
+  const link = () => within(host).getByRole('link', { name: 'Show help text' });
+  const loaded = () => waitFor(() => expect(link()).toHaveAttribute('aria-disabled', 'false'));
+
+  const clickPreventedByComponent = ():boolean => {
+    let prevented = false;
+    host.addEventListener('click', (event) => {
+      prevented = event.defaultPrevented;
+      event.preventDefault();
+    }, { once: true });
+    fireEvent.click(link());
+    return prevented;
+  };
 
   beforeEach(async () => {
     modalServiceStub = {
-      show: vi.fn().mockName('AttributeHelpTextModalService.show')
+      show: vi.fn().mockName('AttributeHelpTextModalService.show'),
     };
     modalServiceStub.show.mockResolvedValue(undefined);
 
@@ -54,118 +70,83 @@ describe('AttributeHelpTextComponent', () => {
       .configureTestingModule({
         declarations: [
           AttributeHelpTextComponent,
-          OpIconComponent,
         ],
         providers: [
           { provide: AttributeHelpTextsService, useValue: serviceStub },
           { provide: AttributeHelpTextModalService, useValue: modalServiceStub },
           { provide: I18nService, useValue: i18nStub },
+          { provide: PathHelperService, useValue: pathHelperStub },
         ],
         imports: [
           QuestionIconComponent,
+          OpTooltipDirective,
         ],
-        schemas: [CUSTOM_ELEMENTS_SCHEMA],
       })
       .compileComponents();
-  });
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(AttributeHelpTextComponent);
-    component = fixture.debugElement.componentInstance;
-    component.helpTextId = 1;
-    component.attribute = 'subject';
-    component.attributeScope = 'Project';
-    element = fixture.debugElement;
+    fixture.componentRef.setInput('helpTextId', 1);
+    fixture.componentRef.setInput('attribute', 'subject');
+    fixture.componentRef.setInput('attributeScope', 'Project');
+    host = fixture.nativeElement as HTMLElement;
 
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders a Primer link to the help text dialog', () => {
+    expect(link()).toHaveClass('Link', 'help-text--entry');
+    expect(link()).toHaveAttribute('href', '/attribute_help_texts/1/show_dialog');
+    expect(link()).toHaveAttribute('data-qa-help-text-for', 'subject');
   });
 
-  it('renders a button', () => {
-    const button = element.query(By.css("[role='button']"));
+  it('names the link by a label tooltip to its south west', () => {
+    const tooltip = within(host).getByText('Show help text', { selector: 'tool-tip' });
 
-    expect(button).toBeTruthy();
-    expect(button.nativeElement.classList.contains('spot-link')).toBe(true);
+    expect(link()).toHaveAccessibleName('Show help text');
+    expect(tooltip).toHaveAttribute('data-type', 'label');
+    expect(tooltip).toHaveAttribute('data-direction', 'sw');
   });
 
-  it('renders a tooltip', () => {
-    const tooltip = element.query(By.css('tool-tip'));
-
-    expect(tooltip).toBeTruthy();
-    expect(tooltip.nativeElement.textContent).toEqual('Show help text');
-    expect(tooltip.nativeElement.getAttribute('for')).toMatch(/attribute-help-text-component-\d+/);
-    expect(tooltip.nativeElement.getAttribute('popover')).toEqual('manual');
-    expect(tooltip.nativeElement.dataset.direction).toEqual('sw');
-    expect(tooltip.nativeElement.dataset.type).toEqual('label');
+  it('renders an extra small question icon', () => {
+    expect(link().querySelector('svg')).toHaveAttribute('size', 'xsmall');
   });
 
-  it('renders an icon', () => {
-    const icon = element.query(By.directive(QuestionIconComponent));
-
-    expect(icon.nativeElement.getAttribute('size')).toEqual('xsmall');
-  });
-
-  it('applies .help-text--entry class', () => {
-    const button = element.query(By.css("[role='button']"));
-
-    expect(button.nativeElement.classList.contains('help-text--entry')).toBe(true);
-  });
-
-  it('applies an ID', () => {
-    const button = element.query(By.css("[role='button']"));
-
-    expect(button.nativeElement.id).toMatch(/attribute-help-text-component-\d+/);
-  });
-
-  it('defines a data-qa-help-text-for attribute', () => {
-    const button = element.query(By.css("[role='button']"));
-
-    expect(button.nativeElement.dataset.qaHelpTextFor).toEqual('subject');
-  });
-
-  it('should call modalService on click', async () => {
-    const button = element.query(By.css("[role='button']"));
-    button.nativeElement.click();
-
+  it('opens the dialog on click instead of following the link and is disabled while loading', async () => {
+    const prevented = clickPreventedByComponent();
     fixture.detectChanges();
 
-    expect(button.nativeElement.ariaDisabled).toEqual('true');
+    expect(prevented).toBe(true);
+    expect(link()).toHaveAttribute('aria-disabled', 'true');
 
-    await Promise.resolve();
-    await modalServiceStub.show.mock.results.at(-1)!.value;
-    await new Promise(resolve => setTimeout(resolve, 0));
-    fixture.detectChanges();
+    await loaded();
 
-    expect(modalServiceStub.show).toHaveBeenCalledTimes(1);
-
-    expect(modalServiceStub.show).toHaveBeenCalledWith('1');
-    expect(button.nativeElement.ariaDisabled).toEqual('false');
+    expect(modalServiceStub.show).toHaveBeenCalledExactlyOnceWith('1');
   });
 
-  it('should call modalService only once', async () => {
-    const button = element.query(By.css("[role='button']"));
-    button.nativeElement.click();
+  it('opens the dialog once on Enter, through the native click of the link', async () => {
+    link().focus();
 
+    await userEvent.keyboard('{Enter}');
+    await loaded();
+
+    expect(modalServiceStub.show).toHaveBeenCalledExactlyOnceWith('1');
+  });
+
+  it('leaves Enter itself to the link', () => {
+    const notPrevented = fireEvent.keyDown(link(), { key: 'Enter' });
+
+    expect(notPrevented).toBe(true);
+    expect(modalServiceStub.show).not.toHaveBeenCalled();
+  });
+
+  it('ignores repeated clicks while loading without following the link', async () => {
+    fireEvent.click(link());
     fixture.detectChanges();
+    const prevented = clickPreventedByComponent();
 
-    expect(button.nativeElement.ariaDisabled).toEqual('true');
+    await loaded();
 
-    button.nativeElement.click();
-    button.triggerEventHandler('keydown.enter');
-    button.triggerEventHandler('keydown.space');
-
-    fixture.detectChanges();
-    await Promise.resolve();
-    await modalServiceStub.show.mock.results.at(-1)!.value;
-    await new Promise(resolve => setTimeout(resolve, 0));
-    fixture.detectChanges();
-
-    expect(modalServiceStub.show).toHaveBeenCalledTimes(1);
-
-    expect(modalServiceStub.show).toHaveBeenCalledWith('1');
-    expect(button.nativeElement.ariaDisabled).toEqual('false');
+    expect(prevented).toBe(true);
+    expect(modalServiceStub.show).toHaveBeenCalledExactlyOnceWith('1');
   });
 });

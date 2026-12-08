@@ -212,6 +212,13 @@ RSpec.describe "Subproject action board",
       expect(page)
         .to have_no_text invisible_work_package.subject
     end
+
+    it "explains the hidden lists" do
+      board_page.visit!
+
+      expect(page).to have_text "Not all lists are displayed because you lack the permission. " \
+                                "Contact your admin for more information."
+    end
   end
 
   context "with an archived subproject" do

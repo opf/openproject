@@ -53,6 +53,7 @@ import { InAppNotificationStatusComponent } from './entry/status/in-app-notifica
 import { InAppNotificationActorsLineComponent } from './entry/actors-line/in-app-notification-actors-line.component';
 import { InAppNotificationDateAlertComponent } from './entry/date-alert/in-app-notification-date-alert.component';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
+import { PrimerIconButtonComponent } from 'core-app/shared/components/primer/icon-button.component';
 import { InAppNotificationReminderAlertComponent } from './entry/reminder-alert/in-app-notification-reminder-alert.component';
 
 describe('Notification template contracts', () => {
@@ -75,7 +76,8 @@ describe('Notification template contracts', () => {
     const openSplitScreen = vi.fn();
     const cached = { displayId: 'DEMO-42' };
     TestBed.configureTestingModule({
-      imports: [CommonModule, ScrollingModule, PrimerCounterComponent, ContentLoaderModule, OpTooltipDirective],
+      imports: [CommonModule, ScrollingModule, PrimerCounterComponent, ContentLoaderModule, OpTooltipDirective,
+        PrimerIconButtonComponent],
       declarations: [OpContentLoaderComponent, InAppNotificationCenterComponent, InAppNotificationEntryComponent, InAppNotificationStatusComponent,
         InAppNotificationActorsLineComponent, InAppNotificationDateAlertComponent, InAppNotificationReminderAlertComponent],
       providers: [
@@ -183,31 +185,38 @@ describe('Notification template contracts', () => {
   const markAsReadName = 'js.notifications.center.mark_as_read';
 
   it.each([
-    { activation: 'ctrl-click', fire: (button:HTMLElement) => fireEvent.click(button, { ctrlKey: true }), prevented: false },
-    { activation: 'Enter', fire: (button:HTMLElement) => fireEvent.keyDown(button, { key: 'Enter' }), prevented: true },
-    { activation: 'Space', fire: (button:HTMLElement) => fireEvent.keyDown(button, { key: ' ' }), prevented: true },
-  ])('marks only the aggregated records on $activation without opening details', ({ fire, prevented }) => {
+    { activation: 'click', modifiers: {} },
+    { activation: 'ctrl-click', modifiers: { ctrlKey: true } },
+  ])('marks only the aggregated records on $activation without opening details', ({ modifiers }) => {
     const { fixture, view, markAsRead, openSplitScreen } = entry();
     const clicked = vi.spyOn(fixture.componentInstance, 'onClick');
 
-    const notPrevented = fire(view.getByRole('button', { name: markAsReadName }));
+    fireEvent.click(view.getByRole('button', { name: markAsReadName }), modifiers);
 
     expect(markAsRead).toHaveBeenCalledExactlyOnceWith(['notification-7', 'notification-8']);
     expect(clicked).not.toHaveBeenCalled();
     expect(openSplitScreen).not.toHaveBeenCalled();
-    expect(notPrevented).toBe(!prevented);
   });
 
-  it.each(['ctrlKey', 'shiftKey', 'metaKey'])('preserves the existing %s keyboard binding filter', (modifier) => {
+  it.each(['Enter', ' '])('leaves %s on the mark-as-read button to native activation', (key) => {
     const { fixture, view, markAsRead, openSplitScreen } = entry();
     const clicked = vi.spyOn(fixture.componentInstance, 'onClick');
 
-    const notPrevented = fireEvent.keyDown(view.getByRole('button', { name: markAsReadName }), { key: 'Enter', [modifier]: true });
+    const notPrevented = fireEvent.keyDown(view.getByRole('button', { name: markAsReadName }), { key });
 
-    expect(markAsRead).not.toHaveBeenCalled();
-    expect(clicked).not.toHaveBeenCalled();
-    expect(openSplitScreen).not.toHaveBeenCalled();
     expect(notPrevented).toBe(true);
+    expect(clicked).not.toHaveBeenCalled();
+    expect(markAsRead).not.toHaveBeenCalled();
+    expect(openSplitScreen).not.toHaveBeenCalled();
+  });
+
+  it('keeps a double click on the mark-as-read button from opening the full view', () => {
+    const { fixture, view } = entry();
+    const fullView = vi.spyOn(fixture.componentInstance, 'showFullView').mockReturnValue(undefined);
+
+    fireEvent.dblClick(view.getByRole('button', { name: markAsReadName }));
+
+    expect(fullView).not.toHaveBeenCalled();
   });
 
   it.each(['Enter', ' '])('opens the selected work-package details on %s without marking records read', async (key) => {
