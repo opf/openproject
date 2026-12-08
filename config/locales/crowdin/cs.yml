@@ -611,6 +611,7 @@ cs:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: je povinné. Nelze odstranit.
         cant_link_a_work_package_with_a_descendant: Pracovní balíček nemůže být propojen s jedním z jeho podúkolů.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Tento vztah by vytvořil kruhovou závislost.
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: neshoduje se s %{attribute}.
@@ -4402,6 +4403,7 @@ cs:
         totals_removed_from_childless_work_packages: Work and progress totals automatically removed for non-parent work packages with <a href="%{href}" target="_blank">version update</a>. This is a maintenance task and can be safely ignored.
       total_percent_complete_mode_changed_to_simple_average: Pracovní hodnoty podřízených pracovních balíčků jsou ignorovány.
       total_percent_complete_mode_changed_to_work_weighted_average: Podřízené pracovní balíčky bez položky Práce jsou ignorovány.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: prostřednictvím změn souvisejícího pracovního balíčku
       work_package_children_changed_times: podle změn na potomka %{link}
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -4440,6 +4442,7 @@ cs:
       system_update: 'Aktualizace systémem OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: Výpočet % úplných celků nyní na základě jednoduchého průměru pouze % úplných hodnot.
       total_percent_complete_mode_changed_to_work_weighted_average: Výpočet % úplných celků nyní vážený Prací.
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 'Aktualizován duplikát pracovního balíčku:'
       work_package_parent_deleted: Parent removed
@@ -4633,6 +4636,7 @@ cs:
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(deleted option)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organizace
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).
