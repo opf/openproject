@@ -109,6 +109,22 @@ RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request d
       expect(dialog).to have_select("Default status", selected: "In progress")
     end
 
+    it "pairs its label with the icon that marks it in the transitions" do
+      select = dialog.find_field("Default status")
+      label = dialog.find("label[for='#{select[:id]}']")
+
+      expect(label).to have_css("svg.octicon-home[aria-hidden='true']")
+    end
+
+    it "explains it in a plain caption" do
+      caption_id = dialog.find_field("Default status")["aria-describedby"].split.find { it.start_with?("caption-") }
+
+      caption = dialog.find(:id, caption_id)
+
+      expect(caption).to have_text("New work packages start in this status. It is always part of the workflow.",
+                                   exact: true, normalize_ws: true)
+    end
+
     context "with statuses ordered differently than they were created" do
       before { in_progress.move_to_top }
 

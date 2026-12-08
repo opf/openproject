@@ -87,7 +87,8 @@ module WorkPackageTypes
 
       def default_status_select(name_form)
         name_form.select_list(name: :default_status_id,
-                              label: reference_translate("form.default_status.label"),
+                              label: default_status_label,
+                              label_arguments: { class: "d-inline-flex flex-items-center gap-1" },
                               caption: reference_translate("form.default_status.caption"),
                               required: true,
                               include_blank: false) do |list|
@@ -95,6 +96,17 @@ module WorkPackageTypes
             list.option(label: status.name, value: status.id, selected: status == model.effective_default_status)
           end
         end
+      end
+
+      # The icon marks the default status in the transitions matrix, so pairing it with the
+      # field's name teaches what it means.
+      def default_status_label
+        helpers.safe_join(
+          [
+            reference_translate("form.default_status.label"),
+            helpers.render(Primer::Beta::Octicon.new(icon: Workflow::DEFAULT_STATUS_ICON, aria: { hidden: true }))
+          ]
+        )
       end
 
       def copy_sources
