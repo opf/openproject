@@ -34,7 +34,7 @@ module Import
     def enable_backlogs(project)
       return if project.module_enabled?(:backlogs)
 
-      project.enabled_modules.create!(name: "backlogs") unless project.module_enabled?(:backlogs)
+      project.enabled_modules.create!(name: "backlogs")
       Rails.logger.info "Enabled backlogs for project #{project.identifier}"
     end
 
