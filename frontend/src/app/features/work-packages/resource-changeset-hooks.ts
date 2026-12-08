@@ -27,7 +27,7 @@
 
 import { EnvironmentProviders, inject, provideEnvironmentInitializer } from '@angular/core';
 import { HookService } from 'core-app/features/plugins/hook-service';
-import { HalResource } from 'core-app/features/hal/resources/hal-resource';
+import type { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { WorkPackageChangeset } from 'core-app/features/work-packages/components/wp-edit/work-package-changeset';
 import { TimeEntryChangeset } from 'core-app/features/work-packages/helpers/time-entries/time-entry-changeset';
 
