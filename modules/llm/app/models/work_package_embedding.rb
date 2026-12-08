@@ -53,7 +53,9 @@ class WorkPackageEmbedding < ApplicationRecord
   # hnsw.iterative_scan setting would keep scanning (up to hnsw.max_scan_tuples)
   # whenever fewer than :limit embeddings are within the threshold. Postgres 17+ skips the
   # outer sort that restores the order relaxed_order gives up unless it sorts by distance + 0.
-  # https://github.com/pgvector/pgvector#iterative-index-scans
+  # (see: https://github.com/pgvector/pgvector#iterative-index-scans)
+  # Additionally, moving the distance threshold outside the CTE helps the query planner.
+  # (see: https://github.com/pgvector/pgvector/issues/1032)
   def self.work_package_ids_within_search_distance_sql(vector_literal, semantic_index_id:, work_packages:,
                                                        limit: SEARCH_LIMIT)
     nearest = where(semantic_index_id:, work_package_id: work_packages.select(:id))
