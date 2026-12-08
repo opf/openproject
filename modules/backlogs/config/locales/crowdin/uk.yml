@@ -16,7 +16,7 @@
 #GNU General Public License for more details.
 #You should have received a copy of the GNU General Public License
 #along with this program; if not, write to the Free Software
-#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
 #See COPYRIGHT and LICENSE files for more details.
 #++
 ---
@@ -26,6 +26,7 @@ uk:
       project:
         allow_multiple_active_sprints: Дозволити кілька активних спринтів
         backlog_excluded_types: Виключені типи пакетів робіт
+        estimation_unit: Одиниця
         sprint_sharing: Спільний доступ до спринту
         statuses_considered_closed: Статуси, що вважаються закритими
       sprint:
@@ -33,6 +34,11 @@ uk:
         finish_date: Дата завершення
         goal: Ціль спринту
         name: Ім’я спринту
+        origin: Джерело
+        origin_host: Хост джерела
+        origin_id: Ідентифікатор у джерелі
+        origin_source: Джерело
+        origin_url: URL джерела
         sharing: Надання доступу
         statuses:
           active: Активний
@@ -52,6 +58,7 @@ uk:
       messages:
         cannot_start_while_receiving_shared_sprints: не можна розпочати, поки проєкт отримує спринти, до яких надано спільний доступ.
         dates_required: Щоб запустити спринт, необхідно вказати дату початку й завершення.
+        finish_date_in_past: не можна розпочати, якщо запланована дата завершення вже минула.
         must_be_in_planning: має бути на етапі планування, перш ніж його можна буде почати.
         only_one_active_sprint_allowed: дозволяється лише один активний спринт для кожного проєкту.
       models:
@@ -72,7 +79,7 @@ uk:
             base:
               format: "%{message}"
               unfinished_work_packages:
-                one: У цьому спринті не завершено один пакет робіт.
+                one: У цьому спринті не завершено %{count} пакет робіт.
                 few: У цьому спринті не завершено %{count} пакети робіт.
                 many: У цьому спринті не завершено %{count} пакетів робіт.
                 other: У цьому спринті не завершено %{count} пакета робіт.
@@ -141,10 +148,11 @@ uk:
     bucket_destroy_modal_component:
       details: Сегмент беклогу «%{name}» буде видалено, а всі пакети робіт — переміщено у вхідні завдання беклогу. Пакети робіт не видаляться.
       title: Видалити сегмент беклогу?
-    burndown_chart:
-      show:
-        blankslate_description: Визначте дату початку й завершення спринту, щоб згенерувати діаграму згорання завдань.
-        blankslate_title: Немає даних про згорання завдань
+    created_resolved_chart:
+      series:
+        created: Створено
+        resolved: Вирішено
+    estimation_unit: Одиниці
     excluded_work_package_types_caption: 'Виберіть, які типи пакетів робіт слід приховати в беклогу. Елементи вибраних типів не відображатимуться в беклогу автоматично, що дає змогу зосередитися на завданнях своєї команди. Наприклад, ви можете приховати такі типи, як епіки чи віхи, якими керують на вищому рівні, щоб переглядати лише ті завдання, з якими можна працювати.
 
       '
@@ -167,7 +175,7 @@ uk:
       drop_zone_label: Щоб додати елемент, перетягніть його сюди
       label_actions: Дії з вхідними
       show_more:
-        one: Показати ще 1 елемент
+        one: Показати ще %{count} елемент
         few: Показати ще %{count} елементи
         many: Показати ще %{count} елементів
         other: Показати ще %{count} елемента
@@ -194,8 +202,13 @@ uk:
     rebuild: Перебудувати
     rebuild_positions: Перебудувати позиції
     remaining_hours: Залишок роботи
+    selected_work_packages_component:
+      label:
+        one: Вибрано %{count} пакет робіт
+        few: Вибрано %{count} пакети робіт
+        many: Вибрано %{count} пакетів робіт
+        other: Вибрано %{count} пакета робіт
     sharing: Спільний доступ до спринту
-    show_burndown_chart: Діаграма згорання завдань
     sprint_component:
       action_menu:
         add_existing_work_package: Додати наявний пакет робіт
@@ -208,6 +221,7 @@ uk:
       label_complete_sprint: Завершити спринт
       label_start_sprint: Почати спринт
       start_sprint_disabled_reason_active_sprint: Інший спринт уже розпочато.
+      start_sprint_disabled_reason_finish_date_in_past: Запланована дата завершення вже минула. Спочатку виправте дати спринту.
       start_sprint_disabled_reason_missing_dates: Щоб запустити спринт, необхідно вказати дату початку й завершення.
       start_sprint_disabled_reason_receiving_shared_sprints: Власні спринти цього проєкту не можна розпочати, поки він отримує спринти, до яких надано спільний доступ.
       start_sprint_disabled_reason_shared_sprint: Це спринт з іншого проєкту, який не підтримує використання кількох активних спринтів.
@@ -218,10 +232,222 @@ uk:
       shared_sprint_info_banner: Це спільний спринт. Внесені зміни відображатимуться в усіх проєктах, які його використовують.
       shared_sprint_warning_banner: Це спільний спринт. У вас немає необхідних прав для його редагування.
     sprint_reports:
+      header_infoline_component:
+        planned_html: 'Заплановано: %{range}'
+        started_at: 'Час початку:'
+      navigation_component:
+        next: Наступний
+        previous: Попереднє
       page_header_component:
         breadcrumb: Звіт
         title: Звіт про %{sprint}
+      report_unavailable_blankslate_component:
+        missing_dates:
+          description: Щоб побачити звіт, потрібно вказати дати початку й завершення спринту.
+          heading: Не вказано дати спринту
+        planned_dates_in_past:
+          description: Спринт запланували, але так і не провели. Щоб переглянути звіт про спринт, перенесіть заплановані дати початку й завершення на майбутнє.
+          heading: Заплановані дати спринту вже минули
+      widgets:
+        burndown_chart:
+          blankslate:
+            no_estimated_hours:
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              heading: Немає робіт для відображення
+            no_story_points:
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              heading: Немає робіт для відображення
+            not_started:
+              description: Діаграма залишку робіт з’явиться тут після початку спринту.
+              heading: Немає робіт для відображення
+            not_started_without_estimated_hours:
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
+              heading: No work to display
+            not_started_without_story_points:
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
+              heading: No work to display
+            too_long:
+              description: 'Тривалість спринту перевищила максимальний період, який охоплює діаграма залишку робіт: 1 рік.'
+              heading: Діаграма недоступна
+          series:
+            guideline: Орієнтир
+            projection:
+              story_points: Залишок сторі-поінтів (прогноз)
+              time: Залишок часу за оцінкою (прогноз)
+            remaining:
+              story_points: Залишок сторі-поінтів
+              time: Залишок часу за оцінкою
+          title: Діаграма згоряння робіт
+        burnup_chart:
+          blankslate:
+            no_estimated_hours:
+              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              heading: Немає робіт для відображення
+            no_story_points:
+              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              heading: Немає робіт для відображення
+            not_started:
+              description: Діаграма виконаного й загального обсягу робіт з’явиться тут після початку спринту.
+              heading: Немає робіт для відображення
+            not_started_without_estimated_hours:
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
+              heading: No work to display
+            not_started_without_story_points:
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
+              heading: No work to display
+            too_long:
+              description: Діаграма виконаного й загального обсягу робіт охоплює період до 1 року, а цей спринт тривав довше.
+              heading: Діаграма недоступна
+          series:
+            completed: Виконані роботи
+            guideline: Орієнтир
+            projection: Загальний обсяг робіт (прогноз)
+            scope: Загальний обсяг робіт
+          title: Діаграма виконаного й загального обсягу робіт
+        created_resolved_chart:
+          blankslate:
+            no_work:
+              description: Діаграма створених і закритих пакетів робіт з’явиться тут, щойно в межах спринту буде створено або закрито пакет робіт.
+              heading: Немає робіт для відображення
+            too_long:
+              description: Діаграма створених і закритих пакетів робіт охоплює період до 1 року, а цей спринт тривав довше.
+              heading: Діаграма недоступна
+          title: Порівняння створених і вирішених пакетів робіт
+        epic_progress:
+          blankslate:
+            no_epics:
+              description: Діаграма прогресу епіків з’явиться тут, щойно у спринті будуть пакети робіт, пов’язані з епіком.
+              heading: Немає епіків для відображення
+          card:
+            progress:
+              story_points:
+                one: "%{resolved} / %{count} сторі-поінт"
+                few: "%{resolved} / %{count} сторі-поінти"
+                many: "%{resolved} / %{count} сторі-поінтів"
+                other: "%{resolved} / %{count} сторі-поінта"
+              time: "%{resolved} / %{count}"
+              work_packages:
+                one: "%{resolved} / %{count} пакет робіт"
+                few: "%{resolved} / %{count} пакети робіт"
+                many: "%{resolved} / %{count} пакетів робіт"
+                other: "%{resolved} / %{count} пакета робіт"
+            progress_label:
+              story_points:
+                one: "%{epic}: виконано робіт на %{resolved} із %{count} сторі-поінта"
+                few: "%{epic}: виконано робіт на %{resolved} із %{count} сторі-поінтів"
+                many: "%{epic}: виконано робіт на %{resolved} із %{count} сторі-поінтів"
+                other: "%{epic}: виконано робіт на %{resolved} із %{count} сторі-поінта"
+              time: "%{epic}: виконано %{resolved} із %{count}"
+              work_packages:
+                one: "%{epic}: виконано %{resolved} із %{count} пакета робіт"
+                few: "%{epic}: виконано %{resolved} із %{count} пакетів робіт"
+                many: "%{epic}: виконано %{resolved} із %{count} пакетів робіт"
+                other: "%{epic}: виконано %{resolved} із %{count} пакета робіт"
+            work_package_completed: "(%{percentage})"
+          title: Прогрес епіків
+        velocity_chart:
+          average:
+            one: 'Середнє за попередній спринт:'
+            few: 'Середнє за попередні %{count} спринти:'
+            many: 'Середнє за попередні %{count} спринтів:'
+            other: 'Середнє за попередні %{count} спринту:'
+          average_legend: Середнє
+          committed: Заплановано
+          completed: Завершений
+          story_points: "%{value} SP"
+          summary:
+            story_points:
+              one: Стовпчикова діаграма порівнює запланований і виконаний обсяг робіт у сторі-поінтах за останній спринт.
+              few: Стовпчикова діаграма порівнює запланований і виконаний обсяг робіт у сторі-поінтах за останні %{count} спринти.
+              many: Стовпчикова діаграма порівнює запланований і виконаний обсяг робіт у сторі-поінтах за останні %{count} спринтів.
+              other: Стовпчикова діаграма порівнює запланований і виконаний обсяг робіт у сторі-поінтах за останні %{count} спринту.
+            time:
+              one: Стовпчикова діаграма порівнює оцінки часу виконання запланованих і виконаних робіт за останній спринт.
+              few: Стовпчикова діаграма порівнює оцінки часу виконання запланованих і виконаних робіт за останні %{count} спринти.
+              many: Стовпчикова діаграма порівнює оцінки часу виконання запланованих і виконаних робіт за останні %{count} спринтів.
+              other: Стовпчикова діаграма порівнює оцінки часу виконання запланованих і виконаних робіт за останні %{count} спринту.
+          summary_average: 'Середня швидкість команди: %{average}.'
+          title: Діаграма швидкості команди
+          velocity: "%{sprint}:"
+          y_axis_title:
+            story_points: Сторі-поінти
+            time: Приблизний час
+        work_package_graph:
+          blankslate:
+            no_work:
+              description: Діаграма пакетів робіт з’явиться тут, щойно до спринту буде додано пакет робіт.
+              heading: Немає робіт для відображення
+          summary:
+            completed: 'Стовпчикова діаграма показує розподіл пакетів робіт за статусами на момент завершення спринту: %{description}.'
+            current: 'Стовпчикова діаграма показує поточний розподіл пакетів робіт у спринті за статусами: %{description}.'
+          title: Графік пакетів робіт
+        work_package_overview:
+          blocks:
+            changed_after_start:
+              change_html: "+%{added} %{divider} -%{removed}"
+              heading: Зміна обсягу
+              story_points_change_html: "+%{added} %{divider} -%{removed} балів історії"
+            completed:
+              heading: Завершено
+            initially_planned:
+              heading: Спочатку заплановано
+            unfinished:
+              heading: Незавершено
+          breakdown_block:
+            blocks:
+              show_all: Переглянути всі
+              show_all_label: 'Переглянути все: %{heading}'
+          closed_work_packages: Закриті пакети робіт
+          completed_estimated_time: Оцінений час виконаних пакетів робіт
+          completed_story_points: Бали історій виконаних пакетів робіт
+          progress_summary:
+            story_points:
+              one: "%{percentage} (%{resolved} із %{count} сторі-поінта)"
+              few: "%{percentage} (%{resolved} із %{count} сторі-поінтів)"
+              many: "%{percentage} (%{resolved} із %{count} сторі-поінтів)"
+              other: "%{percentage} (%{resolved} із %{count} сторі-поінта)"
+            time: "%{percentage} (%{resolved} із %{count})"
+            work_packages:
+              one: "%{percentage} (%{resolved} із %{count} пакета робіт)"
+              few: "%{percentage} (%{resolved} із %{count} пакетів робіт)"
+              many: "%{percentage} (%{resolved} із %{count} пакетів робіт)"
+              other: "%{percentage} (%{resolved} із %{count} пакета робіт)"
+          title: Пакети робіт у спринті
+        work_package_table:
+          added:
+            blankslate:
+              empty:
+                description: Work packages that were added after the sprint starts will appear here.
+              not_started:
+                description: Додані пакети робіт з’являться тут після початку спринту.
+            title: Збільшення обсягу робіт після початку спринту
+          blankslate:
+            heading: Немає пакетів робіт
+          completed:
+            blankslate:
+              empty:
+                description: Тут з’являться пакети робіт, виконані під час спринту.
+              not_started:
+                description: Виконані пакети робіт з’являться тут після початку спринту.
+            title: Виконані роботи
+          removed:
+            blankslate:
+              empty:
+                description: Work packages that were removed after the sprint starts will appear here.
+              not_started:
+                description: Вилучені пакети робіт з’являться тут після початку спринту.
+            title: Зменшення обсягу робіт після початку спринту
+          unfinished:
+            blankslate:
+              empty:
+                description: Усі пакети робіт у цьому спринті виконано.
+                heading: Чудово, усе виконано!
+              not_started:
+                description: Невиконані пакети робіт з’являться тут після початку спринту.
+            title: Невиконані роботи
     sprints:
+      date_cell_component:
+        planned: "(заплановано)"
       row_component:
         action_menu:
           edit_sprint: Змінити спринт
@@ -252,32 +478,53 @@ uk:
       header_backlogs: Модуль невиконаних завдань
     work_package_card_menu_component:
       action_menu:
-        copy_url_to_clipboard: Скопіювати URL-адресу в буфер обміну
         copy_work_package_id: Скопіювати ідентифікатор пакета робіт
         move_menu: Перемістити в позицію
         move_to_backlog_bucket: Перемістити в сегмент беклогу
         move_to_inbox: Перемістити у вхідні беклогу
         move_to_sprint: Перемістити в спринт
+        no_batch_actions: Для вибраних пакетів робіт немає доступних дій.
+        stale_selection: Вибір змінився. Оновіть його, перш ніж переміщувати пакети робіт.
     work_package_is_closed: Робочий пакет виконується, коли
     work_packages:
       add_existing_dialog:
         invalid_target: Ціль, яку ви намагаєтеся додати, недійсна.
         target_not_found: Спринт або беклог, у який ви намагаєтеся додати елемент, не знайдено.
+      batch_update_service:
+        mixed_projects: Усі пакети робіт партії повинні належати до одного й того самого проєкту.
+        stale_batch: Під час підготовки до переміщення змінився принаймні один пакет робіт. Перевірте поточні позиції та спробуйте ще раз.
+        stale_predecessor: Пакет робіт, який слід вставити після цього, було переміщено в інше місце. Перевірте поточні позиції та спробуйте ще раз.
+        unavailable_target: Список призначення більше недоступний. Перезавантажте сторінку та спробуйте ще раз.
+        unexpected_failure: Пакети робіт вдалося перемістити. Спробуйте ще раз.
       move:
         moved_announcement: "%{label}: переміщено в список «%{list}» на позицію %{position} з %{total}"
+      move_collection:
+        invalid_ids: Список пакетів робіт для переміщення є неприпустимим.
+        member_failed: "%{work_package}: %{reason}"
+        moved_announcement:
+          one: "%{count} пакет робіт переміщено до списку «%{list}», позиція %{first} із %{total}"
+          few: "%{count} пакети робіт переміщено до списку «%{list}», позиції з %{first} по %{last} із %{total}"
+          many: "%{count} пакетів робіт переміщено до списку «%{list}», позиції з %{first} по %{last} із %{total}"
+          other: "%{count} пакета робіт переміщено до списку «%{list}», позиції з %{first} по %{last} із %{total}"
+        too_many_work_packages: Максимальна кількість пакетів робіт для одночасного переміщення — %{max}.
+        work_packages_not_found: У цьому проєкті не вдалося знайти принаймні один пакет робіт.
+      move_to_bucket_dialog:
+        no_available_destinations: Немає доступних сегментів беклогу, до яких можна перемістити ці пакети робіт.
+      move_to_sprint_dialog:
+        no_available_destinations: Немає доступних спринтів для переміщення цих пакетів робіт.
       update_service:
         invalid_target_type: 'list_type має бути одним із таких значень: backlog_bucket із list_id, sprint із list_id або inbox без list_id.'
         missing_target: Має бути вказано list_type або list_id.
-  burndown:
-    story_points: Сторі-поінти
-    story_points_ideal: Сторі-поінти (ідеально)
   ee:
     features:
       multiple_active_sprints: Кілька активних спринтів
+      sprint_report_pro_widgets: Повний звіт про спринт
       sprint_sharing: Спільний доступ до спринту
     upsell:
       multiple_active_sprints:
         description: Запускайте паралельно кілька спринтів для різних команд, що працюють над вашим проєктом, для більшого контролю й гнучкості.
+      sprint_report_pro_widgets:
+        description: Додавайте більше діаграм, налаштовуйте звіт і переглядайте докладні дані про планування роботи команди.
       sprint_sharing:
         description: Надавайте доступ до спринтів кільком проєктам, щоб узгоджувати й координувати роботу команд у конфігураціях Масштабованої гнучкої розробки (SAFe).
   label_all_sprints: Усі спринти
@@ -300,15 +547,19 @@ uk:
   notice_unsuccessful_finish_with_reason: 'Спринт не вдалося завершити: %{reason}'
   notice_unsuccessful_start: Спринт не вдалося розпочати.
   notice_unsuccessful_start_with_reason: 'Спринт не вдалося розпочати: %{reason}'
-  notice_work_package_invisible_after_move: 'Пакет робіт було переміщено в беклог (%{backlog}), але він там не відображається, оскільки його тип або статус виключено з беклогу.
+  notice_work_package_invisible_after_move:
+    one: 'Пакет робіт було переміщено в беклог (%{backlog}), але він там не відображається, оскільки його тип або статус виключено з беклогу.
 
-    '
+      '
+    few: "%{count} пакети робіт було переміщено в беклог (%{backlog}), але він там не відображається, оскільки його тип або статус виключено з беклогу.\n"
+    many: "%{count} пакетів робіт було переміщено в беклог (%{backlog}), але він там не відображається, оскільки його тип або статус виключено з беклогу.\n"
+    other: "%{count} пакета робіт було переміщено в беклог (%{backlog}), але він там не відображається, оскільки його тип або статус виключено з беклогу.\n"
   permission_create_sprints: Створення спринтів
-  permission_manage_sprint_items: Керування елементами спринтів
-  permission_select_backlog_types_and_statuses: Вибір типів і статусів беклогу
-  permission_select_backlog_types_and_statuses_explanation: 'Дозволяє вибрати типи пакетів робіт, які слід приховати в беклогу. Також дає змогу визначити статуси, які відповідають закритому або завершеному стану в робочому процесі проєкту.
+  permission_manage_backlogs_configuration: Керувати налаштуваннями беклогу
+  permission_manage_backlogs_configuration_explanation: 'Дозволяє налаштовувати модуль беклогу: вибирати, які типи пакетів робіт приховувати в беклозі, визначати, які статуси відповідають закритому або завершеному стану в робочому процесі проєкту, і вибирати одиницю вимірювання швидкості команди.
 
     '
+  permission_manage_sprint_items: Керування елементами спринтів
   permission_share_sprint: Надання доступу до спринтів
   permission_start_complete_sprint: Початок/завершення спринтів
   permission_view_sprints: Перегляд спринтів
@@ -321,6 +572,18 @@ uk:
       backlog_buckets: Сегменти беклогу
       sprints: Спринти
     settings:
+      backlog_estimation_unit:
+        estimation_unit: Одиниця
+        options:
+          none:
+            caption: Стандартною одиницею вимірювання на діаграмах буде кількість пакетів робіт. Деякі діаграми у звіті про спринт не відображатимуться.
+            label: Немає
+          story_points:
+            caption: На картках і діаграмах відображатимуться сторі-поінти.
+            label: Сторі-поінти
+          time:
+            caption: The cards and charts will display estimated time.
+            label: Estimated time
       backlog_sharing:
         options:
           no_sharing:
@@ -341,6 +604,9 @@ uk:
             label: Підпроєкти
         sprint_sharing: Надання доступу до спринтів
       backlogs:
+        estimation_unit_form_component:
+          description: Виберіть стандартну одиницю вимірювання трудомісткості, швидкості й спроможності команди, яка відповідає її гнучкому робочому процесу. Ці показники відображатимуться в беклозі та звітах про спринти.
+          heading: Стандартна одиниця вимірювання швидкості, трудомісткості й спроможності команди
         multiple_active_sprints:
           description: За замовчуванням у кожному проєкті може бути активний лише один спринт. Це можна змінити, щоб у цьому проєкті одночасно могли бути активними кілька спринтів.
           heading: Кількість активних спринтів

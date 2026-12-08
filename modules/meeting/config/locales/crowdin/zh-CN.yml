@@ -24,6 +24,7 @@ zh-CN:
   activerecord:
     attributes:
       meeting:
+        agenda_sorting_mode: 排序模式
         duration: 时长
         end_time: 结束时间
         location: 地点
@@ -87,14 +88,18 @@ zh-CN:
         invalid_time_format: 不是有效时间。所需格式：HH:MM
       models:
         meeting_agenda_item:
+          meeting_closed: 会议已关闭。无法再移动其议程条目。
+          meeting_is_template: 模板议程条目无法移动到下次会议。
+          not_in_recurring_series: 该议程条目不属于定期会议。
           section_not_belong_to_meeting: 该部分不属于同一个会议。
           user_invalid: 不是有效的参与者。
+          vote_based_sorting_required: 投票需要基于投票的议程排序。
         meeting_participant:
           user_invalid: 不是有效的参与者。
         recurring_meeting:
           must_cover_existing_meetings:
             format: "%{message}"
-            one: 该系列会议中有一次公开会议未列入新时间表。请调整时间表，将会议包含在内。
+            one: 系列中有 %{count} 个未关闭的会议未涵盖在新日程中。请调整日程以包含所有现有会议。
             other: "%{count} 个公开会议未列入新时间表。请调整时间表，将会议包含在内。"
         recurring_meeting_interim_response:
           not_an_occurrence: 不是此定期会议的有效事件时间
@@ -143,6 +148,10 @@ zh-CN:
     meeting_agenda_opened: 会议议程已开启
     meeting_minutes: 会议记录已编辑
     meeting_minutes_created: 会议记录已建立
+  journals:
+    cause_descriptions:
+      system_update:
+        meeting_journal_sync: 会议历史记录已自动与会议的当前状态同步。从现在起，议程分区和结果将成为历史记录的一部分。
   label_add_work_package_to_meeting_dialog_button: 添加到会议
   label_add_work_package_to_meeting_dialog_title: 选择会议
   label_add_work_package_to_meeting_section_label: 节
@@ -151,6 +160,8 @@ zh-CN:
   label_agenda_backlog_clear_title: 清除议程待办事项？
   label_agenda_item_actions: 议程项目行动
   label_agenda_item_add: 添加议程项
+  label_agenda_item_add_above: 在上方添加条目
+  label_agenda_item_add_below: 在下方添加条目
   label_agenda_item_add_notes: 添加备注
   label_agenda_item_add_outcome: 添加成果
   label_agenda_item_convert_to_work_package: 转换为工作包
@@ -158,6 +169,7 @@ zh-CN:
   label_agenda_item_duplicate: 复制
   label_agenda_item_duplicate_in_next: 在下次会议中重复
   label_agenda_item_duplicate_in_next_title: 是否在下次会议中重复？
+  label_agenda_item_include_outcomes: 包含结果
   label_agenda_item_move: 移动
   label_agenda_item_move_down: 向下移动
   label_agenda_item_move_to_backlog: 移至待办事项
@@ -298,6 +310,25 @@ zh-CN:
   label_view_meeting_series: 查看会议系列
   label_write_outcome: 编写成果
   meeting:
+    agenda_sorting:
+      change: 更改排序模式
+      current_mode: 当前处于 %{mode} 模式。
+      invalid_reaction: 议程条目仅允许赞成票和反对票。
+      manual: 手动
+      manual_description: 您可以通过上下拖放议程条目的方式，按任意顺序手动排列议程条目。
+      manual_order_disabled: 议程条目按票数排序。切换到手动排序以重新对其进行排序。
+      remove_thumbs_down: 移除反对票
+      remove_thumbs_up: 移除赞成票
+      sidebar_title: 议程排序
+      sorted_by_votes: 议程按票数排序。
+      thumbs_down: 反对票
+      thumbs_up: 赞成票
+      title: 排序模式
+      vote_based: 基于投票
+      vote_based_description: '参与者可以为议程条目投赞成票或反对票。每个分区内票数最多的条目会置顶显示。各分区仍采用手动排序。
+
+        '
+      votes: 票数：%{count}
     attachments:
       onetime_template: 今后所有使用此模板的会议都将包含这些随附文件。
       series_template: 今后此系列中的所有会议都将包含这些随附文件。
@@ -305,6 +336,9 @@ zh-CN:
     blankslate:
       desc: 您可以创建新会议或更改筛选条件
       title: 没有可显示的会议
+    cancel:
+      reason_caption: 启用通知后，此内容将包含在发送给参与者的取消电子邮件中。
+      reason_label: 取消原因
     copied: '从会议 #%{id} 复制'
     copy:
       agenda: 复制议程
@@ -348,6 +382,7 @@ zh-CN:
         header: 已取消：会议 '%{title}'
         header_occurrence: 已取消：会议事件 '%{title}'
         header_series: 已取消：会议系列 '%{title}'
+        reason: 取消原因
         summary: "'%{title}' 已被 %{actor} 取消，或者您的参与者身份已被移除"
         summary_occurrence: "'%{title}' 的事件已被 %{actor} 取消，或者您的参与者身份已被移除"
         summary_series: 会议系列 '%{title}' 已被 %{actor} 取消，或者您的参与者身份已被移除
@@ -472,6 +507,7 @@ zh-CN:
       no_items: 无议程条目
       no_items_flash: 没有要演示的议程条目。
       previous: 上一页
+      slide_progress: 幻灯片 %{current}/%{total}
       title: 演示模式
       total_items: "%{current}/%{total}"
     types:
@@ -553,7 +589,7 @@ zh-CN:
     day_of_month_skipping_info: 将跳过天数少于 %{monthly_day} 天的月份
     delete_dialog:
       confirmation_message_html:
-        one: '删除 <strong>%{title}</strong> 也会删除此系列中的一次事件。此操作不可逆转。请谨慎操作。
+        one: 'Deleting <strong>%{title}</strong> will also delete %{count} occurrence in this series. This action is not reversible. Please proceed with caution.
 
           '
         other: '删除 <strong>%{title}</strong> 将删除此系列中的全部 %{count} 个事件。此操作不可逆转。请谨慎操作。
@@ -619,7 +655,7 @@ zh-CN:
       error_no_next: 此会议没有下一个发生时间。
       error_template_draft: 会议系列模板仍处于草稿模式。
       first_already_exists: 此会议系列的第一次发生已经被实例化。
-      first_created: '第一次会议已成功从模板创建。所有未来的会议将会在上一次发生的时间自动创建。
+      first_created: '已根据模板成功创建首次会议。今后的所有会议都将在上一次会议的时间自动创建。
 
         '
       infoline: 本次会议是定期会议系列的一部分。
@@ -681,9 +717,10 @@ zh-CN:
   text_agenda_item_dialog_skipping_closed_many: "%{count} 个关闭的会议"
   text_agenda_item_dialog_skipping_closed_one: 已于 %{date}关闭会议
   text_agenda_item_dialog_skipping_note: 注：跳过 %{details}。
-  text_agenda_item_duplicate_in_next_meeting: 确定要将此议程条目的副本添加到 %{date} %{time} 的下一个会议吗？结果不会复制。
+  text_agenda_item_duplicate_in_next_meeting: 确定要将此议程条目的副本添加到 %{date} %{time} 的下次会议中吗？
   text_agenda_item_duplicated_in_next_meeting: 在 %{date}的下一个会议中复制的议程条目
   text_agenda_item_move_next_meeting: 此条目将被移至 %{date} %{time} 召开的下一次会议。
+  text_agenda_item_moved_to_backlog: 议程条目已移至积压工作
   text_agenda_item_moved_to_next_meeting: 议程项目移至下次会议，日期 %{date}
   text_agenda_item_no_available_occurrence: 没有即将发生的事件。
   text_agenda_item_no_notes: 未提供备注
@@ -708,7 +745,7 @@ zh-CN:
   text_meeting_draft_banner: 您目前处于草稿模式。即使您更改了会议详细信息或添加/移除了参与者，此会议也不会发送任何日历更新或邀请。
   text_meeting_draft_description: 在草稿模式下准备议程。即使您更改了会议详细信息或添加/移除了参与者，此会议也不会发送任何日历更新或邀请。
   text_meeting_empty_description1: 首先在下方添加议程条目。可以只包含一个标题，您也可以添加更多详细信息，例如持续时间和备注。
-  text_meeting_empty_description2: 您也可以添加引用到现有工作包。当您这样做时，相关的注释将自动可见于工作包的“会议”选项卡。
+  text_meeting_empty_description2: 您也可以添加引用到现有工作包。当您这样做时，相关的注释将自动可见于工作包的“会议”标签页。
   text_meeting_empty_heading: 您的会议为空
   text_meeting_ics_description: 会议链接：%{url}
   text_meeting_ics_meeting_series_description: 会议系列链接：%{url}

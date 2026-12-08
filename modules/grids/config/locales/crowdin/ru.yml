@@ -12,6 +12,8 @@ ru:
       models:
         grids/grid:
           end_before_start: конечное значение должно быть больше начального.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: за пределами сетки.
           overlaps: перекрытие.
     models:
@@ -35,10 +37,10 @@ ru:
         title: Участники
         view_all_members: Просмотреть всех участников
         x_more:
-          one: и еще один участник.
-          few: и еще %{count} участника.
-          many: и еще %{count} участников.
-          other: и еще %{count} участников.
+          one: and %{count} more member.
+          few: and %{count} more members.
+          many: and %{count} more members.
+          other: and %{count} more members.
       news:
         no_results: Ничего нового для отчета.
       not_available: Этот виджет недоступен.

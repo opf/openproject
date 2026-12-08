@@ -1,0 +1,154 @@
+---
+fr:
+  activerecord:
+    attributes:
+      itsm/email_message:
+        direction: Sens
+        from_address: De
+        journal: Journal
+        message_id: ID du message
+        status: Statut
+        subject: Objet
+      itsm/email_thread:
+        recipients: Destinataires
+        requester_email: Adresse e-mail du demandeur
+        requester_name: Nom du demandeur
+        work_package: Lot de travaux
+      itsm/incoming_mailbox:
+        active: Actif
+        aliases: Adresses e-mail connues
+        email: Adresse e-mail
+        mail_server: Serveur IMAP
+        password: Mot de passe
+        project: Projet
+        username: Nom d'utilisateur
+      itsm/mail_server:
+        encryption: Chiffrement
+        host: Nom du serveur
+        incoming_mailboxes: Boîtes aux lettres entrantes
+        name: Nom
+        outgoing_mailboxes: Boîtes aux lettres sortantes
+        port: Port
+        protocol: Protocole
+      itsm/outgoing_mailbox:
+        mail_server: Serveur SMTP
+        password: Mot de passe
+        project: Projet
+        sender_email: Adresse e-mail de l'expéditeur
+        sender_name: Nom de l'expéditeur
+        username: Nom d'utilisateur
+    errors:
+      models:
+        itsm/email_message:
+          delivery_failed: L'e-mail n'a pas pu être envoyé.
+          delivery_rejected: Le serveur SMTP a rejeté l'e-mail.
+          not_delivered: L'e-mail n'a pas été envoyé, car tous les destinataires sont bloqués ou la limite d'e-mails est atteinte.
+          unexpected_error: L'e-mail n'a pas pu être envoyé en raison d'une erreur inattendue.
+        itsm/email_thread:
+          address_not_allowed: L'adresse du serveur SMTP n'est pas autorisée.
+          no_outgoing_mailbox: Le projet n'a pas de boîte aux lettres sortante.
+          too_many_confirmations: Trop de confirmations ont été envoyées récemment à l'origine de la demande.
+          unreachable: Le serveur SMTP est injoignable.
+        itsm/incoming_mailbox:
+          attributes:
+            base:
+              address_not_allowed: Le serveur de messagerie correspond à une adresse bloquée. S'il fonctionne sur un réseau interne, autorisez son IP via la variable d'environnement OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.
+              authentication_failed: 'Le serveur de messagerie a rejeté la connexion : %{server_message}'
+              fetch_in_progress: La boîte aux lettres est déjà en cours de vérification.
+              inactive: La boîte aux lettres est suspendue.
+              processing_failed: Les e-mails n'ont pas pu être traités. Ils restent dans la boîte aux lettres et une nouvelle tentative sera effectuée. Consultez les journaux des processus OpenProject pour obtenir plus de détails.
+              server_error: 'Le serveur de messagerie a renvoyé une erreur : %{server_message}'
+              timeout: Le serveur de messagerie a cessé de répondre.
+              tls_failed: Impossible d'établir une connexion sécurisée avec le serveur de messagerie. Vérifiez son certificat.
+              unreachable: Le serveur de messagerie est injoignable.
+              work_package_not_created: Aucun lot de travaux n'a pu être créé à partir d'un e-mail, par exemple en raison d'un champ personnalisé obligatoire sans valeur par défaut. L'e-mail reste dans la boîte aux lettres et une nouvelle tentative sera effectuée. Consultez les journaux des processus OpenProject pour obtenir plus de détails.
+    models:
+      itsm/email_message:
+        one: Message e-mail
+        other: Messages e-mail
+      itsm/email_thread:
+        one: Fil d'e-mails
+        other: Fils d'e-mails
+      itsm/helpdesk_role:
+        one: Rôle du service d'assistance
+        other: Rôles du service d'assistance
+      itsm/incoming_mailbox:
+        one: Boîte aux lettres entrante
+        other: Boîtes aux lettres entrantes
+      itsm/mail_server:
+        one: Serveur de messagerie
+        other: Serveurs de messagerie
+      itsm/outgoing_mailbox:
+        one: Boîte aux lettres sortante
+        other: Boîtes aux lettres sortantes
+  itsm:
+    admin:
+      description: Active la fonctionnalité permettant de créer des lots de travaux en envoyant des e-mails via un serveur IMAP et d'y répondre via un serveur SMTP.
+      enable_helpdesk: Activer le service d'assistance sur cette instance
+      helpdesk_not_enabled: 'Le service d''assistance n''a pas pu être activé, car son rôle ou son compte utilisateur n''a pas pu être créé : %{reason}'
+      helpdesk_set_by_environment: La fonctionnalité de service d'assistance est définie par une variable d'environnement et ne peut pas être modifiée ici.
+      imap_server_configuration_component:
+        description: Configurez le serveur IMAP pour transformer les e-mails entrants en lots de travaux.
+        edit: Modifier la configuration du serveur IMAP
+        title: Configuration du serveur IMAP
+      mail_servers: Serveurs de messagerie
+      port: Port
+      server_configuration_form:
+        encryption: Chiffrement
+        imap:
+          instruction: 'Configurez le serveur IMAP pour transformer les e-mails entrants en lots de travaux. Notez qu''OpenProject ne dispose d''aucun mécanisme pour empêcher l''usurpation d''e-mails ; veillez à ce que le serveur de messagerie configuré effectue des contrôles SPF, DKIM et DMARC et place en quarantaine les e-mails qui échouent à ces contrôles.
+
+            '
+          title: Configuration du serveur IMAP
+        name: Nom du serveur
+        port: Port du serveur
+        smtp:
+          instruction: Configurez le serveur SMTP pour répondre aux e-mails directement depuis l'activité des lots de travaux.
+          title: Configuration du serveur SMTP
+      smtp_server_configuration_component:
+        description: Configurez le serveur SMTP pour répondre aux e-mails directement depuis l'activité des lots de travaux.
+        edit: Modifier la configuration du serveur SMTP
+        title: Configuration du serveur SMTP
+    helpdesk_mailer:
+      confirmation:
+        greeting: Bonjour %{name},
+        received: nous avons bien reçu votre demande « %{subject} » et l'avons enregistrée sous %{id}.
+        reply: Pour ajouter des informations à votre demande, répondez à cet e-mail.
+    project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
+
+            '
+          incoming_email: Incoming email
+          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+
+            '
+        outgoing_mail_configuration_form_component:
+          outgoing_email: Outgoing email
+          outgoing_email_description: Configure an SMTP server details as outcoming emails.
+          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
+
+            '
+      helpdesk_component:
+        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+
+          '
+        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
+
+          '
+        mailbox_configuration: Mailbox configuration
+      incoming_mail_configuration_component:
+        description: Configure an IMAP mailbox for incoming emails.
+        edit: Edit incoming mail configuration
+        title: Incoming email
+      outgoing_mail_configuration_component:
+        description: Configure an SMTP mailbox for outgoing emails.
+        edit: Edit outgoing mail configuration
+        title: Outgoing email
+  label_email_without_subject: "(sans objet)"
+  label_helpdesk: Service d'assistance
+  label_helpdesk_role: Service d'assistance
+  label_helpdesk_user: Service d'assistance
+  permission_manage_helpdesk: Gérer le service d'assistance
+  project_module_helpdesk: Service d'assistance

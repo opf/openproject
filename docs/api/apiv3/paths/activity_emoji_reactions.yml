@@ -5,7 +5,6 @@ get:
   operationId: list_activity_emoji_reactions
   tags:
     - Activities
-    - EmojiReactions
   description: List all emoji reactions of a single activity.
   parameters:
     - name: id
@@ -49,7 +48,6 @@ patch:
   operationId: toggle_activity_emoji_reaction
   tags:
     - Activities
-    - EmojiReactions
   description: |-
     Toggle an emoji reaction for a given activity. If the user has already reacted with the given emoji,
     the reaction will be removed. Otherwise, a new reaction will be created.

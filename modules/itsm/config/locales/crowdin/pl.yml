@@ -1,0 +1,166 @@
+---
+pl:
+  activerecord:
+    attributes:
+      itsm/email_message:
+        direction: Kierunek
+        from_address: Od
+        journal: Dziennik
+        message_id: Identyfikator wiadomości
+        status: Status
+        subject: Temat
+      itsm/email_thread:
+        recipients: Odbiorcy
+        requester_email: Adres e-mail wnioskodawcy
+        requester_name: Imię i nazwisko wnioskodawcy
+        work_package: Zadanie
+      itsm/incoming_mailbox:
+        active: Aktywny
+        aliases: Znane adresy e-mail
+        email: Adres e-mail
+        mail_server: Serwer IMAP
+        password: Hasło
+        project: Projekt
+        username: Nazwa użytkownika
+      itsm/mail_server:
+        encryption: Szyfrowanie
+        host: Nazwa serwera
+        incoming_mailboxes: Skrzynki poczty przychodzącej
+        name: Nazwa
+        outgoing_mailboxes: Skrzynki poczty wychodzącej
+        port: Port
+        protocol: Protokół
+      itsm/outgoing_mailbox:
+        mail_server: Serwer SMTP
+        password: Hasło
+        project: Projekt
+        sender_email: Adres e-mail nadawcy
+        sender_name: Nazwa nadawcy
+        username: Nazwa użytkownika
+    errors:
+      models:
+        itsm/email_message:
+          delivery_failed: Nie udało się wysłać wiadomości e-mail.
+          delivery_rejected: Serwer SMTP odrzucił wiadomość e-mail.
+          not_delivered: Nie wysłano wiadomości e-mail, ponieważ zablokowano wszystkich odbiorców lub osiągnięto limit wysyłki wiadomości e-mail.
+          unexpected_error: Nie udało się wysłać wiadomości e-mail z powodu nieoczekiwanego błędu.
+        itsm/email_thread:
+          address_not_allowed: Adres serwera SMTP jest niedozwolony.
+          no_outgoing_mailbox: Projekt nie ma skrzynki poczty wychodzącej.
+          too_many_confirmations: Do osoby zgłaszającej wysłano ostatnio zbyt wiele potwierdzeń.
+          unreachable: Nie udało się połączyć z serwerem SMTP.
+        itsm/incoming_mailbox:
+          attributes:
+            base:
+              address_not_allowed: Nazwa serwera pocztowego wskazuje na zablokowany adres IP. Jeśli serwer działa w sieci wewnętrznej, dodaj jego adres IP do listy dozwolonych adresów za pomocą zmiennej środowiskowej OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST.
+              authentication_failed: 'Serwer pocztowy odrzucił próbę logowania: %{server_message}'
+              fetch_in_progress: Trwa już sprawdzanie skrzynki pocztowej.
+              inactive: Obsługa skrzynki pocztowej jest wstrzymana.
+              processing_failed: Nie udało się przetworzyć wiadomości e-mail. Pozostaną w skrzynce pocztowej, a próba ich przetworzenia zostanie ponowiona. Szczegóły znajdziesz w dziennikach pracowników w OpenProject.
+              server_error: 'Serwer pocztowy zwrócił błąd: %{server_message}'
+              timeout: Serwer pocztowy przestał odpowiadać.
+              tls_failed: Nie udało się nawiązać bezpiecznego połączenia z serwerem pocztowym. Sprawdź jego certyfikat.
+              unreachable: Nie udało się połączyć z serwerem pocztowym.
+              work_package_not_created: Nie udało się utworzyć pakietu roboczego na podstawie wiadomości e-mail. Przyczyną może być na przykład brak wartości domyślnej w wymaganym polu niestandardowym. Wiadomość pozostanie w skrzynce pocztowej, a próba jej przetworzenia zostanie ponowiona. Szczegóły znajdziesz w dziennikach pracowników w OpenProject.
+    models:
+      itsm/email_message:
+        one: Wiadomość e-mail
+        few: Wiadomości e-mail
+        many: Wiadomości e-mail
+        other: Wiadomości e-mail
+      itsm/email_thread:
+        one: Wątek e-mail
+        few: Wątki e-mail
+        many: Wątki e-mail
+        other: Wątki e-mail
+      itsm/helpdesk_role:
+        one: Rola pomocy technicznej
+        few: Role pomocy technicznej
+        many: Ról pomocy technicznej
+        other: Roli pomocy technicznej
+      itsm/incoming_mailbox:
+        one: Skrzynka poczty przychodzącej
+        few: Skrzynki poczty przychodzącej
+        many: Skrzynki poczty przychodzącej
+        other: Skrzynki poczty przychodzącej
+      itsm/mail_server:
+        one: Serwer pocztowy
+        few: Serwery pocztowe
+        many: Serwery pocztowe
+        other: Serwery pocztowe
+      itsm/outgoing_mailbox:
+        one: Skrzynka poczty wychodzącej
+        few: Skrzynki poczty wychodzącej
+        many: Skrzynki poczty wychodzącej
+        other: Skrzynki poczty wychodzącej
+  itsm:
+    admin:
+      description: Umożliwia tworzenie pakietów roboczych z wiadomości e-mail odbieranych przez serwer IMAP oraz odpowiadanie na te wiadomości za pośrednictwem serwera SMTP.
+      enable_helpdesk: Włącz pomoc techniczną w tej instancji
+      helpdesk_not_enabled: 'Nie udało się włączyć pomocy technicznej, ponieważ nie można było utworzyć jej roli lub konta użytkownika: %{reason}'
+      helpdesk_set_by_environment: Ustawienie funkcji pomocy technicznej jest określone przez zmienną środowiskową i nie można go tutaj zmienić.
+      imap_server_configuration_component:
+        description: Skonfiguruj serwer IMAP, aby tworzyć pakiety robocze z przychodzących wiadomości e-mail.
+        edit: Edytuj konfigurację serwera IMAP
+        title: Konfiguracja serwera IMAP
+      mail_servers: Serwery pocztowe
+      port: Port
+      server_configuration_form:
+        encryption: Szyfrowanie
+        imap:
+          instruction: 'Skonfiguruj serwer IMAP, aby tworzyć pakiety robocze z przychodzących wiadomości e-mail. OpenProject nie ma mechanizmu zapobiegającego fałszowaniu nadawcy wiadomości e-mail. Upewnij się, że skonfigurowany serwer pocztowy przeprowadza kontrole SPF, DKIM i DMARC oraz umieszcza w kwarantannie wiadomości e-mail, które nie przejdą tych kontroli.
+
+            '
+          title: Konfiguracja serwera IMAP
+        name: Nazwa serwera
+        port: Port serwera
+        smtp:
+          instruction: Skonfiguruj serwer SMTP, aby odpowiadać na wiadomości e-mail bezpośrednio z widoku aktywności pakietów roboczych.
+          title: Konfiguracja serwera SMTP
+      smtp_server_configuration_component:
+        description: Skonfiguruj serwer SMTP, aby odpowiadać na wiadomości e-mail bezpośrednio z widoku aktywności pakietów roboczych.
+        edit: Edytuj konfigurację serwera SMTP
+        title: Konfiguracja serwera SMTP
+    helpdesk_mailer:
+      confirmation:
+        greeting: Dzień dobry, %{name},
+        received: otrzymaliśmy Twoje zgłoszenie „%{subject}” i zarejestrowaliśmy je pod numerem %{id}.
+        reply: Aby dodać informacje do zgłoszenia, odpowiedz na tę wiadomość e-mail.
+    project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
+
+            '
+          incoming_email: Incoming email
+          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+
+            '
+        outgoing_mail_configuration_form_component:
+          outgoing_email: Outgoing email
+          outgoing_email_description: Configure an SMTP server details as outcoming emails.
+          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
+
+            '
+      helpdesk_component:
+        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+
+          '
+        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
+
+          '
+        mailbox_configuration: Mailbox configuration
+      incoming_mail_configuration_component:
+        description: Configure an IMAP mailbox for incoming emails.
+        edit: Edit incoming mail configuration
+        title: Incoming email
+      outgoing_mail_configuration_component:
+        description: Configure an SMTP mailbox for outgoing emails.
+        edit: Edit outgoing mail configuration
+        title: Outgoing email
+  label_email_without_subject: "(brak tematu)"
+  label_helpdesk: Pomoc techniczna
+  label_helpdesk_role: Pomoc techniczna
+  label_helpdesk_user: Pomoc techniczna
+  permission_manage_helpdesk: Zarządzaj pomocą techniczną
+  project_module_helpdesk: Pomoc techniczna

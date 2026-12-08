@@ -1,0 +1,165 @@
+---
+fr:
+  activerecord:
+    attributes:
+      repositories/gitlab_provider:
+        gitlab_user: Utilisateur du webhook
+        url: URL GitLab
+        webhook_secret: Secret du webhook
+      repositories/provider:
+        created_at: Créé
+        name: Nom
+    errors:
+      models: {}
+    models:
+      repositories/gitlab_provider:
+        one: Fournisseur GitLab
+        other: Fournisseurs GitLab
+      repositories/provider:
+        one: Fournisseur de dépôt
+        other: Fournisseurs de dépôt
+  permission_show_repository_content: Voir le contenu du dépôt
+  project_module_repositories: Dépôts
+  repositories:
+    admin:
+      buttons:
+        save_and_continue: Enregistrer et continuer
+      destroy_confirmation_dialog_component:
+        delete_result:
+          branches_and_commits: Toutes les branches et tous les commits reçus de ce fournisseur, ainsi que leurs liens vers les lots de travaux.
+          issues: Tous les tickets reçus de ce fournisseur, ainsi que leurs liens vers les lots de travaux.
+          merge_requests: Toutes les requêtes de fusion et tous les pipelines reçus de ce fournisseur, ainsi que leurs liens vers les lots de travaux.
+        description_html: 'Le fournisseur de dépôt %{provider} sera supprimé avec toutes les données qu''OpenProject en a reçues. Cela comprend :'
+        heading: Supprimer définitivement ce fournisseur de dépôt ?
+        title: Supprimer le fournisseur de dépôt
+      gitlab_integration:
+        go_to_repositories: Accéder à la section Dépôts
+        moved_notice: GitLab est désormais configuré comme fournisseur de dépôt dans la nouvelle section Dépôts de l'administration.
+      index_description: Connectez des fournisseurs de dépôt pour afficher les tickets, les requêtes de fusion, les branches et les commits dans les lots de travaux qu'ils mentionnent.
+      label_add_new: Ajouter un nouveau fournisseur de dépôt
+      label_new_provider: Nouveau fournisseur %{provider_type}
+      label_provider: Fournisseur de dépôt
+      menu: Dépôts
+      open_provider: Ouvrir
+      regenerate_webhook_secret_dialog_component:
+        confirm_button: Régénérer le secret
+        description: Le secret actuel du webhook cessera immédiatement de fonctionner. Vous devez saisir le nouveau secret dans tous les webhooks de ce fournisseur.
+        heading: Régénérer le secret du webhook ?
+        title: Régénérer le secret du webhook
+      sections:
+        general_information: Informations générales
+        webhook: Webhook
+      steps:
+        general_information:
+          edit: Modifier la configuration du fournisseur
+          name_caption: Donnez un nom au fournisseur pour que les utilisateurs puissent distinguer les différents fournisseurs.
+          title: Configuration du fournisseur
+          url_caption: L'adresse de votre instance GitLab, préfixe https:// compris. Les webhooks sont acceptés pour tous les projets situés sous cette adresse.
+        webhook:
+          description_configured: Le secret du webhook est configuré.
+          description_pending: Aucun secret de webhook n'est configuré. Les requêtes adressées au webhook sont acceptées sans vérification, ce qui peut permettre à des personnes non autorisées de falsifier des événements.
+          edit: Afficher la configuration du webhook
+          form_description: Créez un webhook dans vos projets ou vos groupes GitLab avec l'URL et le jeton secret suivants.
+          regenerate_secret: Régénérer le secret
+          secret: Jeton secret
+          secret_caption: Copiez cette valeur dans le champ « Jeton secret » du webhook GitLab.
+          title: Configuration du webhook
+          url: URL
+          url_caption: Remplacez %{placeholder} par une clé API de l'utilisateur du webhook.
+        webhook_user:
+          caption: Une fois cet utilisateur défini, les requêtes de webhook authentifiées avec la clé API de tout autre utilisateur sont rejetées.
+          description_any_user: Les webhooks peuvent être envoyés avec la clé API de n'importe quel utilisateur.
+          description_pending: Aucun utilisateur de webhook n'a encore été choisi.
+          description_user: Les webhooks doivent être envoyés avec une clé API de %{name}.
+          edit: Modifier l'utilisateur du webhook
+          form_description: L'utilisateur OpenProject dont la clé API authentifie les requêtes du webhook. Cet utilisateur publie également des commentaires automatisés sur les lots de travaux et doit disposer de l'autorisation de les consulter et de les commenter.
+          title: Utilisateur du webhook
+      table:
+        blank_description: Ajoutez un fournisseur de dépôt pour afficher son activité dans les lots de travaux.
+        blank_title: Aucun fournisseur de dépôt n'est encore configuré
+        provider_type: Fournisseur
+    branch_component:
+      copy_name: Copier le nom de la branche
+      create_merge_request: Créer une requête de fusion
+      updated_at: Mis à jour le %{date_time}.
+      updated_by: Dernière mise à jour par %{name}.
+    commit_component:
+      authored_at: Créé le %{date_time}.
+      copy_sha: Copier le SHA dans le presse-papiers
+      created_by: Créé par %{name}.
+      empty_message: "<empty commit message>"
+    git_snippets_dialog_component:
+      branch_name: Nom de la branche
+      commit_message: Message de commit
+      copy_branch_name: Copier le nom de la branche
+      copy_commit_message: Copier le message de commit
+      copy_create_branch_command: Copier la commande pour créer une branche avec un commit vide
+      create_branch_with_empty_commit: Créer une branche avec un commit vide
+      title: Extraits rapides de code Git
+    gitlab:
+      issue_closed_referenced_comment: "**Ticket fermé :** Le ticket %{issue_number} [%{issue_title}](%{issue_url}) du dépôt [%{repository}](%{repository_url}) a été fermé par [%{gitlab_user}](%{gitlab_user_url}).\n"
+      issue_opened_referenced_comment: "**Ticket ouvert :** Le ticket %{issue_number} [%{issue_title}](%{issue_url}) du dépôt [%{repository}](%{repository_url}) a été ouvert par [%{gitlab_user}](%{gitlab_user_url}).\n"
+      issue_reopened_referenced_comment: "**Ticket rouvert :** Le ticket %{issue_number} [%{issue_title}](%{issue_url}) du dépôt [%{repository}](%{repository_url}) a été rouvert par [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_closed_comment: "**MR fermée :** La requête de fusion %{mr_number} [%{mr_title}](%{mr_url}) du dépôt [%{repository}](%{repository_url}) a été fermée par [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_merged_comment: "**MR fusionnée :** La requête de fusion %{mr_number} [%{mr_title}](%{mr_url}) du dépôt [%{repository}](%{repository_url}) a été fusionnée par [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_opened_comment: "**MR ouverte :** La requête de fusion %{mr_number} [%{mr_title}](%{mr_url}) du dépôt [%{repository}](%{repository_url}) a été ouverte par [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_reopened_comment: "**MR rouverte :** La requête de fusion %{mr_number} [%{mr_title}](%{mr_url}) du dépôt [%{repository}](%{repository_url}) a été rouverte par [%{gitlab_user}](%{gitlab_user_url}).\n"
+      note_commit_referenced_comment: "**Mentionné dans un commit :** [%{gitlab_user}](%{gitlab_user_url}) a mentionné ce lot de travaux dans une note du commit [%{commit_id}](%{commit_url}) sur [%{repository}](%{repository_url}) : %{commit_note}\n"
+      note_issue_commented_comment: "**Commentaire dans un ticket :** [%{gitlab_user}](%{gitlab_user_url}) a mentionné ce lot de travaux dans un commentaire du ticket %{issue_number} [%{issue_title}](%{issue_url}) sur [%{repository}](%{repository_url}) : %{issue_note}\n"
+      note_issue_referenced_comment: "**Mentionné dans un ticket :** [%{gitlab_user}](%{gitlab_user_url}) a mentionné ce lot de travaux dans le ticket %{issue_number} [%{issue_title}](%{issue_url}) sur [%{repository}](%{repository_url}) : %{issue_note}\n"
+      note_mr_commented_comment: "**Commentaire dans une MR :** [%{gitlab_user}](%{gitlab_user_url}) a mentionné ce lot de travaux dans un commentaire de la requête de fusion %{mr_number} [%{mr_title}](%{mr_url}) sur [%{repository}](%{repository_url}) : %{mr_note}\n"
+      note_mr_referenced_comment: "**Mentionné dans une MR :** [%{gitlab_user}](%{gitlab_user_url}) a mentionné ce lot de travaux dans la requête de fusion %{mr_number} [%{mr_title}](%{mr_url}) sur [%{repository}](%{repository_url}) : %{mr_note}\n"
+      note_snippet_referenced_comment: "**Référencé dans l'extrait de code :** [%{gitlab_user}](%{gitlab_user_url}) a référencé ce lot de travaux dans l'extrait de code %{snippet_number} [%{snippet_title}](%{snippet_url}) sur [%{repository}](%{repository_url}) : %{snippet_note}\n"
+      push_single_commit_comment_with_ref: "**Push dans %{reference} :** [%{gitlab_user}](%{gitlab_user_url}) a fait un push de [%{commit_number}](%{commit_url}) vers [%{repository}](%{repository_url}) le %{commit_timestamp} : %{commit_note}\n"
+    issue_component:
+      states:
+        closed: Fermé
+        opened: Ouvert
+      updated_at: Mis à jour le %{date_time}.
+      updated_by: Dernière mise à jour par %{name}.
+    merge_request_component:
+      pipeline_statuses:
+        canceled: Annulé
+        canceling: Annulation en cours
+        created: Créé
+        failed: Échec
+        manual: Manuel
+        pending: En attente
+        preparing: Préparation en cours
+        running: En cours
+        scheduled: Planifié
+        skipped: Ignoré
+        success: Réussi
+        waiting_for_callback: En attente de rappel
+        waiting_for_resource: En attente de ressources
+      states:
+        closed: Fermée
+        locked: Verrouillée
+        merged: Fusionnée
+        opened: Ouverte
+      updated_at: Mis à jour le %{date_time}.
+      updated_by: Dernière mise à jour par %{name}.
+    provider_types:
+      gitlab:
+        name: GitLab
+    work_package_tab_component:
+      blank_slates:
+        branches:
+          description_html: Pour créer un lien vers une branche, donnez-lui un nom qui commence par « %{code} » ou simplement par « %{identifier} ».
+          title: Aucune branche
+        commits:
+          description_html: Pour créer un lien vers un commit, ajoutez le code %{code} ou l'URL %{url} au message de commit.
+          title: Aucun commit
+        issues:
+          description_html: Pour créer un lien vers un ticket, ajoutez le code %{code} au titre ou à la description.
+          title: Aucun ticket
+        merge_requests:
+          description_html: Pour créer un lien vers une requête de fusion, ajoutez le code %{code} au titre ou à la description.
+          title: Aucune requête de fusion
+      branches: Branches
+      commits: Commits
+      description_html: Pour créer un lien vers un élément GitLab existant, ajoutez le code %{code} au titre ou à la description.
+      git_snippets: Extraits de code Git
+      issues: Tickets
+      merge_requests: Requêtes de fusion
+      snippets_button_label: Extraits de code Git

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -31,6 +30,7 @@
 module WorkPackages
   class BaseContract < ::ModelContract
     include ::Attachments::ValidateReplacements
+    include ::Labels::ValidateReplacements
     include AssignableValuesContract
     include WorkPackages::SetAttributesService::ProgressValuesCalculations
 
@@ -137,6 +137,8 @@ module WorkPackages
 
     attribute :budget
 
+    attribute :labels
+
     validates :subject,
               presence: true,
               unless: -> { model.type_variant&.replacement_pattern_defined_for?(:subject) }
@@ -194,9 +196,7 @@ module WorkPackages
                end
 
       statuses = new_statuses_allowed_from(status)
-
       statuses = statuses.or(Status.where_default) if include_default
-
       statuses.order_by_position
     end
 
@@ -360,12 +360,23 @@ module WorkPackages
       errors.add :status, :does_not_exist if model.status && !status_exists?
     end
 
+    # Use :status (not :status_id) so human_attribute_name matches en.attributes.status
+    # and nested API error rendering (e.g. BCF topics) does not look up a missing status_id key.
     def validate_status_transition
-      if status_changed? && status_exists? && !(model.type_id_changed? || status_transition_exists?)
-        # Use :status (not :status_id) so human_attribute_name matches en.attributes.status
-        # and nested API error rendering (e.g. BCF topics) does not look up a missing status_id key.
+      return unless status_changed? && status_exists?
+
+      if model.type_id_changed?
+        validate_status_follows_type_change
+      elsif !status_transition_exists?
         errors.add :status, :status_transition_invalid
       end
+    end
+
+    def validate_status_follows_type_change
+      return if model.new_record? || type_inexistent?
+      return if model.status == model.type_variant&.status_after_change_from(Status.find_by(id: model.status_id_was))
+
+      errors.add :status, :changed_together_with_type
     end
 
     def validate_active_priority
@@ -727,16 +738,14 @@ module WorkPackages
 
       return current_status if closed_version_and_status?(status)
 
-      statuses = new_statuses_by_workflow(status)
-                   .or(current_status)
-
-      statuses = statuses.where(is_closed: false) if model.blocked?
+      statuses = new_statuses_by_workflow(status).or(current_status)
+      statuses = statuses.not_closed if model.blocked?
 
       statuses
     end
 
     def closed_version_and_status?(status = model.status)
-      status&.is_closed? && model.effective_target_versions.any?(&:closed?)
+      status&.closed? && model.effective_target_versions.any?(&:closed?)
     end
 
     def new_statuses_by_workflow(status)

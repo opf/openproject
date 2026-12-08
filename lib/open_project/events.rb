@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -45,6 +44,8 @@ module OpenProject
     AGGREGATED_MESSAGE_JOURNAL_READY = "aggregated_message_journal_ready"
 
     ATTACHMENT_CREATED = "attachment_created"
+    # The attachment's file is stored and, with virus scanning enabled, scanned clean.
+    ATTACHMENT_FILE_AVAILABLE = "attachment_file_available"
 
     JOURNAL_CREATED = "journal_created"
     JOURNAL_UPDATED = "journal_updated"

@@ -5,6 +5,7 @@ require "pathname"
 require "yaml"
 require "markly"
 require "uri"
+require "addressable/template"
 require "active_support/inflector"
 
 def parse_markdown(content)
@@ -107,6 +108,8 @@ class APIChecker
 end
 
 class DocsChecker
+  MARKDOWN_FILE_LINK = %r{(?<prefix>\A|.*/)(?<name>[^/]+)\.md/?\z}i
+
   def initialize(root)
     @root_path = root
   end
@@ -184,19 +187,23 @@ class DocsChecker
     uri unless %w[mailto https http].include?(uri.scheme)
   end
 
-  def readme_link_error(uri, link, doc)
-    return unless uri.path&.end_with?("/README.md") || uri.path == "README.md"
+  def markdown_link_error(uri, link, doc)
+    match = uri.path&.match(MARKDOWN_FILE_LINK)
+    return if match.nil?
 
-    suggested = uri.path.delete_suffix("README.md")
+    suggested = match[:prefix] + (match[:name].casecmp?("readme") ? "" : match[:name])
     suggested += "##{uri.fragment}" unless uri.fragment.nil?
-    { error: "ReadmeLink", message: "Link to README.md not allowed, use `#{suggested}` instead of `#{link[:url]}`", link:, doc: }
+    message = "The documentation website and Crowdin publish every page under its folder address, " \
+              "so a link must not contain the markdown file name. " \
+              "Use `#{suggested}` instead of `#{link[:url]}`"
+    { error: "MarkdownLink", message:, link:, doc: }
   end
 
   def check_doc_link(link, doc)
     uri = parse_uri(link, doc)
     return if uri.nil?
 
-    error = readme_link_error(uri, link, doc) || check_link(uri, link, doc)
+    error = markdown_link_error(uri, link, doc) || check_link(uri, link, doc)
     @errors.push(error) unless error.nil?
   end
 
@@ -248,6 +255,8 @@ class DocsChecker
   end
 
   def check_static_link(link)
+    return if templated_link?(link)
+
     uri = URI(link[:url])
     expected_path = File.expand_path(File.join(@root_path, uri.path))
     return if uri.host != "www.openproject.org"
@@ -256,6 +265,10 @@ class DocsChecker
     target_doc = @docs.find { |d| d[:path] == expected_path }
 
     @errors.push({ error: "Page", link:, doc: link[:doc] }) if target_doc.nil?
+  end
+
+  def templated_link?(link)
+    Addressable::Template.new(link[:url]).variables.any?
   end
 
   def github_escape(str)

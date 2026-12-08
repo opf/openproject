@@ -12,6 +12,8 @@ hy:
       models:
         grids/grid:
           end_before_start: ավարտի արժեքը պետք է մեծ լինի սկզբի արժեքից։
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: ցանցի սահմաններից դուրս է։
           overlaps: վերածածկվում են։
     models:
@@ -31,8 +33,8 @@ hy:
         title: Անդամներ
         view_all_members: Դիտել բոլոր անդամներին
         x_more:
-          one: և ևս մեկ անդամ։
-          other: և ևս %{count} անդամ։
+          one: and %{count} more member.
+          other: and %{count} more members.
       news:
         no_results: Նոր նորություններ չկան։
       not_available: Այս վիջեթը հասանելի չէ։

@@ -48,7 +48,7 @@ es:
   documents:
     active_editors: Editores activos
     active_editors_count:
-      one: 1 editor activo
+      one: "%{count} editor activo"
       other: "%{count} editores activos"
     admin:
       collaboration_settings:
@@ -64,9 +64,9 @@ es:
           invalid_scheme: Debe utilizar un protocolo WebSocket (ws:// o wss://).
           label: URL del servidor Hocuspocus
         page_header:
-          description: |-
-            Cuando está activada, la colaboración en tiempo real permite a varios usuarios editar un documento al mismo tiempo.
-            Requiere un %{hocuspocus_server_link} operativo para funcionar.
+          description_html: |-
+            Cuando está activada, la colaboración en tiempo real permite que varias personas editen un documento al mismo tiempo.
+            Requiere un [servidor Hocuspocus](hocuspocus_server_link) operativo para funcionar.
       disable_text_collaboration_dialog:
         confirmation_checkbox_message: Entiendo que podría perder los datos definitivamente
         confirmation_message: Es posible que ya no puedas acceder a ningún documento. Hazlo solo si quieres desactivar la colaboración en tiempo real y el editor BlockNote en esta instancia.
@@ -82,6 +82,12 @@ es:
         primary_action: Activar colaboración en tiempo real
         success: Se ha activado la colaboración en tiempo real.
     button_add_type: Tipo
+    collaboration_token:
+      errors:
+        collaboration_disabled: La colaboración en tiempo real no está habilitada.
+        collaboration_token_not_allowed: Las solicitudes autenticadas con un token de colaboración no pueden solicitar tokens de colaboración.
+        invalid_previous_token: El token de colaboración anterior no es válido, ya ha sido revocado o no pertenece a este documento y usuario.
+        not_collaborative: El documento no admite la colaboración en tiempo real.
     delete_dialog:
       confirmation_message_html: Este documento y todos los archivos adjuntos se eliminarán de forma definitiva. ¿Seguro que quieres hacerlo?
       heading: "¿Eliminar este documento?"
@@ -119,7 +125,7 @@ es:
       currently_offline: Estás desconectado.
     label_attachment_author: Autor del archivo adjunto
     label_categories: Categorías
-    last_updated_at: Última vez guardado a las %{time}.
+    last_updated_at_html: Última vez guardado a las %{time}.
     menu:
       all: Todos los documentos
       collaboration_settings: Colaboración en tiempo real

@@ -5,6 +5,7 @@ delete:
   operationId: delete_placeholder_user
   description: Set the specified placeholder user to deleted status.
   tags:
+    - Placeholder users
     - Principals
   parameters:
     - description: Placeholder user id
@@ -47,9 +48,10 @@ delete:
 
 get:
   summary: View placeholder user
-  operationId: view_placeholder_user
+  operationId: get_placeholder_user
   description: Return the placeholder user resource.
   tags:
+    - Placeholder users
     - Principals
   parameters:
     - description: The placeholder user id
@@ -87,6 +89,7 @@ patch:
   summary: Update placeholder user
   operationId: update_placeholder_user
   tags:
+    - Placeholder users
     - Principals
   description: |-
     Updates the placeholder user's writable attributes.
@@ -133,9 +136,9 @@ patch:
           schema:
             $ref: '../components/schemas/error_response.yml'
           example:
-              _type: Error
-              errorIdentifier: urn:openproject-org:api:v3:errors:NotFound
-              message: The specified placeholder user does not exist.
+            _type: Error
+            errorIdentifier: urn:openproject-org:api:v3:errors:NotFound
+            message: The specified placeholder user does not exist.
       description: |-
         Returned if the placeholder user does not exist.
     '406':

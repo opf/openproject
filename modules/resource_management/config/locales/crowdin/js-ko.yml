@@ -1,0 +1,11 @@
+---
+ko:
+  js:
+    button_allocate_resource: 리소스 할당
+    resource_management:
+      create_placeholder_user: 필터 기준을 사용하여 플레이스홀더 사용자 만들기
+      hidden_user: 숨겨진 사용자
+      my_time_management:
+        finish_by: "%{date}까지 완료"
+        finish_today: 오늘 완료
+      show_allocations: 리소스 할당 표시

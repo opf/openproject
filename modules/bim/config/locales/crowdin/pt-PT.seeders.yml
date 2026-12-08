@@ -493,17 +493,17 @@ pt-PT:
               description: Este tipo é hierarquicamente um pai dos tipos &quot;Choque&quot; e &quot;Pedido&quot;, representa assim uma nota geral.
               children:
                 item_0:
-                  subject: Modelar o modelo inicial BIM
+                  subject: Modelação do modelo BIM inicial
                   description: |-
                     # Objetivo
 
-                    *   Modelar o modelo inicial BIM
+                    *   Modelar o modelo BIM inicial
                     *   Criar um modelo BIM para toda a equipa do projeto
 
                     # Descrição
 
-                    *   De acordo com os dados recolhidos junto do cliente, o modelo inicial será modelado
-                    *   O modelo deve ser modelado de acordo com as matrizes LOD e conter as informações necessárias
+                    *   Com base nos dados recolhidos junto do cliente, será modelado o modelo inicial
+                    *   O modelo deve ser modelado segundo as matrizes LOD e conter a informação necessária
                     *   ...
                 item_1:
                   subject: Verificação e revisão inicial e interna do modelo
@@ -520,7 +520,7 @@ pt-PT:
                   subject: Enviar o modelo inicial BIM
                   description: Este tipo é hierarquicamente um pai dos tipos &quot;Choque&quot; e &quot;Pedido&quot;, representa assim uma nota geral.
             item_4:
-              subject: Modelagem, primeiro ciclo
+              subject: Modelação, primeiro ciclo
               description: Este tipo é hierarquicamente um pai dos tipos &quot;Choque&quot; e &quot;Pedido&quot;, representa assim uma nota geral.
               children:
                 item_0:
@@ -528,15 +528,15 @@ pt-PT:
                   description: |-
                     # Objetivo
 
-                    *   Ter uma base para desenvolver o modelo interno/oferecer respostas
+                    *   Ter uma base para desenvolver o modelo interno/ oferecer respostas
                     *   Utilizar o modelo externo para desenvolver o modelo interno
 
                     # Descrição
 
-                    *   O modelo externo será referenciado na plataforma BIM, sendo assim utilizado para modelar o modelo interno
+                    *   O modelo externo será referenciado na plataforma BIM e, assim, utilizado para modelar o modelo interno
                     *   ...
                 item_1:
-                  subject: Modelar o modelo BIM
+                  subject: Modelação do modelo BIM
                   description: |-
                     # Objetivo
 
@@ -584,19 +584,19 @@ pt-PT:
                   subject: Coordenação concluída, primeiro ciclo
                   description: Este tipo é hierarquicamente um pai dos tipos &quot;Choque&quot; e &quot;Pedido&quot;, representa assim uma nota geral.
             item_6:
-              subject: Modelagem e coordenação, segundo ciclo
+              subject: Modelação e coordenação, segundo ciclo
               description: "## Objetivo\r\n\r\n*   ...\r\n\r\n## Descrição\r\n\r\n* \\  ..."
             item_7:
-              subject: Modelagem e coordenação, ... ciclo
+              subject: Modelação e coordenação, ... ciclo
               description: Este tipo é hierarquicamente um pai dos tipos &quot;Choque&quot; e &quot;Pedido&quot;, representa assim uma nota geral.
             item_8:
-              subject: Modelagem e coordenação, ciclo (n-ésimo menos 1)
+              subject: Modelação e coordenação, (n-ésimo menos 1) ciclo
               description: "## Objetivo\r\n\r\n*   ...\r\n\r\n## Descrição\r\n\r\n* \\  ..."
             item_9:
-              subject: Modelagem e coordenação do n-ésimo ciclo
+              subject: Modelação e coordenação, n-ésimo ciclo
               description: Este tipo é hierarquicamente um pai dos tipos &quot;Choque&quot; e &quot;Pedido&quot;, representa assim uma nota geral.
             item_10:
-              subject: Finalizar a modelagem e coordenação, n-ésimo ciclo
+              subject: Conclusão da modelação e coordenação, n-ésimo ciclo
               description: Este tipo é hierarquicamente um pai dos tipos &quot;Choque&quot; e &quot;Pedido&quot;, representa assim uma nota geral.
             item_11:
               subject: Usar modelo para fase de construção

@@ -1,0 +1,389 @@
+---
+zh-CN:
+  activerecord:
+    attributes:
+      llm_capability_verdict:
+        capability: 能力
+        model_id: 模型
+        state: 地区
+      llm_connection:
+        api_format: API 格式
+        api_key: API 密钥
+        base_url: 主机 URL
+        default_chat_model: 默认聊天模型
+        default_embedding_model: 默认嵌入向量模型
+        env_fingerprint: 已应用的环境配置
+        env_provisioned_at: 已从环境应用
+        llm_features_enabled: 为此实例启用 LLM
+      llm_feature_binding:
+        feature_key: 功能
+        model: 模型
+        semantic_index: 语义索引
+      llm_model:
+        admin_context_window: 上下文窗口
+        capability_function_calling: 工具调用
+        capability_reasoning: 推理
+        capability_structured_output: 结构化输出
+        capability_vision: 视觉
+        display_name: 显示名称
+        manual: 手动输入
+        raw_metadata: 元数据
+        external: 模型名称
+      semantic_index:
+        context_token_length: 上下文长度
+        description: 描述
+        embedding_vector_dimensions: 维度
+        llm_feature_bindings: 功能配置
+        model: 模型
+        state: 状态
+        title: 显示名称
+    errors:
+      messages:
+        semantic_search_unavailable: 当前不可用。
+      models:
+        llm_connection:
+          attributes:
+            api_format:
+              not_supported: 需要 OpenProject 无法存储的凭据，例如单独的密钥或区域。
+            api_key:
+              invalid_api_key: 被 LLM 服务器拒绝。
+            base:
+              singleton: 只有一个 LLM 连接可以处于有效状态。
+            base_url:
+              cannot_be_connected_to: 无法访问。请确保 LLM 服务器正在运行且可从 OpenProject 访问。
+              models_endpoint_missing: 在此地址没有模型列表，因此也无法验证 API 密钥。请检查 URL，特别是确保其包含 API 版本段（例如 https://example.com/v1）。
+              not_openai_compatible: 未返回有效的模型列表。请确保 URL 指向兼容 OpenAI API 的端点，并包含 API 版本段（例如 https://example.com/v1）。
+              request_timed_out: 未及时响应。请确保 LLM 服务器可访问且未过载。
+              ssl_error: 无法通过安全连接访问。请检查 LLM 服务器的 TLS 证书，如果服务器不提供 TLS，请使用 http:// URL。
+              ssrf_filtered: 解析为已阻止的地址。如果 LLM 服务器在内部网络上运行，请通过 %{env_name} 环境变量允许其 IP。
+            custom_headers:
+              invalid: 必须将标头名称映射为纯文本值。
+            default_chat_model_id:
+              cannot_chat: 属于嵌入向量模型（根据 LLM 服务器），不能用于聊天。
+              not_available: 不由已配置的 LLM 服务器提供。
+            default_embedding_model_id:
+              cannot_embed: 已知不会创建嵌入向量（根据 LLM 服务器）。
+              not_available: 不由已配置的 LLM 服务器提供。
+            llm_features_enabled:
+              requires_connection: 在配置连接之前无法开启。
+        llm_feature_binding:
+          attributes:
+            feature_key:
+              not_registered: 不属于已知的 AI 功能。
+            model_id:
+              not_available: 不由已配置的 LLM 服务器提供。
+            semantic_index:
+              not_for_chat_feature: 仅适用于创建嵌入向量的功能。
+        llm_model:
+          attributes:
+            base:
+              configured_from_env: 环境已将此模型配置为默认模型，因此无法在此处删除或重命名。
+              discovered: 仅可删除手动输入的模型。LLM 服务器会管理其报告的模型。
+            external_id:
+              conflicting_capabilities: 其下存储的能力断言与此模型的能力断言冲突。
+        semantic_index:
+          attributes:
+            base:
+              active: 该语义索引处于有效状态。请先激活其他语义索引。
+              locked_while_indexing: 正在建立索引时无法更改。
+            model_id:
+              not_offered: 不是已配置的 LLM 服务器提供的嵌入向量模型。
+  admin:
+    semantic_indexes:
+      activate:
+        body_html: 语义搜索将立即使用 <b>%{title}</b>。
+        body_switch_html: 语义搜索将立即从 <b>%{current}</b> 切换到 <b>%{title}</b>。%{current} 保持就绪状态，可以重新激活。
+        button: 激活
+        confirm: 激活
+        success: "“%{title}”现在是有效语义索引。"
+        title: 是否激活“%{title}”？
+      active: 进行中
+      box:
+        empty_description: 创建新的语义索引，以便按含义查找工作包。
+        empty_title: 尚无语义索引
+        new: 语义索引
+        title: 语义索引
+      destroy:
+        description: 语义索引及其设置将被移除。此操作无法撤消。
+        heading: 是否删除 %{title}？
+        title: 删除语义索引
+      dialog:
+        edit_title: 编辑“%{title}”
+        new_title: 新建语义索引
+      form:
+        context_token_length_caption: 每个工作包嵌入的最大 token 数。
+        embedding_vector_dimensions_caption: 必须与所选模型匹配。
+        immutable: 模型、上下文长度和维度在创建后无法更改。要使用不同的参数，请创建新的语义索引。
+        model_caption: 仅提供已知可创建嵌入向量的模型。
+        option_unqualified: "%{model}（不再符合条件）"
+      indexing:
+        failed_requests:
+          other: "%{count} 个请求失败。"
+        not_ready:
+          model_missing: 该连接不再提供模型 %{model}。
+          no_connection: 未配置有效 LLM 连接。
+          pgvector_missing: 未安装 pgvector 扩展程序。请安装该扩展程序并再次运行迁移，以开始建立索引。
+        progress: 已完成 %{percentage}%
+      menu:
+        delete: 删除
+        locked_while_active: 处于有效状态时无法删除。
+        locked_while_indexing: 建立索引时无法删除。
+      start_indexing:
+        button:
+          failed: 再次尝试建立索引
+          not_indexed: 开始建立索引
+          ready: 重新建立索引
+        not_indexable: 此语义索引正在建立索引。
+        started: 已开始为“%{title}”建立索引。
+      states:
+        failed: 失败
+        indexing: 正在建立索引
+        not_indexed: 未建立索引
+        ready: 就绪
+      stop_indexing:
+        button: 停止
+        not_indexing: 此语义索引未在建立索引。
+        stopped: 已停止为“%{title}”建立索引。
+    llm_connections:
+      header_description: 将 OpenProject 连接到 LLM 服务器并查看其提供的模型。
+      delete_api_key:
+        configured_from_env: 此连接通过环境配置，无法在此处更改。
+        description: OpenProject 将停止通过请求发送 API 密钥。仅当服务器不需要身份验证时，功能才能继续正常使用。您可以随时输入新密钥。
+        heading: 是否移除已存储的 API 密钥？
+        menu_label: 移除 API 密钥
+        success: API 密钥已移除。
+        title: 移除 API 密钥
+      disabled_notice: 此实例的 LLM 功能已关闭。请先在此处开启。
+      disconnect:
+        configured_from_env: 此连接通过环境配置，无法在此处更改。
+        description: OpenProject 将停止使用 LLM 服务器。在您重新连接之前，AI 功能将不可用。
+        heading: 是否断开与 LLM 服务器的连接？
+        keeps_bindings: 保留为每个功能选择的模型：%{features}。
+        keeps_models: 保留模型列表，包括您手动添加的任何模型。
+        keeps_settings: 保留端点和 API 格式。仅移除已存储的 API 密钥。
+        menu_label: 断开连接
+        success: OpenProject 已与 LLM 服务器断开连接。
+        title: 断开连接
+      form:
+        api_format_caption: 服务器使用的 API。对于大多数网关和自托管服务器，请选择 OpenAI。
+        api_key_caption: OpenProject 用于进行身份验证的密钥。如果服务器不需要身份验证，请留空。
+        api_key_caption_discarded: 您输入的密钥未保存，且不会再次显示。请重新输入以进行保存，或留空以保留已存储的密钥。
+        api_key_caption_env: 该密钥来自环境。
+        api_key_remove: 移除密钥
+        base_url_caption: 服务器的基础 URL，例如 https://example.com/v1。
+        env_applied: 已于 %{time} 从环境应用。更改的变量将在下次数据库种子填充时生效。
+        env_changed: 自 %{time} 应用以来，环境变量已更改。在再次进行数据库种子填充之前，将继续使用以下值。
+        env_pending: 环境变量配置了此连接，但尚未应用。下次进行数据库种子填充时将替换以下值并锁定此页面。
+        label_connecting: 正在联系 LLM 服务器…
+        llm_features_enabled_caption: 关闭后，所有基于 LLM 的 AI 功能都将停止使用。连接设置将保留。
+        server_description: 将 OpenProject 连接到使用 %{api_format} API 的服务器，以便 AI 功能可以使用它。下方的主机 URL 决定了使用哪个服务器。
+        server_group: 服务器
+      tabs:
+        connection: 连接
+        features: 功能配置
+        models: 模型
+      update:
+        disabled: 已保存。已为此实例关闭 LLM 功能。
+        no_models: 已保存，但尚未存储任何模型。可能是服务器未提供模型列表，或者端点缺少 API 版本段（例如 /v1）。请在“模型”标签页上刷新列表。
+        success: 已成功连接到 LLM 服务器。
+    llm_feature_bindings:
+      dangling: LLM 服务器不再提供 %{model}。在选择其他模型之前，此功能将不会运行。
+      form:
+        model_caption_ruled_out: 未提供已知缺少此功能所需能力的模型。
+      inherit_with_default: 使用默认设置 (%{model})
+      inherit_without_default: 使用默认设置（未设置）
+      option_unqualified: "%{model}（不再符合此功能的条件）"
+      update:
+        model_incapable: "%{feature} 的模型已保存，但服务器刚刚报告它不支持 %{capability}。请选择其他模型，或者如果您确定它支持，请在该模型上断言此能力。"
+        success: "%{feature} 的模型已保存。"
+    llm_health_status:
+      create:
+        success: 检查已运行：%{passed} 项通过，%{warnings} 项警告，%{failures} 项失败。
+      create_health_status_report:
+        success: 检查已运行。
+      show:
+        blankslate_description: 运行检查以了解 OpenProject 是否可以访问 LLM 服务器、服务器是否接受 API 密钥，以及每个 AI 功能是否都有可用的模型。
+        blankslate_heading: 尚未检查此连接
+        download: 下载报告
+        last_check: 上次检查时间：%{datetime}。
+        run_checks: 运行检查
+        running: 正在运行检查…
+        summary: "%{passed} 项通过，%{warnings} 项警告，%{failures} 项失败。"
+        title: 健康状态
+    llm_models:
+      configured_from_env: 环境将此模型配置为默认模型，因此无法在此处移除或重命名。
+      create:
+        success: "%{model} 已添加。"
+      defaults:
+        chat_caption: 不提供嵌入向量模型。
+        description: 供不自行选择模型的 AI 功能使用。
+        embedding_caption: 仅提供已知可创建嵌入向量的模型。[详细了解](docs_url)模型类型。
+        embedding_none: 没有已知可创建嵌入向量的模型。如果您知道某个模型可以，请在下方的列表中打开它，并将其类型设置为“嵌入向量模型”。
+        embedding_option_unqualified: "%{model}（未知是否可创建嵌入向量）"
+        heading: 默认模型
+        success: 默认模型已保存。
+      destroy:
+        description: 将不再向 AI 功能提供该模型。
+        description_bound: 此模型当前正由 %{features} 使用。在选择其他模型之前，这些功能将停止使用。
+        heading: 是否移除 %{model}？
+        success: "%{model} 已移除。"
+        title: 移除模型
+      edit:
+        description: 编辑 OpenProject 使用此模型的方式。
+      form:
+        context_window: 上下文窗口
+        context_window_caption: 此模型接受的 token 数量。如果您不知道，请留空。
+        context_window_known: 留空将使用 %{value} (%{source})。
+        display_name_caption: 代替模型 ID 显示的可选友好名称。
+        external_id_caption: 与服务器预期完全一致的模型名称。
+        model_type: 模型类型
+        model_type_caption: 聊天模型回答请求。嵌入向量模型将文本转换为用于搜索的向量。[了解详情](docs_url)。
+        model_type_chat: 聊天模型
+        model_type_embedding: 嵌入向量模型
+        model_type_unspecified: 未指定
+        state_inherited: 从服务器继承（%{state}）
+        state_supported: 支持
+        state_unsupported: 不支持
+      index:
+        add_model: 模型
+        blank_description: 服务器未报告任何模型。请在服务器可访问后刷新列表，或手动添加一个模型。
+        blank_title: 无可用模型
+        context_window: 上下文窗口
+        filter_label: 筛选模型
+        identifier: 模型
+        kind: 类型
+        refresh: 刷新模型
+        source: 源
+        source_discovered: 服务器
+        source_discovered_description: 由服务器报告
+        source_manual: 手动
+        source_manual_description: 由管理员手动添加
+        source_withdrawn: 已撤回
+        source_withdrawn_description: 不再由服务器报告
+        stale_warning: 上次刷新模型列表后连接设置已更改，因此列表可能已过期。请刷新模型以确保准确。
+      new:
+        description: 指定此服务器可以使用但未公布的模型名称，并描述其功能。
+        title: 添加模型
+      refresh:
+        failure: 无法刷新模型列表。请检查 LLM 服务器是否仍可访问。
+        success: 模型列表已刷新。
+      update:
+        success: "%{model} 已更新。"
+  attributes:
+    semantic_similarity: 相似度
+  label_search_by_meaning: 按含义搜索
+  llm:
+    api_formats:
+      anthropic: Anthropic
+      azure: Azure OpenAI
+      bedrock: AWS Bedrock
+      deepseek: DeepSeek
+      gemini: Google Gemini
+      gpustack: GPUStack
+      mistral: Mistral
+      ollama: Ollama
+      openai: OpenAI
+      openrouter: OpenRouter
+      perplexity: Perplexity
+      vertexai: Google Vertex AI
+      xai: xAI
+    capabilities:
+      embeddings:
+        label: 嵌入向量
+      function_calling:
+        label: 工具调用
+      reasoning:
+        label: 推理
+      structured_output:
+        label: 结构化输出
+      vision:
+        label: 视觉
+    context_window_sources:
+      registry: 为此模型公布的数值
+      server: 由服务器报告
+    features:
+      description_assistant:
+        caption: 运行用户应用于工作包描述的文本操作，例如校对、改写和结构化整理。
+        caption_with_link: 运行用户应用于工作包描述的[文本操作](text_actions_url)，例如校对、改写和结构化整理。
+        label: 文本助手
+      semantic_search:
+        caption: 为工作包建立索引，以便可按含义而非按关键字查找工作包。
+        label: 语义搜索
+    health_checks:
+      configuration:
+        api_format_supported: 端点格式可用
+        base_url_present: 端点已配置
+        credentials_present: API 密钥已存储
+        enabled: 连接已开启
+        feature_flag: AI 功能已开启
+        header: 配置
+      errors:
+        api_key_missing: 未存储 API 密钥。仅当 LLM 服务器不需要身份验证时，此状态才是正确的。
+        catalogue_never_fetched: 从未从服务器检索过模型列表。
+        catalogue_stale: 模型列表上次检索时间为 %{fetched_at}，可能不再与服务器提供的内容匹配。
+        catalogue_stale_settings: 上次刷新模型列表后连接设置已更改。请在“模型”标签页上刷新模型。
+        chat_failed: 服务器拒绝了对 %{model} 的请求，状态为 %{status}。
+        connection_disabled: 连接已配置但已关闭，因此没有功能会使用此连接。
+        connection_error: 无法访问服务器。请确保该服务器正在运行，且可通过 OpenProject 访问。
+        default_model_missing: "%{model} 不再由服务器提供。"
+        default_model_unset: 未在“模型”标签页上选择默认模型，因此各功能将回退到其自身的选择。
+        empty_completion: "%{model} 回复了空消息。"
+        feature_flag_off: LLM 连接功能已关闭，因此尚未使用该连接。
+        features_incapable: "%{features} 无法运行，因为所选模型不提供：%{capabilities}。"
+        features_model_missing: "%{features} 指向服务器不再提供的模型。"
+        features_unbound: "%{features} 尚未选择模型。"
+        invalid_api_key: 服务器拒绝了已存储的 API 密钥。
+        model_not_served: 服务器没有 %{model} 的路由 (404)。请检查该模型是否仍向您的帐户提供，以及主机 URL 是否包含 API 版本段。
+        models_endpoint_missing: 服务器在此地址没有模型列表，因此也无法验证 API 密钥。请检查 URL 是否包含 API 版本段（例如 https://example.com/v1）。
+        no_model_to_test: 没有可用于测试的模型。请先添加模型或选择默认模型。
+        no_models: 服务器未公布模型列表。可能是它不提供模型列表，或者端点缺少其 API 版本段。可以手动添加模型；推理检查可以证明端点是否正确。
+        no_models_endpoint: 服务器不提供模型列表，因此无法验证 API 密钥。请运行推理检查以进行验证。
+        not_configured: 尚未配置端点。
+        not_openai_compatible: 端点未返回有效的模型列表。请确保它指向兼容 OpenAI API 的端点，并包含 API 版本段。
+        request_timed_out: 服务器未及时响应。
+        semantic_index_model_missing: 有效语义索引“%{title}”是使用 %{model} 构建的，但服务器不再提供该模型。请激活另一个语义索引，以确保按含义搜索的功能可以正常使用。
+        server_error: 服务器响应了状态 %{status}。
+        ssrf_filtered: 端点解析为被屏蔽的地址。
+        unsupported_api_format: "%{api_format} 需要 OpenProject 无法存储的凭据。"
+      features:
+        active_semantic_index_intact: 有效语义索引仍拥有其模型
+        bindings_resolvable: 每个功能都有可用的模型
+        header: AI 功能
+      inference:
+        chat_round_trip: 服务器响应了请求
+        header: 推理
+      models:
+        catalogue_fresh: 模型列表已是最新
+        catalogue_present: 模型可用
+        default_chat_model: 默认聊天模型
+        default_embedding_model: 默认嵌入向量模型
+        header: 模型
+      server:
+        credentials_accepted: 服务器接受 API 密钥
+        header: 服务器
+        reachable: 服务器可访问
+    health_report_kinds:
+      full: 完整检查，包括推理请求。
+      without_inference: 与定时检查一样，检查时未包含推理请求。运行检查以包含推理请求。
+    model_kinds:
+      chat: 聊天
+      embedding: 嵌入向量
+    pgvector:
+      admin_check: 已启用数据库扩展程序 pgvector（可选）
+      unavailable: 语义搜索不可用，因为数据库中未设置 pgvector 扩展程序。请为 PostgreSQL 安装 pgvector，并再次运行数据库迁移。[了解详情](docs_url)
+    verdict_states:
+      supported: 受支持
+      unknown: 未验证
+      unsupported: 不支持
+  llm_connections:
+    side_panel:
+      health_status_component:
+        last_check: 上次检查时间：%{datetime}。
+        never_checked: 尚未检查此连接。
+        open_report: 打开完整的健康报告
+        run_checks: 立即运行检查
+        running: 正在运行检查…
+        title: 健康状态
+  menus:
+    admin:
+      llm_connection: LLM 设置
