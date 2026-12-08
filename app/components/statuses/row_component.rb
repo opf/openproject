@@ -207,11 +207,10 @@ module Statuses
 
     def delete_status(menu)
       menu.with_item(label: t(:button_delete),
-                     tag: :button,
+                     tag: :a,
                      scheme: :danger,
-                     href: status_path(status),
-                     content_arguments: { data: { turbo_confirm: t(:text_are_you_sure) } },
-                     form_arguments: { method: :delete }) do |item|
+                     href: status_delete_dialog_path(status),
+                     content_arguments: { data: { controller: "async-dialog" } }) do |item|
         item.with_leading_visual_icon(icon: :trash)
       end
     end

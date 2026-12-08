@@ -179,7 +179,7 @@ RSpec.describe Statuses::RowComponent, type: :component do
         expect(rendered_component).to have_no_button("Move down")
         expect(rendered_component).to have_no_button("Move to bottom")
         expect(rendered_component).to have_link("Edit")
-        expect(rendered_component).to have_button("Delete")
+        expect(rendered_component).to have_link("Delete")
       end
     end
   end
