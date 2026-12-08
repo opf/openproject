@@ -57,6 +57,12 @@ body > .block-note-editor-container
     .bn-collaboration-cursor__base[data-op-label-below][data-op-label-flipped][data-active] .bn-collaboration-cursor__label
       border-radius: 3px 0 3px 3px
 
+    // On a block without text, such as a work package card or a divider, y-prosemirror puts a
+    // collaborator's cursor straight into the block's flex column, where it would take a line
+    // of its own. Out of the flow, it stays at the start of the block.
+    .bn-block > .bn-collaboration-cursor__base
+      position: absolute
+
     // The link button `HeadingLinkExtension` puts after every heading.
     [data-content-type="heading"]
       scroll-margin-top: var(--base-size-16)
