@@ -16,6 +16,20 @@
           )
         ) %>
   <% end %>
+  <% container.with_row(mt: 3) do %>
+    <%= render(
+          Primer::Alpha::CheckBox.new(
+            id: "gantt_repeat_id",
+            name: "gantt_repeat_id",
+            value: "true",
+            unchecked_value: "false",
+            checked: export_settings.true?(:gantt_repeat_id),
+            label: I18n.t("export.dialog.pdf.gantt_repeat_id.label"),
+            caption: I18n.t("export.dialog.pdf.gantt_repeat_id.caption"),
+            visually_hide_label: false
+          )
+        ) %>
+  <% end %>
   <% gantt_selects.each do |entry| %>
     <% container.with_row(mt: 3) do %>
       <%= render(
