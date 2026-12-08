@@ -228,3 +228,7 @@ $ck-dropdown-list-item-max-width: calc(var(--ck-dropdown-max-width, 75vw) - 1rem
 
   .ck-list__item .mention-list-item
     max-width: none !important
+
+  // CKEditor fits the list into window.innerHeight, which the iOS keyboard does not shrink (OP-20912).
+  .ck.ck-list.ck-mentions
+    --ck-mention-list-max-height: min(300px, 20svh)
