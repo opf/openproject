@@ -32,4 +32,9 @@ module StatusesHelper
     filters = [{ status_id: { operator: "=", values: [status.id] } }].to_json
     workflows_path(filters:)
   end
+
+  def status_default_workflows_filter_path(status)
+    filters = [{ default_status_id: { operator: "=", values: [status.id] } }].to_json
+    workflows_path(filters:)
+  end
 end
