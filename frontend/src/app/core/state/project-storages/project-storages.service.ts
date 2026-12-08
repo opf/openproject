@@ -31,7 +31,7 @@ import { IProjectStorage } from 'core-app/core/state/project-storages/project-st
 import { ProjectStoragesStore } from 'core-app/core/state/project-storages/project-storages.store';
 import { ResourceStore, ResourceStoreService } from 'core-app/core/state/resource-store.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ProjectStoragesResourceService extends ResourceStoreService<IProjectStorage> {
   protected createStore():ResourceStore<IProjectStorage> {
     return new ProjectStoragesStore();

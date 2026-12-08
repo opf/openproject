@@ -53,7 +53,7 @@ export const TIMER_CHANGED_EVENT = 'op-dispatched:time-entries:timer-changed';
 const TIMER_FRAME_ID = 'my_timers';
 const AVATAR_ELEMENT = 'opce-principal';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class TimeEntryTimerService {
   public timer$ = new BehaviorSubject<OngoingTimer|null|undefined>(undefined);
 

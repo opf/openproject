@@ -31,7 +31,7 @@ import { Observable } from 'rxjs';
 import { IView } from 'core-app/core/state/views/view.model';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class WorkPackagesQueryViewService {
   protected apiV3Service = inject(ApiV3Service);
 

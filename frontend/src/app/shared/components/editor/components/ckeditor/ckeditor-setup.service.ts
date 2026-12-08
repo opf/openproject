@@ -61,7 +61,7 @@ declare global {
   }
 }
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class CKEditorSetupService {
   readonly PathHelper = inject(PathHelperService);
   readonly configurationService = inject(ConfigurationService);

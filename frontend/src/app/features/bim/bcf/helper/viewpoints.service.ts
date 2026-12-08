@@ -39,7 +39,7 @@ import idFromLink from 'core-app/features/hal/helpers/id-from-link';
 import { BcfViewpointData, CreateBcfViewpointData } from 'core-app/features/bim/bcf/api/bcf-api.model';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ViewpointsService {
   readonly injector = inject(Injector);
 

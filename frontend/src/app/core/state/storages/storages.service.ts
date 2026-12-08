@@ -41,7 +41,7 @@ import {
   ResourceStoreService,
 } from 'core-app/core/state/resource-store.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class StoragesResourceService extends ResourceStoreService<IStorage> {
   updateCollection(key:string, storageLinks:IHalResourceLink[]):Observable<IStorage[]> {
     return forkJoin(storageLinks.map((link) => this.http.get<IStorage>(link.href)))

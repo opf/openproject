@@ -25,11 +25,12 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { Pipe, PipeTransform } from '@angular/core';
+import { Injectable, Pipe, PipeTransform } from '@angular/core';
 
 import { isDirectory } from 'core-app/shared/components/storages/functions/storages.functions';
 import { IFileLinkOriginData } from 'core-app/core/state/file-links/file-link.model';
 
+@Injectable({ providedIn: 'root' })
 @Pipe({
   name: 'sortFiles',
   standalone: false,

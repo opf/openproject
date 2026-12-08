@@ -36,7 +36,7 @@ import { OpQueryConfigurationLocalsToken } from 'core-app/features/work-packages
 
 export type Class = ComponentType<unknown>;
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ExternalQueryConfigurationService {
   readonly FocusHelper = inject(FocusHelperService);
   private appRef = inject(ApplicationRef);
