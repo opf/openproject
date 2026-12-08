@@ -52,11 +52,11 @@ module BrowserNetworkHelpers
 
   def while_network_cut
     network = ferrum_browser.network
-    network.offline_mode
+    network.offline = true
     close_tracked_websockets
     yield
   ensure
-    network&.emulate_network_conditions(offline: false, latency: 0, download_throughput: -1, upload_throughput: -1)
+    network&.offline = false
   end
 
   # Keeps reconnects from succeeding until the page is left. Needs tracking_websockets.
