@@ -41,6 +41,12 @@ module ITSM
       def unsent_message = thread.unsent_reply(journal)
 
       def build_email(message, mailbox, addresses) = HelpdeskMailer.reply(message, mailbox, addresses)
+
+      def allowed
+        available = ReplyAvailability.new(work_package: journal.journable, user: journal.user).available?
+
+        available ? Success() : failure(:not_available)
+      end
     end
   end
 end

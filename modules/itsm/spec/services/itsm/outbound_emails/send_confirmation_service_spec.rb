@@ -264,6 +264,15 @@ RSpec.describe ITSM::OutboundEmails::SendConfirmationService do
       expect(result.errors.symbols_for(:base)).to eq([:delivery_failed])
       expect(sent_message.reload).to have_attributes(status: "failed", error_message: include("451"))
     end
+
+    context "when it will be tried again" do
+      subject(:result) { described_class.new.call(thread:, retry_later: true) }
+
+      it "keeps the email queued with the server's answer" do
+        expect(result).to be_failure
+        expect(sent_message.reload).to have_attributes(status: "queued", error_message: include("451"))
+      end
+    end
   end
 
   context "when the email was sent but storing that fails" do
