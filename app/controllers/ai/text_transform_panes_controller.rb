@@ -65,10 +65,11 @@ module AI
     end
 
     def apply
-      return head(:unprocessable_content) unless run.succeeded?
+      pane = pane_for(run)
+      return head(:unprocessable_content) unless pane.replaceable?
 
-      text = pane_for(run).applicable_text
-      dispatch_event_via_turbo_stream(ACCEPTED_EVENT, detail: { requestId: request_id, scope: pane_params[:scope], text: })
+      dispatch_event_via_turbo_stream(ACCEPTED_EVENT,
+                                      detail: { requestId: request_id, scope: pane_params[:scope], text: pane.applicable_text })
 
       respond_with_turbo_streams
     end

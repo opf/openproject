@@ -4,7 +4,8 @@ get:
   summary: Get work packages of workspace
   operationId: get_workspace_work_package_collection
   tags:
-    - Work Packages
+    - Work packages
+    - Workspaces
   description: Returns the collection of work packages that are related to the given workspace.
   parameters:
     - description: Workspace id
@@ -115,7 +116,8 @@ post:
   summary: Create work package in workspace
   operationId: create_workspace_work_package
   tags:
-    - Work Packages
+    - Work packages
+    - Workspaces
   description: |-
     When calling this endpoint the client provides a single object, containing at least the properties and links that
     are required, in the body. The required fields of a WorkPackage can be found in its schema, which is embedded in

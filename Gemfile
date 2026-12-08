@@ -88,9 +88,7 @@ gem "commonmarker", "~> 2.10.0"
 
 # HTML pipeline for transformations on text formatter output
 # such as sanitization or additional features
-gem "html-pipeline", "~> 2.14.0"
-# Tasklist parsing and renderer
-gem "deckar01-task_list", "~> 2.3.1"
+gem "html-pipeline", "~> 3.2.4", require: false
 # Requires escape-utils for faster escaping
 gem "escape_utils", "~> 1.3"
 # Syntax highlighting used in html-pipeline with rouge
@@ -176,8 +174,8 @@ gem "ice_cube", "~> 0.17.0"
 group :production do
   # we use dalli as standard memcache client
   # requires memcached 1.6+
-  gem "dalli", "~> 5.3.2"
-  gem "redis", "~> 6.0.0"
+  gem "dalli", "~> 5.4.0"
+  gem "redis", "~> 6.1.0"
 end
 
 gem "i18n-js", "~> 4.2.4"
@@ -185,7 +183,7 @@ gem "rails-i18n", "~> 8.1.0"
 
 gem "propshaft", "~> 1.3.2"
 
-gem "puma", "~> 8.0"
+gem "puma", "~> 8.1"
 gem "puma-plugin-statsd", "~> 2.7"
 gem "rack-timeout", "~> 0.7.0", require: "rack/timeout/base"
 

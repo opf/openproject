@@ -609,6 +609,7 @@ ca:
         blocked_domain: no està permès. Feu servir una adreça de correu electrònic d'un altre domini.
         cannot_delete_mapping: és obligatori i no es pot suprimir.
         cant_link_a_work_package_with_a_descendant: Un paquet de treball no es pot enllaçar a una de les seves subtasques.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Aquesta relació crearia una dependència circular.
         configured_via_env: La configuració d'aquest objecte es gestiona mitjançant variables d'entorn i no es pot canviar en temps d'execució.
         confirmation: no coincideix amb el %{attribute}.
@@ -4072,6 +4073,7 @@ ca:
         totals_removed_from_childless_work_packages: Amb l'<a href="%{href}" target="_blank">actualització de versió</a>, s'han eliminat automàticament els totals de treball i progrés dels paquets de treball que no són pares. És una tasca de manteniment i es pot ignorar sense problemes.
       total_percent_complete_mode_changed_to_simple_average: Els valors de treball dels paquets de treball fills s'ignoren.
       total_percent_complete_mode_changed_to_work_weighted_average: Els paquets de treball fills sense treball s'ignoren.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: per canvis a un paquet de treball relacionat
       work_package_children_changed_times: per canvis en el fill %{link}
       work_package_children_changed_values: en canviar valors del paquet de treball fill %{link}
@@ -4110,6 +4112,7 @@ ca:
       system_update: 'Actualització del sistema OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: El càlcul dels totals de % completat ara es basa en una mitjana simple només dels valors de % completat.
       total_percent_complete_mode_changed_to_work_weighted_average: El càlcul dels totals de % completat ara es pondera pel treball.
+      type_changed: Status updated
       work_package_children_changed_values: Actualitzat automàticament
       work_package_duplicate_closed: 'Paquet de treball duplicat actualitzat:'
       work_package_parent_deleted: S'ha eliminat el pare
@@ -4303,6 +4306,7 @@ ca:
   label_deleted_custom_item: "(valor suprimit)"
   label_deleted_custom_option: "(opció eliminada)"
   label_deleted_label: "(etiqueta suprimida)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(versió suprimida)"
   label_departments: Organització
   label_departments_description_html: 'Definiu l''estructura de la vostra empresa creant departaments i subdepartaments de manera jeràrquica. Això us permet reflectir les línies jeràrquiques i mantenir una visió general clara i estructurada de la vostra organització dins d''OpenProject. També podeu importar una estructura organitzativa existent mitjançant la [sincronització de departaments d''LDAP](ldap_docs_article).

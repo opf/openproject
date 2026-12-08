@@ -609,6 +609,7 @@ de:
         blocked_domain: ist nicht als gültige Domain erlaubt. Bitte verwenden Sie eine E-Mail-Adresse aus einer anderen Domain.
         cannot_delete_mapping: ist erforderlich. Kann nicht gelöscht werden.
         cant_link_a_work_package_with_a_descendant: Ein Arbeitspaket kann nicht mit einer seiner Unteraufgaben verlinkt werden.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Diese Beziehung würde eine zyklische Abhängigkeit erzeugen.
         configured_via_env: Die Konfiguration dieses Objekts wird über Umgebungsvariablen verwaltet und kann zur Laufzeit nicht geändert werden.
         confirmation: stimmt nicht mit %{attribute} überein.
@@ -4074,6 +4075,7 @@ de:
         totals_removed_from_childless_work_packages: Arbeits- und Fortschrittssummen werden bei der <a href="%{href}" target="_blank">Versionsaktualisierung</a> automatisch für nicht übergeordnete Arbeitspakete entfernt. Diese Änderung entstand durch ein Upgrade und kann ignoriert werden.
       total_percent_complete_mode_changed_to_simple_average: Arbeitswerte von Unteraufgaben werden ignoriert.
       total_percent_complete_mode_changed_to_work_weighted_average: Unteraufgaben ohne Arbeit werden ignoriert.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: nach Änderungen an einem zugehörigen Arbeitspaket
       work_package_children_changed_times: durch Änderungen an Unteraufgabe %{link}
       work_package_children_changed_values: durch Ändern von Werten innerhalb eines untergeordneten Arbeitspakets %{link}
@@ -4112,6 +4114,7 @@ de:
       system_update: 'OpenProject-Systemaktualisierung:'
       total_percent_complete_mode_changed_to_simple_average: Die Berechnung der Gesamtwerte für % abgeschlossen basiert jetzt auf dem einfachen Durchschnitt der % abgeschlossen-Werte.
       total_percent_complete_mode_changed_to_work_weighted_average: Die Berechnung der Gesamtwerte für % abgeschlossen wird jetzt nach Aufwand gewichtet.
+      type_changed: Status updated
       work_package_children_changed_values: Automatisch aktualisiert
       work_package_duplicate_closed: 'Dupliziertes Arbeitspaket aktualisiert:'
       work_package_parent_deleted: Elternelement entfernt
@@ -4305,6 +4308,7 @@ de:
   label_deleted_custom_item: "(gelöschter Wert)"
   label_deleted_custom_option: "(gelöschte Option)"
   label_deleted_label: "(gelöschte Bezeichnung)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(gelöschte Version)"
   label_departments: Organisation
   label_departments_description_html: 'Definieren Sie die Struktur Ihres Unternehmens, indem Sie Abteilungen und Unterabteilungen in hierarchischer Form anlegen. So können Sie Berichtslinien abbilden und einen klaren, strukturierten Überblick über Ihre Organisation in OpenProject behalten. Sie können auch eine bestehende Organisationsstruktur über [eine synchronisierte LDAP-Abteilung](ldap_docs_article) importieren.

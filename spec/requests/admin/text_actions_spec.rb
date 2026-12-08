@@ -113,6 +113,17 @@ RSpec.describe "Admin text actions", :skip_csrf,
       expect(label[:for]).to eq(button[:id])
       expect(button[:"aria-describedby"]).to be_present
     end
+
+    it "renders the result options with Replace text checked" do
+      get new_admin_text_action_path
+
+      expect(page).to have_css("fieldset legend", text: AI::TextAction.human_attribute_name(:result_mode))
+      expect(page).to have_text(I18n.t("admin.text_actions.form.result_mode_caption"))
+      expect(page).to have_checked_field(I18n.t("admin.text_actions.result_modes.replace.label"))
+      expect(page).to have_text(I18n.t("admin.text_actions.result_modes.replace.caption"))
+      expect(page).to have_unchecked_field(I18n.t("admin.text_actions.result_modes.copy.label"))
+      expect(page).to have_text(I18n.t("admin.text_actions.result_modes.copy.caption"))
+    end
   end
 
   context "without an enterprise token", with_ee: false do
@@ -153,6 +164,22 @@ RSpec.describe "Admin text actions", :skip_csrf,
       expect(action).to be_injects_type_template
       expect(action.types).to eq([type])
       expect(action.position).to eq(1)
+      expect(action).to be_result_mode_replace
+    end
+
+    it "creates a copy only action" do
+      post admin_text_actions_path,
+           params: {
+             ai_text_action: {
+               label: "Suggest subject",
+               prompt: "Suggest a subject.",
+               usage_scope: "everywhere",
+               result_mode: "copy"
+             }
+           }
+
+      expect(response).to redirect_to(admin_text_actions_path)
+      expect(AI::TextAction.find_by!(label: "Suggest subject")).to be_result_mode_copy
     end
 
     it "drops stale type ids and template injection for the everywhere scope" do
@@ -192,13 +219,14 @@ RSpec.describe "Admin text actions", :skip_csrf,
   end
 
   describe "GET /admin/text_actions/:id/edit" do
-    let!(:action) { create(:ai_text_action, label: "Fix grammar") }
+    let!(:action) { create(:ai_text_action, :copy_only, label: "Fix grammar") }
 
     it "renders the form with the action's values" do
       get edit_admin_text_action_path(action)
 
       expect(response).to have_http_status(:ok)
       expect(page).to have_field("Label", with: "Fix grammar")
+      expect(page).to have_checked_field(I18n.t("admin.text_actions.result_modes.copy.label"))
     end
   end
 

@@ -4,7 +4,7 @@ get:
   summary: View a non-working day
   operationId: get_non_working_day
   tags:
-    - Work Schedule
+    - Work schedule
   description: |-
     Returns the non-working day information for a given date.
   parameters:

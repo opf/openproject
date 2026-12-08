@@ -5,6 +5,7 @@ get:
   operationId: list_groups
   tags:
     - Groups
+    - Principals
   description: |-
     Returns a collection of groups. The client can choose to filter the
     groups similar to how work packages are filtered. In addition to the provided
@@ -61,6 +62,7 @@ post:
   operationId: create_group
   tags:
     - Groups
+    - Principals
   description: Creates a new group applying the attributes provided in the body.
   requestBody:
     content:

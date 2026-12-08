@@ -4,9 +4,8 @@ get:
   summary: List emoji reactions by work package activities
   operationId: list_work_package_activities_emoji_reactions
   tags:
-    - WorkPackages
     - Activities
-    - EmojiReactions
+    - Work packages
   description: List all emoji reactions of all activities of a single work package.
   parameters:
     - name: id

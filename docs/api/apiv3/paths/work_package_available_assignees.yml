@@ -108,7 +108,7 @@ get:
         **Required permission:** view work packages
       headers: {}
   tags:
-    - Work Packages
+    - Work packages
   description: Gets a list of users that can be assigned to the given work package.
   operationId: list_available_assignees_for_work_package
   summary: Work Package Available assignees

@@ -609,6 +609,7 @@ sv:
         blocked_domain: är inte tillåten. Använd en e-postadress från en annan domän.
         cannot_delete_mapping: krävs. Kan inte tas bort.
         cant_link_a_work_package_with_a_descendant: Ett arbetspaket kan inte kopplas till någon av dess underaktiviteter.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Detta förhållande skulle skapa ett cirkelberoende.
         configured_via_env: Konfigurationen av det här objektet hanteras via miljövariabler och kan inte ändras under körning.
         confirmation: matchar inte %{attribute}.
@@ -4074,6 +4075,7 @@ sv:
         totals_removed_from_childless_work_packages: Summor för arbete och förlopp togs automatiskt bort för arbetspaket som inte är överordnade i samband med <a href="%{href}" target="_blank">versionsuppdateringen</a>. Detta är en underhållsåtgärd och kan ignoreras utan risk.
       total_percent_complete_mode_changed_to_simple_average: Arbetsvärden för underordnade arbetspaket ignoreras.
       total_percent_complete_mode_changed_to_work_weighted_average: Underordnade arbetspaket utan Arbete ignoreras.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: genom ändringar i ett relaterat arbetspaket
       work_package_children_changed_times: genom ändringar i underordnad %{link}
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -4112,6 +4114,7 @@ sv:
       system_update: 'OpenProject-systemuppdatering:'
       total_percent_complete_mode_changed_to_simple_average: Beräkningen av totalsummor för % klart baseras nu på ett enkelt medelvärde av endast värden för % klart.
       total_percent_complete_mode_changed_to_work_weighted_average: Beräkningen av totalsummor för % klart viktas nu efter Arbete.
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 'Duplicerat arbetspaket uppdaterat:'
       work_package_parent_deleted: Överordnad borttagen
@@ -4305,6 +4308,7 @@ sv:
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(borttaget alternativ)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(borttagen version)"
   label_departments: Organisation
   label_departments_description_html: 'Definiera företagets struktur genom att skapa avdelningar och underavdelningar hierarkiskt. Det gör att du kan återspegla rapporteringsvägar och behålla en tydlig, strukturerad översikt över organisationen i OpenProject. Du kan också importera en befintlig organisationsstruktur via [LDAP-synkronisering av avdelningar](ldap_docs_article).

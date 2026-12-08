@@ -24,4 +24,4 @@ description: |-
   | :--------------: | ------------------------------------------- | -----------           | ------------------------------------ | -------------------- |
   | id               | Identifier of this wiki page                | Integer               | x > 0                                | READ                 |
   | title            | The wiki page's title                       | String                | not null                             | READ                 |
-name: Wiki Pages
+name: Wiki pages
