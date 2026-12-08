@@ -204,6 +204,50 @@ RSpec.describe "Workflows index", :skip_csrf, type: :rails_request do
       expect(page).to have_no_text("Spare flow")
     end
 
+    it "finds a workflow whose default a status is, even without transitions" do
+      default = create(:status)
+      shared_workflow.update!(default_status: default)
+      create(:named_workflow, name: "Spare flow")
+
+      get workflows_path(filters: %(status_id = "#{default.id}"))
+
+      expect(page).to have_text("Standard flow")
+      expect(page).to have_no_text("Spare flow")
+    end
+
+    it "finds the workflows whose default a status is" do
+      default = create(:status)
+      shared_workflow.update!(default_status: default)
+      create(:status_transition, workflow: create(:named_workflow, name: "Spare flow"), old_status: default)
+
+      get workflows_path(filters: %(default_status_id = "#{default.id}"))
+
+      expect(page).to have_text("Standard flow")
+      expect(page).to have_no_text("Spare flow")
+    end
+
+    it "keeps the workflows whose default a status is not, including those storing no default" do
+      default = create(:status)
+      shared_workflow.update!(default_status: default)
+      create(:named_workflow, name: "Spare flow").update_column(:default_status_id, nil)
+
+      get workflows_path(filters: %(default_status_id ! "#{default.id}"))
+
+      expect(page).to have_text("Spare flow")
+      expect(page).to have_no_text("Standard flow")
+    end
+
+    it "keeps the workflows a status is not part of, including those storing no default" do
+      origin = create(:status)
+      create(:status_transition, workflow: shared_workflow, old_status: origin)
+      create(:named_workflow, name: "Spare flow").update_column(:default_status_id, nil)
+
+      get workflows_path(filters: %(status_id ! "#{origin.id}"))
+
+      expect(page).to have_text("Spare flow")
+      expect(page).to have_no_text("Standard flow")
+    end
+
     it "renders the blank slate when nothing matches" do
       get workflows_path(filters: %(name ~ "nothing here"))
 
