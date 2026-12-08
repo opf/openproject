@@ -31,10 +31,11 @@ require "spec_helper"
 require_module_spec_helper
 
 RSpec.describe "Setting up several inference providers",
-               :js, :llm_server_helpers, :selenium, :webmock,
-               driver: :firefox_de,
+               :js, :llm_server_helpers, :webmock,
                with_flag: { llm_connection: true, semantic_search: true } do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
+
+  include_context "with axe on Cuprite"
 
   shared_let(:admin) { create(:admin) }
 
