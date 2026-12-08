@@ -39,6 +39,7 @@ import { screen } from '@testing-library/dom';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
 import { OPContextMenuComponent } from './op-context-menu.component';
 import { OpContextMenuItem, OpContextMenuLocalsToken } from './op-context-menu.types';
+import type { OPContextMenuService } from './op-context-menu.service';
 
 describe('OPContextMenuComponent', () => {
   let fixture:ComponentFixture<OPContextMenuComponent>;
@@ -47,6 +48,7 @@ describe('OPContextMenuComponent', () => {
     { linkText: 'Cards', title: 'Show card view', onClick: () => true },
     { linkText: 'Table', href: '/table', title: 'Show table view', onClick: () => true },
     { linkText: 'Gantt', ariaLabel: 'Gantt chart', disabled: true, onClick: () => true },
+    { linkText: 'Archived', hidden: true, onClick: () => true },
   ];
 
   const menuitem = (name:string) => screen.getByRole('menuitem', { name });
@@ -81,6 +83,10 @@ describe('OPContextMenuComponent', () => {
     expect(gantt).not.toHaveAccessibleDescription();
   });
 
+  it('leaves out hidden items', () => {
+    expect(screen.queryByRole('menuitem', { name: 'Archived' })).not.toBeInTheDocument();
+  });
+
   it('keeps each tooltip inside the list item of its menu item', () => {
     const listItems = screen.getAllByRole('menuitem').map((item) => item.parentElement);
 
@@ -92,6 +98,7 @@ describe('OPContextMenuComponent', () => {
 describe('OPContextMenuComponent confirmation', () => {
   it('keeps the confirmation dialog open after choosing a menu action', async () => {
     const changed = vi.fn();
+    const close = vi.fn<OPContextMenuService['close']>();
     TestBed.configureTestingModule({
       imports: [CommonModule, A11yModule, PortalModule, OpTooltipDirective],
       declarations: [OPContextMenuComponent, OpIconComponent, OpModalOverlayComponent, ConfirmDialogModalComponent],
@@ -105,7 +112,7 @@ describe('OPContextMenuComponent confirmation', () => {
             void confirm.confirm({ text: { title: 'Change sorting', text: 'Manual order will be lost' } }).then(changed);
             return false;
           } }],
-          service: { close: vi.fn() },
+          service: { close },
         } },
       ],
     });
@@ -119,8 +126,33 @@ describe('OPContextMenuComponent confirmation', () => {
     expect(dialog).not.toBeNull();
     expect(dialog).toHaveTextContent('Manual order will be lost');
     expect(changed).not.toHaveBeenCalled();
+    expect(close).not.toHaveBeenCalled();
     dialog?.querySelector<HTMLButtonElement>('[data-test-selector="confirmation-modal--confirmed"]')?.click();
     await overlay.whenStable();
     expect(changed).toHaveBeenCalledOnce();
+  });
+});
+
+describe('OPContextMenuComponent actions', () => {
+  it('closes the menu after an action that returns true', async () => {
+    const close = vi.fn<OPContextMenuService['close']>();
+    const onClick = vi.fn<NonNullable<OpContextMenuItem['onClick']>>().mockReturnValue(true);
+    TestBed.configureTestingModule({
+      declarations: [OPContextMenuComponent, OpIconComponent],
+      imports: [CommonModule, OpTooltipDirective],
+      providers: [{
+        provide: OpContextMenuLocalsToken,
+        useValue: {
+          items: [{ linkText: 'Open', onClick }],
+          service: { close },
+        },
+      }],
+    });
+    const fixture = TestBed.createComponent(OPContextMenuComponent);
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.dropdown')!.style.visibility = 'visible';
+    await fixture.whenStable();
+    screen.getByRole('menuitem', { name: 'Open' }).click();
+    expect(onClick).toHaveBeenCalled();
+    expect(close).toHaveBeenCalledWith(false, 'action');
   });
 });

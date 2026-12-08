@@ -35,7 +35,7 @@ RSpec.describe "Show burndown chart", :js do
 
   shared_let(:project) { create(:project, enabled_module_names: %w(backlogs work_package_tracking)) }
   shared_let(:sprint) do
-    create(:sprint, :active, project:, start_date: 1.week.ago, finish_date: 1.week.from_now, started_at: 1.week.ago)
+    create(:sprint, :active, project:, start_date: 1.week.ago, finish_date: 1.week.from_now)
   end
   shared_let(:work_package) { create(:work_package, project:, sprint:, story_points: 3) }
 

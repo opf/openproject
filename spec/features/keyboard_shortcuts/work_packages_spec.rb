@@ -84,7 +84,7 @@ RSpec.describe "Work package keyboard shortcuts", :js do
     end
   end
 
-  describe "on the work package list of a project identified as details" do
+  describe "on the work package list of a project identified as details", :classic_identifiers do
     let(:details_project) do
       create(:project_with_types, identifier: "details", enabled_module_names: %w[work_package_tracking])
     end

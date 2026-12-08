@@ -83,10 +83,10 @@ fr:
     button_add_type: Type
     collaboration_token:
       errors:
-        collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
-        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
-        not_collaborative: The document does not support real-time collaboration.
+        collaboration_disabled: La collaboration en temps réel n'est pas activée.
+        collaboration_token_not_allowed: Les requêtes authentifiées avec un jeton de collaboration ne peuvent pas demander de jetons de collaboration.
+        invalid_previous_token: Le jeton de collaboration précédent est invalide, a déjà été révoqué ou n'appartient pas à ce document et à cet utilisateur.
+        not_collaborative: Le document ne prend pas en charge la collaboration en temps réel.
     delete_dialog:
       confirmation_message_html: Cette opération supprimera définitivement ce document et toutes les pièces jointes. Voulez-vous vraiment continuer ?
       heading: Supprimer le document ?

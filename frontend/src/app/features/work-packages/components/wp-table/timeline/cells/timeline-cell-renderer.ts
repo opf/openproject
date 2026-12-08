@@ -32,9 +32,11 @@ import { Injector } from '@angular/core';
 import { Highlighting } from 'core-app/features/work-packages/components/wp-fast-table/builders/highlighting/highlighting.functions';
 import { HierarchyRenderPass } from 'core-app/features/work-packages/components/wp-fast-table/builders/modes/hierarchy/hierarchy-render-pass';
 import { WorkPackageViewTimelineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-timeline.service';
+import { WorkPackageViewBaselineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-baseline.service';
 import { WorkPackageChangeset } from 'core-app/features/work-packages/components/wp-edit/work-package-changeset';
 import { lazyInject } from 'core-app/shared/helpers/angular/lazy-inject';
 import { getCSSVariable } from 'core-app/shared/helpers/dom-helpers';
+import { withTooltip } from 'core-app/shared/helpers/tooltip-helper';
 import { SchemaCacheService } from 'core-app/core/schemas/schema-cache.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { WeekdayService } from 'core-app/core/days/weekday.service';
@@ -72,10 +74,11 @@ export const classNameShowOnHover = 'show-on-hover';
 export const classNameHideOnHover = 'hide-on-hover';
 export const classNameLeftHandle = 'leftHandle';
 export const classNameRightHandle = 'rightHandle';
-export const classNameBarLabel = 'bar-label';
 
 export class TimelineCellRenderer {
   readonly wpTableTimeline = lazyInject(WorkPackageViewTimelineService, { injector: () => this.injector });
+
+  readonly wpTableBaseline = lazyInject(WorkPackageViewBaselineService, { injector: () => this.injector });
 
   readonly weekdayService = lazyInject(WeekdayService, { injector: () => this.injector });
 
@@ -100,9 +103,7 @@ export class TimelineCellRenderer {
     this.ganttChartRowHeight = +getCSSVariable('--table-timeline--row-height').replace('px', '');
   }
 
-  public get type():string {
-    return 'bar';
-  }
+  public readonly type:string = 'bar';
 
   public canMoveDates(wp:WorkPackageResource):boolean {
     const schema = this.schemaCache().of(wp);
@@ -114,6 +115,42 @@ export class TimelineCellRenderer {
     const due = moment(wp.dueDate);
     const noStartAndDueValues = Number.isNaN(start.valueOf()) && Number.isNaN(due.valueOf());
     return noStartAndDueValues;
+  }
+
+  /**
+   * The API only includes a date in `attributesByTimestamp` when it actually changed since
+   * the baseline; an absent key means the date is unchanged, so it falls back to the current
+   * value. An explicit `null` means the work package genuinely had no date at the baseline.
+   */
+  public getBaselineDates(renderInfo:RenderInfo):{ start:Moment, due:Moment }|null {
+    const { workPackage } = renderInfo;
+    const baseline = workPackage.attributesByTimestamp?.[0];
+    if (!baseline?._meta.exists) {
+      return null;
+    }
+
+    const hasStartDateKey = Object.prototype.hasOwnProperty.call(baseline, 'startDate');
+    const hasDueDateKey = Object.prototype.hasOwnProperty.call(baseline, 'dueDate');
+    const startDate = hasStartDateKey ? baseline.startDate : workPackage.startDate;
+    const dueDate = hasDueDateKey ? baseline.dueDate : workPackage.dueDate;
+    let start = moment(startDate);
+    let due = moment(dueDate);
+
+    // The work package may have been a milestone (a single `date`, no start/due) at the
+    // baseline. A milestone snapshot never carries startDate/dueDate keys at all, so check for their absence
+    // directly - otherwise a WP with valid current dates would silently keep
+    // showing those instead of the historical milestone date.
+    if (!hasStartDateKey && !hasDueDateKey && Object.prototype.hasOwnProperty.call(baseline, 'date')) {
+      start = moment(baseline.date);
+      due = start;
+    }
+
+    // Neither date is set, at the baseline nor now - there is nothing meaningful to draw.
+    if (Number.isNaN(start.valueOf()) && Number.isNaN(due.valueOf())) {
+      return null;
+    }
+
+    return { start, due };
   }
 
   public displayPlaceholderUnderCursor(ev:MouseEvent, renderInfo:RenderInfo):HTMLElement {
@@ -222,9 +259,7 @@ export class TimelineCellRenderer {
       direction = 'left';
       this.mouseDirection = 'left';
       this.mouseDownCursorType = 'col-resize';
-      if (projection.startDate === null) {
-        projection.startDate = projection.dueDate;
-      }
+      projection.startDate ??= projection.dueDate;
     } else if (target.classList.contains(classNameRightHandle) || dateForCreate) {
       // only right
       direction = 'right';
@@ -272,6 +307,8 @@ export class TimelineCellRenderer {
 
     let start = moment(change.projectedResource.startDate);
     let due = moment(change.projectedResource.dueDate);
+    const rawStart = start.clone();
+    const rawDue = due.clone();
 
     if (Number.isNaN(start.valueOf()) && Number.isNaN(due.valueOf())) {
       element.style.visibility = 'hidden';
@@ -283,13 +320,13 @@ export class TimelineCellRenderer {
     if (Number.isNaN(due.valueOf()) && !Number.isNaN(start.valueOf())) {
       // Set due date to today
       due = moment();
-      bar.setAttribute('style', 'background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, #F1F1F1 100%) !important');
+      bar.setAttribute('style', 'background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, var(--body-background) 100%) !important');
     }
 
     // only finish date, fade out bar to the left
     if (Number.isNaN(start.valueOf()) && !Number.isNaN(due.valueOf())) {
       start = due.clone();
-      bar.setAttribute('style', 'background-image: linear-gradient(90deg, #F1F1F1 0%, rgba(255,255,255,0) 80%) !important');
+      bar.setAttribute('style', 'background-image: linear-gradient(90deg, var(--body-background) 0%, rgba(255,255,255,0) 80%) !important');
     }
 
     this.setElementPositionAndSize(element, renderInfo, start, due);
@@ -302,6 +339,7 @@ export class TimelineCellRenderer {
     this.checkForActiveSelectionMode(renderInfo, bar);
     this.checkForSpecialDisplaySituations(renderInfo, bar);
     this.applyTypeColor(renderInfo, bar);
+    this.renderBaselineBar(renderInfo, element, start, due, rawStart, rawDue);
 
     return true;
   }
@@ -334,7 +372,7 @@ export class TimelineCellRenderer {
 
   protected displayDurationForDate(renderInfo:RenderInfo, date:Moment):number {
     const { workPackage } = renderInfo;
-    let duration = Number(moment.duration(workPackage.duration || 'P1D').asDays().toFixed(0));
+    let duration = Number(moment.duration(workPackage.duration ?? 'P1D').asDays().toFixed(0));
 
     if (workPackage.ignoreNonWorkingDays) {
       return duration;
@@ -415,12 +453,6 @@ export class TimelineCellRenderer {
   }
 
   createAndAddLabels(renderInfo:RenderInfo, element:HTMLElement):WorkPackageCellLabels {
-    // create center label
-    const labelCenter = document.createElement('div');
-    labelCenter.classList.add(classNameBarLabel);
-    this.applyTypeColor(renderInfo, labelCenter);
-    element.appendChild(labelCenter);
-
     // create left label
     const labelLeft = document.createElement('div');
     labelLeft.classList.add(classNameLeftLabel, classNameHideOnHover);
@@ -451,7 +483,7 @@ export class TimelineCellRenderer {
     labelHoverRight.classList.add(classNameRightHoverLabel, classNameShowOnHover, classNameHoverStyle);
     element.appendChild(labelHoverRight);
 
-    const labels = new WorkPackageCellLabels(labelCenter, labelLeft, labelHoverLeft, labelRight, labelHoverRight, labelFarRight);
+    const labels = new WorkPackageCellLabels(labelLeft, labelHoverLeft, labelRight, labelHoverRight, labelFarRight);
     this.updateLabels(false, labels, renderInfo.change);
 
     return labels;
@@ -492,6 +524,39 @@ export class TimelineCellRenderer {
     if (!Number.isNaN(start.valueOf()) || !Number.isNaN(due.valueOf())) {
       const minWidth = Math.max(renderInfo.viewParams.pixelPerDay, 2);
       element.style.minWidth = `${minWidth}px`;
+    }
+  }
+
+  /**
+   * Position the baseline marker. For a generic bar, this spans the full start/due range
+   * like {@link setElementPositionAndSize}; the milestone renderer overrides this to place
+   * a single, fixed-size marker instead.
+   */
+  protected positionBaselineElement(element:HTMLElement, renderInfo:RenderInfo, start:Moment, due:Moment) {
+    this.setElementPositionAndSize(element, renderInfo, start, due);
+  }
+
+  /**
+   * The tooltip shown while hovering the baseline marker, stating the dates it represents.
+   */
+  protected baselineTooltip(start:Moment, due:Moment):string {
+    return this.I18n().t('js.work_packages.baseline.previous_dates_tooltip', {
+      start_date: this.formattedBaselineDate(start),
+      finish_date: this.formattedBaselineDate(due),
+    });
+  }
+
+  protected formattedBaselineDate(date:Moment):string {
+    return date.isValid() ? date.format('L') : '';
+  }
+
+  /**
+   * `withTooltip` appends a `<tool-tip>` element as a sibling of the control, referencing it
+   * by id; removing just the control would leave that tooltip orphaned in the row.
+   */
+  protected removeBaselineTooltip(control:HTMLElement) {
+    if (control.id) {
+      control.ownerDocument.querySelector(`tool-tip[for="${CSS.escape(control.id)}"]`)?.remove();
     }
   }
 
@@ -540,7 +605,7 @@ export class TimelineCellRenderer {
       const previousChildrenDurationBar = row.querySelector('.children-duration-bar');
       const childrenDurationBar = document.createElement('div');
       const childrenDurationHoverContainer = document.createElement('div');
-      const visibleChildren = document.querySelectorAll(`.wp-timeline-cell.__hierarchy-group-${wp.id}:not([class*='__collapsed-group'])`).length || 0;
+      const visibleChildren = this.workPackageTimeline.timelineBody.querySelectorAll(`.wp-timeline-cell.__hierarchy-group-${wp.id}:not([class*='__collapsed-group'])`).length || 0;
 
       childrenDurationBar.classList.add('children-duration-bar', '-clamp-style');
       childrenDurationBar.title = this.text.label_children_derived_duration;
@@ -572,6 +637,143 @@ export class TimelineCellRenderer {
       // Restore the previous cursor set by onMouseDown
       this.workPackageTimeline.forceCursor(this.mouseDownCursorType);
     }
+  }
+
+  /**
+   * Draw a gray bar beneath the work package's bar showing where it was at the
+   * baseline comparison timestamp, when the baseline filter is active. If the
+   * baseline bar does not overlap with the current bar, a dotted line is drawn
+   * connecting the two, bridging whichever gap lies between them.
+   */
+  protected renderBaselineBar(
+    renderInfo:RenderInfo,
+    element:HTMLElement,
+    currentStart:Moment,
+    currentDue:Moment,
+    rawCurrentStart:Moment,
+    rawCurrentDue:Moment,
+  ) {
+    const row = element.parentElement!;
+    // Grouped rows (e.g. milestones grouped by project) can hold more than one work
+    // package's bar/marker, so an unscoped `.baseline-bar` lookup here would find and
+    // clobber a sibling work package's element instead of this renderer's own.
+    const owner = `[data-work-package-id="${CSS.escape(renderInfo.workPackage.id!)}"]`;
+    const dates = this.wpTableBaseline().isActive() ? this.getBaselineDates(renderInfo) : null;
+
+    // Nothing changed since the baseline - a bar identical to the current one would just be
+    // visual noise, so skip it the same way as when there is no baseline data at all. Compared
+    // against the raw current dates, not currentStart/currentDue - those may already carry a
+    // display fallback (e.g. today, for a start-only bar's fade-out), which would never compare
+    // equal to a missing baseline date and defeat this check for exactly those cases. moment's
+    // isSame() is false for two invalid dates, so "both missing" is checked explicitly.
+    const unchanged = (a:Moment, b:Moment) => (Number.isNaN(a.valueOf()) && Number.isNaN(b.valueOf())) || a.isSame(b, 'day');
+    if (!dates || (unchanged(dates.start, rawCurrentStart) && unchanged(dates.due, rawCurrentDue))) {
+      // Skip the cleanup lookup for the common case (baseline never active for this row);
+      // the flag is only set once a baseline bar has actually been attached for this element.
+      if (element.dataset.baselineSignature) {
+        this.clearBaselineBar(row, owner);
+        delete element.dataset.baselineSignature;
+      }
+      return;
+    }
+
+    let { start, due } = dates;
+    let gradientStyle:string|null = null;
+
+    // Only a start date, fade the bar out to the right, same as the current bar.
+    if (Number.isNaN(due.valueOf()) && !Number.isNaN(start.valueOf())) {
+      due = moment();
+      gradientStyle = 'background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, var(--body-background) 100%) !important';
+    }
+
+    // Only a due date, fade the bar out to the left, same as the current bar.
+    if (Number.isNaN(start.valueOf()) && !Number.isNaN(due.valueOf())) {
+      start = due.clone();
+      gradientStyle = 'background-image: linear-gradient(90deg, var(--body-background) 0%, rgba(255,255,255,0) 80%) !important';
+    }
+
+    // Rebuilding the bar also tears down and recreates the tooltip's `<tool-tip>` custom
+    // element, so skip it entirely when nothing that affects shape, gradient, tooltip text
+    // or connector placement has changed since the last render — only its pixel position
+    // (which also depends on the current zoom level) still needs refreshing every time. The
+    // signature lives on this work package's own element, not the row, since a grouped row
+    // can hold more than one work package's bar.
+    const signature = `${dates.start.valueOf()}|${dates.due.valueOf()}|${rawCurrentStart.valueOf()}|${rawCurrentDue.valueOf()}`;
+    let baselineBar = element.dataset.baselineSignature ? row.querySelector<HTMLElement>(`.baseline-bar${owner}`) : null;
+
+    if (!baselineBar || element.dataset.baselineSignature !== signature) {
+      if (element.dataset.baselineSignature) {
+        this.clearBaselineBar(row, owner);
+      }
+
+      baselineBar = document.createElement('div');
+      baselineBar.classList.add('baseline-bar');
+      baselineBar.dataset.workPackageId = renderInfo.workPackage.id!;
+      if (this.type === 'milestone') {
+        baselineBar.classList.add('milestone');
+      }
+      if (gradientStyle) {
+        baselineBar.setAttribute('style', gradientStyle);
+      }
+
+      row.insertBefore(withTooltip(baselineBar, this.baselineTooltip(dates.start, dates.due), 'description'), element);
+      element.dataset.baselineSignature = signature;
+    }
+
+    this.positionBaselineElement(baselineBar, renderInfo, start, due);
+
+    // The connector's pixel position depends on the current zoom level, not just
+    // the dates, so unlike the bar/tooltip above it must be (re)positioned on
+    // every render pass, regardless of whether the signature changed.
+    if (due.isBefore(currentStart, 'day')) {
+      // Baseline lies fully in the past, connect its end to the current bar's start
+      this.renderBaselineConnector(renderInfo, row, due, currentStart, owner);
+    } else if (currentDue.isBefore(start, 'day')) {
+      // Baseline lies fully in the future, connect the current bar's end to its start
+      this.renderBaselineConnector(renderInfo, row, currentDue, start, owner);
+    } else {
+      row.querySelector(`.baseline-connector${owner}`)?.remove();
+    }
+  }
+
+  /**
+   * Remove a baseline bar (and its tooltip) and connector previously attached to this row for
+   * this specific work package, if any - scoped since a grouped row can hold more than one.
+   */
+  protected clearBaselineBar(row:HTMLElement, owner:string) {
+    const previousBaselineBar = row.querySelector<HTMLElement>(`.baseline-bar${owner}`);
+    if (previousBaselineBar) {
+      this.removeBaselineTooltip(previousBaselineBar);
+      previousBaselineBar.remove();
+    }
+    row.querySelector(`.baseline-connector${owner}`)?.remove();
+  }
+
+  /**
+   * Draw a dotted line bridging the gap between the end of one bar (`from`) and
+   * the start of another (`to`), used when the baseline bar and the current bar
+   * do not overlap.
+   */
+  protected renderBaselineConnector(renderInfo:RenderInfo, row:HTMLElement, from:Moment, to:Moment, owner:string) {
+    const { viewParams } = renderInfo;
+    const left = calculatePositionValueForDayCountingPx(viewParams, from.clone().add(1, 'day').diff(viewParams.dateDisplayStart, 'days'));
+    const right = calculatePositionValueForDayCountingPx(viewParams, to.diff(viewParams.dateDisplayStart, 'days'));
+
+    if (right <= left) {
+      row.querySelector(`.baseline-connector${owner}`)?.remove();
+      return;
+    }
+
+    let connector = row.querySelector<HTMLElement>(`.baseline-connector${owner}`);
+    if (!connector) {
+      connector = document.createElement('div');
+      connector.classList.add('baseline-connector');
+      connector.dataset.workPackageId = renderInfo.workPackage.id!;
+      row.appendChild(connector);
+    }
+
+    connector.style.left = `${left}px`;
+    connector.style.width = `${right - left}px`;
   }
 
   protected updateLabels(activeDragNDrop:boolean,

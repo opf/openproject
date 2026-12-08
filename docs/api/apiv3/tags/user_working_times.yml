@@ -1,5 +1,5 @@
 ---
-name: User Working Times
+name: User working times
 description: |-
   User working times allow configuring per-user working hours and personal non-working days,
   in addition to the system-wide work schedule.

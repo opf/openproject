@@ -3,37 +3,37 @@ zh-CN:
   are_you_sure_delete_avatar: 确定要删除头像吗？
   avatar_deleted: 成功删除头像。
   avatars:
-    background_color_hint: Leave blank for an automatic color.
-    delete_image: Delete image
-    edit_avatar: Edit avatar
-    image_hint: Choose a JPG, PNG, or GIF. Your image is saved when you select Save.
-    image_required: Choose an image, or select a different avatar option.
-    label_avatar_text: Avatar text
-    label_background_color: Background color
+    background_color_hint: 留空以使用自动颜色。
+    delete_image: 删除图像
+    edit_avatar: 编辑头像
+    image_hint: 选择 JPG、PNG 或 GIF 格式。选择“保存”后将保存您的图像。
+    image_required: 选择图像，或选择其他头像选项。
+    label_avatar_text: 头像文本
+    label_background_color: 背景颜色
     label_gravatar: Gravatar
     label_local_avatar: 自定义头像
-    label_option: Avatar option
-    manage_gravatar: Manage your image on Gravatar
+    label_option: 头像选项
+    manage_gravatar: 在 Gravatar 上管理您的图像
     message_avatar_updated: 头像更改成功。
     preview: 预览
-    randomize_color: Randomize color
+    randomize_color: 随机选择颜色
     settings:
       enable_gravatars: 启用用户 Gravatar
       enable_local_avatars: 启用用户自定义头像
       gravatar_default: 默认的 Gravatar 图像
-    text_avatar_text: Enter up to two characters. Leave blank to use your name's initials.
-    text_invalid_error: Use only visible characters.
-    text_length_error: Enter up to two characters.
+    text_avatar_text: 最多输入两个字符。留空以使用您姓名的首字母。
+    text_invalid_error: 仅使用可见字符。
+    text_length_error: 最多输入两个字符。
     types:
       gravatar:
-        description: The image registered for your email address on Gravatar
+        description: 在 Gravatar 上为您的电子邮件地址注册的图像
         label: Gravatar
       image:
-        description: A custom image you can upload to this instance
+        description: 您可以上传到此实例的自定义图像
         label: 图片
       initials:
-        description: Use your name's initials or override them with up to two characters.
-        label: Initials
+        description: 使用您姓名的首字母，或用最多两个字符替换它们。
+        label: 首字母
   empty_file_error: 请上传一张有效的图像（jpg、png、gif）
   error_image_size: 图像太大。
   error_image_upload: 保存图像时出错。

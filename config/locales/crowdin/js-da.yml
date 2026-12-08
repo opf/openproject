@@ -177,6 +177,10 @@ da:
       remove_from_list: Fjern kort fra listen
     chart:
       axis_criteria: Aksekriterier
+      description:
+        caption: "%{label}: data"
+        date: Dato
+        week: Uge fra
       errors:
         could_not_load: Dataene til grafen kunne ikke indlæses. Der mangler måske de nødvendige tilladelser.
       modal_title: Konfiguration af arbejdspakkegraf
@@ -304,6 +308,7 @@ da:
         only_start: Fra %{from} i din lokale tid.
         two_values: "%{from} - %{to} i din lokale tid."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Avancerede indstillinger
       load_error_message: Der opstod en fejl under indlæsning af formularen
@@ -592,7 +597,7 @@ da:
     label_to_do_work_packages: ikke startet
     label_today: I dag
     label_total_amount: 'I alt: %{amount}'
-    label_total_progress: 'Samlet fremdrift: %{percent} %'
+    label_total_progress: 'Samlet fremdrift: %{percent}%'
     label_total_sum: I alt
     label_unwatch: Stop med at følge
     label_unwatch_work_package: Stop med at følge arbejdspakke
@@ -903,6 +908,23 @@ da:
       unselected_title: Arbejdspakke
     two_factor_authentication:
       label_two_factor_authentication: To-faktor-godkendelse
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Handlinger for projektet
+            other: Handlinger for %{count} valgte projekter
+        selection:
+          cleared: Markeringen er ryddet.
+          not_selectable: Markeringen er uændret. Projektet kan ikke vælges.
+          range_blocked: Markeringen er uændret. Området indeholder et projekt, der ikke kan vælges.
+          range_restarted:
+            one: Området kunne ikke udvides. %{count} projekt valgt.
+            other: Området kunne ikke udvides. %{count} projekter valgt.
+          range_unavailable: Markeringen er uændret. Fold listen ud for at vælge området.
+          selected:
+            one: "%{count} projekt valgt."
+            other: "%{count} projekter valgt."
     units:
       child_work_packages:
         one: "%{count} underordnet arbejdspakke"
@@ -956,6 +978,8 @@ da:
         addition_label: Tilføjet til visningen i sammenligningsperioden
         column_incompatible: Kolonnen viser ikke ændringer i Baseline-tilstand.
         modification_label: Ændret i sammenligningsperioden
+        previous_date_tooltip: 'Tidligere dato: %{date}'
+        previous_dates_tooltip: 'Tidligere datoer: %{start_date} - %{finish_date}'
         removal_label: Fjernet fra visningen i sammenligningsperioden
       bulk_actions:
         delete: Slet valgte

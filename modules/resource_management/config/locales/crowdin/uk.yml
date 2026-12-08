@@ -3,7 +3,7 @@ uk:
   activerecord:
     attributes:
       placeholder_user:
-        resource_allocations: Resource allocations
+        resource_allocations: Виділення ресурсів
         user_filter: Критерії фільтрування
       resource_allocation:
         allocated_hours: Години
@@ -25,12 +25,12 @@ uk:
         public: Загальнодоступне
         start_date: Дата початку
       work_package:
-        allocated_principals: Allocated resources
-        allocated_time: Allocated
+        allocated_principals: Виділені ресурси
+        allocated_time: Виділений час
     errors:
       models:
         placeholder_user:
-          used_in_resource_allocations: This placeholder user is still used in resource allocations. Reassign or remove these allocations before deleting it.
+          used_in_resource_allocations: Для цього прототипу користувача ще є записи про виділення ресурсів. Перш ніж видалити прототип, перепризначте або видаліть ці записи.
         resource_allocation:
           attributes:
             end_date:
@@ -81,7 +81,7 @@ uk:
         other: Часові шкали пакетів робіт
   api_v3:
     undisclosed:
-      allocatedPrincipal: Undisclosed - The allocated user is invisible because of lacking permissions.
+      allocatedPrincipal: Приховано — немає дозволу на перегляд відомостей про користувача, якому виділено час.
   button_next: Далі
   ee:
     features:
@@ -92,9 +92,9 @@ uk:
         title: Керування ресурсами
   label_resource_management: Керування ресурсами
   permission_allocate_user_resources: Призначати ресурси користувачів
-  permission_allocate_user_resources_explanation: Allows users to create, update, and delete resource allocations within a resource planner. This includes allocating users or placeholder users to work packages and adjusting the allocated time and date range.
-  permission_assign_users_to_generic_allocations: Assign users to placeholder user allocations
-  permission_assign_users_to_generic_allocations_explanation: Allows users to use the Staffing view to assign users to resource allocations that were made for a placeholder user. It does not allow creating or editing allocations.
+  permission_allocate_user_resources_explanation: Дозволяє створювати, оновлювати й видаляти записи про виділення ресурсів у планувальнику ресурсів. Можна виділяти час користувачів або прототипів користувачів на пакети робіт і змінювати обсяг виділеного часу та діапазон дат.
+  permission_assign_users_to_generic_allocations: Призначати користувачів замість прототипів у записах про виділення ресурсів
+  permission_assign_users_to_generic_allocations_explanation: Дозволяє в поданні «Забезпечення кадрами» призначати користувачів замість прототипів у наявних записах про виділення ресурсів. Цей дозвіл не дає змоги створювати або редагувати такі записи.
   permission_manage_public_global_resource_planners: Керувати загальнодоступними глобальними планувальниками ресурсів
   permission_manage_public_global_resource_planners_explanation: Дозволяє користувачам публікувати власні глобальні планувальники ресурсів та керувати глобальними планувальниками ресурсів, які оприлюднили інші користувачі. Не дозволяє користувачам переглядати глобальні планувальники ресурсів, які не оприлюднені.
   permission_manage_public_resource_planners: Керувати загальнодоступними планувальниками ресурсів
@@ -119,7 +119,7 @@ uk:
       criteria:
         empty: Критерії не встановлено.
         label: Критерії
-      deleted_assignee: The user assigned to this allocation has been deleted. You can keep the allocation as it is or pick someone else.
+      deleted_assignee: Користувача, якому було виділено цей час, видалено. Ви можете залишити запис без змін або вибрати іншого користувача.
       missing_working_hours:
         none: Для вибраного користувача на ці дати не налаштовано робочі години, тому вважається, що він не має завантаження.
         partial: Для вибраного користувача на %{dates} не налаштовано робочі години, тому вважається, що в ці дні він не має завантаження.
@@ -127,14 +127,14 @@ uk:
         description: Вибрані дати ресурсу, %{resource_dates}, виходять за межі термінів виконання пакета робіт, %{work_package_dates}.
       overbooking:
         description: Вибраному користувачу %{user} у цей період буде призначено більше годин роботи, ніж передбачено його робочим часом.
-        overtime_summary_html: This allocation adds %{hours} between %{start_date} and %{end_date}, <strong>causing %{overtime} of overtime between %{overtime_start_date} and %{overtime_end_date}</strong>.
+        overtime_summary_html: Цей розподіл додає %{hours} у період із %{start_date} до %{end_date}, <strong>через що виникає %{overtime} понаднормової роботи в період із %{overtime_start_date} до %{overtime_end_date}</strong>.
         schedule_availability: "%{schedule} (%{factor}% доступно для роботи над проєктом)"
         schedule_change: до %{date}, потім %{schedule}
         schedule_note: Цей користувач працює %{schedule}.
         submit: Виділити понаднормовий час
         title: Хочете виділити цьому користувачу понаднормовий час?
-        unplannable: "%{user} has no working day between %{start_date} and %{end_date}, so this allocation cannot be planned."
-      staffed_from: Staffed from placeholder user %{placeholder}
+        unplannable: У %{user} немає жодного робочого дня в період із %{start_date} до %{end_date}, тому запланувати цей розподіл неможливо.
+      staffed_from: Призначено замість прототипу користувача %{placeholder}
       submit: Виділити
       success_message: Ресурси виділено.
       title: Виділити ресурс
@@ -147,7 +147,7 @@ uk:
       confirm_overtime: Усе одно призначити
       filter_criteria: Критерії
       no_candidates:
-        description: No project member matches the criteria of this placeholder user.
+        description: Серед учасників проєкту немає тих, хто відповідає критеріям цього прототипу користувача.
         title: Не знайдено відповідних учасників
       no_schedule: У цього користувача немає розкладу роботи, тому ми не можемо визначити, чи впишеться в нього це виділення ресурсів.
       overbooked_detail: 'Користувач має в цей період стільки вільних годин: %{available}. Однак пакет робіт вимагає %{requested}.'
@@ -198,7 +198,7 @@ uk:
     staffing:
       assign: Призначити користувача
       blank:
-        description: All placeholder user allocations in this project have a user assigned.
+        description: У цьому проєкті вже призначено користувачів у всіх записах про виділення ресурсів, створених для прототипів користувачів.
         title: Кадри не потрібні
       columns:
         dates: Дати
@@ -273,8 +273,8 @@ uk:
       no_work_schedule: Для цього користувача не створено жодного розкладу роботи
       overbooked: На вибраний період цьому користувачу призначено більше годин, ніж доступно.
       overbooked_tooltip:
-        dates: Beyond working hours on %{dates}
-        unplannable: This user has no working day in this period.
+        dates: Поза межами робочого часу (%{dates})
+        unplannable: У цього користувача немає жодного робочого дня в цей період.
       subheader:
         add_user: Додати користувача
     view_types:
@@ -343,10 +343,10 @@ uk:
     work_package_timeline:
       allocation_bar:
         matching_members_description:
-          one: "%{count} member of this project matches the criteria of the placeholder user."
-          few: "%{count} members of this project match the criteria of the placeholder user."
-          many: "%{count} members of this project match the criteria of the placeholder user."
-          other: "%{count} members of this project match the criteria of the placeholder user."
+          one: "%{count} учасник цього проєкту відповідає критеріям прототипу користувача."
+          few: "%{count} учасники цього проєкту відповідають критеріям прототипу користувача."
+          many: "%{count} учасників цього проєкту відповідають критеріям прототипу користувача."
+          other: "%{count} учасника цього проєкту відповідає критеріям прототипу користувача."
       blank:
         add_work_package: Додати пакет робіт
         configure_view: Налаштувати подання

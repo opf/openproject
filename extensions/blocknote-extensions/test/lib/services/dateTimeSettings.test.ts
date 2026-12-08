@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { clearDateTimeSettings, loadDateTimeSettings } from '../../../lib/services/dateTimeSettings';
 import { initLanguage } from '../../../lib/services/i18n';
-import { initOpenProjectApi } from '../../../lib/services/openProjectApi';
+import { initOpenProjectApi } from '../../../lib/services/openProjectApi/client';
 import { answering } from '../../helpers/fetchHelpers';
 
 const configuration = {

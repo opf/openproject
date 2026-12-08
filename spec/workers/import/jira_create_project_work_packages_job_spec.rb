@@ -36,9 +36,11 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
   include_context "with a jira demo issue"
 
   let(:resolution_date_cf) { create(:wp_custom_field, name: "Resolution Date (2)", field_format: "datetime") }
+  let(:environment_cf) { create(:wp_custom_field, name: "Environment", field_format: "text") }
 
-  def stage_5_resolution_date_cf
-    jira_import.update!(system_field_custom_fields: { "resolutiondate" => resolution_date_cf.id })
+  def stage_5_system_field_cfs
+    jira_import.update!(system_field_custom_fields: { "resolutiondate" => resolution_date_cf.id,
+                                                      "environment" => environment_cf.id })
   end
 
   describe "#perform" do
@@ -46,7 +48,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
       before do
         create_project_role
         create_project
-        stage_5_resolution_date_cf
+        stage_5_system_field_cfs
       end
 
       it "updates the project work package sequence counter to the highest imported sequence number" do
@@ -67,6 +69,8 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
         expect(work_package.status.name).to eq("In Progress")
         expect(work_package.status).not_to be_closed
         expect(work_package.priority.name).to eq("Highest")
+        expect(work_package.author).to eq(op_user)
+        expect(work_package.reporter).to eq(op_user)
         expect(work_package.assigned_to).to eq(op_user)
         expect(work_package.identifier).to eq("DPPP-6")
         expect(work_package.sequence_number).to eq(6)
@@ -300,6 +304,15 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
           expect(references.pluck(:op_entity_class, :uses_existing))
             .to contain_exactly(["Type", false], ["Status", false], ["IssuePriority", false])
         end
+
+        it "writes the type's workflow only for the first issue" do
+          allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_call_original
+
+          create_work_packages
+
+          expect(OpenProject::Mutex).to have_received(:with_advisory_lock_transaction)
+            .with(an_instance_of(Workflow)).once
+        end
       end
 
       context "when finding or creating a status" do
@@ -320,21 +333,44 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
         end
 
         context "when another job creates the status while this one waits for the lock" do
-          before do
-            allow(OpenProject::Mutex).to receive(:with_advisory_lock)
-              .and_wrap_original do |original, klass, *args, **options, &block|
-              if klass == Status
-                # As if the status was created by another job: create it without changing this job's query cache
-                ActiveRecord::Base.uncached(dirties: false) { create(:status, name: "In Progress") }
-              end
-              original.call(klass, *args, **options, &block)
-            end
-          end
+          before { as_concurrent_job(Status) { create(:status, name: "In Progress") } }
 
           it "uses the status the other job created" do
-            expect { ActiveRecord::Base.cache { create_work_packages } }.to change(Status, :count).by(1)
+            expect { with_query_cache { create_work_packages } }.to change(Status, :count).by(1)
             expect(WorkPackage.last.status.name).to eq("In Progress")
           end
+        end
+      end
+
+      context "when another job adds the status to the type's workflow first" do
+        let(:project) { Project.find_by!(identifier: jira_project_key) }
+        let(:type) { create(:type, name: "Bug") }
+        let(:workflow) { create(:named_workflow) }
+        let!(:status) { create(:status, name: "In Progress") }
+        let(:variant) { create(:project_owned_type_variant, project:, type:, workflow:) }
+
+        before { create(:project_type, project:, type:, variant:) }
+
+        def add_status
+          create(:status_transition, type_variant: variant, role: Role.find_by!(name: "JiraMember"), old_status: status,
+                                     new_status: status)
+        end
+
+        def transitions
+          workflow.status_transitions.pluck(:role_id, :old_status_id, :new_status_id)
+        end
+
+        it "keeps the issue's status and leaves the workflow unchanged" do
+          transitions_from_other_job = nil
+          as_concurrent_job(Workflow) do
+            add_status
+            transitions_from_other_job = transitions
+          end
+
+          with_query_cache { create_work_packages }
+
+          expect(WorkPackage.last.status.name).to eq("In Progress")
+          expect(transitions).to eq(transitions_from_other_job)
         end
       end
 
@@ -554,8 +590,10 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
             .to receive(:in_state?).with(:import_aborting).and_return(true)
         end
 
-        it "stops iterating and reports the abortion" do
+        it "reports the abortion and still updates the project work package sequence counter" do
           expect { create_work_packages }.to raise_error(Import::ProgressableJob::AbortionError)
+
+          expect(Project.find_by!(identifier: jira_project_key).wp_sequence_counter).to eq(6)
         end
       end
 
@@ -566,12 +604,14 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
           allow(Rails.logger).to receive(:warn)
         end
 
-        it "uses DeletedUser as a fallback for author and assignee" do
+        it "uses DeletedUser as a fallback for author, assignee and reporter" do
           create_work_packages
+          deleted_user = DeletedUser.first
 
           work_package = WorkPackage.find("DPPP-6")
-          expect(work_package.author).to eq(DeletedUser.first)
-          expect(work_package.assigned_to).to eq(DeletedUser.first)
+          expect(work_package.author).to eq(deleted_user)
+          expect(work_package.reporter).to eq(deleted_user)
+          expect(work_package.assigned_to).to eq(deleted_user)
         end
 
         it "logs a warning about the missing user" do
@@ -965,7 +1005,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
           it "does not add a resolution date field when no issue has the field set" do
             create_work_packages
             work_package = WorkPackage.find("DPPP-6")
-            expect(work_package.type.default_variant.custom_field_ids).not_to include(resolution_date_cf.id)
+            expect(work_package.type_variant.custom_field_ids).not_to include(resolution_date_cf.id)
           end
 
           context "when the status with resolution already exists" do
@@ -1019,7 +1059,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
               wp_with_date = WorkPackage.find("DPPP-6")
               wp_without_date = WorkPackage.find("DPPP-7")
 
-              expect(wp_without_date.type.default_variant.custom_field_ids).to include(resolution_date_cf.id)
+              expect(wp_without_date.type_variant.custom_field_ids).to include(resolution_date_cf.id)
               expect(wp_without_date.send(resolution_date_cf.attribute_getter)).to be_nil
               expect(wp_with_date.send(resolution_date_cf.attribute_getter)).to eq(Time.utc(2026, 9, 12, 12, 18, 5))
             end
@@ -1031,7 +1071,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
             it "ignores the resolution date field" do
               create_work_packages
               work_package = WorkPackage.find("DPPP-6")
-              expect(work_package.type.default_variant.custom_field_ids).not_to include(resolution_date_cf.id)
+              expect(work_package.type_variant.custom_field_ids).not_to include(resolution_date_cf.id)
             end
           end
 
@@ -1041,8 +1081,138 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
             it "ignores the field" do
               create_work_packages
               work_package = WorkPackage.find("DPPP-6")
-              expect(work_package.type.default_variant.custom_field_ids).not_to include(resolution_date_cf.id)
+              expect(work_package.type_variant.custom_field_ids).not_to include(resolution_date_cf.id)
             end
+          end
+        end
+      end
+
+      context "with the environment field" do
+        context "when an issue's environment is set" do
+          let(:jira_issue_payload) do
+            super().tap do |payload|
+              payload["fields"]["environment"] = "*Browser:* Firefox 140\n\nh2. Server\n\nStaging"
+            end
+          end
+
+          it "stores the converted environment in a text custom field" do
+            create_work_packages
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.send(environment_cf.attribute_getter))
+              .to eq("**Browser:** Firefox 140\n\n\n## Server\n\n\nStaging")
+          end
+
+          context "when only some issues have an environment" do
+            let!(:jira_issue2) do
+              payload = jira_issue_payload.deep_dup
+              payload["id"] = "10406"
+              payload["key"] = "DPPP-7"
+              payload["fields"]["environment"] = nil
+              create(:jira_issue, jira_import:, origin_id: "10406", jira_project:, payload:)
+            end
+
+            it "adds the Environment field to all work packages' type" do
+              create_work_packages
+
+              wp_with_environment = WorkPackage.find("DPPP-6")
+              wp_without_environment = WorkPackage.find("DPPP-7")
+
+              expect(wp_without_environment.type_variant.custom_field_ids).to include(environment_cf.id)
+              expect(wp_without_environment.send(environment_cf.attribute_getter)).to be_blank
+              expect(wp_with_environment.send(environment_cf.attribute_getter)).to be_present
+            end
+          end
+
+          context "when the custom field from stage 5 is missing" do
+            before { jira_import.update!(system_field_custom_fields: {}) }
+
+            it "ignores the environment field" do
+              create_work_packages
+              work_package = WorkPackage.find("DPPP-6")
+              expect(work_package.type_variant.custom_field_ids).not_to include(environment_cf.id)
+            end
+          end
+
+          context "when the import is configured to exclude resolution fields" do
+            let(:jira) { create(:jira, exclude_resolution_fields: true) }
+
+            it "still imports the environment" do
+              create_work_packages
+              work_package = WorkPackage.find("DPPP-6")
+              expect(work_package.type_variant.custom_field_ids).to include(environment_cf.id)
+              expect(work_package.send(environment_cf.attribute_getter)).to be_present
+            end
+          end
+        end
+
+        context "when an issue's environment is blank" do
+          let(:jira_issue_payload) do
+            super().tap { |payload| payload["fields"]["environment"] = " \t\r\n " }
+          end
+
+          it "does not add an environment field" do
+            create_work_packages
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.type_variant.custom_field_ids).not_to include(environment_cf.id)
+          end
+        end
+
+        it "does not add an environment field when no issue has the field set" do
+          create_work_packages
+          work_package = WorkPackage.find("DPPP-6")
+          expect(work_package.type_variant.custom_field_ids).not_to include(environment_cf.id)
+        end
+      end
+
+      context "with several system fields set on the same issue" do
+        let(:jira_issue_payload) do
+          super().tap do |payload|
+            payload["fields"]["resolutiondate"] = "2026-09-12T12:18:05.851+0000"
+            payload["fields"]["environment"] = "*Browser:* Firefox 140"
+          end
+        end
+
+        it "stores every system field on the work package" do
+          create_work_packages
+          work_package = WorkPackage.find("DPPP-6")
+
+          expect(work_package.type_variant.custom_field_ids)
+            .to include(resolution_date_cf.id, environment_cf.id)
+          expect(work_package.send(resolution_date_cf.attribute_getter)).to eq(Time.utc(2026, 9, 12, 12, 18, 5))
+          expect(work_package.send(environment_cf.attribute_getter)).to eq("**Browser:** Firefox 140")
+        end
+      end
+
+      context "with reporter" do
+        context "with a reporter set" do
+          let(:op_reporter) { create(:user, status: :locked) }
+          let(:jira_reporter) { create(:jira_user, jira_import:, origin_id: "JIRAUSER_REPORTER", payload: jira_user_payload) }
+          let(:jira_issue_payload) { super().deep_merge("fields" => { "reporter" => { "key" => jira_reporter.origin_id } }) }
+
+          before do
+            create(:jira_open_project_reference,
+                   jira_import:,
+                   jira_entity_class: "Import::JiraUser",
+                   jira_entity_id: jira_reporter.id.to_s,
+                   op_entity_class: "User",
+                   op_entity_id: op_reporter.id.to_s)
+          end
+
+          it "sets the reporter on the work package" do
+            create_work_packages
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.author).to eq(op_user)
+            expect(work_package.reporter).to eq(op_reporter)
+          end
+        end
+
+        context "with no reporter set" do
+          let(:jira_issue_payload) { super().deep_merge("fields" => { "reporter" => nil }) }
+
+          it "leaves the reporter empty" do
+            create_work_packages
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.reporter).to be_nil
           end
         end
       end

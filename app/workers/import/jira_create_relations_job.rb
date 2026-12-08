@@ -29,20 +29,12 @@
 
 module Import
   class JiraCreateRelationsJob < ProgressableJob
-    include Import::JiraJobUtils
+    include Import::JiraJobLogging
 
     JIRA_TO_OP_RELATIONS_MAPPING = {
       "Blocks" => Relation::TYPE_BLOCKS,
       "Duplicate" => Relation::TYPE_DUPLICATES
     }.freeze
-
-    on_complete do
-      tagged_log("jira_import_id:#{arguments[0]}",
-                 "jira_project_id:#{jira_project_key(arguments[1])}",
-                 "jira_object_type:project") do
-        Rails.logger.debug "Creating relations finished"
-      end
-    end
 
     def text
       jira_project_name = Import::JiraProject.find(arguments[1]).payload["name"]
@@ -64,25 +56,18 @@ module Import
     end
 
     def build_enumerator(jira_import_id, jira_project_id, cursor:)
-      jira_project = jira_project(jira_project_id)
-      tagged_log("jira_import_id:#{jira_import_id}",
-                 "jira_project_id:#{jira_project.payload['key']}", "jira_object_type:project") do
-        Rails.logger.debug "Creating relations started"
-        @jira_import = Import::JiraImport.find(jira_import_id)
+      @jira_import = Import::JiraImport.find(jira_import_id)
 
-        cursor ||= @jira_import.get_job_cursor(self)
-        enumerator_builder.active_record_on_records(
-          issues_with_links_scope(jira_import_id, jira_project_id),
-          cursor:
-        )
-      end
+      cursor ||= @jira_import.get_job_cursor(self)
+      enumerator_builder.active_record_on_records(
+        issues_with_links_scope(jira_import_id, jira_project_id),
+        cursor:
+      )
     end
 
-    def each_iteration(jira_issue, jira_import_id, jira_project_id)
+    def each_iteration(jira_issue, _jira_import_id, _jira_project_id)
       jira_issue_key = jira_issue.payload["key"]
-      tagged_log("jira_import_id:#{jira_import_id}",
-                 "jira_project_id:#{jira_project_key(jira_project_id)}",
-                 "jira_issue_key:#{jira_issue_key}") do
+      with_log_context(jira_issue_key:) do
         Journal::NotificationConfiguration.with(false) do
           Journal::EventConfiguration.with(false) do
             ActiveRecord::Base.transaction do
@@ -102,7 +87,26 @@ module Import
 
       return if current_wp.nil?
 
+      lock_linked_issue_pairs(jira_issue, issue_links)
       issue_links.each { |link| process_link(link, current_wp) }
+    end
+
+    # The jobs of both projects may import a cross-project link at the same time. Sorted to avoid deadlocks.
+    def lock_linked_issue_pairs(jira_issue, issue_links)
+      issue_links
+        .filter_map { |link| linked_issue_id(link) }
+        .map { |linked_issue_id| [jira_issue.origin_id, linked_issue_id].sort }
+        .uniq
+        .sort
+        .each { |issue_pair| lock_issue_pair(issue_pair) }
+    end
+
+    def linked_issue_id(link)
+      link.dig("outwardIssue", "id") || link.dig("inwardIssue", "id")
+    end
+
+    def lock_issue_pair(issue_pair)
+      Relation.with_advisory_lock!("jira_issue_link_#{issue_pair.join('_')}", transaction: true, blocking: true)
     end
 
     def process_link(link, current_wp)

@@ -57,6 +57,7 @@ da:
               fetch_in_progress: Postkassen bliver allerede tjekket.
               inactive: Postkassen er sat på pause.
               processing_failed: E-mailene kunne ikke behandles. De bliver i postkassen og forsøges igen. Se detaljer i OpenProjects worker-log.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: 'Mailserveren returnerede en fejl: %{server_message}'
               timeout: Mailserveren holdt op med at svare.
               tls_failed: Der kunne ikke oprettes en sikker forbindelse til mailserveren. Tjek dens certifikat.
@@ -114,7 +115,40 @@ da:
         greeting: Hej %{name}
         received: Vi har modtaget din henvendelse "%{subject}" og registreret den som %{id}.
         reply: Svar på denne e-mail for at tilføje oplysninger til din henvendelse.
+    project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: 'Postkassens e-mailadresse bruges i headeren `reply_to` i udgående e-mails.
+
+            '
+          incoming_email: Indgående e-mail
+          incoming_email_description: 'Konfigurer en IMAP-postkasse til indgående e-mail. Bemærk, at OpenProject lader e-mails, der ikke kan behandles, blive i indbakken, og at det er projektadministratorernes ansvar at behandle de resterende e-mails.
+
+            '
+        outgoing_mail_configuration_form_component:
+          outgoing_email: Udgående e-mail
+          outgoing_email_description: Konfigurer oplysningerne om en SMTP-server til udgående e-mail.
+          sender_email_caption: 'Postkassens e-mailadresse vises som afsenderadresse i udgående e-mails.
+
+            '
+      helpdesk_component:
+        helpdesk_disabled: 'Helpdesk-funktionen er slået fra for hele installationen. Kontakt din systemadministrator.
+
+          '
+        mail_server_configuration_missing: 'Konfigurationen af IMAP- og SMTP-mailservere er ufuldstændig eller mangler. Kontakt din systemadministrator.
+
+          '
+        mailbox_configuration: Konfiguration af postkasser
+      incoming_mail_configuration_component:
+        description: Konfigurer en IMAP-postkasse til indgående e-mails.
+        edit: Rediger konfigurationen af indgående e-mail
+        title: Indgående e-mail
+      outgoing_mail_configuration_component:
+        description: Konfigurer en SMTP-postkasse til udgående e-mails.
+        edit: Rediger konfigurationen af udgående e-mail
+        title: Udgående e-mail
   label_email_without_subject: "(intet emne)"
+  label_email_without_text: "(no text)"
   label_helpdesk: Helpdesk
   label_helpdesk_role: Helpdesk
   label_helpdesk_user: Helpdesk

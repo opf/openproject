@@ -46,6 +46,9 @@ module WorkPackages
     attribute :type_id
     attribute :priority_id
     attribute :category_id
+    attribute :categories do
+      validate_categories_are_assignable
+    end
     attribute :target_versions,
               permission: :assign_versions do
       validate_target_versions_are_assignable
@@ -169,6 +172,8 @@ module WorkPackages
     validate :validate_priority_exists
 
     validate :validate_category
+    validate :validate_categories_length
+    validate :validate_category_and_categories_consistent
 
     validate :validate_assigned_to_exists
 
@@ -360,12 +365,23 @@ module WorkPackages
       errors.add :status, :does_not_exist if model.status && !status_exists?
     end
 
+    # Use :status (not :status_id) so human_attribute_name matches en.attributes.status
+    # and nested API error rendering (e.g. BCF topics) does not look up a missing status_id key.
     def validate_status_transition
-      if status_changed? && status_exists? && !(model.type_id_changed? || status_transition_exists?)
-        # Use :status (not :status_id) so human_attribute_name matches en.attributes.status
-        # and nested API error rendering (e.g. BCF topics) does not look up a missing status_id key.
+      return unless status_changed? && status_exists?
+
+      if model.type_id_changed?
+        validate_status_follows_type_change
+      elsif !status_transition_exists?
         errors.add :status, :status_transition_invalid
       end
+    end
+
+    def validate_status_follows_type_change
+      return if model.new_record? || type_inexistent?
+      return if model.status == model.type_variant&.status_after_change_from(Status.find_by(id: model.status_id_was))
+
+      errors.add :status, :changed_together_with_type
     end
 
     def validate_active_priority
@@ -383,6 +399,28 @@ module WorkPackages
         errors.add :category, :does_not_exist
       elsif category_not_of_project?
         errors.add :category, :only_same_project_categories_allowed
+      end
+    end
+
+    def validate_categories_are_assignable
+      validate_version_ids_assignable(model.category_ids_replacements, :categories, assignable_categories)
+    end
+
+    def validate_categories_length
+      return unless model.override_categories?
+      return if Setting::WorkPackageMultipleCategories.active?
+
+      if model.category_ids_replacements.uniq.length > 1
+        errors.add :base, :categories_only_allow_single_value
+      end
+    end
+
+    def validate_category_and_categories_consistent
+      return unless model.override_categories?
+      return unless changed_by_user.include?("category_id")
+
+      if model.category_id != model.first_category_id_of(model.category_ids_replacements)
+        errors.add :base, :category_and_categories_mutually_exclusive
       end
     end
 

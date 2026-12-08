@@ -57,6 +57,7 @@ ca:
               fetch_in_progress: Ja s'està comprovant la bústia.
               inactive: La bústia està en pausa.
               processing_failed: No s'han pogut processar els correus electrònics. Es queden a la bústia i es tornarà a intentar. Consulteu els registres del worker d'OpenProject per a més detalls.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: 'El servidor de correu ha retornat un error: %{server_message}'
               timeout: El servidor de correu ha deixat de respondre.
               tls_failed: No s'ha pogut establir una connexió segura amb el servidor de correu. Comproveu-ne el certificat.
@@ -114,7 +115,40 @@ ca:
         greeting: Hola, %{name},
         received: hem rebut la vostra sol·licitud «%{subject}» i l'hem registrada amb el número %{id}.
         reply: Per afegir informació a la vostra sol·licitud, responeu a aquest correu electrònic.
+    project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: 'L''adreça de correu electrònic d''aquesta bústia s''utilitzarà per establir la capçalera `reply_to` dels correus electrònics sortints.
+
+            '
+          incoming_email: Correu entrant
+          incoming_email_description: 'Configureu una bústia IMAP com a correu entrant. Tingueu en compte que OpenProject deixa a la safata d''entrada els correus electrònics que no es poden processar i que els administradors del projecte són els responsables de processar els que hi quedin.
+
+            '
+        outgoing_mail_configuration_form_component:
+          outgoing_email: Correu sortint
+          outgoing_email_description: Configureu les dades d'un servidor SMTP per al correu sortint.
+          sender_email_caption: 'L''adreça de correu electrònic d''aquesta bústia es mostrarà com a adreça del remitent dels correus electrònics sortints.
+
+            '
+      helpdesk_component:
+        helpdesk_disabled: 'La funcionalitat de servei d''assistència està desactivada per a tota la instància. Poseu-vos en contacte amb l''administrador del sistema.
+
+          '
+        mail_server_configuration_missing: 'La configuració dels servidors de correu IMAP i SMTP és incompleta o no existeix. Poseu-vos en contacte amb l''administrador del sistema.
+
+          '
+        mailbox_configuration: Configuració de la bústia
+      incoming_mail_configuration_component:
+        description: Configureu una bústia IMAP per als correus electrònics entrants.
+        edit: Edita la configuració del correu entrant
+        title: Correu entrant
+      outgoing_mail_configuration_component:
+        description: Configureu una bústia SMTP per als correus electrònics sortints.
+        edit: Edita la configuració del correu sortint
+        title: Correu sortint
   label_email_without_subject: "(sense assumpte)"
+  label_email_without_text: "(no text)"
   label_helpdesk: Servei d'assistència
   label_helpdesk_role: Servei d'assistència
   label_helpdesk_user: Servei d'assistència

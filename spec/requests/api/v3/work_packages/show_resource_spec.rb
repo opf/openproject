@@ -36,7 +36,7 @@ RSpec.describe "API v3 Work package resource",
   include Capybara::RSpecMatchers
   include API::V3::Utilities::PathHelper
 
-  shared_let(:project) { create(:project, identifier: "test_project", public: false) }
+  shared_let(:project) { create(:project, public: false) }
   shared_let(:closed_status) { create(:closed_status) }
   shared_let(:priority) { create(:priority) }
   shared_let(:status) { create(:status) }
@@ -380,6 +380,42 @@ RSpec.describe "API v3 Work package resource",
                 .to be_json_eql(
                   [{ href: api_v3_paths.version(version_a.id), title: version_a.name }].to_json
                 ).at_path("_links/targetVersions")
+            end
+          end
+
+          describe "when requesting only a historic timestamp with since-changed categories" do
+            let(:timestamps) { [Timestamp.parse("2015-01-01T00:00:00Z")] }
+
+            let(:category_a) { create(:category, project:, name: "Alpha") }
+            let(:category_b) { create(:category, project:, name: "Bravo") }
+
+            let(:work_package) do
+              create(:work_package,
+                     subject: "The current work package",
+                     project:,
+                     category: category_a,
+                     journals: {
+                       created_at => { subject: "The original work package" },
+                       1.day.ago + 1 => {}
+                     }).tap do |wp|
+                wp.update!(category: category_b)
+              end
+            end
+
+            it "renders the category of the requested time, not the current one" do
+              expect(subject)
+                .to be_json_eql({ href: api_v3_paths.category(category_a.id), title: category_a.name }.to_json)
+                .at_path("_links/category")
+            end
+
+            context "when the multiple categories gate is active",
+                    with_flag: { work_package_multiple_categories: true },
+                    with_settings: { work_package_multiple_categories: true } do
+              it "renders the categories of the requested time, not the current ones" do
+                expect(subject)
+                  .to be_json_eql([{ href: api_v3_paths.category(category_a.id), title: category_a.name }].to_json)
+                  .at_path("_links/categories")
+              end
             end
           end
 

@@ -47,10 +47,10 @@ module Llm
 
       return fail_indexing(semantic_index, :no_connection) unless LlmConnection.available?
 
-      return fail_indexing(semantic_index, :model_missing) unless offers_embedding_model?(semantic_index.model_id)
+      return fail_indexing(semantic_index, :model_missing) unless semantic_index.llm_model.offers_embeddings?
 
       batch.add do
-        WorkPackage.find_in_batches(batch_size: 100) do |work_packages|
+        WorkPackage.find_in_batches(batch_size: semantic_index.batch_size) do |work_packages|
           Llm::EmbedWorkPackagesJob.perform_later(semantic_index_id, work_packages.map(&:id))
         end
       end
@@ -58,12 +58,9 @@ module Llm
 
     private
 
-    def offers_embedding_model?(model_id)
-      LlmConnection.active_connection.embedding_model_ids.include?(model_id)
-    end
-
     def fail_indexing(semantic_index, status)
-      message = I18n.t(status, scope: "admin.semantic_indexes.indexing.not_ready", model: semantic_index.model_id)
+      message = I18n.t(status, scope: "admin.semantic_indexes.indexing.not_ready",
+                               model: semantic_index.llm_model.external_id)
       semantic_index.fail_indexing!(message)
     end
   end

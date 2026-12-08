@@ -76,7 +76,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::EpicProgress, type: :component,
   end
 
   context "when the sprint received its only work package after it was completed" do
-    let(:sprint) { create(:sprint, project:, completed_at: 1.day.ago) }
+    let(:sprint) { create(:sprint, :completed, project:, completed_at: 1.day.ago) }
     let!(:task) { create(:work_package, type: task_type, project:, sprint:) }
 
     it "renders the no epics blankslate" do

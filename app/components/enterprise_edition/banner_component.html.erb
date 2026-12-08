@@ -49,7 +49,7 @@
 
             if features.present?
               flex.with_row do
-                content_tag(:ul) { safe_join(features.map { |text| render(Primer::Beta::Text.new(tag: :li)) { text } }) }
+                content_tag(:ul, class: "pl-4") { safe_join(features.map { |text| render(Primer::Beta::Text.new(tag: :li)) { text } }) }
               end
             end
 

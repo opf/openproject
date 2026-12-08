@@ -27,7 +27,7 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-# A model this connection can address.
+# A model an inference provider can address.
 #
 # Rows come from two places: discovered from the server's model list, or entered
 # by an administrator. Both are addressed by +external_id+, which is whatever the
@@ -41,12 +41,18 @@ class LlmModel < ApplicationRecord
   # remote server chose to call its models.
   MAX_EXTERNAL_ID_LENGTH = 512
 
-  belongs_to :llm_connection
+  belongs_to :inference_provider, optional: false
+  has_many :feature_bindings, class_name: "LlmFeatureBinding", dependent: :restrict_with_error
+  has_many :semantic_indexes, dependent: :restrict_with_error
 
   validates :external_id,
             presence: true,
             length: { maximum: MAX_EXTERNAL_ID_LENGTH },
-            uniqueness: { scope: :llm_connection_id }
+            uniqueness: { scope: :inference_provider_id }
+
+  validates :embedding_vector_dimensions,
+            numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: WorkPackageEmbedding::DIMENSIONS },
+            allow_nil: true
 
   scope :active, -> { where(active: true) }
   scope :discovered, -> { where(manual: false) }
@@ -57,8 +63,22 @@ class LlmModel < ApplicationRecord
   # reported is metadata, so a refresh updates one and never the other.
   def name = display_name.presence || raw_metadata["name"].presence || external_id
 
+  def name_with_provider = "#{name} @ #{inference_provider.title}"
+
+  def in_use? = uses.any?
+
+  def uses
+    indexes = semantic_indexes.pluck(:title).map { |title| I18n.t("admin.llm_models.uses.semantic_index", title:) }
+    features = feature_bindings.map { |binding| binding.feature&.label || binding.feature_key }
+    defaults = connection_defaults.map { |attribute| LlmConnection.human_attribute_name(attribute) }
+
+    indexes + features + defaults
+  end
+
   def connection_defaults
-    CONNECTION_DEFAULTS.select { |attribute| llm_connection.public_send(attribute) == id }
+    connection = LlmConnection.current
+
+    CONNECTION_DEFAULTS.select { |attribute| connection.public_send(attribute) == id }
   end
 
   # Precedence: what an administrator set, then what the server reported (vLLM
@@ -98,6 +118,10 @@ class LlmModel < ApplicationRecord
                         end
   end
 
+  def dimensions(verdict = verdict_for(:embeddings))
+    embedding_vector_dimensions || verdict&.dimensions
+  end
+
   # Capability assertions are stored as verdicts, not columns. These virtual
   # attributes let the edit form treat them as ordinary fields, so the whole
   # screen can be a single Primer form rather than hand-written inputs.
@@ -124,6 +148,8 @@ class LlmModel < ApplicationRecord
   # chat model otherwise. There is no third kind, and no model is both.
   def embedding? = verdict_for(:embeddings)&.state == "supported"
 
+  def offers_embeddings? = active? && embedding?
+
   # A model being added has no type until an administrator picks one, so the
   # form offers no preselected type to submit as if it had been chosen.
   def model_type
@@ -136,11 +162,10 @@ class LlmModel < ApplicationRecord
     @model_type = value.presence&.to_sym
   end
 
+  def capability_verdicts = inference_provider.capability_verdicts.for_model(external_id)
+
   def verdict_for(capability)
-    llm_connection.capability_verdicts
-                  .for_model(external_id)
-                  .for_capability(capability)
-                  .first
+    capability_verdicts.for_capability(capability).first
   end
 
   # Discovered models the server stopped offering are switched off rather than

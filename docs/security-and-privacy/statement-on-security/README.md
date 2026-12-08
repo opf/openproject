@@ -102,11 +102,7 @@ We appreciate your time in every security report you communicate to us. There ar
 
 The severity of security issues is assessed on a case-by-case basis by our security team using the [CVSS v3.1 calculator](https://nvd.nist.gov/vuln-metrics/cvss/v3-calculator). We consider both the potential impact (e.g., a vulnerability affecting all users is more severe than one requiring specific conditions) and the difficulty to exploit (e.g., a vulnerability requiring administrator access or advanced permissions is less severe than one exploitable by unauthenticated users).
 
-As a general guideline:
-
-- **Critical**: Vulnerabilities with a high CVSS score that can be exploited remotely with no or low privileges, no user interaction, and high impact on confidentiality, integrity, or availability.
-- **High**: Vulnerabilities with significant impact but that require some privileges, user interaction, or have high attack complexity.
-- **Medium/Low**: Vulnerabilities with limited impact or that require high privileges, unusual configurations, or active user interaction to exploit.
+See [Severity assessment](../severity-assessment/) for the scenarios in which we assign each value of the CVSS v3.1 base metrics, and how the resulting severity affects the handling of a vulnerability.
 
 ## Security vulnerability processing
 
@@ -179,9 +175,15 @@ When a **high** or **critical** vulnerability in the latest stable release is pu
 - We release a fix as soon as possible, without a pre-release notification.
 - We publish the security advisory with the release, without the 24-hour delay. Customers will be notified via the security mailing list and other available channels.
 - If we cannot release a fix without undue delay, we first publish the security advisory with available workarounds and notify the security mailing list. We update the advisory when the fix is released.
-- If the vulnerability is actively exploited, we also report it as required by the EU Cyber Resilience Act (CRA).
+- If the vulnerability is actively exploited, we report it as required by the EU Cyber Resilience Act (CRA). Without undue delay, we publish the security advisory with available mitigations and notify the security mailing list, also before the fix is released.
 
 These rules also cover vulnerabilities in third-party libraries that we assess as exploitable in OpenProject. The severity is our own assessment, as described in [Severity assessment](#severity-assessment).
+
+### Severe security incidents
+
+A severe incident is an incident that affects the security of OpenProject itself, for example a compromise of our build, release or signing pipeline, or a release that contains malicious code. We report such incidents as required by the EU Cyber Resilience Act (CRA). Without undue delay, we inform users through a GitHub security advisory and the security mailing list about the incident and the measures they can take.
+
+We submit CRA reports for actively exploited vulnerabilities and severe incidents through the ENISA Single Reporting Platform. The platform forwards them to ENISA and to the CSIRT designated as coordinator in Germany. These reports are not public. Users get their information through the channels above.
 
 ## Bug bounty program
 

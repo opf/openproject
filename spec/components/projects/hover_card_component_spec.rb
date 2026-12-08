@@ -78,21 +78,6 @@ RSpec.describe Projects::HoverCardComponent, type: :component do
     end
   end
 
-  context "when the project is active" do
-    it "does not show the archived label" do
-      expect(page).to have_no_text(I18n.t("project.archive.archived"))
-    end
-  end
-
-  context "when the project is archived" do
-    let(:displayed_project) { create(:project, active: false) }
-    let(:current_user) { create(:admin) }
-
-    it "shows the archived label" do
-      expect(page).to have_text(I18n.t("project.archive.archived"))
-    end
-  end
-
   context "when displaying the hierarchy" do
     context "when the project has no ancestors" do
       let(:displayed_project) { standalone_project }

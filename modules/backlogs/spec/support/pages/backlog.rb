@@ -460,7 +460,7 @@ module Pages
     # pointer off the ID link and the actions menu button, both of which keep
     # their native context menu on purpose.
     def right_click_work_package_card(work_package)
-      work_package_card(work_package).right_click(x: 6, y: 6, offset: :position)
+      work_package_card(work_package).right_click(x: 6, y: 6, offset: :top)
     end
 
     # The card's own actions button, right-clicked. It is the one interactive
@@ -823,7 +823,7 @@ module Pages
     # the actions menu button, both of which the selection root ignores as
     # interactive descendants.
     def select_card(work_package)
-      work_package_card(work_package).click(x: 6, y: 6, offset: :position)
+      work_package_card(work_package).click(x: 6, y: 6, offset: :top)
     end
 
     # Toggles membership without navigating, and re-bases the anchor to this
@@ -1432,7 +1432,7 @@ module Pages
     # actions menu button: the selection root ignores a gesture starting on
     # either, and what lands dead center varies with the card's content.
     def modified_click(work_package, key)
-      work_package_card(work_package).click(key, x: 6, y: 6, offset: :position)
+      work_package_card(work_package).click(key, x: 6, y: 6, offset: :top)
     end
 
     def within_sprint(sprint, &)

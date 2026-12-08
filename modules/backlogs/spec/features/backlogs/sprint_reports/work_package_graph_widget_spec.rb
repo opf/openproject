@@ -44,12 +44,11 @@ RSpec.describe "Work package graph widget", :js, with_flag: :sprint_reports do
   shared_let(:status_closed) { create(:closed_status, name: "Graph widget closed") }
 
   shared_let(:sprint) do
-    create(:sprint,
+    create(:sprint, :active,
            project:,
            name: "Sprint 42",
            start_date: Date.yesterday,
-           finish_date: Date.tomorrow,
-           status: :active)
+           finish_date: Date.tomorrow)
   end
 
   shared_let(:other_sprint) { create(:sprint, project:, name: "Sprint 41") }
@@ -73,11 +72,12 @@ RSpec.describe "Work package graph widget", :js, with_flag: :sprint_reports do
   end
 
   def expect_chart_summary(text)
-    within "opce-sprint-work-package-graph" do
-      summary_id = find("canvas[aria-labelledby]", wait: 20)["aria-labelledby"]
-
-      expect(page).to have_css("##{summary_id}", exact_text: text, visible: :all)
-    end
+    expect(page).to have_css(
+      "opce-sprint-work-package-graph canvas",
+      accessible_name: "Work packages by status chart",
+      accessible_description: text,
+      wait: 20
+    )
   end
 
   it "renders the graph with counts scoped to the sprint" do
@@ -89,13 +89,21 @@ RSpec.describe "Work package graph widget", :js, with_flag: :sprint_reports do
       "Bar chart of the work packages currently in the sprint, by status: " \
       "3 #{status_new.name}; 1 #{status_in_progress.name}; 2 #{status_closed.name}."
     )
+    expect(page).to have_table(
+      "Work packages by status chart: data",
+      visible: :all,
+      data_rows: [
+        { "Status" => status_new.name, "Work packages" => "3" },
+        { "Status" => status_in_progress.name, "Work packages" => "1" },
+        { "Status" => status_closed.name, "Work packages" => "2" }
+      ]
+    )
   end
 
   context "when the sprint has been completed" do
     shared_let(:completed_sprint) do
       create(:sprint, :completed, project:, name: "Sprint 40",
-                                  start_date: 10.days.ago.to_date, finish_date: 3.days.ago.to_date,
-                                  started_at: 10.days.ago, completed_at: 3.days.ago)
+                                  start_date: 10.days.ago.to_date, finish_date: 3.days.ago.to_date)
     end
 
     shared_let(:reopened_work_package) do
@@ -109,6 +117,13 @@ RSpec.describe "Work package graph widget", :js, with_flag: :sprint_reports do
       expect_chart_summary(
         "Bar chart of the work packages in the sprint when it was completed, by status: " \
         "1 #{status_closed.name}."
+      )
+      expect(page).to have_table(
+        "Work packages by status chart: data",
+        visible: :all,
+        data_rows: [
+          { "Status" => status_closed.name, "Work packages" => "1" }
+        ]
       )
     end
   end

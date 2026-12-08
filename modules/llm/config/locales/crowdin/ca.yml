@@ -2,22 +2,26 @@
 ca:
   activerecord:
     attributes:
+      inference_provider:
+        api_format: API format
+        api_key: API key
+        base_url: Host URL
+        custom_headers: Custom headers
+        title: Display name
       llm_capability_verdict:
         capability: Capacitat
         model_id: Model
         state: Estat
       llm_connection:
-        api_format: Format de l'API
-        api_key: Clau de l'API
-        base_url: URL del servidor
         default_chat_model: Model de xat per defecte
         default_embedding_model: Model d'incrustació per defecte
         env_fingerprint: Configuració de l'entorn aplicada
         env_provisioned_at: Aplicat des de l'entorn
+        identifier: Identifier
         llm_features_enabled: Activa els LLM per a aquesta instància
       llm_feature_binding:
         feature_key: Funcionalitat
-        model: Model
+        llm_model: Model
         semantic_index: Índex semàntic
       llm_model:
         admin_context_window: Finestra de context
@@ -26,6 +30,7 @@ ca:
         capability_structured_output: Sortida estructurada
         capability_vision: Visió
         display_name: Nom visible
+        embedding_vector_dimensions: Dimensions
         manual: Introduït manualment
         raw_metadata: Metadades
         external: Nom del model
@@ -34,44 +39,44 @@ ca:
         description: Descripció
         embedding_vector_dimensions: Dimensions
         llm_feature_bindings: Configuració de funcionalitats
-        model: Model
+        llm_model: Model
         state: Estat
         title: Nom visible
     errors:
       messages:
         semantic_search_unavailable: no està disponible en aquest moment.
       models:
-        llm_connection:
+        inference_provider:
           attributes:
             api_format:
-              not_supported: necessita credencials que OpenProject no pot emmagatzemar, com ara una clau secreta separada o una regió.
+              not_supported: needs credentials that OpenProject cannot store, such as a separate secret key or region.
             api_key:
-              invalid_api_key: ha estat rebutjada pel servidor LLM.
+              invalid_api_key: was rejected by the LLM server.
             base:
-              singleton: Només pot haver-hi una connexió LLM activa.
+              in_use: 'This provider can''t be deleted while its models are in use. Delete or move these indexes and choose other models for the rest: %{uses}'
             base_url:
-              cannot_be_connected_to: no és accessible. Assegureu-vos que el servidor LLM s'està executant i que és accessible des d'OpenProject.
-              models_endpoint_missing: no té cap llista de models en aquesta adreça, de manera que tampoc no s'ha pogut verificar la clau d'API. Comproveu l'URL, en particular que inclogui el segment de la versió de l'API (per exemple, https://example.com/v1).
-              not_openai_compatible: no ha retornat una llista de models vàlida. Assegureu-vos que l'URL apunta a un punt final compatible amb l'API d'OpenAI, incloent-hi el segment de la versió de l'API (per exemple, https://example.com/v1).
-              request_timed_out: no ha respost a temps. Assegureu-vos que el servidor LLM és accessible i que no està sobrecarregat.
-              ssl_error: no és accessible mitjançant una connexió segura. Comproveu el certificat TLS del servidor LLM o feu servir un URL http:// si el servidor no ofereix TLS.
-              ssrf_filtered: es resol en una adreça bloquejada. Si el servidor LLM s'executa en una xarxa interna, permeteu-ne la IP mitjançant la variable d'entorn %{env_name}.
+              cannot_be_connected_to: could not be reached. Please ensure the LLM server is running and reachable from OpenProject.
+              models_endpoint_missing: has no model list at this address, so the API key could not be verified either. Please check the URL, in particular that it includes the API version segment (for example https://example.com/v1).
+              not_openai_compatible: did not return a valid model list. Please ensure the URL points at an OpenAI-API-compatible endpoint, including the API version segment (for example https://example.com/v1).
+              request_timed_out: did not respond in time. Please ensure the LLM server is reachable and not overloaded.
+              ssl_error: could not be reached over a secure connection. Please check the LLM server's TLS certificate, or use an http:// URL if the server does not offer TLS.
+              ssrf_filtered: resolves to a blocked address. If the LLM server runs on an internal network, allow its IP via the %{env_name} environment variable.
             custom_headers:
-              invalid: ha d'associar noms de capçalera a valors de text sense format.
+              invalid: must map header names to plain text values.
+        llm_connection:
+          attributes:
             default_chat_model_id:
               cannot_chat: és un model d'incrustació, segons el servidor LLM, i no es pot fer servir per al xat.
-              not_available: no l'ofereix el servidor LLM configurat.
+              not_available: is not offered by any inference provider.
             default_embedding_model_id:
               cannot_embed: no crea incrustacions, segons el servidor LLM.
-              not_available: no l'ofereix el servidor LLM configurat.
-            llm_features_enabled:
-              requires_connection: no es pot activar abans de configurar una connexió.
+              not_available: is not offered by any inference provider.
         llm_feature_binding:
           attributes:
             feature_key:
               not_registered: no pertany a cap funcionalitat d'IA coneguda.
-            model_id:
-              not_available: no l'ofereix el servidor LLM configurat.
+            llm_model_id:
+              not_available: is not offered by any inference provider.
             semantic_index:
               not_for_chat_feature: només s'aplica a les funcionalitats que creen incrustacions.
         llm_model:
@@ -79,6 +84,7 @@ ca:
             base:
               configured_from_env: L'entorn configura aquest model com a model per defecte, de manera que no es pot eliminar ni canviar-ne el nom aquí.
               discovered: Només es poden eliminar els models introduïts manualment. El servidor LLM gestiona els models que comunica.
+              in_use: 'No es pot eliminar %{model} mentre es fa servir: %{uses}.'
             external_id:
               conflicting_capabilities: té desades declaracions de capacitats que entren en conflicte amb les d'aquest model.
         semantic_index:
@@ -86,9 +92,63 @@ ca:
             base:
               active: L'índex semàntic està actiu. Primer activeu un altre índex semàntic.
               locked_while_indexing: no es pot canviar mentre s'està indexant.
-            model_id:
-              not_offered: no és un model d'incrustació que ofereixi el servidor LLM configurat.
+            llm_model_id:
+              locked_while_indexing: cannot be changed while the semantic index is being indexed.
+              not_offered: is not an embedding model offered by any inference provider.
+    models:
+      inference_provider:
+        one: Inference provider
+        other: Inference providers
   admin:
+    inference_providers:
+      api_key:
+        none: None
+        stored: Stored
+      box:
+        empty_description: Add an inference provider to connect OpenProject to an LLM server.
+        empty_title: No inference provider yet
+        new: New provider
+        title: Inference providers
+      delete_api_key:
+        description: OpenProject will stop sending an API key to this server. Features will keep working only if the server requires no authentication. You can enter a new key at any time.
+        heading: Remove the stored API key?
+        menu_label: Remove API key
+        success: The API key has been removed.
+        title: Remove API key
+      destroy:
+        description: Its stored settings, including the API key, and its model list will be removed. This cannot be undone.
+        heading: Delete %{title}?
+        title: Delete inference provider
+        use: "%{use} (%{model})"
+      dialog:
+        edit_title: Edit "%{title}"
+        new_title: New inference provider
+      form:
+        api_format_caption: Which API the server speaks. Choose OpenAI for most gateways and self-hosted servers.
+        api_format_caption_stored: Which API the server speaks. After changing it, refresh the model list on the Models tab.
+        api_key_caption: The key OpenProject authenticates with. Leave blank if the server requires no authentication.
+        api_key_caption_discarded: The key you entered was not saved and is not shown again. Enter it once more to save it.
+        api_key_remove: Remove key
+        base_url_caption: The base URL of the server, for example https://example.com/v1.
+        base_url_caption_locked: To use another server, create a new provider.
+        server_description: Connect OpenProject to a server that speaks the %{api_format} API, so AI features can use it. The host URL below decides which server that is.
+        title_caption: Leave blank to use a default for the server.
+      health:
+        caption: Health
+        checking_models: Checking models…
+        failures:
+          one: 1 failure
+          other: "%{count} failures"
+        healthy: Healthy
+        never: Not checked yet
+        running_checks: Running checks…
+        warnings:
+          one: 1 warning
+          other: "%{count} warnings"
+      menu:
+        delete: Delete
+        results: Results
+        run_health_check: Run health check
     semantic_indexes:
       activate:
         body_html: La cerca semàntica farà servir <b>%{title}</b> immediatament.
@@ -113,7 +173,8 @@ ca:
       form:
         context_token_length_caption: Nombre màxim de tokens incrustats per paquet de treball.
         embedding_vector_dimensions_caption: Ha de coincidir amb el model seleccionat.
-        immutable: El model, la longitud del context i les dimensions no es poden canviar després de la creació. Creeu un índex semàntic nou per fer servir paràmetres diferents.
+        fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
+        locked_while_indexing: Model, context length and dimensions can't be changed while the semantic index is being indexed.
         model_caption: Només s'ofereixen els models que se sap que creen incrustacions.
         option_unqualified: "%{model} (ja no és apte)"
       indexing:
@@ -121,8 +182,8 @@ ca:
           one: Ha fallat 1 sol·licitud.
           other: Han fallat %{count} sol·licituds.
         not_ready:
-          model_missing: La connexió ja no ofereix el model %{model}.
-          no_connection: No hi ha cap connexió LLM activa configurada.
+          model_missing: The model %{model} is no longer offered by its inference provider.
+          no_connection: LLM features are switched off, or no inference provider is configured.
           pgvector_missing: L'extensió pgvector no està instal·lada. Instal·leu-la i torneu a executar les migracions per començar a indexar.
         progress: "%{percentage}% fet"
       menu:
@@ -146,47 +207,23 @@ ca:
         not_indexing: Aquest índex semàntic no s'està indexant.
         stopped: S'ha aturat la indexació de «%{title}».
     llm_connections:
-      header_description: Connecteu OpenProject a un servidor LLM i reviseu els models que ofereix.
-      delete_api_key:
-        configured_from_env: Aquesta connexió es configura mitjançant l'entorn i no es pot canviar aquí.
-        description: OpenProject deixarà d'enviar una clau d'API amb les seves sol·licituds. Les funcionalitats només continuaran funcionant si el servidor no requereix autenticació. Podeu introduir una clau nova en qualsevol moment.
-        heading: Voleu eliminar la clau d'API desada?
-        menu_label: Elimina la clau d'API
-        success: S'ha eliminat la clau d'API.
-        title: Elimina la clau d'API
-      disabled_notice: Les funcionalitats LLM estan desactivades per a aquesta instància. Primer activeu-les aquí.
-      disconnect:
-        configured_from_env: Aquesta connexió es configura mitjançant l'entorn i no es pot canviar aquí.
-        description: OpenProject deixarà de fer servir el servidor LLM. Les funcionalitats d'IA no estaran disponibles fins que us torneu a connectar.
-        heading: Voleu desconnectar-vos del servidor LLM?
-        keeps_bindings: 'Es conserva el model triat per a cada funcionalitat: %{features}.'
-        keeps_models: Es conserva la llista de models, inclosos els models que hàgiu afegit manualment.
-        keeps_settings: Es conserven el punt final i el format de l'API. Només s'elimina la clau d'API desada.
-        menu_label: Desconnecta
-        success: OpenProject s'ha desconnectat del servidor LLM.
-        title: Desconnecta
+      disabled_notice: LLM features need to be switched on and connected to an inference provider. Set that up here first.
       form:
-        api_format_caption: Quina API fa servir el servidor. Trieu OpenAI per a la majoria de passarel·les i servidors autoallotjats.
-        api_key_caption: La clau amb què s'autentica OpenProject. Deixeu-ho en blanc si el servidor no requereix autenticació.
-        api_key_caption_discarded: La clau que heu introduït no s'ha desat i no es torna a mostrar. Torneu-la a introduir per desar-la, o deixeu-ho en blanc per mantenir la clau desada.
-        api_key_caption_env: La clau prové de l'entorn.
-        api_key_remove: Elimina la clau
-        base_url_caption: L'URL base del servidor, per exemple, https://example.com/v1.
-        env_applied: Aplicat des de l'entorn el %{time}. Les variables modificades tindran efecte la propera vegada que es carreguin les dades inicials de la base de dades.
-        env_changed: Les variables d'entorn han canviat des que es van aplicar el %{time}. Els valors següents es continuen fent servir fins que es tornin a carregar les dades inicials de la base de dades.
-        env_pending: Hi ha variables d'entorn que configuren aquesta connexió, però encara no s'han aplicat. La propera càrrega de dades inicials de la base de dades substituirà els valors següents i bloquejarà aquesta pàgina.
+        env_applied: The environment variables were applied on %{time}. The next database seed applies them again.
+        env_changed: The environment variables have changed since they were applied on %{time}. The new values take effect the next time the database is seeded.
+        env_pending: Environment variables configure an inference provider but have not been applied yet. The next database seed applies them.
         label_connecting: S'està contactant amb el servidor LLM…
-        llm_features_enabled_caption: Si es desactiva, totes les funcionalitats d'IA basades en LLM deixen de funcionar. Es conserva la configuració de la connexió.
-        server_description: Connecteu OpenProject a un servidor que faci servir l'API %{api_format} perquè les funcionalitats d'IA el puguin utilitzar. L'URL del servidor que hi ha a continuació determina quin servidor és.
+        llm_features_enabled_caption: When turned off, all LLM-backed AI features stop working. The inference providers are kept.
+        llm_features_enabled_caption_env: This switch stays locked while the environment sets it.
         server_group: Servidor
+      header_description: Connecteu OpenProject a un servidor LLM i reviseu els models que ofereix.
       tabs:
-        connection: Connexió
+        connection: Inference providers
         features: Configuració de funcionalitats
         models: Models
       update:
         disabled: S'ha desat. Les funcionalitats LLM estan desactivades per a aquesta instància.
-        no_models: S'ha desat, però encara no hi ha cap model desat. O bé el servidor no ofereix cap llista de models, o bé al punt final li falta el segment de la versió de l'API (per exemple, /v1). Actualitzeu la llista a la pestanya Models.
-        success: S'ha connectat correctament al servidor LLM.
+        success: Saved. LLM features are switched on for this instance.
     llm_feature_bindings:
       dangling: El servidor LLM ja no ofereix %{model}. Aquesta funcionalitat no s'executarà fins que se seleccioni un altre model.
       form:
@@ -204,9 +241,10 @@ ca:
         success: S'han executat les comprovacions.
       show:
         blankslate_description: Executeu les comprovacions per saber si OpenProject pot accedir al servidor LLM, si aquest accepta la clau d'API i si totes les funcionalitats d'IA tenen un model utilitzable.
-        blankslate_heading: Aquesta connexió encara no s'ha comprovat
+        blankslate_heading: This provider has not been checked yet
         download: Baixa l'informe
         last_check: 'Última comprovació: %{datetime}.'
+        provider: 'Inference provider: %{title}.'
         run_checks: Executa les comprovacions
         running: S'estan executant les comprovacions...
         summary: "%{passed} correctes, %{warnings} avisos, %{failures} errors."
@@ -225,8 +263,9 @@ ca:
         success: S'han desat els models per defecte.
       destroy:
         description: El model deixarà d'oferir-se a les funcionalitats d'IA.
-        description_bound: Actualment, aquest model el fan servir %{features}. Aquestes funcionalitats deixaran de funcionar fins que se seleccioni un altre model.
         heading: Voleu eliminar %{model}?
+        in_use: 'No es pot eliminar %{model} mentre es fa servir: %{uses}.'
+        in_use_heading: Model en ús
         success: S'ha eliminat %{model}.
         title: Elimina el model
       edit:
@@ -235,6 +274,8 @@ ca:
         context_window: Finestra de context
         context_window_caption: Quants tokens accepta aquest model. Deixeu-ho en blanc si no ho sabeu.
         context_window_known: Deixeu-ho en blanc per fer servir %{value}, %{source}.
+        dimensions_caption: Quants nombres té cada vector. Deixeu-ho en blanc si no ho sabeu.
+        dimensions_known: Deixeu-ho en blanc per fer servir %{value}, el valor mesurat en comprovar les capacitats del model.
         display_name_caption: Un nom descriptiu opcional que es mostra en lloc de l'ID del model.
         external_id_caption: El nom del model exactament com l'espera el servidor.
         model_type: Tipus de model
@@ -248,11 +289,14 @@ ca:
       index:
         add_model: Model
         blank_description: El servidor no ha informat de cap model. Actualitzeu la llista quan el servidor sigui accessible, o afegiu-ne un manualment.
+        blank_description_unfetched: This provider has no model list yet. It's fetched in the background after a provider is added. If it doesn't appear, use "Refresh models".
         blank_title: No hi ha cap model disponible
         context_window: Finestra de context
+        dimensions: Dimensions
         filter_label: Filtra els models
         identifier: Model
         kind: Tipus
+        provider_label: Inference provider
         refresh: Actualitza els models
         source: Origen
         source_discovered: Servidor
@@ -261,7 +305,6 @@ ca:
         source_manual_description: Afegit manualment per un administrador
         source_withdrawn: Retirat
         source_withdrawn_description: El servidor ja no n'informa
-        stale_warning: La configuració de la connexió ha canviat des de l'última actualització de la llista de models, de manera que la llista pot estar obsoleta. Actualitzeu els models per assegurar-vos-en.
       new:
         description: Indiqueu el nom d'un model que aquest servidor pot fer servir però que no anuncia, i descriviu què pot fer.
         title: Afegeix un model
@@ -270,6 +313,8 @@ ca:
         success: S'ha actualitzat la llista de models.
       update:
         success: S'ha actualitzat %{model}.
+      uses:
+        semantic_index: Índex semàntic «%{title}»
   attributes:
     semantic_similarity: Similitud
   label_search_by_meaning: Cerca per significat
@@ -315,24 +360,22 @@ ca:
         api_format_supported: El format del punt final és utilitzable
         base_url_present: El punt final està configurat
         credentials_present: La clau d'API està desada
-        enabled: La connexió està activada
+        enabled: LLM features are switched on
         feature_flag: Les funcionalitats d'IA estan activades
         header: Configuració
       errors:
         api_key_missing: No hi ha cap clau d'API desada. Això només és correcte si el servidor LLM no requereix autenticació.
         catalogue_never_fetched: La llista de models no s'ha obtingut mai del servidor.
         catalogue_stale: La llista de models es va obtenir per última vegada el %{fetched_at} i pot ser que ja no coincideixi amb el que ofereix el servidor.
-        catalogue_stale_settings: La configuració de la connexió ha canviat des de l'última actualització de la llista de models. Actualitzeu els models a la pestanya Models.
         chat_failed: El servidor ha rebutjat una sol·licitud per a %{model} amb l'estat %{status}.
-        connection_disabled: La connexió està configurada però desactivada, de manera que cap funcionalitat no la farà servir.
+        connection_disabled: The provider is configured, but LLM features are switched off, so no feature will use it.
         connection_error: No s'ha pogut accedir al servidor. Assegureu-vos que s'està executant i que és accessible des d'OpenProject.
         default_model_missing: El servidor ja no ofereix %{model}.
-        default_model_unset: No s'ha triat cap model per defecte a la pestanya Models, de manera que les funcionalitats recorren a la seva pròpia selecció.
+        embedding_failed: The server refused an embedding request for %{model} with status %{status}.
         empty_completion: "%{model} ha respost amb un missatge buit."
-        feature_flag_off: La funcionalitat de connexió LLM està desactivada, de manera que encara no es fa servir la connexió.
+        feature_flag_off: The LLM feature flag is switched off, so this provider is not used yet.
         features_incapable: "%{features} no es poden executar perquè el model triat no proporciona: %{capabilities}."
         features_model_missing: "%{features} apunten a un model que el servidor ja no ofereix."
-        features_unbound: "%{features} encara no tenen cap model triat."
         invalid_api_key: El servidor ha rebutjat la clau d'API desada.
         model_not_served: El servidor no té cap ruta per a %{model} (404). Comproveu que el model encara s'ofereix al vostre compte i que l'URL del servidor inclou el segment de la versió de l'API.
         models_endpoint_missing: El servidor no té cap llista de models en aquesta adreça, de manera que tampoc no s'ha pogut verificar la clau d'API. Comproveu que l'URL inclou el segment de la versió de l'API (per exemple, https://example.com/v1).
@@ -352,6 +395,7 @@ ca:
         header: Funcionalitats d'IA
       inference:
         chat_round_trip: El servidor respon una sol·licitud
+        embedding_round_trip: The server answers an embedding request
         header: Inferència
       models:
         catalogue_fresh: La llista de models està actualitzada
@@ -376,15 +420,7 @@ ca:
       supported: compatible
       unknown: no verificat
       unsupported: no compatible
-  llm_connections:
-    side_panel:
-      health_status_component:
-        last_check: 'Última comprovació: %{datetime}.'
-        never_checked: Aquesta connexió encara no s'ha comprovat.
-        open_report: Obre l'informe de salut complet
-        run_checks: Executa les comprovacions ara
-        running: S'estan executant les comprovacions...
-        title: Estat de salut
   menus:
     admin:
       llm_connection: Configuració dels LLM
+  setting_llm_features_enabled: Enable LLMs for this instance
