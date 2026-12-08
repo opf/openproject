@@ -51,6 +51,52 @@ describe('InitYjsProviderController', () => {
 
   const recordAuthError = (event:Event) => authErrors.push(event as CustomEvent<{ kind:string }>);
 
+  const markSynced = (target:HocuspocusProvider = provider) => {
+    target.synced = true;
+    target.unsyncedChanges = 0;
+  };
+
+  const loseConnection = () => provider.onClose();
+
+  const endSessionOnReconnect = async () => {
+    vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
+    const requestToken = provider.configuration.token as () => Promise<string>;
+    await requestToken();
+    await requestToken().catch(() => undefined);
+  };
+
+  // The server has acknowledged every edit, so the offline copy holds nothing it lacks.
+  const noPendingChanges = [
+    { state: 'with every edit sent', arrange: () => markSynced() },
+    {
+      state: 'with every edit sent and the connection lost afterwards',
+      arrange: () => {
+        markSynced();
+        loseConnection();
+      },
+    },
+  ];
+
+  // The offline copy may hold edits the server lacks.
+  const pendingChanges = [
+    {
+      state: 'with unsent edits',
+      arrange: () => {
+        markSynced();
+        provider.incrementUnsyncedChanges();
+      },
+    },
+    { state: 'before the provider has synced', arrange: () => undefined },
+    {
+      state: 'with an edit made after the connection was lost',
+      arrange: () => {
+        markSynced();
+        loseConnection();
+        provider.incrementUnsyncedChanges();
+      },
+    },
+  ];
+
   beforeEach(async () => {
     authErrors = [];
     cache = { evict: vi.fn().mockResolvedValue(undefined), evictNow: vi.fn(), close: vi.fn() };
@@ -107,25 +153,51 @@ describe('InitYjsProviderController', () => {
     });
 
     describe('with an ended session on the periodic refresh', () => {
-      it('keeps the offline copy, stops the refresh and the socket, and announces the ended session once', async () => {
-        const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
-        const disconnectSocket = vi.spyOn(HocuspocusProviderWebsocket.prototype, 'disconnect');
+      let fetchToken:ReturnType<typeof vi.spyOn>;
+      let disconnectSocket:ReturnType<typeof vi.spyOn>;
 
-        await vi.advanceTimersByTimeAsync(8000);
+      const endSession = () => vi.advanceTimersByTimeAsync(8000);
+
+      beforeEach(() => {
+        fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
+        disconnectSocket = vi.spyOn(HocuspocusProviderWebsocket.prototype, 'disconnect');
+      });
+
+      it('stops the refresh and the socket, and announces the ended session once', async () => {
+        await endSession();
 
         expect(authErrors.map((event) => event.detail.kind)).toEqual(['session_ended']);
-        expect(cache.evict).not.toHaveBeenCalled();
-        expect(cache.close).not.toHaveBeenCalled();
         expect(disconnectSocket).toHaveBeenCalledOnce();
 
         await vi.advanceTimersByTimeAsync(60_000);
 
         expect(fetchToken).toHaveBeenCalledOnce();
       });
+
+      describe.each(noPendingChanges)('$state', ({ arrange }) => {
+        beforeEach(() => arrange());
+
+        it('deletes the offline copy', async () => {
+          await endSession();
+
+          expect(cache.evict).toHaveBeenCalledOnce();
+        });
+      });
+
+      describe.each(pendingChanges)('$state', ({ arrange }) => {
+        beforeEach(() => arrange());
+
+        it('keeps the offline copy', async () => {
+          await endSession();
+
+          expect(cache.evict).not.toHaveBeenCalled();
+          expect(cache.close).not.toHaveBeenCalled();
+        });
+      });
     });
 
     describe('with an ended session on reconnect', () => {
-      it('rejects the token request, keeps the offline copy and makes no further request', async () => {
+      it('rejects the token request and makes no further request', async () => {
         const fetchToken = vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
         const disconnectSocket = vi.spyOn(HocuspocusProviderWebsocket.prototype, 'disconnect');
         const requestToken = provider.configuration.token as () => Promise<string>;
@@ -134,7 +206,6 @@ describe('InitYjsProviderController', () => {
         await expect(requestToken()).rejects.toMatchObject({ kind: 'session_ended' });
 
         expect(authErrors.map((event) => event.detail.kind)).toEqual(['session_ended']);
-        expect(cache.evict).not.toHaveBeenCalled();
         expect(disconnectSocket).toHaveBeenCalledOnce();
 
         await expect(requestToken()).rejects.toMatchObject({ kind: 'session_ended' });
@@ -142,6 +213,27 @@ describe('InitYjsProviderController', () => {
 
         expect(fetchToken).toHaveBeenCalledOnce();
         expect(authErrors).toHaveLength(1);
+      });
+
+      describe.each(noPendingChanges)('$state', ({ arrange }) => {
+        beforeEach(() => arrange());
+
+        it('deletes the offline copy', async () => {
+          await endSessionOnReconnect();
+
+          expect(cache.evict).toHaveBeenCalledOnce();
+        });
+      });
+
+      describe.each(pendingChanges)('$state', ({ arrange }) => {
+        beforeEach(() => arrange());
+
+        it('keeps the offline copy', async () => {
+          await endSessionOnReconnect();
+
+          expect(cache.evict).not.toHaveBeenCalled();
+          expect(cache.close).not.toHaveBeenCalled();
+        });
       });
     });
   });
@@ -197,127 +289,87 @@ describe('InitYjsProviderController', () => {
   });
 
   describe('when the user leaves the document', () => {
-    const markSynced = (target:HocuspocusProvider = provider) => {
-      target.synced = true;
-      target.unsyncedChanges = 0;
+    const hidePage = (persisted = false) => {
+      window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted }));
     };
-
-    const loseConnection = () => provider.onClose();
-
-    const hidePage = (persisted = false) => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted }));
 
     const leave = async () => {
       ctx.container.querySelector('[data-controller="init-yjs-provider"]')!.remove();
       await ctx.nextFrame();
     };
 
-    describe('by navigating within the application', () => {
-      describe('with every edit sent', () => {
-        beforeEach(() => markSynced());
+    // Only a controller that disconnects closes the copy it keeps. After `pagehide` the page is
+    // gone or frozen, so the copy stays open.
+    const waysToLeave = [
+      { way: 'by navigating within the application', leavePage: leave, closesKeptCopy: true },
+      { way: 'by closing the tab, reloading or loading another page', leavePage: () => Promise.resolve(hidePage()), closesKeptCopy: false },
+      { way: 'by going back or forward into the back/forward cache', leavePage: () => Promise.resolve(hidePage(true)), closesKeptCopy: false },
+    ];
+
+    describe.each(waysToLeave)('$way', ({ leavePage, closesKeptCopy }) => {
+      describe.each(noPendingChanges)('$state', ({ arrange }) => {
+        beforeEach(() => arrange());
 
         it('deletes the offline copy', async () => {
-          await leave();
+          await leavePage();
 
           expect(cache.evictNow).toHaveBeenCalledOnce();
           expect(cache.close).not.toHaveBeenCalled();
         });
       });
 
-      describe('with unsent edits', () => {
-        beforeEach(() => {
-          markSynced();
-          provider.incrementUnsyncedChanges();
-        });
+      describe.each(pendingChanges)('$state', ({ arrange }) => {
+        beforeEach(() => arrange());
 
         it('keeps the offline copy', async () => {
-          await leave();
+          await leavePage();
 
-          expect(cache.close).toHaveBeenCalledOnce();
           expect(cache.evictNow).not.toHaveBeenCalled();
+          expect(cache.close).toHaveBeenCalledTimes(closesKeptCopy ? 1 : 0);
         });
       });
 
-      describe('before the provider has synced', () => {
-
-        it('keeps the offline copy', async () => {
-          await leave();
-
-          expect(cache.close).toHaveBeenCalledOnce();
-          expect(cache.evictNow).not.toHaveBeenCalled();
-        });
-      });
-
-      describe('with every edit sent and the connection lost afterwards', () => {
-        beforeEach(() => {
-          markSynced();
-          loseConnection();
-        });
-
-        it('deletes the offline copy', async () => {
-          await leave();
-
-          expect(cache.evictNow).toHaveBeenCalledOnce();
-          expect(cache.close).not.toHaveBeenCalled();
-        });
-      });
-
-      describe('with an edit made after the connection was lost', () => {
-        beforeEach(() => {
-          markSynced();
-          loseConnection();
-          provider.incrementUnsyncedChanges();
-        });
-
-        it('keeps the offline copy', async () => {
-          await leave();
-
-          expect(cache.close).toHaveBeenCalledOnce();
-          expect(cache.evictNow).not.toHaveBeenCalled();
-        });
-      });
-
-      describe('after the session ended', () => {
+      describe('after the session ended with every edit sent', () => {
         beforeEach(async () => {
-          vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
-          const requestToken = provider.configuration.token as () => Promise<string>;
-          await requestToken();
-          await requestToken().catch(() => undefined);
           markSynced();
+          await endSessionOnReconnect();
+        });
+
+        it('deletes nothing more, because the offline copy was deleted when the session ended', async () => {
+          await leavePage();
+
+          expect(cache.evict).toHaveBeenCalledOnce();
+          expect(cache.evictNow).not.toHaveBeenCalled();
+          expect(cache.close).not.toHaveBeenCalled();
+        });
+      });
+
+      describe('after the session ended with unsent edits', () => {
+        beforeEach(async () => {
+          markSynced();
+          provider.incrementUnsyncedChanges();
+          await endSessionOnReconnect();
         });
 
         it('keeps the offline copy', async () => {
-          await leave();
+          await leavePage();
 
-          expect(cache.close).toHaveBeenCalledOnce();
+          expect(cache.evict).not.toHaveBeenCalled();
           expect(cache.evictNow).not.toHaveBeenCalled();
+          expect(cache.close).toHaveBeenCalledTimes(closesKeptCopy ? 1 : 0);
         });
       });
     });
 
-    describe('by closing, reloading or leaving the page', () => {
-      describe('with every edit sent', () => {
-        beforeEach(() => markSynced());
+    describe('by hiding the page and then disconnecting the controller', () => {
+      beforeEach(() => markSynced());
 
-        it('deletes the offline copy when the page enters the back/forward cache', () => {
-          hidePage(true);
+      it('deletes the offline copy once', async () => {
+        hidePage();
+        await leave();
 
-          expect(cache.evictNow).toHaveBeenCalledOnce();
-        });
-
-        it('deletes the offline copy when the browser closed the connection before hiding the page', () => {
-          loseConnection();
-          hidePage();
-
-          expect(cache.evictNow).toHaveBeenCalledOnce();
-        });
-
-        it('deletes the offline copy once when the controller disconnects afterwards', async () => {
-          hidePage();
-          await leave();
-
-          expect(cache.evictNow).toHaveBeenCalledOnce();
-          expect(cache.close).not.toHaveBeenCalled();
-        });
+        expect(cache.evictNow).toHaveBeenCalledOnce();
+        expect(cache.close).not.toHaveBeenCalled();
       });
     });
 
