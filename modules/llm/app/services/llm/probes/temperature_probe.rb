@@ -33,9 +33,17 @@ module Llm
     class TemperatureProbe < RequestParameterProbe
       REFUSAL = /temperature/i
 
+      def initialize(connection, thinking: nil)
+        super(connection)
+        @thinking = thinking
+      end
+
       private
 
-      def configure(chat, value) = chat.with_temperature(value)
+      def configure(chat, value)
+        chat = @thinking.call(chat) if @thinking
+        chat.with_temperature(value)
+      end
     end
   end
 end

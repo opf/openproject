@@ -49,13 +49,15 @@ module AI
       # The bounds of the temperature a model takes: :range for a model the registry knows,
       # :free_text with only a lower bound for one it does not know, :unsupported for a model that
       # takes no custom temperature, or :unavailable while no model can be resolved.
-      TemperatureOptions = Data.define(:kind, :min, :max)
+      TemperatureOptions = Data.define(:kind, :min, :max, :muted_by_thinking) do
+        def initialize(kind:, min:, max:, muted_by_thinking: false) = super
+      end
 
       def thinking_options = ThinkingOptions.new(kind: :unavailable, choices: [])
 
       def temperature_options = TemperatureOptions.new(kind: :unavailable, min: nil, max: nil)
 
-      def check_temperature(_value) = ThinkingCheck.new(state: :inconclusive, reason: :not_configured)
+      def check_temperature(_value, thinking: nil) = ThinkingCheck.new(state: :inconclusive, reason: :not_configured)
 
       def check_thinking(_value) = ThinkingCheck.new(state: :inconclusive, reason: :not_configured)
 

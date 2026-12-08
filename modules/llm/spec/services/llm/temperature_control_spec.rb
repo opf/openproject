@@ -53,6 +53,15 @@ RSpec.describe Llm::TemperatureControl do
       end
     end
 
+    context "with a Claude model on Azure" do
+      let(:connection) { create(:inference_provider, api_format: "azure") }
+      let(:model_id) { "claude-opus-4-5" }
+
+      it "uses the range of Anthropic" do
+        expect(control.options).to have_attributes(kind: :range, min: 0.0, max: 1.0)
+      end
+    end
+
     context "with a model the registry says takes no custom temperature" do
       let(:model_id) { "gpt-5" }
 
@@ -102,10 +111,22 @@ RSpec.describe Llm::TemperatureControl do
         expect(chat).to have_received(:with_temperature).with(0.4)
       end
 
-      it "sends no temperature with thinking" do
+      it "sends no temperature with thinking, as OpenAI refuses the pair" do
         control.apply(chat, 0.4, thinking: true)
 
         expect(chat).not_to have_received(:with_temperature)
+      end
+    end
+
+    context "with a model that thinks on a provider that takes a temperature with thinking" do
+      let(:connection) { create(:inference_provider, api_format: "gemini") }
+      let(:model_id) { "gemini-2.5-flash" }
+
+      it "sends the temperature with thinking" do
+        control.apply(chat, 0.4, thinking: true)
+
+        expect(chat).to have_received(:with_temperature).with(0.4)
+        expect(control.muted_by_thinking?(true)).to be(false)
       end
     end
 

@@ -44,7 +44,7 @@ module AI
       private
 
       def temperature_within_model_range
-        return if model.temperature.nil? || !model.temperature_changed?
+        return if model.temperature.nil? || !model.temperature_changed? || !model.temperature.finite?
 
         validate_temperature_for(AI::TextTransforms::Gateway.build.temperature_options)
       end

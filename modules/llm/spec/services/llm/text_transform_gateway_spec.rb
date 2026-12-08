@@ -125,6 +125,19 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
 
       expect(gateway.temperature_options).to have_attributes(kind: :range, min: 0.0, max: 2.0)
     end
+
+    it "says when the model's provider refuses a temperature while it thinks",
+       with_settings: { ai_text_assistant_thinking: "low" } do
+      create_provider_defaulting_to("gpt-5.1")
+
+      expect(gateway.temperature_options.muted_by_thinking).to be(true)
+    end
+
+    it "does not mute the temperature while thinking is off", with_settings: { ai_text_assistant_thinking: "none" } do
+      create_provider_defaulting_to("gpt-5.1")
+
+      expect(gateway.temperature_options.muted_by_thinking).to be(false)
+    end
   end
 
   describe "#check_temperature" do
@@ -140,6 +153,31 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
       stub_request(:post, completions).to_return(bad_request("Unsupported value: 'temperature'"))
 
       expect(gateway.check_temperature(0.5)).to be_rejected
+    end
+
+    it "tests the value together with the stored thinking value", with_settings: { ai_text_assistant_thinking: "low" } do
+      create(:inference_provider, :with_models, default_chat_model_identifier: "qwen3.6-27b")
+      stub_request(:post, completions)
+        .to_return(bad_request("temperature is not supported together with reasoning_effort"))
+
+      expect(gateway.check_temperature(0.5)).to be_rejected
+      expect(WebMock).to(have_requested(:post, completions).with do |request|
+        body = JSON.parse(request.body)
+        body["temperature"] == 0.5 && body["reasoning_effort"] == "low"
+      end)
+    end
+
+    it "tests the value together with a thinking value about to be saved",
+       with_settings: { ai_text_assistant_thinking: "low" } do
+      create(:inference_provider, :with_models, default_chat_model_identifier: "qwen3.6-27b")
+      stub_request(:post, completions).to_return(status: 200, headers: { "Content-Type" => "application/json" },
+                                                 body: { choices: [{ message: { role: "assistant", content: "OK" } }] }.to_json)
+
+      gateway.check_temperature(0.5, thinking: "")
+
+      expect(WebMock).to(have_requested(:post, completions).with do |request|
+        !JSON.parse(request.body).key?("reasoning_effort")
+      end)
     end
   end
 

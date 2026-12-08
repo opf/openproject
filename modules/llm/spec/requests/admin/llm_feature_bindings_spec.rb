@@ -511,15 +511,44 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
       end
     end
 
-    context "when the model changes and the stored temperature does not fit it",
+    context "when the model changes to an unknown one and the stored temperature is kept",
             with_settings: { ai_text_assistant_temperature: "1.5" } do
-      let(:temperature_options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :range, min: 0.0, max: 1.0) }
+      let(:temperature_options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :free_text, min: 0.0, max: nil) }
 
       it "tests the stored temperature against the new model" do
-        patch llm_feature_binding_path("description_assistant"),
-              params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_temperature: "1.5" } }
+        allow(gateway).to receive(:check_temperature)
+          .and_return(AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused))
 
-        expect(flash[:error]).to include("between 0.0 and 1.0")
+        patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: qwen_id } }
+
+        expect(gateway).to have_received(:check_temperature).with(1.5)
+        expect(flash[:error]).to include(setting_error(:ai_text_assistant_temperature_rejected))
+      end
+    end
+
+    %i[range unsupported].each do |kind|
+      context "when the model changes to one with a #{kind} temperature and the stored temperature is kept",
+              with_settings: { ai_text_assistant_temperature: "1.5" } do
+        let(:temperature_options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind:, min: 0.0, max: 1.0) }
+
+        it "saves the model without testing the temperature" do
+          patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: qwen_id } }
+
+          expect(flash[:notice]).to be_present
+          expect(Setting.ai_text_assistant_temperature).to eq("1.5")
+        end
+      end
+    end
+
+    context "when the provider refuses a temperature while the model thinks" do
+      let(:temperature_options) do
+        AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :range, min: 0.0, max: 2.0, muted_by_thinking: true)
+      end
+
+      it "says that the temperature is not sent" do
+        get llm_feature_bindings_path
+
+        expect(page).to have_text(I18n.t("admin.llm_feature_bindings.form.temperature.muted_by_thinking"))
       end
     end
 

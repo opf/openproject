@@ -129,6 +129,7 @@ RSpec.describe Llm::ThinkingControl do
         expect(control.enabled?("high")).to be(true)
         expect(control.enabled?("bogus")).to be(false)
         expect(control.enabled?("")).to be(false)
+        expect(control.enabled?("none")).to be(false)
       end
     end
   end

@@ -130,6 +130,44 @@ RSpec.describe AI::TextTransforms::SettingsCheck do
         expect(settings_check.temperature_error("0.5")).to eq([:ai_text_assistant_model_not_offered, {}])
         expect(gateway).to have_received(:check_temperature).with(0.5)
       end
+
+      it "tests the value with a thinking value about to be saved" do
+        settings_check.temperature_error("0.5", thinking: "high")
+
+        expect(gateway).to have_received(:check_temperature).with(0.5, thinking: "high")
+      end
+    end
+  end
+
+  describe "#temperature_retest_error" do
+    let(:check) { check_with(:rejected, :refused) }
+
+    before do
+      allow(gateway).to receive_messages(temperature_options: options, check_temperature: check)
+    end
+
+    context "with a model the registry does not know" do
+      let(:options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :free_text, min: 0.0, max: nil) }
+
+      it "tests the value" do
+        expect(settings_check.temperature_retest_error("0.5")).to eq([:ai_text_assistant_temperature_rejected, {}])
+      end
+    end
+
+    context "with a model the registry knows" do
+      let(:options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :range, min: 0.0, max: 1.0) }
+
+      it "does not test the value, as a request sends the nearest bound" do
+        expect(settings_check.temperature_retest_error("1.5")).to be_nil
+      end
+    end
+
+    context "with a model that takes no temperature" do
+      let(:options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :unsupported, min: nil, max: nil) }
+
+      it "does not test the value, as a request leaves it out" do
+        expect(settings_check.temperature_retest_error("0.5")).to be_nil
+      end
     end
   end
 end

@@ -107,6 +107,7 @@ module LlmConnections
     def temperature_caption
       key = { free_text: "caption_free_text", unsupported: "unsupported", unavailable: "unavailable" }
               .fetch(temperature_options.kind, "caption")
+      key = "muted_by_thinking" if temperature_options.muted_by_thinking
 
       I18n.t(key, scope: "admin.llm_feature_bindings.form.temperature")
     end

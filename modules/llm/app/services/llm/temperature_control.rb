@@ -36,6 +36,7 @@ module Llm
   class TemperatureControl
     RANGES = { "anthropic" => 0.0..1.0, "mistral" => 0.0..1.5 }.freeze
     DEFAULT_RANGE = 0.0..2.0
+    REFUSE_WHILE_THINKING = %w[anthropic openai azure].freeze
 
     Options = Data.define(:kind, :min, :max)
 
@@ -48,18 +49,18 @@ module Llm
       return Options.new(kind: :free_text, min: 0.0, max: nil) if info.nil?
       return Options.new(kind: :unsupported, min: nil, max: nil) if unsupported?
 
-      range = RANGES.fetch(connection.api_format.to_s, DEFAULT_RANGE)
+      range = RANGES.fetch(format, DEFAULT_RANGE)
       Options.new(kind: :range, min: range.begin, max: range.end)
     end
 
     def free_text? = options.kind == :free_text
 
-    # A stored value outside the range of the current provider is sent as the nearest bound.
-    # Reasoning models of OpenAI and Anthropic refuse a temperature while they think. A model the
-    # registry does not know gets both, and a request it refuses is repeated without the temperature.
+    def muted_by_thinking?(thinking)
+      thinking && options.kind == :range && REFUSE_WHILE_THINKING.include?(format)
+    end
+
     def apply(chat, temperature, thinking: false)
-      return chat if temperature.nil? || options.kind == :unsupported
-      return chat if thinking && !free_text?
+      return chat if temperature.nil? || options.kind == :unsupported || muted_by_thinking?(thinking)
 
       chat.with_temperature(bounded(temperature))
     end
@@ -67,6 +68,12 @@ module Llm
     private
 
     attr_reader :connection, :model_id
+
+    # Claude models keep the bounds and rules of Anthropic on other providers, such as Azure, where
+    # the registry gives their entries no family.
+    def format
+      [model_id, info&.id, info&.family].any? { it.to_s.include?("claude") } ? "anthropic" : connection.api_format.to_s
+    end
 
     def bounded(temperature)
       bounds = options
@@ -84,7 +91,7 @@ module Llm
       return @info if defined?(@info)
 
       @info = RubyLLM.models.find(model_id, provider: connection.api_format.to_sym)
-    rescue StandardError
+    rescue RubyLLM::ModelNotFoundError
       @info = nil
     end
   end

@@ -225,6 +225,35 @@ RSpec.describe "Admin text actions", :skip_csrf,
         end
       end
 
+      it "keeps the stored bound when a rejected temperature is shown again" do
+        action = create(:ai_text_action, temperature: 0.5)
+
+        patch admin_text_action_path(action), params: { ai_text_action: { temperature: "1.7" } }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(page).to have_css("input[name='ai_text_action[temperature]'][max='1.0']")
+      end
+
+      it "rejects a temperature that is not a number" do
+        post admin_text_actions_path,
+             params: { ai_text_action: { label: "Translate", prompt: "Translate the text.", temperature: "NaN" } }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(AI::TextAction.count).to eq(0)
+      end
+
+      context "when the provider refuses a temperature while the model thinks" do
+        let(:options) do
+          AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :range, min: 0.0, max: 1.0, muted_by_thinking: true)
+        end
+
+        it "says that the temperature is not sent" do
+          get new_admin_text_action_path
+
+          expect(page).to have_text(I18n.t("admin.text_actions.form.temperature_muted_by_thinking"))
+        end
+      end
+
       it "rejects a temperature outside the range of the model" do
         expect do
           post admin_text_actions_path,

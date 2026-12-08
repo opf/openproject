@@ -2411,6 +2411,7 @@ en:
         select_types: "Select types"
         temperature_caption: "Overrides the default temperature for this action."
         temperature_caption_free_text: "Overrides the default temperature for this action. Saving tests it with a short request."
+        temperature_muted_by_thinking: "Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort."
         temperature_unsupported: "The selected model does not allow a custom temperature."
         types_caption: "Add work package types for which this action should be available. All available variants will automatically be included."
         usage_scope_caption: "You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types."

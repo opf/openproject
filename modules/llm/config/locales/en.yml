@@ -247,6 +247,7 @@ en:
         temperature:
           caption: "Higher values give more varied responses. Each action can override it."
           caption_free_text: "Higher values give more varied responses. Each action can override it. Saving tests it with a short request."
+          muted_by_thinking: "Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort."
           unavailable: "Save a model the LLM server offers to set the default temperature."
           unsupported: "The selected model does not allow a custom temperature."
         thinking:

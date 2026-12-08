@@ -49,7 +49,7 @@ module Settings
     def ai_text_assistant_temperature_error(value)
       return [:ai_text_assistant_unavailable, {}] unless text_assistant_available?
 
-      AI::TextTransforms::SettingsCheck.new.temperature_error(value)
+      AI::TextTransforms::SettingsCheck.new.temperature_error(value, thinking: params[:ai_text_assistant_thinking]&.strip)
     end
 
     def text_assistant_available?

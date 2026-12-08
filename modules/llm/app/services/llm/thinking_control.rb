@@ -61,7 +61,7 @@ module Llm
       case options.kind
       when :unsupported then false
       when :free_text then value.present? && value != NONE
-      else options.choices.include?(value) && value.present?
+      else value.present? && value != NONE && options.choices.include?(value)
       end
     end
 
