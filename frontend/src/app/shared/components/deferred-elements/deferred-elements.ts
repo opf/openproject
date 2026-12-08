@@ -45,6 +45,7 @@ import { ProjectTimelineGraphComponent } from 'core-app/shared/components/projec
 const HOST_STYLES = ':host\n  display: block';
 
 @Component({
+  selector: 'op-deferred-burndown-chart',
   imports: [BurndownChartComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-burndown-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
@@ -55,6 +56,7 @@ export class DeferredBurndownChartComponent {
 }
 
 @Component({
+  selector: 'op-deferred-burnup-chart',
   imports: [BurnupChartComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-burnup-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
@@ -65,6 +67,7 @@ export class DeferredBurnupChartComponent {
 }
 
 @Component({
+  selector: 'op-deferred-created-resolved-chart',
   imports: [CreatedResolvedComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-created-resolved-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
@@ -75,6 +78,7 @@ export class DeferredCreatedResolvedChartComponent {
 }
 
 @Component({
+  selector: 'op-deferred-velocity-chart',
   imports: [VelocityChartComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-velocity-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
@@ -85,6 +89,7 @@ export class DeferredVelocityChartComponent {
 }
 
 @Component({
+  selector: 'op-deferred-sprint-work-package-graph',
   imports: [SprintWorkPackageGraphComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-sprint-work-package-graph [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
@@ -95,6 +100,7 @@ export class DeferredSprintWorkPackageGraphComponent {
 }
 
 @Component({
+  selector: 'op-deferred-budget-by-cost-type',
   imports: [BudgetByCostTypeComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-budget-by-cost-type [chartData]="chartData()" [currency]="currency()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
@@ -106,6 +112,7 @@ export class DeferredBudgetByCostTypeComponent {
 }
 
 @Component({
+  selector: 'op-deferred-actual-costs',
   imports: [ActualCostsComponent],
   styles: HOST_STYLES,
   template: '@defer (on viewport; prefetch on idle) { <op-actual-costs [chartData]="chartData()" [currency]="currency()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
@@ -117,6 +124,7 @@ export class DeferredActualCostsComponent {
 }
 
 @Component({
+  selector: 'op-deferred-project-timeline-graph',
   imports: [ProjectTimelineGraphComponent],
   styles: HOST_STYLES,
   template: `@defer (on viewport; prefetch on idle) {
