@@ -53,6 +53,13 @@ Jira allows one active sprint per board, so a project covered by several boards 
 
 See the [Post-Migration checklist](../post-migration-checklist/) for the follow-up steps.
 
+## Story points
+
+- The Jira field named "Story Points" is imported into the native story points field of the work package.
+- Story points in OpenProject are whole numbers from 0 to 9,999. Values outside this range are not imported and fractions are rounded up.
+- Story points are only shown in projects with the **Backlogs** module enabled. The import already enables it in
+  projects with imported sprints.
+
 ## Reverting an import with sprints
 
 - Reverting the import deletes the sprints it created together with the imported projects.
@@ -70,5 +77,4 @@ The migrator imports sprints and the current sprint of each issue. Everything el
 - **Time of day of sprint dates**: the planned start and end become dates without a time. When the sprint was actually started and completed is kept with the time.
 - **Reports**: sprint reports, burndown, burnup, velocity and control charts, cumulative flow diagrams.
 - **Epics**: Epic Link, Epic Name, Epic Status and Epic Color. Epic issues themselves are imported as work packages of the type "Epic", but their issues are not linked to them.
-- **Story points**: the Jira "Story Points" field is a number field and is imported as a custom field of the same name, not into OpenProject's own story points attribute. Backlogs and burndown charts therefore show no story points.
 - **Advanced Roadmaps data**: Parent Link, Target start, Target end, Original story points, plans, teams and releases of plans.

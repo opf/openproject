@@ -497,6 +497,15 @@ RSpec.describe "AI text transform panes", :skip_csrf, type: :rails_request,
       expect(response).to have_http_status(:unprocessable_content)
     end
 
+    it "refuses the run of a copy only action" do
+      run = create(:ai_text_transform_run, :succeeded, user:, action: create(:ai_text_action, :copy_only))
+
+      post apply_ai_text_transform_pane_path(run.uuid), params: pane_params, headers: stream
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).not_to include("op-dispatched")
+    end
+
     it "does not apply another user's run" do
       run = create(:ai_text_transform_run, :succeeded)
 

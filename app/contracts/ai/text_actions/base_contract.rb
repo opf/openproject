@@ -36,6 +36,7 @@ module AI
       attribute :prompt
       attribute :usage_scope
       attribute :injects_type_template
+      attribute :result_mode
     end
   end
 end

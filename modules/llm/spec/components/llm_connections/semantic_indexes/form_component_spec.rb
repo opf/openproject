@@ -58,6 +58,12 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(autocompleter[:"data-items"]).to include("bge-m3")
     end
 
+    it "prefills the embedding batch size with its default" do
+      rendered_component
+
+      expect(page).to have_field(SemanticIndex.human_attribute_name(:batch_size), with: "100")
+    end
+
     it "refreshes through the collection route" do
       rendered_component
 
@@ -84,6 +90,13 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(autocompleter[:"data-disabled"]).to eq("false")
       expect(autocompleter[:"data-items"]).to include("bge-m3")
     end
+
+    it "keeps the embedding batch size editable" do
+      rendered_component
+
+      expect(page).to have_field(SemanticIndex.human_attribute_name(:batch_size),
+                                 with: semantic_index.batch_size.to_s, disabled: false)
+    end
   end
 
   context "when the parameters are locked" do
@@ -102,10 +115,12 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(page).to have_field(SemanticIndex.human_attribute_name(:embedding_vector_dimensions), disabled: true)
     end
 
-    it "does not refresh" do
+    it "refreshes for another provider but not for another model, because there is nothing to fill in" do
       rendered_component
 
-      expect(page).to have_no_css("[data-controller='refresh-on-form-changes']")
+      expect(page.find("[data-test-selector='llm-semantic-index--provider']")[:"data-hidden-field-action"])
+        .to include("refresh-on-form-changes#triggerTurboStream")
+      expect(page.find("[data-test-selector='llm-semantic-index--model']")[:"data-hidden-field-action"]).to be_nil
     end
   end
 
@@ -119,6 +134,7 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
 
       autocompleter = page.find("[data-test-selector='llm-semantic-index--model']")
       expect(autocompleter[:"data-disabled"]).to eq("true")
+      expect(page.find("[data-test-selector='llm-semantic-index--provider']")[:"data-disabled"]).to eq("true")
     end
   end
 

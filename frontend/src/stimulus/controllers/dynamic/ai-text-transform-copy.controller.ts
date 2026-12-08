@@ -25,11 +25,40 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import type { ActionMenuElement } from '@openproject/primer-view-components/app/components/primer/alpha/action_menu/action_menu_element';
+import { Controller } from '@hotwired/stimulus';
 
-// Tooltips and sub-menus inside a menu are popovers too; only the menu's own
-// popover counts.
-export function primaryMenuOf(target:EventTarget|null):ActionMenuElement|null {
-  const menu = target instanceof HTMLElement ? target.closest<ActionMenuElement>('action-menu') : null;
-  return menu?.popoverElement === target ? menu : null;
+export const COPIED_DURATION = 2000;
+
+export default class AiTextTransformCopyController extends Controller {
+  static targets = ['label', 'copiedLabel'];
+
+  declare readonly labelTarget:HTMLElement;
+  declare readonly copiedLabelTarget:HTMLElement;
+
+  private resetTimer:ReturnType<typeof setTimeout>|null = null;
+
+  disconnect():void {
+    this.clearResetTimer();
+  }
+
+  copied():void {
+    this.clearResetTimer();
+    this.showCopied(true);
+    this.resetTimer = setTimeout(() => {
+      this.resetTimer = null;
+      this.showCopied(false);
+    }, COPIED_DURATION);
+  }
+
+  private showCopied(copied:boolean):void {
+    this.labelTarget.classList.toggle('v-hidden', copied);
+    this.copiedLabelTarget.classList.toggle('v-hidden', !copied);
+  }
+
+  private clearResetTimer():void {
+    if (this.resetTimer) {
+      clearTimeout(this.resetTimer);
+      this.resetTimer = null;
+    }
+  }
 }
