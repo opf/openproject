@@ -32,6 +32,12 @@ import * as path from 'node:path';
 const customConfigPlugin:Plugin = {
   name: 'custom-config',
   setup({ initialOptions: options }) {
+    // Ship UTF-8 characters as raw UTF-8 instead of \uXXXX escapes. esbuild's
+    // default charset is ASCII, which inflates every non-ASCII codepoint to a
+    // six-byte escape sequence (3x for Arabic/Hebrew, 3x for astral emoji). The
+    // frimousse emoji-picker locale data alone loses ~3.5 MB of escaping.
+    // Byte content decodes to the identical string at runtime.
+    options.charset = 'utf8';
     if (options.minifySyntax) {
       // Primer elements use Catalyst which gets their tag names from their class names.
       // Minification changes the class names and will break those imports.
