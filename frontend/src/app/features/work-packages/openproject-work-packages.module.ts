@@ -171,24 +171,8 @@ import {
   ExternalQueryConfigurationComponent,
 } from 'core-app/features/work-packages/components/wp-table/external-configuration/external-query-configuration.component';
 import {
-  ExternalQueryConfigurationService,
-} from 'core-app/features/work-packages/components/wp-table/external-configuration/external-query-configuration.service';
-import {
   ExternalRelationQueryConfigurationComponent,
 } from 'core-app/features/work-packages/components/wp-table/external-configuration/external-relation-query-configuration.component';
-import {
-  ExternalRelationQueryConfigurationService,
-} from 'core-app/features/work-packages/components/wp-table/external-configuration/external-relation-query-configuration.service';
-import {
-  WorkPackagesListInvalidQueryService,
-} from 'core-app/features/work-packages/components/wp-list/wp-list-invalid-query.service';
-import { SchemaCacheService } from 'core-app/core/schemas/schema-cache.service';
-import {
-  WorkPackageWatchersService,
-} from 'core-app/features/work-packages/components/wp-single-view-tabs/watchers-tab/wp-watchers.service';
-import {
-  WorkPackagesActivityService,
-} from 'core-app/features/work-packages/components/wp-single-view-tabs/activity-panel/wp-activity.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import {
   WorkPackageChildrenQueryComponent,
@@ -205,13 +189,9 @@ import {
 import {
   WorkPackagesFullViewComponent,
 } from 'core-app/features/work-packages/routing/wp-full-view/wp-full-view.component';
-import { QueryFiltersService } from 'core-app/features/work-packages/components/wp-query/query-filters.service';
 import {
   WorkPackageCardViewComponent,
 } from 'core-app/features/work-packages/components/wp-card-view/wp-card-view.component';
-import {
-  WorkPackageRelationsService,
-} from 'core-app/features/work-packages/components/wp-relations/wp-relations.service';
 import { OpenprojectBcfModule } from 'core-app/features/bim/bcf/openproject-bcf.module';
 import {
   WorkPackageRelationsAutocompleteComponent,
@@ -222,10 +202,6 @@ import {
 import {
   WorkPackagesTableConfigMenuComponent,
 } from 'core-app/features/work-packages/components/wp-table/config-menu/config-menu.component';
-import { HalEventsService } from 'core-app/features/hal/services/hal-events.service';
-import {
-  WorkPackageNotificationService,
-} from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
 import {
   WorkPackageEditActionsBarComponent,
 } from 'core-app/features/work-packages/components/edit-actions-bar/wp-edit-actions-bar.component';
@@ -356,13 +332,8 @@ import {
 import {
   WorkPackageFilesTabComponent,
 } from 'core-app/features/work-packages/components/wp-single-view-tabs/files-tab/op-files-tab.component';
-import { WorkPackagesQueryViewService } from 'core-app/features/work-packages/components/wp-list/wp-query-view.service';
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 import { OpenprojectStoragesModule } from 'core-app/shared/components/storages/openproject-storages.module';
-import { FileLinksResourceService } from 'core-app/core/state/file-links/file-links.service';
-import { StoragesResourceService } from 'core-app/core/state/storages/storages.service';
-import { StorageFilesResourceService } from 'core-app/core/state/storage-files/storage-files.service';
-import { ProjectStoragesResourceService } from 'core-app/core/state/project-storages/project-storages.service';
 import {
   OpBaselineModalComponent,
 } from 'core-app/features/work-packages/components/wp-baseline/baseline-modal/baseline-modal.component';
@@ -380,7 +351,6 @@ import {
   WorkPackageTimerButtonComponent,
 } from 'core-app/features/work-packages/components/wp-timer-button/wp-timer-button.component';
 import { OpenprojectTimeEntriesModule } from 'core-app/shared/components/time_entries/openproject-time-entries.module';
-import { RecentItemsService } from 'core-app/core/recent-items.service';
 import {
   WorkPackageReminderButtonComponent,
 } from 'core-app/features/work-packages/components/wp-buttons/wp-reminder-button/wp-reminder-button.component';
@@ -454,42 +424,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
     OpTooltipDirective,
     DynamicIconDirective,
     PrimerButtonComponent,
-  ],
-  providers: [
-    // Notification service
-    WorkPackageNotificationService,
-
-    // External query configuration
-    ExternalQueryConfigurationService,
-    ExternalRelationQueryConfigurationService,
-
-    // Global work package states / services
-    SchemaCacheService,
-
-    // Global query/table state services
-    // For any service that depends on the isolated query space,
-    // they should be provided in wp-isolated-query-space.directive instead
-    QueryFiltersService,
-    WorkPackagesListInvalidQueryService,
-
-    // Provide a separate service for creation events of WP Inline create
-    // This can be hierarchically injected to provide isolated events on an embedded table
-    WorkPackageRelationsService,
-
-    WorkPackagesActivityService,
-    WorkPackageRelationsService,
-    WorkPackageWatchersService,
-
-    WorkPackagesQueryViewService,
-
-    HalEventsService,
-    FileLinksResourceService,
-    StorageFilesResourceService,
-
-    StoragesResourceService,
-    ProjectStoragesResourceService,
-
-    RecentItemsService,
   ],
   declarations: [
     // Routing

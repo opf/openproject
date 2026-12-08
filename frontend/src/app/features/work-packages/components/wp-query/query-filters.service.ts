@@ -42,7 +42,7 @@ interface QueryFormSchemaProperties {
 
 type QueryFormSchema = QueryFormResource['schema'] & QueryFormSchemaProperties;
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class QueryFiltersService {
   protected schemaCache = inject(SchemaCacheService);
 

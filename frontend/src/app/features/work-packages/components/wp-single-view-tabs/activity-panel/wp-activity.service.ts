@@ -34,7 +34,7 @@ import { ConfigurationService } from 'core-app/core/config/configuration.service
 import { WorkPackageLinkedResourceCache } from 'core-app/features/work-packages/components/wp-single-view-tabs/wp-linked-resource-cache.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class WorkPackagesActivityService extends WorkPackageLinkedResourceCache<HalResource[]> {
   ConfigurationService = inject(ConfigurationService);
   readonly timezoneService = inject(TimezoneService);

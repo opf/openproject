@@ -34,7 +34,7 @@ import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { TurboRequestsService } from 'core-app/core/turbo/turbo-requests.service';
 import { ErrorResource } from 'core-app/features/hal/resources/error-resource';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class WorkPackageNotificationService extends HalResourceNotificationService {
   readonly apiV3Service = inject(ApiV3Service);
   readonly turboRequests = inject(TurboRequestsService);

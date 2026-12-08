@@ -27,7 +27,7 @@
 
 import { ApplicationRef, ComponentRef, Injectable, inject } from '@angular/core';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class CKEditorPreviewService {
   private readonly appRef = inject(ApplicationRef);
 

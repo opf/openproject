@@ -58,7 +58,7 @@ import {
 import { IHalResourceLink } from 'core-app/core/state/hal-resource';
 import idFromLink from 'core-app/features/hal/helpers/id-from-link';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class FileLinksResourceService extends ResourceStoreService<IFileLink> {
   protected createStore():ResourceStore<IFileLink> {
     return new FileLinksStore();

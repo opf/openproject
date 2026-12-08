@@ -48,7 +48,7 @@ interface QueryFormSchemaProperties {
 
 type QueryFormSchema = SchemaResource & QueryFormSchemaProperties;
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class WorkPackagesListInvalidQueryService {
   protected halResourceService = inject(HalResourceService);
 
