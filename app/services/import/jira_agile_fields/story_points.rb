@@ -34,13 +34,14 @@ module Import
       RANGE = 0..9_999
 
       def self.field?(jira_field)
-        jira_field.payload["name"].to_s.casecmp?(FIELD_NAME)
+        jira_field.payload["name"].to_s.casecmp?(FIELD_NAME) && jira_field.payload.dig("schema", "type") == "number"
       end
 
       def self.from_staged_fields(jira_import)
         keys = Import::JiraField
           .where(jira_import:)
           .where("payload ->> 'name' ILIKE ?", FIELD_NAME)
+          .where("payload #>> '{schema,type}' = 'number'")
           .pluck(:origin_id)
         new(keys)
       end

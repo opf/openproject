@@ -94,5 +94,28 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
         expect(work_package.story_points).to eq(5)
       end
     end
+
+    context "with another non-numeric story points field" do
+      let(:jira_issue_payload) { super().deep_merge("fields" => { "customfield_10501" => "8" }) }
+
+      before do
+        create(:jira_field,
+               jira_import:,
+               origin_id: "customfield_10501",
+               payload: { "id" => "customfield_10501",
+                          "name" => "Story Points",
+                          "schema" => { "type" => "string",
+                                        "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:textfield",
+                                        "customId" => 10501 } })
+      end
+
+      it "still imports it as a custom field" do
+        create_work_packages
+
+        custom_field = WorkPackageCustomField.find_by!(name: "Story Points")
+        expect(work_package.send(custom_field.attribute_getter)).to eq("8")
+        expect(work_package.story_points).to eq(5)
+      end
+    end
   end
 end

@@ -33,18 +33,21 @@ RSpec.describe Import::JiraAgileFields::StoryPoints do
   shared_let(:jira) { create(:jira) }
   shared_let(:author) { create(:user) }
 
-  def jira_field(name, origin_id:  "customfield_10106")
-    build(:jira_field, origin_id:, payload: { "id" => origin_id, "name" => name })
-  end
-
   describe ".field?" do
-    it "matches the Story Point field" do
+    def jira_field(name, schema: { "type" => "number" })
+      build(:jira_field, origin_id: "123", payload: { "id" => "123", "name" => name, "schema" => schema })
+    end
+
+    it "matches numeric Story Point fields" do
       expect(described_class.field?(jira_field("Story Points"))).to be(true)
       expect(described_class.field?(jira_field("story points"))).to be(true)
       expect(described_class.field?(jira_field("STORY POINTS"))).to be(true)
+      expect(described_class.field?(jira_field("Story Points", schema: { "type" => "string" }))).to be(false)
+      expect(described_class.field?(jira_field("story points", schema: { "type" => "option" }))).to be(false)
+      expect(described_class.field?(jira_field("STORY POINTS", schema: { "type" => "string" }))).to be(false)
     end
 
-    it "does not match fields which only contain the name" do
+    it "does not match numeric fields which only contain the name" do
       expect(described_class.field?(jira_field("Original story points"))).to be(false)
       expect(described_class.field?(jira_field("Story Points Estimate"))).to be(false)
       expect(described_class.field?(jira_field("story_points"))).to be(false)
@@ -59,10 +62,16 @@ RSpec.describe Import::JiraAgileFields::StoryPoints do
     subject(:keys) { service.instance_variable_get(:@keys) }
 
     it "returns a service instance with the keys of the staged import's story points fields" do
-      create(:jira_field, jira_import:, origin_id: "cf1", payload: { "id" => "cf1", "name" => "Story Points" })
-      create(:jira_field, jira_import:, origin_id: "cf2", payload: { "id" => "cf2", "name" => "Story Points" })
-      create(:jira_field, jira_import:, origin_id: "cf3", payload: { "id" => "cf3", "name" => "Other Points" })
-      create(:jira_field, jira_import: other_jira_import, origin_id: "cf4", payload: { "id" => "cf4", "name" => "Story Points" })
+      create(:jira_field, jira_import:, origin_id: "cf1",
+                          payload: { "id" => "cf1", "name" => "Story Points", "schema" => { "type" => "number" } })
+      create(:jira_field, jira_import:, origin_id: "cf2",
+                          payload: { "id" => "cf2", "name" => "Story Points", "schema" => { "type" => "number" } })
+      create(:jira_field, jira_import:, origin_id: "cf3",
+                          payload: { "id" => "cf3", "name" => "Other Points", "schema" => { "type" => "number" } })
+      create(:jira_field, jira_import: other_jira_import, origin_id: "cf4",
+                          payload: { "id" => "cf4", "name" => "Story Points", "schema" => { "type" => "number" } })
+      create(:jira_field, jira_import:, origin_id: "cf5",
+                          payload: { "id" => "cf5", "name" => "Story Points", "schema" => { "type" => "string" } })
 
       expect(service).to be_a(described_class)
       expect(keys).to contain_exactly("cf1", "cf2")
