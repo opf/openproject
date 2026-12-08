@@ -40,8 +40,9 @@ RSpec.describe "Search page with semantic search", :skip_csrf,
   let(:semantic_index) { create(:semantic_index, state: "ready") }
 
   before do
+    create(:inference_provider, :with_models)
     create(:llm_feature_binding,
-           llm_connection: create(:llm_connection, :with_models),
+           llm_connection: LlmConnection.current,
            feature_key: "semantic_search",
            semantic_index:)
 

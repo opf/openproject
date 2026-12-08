@@ -37,7 +37,7 @@ RSpec.describe LlmConnections::SemanticIndexes::DialogComponent, type: :componen
 
   subject(:rendered_component) do
     with_request_url "/admin/llm_feature_bindings" do
-      render_inline(described_class.new(semantic_index, connection:))
+      render_inline(described_class.new(semantic_index))
     end
   end
 

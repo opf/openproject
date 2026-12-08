@@ -609,6 +609,7 @@ zh-TW:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: 必需項，不能刪除
         cant_link_a_work_package_with_a_descendant: 工作套件不能聯結到自己的子套件。
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: 這個關係會建立一個循環依賴
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: 不吻合 %{attribute}。
@@ -3916,6 +3917,7 @@ zh-TW:
         totals_removed_from_childless_work_packages: 對於帶有<a href="%{href}" target="_blank">版本更新</a>的非父工作套件，工時和進度總計已自動移除。這是一項維護任務，您可放心忽略。
       total_percent_complete_mode_changed_to_simple_average: 子工作套件的工作數值將被忽略。
       total_percent_complete_mode_changed_to_work_weighted_average: 沒有工作內容的子工作套件會被忽略。
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: 因相關工作套件而異動
       work_package_children_changed_times: 因子工作套件%{link}而異動
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -3954,6 +3956,7 @@ zh-TW:
       system_update: OpenProject 系統更新：
       total_percent_complete_mode_changed_to_simple_average: 完成百分比總數的計算現在僅基於完成百分比值的簡單平均值。
       total_percent_complete_mode_changed_to_work_weighted_average: 完成百分比總計的計算現在以工作加權。
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 更新了重複工作套件：
       work_package_parent_deleted: Parent removed
@@ -4147,6 +4150,7 @@ zh-TW:
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(刪除的選項)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organization
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).

@@ -33,12 +33,15 @@ import { PathHelperService } from 'core-app/core/path-helper/path-helper.service
 import { WorkPackageNotificationService } from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { HalEventsService } from 'core-app/features/hal/services/hal-events.service';
+import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 
 export interface ChangeParentOptions {
   reportError?:boolean;
   notify?:boolean;
   /** Passed on with the association event, so that the sender can recognize its own change. */
   origin?:unknown;
+  // request a minimal response from the API
+  response?:'minimal';
 }
 
 @Injectable()
@@ -70,14 +73,26 @@ export class WorkPackageRelationsHierarchyService {
     }
 
     return workPackage
-      .changeParent(payload)
+      .changeParent(payload, ...(options.response == 'minimal' ? [{ Prefer: 'return=minimal' }] : []))
       .then((wp:WorkPackageResource) => {
-        this
-          .apiV3Service
-          .work_packages
-          .cache
-          .updateWorkPackage(wp);
-        if (options.notify !== false) this.notificationService.showSave(wp);
+        // the minimal response currently doesn't contain anything, so we
+        // skip updating the cache.
+        if (options.response != 'minimal') {
+          void this
+            .apiV3Service
+            .work_packages
+            .cache
+            .updateWorkPackage(wp);
+        }
+        if (options.notify !== false) {
+          // FIXME: No implementation of HalResourceNotificationService#showSave uses its first argument.
+          //        We should just remove it.
+          if (options.response == 'minimal') {
+            this.notificationService.showSave({} as WorkPackageResource);
+          } else {
+            this.notificationService.showSave(wp);
+           }
+        }
         this.halEvents.push(workPackage, {
           eventType: 'association',
           relatedWorkPackage: parentId,

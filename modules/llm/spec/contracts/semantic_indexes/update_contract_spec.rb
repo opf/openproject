@@ -45,7 +45,7 @@ RSpec.describe SemanticIndexes::UpdateContract do
 
   context "when the stored model is no longer offered" do
     before do
-      connection.capability_verdicts.destroy_all
+      provider.capability_verdicts.destroy_all
       semantic_index.title = "Renamed"
     end
 
@@ -62,11 +62,11 @@ RSpec.describe SemanticIndexes::UpdateContract do
   end
 
   context "when moving the semantic index to another embedding model" do
-    let(:other_model) { create(:llm_model, llm_connection: connection, external_id: "bge-m3-elsewhere") }
+    let(:other_model) { create(:llm_model, inference_provider: provider, external_id: "bge-m3-elsewhere") }
 
     before do
-      connection.capability_verdicts.create!(model_id: other_model.external_id, capability: "embeddings",
-                                             state: "supported", source: "probe", checked_at: Time.current)
+      provider.capability_verdicts.create!(model_id: other_model.external_id, capability: "embeddings",
+                                           state: "supported", source: "probe", checked_at: Time.current)
       semantic_index.update!(state:)
       semantic_index.llm_model_id = other_model.id
     end
@@ -87,7 +87,7 @@ RSpec.describe SemanticIndexes::UpdateContract do
   end
 
   context "when moving the semantic index to a chat model" do
-    before { semantic_index.llm_model_id = connection.models.find_by!(external_id: "qwen3.6-27b").id }
+    before { semantic_index.llm_model_id = provider.models.find_by!(external_id: "qwen3.6-27b").id }
 
     it_behaves_like "contract is invalid", llm_model_id: :not_offered
   end

@@ -609,6 +609,7 @@ zh-CN:
         blocked_domain: 不允许使用。请使用来自其他域的电子邮件地址。
         cannot_delete_mapping: 必需项，不能删除
         cant_link_a_work_package_with_a_descendant: 工作包无法链接到它的子任务之一。
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: 这种关系将创建循环依赖项。
         configured_via_env: 此对象的配置通过环境变量进行管理，无法在运行时更改。
         confirmation: 不匹配 %{attribute}。
@@ -3919,6 +3920,7 @@ zh-CN:
         totals_removed_from_childless_work_packages: 使用 <a href="%{href}" target="_blank">版本更新</a>的非父工作包的工作和进度总计自动移除。 这是一个维护任务，可以安全地被忽略。
       total_percent_complete_mode_changed_to_simple_average: 忽略子工作包的工时值。
       total_percent_complete_mode_changed_to_work_weighted_average: 无工时的子工作包被忽略。
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: 通过对相关工作包的更改
       work_package_children_changed_times: 通过对子级的更改 %{link}
       work_package_children_changed_values: 通过更改子工作包 %{link} 中的值
@@ -3957,6 +3959,7 @@ zh-CN:
       system_update: OpenProject 系统更新：
       total_percent_complete_mode_changed_to_simple_average: 完成% 总数的计算现在仅基于完成% 值的简单平均值。
       total_percent_complete_mode_changed_to_work_weighted_average: 现在按工作加权计算的 完成% 总数。
+      type_changed: Status updated
       work_package_children_changed_values: 已自动更新
       work_package_duplicate_closed: 重复的工作包已更新：
       work_package_parent_deleted: 父项已移除
@@ -4150,6 +4153,7 @@ zh-CN:
   label_deleted_custom_item: "（已删除的值）"
   label_deleted_custom_option: "（删除的选项）"
   label_deleted_label: "（已删除的标签）"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "（已删除的版本）"
   label_departments: 组织
   label_departments_description_html: '通过按层级创建部门和子部门来定义公司结构。这样可以反映汇报关系，并在 OpenProject 中保持清晰、结构分明的组织概览。您还可以通过 [LDAP 部门同步](ldap_docs_article)导入现有组织结构。

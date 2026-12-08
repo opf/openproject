@@ -28,30 +28,39 @@
 #++
 
 module LlmConnections
-  class DisconnectService
-    def initialize(connection)
-      @connection = connection
-    end
+  module InferenceProviders
+    class TableComponent < OpPrimer::BorderBoxTableComponent
+      options :activity
 
-    def call
-      result = OpenProject::Mutex.with_advisory_lock_transaction(connection) do
-        next ServiceResult.failure(result: connection) if connection.reload.configured_from_env?
+      columns :title, :base_url, :api_format, :api_key, :health
 
-        clear_api_key
-        Setting.llm_features_enabled = false if Setting.llm_features_enabled_writable?
-        ServiceResult.success(result: connection)
+      main_column :title, :base_url, :health
+
+      mobile_columns :title, :api_format, :health
+
+      mobile_labels :api_format, :health
+
+      def has_actions? = true
+
+      def has_footer? = false
+
+      def blank_title = I18n.t("admin.inference_providers.box.empty_title")
+
+      def blank_description = I18n.t("admin.inference_providers.box.empty_description")
+
+      def blank_icon = :server
+
+      def mobile_title = I18n.t("admin.inference_providers.box.title")
+
+      def headers
+        [
+          [:title, { caption: InferenceProvider.human_attribute_name(:title) }],
+          [:base_url, { caption: InferenceProvider.human_attribute_name(:base_url) }],
+          [:api_format, { caption: InferenceProvider.human_attribute_name(:api_format) }],
+          [:api_key, { caption: InferenceProvider.human_attribute_name(:api_key) }],
+          [:health, { caption: I18n.t("admin.inference_providers.health.caption") }]
+        ]
       end
-
-      Llm::HealthCheckJob.toggle_cron_job if result.success?
-      result
-    end
-
-    private
-
-    attr_reader :connection
-
-    def clear_api_key
-      connection.update_columns(api_key: nil, env_provisioned_at: nil, env_fingerprint: nil, updated_at: Time.current)
     end
   end
 end

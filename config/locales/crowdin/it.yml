@@ -609,6 +609,7 @@ it:
         blocked_domain: non è consentito. Utilizza un indirizzo email di un dominio diverso.
         cannot_delete_mapping: è necessario. Non può essere cancellato.
         cant_link_a_work_package_with_a_descendant: Una macro-attività non può essere collegato a una delle sue sottoattività.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Questa relazione creerebbe una dipendenza circolare.
         configured_via_env: La configurazione di questo oggetto viene gestita tramite variabili ambiente e non può essere modificata durante l'esecuzione.
         confirmation: non coincide con %{attribute}.
@@ -4074,6 +4075,7 @@ it:
         totals_removed_from_childless_work_packages: I totali di lavoro e avanzamento vengono rimossi automaticamente per le macro-attività non principali con l'<a href="%{href}" target="_blank">aggiornamento della versione</a>. Questa è un'attività di manutenzione e può essere tranquillamente ignorata.
       total_percent_complete_mode_changed_to_simple_average: I valori di Lavoro delle macro-attività figlie vengono ignorati.
       total_percent_complete_mode_changed_to_work_weighted_average: Le macro-attività figlie senza Lavoro vengono ignorate.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: da modifiche a macro-attività correlata
       work_package_children_changed_times: da modifiche al figlio %{link}
       work_package_children_changed_values: in seguito alla modifica dei valori nella macro-attività figlia %{link}
@@ -4112,6 +4114,7 @@ it:
       system_update: 'Aggiornamento del sistema OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: Il calcolo dei totali della % completamento si basa ora su una media semplice dei soli valori della % completamento.
       total_percent_complete_mode_changed_to_work_weighted_average: Il calcolo dei totali della % completamento è ora ponderato in base al Lavoro.
+      type_changed: Status updated
       work_package_children_changed_values: Aggiornato automaticamente
       work_package_duplicate_closed: 'Macro-attività duplicata aggiornata:'
       work_package_parent_deleted: Genitore rimosso
@@ -4305,6 +4308,7 @@ it:
   label_deleted_custom_item: "(valore eliminato)"
   label_deleted_custom_option: "(opzione eliminata)"
   label_deleted_label: "(etichetta eliminata)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(versione eliminata)"
   label_departments: Organizzazione
   label_departments_description_html: 'Definisci la struttura della tua azienda creando reparti e sottoreparti in modo gerarchico. In questo modo puoi rispecchiare le linee di riporto e mantenere una panoramica chiara e strutturata della tua organizzazione in OpenProject. Puoi anche importare una struttura organizzativa esistente tramite la [Sincronizzazione dei dipartimenti LDAP](ldap_docs_article).

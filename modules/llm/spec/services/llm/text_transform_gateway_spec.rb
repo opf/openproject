@@ -66,7 +66,7 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
     end
 
     it "is ready once the description assistant resolves to a model" do
-      create(:llm_connection, :with_models, default_chat_model_identifier: "qwen3.6-27b")
+      create(:inference_provider, :with_models, default_chat_model_identifier: "qwen3.6-27b")
 
       expect(gateway.readiness).to be_ready
     end
@@ -83,7 +83,7 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
   end
 
   describe "#stream" do
-    let!(:connection) { create(:llm_connection, :with_models, default_chat_model_identifier: "qwen3.6-27b") }
+    let!(:provider) { create(:inference_provider, :with_models, default_chat_model_identifier: "qwen3.6-27b") }
 
     it "gives the session the run's budget as timeout and forbids retries" do
       stub_stream("ok")
@@ -91,7 +91,7 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
 
       stream { nil }
 
-      expect(Llm::Session).to have_received(:for).with(connection, timeout: 30, max_retries: 0)
+      expect(Llm::Session).to have_received(:for).with(provider, timeout: 30, max_retries: 0)
     end
 
     it "resolves the model once for the readiness check and the completion" do
@@ -275,7 +275,7 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
     end
 
     it "reports the assistant as not available when no model resolves" do
-      connection.update!(default_chat_model: nil)
+      LlmConnection.current.update!(default_chat_model: nil)
 
       expect { stream { nil } }.to raise_error(AI::TextTransforms::Errors::NotAvailable)
     end
