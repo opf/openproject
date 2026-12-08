@@ -78,7 +78,7 @@ You can:
 Projects may include external clients or suppliers, who can be invited to a project or individual work package with restricted roles. To keep sensitive discussions (for example rates, negotiations, or financial and contextual details) confined to the core team, internal comments can be used. These comments are only visible to authorized users and are not accessible to external participants. This allows teams to manage sensitive information directly within work packages and avoid using external tools, maintaining a single source of truth.
 
 > [!TIP]
-> Internal comments are enabled by default for new projects unless the system administrator changes the [instance-wide default](../../system-admin-guide/manage-work-packages/work-package-settings/). Projects created from a template inherit the template's setting. A project admin can change this setting under [Project settings → Work packages → Internal comments](../projects/project-settings/work-packages/#work-package-internal-comments-enterprise-add-on).
+> To use the internal comments feature, a project admin must first enable it by navigating to [Project settings → Work packages → Internal comments tab](../projects/project-settings/work-packages/#work-package-internal-comments-enterprise-add-on). 
 > By default, internal comments are only visible to the _Project admin_ role. However, for broader access, an instance administrator can grant permissions to view, write, and edit internal comments to any existing or new role.
 > These permissions must be explicitly assigned for the feature to be usable. If the permissions are removed, the internal comments will no longer be visible to those roles.
 

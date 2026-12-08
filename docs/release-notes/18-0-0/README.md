@@ -549,7 +549,6 @@ Read more: [System requirements](../../installation-and-operations/system-requir
 - **Work package custom fields** are no longer activated or deactivated for individual projects. Which custom fields are available is now determined by the forms of the work package types and variants used in a project. Existing project-specific configurations are preserved as [migrated variants](#migration-of-project-specific-work-package-configurations-to-type-variants).
 - The **Copy to other types** workflow action has been removed. Workflows can now be reused across types and variants instead.
 - The **Work packages** and **Boards** modules are now enabled automatically when Backlogs is enabled in a project.
-- **Internal comments** (Enterprise add-on) are enabled by default for new projects after upgrading to 18.0. Admins can clear **Enable internal comments for new projects by default** under [**Administration → Work packages → General**](../../system-admin-guide/manage-work-packages/work-package-settings/). Projects created from a template inherit the template's setting.
 - The **Meetings API** now returns durations in ISO 8601 format instead of numbers. Integrations that read meeting durations need to be updated.
 
 Several existing features have also been renamed. **Custom actions** are now called **Automations**, **Form configuration** is now **Form**, **My time tracking** is now **My time**, and the **GitLab** tab in work packages is now called **Code**.
