@@ -209,6 +209,11 @@ RSpec.describe "Watcher tab", :js do
 
       it "does not show the add watcher dialog trigger or remove buttons" do
         expect(page).to have_no_test_selector("op-add-watcher-dialog-trigger")
+
+        toggle_watching(watched: true)
+
+        expect(page).to have_test_selector("op-watcher-row-#{user.id}", text: user.name)
+        expect(page).to have_no_test_selector("op-watcher-row-#{user.id}-remove-button")
       end
     end
 

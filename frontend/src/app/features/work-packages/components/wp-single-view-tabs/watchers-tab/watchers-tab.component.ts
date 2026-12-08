@@ -37,9 +37,11 @@ import { skip } from 'rxjs/operators';
 import { renderStreamMessage, type TurboSubmitEndEvent } from '@hotwired/turbo';
 
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
+import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { TurboRequestsService } from 'core-app/core/turbo/turbo-requests.service';
+import { CurrentUserService } from 'core-app/core/current-user/current-user.service';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 import {
   WorkPackageWatchersService,
@@ -57,15 +59,16 @@ export class WorkPackageWatchersTabComponent extends UntilDestroyedMixin impleme
   readonly apiV3Service = inject(ApiV3Service);
   readonly wpWatchersService = inject(WorkPackageWatchersService);
   readonly turboRequests = inject(TurboRequestsService);
+  readonly currentUserService = inject(CurrentUserService);
 
   public turboFrameSrc:string;
   public workPackageId:string;
 
   @Input() public workPackage:WorkPackageResource;
 
-  // Refreshes the HAL resource so the angular components (watch/unwatch button
-  // and the full-view tab badge) stay in sync with the rails part.
-  private readonly submitEndListener:EventListener = (event) => this.updateFrontendData(event as TurboSubmitEndEvent);
+  // Keeps the watch/unwatch button and the full-view tab badge in sync after
+  // an add/remove that happened entirely on the rails side.
+  private readonly submitEndListener = (event:TurboSubmitEndEvent):void => this.updateFrontendData(event);
 
   ngOnInit() {
     this.workPackageId = this.workPackage.id!;
@@ -84,7 +87,11 @@ export class WorkPackageWatchersTabComponent extends UntilDestroyedMixin impleme
         skip(1),
         this.untilDestroyed(),
       )
-      .subscribe(() => this.updateWatchersTabAndCounter());
+      .subscribe((wp) => {
+        // Keep the @Input in sync: it's otherwise only set once by the parent.
+        this.workPackage = wp;
+        this.updateWatchersTabAndCounter();
+      });
   }
 
   ngOnDestroy() {
@@ -102,21 +109,47 @@ export class WorkPackageWatchersTabComponent extends UntilDestroyedMixin impleme
 
   private updateFrontendData(event:TurboSubmitEndEvent):void {
     const form = event.detail.formSubmission.formElement;
-    if (!form.dataset?.updateWorkPackage || !event.detail.success) {
+    if (!form.dataset?.updateWorkPackage) {
       return;
     }
 
-    void this.apiV3Service.work_packages.id(this.workPackageId).refresh();
-    void this.wpWatchersService.require(this.workPackage, true);
+    // Not gated on event.detail.success: a multi-watcher add can come back as
+    // a 422 (some users failed) while the current user was still added, so
+    // the toggle button still needs re-checking against the actual list.
+    void this
+      .wpWatchersService
+      .require(this.workPackage, true)
+      .then((watchers) => this.refreshIfWatchStateIsStale(watchers));
+  }
+
+  private refreshIfWatchStateIsStale(watchers:HalResource[]):void {
+    const isWatching = watchers.some((watcher) => watcher.id === this.currentUserService.userId);
+
+    if (isWatching !== Object.hasOwn(this.workPackage, 'unwatch')) {
+      void this.apiV3Service.work_packages.id(this.workPackageId).refresh();
+    }
   }
 
   private updateWatchersTabAndCounter():void {
+    // requestStream shares an AbortController per requestId (= the URL here), so a
+    // second call in quick succession (e.g. watch immediately followed by unwatch)
+    // aborts the first. TurboRequestsService deliberately still rejects on abort;
+    // it's an expected outcome here, not a real failure.
     void this
       .turboRequests
       .requestStream(this.turboFrameSrc)
-      .then((result) => renderStreamMessage(result.html));
+      .then((result) => renderStreamMessage(result.html))
+      .catch((error) => this.ignoreAbortError(error));
 
     const url = this.pathHelper.workPackageUpdateCounterPath(this.workPackageId, 'watchers');
-    void this.turboRequests.request(url);
+    void this.turboRequests.request(url).catch((error) => this.ignoreAbortError(error));
+  }
+
+  private ignoreAbortError(error:unknown):void {
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      return;
+    }
+
+    throw error;
   }
 }

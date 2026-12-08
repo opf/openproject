@@ -44,7 +44,7 @@ RSpec.describe WorkPackageWatchersTab::AddWatcherFormComponent, type: :component
   it "renders a multi-select form targeting the watchers endpoint" do
     render_component
 
-    expect(page).to have_css("form[action='/work_packages/#{work_package.id}/watchers'][method='post']")
+    expect(page).to have_css("form[action='/work_packages/#{work_package.to_param}/watchers'][method='post']")
     expect(page).to have_css("opce-user-autocompleter[data-multiple='true']")
     expect(page).to have_test_selector("op-watchers-add-autocompleter")
   end

@@ -42,9 +42,11 @@ class WorkPackageWatchersController < ApplicationController
     user_ids = Array(params[:user_ids]).compact_blank
     user_ids = [nil] if user_ids.empty?
 
+    users_by_id = User.visible.where(id: user_ids.compact).index_by(&:id)
+
     failures = []
     user_ids.each do |user_id|
-      user = User.find_by(id: user_id)
+      user = user_id.present? ? users_by_id[user_id.to_i] : nil
       Services::CreateWatcher.new(@work_package, user).run(
         failure: ->(watcher) { failures << failure_message(user, watcher) }
       )
@@ -57,7 +59,7 @@ class WorkPackageWatchersController < ApplicationController
   end
 
   def destroy
-    user = User.find_by(id: params[:id])
+    user = User.visible.find_by(id: params[:id])
     Services::RemoveWatcher.new(@work_package, user).run if user
 
     respond_with_watchers_tab_update(message: I18n.t("js.label_watcher_deleted_successfully"))

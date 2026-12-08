@@ -1,13 +1,23 @@
 <div id="work-package-watchers-container">
   <turbo-frame [src]="turboFrameSrc" id="work-package-watchers-tab-content" loading="lazy">
-    <op-content-loader viewBox="0 0 100 100">
-      <svg:rect x="0" y="0" width="70" height="5" rx="1" />
-
-      <svg:rect x="75" y="0" width="25" height="5" rx="1" />
-
-      <svg:rect x="0" y="10" width="100" height="8" rx="1" />
-
-      <svg:rect x="0" y="25" width="100" height="12" rx="1" />
-    </op-content-loader>
+    <div class="Box Box--condensed op-border-box-list op-border-box-list_header-padding-condensed" aria-hidden="true">
+      <div class="Box-header">
+        <div class="SkeletonBox" style="width: 140px; height: 1lh"></div>
+      </div>
+      <ul>
+        <li class="Box-row d-flex flex-items-center">
+          <div class="SkeletonBox mr-2" style="width: 20px; height: 20px; border-radius: 50%"></div>
+          <div class="SkeletonBox" style="width: 130px; height: 1lh"></div>
+        </li>
+        <li class="Box-row d-flex flex-items-center">
+          <div class="SkeletonBox mr-2" style="width: 20px; height: 20px; border-radius: 50%"></div>
+          <div class="SkeletonBox" style="width: 170px; height: 1lh"></div>
+        </li>
+        <li class="Box-row d-flex flex-items-center">
+          <div class="SkeletonBox mr-2" style="width: 20px; height: 20px; border-radius: 50%"></div>
+          <div class="SkeletonBox" style="width: 100px; height: 1lh"></div>
+        </li>
+      </ul>
+    </div>
   </turbo-frame>
 </div>

@@ -54,7 +54,7 @@ RSpec.describe WorkPackageWatchersTab::WatcherRowComponent, type: :component do
       render_component(removable: true)
 
       expect(page).to have_test_selector("op-watcher-row-#{watcher.id}-remove-button")
-      expect(page).to have_css("form[action='/work_packages/#{work_package.id}/watchers/#{watcher.id}']")
+      expect(page).to have_css("form[action='/work_packages/#{work_package.to_param}/watchers/#{watcher.id}']")
     end
   end
 
