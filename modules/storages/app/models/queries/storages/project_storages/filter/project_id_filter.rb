@@ -29,6 +29,8 @@
 
 module Queries::Storages::ProjectStorages::Filter
   class ProjectIdFilter < ::Queries::Filters::Base
+    include ::Queries::Filters::Shared::ProjectIds
+
     self.model = Storages::ProjectStorage
 
     def type
@@ -41,6 +43,12 @@ module Queries::Storages::ProjectStorages::Filter
 
     def allowed_values
       Project.visible.active.pluck(:id).map { |id| [id, id.to_s] }
+    end
+
+    private
+
+    def type_strategy
+      @type_strategy ||= ::Queries::Filters::Strategies::ProjectList.new(self)
     end
   end
 end

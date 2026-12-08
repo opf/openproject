@@ -29,6 +29,8 @@
 
 class Queries::Principals::Filters::InvitableToMeetingInProjectFilter <
   Queries::Principals::Filters::PrincipalFilter
+  include Queries::Filters::Shared::ProjectIds
+
   def allowed_values
     Project.visible(User.current).active.pluck(:name, :id)
   end
@@ -56,8 +58,12 @@ class Queries::Principals::Filters::InvitableToMeetingInProjectFilter <
 
   private
 
+  def type_strategy
+    @type_strategy ||= ::Queries::Filters::Strategies::StrictProjectListOptional.new(self)
+  end
+
   def members_with_view_meetings
-    Member.of_project(values)
+    Member.of_project(project_ids)
           .joins(member_roles: { role: :role_permissions })
           .where(role_permissions: { permission: "view_meetings" })
   end
