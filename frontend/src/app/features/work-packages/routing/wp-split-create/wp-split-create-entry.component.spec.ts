@@ -30,19 +30,11 @@ import { WorkPackageSplitCreateEntryComponent } from 'core-app/features/work-pac
 import { defineTestCustomElement } from 'core-app/shared/helpers/angular/custom-element.spec-helper';
 
 describe('WorkPackageSplitCreateEntryComponent as a custom element', () => {
-  let originalOpenProject:typeof window.OpenProject;
-
   beforeEach(async () => {
-    originalOpenProject = window.OpenProject;
-    window.OpenProject = { pageState: 'pristine' } as typeof window.OpenProject;
     TestBed.overrideComponent(WorkPackageSplitCreateEntryComponent, {
       set: { imports: [], template: '<span class="out">{{ projectIdentifier() ?? "none" }}|{{ type() ?? "none" }}|{{ parentId() ?? "none" }}|{{ resizerClass() }}</span>' },
     });
     await TestBed.configureTestingModule({ imports: [WorkPackageSplitCreateEntryComponent] }).compileComponents();
-  });
-
-  afterEach(() => {
-    window.OpenProject = originalOpenProject;
   });
 
   it('reads the inputs from the attributes', async () => {

@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { Component, input } from '@angular/core';
+import { AfterViewInit, Component, input } from '@angular/core';
 import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
 import type { WorkPackageTableConfigurationObject } from 'core-app/features/work-packages/components/wp-table/wp-table-configuration';
 import type { QueryRequestParams } from 'core-app/features/work-packages/components/wp-query/url-params-helper';
@@ -57,11 +57,17 @@ export class WorkPackageSplitViewContentComponent {
     />
   `,
 })
-export class WorkPackageSplitCreateContentComponent {
+export class WorkPackageSplitCreateContentComponent implements AfterViewInit {
   readonly projectIdentifier = input<string>();
   readonly type = input<string>();
   readonly parentId = input<string>();
   readonly resizerClass = input.required<string>();
+
+  ngAfterViewInit():void {
+    // wp-new-split-view sets pageState = 'edited' unconditionally on mount,
+    // which would block Turbo navigation in the split panel context.
+    window.OpenProject.pageState = 'pristine';
+  }
 }
 
 @Component({
