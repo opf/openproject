@@ -42,7 +42,10 @@ RSpec.describe "Project-scoped variant screens for a session-authenticated user"
     create(:user, member_with_permissions: { project => %i[manage_project_variants] })
   end
 
-  before { session[:user_id] = project_admin.id }
+  before do
+    session[:user_id] = project_admin.id
+    session[:updated_at] = Time.current
+  end
 
   describe WorkPackageTypes::DetailsTabController do
     it "renders the tab rather than bouncing to the login page" do
