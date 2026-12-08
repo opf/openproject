@@ -208,6 +208,8 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
     end
 
     it "offers no model once no provider is picked, and saving that goes back to the default" do
+      connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
+
       binding = create(:llm_feature_binding, feature_key: "description_assistant", llm_model: other_model)
 
       refresh_form(provider_id: "", llm_model_id: other_model.id)
@@ -287,6 +289,8 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
     end
 
     it "treats a blank choice as inheriting the default" do
+      connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
+
       create(:llm_feature_binding, llm_connection: connection, feature_key: "description_assistant",
                                    model_identifier: "qwen3.6-27b")
 

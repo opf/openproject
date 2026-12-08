@@ -60,6 +60,38 @@ RSpec.describe "Admin text actions", :skip_csrf,
       end
     end
 
+    context "when the text assistant feature is switched off" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :feature_disabled) }
+
+      it "shows a warning the user can dismiss, with a link that stays in the application" do
+        get admin_text_actions_path
+
+        banner = page.find(:xpath, "//x-banner[.//*[@data-test-selector='text-assistant-llm-disabled-banner']]")
+        expect(banner).to have_css(".Banner-close button[data-action*='dismiss']")
+        expect(banner).to have_no_css("a[target='_blank']")
+      end
+    end
+
+    context "when no model is chosen for the text assistant" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :unbound) }
+
+      it "shows no warning" do
+        get admin_text_actions_path
+
+        expect(page).to have_no_test_selector("text-assistant-llm-disabled-banner")
+      end
+    end
+
+    context "without the LLM connection feature", with_flag: { ai_text_actions: true, llm_connection: false } do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :no_connection) }
+
+      it "shows no warning" do
+        get admin_text_actions_path
+
+        expect(page).to have_no_test_selector("text-assistant-llm-disabled-banner")
+      end
+    end
+
     context "when the model is ready" do
       let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(true, nil) }
 

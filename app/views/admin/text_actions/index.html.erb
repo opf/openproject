@@ -56,7 +56,11 @@ See COPYRIGHT and LICENSE files for more details.
           )
         ) do |banner| %>
       <% banner.with_action_button(tag: :a, href: ai_landing_path) { t(".llm_disabled_button") } %>
-      <%= link_translate("admin.text_actions.index.llm_disabled_warning", links: { llm_settings_url: ai_landing_path }) %>
+      <%= link_translate(
+            "admin.text_actions.index.llm_disabled_warning",
+            links: { llm_settings_url: ai_landing_path },
+            external: false
+          ) %>
     <% end %>
   <% end %>
 

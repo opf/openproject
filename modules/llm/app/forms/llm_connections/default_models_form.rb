@@ -122,7 +122,7 @@ module LlmConnections
       return I18n.t("admin.llm_models.defaults.chat_caption") unless OpenProject::FeatureDecisions.ai_text_actions_active?
 
       link_translate("admin.llm_models.defaults.chat_caption_with_text_assistant",
-                     links: { text_assistant_url: url_helpers.admin_text_actions_path })
+                     links: { text_assistant_url: url_helpers.admin_text_actions_path }, external: false)
     end
 
     # Only models actually known to embed. Offering one on the grounds that

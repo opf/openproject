@@ -1443,6 +1443,7 @@ RSpec.describe "Admin LLM models", :llm_server_helpers, :skip_csrf, :webmock,
       get llm_models_path
 
       expect(page).to have_css(link, text: "text assistant")
+      expect(page).to have_no_css("#{link}[target='_blank']")
     end
 
     it "points nowhere while the text actions are off", with_flag: { llm_connection: true, ai_text_actions: false } do
