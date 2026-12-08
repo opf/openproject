@@ -26,6 +26,7 @@
 //++
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import moment from 'moment';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { TimezoneService } from 'core-app/core/datetime/timezone.service';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
@@ -39,6 +40,7 @@ import '@openproject/primer-view-components/app/components/primer/anchored_posit
 
 describe('ProjectTimelineGraphComponent', () => {
   const i18nStub = {
+    locale: 'en',
     t(key:string, options:Record<string, string> = {}):string {
       return {
         'js.grid.widgets.project_timeline.tooltip_type_phase': 'Phase',
@@ -159,6 +161,36 @@ describe('ProjectTimelineGraphComponent', () => {
     tooltipTemplate = tooltipBuilder.tooltipTemplate.bind(tooltipBuilder);
     popoverTemplate = tooltipBuilder.popoverTemplate.bind(tooltipBuilder);
     buildAccessibleItems = itemBuilder.buildAccessibleItems.bind(itemBuilder);
+  });
+
+  describe('moment locale', () => {
+    const previousLocale = moment.locale();
+
+    beforeAll(() => {
+      moment.defineLocale('x-timeline', { parentLocale: 'en', week: { dow: 3, doy: 9 } });
+    });
+
+    afterEach(() => {
+      i18nStub.locale = 'en';
+      moment.locale(previousLocale);
+    });
+
+    afterAll(() => {
+      moment.defineLocale('x-timeline', null);
+    });
+
+    it('re-applies the user locale after vis-timeline changed it', () => {
+      i18nStub.locale = 'x-timeline';
+      moment.locale('en');
+
+      const localeFixture = TestBed.createComponent(ProjectTimelineGraphComponent);
+      localeFixture.componentRef.setInput('phasesData', '[]');
+      localeFixture.componentRef.setInput('milestonesData', '[]');
+      localeFixture.detectChanges();
+
+      expect(moment.locale()).toBe('x-timeline');
+      expect(moment.localeData().firstDayOfWeek()).toBe(3);
+    });
   });
 
   describe('buildData', () => {
