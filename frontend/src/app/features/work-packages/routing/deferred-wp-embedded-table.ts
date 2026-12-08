@@ -33,7 +33,7 @@ import { WorkPackageEmbeddedTableContentComponent } from 'core-app/features/work
   selector: 'op-deferred-wp-embedded-table',
   imports: [WorkPackageEmbeddedTableContentComponent],
   styles: ':host\n  display: block',
-  template: '@defer (on viewport; prefetch on idle) { <op-wp-embedded-table-content [queryId]="queryId()" [configuration]="configuration()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
+  template: '@defer (on idle) { <op-wp-embedded-table-content [queryId]="queryId()" [configuration]="configuration()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
 })
 export class DeferredWpEmbeddedTableComponent {
   readonly queryId = input<string>();

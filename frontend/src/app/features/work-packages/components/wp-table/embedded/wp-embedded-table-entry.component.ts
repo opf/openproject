@@ -43,7 +43,7 @@ export const wpTableEntrySelector = 'wp-embedded-table-entry';
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
   imports: [WorkPackageEmbeddedTableContentComponent],
   template: `
-    @defer (on viewport; prefetch on idle) {
+    @defer (on idle) {
       <op-wp-embedded-table-content [queryProps]="tableQueryProps()" [initialLoadingIndicator]="initialLoadingIndicator()" [configuration]="configuration()" />
     } @placeholder {
       <div class="op-deferred-element--placeholder"></div>

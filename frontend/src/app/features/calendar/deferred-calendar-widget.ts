@@ -32,6 +32,6 @@ import { CalendarWidgetContentComponent } from 'core-app/features/calendar/defer
   selector: 'op-deferred-wp-calendar-widget',
   imports: [CalendarWidgetContentComponent],
   styles: ':host\n  display: block',
-  template: '@defer (on viewport; prefetch on idle) { <op-wp-calendar-widget-content /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
+  template: '@defer (on idle) { <op-wp-calendar-widget-content /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
 })
 export class DeferredWpCalendarWidgetComponent {}
