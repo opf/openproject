@@ -298,20 +298,12 @@ describe('InitYjsProviderController', () => {
       await ctx.nextFrame();
     };
 
-    // Only a controller that disconnects closes the copy it keeps. After `pagehide` the page is
-    // gone or frozen, so the copy stays open.
-    const waysToLeave = [
-      { way: 'by navigating within the application', leavePage: leave, closesKeptCopy: true },
-      { way: 'by closing the tab, reloading or loading another page', leavePage: () => Promise.resolve(hidePage()), closesKeptCopy: false },
-      { way: 'by going back or forward into the back/forward cache', leavePage: () => Promise.resolve(hidePage(true)), closesKeptCopy: false },
-    ];
-
-    describe.each(waysToLeave)('$way', ({ leavePage, closesKeptCopy }) => {
+    describe('by navigating within the application', () => {
       describe.each(noPendingChanges)('$state', ({ arrange }) => {
         beforeEach(() => arrange());
 
         it('deletes the offline copy', async () => {
-          await leavePage();
+          await leave();
 
           expect(cache.evictNow).toHaveBeenCalledOnce();
           expect(cache.close).not.toHaveBeenCalled();
@@ -321,11 +313,40 @@ describe('InitYjsProviderController', () => {
       describe.each(pendingChanges)('$state', ({ arrange }) => {
         beforeEach(() => arrange());
 
-        it('keeps the offline copy', async () => {
-          await leavePage();
+        it('keeps the offline copy and closes it', async () => {
+          await leave();
 
           expect(cache.evictNow).not.toHaveBeenCalled();
-          expect(cache.close).toHaveBeenCalledTimes(closesKeptCopy ? 1 : 0);
+          expect(cache.close).toHaveBeenCalledOnce();
+        });
+      });
+
+      describe('with an edit made while the connection was lost', () => {
+        beforeEach(() => {
+          markSynced();
+          loseConnection();
+          provider.document.getMap('content').set('key', 'offline edit');
+        });
+
+        it('keeps the offline copy and closes it', async () => {
+          await leave();
+
+          expect(cache.evictNow).not.toHaveBeenCalled();
+          expect(cache.close).toHaveBeenCalledOnce();
+        });
+
+        describe('and acknowledged after the reconnect', () => {
+          beforeEach(() => {
+            provider.startSync();
+            provider.decrementUnsyncedChanges();
+          });
+
+          it('deletes the offline copy', async () => {
+            await leave();
+
+            expect(cache.evictNow).toHaveBeenCalledOnce();
+            expect(cache.close).not.toHaveBeenCalled();
+          });
         });
       });
 
@@ -335,8 +356,8 @@ describe('InitYjsProviderController', () => {
           await endSessionOnReconnect();
         });
 
-        it('deletes nothing more, because the offline copy was deleted when the session ended', async () => {
-          await leavePage();
+        it('does not delete the offline copy again', async () => {
+          await leave();
 
           expect(cache.evict).toHaveBeenCalledOnce();
           expect(cache.evictNow).not.toHaveBeenCalled();
@@ -352,11 +373,43 @@ describe('InitYjsProviderController', () => {
         });
 
         it('keeps the offline copy', async () => {
-          await leavePage();
+          await leave();
 
           expect(cache.evict).not.toHaveBeenCalled();
           expect(cache.evictNow).not.toHaveBeenCalled();
-          expect(cache.close).toHaveBeenCalledTimes(closesKeptCopy ? 1 : 0);
+          expect(cache.close).toHaveBeenCalledOnce();
+        });
+      });
+    });
+
+    // Only a controller that disconnects closes the copy it keeps. After `pagehide` the page is
+    // gone or frozen, so the copy stays open.
+    describe.each([
+      { way: 'by closing the tab, reloading or loading another page', persisted: false },
+      { way: 'by going back or forward into the back/forward cache', persisted: true },
+    ])('$way', ({ persisted }) => {
+      describe('with every edit sent', () => {
+        beforeEach(() => markSynced());
+
+        it('deletes the offline copy', () => {
+          hidePage(persisted);
+
+          expect(cache.evictNow).toHaveBeenCalledOnce();
+          expect(cache.close).not.toHaveBeenCalled();
+        });
+      });
+
+      describe('with unsent edits', () => {
+        beforeEach(() => {
+          markSynced();
+          provider.incrementUnsyncedChanges();
+        });
+
+        it('keeps the offline copy open', () => {
+          hidePage(persisted);
+
+          expect(cache.evictNow).not.toHaveBeenCalled();
+          expect(cache.close).not.toHaveBeenCalled();
         });
       });
     });
