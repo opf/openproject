@@ -60,9 +60,7 @@ module Backlogs
     private
 
     def leftover?
-      return @leftover if defined?(@leftover)
-
-      @leftover = leftover_sprint_ids ? leftover_sprint_ids.include?(sprint.id) : sprint.leftover_in?(project)
+      resolved_leftover_sprint_ids.include?(sprint.id)
     end
 
     def list_border_arguments
@@ -197,7 +195,8 @@ module Backlogs
 
     def project_has_another_active_visible_sprint?
       @project_has_another_active_visible_sprint ||=
-        (resolved_active_sprints.select { resolved_visible_sprint_ids.include?(it.id) }.map(&:id) - [sprint.id]).any?
+        (resolved_active_sprints.select { resolved_visible_sprint_ids.include?(it.id) }.map(&:id) -
+          resolved_leftover_sprint_ids - [sprint.id]).any?
     end
 
     def start_sprint_disabled_reason
@@ -231,6 +230,10 @@ module Backlogs
 
     def resolved_visible_sprint_ids
       @resolved_visible_sprint_ids ||= visible_sprint_ids || Sprint.for_project(project).pluck(:id)
+    end
+
+    def resolved_leftover_sprint_ids
+      @resolved_leftover_sprint_ids ||= leftover_sprint_ids || Sprint.leftover_for(project).pluck(:id)
     end
 
     def show_task_board_link?

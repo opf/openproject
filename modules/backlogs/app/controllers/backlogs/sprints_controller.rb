@@ -39,6 +39,7 @@ module Backlogs
     skip_before_action :authorize, only: SPRINT_STATE_ACTIONS + SHARED_SPRINT_EDIT_ACTIONS
 
     before_action :load_sprint_from_form_id, only: :refresh_form
+    before_action :deny_leftover_sprint_access!, only: SPRINT_STATE_ACTIONS + SHARED_SPRINT_EDIT_ACTIONS
     before_action :authorize_sprint_edit!, only: SHARED_SPRINT_EDIT_ACTIONS
     before_action :authorize_start!, only: :start
     before_action :authorize_finish!, only: :finish
@@ -183,6 +184,10 @@ module Backlogs
           available_sprints: Sprint.native_to_sprint_source(@project).in_planning.where.not(id: @sprint.id).order_by_date
         )
       )
+    end
+
+    def deny_leftover_sprint_access!
+      deny_access if @sprint&.persisted? && @sprint.leftover_in?(@project)
     end
 
     def authorize_sprint_edit!

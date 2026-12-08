@@ -934,5 +934,48 @@ RSpec.describe Backlogs::SprintsController do
         end
       end
     end
+
+    describe "leftover sprint authorization" do
+      let(:foreign_project) { create(:project) }
+      let(:user) do
+        create(:user, member_with_permissions: { project => all_permissions, foreign_project => all_permissions })
+      end
+
+      before { create(:work_package, project:, sprint: leftover_sprint) }
+
+      context "with an in planning leftover sprint" do
+        let(:leftover_sprint) { create(:sprint, :in_planning, project: foreign_project) }
+
+        it "forbids opening the edit dialog" do
+          get :edit_dialog, params: { project_id: project.id, sprint_id: leftover_sprint.id }, format: :turbo_stream
+
+          expect(response).to have_http_status :forbidden
+        end
+
+        it "forbids updating the sprint", :aggregate_failures do
+          put :update, format: :turbo_stream,
+                       params: { project_id: project.id, sprint_id: leftover_sprint.id, sprint: { name: "Changed" } }
+
+          expect(response).to have_http_status :forbidden
+          expect(leftover_sprint.reload.name).not_to eq("Changed")
+        end
+
+        it "forbids starting the sprint" do
+          post :start, params: { project_id: project.id, sprint_id: leftover_sprint.id }, format: :turbo_stream
+
+          expect(response).to have_http_status :forbidden
+        end
+      end
+
+      context "with an active leftover sprint" do
+        let(:leftover_sprint) { create(:sprint, :active, project: foreign_project) }
+
+        it "forbids finishing the sprint" do
+          post :finish, params: { project_id: project.id, sprint_id: leftover_sprint.id }, format: :turbo_stream
+
+          expect(response).to have_http_status :forbidden
+        end
+      end
+    end
   end
 end

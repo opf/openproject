@@ -37,7 +37,7 @@ See COPYRIGHT and LICENSE files for more details.
           list_type:,
           list_id: sprint.id,
           name: sprint.name,
-          accepted_type: "work_package",
+          accepted_type: leftover? ? nil : "work_package",
           drop_position: "start"
         },
         params: backlog_filter_params,
@@ -75,6 +75,7 @@ See COPYRIGHT and LICENSE files for more details.
         <% end %>
       <% end %>
 
+      <% unless leftover? %>
       <%
         if show_start_sprint_action?
           header.with_action_button(**start_sprint_button_arguments) do |button|
@@ -143,6 +144,7 @@ See COPYRIGHT and LICENSE files for more details.
           end
         end
       %>
+      <% end %>
     <% end %>
 
     <%
