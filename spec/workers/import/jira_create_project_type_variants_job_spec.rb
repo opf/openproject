@@ -29,8 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraCreateProjectTypeVariantsJob,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateProjectTypeVariantsJob do
   include_context "with a jira demo issue"
 
   let(:project) { Project.find_by!(identifier: jira_project_key) }

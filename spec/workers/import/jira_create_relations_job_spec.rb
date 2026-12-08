@@ -29,8 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraCreateRelationsJob,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateRelationsJob do
   include_context "with a jira demo issue"
 
   before do

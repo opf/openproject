@@ -29,10 +29,7 @@
 
 require "spec_helper"
 
-# The import only produces valid data with semantic identifiers enabled: Jira project keys are
-# uppercase, which Projects::Identifier rejects in classic mode.
-RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
   include_context "with a jira demo issue"
 
   let(:resolution_date_cf) { create(:wp_custom_field, name: "Resolution Date (2)", field_format: "datetime") }

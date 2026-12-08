@@ -32,8 +32,7 @@ require "spec_helper"
 # Custom fields are created while the per-project jobs run, so every example drives the whole
 # per-project pipeline rather than a single job.
 RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
-               :webmock,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+               :webmock do
   include_context "with jira project import data"
 
   # Issue with values for all custom field types

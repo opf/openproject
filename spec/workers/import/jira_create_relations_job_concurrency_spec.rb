@@ -29,8 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraCreateRelationsJob, "for a link between two projects whose jobs run in parallel",
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateRelationsJob, "for a link between two projects whose jobs run in parallel" do
   include_context "with real database commits"
   include_context "with a jira demo issue"
 
