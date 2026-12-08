@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { Component, input } from '@angular/core';
+import { Component, OnChanges, SimpleChanges, input, signal } from '@angular/core';
 import type { ChartOptions } from 'chart.js';
 import type {
   WorkPackageEmbeddedGraphDataset,
@@ -48,60 +48,60 @@ const HOST_STYLES = ':host\n  display: block';
   selector: 'op-deferred-burndown-chart',
   imports: [BurndownChartComponent],
   styles: HOST_STYLES,
-  template: '@defer (on viewport; prefetch on idle) { <op-burndown-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
+  template: '@defer (on idle) { <op-burndown-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
 })
 export class DeferredBurndownChartComponent {
-  readonly chartData = input.required<string>();
+  readonly chartData = input<string>();
 }
 
 @Component({
   selector: 'op-deferred-burnup-chart',
   imports: [BurnupChartComponent],
   styles: HOST_STYLES,
-  template: '@defer (on viewport; prefetch on idle) { <op-burnup-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
+  template: '@defer (on idle) { <op-burnup-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
 })
 export class DeferredBurnupChartComponent {
-  readonly chartData = input.required<string>();
+  readonly chartData = input<string>();
 }
 
 @Component({
   selector: 'op-deferred-created-resolved-chart',
   imports: [CreatedResolvedComponent],
   styles: HOST_STYLES,
-  template: '@defer (on viewport; prefetch on idle) { <op-created-resolved-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
+  template: '@defer (on idle) { <op-created-resolved-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
 })
 export class DeferredCreatedResolvedChartComponent {
-  readonly chartData = input.required<string>();
+  readonly chartData = input<string>();
 }
 
 @Component({
   selector: 'op-deferred-velocity-chart',
   imports: [VelocityChartComponent],
   styles: HOST_STYLES,
-  template: '@defer (on viewport; prefetch on idle) { <op-velocity-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
+  template: '@defer (on idle) { <op-velocity-chart [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
 })
 export class DeferredVelocityChartComponent {
-  readonly chartData = input.required<string>();
+  readonly chartData = input<string>();
 }
 
 @Component({
   selector: 'op-deferred-sprint-work-package-graph',
   imports: [SprintWorkPackageGraphComponent],
   styles: HOST_STYLES,
-  template: '@defer (on viewport; prefetch on idle) { <op-sprint-work-package-graph [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
+  template: '@defer (on idle) { <op-sprint-work-package-graph [chartData]="chartData()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
 })
 export class DeferredSprintWorkPackageGraphComponent {
-  readonly chartData = input.required<string>();
+  readonly chartData = input<string>();
 }
 
 @Component({
   selector: 'op-deferred-budget-by-cost-type',
   imports: [BudgetByCostTypeComponent],
   styles: HOST_STYLES,
-  template: '@defer (on viewport; prefetch on idle) { <op-budget-by-cost-type [chartData]="chartData()" [currency]="currency()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
+  template: '@defer (on idle) { <op-budget-by-cost-type [chartData]="chartData()" [currency]="currency()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
 })
 export class DeferredBudgetByCostTypeComponent {
-  readonly chartData = input.required<string>();
+  readonly chartData = input<string>();
   readonly currency = input<string>('€');
 }
 
@@ -109,10 +109,10 @@ export class DeferredBudgetByCostTypeComponent {
   selector: 'op-deferred-actual-costs',
   imports: [ActualCostsComponent],
   styles: HOST_STYLES,
-  template: '@defer (on viewport; prefetch on idle) { <op-actual-costs [chartData]="chartData()" [currency]="currency()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
+  template: '@defer (on idle) { <op-actual-costs [chartData]="chartData()" [currency]="currency()" /> } @placeholder { <div class="op-deferred-element--placeholder"></div> }',
 })
 export class DeferredActualCostsComponent {
-  readonly chartData = input.required<string>();
+  readonly chartData = input<string>();
   readonly currency = input<string>('€');
 }
 
@@ -120,13 +120,13 @@ export class DeferredActualCostsComponent {
   selector: 'op-deferred-project-timeline-graph',
   imports: [ProjectTimelineGraphComponent],
   styles: HOST_STYLES,
-  template: `@defer (on viewport; prefetch on idle) {
+  template: `@defer (on idle) {
     <op-project-timeline-graph [phasesData]="phasesData()" [milestonesData]="milestonesData()" [sprintsData]="sprintsData()" />
   } @placeholder { <div class="op-deferred-element--placeholder"></div> }`,
 })
 export class DeferredProjectTimelineGraphComponent {
-  readonly phasesData = input.required<string>();
-  readonly milestonesData = input.required<string>();
+  readonly phasesData = input<string>();
+  readonly milestonesData = input<string>();
   readonly sprintsData = input<string>('[]');
 }
 
@@ -134,12 +134,22 @@ export class DeferredProjectTimelineGraphComponent {
   selector: 'op-deferred-wp-embedded-graph',
   imports: [WorkPackageEmbeddedGraphComponent],
   styles: HOST_STYLES,
-  template: `@defer (on viewport; prefetch on idle) {
-    <op-wp-embedded-graph [datasets]="datasets()" [chartOptions]="chartOptions()" [chartType]="chartType()" />
+  template: `@defer (on idle) {
+    <op-wp-embedded-graph [datasets]="datasets()" [chartOptions]="chartOptions()" [chartType]="chartType()" [loaded]="loaded()" />
   } @placeholder { <div class="op-deferred-element--placeholder"></div> }`,
 })
-export class DeferredWpEmbeddedGraphComponent {
+export class DeferredWpEmbeddedGraphComponent implements OnChanges {
   readonly datasets = input<WorkPackageEmbeddedGraphDataset[]>([]);
   readonly chartOptions = input<ChartOptions>({});
   readonly chartType = input<string>('bar');
+
+  // The query can finish before the deferred chart exists, so the chart would
+  // see the final datasets as its first change and never show its empty state.
+  readonly loaded = signal(false);
+
+  ngOnChanges(changes:SimpleChanges):void {
+    if (changes.datasets && !changes.datasets.firstChange) {
+      this.loaded.set(true);
+    }
+  }
 }

@@ -77,6 +77,8 @@ export class WorkPackageEmbeddedGraphComponent implements OnChanges {
 
   @Input({ transform: normalizeChartType }) chartType:ChartTypeIdentifier = 'bar';
 
+  @Input() public loaded = false;
+
   public configuration:WorkPackageTableConfiguration;
 
   public error:string|null = null;
