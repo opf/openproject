@@ -62,6 +62,19 @@ RSpec.describe Backlogs::SprintsController do
         expect(response).to be_successful
         expect(assigns(:sprint)).to be_nil
       end
+
+      it "hides leftover sprints but keeps completed ones" do
+        own_sprint = create(:sprint, project:)
+        foreign_project = create(:project)
+        leftover_sprint = create(:sprint, :active, project: foreign_project)
+        completed_foreign_sprint = create(:sprint, :completed, project: foreign_project)
+        create(:work_package, project:, sprint: leftover_sprint)
+        create(:work_package, project:, sprint: completed_foreign_sprint)
+
+        get :index, params: { project_id: project.id }
+
+        expect(assigns(:sprints)).to contain_exactly(own_sprint, completed_foreign_sprint)
+      end
     end
 
     describe "GET #new_dialog" do
