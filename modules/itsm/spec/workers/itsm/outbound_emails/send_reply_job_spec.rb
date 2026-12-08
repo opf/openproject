@@ -34,15 +34,11 @@ RSpec.describe ITSM::OutboundEmails::SendReplyJob, type: :job do
   subject(:perform) { described_class.perform_now(journal) }
 
   let(:journal) { create(:work_package_journal, notes: "We replaced the toner.", version: 2) }
-  let(:available) { true }
-  let(:availability) { instance_double(ITSM::OutboundEmails::ReplyAvailability, available?: available) }
   let(:result) { ServiceResult.success(result: journal) }
   let(:service) { instance_double(ITSM::OutboundEmails::SendReplyService, call: result) }
   let(:warned) { [] }
 
   before do
-    allow(ITSM::OutboundEmails::ReplyAvailability)
-      .to receive(:new).with(work_package: journal.journable, user: journal.user).and_return(availability)
     allow(ITSM::OutboundEmails::SendReplyService).to receive(:new).and_return(service)
     allow(Rails.logger).to receive(:warn) { |&message| warned << message.call }
   end
@@ -50,7 +46,7 @@ RSpec.describe ITSM::OutboundEmails::SendReplyJob, type: :job do
   it "sends the reply without trying again" do
     perform
 
-    expect(service).to have_received(:call).with(journal:)
+    expect(service).to have_received(:call).with(journal:, retry_later: true)
     expect(described_class).not_to have_been_enqueued
   end
 
@@ -63,12 +59,13 @@ RSpec.describe ITSM::OutboundEmails::SendReplyJob, type: :job do
   end
 
   context "when replying is no longer available" do
-    let(:available) { false }
+    let(:result) { ServiceResult.failure(result: journal).tap { it.errors.add(:base, :not_available) } }
 
-    it "sends nothing" do
+    it "does not try again and logs it" do
       perform
 
-      expect(ITSM::OutboundEmails::SendReplyService).not_to have_received(:new)
+      expect(described_class).not_to have_been_enqueued
+      expect(warned).to include("Reply not sent (not_available)")
     end
   end
 
@@ -93,6 +90,7 @@ RSpec.describe ITSM::OutboundEmails::SendReplyJob, type: :job do
       perform_enqueued_jobs { described_class.perform_later(journal) }
 
       expect(service).to have_received(:call).exactly(10).times
+      expect(service).to have_received(:call).with(journal:, retry_later: false).once
       expect(warned).to include("Reply for comment #{journal.id} not sent after 10 attempts")
     end
   end

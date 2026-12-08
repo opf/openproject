@@ -103,6 +103,29 @@ RSpec.describe WorkPackages::ActivitiesTab::UpdateStreams do
     end
   end
 
+  context "with a comment whose delivery changed after the client's last poll" do
+    let!(:delivered) { add_comment(notes: "sent", created_at: 2.hours.ago, updated_at: 2.hours.ago) }
+
+    before do
+      allow(WorkPackages::CommentChannels)
+        .to receive(:delivery_changed_journal_ids).with(work_package:, since:).and_return([delivered.id])
+    end
+
+    it "re-renders it as a show component" do
+      emit
+      expect(updated_item_journal_ids).to contain_exactly(delivered.id)
+    end
+
+    context "when that comment is being edited by the client" do
+      let(:editing_journal_ids) { [delivered.id] }
+
+      it "does not re-render it" do
+        emit
+        expect(updated_item_journal_ids).not_to include(delivered.id)
+      end
+    end
+  end
+
   context "with a comment created after the client's last poll" do
     let!(:fresh) { add_comment(notes: "brand new", created_at: 5.minutes.ago, updated_at: 5.minutes.ago) }
 

@@ -33,17 +33,20 @@ RSpec.describe WorkPackages::CommentChannels do
   let(:work_package) { build_stubbed(:work_package) }
   let(:user) { build_stubbed(:user) }
   let(:journal) { build_stubbed(:work_package_journal) }
+  let(:delivery) { WorkPackages::CommentDelivery.new(state: :delivered, label: "Sent by letter", icon: :mail) }
   let(:channel) do
     instance_double(WorkPackages::CommentChannel,
                     key: "letter",
                     available?: true,
-                    delivered?: true)
+                    delivery:,
+                    delivery_changed_journal_ids: [1, 2])
   end
   let(:other_channel) do
     instance_double(WorkPackages::CommentChannel,
                     key: "fax",
                     available?: false,
-                    delivered?: false)
+                    delivery: nil,
+                    delivery_changed_journal_ids: [2, 3])
   end
 
   before do
@@ -81,17 +84,23 @@ RSpec.describe WorkPackages::CommentChannels do
     end
   end
 
-  describe ".delivering" do
-    it "returns the channel that delivered the journal" do
-      expect(described_class.delivering(journal)).to eq(channel)
+  describe ".delivery" do
+    it "returns how the journal was delivered" do
+      expect(described_class.delivery(journal)).to eq(delivery)
     end
 
     context "when no channel delivered the journal" do
-      before { allow(channel).to receive(:delivered?).and_return(false) }
+      let(:delivery) { nil }
 
       it "returns nothing" do
-        expect(described_class.delivering(journal)).to be_nil
+        expect(described_class.delivery(journal)).to be_nil
       end
+    end
+  end
+
+  describe ".delivery_changed_journal_ids" do
+    it "collects the journals of all channels" do
+      expect(described_class.delivery_changed_journal_ids(work_package:, since: 1.minute.ago)).to contain_exactly(1, 2, 3)
     end
   end
 end

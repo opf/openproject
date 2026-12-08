@@ -63,7 +63,7 @@ module WorkPackages
             if journal.internal?
               classes << "work-packages-activities-tab-journals-item-component--container__internal-comment"
             end
-            if delivery_channel
+            if delivery
               classes << "work-packages-activities-tab-journals-item-component--container__delivered-comment"
             end
           end
@@ -74,7 +74,7 @@ module WorkPackages
             if journal.internal?
               classes << "work-packages-activities-tab-journals-item-component--header__internal-comment"
             end
-            if delivery_channel
+            if delivery
               classes << "work-packages-activities-tab-journals-item-component--header__delivered-comment"
             end
           end
@@ -85,16 +85,24 @@ module WorkPackages
             if journal.internal?
               classes << "work-packages-activities-tab-journals-item-component--journal-notes-body__internal-comment"
             end
-            if delivery_channel
+            if delivery
               classes << "work-packages-activities-tab-journals-item-component--journal-notes-body__delivered-comment"
             end
           end
         end
 
-        def delivery_channel
-          return @delivery_channel if defined?(@delivery_channel)
+        def delivery
+          return @delivery if defined?(@delivery)
 
-          @delivery_channel = WorkPackages::CommentChannels.delivering(journal)
+          @delivery = WorkPackages::CommentChannels.delivery(journal)
+        end
+
+        def delivery_icon_color
+          case delivery.state
+          in :failed then :danger
+          in :pending then :muted
+          in :delivered then :severe
+          end
         end
 
         def show_comment_container?

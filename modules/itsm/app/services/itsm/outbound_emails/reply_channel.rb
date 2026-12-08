@@ -34,8 +34,6 @@ module ITSM
 
       def label = I18n.t("itsm.reply_channel.label")
 
-      def delivered_label = I18n.t("itsm.reply_channel.delivered_label")
-
       def icon = :"op-mail-sent"
 
       def confirmation_title = I18n.t("itsm.reply_channel.confirmation_title")
@@ -51,28 +49,44 @@ module ITSM
       def deliver(journal)
         return unless available?(work_package: journal.journable, user: journal.user)
 
-        SendReplyJob.perform_later(journal)
+        SendReplyService.new.call(journal:, queue_only: true).on_success { SendReplyJob.perform_later(journal) }
       end
 
-      def delivered?(journal)
-        return false unless ITSM.helpdesk_available?
+      def delivery(journal)
+        return unless ITSM.helpdesk_available?
 
-        replied_journal_ids(journal.journable_id).include?(journal.id)
+        case reply_statuses(journal.journable_id)[journal.id]
+        in "queued" then delivery_in(:pending, :clock)
+        in "sent" then delivery_in(:delivered, icon)
+        in "failed" then delivery_in(:failed, :alert)
+        in nil then nil
+        end
+      end
+
+      def delivery_changed_journal_ids(work_package:, since:)
+        return [] unless ITSM.helpdesk_available?
+
+        replies(work_package.id).where("itsm_email_messages.updated_at > ?", since).pluck(:journal_id)
       end
 
       private
 
-      def replied_journal_ids(work_package_id)
-        RequestStore.fetch(:"itsm_replied_journal_ids_#{work_package_id}") do
-          EmailMessage
-            .outbound
-            .sent
-            .joins(:thread)
-            .where(itsm_email_threads: { work_package_id: })
-            .where.not(journal_id: nil)
-            .pluck(:journal_id)
-            .to_set
+      def delivery_in(state, icon)
+        WorkPackages::CommentDelivery.new(state:, icon:, label: I18n.t("itsm.reply_channel.delivery.#{state}"))
+      end
+
+      def reply_statuses(work_package_id)
+        RequestStore.fetch(:"itsm_reply_statuses_#{work_package_id}") do
+          replies(work_package_id).pluck(:journal_id, :status).to_h
         end
+      end
+
+      def replies(work_package_id)
+        EmailMessage
+          .outbound
+          .joins(:thread)
+          .where(itsm_email_threads: { work_package_id: })
+          .where.not(journal_id: nil)
       end
     end
   end

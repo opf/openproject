@@ -45,7 +45,6 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     expect(channel).to have_attributes(
       key: "email_reply",
       label: "Reply to recipients",
-      delivered_label: "Sent to the recipients by email",
       confirmation_title: "Email this comment to the recipients?",
       confirmation_description: a_string_including("emailed to the requester and the recipients"),
       confirmation_button_text: "Reply to recipients",
@@ -68,44 +67,63 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
   describe "#deliver" do
     let(:availability) { instance_double(ITSM::OutboundEmails::ReplyAvailability, available?: available) }
     let(:available) { true }
+    let(:service) { instance_double(ITSM::OutboundEmails::SendReplyService, call: ServiceResult.new(success: queued)) }
+    let(:queued) { true }
 
     before do
       allow(ITSM::OutboundEmails::ReplyAvailability)
         .to receive(:new).with(work_package:, user: journal.user).and_return(availability)
+      allow(ITSM::OutboundEmails::SendReplyService).to receive(:new).and_return(service)
     end
 
-    it "queues the comment to be sent as a reply" do
+    it "stores the reply as queued and sends it in the background" do
       channel.deliver(journal)
 
+      expect(service).to have_received(:call).with(journal:, queue_only: true)
       expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
     end
 
-    context "when replying is not available for the work package and the author" do
-      let(:available) { false }
+    context "when the reply could not be stored" do
+      let(:queued) { false }
 
-      it "queues nothing" do
+      it "sends nothing" do
         channel.deliver(journal)
 
         expect(ITSM::OutboundEmails::SendReplyJob).not_to have_been_enqueued
       end
     end
+
+    context "when replying is not available for the work package and the author" do
+      let(:available) { false }
+
+      it "stores and sends nothing" do
+        channel.deliver(journal)
+
+        expect(service).not_to have_received(:call)
+        expect(ITSM::OutboundEmails::SendReplyJob).not_to have_been_enqueued
+      end
+    end
   end
 
-  describe "#delivered?", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
-    subject { channel.delivered?(journal) }
+  describe "#delivery", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+    subject(:delivery) { channel.delivery(journal) }
 
-    it { is_expected.to be(false) }
+    it { is_expected.to be_nil }
 
     context "with a sent email for the comment" do
       before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "sent") }
 
-      it { is_expected.to be(true) }
+      it "is delivered" do
+        expect(delivery).to have_attributes(state: :delivered,
+                                            label: "Sent to the recipients by email",
+                                            icon: :"op-mail-sent")
+      end
 
       context "when the help desk is turned off in the administration", with_settings: { helpdesk_enabled: false } do
-        it { is_expected.to be(false) }
+        it { is_expected.to be_nil }
 
         it "looks nothing up" do
-          expect { channel.delivered?(journal) }.to have_a_query_limit(0)
+          expect { channel.delivery(journal) }.to have_a_query_limit(0)
         end
       end
     end
@@ -113,19 +131,27 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     context "with an email for the comment that was not sent yet" do
       before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued") }
 
-      it { is_expected.to be(false) }
+      it "is pending" do
+        expect(delivery).to have_attributes(state: :pending, label: "Sending to the recipients by email", icon: :clock)
+        expect(delivery).to be_pending
+      end
     end
 
     context "with an email for the comment that could not be sent" do
       before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "failed") }
 
-      it { is_expected.to be(false) }
+      it "is failed" do
+        expect(delivery).to have_attributes(state: :failed,
+                                            label: "Could not be sent to the recipients by email",
+                                            icon: :alert)
+        expect(delivery).to be_failed
+      end
     end
 
     context "with an inbound email for the comment" do
       before { create(:itsm_email_message, thread:, journal:) }
 
-      it { is_expected.to be(false) }
+      it { is_expected.to be_nil }
     end
 
     context "with an outbound email for another comment of the work package" do
@@ -133,13 +159,34 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
 
       before { create(:itsm_email_message, thread:, journal: other_journal, direction: "outbound", status: "sent") }
 
-      it { is_expected.to be(false) }
+      it { is_expected.to be_nil }
 
-      it "looks up the sent comments of the work package once per request" do
+      it "looks up the replies of the work package once per request" do
         journals = [journal, other_journal]
 
-        expect { journals.each { channel.delivered?(it) } }.to have_a_query_limit(1)
+        expect { journals.each { channel.delivery(it) } }.to have_a_query_limit(1)
       end
+    end
+  end
+
+  describe "#delivery_changed_journal_ids", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+    subject { channel.delivery_changed_journal_ids(work_package:, since: 1.minute.ago) }
+
+    let(:other_journal) { work_package.journals.first }
+
+    before do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "sent")
+      create(:itsm_email_message, thread:, journal: other_journal, direction: "outbound", status: "failed",
+                                  updated_at: 1.hour.ago)
+      create(:itsm_email_message, thread:, direction: "outbound", status: "sent")
+    end
+
+    it "returns the comments whose reply changed since then" do
+      expect(subject).to contain_exactly(journal.id)
+    end
+
+    context "when the help desk is turned off in the administration", with_settings: { helpdesk_enabled: false } do
+      it { is_expected.to be_empty }
     end
   end
 end

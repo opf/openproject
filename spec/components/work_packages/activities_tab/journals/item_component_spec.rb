@@ -142,12 +142,10 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
 
     context "with a comment delivered through a channel" do
       let(:notification) { nil }
-      let(:channel) do
-        instance_double(WorkPackages::CommentChannel, icon: :mail, delivered_label: "Sent by letter")
-      end
+      let(:delivery) { WorkPackages::CommentDelivery.new(state: :delivered, label: "Sent by letter", icon: :mail) }
 
       before do
-        allow(WorkPackages::CommentChannels).to receive(:delivering).with(journal).and_return(channel)
+        allow(WorkPackages::CommentChannels).to receive(:delivery).with(journal).and_return(delivery)
       end
 
       it "renders the delivered-comment state" do
@@ -155,6 +153,16 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
 
         expect(page).to have_test_selector("op-journal-delivered-icon")
         expect(page).to have_css("[aria-label='Sent by letter']")
+      end
+
+      context "when the comment could not be delivered" do
+        let(:delivery) { WorkPackages::CommentDelivery.new(state: :failed, label: "Letter lost", icon: :alert) }
+
+        it "shows the failure on the icon" do
+          rendered_component
+
+          expect(page).to have_css("[aria-label='Letter lost'].color-fg-danger")
+        end
       end
     end
 

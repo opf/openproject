@@ -34,6 +34,7 @@ module ITSM
       include Dry::Monads::Do.for(:send_email)
 
       REJECTIONS = [Net::SMTPFatalError, Net::SMTPSyntaxError, Net::SMTPUnsupportedCommand].freeze
+      RETRIED_ERRORS = %i[delivery_failed unreachable].freeze
       DELIVERY_ERRORS = [Net::SMTPError, OpenSSL::SSL::SSLError, SocketError, SystemCallError, IOError, Timeout::Error].freeze
 
       protected
@@ -44,7 +45,7 @@ module ITSM
 
         send_email.either(
           ->(sent) { ServiceResult.success(result: sent) },
-          ->(error) { service_failure(error.code, result: error.payload) }
+          ->(error) { failed_result(error) }
         )
       end
 
@@ -63,6 +64,8 @@ module ITSM
       def send_email
         yield allowed
         mailbox = yield outgoing_mailbox
+        return queue_message(mailbox) if params[:queue_only]
+
         addresses = yield checked_addresses(mailbox.mail_server)
         message = yield queue_message(mailbox)
         deliver(message, mailbox, addresses)
@@ -117,9 +120,20 @@ module ITSM
       end
 
       def not_sent(message, code, error_message)
-        message.update!(status: :failed, error_message:)
+        message.update!(status: retried?(code) ? :queued : :failed, error_message:)
         failure(code, record: message)
       end
+
+      def failed_result(error)
+        message = unsent_message
+        if message.persisted? && message.queued? && !retried?(error.code)
+          message.update!(status: :failed, error_message: error.code.to_s)
+        end
+
+        service_failure(error.code, result: error.payload)
+      end
+
+      def retried?(code) = params[:retry_later] && RETRIED_ERRORS.include?(code)
 
       def failure(code, record: thread) = Failure(SimpleError.new(source: self.class, code:, payload: record))
     end

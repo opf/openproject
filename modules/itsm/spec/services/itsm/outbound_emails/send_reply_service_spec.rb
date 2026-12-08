@@ -30,12 +30,17 @@
 require "spec_helper"
 require_module_spec_helper
 
-RSpec.describe ITSM::OutboundEmails::SendReplyService do
+RSpec.describe ITSM::OutboundEmails::SendReplyService,
+               with_flag: { helpdesk: true },
+               with_settings: { helpdesk_enabled: true } do
   subject(:result) { described_class.new.call(journal:) }
 
-  let(:project) { create(:project) }
+  let(:project) { create(:project, enabled_module_names: %i[work_package_tracking helpdesk]) }
+  let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages add_work_package_comments] }) }
   let(:work_package) { create(:work_package, project:, subject: "Printer is broken") }
-  let(:journal) { create(:work_package_journal, journable: work_package, notes: "We replaced the toner.", version: 2) }
+  let(:journal) do
+    create(:work_package_journal, journable: work_package, user:, notes: "We replaced the toner.", version: 2)
+  end
   let(:thread) { create(:itsm_email_thread, work_package:, recipients: ["colleague@customer.example"]) }
   let(:delivered) { ActionMailer::Base.deliveries.last }
   let(:sent_message) { result.result }
@@ -105,12 +110,62 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService do
     end
   end
 
+  context "when only queuing the reply" do
+    subject(:result) { described_class.new.call(journal:, queue_only: true) }
+
+    it "stores the reply as queued without sending it" do
+      expect(result).to be_success
+      expect(sent_message).to have_attributes(journal:, direction: "outbound", status: "queued")
+      expect(ActionMailer::Base.deliveries).to be_empty
+    end
+  end
+
+  context "when replying is no longer possible" do
+    let!(:queued_reply) do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", from_address: "support@example.com")
+    end
+
+    before { project.enabled_module_names -= %w[helpdesk] }
+
+    it "sends nothing and marks the queued reply as not sent" do
+      expect(result).to be_failure
+      expect(result.errors.symbols_for(:base)).to eq([:not_available])
+      expect(queued_reply.reload).to have_attributes(status: "failed", error_message: "not_available")
+      expect(ActionMailer::Base.deliveries).to be_empty
+    end
+  end
+
+  context "when the SMTP server cannot be reached" do
+    let(:retry_later) { false }
+    let!(:queued_reply) do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", from_address: "support@example.com")
+    end
+
+    subject(:result) { described_class.new.call(journal:, retry_later:) }
+
+    before { allow(OpenProject::SsrfProtection).to receive(:resolver).and_return(->(_host) { [] }) }
+
+    it "marks the reply as not sent" do
+      expect(result.errors.symbols_for(:base)).to eq([:unreachable])
+      expect(queued_reply.reload).to have_attributes(status: "failed", error_message: "unreachable")
+    end
+
+    context "when it will be tried again" do
+      let(:retry_later) { true }
+
+      it "keeps the reply queued" do
+        expect(result.errors.symbols_for(:base)).to eq([:unreachable])
+        expect(queued_reply.reload).to have_attributes(status: "queued")
+      end
+    end
+  end
+
   context "when the project has no outgoing mailbox" do
     let!(:outgoing_mailbox) { nil }
 
     it "sends nothing" do
       expect(result).to be_failure
-      expect(result.errors.symbols_for(:base)).to eq([:no_outgoing_mailbox])
+      expect(result.errors.symbols_for(:base)).to eq([:not_available])
       expect(ITSM::EmailMessage.replies_to(journal)).to be_empty
     end
   end
