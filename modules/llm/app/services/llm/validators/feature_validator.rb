@@ -103,7 +103,7 @@ module Llm
       end
 
       def text_assistant
-        return unless OpenProject::FeatureDecisions.ai_text_actions_active?
+        return unless OpenProject::FeatureDecisions.ai_text_actions_active? && EnterpriseToken.allows_to?(:text_assistant)
 
         resolutions.find { it.feature.key == :description_assistant && it.ready? }
       end

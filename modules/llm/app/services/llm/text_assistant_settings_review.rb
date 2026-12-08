@@ -41,9 +41,9 @@ module Llm
       @unfit ||= [unfit_thinking, unfit_default_temperature, *unfit_action_temperatures].compact
     end
 
-    # The names of the temperatures a request leaves out, as the model refuses one while it thinks.
+    # The names of the temperatures a request leaves out, as the provider refuses one while the model thinks.
     def muted_by_thinking
-      return [] unless temperature.options.kind == :range && thinking.enabled?(thinking_value)
+      return [] unless temperature.muted_by_thinking?(thinking.enabled?(thinking_value))
 
       [default_temperature_name, *actions.map { action_name(it) }].compact
     end
@@ -61,8 +61,9 @@ module Llm
 
     def thinking_value = Setting.ai_text_assistant_thinking.to_s.strip
 
+    # A model that cannot think ignores the value and its field is disabled, so it is no finding.
     def unfit_thinking
-      return if thinking.free_text? || thinking.accepts?(thinking_value)
+      return if thinking.options.kind != :select || thinking.accepts?(thinking_value)
 
       I18n.t(:setting_ai_text_assistant_thinking)
     end
@@ -90,11 +91,7 @@ module Llm
     def fits?(value)
       options = temperature.options
 
-      case options.kind
-      when :unsupported then false
-      when :range then value.between?(options.min, options.max)
-      else true
-      end
+      options.kind != :range || value.between?(options.min, options.max)
     end
   end
 end

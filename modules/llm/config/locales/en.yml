@@ -438,7 +438,7 @@ en:
         server_error: "The server responded with status %{status}."
         ssrf_filtered: "The endpoint resolves to a blocked address."
         text_assistant_settings_unfit: "These settings of the text assistant do not fit %{model}, so requests adjust them or leave them out: %{settings}. Change them on the Text assistant page."
-        text_assistant_temperature_unused: "%{model} takes no temperature while it thinks, so requests leave these out: %{settings}. Turn thinking off on the Text assistant page or clear them."
+        text_assistant_temperature_unused: "The provider of %{model} refuses a temperature together with a thinking effort, so requests leave these out: %{settings}. Turn thinking off on the Text assistant page or clear them."
         unsupported_api_format: "%{api_format} needs credentials that OpenProject cannot store."
       features:
         active_semantic_index_intact: "The active semantic index still has its model"
