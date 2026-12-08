@@ -220,6 +220,59 @@ RSpec.describe WorkPackage::Exports::CSV, "integration" do
     end
   end
 
+  context "with a historic query containing a work package that is currently invisible",
+          with_ee: %i[baseline_comparison] do
+    let(:private_project) { create(:project) }
+    let(:historic_time) { 2.days.ago }
+    let(:move_time) { 1.day.ago }
+    let!(:work_package) do
+      create(
+        :work_package,
+        project: private_project,
+        subject: "Private subject",
+        description: "Private description",
+        journals: {
+          historic_time => {
+            project_id: project.id,
+            subject: "Historic subject",
+            description: "Historic description"
+          },
+          move_time => {
+            project_id: private_project.id,
+            subject: "Private subject",
+            description: "Private description"
+          }
+        }
+      )
+    end
+    let(:query) do
+      create(:query, project: nil, user:, column_names: %i(id project subject)).tap do |query|
+        query.timestamps = timestamps
+        query.save!(validate: false)
+      end
+    end
+
+    context "when exporting the historic state" do
+      let(:timestamps) { [Timestamp.new(historic_time + 1.hour)] }
+
+      it "does not export the currently invisible work package" do
+        _headers, *rows = CSV.parse(instance.export!.content)
+
+        expect(rows).to be_empty
+      end
+    end
+
+    context "when exporting a baseline whose final state is currently invisible" do
+      let(:timestamps) { [Timestamp.new(historic_time + 1.hour), Timestamp.now] }
+
+      it "does not export the currently invisible work package" do
+        _headers, *rows = CSV.parse(instance.export!.content)
+
+        expect(rows).to be_empty
+      end
+    end
+  end
+
   context "with typed columns" do
     let(:options) { { show_descriptions: false } }
     let(:query) do
