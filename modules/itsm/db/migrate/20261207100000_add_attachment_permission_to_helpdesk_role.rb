@@ -28,20 +28,19 @@
 #++
 
 class AddAttachmentPermissionToHelpdeskRole < ActiveRecord::Migration[8.1]
-  PERMISSION = "add_work_package_attachments"
-
   def up
-    role_ids = helpdesk_role_ids - RolePermission.where(permission: PERMISSION).pluck(:role_id)
+    role_ids = helpdesk_role_ids - RolePermission.where(permission:).pluck(:role_id)
     return if role_ids.empty?
 
-    RolePermission.insert_all(role_ids.map { |role_id| { role_id:, permission: PERMISSION } })
+    RolePermission.insert_all(role_ids.map { |role_id| { role_id:, permission: } })
   end
 
-  def down
-    RolePermission.where(role_id: helpdesk_role_ids, permission: PERMISSION).delete_all
-  end
+  # The role may have had the permission before, so it keeps it.
+  def down; end
 
   private
+
+  def permission = "add_work_package_attachments"
 
   def helpdesk_role_ids = Role.unscoped.where(type: "ITSM::HelpdeskRole").pluck(:id)
 end

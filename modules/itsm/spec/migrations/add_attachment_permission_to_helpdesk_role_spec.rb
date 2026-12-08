@@ -58,10 +58,10 @@ RSpec.describe AddAttachmentPermissionToHelpdeskRole, type: :model do
     context "when rolled back" do
       let(:direction) { :down }
 
-      it "removes the permission again" do
+      it "keeps the permission" do
         migrate
 
-        expect(helpdesk_role.reload.permissions).not_to include(:add_work_package_attachments)
+        expect(helpdesk_role.reload.permissions).to include(:add_work_package_attachments)
       end
     end
   end

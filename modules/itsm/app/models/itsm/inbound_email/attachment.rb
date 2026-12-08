@@ -34,7 +34,7 @@ module ITSM
         @part = part
       end
 
-      def filename = File.basename(Utf8Text.call(part.filename).to_s).gsub(/[[:cntrl:]]/, " ").strip.presence || "attachment"
+      def filename = safe_filename(Utf8Text.call(part.filename).to_s).presence || "attachment"
 
       def content = part.decoded
 
@@ -43,6 +43,9 @@ module ITSM
       private
 
       attr_reader :part
+
+      # Names from email headers may contain paths and control characters.
+      def safe_filename(name) = File.basename(name).gsub(/[[:cntrl:]]/, " ").strip
 
       def instance_variables_to_inspect = []
     end
