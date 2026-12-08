@@ -75,7 +75,7 @@ RSpec.describe "Departments admin",
       departments_page.visit_department(child)
 
       expect(page).to have_navigation "Organizational hierarchy", count: 1
-      expect(page).to be_axe_clean.skipping("heading-order")
+      expect(page).to be_axe_clean
     end
 
     it "shows the detail blankslate for an empty department" do
