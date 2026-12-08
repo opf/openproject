@@ -32,8 +32,7 @@ import { WorkPackageEmbeddedTableEntryComponent } from 'core-app/features/work-p
 import { defineTestCustomElement } from 'core-app/shared/helpers/angular/custom-element.spec-helper';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'wp-embedded-table',
+  selector: 'op-wp-embedded-table-content',
   template: `
     <span class="query-props">{{ queryProps() | json }}</span>
     <span class="configuration">{{ configuration() | json }}</span>
@@ -53,9 +52,9 @@ function rendered(element:HTMLElement, selector:string):unknown {
 
 describe('WorkPackageEmbeddedTableEntryComponent as a custom element', () => {
   beforeEach(async () => {
+    TestBed.overrideComponent(WorkPackageEmbeddedTableEntryComponent, { set: { imports: [EmbeddedTableStubComponent] } });
     await TestBed.configureTestingModule({
-      declarations: [WorkPackageEmbeddedTableEntryComponent],
-      imports: [EmbeddedTableStubComponent],
+      imports: [WorkPackageEmbeddedTableEntryComponent],
     }).compileComponents();
   });
 
@@ -66,17 +65,17 @@ describe('WorkPackageEmbeddedTableEntryComponent as a custom element', () => {
       'initial-loading-indicator': 'false',
     });
 
-    expect(rendered(custom.element, '.query-props')).toEqual({ 'columns[]': ['id', 'subject'], showHierarchies: false });
-    expect(rendered(custom.element, '.configuration')).toEqual({ projectContext: false, actionsColumnEnabled: false });
-    expect(rendered(custom.element, '.loading')).toBe(false);
+    await expect.poll(() => rendered(custom.element, '.query-props')).toEqual({ 'columns[]': ['id', 'subject'], showHierarchies: false });
+    await expect.poll(() => rendered(custom.element, '.configuration')).toEqual({ projectContext: false, actionsColumnEnabled: false });
+    await expect.poll(() => rendered(custom.element, '.loading')).toBe(false);
   });
 
   it('falls back to empty props and configuration and shows the loading indicator', async () => {
     const custom = await defineTestCustomElement(WorkPackageEmbeddedTableEntryComponent, {});
 
-    expect(rendered(custom.element, '.query-props')).toEqual({});
-    expect(rendered(custom.element, '.configuration')).toEqual({});
-    expect(rendered(custom.element, '.loading')).toBe(true);
+    await expect.poll(() => rendered(custom.element, '.query-props')).toEqual({});
+    await expect.poll(() => rendered(custom.element, '.configuration')).toEqual({});
+    await expect.poll(() => rendered(custom.element, '.loading')).toBe(true);
   });
 
   it('passes changed query props to the table', async () => {
@@ -84,6 +83,6 @@ describe('WorkPackageEmbeddedTableEntryComponent as a custom element', () => {
 
     await custom.set('query-props', '{"page":2}');
 
-    expect(rendered(custom.element, '.query-props')).toEqual({ page: 2 });
+    await expect.poll(() => rendered(custom.element, '.query-props')).toEqual({ page: 2 });
   });
 });

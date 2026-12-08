@@ -32,9 +32,9 @@ import { defineTestCustomElement } from 'core-app/shared/helpers/angular/custom-
 describe('WorkPackageFullCreateEntryComponent as a custom element', () => {
   beforeEach(async () => {
     TestBed.overrideComponent(WorkPackageFullCreateEntryComponent, {
-      set: { template: '<span class="out">{{ type() }}|{{ parentId() ?? "none" }}|{{ projectIdentifier() ?? "none" }}</span>' },
+      set: { imports: [], template: '<span class="out">{{ type() }}|{{ parentId() ?? "none" }}|{{ projectIdentifier() ?? "none" }}</span>' },
     });
-    await TestBed.configureTestingModule({ declarations: [WorkPackageFullCreateEntryComponent] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [WorkPackageFullCreateEntryComponent] }).compileComponents();
   });
 
   it('reads the inputs from the attributes', async () => {

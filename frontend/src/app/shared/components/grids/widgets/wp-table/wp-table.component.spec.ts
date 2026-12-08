@@ -44,8 +44,7 @@ import { of, Subject } from 'rxjs';
 import { WidgetWpTableComponent } from './wp-table.component';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'wp-embedded-table',
+  selector: 'op-deferred-wp-embedded-table',
   template: '',
   standalone: false,
 })

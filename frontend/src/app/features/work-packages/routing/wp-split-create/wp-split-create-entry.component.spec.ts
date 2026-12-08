@@ -36,9 +36,9 @@ describe('WorkPackageSplitCreateEntryComponent as a custom element', () => {
     originalOpenProject = window.OpenProject;
     window.OpenProject = { pageState: 'pristine' } as typeof window.OpenProject;
     TestBed.overrideComponent(WorkPackageSplitCreateEntryComponent, {
-      set: { template: '<span class="out">{{ projectIdentifier() ?? "none" }}|{{ type() ?? "none" }}|{{ parentId() ?? "none" }}|{{ resizerClass() }}</span>' },
+      set: { imports: [], template: '<span class="out">{{ projectIdentifier() ?? "none" }}|{{ type() ?? "none" }}|{{ parentId() ?? "none" }}|{{ resizerClass() }}</span>' },
     });
-    await TestBed.configureTestingModule({ declarations: [WorkPackageSplitCreateEntryComponent] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [WorkPackageSplitCreateEntryComponent] }).compileComponents();
   });
 
   afterEach(() => {

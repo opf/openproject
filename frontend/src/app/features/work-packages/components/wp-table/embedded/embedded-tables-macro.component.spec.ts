@@ -33,8 +33,7 @@ import { WorkPackageEmbeddedTableEntryComponent } from 'core-app/features/work-p
 import { defineTestCustomElement } from 'core-app/shared/helpers/angular/custom-element.spec-helper';
 
 @Component({
-  // eslint-disable-next-line @angular-eslint/component-selector
-  selector: 'wp-embedded-table',
+  selector: 'op-wp-embedded-table-content',
   template: `
     <span class="query-props">{{ queryProps() | json }}</span>
     <span class="configuration">{{ configuration() | json }}</span>
@@ -53,9 +52,9 @@ function rendered(element:HTMLElement, selector:string):unknown {
 
 describe('EmbeddedTablesMacroComponent as a custom element', () => {
   beforeEach(async () => {
+    TestBed.overrideComponent(WorkPackageEmbeddedTableEntryComponent, { set: { imports: [EmbeddedTableStubComponent] } });
     await TestBed.configureTestingModule({
-      declarations: [EmbeddedTablesMacroComponent, WorkPackageEmbeddedTableEntryComponent],
-      imports: [EmbeddedTableStubComponent],
+      imports: [EmbeddedTablesMacroComponent],
     }).compileComponents();
   });
 
@@ -64,13 +63,13 @@ describe('EmbeddedTablesMacroComponent as a custom element', () => {
       'query-props': '{"columns[]":["id","status"],"showSums":false}',
     });
 
-    expect(rendered(custom.element, '.query-props')).toEqual({ 'columns[]': ['id', 'status'], showSums: false });
+    await expect.poll(() => rendered(custom.element, '.query-props')).toEqual({ 'columns[]': ['id', 'status'], showSums: false });
   });
 
   it('reads query props from the data-query-props attribute of older HTML', async () => {
     const custom = await defineTestCustomElement(EmbeddedTablesMacroComponent, { 'data-query-props': '{"page":3}' });
 
-    expect(rendered(custom.element, '.query-props')).toEqual({ page: 3 });
+    await expect.poll(() => rendered(custom.element, '.query-props')).toEqual({ page: 3 });
   });
 
   it('prefers query-props over data-query-props', async () => {
@@ -79,13 +78,13 @@ describe('EmbeddedTablesMacroComponent as a custom element', () => {
       'data-query-props': '{"page":3}',
     });
 
-    expect(rendered(custom.element, '.query-props')).toEqual({ page: 1 });
+    await expect.poll(() => rendered(custom.element, '.query-props')).toEqual({ page: 1 });
   });
 
   it('renders the table without menus', async () => {
     const custom = await defineTestCustomElement(EmbeddedTablesMacroComponent, { 'query-props': '{}' });
 
-    expect(rendered(custom.element, '.configuration')).toEqual({
+    await expect.poll(() => rendered(custom.element, '.configuration')).toEqual({
       actionsColumnEnabled: false,
       columnMenuEnabled: false,
       contextMenuEnabled: false,
@@ -97,6 +96,6 @@ describe('EmbeddedTablesMacroComponent as a custom element', () => {
 
     await custom.set('query-props', '{"page":2}');
 
-    expect(rendered(custom.element, '.query-props')).toEqual({ page: 2 });
+    await expect.poll(() => rendered(custom.element, '.query-props')).toEqual({ page: 2 });
   });
 });

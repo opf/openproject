@@ -32,9 +32,9 @@ import { defineTestCustomElement } from 'core-app/shared/helpers/angular/custom-
 describe('WorkPackageFullViewEntryComponent as a custom element', () => {
   beforeEach(async () => {
     TestBed.overrideComponent(WorkPackageFullViewEntryComponent, {
-      set: { template: '<span class="out">{{ workPackageId() }}|{{ activeTab() }}</span>' },
+      set: { imports: [], template: '<span class="out">{{ workPackageId() }}|{{ activeTab() }}</span>' },
     });
-    await TestBed.configureTestingModule({ declarations: [WorkPackageFullViewEntryComponent] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [WorkPackageFullViewEntryComponent] }).compileComponents();
   });
 
   it('reads the inputs from the attributes', async () => {
