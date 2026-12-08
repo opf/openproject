@@ -26,15 +26,16 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
-<%=
-  render(Primer::Alpha::Dialog.new(id: DIALOG_ID, title: t(".title"), size: :medium)) do |dialog|
-    dialog.with_header(variant: :large)
+<%= render(Primer::Alpha::Dialog.new(id: DIALOG_ID, title: t(".title"), size: :medium)) do |dialog| %>
+  <% dialog.with_header(variant: :large) %>
 
-    dialog.with_body do
-      description = render(Primer::Beta::Text.new(tag: :p, data: { test_selector: "move-to-section-description" })) do
-        t(".description_html", name: @label, section: @section.name)
-      end
-      form = primer_form_with(
+  <% dialog.with_body do %>
+    <%= render(
+          Primer::Beta::Text.new(tag: :p, test_selector: "move-to-section-description")
+            .with_content(t(".description_html", name: @label, section: @section.name))
+        ) %>
+    <%=
+      primer_form_with(
         id: FORM_ID,
         url: drop_admin_settings_user_custom_field_section_field_path(@key),
         method: :put,
@@ -42,18 +43,11 @@ See COPYRIGHT and LICENSE files for more details.
       ) do |f|
         render(UserCustomFieldSections::MoveToSectionForm.new(f, sections: @sections))
       end
-      safe_join([description, form])
-    end
+    %>
+  <% end %>
 
-    dialog.with_footer do
-      component_collection do |footer|
-        footer.with_component(Primer::Beta::Button.new(data: { "close-dialog-id": DIALOG_ID })) do
-          t("button_cancel")
-        end
-        footer.with_component(Primer::Beta::Button.new(scheme: :primary, type: :submit, form: FORM_ID)) do
-          t("button_move")
-        end
-      end
-    end
-  end
-%>
+  <% dialog.with_footer do %>
+    <%= render(Primer::Beta::Button.new(data: { "close-dialog-id": DIALOG_ID }).with_content(t("button_cancel"))) %>
+    <%= render(Primer::Beta::Button.new(scheme: :primary, type: :submit, form: FORM_ID).with_content(t("button_move"))) %>
+  <% end %>
+<% end %>

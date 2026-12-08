@@ -30,7 +30,6 @@
 module Settings
   module UserCustomFieldSections
     class MoveToSectionDialogComponent < ApplicationComponent
-      include OpPrimer::ComponentHelpers
       include OpTurbo::Streamable
 
       DIALOG_ID = "user-custom-field-move-to-section-dialog"

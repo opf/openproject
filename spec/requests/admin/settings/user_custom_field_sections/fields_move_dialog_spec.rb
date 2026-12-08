@@ -56,7 +56,7 @@ RSpec.describe "User custom field section fields move dialog", type: :rails_requ
 
         form = dialog.find("form[action='#{drop_admin_settings_user_custom_field_section_field_path(key)}']")
 
-        expect(form.all("select[name='list_id'] option").map(&:text)).to eq(["Section B", "Section C"])
+        expect(form).to have_select("list_id", options: ["Section B", "Section C"])
         expect(form).to have_field("list_type", type: :hidden, with: "user_field")
         expect(form).to have_field("prev_id", type: :hidden, with: "")
       end
@@ -82,10 +82,8 @@ RSpec.describe "User custom field section fields move dialog", type: :rails_requ
 
         expect(response).to have_http_status(:not_found)
         expect(dialog).to have_css(".Banner-title", text: I18n.t(:notice_file_not_found))
-        expect(response.body).to have_css(
-          'turbo-stream[action="replace"][method="morph"]' \
-          '[target="settings-user-custom-field-sections-index-component"]'
-        )
+        expect(response).to have_turbo_stream(action: "replace", method: "morph",
+                                              target: "settings-user-custom-field-sections-index-component")
       end
     end
 
