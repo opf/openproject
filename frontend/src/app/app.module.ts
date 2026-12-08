@@ -25,6 +25,9 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { provideTanStackQuery } from '@tanstack/angular-query';
+import { withDevtools } from '@tanstack/angular-query-devtools';
+import { createOpQueryClient } from 'core-app/core/query-client/op-query-client';
 import { ApplicationRef, DoBootstrap, inject, Injector, NgModule, provideAppInitializer } from '@angular/core';
 import { A11yModule } from '@angular/cdk/a11y';
 import { HTTP_INTERCEPTORS, HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
@@ -362,6 +365,7 @@ export function initializeServices(injector:Injector) {
     RevitAddInSettingsButtonService,
     CopyToClipboardService,
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
+    provideTanStackQuery(createOpQueryClient, withDevtools()),
   ],
 })
 export class OpenProjectModule implements DoBootstrap {

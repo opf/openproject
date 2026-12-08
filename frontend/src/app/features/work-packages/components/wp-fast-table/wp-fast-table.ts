@@ -34,7 +34,6 @@ import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/q
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { States } from 'core-app/core/states/states.service';
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
-import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { WorkPackageViewCollapsedGroupsService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-collapsed-groups.service';
 import { WorkPackageTableConfiguration } from 'core-app/features/work-packages/components/wp-table/wp-table-configuration';
 import { debugLog } from 'core-app/shared/helpers/debug_output';
@@ -51,6 +50,7 @@ import type { KeyboardNavigation } from './handlers/state/keyboard/keyboard-navi
 import type { RowMover } from './handlers/state/row-mover';
 import { TableSelectionFeedback } from './handlers/state/selection-feedback';
 import { WorkPackageViewSelectionService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-selection.service';
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import type { RowPositionEvidence } from './semantics/table-row-positions';
 import { RowStatePainter, type RowReplacement } from './semantics/row-state-painter';
 import { RowClassifier } from './semantics/row-classifier';
@@ -69,9 +69,9 @@ interface PendingRender {
 export class WorkPackageTable {
   @LazyInject() querySpace:IsolatedQuerySpace;
 
-  @LazyInject() apiV3Service:ApiV3Service;
-
   @LazyInject() states:States;
+
+  @LazyInject() rowSource:WorkPackageRowSource;
 
   @LazyInject() I18n!:I18nService;
 
@@ -222,8 +222,7 @@ export class WorkPackageTable {
     this.originalRows = rows.map((wp:WorkPackageResource, i:number) => {
       const wpId = wp.id!;
 
-      // Ensure we get the latest version
-      wp = this.apiV3Service.work_packages.cache.current(wpId, wp)!;
+      wp = this.rowSource.row(wpId) ?? wp;
 
       this.originalRowIndex[wpId] = { object: wp, workPackageId: wpId, position: i };
       return wpId;

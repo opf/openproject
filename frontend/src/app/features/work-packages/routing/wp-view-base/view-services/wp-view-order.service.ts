@@ -28,7 +28,6 @@
 import { sortBy } from 'lodash-es';
 import { Injectable, inject } from '@angular/core';
 import { InputState } from '@openproject/reactivestates';
-import { States } from 'core-app/core/states/states.service';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { QueryResource } from 'core-app/features/hal/resources/query-resource';
@@ -37,6 +36,7 @@ import { MAX_ORDER, buildDelta, buildMoveDelta, buildOrderDelta } from 'core-app
 import { WorkPackageViewSortByService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-sort-by.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { ApiV3QueryOrder, QueryOrder } from 'core-app/core/apiv3/endpoints/queries/apiv3-query-order';
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { WorkPackageQueryStateService } from './wp-view-base.service';
 import { firstValueFrom } from 'rxjs';
 
@@ -48,7 +48,7 @@ export interface PreparedQueryOrder {
 @Injectable()
 export class WorkPackageViewOrderService extends WorkPackageQueryStateService<QueryOrder> {
   protected readonly apiV3Service = inject(ApiV3Service);
-  protected readonly states = inject(States);
+  protected readonly rowSource = inject(WorkPackageRowSource);
   protected readonly wpTableSortBy = inject(WorkPackageViewSortByService);
   protected readonly pathHelper = inject(PathHelperService);
 
@@ -323,7 +323,7 @@ export class WorkPackageViewOrderService extends WorkPackageQueryStateService<Qu
       .results
       .value!
       .elements
-      .map((wp) => this.states.workPackages.get(wp.id!).getValueOr(wp));
+      .map((wp) => this.rowSource.row(wp.id!) ?? wp);
 
     if (isPersistedResource(this.currentQuery) || this.positions.isPristine()) {
       return upstreamOrder;

@@ -52,6 +52,8 @@ import { QuerySchemaResource } from 'core-app/features/hal/resources/query-schem
 import { WorkPackageCollectionResource } from 'core-app/features/hal/resources/wp-collection-resource';
 import { SchemaResource } from 'core-app/features/hal/resources/schema-resource';
 import { WorkPackagesListChecksumService } from './wp-list-checksum.service';
+import { WorkPackageListPopulation } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-list-population';
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { WorkPackageViewBaselineService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-baseline.service';
 
 @Injectable()
@@ -77,6 +79,8 @@ export class WorkPackageStatesInitializationService {
   protected wpDisplayRepresentation = inject(WorkPackageViewDisplayRepresentationService);
   protected wpIncludeSubprojects = inject(WorkPackageViewIncludeSubprojectsService);
   protected wpTimestamps = inject(WorkPackageViewBaselineService);
+  protected rowSource = inject(WorkPackageRowSource);
+  protected listPopulation = inject(WorkPackageListPopulation);
 
 
   /**
@@ -143,7 +147,12 @@ export class WorkPackageStatesInitializationService {
 
     this.authorisationService.initModelAuth('work_packages', results.$links);
 
-    results.elements.forEach((wp) => this.apiV3Service.work_packages.cache.updateWorkPackage(wp, true));
+    this.rowSource.replace(results.elements);
+    this.listPopulation.run(() => {
+      results.elements.forEach((wp) => {
+        void this.apiV3Service.work_packages.cache.updateWorkPackage(wp, true);
+      });
+    });
 
     this.querySpace.results.putValue(results);
 

@@ -39,8 +39,9 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter do
   let(:embed_links) { true }
   let(:timestamps) { nil }
   let(:query) { nil }
+  let(:excludes) { nil }
   let(:representer) do
-    described_class.create(work_package, current_user:, embed_links:, timestamps:, query:)
+    described_class.create(work_package, current_user:, embed_links:, timestamps:, query:, excludes:)
   end
   let(:parent) { nil }
   let(:priority) { build_stubbed(:priority, updated_at: Time.zone.now) }
@@ -1946,6 +1947,15 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter do
               .not_to have_json_path("_meta/matchesFilters")
           end
         end
+
+        context "with excluded properties" do
+          let(:excludes) { { "description" => {} } }
+
+          it "signals the excluded properties next to the timestamp meta" do
+            expect(subject).to be_json_eql(%w[description].to_json).at_path("_meta/excluded")
+            expect(subject).to be_json_eql(timestamps.last.to_s.to_json).at_path("_meta/timestamp")
+          end
+        end
       end
 
       describe "update links" do
@@ -2221,6 +2231,68 @@ RSpec.describe API::V3::WorkPackages::WorkPackageRepresenter do
           expect(work_package)
             .to have_received(:cache_checksum)
         end
+      end
+    end
+  end
+
+  describe "property exclusion" do
+    describe "sanity check" do
+      let(:excludes) { nil }
+
+      it "has description nor hasProjectAttributes property" do
+        expect(subject).to have_json_path("description")
+        expect(subject).to have_json_path("hasProjectAttributes")
+      end
+
+      it "signals no excluded properties" do
+        expect(subject).not_to have_json_path("_meta")
+      end
+    end
+
+    context "with exclusion defined" do
+      let(:excludes) { { "description" => {}, "spent_time" => {}, "not_a_property" => {} } }
+
+      it "has no description nor hasProjectAttributes property" do
+        expect(subject).not_to have_json_path("description")
+        expect(subject).not_to have_json_path("spentTime")
+      end
+
+      it "signals the excluded properties by their API names" do
+        expect(subject).to be_json_eql(%w[description spentTime].to_json).at_path("_meta/excluded")
+      end
+    end
+
+    context "with @formattable exclusion" do
+      let(:excludes) { { "@formattable" => {} } }
+
+      it "has no formattable properties" do
+        expect(subject).not_to have_json_path("description")
+      end
+
+      it "signals the excluded formattable properties" do
+        expect(subject).to be_json_eql(%w[description].to_json).at_path("_meta/excluded")
+      end
+    end
+
+    describe "caching" do
+      it "changes cache key with excludes" do
+        without_excludes = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:)
+        with_excludes = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:,
+                                                             excludes: { "description" => {} })
+
+        expect(without_excludes.json_cache_key).not_to eq(with_excludes.json_cache_key)
+      end
+
+      it "doesn't changes cache key with excludes of uncachable properties" do
+        with_uncachable_property = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:,
+                                                                        excludes: {
+                                                                          "description" => {},
+                                                                          "has_project_attributes" => {}
+                                                                        })
+        no_uncachable_property = described_class.create(work_package, current_user:, embed_links:, timestamps:, query:,
+                                                                      excludes: { "description" => {} })
+
+        expect(with_uncachable_property.json_cache_key).to eq(no_uncachable_property.json_cache_key)
       end
     end
   end

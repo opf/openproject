@@ -36,6 +36,7 @@ import { DragDropHandleRenderPass } from 'core-app/features/work-packages/compon
 import { WorkPackageNotificationService } from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
 import { TestBed } from '@angular/core/testing';
 import { States } from 'core-app/core/states/states.service';
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
 import { WorkPackageViewOrderService } from './wp-view-order.service';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
@@ -93,6 +94,7 @@ describe('WorkPackageViewOrderService', () => {
         { provide: TableDragActionsRegistryService, useValue: { get: (injector:Injector) => new TableDragActionService(querySpace, injector) } },
         { provide: WorkPackageNotificationService, useValue: { handleRawError: reportError } },
         IsolatedQuerySpace,
+        WorkPackageRowSource,
         { provide: ApiV3Service, useValue: apiV3ServiceStub },
         { provide: WorkPackageViewSortByService, useClass: WorkPackageViewSortByServiceStub },
         { provide: PathHelperService, useClass: PathHelperServiceStub },
