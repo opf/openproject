@@ -32,9 +32,7 @@ require "spec_helper"
 RSpec.describe Import::JiraCreateTypesJob do
   include_context "with a jira demo issue"
 
-  def references
-    Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "Type")
-  end
+  let(:references) { Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "Type") }
 
   describe "#perform" do
     it "creates a type per jira issue type the issues use and references it with its jira issue type" do

@@ -100,7 +100,7 @@ module Import
       key = "jira_import_create_#{klass.name.underscore}_#{name.downcase}"
 
       transaction do
-        klass.with_advisory_lock!(key, blocking: true, transaction: true) do
+        OpenProject::Mutex.with_advisory_lock(klass, key, blocking: true, transaction: true) do
           existing = named(klass, name).first
           Rails.logger.debug { existing ? "Found existing #{klass.name}" : "Creating #{klass.name}" }
           record = existing || yield

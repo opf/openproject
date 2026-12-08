@@ -68,7 +68,7 @@ module Import
     end
 
     # Loads its own role and workflow because BulkUpdateService leaves every transition it builds on the ones it's given.
-    # For more context, see [JIM-366].
+    # For more context, see https://community.openproject.org/wp/JIM-366.
     def allow_all_status_transitions(variant)
       role = Role.find_by!(name: "JiraMember")
       workflow = Workflow.find(variant.workflow_id)

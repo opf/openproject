@@ -53,6 +53,7 @@ module Import
         .with_field_set("priority")
         .distinct
         .pluck(Arel.sql("payload #>> '{fields,priority,id}'"), Arel.sql("payload #>> '{fields,priority,name}'"))
+        .sort_by { |origin_id, _name| origin_id.to_i }
     end
 
     def find_or_create_priority(origin_id, name)

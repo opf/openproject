@@ -220,8 +220,7 @@ module Admin::Import::Jira::ImportRuns
                     box.with_row do
                       render(Primer::Beta::Text.new(color: :muted)) do
                         I18n.t(:"admin.jira.run.wizard.stages.#{stage[:number]}.rest_line_text",
-                               projects_number: remaining_projects_count(stage_jobs, shown_jobs),
-                               jobs_number: stage_jobs_count - shown_jobs.size)
+                               projects_number: remaining_projects_count(stage_jobs, shown_jobs))
                       end
                     end
                   end
