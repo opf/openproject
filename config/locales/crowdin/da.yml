@@ -598,6 +598,7 @@ da:
         blocked_domain: er ikke tilladt. Brug en e-mailadresse fra et andet domæne.
         cannot_delete_mapping: er obligatorisk. Kan ikke slettes.
         cant_link_a_work_package_with_a_descendant: En arbejdspakke kan ikke knyttes til en af dens underopgaver.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Denne relation vil skabe en cirkulær afhængighed.
         configured_via_env: Objektets konfiguration styres af miljøvariabler og kan ikke ændres, mens programmet kører.
         confirmation: matcher ikke %{attribute}.
@@ -3212,7 +3213,7 @@ da:
       board_view: Avancerede tavler
       calculated_values: Beregnede værdier
       capture_external_links: Opfang eksterne links
-      custom_actions: Brugerdefinerede handlinger
+      custom_actions: Automations
       custom_field_hierarchies: Hierarkier
       customize_life_cycle: Tilpas livscyklus
       define_custom_style: Eget tema og logo
@@ -3928,6 +3929,7 @@ da:
         totals_removed_from_childless_work_packages: Totaler for arbejde og fremdrift er automatisk fjernet fra arbejdspakker uden underordnede ved <a href="%{href}" target="_blank">opdateringen til en ny version</a>. Det er en vedligeholdelsesopgave, som du roligt kan se bort fra.
       total_percent_complete_mode_changed_to_simple_average: Værdien Arbejde for underordnede arbejdspakker ignoreres.
       total_percent_complete_mode_changed_to_work_weighted_average: Underordnede arbejdspakker uden Arbejde ignoreres.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: på grund af ændringer i en relateret arbejdspakke
       work_package_children_changed_times: på grund af ændringer i den underordnede %{link}
       work_package_children_changed_values: ved ændring af værdier i den underordnede arbejdspakke %{link}
@@ -3966,6 +3968,7 @@ da:
       system_update: 'Systemopdatering af OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: Beregningen af samlet % færdigt bygger nu på et simpelt gennemsnit af værdierne for % færdigt alene.
       total_percent_complete_mode_changed_to_work_weighted_average: Beregningen af samlet % færdigt vægtes nu efter Arbejde.
+      type_changed: Status updated
       work_package_children_changed_values: Opdateret automatisk
       work_package_duplicate_closed: 'Dubleret arbejdspakke opdateret:'
       work_package_parent_deleted: Overordnet fjernet
@@ -4154,6 +4157,7 @@ da:
   label_deleted_custom_item: "(slettet element)"
   label_deleted_custom_option: "(slettet valgmulighed)"
   label_deleted_label: "(slettet mærkat)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(slettet version)"
   label_departments: Organisation
   label_departments_description_html: 'Definer virksomhedens struktur ved at oprette afdelinger og underafdelinger i et hierarki. Så kan du afspejle rapporteringslinjer og bevare et klart, struktureret overblik over organisationen i OpenProject. Du kan også importere en eksisterende organisationsstruktur via [LDAP-synkronisering af afdelinger](ldap_docs_article).

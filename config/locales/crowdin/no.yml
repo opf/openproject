@@ -598,6 +598,7 @@
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: er påkrevd. Kan ikke slettes.
         cant_link_a_work_package_with_a_descendant: En arbeidspakke kan ikke knyttes til en av sine deloppgaver.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: En slik relasjon ville lage en sirkulær avhengighet.
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: samsvarer ikke med %{attribute}.
@@ -3212,7 +3213,7 @@
       board_view: Advanced Boards
       calculated_values: Calculated values
       capture_external_links: Capture External Links
-      custom_actions: Custom Actions
+      custom_actions: Automations
       custom_field_hierarchies: Hierarchies
       customize_life_cycle: Customize Life Cycle
       define_custom_style: Custom theme and logo
@@ -3928,6 +3929,7 @@
         totals_removed_from_childless_work_packages: Arbeids- og fremdriftssummer fjernet automatisk for ikke-overordnede arbeidspakker med <a href="%{href}" target="_blank">-versjon</a>. Dette er en vedlikeholdsoppgave og kan trygt ignoreres.
       total_percent_complete_mode_changed_to_simple_average: Arbeidsverdier for underordnede arbeidspakker ignoreres.
       total_percent_complete_mode_changed_to_work_weighted_average: Arbeidspakker uten arbeid blir ignorert.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: etter endringer i en relatert arbeidspakke
       work_package_children_changed_times: etter endringer i underordnet %{link}
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -3966,6 +3968,7 @@
       system_update: 'OpenProject system oppdatering:'
       total_percent_complete_mode_changed_to_simple_average: Beregning av % fullstendige summer nå basert på et enkelt gjennomsnitt av bare % fullført verdier.
       total_percent_complete_mode_changed_to_work_weighted_average: Beregning av % Komplette totaler er nå vektet av arbeid.
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 'Duplicate work package updated:'
       work_package_parent_deleted: Parent removed
@@ -4154,6 +4157,7 @@
   label_deleted_custom_item: "(deleted item)"
   label_deleted_custom_option: "(slettet alternativ)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organization
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).

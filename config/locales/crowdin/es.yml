@@ -598,6 +598,7 @@ es:
         blocked_domain: no está permitido. Utilice una dirección de correo electrónico de un dominio diferente.
         cannot_delete_mapping: es obligatorio. No se puede eliminar.
         cant_link_a_work_package_with_a_descendant: Un paquete de trabajo no puede ser vinculado a una de sus subtareas.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Esta relación podría crear una dependencia circular.
         configured_via_env: La configuración de este objeto se gestiona mediante variables de entorno y no se puede modificar en tiempo de ejecución.
         confirmation: no coincide con %{attribute}.
@@ -3208,7 +3209,7 @@ es:
       board_view: Tableros avanzados
       calculated_values: Valores calculados
       capture_external_links: Detección de enlaces externos
-      custom_actions: Acciones personalizadas
+      custom_actions: Automations
       custom_field_hierarchies: Jerarquías
       customize_life_cycle: Personalizar el ciclo de vida
       define_custom_style: Tema y logotipo personalizados
@@ -3920,6 +3921,7 @@ es:
         totals_removed_from_childless_work_packages: Los totales de trabajo y progreso se eliminan automáticamente para los paquetes de trabajo no padres con la <a href="%{href}" target="_blank">actualización de la versión</a>. Se trata de una tarea de mantenimiento y puede ignorarse con seguridad.
       total_percent_complete_mode_changed_to_simple_average: Se ignoran los valores de trabajo de los paquetes de trabajo secundarios.
       total_percent_complete_mode_changed_to_work_weighted_average: Los paquetes de trabajo para niños sin Trabajo se ignoran.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: por cambios en un paquete de trabajo relacionado
       work_package_children_changed_times: por cambios en el secundario %{link}
       work_package_children_changed_values: al cambiar valores dentro del paquete de trabajo secundario %{link}
@@ -3958,6 +3960,7 @@ es:
       system_update: 'Actualización del sistema OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: El cálculo de los totales de % completado se basa ahora en una media simple de solo los valores de % completado.
       total_percent_complete_mode_changed_to_work_weighted_average: El cálculo de los totales de % completado ahora se pondera por Trabajo.
+      type_changed: Status updated
       work_package_children_changed_values: Actualizado automáticamente
       work_package_duplicate_closed: 'Paquete de trabajo duplicado actualizado:'
       work_package_parent_deleted: Elemento principal eliminado
@@ -4146,6 +4149,7 @@ es:
   label_deleted_custom_item: "(elemento eliminado)"
   label_deleted_custom_option: "(opción eliminada)"
   label_deleted_label: "(etiqueta eliminada)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(versión eliminada)"
   label_departments: Organización
   label_departments_description_html: 'Define la estructura de tu empresa creando departamentos y subdepartamentos de forma jerárquica. Esto te permite reflejar las líneas jerárquicas y mantener una visión general clara y estructurada de tu organización dentro de OpenProject. También puedes importar una estructura organizativa ya existente mediante la [sincronización de departamentos por LDAP](ldap_docs_article).

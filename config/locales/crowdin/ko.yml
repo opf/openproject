@@ -598,6 +598,7 @@ ko:
         blocked_domain: "- 허용되지 않습니다. 다른 도메인의 이메일 주소를 사용하세요."
         cannot_delete_mapping: "- 필수입니다. 삭제할 수 없습니다."
         cant_link_a_work_package_with_a_descendant: 작업 패키지는 하위 작업패키지들 중 하나에 연결 될 수 없습니다.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: 이 연계는 순환 종속관계를 만듭니다.
         configured_via_env: 이 개체의 구성은 환경 변수를 통해 관리하며, 런타임에 변경할 수 없습니다.
         confirmation: "%{attribute} 속성에 부합하지 않습니다."
@@ -3082,7 +3083,7 @@ ko:
       board_view: 고급 보드
       calculated_values: 계산된 값
       capture_external_links: 외부 링크 캡처
-      custom_actions: 사용자 지정 작업
+      custom_actions: Automations
       custom_field_hierarchies: 계층
       customize_life_cycle: 수명 주기 사용자 지정
       define_custom_style: 사용자 지정 테마 및 로고
@@ -3782,6 +3783,7 @@ ko:
         totals_removed_from_childless_work_packages: <a href="%{href}" target="_blank">버전 업데이트</a>를 통해 부모가 아닌 작업 패키지의 작업 및 진행률 합계가 자동으로 제거됩니다. 유지 관리 작업이므로 무시해도 됩니다.
       total_percent_complete_mode_changed_to_simple_average: 자식 작업 패키지의 작업 값은 무시됩니다.
       total_percent_complete_mode_changed_to_work_weighted_average: 작업이 없는 자식 작업 패키지는 무시됩니다.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: 관련 작업 패키지에 대한 변경 사항 기준
       work_package_children_changed_times: 자식 %{link}에 대한 변경 사항 기준
       work_package_children_changed_values: 하위 작업 패키지 %{link} 내 값 변경을 통해
@@ -3820,6 +3822,7 @@ ko:
       system_update: 'OpenProject 시스템 업데이트:'
       total_percent_complete_mode_changed_to_simple_average: 이제 완료 % 합계 계산은 완료 % 값의 단순 평균만을 기반으로 합니다.
       total_percent_complete_mode_changed_to_work_weighted_average: 이제 완료 % 합계 계산에는 작업별로 가중치가 적용됩니다.
+      type_changed: Status updated
       work_package_children_changed_values: 자동으로 업데이트됨
       work_package_duplicate_closed: '중복 작업 패키지가 업데이트되었습니다:'
       work_package_parent_deleted: 부모 제거됨
@@ -4008,6 +4011,7 @@ ko:
   label_deleted_custom_item: "(삭제된 항목)"
   label_deleted_custom_option: "(삭제된 옵션)"
   label_deleted_label: "(삭제된 레이블)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(삭제된 버전)"
   label_departments: 조직
   label_departments_description_html: '계층적 방식으로 부서와 하위 부서를 만들어 회사 구조를 정의하세요. 이렇게 하면 OpenProject 내에서 보고 라인을 반영하고 조직에 대한 명확하고 구조화된 개요를 유지할 수 있습니다. [LDAP 부서 동기화](ldap_docs_article)를 통해 기존 조직 구조를 가져올 수도 있습니다.

@@ -598,6 +598,7 @@ uk:
         blocked_domain: не допускається. Укажіть електронну адресу з іншого домену.
         cannot_delete_mapping: "– обов’язкове. Неможливо видалити."
         cant_link_a_work_package_with_a_descendant: Робочий пакет не може бути пов'язаний з одним з підзадач.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Це співвідношення створить кругову залежність.
         configured_via_env: Конфігурація цього об’єкта визначається за допомогою змінних середовища, і її не можна змінити під час виконання.
         confirmation: не збігається %{attribute}
@@ -3508,7 +3509,7 @@ uk:
       board_view: Покращені Дошки
       calculated_values: Розраховані значення
       capture_external_links: Відстеження зовнішніх посилань
-      custom_actions: Користувацькі дії
+      custom_actions: Automations
       custom_field_hierarchies: Ієрархії
       customize_life_cycle: Налаштування життєвого циклу
       define_custom_style: Користувацька тема й логотип
@@ -4252,6 +4253,7 @@ uk:
         totals_removed_from_childless_work_packages: Результати обчислення обсягу й прогресу виконання роботи автоматично вилучено з небатьківських пакетів робіт з <a href="%{href}" target="_blank">оновленням версії</a>. Це завдання з технічного обслуговування, і його можна ігнорувати.
       total_percent_complete_mode_changed_to_simple_average: Значення атрибута «Робота» дочірніх пакетів робіт ігноруються.
       total_percent_complete_mode_changed_to_work_weighted_average: Дочірні пакети робіт без атрибута «Робота» ігноруються.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: внесенням змін у пов’язаний пакет робіт
       work_package_children_changed_times: внесенням змін у дочірній елемент %{link}
       work_package_children_changed_values: через зміну значень у дочірньому пакеті робіт %{link}
@@ -4290,6 +4292,7 @@ uk:
       system_update: Оновлення системи OpenProject
       total_percent_complete_mode_changed_to_simple_average: Обчислення підсумків атрибута «% завершення» тепер ґрунтується на середньому арифметичному значень лише атрибута «% завершення».
       total_percent_complete_mode_changed_to_work_weighted_average: Під час обчислення підсумків атрибута «% завершення» тепер враховується значення атрибута «Робота».
+      type_changed: Status updated
       work_package_children_changed_values: Оновлено автоматично
       work_package_duplicate_closed: 'Дублікат пакета робіт оновлено:'
       work_package_parent_deleted: Батьківський об’єкт видалено
@@ -4478,6 +4481,7 @@ uk:
   label_deleted_custom_item: "(видалений елемент)"
   label_deleted_custom_option: "(параметр видалення)"
   label_deleted_label: "(видалена мітка)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(видалена версія)"
   label_departments: Організація
   label_departments_description_html: 'Визначте структуру своєї компанії, створюючи відділи й підвідділи в ієрархічному порядку. Це дасть змогу відобразити лінії підпорядкованості й підтримувати чіткий упорядкований огляд вашої організації в OpenProject. Ви також можете імпортувати наявну організаційну структуру за допомогою [синхронізації відділів з LDAP](ldap_docs_article).

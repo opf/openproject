@@ -598,6 +598,7 @@ pt-PT:
         blocked_domain: Não é permitido. Utilize um endereço de e-mail de um domínio diferente.
         cannot_delete_mapping: é necessário. Não pode ser eliminado.
         cant_link_a_work_package_with_a_descendant: Um pacote de trabalho não pode ser ligado a uma das suas sub-tarefas.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Esta relação vai criar uma dependência circular.
         configured_via_env: A configuração deste objeto é gerida através de variáveis de ambiente, e não pode ser alterada em tempo de execução.
         confirmation: não coincide %{attribute}.
@@ -3212,7 +3213,7 @@ pt-PT:
       board_view: Quadros avançados
       calculated_values: Valores calculados
       capture_external_links: Capturar links externos
-      custom_actions: Ações personalizadas
+      custom_actions: Automations
       custom_field_hierarchies: Hierarquias
       customize_life_cycle: Personalizar ciclo de vida
       define_custom_style: Tema e logótipo personalizados
@@ -3928,6 +3929,7 @@ pt-PT:
         totals_removed_from_childless_work_packages: Os totais de trabalho e de progresso são automaticamente removidos dos pacotes de trabalho que não são principais com a <a href="%{href}" target="_blank">atualização da versão</a>. Esta é uma tarefa de manutenção e pode ser ignorada com segurança.
       total_percent_complete_mode_changed_to_simple_average: Os valores de trabalho dos pacotes de trabalho para crianças são ignorados.
       total_percent_complete_mode_changed_to_work_weighted_average: Os pacotes de trabalho para crianças sem Trabalho são ignorados.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: por alterações num pacote de trabalho relacionado
       work_package_children_changed_times: por alterações no %{link} secundário
       work_package_children_changed_values: ao alterar valores no pacote de trabalho filho %{link}
@@ -3966,6 +3968,7 @@ pt-PT:
       system_update: 'Atualização do sistema OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: O cálculo dos totais da % de conclusão baseia-se agora numa média simples de apenas os valores da % de conclusão.
       total_percent_complete_mode_changed_to_work_weighted_average: O cálculo dos totais da % de conclusão é agora ponderado pelo Trabalho.
+      type_changed: Status updated
       work_package_children_changed_values: Atualizado automaticamente
       work_package_duplicate_closed: 'Pacote de trabalho duplicado atualizado:'
       work_package_parent_deleted: Elemento principal removido
@@ -4154,6 +4157,7 @@ pt-PT:
   label_deleted_custom_item: "(item eliminado)"
   label_deleted_custom_option: "(opção eliminada)"
   label_deleted_label: "(etiqueta eliminada)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(versão eliminada)"
   label_departments: Organização
   label_departments_description_html: 'Defina a estrutura da sua empresa criando departamentos e sub-departamentos de forma hierárquica. Isto permite refletir as linhas de reporte e manter uma visão geral clara e estruturada da sua organização no OpenProject. Também pode importar uma estrutura organizacional existente através da [sincronização de departamento LDAP](ldap_docs_article).

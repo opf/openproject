@@ -598,6 +598,7 @@ vi:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: được yêu cầu. Không thể xóa được.
         cant_link_a_work_package_with_a_descendant: Một gói công việc không thể được liên kết với một trong các nhiệm vụ con của nó.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Mối quan hệ này sẽ tạo ra sự phụ thuộc vòng tròn.
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: không khớp %{attribute}.
@@ -3066,7 +3067,7 @@ vi:
       board_view: Bảng nâng cao
       calculated_values: Giá trị được tính toán
       capture_external_links: Chụp liên kết bên ngoài
-      custom_actions: Hành động tùy chỉnh
+      custom_actions: Automations
       custom_field_hierarchies: hệ thống phân cấp
       customize_life_cycle: Tùy chỉnh vòng đời
       define_custom_style: Chủ đề và logo tùy chỉnh
@@ -3768,6 +3769,7 @@ vi:
         totals_removed_from_childless_work_packages: Tổng số công việc và tiến độ tự động bị xóa cho các gói công việc không có cha với <a href="%{href}" target="_blank">cập nhật phiên bản</a>. Đây là một nhiệm vụ bảo trì và có thể được bỏ qua một cách an toàn.
       total_percent_complete_mode_changed_to_simple_average: Giá trị công việc của gói công việc con bị bỏ qua.
       total_percent_complete_mode_changed_to_work_weighted_average: Các gói công việc con không có Công việc sẽ bị bỏ qua.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: bằng cách thay đổi gói công việc liên quan
       work_package_children_changed_times: bởi những thay đổi đối với con %{link}
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -3806,6 +3808,7 @@ vi:
       system_update: 'Cập nhật hệ thống OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: Tính toán tổng số % Hoàn thành hiện dựa trên mức trung bình đơn giản chỉ là các giá trị % Hoàn thành.
       total_percent_complete_mode_changed_to_work_weighted_average: Tính toán % tổng số hoàn thành hiện được tính theo Công việc.
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 'Gói công việc trùng lặp được cập nhật:'
       work_package_parent_deleted: Parent removed
@@ -3994,6 +3997,7 @@ vi:
   label_deleted_custom_item: "(mục đã bị xóa)"
   label_deleted_custom_option: "(tùy chọn đã xóa)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organization
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).

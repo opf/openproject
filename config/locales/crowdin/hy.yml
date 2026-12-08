@@ -598,6 +598,7 @@ hy:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: պարտադիր է։ Հնարավոր չէ ջնջել։
         cant_link_a_work_package_with_a_descendant: Աշխատանքային փաթեթը չի կարող կապվել իր ենթաառաջադրանքներից մեկի հետ։
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Այս կապը կստեղծի ցիկլային կախվածություն։
         configured_via_env: Այս օբյեկտի կազմաձևումը կառավարվում է միջավայրի փոփոխականներով և չի կարող փոփոխվել աշխատանքի ընթացքում։
         confirmation: չի համապատասխանում %{attribute}-ին։
@@ -3210,7 +3211,7 @@ hy:
       board_view: Ընդլայնված տախտակներ
       calculated_values: Հաշվարկվող արժեքներ
       capture_external_links: Արտաքին հղումների գրանցում
-      custom_actions: Հատուկ գործողություններ
+      custom_actions: Automations
       custom_field_hierarchies: Հիերարխիաներ
       customize_life_cycle: Կենսացիկլի հարմարեցում
       define_custom_style: Հատուկ թեմա և լոգո
@@ -3924,6 +3925,7 @@ hy:
         totals_removed_from_childless_work_packages: Աշխատանքի և առաջընթացի ընդհանուր գումարներն ավտոմատ կերպով հեռացվել են ոչ ծնող աշխատանքային փաթեթներից <a href="%{href}" target="_blank">տարբերակի թարմացման</a> հետ։ Սա սպասարկման աշխատանք է և կարող է անվտանգ կերպով անտեսվել։
       total_percent_complete_mode_changed_to_simple_average: Դուստր աշխատանքային փաթեթների «Աշխատանք» արժեքներն անտեսվում են։
       total_percent_complete_mode_changed_to_work_weighted_average: Առանց «Աշխատանք» արժեքի դուստր աշխատանքային փաթեթներն անտեսվում են։
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: կապակցված աշխատանքային փաթեթի փոփոխությունների հետևանքով
       work_package_children_changed_times: դուստր %{link}-ի փոփոխությունների հետևանքով
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -3962,6 +3964,7 @@ hy:
       system_update: OpenProject-ի համակարգային թարմացում՝
       total_percent_complete_mode_changed_to_simple_average: "«Կատարման %» ընդհանուր արժեքների հաշվարկն այժմ հիմնված է միայն «Կատարման %» արժեքների պարզ միջինի վրա։"
       total_percent_complete_mode_changed_to_work_weighted_average: "«Կատարման %» ընդհանուր արժեքների հաշվարկն այժմ կշռվում է ըստ «Աշխատանք» արժեքի։"
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: Կրկնօրինակ աշխատանքային փաթեթը թարմացվել է՝
       work_package_parent_deleted: Ծնողը հեռացվել է
@@ -4150,6 +4153,7 @@ hy:
   label_deleted_custom_item: "(ջնջված տարր)"
   label_deleted_custom_option: "(ջնջված ընտրանք)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Կազմակերպություն
   label_departments_description_html: 'Սահմանեք Ձեր ընկերության կառուցվածքը՝ հիերարխիկ կերպով ստեղծելով ստորաբաժանումներ և ենթաստորաբաժանումներ։ Սա թույլ է տալիս արտացոլել հաշվետվողականության կապերը և OpenProject-ում պահպանել Ձեր կազմակերպության հստակ ու կառուցվածքային պատկերը։ Կարող եք նաև ներմուծել առկա կազմակերպական կառուցվածքը [LDAP ստորաբաժանումների համաժամացման](ldap_docs_article) միջոցով։

@@ -600,6 +600,7 @@ ja:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: 必須です。削除できません。
         cant_link_a_work_package_with_a_descendant: 親子関係にあるワークパッケージ間で関係の設定はできません。
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: この関係は循環依存になります。
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: は%{attribute} と一致しません。
@@ -3068,7 +3069,7 @@ ja:
       board_view: 高度なボード
       calculated_values: Calculated values
       capture_external_links: Capture External Links
-      custom_actions: カスタムアクション
+      custom_actions: Automations
       custom_field_hierarchies: Hierarchies
       customize_life_cycle: ライフサイクルをカスタマイズ
       define_custom_style: カスタムテーマとロゴ
@@ -3770,6 +3771,7 @@ ja:
         totals_removed_from_childless_work_packages: <a href="%{href}" target="_blank">バージョンアップデート</a>を伴う親でないワークパッケージに対して作業と進捗の合計が自動的に削除されます。 これはメンテナンス作業であり、無視することができます。
       total_percent_complete_mode_changed_to_simple_average: 子ワークパッケージの作業値が無視されています。
       total_percent_complete_mode_changed_to_work_weighted_average: "「予定時間」が含まれていない子ワークパッケージは無視されます。"
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: 関連するワークパッケージに変更を加えることで
       work_package_children_changed_times: 子 %{link}への変更によって
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -3808,6 +3810,7 @@ ja:
       system_update: OpenProject システムの更新：
       total_percent_complete_mode_changed_to_simple_average: "%の計算 完全な合計は、単純な平均のみに基づいています。"
       total_percent_complete_mode_changed_to_work_weighted_average: 作業で加重された全体合計の%を計算します。
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 重複ワークパッケージの更新：
       work_package_parent_deleted: Parent removed
@@ -3996,6 +3999,7 @@ ja:
   label_deleted_custom_item: "(削除されたアイテム)"
   label_deleted_custom_option: "(削除されたオプション)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organization
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).
