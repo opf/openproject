@@ -86,7 +86,7 @@ module Admin::Import::Jira::ImportRuns
     end
 
     def imported_references
-      Import::JiraOpenProjectReference.where(jira_import: model, uses_existing: false)
+      model.references.created
     end
 
     def imported_ids(op_entity_class)

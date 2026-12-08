@@ -95,8 +95,8 @@ module Import
         return
       end
 
-      child_wp = @jira_import.find_op_leg(jira_issue)
-      parent_wp = @jira_import.find_op_leg(parent_jira_issue)
+      child_wp = @jira_import.references.find_op_leg(jira_issue)
+      parent_wp = @jira_import.references.find_op_leg(parent_jira_issue)
 
       if child_wp.nil? || parent_wp.nil?
         Rails.logger.warn "Work packages not found for hierarchy: child=#{child_wp&.id}, parent=#{parent_wp&.id}"

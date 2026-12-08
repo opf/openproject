@@ -75,7 +75,7 @@ RSpec.describe Import::JiraCreateProjectVersionsJob do
     it "creates references for versions" do
       create_versions
 
-      expect(jira_import.find_op_leg(jira_version)).to be_a(Version)
+      expect(jira_import.references.find_op_leg(jira_version)).to be_a(Version)
     end
 
     context "when version is not released and not archived" do

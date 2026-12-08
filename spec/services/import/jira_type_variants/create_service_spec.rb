@@ -49,7 +49,7 @@ RSpec.describe Import::JiraTypeVariants::CreateService do
   let(:workflow_service) { instance_double(Workflows::CreateService, call: workflow_result) }
   let(:variant_service) { instance_double(WorkPackageTypes::CreateVariantService, call: variant_result) }
 
-  let(:references) { Import::JiraOpenProjectReference.where(jira_import:) }
+  let(:references) { jira_import.references }
   let(:service) { described_class.new(user:, jira_import:) }
 
   subject(:call) { service.call(type:, project:) }

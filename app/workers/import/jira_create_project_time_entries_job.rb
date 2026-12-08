@@ -42,7 +42,7 @@ module Import
       jira_project = jira_project(jira_project_id)
       @jira_import = Import::JiraImport.find(jira_import_id)
       @system_user = User.system
-      @project = @jira_import.find_op_leg!(jira_project)
+      @project = @jira_import.references.find_op_leg!(jira_project)
       @project_role = Role.find_by!(name: "JiraMember")
       @project_users = {}
 
@@ -72,7 +72,7 @@ module Import
     def issues_to_process(jira_import, jira_project_id) = super.with_worklogs
 
     def create_time_entries(jira_issue)
-      work_package = @jira_import.find_op_leg!(jira_issue)
+      work_package = @jira_import.references.find_op_leg!(jira_issue)
 
       jira_issue.worklogs.each do |worklog|
         with_log_context(jira_object_type: "worklog", jira_object_id_or_name: worklog["id"]) do

@@ -29,7 +29,6 @@
 
 module Import
   class JiraCreateProjectVersionsJob < ProgressableJob
-    include Import::JiraOpenProjectReferenceCreation
     include Import::JiraJobUtils
     include Import::JiraJobLogging
 
@@ -59,10 +58,7 @@ module Import
       @jira_import = Import::JiraImport.find(jira_import_id)
       @jira_import.jira
 
-      @project = JiraOpenProjectReference.find_by!(
-        jira_entity_id: jira_project.id,
-        jira_entity_class: jira_project.class.to_s
-      ).op_leg
+      @project = @jira_import.references.find_op_leg!(jira_project)
 
       cursor ||= @jira_import.get_job_cursor(self)
       enumerator_builder.active_record_on_records(
@@ -86,10 +82,7 @@ module Import
             start_date: payload["startDate"]&.to_date,
             status: payload.fetch("released") || payload.fetch("archived") ? "closed" : "open"
           )
-          create_reference!(op_leg: version,
-                            jira_leg: jira_version,
-                            jira_import: @jira_import,
-                            uses_existing: false)
+          @jira_import.references.add(op_leg: version, jira_leg: jira_version, uses_existing: false)
           @jira_import.set_job_cursor(self, jira_version.id)
         end
       end

@@ -29,7 +29,6 @@
 
 module Import
   class JiraCreateCustomFieldsJob < ApplicationJob
-    include Import::JiraOpenProjectReferenceCreation
     include ::Import::JiraCreateProjectJob::JiraImportCustomFields
     include Import::JiraJobLogging
 

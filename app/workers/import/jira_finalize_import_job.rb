@@ -49,31 +49,25 @@ module Import
 
     # rubocop:disable-next Metrics/AbcSize
     def unlock_active_jira_users(jira_import)
-      Import::JiraOpenProjectReference
-        .where(
-          jira_import_id: jira_import.id,
-          jira_entity_class: "Import::JiraUser",
-          uses_existing: false
-        )
-        .find_each do |ref|
-          jira_user = ref.jira_leg
-          next unless jira_user.payload["active"]
+      jira_import.references.created.where(jira_entity_class: "Import::JiraUser").find_each do |ref|
+        jira_user = ref.jira_leg
+        next unless jira_user.payload["active"]
 
-          with_log_context(jira_object_type: "user", jira_object_id_or_name: jira_user.origin_id) do
-            Rails.logger.debug "Unlocking user"
-            op_user = ref.op_leg
-            Journal::NotificationConfiguration.with(false) do
-              Journal::EventConfiguration.with(false) do
-                Users::UpdateService
-                  .new(model: op_user, user: User.system, contract_class: Users::JiraImportUpdateContract)
-                  .call(status: :active)
-                  .on_failure { |result| raise result.message }
-              end
+        with_log_context(jira_object_type: "user", jira_object_id_or_name: jira_user.origin_id) do
+          Rails.logger.debug "Unlocking user"
+          op_user = ref.op_leg
+          Journal::NotificationConfiguration.with(false) do
+            Journal::EventConfiguration.with(false) do
+              Users::UpdateService
+                .new(model: op_user, user: User.system, contract_class: Users::JiraImportUpdateContract)
+                .call(status: :active)
+                .on_failure { |result| raise result.message }
             end
           end
-        rescue Import::JiraOpenProjectReference::LegNotFoundError => e
-          Rails.logger.warn "Skipping the activation of a user that no longer exists: #{e.message}"
         end
+      rescue Import::JiraOpenProjectReference::LegNotFoundError => e
+        Rails.logger.warn "Skipping the activation of a user that no longer exists: #{e.message}"
+      end
     end
   end
 end

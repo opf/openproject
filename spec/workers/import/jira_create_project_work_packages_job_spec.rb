@@ -147,7 +147,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
       it "references the work package with its jira issue" do
         create_work_packages
 
-        reference = Import::JiraOpenProjectReference.find_by!(jira_import:, op_entity_class: "WorkPackage")
+        reference = jira_import.references.find_by!(op_entity_class: "WorkPackage")
         expect([reference.op_leg, reference.jira_leg]).to eq([WorkPackage.find("DPPP-6"), jira_issue])
       end
 
@@ -193,7 +193,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
             jira_project:,
             payload: jira_attachment_payload
           )
-          expect(jira_import.find_op_leg(jira_attachment)).to eq(attachment)
+          expect(jira_import.references.find_op_leg(jira_attachment)).to eq(attachment)
         end
 
         it "records the attachment in every journal" do
@@ -274,7 +274,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
             end
             let(:attachment) do
               newer_jira_attachment = Import::JiraAttachment.find_by!(origin_id: "10100")
-              jira_import.find_op_leg(newer_jira_attachment)
+              jira_import.references.find_op_leg(newer_jira_attachment)
             end
 
             it "links the most recent one" do

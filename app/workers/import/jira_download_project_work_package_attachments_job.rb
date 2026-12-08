@@ -83,7 +83,7 @@ module Import
     end
 
     def find_attachment(jira_attachment)
-      @jira_import.find_op_leg(jira_attachment)
+      @jira_import.references.find_op_leg(jira_attachment)
     rescue Import::JiraOpenProjectReference::LegNotFoundError
       Rails.logger.warn "Attachment no longer exists, skipping its download"
       nil

@@ -52,7 +52,7 @@ RSpec.describe Import::JiraCreateSprintsJob do
   end
 
   def op_project(jira_project)
-    jira_import.find_op_leg!(jira_project)
+    jira_import.references.find_op_leg!(jira_project)
   end
 
   def stage_issue(jira_project, *sprint_ids)
@@ -66,7 +66,7 @@ RSpec.describe Import::JiraCreateSprintsJob do
   end
 
   def created_sprint(id)
-    jira_import.find_op_leg(Import::JiraSprint.find_by!(jira_import:, origin_id: id.to_s))
+    jira_import.references.find_op_leg(Import::JiraSprint.find_by!(jira_import:, origin_id: id.to_s))
   end
 
   subject(:perform) { described_class.perform_now(jira_import.id) }
@@ -292,7 +292,7 @@ RSpec.describe Import::JiraCreateSprintsJob do
       it "marks the reference as using an existing sprint" do
         perform
 
-        reference = Import::JiraOpenProjectReference.find_by!(jira_import:, op_entity_class: "Sprint")
+        reference = jira_import.references.find_by!(op_entity_class: "Sprint")
         expect(reference.uses_existing).to be(true)
       end
 

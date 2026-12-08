@@ -33,11 +33,97 @@ RSpec.describe Import::JiraOpenProjectReference do
   let(:jira) { create(:jira) }
   let(:author) { create(:user) }
   let(:jira_import) { create(:jira_import, jira:, author:) }
+  let(:other_import) { create(:jira_import, jira:, author:) }
+  let(:jira_project) { create(:jira_project, jira_import:) }
+  let(:jira_version) { create(:jira_version, jira_import:, jira_project:) }
+  let(:version) { create(:version) }
 
   subject(:reference) { create(:jira_open_project_reference, jira_import:) }
 
   describe "associations" do
     it { is_expected.to belong_to(:jira_import).class_name("Import::JiraImport") }
+  end
+
+  describe ".add" do
+    it "references the OpenProject entity with the Jira entity in the import" do
+      jira_import.references.add(op_leg: version, jira_leg: jira_version, uses_existing: false)
+
+      expect(jira_import.references.find_op_leg(jira_version)).to eq(version)
+    end
+
+    it "keeps one reference when the entity is linked again" do
+      2.times { jira_import.references.add(op_leg: version, jira_leg: jira_version, uses_existing: false) }
+
+      expect(jira_import.references.count).to eq(1)
+    end
+  end
+
+  describe ".find_op_leg" do
+    context "when the import references the Jira entity" do
+      before do
+        create(:jira_open_project_reference, jira_import:,
+                                             jira_entity_class: "Import::JiraVersion", jira_entity_id: jira_version.id.to_s,
+                                             op_entity_class: "Version", op_entity_id: version.id.to_s)
+      end
+
+      it "returns the OpenProject entity" do
+        expect(jira_import.references.find_op_leg(jira_version)).to eq(version)
+      end
+    end
+
+    context "when no reference exists" do
+      it "returns nil" do
+        expect(jira_import.references.find_op_leg(jira_version)).to be_nil
+      end
+    end
+
+    context "when only another import references the Jira entity" do
+      before do
+        create(:jira_open_project_reference, jira_import: other_import,
+                                             jira_entity_class: "Import::JiraVersion", jira_entity_id: jira_version.id.to_s,
+                                             op_entity_class: "Version", op_entity_id: version.id.to_s)
+      end
+
+      it "returns nil" do
+        expect(jira_import.references.find_op_leg(jira_version)).to be_nil
+      end
+    end
+  end
+
+  describe ".find_op_leg!" do
+    context "when no reference exists" do
+      it "raises a RecordNotFound" do
+        expect { jira_import.references.find_op_leg!(jira_version) }
+          .to raise_error(ActiveRecord::RecordNotFound,
+                          "Reference was expected to be found, but it was not. Import::JiraVersion with id #{jira_version.id}")
+      end
+    end
+  end
+
+  describe ".find_op_leg_by_name!" do
+    let(:status) { create(:status, name: "In Progress") }
+
+    context "when the import references a record by name" do
+      before do
+        create(:jira_open_project_reference, jira_import:, op_entity_class: "Status", op_entity_id: status.id.to_s)
+      end
+
+      it "returns it, ignoring case" do
+        expect(jira_import.references.find_op_leg_by_name!(Status, "in progress")).to eq(status)
+      end
+    end
+
+    context "when the named reference belongs to another import" do
+      before do
+        create(:jira_open_project_reference, jira_import: other_import,
+                                             op_entity_class: "Status", op_entity_id: status.id.to_s)
+      end
+
+      it "raises a RecordNotFound" do
+        expect { jira_import.references.find_op_leg_by_name!(Status, "In Progress") }
+          .to raise_error(ActiveRecord::RecordNotFound)
+      end
+    end
   end
 
   describe "#op_leg" do

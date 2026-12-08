@@ -41,7 +41,7 @@ module Import
     def perform(jira_import_id, jira_project_id)
       @jira_import = Import::JiraImport.find(jira_import_id)
       jira_project = Import::JiraProject.find(jira_project_id)
-      @project = @jira_import.find_op_leg!(jira_project)
+      @project = @jira_import.references.find_op_leg!(jira_project)
       @variants_service = Import::JiraTypeVariants::ApplyService.new(user: User.system, jira_import: @jira_import)
 
       used_types(jira_project_id).each do |type|
@@ -57,7 +57,7 @@ module Import
                      .distinct
                      .pluck(Arel.sql("payload #>> '{fields,issuetype,name}'"))
 
-      type_names.map { @jira_import.find_op_leg_by_name!(Type, it) }.uniq
+      type_names.map { @jira_import.references.find_op_leg_by_name!(Type, it) }.uniq
     end
 
     def create_type_variant(type)

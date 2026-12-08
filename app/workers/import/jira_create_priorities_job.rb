@@ -59,7 +59,7 @@ module Import
     def find_or_create_priority(origin_id, name)
       jira_leg = Import::JiraPriority.find_by!(origin_id:, jira_import_id: @jira_import.id)
 
-      @jira_import.find_or_create_op_leg_by_name(IssuePriority, name, jira_leg:) do
+      @jira_import.references.find_or_create_op_leg_by_name(IssuePriority, name, jira_leg:) do
         IssuePriority.create!(name:)
       end
     end

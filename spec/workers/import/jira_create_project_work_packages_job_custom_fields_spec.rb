@@ -1369,11 +1369,6 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
       expect { import_both_projects }.not_to change(WorkPackageCustomField, :count)
     end
 
-    def op_project(jira_project)
-      Import::JiraOpenProjectReference.find_by!(jira_entity_class: "Import::JiraProject",
-                                                jira_entity_id: jira_project.id.to_s).op_leg
-    end
-
     # The registry resolves a project's custom fields from the (project, issue type) pairs that
     # carry a value, which has to stay the union over that project's issues.
     def registry_with_job

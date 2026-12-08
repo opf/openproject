@@ -29,7 +29,6 @@
 
 module Import
   class JiraCreateProjectRoleJob < ApplicationJob
-    include Import::JiraOpenProjectReferenceCreation
     include Import::JiraJobLogging
 
     self.jira_object_type = "projectRole"
@@ -52,10 +51,7 @@ module Import
                         show_board_views]
       )
       if service_call.success?
-        create_reference!(op_leg: service_call.result,
-                          jira_leg: nil,
-                          jira_import:,
-                          uses_existing: false)
+        jira_import.references.add(op_leg: service_call.result, jira_leg: nil, uses_existing: false)
       elsif service_call.errors.find { |error| error.type == :taken }.blank?
         raise service_call.message
       end

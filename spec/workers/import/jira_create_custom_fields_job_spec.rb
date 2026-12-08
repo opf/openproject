@@ -111,8 +111,7 @@ RSpec.describe Import::JiraCreateCustomFieldsJob do
       create_custom_fields
 
       custom_field = WorkPackageCustomField.find_by!(name: "CF List")
-      reference = Import::JiraOpenProjectReference.find_by(op_entity_class: "WorkPackageCustomField",
-                                                           op_entity_id: custom_field.id.to_s)
+      reference = jira_import.references.find_by(op_entity_class: "WorkPackageCustomField", op_entity_id: custom_field.id)
       expect(reference)
         .to have_attributes(jira_entity_class: "Import::JiraField",
                             jira_entity_id: list_field.id.to_s,
@@ -165,8 +164,7 @@ RSpec.describe Import::JiraCreateCustomFieldsJob do
   describe "when the import uses Jira's resolution date field" do
     let(:custom_field) { WorkPackageCustomField.find_by(name: "Resolution Date") }
     let(:reference) do
-      Import::JiraOpenProjectReference.find_by(jira_import:, op_entity_id: custom_field.id,
-                                               op_entity_class: "WorkPackageCustomField")
+      jira_import.references.find_by(op_entity_class: "WorkPackageCustomField", op_entity_id: custom_field.id)
     end
     let(:resolution_date) { "2025-10-20T12:18:05.123+0000" }
     let(:payload) { { "key" => "#{jira_project_key}-2", "fields" => { "resolutiondate" => resolution_date } } }
@@ -261,8 +259,7 @@ RSpec.describe Import::JiraCreateCustomFieldsJob do
   describe "when the import uses Jira's environment field" do
     let(:custom_field) { WorkPackageCustomField.find_by(name: "Environment") }
     let(:reference) do
-      Import::JiraOpenProjectReference.find_by(jira_import:, op_entity_id: custom_field.id,
-                                               op_entity_class: "WorkPackageCustomField")
+      jira_import.references.find_by(op_entity_class: "WorkPackageCustomField", op_entity_id: custom_field.id)
     end
     let(:environment) { "*Browser:* Firefox 140" }
     let(:payload) { { "key" => "#{jira_project_key}-2", "fields" => { "environment" => environment } } }

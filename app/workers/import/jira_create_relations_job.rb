@@ -83,7 +83,7 @@ module Import
 
     def process_issue_links(jira_issue)
       issue_links = jira_issue.payload.dig("fields", "issuelinks") || []
-      current_wp = @jira_import.find_op_leg(jira_issue)
+      current_wp = @jira_import.references.find_op_leg(jira_issue)
 
       return if current_wp.nil?
 
@@ -158,7 +158,7 @@ module Import
       )
 
       if jira_issue
-        return @jira_import.find_op_leg(jira_issue)
+        return @jira_import.references.find_op_leg(jira_issue)
       end
 
       # If not in current import, check persistent mapping (origin columns)

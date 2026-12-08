@@ -87,7 +87,7 @@ module Import
 
       with_log_context(jira_object_type: "user", jira_object_id_or_name: jira_user_key) do
         jira_user = Import::JiraUser.find_by(origin_id: jira_user_key, jira_import: @jira_import)
-        @jira_import.find_op_leg!(jira_user) if jira_user
+        @jira_import.references.find_op_leg!(jira_user) if jira_user
       end
     end
 

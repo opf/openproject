@@ -74,7 +74,7 @@ module Import
     def find_or_create_status(origin_id, name, category_key)
       jira_leg = Import::JiraStatus.find_by!(origin_id:, jira_import_id: @jira_import.id)
 
-      @jira_import.find_or_create_op_leg_by_name(Status, name, jira_leg:) do
+      @jira_import.references.find_or_create_op_leg_by_name(Status, name, jira_leg:) do
         Status.create!(name:, category: CATEGORY_MAPPING[category_key])
       end
     end

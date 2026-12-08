@@ -29,7 +29,6 @@
 
 module Import
   class JiraCreateLabelsJob < ApplicationJob
-    include Import::JiraOpenProjectReferenceCreation
     include Import::JiraJobLogging
 
     self.jira_object_type = "label"
@@ -43,7 +42,7 @@ module Import
       @system_user = User.system
 
       jira_label_names.each do |name|
-        with_log_context(jira_object_id_or_name: name) { create_label(name) }
+        with_log_context(jira_object_id_or_name: name) { find_or_create_label(name) }
       end
     end
 
@@ -71,30 +70,23 @@ module Import
       kept
     end
 
+    def find_or_create_label(name)
+      label = @jira_import.references.find_or_create_op_leg_by_name(Label, name, jira_leg: nil) do
+        create_label(name)
+      end
+      warn_about_case_merge(name, label) if label.name != name
+    end
+
     def create_label(name)
-      Rails.logger.debug "Creating label"
-      ApplicationRecord.transaction do
-        service_call = Labels::CreateService.new(user: @system_user).call(name:)
-        next reference_existing_label(name) if name_taken?(service_call)
+      service_call = Labels::CreateService.new(user: @system_user).call(name:)
+      raise service_call.message unless service_call.success?
 
-        raise service_call.message if service_call.failure?
-
-        create_reference!(op_leg: service_call.result, jira_leg: nil, jira_import: @jira_import, uses_existing: false)
-      end
+      service_call.result
     end
 
-    def name_taken?(service_call)
-      service_call.errors.symbols_for(:name).include?(:taken)
-    end
-
-    def reference_existing_label(name)
-      Rails.logger.debug "Found existing label"
-      label = Label.named(name).first!
-      if label.name != name
-        Rails.logger.warn "Merging jira label \"#{name}\" into existing OpenProject label \"#{label.name}\" " \
-                          "differing only in case"
-      end
-      create_reference!(op_leg: label, jira_leg: nil, jira_import: @jira_import, uses_existing: true)
+    def warn_about_case_merge(name, label)
+      Rails.logger.warn "Merging jira label \"#{name}\" into existing OpenProject label \"#{label.name}\" " \
+                        "differing only in case"
     end
   end
 end
