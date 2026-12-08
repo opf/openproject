@@ -101,8 +101,8 @@ module Components
         end
       end
 
-      def expect_comment_mode(label)
-        page.within_test_selector("op-work-package-journal-comment-mode") do
+      def expect_comment_audience(label)
+        page.within_test_selector("op-work-package-journal-comment-audience") do
           expect(page).to have_button(label)
         end
       end
@@ -288,7 +288,7 @@ module Components
         page.within_test_selector("op-work-package-journal-form-element") do
           get_editor_form_field_element.set_value(text)
 
-          select_comment_mode(:internal) if internal
+          select_comment_audience(:internal) if internal
 
           if save
             wait_for_turbo_stream do
@@ -361,9 +361,9 @@ module Components
         end
       end
 
-      def select_comment_mode(key)
-        page.find_test_selector("op-work-package-journal-comment-mode-button").click
-        page.find_test_selector("op-work-package-journal-comment-mode-#{key}").click
+      def select_comment_audience(key)
+        page.find_test_selector("op-work-package-journal-comment-audience-button").click
+        page.find_test_selector("op-work-package-journal-comment-audience-#{key}").click
       end
 
       def dismiss_comment_editor_with_esc

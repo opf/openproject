@@ -36,7 +36,7 @@ module WorkPackages
         include OpTurbo::Streamable
         include WorkPackages::ActivitiesTab::StimulusControllers
 
-        Mode = Data.define(:key, :label, :icon, :highlight_class, :internal, :confirmation)
+        Audience = Data.define(:key, :label, :icon, :highlight_class, :internal, :confirmation)
         Confirmation = Data.define(:title, :description, :button_text)
 
         def initialize(work_package:, filter:, last_server_timestamp:, journal: nil, form_hidden_initially: true)
@@ -70,21 +70,25 @@ module WorkPackages
             User.current.allowed_in_project?(:add_internal_comments, work_package.project)
         end
 
-        def comment_modes
-          @comment_modes ||= [regular_mode, (internal_mode if adding_internal_comment_allowed?), *channel_modes].compact
+        def comment_audiences
+          @comment_audiences ||= [
+            regular_audience,
+            (internal_audience if adding_internal_comment_allowed?),
+            *channel_audiences
+          ].compact
         end
 
-        def selecting_comment_mode?
-          comment_modes.many?
+        def selecting_comment_audience?
+          comment_audiences.many?
         end
 
-        def confirmed_modes
-          comment_modes.select(&:confirmation)
+        def confirmed_audiences
+          comment_audiences.select(&:confirmation)
         end
 
-        def regular_mode
-          Mode.new(
-            key: WorkPackages::CommentChannels::REGULAR_MODE,
+        def regular_audience
+          Audience.new(
+            key: WorkPackages::CommentChannels::REGULAR_AUDIENCE,
             label: t("activities.work_packages.activity_tab.regular_comment"),
             icon: :comment,
             highlight_class: nil,
@@ -97,9 +101,9 @@ module WorkPackages
           )
         end
 
-        def internal_mode
-          Mode.new(
-            key: WorkPackages::CommentChannels::INTERNAL_MODE,
+        def internal_audience
+          Audience.new(
+            key: WorkPackages::CommentChannels::INTERNAL_AUDIENCE,
             label: t("activities.work_packages.activity_tab.internal_comment"),
             icon: :lock,
             highlight_class: "work-packages-activities-tab-journals-new-component--journal-notes-body__internal-comment",
@@ -108,9 +112,9 @@ module WorkPackages
           )
         end
 
-        def channel_modes
+        def channel_audiences
           WorkPackages::CommentChannels.available_for(work_package:, user: User.current).map do |channel|
-            Mode.new(
+            Audience.new(
               key: channel.key,
               label: channel.label,
               icon: channel.icon,
@@ -125,43 +129,43 @@ module WorkPackages
           end
         end
 
-        def comment_mode_menu_data
+        def comment_audience_menu_data
           {
-            internal_comment_stimulus_controller("-target") => "modeMenu",
-            action: "itemActivated->#{internal_comment_stimulus_controller}#updateInternalState",
-            test_selector: "op-work-package-journal-comment-mode"
+            comment_audience_stimulus_controller("-target") => "audienceMenu",
+            action: "itemActivated->#{comment_audience_stimulus_controller}#updateAudience",
+            test_selector: "op-work-package-journal-comment-audience"
           }
         end
 
-        def comment_mode_item_data(mode)
+        def comment_audience_item_data(audience)
           {
-            mode: mode.key,
-            highlight_class: mode.highlight_class,
-            internal: mode.internal,
-            test_selector: "op-work-package-journal-comment-mode-#{mode.key}"
+            audience: audience.key,
+            highlight_class: audience.highlight_class,
+            internal: audience.internal,
+            test_selector: "op-work-package-journal-comment-audience-#{audience.key}"
           }
         end
 
-        def comment_mode_icon_data(target)
-          { internal_comment_stimulus_controller("-target") => target }
+        def comment_audience_icon_data(target)
+          { comment_audience_stimulus_controller("-target") => target }
         end
 
         def learn_more_static_link_url
           ::OpenProject::Static::Links.url_for(:enterprise_features, :internal_comments)
         end
 
-        def confirm_dialog_data_attributes(mode)
+        def confirm_dialog_data_attributes(audience)
           {
-            internal_comment_stimulus_controller("-target") => "confirmationDialog",
-            mode: mode.key
+            comment_audience_stimulus_controller("-target") => "confirmationDialog",
+            audience: audience.key
           }
         end
 
-        def confirm_dialog_test_selector(mode)
-          if mode.key == WorkPackages::CommentChannels::REGULAR_MODE
+        def confirm_dialog_test_selector(audience)
+          if audience.key == WorkPackages::CommentChannels::REGULAR_AUDIENCE
             "op-work-package-internal-comment-confirmation-dialog"
           else
-            "op-work-package-comment-confirmation-dialog-#{mode.key}"
+            "op-work-package-comment-confirmation-dialog-#{audience.key}"
           end
         end
       end

@@ -54,29 +54,29 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
     allow(WorkPackages::CommentChannels).to receive(:available_for).with(work_package:, user:).and_return([channel])
   end
 
-  it "names the comment type menu by the selected type" do
+  it "names the audience menu by the selected audience" do
     rendered_component
 
-    expect(page).to have_test_selector("op-work-package-journal-comment-mode-button", text: "Regular comment")
-    expect(page).to have_no_css("[data-test-selector='op-work-package-journal-comment-mode-button'][aria-label]")
+    expect(page).to have_test_selector("op-work-package-journal-comment-audience-button", text: "Regular comment")
+    expect(page).to have_no_css("[data-test-selector='op-work-package-journal-comment-audience-button'][aria-label]")
   end
 
   it "marks the icons the menu button shows" do
     rendered_component
 
-    expect(page).to have_css("svg[data-work-packages--activities-tab--internal-comment-target='menuIcon']", count: 1)
-    expect(page).to have_css("svg[data-work-packages--activities-tab--internal-comment-target='modeIcon']",
+    expect(page).to have_css("svg[data-work-packages--activities-tab--comment-audience-target='menuIcon']", count: 1)
+    expect(page).to have_css("svg[data-work-packages--activities-tab--comment-audience-target='audienceIcon']",
                              count: 3, visible: :all)
   end
 
-  it "asks with the wording of each type that leaves an internal comment" do
+  it "asks with the wording of each audience that leaves an internal comment" do
     rendered_component
 
     expect(page).to have_test_selector("op-work-package-internal-comment-confirmation-dialog",
                                        text: "Make this comment public?", visible: :all)
     expect(page).to have_test_selector("op-work-package-comment-confirmation-dialog-letter",
                                        text: "Send this comment by letter?", visible: :all)
-    expect(page).to have_css("dialog[data-mode='letter']", text: "Send letter", visible: :all)
-    expect(page).to have_no_css("dialog[data-mode='internal']", visible: :all)
+    expect(page).to have_css("dialog[data-audience='letter']", text: "Send letter", visible: :all)
+    expect(page).to have_no_css("dialog[data-audience='internal']", visible: :all)
   end
 end

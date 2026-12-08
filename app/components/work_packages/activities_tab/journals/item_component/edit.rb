@@ -54,7 +54,7 @@ module WorkPackages
 
         def wrapper_data_attributes
           {
-            internal_comment_stimulus_controller("-is-internal-value") => journal.internal?
+            comment_audience_stimulus_controller("-is-internal-value") => journal.internal?
           }
         end
       end

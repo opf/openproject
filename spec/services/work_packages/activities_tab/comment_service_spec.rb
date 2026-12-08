@@ -53,27 +53,27 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
 
   describe "#add" do
     it "writes the raw notes for a regular comment and notifies by default" do
-      service(journal: { notes: "hi", mode: "regular" }).add
+      service(journal: { notes: "hi", audience: "regular" }).add
 
       expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
       expect(sanitizer).not_to have_received(:sanitize)
     end
 
     it "sanitizes the notes for an internal comment" do
-      service(journal: { notes: "raw", mode: "internal" }).add
+      service(journal: { notes: "raw", audience: "internal" }).add
 
       expect(sanitizer).to have_received(:sanitize).with(work_package, "raw")
       expect(add_service).to have_received(:call).with("sanitized", send_notifications: true, internal: true)
     end
 
-    it "writes a regular comment when no mode is given" do
+    it "writes a regular comment when no audience is given" do
       service(journal: { notes: "hi" }).add
 
       expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
     end
 
-    it "writes a regular comment and delivers it through the channel named by the mode" do
-      service(journal: { notes: "hi", mode: "email_reply" }).add
+    it "writes a regular comment and delivers it through the channel named by the audience" do
+      service(journal: { notes: "hi", audience: "email_reply" }).add
 
       expect(add_service).to have_received(:call).with("hi", send_notifications: true, internal: false)
       expect(sanitizer).not_to have_received(:sanitize)
@@ -87,7 +87,7 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
       end
 
       it "keeps the written comment and logs the error" do
-        result = service(journal: { notes: "hi", mode: "email_reply" }).add
+        result = service(journal: { notes: "hi", audience: "email_reply" }).add
 
         expect(result).to be_success
         expect(OpenProject.logger).to have_received(:error).with(/email_reply failed/, exception: an_instance_of(StandardError))
@@ -98,14 +98,14 @@ RSpec.describe WorkPackages::ActivitiesTab::CommentService do
       let(:add_result) { ServiceResult.failure }
 
       it "delivers nothing" do
-        service(journal: { notes: "hi", mode: "email_reply" }).add
+        service(journal: { notes: "hi", audience: "email_reply" }).add
 
         expect(channel).not_to have_received(:deliver)
       end
     end
 
     it "honors an explicit notify=false flag" do
-      service(journal: { notes: "hi", mode: "regular" }, notify: "false").add
+      service(journal: { notes: "hi", audience: "regular" }, notify: "false").add
 
       expect(add_service).to have_received(:call).with("hi", send_notifications: false, internal: false)
     end

@@ -29,19 +29,19 @@ import { renderStreamMessage } from '@hotwired/turbo';
 import type EditorController from './editor.controller';
 import BaseController from './base.controller';
 
-export default class InternalCommentController extends BaseController {
+export default class CommentAudienceController extends BaseController {
   static outlets = ['work-packages--activities-tab--editor'];
   declare readonly workPackagesActivitiesTabEditorOutlet:EditorController;
   private get editorOutlet() { return this.workPackagesActivitiesTabEditorOutlet; }
 
-  static targets = ['confirmationDialog', 'modeMenu', 'menuIcon', 'modeIcon', 'formContainer', 'learnMoreLink'];
+  static targets = ['confirmationDialog', 'audienceMenu', 'menuIcon', 'audienceIcon', 'formContainer', 'learnMoreLink'];
   declare readonly confirmationDialogTargets:HTMLDialogElement[];
-  declare readonly modeMenuTarget:HTMLElement;
+  declare readonly audienceMenuTarget:HTMLElement;
   declare readonly menuIconTarget:SVGElement;
-  declare readonly modeIconTargets:SVGElement[];
+  declare readonly audienceIconTargets:SVGElement[];
   declare readonly formContainerTarget:HTMLElement;
   declare readonly learnMoreLinkTarget:HTMLAnchorElement;
-  declare hasModeMenuTarget:boolean;
+  declare hasAudienceMenuTarget:boolean;
   declare hasMenuIconTarget:boolean;
   declare hasLearnMoreLinkTarget:boolean;
 
@@ -56,32 +56,32 @@ export default class InternalCommentController extends BaseController {
 
   connect():void {
     super.connect();
-    this.restoreInternalState();
+    this.restoreAudience();
   }
 
   disconnect():void {
     super.disconnect();
-    this.rescueInternalState();
+    this.rescueAudience();
   }
 
   onSubmitEnd(_event:CustomEvent):void {
-    this.selectMode(this.modeItems[0]);
+    this.selectAudience(this.audienceItems[0]);
   }
 
-  updateInternalState():void {
-    const mode = this.selectedMode;
-    if (!mode) return;
+  updateAudience():void {
+    const audience = this.selectedAudience;
+    if (!audience) return;
 
-    this.setInternalStateWithoutPersistence(mode);
-    this.persistInternalState(mode);
+    this.applyAudience(audience);
+    this.persistAudience(audience);
 
-    if (this.isInternal(mode)) {
+    if (this.isInternal(audience)) {
       void this.sanitizeInternalMentions();
     }
   }
 
-  selectInternalMode():void {
-    this.selectMode(this.modeItems.find((mode) => this.isInternal(mode)));
+  selectInternalAudience():void {
+    this.selectAudience(this.audienceItems.find((audience) => this.isInternal(audience)));
   }
 
   async isInternalValueChanged(currentValue:boolean, previousValue:boolean):Promise<void> {
@@ -92,46 +92,46 @@ export default class InternalCommentController extends BaseController {
       if (editorData.length === 0) return;
 
       if (!currentValue && previousValue) {
-        const confirmed = await this.askForConfirmation(this.selectedMode);
+        const confirmed = await this.askForConfirmation(this.selectedAudience);
 
         if (confirmed) {
           this.editorOutlet.focusEditor();
         } else {
-          this.selectInternalMode();
+          this.selectInternalAudience();
           this.editorOutlet.focusEditor();
         }
       }
     }
   }
 
-  private get modeItems():HTMLElement[] {
-    if (!this.hasModeMenuTarget) return [];
+  private get audienceItems():HTMLElement[] {
+    if (!this.hasAudienceMenuTarget) return [];
 
-    return Array.from(this.modeMenuTarget.querySelectorAll<HTMLElement>('[role="menuitemradio"]'));
+    return Array.from(this.audienceMenuTarget.querySelectorAll<HTMLElement>('[role="menuitemradio"]'));
   }
 
-  private get selectedMode():HTMLElement|undefined {
-    return this.modeItems.find((mode) => mode.getAttribute('aria-checked') === 'true');
+  private get selectedAudience():HTMLElement|undefined {
+    return this.audienceItems.find((audience) => audience.getAttribute('aria-checked') === 'true');
   }
 
-  private isInternal(mode:HTMLElement):boolean {
-    return mode.dataset.internal === 'true';
+  private isInternal(audience:HTMLElement):boolean {
+    return audience.dataset.internal === 'true';
   }
 
-  private highlight(mode:HTMLElement):void {
-    this.modeItems.forEach((item) => {
+  private highlight(audience:HTMLElement):void {
+    this.audienceItems.forEach((item) => {
       if (item.dataset.highlightClass) this.formContainerTarget.classList.remove(item.dataset.highlightClass);
     });
 
-    if (mode.dataset.highlightClass) this.formContainerTarget.classList.add(mode.dataset.highlightClass);
+    if (audience.dataset.highlightClass) this.formContainerTarget.classList.add(audience.dataset.highlightClass);
   }
 
-  private selectMode(mode:HTMLElement|undefined):void {
-    if (mode && mode !== this.selectedMode) mode.click();
+  private selectAudience(audience:HTMLElement|undefined):void {
+    if (audience && audience !== this.selectedAudience) audience.click();
   }
 
-  private showIconOf(mode:HTMLElement):void {
-    const icon = this.modeIconTargets.find((candidate) => mode.contains(candidate));
+  private showIconOf(audience:HTMLElement):void {
+    const icon = this.audienceIconTargets.find((candidate) => audience.contains(candidate));
     if (!icon || !this.hasMenuIconTarget) return;
 
     const copy = icon.cloneNode(true) as SVGElement;
@@ -177,8 +177,8 @@ export default class InternalCommentController extends BaseController {
     }
   }
 
-  private askForConfirmation(mode:HTMLElement|undefined):Promise<boolean> {
-    const dialog = this.confirmationDialogTargets.find((candidate) => candidate.dataset.mode === mode?.dataset.mode);
+  private askForConfirmation(audience:HTMLElement|undefined):Promise<boolean> {
+    const dialog = this.confirmationDialogTargets.find((candidate) => candidate.dataset.audience === audience?.dataset.audience);
     if (!dialog) return Promise.resolve(true);
 
     dialog.returnValue = ''; // Reset the return value on every confirmation dialog
@@ -196,31 +196,31 @@ export default class InternalCommentController extends BaseController {
     });
   }
 
-  private persistInternalState(mode:HTMLElement):void {
-    window.OpenProject.guardedLocalStorage(this.storageKey, JSON.stringify(this.isInternal(mode)));
+  private persistAudience(audience:HTMLElement):void {
+    window.OpenProject.guardedLocalStorage(this.storageKey, JSON.stringify(this.isInternal(audience)));
   }
 
-  private rescueInternalState():void {
-    if (!this.selectedMode) return;
+  private rescueAudience():void {
+    if (!this.selectedAudience) return;
 
-    this.persistInternalState(this.selectedMode);
+    this.persistAudience(this.selectedAudience);
   }
 
-  private restoreInternalState():void {
-    if (!this.hasModeMenuTarget) return;
+  private restoreAudience():void {
+    if (!this.hasAudienceMenuTarget) return;
 
     const storedState = window.OpenProject.guardedLocalStorage(this.storageKey);
     if (typeof storedState !== 'string') return;
 
-    if (this.parseInternalState(storedState)) this.selectInternalMode();
+    if (this.parseStoredAudience(storedState)) this.selectInternalAudience();
 
     // The state only carries over a single navigation or reload, and a corrupt
-    // value must not be parsed again on every reconnect. Selecting a mode
+    // value must not be parsed again on every reconnect. Selecting an audience
     // stores it again, so this has to come after.
-    this.forgetInternalState();
+    this.forgetAudience();
   }
 
-  private forgetInternalState():void {
+  private forgetAudience():void {
     try {
       localStorage.removeItem(this.storageKey);
     } catch {
@@ -228,7 +228,7 @@ export default class InternalCommentController extends BaseController {
     }
   }
 
-  private parseInternalState(storedState:string):boolean|undefined {
+  private parseStoredAudience(storedState:string):boolean|undefined {
     try {
       const parsed:unknown = JSON.parse(storedState);
       return typeof parsed === 'boolean' ? parsed : undefined;
@@ -237,11 +237,11 @@ export default class InternalCommentController extends BaseController {
     }
   }
 
-  private setInternalStateWithoutPersistence(mode:HTMLElement):void {
-    this.highlight(mode);
-    this.showIconOf(mode);
-    this.toggleLearnMoreLink(this.isInternal(mode));
-    this.isInternalValue = this.isInternal(mode);
+  private applyAudience(audience:HTMLElement):void {
+    this.highlight(audience);
+    this.showIconOf(audience);
+    this.toggleLearnMoreLink(this.isInternal(audience));
+    this.isInternalValue = this.isInternal(audience);
   }
 
   private get ckEditorInstance() {
@@ -249,7 +249,7 @@ export default class InternalCommentController extends BaseController {
   }
 
   private get storageKey():string {
-    return `work-package-${this.workPackageId}-internal-comment-state`;
+    return `work-package-${this.workPackageId}-comment-audience`;
   }
 
   private get workPackageId():string {

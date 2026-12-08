@@ -29,14 +29,14 @@
 
 module WorkPackages
   module CommentChannels
-    REGULAR_MODE = "regular"
-    INTERNAL_MODE = "internal"
-    BUILT_IN_MODES = [REGULAR_MODE, INTERNAL_MODE].freeze
+    REGULAR_AUDIENCE = "regular"
+    INTERNAL_AUDIENCE = "internal"
+    BUILT_IN_AUDIENCES = [REGULAR_AUDIENCE, INTERNAL_AUDIENCE].freeze
 
     class << self
       def register(channel)
         key = channel.key.to_s
-        raise ArgumentError, "#{key} is a built-in comment mode" if BUILT_IN_MODES.include?(key)
+        raise ArgumentError, "#{key} is a built-in comment audience" if BUILT_IN_AUDIENCES.include?(key)
 
         registry[key] = channel
       end

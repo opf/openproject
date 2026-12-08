@@ -184,7 +184,7 @@ RSpec.describe "Work package activities tab",
               .and_raise(StandardError.new("Test error"))
 
       post work_package_activities_path(work_package),
-           params: { journal: { notes: "A comment", mode: "public" } },
+           params: { journal: { notes: "A comment", audience: "regular" } },
            headers: turbo_stream_headers
 
       expect_error_response("Test error", :internal_server_error)
@@ -196,7 +196,7 @@ RSpec.describe "Work package activities tab",
               .and_return(ServiceResult.failure(errors: errors("Validation error")))
 
       post work_package_activities_path(work_package),
-           params: { journal: { notes: "A comment", mode: "public" } },
+           params: { journal: { notes: "A comment", audience: "regular" } },
            headers: turbo_stream_headers
 
       expect_error_response("Validation error", :bad_request)

@@ -66,21 +66,21 @@ module WorkPackages
       end
 
       def internal
-        mode == CommentChannels::INTERNAL_MODE
+        audience == CommentChannels::INTERNAL_AUDIENCE
       end
 
       def deliver(journal)
         channel&.deliver(journal)
       rescue StandardError => e
-        OpenProject.logger.error("Delivering comment #{journal.id} through #{mode} failed", exception: e)
+        OpenProject.logger.error("Delivering comment #{journal.id} through #{audience} failed", exception: e)
       end
 
       def channel
-        WorkPackages::CommentChannels.find(mode)
+        WorkPackages::CommentChannels.find(audience)
       end
 
-      def mode
-        journal_params[:mode].presence || CommentChannels::REGULAR_MODE
+      def audience
+        journal_params[:audience].presence || CommentChannels::REGULAR_AUDIENCE
       end
 
       def send_notifications
@@ -88,7 +88,7 @@ module WorkPackages
       end
 
       def journal_params
-        params.expect(journal: %i[notes mode])
+        params.expect(journal: %i[notes audience])
       end
 
       def to_boolean(value, default)

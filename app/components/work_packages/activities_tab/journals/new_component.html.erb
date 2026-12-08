@@ -66,42 +66,42 @@
               )
             end
 
-            form_container.with_row(flex_layout: true, justify_content: selecting_comment_mode? ? :space_between : :flex_end) do |form_container_row|
-              if selecting_comment_mode?
-                form_container_row.with_column(flex_layout: true, align_items: :center) do |comment_mode_container|
-                  comment_mode_container.with_column(mr: 2) do
+            form_container.with_row(flex_layout: true, justify_content: selecting_comment_audience? ? :space_between : :flex_end) do |form_container_row|
+              if selecting_comment_audience?
+                form_container_row.with_column(flex_layout: true, align_items: :center) do |comment_audience_container|
+                  comment_audience_container.with_column(mr: 2) do
                     render(
                       Primer::Alpha::ActionMenu.new(
                         select_variant: :single,
                         dynamic_label: true,
                         anchor_side: :outside_top,
-                        form_arguments: { builder: f, name: :mode },
-                        data: comment_mode_menu_data
+                        form_arguments: { builder: f, name: :audience },
+                        data: comment_audience_menu_data
                       )
                     ) do |menu|
-                      menu.with_show_button(test_selector: "op-work-package-journal-comment-mode-button") do |button|
-                        button.with_leading_visual_icon(icon: comment_modes.first.icon, data: comment_mode_icon_data("menuIcon"))
+                      menu.with_show_button(test_selector: "op-work-package-journal-comment-audience-button") do |button|
+                        button.with_leading_visual_icon(icon: comment_audiences.first.icon, data: comment_audience_icon_data("menuIcon"))
                         button.with_trailing_action_icon(icon: :"triangle-down")
-                        comment_modes.first.label
+                        comment_audiences.first.label
                       end
 
-                      comment_modes.each_with_index do |mode, index|
+                      comment_audiences.each_with_index do |audience, index|
                         menu.with_item(
-                          label: mode.label,
+                          label: audience.label,
                           active: index.zero?,
-                          data: { value: mode.key },
-                          content_arguments: { data: comment_mode_item_data(mode) }
+                          data: { value: audience.key },
+                          content_arguments: { data: comment_audience_item_data(audience) }
                         ) do |item|
-                          item.with_leading_visual_icon(icon: mode.icon, data: comment_mode_icon_data("modeIcon"))
+                          item.with_leading_visual_icon(icon: audience.icon, data: comment_audience_icon_data("audienceIcon"))
                         end
                       end
                     end
                   end
 
                   if adding_internal_comment_allowed?
-                    comment_mode_container.with_column(
+                    comment_audience_container.with_column(
                       display: :none,
-                      data: { "#{internal_comment_stimulus_controller}-target": "learnMoreLink" },
+                      data: { "#{comment_audience_stimulus_controller}-target": "learnMoreLink" },
                       pb: 1
                     ) do
                       helpers.static_link_to(:enterprise_features, :internal_comments, label: I18n.t(:label_learn_more))
@@ -140,19 +140,19 @@
 %>
 
 <% if adding_internal_comment_allowed? %>
-  <% confirmed_modes.each do |mode| %>
+  <% confirmed_audiences.each do |audience| %>
     <%=
       render(
         Primer::OpenProject::DangerDialog.new(
-          title: mode.confirmation.title,
-          confirm_button_text: mode.confirmation.button_text,
-          data: confirm_dialog_data_attributes(mode),
-          test_selector: confirm_dialog_test_selector(mode)
+          title: audience.confirmation.title,
+          confirm_button_text: audience.confirmation.button_text,
+          data: confirm_dialog_data_attributes(audience),
+          test_selector: confirm_dialog_test_selector(audience)
         )
       ) do |dialog|
         dialog.with_confirmation_message do |message|
-          message.with_heading(tag: :h2) { mode.confirmation.title }
-          message.with_description { mode.confirmation.description }
+          message.with_heading(tag: :h2) { audience.confirmation.title }
+          message.with_description { audience.confirmation.description }
         end
       end
     %>

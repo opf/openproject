@@ -28,11 +28,11 @@
 import { Controller } from '@hotwired/stimulus';
 
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
-import type InternalCommentControllerType from './internal-comment.controller';
+import type CommentAudienceControllerType from './comment-audience.controller';
 import { ViewPortServiceInterface } from './services/view-port-service';
 
-const IDENTIFIER = 'work-packages--activities-tab--internal-comment';
-const STORAGE_KEY = 'work-package-1-internal-comment-state';
+const IDENTIFIER = 'work-packages--activities-tab--comment-audience';
+const STORAGE_KEY = 'work-package-1-comment-audience';
 
 class StubIndexController extends Controller {
   workPackageIdValue = 1;
@@ -47,18 +47,18 @@ class StubIndexController extends Controller {
   };
 }
 
-// The editor stays empty, so switching types never asks for confirmation.
+// The editor stays empty, so switching audiences never asks for confirmation.
 class StubEditorController extends Controller {
   ckEditorInstance = undefined;
 }
 
-describe('Activities tab comment type controller', () => {
+describe('Activities tab comment audience controller', () => {
   let ctx:StimulusTestContext;
-  let InternalCommentController:typeof InternalCommentControllerType;
+  let CommentAudienceController:typeof CommentAudienceControllerType;
   let originalOpenProject:typeof window.OpenProject;
 
   beforeAll(async () => {
-    ({ default: InternalCommentController } = await import('./internal-comment.controller'));
+    ({ default: CommentAudienceController } = await import('./comment-audience.controller'));
   });
 
   beforeEach(async () => {
@@ -76,7 +76,7 @@ describe('Activities tab comment type controller', () => {
       controllers: {
         'work-packages--activities-tab--index': StubIndexController,
         'work-packages--activities-tab--editor': StubEditorController,
-        [IDENTIFIER]: InternalCommentController,
+        [IDENTIFIER]: CommentAudienceController,
       },
     });
 
@@ -98,11 +98,11 @@ describe('Activities tab comment type controller', () => {
     localStorage.clear();
   });
 
-  function modeItem(mode:string, internal:boolean, icon:string, highlightClass = ''):string {
+  function audienceItem(audience:string, internal:boolean, icon:string, highlightClass = ''):string {
     return `
-      <button role="menuitemradio" aria-checked="${mode === 'regular'}" data-mode="${mode}"
+      <button role="menuitemradio" aria-checked="${audience === 'regular'}" data-audience="${audience}"
               data-internal="${internal}" data-highlight-class="${highlightClass}">
-        <svg data-${IDENTIFIER}-target="modeIcon" data-icon="${icon}"></svg>
+        <svg data-${IDENTIFIER}-target="audienceIcon" data-icon="${icon}"></svg>
       </button>
     `;
   }
@@ -116,12 +116,12 @@ describe('Activities tab comment type controller', () => {
              data-${IDENTIFIER}-target="formContainer"
              data-${IDENTIFIER}-hidden-class="d-none"
              data-${IDENTIFIER}-work-packages--activities-tab--editor-outlet="#editor">
-          <div data-${IDENTIFIER}-target="modeMenu" data-action="itemActivated->${IDENTIFIER}#updateInternalState">
+          <div data-${IDENTIFIER}-target="audienceMenu" data-action="itemActivated->${IDENTIFIER}#updateAudience">
             <button><svg data-${IDENTIFIER}-target="menuIcon" data-icon="comment"></svg></button>
-            ${modeItem('regular', false, 'comment')}
-            ${modeItem('internal', true, 'lock', 'internal-highlight')}
-            ${modeItem('letter', false, 'mail', 'channel-highlight')}
-            ${modeItem('fax', false, 'device-desktop', 'channel-highlight')}
+            ${audienceItem('regular', false, 'comment')}
+            ${audienceItem('internal', true, 'lock', 'internal-highlight')}
+            ${audienceItem('letter', false, 'mail', 'channel-highlight')}
+            ${audienceItem('fax', false, 'device-desktop', 'channel-highlight')}
           </div>
         </div>
       </div>
@@ -130,21 +130,21 @@ describe('Activities tab comment type controller', () => {
     return ctx.container.querySelector<HTMLElement>('#comment-form')!;
   }
 
-  function item(mode:string):HTMLElement {
-    return ctx.container.querySelector<HTMLElement>(`[data-mode="${mode}"]`)!;
+  function item(audience:string):HTMLElement {
+    return ctx.container.querySelector<HTMLElement>(`[data-audience="${audience}"]`)!;
   }
 
-  function selectedMode():string|undefined {
-    return ctx.container.querySelector<HTMLElement>('[aria-checked="true"]')?.dataset.mode;
+  function selectedAudience():string|undefined {
+    return ctx.container.querySelector<HTMLElement>('[aria-checked="true"]')?.dataset.audience;
   }
 
-  describe('restoring the comment type', () => {
+  describe('restoring the audience', () => {
     it('restores an internal comment once', async () => {
       localStorage.setItem(STORAGE_KEY, 'true');
 
       await renderCommentForm();
 
-      expect(selectedMode()).toBe('internal');
+      expect(selectedAudience()).toBe('internal');
       expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
     });
 
@@ -157,7 +157,7 @@ describe('Activities tab comment type controller', () => {
       expect(localStorage.getItem(STORAGE_KEY)).toBe('false');
 
       await renderCommentForm();
-      expect(selectedMode()).toBe('regular');
+      expect(selectedAudience()).toBe('regular');
     });
 
     it('ignores and forgets a corrupt value', async () => {
@@ -165,12 +165,12 @@ describe('Activities tab comment type controller', () => {
 
       await renderCommentForm();
 
-      expect(selectedMode()).toBe('regular');
+      expect(selectedAudience()).toBe('regular');
       expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
     });
   });
 
-  it('highlights the form for the selected type only', async () => {
+  it('highlights the form for the selected audience only', async () => {
     const form = await renderCommentForm();
 
     item('letter').click();
@@ -185,7 +185,7 @@ describe('Activities tab comment type controller', () => {
     expect(form.classList.contains('internal-highlight')).toBe(false);
   });
 
-  it('shows the icon of the selected type on the menu button', async () => {
+  it('shows the icon of the selected audience on the menu button', async () => {
     await renderCommentForm();
     const menuIcon = () => ctx.container.querySelector<SVGElement>(`[data-${IDENTIFIER}-target="menuIcon"]`)!;
 
@@ -194,6 +194,6 @@ describe('Activities tab comment type controller', () => {
 
     item('letter').click();
     expect(menuIcon().dataset.icon).toBe('mail');
-    expect(ctx.container.querySelectorAll(`[data-${IDENTIFIER}-target="modeIcon"]`)).toHaveLength(4);
+    expect(ctx.container.querySelectorAll(`[data-${IDENTIFIER}-target="audienceIcon"]`)).toHaveLength(4);
   });
 });
