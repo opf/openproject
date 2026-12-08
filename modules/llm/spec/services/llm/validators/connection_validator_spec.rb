@@ -430,7 +430,8 @@ RSpec.describe Llm::Validators::ConnectionValidator, :llm_server_helpers, :webmo
     end
   end
 
-  describe "the settings of the text assistant", with_flag: { llm_connection: true, ai_text_actions: true } do
+  describe "the settings of the text assistant",
+           with_ee: %i[text_assistant], with_flag: { llm_connection: true, ai_text_actions: true } do
     let(:model_id) { "gpt-5.1" }
     let(:result) { result_for(:features, :text_assistant_settings) }
 
@@ -456,11 +457,19 @@ RSpec.describe Llm::Validators::ConnectionValidator, :llm_server_helpers, :webmo
     context "when the model takes no custom temperature", with_settings: { ai_text_assistant_temperature: "0.4" } do
       let(:model_id) { "gpt-5" }
 
-      it "names the default temperature and the actions with one" do
+      it "passes, as requests leave the temperature out and its fields are disabled" do
         create(:ai_text_action, label: "Shorten", temperature: 0.2)
 
-        expect(result.context.symbolize_keys[:settings])
-          .to include(I18n.t(:setting_ai_text_assistant_temperature), "Shorten")
+        expect(result.state).to eq(:success)
+      end
+    end
+
+    context "when the model cannot think and a thinking effort is stored",
+            with_settings: { ai_text_assistant_thinking: "high" } do
+      let(:model_id) { "gpt-4.1" }
+
+      it "passes, as requests leave the thinking effort out and its field is disabled" do
+        expect(result.state).to eq(:success)
       end
     end
 
@@ -493,6 +502,20 @@ RSpec.describe Llm::Validators::ConnectionValidator, :llm_server_helpers, :webmo
     end
 
     context "with the text actions switched off", with_flag: { llm_connection: true, ai_text_actions: false } do
+      it "leaves the check out" do
+        expect(result).to be_nil
+      end
+    end
+
+    context "without the text assistant enterprise feature", with_ee: false do
+      it "leaves the check out" do
+        expect(result).to be_nil
+      end
+    end
+
+    context "when the model of the text assistant is not ready" do
+      before { connection.default_chat_model.update!(active: false) }
+
       it "leaves the check out" do
         expect(result).to be_nil
       end
