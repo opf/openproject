@@ -388,7 +388,7 @@ RSpec.describe RootSeeder,
         end
       end
 
-      it "does not create additional data and does not raise any errors" do
+      it "does not create additional data and does not raise any errors" do # rubocop:disable RSpec/MultipleExpectations
         expect(Project.count).to eq 2
         expect(WorkPackage.count).to eq 37
         expect(Wiki.count).to eq 2
@@ -404,6 +404,7 @@ RSpec.describe RootSeeder,
         expect(Version.count).to eq 3
         expect(Boards::Grid.count).to eq 5
         expect(Project::PhaseDefinition.count).to eq 4
+        expect(Label.count).to eq 5
       end
     end
 
