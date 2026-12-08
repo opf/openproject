@@ -361,6 +361,8 @@ import { WorkPackageProjectAttributesTabComponent } from 'core-app/features/work
 import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
 import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.component';
 
+import { SortHeaderDirective } from 'core-app/features/work-packages/components/wp-table/sort-header/sort-header.directive';
+
 @NgModule({
   imports: [
     // Commons
@@ -405,6 +407,7 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
     PrimerButtonComponent,
   ],
   declarations: [
+    SortHeaderDirective,
     // Routing
     PartitionedQuerySpacePageComponent,
     WorkPackageViewPageComponent,

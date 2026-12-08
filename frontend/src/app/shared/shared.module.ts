@@ -45,9 +45,6 @@ import {
 } from 'core-app/shared/components/op-context-menu/icon-triggered-context-menu/icon-triggered-context-menu.component';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
 import {
-  SortHeaderDirective,
-} from 'core-app/features/work-packages/components/wp-table/sort-header/sort-header.directive';
-import {
   ZenModeButtonComponent,
 } from 'core-app/features/work-packages/components/wp-buttons/zen-mode-toggle-button/zen-mode-toggle-button.component';
 import { OPContextMenuComponent } from 'core-app/shared/components/op-context-menu/op-context-menu.component';
@@ -163,7 +160,6 @@ export const SHARED_INITIALIZER:EnvironmentProviders = provideEnvironmentInitial
     ResizerComponent,
 
     TablePaginationComponent,
-    SortHeaderDirective,
 
     ZenModeButtonComponent,
 
@@ -202,7 +198,6 @@ export const SHARED_INITIALIZER:EnvironmentProviders = provideEnvironmentInitial
     ResizerComponent,
 
     TablePaginationComponent,
-    SortHeaderDirective,
 
     // Zen mode button
     ZenModeButtonComponent,
