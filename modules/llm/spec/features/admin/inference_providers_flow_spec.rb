@@ -130,6 +130,7 @@ RSpec.describe "Setting up several inference providers",
     expect(page).to have_text(I18n.t("admin.llm_feature_bindings.update.success", feature: "Text assistant"))
     expect(LlmFeatureBinding.find_by!(feature_key: "description_assistant").llm_model.inference_provider).to eq(second)
 
+    visit semantic_search_path
     find_test_selector("llm-semantic-index--new-button").click
 
     within_test_selector("llm-semantic-index-dialog") do

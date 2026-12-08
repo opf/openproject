@@ -41,7 +41,7 @@ module Admin
     before_action :require_available
 
     def index
-      @features = OpenProject::Llm::Features.enabled
+      @features = OpenProject::Llm::Features.enabled.reject(&:embedding?)
       @bindings = bindings_by_feature_key
     end
 
