@@ -194,7 +194,7 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
     end
   end
 
-  describe "with a request for a PDF gantt" do
+  describe "with a request for a PDF gantt", :classic_identifiers do
     it "contains correct data" do
       expect(pdf[:strings]).to eq [text_column_captions, "2024 Apr 21 22 23", # header columns
                                    wp_text_cells(work_package_task),
@@ -239,7 +239,7 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
     end
   end
 
-  describe "with a request for a PDF gantt split on multiple horizontal pages" do
+  describe "with a request for a PDF gantt split on multiple horizontal pages", :classic_identifiers do
     let(:work_package_milestone_due) do
       Date.new(2024, 5, 8)
     end
@@ -273,7 +273,7 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
     end
   end
 
-  describe "with a request for a PDF gantt split on multiple horizontal and vertical pages" do
+  describe "with a request for a PDF gantt split on multiple horizontal and vertical pages", :classic_identifiers do
     let(:work_packages) do
       [work_package_task] + filler_work_packages + [work_package_milestone]
     end
@@ -321,7 +321,7 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
     end
   end
 
-  describe "with a request for a PDF gantt split on multiple vertical pages" do
+  describe "with a request for a PDF gantt split on multiple vertical pages", :classic_identifiers do
     let(:work_packages) do
       [work_package_task] + filler_work_packages + [work_package_milestone]
     end
@@ -366,7 +366,7 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
     end
   end
 
-  describe "with a request for a PDF gantt with grouped work packages" do
+  describe "with a request for a PDF gantt with grouped work packages", :classic_identifiers do
     let(:query_attributes) { { group_by: "type" } }
 
     it "contains correct data" do
