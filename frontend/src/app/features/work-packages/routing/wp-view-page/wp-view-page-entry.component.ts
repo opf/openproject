@@ -32,6 +32,7 @@ import {
 import {
   WorkPackageViewPageContentComponent,
 } from 'core-app/features/work-packages/routing/deferred-wp-content';
+import { DeferredPageErrorComponent, DeferredPageLoadingComponent } from 'core-app/shared/components/deferred-elements/deferred-page-states';
 
 /**
  * An entry component to be rendered by Rails for the plain work packages list
@@ -42,11 +43,11 @@ import {
  */
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  imports: [WorkPackageViewPageContentComponent],
+  imports: [DeferredPageLoadingComponent, DeferredPageErrorComponent, WorkPackageViewPageContentComponent],
   template: `
     @defer (on immediate) {
       <op-wp-view-page-content />
-    }
+    } @loading (after 300ms) { <op-deferred-page-loading /> } @error { <op-deferred-page-error /> }
   `,
 })
 export class WorkPackageViewPageEntryComponent {

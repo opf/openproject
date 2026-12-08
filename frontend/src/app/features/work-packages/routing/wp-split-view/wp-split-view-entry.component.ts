@@ -33,6 +33,7 @@ import { stringAttribute } from 'core-app/shared/helpers/angular/attribute-input
 import {
   WorkPackageSplitViewContentComponent,
 } from 'core-app/features/work-packages/routing/deferred-wp-content';
+import { DeferredPageErrorComponent, DeferredPageLoadingComponent } from 'core-app/shared/components/deferred-elements/deferred-page-states';
 
 const splitViewBodyClass = 'router--work-packages-partitioned-split-view-details';
 
@@ -48,11 +49,11 @@ let splitViewInstanceCount = 0;
  */
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  imports: [WorkPackageSplitViewContentComponent],
+  imports: [DeferredPageLoadingComponent, DeferredPageErrorComponent, WorkPackageSplitViewContentComponent],
   template: `
     @defer (on immediate) {
       <op-wp-split-view-content [workPackageId]="workPackageId()" [activeTab]="activeTab()" [resizerClass]="resizerClass()" />
-    }
+    } @loading (after 300ms) { <op-deferred-page-loading /> } @error { <op-deferred-page-error /> }
   `,
 })
 export class WorkPackageSplitViewEntryComponent implements OnDestroy {

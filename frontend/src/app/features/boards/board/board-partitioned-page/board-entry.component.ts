@@ -31,13 +31,14 @@ import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
 import { BoardContentComponent } from './board-content.component';
+import { DeferredPageErrorComponent, DeferredPageLoadingComponent } from 'core-app/shared/components/deferred-elements/deferred-page-states';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'board-entry',
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  imports: [BoardContentComponent],
-  template: '@defer (on immediate) { <op-board-content [boardId]="boardId()" /> }',
+  imports: [DeferredPageLoadingComponent, DeferredPageErrorComponent, BoardContentComponent],
+  template: '@defer (on immediate) { <op-board-content [boardId]="boardId()" /> } @loading (after 300ms) { <op-deferred-page-loading /> } @error { <op-deferred-page-error /> }',
 })
 export class BoardEntryComponent implements OnDestroy {
   readonly boardId = input('', { transform: stringAttribute('') });

@@ -33,19 +33,20 @@ import {
   BcfContentRightContentComponent,
   IfcViewerContentComponent,
 } from 'core-app/features/bim/ifc_models/deferred-ifc-content';
+import { DeferredPageErrorComponent, DeferredPageLoadingComponent } from 'core-app/shared/components/deferred-elements/deferred-page-states';
 
 @Component({
   selector: 'op-deferred-ifc-viewer-entry',
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  imports: [IfcViewerContentComponent],
-  template: '@defer (on immediate) { <op-ifc-viewer-content /> }',
+  imports: [DeferredPageLoadingComponent, DeferredPageErrorComponent, IfcViewerContentComponent],
+  template: '@defer (on immediate) { <op-ifc-viewer-content /> } @loading (after 300ms) { <op-deferred-page-loading /> } @error { <op-deferred-page-error /> }',
 })
 export class DeferredIfcViewerEntryComponent {}
 
 @Component({
   selector: 'op-deferred-bcf-content-right-entry',
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  imports: [BcfContentRightContentComponent],
-  template: '@defer (on immediate) { <op-bcf-content-right-content /> }',
+  imports: [DeferredPageLoadingComponent, DeferredPageErrorComponent, BcfContentRightContentComponent],
+  template: '@defer (on immediate) { <op-bcf-content-right-content /> } @loading (after 300ms) { <op-deferred-page-loading /> } @error { <op-deferred-page-error /> }',
 })
 export class DeferredBcfContentRightEntryComponent {}

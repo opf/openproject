@@ -53,6 +53,7 @@ import { CurrentProjectService } from 'core-app/core/current-project/current-pro
 import {
   WorkPackageEmbeddedTableContentComponent,
 } from 'core-app/features/work-packages/routing/deferred-wp-content';
+import { DeferredPageErrorComponent, DeferredPageLoadingComponent } from 'core-app/shared/components/deferred-elements/deferred-page-states';
 
 const SEARCH_SCOPES = ['all', 'current_project', ''] as const;
 type SearchScope = typeof SEARCH_SCOPES[number];
@@ -62,11 +63,11 @@ type SearchMode = typeof SEARCH_MODES[number];
 @Component({
   selector: 'opce-global-search-work-packages',
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  imports: [WorkPackageEmbeddedTableContentComponent],
+  imports: [DeferredPageLoadingComponent, DeferredPageErrorComponent, WorkPackageEmbeddedTableContentComponent],
   template: `
     @defer (on immediate) {
       <op-wp-embedded-table-content [queryProps]="queryProps" [configuration]="tableConfiguration" />
-    }
+    } @loading (after 300ms) { <op-deferred-page-loading /> } @error { <op-deferred-page-error /> }
   `,
 })
 export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin implements OnInit, OnDestroy {

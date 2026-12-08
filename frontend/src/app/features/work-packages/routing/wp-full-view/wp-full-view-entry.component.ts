@@ -33,6 +33,7 @@ import { stringAttribute } from 'core-app/shared/helpers/angular/attribute-input
 import {
   WorkPackageFullViewContentComponent,
 } from 'core-app/features/work-packages/routing/deferred-wp-content';
+import { DeferredPageErrorComponent, DeferredPageLoadingComponent } from 'core-app/shared/components/deferred-elements/deferred-page-states';
 
 /**
  * An entry component to be rendered by Rails which opens an isolated query space
@@ -40,11 +41,11 @@ import {
  */
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  imports: [WorkPackageFullViewContentComponent],
+  imports: [DeferredPageLoadingComponent, DeferredPageErrorComponent, WorkPackageFullViewContentComponent],
   template: `
     @defer (on immediate) {
       <op-wp-full-view-content [workPackageId]="workPackageId()" [activeTab]="activeTab()" />
-    }
+    } @loading (after 300ms) { <op-deferred-page-loading /> } @error { <op-deferred-page-error /> }
   `,
 })
 export class WorkPackageFullViewEntryComponent {

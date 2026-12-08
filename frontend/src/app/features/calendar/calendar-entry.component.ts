@@ -31,11 +31,12 @@ import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
 import { CalendarPageContentComponent } from 'core-app/features/calendar/deferred-calendar-content';
+import { DeferredPageErrorComponent, DeferredPageLoadingComponent } from 'core-app/shared/components/deferred-elements/deferred-page-states';
 
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  imports: [CalendarPageContentComponent],
-  template: '@defer (on immediate) { <op-wp-calendar-page-content [queryId]="queryId()" /> }',
+  imports: [DeferredPageLoadingComponent, DeferredPageErrorComponent, CalendarPageContentComponent],
+  template: '@defer (on immediate) { <op-wp-calendar-page-content [queryId]="queryId()" /> } @loading (after 300ms) { <op-deferred-page-loading /> } @error { <op-deferred-page-error /> }',
 })
 export class CalendarEntryComponent implements OnDestroy {
   readonly queryId = input('', { transform: stringAttribute('') });

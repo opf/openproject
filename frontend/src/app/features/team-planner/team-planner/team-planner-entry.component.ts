@@ -30,11 +30,12 @@ import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
 import { TeamPlannerContentComponent } from './team-planner-content.component';
+import { DeferredPageErrorComponent, DeferredPageLoadingComponent } from 'core-app/shared/components/deferred-elements/deferred-page-states';
 
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  imports: [TeamPlannerContentComponent],
-  template: '@defer (on immediate) { <op-team-planner-content /> }',
+  imports: [DeferredPageLoadingComponent, DeferredPageErrorComponent, TeamPlannerContentComponent],
+  template: '@defer (on immediate) { <op-team-planner-content /> } @loading (after 300ms) { <op-deferred-page-loading /> } @error { <op-deferred-page-error /> }',
 })
 export class TeamPlannerEntryComponent implements OnDestroy {
   constructor() {
