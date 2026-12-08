@@ -81,7 +81,7 @@ module Import
     def import_sprint(jira_sprint, counts)
       existing_sprint = earlier_imported_sprint(jira_sprint)
       sprint = existing_sprint || create_sprint(jira_sprint, counts)
-      counts.each_key { |jira_project_id| enable_backlogs(op_project(jira_project_id)) }
+      counts.each_key { |jira_project_id| Import::JiraProjectSettings.enable_backlogs(op_project(jira_project_id)) }
       create_reference!(op_leg: sprint, jira_leg: jira_sprint, jira_import: @jira_import,
                         uses_existing: existing_sprint.present?)
     end
@@ -186,10 +186,6 @@ module Import
 
       project.update!(allow_multiple_active_sprints: true)
       Rails.logger.warn "Project #{project.identifier} owns several active sprints, multiple active sprints are allowed"
-    end
-
-    def enable_backlogs(project)
-      project.enabled_modules.create!(name: "backlogs") unless project.module_enabled?(:backlogs)
     end
 
     def to_time(value)

@@ -115,5 +115,21 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
         expect(work_package.story_points).to eq(5)
       end
     end
+
+    context "when backlogs aren't enabled by default", with_settings: { default_projects_modules: %w[work_package_tracking] } do
+      let(:op_project) { Project.find_by!(identifier: jira_project_key) }
+
+      it "enables backlogs for the project" do
+        expect { create_work_packages }.to change { op_project.reload.module_enabled?(:backlogs) }.to(true)
+      end
+
+      context "without story points" do
+        let(:story_points_value) { nil }
+
+        it "does not enable for the project" do
+          expect { create_work_packages }.not_to change { op_project.reload.module_enabled?(:backlogs) }.from(false)
+        end
+      end
+    end
   end
 end
