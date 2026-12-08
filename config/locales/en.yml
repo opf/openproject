@@ -7475,6 +7475,13 @@ en:
   status_registered: registered
 
   statuses:
+    destroy:
+      work_packages_html:
+        one: '%{count} work package still uses this status. See it in <a target="_blank" href="%{url}">this view</a>.'
+        other: '%{count} work packages still use this status. See them in <a target="_blank" href="%{url}">this view</a>.'
+      workflows_html:
+        one: '%{count} workflow still uses this status as its default. See it in <a target="_blank" href="%{url}">this view</a>.'
+        other: '%{count} workflows still use this status as their default. See them in <a target="_blank" href="%{url}">this view</a>.'
     edit:
       captions:
         category:

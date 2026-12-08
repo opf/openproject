@@ -57,16 +57,83 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
     subject(:delete_status) { delete status_path(status) }
 
     let(:status) { create(:status) }
-
-    before { create(:named_workflow, default_status: status) }
-
-    it "keeps a status that is the default of a workflow" do
-      expect { delete_status }.not_to change { Status.exists?(status.id) }.from(true)
-
+    let(:flash_page) do
       follow_redirect!
-      expect(response.body)
-        .to include("Unable to delete a status that is the default of a workflow. " \
-                    "Choose another default for those workflows first.")
+      Capybara.string(response.body)
+    end
+
+    def query_filters(href)
+      query = Rack::Utils.parse_query(URI.parse(href).query)
+      JSON.parse(query["query_props"] || query["filters"])
+    end
+
+    shared_examples "keeps the status" do
+      it "keeps the status" do
+        expect { delete_status }.not_to change { Status.exists?(status.id) }.from(true)
+      end
+    end
+
+    context "when work packages use it" do
+      before { create_list(:work_package, 2, status:) }
+
+      it_behaves_like "keeps the status"
+
+      it "counts them and links to them" do
+        delete_status
+
+        expect(flash_page).to have_text("2 work packages still use this status.")
+        expect(query_filters(flash_page.find_link("this view")[:href])["f"])
+          .to contain_exactly({ "n" => "status", "o" => "=", "v" => [status.id.to_s] })
+      end
+    end
+
+    context "when a work package uses it in an archived project" do
+      let(:archived) { create(:project, name: "Mothballed", active: false) }
+
+      before { create(:work_package, status:, project: archived) }
+
+      it "names the archived project" do
+        delete_status
+
+        expect(flash_page).to have_link("Mothballed")
+      end
+    end
+
+    context "when workflows use it as their default" do
+      before { create(:named_workflow, default_status: status) }
+
+      it_behaves_like "keeps the status"
+
+      it "counts them and links to them" do
+        delete_status
+
+        expect(flash_page).to have_text("1 workflow still uses this status as its default.")
+        expect(query_filters(flash_page.find_link("this view")[:href]))
+          .to eq([{ "default_status_id" => { "operator" => "=", "values" => [status.id] } }])
+      end
+    end
+
+    context "when both work packages and workflows use it" do
+      before do
+        create(:work_package, status:)
+        create_list(:named_workflow, 2, default_status: status)
+      end
+
+      it_behaves_like "keeps the status"
+
+      it "names both" do
+        delete_status
+
+        expect(flash_page).to have_text("1 work package still uses this status.")
+        expect(flash_page).to have_text("2 workflows still use this status as their default.")
+      end
+    end
+
+    context "when nothing uses it" do
+      it "deletes it" do
+        expect { delete_status }.to change { Status.exists?(status.id) }.from(true).to(false)
+        expect(flash_page).to have_text("Successful deletion.")
+      end
     end
   end
 

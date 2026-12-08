@@ -96,9 +96,10 @@ class StatusesController < ApplicationController
 
   def destroy_status
     status = Status.find(params.expect(:id))
-    if status.is_default?
-      [:error, I18n.t(:error_unable_delete_default_status)]
-    elsif status.destroy
+    refusal = deletion_refusal(status)
+    return [:error, refusal] if refusal
+
+    if status.destroy
       [:notice, I18n.t(:notice_successful_delete)]
     else
       [:error, status.errors.full_messages.to_sentence]
@@ -106,6 +107,41 @@ class StatusesController < ApplicationController
   rescue StandardError
     [:error, I18n.t(:error_unable_delete_status)]
   end
+
+  def deletion_refusal(status)
+    return I18n.t(:error_unable_delete_default_status) if status.is_default?
+
+    (work_package_blockers(status) + workflow_blockers(status)).presence
+  end
+
+  def work_package_blockers(status)
+    work_packages = WorkPackage.where(status:)
+    count = work_packages.count
+    return [] if count.zero?
+
+    url = work_packages_path(query_props: { f: [{ n: "status", o: "=", v: [status.id.to_s] }] }.to_json)
+    [sanitized_message(I18n.t("statuses.destroy.work_packages_html", count:, url:))] +
+      archived_projects_blockers(work_packages)
+  end
+
+  # Work packages of archived projects are missing from the list the message links to.
+  def archived_projects_blockers(work_packages)
+    projects = Project.archived.where(id: work_packages.select(:project_id))
+    return [] if projects.empty?
+
+    [sanitized_message(I18n.t(:error_can_not_delete_in_use_archived_work_packages,
+                              archived_projects_urls: helpers.archived_projects_urls_for(projects)))]
+  end
+
+  def workflow_blockers(status)
+    count = status.defaulting_workflows.count
+    return [] if count.zero?
+
+    url = helpers.status_default_workflows_filter_path(status)
+    [sanitized_message(I18n.t("statuses.destroy.workflows_html", count:, url:))]
+  end
+
+  def sanitized_message(html) = helpers.sanitize(html, attributes: %w(href target rel))
 
   def render_move_success
     @query = Queries::Statuses::StatusQuery.new(user: current_user)
