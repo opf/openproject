@@ -392,6 +392,30 @@ describe('TimelineCellRenderer', () => {
       expect(tooltip).toHaveTextContent(`Previous dates: ${moment('2026-10-10').format('L')} -`);
     });
 
+    it('reuses the baseline bar across refreshes for a start-only baseline', () => {
+      // The missing due date is faded towards moment() (now) on every render, a fresh
+      // timestamp each time unless time is advanced between renders as done here - the
+      // signature must not be built from that fallback value, or the bar would be torn
+      // down and recreated on every refresh instead of reused.
+      vi.useFakeTimers();
+      activateBaseline();
+      const renderInfo = baselineInfo({ startDate: '2026-10-10', dueDate: null });
+      const element = renderer.render(renderInfo);
+      mount.side.appendChild(element);
+
+      renderer.update(element, null, renderInfo);
+      const baselineBar = mount.side.querySelector('.baseline-bar');
+      const tooltip = mount.side.querySelector('tool-tip');
+
+      vi.advanceTimersByTime(1000);
+      renderer.update(element, null, renderInfo);
+
+      expect(mount.side.querySelector('.baseline-bar')).toBe(baselineBar);
+      expect(mount.side.querySelector('tool-tip')).toBe(tooltip);
+      expect(mount.side.querySelectorAll('.baseline-bar')).toHaveLength(1);
+      vi.useRealTimers();
+    });
+
     it('fades the baseline bar towards its missing start when only a due date is present', () => {
       activateBaseline();
       stubTranslations({ 'js.work_packages.baseline.previous_dates_tooltip': 'Previous dates: %{start_date} - %{finish_date}' });

@@ -698,7 +698,7 @@ export class TimelineCellRenderer {
     // (which also depends on the current zoom level) still needs refreshing every time. The
     // signature lives on this work package's own element, not the row, since a grouped row
     // can hold more than one work package's bar.
-    const signature = `${start.valueOf()}|${due.valueOf()}|${currentStart.valueOf()}|${currentDue.valueOf()}`;
+    const signature = `${dates.start.valueOf()}|${dates.due.valueOf()}|${rawCurrentStart.valueOf()}|${rawCurrentDue.valueOf()}`;
     let baselineBar = element.dataset.baselineSignature ? row.querySelector<HTMLElement>(`.baseline-bar${owner}`) : null;
 
     if (!baselineBar || element.dataset.baselineSignature !== signature) {
