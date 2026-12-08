@@ -90,10 +90,12 @@ RSpec.describe Import::JiraCreateProjectTypeVariantsJob do
     context "when the type no longer allows project-specific variants" do
       before { type.update!(allow_project_variants: false) }
 
-      it "fails without creating a variant" do
+      it "fails without creating a variant or copying its form and workflow" do
         expect { described_class.perform_now(jira_import.id, jira_project.id) }
-          .to raise_error(/allow project-specific variants/)
+          .to raise_error("This type does not allow creation of variants inside projects.")
           .and not_change(TypeVariant, :count)
+          .and not_change(FormConfiguration, :count)
+          .and not_change(Workflow, :count)
       end
     end
   end
