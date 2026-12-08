@@ -43,5 +43,6 @@ FactoryBot.define do
     end
     embedding_vector_dimensions { 1024 }
     context_token_length { 8192 }
+    batch_size { 100 }
   end
 end

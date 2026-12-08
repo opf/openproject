@@ -58,6 +58,12 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(autocompleter[:"data-items"]).to include("bge-m3")
     end
 
+    it "prefills the embedding batch size with its default" do
+      rendered_component
+
+      expect(page).to have_field(SemanticIndex.human_attribute_name(:batch_size), with: "100")
+    end
+
     it "refreshes through the collection route" do
       rendered_component
 
@@ -83,6 +89,13 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       autocompleter = page.find("[data-test-selector='llm-semantic-index--model']")
       expect(autocompleter[:"data-disabled"]).to eq("false")
       expect(autocompleter[:"data-items"]).to include("bge-m3")
+    end
+
+    it "keeps the embedding batch size editable" do
+      rendered_component
+
+      expect(page).to have_field(SemanticIndex.human_attribute_name(:batch_size),
+                                 with: semantic_index.batch_size.to_s, disabled: false)
     end
   end
 
