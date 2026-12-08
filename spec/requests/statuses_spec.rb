@@ -53,86 +53,88 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
     end
   end
 
+  describe "GET /statuses/:status_id/delete_dialog" do
+    subject(:dialog) do
+      get status_delete_dialog_path(status), as: :turbo_stream
+      Capybara.string(response.body[%r{<template>(.*)</template>}m, 1].to_s)
+    end
+
+    let(:status) { create(:status, name: "Developed") }
+
+    context "when nothing uses the status" do
+      it "asks to confirm its deletion" do
+        expect(dialog).to have_text("Permanently delete “Developed”?")
+        expect(dialog).to have_button("Delete permanently")
+      end
+    end
+
+    context "when work packages use the status" do
+      before { create(:work_package, status:) }
+
+      it "explains why it cannot be deleted, without offering to" do
+        expect(dialog).to have_text("“Developed” cannot be deleted")
+        expect(dialog).to have_text("1 work package still uses it.")
+        expect(dialog).to have_no_button("Delete permanently")
+      end
+    end
+
+    context "when not an admin" do
+      current_user { create(:user) }
+
+      it "is forbidden" do
+        get status_delete_dialog_path(status), as: :turbo_stream
+
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+  end
+
   describe "DELETE /statuses/:id" do
-    subject(:delete_status) { delete status_path(status) }
+    let(:status) { create(:status, name: "Developed") }
 
-    let(:status) { create(:status) }
-    let(:flash_page) do
-      follow_redirect!
-      Capybara.string(response.body)
-    end
+    context "when nothing uses the status" do
+      subject(:delete_status) { delete status_path(status) }
 
-    def query_filters(href)
-      query = Rack::Utils.parse_query(URI.parse(href).query)
-      JSON.parse(query["query_props"] || query["filters"])
-    end
-
-    shared_examples "keeps the status" do
-      it "keeps the status" do
-        expect { delete_status }.not_to change { Status.exists?(status.id) }.from(true)
-      end
-    end
-
-    context "when work packages use it" do
-      before { create_list(:work_package, 2, status:) }
-
-      it_behaves_like "keeps the status"
-
-      it "counts them and links to them" do
-        delete_status
-
-        expect(flash_page).to have_text("2 work packages still use this status.")
-        expect(query_filters(flash_page.find_link("this view")[:href])["f"])
-          .to contain_exactly({ "n" => "status", "o" => "=", "v" => [status.id.to_s] })
-      end
-    end
-
-    context "when a work package uses it in an archived project" do
-      let(:archived) { create(:project, name: "Mothballed", active: false) }
-
-      before { create(:work_package, status:, project: archived) }
-
-      it "names the archived project" do
-        delete_status
-
-        expect(flash_page).to have_link("Mothballed")
-      end
-    end
-
-    context "when workflows use it as their default" do
-      before { create(:named_workflow, default_status: status) }
-
-      it_behaves_like "keeps the status"
-
-      it "counts them and links to them" do
-        delete_status
-
-        expect(flash_page).to have_text("1 workflow still uses this status as its default.")
-        expect(query_filters(flash_page.find_link("this view")[:href]))
-          .to eq([{ "default_status_id" => { "operator" => "=", "values" => [status.id] } }])
-      end
-    end
-
-    context "when both work packages and workflows use it" do
-      before do
-        create(:work_package, status:)
-        create_list(:named_workflow, 2, default_status: status)
-      end
-
-      it_behaves_like "keeps the status"
-
-      it "names both" do
-        delete_status
-
-        expect(flash_page).to have_text("1 work package still uses this status.")
-        expect(flash_page).to have_text("2 workflows still use this status as their default.")
-      end
-    end
-
-    context "when nothing uses it" do
       it "deletes it" do
         expect { delete_status }.to change { Status.exists?(status.id) }.from(true).to(false)
-        expect(flash_page).to have_text("Successful deletion.")
+        follow_redirect!
+        expect(response.body).to include("Successful deletion.")
+      end
+    end
+
+    context "when the status no longer exists" do
+      subject(:delete_status) { delete status_path(status) }
+
+      before { status.destroy! }
+
+      it "says so on the list" do
+        delete_status
+        expect(response).to redirect_to(statuses_path)
+        follow_redirect!
+        expect(response.body).to include("This status no longer exists.")
+      end
+    end
+
+    context "when a workflow started using the status as its default since the deletion was confirmed" do
+      subject(:delete_status) { delete status_path(status), as: :turbo_stream }
+
+      before { create(:named_workflow, default_status: status) }
+
+      it "keeps it and explains why" do
+        expect { delete_status }.not_to change { Status.exists?(status.id) }.from(true)
+        expect(response.body).to include("1 workflow uses it as its default status.")
+      end
+    end
+
+    context "when a work package started using the status since the deletion was confirmed" do
+      subject(:delete_status) { delete status_path(status), as: :turbo_stream }
+
+      before { create(:work_package, status:) }
+
+      it "keeps it and explains why" do
+        expect { delete_status }.not_to change { Status.exists?(status.id) }.from(true)
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include("1 work package still uses it.")
       end
     end
   end

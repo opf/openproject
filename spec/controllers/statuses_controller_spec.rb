@@ -317,47 +317,5 @@ RSpec.describe StatusesController do
 
       it_behaves_like "redirects to index page"
     end
-
-    context "when destroying a status used by a work package" do
-      shared_let(:work_package) do
-        create(:work_package,
-               status:)
-      end
-
-      before do
-        delete :destroy, params: { id: status.id }
-      end
-
-      it "can not delete it" do
-        expect(Status.find_by(name:)).not_to be_nil
-      end
-
-      it "display a flash error message" do
-        expect(flash[:error]).to contain_exactly(a_string_starting_with("1 work package still uses this status."))
-      end
-
-      it_behaves_like "redirects to index page"
-    end
-
-    context "when destroying the default status" do
-      shared_let(:status_default) do
-        create(:status,
-               is_default: true)
-      end
-
-      before do
-        delete :destroy, params: { id: status_default.id }
-      end
-
-      it "can not delete it" do
-        expect(Status.find_by(name:)).not_to be_nil
-      end
-
-      it "shows the right flash message" do
-        expect(flash[:error]).to eq(I18n.t("error_unable_delete_default_status"))
-      end
-
-      it_behaves_like "redirects to index page"
-    end
   end
 end

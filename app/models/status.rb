@@ -136,7 +136,11 @@ class Status < ApplicationRecord
   private
 
   def check_integrity
-    raise "Can't delete status" if WorkPackage.exists?(status_id: id)
+    count = WorkPackage.where(status_id: id).count
+    return if count.zero?
+
+    errors.add(:base, :in_use_by_work_packages, count:)
+    throw :abort
   end
 
   def default_status_must_not_be_readonly
