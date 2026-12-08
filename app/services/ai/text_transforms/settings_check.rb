@@ -42,6 +42,10 @@ module AI
         error_for(gateway.check_thinking(value), :ai_text_assistant_thinking)
       end
 
+      def thinking_retest_error(value)
+        thinking_error(value) if gateway.thinking_options.kind == :free_text
+      end
+
       def message(key, options) = I18n.t(key, scope: ERROR_SCOPE, **options)
 
       private

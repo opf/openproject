@@ -105,7 +105,7 @@ RSpec.describe Llm::TextTransformGateway, :llm_server_helpers, :webmock,
       options = gateway.thinking_options
 
       expect(options.kind).to eq(:select)
-      expect(options.choices).to start_with("", "low")
+      expect(options.choices).to start_with("none", "low")
     end
   end
 

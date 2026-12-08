@@ -80,7 +80,7 @@ module Llm
     def apply_known(chat, value)
       if value == ON && options.choices.include?(ON)
         chat.with_thinking(true)
-      elsif options.choices.include?(value) && value.present?
+      elsif value.present? && value != NONE && options.choices.include?(value)
         chat.with_thinking(effort: value)
       else
         off_possible? ? chat.with_thinking(false) : chat
@@ -100,9 +100,9 @@ module Llm
     end
 
     def choices
-      efforts = info.reasoning_option_values(:effort).without("none")
+      efforts = info.reasoning_option_values(:effort).without(NONE)
 
-      [""] + (efforts.presence || [ON])
+      [off_possible? ? NONE : ""] + (efforts.presence || [ON])
     end
 
     def off_possible?

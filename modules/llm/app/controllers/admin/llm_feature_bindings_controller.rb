@@ -36,7 +36,7 @@ module Admin
     menu_item :llm_connection
 
     SETTINGS = %i[ai_text_assistant_thinking].freeze
-    CHECKS = { ai_text_assistant_thinking: :thinking_error }.freeze
+    RETESTS = { ai_text_assistant_thinking: :thinking_retest_error }.freeze
 
     before_action :require_feature
     before_action :require_admin
@@ -110,31 +110,33 @@ module Admin
       binding.resolved_model != previous_model
     end
 
-    # Runs after the model is saved, so the settings are checked against the model they will be used with.
-    # The contract tests changed values only, so after a model change the unchanged ones are tested here,
-    # before anything is saved.
     def settings_errors(feature, model_changed:)
       settings = submitted_settings(feature)
-      return {} if settings.empty?
-
-      errors = model_changed ? retest_errors(unchanged(settings)) : {}
-      return errors if errors.any?
+      errors = model_changed && retest?(feature) ? retest_errors(settings) : {}
+      return errors if errors.any? || settings.empty?
 
       call = ::Settings::UpdateService.new(user: current_user).call(settings)
       call.success? ? {} : errors_by_setting(call.errors, settings)
     end
 
-    def unchanged(settings)
-      settings.select { |name, value| value.present? && value == Setting.public_send(name).to_s }
+    def retest?(feature)
+      feature.key == :description_assistant &&
+        OpenProject::FeatureDecisions.ai_text_actions_active? &&
+        EnterpriseToken.allows_to?(:text_assistant)
     end
 
     def retest_errors(settings)
       check = AI::TextTransforms::SettingsCheck.new
 
-      settings.each_with_object({}) do |(name, value), errors|
-        key, options = check.public_send(CHECKS.fetch(name), value)
+      kept_values(settings).each_with_object({}) do |(name, value), errors|
+        key, options = check.public_send(RETESTS.fetch(name), value)
         errors[field_for(key, name)] = check.message(key, options) if key
       end
+    end
+
+    def kept_values(settings)
+      SETTINGS.index_with { |name| Setting.public_send(name).to_s }
+              .select { |name, value| value.present? && settings.fetch(name, value) == value }
     end
 
     def submitted_settings(feature)

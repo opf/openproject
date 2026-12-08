@@ -423,7 +423,7 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
     let!(:provider) { create(:inference_provider, :with_models, base_url:) }
     let(:connection) { LlmConnection.current }
     let(:gateway) { instance_double(AI::TextTransforms::NullGateway) }
-    let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :select, choices: ["", "low", "high"]) }
+    let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :select, choices: ["none", "low", "high"]) }
     let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :accepted, reason: nil) }
     let(:qwen_id) { provider.models.find_by!(external_id: "qwen3.6-27b").id }
 
@@ -553,6 +553,7 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
 
     context "when the model changes and the stored thinking effort is kept",
             with_settings: { ai_text_assistant_thinking: "low" } do
+      let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :free_text, choices: []) }
       let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
 
       it "tests the stored value against the new model" do
@@ -566,6 +567,7 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
 
     context "when the model changes and the stored thinking effort is sent with spaces around it",
             with_settings: { ai_text_assistant_thinking: "low" } do
+      let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :free_text, choices: []) }
       let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
 
       it "still tests it against the new model" do
@@ -574,6 +576,30 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
 
         expect(gateway).to have_received(:check_thinking).with("low").once
         expect(flash[:error]).to include(setting_error(:ai_text_assistant_thinking_rejected))
+      end
+    end
+
+    context "when the model changes and the disabled thinking field is not sent",
+            with_settings: { ai_text_assistant_thinking: "low" } do
+      let(:thinking_options) { AI::TextTransforms::Gateway::ThinkingOptions.new(kind: :free_text, choices: []) }
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
+
+      it "tests the stored value against the new model" do
+        patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: qwen_id } }
+
+        expect(gateway).to have_received(:check_thinking).with("low").once
+        expect(flash[:error]).to include(setting_error(:ai_text_assistant_thinking_rejected))
+      end
+    end
+
+    context "when the model changes to one that describes its thinking controls",
+            with_settings: { ai_text_assistant_thinking: "bogus" } do
+      it "keeps the stored value without a test" do
+        patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: qwen_id } }
+
+        expect(gateway).not_to have_received(:check_thinking)
+        expect(flash[:notice]).to be_present
+        expect(Setting.ai_text_assistant_thinking).to eq("bogus")
       end
     end
 
@@ -604,6 +630,89 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
             params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_thinking: "high" } }
 
       expect(Setting.ai_text_assistant_thinking).to eq("none")
+    end
+  end
+
+  describe "the thinking effort with the models the registry describes",
+           with_ee: %i[text_assistant],
+           with_flag: { llm_connection: true, semantic_search: true, ai_text_actions: true } do
+    let!(:provider) { create(:inference_provider, :with_models, base_url:) }
+    let(:connection) { LlmConnection.current }
+    let(:completions) { "#{base_url}/chat/completions" }
+    let(:thinking_field) { "llm_feature_binding[ai_text_assistant_thinking]" }
+
+    def bind(external_id)
+      model = provider.models.find_by(external_id:) || create(:llm_model, inference_provider: provider, external_id:)
+      create(:llm_feature_binding, llm_connection: connection, feature_key: "description_assistant", llm_model: model)
+      model
+    end
+
+    def save(model, **settings)
+      patch llm_feature_binding_path("description_assistant"),
+            params: { llm_feature_binding: { llm_model_id: model.id, **settings } }
+    end
+
+    before { login_as admin }
+
+    context "with a model that can turn thinking off" do
+      let!(:model) { bind("gpt-5.1") }
+
+      it "offers off as none and keeps none when the form is saved unchanged" do
+        get llm_feature_bindings_path
+
+        expect(page).to have_css("select[name='#{thinking_field}'] option[value='none'][selected]", text: "Off")
+
+        save(model, ai_text_assistant_thinking: "none")
+
+        expect(Setting.ai_text_assistant_thinking).to eq("none")
+        expect(flash[:notice]).to be_present
+      end
+    end
+
+    context "with a model that cannot turn thinking off" do
+      before { bind("gpt-5") }
+
+      it "offers the model default instead of off" do
+        get llm_feature_bindings_path
+
+        expect(page).to have_css("select[name='#{thinking_field}'] option[value=''][selected]", text: "Model default")
+        expect(page).to have_no_css("select[name='#{thinking_field}'] option", text: "Off")
+      end
+    end
+
+    context "when the model changes to one that cannot think", with_settings: { ai_text_assistant_thinking: "high" } do
+      before { bind("gpt-5.1") }
+
+      it "saves the model without an error and keeps the stored value" do
+        save(create(:llm_model, inference_provider: provider, external_id: "gpt-4.1"))
+
+        expect(response).to redirect_to(llm_feature_bindings_path)
+        expect(flash[:notice]).to be_present
+        expect(connection.feature_bindings.find_by!(feature_key: "description_assistant").llm_model.external_id)
+          .to eq("gpt-4.1")
+        expect(Setting.ai_text_assistant_thinking).to eq("high")
+        expect(WebMock).not_to have_requested(:post, completions)
+      end
+    end
+
+    context "when the model changes from one that cannot think to an unknown one",
+            with_settings: { ai_text_assistant_thinking: "high" } do
+      before { bind("gpt-4.1") }
+
+      it "tests the stored value against the new model" do
+        stub_request(:post, completions)
+          .to_return(status: 400, headers: { "Content-Type" => "application/json" },
+                     body: { error: { message: "Unsupported value: 'reasoning_effort'" } }.to_json)
+
+        save(provider.models.find_by!(external_id: "qwen3.6-27b"))
+
+        expect(WebMock).to(have_requested(:post, completions).with do |request|
+          JSON.parse(request.body)["reasoning_effort"] == "high"
+        end)
+        expect(flash[:error]).to include(
+          I18n.t(:ai_text_assistant_thinking_rejected, scope: "activerecord.errors.models.setting.attributes.base")
+        )
+      end
     end
   end
 end

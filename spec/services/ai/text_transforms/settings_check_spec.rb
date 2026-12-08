@@ -68,4 +68,32 @@ RSpec.describe AI::TextTransforms::SettingsCheck do
       end
     end
   end
+
+  describe "#thinking_retest_error" do
+    let(:check) { check_with(:rejected, :refused) }
+
+    before do
+      allow(gateway).to receive(:thinking_options)
+        .and_return(AI::TextTransforms::Gateway::ThinkingOptions.new(kind:, choices: []))
+    end
+
+    context "with a model whose thinking controls are unknown" do
+      let(:kind) { :free_text }
+
+      it "tests the value" do
+        expect(settings_check.thinking_retest_error("low")).to eq([:ai_text_assistant_thinking_rejected, {}])
+      end
+    end
+
+    %i[select unsupported].each do |known_kind|
+      context "with a #{known_kind} model" do
+        let(:kind) { known_kind }
+
+        it "does not test the value, as the model applies one it does not offer as off" do
+          expect(settings_check.thinking_retest_error("low")).to be_nil
+          expect(gateway).not_to have_received(:check_thinking)
+        end
+      end
+    end
+  end
 end

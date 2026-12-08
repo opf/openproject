@@ -120,17 +120,18 @@ module LlmConnections
       submitted_settings.fetch(:ai_text_assistant_thinking) { Setting.ai_text_assistant_thinking }.to_s
     end
 
-    # A stored value the model does not offer is applied as off, so the select shows off.
     def shown_thinking
-      thinking_values.include?(stored_thinking) ? stored_thinking : ""
+      thinking_values.include?(stored_thinking) ? stored_thinking : thinking_values.first
     end
 
     def thinking_values
-      thinking_options.kind == :select ? thinking_options.choices : [""]
+      thinking_options.kind == :select ? thinking_options.choices : [Llm::ThinkingControl::NONE]
     end
 
     def thinking_label(value)
-      I18n.t(value.presence || "off", scope: "admin.llm_feature_bindings.form.thinking_levels", default: value.humanize)
+      key = { "" => "model_default", Llm::ThinkingControl::NONE => "off" }.fetch(value, value)
+
+      I18n.t(key, scope: "admin.llm_feature_bindings.form.thinking_levels", default: value.humanize)
     end
 
     def thinking_caption

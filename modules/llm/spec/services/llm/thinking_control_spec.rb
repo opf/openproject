@@ -48,9 +48,19 @@ RSpec.describe Llm::ThinkingControl do
     context "with a model whose registry entry lists effort values" do
       let(:model_id) { "gpt-5.1" }
 
-      it "offers off and the effort values the model allows" do
+      it "offers off as none and the effort values the model allows" do
         expect(control.options.kind).to eq(:select)
-        expect(control.options.choices).to eq(["", "low", "medium", "high"])
+        expect(control.options.choices).to eq(["none", "low", "medium", "high"])
+      end
+    end
+
+    context "with a model whose registry entry cannot turn thinking off" do
+      let(:model_id) { "gpt-5" }
+
+      it "offers the model default as a blank value instead of off" do
+        expect(control.options.kind).to eq(:select)
+        expect(control.options.choices.first).to eq("")
+        expect(control.options.choices).not_to include("none")
       end
     end
 
@@ -159,6 +169,17 @@ RSpec.describe Llm::ThinkingControl do
         control.apply(chat, "high")
 
         expect(chat).to have_received(:with_thinking).with(effort: "high")
+      end
+    end
+
+    context "with a model the registry cannot turn thinking off for" do
+      let(:model_id) { "gpt-5" }
+
+      ["", "none"].each do |value|
+        it "sends nothing for #{value.inspect}" do
+          expect(control.apply(chat, value)).to eq(chat)
+          expect(chat).not_to have_received(:with_thinking)
+        end
       end
     end
 

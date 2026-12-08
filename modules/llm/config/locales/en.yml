@@ -234,7 +234,7 @@ en:
       form:
         model_caption_ruled_out: "Models known to lack a capability this feature needs are not offered."
         thinking:
-          caption: "Balance answer quality against speed and cost. Off turns thinking off where the model allows it."
+          caption: "Balance answer quality against speed and cost."
           caption_free_text: "The value your model expects, e.g. \"low\", or \"none\" for off. Leave empty to send nothing. Saving tests it with a short request."
           unavailable: "Save a model the LLM server offers to set the thinking effort."
           unsupported: "The selected model does not allow a custom thinking effort."
@@ -244,6 +244,7 @@ en:
           max: "Maximum"
           medium: "Medium"
           minimal: "Minimal"
+          model_default: "Model default"
           "off": "Off"
           "on": "On"
           xhigh: "Extra high"
