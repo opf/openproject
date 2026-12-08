@@ -62,11 +62,8 @@ RSpec.describe "Authentication Settings", :js do
     end
 
     it "allows changing session expiration options" do
-      expect(login_page).to have_unchecked_field "Session expires"
-      expect(login_page).to have_no_field "Session expiration time after inactivity"
-
-      check "Session expires"
-      expect(login_page).to have_field "Session expiration time after inactivity"
+      expect(login_page).to have_checked_field "Session expires"
+      expect(login_page).to have_field "Session expiration time after inactivity", with: "15"
 
       fill_in "Session expiration time after inactivity", with: "30"
 
@@ -87,6 +84,9 @@ RSpec.describe "Authentication Settings", :js do
 
       expect(login_page).to have_unchecked_field "Session expires"
       expect(login_page).to have_no_field "Session expiration time after inactivity"
+
+      check "Session expires"
+      expect(login_page).to have_field "Session expiration time after inactivity"
     end
 
     it "allows changing logging options" do

@@ -1232,10 +1232,10 @@ module Settings
         default: "_open_project_session"
       },
       session_ttl_enabled: {
-        default: false
+        default: true
       },
       session_ttl: {
-        default: 120
+        default: 15
       },
       show_community_links: {
         description: "Enable or disable links to OpenProject community instances",
