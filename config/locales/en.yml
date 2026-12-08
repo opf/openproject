@@ -1015,6 +1015,13 @@ en:
         status:
           attributes:
             base:
+              default_of_workflows:
+                one: "%{count} workflow uses it as its default status."
+                other: "%{count} workflows use it as their default status."
+              in_use_by_work_packages:
+                one: "%{count} work package still uses it."
+                other: "%{count} work packages still use it."
+              is_default: "It is the default status. Make another status the default first."
               restrict_dependent_destroy:
                 has_many: "Unable to delete a status that is the default of a workflow. Choose another default for those workflows first."
             default_done_ratio:
@@ -3745,8 +3752,6 @@ en:
   error_scm_not_found: "The entry or revision was not found in the repository."
   error_token_authenticity: "Unable to verify Cross-Site Request Forgery token. Did you try to submit data on multiple browsers or tabs? Please close all tabs and try again."
   error_type_could_not_be_saved: "Type could not be saved"
-  error_unable_delete_default_status: "Unable to delete the default work package status. Please select another default work package status before deleting the current one."
-  error_unable_delete_status: "The work package status cannot be deleted since it is used by at least one work package."
   error_unable_delete_wiki: "Unable to delete the wiki page."
   error_unable_to_connect: "Unable to connect (%{value})"
   error_unable_update_wiki: "Unable to update the wiki page."
@@ -7475,6 +7480,22 @@ en:
   status_registered: registered
 
   statuses:
+    delete_dialog:
+      confirm:
+        description: "This cannot be undone."
+        heading: "Permanently delete “%{name}”?"
+        title: "Delete status"
+        workflows:
+          one: "It will be removed from %{count} workflow."
+          other: "It will be removed from %{count} workflows."
+      errors:
+        archived_projects_html: "Some of them are in archived projects, which have to be reactivated first: %{projects}."
+        heading: "“%{name}” cannot be deleted"
+        show_work_packages: "Show work packages"
+        show_workflows: "Show workflows"
+        title: "Status cannot be deleted"
+    destroy:
+      missing: "This status no longer exists."
     edit:
       captions:
         category:

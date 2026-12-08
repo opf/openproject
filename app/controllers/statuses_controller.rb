@@ -73,8 +73,13 @@ class StatusesController < ApplicationController
   end
 
   def destroy
-    type, message = destroy_status
-    flash[type] = message
+    @status = Status.find_by(id: params.expect(:id))
+    return refuse_missing_status unless @status
+
+    service_call = Statuses::DeleteService.new(user: current_user, model: @status).call
+    return refuse_deletion(service_call.errors) if service_call.failure?
+
+    flash[:notice] = I18n.t(:notice_successful_delete)
     redirect_to action: "index", status: :see_other
   end
 
@@ -94,17 +99,16 @@ class StatusesController < ApplicationController
 
   protected
 
-  def destroy_status
-    status = Status.find(params.expect(:id))
-    if status.is_default?
-      [:error, I18n.t(:error_unable_delete_default_status)]
-    elsif status.destroy
-      [:notice, I18n.t(:notice_successful_delete)]
-    else
-      [:error, status.errors.full_messages.to_sentence]
-    end
-  rescue StandardError
-    [:error, I18n.t(:error_unable_delete_status)]
+  # Another admin may have deleted it while its deletion dialog was open.
+  def refuse_missing_status
+    flash[:error] = I18n.t("statuses.destroy.missing")
+    redirect_to action: "index", status: :see_other
+  end
+
+  # Something may have started using the status while its deletion dialog was open.
+  def refuse_deletion(errors)
+    respond_with_dialog(Statuses::DeleteDialogs::ErrorsComponent.new(@status, errors:),
+                        status: :unprocessable_content)
   end
 
   def render_move_success

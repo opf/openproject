@@ -53,20 +53,89 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
     end
   end
 
+  describe "GET /statuses/:status_id/delete_dialog" do
+    subject(:dialog) do
+      get status_delete_dialog_path(status), as: :turbo_stream
+      Capybara.string(response.body[%r{<template>(.*)</template>}m, 1].to_s)
+    end
+
+    let(:status) { create(:status, name: "Developed") }
+
+    context "when nothing uses the status" do
+      it "asks to confirm its deletion" do
+        expect(dialog).to have_text("Permanently delete “Developed”?")
+        expect(dialog).to have_button("Delete permanently")
+      end
+    end
+
+    context "when work packages use the status" do
+      before { create(:work_package, status:) }
+
+      it "explains why it cannot be deleted, without offering to" do
+        expect(dialog).to have_text("“Developed” cannot be deleted")
+        expect(dialog).to have_text("1 work package still uses it.")
+        expect(dialog).to have_no_button("Delete permanently")
+      end
+    end
+
+    context "when not an admin" do
+      current_user { create(:user) }
+
+      it "is forbidden" do
+        get status_delete_dialog_path(status), as: :turbo_stream
+
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+  end
+
   describe "DELETE /statuses/:id" do
-    subject(:delete_status) { delete status_path(status) }
+    let(:status) { create(:status, name: "Developed") }
 
-    let(:status) { create(:status) }
+    context "when nothing uses the status" do
+      subject(:delete_status) { delete status_path(status) }
 
-    before { create(:named_workflow, default_status: status) }
+      it "deletes it" do
+        expect { delete_status }.to change { Status.exists?(status.id) }.from(true).to(false)
+        follow_redirect!
+        expect(response.body).to include("Successful deletion.")
+      end
+    end
 
-    it "keeps a status that is the default of a workflow" do
-      expect { delete_status }.not_to change { Status.exists?(status.id) }.from(true)
+    context "when the status no longer exists" do
+      subject(:delete_status) { delete status_path(status) }
 
-      follow_redirect!
-      expect(response.body)
-        .to include("Unable to delete a status that is the default of a workflow. " \
-                    "Choose another default for those workflows first.")
+      before { status.destroy! }
+
+      it "says so on the list" do
+        delete_status
+        expect(response).to redirect_to(statuses_path)
+        follow_redirect!
+        expect(response.body).to include("This status no longer exists.")
+      end
+    end
+
+    context "when a workflow started using the status as its default since the deletion was confirmed" do
+      subject(:delete_status) { delete status_path(status), as: :turbo_stream }
+
+      before { create(:named_workflow, default_status: status) }
+
+      it "keeps it and explains why" do
+        expect { delete_status }.not_to change { Status.exists?(status.id) }.from(true)
+        expect(response.body).to include("1 workflow uses it as its default status.")
+      end
+    end
+
+    context "when a work package started using the status since the deletion was confirmed" do
+      subject(:delete_status) { delete status_path(status), as: :turbo_stream }
+
+      before { create(:work_package, status:) }
+
+      it "keeps it and explains why" do
+        expect { delete_status }.not_to change { Status.exists?(status.id) }.from(true)
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include("1 work package still uses it.")
+      end
     end
   end
 

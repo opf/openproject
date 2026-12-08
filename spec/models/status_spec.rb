@@ -146,11 +146,12 @@ RSpec.describe Status do
   end
 
   describe "#destroy" do
-    it "cannot be destroyed if the status is in use" do
-      work_package = create(:work_package)
+    it "is refused while work packages use the status" do
+      status = create(:work_package).status
 
-      expect { work_package.status.destroy }
-        .to raise_error(RuntimeError, "Can't delete status")
+      expect(status.destroy).to be(false)
+      expect(status.errors.full_messages).to contain_exactly("1 work package still uses it.")
+      expect(described_class).to exist(status.id)
     end
 
     context "when it is the default status of a workflow" do
