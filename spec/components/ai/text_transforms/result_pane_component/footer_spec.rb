@@ -111,6 +111,27 @@ RSpec.describe AI::TextTransforms::ResultPaneComponent::Footer, type: :component
     it "copies the raw text with a clipboard button" do
       expect(subject).to have_element(:"clipboard-copy", "aria-label": "Copy", value: "Login **works** again")
     end
+
+    context "with a copy only action" do
+      let(:action) { build(:ai_text_action, :copy_only, label: "Suggest subject") }
+
+      def pane_label(key)
+        I18n.t("ai.text_transform.pane.#{key}")
+      end
+
+      it "offers Close and a text only primary Copy button, but neither Replace nor the icon only copy button" do
+        expect(subject).to have_css("button[type=submit][form='#{close_form_id}']", text: pane_label(:close))
+        copy = subject.find("clipboard-copy.Button--primary[value='Login **works** again']")
+        expect(copy).to have_css("[data-ai-text-transform-copy-target='label']", exact_text: pane_label(:copy))
+        expect(copy).to have_css("[data-ai-text-transform-copy-target='copiedLabel'].v-hidden",
+                                 exact_text: pane_label(:copied))
+        expect(subject).to have_css("clipboard-copy", count: 1)
+        expect(subject).to have_no_css("clipboard-copy .octicon")
+        expect(subject).to have_css("clipboard-copy + [data-clipboard-copy-feedback][aria-live='polite']", visible: :all)
+        expect(subject).to have_no_button(pane_label(:replace))
+        expect(subject).to have_no_css(apply_form)
+      end
+    end
   end
 
   context "when failed" do
