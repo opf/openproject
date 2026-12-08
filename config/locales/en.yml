@@ -8939,6 +8939,8 @@ en:
       copy_title: "Copy workflow %{name}"
       default_status:
         caption: "New work packages start in this status. It is always part of the workflow."
+        icon_label: "Default status"
+        icon_tooltip: "Default status: new work packages start here"
         label: "Default status"
       description:
         caption: "Add a short description about where and how will this workflow be used."

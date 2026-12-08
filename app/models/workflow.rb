@@ -30,6 +30,8 @@
 class Workflow < ApplicationRecord
   include WorkPackageTypes::NamedReference
 
+  DEFAULT_STATUS_ICON = :home
+
   belongs_to :default_status, class_name: "Status", optional: true
   has_many :type_variants, dependent: :restrict_with_error, inverse_of: :workflow
   has_many :status_transitions,

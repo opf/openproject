@@ -117,7 +117,10 @@ See COPYRIGHT and LICENSE files for more details.
                     )
                   )
                 %>
-                <%= render(Primer::Beta::Truncate.new(flex: 1)) { new_status.name } %>
+                <%= render(status_name_wrapper) do %>
+                  <%= render(Primer::Beta::Truncate.new) { new_status.name } %>
+                  <%= default_status_marker(new_status, :column) if default_status?(new_status) %>
+                <% end %>
               <% end %>
             </th>
           <% end %>
@@ -156,8 +159,11 @@ See COPYRIGHT and LICENSE files for more details.
                     )
                   )
                 %>
-                <%= render(OpPrimer::ExpandableTextComponent.new(flex: 1)) do %>
-                  <%= old_status.name %>
+                <%= render(status_name_wrapper) do %>
+                  <%= render(OpPrimer::ExpandableTextComponent.new) do %>
+                    <%= old_status.name %>
+                  <% end %>
+                  <%= default_status_marker(old_status, :row) if default_status?(old_status) %>
                 <% end %>
               <% end %>
             </th>

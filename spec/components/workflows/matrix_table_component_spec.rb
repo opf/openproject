@@ -112,6 +112,61 @@ RSpec.describe Workflows::MatrixTableComponent, type: :component do
     end
   end
 
+  describe "the default status's headers" do
+    let(:default_status) { status_a }
+
+    def home_icons_in(header) = header.css("svg.octicon-home")
+
+    def row_header_for(status) = rendered_component.css("tbody th").find { it.text.include?(status.name) }
+
+    def column_header_for(status)
+      rendered_component.css("thead th.workflow-table--current-status").find { it.text.include?(status.name) }
+    end
+
+    it "marks the default status in its row and column headers" do
+      [row_header_for(status_a), column_header_for(status_a)].each do |header|
+        expect(home_icons_in(header).map { it["aria-label"] }).to eq(["Default status"])
+      end
+    end
+
+    it "leaves the other statuses' headers unmarked" do
+      expect(home_icons_in(row_header_for(status_b))).to be_empty
+      expect(home_icons_in(column_header_for(status_b))).to be_empty
+    end
+
+    it "explains the icon on hover or keyboard focus" do
+      tooltips = rendered_component.css("tool-tip").select { it.text.strip == "Default status: new work packages start here" }
+      anchors = tooltips.map { rendered_component.at_css("##{it['for']}") }
+
+      expect(anchors.size).to eq(2)
+      expect(anchors).to all(satisfy { it["tabindex"] == "0" && it.at_css("svg.octicon-home") })
+    end
+
+    context "when readonly" do
+      let(:readonly) { true }
+
+      it "still marks the default status" do
+        expect(home_icons_in(row_header_for(status_a)).size).to eq(1)
+      end
+    end
+
+    context "on the author tab" do
+      let(:tab) { "author" }
+
+      it "still marks the default status" do
+        expect(home_icons_in(row_header_for(status_a)).size).to eq(1)
+      end
+    end
+
+    context "without a default status" do
+      let(:default_status) { nil }
+
+      it "marks no status" do
+        expect(rendered_component.css("svg.octicon-home")).to be_empty
+      end
+    end
+  end
+
   describe "checked state" do
     let(:workflows) { [transition(old_status: status_a, new_status: status_b)] }
 
