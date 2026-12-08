@@ -80,7 +80,7 @@ export class EditableQueryPropsComponent implements OnInit {
       }
     })();
 
-    this.externalQuery.show({
+    void this.externalQuery.show({
 
       currentQuery: queryProperties,
       urlParams: this.urlParams,
