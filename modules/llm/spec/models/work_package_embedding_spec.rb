@@ -88,6 +88,27 @@ RSpec.describe WorkPackageEmbedding do
     it "sorts the nearest work packages strictly by distance" do
       expect(sql).to end_with("ORDER BY distance + 0")
     end
+
+    context "when searching exactly" do
+      let(:sql) do
+        described_class.work_package_ids_within_search_distance_sql(vector,
+                                                                    semantic_index_id: semantic_index.id,
+                                                                    work_packages: WorkPackage.all,
+                                                                    limit: 10,
+                                                                    exact: true)
+      end
+
+      it "sorts the nearest work packages by an expression the HNSW index cannot serve" do
+        expect(sql).to match(/AS MATERIALIZED \(.*ORDER BY \(embedding <=> '\[.*\]'\) \+ 0 LIMIT 10\)/)
+      end
+
+      it "finds the work packages within the search distance" do
+        near = create(:work_package_embedding, semantic_index:, embedding: [0.1, 0.2, 0.3])
+        create(:work_package_embedding, semantic_index:, embedding: [-0.1, -0.2, -0.3])
+
+        expect(described_class.connection.select_values(sql)).to eq([near.work_package_id])
+      end
+    end
   end
 
   describe ".with_iterative_index_scan" do

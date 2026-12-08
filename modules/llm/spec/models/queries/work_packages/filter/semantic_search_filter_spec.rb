@@ -87,12 +87,37 @@ RSpec.describe Queries::WorkPackages::Filter::SemanticSearchFilter do
         .with(anything, hash_including(limit: WorkPackageEmbedding::SEARCH_LIMIT, semantic_index_id: semantic_index.id))
     end
 
-    it "scans the HNSW index iteratively" do
+    it "searches exactly when there are few candidates" do
+      allow(WorkPackageEmbedding).to receive(:work_package_ids_within_search_distance_sql).and_call_original
+      allow(WorkPackageEmbedding).to receive(:with_iterative_index_scan).and_call_original
+
+      expect(WorkPackage.where(instance.where)).to contain_exactly(similar_open, similar_closed)
+
+      expect(WorkPackageEmbedding).to have_received(:work_package_ids_within_search_distance_sql)
+        .with(anything, hash_including(exact: true))
+      expect(WorkPackageEmbedding).not_to have_received(:with_iterative_index_scan)
+    end
+
+    it "scans the HNSW index iteratively when there are many candidates" do
+      stub_const("#{described_class}::EXACT_SEARCH_CANDIDATE_FLOOR", 3)
+      allow(WorkPackageEmbedding).to receive(:work_package_ids_within_search_distance_sql).and_call_original
+      allow(WorkPackageEmbedding).to receive(:with_iterative_index_scan).and_call_original
+
+      expect(WorkPackage.where(instance.where)).to contain_exactly(similar_open, similar_closed)
+
+      expect(WorkPackageEmbedding).to have_received(:work_package_ids_within_search_distance_sql)
+        .with(anything, hash_including(exact: false))
+      expect(WorkPackageEmbedding).to have_received(:with_iterative_index_scan)
+    end
+
+    it "searches exactly when the candidates are a small share of many embeddings" do
+      stub_const("#{described_class}::EXACT_SEARCH_CANDIDATE_FLOOR", 3)
+      allow(WorkPackageEmbedding).to receive(:estimated_count).and_return(1_000_000)
       allow(WorkPackageEmbedding).to receive(:with_iterative_index_scan).and_call_original
 
       instance.where
 
-      expect(WorkPackageEmbedding).to have_received(:with_iterative_index_scan)
+      expect(WorkPackageEmbedding).not_to have_received(:with_iterative_index_scan)
     end
 
     it "matches nothing when the query cannot be embedded" do

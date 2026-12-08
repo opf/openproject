@@ -31,6 +31,8 @@ class WorkPackageEmbedding < ApplicationRecord
   DIMENSIONS = 4000
   MAX_SEARCH_DISTANCE = 0.5
   SEARCH_LIMIT = 40
+  # pgvector's default for hnsw.max_scan_tuples
+  HNSW_MAX_SCAN_TUPLES = 20_000
 
   belongs_to :semantic_index
   belongs_to :work_package
@@ -56,11 +58,13 @@ class WorkPackageEmbedding < ApplicationRecord
   # (see: https://github.com/pgvector/pgvector#iterative-index-scans)
   # Additionally, moving the distance threshold outside the CTE helps the query planner.
   # (see: https://github.com/pgvector/pgvector/issues/1032)
+  # The + 0 of an exact search keeps the planner from using the HNSW index.
   def self.work_package_ids_within_search_distance_sql(vector_literal, semantic_index_id:, work_packages:,
-                                                       limit: SEARCH_LIMIT)
+                                                       limit: SEARCH_LIMIT, exact: false)
+    distance = sanitize_sql_array(["embedding <=> ?", vector_literal])
     nearest = where(semantic_index_id:, work_package_id: work_packages.select(:id))
-                .select(:work_package_id, sanitize_sql_array(["embedding <=> ? AS distance", vector_literal]))
-                .order(Arel.sql("distance"))
+                .select(:work_package_id, "#{distance} AS distance")
+                .order(Arel.sql(exact ? "(#{distance}) + 0" : "distance"))
                 .limit(limit.to_i)
 
     "WITH nearest AS MATERIALIZED (#{nearest.to_sql}) " \
@@ -74,6 +78,12 @@ class WorkPackageEmbedding < ApplicationRecord
       connection.execute("SET LOCAL hnsw.iterative_scan = 'relaxed_order'")
       yield
     end
+  end
+
+  def self.estimated_count
+    connection.select_value(<<~SQL.squish).to_i
+      SELECT reltuples::bigint FROM pg_class WHERE oid = to_regclass(#{connection.quote(table_name)})
+    SQL
   end
 
   def self.distance_to_work_package_sql(vector_literal, semantic_index_id:)
