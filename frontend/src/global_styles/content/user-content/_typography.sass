@@ -19,6 +19,10 @@
   word-break: normal
   display: flex
 
+  // Chrome and Safari draw no caret in an empty flex container.
+  @at-root .op-uc-container_editing &
+    display: block
+
   &:hover .op-uc-link_permalink
     display: inline-flex
     order: 2
