@@ -10,7 +10,7 @@
 
         grid.with_area(:content, tag: :span) do
           render(Primer::Beta::Text.new(font_weight: :bold, mr: 2)) do
-            @meeting_section.title.presence || I18n.t("meeting_section.untitled_title")
+            @meeting_section.display_title
           end
         end
 
