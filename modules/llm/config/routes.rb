@@ -30,15 +30,24 @@
 Rails.application.routes.draw do
   scope "admin" do
     resource :llm_connection, only: %i[show update], controller: "admin/llm_connections" do
+      post :setup
+    end
+
+    resources :inference_providers, only: %i[create update destroy], controller: "admin/inference_providers" do
       collection do
+        get :new_dialog, defaults: { format: :turbo_stream }
+        get :status, defaults: { format: :turbo_stream }
+      end
+
+      member do
+        get :edit_dialog, defaults: { format: :turbo_stream }
+        get :deletion_dialog, defaults: { format: :turbo_stream }
+        get :delete_api_key_dialog, defaults: { format: :turbo_stream }
         delete :api_key, action: :delete_api_key
-        get :delete_api_key_dialog
-        get :disconnect_dialog
-        post :disconnect
       end
 
       resource :health_status_report, only: %i[show create], controller: "admin/llm_health_status" do
-        post :create_health_status_report
+        post :check, defaults: { format: :turbo_stream }
       end
     end
 
@@ -47,6 +56,7 @@ Rails.application.routes.draw do
         get :search, defaults: { format: :turbo_stream }
         post :refresh
         patch :defaults, action: :update_defaults
+        post :refresh_defaults, defaults: { format: :turbo_stream }
       end
 
       member do
@@ -56,7 +66,11 @@ Rails.application.routes.draw do
 
     # Keyed by feature key rather than by record id: the binding is an attribute
     # of a registered feature, and a feature may not have a row yet.
-    resources :llm_feature_bindings, only: %i[index update], controller: "admin/llm_feature_bindings"
+    resources :llm_feature_bindings, only: %i[index update], controller: "admin/llm_feature_bindings" do
+      member do
+        post :refresh_form, defaults: { format: :turbo_stream }
+      end
+    end
 
     resources :semantic_indexes, only: %i[create update destroy], controller: "admin/semantic_indexes" do
       collection do
@@ -68,6 +82,7 @@ Rails.application.routes.draw do
       member do
         get :edit_dialog, defaults: { format: :turbo_stream }
         get :deletion_dialog, defaults: { format: :turbo_stream }
+        post :refresh_form, defaults: { format: :turbo_stream }
         post :start_indexing
         post :stop_indexing
         get :activation_dialog, defaults: { format: :turbo_stream }

@@ -644,6 +644,90 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     end
   end
 
+  describe "changing the type and the status together" do
+    shared_let(:other_type) { create(:type, name: "Other type") }
+    shared_let(:closed_status) { create(:closed_status) }
+    shared_let(:other_role) { create(:project_role) }
+
+    before do
+      project.project_types.create!(type: other_type)
+
+      create(:workflow, type:, role:, old_status: default_status, new_status: non_default_status)
+      create(:workflow, type: other_type, role: other_role, old_status: default_status, new_status: closed_status)
+    end
+
+    context "when requesting a status the user's workflow does not allow" do
+      let(:attributes) { { type: other_type, status: closed_status } }
+
+      it "is rejected and leaves the work package unchanged" do
+        expect(subject).to be_failure
+        expect(subject.errors.symbols_for(:status)).to include(:changed_together_with_type)
+        expect(work_package.reload).to have_attributes(type:, status: default_status)
+      end
+    end
+
+    context "when changing only the type" do
+      let(:attributes) { { type: other_type } }
+
+      it "keeps the status without a cause on the journal" do
+        expect(subject).to be_success
+        expect(work_package.reload).to have_attributes(type: other_type, status: default_status)
+        expect(work_package.journals.last.cause).to be_empty
+      end
+    end
+
+    context "when changing only the type to one the status is not valid for" do
+      let(:work_package) { create(:work_package, subject: "work_package", status: non_default_status) }
+      let(:attributes) { { type: other_type } }
+
+      it "updates the status and records the type change as the cause on the journal" do
+        expect(subject).to be_success
+        expect(work_package.reload).to have_attributes(type: other_type, status: default_status)
+        expect(work_package.journals.last.cause)
+          .to eq("type" => "type_changed", "old_type_id" => type.id, "new_type_id" => other_type.id)
+      end
+
+      context "with a cause given by the caller" do
+        let(:attributes) { { type: other_type, journal_cause: Journal::CausedByWorkPackageParentDeletion.new } }
+
+        it "keeps that cause" do
+          expect(subject).to be_success
+          expect(work_package.reload.journals.last.cause).to eq("type" => "work_package_parent_deleted")
+        end
+      end
+
+      context "with the status changed afterwards in a separate update within the aggregation time" do
+        let(:status_update) do
+          described_class
+            .new(user:, model: work_package.reload)
+            .call(status: closed_status, send_notifications: false)
+        end
+
+        before do
+          create(:workflow, type: other_type, role:, old_status: default_status, new_status: closed_status)
+        end
+
+        it "keeps the type change and its cause in a journal of its own" do
+          expect(subject).to be_success
+          expect(status_update).to be_success
+
+          type_change_journal, status_change_journal = work_package.reload.journals.last(2)
+
+          expect(type_change_journal.cause)
+            .to eq("type" => "type_changed", "old_type_id" => type.id, "new_type_id" => other_type.id)
+          expect(type_change_journal.details)
+            .to include("type_id" => [type.id, other_type.id],
+                        "status_id" => [non_default_status.id, default_status.id])
+
+          expect(status_change_journal.cause).to be_empty
+          expect(status_change_journal.details)
+            .to include("status_id" => [default_status.id, closed_status.id])
+          expect(status_change_journal.details).not_to include("type_id")
+        end
+      end
+    end
+  end
+
   describe "inheriting dates" do
     let(:attributes) do
       {

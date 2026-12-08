@@ -65,7 +65,7 @@ RSpec.describe ITSM::HelpdeskMailer do
     expect(mail.encoded).to include("Message-ID: <confirmation@example.com>")
   end
 
-  it "confirms the request" do
+  it "confirms the request", :classic_identifiers do
     expect(mail.body.encoded).to include("Hello Jane Doe,",
                                          %(request "Printer is broken" and recorded it as ##{work_package.id}.))
   end

@@ -74,6 +74,7 @@ get:
       headers: {}
   tags:
     - Types
+    - Projects
   description: This endpoint lists the types that are *available* in a given project.
 
     This endpoint is deprecated and replaced by [`/api/v3/workspaces/{id}/types`](https://www.openproject.org/docs/api/endpoints/types/#list-types-available-in-a-workspace)

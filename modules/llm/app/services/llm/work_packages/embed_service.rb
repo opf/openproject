@@ -51,11 +51,7 @@ module Llm
 
       attr_reader :semantic_index, :work_packages
 
-      def connection
-        @connection ||= LlmConnection.active_connection
-      end
-
-      def session = Llm::Session.for(connection)
+      def session = Llm::Session.for(semantic_index.llm_model.inference_provider)
 
       def texts
         work_packages.map { |wp| EmbeddableText.for(wp, context_window: semantic_index.context_token_length) }

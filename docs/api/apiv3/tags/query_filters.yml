@@ -17,4 +17,4 @@ description: |-
   | Property         | Description                                            | Type        | Constraints                      | Supported operations |
   | :--------------: | ------------------------------------------------------ | ----------- | -------------------------------- | -------------------- |
   | id               | QueryFilter id                                         | String      | not null                         | READ                 |
-name: Query Filters
+name: Query filters

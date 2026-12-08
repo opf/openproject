@@ -66,6 +66,11 @@ See COPYRIGHT and LICENSE files for more details.
         end
       end
 
+      form.check_box(
+        name: :email_login,
+        caption: I18n.t("tooltip.setting_email_login")
+      )
+
       form.text_field(
         type: :number,
         min: 0,

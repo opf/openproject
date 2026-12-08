@@ -33,6 +33,7 @@ module SemanticIndexes
 
     attribute :title
     attribute :description
+    attribute :batch_size
     attribute :llm_model_id
     attribute :embedding_vector_dimensions, writable: -> { model.new_record? }
     attribute :context_token_length, writable: -> { model.new_record? }
@@ -42,7 +43,7 @@ module SemanticIndexes
     private
 
     def model_offered
-      return if LlmConnection.active_connection&.embedding_models&.exists?(id: model.llm_model_id)
+      return if model.llm_model&.offers_embeddings?
 
       errors.add(:llm_model_id, :not_offered)
     end

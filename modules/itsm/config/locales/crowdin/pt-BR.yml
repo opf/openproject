@@ -57,6 +57,7 @@ pt-BR:
               fetch_in_progress: A caixa de correio já está sendo verificada.
               inactive: A caixa de correio está pausada.
               processing_failed: Não foi possível processar os e-mails. Eles permanecem na caixa de entrada e serão processados novamente. Consulte os logs do worker do OpenProject para obter mais detalhes.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: 'O servidor de e-mail retornou um erro: %{server_message}'
               timeout: O servidor de e-mail parou de responder.
               tls_failed: Não foi possível estabelecer uma conexão segura com o servidor de e-mail. Verifique o certificado dele.
@@ -147,6 +148,7 @@ pt-BR:
         edit: Edit outgoing mail configuration
         title: Outgoing email
   label_email_without_subject: "(sem assunto)"
+  label_email_without_text: "(no text)"
   label_helpdesk: Central de ajuda
   label_helpdesk_role: Central de atendimento
   label_helpdesk_user: Central de atendimento

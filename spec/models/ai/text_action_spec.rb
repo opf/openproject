@@ -54,6 +54,18 @@ RSpec.describe AI::TextAction do
     end
   end
 
+  describe "result_mode" do
+    it "defaults to replace" do
+      expect(described_class.new.result_mode).to eq("replace")
+    end
+
+    it "can be copy for every scope" do
+      expect(build(:ai_text_action, :copy_only, usage_scope: "everywhere")).to be_valid
+      expect(build(:ai_text_action, :copy_only, usage_scope: "all_work_package_types")).to be_valid
+      expect(build(:ai_text_action, :copy_only, :for_specific_types)).to be_valid
+    end
+  end
+
   describe "types" do
     it "are not required for the everywhere and all_work_package_types scopes" do
       expect(build(:ai_text_action, usage_scope: "everywhere")).to be_valid

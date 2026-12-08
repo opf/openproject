@@ -57,6 +57,7 @@ pl:
               fetch_in_progress: Trwa już sprawdzanie skrzynki pocztowej.
               inactive: Obsługa skrzynki pocztowej jest wstrzymana.
               processing_failed: Nie udało się przetworzyć wiadomości e-mail. Pozostaną w skrzynce pocztowej, a próba ich przetworzenia zostanie ponowiona. Szczegóły znajdziesz w dziennikach pracowników w OpenProject.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: 'Serwer pocztowy zwrócił błąd: %{server_message}'
               timeout: Serwer pocztowy przestał odpowiadać.
               tls_failed: Nie udało się nawiązać bezpiecznego połączenia z serwerem pocztowym. Sprawdź jego certyfikat.
@@ -159,6 +160,7 @@ pl:
         edit: Edit outgoing mail configuration
         title: Outgoing email
   label_email_without_subject: "(brak tematu)"
+  label_email_without_text: "(no text)"
   label_helpdesk: Pomoc techniczna
   label_helpdesk_role: Pomoc techniczna
   label_helpdesk_user: Pomoc techniczna

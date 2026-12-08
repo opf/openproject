@@ -47,6 +47,11 @@ module AI
       specific_work_package_types: "specific_work_package_types"
     }, default: "everywhere", validate: true
 
+    enum :result_mode, {
+      replace: "replace",
+      copy: "copy"
+    }, prefix: true, default: "replace", validate: true
+
     validates :label, presence: true, length: { maximum: 255 }
     validates :prompt, presence: true
     validates :types, presence: true, if: :specific_work_package_types?
