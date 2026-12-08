@@ -145,6 +145,15 @@ See COPYRIGHT and LICENSE files for more details.
         end
       %>
       <% end %>
+
+      <% if show_resolve_conflict_action? %>
+        <%
+          header.with_action_button(**resolve_conflict_button_arguments) do |button|
+            button.with_leading_visual_icon(icon: :alert)
+            t(".label_resolve_conflict")
+          end
+        %>
+      <% end %>
     <% end %>
 
     <%

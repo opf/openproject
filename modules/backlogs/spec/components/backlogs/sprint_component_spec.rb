@@ -585,6 +585,11 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
       it "renders the sprint actions menu" do
         expect(rendered_component).to have_css(".Box-header action-menu")
       end
+
+      it "does not offer to resolve a conflict" do
+        expect(rendered_component).to have_css("h4", text: "Sprint 1")
+        expect(rendered_component).to have_no_text("Resolve conflict")
+      end
     end
 
     context "when the sprint is a leftover in the project" do
@@ -610,6 +615,27 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
       it "does not offer to start the sprint" do
         expect(rendered_component).to have_no_text("Start sprint")
+      end
+
+      it "offers to resolve the conflict in a dialog" do
+        expect(rendered_component).to have_link(
+          "Resolve conflict",
+          href: resolve_dialog_project_backlogs_sprint_path(project, sprint)
+        )
+        expect(rendered_component).to have_css("a[data-controller='async-dialog']", text: "Resolve conflict")
+      end
+
+      context "when the user lacks the manage_sprint_items permission" do
+        let(:viewer) { create(:user, member_with_permissions: { project => %i[view_sprints view_work_packages] }) }
+
+        subject(:rendered_component) do
+          render_inline(described_class.new(sprint:, project:, current_user: viewer))
+        end
+
+        it "does not offer to resolve the conflict" do
+          expect(rendered_component).to have_css("h4", text: sprint.name)
+          expect(rendered_component).to have_no_text("Resolve conflict")
+        end
       end
 
       it "is not a drop target but keeps its list identity" do

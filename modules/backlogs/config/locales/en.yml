@@ -216,6 +216,11 @@ en:
     rebuild: "Rebuild"
     rebuild_positions: "Rebuild positions"
     remaining_hours: "Remaining work"
+    resolve_leftover_sprint_dialog_component:
+      body: "The sprint does not match the configured sharing scenario, but it still contains work packages. What would you like to do with these?"
+      button_apply: "Apply"
+      invalid_target: "The selected destination is not available."
+      title: "Resolve sprint sharing conflict"
 
     selected_work_packages_component:
       label:
@@ -234,6 +239,7 @@ en:
       drop_zone_label: "Drop here to add this item"
       label_actions: "Sprint actions"
       label_complete_sprint: "Complete sprint"
+      label_resolve_conflict: "Resolve conflict"
       label_start_sprint: "Start sprint"
       start_sprint_disabled_reason_active_sprint: "Another sprint is already active."
       start_sprint_disabled_reason_finish_date_in_past: "The planned finish date is in the past. Correct the sprint dates first."

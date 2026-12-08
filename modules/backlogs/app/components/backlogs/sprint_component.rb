@@ -106,6 +106,19 @@ module Backlogs
       end
     end
 
+    def show_resolve_conflict_action?
+      leftover? && current_user.allowed_in_project?(:manage_sprint_items, project)
+    end
+
+    def resolve_conflict_button_arguments
+      {
+        id: dom_target(sprint, :resolve_conflict_button),
+        tag: :a,
+        href: resolve_dialog_project_backlogs_sprint_path(project, sprint, backlog_filter_params),
+        data: { controller: "async-dialog" }
+      }
+    end
+
     def finish_sprint_button_arguments
       {
         id: dom_target(sprint, :finish_button),
