@@ -43,10 +43,11 @@ export class BlankslateIconComponent {
 
 @Component({
   selector: 'blankslate-image',
-  template: '<img class="blankslate-image" [src]="src()" alt="" width="56" height="56" />',
+  template: '<img class="blankslate-image" [style.width.px]="size()" [style.height.px]="size()" [src]="src()" alt="" />',
 })
 export class BlankslateImageComponent {
   readonly src = input.required<string>();
+  readonly size = input.required<number>();
 }
 
 export type BlankslateHeadingLevel = 2|3|4|5|6;

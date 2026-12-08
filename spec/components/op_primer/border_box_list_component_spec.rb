@@ -1297,7 +1297,7 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
     interactive_overrides = [nil, true, false]
     empty_state_variants = [true, false]
 
-    { static: false, dynamic: true, none: false }.each do |behavior, default_interactive|
+    { static: false, dynamic: false, none: false }.each do |behavior, default_interactive|
       context "with #{behavior} empty-state behavior" do
         interactive_overrides.each do |override|
           context "when interactive is #{override.nil? ? 'omitted' : override}" do
@@ -1361,7 +1361,7 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
     end
 
     it "wraps the box and parks the placeholder in a template when populated" do
-      rendered = render_inline(described_class.new(container: "c", empty_state_behavior: :dynamic)) do |list|
+      rendered = render_inline(described_class.new(container: "c", empty_state_behavior: :dynamic, interactive: true)) do |list|
         list.with_empty_state(title: "Empty!")
         list.with_item { "Row" }
       end
@@ -1385,7 +1385,7 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
     end
 
     it "defaults the template prototype to the generic empty state when populated with no declared empty state" do
-      rendered = render_inline(described_class.new(container: "c", empty_state_behavior: :dynamic)) do |list|
+      rendered = render_inline(described_class.new(container: "c", empty_state_behavior: :dynamic, interactive: true)) do |list|
         list.with_item { "Row" }
       end
       # a client-side drain to zero rows must clone a real blankslate, not a

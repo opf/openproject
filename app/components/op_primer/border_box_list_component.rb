@@ -207,9 +207,9 @@ module OpPrimer
     #   `:none` suppresses the empty state entirely, including any declared
     #   slot. `:dynamic` maintains the empty state client-side for sortable
     #   and filtered lists.
-    # @param interactive [Boolean, nil] whether dynamic list updates should be
+    # @param interactive [Boolean] whether dynamic list updates should be
     #   announced politely to assistive technology. This affects the counter
-    #   and empty-state content. Defaults to true for `:dynamic`, false otherwise.
+    #   and empty-state content. Defaults to `false`.
     # @param collapsible [Boolean] whether the header renders a collapsible
     #   toggle. Defaults to `false`.
     # @param current_user [User] user context passed to work-package items.
@@ -220,7 +220,7 @@ module OpPrimer
       scheme: SCHEME_DEFAULT,
       header_padding: HEADER_PADDING_DEFAULT,
       empty_state_behavior: EMPTY_STATE_BEHAVIOR_DEFAULT,
-      interactive: nil,
+      interactive: false,
       collapsible: false,
       current_user: User.current,
       **system_arguments
@@ -237,7 +237,7 @@ module OpPrimer
       @empty_state_behavior = ActiveSupport::StringInquirer.new(
         fetch_or_fallback(EMPTY_STATE_BEHAVIOR_OPTIONS, empty_state_behavior, EMPTY_STATE_BEHAVIOR_DEFAULT).to_s
       )
-      @interactive = interactive.nil? ? @empty_state_behavior.dynamic? : interactive
+      @interactive = interactive
       @collapsible = collapsible
       @current_user = current_user
       @system_arguments = system_arguments.except(:list_id, :list_arguments)

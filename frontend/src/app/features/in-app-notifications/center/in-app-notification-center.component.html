@@ -46,6 +46,7 @@
         <op-no-results
           class="width-full"
           [image]="image.no_notification"
+          [imageSize]="130"
           [title]="noNotificationText(hasResults)"
           [message]="hasResults ? text.no_results.with_current_filter : totalCount === 0 ? text.no_results.at_all : undefined"
           >

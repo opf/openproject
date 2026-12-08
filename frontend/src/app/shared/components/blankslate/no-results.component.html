@@ -1,6 +1,6 @@
 <blankslate [spacious]="spacious()">
   @if (image(); as image) {
-    <blankslate-image [src]="image" />
+    <blankslate-image [src]="image" [size]="imageSize()" />
   } @else if (icon(); as icon) {
     <blankslate-icon [icon]="icon" />
   }

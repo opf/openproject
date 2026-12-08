@@ -76,7 +76,7 @@ describe('NoResultsComponent', () => {
     fixture.destroy();
   });
 
-  function render(inputs:{ icon?:DynamicIconName, image?:string, title?:string, message?:string, headingLevel?:BlankslateHeadingLevel, spacious?:boolean } = {}):void {
+  function render(inputs:{ icon?:DynamicIconName, image?:string, imageSize?:number, title?:string, message?:string, headingLevel?:BlankslateHeadingLevel, spacious?:boolean } = {}):void {
     Object.entries(inputs).forEach(([key, value]) => fixture.componentRef.setInput(key, value));
     fixture.detectChanges();
   }
@@ -162,10 +162,17 @@ describe('NoResultsComponent', () => {
     expect(visual).toHaveClass('blankslate-image');
     expect(visual).toHaveAttribute('src', image);
     expect(visual).toHaveAttribute('alt', '');
-    expect(visual).toHaveAttribute('width', '56');
-    expect(visual).toHaveAttribute('height', '56');
+    expect(visual).toHaveStyle({ width: '56px', height: '56px' });
     expect(icon()).not.toBeInTheDocument();
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
+
+  it('overrides the default image size via imageSize', () => {
+    const image = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    render({ image, imageSize: 130 });
+
+    const visual = (fixture.nativeElement as HTMLElement).querySelector('img');
+    expect(visual).toHaveStyle({ width: '130px', height: '130px' });
   });
 
   it('keeps navigation actions after the message and reachable with Tab', async () => {
