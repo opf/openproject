@@ -63,7 +63,7 @@ module Projects
       set_default_module_names(attribute_keys.include?("enabled_module_names"))
       set_default_types(attribute_keys.include?("project_types"))
       set_default_show_work_package_attachments(attribute_keys.include?("deactivate_work_package_attachments"))
-      set_default_internal_comments(attribute_keys.intersect?(%w[enabled_internal_comments settings]))
+      set_default_internal_comments(attribute_keys.include?("settings"))
     end
 
     def set_default_public(provided)
