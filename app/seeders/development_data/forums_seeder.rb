@@ -79,7 +79,7 @@ module DevelopmentData
     end
 
     def seed_work_package(message, data) # rubocop:disable Metrics/AbcSize
-      type = Type.find_by!(name: data["type"])
+      type = seed_data.find_reference(data["type"])
       project = message.project
       project.project_types.create!(type:, variant: type.default_variant) unless project.enabled_types.include?(type)
 
