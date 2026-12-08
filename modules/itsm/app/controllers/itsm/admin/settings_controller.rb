@@ -47,13 +47,19 @@ module ITSM
         @wizard = wizard
       end
 
-      def update
+      def update # rubocop:disable Metrics/AbcSize
         p = allowed_params
-        server = MailServer.find_or_initialize_by(protocol: p[:protocol])
-        # TODO: Add contracts and services
-        success = server.update(p.except(:protocol))
+        server = MailServer.find_by(protocol: p[:protocol])
 
-        if success
+        result = if server.nil?
+                   MailServers::CreateService.new(user: User.current).call(p)
+                 else
+                   MailServers::UpdateService.new(user: User.current, model: server).call(p.except(:protocol))
+                 end
+
+        server = result.result
+        if result.success?
+          render_success_flash_message_via_turbo_stream(message: I18n.t(:notice_successful_update))
           close_server_configuration_form(protocol: server.protocol)
         else
           update_server_configuration_form(server:)
