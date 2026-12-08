@@ -49,7 +49,7 @@ describe('HalResource', () => {
     OtherResource = class extends HalResource {};
 
     await TestBed.configureTestingModule({
-      imports: [OpenprojectHalModule],
+      imports: [OpenprojectHalModule.forRoot()],
       providers: [
         HalResourceService,
         States,

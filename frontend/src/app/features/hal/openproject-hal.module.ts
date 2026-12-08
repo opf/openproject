@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ErrorHandler, NgModule, inject, provideAppInitializer } from '@angular/core';
+import { ErrorHandler, ModuleWithProviders, NgModule, inject, provideAppInitializer } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HalAwareErrorHandler } from 'core-app/features/hal/services/hal-aware-error-handler';
 import { initializeHalResourceConfig } from 'core-app/features/hal/services/hal-resource.config';
@@ -36,13 +36,21 @@ import { HalResourceNotificationService } from 'core-app/features/hal/services/h
   imports: [
     CommonModule,
   ],
-  providers: [
-    { provide: ErrorHandler, useClass: HalAwareErrorHandler },
-    provideAppInitializer(() => {
-      const initializerFn = (initializeHalResourceConfig)(inject(HalResourceService));
-      return initializerFn();
-    }),
-    HalResourceNotificationService,
-  ],
 })
-export class OpenprojectHalModule { }
+export class OpenprojectHalModule {
+  // Deferred content gets its own environment injector per imported module
+  // graph, so these providers would be duplicated there. Only the root provides them.
+  static forRoot():ModuleWithProviders<OpenprojectHalModule> {
+    return {
+      ngModule: OpenprojectHalModule,
+      providers: [
+        { provide: ErrorHandler, useClass: HalAwareErrorHandler },
+        provideAppInitializer(() => {
+          const initializerFn = (initializeHalResourceConfig)(inject(HalResourceService));
+          return initializerFn();
+        }),
+        HalResourceNotificationService,
+      ],
+    };
+  }
+}

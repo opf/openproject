@@ -40,7 +40,7 @@ describe('HalResourceService requests', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [OpenprojectHalModule],
+      imports: [OpenprojectHalModule.forRoot()],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

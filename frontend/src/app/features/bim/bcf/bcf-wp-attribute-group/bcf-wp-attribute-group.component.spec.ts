@@ -71,7 +71,7 @@ describe('BCF attribute group save integration', () => {
     resetBcfTopic.mockClear();
     newWorkPackage$ = new Subject<WorkPackageResource>();
     TestBed.configureTestingModule({
-      imports: [NgxGalleryModule, OpenprojectHalModule, OpTooltipDirective],
+      imports: [NgxGalleryModule, OpenprojectHalModule.forRoot(), OpTooltipDirective],
       declarations: [BcfWpAttributeGroupComponent, BcfNewWpAttributeGroupComponent, OpIconComponent],
       providers: [
         provideHttpClient(),

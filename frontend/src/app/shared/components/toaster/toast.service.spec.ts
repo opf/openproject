@@ -39,7 +39,7 @@ describe('ToastService', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [OpenprojectHalModule],
+    imports: [OpenprojectHalModule.forRoot()],
     providers: [
         { provide: ConfigurationService, useValue: { autoHidePopups: () => true } },
         I18nService,

@@ -283,7 +283,7 @@ export function initializeServices(injector:Injector) {
     // State module
     OpenProjectStateModule,
     // Hal Module
-    OpenprojectHalModule,
+    OpenprojectHalModule.forRoot(),
     OpenProjectJobStatusModule,
 
     // CKEditor

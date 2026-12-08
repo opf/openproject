@@ -55,7 +55,7 @@ describe('WorkPackageCache', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [OpenprojectHalModule],
+      imports: [OpenprojectHalModule.forRoot()],
       providers: [
         States,
         HalResourceService,
