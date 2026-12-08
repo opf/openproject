@@ -83,6 +83,21 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
       .to be < response.body.index("meeting-agenda-item-#{first_item.id}")
   end
 
+  it "refuses moving an item deleted in the meantime, streaming the agenda without it", :aggregate_failures do
+    first_item.destroy!
+
+    drop(first_item, drop_params(section_two, prev_id: third_item.id))
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(response.body).to include(
+      I18n.t(:error_agenda_item_not_found),
+      '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
+      'event-name="op-dispatched:meetings:agenda-reconciled"'
+    )
+    expect(response.body).not_to include("meeting-agenda-item-#{first_item.id}")
+    expect(item_ids(section_two)).to eq([third_item.id])
+  end
+
   it "streams the agenda along with a refusal, so the client drops stale rows and anchors", :aggregate_failures do
     stale_anchor = create(:meeting_agenda_item, meeting:, meeting_section: section_two)
     stale_anchor.destroy!
@@ -120,7 +135,7 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
     it "does not load an item of another meeting that sits in no section", :aggregate_failures do
       drop(foreign_item, drop_params(section_one))
 
-      expect(response).to have_http_status(:not_found)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(foreign_item.reload).to have_attributes(meeting_section_id: nil, meeting_id: foreign_item.meeting_id)
       expect(item_ids(section_one)).to eq([first_item.id, second_item.id])
     end

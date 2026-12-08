@@ -159,6 +159,7 @@ en:
   caption_template_project_select: "Please select the project in which to create this meeting template"
 
   description_attended: "attended"
+  error_agenda_item_not_found: "This agenda item no longer exists. It might have been deleted in the meantime."
   error_notification: "Failed to send notification."
 
   error_notification_with_errors: "Failed to send notification. The following recipients could not be notified: %{recipients}"

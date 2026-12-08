@@ -590,6 +590,7 @@ class MeetingAgendaItemsController < ApplicationController
     scope = MeetingAgendaItem.where(meeting_id: @meeting.id)
     backlog = @meeting.backlog
     scope = scope.or(MeetingAgendaItem.where(meeting_section_id: backlog.id)) if backlog
-    @meeting_agenda_item = scope.find(params.expect(:id))
+    @meeting_agenda_item = scope.find_by(id: params.expect(:id))
+    respond_with_refused_move(I18n.t(:error_agenda_item_not_found)) unless @meeting_agenda_item
   end
 end
