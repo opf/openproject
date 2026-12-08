@@ -360,8 +360,8 @@ export class OpAutocompleterComponent<T = IAutocompleteItem>
     }
   }
 
-  public updateItems(items:unknown[]):void {
-    this.items$.next(items as IOPAutocompleterOption[]);
+  public updateItems(items:T[]):void {
+    this.items$.next(items);
   }
 
   ngAfterViewInit():void {

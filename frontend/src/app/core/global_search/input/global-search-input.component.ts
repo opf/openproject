@@ -53,6 +53,7 @@ import { ApiV3FilterBuilder } from 'core-app/shared/helpers/api-v3/api-v3-filter
 import { announce } from '@primer/live-region-element';
 import { NgOption } from '@ng-select/ng-select';
 import { accessKeys } from 'core-app/shared/directives/a11y/access-keys';
+import { DynamicIconName } from 'core-app/shared/components/primer/dynamic-icon-map';
 import { matchesRoutingId } from 'core-app/features/work-packages/helpers/work-package-id-resolvers';
 import { MeetingResource } from 'core-app/features/hal/resources/meeting-resource';
 import { WikiPageResource } from 'core-app/features/hal/resources/wiki-page-resource';
@@ -328,11 +329,11 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     return this.pathHelperService.workPackagePath(id);
   }
 
-  public highlighting(property:string, id:string):string {
-    return Highlighting.inlineClass(property, id);
+  public highlighting(property:string, id:string|null):string {
+    return id === null ? '' : Highlighting.inlineClass(property, id);
   }
 
-  public search(_$event:unknown):void {
+  public search():void {
     this.filterRefreshVersion += 1;
     this.currentValue = this.searchTerm;
   }
@@ -389,11 +390,16 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     });
   }
 
-  public statusHighlighting(statusId:string):string {
-    return Highlighting.inlineClass('status', statusId);
+  public statusHighlighting(statusId:string|null):string {
+    return statusId === null ? '' : Highlighting.inlineClass('status', statusId);
   }
 
-  public followItem(item:GlobalSearchItem|undefined):void {
+  public followItem(item:unknown):void {
+    if (Array.isArray(item)) { return; }
+    if (!this.isWorkPackage(item) && !this.isMeeting(item) && !this.isWikiPage(item)) {
+      this.selectedItem = undefined;
+      return;
+    }
     this.selectedItem = item;
     if (this.isWikiPage(item)) {
       window.location.href = String(item.showWikiPagePath);
@@ -410,9 +416,9 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  public customSearchFn(term:string, item:GlobalSearchItem):boolean {
-    if (!(item instanceof HalResource)) {
-      return true;
+  public customSearchFn(term:string, item:unknown):boolean {
+    if (!this.isWorkPackage(item) && !this.isMeeting(item) && !this.isWikiPage(item)) {
+      return false;
     }
 
     if (!this.isActiveResult(item)) {
@@ -492,7 +498,7 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     return this.isWorkPackage(item) ? item.subject : item.title;
   }
 
-  public resultIcon(item:GlobalSearchResult):string {
+  public resultIcon(item:GlobalSearchResult):DynamicIconName {
     if (this.isWorkPackage(item)) {
       return 'op-view-list';
     }
@@ -508,15 +514,15 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     return this.isMeeting(item) ? this.text.meetings : this.text.wiki_pages;
   }
 
-  public isWorkPackage(item:GlobalSearchItem|undefined):item is WorkPackageResource {
+  public isWorkPackage(item:unknown):item is WorkPackageResource {
     return item instanceof WorkPackageResource;
   }
 
-  public isMeeting(item:GlobalSearchItem|undefined):item is MeetingResource {
+  public isMeeting(item:unknown):item is MeetingResource {
     return item instanceof MeetingResource;
   }
 
-  public isWikiPage(item:GlobalSearchItem|undefined):item is WikiPageResource {
+  public isWikiPage(item:unknown):item is WikiPageResource {
     return item instanceof WikiPageResource;
   }
 
@@ -731,7 +737,7 @@ export class GlobalSearchInputComponent implements AfterViewInit, OnDestroy {
     // If we have a direct hit, we choose it to be the selected element.
     const visibleResults = results.filter((item) => this.isActiveResult(item));
     const directHit = ['all', 'work_packages'].includes(this.activeResultType)
-      ? results.find((item) => item instanceof WorkPackageResource && item.id?.toString() === query)
+      ? results.find((item) => this.isWorkPackage(item) && matchesRoutingId(item, query.toUpperCase()))
       : undefined;
     this.selectedItem = directHit;
 

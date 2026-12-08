@@ -48,7 +48,7 @@
     [virtualScroll]="false"
     (focus)="onFocus()"
     (blur)="onFocusOut($event)"
-    (search)="search($event)"
+    (search)="search()"
     (close)="onClose()"
     (change)="followItem($event)"
     (keydown.enter)="onEnterBeforeResultsLoaded()"
@@ -133,33 +133,35 @@
           }
       </div>
     </ng-template>
-    <ng-template op-autocompleter-option-tmp let-item let-index="index" let-search="searchTerm">
-      <a
-        class="global-search--option global-search--result-card"
-        [href]="resultPath(item)"
-        (click)="redirectToResult(item, $event)"
-      >
-        <span class="global-search--result-icon" aria-hidden="true">
-          <svg octicon [icon]="resultIcon(item)" size="small"></svg>
-        </span>
-        <div class="global-search--option-meta">
-          <div class="global-search--result-kind-line">
-            <span class="global-search--result-kind">{{ resultTypeLabel(item) }}</span>
-            @if (isWorkPackage(item)) {
-              <span aria-hidden="true">·</span>
-              <span [ngClass]="highlighting('type', item.type.id)">
-                {{ item.type.name }}
-              </span>
-              <span>{{ item.formattedId }}</span>
-              <span [ngClass]="statusHighlighting(item.status.id)">
-                {{ item.status.name }}
-              </span>
-            }
+    <ng-template op-autocompleter-option-tmp let-item let-index="index" let-search="search">
+      @if (isWorkPackage(item) || isMeeting(item) || isWikiPage(item)) {
+        <a
+          class="global-search--option global-search--result-card"
+          [href]="resultPath(item)"
+          (click)="redirectToResult(item, $event)"
+        >
+          <span class="global-search--result-icon" aria-hidden="true">
+            <svg octicon [icon]="resultIcon(item)" size="small"></svg>
+          </span>
+          <div class="global-search--option-meta">
+            <div class="global-search--result-kind-line">
+              <span class="global-search--result-kind">{{ resultTypeLabel(item) }}</span>
+              @if (isWorkPackage(item)) {
+                <span aria-hidden="true">·</span>
+                <span [ngClass]="highlighting('type', item.type.id)">
+                  {{ item.type.name }}
+                </span>
+                <span>{{ item.formattedId }}</span>
+                <span [ngClass]="statusHighlighting(item.status.id)">
+                  {{ item.status.name }}
+                </span>
+              }
+            </div>
+            <span class="global-search--result-title">{{ resultTitle(item) }}</span>
+            <span class="global-search--result-project">{{ item.project.name }}</span>
           </div>
-          <span class="global-search--result-title">{{ resultTitle(item) }}</span>
-          <span class="global-search--result-project">{{ item.project.name }}</span>
-        </div>
-      </a>
+        </a>
+      }
     </ng-template>
   </op-autocompleter>
 </div>
