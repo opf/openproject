@@ -99,6 +99,30 @@ RSpec.describe "Keyword search on the search page", :js,
     table.expect_work_package_subject(semantic_match.subject)
   end
 
+  context "when the user prefers the keyword search" do
+    before { admin.pref.update!(search_mode: "keyword") }
+
+    it "switches to the hybrid search, keeping it when filters are added and removed" do
+      visit search_path(q: "login problems", filter: "work_packages", scope: "all")
+      table.expect_work_package_subject(text_match.subject)
+      table.ensure_work_package_not_listed!(semantic_match)
+
+      open_advanced_filters
+      expect(checkbox).to be_checked
+      checkbox.uncheck
+      table.expect_work_package_subject(semantic_match.subject)
+
+      filters.add_filter_by("Project", "is (OR)", project.name)
+      table.expect_work_package_subject(semantic_match.subject)
+      table.expect_work_package_subject(text_match.subject)
+
+      filters.remove_filter("project")
+      table.expect_work_package_subject(semantic_match.subject)
+      table.expect_work_package_subject(text_match.subject)
+      expect(checkbox).not_to be_checked
+    end
+  end
+
   context "with the feature flag off", with_flag: { semantic_search: false } do
     it "does not offer the keyword search checkbox" do
       visit search_path(q: "login problems", filter: "work_packages", scope: "all")

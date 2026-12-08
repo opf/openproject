@@ -78,7 +78,8 @@ See COPYRIGHT and LICENSE files for more details.
                             inputs: {
                               searchTerm: @question,
                               scope: search_params[:scope],
-                              semanticSearchAvailable: Llm::WorkPackages::SemanticSearch.available?
+                              semanticSearchAvailable: Llm::WorkPackages::SemanticSearch.available?,
+                              keywordSearch: User.current.pref.search_mode == "keyword"
                             } %>
 
 <% else %>

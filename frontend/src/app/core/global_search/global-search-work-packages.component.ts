@@ -69,6 +69,8 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
 
   @Input() public semanticSearchAvailable = false;
 
+  @Input() public keywordSearch = false;
+
   public queryProps:Partial<QueryRequestParams>;
 
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -101,12 +103,16 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
     this.setQueryProps();
   }
 
+  private get hybridSearch():boolean {
+    return this.semanticSearchAvailable && !this.keywordSearch;
+  }
+
   private get searchFilterId():'search'|'hybridSearch' {
-    return this.semanticSearchAvailable ? 'hybridSearch' : 'search';
+    return this.hybridSearch ? 'hybridSearch' : 'search';
   }
 
   private get searchSortBy():[string, string][] {
-    return this.semanticSearchAvailable ? [['hybridScore', 'desc']] : [['updatedAt', 'desc']];
+    return this.hybridSearch ? [['hybridScore', 'desc']] : [['updatedAt', 'desc']];
   }
 
   private setQueryProps():void {

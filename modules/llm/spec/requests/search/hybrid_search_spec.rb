@@ -58,6 +58,15 @@ RSpec.describe "Search page with hybrid search", :skip_csrf,
   it "uses hybrid search" do
     get_search_page
     expect(component_tag["data-semantic-search-available"]).to eq "true"
+    expect(component_tag["data-keyword-search"]).to eq "false"
+  end
+
+  it "uses keyword search when the user prefers it" do
+    admin.pref.update!(search_mode: "keyword")
+
+    get_search_page
+    expect(component_tag["data-semantic-search-available"]).to eq "true"
+    expect(component_tag["data-keyword-search"]).to eq "true"
   end
 
   context "with the feature flag off", with_flag: { semantic_search: false } do
