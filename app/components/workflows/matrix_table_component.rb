@@ -73,6 +73,32 @@ module Workflows
       t("workflows.form.matrix_check_uncheck_all_in_row_label_html", old_status: old_status.name)
     end
 
+    def default_status?(status) = default_status.present? && status == default_status
+
+    # Takes the header's remaining width, so the default status icon follows the name
+    # rather than the cell's edge.
+    def status_name_wrapper
+      Primer::BaseComponent.new(tag: :div, display: :flex, align_items: :center, flex: 1,
+                                classes: "gap-1 workflow-table--status-name")
+    end
+
+    # A bare icon is neither focusable nor hoverable from the keyboard, so the tooltip hangs on a
+    # focusable wrapper.
+    def default_status_marker(status, axis)
+      anchor_id = "default_status_icon_#{axis}_#{status.id}"
+
+      safe_join(
+        [
+          render(Primer::BaseComponent.new(tag: :span, id: anchor_id, tabindex: 0, display: :inline_flex, flex_shrink: 0)) do
+            render(Primer::Beta::Octicon.new(icon: Workflow::DEFAULT_STATUS_ICON, color: :muted,
+                                             "aria-label": t("workflows.form.default_status.icon_label")))
+          end,
+          render(Primer::Alpha::Tooltip.new(for_id: anchor_id, type: :description,
+                                            text: t("workflows.form.default_status.icon_tooltip"), direction: :s))
+        ]
+      )
+    end
+
     def locked?(old_status, new_status)
       tab == Workflows::MatrixContext::DEFAULT_TAB && old_status == default_status && new_status == default_status
     end
