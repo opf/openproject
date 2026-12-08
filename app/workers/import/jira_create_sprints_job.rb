@@ -123,7 +123,9 @@ module Import
       payload = jira_sprint.payload
       project = owning_project(counts)
       attributes = sprint_attributes(payload)
-      allow_multiple_active_sprints(project) if attributes[:status] == "active"
+      if attributes[:status] == "active" && Sprint.for_project(project).active.exists?
+        Import::JiraProjectSettings.allow_multiple_active_sprints(project)
+      end
 
       sprint = Sprint.create!(project:, **attributes, **origin_attributes(jira_sprint))
       create_goal(sprint, payload["goal"])
@@ -179,13 +181,6 @@ module Import
       return if goal.blank?
 
       SprintGoal.create!(sprint:, project: sprint.project, text: goal.truncate(SprintGoal::TEXT_MAX_LENGTH))
-    end
-
-    def allow_multiple_active_sprints(project)
-      return if project.allow_multiple_active_sprints? || !Sprint.for_project(project).active.exists?
-
-      project.update!(allow_multiple_active_sprints: true)
-      Rails.logger.warn "Project #{project.identifier} owns several active sprints, multiple active sprints are allowed"
     end
 
     def to_time(value)

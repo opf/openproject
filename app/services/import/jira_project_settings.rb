@@ -43,5 +43,18 @@ module Import
 
       enable_backlogs(project)
     end
+
+    def allow_multiple_active_sprints(project)
+      return if project.allow_multiple_active_sprints?
+
+      project.update!(allow_multiple_active_sprints: true)
+      Rails.logger.warn "Project #{project.identifier} has several active sprints, multiple active sprints are allowed"
+    end
+
+    def allow_multiple_active_sprints_if_several_active(project)
+      return unless Sprint.for_project(project).active.many?
+
+      allow_multiple_active_sprints(project)
+    end
   end
 end

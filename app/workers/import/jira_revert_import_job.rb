@@ -174,10 +174,10 @@ module Import
     end
 
     def keep_active_sprint_valid(sprint, project)
-      return if !sprint.active? || project.allow_multiple_active_sprints?
+      return unless sprint.active?
       return unless Sprint.for_project(project).active.where.not(id: sprint.id).exists?
 
-      project.update!(allow_multiple_active_sprints: true)
+      Import::JiraProjectSettings.allow_multiple_active_sprints(project)
     end
 
     def delete_type_variant_configurations

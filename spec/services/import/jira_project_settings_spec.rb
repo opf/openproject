@@ -86,4 +86,70 @@ RSpec.describe Import::JiraProjectSettings do
       expect(project.reload.enabled_module_names).not_to include("backlogs")
     end
   end
+
+  describe ".allow_multiple_active_sprints" do
+    subject(:allow_multiple_active_sprints) { described_class.allow_multiple_active_sprints(project) }
+
+    before { allow(Rails.logger).to receive(:warn) }
+
+    it "allows multiple active sprints for the project and logs it" do
+      expect { allow_multiple_active_sprints }
+        .to change { project.reload.allow_multiple_active_sprints? }.from(false).to(true)
+      expect(Rails.logger).to have_received(:warn)
+        .with("Project #{project.identifier} has several active sprints, multiple active sprints are allowed")
+    end
+
+    context "when multiple active sprints are already allowed" do
+      before { project.update!(allow_multiple_active_sprints: true) }
+
+      it "does not update the project and does not log" do
+        expect { allow_multiple_active_sprints }.not_to change { project.reload.updated_at }
+        expect(Rails.logger).not_to have_received(:warn)
+      end
+    end
+  end
+
+  describe ".allow_multiple_active_sprints_if_several_active" do
+    subject(:allow_multiple_active_sprints) { described_class.allow_multiple_active_sprints_if_several_active(project) }
+
+    before { allow(Rails.logger).to receive(:warn) }
+
+    it "allows multiple active sprints when the project has several active sprints and logs it" do
+      create(:sprint, :active, project:)
+      build(:sprint, :active, project:).save!(validate: false)
+
+      expect { allow_multiple_active_sprints }
+        .to change { project.reload.allow_multiple_active_sprints? }.from(false).to(true)
+      expect(Rails.logger).to have_received(:warn)
+        .with("Project #{project.identifier} has several active sprints, multiple active sprints are allowed")
+    end
+
+    it "leaves the setting alone when the project has a single active sprint" do
+      create(:sprint, :active, project:)
+      create(:sprint, :in_planning, project:)
+      create(:sprint, :completed, project:)
+
+      expect { allow_multiple_active_sprints }.not_to change { project.reload.allow_multiple_active_sprints? }
+      expect(Rails.logger).not_to have_received(:warn)
+    end
+
+    it "does not count active sprints of other projects" do
+      create(:sprint, :active, project:)
+      create(:sprint, :active, project: create(:project))
+
+      expect { allow_multiple_active_sprints }.not_to change { project.reload.allow_multiple_active_sprints? }
+      expect(Rails.logger).not_to have_received(:warn)
+    end
+
+    context "when multiple active sprints are already allowed" do
+      before { project.update!(allow_multiple_active_sprints: true) }
+
+      it "does not update the project and does not log" do
+        create_list(:sprint, 2, :active, project:)
+
+        expect { allow_multiple_active_sprints }.not_to change { project.reload.updated_at }
+        expect(Rails.logger).not_to have_received(:warn)
+      end
+    end
+  end
 end
