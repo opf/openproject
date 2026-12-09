@@ -54,7 +54,10 @@
     min-height: 0
 
   &--main
-    padding-inline-end: var(--base-size-16)
+    // Firefox on Windows renders the scrollbar over the content, see
+    // https://bugzilla.mozilla.org/show_bug.cgi?id=1980289
+    body.-browser-windows.-browser-firefox &
+      padding-inline-end: var(--base-size-16)
 
   @media screen and (max-width: $breakpoint-md)
     grid-template-columns: 220px 1fr
