@@ -56,7 +56,7 @@ RSpec.describe Projects::Settings::Modules::IndexComponent, type: :component do
 
     it "lists Backlogs, so that it can be disabled" do
       expect(rendered_component).to have_button accessible_name: "Backlogs", aria: { pressed: true }
-      expect(rendered_component).to have_text "The module no longer works because Boards is not available."
+      expect(rendered_component).to have_text "It requires Boards, which is not available."
     end
 
     it "does not lock the modules Backlogs requires" do

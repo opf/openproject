@@ -72,10 +72,10 @@ RSpec.describe Projects::Settings::Modules::RowComponent, type: :component do
     let(:enabled_module_names) { %w[work_package_tracking board_view backlogs] }
     let(:unavailable_dependencies) { %w[board_view] }
 
-    it "explains why the module no longer works, next to a switch to disable it" do
+    it "explains which dependency is missing, next to a switch to disable it" do
       expect(rendered_component).to have_button accessible_name: "Backlogs", aria: { pressed: true }
-      expect(rendered_component).to have_text "The module no longer works because Boards is not available. " \
-                                              "It can only be disabled."
+      expect(rendered_component).to have_text "It requires Boards, which is not available. " \
+                                              "It can be disabled but not enabled again."
     end
   end
 end
