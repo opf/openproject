@@ -48,6 +48,7 @@ export const sortableListsBusyAttribute = 'data-sortable-lists-busy';
 export const sortableListsRootSelector = '[data-controller~="sortable-lists"]';
 export const sortableItemSelector = '[data-sortable-lists--item-id-value]';
 export const sortableListSelector = '[data-controller~="sortable-lists--list"]';
+export const sortableListAcceptedTypeAttribute = 'data-sortable-lists--list-accepted-type-value';
 export const sortablePreviousItemIdAttribute = 'data-sortable-lists-prev-item-id';
 export const sortableOmittedCountAttribute = 'data-sortable-lists-omitted-count';
 export const sortableItemMobilityAttribute = 'data-sortable-lists--item-mobility-value';
@@ -156,6 +157,14 @@ export function itemAcceptsDestination(
     default:
       return true;
   }
+}
+
+// A list without an accepted type is display-only (see ListController#register),
+// so the items in it must not anchor drops either.
+export function isInDisplayOnlyList(itemElement:Element):boolean {
+  const list = itemElement.closest(sortableListSelector);
+
+  return list !== null && !list.hasAttribute(sortableListAcceptedTypeAttribute);
 }
 
 export function resolveItemType(element:Element):string|null {
