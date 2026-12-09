@@ -206,11 +206,11 @@ module ResourceManagement
 
       def developer_filter
         custom_field = UserCustomField.for_semantic_key(:job_title)
-        option = custom_field&.custom_options&.find_by(value: "Software Developer")
-        return unless option
+        item_id = custom_field&.value_of("Software Developer")
+        return unless item_id
 
         query = UserQuery.new
-        query.where(custom_field.column_name, "=", [option.id.to_s])
+        query.where(custom_field.column_name, "=", [item_id.to_s])
         query.filters
       end
 

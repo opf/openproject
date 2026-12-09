@@ -59,18 +59,16 @@ module DevelopmentData
                                    field_format: type)
       end
 
-      cfs << CustomField.create!(name: "CF DEV list",
-                                 is_required: false,
-                                 type: "WorkPackageCustomField",
-                                 possible_values: ["A", "B", "C"],
-                                 field_format: "list")
+      cfs << create_list_cf!(name: "CF DEV list",
+                             is_required: false,
+                             type: "WorkPackageCustomField",
+                             labels: ["A", "B", "C"])
 
-      cfs << CustomField.create!(name: "CF DEV multilist",
-                                 type: "WorkPackageCustomField",
-                                 is_required: false,
-                                 multi_value: true,
-                                 possible_values: ["Foo", "Bar", "Bla"],
-                                 field_format: "list")
+      cfs << create_list_cf!(name: "CF DEV multilist",
+                             type: "WorkPackageCustomField",
+                             is_required: false,
+                             multi_value: true,
+                             labels: ["Foo", "Bar", "Bla"])
 
       cfs << CustomField.create!(name: "CF DEV required text",
                                  type: "WorkPackageCustomField",
@@ -90,6 +88,20 @@ module DevelopmentData
                                  field_format: "float")
 
       cfs
+    end
+
+    def create_list_cf!(labels:, **attributes)
+      items = labels.each_with_index.map do |label, sort_order|
+        CustomField::Hierarchy::Item.new(label:, sort_order:)
+      end
+      cf = CustomField.create!(**attributes, field_format: "list",
+                                             hierarchy_root: CustomField::Hierarchy::Item.new(children: items))
+
+      CustomFields::Hierarchy::Items::RebuildPositionCacheService
+        .new(user: User.system, model: cf.hierarchy_root, contract_class: EmptyContract)
+        .call
+
+      cf
     end
 
     # A group only names attributes; the fields also have to be on the form configuration, which
