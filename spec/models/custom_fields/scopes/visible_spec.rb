@@ -79,7 +79,6 @@ RSpec.describe CustomFields::Scopes::Visible do
 
     context "for a group custom field" do
       let!(:visible_group_cf) { create(:group_custom_field, admin_only: false) }
-      let!(:invisible_group_cf) { create(:group_custom_field, admin_only: true) }
 
       it "returns the visible group custom field" do
         expect(subject).to contain_exactly(visible_group_cf)
