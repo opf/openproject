@@ -26,20 +26,28 @@
 //++
 
 import { withOcticon, wpMenuOcticon } from './wp-menu-octicons';
+import {
+  ChevronUpIconComponent,
+  GearIconComponent,
+  HashIconComponent,
+  PlayIconComponent,
+  StopIconComponent,
+  TrashIconComponent,
+} from '@openproject/octicons-angular';
 
 describe('wpMenuOcticon', () => {
   it('maps the copy work package ID icon to the hash Octicon', () => {
-    expect(wpMenuOcticon('icon-code-tag')).toBe('hash');
+    expect(wpMenuOcticon('icon-code-tag')).toBe(HashIconComponent);
   });
 
   it('maps the delete icon to the trash Octicon', () => {
-    expect(wpMenuOcticon('icon-delete')).toBe('trash');
+    expect(wpMenuOcticon('icon-delete')).toBe(TrashIconComponent);
   });
 
   it('maps the timer and configure icons', () => {
-    expect(wpMenuOcticon('icon-time-tracking-start')).toBe('play');
-    expect(wpMenuOcticon('icon-time-tracking-stop')).toBe('stop');
-    expect(wpMenuOcticon('icon-settings3')).toBe('gear');
+    expect(wpMenuOcticon('icon-time-tracking-start')).toBe(PlayIconComponent);
+    expect(wpMenuOcticon('icon-time-tracking-stop')).toBe(StopIconComponent);
+    expect(wpMenuOcticon('icon-settings3')).toBe(GearIconComponent);
   });
 
   it('returns undefined for an unmapped icon or none', () => {
@@ -56,7 +64,7 @@ describe('withOcticon', () => {
   it('replaces the icon class by the Octicon', () => {
     const item = withOcticon({ linkText: 'Delete', icon: 'icon-delete' });
 
-    expect(item.octicon).toBe('trash');
+    expect(item.octicon).toBe(TrashIconComponent);
     expect(item).not.toHaveProperty('icon');
   });
 
@@ -68,6 +76,6 @@ describe('withOcticon', () => {
   });
 
   it('keeps an Octicon the item already has', () => {
-    expect(withOcticon({ linkText: 'Up', octicon: 'chevron-up' }).octicon).toBe('chevron-up');
+    expect(withOcticon({ linkText: 'Up', octicon: ChevronUpIconComponent }).octicon).toBe(ChevronUpIconComponent);
   });
 });

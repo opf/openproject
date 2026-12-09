@@ -57,7 +57,7 @@ RSpec.configure do |config|
       next unless example.metadata[:js]
 
       driver = Capybara.current_session.driver
-      driver.restart if driver.is_a?(Capybara::Cuprite::Driver)
+      driver.browser.restart if driver.is_a?(Capybara::Cuprite::Driver)
     end
   end
 end

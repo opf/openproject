@@ -4,7 +4,7 @@ post:
   summary: End a meeting series
   operationId: end_recurring_meeting
   tags:
-    - Recurring Meetings
+    - Recurring meetings
   description: |-
     Ends the recurring meeting series. The series end date is set so that no further
     occurrences are scheduled, any future already-instantiated occurrences are cancelled

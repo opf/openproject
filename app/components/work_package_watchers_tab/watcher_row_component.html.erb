@@ -1,0 +1,59 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%=
+  flex_layout(justify_content: :space_between, align_items: :center) do |flex|
+    flex.with_column do
+      render(Users::AvatarComponent.new(user: watcher, size: :mini, link: true, show_name: true))
+    end
+
+    if removable?
+      flex.with_column do
+        form_with(
+          url: work_package_watcher_path(work_package, watcher),
+          method: :delete,
+          data: {
+            turbo_stream: true,
+            update_work_package: true
+          }
+        ) do
+          render(
+            Primer::Beta::IconButton.new(
+              icon: :x,
+              scheme: :invisible,
+              size: :small,
+              type: :submit,
+              "aria-label": t("js.label_remove_watcher", name: watcher.name),
+              test_selector: remove_button_test_selector
+            )
+          )
+        end
+      end
+    end
+  end
+%>

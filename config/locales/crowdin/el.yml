@@ -88,6 +88,7 @@ el:
         injects_type_template: Insert work package type template
         label: Label
         prompt: Prompt
+        result_mode: Result
         types: Work package types
         usage_scope: Scope
       ai/text_transform_run:
@@ -609,6 +610,7 @@ el:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: is required. Cannot be deleted.
         cant_link_a_work_package_with_a_descendant: Ένα πακέτο εργασίας δεν μπορεί να συνδεθεί με μια από τις υποεργασίες του.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Αυτή η σχέση θα δημιουργήσει κυκλική εξάρτηση.
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: δεν ταιριάζει με %{attribute}.
@@ -1677,7 +1679,6 @@ el:
       connection_check:
         authorization:
           administrator: Jira administrator
-          credentials_accepted: Credentials accepted
           header: Authorization
         configuration:
           credentials_present: Credentials
@@ -1697,9 +1698,12 @@ el:
           basic_auth_password_missing: No password is entered for basic auth.
           basic_auth_required: The Jira Migrator needs basic auth for Jira %{version}. Select basic auth and enter the username and password of a Jira administrator.
           basic_auth_username_missing: No username is entered for basic auth.
-          credentials_rejected: Jira rejected the credentials. Check that they are correct and have not expired.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: The server at this URL did not answer with JSON. Check the URL.
           invalid_url: Enter a valid URL that starts with http:// or https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: The Jira user behind these credentials is not a Jira administrator. Use the credentials of a Jira administrator.
           not_found: The server at this URL has no Jira API. Check the URL.
           not_jira: The server at this URL did not answer like Jira. Check the URL.
@@ -1707,6 +1711,7 @@ el:
           ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
           ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
           timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
           unknown_version: OpenProject could not determine the Jira version. The import might not work as expected. Proceed at your own risk.
           unreachable: Jira could not be reached. Check the URL and that OpenProject can reach the Jira server.
@@ -1716,6 +1721,7 @@ el:
         not_checked: Not checked yet.
         server:
           auth_method_supported: Authentication method
+          credentials_accepted: Credentials accepted
           header: Jira server
           reachable: Server reachable
           responds_as_jira: Responds as Jira
@@ -2341,6 +2347,7 @@ el:
       form:
         injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
         label_caption: This is the name that will be visible to users in the editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Select types
         types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
         usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
@@ -2359,6 +2366,13 @@ el:
         title: Action
       new:
         title: New text action
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Action menu
         label_toggle: Toggle %{label}
@@ -2432,12 +2446,14 @@ el:
       pane:
         cancel: Cancel
         close: Close
+        copied: Copied
         copy: Copy
         discard: Discard
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
         generating: Generating…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Replace
         request_failed: The request failed. Close the result and try again.
         selection_gone: The selected text is no longer there, so it cannot be replaced. You can still copy it.
@@ -3359,7 +3375,7 @@ el:
       board_view: Advanced Boards
       calculated_values: Calculated values
       capture_external_links: Capture External Links
-      custom_actions: Custom Actions
+      custom_actions: Automations
       custom_field_hierarchies: Hierarchies
       customize_life_cycle: Customize Life Cycle
       define_custom_style: Custom theme and logo
@@ -3624,9 +3640,11 @@ el:
       heading: Demo PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: By default all attributes added as columns in the work package list are selected. Long text fields are not available in the attribute table, but can be displayed below it.
         input_caption_required: It is not possible to export the view without any column. Please add at least one column.
         input_caption_table: By default all attributes added as columns in the work package list are selected. Long text fields are not available in table based exports.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Add columns to attribute table
       format:
         label: File format
@@ -3639,7 +3657,8 @@ el:
             label: XLS
       pdf:
         column_width:
-          label: Table column width
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Medium
             narrow: Narrow
@@ -3657,6 +3676,9 @@ el:
             table:
               caption: Export the work packages list in a table with the desired columns.
               label: Πίνακας
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Select what is the zoom level for dates displayed in the chart.
           label: Zoom levels
@@ -4076,6 +4098,7 @@ el:
         totals_removed_from_childless_work_packages: Work and progress totals automatically removed for non-parent work packages with <a href="%{href}" target="_blank">version update</a>. This is a maintenance task and can be safely ignored.
       total_percent_complete_mode_changed_to_simple_average: Work values of child work packages are ignored.
       total_percent_complete_mode_changed_to_work_weighted_average: Child work packages without Work are ignored.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: by changes to a related work package
       work_package_children_changed_times: by changes to child %{link}
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -4114,6 +4137,7 @@ el:
       system_update: 'OpenProject system update:'
       total_percent_complete_mode_changed_to_simple_average: Calculation of % Complete totals now based on a simple average of only % Complete values.
       total_percent_complete_mode_changed_to_work_weighted_average: Calculation of % Complete totals now weighted by Work.
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 'Duplicate work package updated:'
       work_package_parent_deleted: Parent removed
@@ -4302,10 +4326,12 @@ el:
   label_delete_project: Διαγραφή έργου
   label_delete_user: Διαγραφή Χρήστη
   label_deleted: διαγραμμένο
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(διαγραμμένο προσαρμοσμένο πεδίο)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(διαγραμμένη επιλογή)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organization
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).
@@ -7041,7 +7067,10 @@ el:
         label_built_in_attribute_actions: Built-in attribute actions
       custom_field_row_component:
         label_user_custom_field_actions: User attribute actions
-      label_move_to_section: Move to %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Add a user attribute
         label_edit_section: Edit title
@@ -8112,6 +8141,13 @@ el:
       note_placeholder: Why are you setting this reminder?
       success_deletion_message: Reminder deleted successfully.
       success_update_message: Reminder updated successfully.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Add relations to other work packages to create a link between them.

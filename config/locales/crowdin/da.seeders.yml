@@ -190,21 +190,21 @@ da:
                 options:
                   name: Kom godt i gang
                   text: |
-                    Vi er glade for, at du er med! Vi foreslår, at du prøver et par ting for at komme i gang med OpenProject.
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    Lær de vigtigste funktioner at kende med vores [rundvisning]({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true).
+                    Discover the most important features with our [Guided Tour]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/?start_onboarding_tour=true).
 
-                    _Prøv følgende trin:_
+                    _Try the following steps:_
 
-                    1. *Invitér nye medlemmer til dit projekt*: &rightarrow; Gå til [Medlemmer]({{opSetting:base_url}}/projects/demo-project/members) i projektnavigationen.
-                    2. *Se arbejdet i dit projekt*: &rightarrow; Gå til [Arbejdspakker]({{opSetting:base_url}}/projects/demo-project/work_packages) i projektnavigationen.
-                    3. *Opret en ny arbejdspakke*: &rightarrow; Gå til [Arbejdspakker &rightarrow; Opret]({{opSetting:base_url}}/projects/demo-project/work_packages/new).
-                    4. *Opret og opdater en projektplan*: &rightarrow; Gå til [Projektplan]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan) i projektnavigationen.
-                    5. *Aktivér flere moduler*: &rightarrow; Gå til [Projektindstillinger &rightarrow; Moduler]({{opSetting:base_url}}/projects/demo-project/settings/modules).
-                    6. *Udfør dine opgaver i projektet*: &rightarrow; Gå til [Arbejdspakker &rightarrow; Opgaver]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_project/members) in the project navigation.
+                    2. *View the work in your project*: &rightarrow; Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages) in the project navigation.
+                    3. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/new).
+                    4. *Create and update a project plan*: &rightarrow; Go to [Project plan]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages?query_id=##query.id:demo_project__query__project_plan) in the project navigation.
+                    5. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_project/settings/modules).
+                    6. *Complete your tasks in the project*: &rightarrow; Go to [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/##project.identifier:demo_project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
 
-                    Her finder du vores [brugervejledninger](https://www.openproject.org/docs/user-guide/).
-                    Sig til, hvis du har spørgsmål eller brug for hjælp. Kontakt os: [support[at]openproject.com](mailto:support@openproject.com).
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Arbejdspakker
@@ -280,12 +280,12 @@ da:
                 content: |
                   ### Release 1.0
 
-                  _Dokumentér her, hvad denne release indeholder._
+                  _Please document here what this release contains._
 
-                  * Arbejdspakkerne i denne release er dem med målversion 1.0.
-                  * Release-datoen er datoen for milepælen *Release v1.0*.
-                  * Åbn [Køreplanen]({{opSetting:base_url}}/projects/your-scrum-project/roadmap) for at følge fremdriften i alle versioner.
-                  * Åbn [Projektindstillinger &rightarrow; Versioner]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions) for at knytte en anden wiki-side til en version.
+                  * The work packages of this release are the ones with the target version 1.0.
+                  * The release date is the date of the *Release v1.0* milestone.
+                  * Open the [Roadmap]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/roadmap) to follow the progress of all versions.
+                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/versions) to link another wiki page to a version.
           categories:
             item_0: Kategori 1 (skal ændres i Projektindstillinger)
           queries:
@@ -320,21 +320,21 @@ da:
                 options:
                   name: Kom godt i gang
                   text: |
-                    Vi er glade for, at du er med! Vi foreslår, at du prøver et par ting for at komme i gang med OpenProject.
+                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
 
-                    _Prøv følgende trin:_
+                    _Try the following steps:_
 
-                    1. *Invitér nye medlemmer til dit projekt*: &rightarrow; Gå til [Medlemmer]({{opSetting:base_url}}/projects/your-scrum-project/members) i projektnavigationen.
-                    2. *Se din Product Backlog og dine Sprint Backlogs*: &rightarrow; Gå til [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) i projektnavigationen.
-                    3. *Opret en sprint*: &rightarrow; Gå til [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs), og klik på "+ Sprint" for at oprette en ny sprint. Flyt arbejdspakker fra backloggen til sprinten for at planlægge arbejdet. Klik på "Start sprint", når I er klar.
-                    4. *Se din sprinttavle*: &rightarrow; Gå til [Tavler]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; Åbn sprintens tavle ved at klikke på sprintens navn.
-                    5. *Opret en ny arbejdspakke*: &rightarrow; Gå til [Arbejdspakker &rightarrow; Opret]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new).
-                    6. *Opret og opdater en projektplan*: &rightarrow; Gå til [Projektplan](##query:scrum_project__query__project_plan) i projektnavigationen.
-                    7. *Aktivér flere moduler*: &rightarrow; Gå til [Projektindstillinger &rightarrow; Moduler]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules).
+                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/members) in the project navigation.
+                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) in the project navigation.
+                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
+                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
+                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/work_packages/new).
+                    6. *Create and update a project plan*: &rightarrow; Go to [Project plan](##query:scrum_project__query__project_plan) in the project navigation.
+                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/settings/modules).
 
 
-                    Her finder du vores [brugervejledninger](https://www.openproject.org/docs/user-guide/).
-                    Sig til, hvis du har spørgsmål eller brug for hjælp. Kontakt os: [support[at]openproject.com](mailto:support@openproject.com).
+                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
               item_5:
                 options:
                   name: Arbejdspakker
@@ -393,51 +393,51 @@ da:
             item_16:
               subject: Release v2.0
           wiki: |
-            ### Sprintplanlægningsmøde
+            ### Sprint planning meeting
 
-            _Dokumentér emnerne til sprintplanlægningsmødet her_
+            _Please document here topics to the Sprint planning meeting_
 
-            * Tidsafgrænset (8 t)
+            * Time boxed (8 h)
             * Input: Product Backlog
             * Output: Sprint Backlog
 
-            * Opdelt i to yderligere tidsrum på 4 t:
+            * Divided into two additional time boxes of 4 h:
 
-                * Product Owner præsenterer [Product Backlog]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) og prioriteterne for teamet og forklarer sprintmålet, som teamet skal være enigt i. Sammen prioriterer de de emner fra Product Backlog, som teamet tager sig af i den næste sprint. Teamet forpligter sig til den aftalte levering.
-                * Teamet planlægger selvstændigt (uden Product Owner) i detaljer og nedbryder opgaverne fra de aftalte krav til en samlet [Sprint Backlog]({{opSetting:base_url}}/projects/your-scrum-project/backlogs).
+                * The Product Owner presents the [Product Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs) and the priorities to the team and explains the Sprint Goal, to which the team must agree. Together, they prioritize the topics from the Product Backlog which the team will take care of in the next sprint. The team commits to the discussed delivery.
+                * The team plans autonomously (without the Product Owner) in detail and breaks down the tasks from the discussed requirements to consolidate a [Sprint Backlog]({{opSetting:base_url}}/projects/##project.identifier:scrum_project/backlogs).
 
 
-            ### Daily Scrum-møde
+            ### Daily Scrum meeting
 
-            _Dokumentér emnerne til Daily Scrum-mødet her_
+            _Please document here topics to the Daily Scrum meeting_
 
-            * Kort, dagligt statusmøde i teamet.
-            * Tidsafgrænset (højst 15 min).
-            * Stand-up-møde, hvor følgende emner fra opgavetavlen drøftes.
-                * Hvad planlægger jeg at gøre inden næste Daily Scrum?
-                * Hvad har blokeret mit arbejde (forhindringer)?
-            * Scrum Master leder mødet og noterer forhindringer i sprinten.
-            * Product Owner kan deltage for at holde sig orienteret.
+            * Short, daily status meeting of the team.
+            * Time boxed (max. 15 min).
+            * Stand-up meeting to discuss the following topics from the Task board.
+                * What do I plan to do until the next Daily Scrum?
+                * What has blocked my work (Impediments)?
+            * Scrum Master moderates and notes down Sprint Impediments.
+            * Product Owner may participate may participate in order to stay informed.
 
-            ### Sprint Review-møde
+            ### Sprint Review meeting
 
-            _Dokumentér emnerne til Sprint Review-mødet her_
+            _Please document here topics to the Sprint Review meeting_
 
-            * Tidsafgrænset (4 t).
-            * Højst en times forberedelse pr. person.
-            * Teamet viser Product Owner og andre interesserede, hvad der er nået i denne sprint.
-            * Vigtigt: ingen attrapper og ingen PowerPoint! Kun færdig produktfunktionalitet (increments) skal demonstreres.
-            * Feedback fra Product Owner, interessenter og andre er ønsket og indgår i det videre arbejde.
-            * Ud fra de demonstrerede funktioner beslutter Product Owner, om dette increment skal i drift eller udvikles videre. Det giver mulighed for et tidligt ROI.
+            * Time boxed (4 h).
+            * A maximum of one hour of preparation time per person.
+            * The team shows the product owner and other interested persons what has been achieved in this sprint.
+            * Important: no dummies and no PowerPoint! Just finished product functionality (Increments) should be demonstrated.
+            * Feedback from Product Owner, stakeholders and others is desired and will be included in further work.
+            * Based on the demonstrated functionalities, the Product Owner decides to go live with this increment or to develop it further. This possibility allows an early ROI.
 
 
             ### Sprint Retrospective
 
-            _Dokumentér emnerne til Sprint Retrospective-mødet her_
+            _Please document here topics to the Sprint Retrospective meeting_
 
-            * Tidsafgrænset (3 t).
-            * Efter Sprint Review, ledes af Scrum Master.
-            * Teamet drøfter sprinten: hvad gik godt, og hvad skal forbedres for at være mere produktive i næste sprint eller have det endnu sjovere.
+            * Time boxed (3 h).
+            * After Sprint Review, will be moderated by Scrum Master.
+            * The team discusses the sprint: what went well, what needs to be improved to be more productive for the next sprint or even have more fun.
       statuses:
         item_0:
           name: Ny

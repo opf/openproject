@@ -90,11 +90,11 @@ RSpec.describe "edit work package", :js do
 
       within(:menu, "Status") do
         expect(page).to have_selector(:menuitem, "New", focused: true)
-        page.driver.browser.keyboard.type(:down)
+        page.driver.current_page.keyboard.type(:down)
         expect(page).to have_selector(:menuitem, "Done", focused: true)
       end
 
-      page.driver.browser.keyboard.type(:escape)
+      page.driver.current_page.keyboard.type(:escape)
       expect(page).to have_no_menu
       expect(page).to have_button(accessible_name: "Status New", focused: true)
 

@@ -88,6 +88,7 @@ pl:
         injects_type_template: Wstaw szablon typu pakietu roboczego
         label: Etykieta
         prompt: Polecenie
+        result_mode: Result
         types: Typy pakietów roboczych
         usage_scope: Zakres
       ai/text_transform_run:
@@ -609,6 +610,7 @@ pl:
         blocked_domain: jest niedozwolony. Użyj adresu e-mail z innej domeny.
         cannot_delete_mapping: jest wymagane. Nie można usunąć.
         cant_link_a_work_package_with_a_descendant: Zestaw zadań nie może być powiązany z jego podzadaniami.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Ta relacja może wytworzyć zależność cykliczną.
         configured_via_env: Konfiguracją tego obiektu zarządza się za pomocą zmiennych środowiskowych i nie można jej zmienić w czasie wykonania.
         confirmation: nie pasuje do %{attribute}.
@@ -1897,7 +1899,6 @@ pl:
       connection_check:
         authorization:
           administrator: Administrator Jira
-          credentials_accepted: Zaakceptowano poświadczenia
           header: Autoryzacja
         configuration:
           credentials_present: Poświadczenia
@@ -1917,9 +1918,12 @@ pl:
           basic_auth_password_missing: Nie wprowadzono hasła do uwierzytelniania podstawowego.
           basic_auth_required: Jira Migrator wymaga uwierzytelniania podstawowego dla Jira %{version}. Wybierz uwierzytelnianie podstawowe i wprowadź nazwę użytkownika oraz hasło administratora Jira.
           basic_auth_username_missing: Nie wprowadzono nazwy użytkownika do uwierzytelniania podstawowego.
-          credentials_rejected: Jira odrzuciła poświadczenia. Sprawdź, czy są poprawne i czy nie wygasły.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: Serwer pod tym adresem URL nie zwrócił odpowiedzi w formacie JSON. Sprawdź adres URL.
           invalid_url: Wprowadź poprawny adres URL zaczynający się od przedrostka http:// lub https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: Konto Jira powiązane z tymi poświadczeniami nie ma uprawnień administracyjnych. Użyj poświadczeń konta administratora Jira.
           not_found: Serwer pod tym adresem URL nie ma interfejsu API Jira. Sprawdź adres URL.
           not_jira: Serwer pod tym adresem URL nie odpowiedział jak Jira. Sprawdź adres URL.
@@ -1927,6 +1931,7 @@ pl:
           ssl_error: Nie udało się nawiązać bezpiecznego połączenia z Jira. Sprawdź, czy certyfikat Jira jest ważny i czy OpenProject mu ufa.
           ssrf_blocked: Nazwa hosta Jira wskazuje na prywatny adres IP, blokowany przez OpenProject. Jeśli Jira działa w sieci wewnętrznej, dodaj adres IP jej serwera do zmiennej środowiskowej OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST i uruchom ponownie OpenProject.
           timeout: Jira nie odpowiedziała na czas. Sprawdź, czy adres URL jest poprawny i czy OpenProject może połączyć się z serwerem Jira.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira zwróciła odpowiedź, której OpenProject się nie spodziewał. Sprawdź, czy adres URL wskazuje na Jira.
           unknown_version: OpenProject nie zdołał ustalić wersji Jira. Import może nie działać zgodnie z oczekiwaniami. Kontynuuj na własne ryzyko.
           unreachable: Nie udało się połączyć z Jira. Sprawdź, czy adres URL jest poprawny i czy OpenProject może połączyć się z serwerem Jira.
@@ -1936,6 +1941,7 @@ pl:
         not_checked: Jeszcze nie sprawdzono.
         server:
           auth_method_supported: Metoda uwierzytelniania
+          credentials_accepted: Credentials accepted
           header: Serwer Jira
           reachable: Serwer osiągalny
           responds_as_jira: Odpowiada jako Jira
@@ -2587,6 +2593,7 @@ pl:
       form:
         injects_type_template_caption: Po zaznaczeniu tej opcji szablon opisu danego typu pakietu roboczego zostanie automatycznie dodany do polecenia. Polecenie powinno zawierać instrukcje dotyczące użycia szablonu.
         label_caption: Ta nazwa będzie widoczna w edytorze.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Wybierz typy
         types_caption: Dodaj typy pakietów roboczych, dla których ta akcja ma być dostępna. Wszystkie dostępne warianty zostaną uwzględnione automatycznie.
         usage_scope_caption: 'Możesz określić, gdzie akcja ma być widoczna: wszędzie (w tym w komentarzach, na stronach wiki i w polach niestandardowych), dla wszystkich typów pakietów roboczych lub tylko dla wybranych typów.'
@@ -2605,6 +2612,13 @@ pl:
         title: Akcja
       new:
         title: Nowa akcja tekstowa
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Menu akcji
         label_toggle: Przełącz „%{label}”
@@ -2684,12 +2698,14 @@ pl:
       pane:
         cancel: Anuluj
         close: Zamknij
+        copied: Copied
         copy: Kopia
         discard: Odrzuć
         editor_gone: Edytor jest już zamknięty, więc nie można zastąpić tekstu. Nadal możesz go skopiować.
         failed_title: Nie udało się wygenerować
         generating: Generowanie…
         mentions_converted: Nowe wzmianki w sugestii SI zamieniono na zwykły tekst, aby nikt nie otrzymał powiadomienia przez pomyłkę. Po zastąpieniu możesz ponownie dodać wzmianki w edytorze.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Zastąp
         request_failed: Nie udało się wykonać żądania. Zamknij wynik i spróbuj ponownie.
         selection_gone: Zaznaczonego tekstu już nie ma, więc nie można go zastąpić. Nadal możesz go skopiować.
@@ -3653,7 +3669,7 @@ pl:
       board_view: Tablice zaawansowane
       calculated_values: Obliczane wartości
       capture_external_links: Przechwyć linki zewnętrzne
-      custom_actions: Działania niestandardowe
+      custom_actions: Automations
       custom_field_hierarchies: Hierarchie
       customize_life_cycle: Dostosuj cykl życia
       define_custom_style: Niestandardowy motyw i logotyp
@@ -3920,9 +3936,11 @@ pl:
       heading: Demonstracyjny plik PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Domyślnie zaznaczone są wszystkie atrybuty dodane jako kolumny na liście pakietów roboczych. Długie pola tekstowe nie są dostępne w tabeli atrybutów, ale mogą być wyświetlane pod nią.
         input_caption_required: Nie można wyeksportować widoku bez żadnej kolumny. Dodaj co najmniej jedną kolumnę.
         input_caption_table: Domyślnie zaznaczone są wszystkie atrybuty dodane jako kolumny na liście pakietów roboczych. Długie pola tekstowe nie są dostępne w eksportach opartych na tabelach.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Dodaj kolumny do tabeli atrybutów
       format:
         label: Format pliku
@@ -3935,7 +3953,8 @@ pl:
             label: XLS
       pdf:
         column_width:
-          label: Szerokość kolumny tabeli
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Średnie
             narrow: Wąskie
@@ -3953,6 +3972,9 @@ pl:
             table:
               caption: Wyeksportuj listę pakietów roboczych w tabeli z żądanymi kolumnami.
               label: Tabela
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Wybierz poziom powiększenia dla dat wyświetlanych na wykresie.
           label: Poziomy powiększenia
@@ -4394,6 +4416,7 @@ pl:
         totals_removed_from_childless_work_packages: Sumy pracy i postępu są automatycznie usuwane dla pakietów pracy innych niż nadrzędne wraz z <a href="%{href}" target="_blank">aktualizacją wersji</a>. Jest to zadanie konserwacyjne i można je bezpiecznie zignorować.
       total_percent_complete_mode_changed_to_simple_average: Wartości parametru Praca podrzędnych pakietów roboczych są ignorowane.
       total_percent_complete_mode_changed_to_work_weighted_average: Podrzędne pakiety robocze bez parametru Praca są ignorowane.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: poprzez zmiany powiązanego pakietu roboczego
       work_package_children_changed_times: przez zmiany elementu podrzędnego %{link}
       work_package_children_changed_values: w wyniku zmiany wartości w podrzędnym pakiecie roboczym %{link}
@@ -4432,6 +4455,7 @@ pl:
       system_update: 'Aktualizacja systemu OpenProjekt:'
       total_percent_complete_mode_changed_to_simple_average: Obliczanie % Ukończenia opiera się teraz na średniej arytmetycznej % Ukończenia.
       total_percent_complete_mode_changed_to_work_weighted_average: Obliczanie % Ukończenia jest teraz ważone parametrem Praca.
+      type_changed: Status updated
       work_package_children_changed_values: Zaktualizowano automatycznie
       work_package_duplicate_closed: 'Zaktualizowano zduplikowany pakiet roboczy:'
       work_package_parent_deleted: Element nadrzędny został usunięty
@@ -4620,10 +4644,12 @@ pl:
   label_delete_project: Usuń projekt
   label_delete_user: Usuń użytkownika
   label_deleted: Usunięty
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(usunięte pole niestandardowe)"
   label_deleted_custom_item: "(usunięta wartość)"
   label_deleted_custom_option: "(opcja usunięta)"
   label_deleted_label: "(usunięta etykieta)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(usunięta wersja)"
   label_departments: Organizacja
   label_departments_description_html: 'Zdefiniuj strukturę swojej firmy, tworząc działy i poddziały w sposób hierarchiczny. Pozwala to na odzwierciedlenie linii podległości i utrzymanie przejrzystego, uporządkowanego przeglądu organizacji w OpenProject. Można również zaimportować istniejącą strukturę organizacji poprzez [synchronizację działów LDAP](ldap_docs_article).
@@ -7418,7 +7444,10 @@ pl:
         label_built_in_attribute_actions: Wbudowane działania atrybutów
       custom_field_row_component:
         label_user_custom_field_actions: Działania atrybutów użytkownika
-      label_move_to_section: Przenieś do %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Dodaj atrybut użytkownika
         label_edit_section: Edytuj tytuł
@@ -8510,6 +8539,13 @@ pl:
       note_placeholder: Dlaczego ustawiasz to przypomnienie?
       success_deletion_message: Przypomnienie zostało usunięte.
       success_update_message: Przypomnienie zostało zaktualizowane.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Dodaj relacje do innych pakietów roboczych, aby utworzyć powiązanie między nimi.

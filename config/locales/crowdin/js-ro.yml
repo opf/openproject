@@ -117,7 +117,6 @@ ro:
       toggle_title: Referință
     breadcrumb: Breadcrumb
     button_add: Adaugă
-    button_add_watcher: Adaugă observator
     button_advanced_filter: Filtru avansat
     button_back: Înapoi
     button_back_to_list_view: Înapoi la listă
@@ -960,11 +959,6 @@ ro:
       list: Tabel
       timeline: Gantt
     watchers:
-      label_add: Adaugă observatori
-      label_discard: Renunțare la selecție
-      label_error_loading: A apărut o eroare în timpul încărcării observatorilor
-      label_loading: se încarcă observatorii...
-      label_search_watchers: Caută observator
       typeahead_placeholder: Căutarea de posibili observatori
     wiki_formatting:
       code: Limbaj de programare
@@ -987,6 +981,8 @@ ro:
         addition_label: Added to view within the comparison time period
         column_incompatible: This column does not show changes in Baseline mode.
         modification_label: Modified within the comparison time period
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removed from view within the comparison time period
       bulk_actions:
         delete: Șterge mai multe element

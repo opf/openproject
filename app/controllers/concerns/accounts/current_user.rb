@@ -77,7 +77,28 @@ module Accounts::CurrentUser
   def current_session_user
     return if session[:user_id].nil?
 
-    User.active.find_by(id: session[:user_id])
+    user = User.active.find_by(id: session[:user_id])
+    invalidate_stale_session if user.nil?
+    user
+  end
+
+  def invalidate_stale_session
+    reset_session
+    clear_site_data
+  end
+
+  # Actively expire our local storage when logging out actively
+  # We cannot use all features of the header:
+  # - "cache": This freezes Chrome until the cache is cleared, possibly for minutes in my testing
+  # (https://crbug.com/40233601).
+  #
+  # - "cookies": The browser removes the cookies of the full main domain that we may have no control over.
+  #
+  # In a relative URL root, we would also clean related paths when clearing "storage", so we can't even do that there.
+  def clear_site_data
+    return if OpenProject::Configuration.rails_relative_url_root.present?
+
+    response.headers["Clear-Site-Data"] = '"storage"'
   end
 
   def current_autologin_user

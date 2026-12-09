@@ -117,7 +117,6 @@ ms:
       toggle_title: Garis panduan asas
     breadcrumb: Breadcrumb
     button_add: Tambah
-    button_add_watcher: Tambah pemerhati
     button_advanced_filter: Penyaringan lanjutan
     button_back: Kembali
     button_back_to_list_view: Kembali ke paparan senarai
@@ -942,11 +941,6 @@ ms:
       list: Jadual
       timeline: Gantt
     watchers:
-      label_add: Tambah pemerhati
-      label_discard: Buang pemilihan
-      label_error_loading: Ralat berlaku semasa memuatkan pemerhati
-      label_loading: memuatkan pemerhati...
-      label_search_watchers: Cari pemerhati
       typeahead_placeholder: Cari pemerhati yang mungkin
     wiki_formatting:
       code: Kod sebaris
@@ -969,6 +963,8 @@ ms:
         addition_label: Ditambah ke paparan dalam tempoh masa perbandingan
         column_incompatible: Kolum ini tidak menunjukkan perubahan dalam mod asas.
         modification_label: Diubah suai dalam tempoh masa perbandingan
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Dikeluarkan dari paparan dalam tempoh masa perbandingan
       bulk_actions:
         delete: Pemadaman pukal

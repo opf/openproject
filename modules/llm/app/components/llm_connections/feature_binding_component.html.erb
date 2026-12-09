@@ -21,22 +21,11 @@
   <% unless feature.embedding? %>
     <% if dangling? %>
       <%= render(Primer::Alpha::Banner.new(scheme: :warning, mb: 2, icon: :alert)) do %>
-        <%= t("admin.llm_feature_bindings.dangling", model: binding.resolved_model_id) %>
+        <%= t("admin.llm_feature_bindings.dangling", model: binding.resolved_model.external_id) %>
       <% end %>
     <% end %>
 
-    <%= settings_primer_form_with(model: form_model, url: form_url, method: :patch, scope: :llm_feature_binding) do |f| %>
-      <%= render(
-            LlmConnections::FeatureBindingForm.new(
-              f,
-              options: model_options,
-              inherit_label:,
-              feature_key: feature.key,
-              models_left_out: models_left_out?,
-              selected_model_id: binding&.model_id
-            )
-          ) %>
-    <% end %>
+    <%= render(LlmConnections::FeatureBindingFormComponent.new(feature:, connection:, binding:)) %>
   <% end %>
 
   <% if feature.embedding? %>

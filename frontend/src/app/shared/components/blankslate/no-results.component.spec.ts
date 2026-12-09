@@ -28,10 +28,9 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
-import { fileDirectoryFillIconData, graphIconData, noteIconData } from '@openproject/octicons-angular';
+import { NoteIconComponent, noteIconData, OcticonComponentType } from '@openproject/octicons-angular';
 import { server, userEvent } from 'vitest/browser';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
-import { DynamicIconName } from 'core-app/shared/components/primer/dynamic-icon-map';
 import { BlankslateHeadingLevel } from './blankslate.component';
 import { NoResultsActionDirective, NoResultsComponent } from './no-results.component';
 
@@ -76,7 +75,7 @@ describe('NoResultsComponent', () => {
     fixture.destroy();
   });
 
-  function render(inputs:{ icon?:DynamicIconName, image?:string, imageSize?:number, title?:string, message?:string, headingLevel?:BlankslateHeadingLevel, spacious?:boolean } = {}):void {
+  function render(inputs:{ icon?:OcticonComponentType, image?:string, imageSize?:number, title?:string, message?:string, headingLevel?:BlankslateHeadingLevel, spacious?:boolean } = {}):void {
     Object.entries(inputs).forEach(([key, value]) => fixture.componentRef.setInput(key, value));
     fixture.detectChanges();
   }
@@ -152,11 +151,12 @@ describe('NoResultsComponent', () => {
     render();
 
     expect(icon()).not.toBeInTheDocument();
+    expect(fixture.nativeElement.querySelector('blankslate-icon')).not.toBeInTheDocument();
   });
 
   it('renders a decorative image in place of the icon', () => {
     const image = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-    render({ image, icon: 'note' });
+    render({ image, icon: NoteIconComponent });
 
     const visual = (fixture.nativeElement as HTMLElement).querySelector('img');
     expect(visual).toHaveClass('blankslate-image');
@@ -198,15 +198,12 @@ describe('NoResultsComponent', () => {
     expect(link).toHaveFocus();
   });
 
-  it.each([
-    { name: 'file-directory-fill', data: fileDirectoryFillIconData },
-    { name: 'note', data: noteIconData },
-    { name: 'graph', data: graphIconData },
-  ] as const)('renders the $name icon as decorative', ({ name, data }) => {
-    render({ icon: name });
+  it('renders the given icon as decorative', async () => {
+    render({ icon: NoteIconComponent });
+    await fixture.whenStable();
 
-    expect(icon()).toHaveClass('octicon', 'blankslate-icon');
+    expect(icon()).toHaveClass('octicon', 'octicon-note', 'blankslate-icon');
     expect(icon()).toHaveAttribute('aria-hidden', 'true');
-    expect(icon()?.querySelector('path')).toHaveAttribute('d', data['24'].paths[0]);
+    expect(icon()?.querySelector('path')).toHaveAttribute('d', noteIconData['24'].paths[0]);
   });
 });

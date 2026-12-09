@@ -1,6 +1,6 @@
 {
   "name": "@openproject/blocknote-extensions",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Extensions for BlockNote for integrating with OpenProject",
   "license": "GPL-3.0-only",
   "repository": {
@@ -53,7 +53,9 @@
     "lint": "eslint .",
     "test": "npm run test:unit && npm run test:browser",
     "test:unit": "vitest run",
-    "test:browser": "vitest run --config vitest.browser.config.ts",
+    "test:browser": "npm run test:browser:chromium && npm run test:browser:webkit",
+    "test:browser:chromium": "vitest run --config vitest.browser.config.ts --project chromium",
+    "test:browser:webkit": "vitest run --config vitest.browser.config.ts --project webkit --tags-filter webkit",
     "coverage": "vitest run --coverage",
     "changelog": "node scripts/changelog.ts",
     "preview": "vite preview"
@@ -96,9 +98,9 @@
     "vitest-browser-react": "^2.3.0"
   },
   "peerDependencies": {
-    "@blocknote/core": ">=0.54.2",
-    "@blocknote/mantine": ">=0.54.2",
-    "@blocknote/react": ">=0.54.2",
+    "@blocknote/core": ">=0.57.0",
+    "@blocknote/mantine": ">=0.57.0",
+    "@blocknote/react": ">=0.57.0",
     "prosemirror-model": "^1.25.11",
     "prosemirror-state": "^1.4.4"
   },

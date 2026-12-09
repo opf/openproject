@@ -104,6 +104,20 @@ module AI
           )
         end
 
+        f.radio_button_group(
+          name: :result_mode,
+          label: attribute_name(:result_mode),
+          caption: I18n.t("admin.text_actions.form.result_mode_caption")
+        ) do |group|
+          AI::TextAction.result_modes.each_key do |mode|
+            group.radio_button(
+              value: mode,
+              label: I18n.t("admin.text_actions.result_modes.#{mode}.label"),
+              caption: I18n.t("admin.text_actions.result_modes.#{mode}.caption")
+            )
+          end
+        end
+
         f.submit(
           name: :submit,
           label: model.persisted? ? I18n.t(:button_save) : I18n.t(:button_create),

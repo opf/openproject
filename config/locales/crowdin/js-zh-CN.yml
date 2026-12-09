@@ -117,7 +117,6 @@ zh-CN:
       toggle_title: 基线
     breadcrumb: 面包屑导航
     button_add: 添加
-    button_add_watcher: 添加关注者
     button_advanced_filter: 高级筛选
     button_back: 返回
     button_back_to_list_view: 返回列表视图
@@ -942,11 +941,6 @@ zh-CN:
       list: 表
       timeline: 甘特图
     watchers:
-      label_add: 添加关注者
-      label_discard: 放弃选择
-      label_error_loading: 加载关注者时出错
-      label_loading: 正在加载关注者...
-      label_search_watchers: 搜索关注者
       typeahead_placeholder: 查找可能的关注者
     wiki_formatting:
       code: 内联代码
@@ -969,6 +963,8 @@ zh-CN:
         addition_label: 在比较时间段内添加到视图
         column_incompatible: 此列在基线模式下不显示更改。
         modification_label: 在比较时间段内修改
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: 在比较时间段内从视图删除
       bulk_actions:
         delete: 批量删除

@@ -29,10 +29,20 @@
 
 FactoryBot.define do
   factory :semantic_index do
+    transient do
+      model_identifier { "bge-m3" }
+    end
+
     sequence(:title) { |n| "Semantic index #{n}" }
     description { nil }
-    model_id { "bge-m3" }
+    llm_model do
+      provider = InferenceProvider.first || create(:inference_provider)
+
+      provider.models.find_by(external_id: model_identifier) ||
+        create(:llm_model, inference_provider: provider, external_id: model_identifier)
+    end
     embedding_vector_dimensions { 1024 }
     context_token_length { 8192 }
+    batch_size { 100 }
   end
 end

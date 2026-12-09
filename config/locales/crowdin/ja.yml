@@ -88,6 +88,7 @@ ja:
         injects_type_template: Insert work package type template
         label: Label
         prompt: Prompt
+        result_mode: Result
         types: Work package types
         usage_scope: Scope
       ai/text_transform_run:
@@ -611,6 +612,7 @@ ja:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: 必須です。削除できません。
         cant_link_a_work_package_with_a_descendant: 親子関係にあるワークパッケージ間で関係の設定はできません。
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: この関係は循環依存になります。
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: は%{attribute} と一致しません。
@@ -1569,7 +1571,6 @@ ja:
       connection_check:
         authorization:
           administrator: Jira administrator
-          credentials_accepted: Credentials accepted
           header: Authorization
         configuration:
           credentials_present: Credentials
@@ -1589,9 +1590,12 @@ ja:
           basic_auth_password_missing: No password is entered for basic auth.
           basic_auth_required: The Jira Migrator needs basic auth for Jira %{version}. Select basic auth and enter the username and password of a Jira administrator.
           basic_auth_username_missing: No username is entered for basic auth.
-          credentials_rejected: Jira rejected the credentials. Check that they are correct and have not expired.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: The server at this URL did not answer with JSON. Check the URL.
           invalid_url: Enter a valid URL that starts with http:// or https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: The Jira user behind these credentials is not a Jira administrator. Use the credentials of a Jira administrator.
           not_found: The server at this URL has no Jira API. Check the URL.
           not_jira: The server at this URL did not answer like Jira. Check the URL.
@@ -1599,6 +1603,7 @@ ja:
           ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
           ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
           timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
           unknown_version: OpenProject could not determine the Jira version. The import might not work as expected. Proceed at your own risk.
           unreachable: Jira could not be reached. Check the URL and that OpenProject can reach the Jira server.
@@ -1608,6 +1613,7 @@ ja:
         not_checked: Not checked yet.
         server:
           auth_method_supported: Authentication method
+          credentials_accepted: Credentials accepted
           header: Jira server
           reachable: Server reachable
           responds_as_jira: Responds as Jira
@@ -2220,6 +2226,7 @@ ja:
       form:
         injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
         label_caption: This is the name that will be visible to users in the editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Select types
         types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
         usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
@@ -2238,6 +2245,13 @@ ja:
         title: Action
       new:
         title: New text action
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Action menu
         label_toggle: Toggle %{label}
@@ -2308,12 +2322,14 @@ ja:
       pane:
         cancel: Cancel
         close: Close
+        copied: Copied
         copy: Copy
         discard: Discard
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
         generating: Generating…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Replace
         request_failed: The request failed. Close the result and try again.
         selection_gone: The selected text is no longer there, so it cannot be replaced. You can still copy it.
@@ -3213,7 +3229,7 @@ ja:
       board_view: 高度なボード
       calculated_values: Calculated values
       capture_external_links: Capture External Links
-      custom_actions: カスタムアクション
+      custom_actions: Automations
       custom_field_hierarchies: Hierarchies
       customize_life_cycle: ライフサイクルをカスタマイズ
       define_custom_style: カスタムテーマとロゴ
@@ -3475,9 +3491,11 @@ ja:
       heading: デモPDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: デフォルトでは、ワークパッケージリストの列として追加されたすべての属性が選択されます。 長いテキストフィールドは、属性テーブルでは使用できませんが、その下に表示することができます。
         input_caption_required: 列なしでビューをエクスポートすることはできません。少なくとも1つの列を追加してください。
         input_caption_table: デフォルトでは、ワークパッケージリストの列として追加されたすべての属性が選択されています。長いテキスト項目はテーブルベースのエクスポートでは使用できません。
+        input_label_gantt: Add columns next to the chart
         input_label_report: 属性テーブルに列を追加
       format:
         label: ファイル形式
@@ -3490,7 +3508,8 @@ ja:
             label: XLS
       pdf:
         column_width:
-          label: 表の列の幅
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: ミディアム
             narrow: 狭いです
@@ -3508,6 +3527,9 @@ ja:
             table:
               caption: ワークパッケージリストを目的の列とともにテーブルにエクスポートします。
               label: 表
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: グラフに表示される日付のズームレベルを選択します。
           label: ズームレベル
@@ -3916,6 +3938,7 @@ ja:
         totals_removed_from_childless_work_packages: <a href="%{href}" target="_blank">バージョンアップデート</a>を伴う親でないワークパッケージに対して作業と進捗の合計が自動的に削除されます。 これはメンテナンス作業であり、無視することができます。
       total_percent_complete_mode_changed_to_simple_average: 子ワークパッケージの作業値が無視されています。
       total_percent_complete_mode_changed_to_work_weighted_average: "「予定時間」が含まれていない子ワークパッケージは無視されます。"
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: 関連するワークパッケージに変更を加えることで
       work_package_children_changed_times: 子 %{link}への変更によって
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -3954,6 +3977,7 @@ ja:
       system_update: OpenProject システムの更新：
       total_percent_complete_mode_changed_to_simple_average: "%の計算 完全な合計は、単純な平均のみに基づいています。"
       total_percent_complete_mode_changed_to_work_weighted_average: 作業で加重された全体合計の%を計算します。
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 重複ワークパッケージの更新：
       work_package_parent_deleted: Parent removed
@@ -4142,10 +4166,12 @@ ja:
   label_delete_project: プロジェクトを削除
   label_delete_user: ユーザーを削除
   label_deleted: 削除された
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "（削除されたカスタムフィールド）"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(削除されたオプション)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organization
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).
@@ -6847,7 +6873,10 @@ ja:
         label_built_in_attribute_actions: Built-in attribute actions
       custom_field_row_component:
         label_user_custom_field_actions: User attribute actions
-      label_move_to_section: Move to %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Add a user attribute
         label_edit_section: Edit title
@@ -7908,6 +7937,13 @@ ja:
       note_placeholder: なぜこのリマインダーを設定しているのですか？
       success_deletion_message: リマインダーは正常に削除されました。
       success_update_message: リマインダーが正常に更新されました。
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: 他のワークパッケージにリレーションを追加して、その間にリンクを作成します。

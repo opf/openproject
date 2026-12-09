@@ -117,7 +117,6 @@ fa:
       toggle_title: خط مبنا
     breadcrumb: مسیر راهنما
     button_add: افزودن
-    button_add_watcher: افزودن دنبال‌کننده
     button_advanced_filter: فیلتر پیشرفته
     button_back: بازگشت
     button_back_to_list_view: بازگشت به نمای فهرست
@@ -951,11 +950,6 @@ fa:
       list: جدول
       timeline: گانت
     watchers:
-      label_add: افزودن دنبال‌کنندگان
-      label_discard: لغو انتخاب
-      label_error_loading: هنگام بارگذاری دنبال‌کنندگان خطایی رخ داد
-      label_loading: در حال بارگذاری دنبال‌کنندگان...
-      label_search_watchers: جستجوی دنبال‌کنندگان
       typeahead_placeholder: جستجوی دنبال‌کنندگان ممکن
     wiki_formatting:
       code: کد درون‌خطی
@@ -978,6 +972,8 @@ fa:
         addition_label: در بازه زمانی مقایسه به نما اضافه شده
         column_incompatible: این ستون تغییرات را در حالت خط مبنا نشان نمی‌دهد.
         modification_label: تغییرکرده در بازه زمانی مقایسه
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: در بازه زمانی مقایسه از نما حذف شده
       bulk_actions:
         delete: حذف گروهی

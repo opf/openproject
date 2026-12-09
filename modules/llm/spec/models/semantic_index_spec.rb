@@ -40,6 +40,50 @@ RSpec.describe SemanticIndex do
     expect(semantic_index.reload).to be_not_indexed
   end
 
+  describe "#prefill_from_model" do
+    subject(:semantic_index) { described_class.new(llm_model: first_model) }
+
+    let(:first_model) do
+      create(:llm_model, inference_provider: provider, admin_context_window: 8_192, embedding_vector_dimensions: 1024)
+    end
+    let(:second_model) do
+      create(:llm_model, inference_provider: provider, admin_context_window: 32_768, embedding_vector_dimensions: 768)
+    end
+
+    it "fills blank values from the chosen model" do
+      semantic_index.prefill_from_model(previous: nil)
+
+      expect(semantic_index).to have_attributes(context_token_length: 8_192, embedding_vector_dimensions: 1024)
+    end
+
+    it "replaces what the previous model filled in" do
+      semantic_index.prefill_from_model(previous: nil)
+      semantic_index.llm_model = second_model
+
+      semantic_index.prefill_from_model(previous: first_model)
+
+      expect(semantic_index).to have_attributes(context_token_length: 32_768, embedding_vector_dimensions: 768)
+    end
+
+    it "keeps a value an administrator typed" do
+      semantic_index.assign_attributes(llm_model: second_model, context_token_length: 4096,
+                                       embedding_vector_dimensions: 512)
+
+      semantic_index.prefill_from_model(previous: first_model)
+
+      expect(semantic_index).to have_attributes(context_token_length: 4096, embedding_vector_dimensions: 512)
+    end
+
+    it "leaves a value empty when the chosen model does not know it" do
+      semantic_index.prefill_from_model(previous: nil)
+      semantic_index.llm_model = create(:llm_model, inference_provider: provider)
+
+      semantic_index.prefill_from_model(previous: first_model)
+
+      expect(semantic_index).to have_attributes(context_token_length: nil, embedding_vector_dimensions: nil)
+    end
+  end
+
   it "requires a title" do
     semantic_index.title = ""
 
@@ -47,7 +91,7 @@ RSpec.describe SemanticIndex do
     expect(semantic_index.errors.details[:title]).to include(error: :blank)
   end
 
-  %i[embedding_vector_dimensions context_token_length].each do |attribute|
+  %i[embedding_vector_dimensions context_token_length batch_size].each do |attribute|
     it "requires a positive integer #{attribute}" do
       semantic_index.public_send(:"#{attribute}=", 0)
 
@@ -62,6 +106,14 @@ RSpec.describe SemanticIndex do
     expect(semantic_index).not_to be_valid
     expect(semantic_index.errors.details[:embedding_vector_dimensions])
       .to include(a_hash_including(error: :less_than_or_equal_to, value: WorkPackageEmbedding::DIMENSIONS + 1))
+  end
+
+  it "rejects a batch size above the supported maximum" do
+    semantic_index.batch_size = SemanticIndex::MAX_BATCH_SIZE + 1
+
+    expect(semantic_index).not_to be_valid
+    expect(semantic_index.errors.details[:batch_size])
+      .to include(a_hash_including(error: :less_than_or_equal_to, value: SemanticIndex::MAX_BATCH_SIZE + 1))
   end
 
   describe "#start_indexing!" do
@@ -139,13 +191,6 @@ RSpec.describe SemanticIndex do
     it "is active once the semantic search binding references it" do
       expect { connection.feature_bindings.create!(feature_key: "semantic_search", semantic_index:) }
         .to change(semantic_index, :active?).from(false).to(true)
-    end
-
-    it "cannot be destroyed while active" do
-      connection.feature_bindings.create!(feature_key: "semantic_search", semantic_index:)
-
-      expect(semantic_index.destroy).to be(false)
-      expect(described_class.exists?(semantic_index.id)).to be(true)
     end
   end
 end

@@ -3,7 +3,7 @@ zh-TW:
   activerecord:
     attributes:
       grids/grid:
-        column_count: 欄數：
+        column_count: 欄數
         page: 頁面
         row_count: 列數
         scope: 範圍
@@ -12,28 +12,28 @@ zh-TW:
       models:
         grids/grid:
           end_before_start: 結束值必須大於開始值。
-          invalid_query: reference a query that does not belong to you and the project.
-          query_unchangeable: cannot have their query replaced once it is set.
-          outside: 不在網格(grid)內。
-          overlaps: 重疊
+          invalid_query: 參照了不屬於您與此專案的查詢。
+          query_unchangeable: 設定後就無法替換其查詢。
+          outside: 不在網格內。
+          overlaps: 重疊。
     models:
       grids/grid:
         other: 網格
       grids/widget:
         other: 小工具
   grids:
-    label_widget_in_grid: 網格(Grid) %{grid_name} 中包含的工具集
+    label_widget_in_grid: 網格 %{grid_name} 中的小工具
     widgets:
       empty: 此小工具目前為空。
       members:
         no_results: 沒有可見的成員。
-        show_members_count: 顯示所有 %{count} 成員
+        show_members_count: 顯示全部 %{count} 位成員
         title: 成員
         view_all_members: 檢視成員
         x_more:
-          other: and %{count} more members.
+          other: 及其他 %{count} 位成員。
       news:
-        no_results: 沒有新消息要報告。
+        no_results: 沒有最新消息。
       not_available: 此小工具無法使用。
       project_timeline:
         footer_actions_label: 查看更多詳情
@@ -41,8 +41,8 @@ zh-TW:
         no_results_title: 未設定任何專案時程表內容
         sprints_link: 衝刺概覽
         title: 專案時程表
-        title_portfolio: 作品集時間軸
-        title_program: 計畫時程表
+        title_portfolio: 專案組合時程表
+        title_program: 方案時程表
       subitems:
         button_text: 子項目
         no_results: 沒有可見的子項目。

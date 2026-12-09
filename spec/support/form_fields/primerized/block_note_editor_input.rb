@@ -74,6 +74,23 @@ module FormFields
         end
       end
 
+      def insert_block_equation(latex)
+        insert_equation("/block equation", latex)
+      end
+
+      def insert_inline_equation(latex)
+        insert_equation("/inline equation", latex)
+      end
+
+      def insert_code_block(code, language:)
+        send_keys_to_editor("/code block")
+        send_keys(:enter)
+        send_keys(code)
+        code_block = shadow_root.find("[data-content-type='codeBlock']")
+        code_block.hover
+        code_block.find("select").find("option", exact_text: language).select_option
+      end
+
       def click_formatting_toolbar_button(label)
         shadow_root.find("button[aria-label='#{label}']").click
       end
@@ -253,6 +270,19 @@ module FormFields
         JS
       end
 
+      # Without KaTeX's stylesheet the MathML copy of each formula shows next to the HTML one.
+      def katex_stylesheet_applied?
+        page.evaluate_script(<<~JS)
+          getComputedStyle(#{shadow_root_query}.querySelector('.katex-mathml')).position === 'absolute'
+        JS
+      end
+
+      def code_block_language_picker_background
+        page.evaluate_script(<<~JS)
+          getComputedStyle(#{shadow_root_query}.querySelector('[data-content-type="codeBlock"] select')).background
+        JS
+      end
+
       def heading_to_paragraph_font_size_ratio
         heading_font_size, paragraph_font_size = page.evaluate_script(<<~JS)
           [
@@ -297,6 +327,12 @@ module FormFields
       # as cuprite does not support shadow dom (yet).
       def send_keys_to_editor(keys)
         element.send_keys(keys)
+      end
+
+      def insert_equation(slash_command, latex)
+        send_keys_to_editor(slash_command)
+        send_keys(:enter)
+        send_keys(latex)
       end
 
       def shadow_root_observe_js

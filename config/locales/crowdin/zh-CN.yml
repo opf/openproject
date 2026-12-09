@@ -88,6 +88,7 @@ zh-CN:
         injects_type_template: 插入工作包类型模板
         label: 标签
         prompt: 提示词
+        result_mode: Result
         types: 工作包类型
         usage_scope: 范围
       ai/text_transform_run:
@@ -609,6 +610,7 @@ zh-CN:
         blocked_domain: 不允许使用。请使用来自其他域的电子邮件地址。
         cannot_delete_mapping: 必需项，不能删除
         cant_link_a_work_package_with_a_descendant: 工作包无法链接到它的子任务之一。
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: 这种关系将创建循环依赖项。
         configured_via_env: 此对象的配置通过环境变量进行管理，无法在运行时更改。
         confirmation: 不匹配 %{attribute}。
@@ -1567,7 +1569,6 @@ zh-CN:
       connection_check:
         authorization:
           administrator: Jira 管理员
-          credentials_accepted: 已接受凭据
           header: 授权
         configuration:
           credentials_present: 凭据
@@ -1587,9 +1588,12 @@ zh-CN:
           basic_auth_password_missing: 未输入基本身份验证的密码。
           basic_auth_required: Jira Migrator 需要针对 Jira %{version} 进行基本身份验证。请选择基本身份验证，并输入 Jira 管理员的用户名和密码。
           basic_auth_username_missing: 未输入基本身份验证的用户名。
-          credentials_rejected: Jira 拒绝了凭据。请检查凭据是否正确且未过期。
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: 此 URL 对应的服务器未以 JSON 格式响应。请检查 URL。
           invalid_url: 请输入以 http:// 或 https:// 开头的有效 URL。
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: 这些凭据对应的 Jira 用户不是 Jira 管理员。请使用 Jira 管理员的凭据。
           not_found: 此 URL 对应的服务器没有 Jira API。请检查 URL。
           not_jira: 此 URL 对应的服务器未按 Jira 的方式响应。请检查 URL。
@@ -1597,6 +1601,7 @@ zh-CN:
           ssl_error: 与 Jira 的安全连接失败。请检查 Jira 证书是否有效且受 OpenProject 信任。
           ssrf_blocked: Jira 主机解析为私有 IP 地址，OpenProject 会阻止该地址。如果 Jira 在内部网络中运行，请将其 IP 地址添加到 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 环境变量中，然后重启 OpenProject。
           timeout: Jira 未及时响应。请检查 URL 并确认 OpenProject 可以访问 Jira 服务器。
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira 的响应方式不符合 OpenProject 的预期。请检查 URL 是否指向 Jira。
           unknown_version: OpenProject 无法确定 Jira 版本。导入可能无法按预期运行。继续操作需自行承担风险。
           unreachable: 无法访问 Jira。请检查 URL 并确认 OpenProject 可以访问 Jira 服务器。
@@ -1606,6 +1611,7 @@ zh-CN:
         not_checked: 尚未检查。
         server:
           auth_method_supported: 身份验证方式
+          credentials_accepted: Credentials accepted
           header: Jira 服务器
           reachable: 服务器可访问
           responds_as_jira: 作为 Jira 响应
@@ -2221,6 +2227,7 @@ zh-CN:
       form:
         injects_type_template_caption: 如果勾选，工作包类型的描述模板会自动添加到提示词中。提示词应包含有关如何处理该模板的说明。
         label_caption: 这是用户在编辑器中看到的名称。
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: 选择类型
         types_caption: 添加可使用此操作的工作包类型。所有可用的变体都将自动包含在内。
         usage_scope_caption: 您可以限制此操作的可见位置：所有位置（包括评论、Wiki 和自定义字段）、所有工作包类型或特定工作包类型。
@@ -2239,6 +2246,13 @@ zh-CN:
         title: 操作
       new:
         title: 新建文本操作
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: 操作菜单
         label_toggle: 切换 %{label} 状态
@@ -2313,12 +2327,14 @@ zh-CN:
       pane:
         cancel: 取消
         close: 已关闭
+        copied: Copied
         copy: 复制
         discard: 放弃
         editor_gone: 编辑器已关闭，因此无法替换文本。您仍然可以复制文本。
         failed_title: 生成失败
         generating: 正在生成…
         mentions_converted: AI 建议中新增的提及已转换为纯文本，以免无意中通知到任何人。替换后，您可以在编辑器中再次提及相关人员。
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: 替换
         request_failed: 请求失败。请关闭结果后重试。
         selection_gone: 所选文本已不存在，因此无法替换。您仍然可以复制文本。
@@ -3216,7 +3232,7 @@ zh-CN:
       board_view: 高级面板
       calculated_values: 计算值
       capture_external_links: 捕获外部链接
-      custom_actions: 自定义操作
+      custom_actions: Automations
       custom_field_hierarchies: 层级
       customize_life_cycle: 自定义生命周期
       define_custom_style: 自定义主题和 Logo
@@ -3478,9 +3494,11 @@ zh-CN:
       heading: 演示 PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: 默认情况下，所有添加到当前工作包列表中的列都会被选中。长文本字段在属性表中不可用，但可以显示在其下方。
         input_caption_required: 无法导出不带任何列的视图。请至少添加一列。
         input_caption_table: 默认情况下，所有添加到当前工作包列表中的列都会被选中。长文本字段在基于表格的导出中不可用。
+        input_label_gantt: Add columns next to the chart
         input_label_report: 添加列到属性表
       format:
         label: 文件格式
@@ -3493,7 +3511,8 @@ zh-CN:
             label: XLS
       pdf:
         column_width:
-          label: 列宽
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: 正常
             narrow: 窄
@@ -3511,6 +3530,9 @@ zh-CN:
             table:
               caption: 将工作包列表导出为包含所需列的表格。
               label: 表格
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: 选择图表中显示日期的缩放级别。
           label: 缩放级别
@@ -3919,6 +3941,7 @@ zh-CN:
         totals_removed_from_childless_work_packages: 使用 <a href="%{href}" target="_blank">版本更新</a>的非父工作包的工作和进度总计自动移除。 这是一个维护任务，可以安全地被忽略。
       total_percent_complete_mode_changed_to_simple_average: 忽略子工作包的工时值。
       total_percent_complete_mode_changed_to_work_weighted_average: 无工时的子工作包被忽略。
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: 通过对相关工作包的更改
       work_package_children_changed_times: 通过对子级的更改 %{link}
       work_package_children_changed_values: 通过更改子工作包 %{link} 中的值
@@ -3957,6 +3980,7 @@ zh-CN:
       system_update: OpenProject 系统更新：
       total_percent_complete_mode_changed_to_simple_average: 完成% 总数的计算现在仅基于完成% 值的简单平均值。
       total_percent_complete_mode_changed_to_work_weighted_average: 现在按工作加权计算的 完成% 总数。
+      type_changed: Status updated
       work_package_children_changed_values: 已自动更新
       work_package_duplicate_closed: 重复的工作包已更新：
       work_package_parent_deleted: 父项已移除
@@ -4145,10 +4169,12 @@ zh-CN:
   label_delete_project: 删除项目
   label_delete_user: 删除用户
   label_deleted: 已删除
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "（删除自定义字段）"
   label_deleted_custom_item: "（已删除的值）"
   label_deleted_custom_option: "（删除的选项）"
   label_deleted_label: "（已删除的标签）"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "（已删除的版本）"
   label_departments: 组织
   label_departments_description_html: '通过按层级创建部门和子部门来定义公司结构。这样可以反映汇报关系，并在 OpenProject 中保持清晰、结构分明的组织概览。您还可以通过 [LDAP 部门同步](ldap_docs_article)导入现有组织结构。
@@ -6844,7 +6870,10 @@ zh-CN:
         label_built_in_attribute_actions: 内置特性操作
       custom_field_row_component:
         label_user_custom_field_actions: 用户特性操作
-      label_move_to_section: 移至 %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: 添加用户特性
         label_edit_section: 编辑标题
@@ -7903,6 +7932,13 @@ zh-CN:
       note_placeholder: 您为什么要设置此提醒？
       success_deletion_message: 提醒已成功删除。
       success_update_message: 提醒更新成功。
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: 将关系添加到其他工作包以创建它们之间的链接。

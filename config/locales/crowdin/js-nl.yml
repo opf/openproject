@@ -117,7 +117,6 @@ nl:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Toevoegen
-    button_add_watcher: Watcher toevoegen
     button_advanced_filter: Geavanceerde filter
     button_back: Terug
     button_back_to_list_view: Terug naar het overzicht
@@ -951,11 +950,6 @@ nl:
       list: Tabel
       timeline: Gantt
     watchers:
-      label_add: Kijkers toevoegen
-      label_discard: Selectie verwijderen
-      label_error_loading: Er is een fout opgetreden tijdens het laden van de volgers
-      label_loading: volgers worden geladen...
-      label_search_watchers: Zoek volgers
       typeahead_placeholder: Zoek naar mogelijke toezichthouders
     wiki_formatting:
       code: Inline-code
@@ -978,6 +972,8 @@ nl:
         addition_label: Added to view within the comparison time period
         column_incompatible: This column does not show changes in Baseline mode.
         modification_label: Modified within the comparison time period
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removed from view within the comparison time period
       bulk_actions:
         delete: Selectie verwijderen

@@ -54,7 +54,35 @@ module Admin
           end
         end
 
+        def move_dialog
+          label, section = moved_field_label_and_section
+          return render_moved_field_not_found unless section
+
+          respond_with_dialog ::Settings::UserCustomFieldSections::MoveToSectionDialogComponent.new(
+            key: params.expect(:key),
+            label:,
+            section:,
+            sections: UserCustomFieldSection.where.not(id: section.id)
+          )
+        end
+
         private
+
+        def moved_field_label_and_section
+          key = params.expect(:key)
+
+          if UserCustomFieldSection::BUILT_IN_ATTRIBUTES.include?(key)
+            [User.human_attribute_name(key), UserCustomFieldSection.find_by("? = ANY(attribute_order)", key)]
+          elsif (custom_field = UserCustomField.find_by(id: Lists::MoveAfterAnchor.canonical_id(key)))
+            [custom_field.name, custom_field.custom_field_section]
+          end
+        end
+
+        def render_moved_field_not_found
+          update_sections_via_turbo_stream(user_custom_field_sections: UserCustomFieldSection.all)
+          render_error_flash_message_via_turbo_stream(message: I18n.t(:notice_file_not_found))
+          respond_with_turbo_streams(status: :not_found)
+        end
 
         def drop_service
           ::UserCustomFieldSections::DropService.new(user: current_user, key: params.expect(:key))

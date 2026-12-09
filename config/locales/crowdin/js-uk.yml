@@ -117,7 +117,6 @@ uk:
       toggle_title: Вихідний рівень
     breadcrumb: Ланцюжок навігації
     button_add: Додати
-    button_add_watcher: Додати спостерігача
     button_advanced_filter: Розширений фільтр
     button_back: Назад
     button_back_to_list_view: Повернутися до списку
@@ -969,11 +968,6 @@ uk:
       list: Таблиця
       timeline: Таблиця
     watchers:
-      label_add: Додати спостерігачів
-      label_discard: Скасувати вибір
-      label_error_loading: Під час завантаження спостерігачів сталася помилка
-      label_loading: завантаження спостерігачів...
-      label_search_watchers: Пошук спостерігачів
       typeahead_placeholder: Пошук можливих спостерігачів
     wiki_formatting:
       code: Інлайн-код
@@ -996,6 +990,8 @@ uk:
         addition_label: Додано до подання з періодом для порівняння
         column_incompatible: Цей стовпець не відображає зміни в режимі перегляду вихідного рівня.
         modification_label: Змінено в межах періоду для порівняння
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Вилучено з подання з періодом для порівняння
       bulk_actions:
         delete: Масове видалення

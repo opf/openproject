@@ -43,7 +43,6 @@ Rails.application.configure do
     require "opentelemetry-instrumentation-action_view" # rails
     require "opentelemetry-instrumentation-active_job" # rails
     require "opentelemetry-instrumentation-active_record" # rails
-    require "opentelemetry-instrumentation-active_storage" # rails
     require "opentelemetry-instrumentation-active_support" # rails
     require "opentelemetry-instrumentation-aws_sdk" # direct dependency
     require "opentelemetry-instrumentation-dalli" # memcached driver

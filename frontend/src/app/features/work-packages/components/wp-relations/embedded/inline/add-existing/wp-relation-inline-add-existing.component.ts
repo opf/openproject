@@ -51,6 +51,7 @@ import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/q
 import { IAPIFilter } from 'core-app/shared/components/autocompleter/op-autocompleter/typings';
 import { FilterOperator } from 'core-app/shared/helpers/api-v3/api-v3-filter-builder';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
+import { XIconComponent } from '@openproject/octicons-angular';
 
 @Component({
   templateUrl: './wp-relation-inline-add-existing.component.html',
@@ -61,6 +62,8 @@ import { WorkPackageResource } from 'core-app/features/hal/resources/work-packag
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class WpRelationInlineAddExistingComponent {
+  protected readonly cancelIcon = XIconComponent;
+
   protected readonly parent = inject(WorkPackageInlineCreateComponent);
   protected readonly wpInlineCreate = inject(WorkPackageInlineCreateService) as WpRelationInlineCreateServiceInterface;
   protected apiV3Service = inject(ApiV3Service);

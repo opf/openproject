@@ -29,7 +29,17 @@
 
 require_relative "boot"
 
-require "rails/all"
+require "rails"
+require "active_record/railtie"
+# require "active_storage/engine"
+require "action_controller/railtie"
+require "action_view/railtie"
+require "action_mailer/railtie"
+require "active_job/railtie"
+require "action_cable/engine"
+# require "action_mailbox/engine"
+# require "action_text/engine"
+require "rails/test_unit/railtie"
 require "active_support"
 require "active_support/dependencies"
 require "core_extensions"
@@ -40,6 +50,17 @@ require "primer/view_components/engine"
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups(:opf_plugins))
+
+# html-pipeline 3.2.4 and Selma 0.5.4 require unbundled debugging gems
+# whenever DEBUG is set, even to "0".
+# https://community.openproject.org/wp/OP-17204
+begin
+  debug_env = ENV.delete("DEBUG")
+  require "selma"
+  require "html_pipeline"
+ensure
+  ENV["DEBUG"] = debug_env unless debug_env.nil?
+end
 
 require_relative "../lib_static/open_project/configuration"
 

@@ -38,13 +38,14 @@ module Admin
     before_action :require_feature
     before_action :require_admin
     before_action :set_connection
-    before_action :require_enabled_connection
+    before_action :require_available
+    before_action :set_provider, only: %i[index search refresh new create update_defaults refresh_defaults]
 
     def index
       @query = ParamsToQueryService
                  .new(LlmModel, current_user, query_class: Queries::LlmModels::LlmModelQuery)
                  .call(params)
-      @models = paginate_within_bounds(@query.results)
+      @models = paginate_within_bounds(@query.results.where(inference_provider: @provider))
     end
 
     # Answers the sub-header's filter input, replacing just the table.
@@ -52,18 +53,19 @@ module Admin
       index
 
       replace_via_turbo_stream(
-        component: LlmConnections::ModelsTableComponent.new(rows: @models, connection: @connection)
+        component: LlmConnections::ModelsTableComponent.new(rows: @models, provider: @provider)
       )
-      turbo_streams << turbo_stream.push_state(llm_models_path(params.permit(:filters, :page, :per_page)))
+      turbo_streams << turbo_stream.push_state(llm_models_path(params.permit(:filters, :page, :per_page,
+                                                                             :inference_provider_id)))
 
       respond_with_turbo_streams
     end
 
     def refresh
-      result = ::LlmConnections::SyncModelsService.new(@connection).call
+      result = ::LlmConnections::SyncModelsService.new(@provider).call
 
       flash[result.success? ? :notice : :error] = t(result.success? ? ".success" : ".failure")
-      redirect_to llm_models_path, status: :see_other
+      redirect_to list_path, status: :see_other
     end
 
     # Models an administrator enters by hand are necessary because not every
@@ -71,24 +73,24 @@ module Admin
     # /v1/chat/completions and nothing else, in which case the operator knows the
     # model name and OpenProject cannot discover it.
     def new
-      @llm_model = @connection.models.new
+      @llm_model = @provider.models.new
     end
 
     def edit
-      @llm_model = @connection.models.find(params.expect(:id))
+      @llm_model = LlmModel.find(params.expect(:id))
     end
 
     def create
       result = ::LlmModels::CreateService
                  .new(user: current_user)
-                 .call(**llm_model_params, llm_connection: @connection)
+                 .call(**llm_model_params, inference_provider: @provider)
       @llm_model = result.result
 
       respond_to_save(result, failure: :new)
     end
 
     def update
-      @llm_model = @connection.models.find(params.expect(:id))
+      @llm_model = LlmModel.find(params.expect(:id))
       result = ::LlmModels::UpdateService
                  .new(user: current_user, model: @llm_model)
                  .call(**llm_model_params)
@@ -97,19 +99,19 @@ module Admin
     end
 
     def delete_dialog
-      llm_model = @connection.models.manual.find(params.expect(:id))
-      return refuse_env_named_default if @connection.env_named_default?(llm_model)
+      llm_model = LlmModel.manual.find(params.expect(:id))
+      return refuse_env_named_default(llm_model) if @connection.env_named_default?(llm_model)
 
       respond_with_dialog LlmConnections::DeleteModelDialogComponent.new(llm_model)
     end
 
     def destroy
-      llm_model = @connection.models.manual.find(params.expect(:id))
+      llm_model = LlmModel.manual.find(params.expect(:id))
       result = ::LlmModels::DeleteService.new(user: current_user, model: llm_model).call
-      return refuse_env_named_default if configured_from_env?(result)
+      return refuse_env_named_default(llm_model) if configured_from_env?(result)
 
       flash_outcome(result, model: llm_model.external_id)
-      redirect_to llm_models_path, status: :see_other
+      redirect_to list_path(llm_model.inference_provider_id), status: :see_other
     end
 
     def update_defaults
@@ -120,7 +122,21 @@ module Admin
       result.on_success { flash[:notice] = t("admin.llm_models.defaults.success") }
       result.on_failure { flash[:error] = result.errors.full_messages.join(", ") }
 
-      redirect_to llm_models_path, status: :see_other
+      redirect_to list_path, status: :see_other
+    end
+
+    def refresh_defaults
+      @connection.assign_attributes(default_model_params)
+
+      update_via_turbo_stream(
+        component: LlmConnections::DefaultModelsComponent.new(
+          @connection,
+          listed_provider: @provider,
+          chat_provider_id: params.dig(:llm_connection, :default_chat_provider_id),
+          embedding_provider_id: params.dig(:llm_connection, :default_embedding_provider_id)
+        )
+      )
+      respond_with_turbo_streams
     end
 
     private
@@ -130,15 +146,27 @@ module Admin
     end
 
     def set_connection
-      @connection = LlmConnection.active_connection
+      @connection = LlmConnection.current
+    end
+
+    def set_provider
+      @provider = if params[:inference_provider_id].present?
+                    InferenceProvider.find(params.expect(:inference_provider_id))
+                  else
+                    InferenceProvider.by_title.first
+                  end
+    end
+
+    def list_path(inference_provider_id = @provider.id)
+      llm_models_path(inference_provider_id:)
     end
 
     def respond_to_save(result, failure:)
-      return refuse_env_named_default if configured_from_env?(result)
+      return refuse_env_named_default(result.result) if configured_from_env?(result)
 
       if result.success?
         flash[:notice] = t(".success", model: result.result.external_id)
-        redirect_to llm_models_path, status: :see_other
+        redirect_to list_path(result.result.inference_provider_id), status: :see_other
       else
         render failure, status: :unprocessable_content
       end
@@ -156,9 +184,9 @@ module Admin
       result.errors.of_kind?(:base, :configured_from_env)
     end
 
-    def refuse_env_named_default
+    def refuse_env_named_default(llm_model)
       flash[:error] = t("admin.llm_models.configured_from_env")
-      redirect_to llm_models_path, status: :see_other
+      redirect_to list_path(llm_model.inference_provider_id), status: :see_other
     end
 
     # The flag gates the endpoints, not only the menu entry: an unfinished page
@@ -168,9 +196,9 @@ module Admin
     end
 
     # The models are a tab of the LLM settings, and that tab is offered only
-    # while the AI features are switched on and a server is configured.
-    def require_enabled_connection
-      return if Setting.llm_features_enabled? && @connection.configured?
+    # while the AI features are switched on and a provider is stored.
+    def require_available
+      return if LlmConnection.available?
 
       flash[:notice] = t("admin.llm_connections.disabled_notice")
       redirect_to llm_connection_path, status: :see_other
@@ -179,7 +207,8 @@ module Admin
     # external_id is accepted on create, and on update for manually added models.
     def llm_model_params
       params.expect(
-        llm_model: [:external_id, :display_name, :admin_context_window, :model_type, *capability_param_names]
+        llm_model: [:external_id, :display_name, :admin_context_window, :embedding_vector_dimensions, :model_type,
+                    *capability_param_names]
       ).to_h.symbolize_keys
     end
 

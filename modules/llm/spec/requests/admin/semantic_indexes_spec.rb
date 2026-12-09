@@ -38,9 +38,11 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
   shared_let(:admin) { create(:admin) }
 
   let(:turbo_headers) { { "Accept" => "text/vnd.turbo-stream.html" } }
+  let(:embedding_model) { provider.models.find_by!(external_id: "bge-m3") }
+  let(:chat_model) { provider.models.find_by!(external_id: "qwen3.6-27b") }
   let(:valid_params) do
-    { semantic_index: { title: "Nomic small", description: "Trial", model_id: "bge-m3",
-                        embedding_vector_dimensions: 768, context_token_length: 2048 } }
+    { semantic_index: { title: "Nomic small", description: "Trial", llm_model_id: embedding_model.id,
+                        embedding_vector_dimensions: 768, context_token_length: 2048, batch_size: 50 } }
   end
 
   before { login_as admin }
@@ -152,8 +154,166 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(I18n.t("admin.semantic_indexes.dialog.new_title"))
 
-      items = Nokogiri::HTML(response.parsed_body).at_css("opce-autocompleter")["data-items"]
-      expect(JSON.parse(items).pluck("id")).to contain_exactly("bge-m3")
+      items = Nokogiri::HTML(response.parsed_body).at_css("[data-test-selector='llm-semantic-index--model']")["data-items"]
+      expect(JSON.parse(items).pluck("name")).to contain_exactly("bge-m3")
+    end
+  end
+
+  describe "POST refresh_form" do
+    let(:refreshed) { Nokogiri::HTML(response.parsed_body) }
+
+    def field_value(attribute)
+      refreshed.at_css("input[name='semantic_index[#{attribute}]']")["value"]
+    end
+
+    before { embedding_model.update!(embedding_vector_dimensions: 1024) }
+
+    it "fills in what the chosen model knows, without saving" do
+      post refresh_form_semantic_indexes_path,
+           params: { semantic_index: { title: "Docs", llm_model_id: embedding_model.id, prefilled_from_model_id: "",
+                                       context_token_length: "", embedding_vector_dimensions: "" } },
+           headers: turbo_headers
+
+      expect(response).to have_http_status(:ok)
+      expect(field_value(:title)).to eq("Docs")
+      expect(field_value(:context_token_length)).to eq("8192")
+      expect(field_value(:embedding_vector_dimensions)).to eq("1024")
+      expect(field_value(:prefilled_from_model_id)).to eq(embedding_model.id.to_s)
+      expect(SemanticIndex.count).to eq(0)
+    end
+
+    it "keeps a typed value" do
+      post refresh_form_semantic_indexes_path,
+           params: { semantic_index: { llm_model_id: embedding_model.id, prefilled_from_model_id: "",
+                                       context_token_length: "", embedding_vector_dimensions: "512" } },
+           headers: turbo_headers
+
+      expect(field_value(:embedding_vector_dimensions)).to eq("512")
+    end
+
+    it "does not save an existing semantic index" do
+      semantic_index = create(:semantic_index, title: "Qwen3 baseline")
+
+      post refresh_form_semantic_index_path(semantic_index),
+           params: { semantic_index: { title: "Changed", llm_model_id: embedding_model.id } },
+           headers: turbo_headers
+
+      expect(field_value(:title)).to eq("Changed")
+      expect(semantic_index.reload.title).to eq("Qwen3 baseline")
+    end
+
+    context "with a second provider" do
+      let!(:other_provider) { create(:inference_provider, title: "Z elsewhere", base_url: "https://elsewhere.example/v1") }
+      let!(:other_model) do
+        create(:llm_model, inference_provider: other_provider, external_id: "nomic-embed",
+                           admin_context_window: 2048, embedding_vector_dimensions: 768)
+      end
+
+      def picker(field) = refreshed.at_css("[data-test-selector='llm-semantic-index--#{field}']")
+
+      def offered_names(field) = JSON.parse(picker(field)["data-items"]).pluck("name")
+
+      def selected(field) = JSON.parse(picker(field)["data-model"])&.fetch("id").presence
+
+      def refresh(semantic_index: nil, **fields)
+        path = semantic_index ? refresh_form_semantic_index_path(semantic_index) : refresh_form_semantic_indexes_path
+
+        post path, params: { semantic_index: { title: "Docs", llm_model_id: "", prefilled_from_model_id: "", **fields } },
+                   headers: turbo_headers
+      end
+
+      before do
+        create(:llm_capability_verdict, inference_provider: other_provider, model_id: "nomic-embed",
+                                        capability: "embeddings", state: "supported", source: "probe")
+      end
+
+      it "opens on the first provider by title, offering every one of them and no blank" do
+        get new_dialog_semantic_indexes_path, headers: turbo_headers
+
+        expect(offered_names(:provider)).to eq([provider.title, "Z elsewhere"])
+        expect(selected(:provider)).to eq(provider.id)
+        expect(offered_names(:model)).to eq(["bge-m3"])
+      end
+
+      it "offers the models of a picked provider" do
+        refresh(provider_id: other_provider.id, context_token_length: "", embedding_vector_dimensions: "")
+
+        expect(selected(:provider)).to eq(other_provider.id)
+        expect(offered_names(:model)).to eq(["nomic-embed"])
+        expect(selected(:model)).to be_nil
+      end
+
+      it "forgets a model of the provider left behind, with what it filled in, and keeps what was typed" do
+        refresh(provider_id: other_provider.id, llm_model_id: embedding_model.id, prefilled_from_model_id: embedding_model.id,
+                context_token_length: "8192", embedding_vector_dimensions: "512")
+
+        expect(selected(:model)).to be_nil
+        expect(field_value(:context_token_length)).to be_nil
+        expect(field_value(:embedding_vector_dimensions)).to eq("512")
+        expect(field_value(:prefilled_from_model_id)).to be_nil
+      end
+
+      it "fills in from the model chosen after that" do
+        refresh(provider_id: other_provider.id, llm_model_id: other_model.id, prefilled_from_model_id: "",
+                context_token_length: "", embedding_vector_dimensions: "512")
+
+        expect(selected(:model)).to eq(other_model.id)
+        expect(field_value(:context_token_length)).to eq("2048")
+        expect(field_value(:embedding_vector_dimensions)).to eq("512")
+        expect(field_value(:prefilled_from_model_id)).to eq(other_model.id.to_s)
+      end
+
+      it "stays on the picked provider when a save fails" do
+        post semantic_indexes_path,
+             params: { semantic_index: valid_params[:semantic_index].merge(llm_model_id: "", provider_id: other_provider.id) },
+             headers: turbo_headers
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(selected(:provider)).to eq(other_provider.id)
+        expect(offered_names(:model)).to eq(["nomic-embed"])
+      end
+
+      describe "an indexed semantic index" do
+        let!(:semantic_index) do
+          create(:semantic_index, title: "Docs", state: :ready, llm_model: embedding_model,
+                                  context_token_length: 4096, embedding_vector_dimensions: 1536)
+        end
+
+        it "shows the models of another provider, keeping its numbers" do
+          refresh(semantic_index:, provider_id: other_provider.id, llm_model_id: embedding_model.id)
+
+          expect(offered_names(:model)).to eq(["nomic-embed"])
+          expect(selected(:model)).to be_nil
+          expect(field_value(:context_token_length)).to eq("4096")
+          expect(field_value(:embedding_vector_dimensions)).to eq("1536")
+          expect(semantic_index.reload.llm_model).to eq(embedding_model)
+        end
+
+        it "fills in nothing when a model is picked" do
+          refresh(semantic_index:, provider_id: other_provider.id, llm_model_id: other_model.id)
+
+          expect(selected(:model)).to eq(other_model.id)
+          expect(field_value(:context_token_length)).to eq("4096")
+          expect(field_value(:embedding_vector_dimensions)).to eq("1536")
+        end
+
+        it "moves to a model of another provider, keeping its numbers" do
+          patch semantic_index_path(semantic_index),
+                params: { semantic_index: { title: "Docs", provider_id: other_provider.id, llm_model_id: other_model.id } }
+
+          expect(response).to redirect_to(llm_feature_bindings_path)
+          expect(semantic_index.reload)
+            .to have_attributes(llm_model: other_model, context_token_length: 4096, embedding_vector_dimensions: 1536)
+        end
+      end
+    end
+
+    it "is refused for a non-admin" do
+      login_as create(:user)
+
+      post refresh_form_semantic_indexes_path, params: valid_params, headers: turbo_headers
+
+      expect(response).to have_http_status(:forbidden)
     end
   end
 
@@ -162,17 +322,20 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       post semantic_indexes_path, params: valid_params
 
       expect(response).to redirect_to(llm_feature_bindings_path)
-      expect(SemanticIndex.sole).to have_attributes(title: "Nomic small", model_id: "bge-m3",
+      expect(SemanticIndex.sole).to have_attributes(title: "Nomic small", llm_model: embedding_model,
                                                     embedding_vector_dimensions: 768,
-                                                    context_token_length: 2048, state: "not_indexed")
+                                                    context_token_length: 2048,
+                                                    batch_size: 50,
+                                                    state: "not_indexed")
+      expect(SemanticIndex.sole).to be_active
     end
 
     it "re-renders the form with errors" do
-      post semantic_indexes_path, params: { semantic_index: valid_params[:semantic_index].merge(model_id: "qwen3.6-27b") },
+      post semantic_indexes_path, params: { semantic_index: valid_params[:semantic_index].merge(llm_model_id: chat_model.id) },
                                   headers: turbo_headers
 
       expect(response).to have_http_status(:unprocessable_content)
-      expect(response.body).to include(I18n.t("activerecord.errors.models.semantic_index.attributes.model_id.not_offered"))
+      expect(response.body).to include(I18n.t("activerecord.errors.models.semantic_index.attributes.llm_model_id.not_offered"))
       expect(SemanticIndex.count).to eq(0)
     end
   end
@@ -188,10 +351,10 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
         .to include(CGI.escapeHTML(I18n.t("admin.semantic_indexes.dialog.edit_title", title: semantic_index.title)))
     end
 
-    it "locks the parameters in the edit dialog" do
+    it "says in the edit dialog that the numbers are fixed" do
       get edit_dialog_semantic_index_path(semantic_index), headers: turbo_headers
 
-      expect(response.body).to include(CGI.escapeHTML(I18n.t("admin.semantic_indexes.form.immutable")))
+      expect(response.body).to include(CGI.escapeHTML(I18n.t("admin.semantic_indexes.form.fixed_parameters")))
     end
 
     it "updates the semantic index" do
@@ -202,13 +365,33 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(semantic_index.reload).to have_attributes(title: "Qwen3 production", description: "Production index")
     end
 
+    it "updates the embedding batch size" do
+      patch semantic_index_path(semantic_index),
+            params: { semantic_index: { batch_size: 10 } }
+
+      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(semantic_index.reload.batch_size).to eq(10)
+    end
+
+    it "moves the semantic index to another embedding model, keeping its state" do
+      other_model = create(:llm_model, inference_provider: provider, external_id: "bge-m3-elsewhere")
+      provider.capability_verdicts.create!(model_id: other_model.external_id, capability: "embeddings",
+                                           state: "supported", source: "probe", checked_at: Time.current)
+      semantic_index.update!(state: "ready")
+
+      patch semantic_index_path(semantic_index), params: { semantic_index: { llm_model_id: other_model.id } }
+
+      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(semantic_index.reload).to have_attributes(llm_model: other_model, state: "ready")
+    end
+
     it "refuses to change the parameters" do
       patch semantic_index_path(semantic_index),
             params: { semantic_index: { context_token_length: 4096 } },
             headers: turbo_headers
 
       expect(response).to have_http_status(:unprocessable_content)
-      expect(response.body).to include(CGI.escapeHTML(I18n.t("admin.semantic_indexes.form.immutable")))
+      expect(response.body).to include(CGI.escapeHTML(I18n.t("admin.semantic_indexes.form.fixed_parameters")))
       expect(semantic_index.reload.context_token_length).to eq(8192)
     end
 
@@ -288,6 +471,18 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     end
   end
 
+  describe "the list on the feature configuration page" do
+    let!(:semantic_index) { create(:semantic_index, title: "Docs") }
+
+    it "names the inference provider of each semantic index next to its model" do
+      get llm_feature_bindings_path
+
+      row = page.find("[data-test-selector='llm-semantic-index--row-#{semantic_index.id}']")
+      expect(row).to have_text(semantic_index.llm_model.inference_provider.title)
+      expect(row).to have_text(semantic_index.llm_model.external_id)
+    end
+  end
+
   describe "activation" do
     let!(:current) { create(:semantic_index, title: "Qwen3 baseline", state: "ready") }
     let!(:candidate) { create(:semantic_index, title: "Nomic small", state: "ready") }
@@ -312,7 +507,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(candidate_row).to have_test_selector("llm-semantic-index--activate-#{candidate.id}")
     end
 
-    it "names both Semantic Indexes in the confirmation dialog" do
+    it "names both semantic indexes in the confirmation dialog" do
       get activation_dialog_semantic_index_path(candidate), headers: turbo_headers
 
       expect(response).to have_http_status(:ok)
@@ -328,11 +523,14 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(SemanticIndex.semantic_search_binding.semantic_index).to eq(candidate)
     end
 
-    it "refuses to delete the active semantic index" do
+    it "deletes the active semantic index and switches off semantic search" do
       delete semantic_index_path(current)
 
-      expect(flash[:error]).to include(I18n.t("activerecord.errors.models.semantic_index.attributes.base.active"))
-      expect(SemanticIndex.exists?(current.id)).to be(true)
+      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(flash[:notice]).to eq(I18n.t(:notice_successful_delete))
+      expect(SemanticIndex.exists?(current.id)).to be(false)
+      expect(SemanticIndex.active).to be_nil
+      expect(connection.feature_bindings.find_by(feature_key: "semantic_search").semantic_index_id).to be_nil
     end
   end
 

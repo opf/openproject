@@ -25,17 +25,16 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import {
-  attachClosestEdge,
-  type Edge,
-  extractClosestEdge,
-} from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import { combine } from '@atlaskit/pragmatic-drag-and-drop/combine';
-import { draggable, dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
-import { formatURLsForExternal } from '@atlaskit/pragmatic-drag-and-drop/element/format-urls-for-external';
-import { preserveOffsetOnSource } from '@atlaskit/pragmatic-drag-and-drop/element/preserve-offset-on-source';
-import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview';
-import { preventUnhandled } from '@atlaskit/pragmatic-drag-and-drop/prevent-unhandled';
+import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge';
+import { extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/extract-closest-edge';
+import { type Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/types';
+import { combine } from '@atlaskit/pragmatic-drag-and-drop/utils/combine';
+import { draggable, dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter';
+import { formatURLsForExternal } from '@atlaskit/pragmatic-drag-and-drop/utils/format-urls-for-external';
+import { preserveOffsetOnSource } from '@atlaskit/pragmatic-drag-and-drop/utils/preserve-offset-on-source';
+import { setCustomNativeDragPreview } from '@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview';
+import { getElementFromPointWithoutHoneypot } from '@atlaskit/pragmatic-drag-and-drop/get-element-from-point-without-honey-pot';
+import { preventUnhandled } from '@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled';
 import { type Input } from '@atlaskit/pragmatic-drag-and-drop/types';
 import { Controller, type ActionEvent } from '@hotwired/stimulus';
 import type { ActionMenuElement } from '@openproject/primer-view-components/app/components/primer/alpha/action_menu/action_menu_element';
@@ -62,19 +61,15 @@ import {
   resolveItemExternalUrl,
   resolveItemLabel,
   sortableItemSelector,
-  sortableLockedAttribute,
-  sortableScopeCountAttribute,
   type DestinationIdentity,
 } from './list-dom';
 import { webLinkHref } from './external-data';
-import { primaryMenuOf } from './menu-dom';
+import { MenuEvents } from './menu-events';
+import { MoveMenu } from './move-menu';
 import { renderDragPreview } from './preview';
+import { RenderedMenuScope } from './rendered-menu-scope';
 
 type CleanupFn = () => void;
-
-// The server marks a move item locked when it renders it disabled for a
-// reason direction gating cannot see, such as a scope above the batch cap.
-const isLocked = (item:HTMLElement):boolean => item.hasAttribute(sortableLockedAttribute);
 
 export default class ItemController extends Controller<HTMLElement> implements RegisteredRootAwareChild {
   static targets = ['handle', 'preview', 'moveItem', 'moveMenu', 'moveDivider', 'moveUnavailable', 'focus'];
@@ -125,24 +120,19 @@ export default class ItemController extends Controller<HTMLElement> implements R
   // before the preview.
   private externalUrlCount = 0;
 
-  private readonly onMenuToggle = (event:Event):void => {
-    // An optimistic in-list drag leaves the server-rendered direction
-    // availability stale, so it is recomputed when the card's own menu opens.
-    // The toggle event does not bubble, so listen in capture phase, and only
-    // for the menu's primary overlay. Read newState by duck typing rather than
-    // `instanceof ToggleEvent` so a browser without the ToggleEvent global
-    // cannot throw.
-    if ('newState' in event && event.newState === 'open'
-      && this.hasMenuElement
-      && primaryMenuOf(event.target) === this.menuElement) {
-      this.refreshMoveMenuAvailability();
-    }
-  };
+  private menus?:MenuEvents;
 
   connect():void {
     this.warnOnMissingValues();
     this.register();
-    this.element.addEventListener('toggle', this.onMenuToggle, true);
+    // An optimistic in-list drag leaves the server-rendered direction
+    // availability stale, so it is recomputed when the card's own menu opens.
+    this.menus = new MenuEvents(
+      this.element,
+      { opened: () => this.refreshMoveMenuAvailability() },
+      (menu) => this.hasMenuElement && menu === this.menuElement,
+    );
+    this.menus.start();
   }
 
   disconnect():void {
@@ -152,7 +142,8 @@ export default class ItemController extends Controller<HTMLElement> implements R
     this.clearDropIndicator();
     this.cleanupFn?.();
     this.cleanupFn = undefined;
-    this.element.removeEventListener('toggle', this.onMenuToggle, true);
+    this.menus?.stop();
+    this.menus = undefined;
     this.disconnectRoot();
   }
 
@@ -172,30 +163,21 @@ export default class ItemController extends Controller<HTMLElement> implements R
   }
 
   move(event:ActionEvent):void {
-    const item = this.activatableMenuItem(event);
+    const item = this.moveMenu()?.activatable(event.currentTarget);
     if (!item || !isOrderableItem(this.element)) return;
 
     const { direction } = event.params;
     if (isMoveDirection(direction)) {
-      const scopeOwner = item.closest(`[${sortableScopeCountAttribute}]`);
-      this.root?.moveInDirection(this.element, direction, scopeOwner instanceof HTMLElement ? scopeOwner : null);
+      this.root?.moveInDirection(this.element, direction, RenderedMenuScope.of(item));
     }
   }
 
   moveToDestination(event:ActionEvent):void {
-    const item = this.activatableMenuItem(event);
+    const item = this.moveMenu()?.activatable(event.currentTarget);
     const form = item?.querySelector('form');
     if (form) {
       this.root?.moveToDestination(form);
     }
-  }
-
-  private activatableMenuItem(event:ActionEvent):HTMLElement|null {
-    const item = event.currentTarget;
-    if (!this.hasMenuElement || !(item instanceof HTMLElement)) return null;
-    if (this.menuElement.isItemDisabled(item) || this.menuElement.isItemHidden(item)) return null;
-
-    return item;
   }
 
   // The focus host is the consumer's business: Backlogs puts the tab stop on
@@ -255,7 +237,6 @@ export default class ItemController extends Controller<HTMLElement> implements R
   private registerDraggable():CleanupFn {
     const draggableCleanup = draggable({
       element: this.element,
-      ...(this.hasHandleTarget ? { dragHandle: this.handleTarget } : {}),
       // Native drag data for consumers outside this window (other browser
       // windows, editors, chat apps). Optional: items without an external
       // URL expose nothing, exactly as before.
@@ -394,16 +375,22 @@ export default class ItemController extends Controller<HTMLElement> implements R
     });
   }
 
+  // Checks the handle itself instead of passing it to Pragmatic as
+  // `dragHandle`, which would bind the element present at registration and
+  // miss a handle that a render without a morph replaced.
   private canDragFromPoint(clientX:number, clientY:number):boolean {
-    const target = this.element.ownerDocument.elementFromPoint(clientX, clientY);
+    const target = getElementFromPointWithoutHoneypot({ x: clientX, y: clientY });
+
+    if (this.hasHandleTarget) {
+      return this.handleTarget.contains(target)
+        && closestDragBlockingElement(target, this.handleTarget) == null;
+    }
 
     if (!(target instanceof Element) || !this.element.contains(target)) {
       return true;
     }
 
-    const dragHandle = this.hasHandleTarget ? this.handleTarget : this.element;
-
-    return closestDragBlockingElement(target, dragHandle) == null;
+    return closestDragBlockingElement(target, this.element) == null;
   }
 
   // Stickiness bridges the gaps between rows so the drop indicator does not
@@ -543,7 +530,8 @@ export default class ItemController extends Controller<HTMLElement> implements R
 
   private refreshMoveMenuAvailability():void {
     const root = this.root;
-    if (!root || !this.hasMenuElement) {
+    const moveMenu = this.moveMenu();
+    if (!root || !moveMenu) {
       return;
     }
 
@@ -554,105 +542,28 @@ export default class ItemController extends Controller<HTMLElement> implements R
       return;
     }
 
-    let available = 0;
-    for (const item of this.moveItemTargets) {
-      // Outside a Stimulus action there is no event.params, so read the
-      // param's backing attribute directly.
-      const direction = item.getAttribute(`data-${this.identifier}-direction-param`);
-      const enabled = isMoveDirection(direction) && availability[direction];
-      this.setAvailability(item, enabled);
-      if (enabled) {
-        available += 1;
-      }
-    }
-
-    if (this.hasMoveMenuTarget) {
-      this.refreshMoveMenu(root, available > 0);
-    }
-
-    this.refreshMoveDivider();
+    moveMenu.gate(availability, () => root.actionScopeFor(this.element).items.length);
   }
 
-  private refreshMoveMenu(root:SortableListsRoot, available:boolean):void {
-    const moveMenu = this.moveMenuTarget;
-    if (isLocked(moveMenu)) {
-      return;
+  private moveMenu():MoveMenu|null {
+    if (!this.hasMenuElement) {
+      return null;
     }
 
-    const blocked = !available && root.actionScopeFor(this.element).items.length > 1;
-    if (blocked) {
-      this.moveUnavailableTargets.forEach((item) => this.menuElement.showItem(item));
-      this.hideMenuItem(moveMenu);
-      return;
-    }
-
-    if (!this.hideUnavailableValue && this.menuElement.isItemHidden(moveMenu)) {
-      this.menuElement.showItem(moveMenu);
-    }
-
-    this.setAvailability(moveMenu, available);
-    this.moveUnavailableTargets.forEach((item) => this.hideMenuItem(item));
-  }
-
-  // Focus left on a hidden item drops to the body and Primer light-dismisses
-  // the menu, so it moves to a visible item of the same menu first. Primer
-  // focuses the first item as the list loads, which can be the one to hide.
-  private hideMenuItem(item:HTMLElement):void {
-    if (item.contains(document.activeElement)) {
-      const list = item.closest('[role="menu"]');
-      const visible = Array.from(list?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])
-        .find((other) => !item.contains(other) && other.closest('[role="menu"]') === list && !other.closest('[hidden]'));
-      visible?.focus();
-    }
-
-    this.menuElement.hideItem(item);
-  }
-
-  // The divider that opens the move group is rendered server-side from a
-  // permission check alone, so hiding the last entry below it would otherwise
-  // leave a separator with nothing to separate. It never goes through
-  // setAvailability: `disableItem` writes to the item's `.ActionListContent`,
-  // which a divider does not have.
-  private refreshMoveDivider():void {
-    if (!this.hasMoveDividerTarget) {
-      return;
-    }
-
-    const divider = this.moveDividerTarget;
-    let sibling = divider.nextElementSibling;
-
-    while (sibling) {
-      if (sibling.matches('li.ActionListItem:not([hidden])')) {
-        divider.removeAttribute('hidden');
-        return;
-      }
-
-      sibling = sibling.nextElementSibling;
-    }
-
-    divider.setAttribute('hidden', 'hidden');
-  }
-
-  // Availability goes through the action-menu element's API: disableItem sets the
-  // ActionListItem--disabled class plus aria-disabled on the item's content, and
-  // hideItem toggles hidden. It operates on any descendant li, including the ones
-  // in the nested move submenu. Default is hide; hideUnavailable=false switches to disable.
-  private setAvailability(item:HTMLElement, available:boolean):void {
-    const menu = this.menuElement;
-    if (isLocked(item)) {
-      return;
-    }
-
-    if (this.hideUnavailableValue) {
-      if (available) {
-        menu.showItem(item);
-      } else {
-        menu.hideItem(item);
-      }
-    } else if (available) {
-      menu.enableItem(item);
-    } else {
-      menu.disableItem(item);
-    }
+    return new MoveMenu(
+      this.menuElement,
+      {
+        items: this.moveItemTargets,
+        submenu: this.hasMoveMenuTarget ? this.moveMenuTarget : null,
+        divider: this.hasMoveDividerTarget ? this.moveDividerTarget : null,
+        explanations: this.moveUnavailableTargets,
+      },
+      {
+        hideUnavailable: this.hideUnavailableValue,
+        // Outside a Stimulus action there is no event.params, so the move
+        // menu reads the param's backing attribute directly.
+        directionAttribute: `data-${this.identifier}-direction-param`,
+      },
+    );
   }
 }

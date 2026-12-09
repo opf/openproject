@@ -35,15 +35,22 @@ RSpec.describe LlmModels::DeleteContract, :check_errors_i18n do
 
   let(:current_user) { build_stubbed(:admin) }
   let(:connection) { create(:llm_connection) }
-  let(:llm_model) { create(:llm_model, :manual, llm_connection: connection, external_id: "hand-typed") }
+  let(:provider) { create(:inference_provider) }
+  let(:llm_model) { create(:llm_model, :manual, inference_provider: provider, external_id: "hand-typed") }
   let(:contract) { described_class.new(llm_model, current_user) }
 
   it_behaves_like "contract is valid for active admins and invalid for regular users"
 
   context "for a discovered model" do
-    let(:llm_model) { create(:llm_model, llm_connection: connection) }
+    let(:llm_model) { create(:llm_model, inference_provider: provider) }
 
     include_examples "contract is invalid", base: :discovered
+  end
+
+  context "when it is a connection default" do
+    before { connection.update_columns(default_chat_model_id: llm_model.id) }
+
+    include_examples "contract is invalid", base: :in_use
   end
 
   context "when the environment names the model as a default" do
@@ -52,6 +59,6 @@ RSpec.describe LlmModels::DeleteContract, :check_errors_i18n do
       allow(Setting).to receive(:llm_connection).and_return({ "default_chat_model" => "hand-typed" })
     end
 
-    include_examples "contract is invalid", base: :configured_from_env
+    include_examples "contract is invalid", base: %i[configured_from_env in_use]
   end
 end

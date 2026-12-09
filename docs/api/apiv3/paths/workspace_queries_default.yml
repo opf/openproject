@@ -5,6 +5,7 @@ get:
   operationId: get_default_query_for_workspace
   tags:
     - Queries
+    - Workspaces
   description: Same as [viewing an existing, persisted Query](https://www.openproject.org/docs/api/endpoints/queries/#list-queries)
     in its response, this resource returns an unpersisted query and by that allows
     to get the default query configuration. The client may also provide additional

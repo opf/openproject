@@ -62,7 +62,7 @@ jobs:
 
       - name: Install Playwright Browsers
         id: install-playwright
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
 
       - name: build
         id: npm-build

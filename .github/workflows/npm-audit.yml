@@ -201,6 +201,15 @@ jobs:
           done
 
           for pr_number in $pr_numbers; do
+            other_authors=$(gh pr view "$pr_number" --json commits --jq '
+              [.commits[].authors[] | .login // .email | select(. != "openprojectci")] | unique | join(", ")')
+            if [ -n "$other_authors" ]; then
+              echo "::notice::PR #$pr_number has commits by $other_authors and is likely under review. Not replacing it."
+              exit 0
+            fi
+          done
+
+          for pr_number in $pr_numbers; do
             gh pr close "$pr_number" --delete-branch
           done
 

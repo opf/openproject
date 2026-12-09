@@ -39,7 +39,7 @@
       @if (empty) {
         <op-no-results
           class="width-full"
-          icon="file-directory-fill"
+          [icon]="noResultsIcon"
           [title]="text.content.empty"
           [message]="text.content.emptyHint"
         />

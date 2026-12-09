@@ -1,4 +1,14 @@
 ---
-ignore: []
-  # This will list the GHSA ids of vulnerabilities we are aware of and that
-  # we cannot update right now, but have assessed that they cannot be exploited via OpenProject
+# Lists the GHSA ids of vulnerabilities we are aware of and that
+# we cannot update right now, but have assessed that they cannot be exploited via OpenProject
+ignore:
+  # image_processing: code execution, reachable only by passing user input to
+  # ImageProcessing - operation names via #apply for the first, loader/saver
+  # option names via #loader or #saver for the second. We never call
+  # ImageProcessing, and config.active_storage.variant_processor is :disabled,
+  # so the gem is not even loaded at boot. It is in Gemfile.lock solely as a
+  # transitive dependency of carrierwave 2.x, which caps it at ~> 1.1. Drop
+  # both entries once carrierwave is bumped to >= 3.1.4, the first version
+  # allowing image_processing >= 2.0.3.
+  - GHSA-jm85-wxjw-3vv5
+  - GHSA-v99p-m5vm-fqqc

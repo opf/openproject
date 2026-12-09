@@ -35,6 +35,7 @@ get:
       headers: {}
   tags:
     - Queries
+    - Workspaces
   description: Retrieve the schema for workspace queries.
   operationId: get_schema_for_workspace_queries
   summary: View schema for workspace queries

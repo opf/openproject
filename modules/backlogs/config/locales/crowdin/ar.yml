@@ -26,30 +26,30 @@ ar:
       project:
         allow_multiple_active_sprints: السماح بوجود عدة سباقات نشطة
         backlog_excluded_types: أنواع حزم العمل المستبعدة
-        estimation_unit: Unit
+        estimation_unit: الوحدة
         sprint_sharing: مشاركة السباق
-        statuses_considered_closed: Statuses considered closed
+        statuses_considered_closed: الحالات المعتبرة مغلقة
       sprint:
-        duration: Duration
-        finish_date: Finish date
-        goal: Sprint goal
-        name: Sprint name
-        origin: Origin
-        origin_host: Origin host
-        origin_id: Origin ID
-        origin_source: Origin source
-        origin_url: Origin URL
-        sharing: Sharing
+        duration: المدة
+        finish_date: تاريخ الانتهاء
+        goal: هدف السبرنت
+        name: اسم السبرنت
+        origin: المنشأ
+        origin_host: مضيف المنشأ
+        origin_id: معرّف المنشأ
+        origin_source: مصدر المنشأ
+        origin_url: رابط المنشأ
+        sharing: المشاركة
         statuses:
-          active: Active
-          completed: Completed
-          in_planning: In planning
-        work_packages: Work packages
+          active: نشط
+          completed: مكتمل
+          in_planning: قيد التخطيط
+        work_packages: حزم العمل
       sprint_goal:
-        text: Sprint goal
+        text: هدف السبرنت
       work_package:
-        backlog_bucket: Backlog bucket
-        backlog_inbox: Backlog inbox
+        backlog_bucket: حاوية الأعمال المتراكمة
+        backlog_inbox: صندوق الأعمال المتراكمة
         backlogs_work_package_type: نوع الأعمال المتراكمة غير المنجزة
         position: الموقع
         sprint: Sprint
@@ -68,11 +68,11 @@ ar:
               locked_by_multiple_active_sprints: لا يمكن تغييرها أثناء وجود عدة سباقات نشطة قيد التنفيذ.
               requires_no_sharing: لا يمكن تمكين هذه الميزة إلا عندما تكون إعدادات مشاركة السبرينت مضبوطة على «عدم المشاركة».
             sprint_sharing:
-              active_or_borrowed_sprint_blocks_receiving: cannot be set to receive because the project has an active or borrowed sprint. Close or unassign the work packages first.
+              active_or_borrowed_sprint_blocks_receiving: لا يمكن ضبطه للاستلام لأن المشروع يحتوي على سبرنت نشط أو مستعار. أغلق حزم العمل أو ألغِ تعيينها أولاً.
               locked_by_multiple_active_sprints: لا يمكن تغييره أثناء تفعيل عدة سباقات نشطة.
               share_all_projects_already_taken: لا يمكن تعيينه لأن المشروع "%{name}" مشترك بالفعل مع جميع المشاريع.
               share_all_projects_already_taken_anonymous: لا يمكن تعيينه لأن هناك مشروعًا آخر يشاركه بالفعل مع جميع المشاريع.
-              work_packages_still_linked_to_shared_sprints: cannot be changed because work packages are still linked to shared sprints. Unassign them first.
+              work_packages_still_linked_to_shared_sprints: لا يمكن تغييره لأن حزم العمل لا تزال مرتبطة بسبرنتات مشتركة. ألغِ ربطها أولاً.
           receiving_sprints: يتلقى سباقات مشتركة. ولا يمكن إنشاء سباقات خاصة.
         sprint:
           attributes:
@@ -142,7 +142,7 @@ ar:
         other: السباقات
         zero: جميع السباقات القصيرة
       select_panel_title: تحديد عناصر
-    blankslate_filtered_title: No work packages match the filter criteria.
+    blankslate_filtered_title: لا توجد حزم عمل تطابق معايير التصفية.
     bucket_component:
       action_menu:
         add_existing_work_package: إضافة حزمة عمل موجودة
@@ -160,7 +160,7 @@ ar:
       series:
         created: Created
         resolved: Resolved
-    estimation_unit: Units
+    estimation_unit: الوحدات
     excluded_work_package_types_caption: 'اختر أنواع حزم العمل التي تريد إخفاءها من قائمة المهام المتأخرة. لن تظهر العناصر من الأنواع المحددة في قائمة المهام المتأخرة تلقائيًا، مما يضمن تركيز القائمة على الأعمال التي تهم فريقك. على سبيل المثال، يمكن إخفاء أنواع مثل «الملحمات» أو «المعالم» التي تُدار على مستوى أعلى، لضمان تركيز قائمة المهام المتأخرة على العناصر القابلة للتنفيذ.
 
       '
@@ -191,11 +191,11 @@ ar:
         other: Show %{count} more items
       title: البريد الوارد
     index_subheader_component:
-      label_search_by_subject: Search work packages by subject
+      label_search_by_subject: البحث في حزم العمل حسب الموضوع
     label_burndown_chart: مخطط العمل المتبقي
     label_is_done_status: الحالة %{status_name} تعني أنها منجزة
     label_sprint_board: لوحة السباق
-    label_sprint_report: Sprint report
+    label_sprint_report: تقرير السبرنت
     move_to_bucket_dialog_component:
       title: الإنتقال إلى فئة المهام المتراكمة
     move_to_sprint_dialog_component:
@@ -276,30 +276,30 @@ ar:
               heading: No work to display
             not_started_without_estimated_hours:
               description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              heading: لا يوجد عمل لعرضه
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: سيظهر مخطط الاحتراق هنا بعد بدء السبرنت، عندما يحتوي السبرنت على حزم عمل مفتوحة لها نقاط قصة مقدّرة.
+              heading: لا يوجد عمل لعرضه
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the burndown chart's timespan.
-              heading: No chart to display
+              description: تجاوزت مدة السبرنت الحد الأقصى للإطار الزمني لمخطط الاحتراق وهو سنة واحدة.
+              heading: لا يوجد مخطط لعرضه
           series:
-            guideline: Guideline
+            guideline: الخط الإرشادي
             projection:
-              story_points: Remaining story points (projection)
-              time: Remaining estimated time (projection)
+              story_points: نقاط القصة المتبقية (توقّع)
+              time: الوقت المقدّر المتبقي (توقّع)
             remaining:
-              story_points: Remaining story points
-              time: Remaining estimated time
+              story_points: نقاط القصة المتبقية
+              time: الوقت المقدّر المتبقي
           title: Burndown chart
         burnup_chart:
           blankslate:
             no_estimated_hours:
               description: The burnup chart will appear here once the sprint contains work packages with estimated time.
-              heading: No work to display
+              heading: لا يوجد عمل لعرضه
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: سيظهر مخطط الإنجاز هنا بعد أن يحتوي السبرنت على حزم عمل لها نقاط قصة مقدّرة.
+              heading: لا يوجد عمل لعرضه
             not_started:
               description: The burnup chart will appear here after the sprint starts.
               heading: No work to display
@@ -308,30 +308,30 @@ ar:
               heading: No work to display
             not_started_without_story_points:
               description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              heading: لا يوجد عمل لعرضه
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the burnup chart's timespan.
-              heading: No chart to display
+              description: تجاوزت مدة السبرنت الحد الأقصى للإطار الزمني لمخطط الإنجاز وهو سنة واحدة.
+              heading: لا يوجد مخطط لعرضه
           series:
-            completed: Completed work
-            guideline: Guideline
-            projection: Total work scope (projection)
-            scope: Total work scope
-          title: Burnup chart
+            completed: العمل المنجز
+            guideline: الخط الإرشادي
+            projection: إجمالي نطاق العمل (توقّع)
+            scope: إجمالي نطاق العمل
+          title: مخطط الإنجاز
         created_resolved_chart:
           blankslate:
             no_work:
-              description: The created vs resolved chart will appear here once a work package has been created or resolved within the sprint.
-              heading: No work to display
+              description: سيظهر مخطط المُنشأ مقابل المحلول هنا بعد إنشاء حزمة عمل أو حلّها خلال السبرنت.
+              heading: لا يوجد عمل لعرضه
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the created vs resolved chart's timespan.
-              heading: No chart to display
+              description: تجاوزت مدة السبرنت الحد الأقصى للإطار الزمني لمخطط المُنشأ مقابل المحلول وهو سنة واحدة.
+              heading: لا يوجد مخطط لعرضه
           title: Created vs resolved work packages
         epic_progress:
           blankslate:
             no_epics:
               description: The epic progress chart will appear here once the sprint contains work packages tied to an epic.
-              heading: No epics to display
+              heading: لا توجد ملاحم لعرضها
           card:
             progress:
               story_points:

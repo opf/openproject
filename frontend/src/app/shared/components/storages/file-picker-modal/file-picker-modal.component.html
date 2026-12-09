@@ -34,7 +34,7 @@
       [ngClass]="{'d-flex flex-1 flex-items-center': empty}"
     >
       @if (empty) {
-        <op-no-results class="width-full" icon="file-directory-fill" [title]="text.content.empty" />
+        <op-no-results class="width-full" [icon]="noResultsIcon" [title]="text.content.empty" />
       }
     </div>
 
