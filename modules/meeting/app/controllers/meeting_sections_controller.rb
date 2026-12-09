@@ -39,7 +39,8 @@ class MeetingSectionsController < ApplicationController
 
   before_action :set_meeting
   before_action :set_meeting_section,
-                except: %i[create clear_backlog clear_backlog_dialog]
+                except: %i[create drop clear_backlog clear_backlog_dialog]
+  before_action :set_section_to_move, only: %i[drop]
   before_action :set_collapsed_state, only: %i[create cancel_edit destroy]
   before_action :set_current_occurrence, only: %i[clear_backlog clear_backlog_dialog]
 
@@ -192,6 +193,11 @@ class MeetingSectionsController < ApplicationController
 
   def set_meeting_section
     @meeting_section = @meeting.sections.find(params[:id])
+  end
+
+  def set_section_to_move
+    @meeting_section = @meeting.sections.find_by(id: params.expect(:id))
+    refuse_section_move(:error_meeting_section_not_found) unless @meeting_section
   end
 
   def set_current_occurrence

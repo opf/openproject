@@ -78,6 +78,21 @@ RSpec.describe "Meeting section drops", :skip_csrf, type: :rails_request do
       .to be < response.body.index("meeting-sections-show-component-#{first_section.id}")
   end
 
+  it "refuses moving a section deleted in the meantime, streaming the agenda without it", :aggregate_failures do
+    first_section.destroy!
+
+    drop(first_section, { list_type: "meeting_section", list_id: "", prev_id: third_section.id.to_s })
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(response.body).to include(
+      I18n.t(:error_meeting_section_not_found),
+      '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
+      'event-name="op-dispatched:meetings:agenda-reconciled"'
+    )
+    expect(response.body).not_to include("meeting-sections-show-component-#{first_section.id}")
+    expect(section_ids).to eq([second_section.id, third_section.id])
+  end
+
   it "422s without mutation for the backlog as anchor", :aggregate_failures do
     drop(first_section, { list_type: "meeting_section", list_id: "", prev_id: meeting.backlog.id.to_s })
 
