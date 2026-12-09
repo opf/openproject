@@ -36,8 +36,8 @@ module Admin
 
           private
 
-          def find_custom_field
-            @custom_field = CustomField.hierarchy_root_and_children.find(params.expect(:user_custom_field_id))
+          def custom_field_class
+            UserCustomField
           end
         end
       end

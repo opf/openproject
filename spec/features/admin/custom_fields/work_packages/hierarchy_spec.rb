@@ -196,7 +196,7 @@ RSpec.describe "work package custom fields of type list with nested values", :js
     custom_field = create(:list_wp_custom_field, name: "Imperial Organization", possible_values: %w[Stormtroopers])
 
     hierarchy_page.add_custom_field_state(custom_field)
-    visit custom_field_items_path(custom_field)
+    visit admin_settings_work_package_custom_field_items_path(custom_field)
 
     hierarchy_page.open_action_menu_for("Stormtroopers")
     expect(page).to have_link("Add value below")
@@ -219,7 +219,7 @@ RSpec.describe "work package custom fields of type list with nested values", :js
     before do
       custom_field.reload
       hierarchy_page.add_custom_field_state(custom_field)
-      visit custom_field_item_path(root.custom_field_id, gryffindor)
+      visit admin_settings_work_package_custom_field_item_path(custom_field, gryffindor)
     end
 
     it "can navigate and keep the tab selection (regression #63921)", with_ee: [:custom_field_hierarchies] do

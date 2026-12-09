@@ -90,6 +90,8 @@ Rails.application.routes.draw do
   end
 
   # Shared route concerns
+  concern :custom_field_items, OpenProject::Routing::CustomFieldItems.new
+
   # TODO: Add description how to configure controller to support shares
   concern :shareable do
     resources :members, path: "shares", controller: "shares", only: %i[index create update destroy] do
@@ -462,19 +464,6 @@ Rails.application.routes.draw do
       as: "highlighting_css_styles"
 
   resources :custom_fields, only: :index
-  scope "admin/settings/work_package_custom_fields/:custom_field_id", as: :custom_field, module: "admin/custom_fields" do
-    resources :items, controller: "hierarchy/items" do
-      member do
-        get :change_parent, action: :change_parent_dialog
-        post :change_parent, action: :change_parent
-        get :delete, action: :deletion_dialog
-        get :item_actions
-        post :move
-        get :new_child, action: :new
-        post :new_child, action: :create
-      end
-    end
-  end
 
   get "(projects/:project_id)/search" => "search#index", as: "search"
 
@@ -1022,17 +1011,7 @@ Rails.application.routes.draw do
           get :deletion_dialog
         end
 
-        resources :items, controller: "/admin/settings/project_custom_fields/hierarchy/items" do
-          member do
-            get :change_parent, action: :change_parent_dialog
-            post :change_parent, action: :change_parent
-            get :delete, action: :deletion_dialog
-            get :item_actions
-            post :move
-            get :new_child, action: :new
-            post :new_child, action: :create
-          end
-        end
+        concerns :custom_field_items, controller: "/admin/settings/project_custom_fields/hierarchy/items"
       end
 
       resources :project_custom_field_sections, controller: "/admin/settings/project_custom_field_sections",
@@ -1058,17 +1037,7 @@ Rails.application.routes.draw do
           get :deletion_dialog
         end
 
-        resources :items, controller: "/admin/settings/user_custom_fields/hierarchy/items" do
-          member do
-            get :change_parent, action: :change_parent_dialog
-            post :change_parent, action: :change_parent
-            get :delete, action: :deletion_dialog
-            get :item_actions
-            post :move
-            get :new_child, action: :new
-            post :new_child, action: :create
-          end
-        end
+        concerns :custom_field_items, controller: "/admin/settings/user_custom_fields/hierarchy/items"
       end
 
       resources :user_custom_field_sections, controller: "/admin/settings/user_custom_field_sections",
@@ -1117,6 +1086,8 @@ Rails.application.routes.draw do
             post :disable_all
           end
         end
+
+        concerns :custom_field_items, controller: "/admin/settings/work_package_custom_fields/hierarchy/items"
       end
 
       resources :version_custom_fields, controller: "/admin/settings/version_custom_fields" do
@@ -1128,6 +1099,8 @@ Rails.application.routes.draw do
 
           get :deletion_dialog
         end
+
+        concerns :custom_field_items, controller: "/admin/settings/version_custom_fields/hierarchy/items"
       end
 
       resources :group_custom_fields, controller: "/admin/settings/group_custom_fields" do
@@ -1139,6 +1112,8 @@ Rails.application.routes.draw do
 
           get :deletion_dialog
         end
+
+        concerns :custom_field_items, controller: "/admin/settings/group_custom_fields/hierarchy/items"
       end
 
       resource :working_days_and_hours, controller: "/admin/settings/working_days_and_hours_settings", only: %i[show update] do

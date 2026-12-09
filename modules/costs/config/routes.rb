@@ -28,6 +28,8 @@
 #++
 
 Rails.application.routes.draw do
+  concern :custom_field_items, OpenProject::Routing::CustomFieldItems.new
+
   scope module: "grids" do
     namespace :widgets do
       resource :time_entries_current_user, controller: :time_entries_current_user, only: %i[show]
@@ -103,6 +105,8 @@ Rails.application.routes.draw do
 
           get :deletion_dialog
         end
+
+        concerns :custom_field_items, controller: "/admin/settings/time_entry_custom_fields/hierarchy/items"
       end
     end
 

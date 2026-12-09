@@ -28,15 +28,25 @@
 #++
 
 module Admin
-  module CustomFields
-    module Hierarchy
-      class ItemsController < ItemsBaseController
-        menu_item :work_package_custom_fields
+  module Settings
+    module WorkPackageCustomFields
+      module Hierarchy
+        class ItemsController < Admin::CustomFields::Hierarchy::ItemsBaseController
+          menu_item :work_package_custom_fields
 
-        private
+          private
 
-        def find_custom_field
-          @custom_field = CustomField.hierarchy_root_and_children.find(params[:custom_field_id])
+          def custom_field_class
+            WorkPackageCustomField
+          end
+
+          def custom_field_page_title
+            t(:label_custom_field_plural)
+          end
+
+          def section_label
+            t(:label_work_package_plural)
+          end
         end
       end
     end
