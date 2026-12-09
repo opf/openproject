@@ -380,11 +380,11 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
         before { week_with_saturday_and_sunday_as_weekend }
 
         context "when it falls on a working day" do
-          it "keeps the work package scheduled on working days only" do
+          it "includes non-working days" do
             create_work_packages
 
             expect(WorkPackage.find("DPPP-6"))
-              .to have_attributes(due_date: Date.new(2031, 5, 29), ignore_non_working_days: false)
+              .to have_attributes(due_date: Date.new(2031, 5, 29), ignore_non_working_days: true)
           end
         end
 
@@ -399,25 +399,14 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
           end
         end
 
-        context "when it falls on a non-working day of the instance" do
-          before { create(:non_working_day, date: Date.new(2031, 5, 29)) }
-
-          it "keeps the due date by including non-working days" do
-            create_work_packages
-
-            expect(WorkPackage.find("DPPP-6"))
-              .to have_attributes(due_date: Date.new(2031, 5, 29), ignore_non_working_days: true)
-          end
-        end
-
         context "when the issue has none" do
           let(:jira_issue_payload) { super().deep_merge("fields" => { "duedate" => nil }) }
 
-          it "keeps the work package scheduled on working days only" do
+          it "includes non-working days" do
             create_work_packages
 
             expect(WorkPackage.find("DPPP-6"))
-              .to have_attributes(due_date: nil, ignore_non_working_days: false)
+              .to have_attributes(due_date: nil, ignore_non_working_days: true)
           end
         end
       end
