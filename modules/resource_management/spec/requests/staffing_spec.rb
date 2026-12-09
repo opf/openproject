@@ -63,8 +63,8 @@ RSpec.describe "Staffing requests",
     job_title = UserCustomField.find_by(name: "Job title")
     language = UserCustomField.find_by(name: "Spoken language")
     candidate.custom_field_values = {
-      job_title.id => job_title.custom_options.find_by(value: "Developer").id,
-      language.id => [language.custom_options.find_by(value: "German").id]
+      job_title.id => job_title.top_level_items.find_by(label: "Developer").id,
+      language.id => [language.top_level_items.find_by(label: "German").id]
     }
     candidate.save!
     candidate

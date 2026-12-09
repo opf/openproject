@@ -30,14 +30,14 @@
 require "rails_helper"
 
 format_cases = {
-  WorkPackageCustomField => %w[hierarchy list weighted_item_list string],
+  WorkPackageCustomField => %w[list weighted_item_list string],
   TimeEntryCustomField => %w[text date float user version string bool list int],
   VersionCustomField => %w[text date float int user bool string list version],
   GroupCustomField => %w[text date float int bool list string],
   ProjectCustomField => %w[
-    text date link calculated_value float weighted_item_list user bool hierarchy int string list version
+    text date link calculated_value float weighted_item_list user bool int string list version
   ],
-  UserCustomField => %w[text date float int hierarchy list string bool]
+  UserCustomField => %w[text date float int list string bool]
 }.freeze
 
 RSpec.describe CustomFields::DetailsForm, type: :forms do
@@ -49,13 +49,13 @@ RSpec.describe CustomFields::DetailsForm, type: :forms do
       has_comment: ->(model) { model.is_a?(ProjectCustomField) },
       is_filter: ->(model) { model.is_a?(WorkPackageCustomField) },
       project_specific_value_restriction: lambda { |model|
-        model.is_a?(WorkPackageCustomField) && %w[list hierarchy weighted_item_list].include?(model.field_format)
+        model.is_a?(WorkPackageCustomField) && %w[list weighted_item_list].include?(model.field_format)
       },
       allow_additional_project_values: lambda { |model|
-        model.is_a?(WorkPackageCustomField) && %w[list hierarchy weighted_item_list].include?(model.field_format)
+        model.is_a?(WorkPackageCustomField) && %w[list weighted_item_list].include?(model.field_format)
       },
       project_level_value_management: lambda { |model|
-        model.is_a?(WorkPackageCustomField) && %w[list hierarchy weighted_item_list].include?(model.field_format)
+        model.is_a?(WorkPackageCustomField) && %w[list weighted_item_list].include?(model.field_format)
       },
       content_right_to_left: ->(model) { model.is_a?(WorkPackageCustomField) && model.field_format == "text" },
       user_self_editable: ->(model) { model.is_a?(UserCustomField) },
@@ -73,7 +73,7 @@ RSpec.describe CustomFields::DetailsForm, type: :forms do
       regexp: ->(model) { %w[string int float text link].include?(model.field_format) },
       default_value: ->(model) { %w[string int float text link bool].include?(model.field_format) },
       multi_value: ->(model) do
-        %w[list user version hierarchy].include?(model.field_format) ||
+        %w[list user version].include?(model.field_format) ||
           (model.is_a?(ProjectCustomField) && model.field_format == "weighted_item_list")
       end,
       is_required: ->(model) { %w[calculated_value bool].exclude?(model.field_format) },
@@ -269,9 +269,9 @@ RSpec.describe CustomFields::DetailsForm, type: :forms do
         create(:list_wp_custom_field, :project_specific_blocklist, possible_values: %w[A], allow_additional_project_values:)
           .tap do |custom_field|
             project = create(:project)
-            custom_field.custom_options.create!(value: "Own", project:)
-            custom_field.custom_options.create!(value: "Other", project:)
-            custom_field.custom_options.create!(value: "Foreign", project: create(:project))
+            create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:)
+            create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Other", project:)
+            create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Foreign", project: create(:project))
           end
       end
 

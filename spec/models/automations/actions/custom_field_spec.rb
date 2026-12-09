@@ -32,17 +32,8 @@ require_relative "../shared_expectations"
 
 RSpec.describe Automations::Actions::CustomField do
   let(:scope) { instance_double(ActiveRecord::Relation) }
-  let(:list_custom_field) do
-    build_stubbed(:list_wp_custom_field,
-                  custom_options: [build_stubbed(:custom_option, value: "A"),
-                                   build_stubbed(:custom_option, value: "B")])
-  end
-  let(:list_multi_custom_field) do
-    build_stubbed(:list_wp_custom_field,
-                  custom_options: [build_stubbed(:custom_option, value: "A"),
-                                   build_stubbed(:custom_option, value: "B")],
-                  multi_value: true)
-  end
+  let(:list_custom_field) { create(:list_wp_custom_field, possible_values: %w[A B]) }
+  let(:list_multi_custom_field) { create(:list_wp_custom_field, possible_values: %w[A B], multi_value: true) }
   let(:version_custom_field) do
     build_stubbed(:version_wp_custom_field)
   end
@@ -357,8 +348,8 @@ RSpec.describe Automations::Actions::CustomField do
     context "for a list custom field" do
       let(:expected) do
         custom_field
-          .custom_options
-          .map { |o| { value: o.id, label: o.value } }
+          .top_level_items
+          .map { |item| { value: item.id, label: item.label } }
       end
 
       context "for a non required field" do
@@ -488,8 +479,8 @@ RSpec.describe Automations::Actions::CustomField do
       it_behaves_like "associated custom action validations" do
         let(:allowed_values) do
           custom_field
-            .custom_options
-            .map { |o| { value: o.id, label: o.value } }
+            .top_level_items
+            .map { |item| { value: item.id, label: item.label } }
         end
       end
     end
@@ -500,8 +491,8 @@ RSpec.describe Automations::Actions::CustomField do
       it_behaves_like "associated custom action validations" do
         let(:allowed_values) do
           custom_field
-            .custom_options
-            .map { |o| { value: o.id, label: o.value } }
+            .top_level_items
+            .map { |item| { value: item.id, label: item.label } }
         end
       end
     end

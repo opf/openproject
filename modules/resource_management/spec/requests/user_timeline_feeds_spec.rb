@@ -112,8 +112,8 @@ RSpec.describe "User timeline feeds", type: :rails_request, with_ee: %i[resource
     it "joins the values of a multi-value job title field with a comma" do
       job_title = create(:user_custom_field, :multi_list, name: "Roles", semantic_key: :job_title,
                                                           possible_values: ["UX Designer", "Researcher"])
-      job_title.possible_values.each do |option|
-        assignee.custom_values.create!(custom_field: job_title, value: option)
+      job_title.top_level_items.each do |item|
+        assignee.custom_values.create!(custom_field: job_title, value: item.id)
       end
 
       get project_resource_planner_view_user_timeline_resources_path(project, planner, view, format: :json)

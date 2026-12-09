@@ -33,7 +33,7 @@ require Rails.root.join("db/migrate/20261105092030_add_project_specific_values_t
 
 RSpec.describe AddProjectSpecificValuesToCustomFields, type: :model do
   let(:conn) { ActiveRecord::Base.connection }
-  let(:models) { [CustomField, CustomOption, CustomField::Hierarchy::Item] }
+  let(:models) { [CustomField, CustomField::Hierarchy::Item] }
 
   after do
     ActiveRecord::Migration.suppress_messages do

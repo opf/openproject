@@ -39,9 +39,8 @@ RSpec.describe WorkPackage do
             type:)
     end
     let(:custom_field) do
-      create(:work_package_custom_field,
+      create(:list_wp_custom_field,
              name: "Database",
-             field_format: "list",
              possible_values: %w(MySQL PostgreSQL Oracle),
              is_required: cf_required)
     end
@@ -58,7 +57,7 @@ RSpec.describe WorkPackage do
 
     before do
       def self.change_custom_field_value(work_package, value, save: true)
-        val = custom_field.custom_options.find { |co| co.value == value }.try(:id)
+        val = custom_field.value_of(value)
 
         work_package.custom_field_values = { custom_field.id => val || value }
         work_package.custom_values_to_validate = work_package.custom_field_values
@@ -82,19 +81,19 @@ RSpec.describe WorkPackage do
 
       context "creating a cf value" do
         it "updates the updated_at attribute" do
-          expect { change_custom_field_value(work_package, custom_field.possible_values.first) }
+          expect { change_custom_field_value(work_package, "MySQL") }
             .to change(work_package, :updated_at)
         end
 
         it "updates the lock_version attribute" do
-          expect { change_custom_field_value(work_package, custom_field.possible_values.first) }
+          expect { change_custom_field_value(work_package, "MySQL") }
             .to change(work_package, :lock_version).by(1)
         end
       end
 
       context "deleting a cf value" do
         before do
-          change_custom_field_value(work_package, custom_field.possible_values.first)
+          change_custom_field_value(work_package, "MySQL")
         end
 
         it "updates the updated_at attribute" do
@@ -110,29 +109,29 @@ RSpec.describe WorkPackage do
 
       context "updating a cf value" do
         before do
-          change_custom_field_value(work_package, custom_field.possible_values.first)
+          change_custom_field_value(work_package, "MySQL")
         end
 
         it "updates the updated_at attribute" do
-          expect { change_custom_field_value(work_package, custom_field.possible_values.last) }
+          expect { change_custom_field_value(work_package, "Oracle") }
             .to change(work_package, :updated_at)
         end
 
         it "updates the lock_version attribute" do
-          expect { change_custom_field_value(work_package, custom_field.possible_values.last) }
+          expect { change_custom_field_value(work_package, "Oracle") }
             .to change(work_package, :lock_version).by(1)
         end
       end
 
       context "updating a cf value and another attribute at the same time" do
         before do
-          change_custom_field_value(work_package, custom_field.possible_values.first)
+          change_custom_field_value(work_package, "MySQL")
         end
 
         it "updates the lock_version attribute by 1" do
           work_package.subject = "new subject"
 
-          expect { change_custom_field_value(work_package, custom_field.possible_values.last) }
+          expect { change_custom_field_value(work_package, "Oracle") }
             .to change(work_package, :lock_version).by(1)
         end
       end
@@ -200,7 +199,7 @@ RSpec.describe WorkPackage do
             let(:custom_field_value) { "SQLServer" }
 
             it_behaves_like "custom field with invalid value" do
-              let(:error_key) { "inclusion" }
+              let(:error_key) { "invalid" }
             end
           end
         end
@@ -211,7 +210,7 @@ RSpec.describe WorkPackage do
           subject { work_package.errors.full_messages.first }
 
           it "matches" do
-            expect(subject).to eq("Database #{I18n.t('activerecord.errors.messages.inclusion')}")
+            expect(subject).to eq("Database #{I18n.t('activerecord.errors.messages.invalid')}")
           end
         end
       end
@@ -226,7 +225,7 @@ RSpec.describe WorkPackage do
         end
 
         context "save" do
-          subject { work_package.typed_custom_value_for(custom_field) }
+          subject { work_package.typed_custom_value_for(custom_field).label }
 
           it { is_expected.to eq("PostgreSQL") }
         end
@@ -240,7 +239,7 @@ RSpec.describe WorkPackage do
           work_package.reload
         end
 
-        subject { work_package.typed_custom_value_for(custom_field) }
+        subject { work_package.typed_custom_value_for(custom_field).label }
 
         it { is_expected.to eql("PostgreSQL") }
       end
@@ -272,7 +271,7 @@ RSpec.describe WorkPackage do
             work_package.type = type_feature
           end
 
-          subject { described_class.find(work_package.id).typed_custom_value_for(custom_field) }
+          subject { described_class.find(work_package.id).typed_custom_value_for(custom_field).label }
 
           it { is_expected.to eq("PostgreSQL") }
         end
@@ -354,7 +353,7 @@ RSpec.describe WorkPackage do
 
       context "for a custom field with default value" do
         before do
-          custom_field.custom_options[1].update_attribute(:default_value, true)
+          custom_field.top_level_items[1].update_attribute(:default_value, true)
         end
 
         it "sets the default values for custom_field_values" do
@@ -362,7 +361,7 @@ RSpec.describe WorkPackage do
             .to be 1
 
           expect(work_package.custom_field_values[0].value)
-            .to eql custom_field.custom_options[1].id.to_s
+            .to eql custom_field.top_level_items[1].id.to_s
         end
       end
 

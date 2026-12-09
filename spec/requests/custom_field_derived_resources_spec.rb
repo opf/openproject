@@ -42,12 +42,11 @@ RSpec.describe "Resources derived from custom fields the user cannot see",
   shared_let(:admin_only_project_cf) do
     create(:list_project_custom_field, :admin_only, :has_comment, projects: [project])
   end
-  shared_let(:admin_only_project_option) { create(:custom_option, custom_field: admin_only_project_cf) }
+  shared_let(:admin_only_project_option) do
+    admin_only_project_cf.top_level_items.first.tap { it.update!(legacy_option_id: 4711) }
+  end
   shared_let(:private_project_cf) { create(:string_project_custom_field, projects: [private_project]) }
   shared_let(:unmapped_project_cf) { create(:string_project_custom_field) }
-
-  shared_let(:admin_only_wp_cf) { create(:list_wp_custom_field, :admin_only, types: [type]) }
-  shared_let(:admin_only_wp_option) { create(:custom_option, custom_field: admin_only_wp_cf) }
 
   shared_let(:status_help_text) { create(:project_help_text, attribute_name: "status") }
   shared_let(:admin_only_help_text) do
@@ -133,7 +132,7 @@ RSpec.describe "Resources derived from custom fields the user cannot see",
 
   describe "GET /api/v3/custom_options/:id" do
     it "is 404 for an option of an admin only project custom field" do
-      get api_v3_paths.custom_option(admin_only_project_option.id)
+      get api_v3_paths.custom_option(admin_only_project_option.legacy_option_id)
 
       expect(response).to have_http_status(:not_found)
     end
@@ -144,17 +143,11 @@ RSpec.describe "Resources derived from custom fields the user cannot see",
       end
 
       it "is 404 for an option of an admin only project custom field" do
-        get api_v3_paths.custom_option(admin_only_project_option.id)
+        get api_v3_paths.custom_option(admin_only_project_option.legacy_option_id)
 
         expect(response).to have_http_status(:not_found)
-        expect(response.body).not_to include(admin_only_project_option.value)
+        expect(response.body).not_to include(admin_only_project_option.label)
       end
-    end
-
-    it "is 404 for an option of an admin only work package custom field" do
-      get api_v3_paths.custom_option(admin_only_wp_option.id)
-
-      expect(response).to have_http_status(:not_found)
     end
   end
 
