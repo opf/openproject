@@ -44,55 +44,6 @@ RSpec.describe Projects::Copy::CustomFieldValuesService do
     end
   end
 
-  context "for a list custom field" do
-    let(:custom_field) { create(:list_wp_custom_field, :project_specific_blocklist, types: [type], possible_values: %w[A B]) }
-    let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
-    let!(:own_option) { create(:custom_option, custom_field:, value: "Own", project: source, position: 3) }
-    let!(:other_option) { create(:custom_option, custom_field:, value: "Other", project: source, position: 4) }
-    let(:copied_options) { custom_field.custom_options.where(project: target) }
-
-    before do
-      create(:project_specific_value_restriction, project: source, custom_option: option_b)
-    end
-
-    it "copies the restrictions" do
-      expect(service_call).to be_success
-      expect(target.custom_field_value_restrictions.pluck(:custom_field_id, :restriction, :custom_option_id))
-        .to contain_exactly([custom_field.id, "block", option_b.id])
-    end
-
-    it "copies the options of the project in their order, after all other options" do
-      expect(service_call).to be_success
-      expect(custom_field.custom_options.reload.map { [it.value, it.project] })
-        .to eq([["A", nil], ["B", nil], ["Own", source], ["Other", source], ["Own", target], ["Other", target]])
-    end
-
-    it "maps the options of the project to their copies" do
-      expect(service_call.result).to eq(
-        custom_field.id => {
-          own_option.id.to_s => copied_options.find_by!(value: "Own").id.to_s,
-          other_option.id.to_s => copied_options.find_by!(value: "Other").id.to_s
-        }
-      )
-    end
-
-    it "keeps the restrictions and options of the source project" do
-      service_call
-
-      expect(source.custom_field_value_restrictions.pluck(:custom_option_id)).to contain_exactly(option_b.id)
-      expect(custom_field.custom_options.where(project: source)).to contain_exactly(own_option, other_option)
-    end
-
-    context "with an option that cannot be copied" do
-      before { own_option.update_column(:value, "") }
-
-      it "fails with the errors of the option" do
-        expect(service_call).to be_failure
-        expect(service_call.errors.details[:value]).to include(error: :blank)
-      end
-    end
-  end
-
   context "for a hierarchy custom field", with_ee: [:custom_field_hierarchies] do
     let(:custom_field) { create(:hierarchy_wp_custom_field, :project_specific_allowlist, types: [type]) }
     let!(:acme) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Acme") }

@@ -41,7 +41,7 @@ module CustomField::ProjectSpecificValues
   end
 
   def restrictable_values
-    list? ? custom_options : hierarchy_root.descendants
+    hierarchy_root.descendants
   end
 
   def usable_values_in(project)
@@ -65,7 +65,7 @@ module CustomField::ProjectSpecificValues
   end
 
   def project_specific_values_supported?
-    is_a?(WorkPackageCustomField) && (list? || hierarchical_list?)
+    is_a?(WorkPackageCustomField) && hierarchical_list?
   end
 
   # The global ancestors of the values the project added, which have to stay usable in the project.
@@ -130,8 +130,8 @@ module CustomField::ProjectSpecificValues
     restrictable_values.where(<<~SQL.squish)
       EXISTS (
         SELECT 1 FROM (#{reach_sql}) reach
-        WHERE #{values_table}.project_id = reach.id
-          OR (#{values_table}.project_id IS NULL AND #{list? ? usable_option_condition : usable_item_condition})
+        WHERE hierarchical_items.project_id = reach.id
+          OR (hierarchical_items.project_id IS NULL AND #{usable_item_condition})
       )
     SQL
   end
@@ -140,16 +140,6 @@ module CustomField::ProjectSpecificValues
     project_id = restrictable_values.arel_table[:project_id]
 
     restrictable_values.where(project_id.eq(nil).or(project_id.in(Arel.sql(reach_sql))))
-  end
-
-  def values_table
-    list? ? CustomOption.table_name : CustomField::Hierarchy::Item.table_name
-  end
-
-  def usable_option_condition
-    listed = "EXISTS (#{listed_in_reach(:custom_option_id, 'custom_options.id')})"
-
-    project_specific_value_restriction_allow? ? listed : "NOT #{listed}"
   end
 
   # An item is only usable if it and all of its ancestors below the hierarchy root are.
@@ -161,7 +151,7 @@ module CustomField::ProjectSpecificValues
           JOIN hierarchical_items ancestor ON ancestor.id = path.ancestor_id
           WHERE path.descendant_id = hierarchical_items.id
             AND ancestor.parent_id IS NOT NULL
-            AND NOT EXISTS (#{listed_in_reach(:hierarchy_item_id, 'path.ancestor_id')})
+            AND NOT EXISTS (#{ancestor_listed_in_reach})
         )
       SQL
     else
@@ -169,18 +159,18 @@ module CustomField::ProjectSpecificValues
         NOT EXISTS (
           SELECT 1 FROM hierarchical_item_hierarchies path
           WHERE path.descendant_id = hierarchical_items.id
-            AND EXISTS (#{listed_in_reach(:hierarchy_item_id, 'path.ancestor_id')})
+            AND EXISTS (#{ancestor_listed_in_reach})
         )
       SQL
     end
   end
 
-  def listed_in_reach(value_column, value_expression)
+  def ancestor_listed_in_reach
     table = CustomField::ProjectSpecificValueRestriction.table_name
 
     project_specific_value_restrictions
       .where(restriction: project_specific_value_restriction)
-      .where("#{table}.project_id = reach.id AND #{table}.#{value_column} = #{value_expression}")
+      .where("#{table}.project_id = reach.id AND #{table}.hierarchy_item_id = path.ancestor_id")
       .select(1)
       .to_sql
   end

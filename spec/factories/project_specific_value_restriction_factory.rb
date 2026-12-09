@@ -31,7 +31,7 @@
 FactoryBot.define do
   factory :project_specific_value_restriction, class: "CustomField::ProjectSpecificValueRestriction" do
     project
-    custom_field { custom_option ? custom_option.custom_field : hierarchy_item.root.custom_field }
+    custom_field { hierarchy_item.root.custom_field }
     restriction { custom_field.project_specific_value_restriction }
   end
 end
