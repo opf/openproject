@@ -118,12 +118,13 @@ export class WpGraphConfigurationService {
   }
 
   private loadQueries() {
-    const queryPromises = this.queryParams.map((queryParam) => this.loadQuery(queryParam));
+    const { configuration } = this;
+    const queryPromises = this.queryParams.map((queryParam) => this.loadQuery(queryParam, configuration));
 
     return Promise.all(queryPromises);
   }
 
-  private loadQuery(params:WpGraphQueryParams):Promise<unknown> {
+  private loadQuery(params:WpGraphQueryParams, configuration:WpGraphConfiguration):Promise<unknown> {
     return firstValueFrom(this
       .apiv3Service
       .queries
@@ -137,7 +138,7 @@ export class WpGraphConfigurationService {
           // eslint-ignore-next-line no-param-reassign
           query.name = params.name;
         }
-        this.configuration.queries.push(query);
+        configuration.queries.push(query);
       });
   }
 
