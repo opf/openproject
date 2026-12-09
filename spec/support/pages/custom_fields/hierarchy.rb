@@ -63,6 +63,23 @@ module Pages
         end
       end
 
+      def add_items(*labels)
+        within("sub-header") { click_on "Value" }
+
+        labels.each do |label|
+          fill_in "Value label", with: label
+          click_on "Save"
+          expect(page).to have_test_selector("op-custom-fields--hierarchy-item", text: label)
+        end
+
+        click_on "Cancel"
+      end
+
+      def expect_items(*labels)
+        expect(page).to have_text(Regexp.new(labels.map { Regexp.escape(it) }.join(".*"), Regexp::MULTILINE))
+        expect(page).to have_test_selector("op-custom-fields--hierarchy-item", count: labels.size)
+      end
+
       def open_action_menu_for(label)
         within_test_selector("op-custom-fields--hierarchy-item", text: label) do
           within_test_selector("op-hierarchy-item--action-menu") do

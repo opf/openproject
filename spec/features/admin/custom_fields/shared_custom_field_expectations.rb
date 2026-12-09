@@ -37,7 +37,9 @@ RSpec.shared_examples_for "list custom fields" do |type|
     cf_page.visit_page type
   end
 
-  it "has the options in the right order" do
+  let(:hierarchy_page) { Pages::CustomFields::Hierarchy.new }
+
+  it "has the values in the right order" do
     retry_block do
       cf_page.click_to_create_new_custom_field "List"
     end
@@ -51,51 +53,19 @@ RSpec.shared_examples_for "list custom fields" do |type|
     cf_page.expect_flash(message: "Successful creation.")
     expect(page).to have_field("multi_value", checked: true)
 
-    click_link "Values"
-    wait_for_network_idle
+    hierarchy_page.switch_tab "Values"
+    hierarchy_page.add_items("Windows", "Linux", "Solaris")
 
-    expect(page).to have_css(".custom-option-row", count: 1)
-    within all(".custom-option-row").last do
-      find(".custom-option-value input").set "Windows"
-      find(".custom-option-default-value input").set true
-    end
+    hierarchy_page.open_action_menu_for("Solaris")
+    click_on "Move to top"
 
-    retry_block do
-      page.find_test_selector("add-custom-option").click
-
-      expect(page).to have_css(".custom-option-row", count: 2)
-    end
-
-    within all(".custom-option-row").last do
-      find(".custom-option-value input").set "Linux"
-    end
-
-    retry_block do
-      page.find_test_selector("add-custom-option").click
-
-      expect(page).to have_css(".custom-option-row", count: 3)
-    end
-
-    within all(".custom-option-row").last do
-      find(".custom-option-value input").set "Solaris"
-
-      click_on accessible_name: "Move to top"
-    end
-
-    click_on "Save"
-
-    expect(page).to have_css(".custom-option-row", count: 3)
-    expect(page).to have_field("custom_field_custom_options_attributes_0_value", with: "Solaris")
-    expect(page).to have_field("custom_field_custom_options_attributes_1_value", with: "Windows")
-    expect(page).to have_field("custom_field_custom_options_attributes_2_value", with: "Linux")
-
-    expect(page).to have_field("custom_field_custom_options_attributes_0_default_value", checked: false)
-    expect(page).to have_field("custom_field_custom_options_attributes_1_default_value", checked: true)
-    expect(page).to have_field("custom_field_custom_options_attributes_2_default_value", checked: false)
+    hierarchy_page.expect_items("Solaris", "Windows", "Linux")
+    expect(CustomField.find_by!(name: "Operating System").top_level_items.pluck(:label))
+      .to eq(%w[Solaris Windows Linux])
   end
 end
 
-RSpec.shared_examples_for "hierarchy custom fields on index page" do |type|
+RSpec.shared_examples_for "list custom fields on index page" do |type|
   let(:cf_page) { Pages::CustomFields::Index.new }
   let(:user) { create(:admin) }
 
@@ -106,23 +76,23 @@ RSpec.shared_examples_for "hierarchy custom fields on index page" do |type|
   end
 
   context "with an active enterprise token with custom_field_hierarchies feature", with_ee: [:custom_field_hierarchies] do
-    it "does not show the enterprise upsell banner and has the 'Hierarchy' option for creation" do
+    it "does not show the enterprise upsell banner and has the 'List' option for creation" do
       expect(page).to have_no_text(I18n.t("ee.upsell.custom_field_hierarchies.description"))
-      cf_page.expect_having_create_item "Hierarchy"
+      cf_page.expect_having_create_item "List"
     end
   end
 
   context "with an active enterprise token without custom_field_hierarchies feature", with_ee: [:another_feature] do
-    it "shows the enterprise upsell banner and lacks the 'Hierarchy' option for creation" do
+    it "shows the enterprise upsell banner and has the 'List' option for creation" do
       expect(page).to have_text(I18n.t("ee.upsell.custom_field_hierarchies.description"))
-      cf_page.expect_not_having_create_item "Hierarchy"
+      cf_page.expect_having_create_item "List"
     end
   end
 
   context "with a trial enterprise token", :with_ee_trial, with_ee: [:custom_field_hierarchies] do
-    it "shows the enterprise upsell banner and has the 'Hierarchy' option for creation" do
+    it "shows the enterprise upsell banner and has the 'List' option for creation" do
       expect(page).to have_text(I18n.t("ee.upsell.custom_field_hierarchies.description"))
-      cf_page.expect_having_create_item "Hierarchy"
+      cf_page.expect_having_create_item "List"
     end
   end
 end
@@ -199,7 +169,7 @@ RSpec.shared_examples_for "expected fields for the custom field's format", :aggr
       expect(page).to have_no_label(label_is_filter)
     end
 
-    if type == "Work package" && format != "Hierarchy"
+    if type == "Work package" && format == "Long text"
       expect(page).to have_field(label_content_right_to_left)
     else
       expect(page).to have_no_label(label_content_right_to_left)
@@ -270,7 +240,7 @@ RSpec.shared_examples_for "expected fields for the custom field's format", :aggr
       expect(page).to have_no_label(label_default_value)
     end
 
-    if format in "List" | "User" | "Version" | "Hierarchy"
+    if format in "List" | "User" | "Version"
       expect(page).to have_field(label_multi_value)
     else
       expect(page).to have_no_label(label_multi_value)

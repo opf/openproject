@@ -34,7 +34,7 @@ RSpec.describe "List custom fields edit", :js do
   shared_let(:admin) { create(:admin) }
 
   let(:index_cf_page) { Pages::CustomFields::Index.new }
-  let(:new_cf_page) { Pages::CustomFields::New.new }
+  let(:hierarchy_page) { Pages::CustomFields::Hierarchy.new }
 
   current_user { admin }
 
@@ -44,7 +44,6 @@ RSpec.describe "List custom fields edit", :js do
 
   it "can create and edit list custom fields (#37654)" do
     index_cf_page.expect_none_listed
-    # Create CF
     index_cf_page.click_to_create_new_custom_field("List")
 
     fill_in "custom_field_name", with: "My List CF"
@@ -53,32 +52,21 @@ RSpec.describe "List custom fields edit", :js do
 
     index_cf_page.expect_flash(message: "Successful creation.")
 
-    click_link "Values"
+    cf = CustomField.find_by!(name: "My List CF")
+    expect(cf).to be_a(TimeEntryCustomField)
 
-    expect(page).to have_field("custom_field_custom_options_attributes_0_value")
-    fill_in "custom_field_custom_options_attributes_0_value", with: "A"
+    hierarchy_page.add_custom_field_state(cf)
+    hierarchy_page.switch_tab "Values"
+    hierarchy_page.add_items("A")
+    expect(cf.top_level_items.pluck(:label)).to eq %w(A)
 
+    hierarchy_page.open_action_menu_for("A")
+    click_on "Edit"
+    fill_in "Value label", with: "B", fill_options: { clear: :backspace }
     click_on "Save"
-    wait_for_network_idle
 
-    # Expect correct values
-    cf = CustomField.last
-    expect(cf.name).to eq("My List CF")
-    expect(cf.possible_values.map(&:value)).to eq %w(A)
-
-    # Edit again
-    expect(page).to have_field("custom_field_custom_options_attributes_0_value")
-    fill_in "custom_field_custom_options_attributes_0_value", with: "B"
-
-    click_on "Save"
-    wait_for_network_idle
-
-    index_cf_page.expect_and_dismiss_flash(message: "Successful update.")
-
-    # Expect correct values again
-    cf = CustomField.last
-    expect(cf.name).to eq("My List CF")
-    expect(cf.possible_values.map(&:value)).to eq %w(B)
+    hierarchy_page.expect_items("B")
+    expect(cf.top_level_items.pluck(:label)).to eq %w(B)
   end
 
   it_behaves_like "list custom fields", "Spent time"
