@@ -121,6 +121,7 @@ module Import
 
       @project_role ||= Role.find_by!(name: "JiraMember")
       create_members(@project, user)
+      @project.principals.reset
       user
     end
 
