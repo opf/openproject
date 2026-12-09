@@ -54,13 +54,13 @@ RSpec.describe CostQuery::Filter::CustomFieldEntries, "with project-specific val
 
   before do
     create(:project_specific_value_restriction, project:,
-                                                hierarchy_item: custom_field.hierarchy_root.children.find_by!(label: "Alpha"))
+                                                hierarchy_item: custom_field.top_level_items.find_by!(label: "Alpha"))
     create(:project_specific_value_restriction, project: subproject,
-                                                hierarchy_item: custom_field.hierarchy_root.children.find_by!(label: "Beta"))
+                                                hierarchy_item: custom_field.top_level_items.find_by!(label: "Beta"))
     create(:project_specific_value_restriction, project: other_project,
-                                                hierarchy_item: custom_field.hierarchy_root.children.find_by!(label: "Gamma"))
+                                                hierarchy_item: custom_field.top_level_items.find_by!(label: "Gamma"))
     create(:project_specific_value_restriction, project: invisible_project,
-                                                hierarchy_item: custom_field.hierarchy_root.children.find_by!(label: "Delta"))
+                                                hierarchy_item: custom_field.top_level_items.find_by!(label: "Delta"))
 
     CostQuery::Cache.reset!
     CostQuery::Filter.all

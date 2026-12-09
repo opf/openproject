@@ -45,6 +45,8 @@ class CustomField < ApplicationRecord
           class_name: "CustomField::Hierarchy::Item",
           dependent: :destroy,
           inverse_of: "custom_field"
+  # closure_tree's unqualified sort_order is ambiguous once the root is joined in.
+  has_many :top_level_items, -> { reorder(:sort_order) }, through: :hierarchy_root, source: :children
 
   attr_readonly :field_format
 

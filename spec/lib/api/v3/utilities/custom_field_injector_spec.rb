@@ -775,8 +775,8 @@ RSpec.describe API::V3::Utilities::CustomFieldInjector do
 
         context "with links to items and legacy custom options" do
           let(:custom_field) { create(:list_wp_custom_field, multi_value: true, possible_values: %w[A B]) }
-          let(:item_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
-          let(:item_b) { custom_field.hierarchy_root.children.find_by!(label: "B") }
+          let(:item_a) { custom_field.top_level_items.find_by!(label: "A") }
+          let(:item_b) { custom_field.top_level_items.find_by!(label: "B") }
 
           before do
             item_a.update_column(:legacy_option_id, 4711)

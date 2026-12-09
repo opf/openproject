@@ -49,7 +49,7 @@ RSpec.describe Projects::CopyService, "with project-specific custom field values
     let(:custom_field) do
       create(:list_wp_custom_field, :project_specific_allowlist, types: [type], possible_values: %w[A B])
     end
-    let(:option_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
+    let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
 
     before do
       create(:project_specific_value_restriction, project: source, hierarchy_item: option_a)
@@ -94,7 +94,7 @@ RSpec.describe Projects::CopyService, "with project-specific custom field values
     let(:custom_field) do
       create(:list_wp_custom_field, :project_specific_blocklist, types: [type], possible_values: %w[A B])
     end
-    let(:option_b) { custom_field.hierarchy_root.children.find_by!(label: "B") }
+    let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
 
     subject(:service_call) do
       described_class.new(source:, user: admin)
@@ -114,7 +114,7 @@ RSpec.describe Projects::CopyService, "with project-specific custom field values
 
   context "for a list custom field with an option added by the project" do
     let(:custom_field) { create(:list_wp_custom_field, types: [type], possible_values: %w[A]) }
-    let(:option_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
+    let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
     let!(:own_option) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: source) }
     let(:copied_option) { CustomField::Hierarchy::Item.find_by(project: target) }
 
@@ -175,7 +175,7 @@ RSpec.describe Projects::CopyService, "with project-specific custom field values
 
   context "for a multi-value list custom field with an option added by the project" do
     let(:custom_field) { create(:list_wp_custom_field, types: [type], possible_values: %w[A], multi_value: true) }
-    let(:option_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
+    let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
     let!(:own_option) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: source) }
     let(:copied_option) { CustomField::Hierarchy::Item.find_by(project: target) }
 

@@ -103,7 +103,7 @@ RSpec.describe McpTools::GetWorkPackageForm do
   it "returns the default value of custom fields" do
     mcp_request
 
-    high = list_custom_field.hierarchy_root.children.find_by(label: "high")
+    high = list_custom_field.top_level_items.find_by(label: "high")
     expect(payload.dig("_links", list_custom_field.attribute_name(:camel_case), "href"))
       .to eq("/api/v3/custom_field_items/#{high.id}")
   end

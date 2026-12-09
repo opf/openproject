@@ -635,8 +635,8 @@ RSpec.describe CustomField do
 
     context "for a list custom field" do
       let(:field) { create(:list_wp_custom_field, possible_values: %w[Low High]) }
-      let(:low) { field.hierarchy_root.children.find_by!(label: "Low") }
-      let(:high) { field.hierarchy_root.children.find_by!(label: "High") }
+      let(:low) { field.top_level_items.find_by!(label: "Low") }
+      let(:high) { field.top_level_items.find_by!(label: "High") }
 
       it "is a list of label, id pairs" do
         expect(field.possible_values_options).to eq([["Low", low.id], ["High", high.id]])
@@ -723,8 +723,8 @@ RSpec.describe CustomField do
   describe "#possible_values" do
     context "on a list custom field" do
       let(:field) { create(:list_wp_custom_field, possible_values: %w[Low High]) }
-      let(:low) { field.hierarchy_root.children.find_by!(label: "Low") }
-      let(:high) { field.hierarchy_root.children.find_by!(label: "High") }
+      let(:low) { field.top_level_items.find_by!(label: "Low") }
+      let(:high) { field.top_level_items.find_by!(label: "High") }
       let!(:nested) { create(:hierarchy_item, parent: low, label: "Lower") }
 
       it "lists the items in tree order, labeled by their path" do
@@ -738,7 +738,7 @@ RSpec.describe CustomField do
       let(:field) { create(:list_wp_custom_field, possible_values: %w[Low Medium High], default_option: "Medium") }
 
       it "is the id of the default item" do
-        expect(field.default_value).to eq(field.hierarchy_root.children.find_by!(label: "Medium").id.to_s)
+        expect(field.default_value).to eq(field.top_level_items.find_by!(label: "Medium").id.to_s)
       end
     end
 
@@ -750,7 +750,7 @@ RSpec.describe CustomField do
 
       it "is the ids of the default items in tree order" do
         expect(field.default_value)
-          .to eq(field.hierarchy_root.children.where(label: %w[Low High]).order(:sort_order).map { it.id.to_s })
+          .to eq(field.top_level_items.where(label: %w[Low High]).order(:sort_order).map { it.id.to_s })
       end
     end
   end
@@ -760,7 +760,7 @@ RSpec.describe CustomField do
       let(:field) { create(:list_wp_custom_field, possible_values: %w[Low High]) }
 
       it "is the id of the item with the label" do
-        expect(field.value_of("High")).to eq(field.hierarchy_root.children.find_by!(label: "High").id)
+        expect(field.value_of("High")).to eq(field.top_level_items.find_by!(label: "High").id)
       end
 
       it "is nil for an unknown label" do
@@ -769,10 +769,30 @@ RSpec.describe CustomField do
     end
   end
 
+  describe "#top_level_items" do
+    it "is the items directly below the root in their order" do
+      field = create(:list_wp_custom_field, possible_values: %w[B A])
+      nested = create(:hierarchy_item, parent: field.top_level_items.first, label: "Nested")
+
+      expect(field.top_level_items.map(&:label)).to eq(%w[B A])
+      expect(field.top_level_items).not_to include(nested)
+    end
+
+    it "can be filtered" do
+      field = create(:list_wp_custom_field, possible_values: %w[B A C])
+
+      expect(field.top_level_items.where(label: %w[A C]).pluck(:label)).to eq(%w[A C])
+    end
+
+    it "is empty for a field without items" do
+      expect(create(:string_wp_custom_field).top_level_items).to be_empty
+    end
+  end
+
   describe "#resolve_legacy_option_ids" do
     let(:field) { create(:list_wp_custom_field, possible_values: %w[Low High]) }
-    let(:low) { field.hierarchy_root.children.find_by!(label: "Low") }
-    let(:high) { field.hierarchy_root.children.find_by!(label: "High") }
+    let(:low) { field.top_level_items.find_by!(label: "Low") }
+    let(:high) { field.top_level_items.find_by!(label: "High") }
 
     before do
       low.update_column(:legacy_option_id, 4711)
@@ -789,7 +809,7 @@ RSpec.describe CustomField do
 
     it "does not resolve the legacy option ids of another field" do
       other_field = create(:list_wp_custom_field, possible_values: %w[Other])
-      other_field.hierarchy_root.children.first.update_column(:legacy_option_id, 4712)
+      other_field.top_level_items.first.update_column(:legacy_option_id, 4712)
 
       expect(field.resolve_legacy_option_ids(["4712"])).to eq(["4712"])
     end

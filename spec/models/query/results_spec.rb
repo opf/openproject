@@ -184,10 +184,10 @@ RSpec.describe Query::Results do
                types: [work_package1.type, work_package2.type])
       end
       let(:first_value) do
-        custom_field.hierarchy_root.children.first
+        custom_field.top_level_items.first
       end
       let(:last_value) do
-        custom_field.hierarchy_root.children.last
+        custom_field.top_level_items.last
       end
       let(:group_by) { custom_field.column_name }
 

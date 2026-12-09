@@ -40,9 +40,9 @@ RSpec.describe CustomFields::ProjectSpecificValues::SetService, with_ee: %i[proj
 
   context "for a list custom field" do
     let(:custom_field) { create(:list_wp_custom_field, *traits, possible_values: %w[A B C]) }
-    let(:option_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
-    let(:option_b) { custom_field.hierarchy_root.children.find_by!(label: "B") }
-    let(:option_c) { custom_field.hierarchy_root.children.find_by!(label: "C") }
+    let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+    let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
+    let(:option_c) { custom_field.top_level_items.find_by!(label: "C") }
 
     context "as a user allowed to manage custom field values in the project" do
       let(:user) { create(:user, member_with_permissions: { project => %i[manage_work_package_custom_field_values] }) }
@@ -118,7 +118,7 @@ RSpec.describe CustomFields::ProjectSpecificValues::SetService, with_ee: %i[proj
       end
 
       context "when enabling an option of another custom field" do
-        let(:value) { create(:list_wp_custom_field).hierarchy_root.children.first }
+        let(:value) { create(:list_wp_custom_field).top_level_items.first }
         let(:enabled) { true }
 
         it "fails without changing the restrictions" do

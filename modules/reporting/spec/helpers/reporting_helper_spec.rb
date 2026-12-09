@@ -40,7 +40,7 @@ RSpec.describe ReportingHelper do
         end
 
         it "returns the item label" do
-          item = custom_field.hierarchy_root.children.first
+          item = custom_field.top_level_items.first
 
           expect(field_representation_map("custom_field#{custom_field.id}", item.id))
             .to eql "ham"

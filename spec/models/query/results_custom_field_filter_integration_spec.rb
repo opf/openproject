@@ -87,7 +87,7 @@ RSpec.describe Query::Results, "Filtering custom fields" do
           show_hierarchies: false,
           project:).tap do |q|
       q.filters.clear
-      q.add_filter(custom_field.column_name, operator, custom_field.hierarchy_root.children.where(label: values).pluck(:id))
+      q.add_filter(custom_field.column_name, operator, custom_field.top_level_items.where(label: values).pluck(:id))
     end
   end
 

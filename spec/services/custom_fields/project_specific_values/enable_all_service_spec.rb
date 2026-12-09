@@ -41,9 +41,9 @@ RSpec.describe CustomFields::ProjectSpecificValues::EnableAllService, with_ee: %
 
   context "for a list custom field" do
     let(:custom_field) { create(:list_wp_custom_field, *traits, possible_values: %w[A B C]) }
-    let(:option_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
-    let(:option_b) { custom_field.hierarchy_root.children.find_by!(label: "B") }
-    let(:option_c) { custom_field.hierarchy_root.children.find_by!(label: "C") }
+    let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+    let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
+    let(:option_c) { custom_field.top_level_items.find_by!(label: "C") }
 
     context "with an allowlist" do
       let(:traits) { [:project_specific_allowlist] }

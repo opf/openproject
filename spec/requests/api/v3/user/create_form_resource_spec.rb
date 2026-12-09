@@ -136,7 +136,7 @@ RSpec.describe API::V3::Users::CreateFormAPI, content_type: :json do
       let!(:list_custom_field) do
         create(:user_custom_field, :list)
       end
-      let(:item_href) { api_v3_paths.custom_field_item(list_custom_field.hierarchy_root.children.first.id) }
+      let(:item_href) { api_v3_paths.custom_field_item(list_custom_field.top_level_items.first.id) }
 
       let(:payload) do
         {

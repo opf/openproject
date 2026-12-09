@@ -103,7 +103,7 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter do
         let(:custom_field) { list_wp_custom_field }
 
         before do
-          instance.values = [list_wp_custom_field.hierarchy_root.children.first.id]
+          instance.values = [list_wp_custom_field.top_level_items.first.id]
         end
 
         it "is valid" do
@@ -276,7 +276,7 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter do
 
       it "is the paths and ids of the items for a list" do
         expect(instance.allowed_values)
-          .to match_array(list_wp_custom_field.hierarchy_root.children.map { [it.label, it.id] })
+          .to match_array(list_wp_custom_field.top_level_items.map { [it.label, it.id] })
       end
     end
 
@@ -500,8 +500,8 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter do
       end
 
       describe "#value_objects" do
-        let(:first_item) { custom_field.hierarchy_root.children.first }
-        let(:last_item) { custom_field.hierarchy_root.children.last }
+        let(:first_item) { custom_field.top_level_items.first }
+        let(:last_item) { custom_field.top_level_items.last }
 
         before do
           instance.values = [last_item.id, first_item.id]
@@ -521,7 +521,7 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter do
       end
 
       describe "#values=" do
-        let(:item) { custom_field.hierarchy_root.children.first }
+        let(:item) { custom_field.top_level_items.first }
 
         before do
           item.update_column(:legacy_option_id, 4711)
