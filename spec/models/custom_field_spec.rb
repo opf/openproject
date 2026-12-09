@@ -466,10 +466,9 @@ RSpec.describe CustomField do
       end
     end
 
-    describe "WITH a list field WITH a custom option" do
+    describe "WITH a list field" do
       before do
         field.field_format = "list"
-        field.custom_options.build(value: "some value")
       end
 
       it "is valid" do
@@ -635,18 +634,12 @@ RSpec.describe CustomField do
     end
 
     context "for a list custom field" do
-      let(:option1) { build_stubbed(:custom_option) }
-      let(:option2) { build_stubbed(:custom_option) }
+      let(:field) { create(:list_wp_custom_field, possible_values: %w[Low High]) }
+      let(:low) { field.hierarchy_root.children.find_by!(label: "Low") }
+      let(:high) { field.hierarchy_root.children.find_by!(label: "High") }
 
-      before do
-        field.field_format = "list"
-
-        field.custom_options = [option1, option2]
-      end
-
-      it "is a list of name, id pairs" do
-        expect(field.possible_values_options)
-          .to contain_exactly([option1.value, option1.id.to_s], [option2.value, option2.id.to_s])
+      it "is a list of label, id pairs" do
+        expect(field.possible_values_options).to eq([["Low", low.id], ["High", high.id]])
       end
     end
 
@@ -729,78 +722,50 @@ RSpec.describe CustomField do
 
   describe "#possible_values" do
     context "on a list custom field" do
-      let(:field) { described_class.new field_format: "list" }
+      let(:field) { create(:list_wp_custom_field, possible_values: %w[Low High]) }
+      let(:low) { field.hierarchy_root.children.find_by!(label: "Low") }
+      let(:high) { field.hierarchy_root.children.find_by!(label: "High") }
+      let!(:nested) { create(:hierarchy_item, parent: low, label: "Lower") }
 
-      context "on providing an array" do
-        before do
-          field.possible_values = ["One value", "Two values", ""]
-        end
-
-        it "accepts the values" do
-          expect(field.possible_values.map(&:value))
-            .to contain_exactly("One value", "Two values")
-        end
-      end
-
-      context "on providing a string" do
-        before do
-          field.possible_values = "One value"
-        end
-
-        it "accepts the values" do
-          expect(field.possible_values.map(&:value))
-            .to contain_exactly("One value")
-        end
-      end
-
-      context "on providing a multiline string" do
-        before do
-          field.possible_values = "One value\nTwo values  \r\n \n"
-        end
-
-        it "accepts the values" do
-          expect(field.possible_values.map(&:value))
-            .to contain_exactly("One value", "Two values")
-        end
+      it "lists the items in tree order, labeled by their path" do
+        expect(field.possible_values).to eq([["Low", low.id], ["Low / Lower", nested.id], ["High", high.id]])
       end
     end
   end
 
-  describe "nested attributes for custom options" do
-    let(:option) { build(:custom_option) }
-    let(:options) { [option] }
-    let(:field) { build(:custom_field, field_format: "list", custom_options: options) }
+  describe "#default_value" do
+    context "on a list custom field" do
+      let(:field) { create(:list_wp_custom_field, possible_values: %w[Low Medium High], default_option: "Medium") }
 
-    before do
-      field.save!
-    end
-
-    shared_examples_for "saving updates field's updated_at" do
-      it "updates updated_at" do
-        timestamp_before = field.updated_at
-        sleep 0.001
-        field.save
-        expect(field.updated_at).not_to eql(timestamp_before)
+      it "is the id of the default item" do
+        expect(field.default_value).to eq(field.hierarchy_root.children.find_by!(label: "Medium").id.to_s)
       end
     end
 
-    context "after adding a custom option" do
-      before do
-        field.attributes = { "custom_options_attributes" => { "0" => option.attributes,
-                                                              "1" => { value: "blubs" } } }
+    context "on a multi value list custom field" do
+      let(:field) do
+        create(:list_wp_custom_field, multi_value: true, possible_values: %w[Low Medium High],
+                                      default_options: %w[High Low])
       end
 
-      it_behaves_like "saving updates field's updated_at"
+      it "is the ids of the default items in tree order" do
+        expect(field.default_value)
+          .to eq(field.hierarchy_root.children.where(label: %w[Low High]).order(:sort_order).map { it.id.to_s })
+      end
     end
+  end
 
-    context "after changing a custom option" do
-      before do
-        attributes = option.attributes.merge(value: "new_value")
+  describe "#value_of" do
+    context "on a list custom field" do
+      let(:field) { create(:list_wp_custom_field, possible_values: %w[Low High]) }
 
-        field.attributes = { "custom_options_attributes" => { "0" => attributes } }
+      it "is the id of the item with the label" do
+        expect(field.value_of("High")).to eq(field.hierarchy_root.children.find_by!(label: "High").id)
       end
 
-      it_behaves_like "saving updates field's updated_at"
+      it "is nil for an unknown label" do
+        expect(field.value_of("Unknown")).to be_nil
+      end
     end
   end
 
