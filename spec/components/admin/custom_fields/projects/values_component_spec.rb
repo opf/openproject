@@ -310,7 +310,8 @@ RSpec.describe Admin::CustomFields::Projects::ValuesComponent, type: :component 
       end
     end
 
-    context "for a list custom field allowing additional project values" do
+    context "for a custom field allowing additional project values when the enterprise plan does not allow nesting",
+            with_ee: %i[project_specific_list_values] do
       let(:custom_field) do
         create(:list_wp_custom_field, :project_specific_allowlist, possible_values: %w[A],
                                                                    allow_additional_project_values: true)

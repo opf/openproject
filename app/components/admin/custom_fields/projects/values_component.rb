@@ -109,7 +109,8 @@ module Admin
         end
 
         def sub_values_addable?
-          custom_field.allow_additional_project_values? && custom_field.hierarchical_list?
+          custom_field.allow_additional_project_values? && custom_field.hierarchical_list? &&
+            EnterpriseToken.allows_to?(:custom_field_hierarchies)
         end
 
         def own_value_changeable?(row)
