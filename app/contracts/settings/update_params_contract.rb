@@ -33,8 +33,27 @@ module Settings
 
     validate :journal_aggregation_time_minutes_is_within_bounds
     validate :restricted_password_login_requires_sso_provider
+    validate :ai_text_assistant_thinking_is_accepted
 
     protected
+
+    def text_assistant_available?
+      OpenProject::FeatureDecisions.ai_text_actions_active? && EnterpriseToken.allows_to?(:text_assistant)
+    end
+
+    def ai_text_assistant_thinking_is_accepted
+      value = params[:ai_text_assistant_thinking]&.strip
+      return if value.nil? || value == Setting.ai_text_assistant_thinking.to_s
+
+      error, options = ai_text_assistant_thinking_error(value)
+      errors.add(:base, error, **options) if error
+    end
+
+    def ai_text_assistant_thinking_error(value)
+      return [:ai_text_assistant_unavailable, {}] unless text_assistant_available?
+
+      AI::TextTransforms::SettingsCheck.new.thinking_error(value)
+    end
 
     def journal_aggregation_time_minutes_is_within_bounds
       value = params[:journal_aggregation_time_minutes]
