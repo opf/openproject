@@ -525,6 +525,29 @@ RSpec.describe OpenProject::AccessControl do
       end
     end
 
+    context "when a module is disabled by configuration" do
+      before do
+        # Plugins register enabled_by_default! separately from their permissions.
+        described_class.map do |map|
+          map.project_module(:plugin_module, &:enabled_by_default!)
+          map.project_module(:plugin_module) do |mod|
+            mod.permission :plugin_permission, { dont: :care }, permissible_on: :project
+          end
+          map.project_module :plugin_dependent_module, dependencies: :plugin_module
+        end
+
+        described_class.disable_modules_permissions(:plugin_module)
+      end
+
+      it "is not considered available" do
+        expect(available_project_modules).not_to include(:plugin_module)
+      end
+
+      it "makes the modules depending on it unavailable" do
+        expect(available_project_modules).not_to include(:plugin_dependent_module)
+      end
+    end
+
     describe "sorting by label" do
       before do
         allow(I18n).to receive(:t, &:to_s)

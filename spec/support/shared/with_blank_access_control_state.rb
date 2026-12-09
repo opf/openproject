@@ -33,7 +33,7 @@
 RSpec.shared_context "with blank access control state" do
   around do |example|
     stash = stash_instance_variables(OpenProject::AccessControl, :@mapped_permissions, :@modules,
-                                     :@project_modules_without_permissions)
+                                     :@project_modules_without_permissions, :@disabled_module_names)
     OpenProject::AccessControl.clear_caches
     example.run
   ensure

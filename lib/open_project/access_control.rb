@@ -138,7 +138,7 @@ module OpenProject
       end
 
       def available_project_modules(sorted: false)
-        modules = without_unavailable_dependencies(project_modules - disabled_project_modules)
+        modules = without_unavailable_dependencies(project_modules - disabled_project_modules - disabled_module_names)
 
         modules.sort_by! { |name| I18n.t(:"project_module_#{name}") } if sorted
 
@@ -241,6 +241,7 @@ module OpenProject
 
         module_permissions = original_permissions.select { |p| p.project_module.to_s == module_name.to_s }
         module_permissions.each(&:disable!)
+        disabled_module_names << module_name.to_sym
 
         clear_caches
       end
@@ -264,6 +265,10 @@ module OpenProject
 
       def module_dependencies
         @module_dependencies ||= modules.to_h { |mod| [mod[:name].to_s, Array(mod[:dependencies]).map(&:to_s)] }
+      end
+
+      def disabled_module_names
+        @disabled_module_names ||= []
       end
 
       def without_unavailable_dependencies(candidates)
