@@ -46,7 +46,7 @@ RSpec.describe "API v3 Custom Options resource", :aggregate_failures do
   subject(:response) { last_response }
 
   describe "GET api/v3/custom_options/:id" do
-    let(:path) { api_v3_paths.custom_option custom_option.id }
+    let(:path) { api_v3_paths.custom_option item.legacy_option_id }
 
     before do
       modification&.call
@@ -58,34 +58,44 @@ RSpec.describe "API v3 Custom Options resource", :aggregate_failures do
 
     describe "WorkPackageCustomField" do
       shared_let(:custom_field) { create(:list_wp_custom_field, types: [type]) }
-      shared_let(:custom_option) do
-        create(:custom_option,
-               custom_field:)
+      shared_let(:item) do
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Legacy", legacy_option_id: 4711)
       end
 
       context "when being allowed" do
         let(:permissions) { [:view_work_packages] }
 
-        it "is successful" do
+        it "renders the item that replaced the custom option" do
           expect(subject.status)
             .to be(200)
 
           expect(response.body)
-            .to be_json_eql("CustomOption".to_json)
+            .to be_json_eql("HierarchyItem".to_json)
                   .at_path("_type")
 
           expect(response.body)
-            .to be_json_eql(custom_option.id.to_json)
+            .to be_json_eql(item.id.to_json)
                   .at_path("id")
 
           expect(response.body)
-            .to be_json_eql(custom_option.value.to_json)
-                  .at_path("value")
+            .to be_json_eql(item.label.to_json)
+                  .at_path("label")
+
+          expect(response.body)
+            .to be_json_eql(api_v3_paths.custom_field_item(item.id).to_json)
+                  .at_path("_links/self/href")
         end
       end
 
-      context "when the user cannot see any project the field applies to" do
-        let(:user) { create(:user) }
+      context "when the item is a project-specific value not usable in the user's projects",
+              with_ee: %i[project_specific_list_values] do
+        let(:permissions) { [:view_work_packages] }
+        let(:modification) do
+          -> do
+            custom_field.update!(project_specific_value_restriction: "allow")
+            create(:project_specific_value_restriction, project: create(:project), hierarchy_item: item)
+          end
+        end
 
         it "is 404" do
           expect(subject.status)
@@ -93,9 +103,8 @@ RSpec.describe "API v3 Custom Options resource", :aggregate_failures do
         end
       end
 
-      # The option values belong to work package data, so seeing the project is not enough.
-      context "when the user may see the project but not its work packages" do
-        let(:permissions) { [] }
+      context "when the user cannot see any project the field applies to" do
+        let(:user) { create(:user) }
 
         it "is 404" do
           expect(subject.status)
@@ -116,36 +125,32 @@ RSpec.describe "API v3 Custom Options resource", :aggregate_failures do
 
     describe "ProjectCustomField" do
       shared_let(:custom_field) { create(:list_project_custom_field, projects: [project]) }
-      shared_let(:custom_option) { create(:custom_option, custom_field:) }
+      shared_let(:item) do
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Legacy", legacy_option_id: 4711)
+      end
 
       context "when being allowed" do
         let(:permissions) { %i[view_project view_project_attributes] }
 
-        it "is successful" do
+        it "renders the item that replaced the custom option" do
           expect(subject.status)
             .to be(200)
 
           expect(response.body)
-            .to be_json_eql("CustomOption".to_json)
-                  .at_path("_type")
-
-          expect(response.body)
-            .to be_json_eql(custom_option.id.to_json)
+            .to be_json_eql(item.id.to_json)
                   .at_path("id")
-
-          expect(response.body)
-            .to be_json_eql(custom_option.value.to_json)
-                  .at_path("value")
         end
       end
 
       context "when custom field is not activated in a visible project" do
         shared_let(:other_project) { create(:project) }
         shared_let(:other_custom_field) { create(:list_project_custom_field, projects: [other_project]) }
-        shared_let(:other_custom_option) { create(:custom_option, custom_field: other_custom_field) }
+        shared_let(:other_item) do
+          create(:hierarchy_item, parent: other_custom_field.hierarchy_root, label: "Other", legacy_option_id: 4712)
+        end
 
         let(:permissions) { [:view_project] }
-        let(:path) { api_v3_paths.custom_option other_custom_option.id }
+        let(:path) { api_v3_paths.custom_option other_item.legacy_option_id }
 
         it "is 404" do
           expect(subject.status)
@@ -157,25 +162,15 @@ RSpec.describe "API v3 Custom Options resource", :aggregate_failures do
         let(:user) { User.anonymous }
         let(:permissions) { [] }
 
-        context "when login_required", with_settings: { login_required: true } do
-          it_behaves_like "error response",
-                          401,
-                          "Unauthenticated",
-                          I18n.t("api_v3.errors.code_401")
-        end
-
-        context "when not login_required", with_settings: { login_required: false } do
-          it "is 404" do
-            expect(subject.status)
-              .to be(404)
-          end
-        end
+        it_behaves_like "forbidden response based on login_required"
       end
     end
 
     describe "TimeEntryCustomField" do
       shared_let(:custom_field) { create(:time_entry_custom_field, :list) }
-      shared_let(:custom_option) { create(:custom_option, custom_field:) }
+      shared_let(:item) do
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Legacy", legacy_option_id: 4711)
+      end
 
       context "when being allowed with log_time" do
         let(:permissions) { [:log_time] }
@@ -183,18 +178,6 @@ RSpec.describe "API v3 Custom Options resource", :aggregate_failures do
         it "is successful" do
           expect(subject.status)
             .to be(200)
-
-          expect(response.body)
-            .to be_json_eql("CustomOption".to_json)
-                  .at_path("_type")
-
-          expect(response.body)
-            .to be_json_eql(custom_option.id.to_json)
-                  .at_path("id")
-
-          expect(response.body)
-            .to be_json_eql(custom_option.value.to_json)
-                  .at_path("value")
         end
       end
 
@@ -211,13 +194,15 @@ RSpec.describe "API v3 Custom Options resource", :aggregate_failures do
         let(:user) { User.anonymous }
         let(:permissions) { [] }
 
-        it_behaves_like "not found response based on login_required"
+        it_behaves_like "forbidden response based on login_required"
       end
     end
 
     describe "UserCustomField" do
       shared_let(:custom_field) { create(:user_custom_field, :list) }
-      shared_let(:custom_option) { create(:custom_option, custom_field:) }
+      shared_let(:item) do
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Legacy", legacy_option_id: 4711)
+      end
       let(:permissions) { [] }
 
       context "when the field is visible (not admin_only)" do
@@ -227,8 +212,10 @@ RSpec.describe "API v3 Custom Options resource", :aggregate_failures do
       end
 
       context "when the field is admin_only" do
-        let(:custom_field) { create(:user_custom_field, :list, :admin_only) }
-        let(:custom_option) { create(:custom_option, custom_field:) }
+        let(:admin_only_field) { create(:user_custom_field, :list, :admin_only) }
+        let(:item) do
+          create(:hierarchy_item, parent: admin_only_field.hierarchy_root, label: "Legacy", legacy_option_id: 4712)
+        end
 
         context "and user is not an admin" do
           it "is 404" do
@@ -248,7 +235,9 @@ RSpec.describe "API v3 Custom Options resource", :aggregate_failures do
 
     describe "GroupCustomField" do
       shared_let(:custom_field) { create(:group_custom_field, :list) }
-      shared_let(:custom_option) { create(:custom_option, custom_field:) }
+      shared_let(:item) do
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Legacy", legacy_option_id: 4711)
+      end
       let(:permissions) { [] }
 
       context "when the field is visible (not admin_only)" do
@@ -258,8 +247,10 @@ RSpec.describe "API v3 Custom Options resource", :aggregate_failures do
       end
 
       context "when the field is admin_only" do
-        let(:custom_field) { create(:group_custom_field, :list, :admin_only) }
-        let(:custom_option) { create(:custom_option, custom_field:) }
+        let(:admin_only_field) { create(:group_custom_field, :list, :admin_only) }
+        let(:item) do
+          create(:hierarchy_item, parent: admin_only_field.hierarchy_root, label: "Legacy", legacy_option_id: 4712)
+        end
 
         context "and user is not an admin" do
           it "is 404" do

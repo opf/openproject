@@ -51,6 +51,15 @@ module API
           !visible_ids.nil? && visible_ids.exclude?(value.id)
         end
 
+        def authorize_custom_field_item(item)
+          custom_field = CustomField.visible.find(item.root.custom_field_id)
+
+          @visible_value_ids = visible_value_ids(custom_field)
+          raise ::API::Errors::NotFound if !item.root? && hidden_value?(item, @visible_value_ids)
+
+          @custom_field_item = item
+        end
+
         private
 
         def requested_project
