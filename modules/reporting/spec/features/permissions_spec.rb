@@ -153,7 +153,7 @@ RSpec.describe "Cost report calculations", :js do
       expect(page).to have_no_text "10.00 hours"
 
       report_page.switch_to_type "Translations"
-      expect(page).to have_css(".generic-table--no-results-title")
+      expect(page).to have_heading(I18n.t(:no_results_title_text), level: 3)
       expect(page).to have_no_css("td.unit", text: "3.0 plural_unit")
     end
   end
@@ -165,7 +165,7 @@ RSpec.describe "Cost report calculations", :js do
     end
 
     it "shows his own costs" do
-      expect(page).to have_css(".generic-table--no-results-title")
+      expect(page).to have_heading(I18n.t(:no_results_title_text), level: 3)
       expect(page).to have_no_text "5.00 hours"
       expect(page).to have_no_text "10.00 hours"
       report_page.switch_to_type "Translations"

@@ -27,7 +27,7 @@
 
 /* eslint-disable @angular-eslint/component-selector */
 
-import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
@@ -37,13 +37,21 @@ import { NgTemplateOutlet } from '@angular/common';
 export class BlankslateIconComponent {
 }
 
+@Component({
+  selector: 'blankslate-image',
+  template: '<img class="blankslate-image" [style.width.px]="size()" [style.height.px]="size()" [src]="src()" alt="" />',
+})
+export class BlankslateImageComponent {
+  readonly src = input.required<string>();
+  readonly size = input.required<number>();
+}
+
 export type BlankslateHeadingLevel = 2|3|4|5|6;
 
 @Component({
   selector: 'blankslate-heading',
   templateUrl: './blankslate-heading.component.html',
   imports: [NgTemplateOutlet],
-  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BlankslateHeadingComponent {
   readonly level = input<BlankslateHeadingLevel>(3);
@@ -52,7 +60,6 @@ export class BlankslateHeadingComponent {
 @Component({
   selector: 'blankslate-description',
   template: '<p class="blankslate-description"><ng-content/></p>',
-  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BlankslateDescriptionComponent {
 }
@@ -60,7 +67,6 @@ export class BlankslateDescriptionComponent {
 @Component({
   selector: 'blankslate-action',
   template: '<div class="blankslate-action"><ng-content/></div>',
-  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BlankslateActionComponent {
 }
@@ -68,7 +74,6 @@ export class BlankslateActionComponent {
 @Component({
   selector: 'blankslate',
   templateUrl: './blankslate.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BlankslateComponent {
   readonly spacious = input(false, { transform: booleanAttribute });

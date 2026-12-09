@@ -35,6 +35,7 @@ import {
   BlankslateHeadingComponent,
   BlankslateHeadingLevel,
   BlankslateIconComponent,
+  BlankslateImageComponent,
 } from './blankslate.component';
 import { OcticonOutletDirective } from '../primer/octicon-outlet.directive';
 
@@ -47,18 +48,20 @@ export class NoResultsActionDirective {}
   imports: [
     BlankslateComponent,
     BlankslateIconComponent,
+    BlankslateImageComponent,
     BlankslateHeadingComponent,
     BlankslateDescriptionComponent,
     BlankslateActionComponent,
     OcticonOutletDirective,
   ],
   host: { class: 'd-block' },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NoResultsComponent {
   private readonly i18n = inject(I18nService);
 
   readonly icon = input<OcticonComponentType>();
+  readonly image = input<string>();
+  readonly imageSize = input(56);
   readonly title = input(this.i18n.t('js.label_no_data'));
   readonly message = input<string>();
   readonly headingLevel = input<BlankslateHeadingLevel>(3);
