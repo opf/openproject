@@ -128,7 +128,8 @@ export function activateTableField(table:WorkPackageTable, target:HTMLElement, p
   }
 
   const rowElement = target.closest<HTMLTableRowElement>(`.${tableRowClassName}`)!;
-  const workPackage = table.states.workPackages.get(rowElement.dataset.workPackageId!).value!;
+  const workPackageId = rowElement.dataset.workPackageId!;
+  const workPackage = table.rowSource.row(workPackageId) ?? table.states.workPackages.get(workPackageId).value!;
   const form = table.editing.startEditing(workPackage, rowElement.dataset.classIdentifier!);
 
   form.activate(fieldName, false, true)

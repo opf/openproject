@@ -27,6 +27,10 @@
 
 import { Injector } from '@angular/core';
 import { Subscription } from 'rxjs';
+import { filter } from 'rxjs/operators';
+import { QueryClient } from '@tanstack/angular-query';
+import { ResourceChangeset } from 'core-app/shared/components/fields/changeset/resource-changeset';
+import { ResourceChangesetCommit } from 'core-app/shared/components/fields/edit/services/hal-resource-editing.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { onDestroySafely, runCleanup } from 'core-app/shared/helpers/angular/owned-ui-cleanup';
 import { EditActivationCancelled } from 'core-app/shared/components/fields/edit/edit-form/edit-activation-cancelled';
@@ -47,7 +51,6 @@ import { EditForm } from 'core-app/shared/components/fields/edit/edit-form/edit-
 import { editModeClassName } from 'core-app/shared/components/fields/edit/edit-field.component';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
-import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { editFieldContainerClass } from 'core-app/shared/components/fields/display/display-field-renderer';
 import { WorkPackagesListService } from 'core-app/features/work-packages/components/wp-list/wp-list.service';
 import { FocusPosition, samePosition } from 'core-app/features/work-packages/components/wp-fast-table/handlers/state/keyboard/focus-position';
@@ -60,8 +63,6 @@ export const activeFieldClassName = 'inline-edit--field';
 
 export class TableEditForm extends EditForm<WorkPackageResource> {
   @LazyInject() public wpTableColumns:WorkPackageViewColumnsService;
-
-  @LazyInject() public apiV3Service!:ApiV3Service;
 
   @LazyInject() public states:States;
 
@@ -84,12 +85,14 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
 
   // Subscription
   private resourceSubscription:Subscription = this
-    .apiV3Service
-    .work_packages
-    .id(this.workPackageId)
-    .requireAndStream()
-    .pipe(takeUntilDestroyed(this.table.destroyRef))
-    .subscribe((wp) => { this.resource = wp; });
+    .table
+    .rowSource
+    .changes$
+    .pipe(
+      filter((workPackage) => workPackage.id === this.workPackageId),
+      takeUntilDestroyed(this.table.destroyRef),
+    )
+    .subscribe((workPackage) => { this.resource = workPackage; });
 
   constructor(
     public injector:Injector,
@@ -98,6 +101,22 @@ export class TableEditForm extends EditForm<WorkPackageResource> {
     public classIdentifier:string,
   ) {
     super(injector);
+    this.resource = table.rowSource.row(workPackageId) ?? this.states.workPackages.get(workPackageId).value!;
+  }
+
+  protected override prepareSave():(change:ResourceChangeset<WorkPackageResource>) => Promise<ResourceChangesetCommit<WorkPackageResource>> {
+    const save = super.prepareSave();
+    const queryClient = this.injector.get(QueryClient);
+    const rowSource = this.table.rowSource;
+
+    // Built without an observer, so that the settled mutation is collected instead of retaining this form.
+    return (change) => queryClient.getMutationCache().build(queryClient, {
+      mutationKey: ['work-packages', 'save', this.workPackageId],
+      mutationFn: () => save(change),
+      onSuccess: (commit:ResourceChangesetCommit<WorkPackageResource>) => {
+        if (rowSource.row(commit.resource.id!)) rowSource.put(commit.resource);
+      },
+    }).execute(undefined);
   }
 
   destroy() {
