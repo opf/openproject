@@ -42,4 +42,20 @@ RSpec.describe API::V3::CustomFields::CustomFieldRepresenter do
   it "fulfills the documented schema" do
     expect(generated).to match_json_schema.from_docs("custom_field_model")
   end
+
+  it "renders the field format" do
+    expect(generated).to be_json_eql(custom_field.field_format.to_json).at_path("fieldFormat")
+  end
+
+  context "for a list custom field" do
+    let(:custom_field) { create(:list_wp_custom_field) }
+
+    it "renders the field format as hierarchy" do
+      expect(generated).to be_json_eql("hierarchy".to_json).at_path("fieldFormat")
+    end
+
+    it "fulfills the documented schema" do
+      expect(generated).to match_json_schema.from_docs("custom_field_model")
+    end
+  end
 end
