@@ -70,6 +70,14 @@
     margin-top: var(--base-size-4)
 
   // Phase bars
+  .vis-range.__hl_background
+    --phase-background: var(--hl-color)
+    background: var(--phase-background) !important
+    color: contrast-color(var(--phase-background)) !important
+
+    @scope ([data-color-mode="dark"]) to ([data-color-mode])
+      --phase-background: color-mix(in srgb, var(--hl-color) 18%, var(--bgColor-default))
+
   .vis-item.vis-range
     border-width: 0
     border-radius: var(--borderRadius-default)
