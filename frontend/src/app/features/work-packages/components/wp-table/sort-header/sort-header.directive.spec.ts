@@ -53,7 +53,6 @@ import { buildQuery, buildTable, FakeDragAndDropService, harnessProviders, initi
 import { WorkPackageTable } from 'core-app/features/work-packages/components/wp-fast-table/wp-fast-table';
 import { OpActionMenuComponent } from 'core-app/shared/components/op-context-menu/action-menu/op-action-menu.component';
 import { OpActionMenuTriggerDirective } from 'core-app/shared/components/op-context-menu/action-menu/op-action-menu-trigger.directive';
-import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
 import { WorkPackageViewColumnsService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-columns.service';
 import { headerRowKey } from 'core-app/features/work-packages/components/wp-fast-table/row-keys';
 import { settlePopover } from 'core-common/testing/timing';
@@ -61,6 +60,10 @@ import { OpModalService } from 'core-app/shared/components/modal/modal.service';
 import { ConfirmDialogService } from 'core-app/shared/components/modals/confirm-dialog/confirm-dialog.service';
 import { SortHeaderDirective } from './sort-header.directive';
 import { primarySortDirection } from './primary-sort-direction';
+import { OpHierarchyIconComponent, TriangleDownIconComponent } from '@openproject/octicons-angular';
+import { OcticonOutletDirective } from 'core-app/shared/components/primer/octicon-outlet.directive';
+
+const SORT_HEADER_ICONS = [OpHierarchyIconComponent, TriangleDownIconComponent, OcticonOutletDirective];
 
 describe('SortHeaderDirective', () => {
   let fixture:ComponentFixture<SortHeaderDirective>|undefined;
@@ -73,7 +76,7 @@ describe('SortHeaderDirective', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [SortHeaderDirective],
-      imports: [CommonModule, OpActionMenuComponent, OpActionMenuTriggerDirective, DynamicIconDirective],
+      imports: [CommonModule, OpActionMenuComponent, OpActionMenuTriggerDirective, ...SORT_HEADER_ICONS],
       schemas: [NO_ERRORS_SCHEMA],
       providers: harnessProviders(new FakeDragAndDropService(), { workPackages: [] }),
     }).overrideComponent(SortHeaderDirective, {
@@ -116,7 +119,7 @@ describe('SortHeaderDirective', () => {
 
   const columnName = (host:HTMLElement) => host.querySelector('.wp-table--column-menu-name');
   const relationIcon = (host:HTMLElement) => host.querySelector('op-icon[icon-classes*="relations-header--icon"]');
-  const hierarchyGlyph = (host:HTMLElement) => host.querySelector('svg.octicon-op-hierarchy');
+  const hierarchyGlyph = (host:HTMLElement) => host.querySelector('svg[op-hierarchy-icon].octicon-op-hierarchy');
 
   describe('presentation', () => {
     it.each([
@@ -137,6 +140,7 @@ describe('SortHeaderDirective', () => {
 
       expect(within(host).queryByRole('button')).toBeNull();
       expect(hierarchyGlyph(host)).toHaveAttribute('aria-hidden', 'true');
+      expect(hierarchyGlyph(host)?.querySelector('path')?.getAttribute('d')).toBeTruthy();
       const glyph = hierarchyGlyph(host)!.getBoundingClientRect();
       const label = columnName(host)!.getBoundingClientRect();
       expect(glyph.top + glyph.height / 2).toBeCloseTo(label.top + label.height / 2, 0);
@@ -192,7 +196,10 @@ describe('SortHeaderDirective', () => {
 
       expect(columnName(host)).toHaveClass('sort', shown);
       expect(columnName(host)).not.toHaveClass(hidden);
-      expect(host.querySelector('.wp-table--column-sort-indicator')).toHaveClass(`octicon-sort-${shown}`);
+      const sortIndicator = host.querySelector(`svg[sort-${shown}-icon].wp-table--column-sort-indicator`);
+
+      expect(sortIndicator).toHaveClass(`octicon-sort-${shown}`);
+      expect(sortIndicator?.querySelector('path')?.getAttribute('d')).toBeTruthy();
     });
 
     it('shows no direction as a secondary criterion or once sorting is cleared', async () => {
@@ -317,7 +324,7 @@ describe('SortHeaderDirective relation columns', () => {
   async function render(column:object, columnMenuEnabled = true) {
     await TestBed.configureTestingModule({
       declarations: [SortHeaderDirective],
-      imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, DynamicIconDirective],
+      imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, ...SORT_HEADER_ICONS],
       schemas: [NO_ERRORS_SCHEMA],
       providers: harnessProviders(new FakeDragAndDropService(), { workPackages: [] }),
     }).overrideComponent(SortHeaderDirective, {
@@ -415,7 +422,7 @@ describe('SortHeaderDirective relation columns in several tables', () => {
   beforeEach(async () => {
     TestBed.overrideModule(TwoTablesHostModule, {
       set: {
-        imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, DynamicIconDirective],
+        imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, ...SORT_HEADER_ICONS],
         declarations: [TwoTablesHostComponent, SortHeaderDirective],
         schemas: [NO_ERRORS_SCHEMA],
       },
@@ -499,7 +506,7 @@ describe('SortHeaderDirective column menu', () => {
   const button = (name:string) => within(harness.headerRow()).getByRole('button', { name });
   const menu = (name:string) => within(harness.headerRow()).getByRole('menu', { name, hidden: true });
   const overlay = (name:string) => menu(name).closest<HTMLElement>('anchored-position')!;
-  const indicator = (index:number) => header(index).querySelector<SVGElement>('.wp-table--column-menu-indicator')!;
+  const indicator = (index:number) => header(index).querySelector<SVGElement>('svg[triangle-down-icon].wp-table--column-menu-indicator')!;
   const focusHeader = (index:number|null) => harness.table.keyboardNavigation.focusPosition({ key: headerRowKey, cell: index, desiredColumn: index });
   // Primer focuses the first item a frame after the toggle task, which Firefox
   // may run after a settle; a key sent before then never reaches the menu.
@@ -526,7 +533,7 @@ describe('SortHeaderDirective column menu', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [SortHeaderDirective],
-      imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, DynamicIconDirective],
+      imports: [CommonModule, OpTooltipDirective, OpActionMenuComponent, OpActionMenuTriggerDirective, ...SORT_HEADER_ICONS],
       schemas: [NO_ERRORS_SCHEMA],
     }).compileComponents();
     menuOpenWhenCalled = [];
