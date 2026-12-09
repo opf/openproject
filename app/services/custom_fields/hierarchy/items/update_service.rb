@@ -37,6 +37,7 @@ module CustomFields
           item = service_result.result
           @weight_changed = item.weight_changed?
           @parent_changed = item.parent_id_changed?
+          @default_value_changed = item.default_value_changed?
 
           service_result
         end
@@ -74,10 +75,19 @@ module CustomFields
             end
           end
 
+          update_other_defaults(item, custom_field) if @default_value_changed
+
           service_result
         end
 
         private
+
+        def update_other_defaults(item, custom_field)
+          if item.default_value? && !custom_field.multi_value?
+            custom_field.hierarchy_root.descendants.where.not(id: item.id).update_all(default_value: false)
+          end
+          custom_field.touch
+        end
 
         def projects_below(item)
           Project.where(id: item.self_and_descendants.where.not(project_id: nil).select(:project_id))

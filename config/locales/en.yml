@@ -173,6 +173,7 @@ en:
         user_self_editable: "Editable"
         visible_on_user_card: "Show on user card"
       custom_field/hierarchy/item:
+        default_value: "Default value"
         label: "Label"
         parent: "Parent"
         short: "Short"
@@ -773,6 +774,8 @@ en:
           attributes:
             base:
               root_item: "The root of a hierarchy cannot be deleted."
+            default_value:
+              project_value: "is only available for global values."
             label:
               not_unique: "must be unique within the same hierarchy level."
             parent:

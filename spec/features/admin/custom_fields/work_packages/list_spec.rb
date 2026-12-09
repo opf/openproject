@@ -76,6 +76,23 @@ RSpec.describe "work package list custom fields", :js do
       expect(custom_field.top_level_items.pluck(:label)).to eq(%w[Sega Nintendo PC Playstation])
     end
 
+    it "sets a single default value" do
+      hierarchy_page.open_action_menu_for("Xbox")
+      click_on "Edit"
+      check "Default"
+      click_on "Save"
+      expect(page).to have_test_selector("op-hierarchy-item--default", count: 1)
+
+      hierarchy_page.open_action_menu_for("PC")
+      click_on "Edit"
+      check "Default"
+      click_on "Save"
+
+      expect(page).to have_test_selector("op-custom-fields--hierarchy-item", text: /PC.*Default/m)
+      expect(page).to have_test_selector("op-hierarchy-item--default", count: 1)
+      expect(custom_field.reload.default_value).to eq(custom_field.top_level_items.find_by!(label: "PC").id.to_s)
+    end
+
     it "shows the correct breadcrumbs" do
       page.within_test_selector("custom-fields--page-header") do
         expect(page).to have_css(".breadcrumb-item", text: "Work packages")
