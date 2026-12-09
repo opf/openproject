@@ -33,7 +33,7 @@ module LlmConnections
 
     # Primer::Forms::Base.new assigns the builder itself and calls this with the
     # remaining keywords, so the builder must not appear in the signature.
-    def initialize(choice:, options:, inherit_label:, feature_key:, models_left_out: false,
+    def initialize(choice:, options:, inherit_label:, feature_key:,
                    thinking_options: nil, temperature_options: nil, settings_errors: {}, submitted_settings: {},
                    model_caption: nil, model_required: false, input_width: nil)
       super()
@@ -41,12 +41,11 @@ module LlmConnections
       @model_options = options
       @inherit_label = inherit_label
       @feature_key = feature_key
-      @models_left_out = models_left_out
       @thinking_options = thinking_options
       @temperature_options = temperature_options
       @settings_errors = settings_errors
       @submitted_settings = submitted_settings
-      @model_caption_text = model_caption
+      @model_caption = model_caption
       @model_required = model_required
       @input_width = input_width
     end
@@ -78,8 +77,8 @@ module LlmConnections
 
     private
 
-    attr_reader :choice, :model_options, :inherit_label, :feature_key, :models_left_out, :thinking_options,
-                :temperature_options, :settings_errors, :submitted_settings, :model_caption_text, :model_required,
+    attr_reader :choice, :model_options, :inherit_label, :feature_key, :thinking_options,
+                :temperature_options, :settings_errors, :submitted_settings, :model_caption, :model_required,
                 :input_width
 
     def temperature_field(form)
@@ -188,13 +187,6 @@ module LlmConnections
               .fetch(thinking_options.kind, "caption")
 
       I18n.t(key, scope: "admin.llm_feature_bindings.form.thinking")
-    end
-
-    # Says why only a few of the stored models are on offer.
-    def model_caption
-      ruled_out = I18n.t("admin.llm_feature_bindings.form.model_caption_ruled_out") if models_left_out
-
-      [model_caption_text, ruled_out].compact.join(" ").presence
     end
 
     # The bound model stays choosable once it no longer qualifies, so that saving

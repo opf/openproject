@@ -64,12 +64,8 @@ Rails.application.routes.draw do
       end
     end
 
-    # Keyed by feature key rather than by record id: the binding is an attribute
-    # of a registered feature, and a feature may not have a row yet.
-    resources :llm_feature_bindings, only: %i[index update], controller: "admin/llm_feature_bindings" do
-      member do
-        post :refresh_form, defaults: { format: :turbo_stream }
-      end
+    resource :text_assistant, only: %i[update], controller: "admin/text_assistants" do
+      post :refresh_form, defaults: { format: :turbo_stream }
     end
 
     resource :semantic_search, only: %i[show], controller: "admin/semantic_searches"

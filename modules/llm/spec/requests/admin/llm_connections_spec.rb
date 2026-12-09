@@ -122,13 +122,12 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
           expect(page).to have_css("a[href='#{llm_models_path}']", text: "Models")
         end
 
-        it "offers the Models tab but no Feature configuration tab, as every feature has a page of its own",
-           with_flag: { llm_connection: true, semantic_search: true } do
+        it "offers the Models tab and no Feature configuration tab" do
           get llm_connection_path
 
           expect(response.body).to include("llm-settings--tabs")
           expect(response.body).to include(llm_models_path)
-          expect(response.body).not_to include(llm_feature_bindings_path)
+          expect(response.body).not_to include("Feature configuration")
         end
       end
 

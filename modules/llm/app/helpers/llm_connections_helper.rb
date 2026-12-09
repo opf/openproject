@@ -36,16 +36,7 @@ module LlmConnectionsHelper
 
     [
       { name: "connection", path: llm_connection_path, label: t("admin.llm_connections.tabs.connection") },
-      { name: "models", path: llm_models_path, label: t("admin.llm_connections.tabs.models") },
-      llm_features_tab
-    ].compact
-  end
-
-  private
-
-  def llm_features_tab
-    return if OpenProject::Llm::Features.on_configuration_tab.empty?
-
-    { name: "features", path: llm_feature_bindings_path, label: t("admin.llm_connections.tabs.features") }
+      { name: "models", path: llm_models_path, label: t("admin.llm_connections.tabs.models") }
+    ]
   end
 end
