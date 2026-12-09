@@ -46,6 +46,18 @@ module OpenProject::Llm
            caption: :"menus.admin.llm_connection",
            parent: :ai,
            first: true
+
+      menu :admin_menu,
+           :semantic_search,
+           { controller: "/admin/semantic_searches", action: :show },
+           if: ->(_) {
+             User.current.admin? &&
+               OpenProject::FeatureDecisions.llm_connection_active? &&
+               OpenProject::FeatureDecisions.semantic_search_active?
+           },
+           caption: :"menus.admin.semantic_search",
+           parent: :ai,
+           after: :text_actions
     end
 
     class_inflection_override("ruby_llm_provider_headers" => "RubyLLMProviderHeaders")

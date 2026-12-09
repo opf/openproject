@@ -52,7 +52,7 @@ RSpec.describe "Semantic index administration",
   end
 
   it "fills in what the chosen model knows and keeps what was typed" do
-    visit llm_feature_bindings_path
+    visit semantic_search_path
     find_test_selector("llm-semantic-index--new-button").click
 
     within_test_selector("llm-semantic-index-dialog") do
@@ -82,7 +82,7 @@ RSpec.describe "Semantic index administration",
     create(:llm_capability_verdict, inference_provider: other_provider, model_id: "nomic-embed",
                                     capability: "custom_dimensions", state: "supported", source: "probe")
 
-    visit llm_feature_bindings_path
+    visit semantic_search_path
     find_test_selector("llm-semantic-index--new-button").click
 
     within_test_selector("llm-semantic-index-dialog") do

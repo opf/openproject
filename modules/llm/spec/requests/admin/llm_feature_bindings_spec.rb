@@ -119,13 +119,19 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
       let!(:provider) { create(:inference_provider, :with_models, base_url:) }
       let(:connection) { LlmConnection.current }
 
-      it "lists every registered feature" do
+      it "lists the chat features" do
         get llm_feature_bindings_path
 
         expect(response).to have_http_status(:ok)
         expect(response.body).to include("Feature configuration")
         expect(response.body).to include("Text assistant")
-        expect(response.body).to include("Semantic search")
+      end
+
+      it "leaves semantic search to its own page" do
+        get llm_feature_bindings_path
+
+        expect(page).to have_no_css("form[action='#{llm_feature_binding_path(:semantic_search)}']")
+        expect(page).to have_no_test_selector("llm-semantic-index--box")
       end
 
       it "links the text actions in the caption when they are active",
@@ -141,17 +147,6 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
 
         expect(page).to have_text("Runs the text actions users apply to work package descriptions")
         expect(page).to have_no_link("text actions")
-      end
-
-      # Semantic search is registered but not built, so it carries a flag of its
-      # own. Registration alone must not put it on the tab.
-      it "leaves out a feature whose own flag is off",
-         with_flag: { llm_connection: true, semantic_search: false } do
-        get llm_feature_bindings_path
-
-        expect(response).to have_http_status(:ok)
-        expect(response.body).to include("Text assistant")
-        expect(response.body).not_to include("Semantic search")
       end
 
       it "offers the tabs of the LLM settings page" do
@@ -179,27 +174,6 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
         get llm_feature_bindings_path
 
         expect(response.body).to include("Use the default (Qwen 3.6 @ #{provider.title})")
-      end
-
-      context "without pgvector" do
-        let(:warning) { "[data-test-selector='llm-feature-bindings--pgvector-unavailable']" }
-
-        before { allow(OpenProject::Llm::Pgvector).to receive(:available?).and_return(false) }
-
-        it "warns that semantic search is unavailable" do
-          get llm_feature_bindings_path
-
-          expect(page).to have_css(warning)
-          expect(page).to have_link(href: OpenProject::Llm::Pgvector::DOCS_URL)
-        end
-
-        it "does not warn when semantic search is switched off",
-           with_flag: { llm_connection: true, semantic_search: false } do
-          get llm_feature_bindings_path
-
-          expect(response.body).to include("Feature configuration")
-          expect(page).to have_no_css(warning)
-        end
       end
     end
   end

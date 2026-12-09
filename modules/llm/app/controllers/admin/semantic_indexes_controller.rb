@@ -32,7 +32,7 @@ module Admin
     include OpTurbo::ComponentStream
 
     layout "admin"
-    menu_item :llm_connection
+    menu_item :semantic_search
 
     before_action :require_feature
     before_action :require_admin
@@ -92,7 +92,7 @@ module Admin
         flash[:error] = result.errors.full_messages
       end
 
-      redirect_to llm_feature_bindings_path, status: :see_other
+      redirect_to semantic_search_path, status: :see_other
     end
 
     def toggle_automatic_indexing
@@ -107,7 +107,7 @@ module Admin
         flash[:error] = result.message
       end
 
-      redirect_to llm_feature_bindings_path, status: :see_other
+      redirect_to semantic_search_path, status: :see_other
     end
 
     def activation_dialog
@@ -127,7 +127,7 @@ module Admin
         flash[:error] = result.message
       end
 
-      redirect_to llm_feature_bindings_path, status: :see_other
+      redirect_to semantic_search_path, status: :see_other
     end
 
     def status
@@ -157,7 +157,7 @@ module Admin
     def respond_to_save(result, notice:)
       result.on_success do
         flash[:notice] = notice
-        redirect_to llm_feature_bindings_path, status: :see_other
+        redirect_to semantic_search_path, status: :see_other
       end
 
       result.on_failure do
