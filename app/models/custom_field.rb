@@ -227,8 +227,11 @@ class CustomField < ApplicationRecord
   def custom_field_hierarchy_items
     return [] if hierarchy_root.nil?
 
-    hierarchy_root.descendants_preordered.map do |item|
-      [item.ancestry_path(include_shorts_and_weights: true), item.id]
+    paths = {}
+    descendants = hierarchy_root.subtree_items.reject { it.id == hierarchy_root.id }
+    descendants.sort_by(&:position_cache).map do |item|
+      path = paths[item.id] = [paths[item.parent_id], item.label].compact.join(" / ")
+      [item.suffix.empty? ? path : "#{path} #{item.suffix}", item.id]
     end
   end
 

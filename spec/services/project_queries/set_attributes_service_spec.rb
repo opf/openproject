@@ -63,7 +63,7 @@ RSpec.describe ProjectQueries::SetAttributesService, type: :model do
               .and_return(visible_scope)
       allow(visible_scope)
         .to receive(:preload)
-              .with(:custom_options)
+              .with(hierarchy_root: :subtree_items)
               .and_return([cf])
     end
   end

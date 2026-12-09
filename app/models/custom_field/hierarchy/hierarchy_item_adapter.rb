@@ -34,6 +34,12 @@ class CustomField::Hierarchy::HierarchyItemAdapter
 
   def name = @item.label
 
+  def ==(other) = other.instance_of?(self.class) && other.id == id
+
+  alias eql? ==
+
+  def hash = [self.class, id].hash
+
   private
 
   attr_accessor :item

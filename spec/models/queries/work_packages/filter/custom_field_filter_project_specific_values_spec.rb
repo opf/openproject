@@ -118,104 +118,6 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter, "with project-s
     end
   end
 
-  context "for a list custom field" do
-    let(:custom_field) do
-      create(:list_wp_custom_field, :project_specific_allowlist, types: [type], possible_values: %w[A B C D E])
-    end
-    let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-    let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
-    let(:option_c) { custom_field.custom_options.find_by!(value: "C") }
-    let(:option_d) { custom_field.custom_options.find_by!(value: "D") }
-    let(:option_e) { custom_field.custom_options.find_by!(value: "E") }
-
-    before do
-      create(:project_specific_value_restriction, project:, custom_option: option_a)
-      create(:project_specific_value_restriction, project: other_project, custom_option: option_b)
-      create(:project_specific_value_restriction, project: subproject, custom_option: option_c)
-      create(:project_specific_value_restriction, project: hidden_subproject, custom_option: option_d)
-      create(:project_specific_value_restriction, project: unrelated_project, custom_option: option_e)
-    end
-
-    it "only allows the options visible in the project and its visible subprojects" do
-      expect(filter.allowed_values).to contain_exactly(["A", option_a.id.to_s], ["C", option_c.id.to_s])
-    end
-
-    it "only resolves the options visible in the project and its visible subprojects as value objects" do
-      filter.values = [option_a, option_b, option_c, option_d, option_e].map { |option| option.id.to_s }
-
-      expect(filter.value_objects).to contain_exactly(option_a, option_c)
-    end
-
-    context "in a project query without subprojects" do
-      let(:include_subprojects) { false }
-
-      it "only allows the options visible in the project" do
-        expect(filter.allowed_values).to contain_exactly(["A", option_a.id.to_s])
-      end
-    end
-
-    context "in a global query" do
-      let(:query_project) { nil }
-
-      it "allows the options visible in any project of the user" do
-        expect(filter.allowed_values)
-          .to contain_exactly(["A", option_a.id.to_s], ["B", option_b.id.to_s], ["C", option_c.id.to_s])
-      end
-    end
-
-    context "for an admin" do
-      current_user { create(:admin) }
-
-      it "only allows the options visible in the project and its subprojects" do
-        expect(filter.allowed_values)
-          .to contain_exactly(["A", option_a.id.to_s], ["C", option_c.id.to_s], ["D", option_d.id.to_s])
-      end
-
-      context "in a project query without subprojects" do
-        let(:include_subprojects) { false }
-
-        it "only allows the options visible in the project" do
-          expect(filter.allowed_values).to contain_exactly(["A", option_a.id.to_s])
-        end
-      end
-
-      context "in a global query" do
-        let(:query_project) { nil }
-
-        it "allows all options" do
-          expect(filter.allowed_values).to contain_exactly(["A", option_a.id.to_s],
-                                                           ["B", option_b.id.to_s],
-                                                           ["C", option_c.id.to_s],
-                                                           ["D", option_d.id.to_s],
-                                                           ["E", option_e.id.to_s])
-        end
-      end
-    end
-  end
-
-  context "for a list custom field with options added by projects" do
-    let(:custom_field) { create(:list_wp_custom_field, types: [type], possible_values: %w[A]) }
-    let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-    let!(:own_option) { create(:custom_option, custom_field:, value: "Own", project:) }
-    let!(:subproject_option) { create(:custom_option, custom_field:, value: "Sub", project: subproject) }
-    let!(:foreign_option) { create(:custom_option, custom_field:, value: "Foreign", project: other_project) }
-
-    it "allows the global options and the options of the project and its visible subprojects, named by project" do
-      expect(filter.allowed_values)
-        .to contain_exactly(["A", option_a.id.to_s],
-                            ["Own (#{project.name})", own_option.id.to_s],
-                            ["Sub (#{subproject.name})", subproject_option.id.to_s])
-    end
-
-    context "in a project query without subprojects" do
-      let(:include_subprojects) { false }
-
-      it "does not name the project of the options" do
-        expect(filter.allowed_values).to contain_exactly(["A", option_a.id.to_s], ["Own", own_option.id.to_s])
-      end
-    end
-  end
-
   context "for a hierarchy custom field with items added by projects", with_ee: [:custom_field_hierarchies] do
     let(:custom_field) { create(:hierarchy_wp_custom_field, types: [type]) }
     let!(:acme) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Acme") }
@@ -240,7 +142,7 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter, "with project-s
     end
   end
 
-  context "for a hierarchy custom field", with_ee: [:custom_field_hierarchies] do
+  context "for a list custom field" do
     it_behaves_like "filtering by visible hierarchical items", :hierarchy_wp_custom_field
   end
 

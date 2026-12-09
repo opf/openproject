@@ -60,4 +60,36 @@ RSpec.describe CostQuery::CustomFieldMixin, :reporting_query_helper do
       expect(sql).to include("CAST(value AS varchar)")
     end
   end
+
+  describe "#list_join_table" do
+    let(:type) { create(:type) }
+    let!(:project) { create(:project, types: [type]) }
+    let!(:custom_field) { create(:hierarchy_wp_custom_field, types: [type]) }
+    let!(:germany) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Germany") }
+    let!(:berlin) { create(:hierarchy_item, parent: germany, label: "Berlin") }
+    let!(:other_berlin) do
+      create(:hierarchy_item, parent: create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "USA"), label: "Berlin")
+    end
+
+    before do
+      [berlin, berlin, other_berlin].each do |item|
+        work_package = create(:work_package, project:, type:, custom_values: { custom_field.id => item.id.to_s })
+        create(:cost_entry, entity: work_package, project:, user:)
+      end
+
+      CostQuery::Cache.reset!
+      CostQuery::Filter::CustomFieldEntries.all
+    end
+
+    after do
+      CostQuery::Cache.reset!
+      CostQuery::Filter::CustomFieldEntries.reset!
+    end
+
+    it "filters by the path of the item" do
+      query.filter custom_field.column_name, operator: "=", value: "Germany / Berlin"
+
+      expect(query.result.count).to eq(2)
+    end
+  end
 end

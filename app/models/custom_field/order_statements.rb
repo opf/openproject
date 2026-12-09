@@ -33,10 +33,9 @@ module CustomField::OrderStatements
     "int" => :join_for_order_by_int_sql,
     "float" => :join_for_order_by_float_sql,
     "calculated_value" => :join_for_order_by_calculated_value_sql,
-    "list" => :join_for_order_by_list_sql,
     "user" => :join_for_order_by_user_sql,
     "version" => :join_for_order_by_version_sql,
-    %w[hierarchy weighted_item_list] => :join_for_order_by_hierarchy_sql
+    %w[list weighted_item_list] => :join_for_order_by_hierarchy_sql
   ).freeze
 
   # Sorts values that are not usable in the work package's project after all others. As positions are
@@ -74,7 +73,7 @@ module CustomField::OrderStatements
   # Returns the expression to use in SELECT clause if it differs from one used
   # to group by
   def group_by_select_statement
-    return unless %w[list hierarchy weighted_item_list].include?(field_format)
+    return unless hierarchical_list?
 
     # MIN needed to not add this column to group by, ANY_VALUE can be used when
     # minimum required PostgreSQL becomes 16
@@ -91,7 +90,7 @@ module CustomField::OrderStatements
 
   private
 
-  def can_be_used_for_grouping? = field_format.in?(%w[list date bool int float string link hierarchy])
+  def can_be_used_for_grouping? = field_format.in?(%w[list date bool int float string link])
 
   # Template for all the join statements.
   #
@@ -148,18 +147,6 @@ module CustomField::OrderStatements
 
   def join_for_order_by_calculated_value_sql
     join_for_order_sql(value: "CASE cv.value WHEN 't' THEN 1 WHEN 'f' THEN 0 ELSE cv.value::double precision END")
-  end
-
-  def join_for_order_by_list_sql
-    position = disclosed_sql("co.position", UNAVAILABLE_VALUE_POSITION)
-    value_id = disclosed_sql("cv.value", "'#{CustomField::UnavailableValue::GROUP_KEY}'")
-
-    join_for_order_sql(
-      value: multi_value? ? "ARRAY_AGG(#{position} ORDER BY #{position})" : position,
-      add_select: "#{multi_value? ? "ARRAY_TO_STRING(ARRAY_AGG(#{value_id} ORDER BY #{position}), '.')" : value_id} ids",
-      join: "INNER JOIN #{CustomOption.quoted_table_name} co ON co.id = cv.value::bigint",
-      multi_value:
-    )
   end
 
   def join_for_order_by_user_sql

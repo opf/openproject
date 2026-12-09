@@ -35,6 +35,9 @@ class CustomField::Hierarchy::Item < ApplicationRecord
   has_closure_tree order: "sort_order", numeric_order: true, dont_order_roots: true, dependent: :destroy
   counter_culture :parent, column_name: :children_count
 
+  # closure_tree orders self_and_descendants by the hierarchy table, which breaks preloading it.
+  has_many :subtree_items, through: :descendant_hierarchies, source: :descendant
+
   normalizes :short, with: ->(short) { short.presence }
 
   validates :weight, numericality: true, allow_nil: true

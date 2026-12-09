@@ -84,7 +84,7 @@ class Queries::CostReports::Filters::CustomFieldFilter < Queries::CostReports::F
     end
   end
 
-  # The engine filters list custom fields on the option's value rather than its
+  # The engine filters list custom fields on the item's path rather than its
   # id, because the same expression also aggregates the group.
   def allowed_values
     case custom_field&.field_format
