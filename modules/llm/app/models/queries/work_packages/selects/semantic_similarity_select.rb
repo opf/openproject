@@ -27,8 +27,8 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-# Orders the work packages matched by the semantic search filter from most to least similar.
-# Sort it "asc": the value is the vector distance to the search query.
+# Orders the work packages matched by the semantic typeahead filter from most to least similar.
+# Sort it "asc": the value is the rank among the semantic matches, 1 being the most similar.
 class Queries::WorkPackages::Selects::SemanticSimilaritySelect < Queries::WorkPackages::Selects::WorkPackageSelect
   # Constant fallback (always evaluates to 0, i.e. "no boost"). Deliberately a CASE
   # expression, not a bare integer literal — Postgres treats a bare integer in ORDER BY
@@ -43,13 +43,12 @@ class Queries::WorkPackages::Selects::SemanticSimilaritySelect < Queries::WorkPa
   end
 
   def self.similarity_order_sql(query)
-    filter = query&.filters&.find { |f| f.field.to_s == "semantic_search" }
+    filter = query&.filters&.find { |f| f.field.to_s == "semantic_typeahead" }
     return NO_SIMILARITY_SQL unless filter
 
-    semantic_index = Llm::WorkPackages::SemanticSearch.active_semantic_index
-    vector = Llm::WorkPackages::SemanticSearch.query_vector(filter.values.first)
-    return NO_SIMILARITY_SQL if vector.nil? || semantic_index.nil?
+    ids = filter.semantic_work_package_ids
+    return NO_SIMILARITY_SQL if ids.empty?
 
-    WorkPackageEmbedding.distance_to_work_package_sql(vector, slot: semantic_index.slot)
+    WorkPackage.sanitize_sql_array(["array_position(ARRAY[?]::bigint[], #{WorkPackage.table_name}.id::bigint)", ids])
   end
 end

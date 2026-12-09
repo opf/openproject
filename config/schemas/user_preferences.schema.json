@@ -44,6 +44,10 @@
                 "require_double_click_for_inline_edit": {
                     "type": "boolean"
                 },
+                "search_mode": {
+                    "type": "string",
+                    "enum": ["hybrid", "keyword"]
+                },
                 "warn_on_leaving_unsaved": {
                     "type": "boolean"
                 },
