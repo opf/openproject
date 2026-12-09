@@ -117,7 +117,7 @@ module McpTools
         ->(error) { { error: } }
       )
 
-      format_response(response)
+      format_response(response, error: result.failure?)
     end
 
     private
@@ -128,11 +128,11 @@ module McpTools
       raise SubclassResponsibilityError, "#{self.class} needs to implement #call method"
     end
 
-    def format_response(response)
+    def format_response(response, error: false)
       response = self.class.output_filters.each_with_object(response.as_json) { |f, r| f.filter(r) }
       plain = render_plain_content? ? format_content(response) : []
       structured_content = render_structured_content? ? format_structured_content(response) : nil
-      MCP::Tool::Response.new(plain, **{ structured_content: }.compact)
+      MCP::Tool::Response.new(plain, error:, **{ structured_content: }.compact)
     end
 
     def format_content(response)
