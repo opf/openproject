@@ -86,6 +86,20 @@ RSpec.describe "Admin repository providers", :js do
     expect(page).to have_current_path(edit_admin_settings_repository_provider_path(provider))
   end
 
+  it "asks for the API token after the webhook when deploy targets are enabled", with_flag: { deploy_targets: true } do
+    provider = create(:repository_github_provider, name: "Our GitHub", webhook_user_id: webhook_user.id)
+    visit new_admin_settings_repository_provider_path(continue_wizard: provider.id)
+
+    expect(page).to have_field("webhook_secret", readonly: true)
+    click_on I18n.t(:button_continue)
+
+    fill_in "API token", with: "ghp_token"
+    click_on I18n.t(:button_finish_setup)
+
+    expect(page).to have_current_path(edit_admin_settings_repository_provider_path(provider))
+    expect(provider.reload.api_token).to eq("ghp_token")
+  end
+
   context "with an existing provider" do
     let!(:provider) do
       create(:repository_provider, name: "Our GitLab", webhook_user_id: webhook_user.id, webhook_secret: "old-secret")

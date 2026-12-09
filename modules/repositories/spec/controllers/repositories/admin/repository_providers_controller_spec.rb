@@ -206,6 +206,45 @@ RSpec.describe Repositories::Admin::RepositoryProvidersController do
     end
   end
 
+  describe "API token", with_flag: { deploy_targets: true } do
+    let(:provider) { create(:repository_github_provider, api_token: "ghp_old") }
+
+    def update_token(value)
+      patch :update, params: { id: provider.id, step: "api_token", repositories_github_provider: { api_token: value } }
+    end
+
+    it "does not reveal the token in the form" do
+      get :edit_step, params: { id: provider.id, step: "api_token" }, format: :turbo_stream
+
+      expect(response).to be_successful
+      expect(response.body).to include("repository_provider_api_token_section")
+      expect(response.body).not_to include("ghp_old")
+    end
+
+    it "replaces the token" do
+      update_token("ghp_new")
+      expect(provider.reload.api_token).to eq("ghp_new")
+    end
+
+    it "keeps the token when the placeholder is submitted unchanged" do
+      update_token(Settings::Definition::SECRET_PLACEHOLDER)
+      expect(provider.reload.api_token).to eq("ghp_old")
+    end
+
+    it "removes the token when submitted empty, keeping it configured" do
+      update_token("")
+      expect(provider.reload.api_token).to be_blank
+      expect(provider).to be_api_token_configured
+    end
+
+    context "with deploy targets disabled", with_flag: { deploy_targets: false } do
+      it "does not offer the step" do
+        get :edit_step, params: { id: provider.id, step: "api_token" }, format: :turbo_stream
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+  end
+
   describe "GET #confirm_regenerate_webhook_secret" do
     let(:provider) { create(:repository_provider, webhook_secret: "old-secret") }
 

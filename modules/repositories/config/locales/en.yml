@@ -2,7 +2,13 @@
 en:
   activerecord:
     attributes:
+      repositories/deploy_target:
+        api_key: API key
+        name: Name
+        repository: Repository
+        url: URL
       repositories/github_provider:
+        api_token: API token
         url: GitHub URL
       repositories/gitlab_provider:
         url: GitLab URL
@@ -30,6 +36,29 @@ en:
     admin:
       buttons:
         save_and_continue: Save and continue
+      deploy_targets:
+        add: Add deploy target
+        api_key_caption: >-
+          An API key of a user on the target who is allowed to read the running OpenProject core version and build
+          SHA.
+        create_dialog_component:
+          title: Add deploy target
+        destroy_confirmation_dialog_component:
+          description: >-
+            Merge requests are no longer checked against this deploy target. The deployments detected so far are
+            deleted as well.
+          heading: Delete the deploy target %{name}?
+          title: Delete deploy target
+        repository_caption: The repository whose merged merge requests are checked against the deploy target.
+        row_component:
+          never_deployed: None yet
+        tab: Deploy targets
+        table_component:
+          blank_description: >-
+            Add an OpenProject instance to comment on work packages once their merge requests are deployed to it.
+          blank_title: No deploy targets yet
+          last_deployed_at: Last deployment detected
+        url_caption: The URL of the OpenProject instance that the repository is deployed to.
       destroy_confirmation_dialog_component:
         delete_result:
           branches_and_commits: All branches and commits received from this provider and their links to work packages.
@@ -59,9 +88,22 @@ en:
         heading: Regenerate the webhook secret?
         title: Regenerate webhook secret
       sections:
+        api: API access
         general_information: General information
         webhook: Webhook
       steps:
+        api_token:
+          caption: Leave empty to send requests without authentication.
+          description_no_token: >-
+            Requests to the API of the provider are sent without authentication, so private repositories
+            cannot be accessed.
+          description_pending: No API token has been chosen yet.
+          description_token: An API token is configured.
+          edit: Edit API token
+          form_description: >-
+            The token authenticates requests to the API of the provider, for example to check whether a merge
+            request was deployed. It needs read access to the contents of the repositories.
+          title: API token
         general_information:
           edit: Edit provider configuration
           name_caption: Give the provider a name so that users can tell multiple providers apart.
@@ -101,6 +143,8 @@ en:
       copy_sha: Copy SHA to clipboard
       created_by: Created by %{name}.
       empty_message: <empty commit message>
+    deploy_targets:
+      deployed_comment: "[%{repository}#%{merge_request}](%{merge_request_url}) deployed to [%{deploy_target}](%{deploy_target_url})"
     git_snippets_dialog_component:
       branch_name: Branch name
       commit_message: Commit message

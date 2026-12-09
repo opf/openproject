@@ -57,6 +57,44 @@ RSpec.describe Repositories::Providers::SetupWizard do
     end
   end
 
+  describe "API token step" do
+    let(:provider) { create(:repository_github_provider, webhook_user_id: nil, webhook_secret: "secret") }
+
+    context "with deploy targets enabled", with_flag: { deploy_targets: true } do
+      it "is offered for GitHub providers" do
+        expect(wizard.steps).to include(:api_token)
+      end
+
+      it "asks for the token" do
+        expect(wizard.prepare_next_step).to eq(:api_token)
+      end
+
+      context "when the token was left blank" do
+        let(:provider) do
+          create(:repository_github_provider, webhook_user_id: nil, webhook_secret: "secret", api_token: nil)
+        end
+
+        it "has no next step" do
+          expect(wizard.prepare_next_step).to be_nil
+        end
+      end
+
+      context "with a GitLab provider" do
+        let(:provider) { create(:repository_provider) }
+
+        it "is not offered" do
+          expect(wizard.steps).not_to include(:api_token)
+        end
+      end
+    end
+
+    context "with deploy targets disabled", with_flag: { deploy_targets: false } do
+      it "is not offered" do
+        expect(wizard.steps).not_to include(:api_token)
+      end
+    end
+  end
+
   context "with a completely configured provider" do
     let(:provider) { create(:repository_provider, webhook_user_id: nil, webhook_secret: "secret") }
 

@@ -35,14 +35,6 @@ RSpec.describe "Admin GitHub Integration settings", :js do
 
   current_user { create(:admin) }
 
-  describe "deploy targets page" do
-    it "renders the page" do
-      visit deploy_targets_path
-
-      expect(page).to have_text("GitHub Integration")
-    end
-  end
-
   describe "settings page" do
     shared_let(:github_actor) { create(:user, firstname: "GitHub", lastname: "Actor") }
 

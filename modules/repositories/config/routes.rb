@@ -38,6 +38,12 @@ Rails.application.routes.draw do
           get :edit_step
           post :regenerate_webhook_secret
         end
+
+        resources :deploy_targets, controller: "/repositories/admin/deploy_targets", only: %i[index new create destroy] do
+          member do
+            get :confirm_destroy
+          end
+        end
       end
       resource :gitlab_integration, controller: "/repositories/admin/gitlab_integration", only: :show
     end

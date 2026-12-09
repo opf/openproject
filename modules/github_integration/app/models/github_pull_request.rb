@@ -32,14 +32,12 @@ class GithubPullRequest < ApplicationRecord
 
   has_and_belongs_to_many :work_packages
   has_many :github_check_runs, dependent: :destroy
-  has_many :deploy_status_checks, dependent: :destroy
   belongs_to :github_user, optional: true
   belongs_to :merged_by, optional: true, class_name: "GithubUser"
 
   enum :state, {
     open: "open",
-    closed: "closed",
-    deployed: "deployed"
+    closed: "closed"
   }
 
   validates :github_html_url,

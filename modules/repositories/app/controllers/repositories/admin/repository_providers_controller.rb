@@ -155,6 +155,7 @@ module Repositories
 
         # Inputs that submit nothing when empty (e.g. autocompleters) still have to clear their attribute, hence we default to nil
         attributes.index_with(nil).merge(submitted.to_h.symbolize_keys)
+                  .reject { |_, value| value == Settings::Definition::SECRET_PLACEHOLDER }
       end
 
       def render_step_form
