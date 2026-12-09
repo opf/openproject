@@ -79,7 +79,10 @@ module Settings
 
       return if required_by.empty?
 
-      I18n.t("settings.projects.module_required_by",
+      key = Setting.default_projects_modules.include?(name.to_s) ? :module_required_by : :module_required_by_unchecked
+
+      I18n.t(key,
+             scope: "settings.projects",
              count: required_by.size,
              modules: required_by.map { helpers.project_module_label(it) }.to_sentence)
     end

@@ -7306,6 +7306,9 @@ en:
       module_required_by:
         one: "The module is active. It cannot be disabled because %{modules} requires it."
         other: "The module is active. It cannot be disabled because %{modules} require it."
+      module_required_by_unchecked:
+        one: "%{modules} requires this module. It will be enabled when saving."
+        other: "%{modules} require this module. It will be enabled when saving."
       section_new_projects: "Settings for new projects"
       section_project_overview: "Settings for project lists"
     session: "Session"
