@@ -27,6 +27,11 @@ See COPYRIGHT and LICENSE files for more details.
 ++#%>
 
 <%= component_wrapper(data: wrapper_data) do %>
+  <% if dangling? %>
+    <%= render(Primer::Alpha::Banner.new(scheme: :warning, mb: 3, icon: :alert)) do %>
+      <%= t("admin.llm_feature_bindings.dangling", model: binding.resolved_model.external_id) %>
+    <% end %>
+  <% end %>
   <%= settings_primer_form_with(model: form_model, url: form_url, method: :patch, scope: :llm_feature_binding, data: { refresh_on_form_changes_target: "form" }) do |f| %>
     <%= render(
           LlmConnections::FeatureBindingForm.new(
@@ -35,11 +40,13 @@ See COPYRIGHT and LICENSE files for more details.
             options: model_options,
             inherit_label:,
             feature_key: feature.key,
-            models_left_out: models_left_out?,
             thinking_options:,
             temperature_options:,
             settings_errors:,
-            submitted_settings:
+            submitted_settings:,
+            model_caption: feature.caption,
+            model_required: true,
+            input_width: :xlarge
           )
         ) %>
   <% end %>
