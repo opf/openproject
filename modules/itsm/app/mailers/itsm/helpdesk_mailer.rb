@@ -55,11 +55,12 @@ module ITSM
       ids = @journal.notes.to_s.scan(Attachments::ClaimableIdsFromText::REFERENCE_REGEX).flatten.map(&:to_i)
 
       @work_package.attachments.where(id: ids).find_each do |attachment|
-        next unless sendable?(attachment)
+        file = sendable?(attachment) && attachment.diskfile
+        next unless file
 
         attachments[attachment.filename] = {
           mime_type: attachment.content_type,
-          content: File.binread(attachment.local_path)
+          content: File.binread(file.path)
         }
       end
     end

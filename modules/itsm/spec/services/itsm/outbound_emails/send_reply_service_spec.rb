@@ -110,12 +110,12 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
     end
   end
 
-  context "when only queuing the reply" do
-    subject(:result) { described_class.new.call(journal:, queue_only: true) }
+  context "when the work package no longer has an email thread" do
+    before { ITSM::EmailThread.delete_all }
 
-    it "stores the reply as queued without sending it" do
-      expect(result).to be_success
-      expect(sent_message).to have_attributes(journal:, direction: "outbound", status: "queued")
+    it "sends nothing and says why" do
+      expect(result).to be_failure
+      expect(result.errors.symbols_for(:base)).to eq([:not_available])
       expect(ActionMailer::Base.deliveries).to be_empty
     end
   end
