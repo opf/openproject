@@ -31,10 +31,21 @@ module Admin::Settings
   class NewProjectSettingsController < ::Admin::SettingsController
     menu_item :new_project_settings
 
+    # POST although nothing changes: the edited form arrives as the body, as for every other
+    # live preview built on refresh-on-form-changes.
+    def form
+      render turbo_stream: turbo_stream.replace(
+        "new-project-settings-form",
+        partial: "admin/settings/new_project_settings/settings",
+        locals: { submitted: params.fetch(:settings, {}) },
+        method: :morph
+      )
+    end
+
     private
 
-    # Locked check boxes are not submitted, so the dependencies of the selected modules are
-    # added back here rather than rejecting the save.
+    # A form submitted before its locks were refreshed can lack the dependencies of the
+    # selected modules, so they are added here rather than rejecting the save.
     def settings_params
       super.tap do |settings|
         modules = settings[:default_projects_modules]
