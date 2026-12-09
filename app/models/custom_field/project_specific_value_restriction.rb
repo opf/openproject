@@ -31,7 +31,6 @@
 class CustomField::ProjectSpecificValueRestriction < ApplicationRecord
   belongs_to :project
   belongs_to :custom_field
-  belongs_to :custom_option
   belongs_to :hierarchy_item, class_name: "CustomField::Hierarchy::Item"
 
   enum :restriction, { allow: "allow", block: "block" }, prefix: true, validate: true

@@ -38,14 +38,19 @@ RSpec.describe MigrateListCustomOptionsToHierarchyItems, type: :model do
       ActiveRecord::Migration.remove_index :hierarchical_items, :legacy_option_id
       ActiveRecord::Migration.remove_column :hierarchical_items, :legacy_option_id
       ActiveRecord::Migration.remove_column :hierarchical_items, :default_value
+      ActiveRecord::Migration.add_reference :custom_field_project_specific_value_restrictions, :custom_option
+      ActiveRecord::Migration.change_column_null :custom_field_project_specific_value_restrictions,
+                                                 :hierarchy_item_id, true
     end
     CustomField::Hierarchy::Item.reset_column_information
+    CustomField::ProjectSpecificValueRestriction.reset_column_information
 
     stub_const("MigrationCustomOption", Class.new(ApplicationRecord) { self.table_name = "custom_options" })
   end
 
   after do
     CustomField::Hierarchy::Item.reset_column_information
+    CustomField::ProjectSpecificValueRestriction.reset_column_information
   end
 
   let(:project) { create(:project) }

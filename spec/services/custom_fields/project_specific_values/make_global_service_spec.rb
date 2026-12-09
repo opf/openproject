@@ -45,7 +45,7 @@ RSpec.describe CustomFields::ProjectSpecificValues::MakeGlobalService,
     let(:custom_field) do
       create(:list_wp_custom_field, *traits, possible_values: %w[A], allow_additional_project_values: true)
     end
-    let(:value) { custom_field.custom_options.create!(value: "Own", project:) }
+    let(:value) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:) }
 
     it "makes the value available to all projects" do
       expect(service_call).to be_success
@@ -56,7 +56,7 @@ RSpec.describe CustomFields::ProjectSpecificValues::MakeGlobalService,
 
     context "when another project added a value with the same name" do
       before do
-        custom_field.custom_options.create!(value: "own", project: other_project)
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "own", project: other_project)
       end
 
       it "keeps the value in the project" do
@@ -68,7 +68,7 @@ RSpec.describe CustomFields::ProjectSpecificValues::MakeGlobalService,
     end
 
     context "when the value belongs to another project" do
-      let(:value) { custom_field.custom_options.create!(value: "Foreign", project: other_project) }
+      let(:value) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Foreign", project: other_project) }
 
       it "fails" do
         expect(service_call).to be_failure
