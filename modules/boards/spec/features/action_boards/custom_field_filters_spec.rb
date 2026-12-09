@@ -143,7 +143,7 @@ RSpec.describe "Custom field filter in boards",
 
     # Expect custom field to be unchanged
     work_package.reload
-    cv = work_package.custom_value_for(custom_field).map(&:typed_value)
+    cv = work_package.custom_value_for(custom_field).map { it.typed_value.label }
     expect(cv).to eq ["B"]
   end
 end

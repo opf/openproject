@@ -103,7 +103,7 @@ RSpec.describe "Work package create uses attributes from filters", :js do
       )
       wp = WorkPackage.last
       expect(wp.subject).to eq "Foobar!"
-      expect(wp.send(custom_field.attribute_getter)).to eq %w(A)
+      expect(wp.send(custom_field.attribute_getter).map(&:label)).to eq %w(A)
       expect(wp.type_id).to eq type_task.id
     end
   end
