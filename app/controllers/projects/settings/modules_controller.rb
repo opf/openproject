@@ -40,14 +40,15 @@ class Projects::Settings::ModulesController < Projects::SettingsController
     if call.success?
       render_flash_message_via_turbo_stream(message: dependencies_enabled_message, scheme: :warning)
     else
+      @project.reload
       render_error_flash_message_via_turbo_stream(message: call.errors.full_messages.to_sentence)
     end
 
     update_via_turbo_stream(component: Projects::Settings::Modules::IndexComponent.new(project: @project),
-                            status: call,
                             method: :morph)
 
-    respond_with_turbo_streams
+    # The toggle switch discards the streams of any response that is not successful.
+    respond_with_turbo_streams(status: :ok)
   end
 
   private
