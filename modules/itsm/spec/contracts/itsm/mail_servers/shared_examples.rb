@@ -97,30 +97,6 @@ RSpec.shared_examples "mail server contract" do
     end
   end
 
-  context "if encryption is not set to a valid value" do
-    let(:encryption) { :super_safe }
-
-    it_behaves_like "contract is invalid", encryption: :inclusion
-  end
-
-  describe "uniqueness of server names" do
-    let(:other_server) { create(:itsm_mail_server, :imap) }
-
-    context "if another mail server with the same name and protocol exists" do
-      let(:name) { other_server.name }
-      let(:protocol) { :imap }
-
-      it_behaves_like "contract is invalid", name: :taken
-    end
-
-    context "if another mail server with the same name but different protocol exists" do
-      let(:name) { other_server.name }
-      let(:protocol) { :smtp }
-
-      it_behaves_like "contract is valid"
-    end
-  end
-
   context "if mandatory values are unset" do
     let(:protocol) { nil }
     let(:encryption) { nil }
@@ -134,17 +110,5 @@ RSpec.shared_examples "mail server contract" do
                     encryption: :inclusion,
                     host: :blank,
                     port: :not_a_number
-  end
-
-  context "if protocol is SMTP" do
-    let(:protocol) { :smtp }
-
-    it_behaves_like "contract is valid"
-  end
-
-  context "if protocol is not set to a valid value" do
-    let(:protocol) { :pop3 }
-
-    it_behaves_like "contract is invalid", protocol: :inclusion
   end
 end

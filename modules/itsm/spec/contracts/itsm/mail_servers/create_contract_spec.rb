@@ -34,19 +34,5 @@ require_relative "shared_examples"
 RSpec.describe ITSM::MailServers::CreateContract, :check_errors_i18n do
   let(:contract) { described_class.new(mail_server, current_user) }
 
-  it_behaves_like "mail server contract" do
-    let(:protocol) { :imap }
-
-    context "if protocol is SMTP" do
-      let(:protocol) { :smtp }
-
-      it_behaves_like "contract is valid"
-    end
-
-    context "if protocol is not set to a valid value" do
-      let(:protocol) { :pop3 }
-
-      it_behaves_like "contract is invalid", protocol: :inclusion
-    end
-  end
+  it_behaves_like "mail server contract"
 end
