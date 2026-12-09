@@ -104,9 +104,17 @@ module MeetingAgendaItems
 
     # A concurrent move may have deleted a default section or moved the item
     # between validation and the lock.
+    # Moving the last item out of a default section destroys it, which shifts the
+    # positions of its meeting's other sections, so those are locked up front too.
     def lock_sections
       ids = [@old_section.id, target_section.id].uniq
-      MeetingSection.where(id: ids).reorder(:id).lock.load.size == ids.size
+      locked_ids = MeetingSection
+        .where(id: ids)
+        .or(MeetingSection.where(meeting_id: @old_section.meeting_id, backlog: false))
+        .reorder(:id)
+        .lock
+        .ids
+      ids.all? { |id| locked_ids.include?(id) }
     end
 
     def item_still_in_old_section?
