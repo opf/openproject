@@ -44,14 +44,16 @@ module Llm
       # Updates that leave the embedded text unchanged only advance
       # work_package_updated_at, so they do not cost a new embedding.
       def skip_unchanged_text!
+        table = embeddings.table_name
+
         WorkPackageEmbedding.connection.update(WorkPackageEmbedding.sanitize_sql_array([<<~SQL.squish, semantic_index.id]))
-          UPDATE work_package_embeddings
+          UPDATE #{table}
           SET work_package_updated_at = work_packages.updated_at
           FROM work_packages
-          WHERE work_package_embeddings.work_package_id = work_packages.id
-            AND work_package_embeddings.semantic_index_id = ?
-            AND work_packages.updated_at > work_package_embeddings.work_package_updated_at
-            AND work_package_embeddings.embedded_text_digest = #{EmbeddableText::DIGEST_SQL}
+          WHERE #{table}.work_package_id = work_packages.id
+            AND #{table}.semantic_index_id = ?
+            AND work_packages.updated_at > #{table}.work_package_updated_at
+            AND #{table}.embedded_text_digest = #{EmbeddableText::DIGEST_SQL}
         SQL
       end
 
@@ -59,7 +61,7 @@ module Llm
 
       attr_reader :semantic_index
 
-      def embeddings = WorkPackageEmbedding.where(semantic_index:)
+      def embeddings = WorkPackageEmbedding.for_semantic_index(semantic_index)
 
       def up_to_date_embedding
         embeddings
@@ -67,7 +69,7 @@ module Llm
           .where(embeddings_table[:work_package_updated_at].gteq(work_packages_table[:updated_at]))
       end
 
-      def embeddings_table = WorkPackageEmbedding.arel_table
+      def embeddings_table = embeddings.arel_table
 
       def work_packages_table = WorkPackage.arel_table
     end

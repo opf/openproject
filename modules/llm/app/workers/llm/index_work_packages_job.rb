@@ -35,17 +35,28 @@ module Llm
 
     good_job_control_concurrency_with(
       total_limit: 1,
-      key: -> { self.class.concurrency_key(arguments.first || SemanticIndex.active_id) }
+      key: -> { self.class.concurrency_key(arguments.first) }
     )
 
-    def self.concurrency_key(semantic_index_id) = "llm-index-work-packages-#{semantic_index_id}"
+    def self.concurrency_key(semantic_index_id = nil) = "llm-index-work-packages-#{semantic_index_id || 'automatic'}"
 
-    # without an id it syncs the active semantic index, as run by cron
+    # without an id it syncs every semantic index with automatic updates enabled, as run by cron
     def perform(semantic_index_id = nil)
       return unless OpenProject::Llm::Features[:semantic_search].available?
 
-      semantic_index = find_semantic_index(semantic_index_id)
-      return if semantic_index.blank? || semantic_index.indexing_batch_running?
+      semantic_indexes(semantic_index_id).find_each { |semantic_index| sync(semantic_index) }
+    end
+
+    private
+
+    def semantic_indexes(semantic_index_id)
+      return SemanticIndex.where(id: semantic_index_id) if semantic_index_id
+
+      SemanticIndex.with_automatic_updates
+    end
+
+    def sync(semantic_index)
+      return if semantic_index.indexing_batch_running?
       return if update_prerequisite_error(semantic_index)
 
       candidates = Llm::WorkPackages::IndexCandidates.new(semantic_index)
@@ -54,10 +65,6 @@ module Llm
 
       enqueue_embed_jobs(semantic_index, candidates.work_packages)
     end
-
-    private
-
-    def find_semantic_index(id) = id ? SemanticIndex.find_by(id:) : SemanticIndex.active
 
     def update_prerequisite_error(semantic_index)
       error_message = semantic_index.prerequisite_error

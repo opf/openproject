@@ -191,7 +191,7 @@ module OpenProject::Llm
           class: ::Llm::PruneHealthReportsJob.name
         },
         "Llm::IndexWorkPackagesJob": {
-          cron: "*/5 * * * *", # syncs the active semantic index, runs every five minutes
+          cron: "*/5 * * * *", # syncs the semantic indexes with automatic updates enabled, every five minutes
           class: ::Llm::IndexWorkPackagesJob.name
         }
       }

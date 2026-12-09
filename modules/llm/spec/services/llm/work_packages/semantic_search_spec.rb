@@ -63,7 +63,7 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
 
     it "is false while the active semantic index has no embeddings yet" do
       semantic_index = activate_semantic_index
-      WorkPackageEmbedding.where(semantic_index:).delete_all
+      WorkPackageEmbedding.for_semantic_index(semantic_index).delete_all
 
       expect(described_class).not_to be_available
     end
@@ -115,7 +115,7 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
 
     it "returns nothing while the active semantic index has no embeddings yet" do
       semantic_index = activate_semantic_index
-      WorkPackageEmbedding.where(semantic_index:).delete_all
+      WorkPackageEmbedding.for_semantic_index(semantic_index).delete_all
 
       expect(described_class.query_vector("some query")).to be_nil
       expect(session_double).not_to have_received(:embed)

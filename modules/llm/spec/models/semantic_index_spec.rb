@@ -91,6 +91,15 @@ RSpec.describe SemanticIndex do
     expect(semantic_index.errors.details[:title]).to include(error: :blank)
   end
 
+  describe ".with_automatic_updates" do
+    it "includes only the semantic indexes with automatic updates enabled" do
+      enabled = create(:semantic_index)
+      create(:semantic_index, automatic_updates: false)
+
+      expect(described_class.with_automatic_updates).to contain_exactly(enabled)
+    end
+  end
+
   %i[embedding_vector_dimensions context_token_length batch_size].each do |attribute|
     it "requires a positive integer #{attribute}" do
       semantic_index.public_send(:"#{attribute}=", 0)
@@ -106,6 +115,39 @@ RSpec.describe SemanticIndex do
     expect(semantic_index).not_to be_valid
     expect(semantic_index.errors.details[:embedding_vector_dimensions])
       .to include(a_hash_including(error: :less_than_or_equal_to, value: WorkPackageEmbedding::DIMENSIONS + 1))
+  end
+
+  describe "slots" do
+    it "takes the lowest free slot" do
+      first = create(:semantic_index)
+      create(:semantic_index)
+      first.destroy!
+
+      expect(described_class.free_slot).to eq(1)
+    end
+
+    it "is limited to five" do
+      create_list(:semantic_index, 5)
+
+      expect(described_class).to be_limit_reached
+      expect(semantic_index).not_to be_valid
+      expect(semantic_index.errors.details[:base]).to include(error: :limit_reached, count: 5)
+    end
+
+    it "rejects a slot that is taken" do
+      create(:semantic_index, slot: 2)
+      semantic_index.slot = 2
+
+      expect(semantic_index).not_to be_valid
+      expect(semantic_index.errors.details[:slot]).to include(a_hash_including(error: :taken))
+    end
+
+    it "rejects a slot outside the range" do
+      semantic_index.slot = 6
+
+      expect(semantic_index).not_to be_valid
+      expect(semantic_index.errors.details[:slot]).to include(a_hash_including(error: :inclusion))
+    end
   end
 
   it "rejects a batch size above the supported maximum" do

@@ -28,8 +28,8 @@
 #++
 
 module SemanticIndexes
-  class StopIndexingService < ::BaseServices::BaseCallable
-    DISCARD_MESSAGE = "Discarded because the indexing was stopped."
+  class ToggleAutomaticIndexingService < ::BaseServices::BaseCallable
+    DISCARD_MESSAGE = "Discarded because automatic indexing was disabled."
     DISCARDABLE_STATUSES = %i[queued retried scheduled].freeze
 
     attr_reader :user, :model
@@ -44,11 +44,12 @@ module SemanticIndexes
 
     def perform
       return failure(I18n.t(:notice_not_authorized)) unless authorized?
+      return ServiceResult.failure(result: model, errors: model.errors) unless toggle
 
-      model.with_lock do
-        return failure(I18n.t("admin.semantic_indexes.stop_indexing.not_indexing")) unless model.indexing?
-
-        discard_run_jobs
+      if model.automatic_updates?
+        schedule_indexing
+      else
+        discard_indexing_jobs
       end
 
       ServiceResult.success(result: model)
@@ -56,9 +57,16 @@ module SemanticIndexes
 
     private
 
-    def authorized? = user.admin? && user.active?
+    def toggle
+      model.automatic_updates = !model.automatic_updates
+      model.save
+    end
 
-    def discard_run_jobs
+    def schedule_indexing
+      Llm::IndexWorkPackagesJob.perform_later(model.id)
+    end
+
+    def discard_indexing_jobs
       discard_jobs(model.index_jobs)
       discard_jobs(model.indexing_batch&.jobs)
     end
@@ -73,6 +81,8 @@ module SemanticIndexes
         next
       end
     end
+
+    def authorized? = user.admin? && user.active?
 
     def failure(message) = ServiceResult.failure(result: model, message:)
   end

@@ -78,16 +78,6 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(SemanticIndex.sole.status).to eq("not_indexed")
     end
 
-    it "refuses to start indexing" do
-      semantic_index = create(:semantic_index, title: "Qwen3 baseline")
-
-      post start_indexing_semantic_index_path(semantic_index)
-
-      expect(response).to redirect_to(llm_feature_bindings_path)
-      expect(flash[:error]).to eq(I18n.t("admin.semantic_indexes.indexing.not_ready.pgvector_missing"))
-      expect(semantic_index.reload.status).to eq("not_indexed")
-      expect(GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name)).to be_empty
-    end
   end
 
   describe "as a non-admin" do
@@ -100,22 +90,13 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(SemanticIndex.count).to eq(0)
     end
 
-    it "refuses to start indexing" do
-      semantic_index = create(:semantic_index, :indexing)
+    it "refuses to toggle automatic indexing" do
+      semantic_index = create(:semantic_index)
 
-      post start_indexing_semantic_index_path(semantic_index)
-
-      expect(response).to have_http_status(:forbidden)
-      expect(semantic_index.reload.status).to eq("indexing")
-    end
-
-    it "refuses to stop indexing" do
-      semantic_index = create(:semantic_index, :indexing)
-
-      post stop_indexing_semantic_index_path(semantic_index)
+      post toggle_automatic_indexing_semantic_index_path(semantic_index)
 
       expect(response).to have_http_status(:forbidden)
-      expect(semantic_index.reload.status).to eq("indexing")
+      expect(semantic_index.reload.automatic_updates).to be(true)
     end
   end
 
@@ -130,6 +111,15 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(page).to have_test_selector("llm-semantic-index--box",
                                          text: I18n.t("admin.semantic_indexes.states.not_indexed"))
       expect(page).to have_test_selector("llm-semantic-index--new-button")
+    end
+
+    it "marks semantic indexes with automatic updates disabled in the automatic indexing column" do
+      create(:semantic_index, title: "Qwen3 baseline", automatic_updates: false)
+
+      get llm_feature_bindings_path
+
+      expect(page).to have_test_selector("llm-semantic-index--box",
+                                         text: I18n.t("admin.semantic_indexes.automatic_indexing.disabled"))
     end
 
     it "shows an empty state while no semantic index exists" do
@@ -339,6 +329,29 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(response.body).to include(I18n.t("activerecord.errors.models.semantic_index.attributes.llm_model_id.not_offered"))
       expect(SemanticIndex.count).to eq(0)
     end
+
+    context "with automatic updates", with_good_job_batches: [Llm::IndexWorkPackagesJob] do
+      def index_jobs
+        GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name,
+                           concurrency_key: Llm::IndexWorkPackagesJob.concurrency_key(SemanticIndex.sole.id))
+      end
+
+      it "creates the semantic index with automatic updates enabled by default and schedules an indexing job" do
+        post semantic_indexes_path, params: valid_params
+
+        expect(response).to redirect_to(llm_feature_bindings_path)
+        expect(SemanticIndex.sole.automatic_updates).to be(true)
+        expect(index_jobs.map { it.serialized_params["arguments"] }).to eq([[SemanticIndex.sole.id]])
+      end
+
+      it "creates the semantic index with automatic updates disabled and schedules no indexing job" do
+        post semantic_indexes_path, params: { semantic_index: valid_params[:semantic_index].merge(automatic_updates: "0") }
+
+        expect(response).to redirect_to(llm_feature_bindings_path)
+        expect(SemanticIndex.sole.automatic_updates).to be(false)
+        expect(index_jobs).to be_empty
+      end
+    end
   end
 
   describe "existing semantic index" do
@@ -396,6 +409,19 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(semantic_index.reload.context_token_length).to eq(8192)
     end
 
+    it "enables or disables automatic updates" do
+      patch semantic_index_path(semantic_index),
+            params: { semantic_index: { automatic_updates: "0" } }
+
+      expect(response).to redirect_to(llm_feature_bindings_path)
+      expect(semantic_index.reload.automatic_updates).to be(false)
+
+      patch semantic_index_path(semantic_index),
+            params: { semantic_index: { automatic_updates: "1" } }
+
+      expect(semantic_index.reload.automatic_updates).to be(true)
+    end
+
     it "renders the deletion dialog" do
       get deletion_dialog_semantic_index_path(semantic_index), headers: turbo_headers
 
@@ -409,65 +435,6 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(response).to redirect_to(llm_feature_bindings_path)
       expect(SemanticIndex.count).to eq(0)
     end
-
-    context "when indexing", with_good_job_batches: [Llm::IndexWorkPackagesJob] do
-      def index_jobs = GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name)
-
-      before { create(:work_package) }
-
-      it "starts indexing" do
-        post start_indexing_semantic_index_path(semantic_index)
-
-        expect(response).to redirect_to(llm_feature_bindings_path)
-        expect(flash[:notice]).to eq(I18n.t("admin.semantic_indexes.start_indexing.started", title: semantic_index.title))
-        expect(semantic_index.reload.status).to eq("indexing")
-        expect(index_jobs.count).to eq(1)
-      end
-
-      it "re-indexes a ready semantic index" do
-        create(:work_package_embedding, semantic_index:)
-
-        post start_indexing_semantic_index_path(semantic_index)
-
-        expect(semantic_index.reload.status).to eq("indexing")
-        expect(index_jobs.count).to eq(1)
-      end
-
-      context "with a running batch" do
-        let!(:semantic_index) { create(:semantic_index, :indexing, title: "Qwen3 baseline") }
-
-        it "refuses to start indexing twice" do
-          post start_indexing_semantic_index_path(semantic_index)
-
-          expect(flash[:error]).to eq(I18n.t("admin.semantic_indexes.start_indexing.not_indexable"))
-          expect(index_jobs).to be_empty
-        end
-
-        it "shows a stop button while indexing" do
-          get llm_feature_bindings_path
-
-          expect(page).to have_test_selector("llm-semantic-index--stop-indexing-#{semantic_index.id}")
-          expect(page).to have_no_test_selector("llm-semantic-index--start-indexing-#{semantic_index.id}")
-        end
-
-        it "stops indexing" do
-          post stop_indexing_semantic_index_path(semantic_index)
-
-          expect(response).to redirect_to(llm_feature_bindings_path)
-          expect(flash[:notice])
-            .to eq(I18n.t("admin.semantic_indexes.stop_indexing.stopped", title: semantic_index.title))
-          expect(semantic_index.reload.status).to eq("not_indexed")
-        end
-      end
-
-      it "refuses to stop when not indexing" do
-        post stop_indexing_semantic_index_path(semantic_index)
-
-        expect(response).to redirect_to(llm_feature_bindings_path)
-        expect(flash[:error]).to eq(I18n.t("admin.semantic_indexes.stop_indexing.not_indexing"))
-        expect(semantic_index.reload.status).to eq("not_indexed")
-      end
-    end
   end
 
   describe "the list on the feature configuration page" do
@@ -479,6 +446,70 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       row = page.find("[data-test-selector='llm-semantic-index--row-#{semantic_index.id}']")
       expect(row).to have_text(semantic_index.llm_model.inference_provider.title)
       expect(row).to have_text(semantic_index.llm_model.external_id)
+    end
+  end
+
+  describe "automatic indexing toggle" do
+    let!(:semantic_index) { create(:semantic_index, title: "Qwen3 baseline") }
+
+    it "offers disabling automatic indexing in the action menu" do
+      get llm_feature_bindings_path
+
+      expect(page).to have_test_selector("llm-semantic-index--disable-automatic-indexing-#{semantic_index.id}",
+                                         text: I18n.t("admin.semantic_indexes.menu.disable_automatic_indexing"))
+    end
+
+    context "when automatic indexing is disabled" do
+      before { semantic_index.update!(automatic_updates: false) }
+
+      it "offers enabling automatic indexing in the action menu" do
+        get llm_feature_bindings_path
+
+        expect(page).to have_test_selector("llm-semantic-index--enable-automatic-indexing-#{semantic_index.id}",
+                                           text: I18n.t("admin.semantic_indexes.menu.enable_automatic_indexing"))
+      end
+    end
+
+    describe "POST toggle_automatic_indexing", with_good_job_batches: [Llm::IndexWorkPackagesJob] do
+      def index_jobs
+        GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name,
+                           concurrency_key: Llm::IndexWorkPackagesJob.concurrency_key(semantic_index.id))
+      end
+
+      it "disables automatic indexing without scheduling an indexing job" do
+        post toggle_automatic_indexing_semantic_index_path(semantic_index)
+
+        expect(response).to redirect_to(llm_feature_bindings_path)
+        expect(flash[:notice])
+          .to eq(I18n.t("admin.semantic_indexes.toggle_automatic_indexing.disabled", title: semantic_index.title))
+        expect(semantic_index.reload.automatic_updates).to be(false)
+        expect(index_jobs).to be_empty
+      end
+
+      it "enables automatic indexing and schedules an indexing job for the index" do
+        semantic_index.update!(automatic_updates: false)
+
+        post toggle_automatic_indexing_semantic_index_path(semantic_index)
+
+        expect(response).to redirect_to(llm_feature_bindings_path)
+        expect(flash[:notice])
+          .to eq(I18n.t("admin.semantic_indexes.toggle_automatic_indexing.enabled", title: semantic_index.title))
+        expect(semantic_index.reload.automatic_updates).to be(true)
+        expect(index_jobs.map { it.serialized_params["arguments"] }).to eq([[semantic_index.id]])
+      end
+
+      context "with an ongoing indexing run" do
+        let!(:semantic_index) { create(:semantic_index, :indexing, title: "Qwen3 baseline") }
+
+        it "disabling automatic indexing discards the ongoing indexing jobs" do
+          post toggle_automatic_indexing_semantic_index_path(semantic_index)
+
+          expect(response).to redirect_to(llm_feature_bindings_path)
+          expect(semantic_index.reload.automatic_updates).to be(false)
+          expect(semantic_index).not_to be_indexing
+          expect(semantic_index.indexing_batch.jobs.unfinished).to be_empty
+        end
+      end
     end
   end
 

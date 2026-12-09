@@ -39,6 +39,7 @@ en:
         # human_attribute_name strips the _id suffix, so the key omits it.
         external: "Model name"
       semantic_index:
+        automatic_updates: "Automatic updates"
         batch_size: "Batch size"
         context_token_length: "Context length"
         description: "Description"
@@ -96,6 +97,7 @@ en:
         semantic_index:
           attributes:
             base:
+              limit_reached: "At most %{count} semantic indexes can exist. Delete one to create another."
               locked_while_indexing: "cannot be changed while it is being indexed."
             llm_model_id:
               locked_while_indexing: "cannot be changed while the semantic index is being indexed."
@@ -163,6 +165,10 @@ en:
         success: "\"%{title}\" is now the active semantic index."
         title: "Activate \"%{title}\"?"
       active: "Active"
+      automatic_indexing:
+        caption: "Automatic indexing"
+        disabled: "Disabled"
+        enabled: "Enabled"
       box:
         empty_description: "Create a new semantic index to make work packages findable by meaning."
         empty_title: "No semantic index yet"
@@ -174,8 +180,10 @@ en:
         title: "Delete semantic index"
       dialog:
         edit_title: "Edit \"%{title}\""
+        limit_reached: "At most %{count} semantic indexes can exist. Delete one to create another."
         new_title: "New semantic index"
       form:
+        automatic_updates_caption: "When enabled the index will automatically update in the background without requiring user action."
         batch_size_caption: "Number of work packages sent to the embedding API per request."
         context_token_length_caption: "Maximum number of tokens embedded per work package."
         embedding_vector_dimensions_caption: "Must match the selected model."
@@ -195,23 +203,17 @@ en:
         run_failed: "Indexing failed: %{error}"
       menu:
         delete: "Delete"
+        disable_automatic_indexing: "Disable automatic indexing"
+        enable_automatic_indexing: "Enable automatic indexing"
         locked_while_indexing: "Cannot be deleted while indexing."
-      start_indexing:
-        button:
-          failed: "Retry indexing"
-          not_indexed: "Start indexing"
-          ready: "Re-index"
-        not_indexable: "This semantic index is already being indexed."
-        started: "Indexing of \"%{title}\" has started."
       states:
         failed: "Failed"
         indexing: "Indexing"
         not_indexed: "Not indexed"
         ready: "Ready"
-      stop_indexing:
-        button: "Stop"
-        not_indexing: "This semantic index is not being indexed."
-        stopped: "Indexing of \"%{title}\" was stopped."
+      toggle_automatic_indexing:
+        disabled: "Automatic indexing of \"%{title}\" was disabled."
+        enabled: "Automatic indexing of \"%{title}\" was enabled."
     llm_connections:
       disabled_notice: "LLM features need to be switched on and connected to an inference provider. Set that up here first."
       form:

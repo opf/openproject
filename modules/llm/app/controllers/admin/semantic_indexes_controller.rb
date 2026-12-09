@@ -38,8 +38,8 @@ module Admin
     before_action :require_admin
     before_action :require_available
     before_action :find_semantic_index,
-                  only: %i[edit_dialog update deletion_dialog destroy start_indexing stop_indexing
-                           activation_dialog activate]
+                  only: %i[edit_dialog update deletion_dialog destroy
+                           toggle_automatic_indexing activation_dialog activate]
 
     def new_dialog
       respond_with_dialog LlmConnections::SemanticIndexes::DialogComponent.new(SemanticIndex.new)
@@ -95,27 +95,14 @@ module Admin
       redirect_to llm_feature_bindings_path, status: :see_other
     end
 
-    def start_indexing
-      result = ::SemanticIndexes::StartIndexingService
+    def toggle_automatic_indexing
+      result = ::SemanticIndexes::ToggleAutomaticIndexingService
                  .new(user: current_user, model: @semantic_index)
                  .call
 
       if result.success?
-        flash[:notice] = t(".started", title: @semantic_index.title)
-      else
-        flash[:error] = result.message
-      end
-
-      redirect_to llm_feature_bindings_path, status: :see_other
-    end
-
-    def stop_indexing
-      result = ::SemanticIndexes::StopIndexingService
-                 .new(user: current_user, model: @semantic_index)
-                 .call
-
-      if result.success?
-        flash[:notice] = t(".stopped", title: @semantic_index.title)
+        state = @semantic_index.automatic_updates? ? :enabled : :disabled
+        flash[:notice] = t(".#{state}", title: @semantic_index.title)
       else
         flash[:error] = result.message
       end
@@ -200,7 +187,8 @@ module Admin
                                        llm_model_id
                                        embedding_vector_dimensions
                                        context_token_length
-                                       batch_size])
+                                       batch_size
+                                       automatic_updates])
     end
   end
 end

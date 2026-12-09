@@ -34,5 +34,7 @@ FactoryBot.define do
     embedding { [0.1, 0.2, 0.3] }
     work_package_updated_at { work_package.updated_at }
     embedded_text_digest { Llm::WorkPackages::EmbeddableText.with_digest(WorkPackage.where(id: work_package.id)).first&.embedded_text_digest }
+
+    initialize_with { WorkPackageEmbedding.for_slot(semantic_index.slot).new(semantic_index:) }
   end
 end

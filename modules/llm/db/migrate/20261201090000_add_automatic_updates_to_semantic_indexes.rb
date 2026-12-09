@@ -27,41 +27,8 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module SemanticIndexes
-  class StartIndexingService < ::BaseServices::BaseCallable
-    attr_reader :user, :model
-
-    def initialize(user:, model:)
-      super()
-      @user = user
-      @model = model
-    end
-
-    protected
-
-    def perform
-      refusal = refusal_message
-      return failure(refusal) if refusal
-
-      WorkPackageEmbedding.where(semantic_index: model).where.not(failed_at: nil).delete_all
-      Llm::IndexWorkPackagesJob.perform_later(model.id)
-      ServiceResult.success(result: model)
-    end
-
-    private
-
-    def refusal_message
-      return I18n.t(:notice_not_authorized) unless authorized?
-      return I18n.t("admin.semantic_indexes.indexing.not_ready.pgvector_missing") unless pgvector_available?
-      return I18n.t("admin.semantic_indexes.start_indexing.not_indexable") unless model.indexable?
-
-      model.prerequisite_error
-    end
-
-    def authorized? = user.admin? && user.active?
-
-    def pgvector_available? = OpenProject::Llm::Pgvector.available?
-
-    def failure(message) = ServiceResult.failure(result: model, message:)
+class AddAutomaticUpdatesToSemanticIndexes < ActiveRecord::Migration[8.1]
+  def change
+    add_column :semantic_indexes, :automatic_updates, :boolean, null: false, default: true
   end
 end

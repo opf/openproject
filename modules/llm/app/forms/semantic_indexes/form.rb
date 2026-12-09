@@ -99,6 +99,15 @@ module SemanticIndexes
         required: true,
         input_width: :small
       )
+
+      # only settable on creation; afterwards the action menu toggles it
+      unless locked
+        f.check_box(
+          name: :automatic_updates,
+          label: SemanticIndex.human_attribute_name(:automatic_updates),
+          caption: I18n.t("admin.semantic_indexes.form.automatic_updates_caption")
+        )
+      end
     end
 
     private
