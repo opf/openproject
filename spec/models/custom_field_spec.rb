@@ -769,6 +769,36 @@ RSpec.describe CustomField do
     end
   end
 
+  describe "#resolve_legacy_option_ids" do
+    let(:field) { create(:list_wp_custom_field, possible_values: %w[Low High]) }
+    let(:low) { field.hierarchy_root.children.find_by!(label: "Low") }
+    let(:high) { field.hierarchy_root.children.find_by!(label: "High") }
+
+    before do
+      low.update_column(:legacy_option_id, 4711)
+    end
+
+    it "replaces legacy option ids with the ids of their items" do
+      expect(field.resolve_legacy_option_ids(["4711", 4711])).to eq([low.id.to_s, low.id.to_s])
+    end
+
+    it "keeps item ids and unknown values" do
+      expect(field.resolve_legacy_option_ids([high.id.to_s, "999999", "invalid"]))
+        .to eq([high.id.to_s, "999999", "invalid"])
+    end
+
+    it "does not resolve the legacy option ids of another field" do
+      other_field = create(:list_wp_custom_field, possible_values: %w[Other])
+      other_field.hierarchy_root.children.first.update_column(:legacy_option_id, 4712)
+
+      expect(field.resolve_legacy_option_ids(["4712"])).to eq(["4712"])
+    end
+
+    it "keeps the values of a field without items" do
+      expect(create(:string_wp_custom_field).resolve_legacy_option_ids(["4711"])).to eq(["4711"])
+    end
+  end
+
   describe "#multi_value_possible?" do
     context "with a wp list cf" do
       subject { build_stubbed(:list_wp_custom_field) }

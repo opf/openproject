@@ -54,8 +54,7 @@ module API
         NAMESPACE_MAP = {
           "user" => %w[users groups placeholder_users],
           "version" => "versions",
-          "list" => "custom_options",
-          "hierarchy" => "custom_field_items",
+          "list" => %w[custom_field_items custom_options],
           "weighted_item_list" => "custom_field_items"
         }.freeze
 
@@ -263,7 +262,10 @@ module API
             hrefs = Array([fragment].flatten).filter_map { |link| link["href"] }
             next if hrefs.include?(::API::V3::URN_UNDISCLOSED) && !custom_field.multi_value?
 
-            represented.send(custom_field.attribute_setter, hrefs.filter_map(&parse_href))
+            ids = hrefs.filter_map(&parse_href)
+            ids = custom_field.resolve_legacy_option_ids(ids) if custom_field.list?
+
+            represented.send(custom_field.attribute_setter, ids)
           }
         end
 
