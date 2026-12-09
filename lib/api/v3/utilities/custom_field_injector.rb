@@ -43,13 +43,12 @@ module API
           "bool" => "Boolean",
           "user" => "User",
           "version" => "Version",
-          "list" => "CustomOption",
-          "hierarchy" => "CustomField::Hierarchy::Item",
+          "list" => "CustomField::Hierarchy::Item",
           "weighted_item_list" => "CustomField::Hierarchy::Item",
           "calculated_value" => "CalculatedValue"
         }.freeze
 
-        LINK_FORMATS = %w(list user version hierarchy weighted_item_list).freeze
+        LINK_FORMATS = %w(list user version weighted_item_list).freeze
 
         NAMESPACE_MAP = {
           "user" => %w[users groups placeholder_users],
@@ -61,8 +60,7 @@ module API
         REPRESENTER_MAP = {
           "user" => "::API::V3::Principals::PrincipalRepresenterFactory",
           "version" => "::API::V3::Versions::VersionRepresenter",
-          "list" => "::API::V3::CustomOptions::CustomOptionRepresenter",
-          "hierarchy" => "::API::V3::CustomFields::Hierarchy::HierarchyItemRepresenter",
+          "list" => "::API::V3::CustomFields::Hierarchy::HierarchyItemRepresenter",
           "weighted_item_list" => "::API::V3::CustomFields::Hierarchy::HierarchyItemRepresenter"
         }.freeze
 
@@ -118,9 +116,7 @@ module API
             inject_version_schema(custom_field)
           when "user"
             inject_user_schema(custom_field)
-          when "list"
-            inject_list_schema(custom_field)
-          when "hierarchy", "weighted_item_list"
+          when "list", "weighted_item_list"
             inject_hierarchy_schema(custom_field)
           else
             inject_basic_schema(custom_field)
@@ -174,18 +170,6 @@ module API
                                           name_source: ->(*) { custom_field.name },
                                           required: custom_field.is_required,
                                           href_callback: allowed_users_href_callback
-        end
-
-        def inject_list_schema(custom_field)
-          @class.schema_with_allowed_collection(
-            property_name(custom_field),
-            type: resource_type(custom_field),
-            name_source: ->(*) { custom_field.name },
-            values_callback: list_schemas_values_callback(custom_field),
-            value_representer: CustomOptions::CustomOptionRepresenter,
-            link_factory: list_schemas_link_callback,
-            required: custom_field.is_required
-          )
         end
 
         def inject_hierarchy_schema(custom_field)
@@ -276,7 +260,6 @@ module API
             # Do not embed list, hierarchies or multi values as their links contain all the
             # information needed (title and href) already.
             next if represented.available_custom_fields.exclude?(custom_field) ||
-                    custom_field.list? ||
                     custom_field.hierarchical_list? ||
                     custom_field.multi_value?
 
@@ -389,19 +372,6 @@ module API
           {
             rtl: ("true" if custom_field.content_right_to_left)
           }
-        end
-
-        def list_schemas_values_callback(custom_field)
-          ->(*) { represented.assignable_custom_field_values(custom_field) }
-        end
-
-        def list_schemas_link_callback
-          ->(value) do
-            {
-              href: api_v3_paths.custom_option(value.id),
-              title: value.to_s
-            }
-          end
         end
 
         def derive_representer_class(custom_field)
