@@ -458,6 +458,12 @@ class CustomField < ApplicationRecord
     comments.find { it.customized == customized }
   end
 
+  def default_item_ids
+    return [] if hierarchy_root.nil?
+
+    hierarchy_root.descendants.where(default_value: true).reorder(:position_cache).pluck(:id).map(&:to_s)
+  end
+
   private
 
   def possible_versions(obj, options: {})
@@ -481,12 +487,6 @@ class CustomField < ApplicationRecord
     possible_users(obj).select(*user_format_columns, "id", "type")
                        .sort
                        .map { |u| [u.name, u.id.to_s] }
-  end
-
-  def default_item_ids
-    return [] if hierarchy_root.nil?
-
-    hierarchy_root.descendants.where(default_value: true).reorder(:position_cache).pluck(:id).map(&:to_s)
   end
 
   def deduce_project(candidate)
