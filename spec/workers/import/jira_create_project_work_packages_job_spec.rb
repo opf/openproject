@@ -989,6 +989,139 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
         end
       end
 
+      context "with category assignments" do
+        let(:op_project) { Project.find_by!(identifier: jira_project_key) }
+
+        let!(:jira_component_backend) do
+          create(:jira_component,
+                 jira_import:,
+                 jira_project:,
+                 origin_id: "10100",
+                 payload: { "id" => "10100", "name" => "Backend" })
+        end
+
+        let!(:jira_component_frontend) do
+          create(:jira_component,
+                 jira_import:,
+                 jira_project:,
+                 origin_id: "10101",
+                 payload: { "id" => "10101", "name" => "Frontend" })
+        end
+
+        let!(:backend_category) { create(:category, name: "Backend", project: op_project) }
+        let!(:frontend_category) { create(:category, name: "Frontend", project: op_project) }
+
+        let(:jira_issue_payload) do
+          super().deep_merge(
+            "fields" => {
+              "components" => [
+                { "id" => "10100", "name" => "Backend" },
+                { "id" => "10101", "name" => "Frontend" }
+              ]
+            }
+          )
+        end
+
+        before do
+          create(:jira_open_project_reference,
+                 jira_import:,
+                 jira_entity_class: jira_component_backend.class.to_s,
+                 jira_entity_id: jira_component_backend.id.to_s,
+                 op_entity_class: backend_category.class.to_s,
+                 op_entity_id: backend_category.id.to_s)
+
+          create(:jira_open_project_reference,
+                 jira_import:,
+                 jira_entity_class: jira_component_frontend.class.to_s,
+                 jira_entity_id: jira_component_frontend.id.to_s,
+                 op_entity_class: frontend_category.class.to_s,
+                 op_entity_id: frontend_category.id.to_s)
+        end
+
+        it "assigns categories from components" do
+          create_work_packages
+
+          work_package = WorkPackage.find("DPPP-6")
+          expect(work_package.categories).to contain_exactly(backend_category, frontend_category)
+        end
+
+        context "when issue has a single component" do
+          let(:jira_issue_payload) do
+            super().deep_merge(
+              "fields" => {
+                "components" => [{ "id" => "10100", "name" => "Backend" }]
+              }
+            )
+          end
+
+          it "assigns a single category" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to contain_exactly(backend_category)
+          end
+        end
+
+        context "when components array is empty" do
+          let(:jira_issue_payload) do
+            super().deep_merge("fields" => { "components" => [] })
+          end
+
+          it "creates work package without categories" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to be_empty
+          end
+        end
+
+        context "when components field is nil" do
+          let(:jira_issue_payload) do
+            super().deep_merge("fields" => { "components" => nil })
+          end
+
+          it "creates work package without categories" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to be_empty
+          end
+        end
+
+        context "when component reference is not found" do
+          before do
+            Import::JiraOpenProjectReference.where(
+              jira_entity_class: jira_component_frontend.class.to_s,
+              jira_entity_id: jira_component_frontend.id.to_s
+            ).destroy_all
+          end
+
+          it "assigns only the categories that have references" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to contain_exactly(backend_category)
+          end
+        end
+
+        context "when a second issue carries the same component" do
+          let!(:jira_issue2) do
+            payload = jira_issue_payload.deep_dup
+            payload["id"] = "10406"
+            payload["key"] = "DPPP-7"
+            payload["fields"]["components"] = [{ "id" => "10100", "name" => "Backend" }]
+            create(:jira_issue, jira_import:, origin_id: "10406", jira_project:, payload:)
+          end
+
+          it "assigns the same category to both work packages" do
+            create_work_packages
+
+            expect(WorkPackage.find("DPPP-6").categories).to include(backend_category)
+            expect(WorkPackage.find("DPPP-7").categories).to contain_exactly(backend_category)
+          end
+        end
+      end
+
       context "with resolution fields" do
         context "when an issue's resolution is set" do
           let(:jira_issue_payload) do

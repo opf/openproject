@@ -382,6 +382,8 @@ module Import
               .filter_map { |jira_version| @jira_import.find_op_leg(jira_version) }
           end
 
+      category_ids = category_ids_for(jira_issue)
+
       service_call =
         WorkPackages::CreateService
           .new(user: author || @system_user, contract_class: EmptyContract)
@@ -407,6 +409,7 @@ module Import
             estimated_hours: (original_estimate_seconds / 3600.0 if original_estimate_seconds),
             remaining_hours: (remaining_estimate_seconds / 3600.0 if remaining_estimate_seconds),
             skip_semantic_id_allocation: true,
+            category_ids_replacements: category_ids,
             **label_attrs(jira_issue),
             **custom_field_attrs
           )
@@ -466,6 +469,16 @@ module Import
         jira_sprint = Import::JiraSprint.find_by(jira_import: @jira_import, origin_id:)
         @sprints_by_origin_id[origin_id] = jira_sprint && @jira_import.find_op_leg(jira_sprint)
       end
+    end
+
+    def category_ids_for(jira_issue)
+      jira_issue.payload.dig("fields", "components")
+        &.map { |c| c.fetch("id") }
+        &.then do |origin_ids|
+          Import::JiraComponent
+            .where(jira_import: @jira_import, origin_id: origin_ids)
+            .filter_map { |jc| @jira_import.find_op_leg(jc)&.id }
+        end || []
     end
 
     def allow_multiple_active_sprints
