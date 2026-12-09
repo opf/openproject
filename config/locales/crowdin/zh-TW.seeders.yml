@@ -50,11 +50,11 @@ zh-TW:
           name: 專案查詢編輯器
       work_package_roles:
         item_0:
-          name: 工作套件編輯者
+          name: 任務編輯者
         item_1:
-          name: 工作套件留言者
+          name: 任務留言者
         item_2:
-          name: 工作套件檢視者
+          name: 任務檢視者
       project_roles:
         item_0:
           name: 非成員
@@ -73,27 +73,27 @@ zh-TW:
           name: 標準全域角色
       ai_text_actions:
         item_0:
-          label: Structure
+          label: 結構化
         item_1:
-          label: Proofread
+          label: 校對
         item_2:
-          label: Rewrite
+          label: 改寫
         item_3:
-          label: Friendly
+          label: 友善
         item_4:
-          label: Professional
+          label: 專業
         item_5:
-          label: Concise
+          label: 精簡
         item_6:
-          label: Summarize
+          label: 摘要
         item_7:
-          label: Key points
+          label: 重點
         item_8:
-          label: List
+          label: 清單
         item_9:
-          label: Table
+          label: 表格
         item_10:
-          label: Suggest subject
+          label: 建議主旨
     standard:
       project_phases:
         item_0:
@@ -118,28 +118,28 @@ zh-TW:
           name: 立即
       departments:
         item_0:
-          name: Marketing & Communications
+          name: 行銷與傳播
         item_1:
-          name: Public Relations
+          name: 公共關係
         item_2:
-          name: Design & Content
+          name: 設計與內容
         item_3:
-          name: Events & Operations
+          name: 活動與營運
         item_4:
-          name: Web & IT
+          name: 網站與 IT
         item_5:
-          name: Finance & Administration
+          name: 財務與行政
         item_6:
-          name: Quality Assurance
+          name: 品質保證
       labels:
         item_0:
-          name: Website
+          name: 網站
         item_1:
-          name: Marketing
+          name: 行銷
         item_2:
-          name: Speakers
+          name: 講者
         item_3:
-          name: Security
+          name: 資安
         item_4:
           name: UX
       projects:
@@ -158,7 +158,7 @@ zh-TW:
             item_0: 類別 1 ( 將於專案設定變更 )
           queries:
             item_0:
-              name: 計畫方案
+              name: 專案計畫
             item_1:
               name: 里程碑
             item_2:
@@ -167,7 +167,7 @@ zh-TW:
               name: 團隊規劃
           boards:
             kanban:
-              name: Kanban看板
+              name: Kanban 看板
             basic:
               name: 基本看板
               lists:
@@ -190,24 +190,24 @@ zh-TW:
                 options:
                   name: 開始
                   text: |
-                    我們很高興您加入！我們建議您嘗試幾件事情來開始使用 OpenProject。
+                    很高興您的加入！建議您先嘗試以下幾件事，開始使用 OpenProject。
 
-                    使用我們的 [Guided Tour]({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true) 探索最重要的功能。
+                    透過我們的[導覽]({{opSetting:base_url}}/projects/demo-project/work_packages/?start_onboarding_tour=true)探索最重要的功能。
 
-                    _嘗試以下步驟：_
+                    _請嘗試以下步驟：_
 
-                    1.*邀請新會員加入您的專案*： &rightarrow; 前往專案導覽中的 [成員]({{opSetting:base_url}}/projects/demo-project/members)。
-                    2.*檢視專案中的工作*： &rightarrow; 前往專案導覽中的 [Work packages]({{opSetting:base_url}}/projects/demo-project/work_packages)。
-                    3.*建立新的工作套件*： &rightarrow; 前往 [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/demo-project/work_packages/new)。
-                    4.*Create and update a project plan*： &rightarrow; 前往專案導覽中的 [Project plan]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan) 。
-                    5.*啟動進一步的模組*： &rightarrow; 前往 [專案設定 &rightarrow; 模組]({{opSetting:base_url}}/projects/demo-project/settings/modules)。
-                    6.*完成專案中的任務*： &rightarrow; 到 [Work packages &rightarrow; Tasks]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks).
+                    1. *邀請新成員加入專案*：&rightarrow; 在專案導覽中前往[成員]({{opSetting:base_url}}/projects/demo-project/members)。
+                    2. *檢視專案中的工作*：&rightarrow; 在專案導覽中前往[任務]({{opSetting:base_url}}/projects/demo-project/work_packages)。
+                    3. *建立新任務*：&rightarrow; 前往[任務 &rightarrow; 建立]({{opSetting:base_url}}/projects/demo-project/work_packages/new)。
+                    4. *建立並更新專案計畫*：&rightarrow; 在專案導覽中前往[專案計畫]({{opSetting:base_url}}/projects/demo-project/work_packages?query_id=##query.id:demo_project__query__project_plan)。
+                    5. *啟用更多模組*：&rightarrow; 前往[專案設定 &rightarrow; 模組]({{opSetting:base_url}}/projects/demo-project/settings/modules)。
+                    6. *完成專案中的任務*：&rightarrow; 前往[任務 &rightarrow; 任務]({{opSetting:base_url}}/projects/demo-project/work_packages/details/##wp.id:set_date_and_location_of_conference/overview?query_id=##query.id:demo_project__query__tasks)。
 
-                    您可在此找到我們的 [使用者指南](https://www.openproject.org/docs/user-guide/)。
-                    如果您有任何問題或需要支援，請告知我們。聯絡我們：[support[at]openproject.com](mailto:support@openproject.com).
+                    您可以在此找到我們的[使用手冊](https://www.openproject.org/docs/user-guide/)。
+                    如有任何問題或需要支援，請與我們聯絡：[support[at]openproject.com](mailto:support@openproject.com)。
               item_5:
                 options:
-                  name: 工作套件
+                  name: 任務
               item_6:
                 options:
                   name: 里程碑
@@ -231,23 +231,23 @@ zh-TW:
                 item_2:
                   subject: 建立會議網站
             item_2:
-              subject: Test and quality-check the conference website
+              subject: 測試並檢查會議網站的品質
             item_3:
-              subject: Conference
+              subject: 會議
             item_4:
-              subject: Follow-up tasks
+              subject: 後續任務
               children:
                 item_0:
-                  subject: Upload presentations to website
+                  subject: 將簡報上傳至網站
                 item_1:
-                  subject: Party for conference supporters :-)
+                  subject: 感謝會議支持者的派對 :-)
                   description: |-
-                    *   [ ] Beer
-                    *   [ ] Snacks
-                    *   [ ] Music
-                    *   [ ] Even more beer
+                    *   [ ] 啤酒
+                    *   [ ] 點心
+                    *   [ ] 音樂
+                    *   [ ] 更多啤酒
             item_5:
-              subject: End of project
+              subject: 專案結束
           wiki: |
             在此 Wiki 中，您可以協作建立與編輯頁面及子頁面，打造專案 Wiki。
 
@@ -259,7 +259,7 @@ zh-TW:
 
             將 Wiki 頁面加入專案選單中
 
-            使用巨集插入內容，例如目錄、工作套件清單或甘特圖
+            使用巨集插入內容，例如目錄、任務清單或甘特圖
 
             將 Wiki 頁面嵌入其他文字欄位中，例如專案總覽頁
 
@@ -283,30 +283,30 @@ zh-TW:
           versions:
             item_0:
               wiki:
-                title: Release 1.0
+                title: 版本 1.0
                 content: |
-                  ### Release 1.0
+                  ### 版本 1.0
 
-                  _Please document here what this release contains._
+                  _請在此記錄此版本包含的內容。_
 
-                  * The work packages of this release are the ones with the target version 1.0.
-                  * The release date is the date of the *Release v1.0* milestone.
-                  * Open the [Roadmap]({{opSetting:base_url}}/projects/your-scrum-project/roadmap) to follow the progress of all versions.
-                  * Open [Project settings &rightarrow; Versions]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions) to link another wiki page to a version.
+                  * 此版本的任務，是目標版本為 1.0 的任務。
+                  * 發布日期為 *Release v1.0* 里程碑的日期。
+                  * 開啟[路線圖]({{opSetting:base_url}}/projects/your-scrum-project/roadmap)以追蹤所有版本的進度。
+                  * 開啟[專案設定 &rightarrow; 版本]({{opSetting:base_url}}/projects/your-scrum-project/settings/versions)，將其他 Wiki 頁面連結到版本。
           categories:
             item_0: 類別 1 ( 將於專案設定變更 )
           queries:
             item_0:
               name: 專案計畫
             item_1:
-              name: Version 1.1
+              name: 版本 1.1
             item_2:
-              name: Version 1.0
+              name: 版本 1.0
             item_3:
               name: 任務
           boards:
             kanban:
-              name: Kanban看板
+              name: Kanban 看板
             basic:
               name: 任務看板
               lists:
@@ -327,24 +327,24 @@ zh-TW:
                 options:
                   name: 開始
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    很高興您的加入！建議您先嘗試以下幾件事，開始使用 OpenProject。
 
-                    _Try the following steps:_
+                    _請嘗試以下步驟：_
 
-                    1. *Invite new members to your project*: &rightarrow; Go to [Members]({{opSetting:base_url}}/projects/your-scrum-project/members) in the project navigation.
-                    2. *View your Product backlog and Sprint backlogs*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) in the project navigation.
-                    3. *Create a sprint*: &rightarrow; Go to [Backlogs]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) and click "+ Sprint" to create a new sprint. Move work packages from the backlog to the sprint to plan the work to be done. When ready, click "Start sprint".
-                    4. *View your Sprint board*: &rightarrow; Go to [Boards]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; Open the sprint's board by clicking on the sprint's name.
-                    5. *Create a new work package*: &rightarrow; Go to [Work packages &rightarrow; Create]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new).
-                    6. *Create and update a project plan*: &rightarrow; Go to [Project plan](##query:scrum_project__query__project_plan) in the project navigation.
-                    7. *Activate further modules*: &rightarrow; Go to [Project settings &rightarrow; Modules]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules).
+                    1. *邀請新成員加入專案*：&rightarrow; 在專案導覽中前往[成員]({{opSetting:base_url}}/projects/your-scrum-project/members)。
+                    2. *檢視產品待辦事項與衝刺待辦事項*：&rightarrow; 在專案導覽中前往[待辦事項]({{opSetting:base_url}}/projects/your-scrum-project/backlogs)。
+                    3. *建立衝刺*：&rightarrow; 前往[待辦事項]({{opSetting:base_url}}/projects/your-scrum-project/backlogs)，按一下「+ 衝刺」建立新的衝刺。將任務從待辦事項移至衝刺，以規劃要完成的工作。準備就緒後，按一下「開始衝刺」。
+                    4. *檢視衝刺看板*：&rightarrow; 前往[看板]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) &rightarrow; 按一下衝刺名稱以開啟該衝刺的看板。
+                    5. *建立新任務*：&rightarrow; 前往[任務 &rightarrow; 建立]({{opSetting:base_url}}/projects/your-scrum-project/work_packages/new)。
+                    6. *建立並更新專案計畫*：&rightarrow; 在專案導覽中前往[專案計畫](##query:scrum_project__query__project_plan)。
+                    7. *啟用更多模組*：&rightarrow; 前往[專案設定 &rightarrow; 模組]({{opSetting:base_url}}/projects/your-scrum-project/settings/modules)。
 
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support[at]openproject.com](mailto:support@openproject.com).
+                    您可以在此找到我們的[使用手冊](https://www.openproject.org/docs/user-guide/)。
+                    如有任何問題或需要支援，請與我們聯絡：[support[at]openproject.com](mailto:support@openproject.com)。
               item_5:
                 options:
-                  name: 工作套件
+                  name: 任務
               item_6:
                 options:
                   name: 專案計畫
@@ -368,7 +368,7 @@ zh-TW:
             item_3:
               subject: 聯絡表格
             item_4:
-              subject: 功能旋轉盤
+              subject: 功能輪播
               children:
                 item_0:
                   subject: 為功能導覽製作螢幕截圖
@@ -388,63 +388,63 @@ zh-TW:
             item_10:
               subject: 內部連結結構
             item_11:
-              subject: Develop v1.0
+              subject: 開發 v1.0
             item_12:
-              subject: Release v1.0
+              subject: 發布 v1.0
             item_13:
-              subject: Develop v1.1
+              subject: 開發 v1.1
             item_14:
-              subject: Release v1.1
+              subject: 發布 v1.1
             item_15:
-              subject: Develop v2.0
+              subject: 開發 v2.0
             item_16:
-              subject: Release v2.0
+              subject: 發布 v2.0
           wiki: |
-            ### Sprint 規劃會議
+            ### 衝刺規劃會議
 
-            _請在此記錄 Sprint 規劃會議的主題_
+            _請在此記錄衝刺規劃會議的議題_
 
-            * 時間框定 (8 小時)
-            * 輸入：產品 Backlog
-            * 輸出：Sprint Backlog
+            * 時間盒（8 小時）
+            * 輸入：產品待辦事項
+            * 輸出：衝刺待辦事項
 
-            * 分成兩個額外的時間方塊(4 小時)：
+            * 分為兩個各 4 小時的時間盒：
 
-                * Product Owner 向團隊提出 [Product Backlog]({{opSetting:base_url}}/projects/your-scrum-project/backlogs) 和優先順序，並解釋 Sprint 目標，團隊必須同意。他們一起從 Product Backlog 中排列出團隊在下一個衝刺中要處理的主題的優先順序。團隊承諾完成所討論的交付。
-                * 團隊自主地(在沒有 Product Owner 的情況下）進行詳細計劃，並從討論的需求中分解任務，以整合出 [Sprint Backlog]({{opSetting:base_url}}/projects/your-scrum-project/backlogs).
-
-
-            #### 每日 Scrum 會議
-
-            _請在此記錄每日 Scrum 會議的主題_
-
-            * 簡短的團隊每日狀態會議。
-            * 時間框定（最多 15 分鐘)。
-            * 站立會議，討論任務板上的下列主題。
-                * 在下一次每日 Scrum 之前，我打算做什麼？
-                * 什麼阻礙了我的工作(障礙)？
-            * Scrum Master 主持並記錄 Sprint Impediments。
-            * Product Owner 可能會參與，以便隨時掌握資訊。
-
-            ### Sprint Review 會議
-
-            _請在此記錄 Sprint Review 會議的主題_
-
-            * 時間框定 (4 小時)。
-            * 每人最多 1 小時的準備時間。
-            * 團隊向產品擁有者和其他有興趣的人展示這次衝刺的成果。
-            * 重要事項：無假人、無 PowerPoint！只需展示已完成的產品功能(增量)。
-            * 希望得到產品所有人、利害關係人及其他人士的反饋，並將其納入進一步的工作中。
-            * 基於所展示的功能，產品負責人決定使用此增量或進一步開發。這種可能性允許早期投資報酬率。
+                * 產品負責人向團隊說明[產品待辦事項]({{opSetting:base_url}}/projects/your-scrum-project/backlogs)與優先順序，並解釋衝刺目標，團隊須對此達成共識。雙方一同排定團隊在下一個衝刺中要處理的產品待辦事項優先順序。團隊承諾完成所討論的交付內容。
+                * 團隊自主（不含產品負責人）進行詳細規劃，將所討論的需求拆解為任務，整合成[衝刺待辦事項]({{opSetting:base_url}}/projects/your-scrum-project/backlogs)。
 
 
-            ### Sprint Retrospective
+            ### 每日站會
 
-            _請在此記錄 Sprint Retrospective 會議的主題_
+            _請在此記錄每日站會的議題_
 
-            * 時間框定 (3 小時)。
-            * Sprint Review 之後，將由 Scrum Master 主持。
-            * 團隊討論 Sprint：哪些地方進展順利，哪些地方需要改進，以提高下一個 Sprint 的生產力，甚至獲得更多樂趣。
+            * 團隊每天簡短的狀態會議。
+            * 時間盒（最多 15 分鐘）。
+            * 站立會議，討論任務看板上的下列議題：
+                * 在下一次每日站會之前，我打算做什麼？
+                * 有什麼阻礙了我的工作（障礙）？
+            * Scrum Master 主持會議並記錄衝刺障礙。
+            * 產品負責人可以參加，以掌握最新狀況。
+
+            ### 衝刺審查會議
+
+            _請在此記錄衝刺審查會議的議題_
+
+            * 時間盒（4 小時）。
+            * 每人最多一小時的準備時間。
+            * 團隊向產品負責人及其他相關人員展示本次衝刺的成果。
+            * 重點：不要假資料，也不要 PowerPoint！只展示已完成的產品功能（增量）。
+            * 歡迎產品負責人、利害關係人及其他人提供回饋，並將納入後續工作。
+            * 產品負責人依據展示的功能，決定要上線此增量或繼續開發。這讓投資能及早獲得報酬（ROI）。
+
+
+            ### 衝刺回顧
+
+            _請在此記錄衝刺回顧會議的議題_
+
+            * 時間盒（3 小時）。
+            * 在衝刺審查會議之後進行，由 Scrum Master 主持。
+            * 團隊討論本次衝刺：哪些做得好、哪些需要改善，讓下一個衝刺更有效率，甚至更有樂趣。
       statuses:
         item_0:
           name: 新增
@@ -497,40 +497,40 @@ zh-TW:
         item_3:
           name: 功能
         item_4:
-          name: 史詩等級
+          name: Epic
         item_5:
           name: 使用者需求
         item_6:
           name: 錯誤
       global_queries:
         item_0:
-          name: 'Epic children: User stories and bugs'
+          name: Epic 子項目：使用者需求與錯誤
         item_1:
-          name: 'User story children: Tasks'
+          name: 使用者需求子項目：任務
       type_configuration:
         item_0:
           form_configuration:
             item_0:
-              group_name: User stories and bugs
+              group_name: 使用者需求與錯誤
         item_1:
           form_configuration:
             item_0:
-              group_name: Tasks
+              group_name: 任務
       welcome:
-        title: 歡迎使用OpenProject
+        title: 歡迎使用 OpenProject
         text: |
-          OpenProject 是領先的開放原始碼專案管理軟體。它支援傳統、敏捷以及混合式專案管理，並讓您完全控制您的資料。
+          OpenProject 是領先的開放原始碼專案管理軟體。它支援傳統、敏捷以及混合式專案管理，並讓您完全掌控自己的資料。
 
-          核心功能和用例：
+          核心功能與使用情境：
 
-          * 專案組合管理](https://www.openproject.org/collaboration-software-features/project-portfolio-management/)
-          * 專案規劃與排程](https://www.openproject.org/collaboration-software-features/project-planning-scheduling/)
-          * 任務管理與問題追蹤](https://www.openproject.org/collaboration-software-features/task-management/)
-          * [Agile Boards (Scrum and Kanban)](https://www.openproject.org/collaboration-software-features/agile-project-management/)
-          * 需求管理與發行規劃](https://www.openproject.org/collaboration-software-features/product-development/)
+          * [專案組合管理](https://www.openproject.org/collaboration-software-features/project-portfolio-management/)
+          * [專案規劃與排程](https://www.openproject.org/collaboration-software-features/project-planning-scheduling/)
+          * [任務管理與問題追蹤](https://www.openproject.org/collaboration-software-features/task-management/)
+          * [敏捷看板（Scrum 與 Kanban）](https://www.openproject.org/collaboration-software-features/agile-project-management/)
+          * [需求管理與發布規劃](https://www.openproject.org/collaboration-software-features/product-development/)
           * [時間與成本追蹤、預算](https://www.openproject.org/collaboration-software-features/time-tracking/)
           * [團隊協作與文件](https://www.openproject.org/collaboration-software-features/team-collaboration/)
 
           歡迎來到專案管理的未來。
 
-          給管理員：您可以更改此歡迎文字 [在此]({{opSetting:base_url}}/admin/settings/general)。
+          給管理員：您可以[在此]({{opSetting:base_url}}/admin/settings/general)變更此歡迎文字。
