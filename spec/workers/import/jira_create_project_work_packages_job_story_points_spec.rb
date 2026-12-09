@@ -29,8 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
   include_context "with a jira demo issue"
 
   # Issue with values for all custom field types
@@ -42,8 +41,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
     let(:work_package) { WorkPackage.find("DPPP-6") }
 
     before do
-      create_project_role
-      create_project
+      set_up_project_for_work_packages
       create(:jira_field, jira_import:,
                           origin_id: "customfield_10500",
                           payload: {

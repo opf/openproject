@@ -27,20 +27,41 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "spec_helper"
+module Import
+  class JiraCreatePrioritiesJob < ApplicationJob
+    include Import::JiraJobLogging
 
-RSpec.describe Import::JiraWorkflowTransitions do
-  describe ".allow_all_status_transitions" do
-    let(:role) { create(:project_role) }
-    let(:workflow) { create(:named_workflow) }
+    self.jira_object_type = "priority"
 
-    before { create_list(:status, 2) }
+    def text
+      I18n.t(:"admin.jira.run.jobs.#{self.class.to_s.demodulize}.title")
+    end
 
-    it "leaves no built transitions on the given role and workflow" do
-      described_class.allow_all_status_transitions(role, workflow)
+    def perform(jira_import_id)
+      @jira_import = Import::JiraImport.find(jira_import_id)
 
-      expect(role.association(:workflow_status_transitions).target).to be_empty
-      expect(workflow.association(:status_transitions).target).to be_empty
+      used_priorities.each do |origin_id, name|
+        with_log_context(jira_object_id_or_name: name) { find_or_create_priority(origin_id, name) }
+      end
+    end
+
+    private
+
+    def used_priorities
+      Import::JiraIssue
+        .where(jira_import_id: @jira_import.id)
+        .with_field_set("priority")
+        .distinct
+        .pluck(Arel.sql("payload #>> '{fields,priority,id}'"), Arel.sql("payload #>> '{fields,priority,name}'"))
+        .sort_by { |origin_id, _name| origin_id.to_i }
+    end
+
+    def find_or_create_priority(origin_id, name)
+      jira_leg = Import::JiraPriority.find_by!(origin_id:, jira_import_id: @jira_import.id)
+
+      @jira_import.find_or_create_op_leg_by_name(IssuePriority, name, jira_leg:) do
+        IssuePriority.create!(name:)
+      end
     end
   end
 end

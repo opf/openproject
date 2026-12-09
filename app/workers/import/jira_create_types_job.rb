@@ -28,31 +28,55 @@
 #++
 
 module Import
-  class JiraCreateWorkflowTransitionsJob < ApplicationJob
+  class JiraCreateTypesJob < ApplicationJob
     include Import::JiraJobLogging
 
-    self.jira_object_type = "workflow"
+    self.jira_object_type = "issueType"
 
     def text
       I18n.t(:"admin.jira.run.jobs.#{self.class.to_s.demodulize}.title")
     end
 
     def perform(jira_import_id)
-      role = Role.find_by!(name: "JiraMember")
-      workflows_of_imported_types(jira_import_id).each do |workflow|
-        OpenProject::Mutex.with_advisory_lock_transaction(workflow) do
-          JiraWorkflowTransitions.allow_all_status_transitions(role, workflow)
+      @jira_import = Import::JiraImport.find(jira_import_id)
+
+      used_issue_types.each do |origin_id, name|
+        with_log_context(jira_object_id_or_name: name) do
+          type = find_or_create_type(origin_id, name)
+          ensure_project_variants_allowed(type)
         end
       end
     end
 
     private
 
-    def workflows_of_imported_types(jira_import_id)
-      workflow_ids = JiraOpenProjectReference
-        .where(jira_import_id:, op_entity_class: Workflow.name, uses_existing: false)
-        .select("op_entity_id::bigint")
-      Workflow.where(id: workflow_ids)
+    def used_issue_types
+      Import::JiraIssue
+        .where(jira_import_id: @jira_import.id)
+        .distinct
+        .pluck(Arel.sql("payload #>> '{fields,issuetype,id}'"), Arel.sql("payload #>> '{fields,issuetype,name}'"))
+        .sort_by { |origin_id, _name| origin_id.to_i }
+    end
+
+    def find_or_create_type(origin_id, name)
+      jira_leg = Import::JiraIssueType.find_by!(origin_id:, jira_import_id: @jira_import.id)
+
+      @jira_import.find_or_create_op_leg_by_name(Type, name, jira_leg:) do
+        create_type(name)
+      end
+    end
+
+    def create_type(name)
+      service_call = WorkPackageTypes::CreateService.new(user: User.system).call(name:)
+      raise service_call.message unless service_call.success?
+
+      service_call.result
+    end
+
+    def ensure_project_variants_allowed(type)
+      return if type.allow_project_variants?
+
+      raise I18n.t("admin.jira.run.project_variants_not_allowed", type: type.name)
     end
   end
 end

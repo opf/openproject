@@ -1813,12 +1813,16 @@ en:
             title: "Create labels"
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: "Create parent-child relations for '%{jira_project_name}'"
+          JiraCreatePrioritiesJob:
+            title: "Create priorities"
           JiraCreateProjectJob:
             title: "Create project '%{jira_project_name}'"
           JiraCreateProjectRoleJob:
             title: "Create 'JiraMember' project role"
           JiraCreateProjectTimeEntriesJob:
             title: "Create time entries for '%{jira_project_name}'"
+          JiraCreateProjectTypeVariantsJob:
+            title: "Create type variants for '%{jira_project_name}'"
           JiraCreateProjectVersionsJob:
             title: "Create versions for '%{jira_project_name}'"
           JiraCreateProjectWorkPackagesJob:
@@ -1827,10 +1831,12 @@ en:
             title: "Create relations for '%{jira_project_name}'"
           JiraCreateSprintsJob:
             title: "Create sprints"
+          JiraCreateStatusesJob:
+            title: "Create statuses"
+          JiraCreateTypesJob:
+            title: "Create types"
           JiraCreateUsersJob:
             title: "Create users"
-          JiraCreateWorkflowTransitionsJob:
-            title: "Create 'JiraMember' workflow transitions"
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: "Download work package attachments for '%{jira_project_name}'"
           JiraFetchCustomFieldJob:
@@ -2074,13 +2080,13 @@ en:
               title: "Create users, groups and memberships"
             "5":
               rest_line_text: ""
-              title: "Create roles and custom fields"
+              title: "Create roles, custom fields, types, statuses and priorities"
             "6":
               rest_line_text: "Creating %{projects_number} more projects"
               title: "Create projects"
             "7":
-              rest_line_text: "Creating versions and sprints for %{projects_number} more projects"
-              title: "Create project versions and sprints"
+              rest_line_text: "Creating versions, sprints and type variants for %{projects_number} more projects"
+              title: "Create project versions, sprints and type variants"
             "8":
               rest_line_text: "Creating work packages for %{projects_number} more projects"
               title: "Create work packages"

@@ -29,7 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraTypeVariants::CreateService, with_settings: { work_packages_identifier: "semantic" } do
+RSpec.describe Import::JiraTypeVariants::CreateService do
   shared_let(:user) { create(:admin) }
   shared_let(:jira_import) { create(:jira_import, author: user) }
 
