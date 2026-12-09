@@ -155,7 +155,7 @@ RSpec.describe Queries::WorkPackages::Filter::HybridSearchFilter do
       expect(WorkPackageEmbedding).to have_received(:with_iterative_index_scan)
     end
 
-    it "fills the semantic result limit with work packages matching the other filters before more similar ones" do
+    it "applies the other filters before limiting the semantic matches" do
       stub_const("WorkPackageEmbedding::SEARCH_LIMIT", 1)
       query.filters.reject! { it.name == :status_id }
       query.add_filter("status_id", "c", [])
