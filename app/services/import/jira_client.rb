@@ -248,6 +248,10 @@ module Import
           })
     end
 
+    def project_components(project_id_or_key:)
+      get("/rest/api/2/project/#{project_id_or_key}/components")
+    end
+
     def issue_types
       get("/rest/api/2/issuetype")
     end

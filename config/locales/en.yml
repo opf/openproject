@@ -1834,6 +1834,8 @@ en:
             title: "Create parent-child relations for '%{jira_project_name}'"
           JiraCreatePrioritiesJob:
             title: "Create priorities"
+          JiraCreateProjectCategoriesJob:
+            title: "Create categories for '%{jira_project_name}'"
           JiraCreateProjectJob:
             title: "Create project '%{jira_project_name}'"
           JiraCreateProjectRoleJob:
@@ -1866,6 +1868,8 @@ en:
             title: "Fetch priorities"
           JiraFetchProjectBoardsJob:
             title: "Fetch boards for project '%{jira_project_name}'"
+          JiraFetchProjectComponentsJob:
+            title: "Fetch components for project '%{jira_project_name}'"
           JiraFetchProjectIssuesJob:
             title: "Fetch issues for project '%{jira_project_name}'"
           JiraFetchProjectVersionsJob:
@@ -2089,8 +2093,8 @@ en:
               rest_line_text: "Downloading attachments for %{projects_number} more projects"
               title: "Download attachments"
             "2":
-              rest_line_text: "Fetching issues, boards and versions for %{projects_number} more projects"
-              title: "Fetch project issues, boards and versions"
+              rest_line_text: "Fetching components, issues, boards and versions for %{projects_number} more projects"
+              title: "Fetch project components, issues, boards and versions"
             "3":
               rest_line_text: ""
               title: "Fetch users, sprints and custom fields"
@@ -2104,8 +2108,8 @@ en:
               rest_line_text: "Creating %{projects_number} more projects"
               title: "Create projects"
             "7":
-              rest_line_text: "Creating versions, sprints and type variants for %{projects_number} more projects"
-              title: "Create project versions, sprints and type variants"
+              rest_line_text: "Creating categories, versions, sprints and type variants for %{projects_number} more projects"
+              title: "Create categories, project versions, sprints and type variants"
             "8":
               rest_line_text: "Creating work packages for %{projects_number} more projects"
               title: "Create work packages"
@@ -8450,13 +8454,6 @@ en:
       note_placeholder: "Why are you setting this reminder?"
       success_deletion_message: "Reminder deleted successfully."
       success_update_message: "Reminder updated successfully."
-  work_package_watchers_tab:
-    button_add_watcher: "Add watcher"
-    currently_watching: "Currently watching"
-    empty_state:
-      description: "No one is currently watching this work package."
-      not_allowed: "You are not allowed to see the list of watchers."
-      title: "No watchers"
   work_package_relations_tab:
     index:
       action_bar_title: "Add relations to other work packages to create a link between them."
@@ -8534,6 +8531,13 @@ en:
       relates_to_description: "Creates a visible link between the two work packages with no additional effect"
       required_description: "Marks this work package as being a requirement to the related one"
       requires_description: "Marks the related work package as a requirement to this one"
+  work_package_watchers_tab:
+    button_add_watcher: "Add watcher"
+    currently_watching: "Currently watching"
+    empty_state:
+      description: "No one is currently watching this work package."
+      not_allowed: "You are not allowed to see the list of watchers."
+      title: "No watchers"
 
   work_packages:
     assign_to_me:

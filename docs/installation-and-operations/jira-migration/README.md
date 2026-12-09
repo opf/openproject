@@ -32,6 +32,7 @@ The Jira Migrator is currently in beta and supports the following data:
 - Projects
 - Project identifiers
 - Project versions
+- Project components (as categories)
 - Sprints and sprint assignments (requires Jira Software, see [Sprints and agile data migration](./sprints-and-agile-data/))
 - Issues
 - Issue identifiers

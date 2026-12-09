@@ -65,6 +65,8 @@ module Import
             find_each_imported_project(jira_import) do |jira_project|
               Import::JiraFetchProjectIssuesJob.set(good_job_labels: ["stage_2"]).perform_later(jira_import.id, jira_project.id)
               Import::JiraFetchProjectVersionsJob.set(good_job_labels: ["stage_2"]).perform_later(jira_import.id, jira_project.id)
+              Import::JiraFetchProjectComponentsJob.set(good_job_labels: ["stage_2"]).perform_later(jira_import.id,
+                                                                                                    jira_project.id)
               Import::JiraFetchProjectBoardsJob.set(good_job_labels: ["stage_2"]).perform_later(jira_import.id, jira_project.id)
             end
           end
@@ -97,6 +99,9 @@ module Import
           start_stage(batch, 7) do
             find_each_imported_project(jira_import) do |jira_project|
               Import::JiraCreateProjectVersionsJob
+                .set(good_job_labels: ["stage_7"])
+                .perform_later(jira_import.id, jira_project.id)
+              Import::JiraCreateProjectCategoriesJob
                 .set(good_job_labels: ["stage_7"])
                 .perform_later(jira_import.id, jira_project.id)
               Import::JiraCreateProjectTypeVariantsJob
