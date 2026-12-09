@@ -480,9 +480,11 @@ describe('InitYjsProviderController', () => {
       return event.defaultPrevented;
     };
 
+    const edit = () => provider.document.getText('content').insert(0, 'x');
+
     const withUnsentEdit = () => {
       markSynced();
-      provider.incrementUnsyncedChanges();
+      edit();
     };
 
     beforeEach(() => {
@@ -499,10 +501,10 @@ describe('InitYjsProviderController', () => {
         arrange: () => {
           markSynced();
           loseConnection();
-          provider.incrementUnsyncedChanges();
+          edit();
         },
       },
-      { state: 'with an edit made before the provider has synced', arrange: () => provider.incrementUnsyncedChanges() },
+      { state: 'with an edit made before the provider has synced', arrange: edit },
     ])('$state', ({ arrange }) => {
       beforeEach(() => arrange());
 
@@ -519,6 +521,17 @@ describe('InitYjsProviderController', () => {
     describe.each([
       ...noPendingChanges,
       { state: 'before the provider has synced without edits', arrange: () => undefined },
+      { state: 'with only the sync handshake unanswered', arrange: () => provider.forceSync() },
+      {
+        state: 'with an edit that the server acknowledged after a reconnect',
+        arrange: () => {
+          markSynced();
+          loseConnection();
+          edit();
+          provider.forceSync();
+          provider.decrementUnsyncedChanges();
+        },
+      },
     ])('$state', ({ arrange }) => {
       beforeEach(() => arrange());
 

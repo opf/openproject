@@ -77,6 +77,7 @@ export default class extends Controller {
   private cache:DocumentCache | null = null;
   private cacheProvider:HocuspocusProvider | null = null;
   private readonly syncedProviders = new WeakSet<HocuspocusProvider>();
+  private readonly providersWithUnsentEdits = new WeakSet<HocuspocusProvider>();
   private currentToken = '';
   private canUseCachedToken = true;
   private refusal:RefusalKind | null = null;
@@ -153,15 +154,23 @@ export default class extends Controller {
   }
 
   /**
-   * Counts only edits, unlike `everyEditSent()`: a document that was never synced but not edited
-   * either has nothing to warn about. Every edit counted here also keeps the offline copy.
-   * After a refusal, staying cannot get the edits sent, so there is nothing to warn about.
+   * The provider's unsynced count also covers its own sync handshake, which is not an edit, so
+   * local edits are tracked until the server has acknowledged everything.
    */
   private hasUnsentEdits():boolean {
     const provider = this.cacheProvider;
     if (this.refusal || !provider || provider !== this.ownedProvider) return false;
 
-    return provider.hasUnsyncedChanges;
+    return this.providersWithUnsentEdits.has(provider) && provider.hasUnsyncedChanges;
+  }
+
+  private trackUnsentEdits(provider:HocuspocusProvider, doc:Y.Doc):void {
+    doc.on('update', (_update:Uint8Array, origin:unknown) => {
+      if (origin !== provider) this.providersWithUnsentEdits.add(provider);
+    });
+    provider.on('unsyncedChanges', ({ number }:{ number:number }) => {
+      if (number === 0) this.providersWithUnsentEdits.delete(provider);
+    });
   }
 
   private releaseSessionResources():void {
@@ -225,6 +234,7 @@ export default class extends Controller {
 
     const provider = this.createProvider(doc, signal);
     provider.on('synced', () => this.syncedProviders.add(provider));
+    this.trackUnsentEdits(provider, doc);
     const refreshService = this.createTokenRefreshService(provider, signInPath);
 
     this.cache = cache;
