@@ -3238,8 +3238,6 @@ en:
         allow: "No values will be available to any project unless you manually activate them in each project individually."
         block: "All values will be available in all projects unless you manually deactivate them in individual projects."
       value_with_project: "%{value} (%{project})"
-    reorder_alphabetical: "Reorder values alphabetically"
-    reorder_confirmation: "Warning: The current order of available values as well as all unsaved values will be lost. Are you sure you want to continue?"
     semantic_keys:
       job_title: "Job title"
       none: "None"
@@ -5738,7 +5736,6 @@ en:
   notice_auth_stage_wrong_stage: "Expected to finish authentication stage '%{expected}', but '%{actual}' returned."
   notice_bad_request: "Bad Request."
   notice_can_t_change_password: "This account uses an external authentication source. Impossible to change the password."
-  notice_custom_options_deleted: "Option '%{option_value}' and its %{num_deleted} occurrences were deleted."
   notice_deletion_scheduled: "The deletion has been scheduled and is performed asynchronously."
   notice_email_error: "An error occurred while sending mail (%{value})"
   notice_email_sent: "An email was sent to %{value}"
@@ -8540,6 +8537,14 @@ en:
       relates_to_description: "Creates a visible link between the two work packages with no additional effect"
       required_description: "Marks this work package as being a requirement to the related one"
       requires_description: "Marks the related work package as a requirement to this one"
+  work_package_watchers_tab:
+    button_add_watcher: "Add watcher"
+    currently_watching: "Currently watching"
+    empty_state:
+      description: "No one is currently watching this work package."
+      not_allowed: "You are not allowed to see the list of watchers."
+      title: "No watchers"
+
   work_package_watchers_tab:
     button_add_watcher: "Add watcher"
     currently_watching: "Currently watching"

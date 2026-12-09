@@ -61,8 +61,6 @@ module Admin
         def values
           if value.nil?
             { parent_id: parent&.id }
-          elsif custom_field.list?
-            { label: value.value }
           else
             { label: value.label, short: value.short, weight: value.weight }
           end

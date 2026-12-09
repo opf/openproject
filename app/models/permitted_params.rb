@@ -516,7 +516,6 @@ class PermittedParams
           :project_specific_value_restriction,
           :allow_additional_project_values,
           :project_level_value_management,
-          { custom_options_attributes: %i(id value default_value position) },
           { type_ids: [] }
         ],
         enumeration: %i(
