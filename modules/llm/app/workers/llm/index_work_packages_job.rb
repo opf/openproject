@@ -43,6 +43,7 @@ module Llm
     # without an id it syncs every semantic index with automatic updates enabled, as run by cron
     def perform(semantic_index_id = nil)
       return unless OpenProject::Llm::Features[:semantic_search].available?
+      return unless EnterpriseToken.allows_to?(Llm::WorkPackages::SemanticSearch::ENTERPRISE_FEATURE)
 
       semantic_indexes(semantic_index_id).find_each { |semantic_index| sync(semantic_index) }
     end

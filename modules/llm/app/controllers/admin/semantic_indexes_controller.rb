@@ -32,11 +32,16 @@ module Admin
     include OpTurbo::ComponentStream
 
     layout "admin"
-    menu_item :llm_connection
+    menu_item :semantic_search
 
     before_action :require_feature
     before_action :require_admin
     before_action :require_available
+
+    guard_enterprise_feature(Llm::WorkPackages::SemanticSearch::ENTERPRISE_FEATURE) do
+      redirect_to semantic_search_path, status: :see_other
+    end
+
     before_action :find_semantic_index,
                   only: %i[edit_dialog update deletion_dialog destroy
                            toggle_automatic_indexing activation_dialog activate]
@@ -92,7 +97,7 @@ module Admin
         flash[:error] = result.errors.full_messages
       end
 
-      redirect_to llm_feature_bindings_path, status: :see_other
+      redirect_to semantic_search_path, status: :see_other
     end
 
     def toggle_automatic_indexing
@@ -107,7 +112,7 @@ module Admin
         flash[:error] = result.message
       end
 
-      redirect_to llm_feature_bindings_path, status: :see_other
+      redirect_to semantic_search_path, status: :see_other
     end
 
     def activation_dialog
@@ -127,7 +132,7 @@ module Admin
         flash[:error] = result.message
       end
 
-      redirect_to llm_feature_bindings_path, status: :see_other
+      redirect_to semantic_search_path, status: :see_other
     end
 
     def status
@@ -140,10 +145,24 @@ module Admin
 
     private
 
+    def detect_dimensions(llm_model)
+      return if llm_model.nil? || dimensions_known?(llm_model)
+
+      LlmConnections::DetectCapabilitiesService.new(llm_model.inference_provider).detect_dimensions(llm_model.external_id)
+    end
+
+    def dimensions_known?(llm_model)
+      case llm_model.custom_dimensions_state
+      when "supported" then true
+      when "unsupported" then llm_model.dimensions.present?
+      else false
+      end
+    end
+
     def respond_to_save(result, notice:)
       result.on_success do
         flash[:notice] = notice
-        redirect_to llm_feature_bindings_path, status: :see_other
+        redirect_to semantic_search_path, status: :see_other
       end
 
       result.on_failure do
@@ -176,6 +195,7 @@ module Admin
     def assign_choice(semantic_index)
       semantic_index.assign_attributes(semantic_index_params)
       semantic_index.llm_model = LlmConnections::ModelChoice.new(semantic_index.llm_model_id, picked_provider_id).model
+      detect_dimensions(semantic_index.llm_model)
       return if semantic_index.persisted?
 
       semantic_index.prefill_from_model(previous: LlmModel.find_by(id: params.dig(:semantic_index, :prefilled_from_model_id)))

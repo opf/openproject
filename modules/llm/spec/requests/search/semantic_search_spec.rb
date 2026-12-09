@@ -32,6 +32,7 @@ require_module_spec_helper
 
 RSpec.describe "Search page with semantic search", :skip_csrf,
                type: :rails_request,
+               with_ee: %i[semantic_search],
                with_flag: { llm_connection: true, semantic_search: true },
                with_settings: { llm_features_enabled: true } do
   let(:admin) { create(:admin) }
@@ -71,6 +72,15 @@ RSpec.describe "Search page with semantic search", :skip_csrf,
   end
 
   context "with the feature flag off", with_flag: { semantic_search: false } do
+    it "marks semantic search as unavailable and uses text search" do
+      get_search_page(search_mode: "semantic")
+
+      expect(component_tag["data-semantic-search-available"]).to eq "false"
+      expect(component_tag["data-search-mode"]).to eq '"text"'
+    end
+  end
+
+  context "without an enterprise token", with_ee: false do
     it "marks semantic search as unavailable and uses text search" do
       get_search_page(search_mode: "semantic")
 

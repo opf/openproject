@@ -279,13 +279,8 @@ RSpec.describe "Automations", :js, with_ee: %i[custom_actions] do
       new_ca_page.set_button_label("Move project")
       # Add date custom action which has a different admin layout
 
-      ignore_ferrum_javascript_error do
-        select date_custom_field.name, from: "Add action"
-      end
-
-      ignore_ferrum_javascript_error do
-        select "on", from: date_custom_field.name
-      end
+      select date_custom_field.name, from: "Add action"
+      select "on", from: date_custom_field.name
 
       date = (Date.current + 5.days)
       find("#automation_actions_custom_field_#{date_custom_field.id}_visible").click

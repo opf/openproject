@@ -28,6 +28,7 @@ en:
         semantic_index: "Semantic Index"
       llm_model:
         admin_context_window: "Context window"
+        capability_custom_dimensions: "Custom dimensions"
         capability_function_calling: "Tool calling"
         capability_reasoning: "Reasoning"
         capability_structured_output: "Structured output"
@@ -100,6 +101,9 @@ en:
               limit_reached: "At most %{count} semantic indexes can exist. Delete one to create another."
               locked_while_indexing: "cannot be changed while it is being indexed."
             llm_model_id:
+              custom_dimensions_unknown: "could not be checked for custom dimensions support. Set it in the model's settings."
+              dimensions_too_large: "has fixed vectors of %{size} dimensions, more than the %{maximum} that can be stored."
+              dimensions_unknown: "has fixed dimensions that are unknown. Set them in the model's settings."
               locked_while_indexing: "cannot be changed while the semantic index is being indexed."
               not_offered: "is not an embedding model offered by any inference provider."
     models:
@@ -186,10 +190,14 @@ en:
         automatic_updates_caption: "When enabled the index will automatically update in the background without requiring user action."
         batch_size_caption: "Number of work packages sent to the embedding API per request."
         context_token_length_caption: "Maximum number of tokens embedded per work package."
+        dimensions_custom_caption: "This model supports custom dimensions."
+        dimensions_fixed_caption: "Fixed by the model, which does not support custom dimensions."
+        dimensions_unknown_caption: "Custom dimensions support could not be checked. Set it in the model's settings."
         embedding_vector_dimensions_caption: "Must match the selected model."
         fixed_parameters: "Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters."
         locked_while_indexing: "Model, context length and dimensions can't be changed while the semantic index is being indexed."
         model_caption: "Only models known to create embeddings are offered."
+        option_too_large: "%{model} (vectors too large)"
         option_unqualified: "%{model} (no longer eligible)"
       indexing:
         failed_work_packages:
@@ -236,6 +244,27 @@ en:
       dangling: "%{model} is no longer offered by the LLM server. This feature will not run until another model is selected."
       form:
         model_caption_ruled_out: "Models known to lack a capability this feature needs are not offered."
+        temperature:
+          caption: "Higher values give more varied responses. Each action can override it."
+          caption_free_text: "Higher values give more varied responses. Each action can override it. Saving tests it with a short request."
+          muted_by_thinking: "Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort."
+          unavailable: "Save a model the LLM server offers to set the default temperature."
+          unsupported: "The selected model does not allow a custom temperature."
+        thinking:
+          caption: "Balance answer quality against speed and cost."
+          caption_free_text: "The value your model expects, e.g. \"low\", or \"none\" for off. Leave empty to send nothing. Saving tests it with a short request."
+          unavailable: "Save a model the LLM server offers to set the thinking effort."
+          unsupported: "The selected model does not allow a custom thinking effort."
+        thinking_levels:
+          high: "High"
+          low: "Low"
+          max: "Maximum"
+          medium: "Medium"
+          minimal: "Minimal"
+          model_default: "Model default"
+          "off": "Off"
+          "on": "On"
+          xhigh: "Extra high"
       inherit_with_default: "Use the default (%{model})"
       inherit_without_default: "Use the default (none set)"
       option_unqualified: "%{model} (no longer eligible for this feature)"
@@ -284,6 +313,7 @@ en:
         context_window: "Context window"
         context_window_caption: "How many tokens this model accepts. Leave blank if you do not know."
         context_window_known: "Leave blank to use %{value}, %{source}."
+        custom_dimensions_caption: "Whether features can request vectors with custom dimensions."
         dimensions_caption: "How many numbers each vector has. Leave blank if you do not know."
         dimensions_known: "Leave blank to use %{value}, measured when the model's capabilities were checked."
         display_name_caption: "An optional friendly name shown instead of the model id."
@@ -327,6 +357,13 @@ en:
         semantic_index: "Semantic index \"%{title}\""
   attributes:
     semantic_similarity: "Similarity"
+  ee:
+    features:
+      semantic_search: "Semantic search"
+    upsell:
+      semantic_search:
+        description: "Find work packages by meaning, not just keywords. Describe what you're looking for in your own words."
+        title: "Semantic search"
   label_search_by_meaning: "Search by meaning"
   llm:
     api_formats:
@@ -344,6 +381,8 @@ en:
       vertexai: "Google Vertex AI"
       xai: "xAI"
     capabilities:
+      custom_dimensions:
+        label: "Custom dimensions"
       embeddings:
         label: "Embeddings"
       function_calling:
@@ -433,4 +472,5 @@ en:
   menus:
     admin:
       llm_connection: "LLM settings"
+      semantic_search: "Semantic search"
   setting_llm_features_enabled: "Enable LLMs for this instance"

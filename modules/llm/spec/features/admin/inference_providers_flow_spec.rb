@@ -32,6 +32,7 @@ require_module_spec_helper
 
 RSpec.describe "Setting up several inference providers",
                :js, :llm_server_helpers, :webmock,
+               with_ee: %i[semantic_search],
                with_flag: { llm_connection: true, semantic_search: true } do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
@@ -130,6 +131,7 @@ RSpec.describe "Setting up several inference providers",
     expect(page).to have_text(I18n.t("admin.llm_feature_bindings.update.success", feature: "Text assistant"))
     expect(LlmFeatureBinding.find_by!(feature_key: "description_assistant").llm_model.inference_provider).to eq(second)
 
+    visit semantic_search_path
     find_test_selector("llm-semantic-index--new-button").click
 
     within_test_selector("llm-semantic-index-dialog") do
@@ -149,7 +151,7 @@ RSpec.describe "Setting up several inference providers",
     expect(page).to have_test_selector("llm-semantic-index--box", text: "Docs")
     expect(SemanticIndex.sole.llm_model.inference_provider).to eq(first)
 
-    on_tab "Inference providers"
+    visit llm_connection_path
 
     choose_row_action(second, I18n.t("admin.inference_providers.menu.delete"))
 

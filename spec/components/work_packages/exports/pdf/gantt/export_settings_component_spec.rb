@@ -40,6 +40,12 @@ RSpec.describe WorkPackages::Exports::PDF::Gantt::ExportSettingsComponent, type:
                                type: "checkbox", checked: false)
   end
 
+  it "offers to repeat the work package ID on every page, unchecked by default" do
+    render_inline(component)
+
+    expect(page).to have_field(I18n.t("export.dialog.pdf.gantt_repeat_id.label"), type: "checkbox", checked: false)
+  end
+
   context "with the option saved" do
     before do
       query.export_settings_for("pdf_gantt").update!(settings: { gantt_include_without_dates: "true" })

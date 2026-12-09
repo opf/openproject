@@ -94,7 +94,7 @@ gem "escape_utils", "~> 1.3"
 # Syntax highlighting used in html-pipeline with rouge
 gem "rouge", "~> 5.1.0"
 # HTML sanitization used for html-pipeline
-gem "sanitize", "~> 7.0.2"
+gem "sanitize", "~> 7.0.3"
 # HTML autolinking for mails and urls (replaces autolink)
 gem "rinku", "~> 2.0.4", require: %w[rinku rails_rinku]
 # generates SVG Graphs
@@ -175,7 +175,7 @@ group :production do
   # we use dalli as standard memcache client
   # requires memcached 1.6+
   gem "dalli", "~> 5.4.0"
-  gem "redis", "~> 6.1.0"
+  gem "redis", "~> 6.1.1"
 end
 
 gem "i18n-js", "~> 4.2.4"
@@ -227,7 +227,7 @@ gem "yabeda-puma-plugin"
 gem "yabeda-rails"
 
 # opentelemetry
-gem "opentelemetry-exporter-otlp", "~> 0.37.0", require: false
+gem "opentelemetry-exporter-otlp", "~> 0.37.1", require: false
 gem "opentelemetry-sdk", require: false
 # opentelemetry instrumentations, see config/initializers/opentelemetry.rb
 # Available Ruby instrumentations can be found here:
@@ -307,7 +307,7 @@ group :test do
   gem "capybara", "~> 3.40.0"
   gem "capybara_accessible_selectors", git: "https://github.com/citizensadvice/capybara_accessible_selectors", tag: "v0.16.0"
   gem "capybara-screenshot", "~> 1.0.17"
-  gem "cuprite", "~> 0.22.0"
+  gem "cuprite", "~> 1.0"
   gem "rspec-wait"
   gem "selenium-devtools"
   gem "selenium-webdriver", "~> 4.53"

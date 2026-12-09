@@ -163,7 +163,6 @@
     "mime": "^4.1.0",
     "moment": "^2.31.0",
     "moment-timezone": "^0.6.4",
-    "ng-dynamic-component": "^10.7.0",
     "ng2-charts": "^10.0.0",
     "ng2-dragula": "^6.0.0",
     "ngx-cookie-service": "^22.0.0",
@@ -188,6 +187,7 @@
     "uuid": "^14.0.1",
     "vis-data": "^8.0.4",
     "vis-timeline": "^8.5.1",
+    "y-indexeddb": "9.0.12",
     "y-prosemirror": "^1.3.7",
     "y-protocols": "^1.0.6",
     "yjs": "^13.6.27"

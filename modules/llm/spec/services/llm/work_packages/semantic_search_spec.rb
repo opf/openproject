@@ -31,6 +31,7 @@ require "spec_helper"
 require_module_spec_helper
 
 RSpec.describe Llm::WorkPackages::SemanticSearch,
+               with_ee: %i[semantic_search],
                with_flag: { llm_connection: true, semantic_search: true },
                with_settings: { llm_features_enabled: true } do
   let!(:provider) { create(:inference_provider, :with_models) }
@@ -94,6 +95,12 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
       expect(described_class).not_to be_available
     end
 
+    it "is false without an enterprise token", with_ee: false do
+      activate_semantic_index
+
+      expect(described_class).not_to be_available
+    end
+
     it "is false when pgvector is unavailable" do
       allow(OpenProject::Llm::Pgvector).to receive(:available?).and_return(false)
       activate_semantic_index
@@ -127,6 +134,14 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
       it "embeds the query with the index's model and dimensions" do
         expect(described_class.query_vector("some query")).to eq(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
         expect(session_double).to have_received(:embed).with("some query", model: "bge-m3", dimensions: 3)
+      end
+
+      it "leaves the dimensions out for an index that does not send them" do
+        SemanticIndex.active.update_columns(send_dimensions: false)
+
+        described_class.query_vector("some query")
+
+        expect(session_double).to have_received(:embed).with("some query", model: "bge-m3", dimensions: nil)
       end
 
       it "embeds the same query only once per request" do

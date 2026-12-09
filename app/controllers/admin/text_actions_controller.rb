@@ -151,7 +151,8 @@ module Admin
     end
 
     def text_action_params
-      params.expect(ai_text_action: [:label, :prompt, :usage_scope, :injects_type_template, :result_mode, { type_ids: [] }])
+      params.expect(ai_text_action: [:label, :prompt, :temperature, :usage_scope, :injects_type_template, :result_mode,
+                                     { type_ids: [] }])
     end
 
     def boolean_param(key)

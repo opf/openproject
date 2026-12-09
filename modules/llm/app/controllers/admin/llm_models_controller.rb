@@ -213,7 +213,7 @@ module Admin
     end
 
     def capability_param_names
-      Llm::Capabilities::CHAT.map { |capability| :"capability_#{capability}" }
+      (Llm::Capabilities::CHAT + Llm::Capabilities::EMBEDDING_PARAMETERS).map { |capability| :"capability_#{capability}" }
     end
   end
 end
