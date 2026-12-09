@@ -6898,6 +6898,8 @@ en:
     so you may want to disable this if downstream tools require the exact, unescaped cell values.
   setting_date_format: "Date"
   setting_default_language: "Default language"
+  setting_default_projects_internal_comments: "Enable internal comments for new projects by default"
+  setting_default_projects_internal_comments_caption: "Applies to new projects created without a template. Internal comments require the Enterprise add-on."
   setting_default_projects_modules: "Default enabled modules for new projects"
   setting_default_projects_public: "New projects are public by default"
   setting_default_projects_wiki: "Enable wiki functionality for new projects by default"
