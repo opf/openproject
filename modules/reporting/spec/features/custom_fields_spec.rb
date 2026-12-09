@@ -57,7 +57,7 @@ RSpec.describe "Custom fields reporting", :js do
   end
 
   def custom_value_for(cf, str)
-    cf.custom_options.find { |co| co.value == str }.try(:id)
+    cf.value_of(str)
   end
 
   current_user { user }
