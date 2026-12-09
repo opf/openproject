@@ -80,6 +80,8 @@ export default class extends ApplicationController {
     }
 
     this.isSubmittingOutcomeForm = true;
+    // A failed save leaves the form in place, and only a successful one replaces it.
+    form.dataset.meetingsUnsavedDraft = 'true';
 
     void this.submitOutcomeForm(form.action, form.method.toUpperCase(), new FormData(form));
   }

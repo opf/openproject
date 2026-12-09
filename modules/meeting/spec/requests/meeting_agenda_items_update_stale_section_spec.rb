@@ -57,7 +57,7 @@ RSpec.describe "Meeting agenda item update with a stale section",
     login_as editing_user
   end
 
-  it "reports a conflict instead of raising" do
+  it "reports a conflict instead of raising, keeping the rejected draft marked as unsaved", :aggregate_failures do
     patch project_meeting_agenda_item_path(project, meeting, agenda_item),
           params: { meeting_agenda_item: form_state.merge(title: "Renamed") },
           headers: { "Accept" => "text/vnd.turbo-stream.html" }
@@ -66,5 +66,6 @@ RSpec.describe "Meeting agenda item update with a stale section",
     expect(response.body).to include(I18n.t("activerecord.errors.messages.error_conflict"))
     expect(agenda_item.reload.title).to eq("Agenda item")
     expect(agenda_item.meeting_section).to eq(other_section)
+    expect(response.body).to include('value="Renamed"', 'data-meetings-unsaved-draft="true"')
   end
 end
