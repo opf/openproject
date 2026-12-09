@@ -54,7 +54,7 @@ RSpec.describe Import::JiraClient do
 
     it "gives API errors a reason by status" do
       expect([401, 403, 404, 500].map { api_error(it).reason })
-        .to eq(%i[credentials_rejected credentials_rejected not_found api_error])
+        .to eq(%i[unauthorized forbidden not_found api_error])
     end
 
     it "gives API errors their status as context" do
@@ -231,6 +231,66 @@ RSpec.describe Import::JiraClient do
       let(:mypermissions) { { "permissions" => {} } }
 
       it { expect(client).not_to be_administrator }
+    end
+  end
+
+  describe "#myself", :webmock do
+    include_context "with ssrf stubs"
+
+    let(:myself_url) { "#{url}/rest/api/2/myself" }
+
+    context "when Jira rejects the credentials" do
+      before do
+        stub_request(:get, myself_url).to_return(status: 401, headers: { "X-Seraph-LoginReason" => "AUTHENTICATED_FAILED" })
+      end
+
+      it "raises an unauthorized error for rejected credentials" do
+        expect { client.myself }
+          .to raise_error(Import::JiraClient::UnauthorizedError) { |error| expect(error.reason).to eq(:unauthorized) }
+      end
+    end
+
+    context "when Jira refuses the personal access token of a user without application access" do
+      before do
+        stub_request(:get, myself_url).to_return(status: 403, headers: { "X-AUSERNAME" => "jira_user" })
+      end
+
+      it "raises a forbidden error for missing application access" do
+        expect { client.myself }
+          .to raise_error(Import::JiraClient::ForbiddenError) { |error| expect(error.reason).to eq(:no_application_access) }
+      end
+    end
+
+    context "with basic auth" do
+      let(:auth_method) { "basic" }
+      let(:personal_access_token) { nil }
+      let(:basic_auth_username) { "user" }
+      let(:basic_auth_password) { "pass" }
+
+      context "when Jira refuses the login of a user without application access" do
+        before do
+          stub_request(:get, myself_url)
+            .to_return(status: 401, headers: { "X-Seraph-LoginReason" => "AUTHORISATION_FAILED" })
+        end
+
+        it "raises an unauthorized error for missing application access" do
+          expect { client.myself }
+            .to raise_error(Import::JiraClient::UnauthorizedError) { |error| expect(error.reason).to eq(:no_application_access) }
+        end
+      end
+
+      context "when Jira asks the user to solve a CAPTCHA" do
+        before do
+          stub_request(:get, myself_url)
+            .to_return(status: 403,
+                       headers: { "X-Authentication-Denied-Reason" => "CAPTCHA_CHALLENGE; login-url=#{url}/login.jsp" })
+        end
+
+        it "raises a forbidden error for the CAPTCHA" do
+          expect { client.myself }
+            .to raise_error(Import::JiraClient::ForbiddenError) { |error| expect(error.reason).to eq(:captcha_challenge) }
+        end
+      end
     end
   end
 
