@@ -70,10 +70,9 @@ RSpec.describe "Meeting section drops", :skip_csrf, type: :rails_request do
   it "morphs the agenda and the backlog, the agenda in canonical order", :aggregate_failures do
     drop(third_section, { list_type: "meeting_section", list_id: "", prev_id: "" })
 
-    expect(response.body).to include(
-      '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
-      '<turbo-stream action="update" target="meeting-sections-backlogs-container-component" method="morph">'
-    )
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-agenda-items-list-component", method: "morph")
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-sections-backlogs-container-component",
+                                          method: "morph")
     expect(response.body.index("meeting-sections-show-component-#{third_section.id}"))
       .to be < response.body.index("meeting-sections-show-component-#{first_section.id}")
   end
@@ -84,11 +83,11 @@ RSpec.describe "Meeting section drops", :skip_csrf, type: :rails_request do
     drop(first_section, { list_type: "meeting_section", list_id: "", prev_id: third_section.id.to_s })
 
     expect(response).to have_http_status(:unprocessable_content)
-    expect(response.body).to include(
-      I18n.t(:error_meeting_section_not_found),
-      '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
-      'event-name="op-dispatched:meetings:agenda-reconciled"'
-    )
+    expect(response.body).to include(I18n.t(:error_meeting_section_not_found))
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-agenda-items-list-component", method: "morph")
+    expect(response).to have_turbo_stream(action: "dispatchEvent") do |streams|
+      expect(streams.pluck("event-name")).to eq([Meetings::ShowComponent::AGENDA_RECONCILED_EVENT])
+    end
     expect(response.body).not_to include("meeting-sections-show-component-#{first_section.id}")
     expect(section_ids).to eq([second_section.id, third_section.id])
   end
@@ -117,10 +116,9 @@ RSpec.describe "Meeting section drops", :skip_csrf, type: :rails_request do
 
     expect(response).to have_http_status(:unprocessable_content)
     expect(section_ids).to eq([first_section.id, second_section.id, third_section.id])
-    expect(response.body).to include(
-      '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
-      '<turbo-stream action="update" target="meeting-sections-backlogs-container-component" method="morph">'
-    )
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-agenda-items-list-component", method: "morph")
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-sections-backlogs-container-component",
+                                          method: "morph")
     expect(response.body).not_to include("sortable-lists--item")
     expect(response.body).to include(I18n.t(:text_meeting_not_editable_anymore))
   end

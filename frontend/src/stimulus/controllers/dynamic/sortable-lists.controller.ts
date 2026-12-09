@@ -772,8 +772,6 @@ export default class SortableListsController extends Controller<HTMLElement> imp
     moveUrl:string;
     collapseSelectionOnto?:HTMLElement;
   }):Promise<void> {
-    // A move that leaves the rows where they are is a no-op: nothing to
-    // persist, no request, and no before-move for listeners to answer.
     // Comparing DOM placement (not predecessor ids) keeps non-item rows such
     // as truncation markers out of the equation.
     if (reorderLeavesRowsInPlace({ rows, rowsContainer, previousItemId })) {

@@ -73,12 +73,13 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
     expect(response).to have_http_status(:ok)
     expect(item_ids(section_one)).to eq([second_item.id])
     expect(item_ids(section_two)).to eq([third_item.id, first_item.id])
-    expect(response.body).to include(
-      '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
-      '<turbo-stream action="update" target="meeting-sections-backlogs-container-component" method="morph">',
-      '<turbo-stream action="update" target="meeting-agenda-items-new-button-component">',
-      'event-name="op-dispatched:meetings:agenda-reconciled"'
-    )
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-agenda-items-list-component", method: "morph")
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-sections-backlogs-container-component",
+                                          method: "morph")
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-agenda-items-new-button-component")
+    expect(response).to have_turbo_stream(action: "dispatchEvent") do |streams|
+      expect(streams.pluck("event-name")).to eq([Meetings::ShowComponent::AGENDA_RECONCILED_EVENT])
+    end
     expect(response.body.index("meeting-agenda-item-#{third_item.id}"))
       .to be < response.body.index("meeting-agenda-item-#{first_item.id}")
   end
@@ -89,11 +90,11 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
     drop(first_item, drop_params(section_two, prev_id: third_item.id))
 
     expect(response).to have_http_status(:unprocessable_content)
-    expect(response.body).to include(
-      I18n.t(:error_agenda_item_not_found),
-      '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
-      'event-name="op-dispatched:meetings:agenda-reconciled"'
-    )
+    expect(response.body).to include(I18n.t(:error_agenda_item_not_found))
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-agenda-items-list-component", method: "morph")
+    expect(response).to have_turbo_stream(action: "dispatchEvent") do |streams|
+      expect(streams.pluck("event-name")).to eq([Meetings::ShowComponent::AGENDA_RECONCILED_EVENT])
+    end
     expect(response.body).not_to include("meeting-agenda-item-#{first_item.id}")
     expect(item_ids(section_two)).to eq([third_item.id])
   end
@@ -105,13 +106,14 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
     drop(first_item, drop_params(section_two, prev_id: stale_anchor.id))
 
     expect(response).to have_http_status(:unprocessable_content)
-    expect(response.body).to include(
-      I18n.t(:error_invalid_list_move_anchor),
-      '<turbo-stream action="update" target="meeting-agenda-items-list-component" method="morph">',
-      '<turbo-stream action="update" target="meeting-sections-backlogs-container-component" method="morph">',
-      '<turbo-stream action="update" target="meeting-agenda-items-new-button-component">',
-      'event-name="op-dispatched:meetings:agenda-reconciled"'
-    )
+    expect(response.body).to include(I18n.t(:error_invalid_list_move_anchor))
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-agenda-items-list-component", method: "morph")
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-sections-backlogs-container-component",
+                                          method: "morph")
+    expect(response).to have_turbo_stream(action: "update", target: "meeting-agenda-items-new-button-component")
+    expect(response).to have_turbo_stream(action: "dispatchEvent") do |streams|
+      expect(streams.pluck("event-name")).to eq([Meetings::ShowComponent::AGENDA_RECONCILED_EVENT])
+    end
     expect(item_ids(section_one)).to eq([first_item.id, second_item.id])
   end
 
@@ -191,10 +193,6 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
       expect(sortable_ids).to include(backlog_item.id.to_s)
       expect(sortable_ids).not_to include(first_item.id.to_s, third_item.id.to_s)
     end
-  end
-
-  context "with a vote-sorted agenda" do
-    let(:meeting) { create(:meeting, project:, agenda_sorting_mode: :vote_based) }
 
     it "422s reordering a vote-sorted item within its section", :aggregate_failures do
       drop(second_item, drop_params(section_one))
@@ -204,9 +202,7 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
       expect(item_ids(section_one)).to eq([first_item.id, second_item.id])
     end
 
-    it "accepts a backlog item into a vote-sorted section", :aggregate_failures do
-      backlog_item = create(:meeting_agenda_item, meeting:, meeting_section: meeting.backlog)
-
+    it "accepts a backlog item anchored inside a vote-sorted section", :aggregate_failures do
       drop(backlog_item, drop_params(section_one, prev_id: first_item.id))
 
       expect(response).to have_http_status(:ok)
@@ -214,8 +210,6 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
     end
 
     it "still rejects an anchor outside the vote-sorted destination", :aggregate_failures do
-      backlog_item = create(:meeting_agenda_item, meeting:, meeting_section: meeting.backlog)
-
       drop(backlog_item, drop_params(section_one, prev_id: third_item.id))
 
       expect(response).to have_http_status(:unprocessable_content)

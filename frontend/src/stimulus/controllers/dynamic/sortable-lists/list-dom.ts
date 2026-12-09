@@ -313,8 +313,7 @@ export function rowsRemainAt(positions:RowPlacement[]):boolean {
 
 // Whether reorderRows would leave the rows where they are: already
 // consecutive in the rows container, right after the anchor row, or first in
-// the list without one. Answered without touching the DOM, so callers can
-// skip a no-op before anything else reacts to the move.
+// the list without one.
 export function reorderLeavesRowsInPlace({
   rows,
   rowsContainer,

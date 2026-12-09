@@ -145,6 +145,35 @@ RSpec.describe MeetingAgendaItems::ItemComponent::ShowComponent, type: :componen
     end
   end
 
+  describe "move menu divider" do
+    let(:meeting_section) { create(:meeting_section, meeting:) }
+    let!(:meeting_agenda_item) { create(:meeting_agenda_item, meeting:, meeting_section:, title: "First") }
+    let!(:other_item) { create(:meeting_agenda_item, meeting:, meeting_section:, title: "Second") }
+
+    subject(:rendered_component) do
+      render_inline(described_class.new(meeting_agenda_item:))
+    end
+
+    context "when other move actions follow the move items" do
+      let(:meeting) { create(:meeting, project:) }
+
+      it "separates them with the move divider" do
+        expect(rendered_component).to have_css "li[data-sortable-lists--item-target='moveDivider']"
+        expect(rendered_component).to have_button "Move to backlog"
+      end
+    end
+
+    context "when nothing follows the move items" do
+      let(:meeting) { create(:recurring_meeting, project:, author: user).template }
+      let(:meeting_section) { meeting.sections.sole }
+
+      it "renders no trailing divider" do
+        expect(rendered_component).to have_button "Move to top"
+        expect(rendered_component).to have_no_css "[data-sortable-lists--item-target='moveDivider']"
+      end
+    end
+  end
+
   describe "notes split into slides" do
     let(:meeting) { create(:meeting, project:) }
     let(:meeting_agenda_item) do

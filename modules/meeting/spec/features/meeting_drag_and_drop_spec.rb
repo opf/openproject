@@ -107,7 +107,7 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
 
   def expect_main_add_button(disabled:)
     within("#meeting-agenda-items-new-button-component") do
-      expect(page).to have_button(I18n.t(:button_add), disabled:)
+      expect(page).to have_button("Add", disabled:)
     end
   end
 
@@ -210,7 +210,7 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
 
     drag_item(first_item, after: third_item)
 
-    expect(page).to have_text(I18n.t(:error_invalid_list_move_anchor))
+    expect(page).to have_text("The item cannot be moved to the requested position.")
     expect(page).to have_no_css(item_selector(third_item))
     expect_items_in_order(section1, first_item, second_item)
     expect(first_item.reload.meeting_section).to eq(section1)
@@ -227,7 +227,7 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
     third_item.destroy!
     drag_item(first_item, after: third_item)
 
-    expect(page).to have_text(I18n.t(:error_invalid_list_move_anchor))
+    expect(page).to have_text("The item cannot be moved to the requested position.")
     expect(page).to have_no_css("#meeting-agenda-items-form-component-new")
     expect_main_add_button(disabled: false)
   end
@@ -238,12 +238,12 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
     meeting.update_column(:state, Meeting.states[:closed])
     drag_item(second_item, before: first_item)
 
-    expect(page).to have_text(I18n.t(:text_agenda_item_not_editable_anymore))
+    expect(page).to have_text("This agenda item is not editable anymore.")
     expect(page).to have_no_css(item_selector(first_item))
     expect_main_add_button(disabled: true)
     within("#meetings-side-panel-state-component") do
-      expect(page).to have_link(I18n.t(:label_meeting_reopen_action))
-      expect(page).to have_no_link(I18n.t(:label_meeting_in_progress_action))
+      expect(page).to have_link("Reopen meeting")
+      expect(page).to have_no_link("Start meeting")
     end
   end
 
@@ -275,10 +275,10 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
   end
 
   it "moves items and sections through their menus" do
-    wait_for_turbo_stream { show_page.select_action(second_item, I18n.t(:label_sort_highest)) }
+    wait_for_turbo_stream { show_page.select_action(second_item, "Move to top") }
     expect_items_in_order(section1, second_item, first_item)
 
-    wait_for_turbo_stream { show_page.select_section_action(section2, I18n.t(:label_sort_higher)) }
+    wait_for_turbo_stream { show_page.select_section_action(section2, "Move up") }
     expect_sections_in_order(section2, section1)
 
     show_page.visit!

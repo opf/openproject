@@ -341,15 +341,8 @@ module MeetingAgendaItems
       sortable_item? && !(first? && last?)
     end
 
-    def with_move_items_group(submenu)
-      return unless move_items?
-
-      with_move_items(submenu)
-      submenu.with_divider(data: { sortable_lists__item_target: "moveDivider" })
-    end
-
-    def drop_trailing_divider(menu)
-      menu.items.pop if menu.items.last&.dig(:type) == :divider
+    def move_divider_arguments
+      { data: { sortable_lists__item_target: "moveDivider" } }
     end
 
     def add_item_action?
