@@ -46,7 +46,7 @@ RSpec.describe SemanticIndexes::CreateService do
 
   it "creates the semantic index" do
     expect(result).to be_success
-    expect(result.result).to have_attributes(title: "Nomic small", state: "not_indexed")
+    expect(result.result).to have_attributes(title: "Nomic small", status: "not_indexed")
   end
 
   it "activates the first created semantic index" do
@@ -56,7 +56,7 @@ RSpec.describe SemanticIndexes::CreateService do
   end
 
   context "when another semantic index is already active" do
-    let!(:active) { create(:semantic_index, state: "ready") }
+    let!(:active) { create(:semantic_index, :ready) }
 
     before { connection.feature_bindings.create!(feature_key: "semantic_search", semantic_index: active) }
 
@@ -83,6 +83,29 @@ RSpec.describe SemanticIndexes::CreateService do
     it "fails without activating anything" do
       expect(result).to be_failure
       expect(active_semantic_index).to be_nil
+    end
+  end
+
+  it "assigns the lowest free slot" do
+    create(:semantic_index, slot: 1)
+    create(:semantic_index, slot: 3)
+
+    expect(result).to be_success
+    expect(result.result.slot).to eq(2)
+  end
+
+  it "ignores a requested slot" do
+    result = described_class.new(user:).call(params.merge(slot: 4))
+
+    expect(result.result.slot).to eq(1)
+  end
+
+  context "when all slots are taken" do
+    before { create_list(:semantic_index, SemanticIndex::SLOTS.size) }
+
+    it "fails" do
+      expect(result).to be_failure
+      expect(result.errors.details[:base]).to include(error: :limit_reached, count: 5)
     end
   end
 end

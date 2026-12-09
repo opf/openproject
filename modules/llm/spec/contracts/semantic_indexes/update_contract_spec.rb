@@ -61,26 +61,39 @@ RSpec.describe SemanticIndexes::UpdateContract do
     it_behaves_like "contract is valid"
   end
 
+  context "when disabling automatic updates" do
+    before { semantic_index.automatic_updates = false }
+
+    it_behaves_like "contract is valid"
+  end
+
   context "when moving the semantic index to another embedding model" do
     let(:other_model) { create(:llm_model, inference_provider: provider, external_id: "bge-m3-elsewhere") }
 
     before do
       provider.capability_verdicts.create!(model_id: other_model.external_id, capability: "embeddings",
                                            state: "supported", source: "probe", checked_at: Time.current)
-      semantic_index.update!(state:)
       semantic_index.llm_model_id = other_model.id
     end
 
-    %w[not_indexed ready failed].each do |allowed_state|
-      context "when it is #{allowed_state}" do
-        let(:state) { allowed_state }
+    context "when it is not indexed" do
+      it_behaves_like "contract is valid"
+    end
 
-        it_behaves_like "contract is valid"
-      end
+    context "when it is ready" do
+      let(:semantic_index) { create(:semantic_index, :ready) }
+
+      it_behaves_like "contract is valid"
+    end
+
+    context "when it has failed" do
+      let(:semantic_index) { create(:semantic_index, error_message: "boom") }
+
+      it_behaves_like "contract is valid"
     end
 
     context "when it is indexing" do
-      let(:state) { "indexing" }
+      let(:semantic_index) { create(:semantic_index, :indexing) }
 
       it_behaves_like "contract is invalid", llm_model_id: :locked_while_indexing
     end

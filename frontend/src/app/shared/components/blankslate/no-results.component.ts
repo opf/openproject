@@ -26,8 +26,8 @@
 //++
 
 import { booleanAttribute, ChangeDetectionStrategy, Component, contentChild, Directive, inject, input } from '@angular/core';
+import type { OcticonComponentType } from '@openproject/octicons-angular';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
-import { DynamicIconName } from 'core-app/shared/components/primer/dynamic-icon-map';
 import {
   BlankslateActionComponent,
   BlankslateComponent,
@@ -35,7 +35,9 @@ import {
   BlankslateHeadingComponent,
   BlankslateHeadingLevel,
   BlankslateIconComponent,
+  BlankslateImageComponent,
 } from './blankslate.component';
+import { OcticonOutletDirective } from '../primer/octicon-outlet.directive';
 
 @Directive({ selector: '[opNoResultsAction]' })
 export class NoResultsActionDirective {}
@@ -46,17 +48,20 @@ export class NoResultsActionDirective {}
   imports: [
     BlankslateComponent,
     BlankslateIconComponent,
+    BlankslateImageComponent,
     BlankslateHeadingComponent,
     BlankslateDescriptionComponent,
     BlankslateActionComponent,
+    OcticonOutletDirective,
   ],
   host: { class: 'd-block' },
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NoResultsComponent {
   private readonly i18n = inject(I18nService);
 
-  readonly icon = input<DynamicIconName>();
+  readonly icon = input<OcticonComponentType>();
+  readonly image = input<string>();
+  readonly imageSize = input(56);
   readonly title = input(this.i18n.t('js.label_no_data'));
   readonly message = input<string>();
   readonly headingLevel = input<BlankslateHeadingLevel>(3);

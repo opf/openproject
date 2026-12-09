@@ -88,9 +88,7 @@ gem "commonmarker", "~> 2.10.0"
 
 # HTML pipeline for transformations on text formatter output
 # such as sanitization or additional features
-gem "html-pipeline", "~> 2.14.0"
-# Tasklist parsing and renderer
-gem "deckar01-task_list", "~> 2.3.1"
+gem "html-pipeline", "~> 3.2.4", require: false
 # Requires escape-utils for faster escaping
 gem "escape_utils", "~> 1.3"
 # Syntax highlighting used in html-pipeline with rouge
@@ -185,7 +183,7 @@ gem "rails-i18n", "~> 8.1.0"
 
 gem "propshaft", "~> 1.3.2"
 
-gem "puma", "~> 8.0"
+gem "puma", "~> 8.1"
 gem "puma-plugin-statsd", "~> 2.7"
 gem "rack-timeout", "~> 0.7.0", require: "rack/timeout/base"
 
@@ -309,7 +307,7 @@ group :test do
   gem "capybara", "~> 3.40.0"
   gem "capybara_accessible_selectors", git: "https://github.com/citizensadvice/capybara_accessible_selectors", tag: "v0.16.0"
   gem "capybara-screenshot", "~> 1.0.17"
-  gem "cuprite", "~> 0.21.0"
+  gem "cuprite", "~> 1.0"
   gem "rspec-wait"
   gem "selenium-devtools"
   gem "selenium-webdriver", "~> 4.53"

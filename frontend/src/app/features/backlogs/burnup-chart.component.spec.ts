@@ -268,5 +268,6 @@ describe('BurnupChartComponent', () => {
     expect(element.querySelector('canvas')).toBeNull();
     expect(within(element).queryByRole('img')).not.toBeInTheDocument();
     expect(within(element).queryByRole('table')).not.toBeInTheDocument();
+    expect(element.querySelector('.blankslate svg[graph-icon].blankslate-icon path')?.getAttribute('d')).toBeTruthy();
   });
 });

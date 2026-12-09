@@ -117,7 +117,6 @@ tr:
       toggle_title: Referens Zamanı
     breadcrumb: Gezinti Menüsü
     button_add: Ekle
-    button_add_watcher: Takipçi ekle
     button_advanced_filter: Gelişmiş filtre
     button_back: Geri
     button_back_to_list_view: Liste görünümüne geri dön
@@ -951,11 +950,6 @@ tr:
       list: tablo
       timeline: Gantt
     watchers:
-      label_add: Takip eden ekle
-      label_discard: Seçimi gözardı et
-      label_error_loading: Takip edenleri yüklerken bir hata oluştu
-      label_loading: takipçiler yükleniyor...
-      label_search_watchers: Takipçi arama
       typeahead_placeholder: Olası takipçiler için arayın
     wiki_formatting:
       code: Satır içi Kod

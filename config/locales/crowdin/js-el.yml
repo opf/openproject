@@ -117,7 +117,6 @@ el:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Προσθήκη
-    button_add_watcher: Προσθήκη παρατηρητή
     button_advanced_filter: Προχωρημένο φίλτρο
     button_back: Επιστροφή
     button_back_to_list_view: Επιστροφή στη προβολή λίστας
@@ -951,11 +950,6 @@ el:
       list: Πίνακας
       timeline: Gantt
     watchers:
-      label_add: Προσθήκη παρατηρητών
-      label_discard: Απόρριψη της επιλογής
-      label_error_loading: Παρουσιάστηκε σφάλμα κατά τη φόρτωση των παρατηρητών
-      label_loading: φορτώνονται οι παρατηρητές...
-      label_search_watchers: Αναζητήστε παρατηρητές
       typeahead_placeholder: Αναζήτηση πιθανών παρατηρητών
     wiki_formatting:
       code: Κώδικας Inline

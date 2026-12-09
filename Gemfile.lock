@@ -484,9 +484,9 @@ GEM
       base64
       ssrf_filter (~> 1.5)
     csv (3.3.7)
-    cuprite (0.21)
+    cuprite (1.0)
       capybara (~> 3.0)
-      ferrum (~> 0.21.0)
+      ferrum (~> 1.0)
     dalli (5.4.0)
       logger
     danger (9.6.2)
@@ -507,8 +507,6 @@ GEM
     date_validator (0.12.0)
       activemodel (>= 3)
       activesupport (>= 3)
-    deckar01-task_list (2.3.4)
-      html-pipeline (~> 2.0)
     declarative (0.0.20)
     dentaku (4.2.1)
       bigdecimal (>= 3.1)
@@ -614,11 +612,11 @@ GEM
       net-http (~> 0.5)
     faraday-retry (2.4.0)
       faraday (~> 2.0)
-    ferrum (0.21.0)
-      addressable (~> 2.5)
+    ferrum (1.0.0)
+      addressable (~> 2.10)
       base64 (~> 0.2)
-      concurrent-ruby (~> 1.1)
-      websocket-driver (~> 0.7)
+      concurrent-ruby (~> 1.3, >= 1.3.7)
+      websocket-driver (~> 0.9, >= 0.9.1)
     ffi (1.17.4)
     ffi (1.17.4-aarch64-linux-gnu)
     ffi (1.17.4-aarch64-linux-musl)
@@ -737,9 +735,9 @@ GEM
       logger
     highline (3.1.2)
       reline
-    html-pipeline (2.14.3)
-      activesupport (>= 2)
-      nokogiri (>= 1.4)
+    html-pipeline (3.2.4)
+      selma (~> 0.4)
+      zeitwerk (~> 2.5)
     htmlbeautifier (1.4.3)
     htmldiff (0.0.1)
     http-2 (1.3.0)
@@ -1168,7 +1166,7 @@ GEM
       eventmachine_httpserver
       http_parser.rb (~> 0.8.0)
       multi_json
-    puma (8.1.3)
+    puma (8.1.4)
       nio4r (~> 2.0)
     puma-plugin-statsd (2.8.0)
       puma (>= 5.0, < 9)
@@ -1406,6 +1404,16 @@ GEM
       logger (~> 1.4)
       rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
+    selma (0.5.4)
+      rb_sys (~> 0.9)
+    selma (0.5.4-aarch64-linux)
+    selma (0.5.4-aarch64-linux-musl)
+    selma (0.5.4-arm-linux-gnu)
+    selma (0.5.4-arm-linux-musl)
+    selma (0.5.4-arm64-darwin)
+    selma (0.5.4-x86_64-darwin)
+    selma (0.5.4-x86_64-linux)
+    selma (0.5.4-x86_64-linux-musl)
     shoulda-matchers (8.0.1)
       activesupport (>= 7.2)
     signet (0.22.2)
@@ -1591,11 +1599,10 @@ DEPENDENCIES
   costs!
   counter_culture (~> 3.14)
   csv (~> 3.3)
-  cuprite (~> 0.21.0)
+  cuprite (~> 1.0)
   dalli (~> 5.4.0)
   danger (~> 9.6.1)
   date_validator (~> 0.12.0)
-  deckar01-task_list (~> 2.3.1)
   dentaku (~> 4.2.0)
   disposable (~> 0.7.0)
   doorkeeper (~> 5.9.9)
@@ -1622,7 +1629,7 @@ DEPENDENCIES
   grape (~> 4.1.0)
   grape_logging (~> 3.0.1)
   grids!
-  html-pipeline (~> 2.14.0)
+  html-pipeline (~> 3.2.4)
   htmldiff
   httpx (~> 1.9.0)
   i18n-js (~> 4.2.4)
@@ -1725,7 +1732,7 @@ DEPENDENCIES
   pry-rails (~> 0.3.6)
   pry-rescue (~> 1.6.0)
   puffing-billy (~> 4.0.0)
-  puma (~> 8.0)
+  puma (~> 8.1)
   puma-plugin-statsd (~> 2.7)
   rack-attack (~> 6.8.0)
   rack-cors (~> 3.0.0)
@@ -1893,12 +1900,11 @@ CHECKSUMS
   crass (1.0.8) sha256=7a0145c7a2c59f8e7923b3a69ce819c444823a00a5127d805298fea13be24efe
   css_parser (3.4.0) sha256=0df3355c4e53fb872dd4cb46b10969c8722a010bc0fa38deb6589cd7e0387d15
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
-  cuprite (0.21) sha256=fa5b3232fda92d15eaf6a5404eefee4c7289aac33acd1e20462d1850e9bc58bf
+  cuprite (1.0) sha256=f885cd18364a120374766da4a5fa19b33aaddd520728c1b907e9c8d4f0e7224d
   dalli (5.4.0) sha256=8b014bc2557d8868d0362144329bc060d32925e0e7a999430d6f8bb7e57d54f7
   danger (9.6.2) sha256=6c5529f23346ca0c5a24d34c6a9d7705c8bd71ab5cf697f931789792031a6685
   date (3.6.0) sha256=18ac945c4e24ebd93534f8eab8c2fd8c5604b3e977105b3798d62a1e8d27b580
   date_validator (0.12.0) sha256=68c9834da240347b9c17441c553a183572508617ebfbe8c020020f3192ce3058
-  deckar01-task_list (2.3.4) sha256=66abdc7e009ea759732bb53867e1ea42de550e2aa03ac30a015cbf42a04c1667
   declarative (0.0.20) sha256=8021dd6cb17ab2b61233c56903d3f5a259c5cf43c80ff332d447d395b17d9ff9
   dentaku (4.2.1) sha256=5aba3ee804adaa4034466ac42b5f3c7d90bd9234ac554db4b24c56b9ed0f31b4
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
@@ -1938,7 +1944,7 @@ CHECKSUMS
   faraday-multipart (1.2.0) sha256=7d89a949693714176f612323ca13746a2ded204031a6ba528adee788694ef757
   faraday-net_http (3.5.0) sha256=2e7094c34e38754ee048cc3df47376f8657005d9375f8473bce1c3b526a22e36
   faraday-retry (2.4.0) sha256=7b79c48fb7e56526faf247b12d94a680071ff40c9fda7cf1ec1549439ad11ebe
-  ferrum (0.21.0) sha256=7e86981a13c8aad62d31dfb9d44894e071aadc7a09f3b913f19df6be1fe68b5e
+  ferrum (1.0.0) sha256=9bbb859c5ba5d95995e99de71f0744d355f23e1cd7ba81a380988891d5e9d707
   ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
   ffi (1.17.4-aarch64-linux-gnu) sha256=b208f06f91ffd8f5e1193da3cae3d2ccfc27fc36fba577baf698d26d91c080df
   ffi (1.17.4-aarch64-linux-musl) sha256=9286b7a615f2676245283aef0a0a3b475ae3aae2bb5448baace630bb77b91f39
@@ -1984,7 +1990,7 @@ CHECKSUMS
   hashery (2.2.2) sha256=786b64d98ecb889caa854c7dc916ee016a87c817a7af0dd8d0df66bb585f19e5
   hashie (6.0.0) sha256=0896391e9fc7a259bfe02abbb1a026b3e142e2f464e10255261d50a0eda18e3e
   highline (3.1.2) sha256=67cbd34d19f6ef11a7ee1d82ffab5d36dfd5b3be861f450fc1716c7125f4bb4a
-  html-pipeline (2.14.3) sha256=8a1d4d7128b2141913387cac0f8ba898bb6812557001acc0c2b46910f59413a0
+  html-pipeline (3.2.4) sha256=b6029ddc1e6f8e67e8d0d1b0100f0965a3d807807eab1e1d2b7c5e2d34afb72e
   htmlbeautifier (1.4.3) sha256=b43d08f7e2aa6ae1b5a6f0607b4ed8954c8d4a8e85fd2336f975dda1e4db385b
   htmldiff (0.0.1) sha256=a96d068c8b8ea96cca3154a61785365d83129f47f1df964c6b1666924ce113a1
   http-2 (1.3.0) sha256=58fc8636c2b937b651853e9f6d9ada9fdaa8bf80b5a7d0333ce15653e5ca6ac1
@@ -2187,7 +2193,7 @@ CHECKSUMS
   pstore (0.3.0) sha256=97888d57cdc8b99b3587dde5e1d01fc5ca4a9124dfeb2afb84e3dd982e78f829
   public_suffix (7.1.0) sha256=065ce917c650e71ed3b79f29f950cc64bcec8bf360baf664e0d850a8f3d79db9
   puffing-billy (4.0.4) sha256=87015b0c41e0722b2171a0c5aa8130fd3f58aa1c016a1dc6dc569b2028aa846f
-  puma (8.1.3) sha256=a12de11fb2f20f8a3ef25a5b1447eabe7142846719eeb9672ee8ec0705b8c3a8
+  puma (8.1.4) sha256=71859def3f0e055cd10307b608eb629b58d318b38af2e6fbb3aa6f8846c4b912
   puma-plugin-statsd (2.8.0) sha256=e515445f93232b6b3571a23b832f93a776d4ce0fc8a5edee798013b82f3488f3
   raabro (1.5.0) sha256=3f998a7bc84f9c84df3ab580634d2e0a5bda4f0841168d56035f529c9877440a
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
@@ -2269,6 +2275,15 @@ CHECKSUMS
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
   selenium-devtools (0.158.0) sha256=744baca7aa68e0e43d10668b2606c5662ed6ffb5f85df92bc3c640b24161f663
   selenium-webdriver (4.54.0) sha256=05d70985b35d340db8d9d976ef5ed6e4559f2fad849f44359cc83d9c46698f7d
+  selma (0.5.4) sha256=6ebb74cff752d332bff469ab5ae1de70a7ab2bb06d7c46255814ab50b15a58c2
+  selma (0.5.4-aarch64-linux) sha256=2fc7aff290bfab69cd4967673807b91bece062184d69898beefc21cb96392c6c
+  selma (0.5.4-aarch64-linux-musl) sha256=04cb9bcbfd027823efaa51ab76d0708aae36c994349e285eed355ea8588f3487
+  selma (0.5.4-arm-linux-gnu) sha256=48eb2a6c745591cfc01460c692e7cb558fed7b8261f427f37a4829fa05b37634
+  selma (0.5.4-arm-linux-musl) sha256=05701f5afbb9769e1fddf4ad17a66bcd8e579337b1eba2b13ac94c6a064898a2
+  selma (0.5.4-arm64-darwin) sha256=31f4fd93e69f25d11905f5e1edf76f0826e7880c5e9f0b50da65bec9148eb001
+  selma (0.5.4-x86_64-darwin) sha256=9b20b8e1db9deb79e4094e2f919742f689493a3e89ef75b9ad3d7e981dab1cbe
+  selma (0.5.4-x86_64-linux) sha256=e77c02976013a88b1d79a28e1496fd548ef254d077e807b7aba343e936e6f195
+  selma (0.5.4-x86_64-linux-musl) sha256=99b128ed5979543c5ba123fc189fe533bacf3e16885b223dc191b2b145cc5d35
   shoulda-matchers (8.0.1) sha256=5dbb46e5765b9da225111b085e0819e8c8a121ff94bba430a153eb1ea2c60288
   signet (0.22.2) sha256=9c6861bb599845ea0cb05ffadd3d64c7a3b07a29bdee0f5352bcbe87b7ade21d
   simplecov (1.3.2) sha256=2a22ec1759f1b8db60881a2e038758956fc69ef93ed669be0bde0678de6d0e85

@@ -474,4 +474,63 @@ RSpec.describe ITSM::InboundEmail do
       it { expect(email).not_to be_report }
     end
   end
+
+  describe "#attachments" do
+    subject(:attachments) { email.attachments }
+
+    let(:raw) do
+      Mail.new(from: "jane@customer.example", body: "The printer is broken.").tap do |mail|
+        mail.add_file(filename: "Drücker.pdf", content: "%PDF-1.4 report")
+        mail.attachments.inline["logo.png"] = "\x89PNG\r\n\x1A\n".b
+      end.to_s
+    end
+
+    it "lists the attached files and the images embedded in the text" do
+      expect(attachments.map(&:filename)).to eq(%w[Drücker.pdf logo.png])
+      expect(attachments.first.content).to eq("%PDF-1.4 report")
+    end
+
+    it "keeps them out of the text" do
+      expect(email.text).to eq("The printer is broken.")
+    end
+
+    it "keeps the content out of inspect" do
+      expect(attachments.first.inspect).not_to include("PDF")
+    end
+
+    context "with an S/MIME or PGP signature" do
+      let(:raw) do
+        Mail.new(from: "jane@customer.example", body: "The printer is broken.").tap do |mail|
+          mail.add_file(filename: "report.pdf", content: "%PDF-1.4 report")
+          mail.add_file(filename: "smime.p7s", content: "signature".b)
+          mail.add_file(filename: "signature.asc", content: "-----BEGIN PGP SIGNATURE-----",
+                        mime_type: "application/pgp-signature")
+        end.to_s
+      end
+
+      it "leaves them out" do
+        expect(attachments.map(&:filename)).to eq(%w[report.pdf])
+      end
+    end
+
+    context "with line breaks in a file name" do
+      let(:filename) { "=?UTF-8?Q?report=0A=0A**urgent**=0D.pdf?=" }
+      let(:raw) do
+        "From: jane@customer.example\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=b\r\n\r\n" \
+          "--b\r\nContent-Type: text/plain\r\n\r\nHello\r\n" \
+          "--b\r\nContent-Type: application/pdf\r\nContent-Disposition: attachment; filename=\"#{filename}\"\r\n" \
+          "Content-Transfer-Encoding: base64\r\n\r\nJVBERg==\r\n--b--\r\n"
+      end
+
+      it "replaces them with spaces" do
+        expect(attachments.sole.filename).to eq("report  **urgent** .pdf")
+      end
+    end
+
+    context "without attachments" do
+      let(:raw) { "From: jane@customer.example\r\n\r\nHello" }
+
+      it { is_expected.to be_empty }
+    end
+  end
 end

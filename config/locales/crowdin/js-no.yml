@@ -117,7 +117,6 @@
       toggle_title: Grunnlinje
     breadcrumb: Brødsmule
     button_add: Legg til
-    button_add_watcher: Legg til overvåker
     button_advanced_filter: Avansert filter
     button_back: Tilbake
     button_back_to_list_view: Tilbake til listevisning
@@ -951,11 +950,6 @@
       list: Tabell
       timeline: Gantt
     watchers:
-      label_add: Legg til overvåker
-      label_discard: Forkast utvalg
-      label_error_loading: Det oppstod en feil under lasting av overvåkere
-      label_loading: laster overvåkere...
-      label_search_watchers: Søk overvåkere
       typeahead_placeholder: Søk etter mulige overvåkere
     wiki_formatting:
       code: Inline kode

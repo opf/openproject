@@ -88,6 +88,7 @@ fa:
         injects_type_template: درج الگوی نوع بسته کاری
         label: برچسب
         prompt: پرامپت
+        result_mode: Result
         types: انواع بسته کاری
         usage_scope: دامنه
       ai/text_transform_run:
@@ -1676,7 +1677,6 @@ fa:
       connection_check:
         authorization:
           administrator: Jira administrator
-          credentials_accepted: Credentials accepted
           header: Authorization
         configuration:
           credentials_present: Credentials
@@ -1696,9 +1696,12 @@ fa:
           basic_auth_password_missing: No password is entered for basic auth.
           basic_auth_required: The Jira Migrator needs basic auth for Jira %{version}. Select basic auth and enter the username and password of a Jira administrator.
           basic_auth_username_missing: No username is entered for basic auth.
-          credentials_rejected: Jira rejected the credentials. Check that they are correct and have not expired.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: The server at this URL did not answer with JSON. Check the URL.
           invalid_url: Enter a valid URL that starts with http:// or https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: The Jira user behind these credentials is not a Jira administrator. Use the credentials of a Jira administrator.
           not_found: The server at this URL has no Jira API. Check the URL.
           not_jira: The server at this URL did not answer like Jira. Check the URL.
@@ -1706,6 +1709,7 @@ fa:
           ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
           ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
           timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
           unknown_version: OpenProject could not determine the Jira version. The import might not work as expected. Proceed at your own risk.
           unreachable: Jira could not be reached. Check the URL and that OpenProject can reach the Jira server.
@@ -1715,6 +1719,7 @@ fa:
         not_checked: Not checked yet.
         server:
           auth_method_supported: Authentication method
+          credentials_accepted: Credentials accepted
           header: Jira server
           reachable: Server reachable
           responds_as_jira: Responds as Jira
@@ -2340,6 +2345,7 @@ fa:
       form:
         injects_type_template_caption: اگر فعال باشد، الگوی توضیحات نوع بسته کاری به‌طور خودکار به پرامپت افزوده می‌شود. پرامپت باید شامل دستورهایی درباره نحوه استفاده از الگو باشد.
         label_caption: این نامی است که کاربران در ویرایشگر خواهند دید.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: انتخاب انواع
         types_caption: انواع بسته کاری‌ای را اضافه کنید که این عملیات باید برای آن‌ها در دسترس باشد. همه گونه‌های موجود به‌طور خودکار شامل خواهند شد.
         usage_scope_caption: 'می‌توانید محل نمایش این عملیات را محدود کنید: همه‌جا (از جمله دیدگاه‌ها، ویکی‌ها و فیلدهای سفارشی)، برای همه انواع بسته کاری، یا فقط برای انواع مشخصی از بسته کاری.'
@@ -2358,6 +2364,13 @@ fa:
         title: عملیات
       new:
         title: عملیات متنی جدید
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: منوی عملیات
         label_toggle: تغییر وضعیت %{label}
@@ -2431,12 +2444,14 @@ fa:
       pane:
         cancel: لغو
         close: بستن
+        copied: Copied
         copy: کپی
         discard: کنارگذاشتن
         editor_gone: ویرایشگر دیگر باز نیست؛ بنابراین متن قابل جایگزینی نیست، اما همچنان می‌توانید آن را کپی کنید.
         failed_title: تولید ناموفق بود
         generating: در حال تولید…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: جایگزینی
         request_failed: The request failed. Close the result and try again.
         selection_gone: متن انتخاب‌شده دیگر وجود ندارد و نمی‌توان آن را جایگزین کرد، اما همچنان می‌توانید کپی کنید.
@@ -3356,7 +3371,7 @@ fa:
       board_view: بردهای پیشرفته
       calculated_values: مقادیر محاسبه‌شده
       capture_external_links: ثبت پیوندهای خارجی
-      custom_actions: اقدام‌های سفارشی
+      custom_actions: Automations
       custom_field_hierarchies: سلسله‌مراتب‌ها
       customize_life_cycle: سفارشی‌سازی چرخه عمر
       define_custom_style: پوسته و لوگوی سفارشی
@@ -3621,9 +3636,11 @@ fa:
       heading: PDF آزمایشی
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: به‌طور پیش‌فرض همه ویژگی‌هایی که به‌عنوان ستون در فهرست بسته کاری اضافه شده‌اند انتخاب می‌شوند. فیلدهای متن بلند در جدول ویژگی‌ها در دسترس نیستند، اما می‌توانند زیر آن نمایش داده شوند.
         input_caption_required: خروجی‌گرفتن از نما بدون هیچ ستونی ممکن نیست. لطفاً حداقل یک ستون اضافه کنید.
         input_caption_table: به‌طور پیش‌فرض همه ویژگی‌هایی که به‌عنوان ستون در فهرست بسته کاری اضافه شده‌اند انتخاب می‌شوند. فیلدهای متن بلند در خروجی‌های مبتنی بر جدول در دسترس نیستند.
+        input_label_gantt: Add columns next to the chart
         input_label_report: افزودن ستون‌ها به جدول ویژگی‌ها
       format:
         label: قالب فایل
@@ -3636,7 +3653,8 @@ fa:
             label: XLS
       pdf:
         column_width:
-          label: عرض ستون جدول
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: متوسط
             narrow: باریک
@@ -3654,6 +3672,9 @@ fa:
             table:
               caption: فهرست بسته‌های کاری را در جدولی با ستون‌های دلخواه خروجی بگیرید.
               label: جدول
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: سطح بزرگ‌نمایی تاریخ‌های نمایش‌داده‌شده در نمودار را انتخاب کنید.
           label: سطوح بزرگ‌نمایی
@@ -7045,7 +7066,10 @@ fa:
         label_built_in_attribute_actions: اقدام‌های ویژگی داخلی
       custom_field_row_component:
         label_user_custom_field_actions: اقدام‌های ویژگی کاربر
-      label_move_to_section: Move to %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: افزودن ویژگی کاربر
         label_edit_section: ویرایش عنوان
@@ -8116,6 +8140,13 @@ fa:
       note_placeholder: چرا این یادآوری را تنظیم می‌کنید؟
       success_deletion_message: یادآوری با موفقیت حذف شد.
       success_update_message: یادآوری با موفقیت به‌روزرسانی شد.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: برای ایجاد پیوند، روابطی با بسته‌های کاری دیگر اضافه کنید.

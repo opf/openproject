@@ -50,6 +50,12 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(page).to have_css("form[action='#{semantic_indexes_path}'][method='post']")
     end
 
+    it "offers the automatic updates checkbox checked by default" do
+      rendered_component
+
+      expect(page).to have_checked_field(SemanticIndex.human_attribute_name(:automatic_updates))
+    end
+
     it "offers the stored embedding models" do
       rendered_component
 
@@ -70,6 +76,50 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(page).to have_css("[data-controller='refresh-on-form-changes']" \
                                "[data-refresh-on-form-changes-turbo-stream-url-value='#{refresh_form_semantic_indexes_path}']")
       expect(page).to have_css("form[data-refresh-on-form-changes-target='form']")
+    end
+  end
+
+  context "with a model chosen" do
+    let(:semantic_index) { SemanticIndex.new(llm_model: provider.models.find_by!(external_id: "bge-m3")) }
+
+    def dimensions_field = page.find_field(SemanticIndex.human_attribute_name(:embedding_vector_dimensions))
+
+    it "leaves the dimensions to the administrator for a model that supports custom dimensions" do
+      rendered_component
+
+      expect(dimensions_field[:readonly]).to be_nil
+      expect(page).to have_text(I18n.t("admin.semantic_indexes.form.dimensions_custom_caption"))
+    end
+
+    it "fixes the dimensions for a model that does not" do
+      provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "custom_dimensions")
+                .update!(state: "unsupported")
+
+      rendered_component
+
+      expect(dimensions_field[:readonly]).to be_present
+      expect(page).to have_text(I18n.t("admin.semantic_indexes.form.dimensions_fixed_caption"))
+    end
+
+    it "says when the support could not be checked" do
+      provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "custom_dimensions")
+                .update!(state: "unknown")
+
+      rendered_component
+
+      expect(page).to have_text(I18n.t("admin.semantic_indexes.form.dimensions_unknown_caption"))
+    end
+
+    it "marks a model whose vectors are too large to store" do
+      provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "custom_dimensions")
+                .update!(state: "unsupported")
+      provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "embeddings")
+                .update!(detail: { "dimensions" => WorkPackageEmbedding::DIMENSIONS + 96 })
+
+      rendered_component
+
+      expect(page.find("[data-test-selector='llm-semantic-index--model']")[:"data-items"])
+        .to include("bge-m3 (vectors too large)")
     end
   end
 
@@ -97,6 +147,12 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(page).to have_field(SemanticIndex.human_attribute_name(:batch_size),
                                  with: semantic_index.batch_size.to_s, disabled: false)
     end
+
+    it "does not offer the automatic updates checkbox on edit" do
+      rendered_component
+
+      expect(page).to have_no_field(SemanticIndex.human_attribute_name(:automatic_updates))
+    end
   end
 
   context "when the parameters are locked" do
@@ -115,15 +171,17 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       expect(page).to have_field(SemanticIndex.human_attribute_name(:embedding_vector_dimensions), disabled: true)
     end
 
-    it "does not refresh" do
+    it "refreshes for another provider but not for another model, because there is nothing to fill in" do
       rendered_component
 
-      expect(page).to have_no_css("[data-controller='refresh-on-form-changes']")
+      expect(page.find("[data-test-selector='llm-semantic-index--provider']")[:"data-hidden-field-action"])
+        .to include("refresh-on-form-changes#triggerTurboStream")
+      expect(page.find("[data-test-selector='llm-semantic-index--model']")[:"data-hidden-field-action"]).to be_nil
     end
   end
 
   context "when it is being indexed" do
-    let(:semantic_index) { create(:semantic_index, state: :indexing) }
+    let(:semantic_index) { create(:semantic_index, :indexing) }
 
     it "says that the model can't be changed either" do
       rendered_component
@@ -132,6 +190,7 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
 
       autocompleter = page.find("[data-test-selector='llm-semantic-index--model']")
       expect(autocompleter[:"data-disabled"]).to eq("true")
+      expect(page.find("[data-test-selector='llm-semantic-index--provider']")[:"data-disabled"]).to eq("true")
     end
   end
 
@@ -150,6 +209,18 @@ RSpec.describe LlmConnections::SemanticIndexes::FormComponent, type: :component 
       rendered_component
 
       expect(page).to have_text(semantic_index.errors.full_messages_for(:title).first)
+    end
+  end
+
+  context "with an error on the semantic index as a whole" do
+    let(:semantic_index) { build(:semantic_index) }
+
+    before { semantic_index.errors.add(:base, :limit_reached, count: 5) }
+
+    it "renders the error message above the form" do
+      rendered_component
+
+      expect(page).to have_css(".Banner", text: "At most 5 semantic indexes can exist.")
     end
   end
 end

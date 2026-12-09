@@ -122,10 +122,14 @@ class LlmModel < ApplicationRecord
     embedding_vector_dimensions || verdict&.dimensions
   end
 
+  def custom_dimensions_state
+    verdict_for(:custom_dimensions)&.state.presence_in(%w[supported unsupported])
+  end
+
   # Capability assertions are stored as verdicts, not columns. These virtual
   # attributes let the edit form treat them as ordinary fields, so the whole
   # screen can be a single Primer form rather than hand-written inputs.
-  Llm::Capabilities::CHAT.each do |capability|
+  (Llm::Capabilities::CHAT + Llm::Capabilities::EMBEDDING_PARAMETERS).each do |capability|
     define_method(:"capability_#{capability}") do
       capability_overrides.fetch(capability.to_s) { admin_capability_state(capability) }
     end

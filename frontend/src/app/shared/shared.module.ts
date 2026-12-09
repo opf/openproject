@@ -86,7 +86,11 @@ import { PrimerIconButtonComponent } from './components/primer/icon-button.compo
 import { OpTooltipDirective } from './components/primer/tooltip.directive';
 import { OpActionMenuComponent } from './components/op-context-menu/action-menu/op-action-menu.component';
 import { OpActionMenuTriggerDirective } from './components/op-context-menu/action-menu/op-action-menu-trigger.directive';
-import { DynamicIconDirective } from './components/primer/dynamic-icon.directive';
+import { OcticonOutletDirective } from './components/primer/octicon-outlet.directive';
+import {
+  OpHierarchyIconComponent,
+  TriangleDownIconComponent,
+} from '@openproject/octicons-angular';
 
 export function bootstrapModule(injector:Injector):void {
   // Ensure error reporter is run
@@ -132,7 +136,9 @@ export function bootstrapModule(injector:Injector):void {
     OpTooltipDirective,
     OpActionMenuComponent,
     OpActionMenuTriggerDirective,
-    DynamicIconDirective,
+    OcticonOutletDirective,
+    OpHierarchyIconComponent,
+    TriangleDownIconComponent,
   ],
   exports: [
     // Re-export all commonly used

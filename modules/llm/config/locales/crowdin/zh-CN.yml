@@ -35,6 +35,7 @@ zh-CN:
         raw_metadata: 元数据
         external: 模型名称
       semantic_index:
+        batch_size: Batch size
         context_token_length: 上下文长度
         description: 描述
         embedding_vector_dimensions: 维度
@@ -90,7 +91,6 @@ zh-CN:
         semantic_index:
           attributes:
             base:
-              active: 该语义索引处于有效状态。请先激活其他语义索引。
               locked_while_indexing: 正在建立索引时无法更改。
             llm_model_id:
               locked_while_indexing: cannot be changed while the semantic index is being indexed.
@@ -168,6 +168,7 @@ zh-CN:
         edit_title: 编辑“%{title}”
         new_title: 新建语义索引
       form:
+        batch_size_caption: Number of work packages sent to the embedding API per request.
         context_token_length_caption: 每个工作包嵌入的最大 token 数。
         embedding_vector_dimensions_caption: 必须与所选模型匹配。
         fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
@@ -175,8 +176,8 @@ zh-CN:
         model_caption: 仅提供已知可创建嵌入向量的模型。
         option_unqualified: "%{model}（不再符合条件）"
       indexing:
-        failed_requests:
-          other: "%{count} 个请求失败。"
+        failed_work_packages:
+          other: Indexing of %{count} work packages failed.
         not_ready:
           model_missing: The model %{model} is no longer offered by its inference provider.
           no_connection: LLM features are switched off, or no inference provider is configured.
@@ -184,7 +185,6 @@ zh-CN:
         progress: 已完成 %{percentage}%
       menu:
         delete: 删除
-        locked_while_active: 处于有效状态时无法删除。
         locked_while_indexing: 建立索引时无法删除。
       start_indexing:
         button:
@@ -251,10 +251,12 @@ zh-CN:
         success: "%{model} 已添加。"
       defaults:
         chat_caption: 不提供嵌入向量模型。
+        chat_provider: Chat model provider
         description: 供不自行选择模型的 AI 功能使用。
         embedding_caption: 仅提供已知可创建嵌入向量的模型。[详细了解](docs_url)模型类型。
         embedding_none: 没有已知可创建嵌入向量的模型。如果您知道某个模型可以，请在下方的列表中打开它，并将其类型设置为“嵌入向量模型”。
         embedding_option_unqualified: "%{model}（未知是否可创建嵌入向量）"
+        embedding_provider: Embedding model provider
         heading: 默认模型
         success: 默认模型已保存。
       destroy:

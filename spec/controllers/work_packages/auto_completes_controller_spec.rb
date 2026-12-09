@@ -216,8 +216,12 @@ RSpec.describe WorkPackages::AutoCompletesController do
 
       context "in classic mode",
               with_settings: { work_packages_identifier: "classic" } do
-        it "exposes displayId as the stringified numeric id" do
-          expect(entry).to include("displayId" => work_package1.id.to_s)
+        it "returns only the keys the mention plugin reads" do
+          expect(entry).to eq(
+            "id" => work_package1.id,
+            "to_s" => work_package1.to_s,
+            "displayId" => work_package1.display_id.to_s
+          )
         end
       end
 
@@ -226,11 +230,16 @@ RSpec.describe WorkPackages::AutoCompletesController do
         let(:project) { create(:project, identifier: "MENTPROJ") }
         let(:query) { "##{work_package1.id}" }
 
-        before { work_package1.allocate_and_register_semantic_id }
-
         it "exposes displayId as the semantic identifier string" do
           expect(entry["displayId"]).to start_with("MENTPROJ-")
-          expect(entry["displayId"]).to be_a(String)
+        end
+
+        it "returns only the keys the mention plugin reads" do
+          expect(entry).to eq(
+            "id" => work_package1.id,
+            "to_s" => work_package1.to_s,
+            "displayId" => work_package1.display_id.to_s
+          )
         end
       end
     end

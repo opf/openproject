@@ -117,7 +117,6 @@ fr:
       toggle_title: Référence
     breadcrumb: Fil d'Ariane
     button_add: Ajouter
-    button_add_watcher: Ajouter observateur
     button_advanced_filter: Filtre avancé
     button_back: Retour
     button_back_to_list_view: Retour à la liste
@@ -951,11 +950,6 @@ fr:
       list: Tableau
       timeline: Gantt
     watchers:
-      label_add: Ajouter des observateurs
-      label_discard: Annuler la sélection
-      label_error_loading: Une erreur s'est produite lors du chargement des observateurs
-      label_loading: chargement des observateurs...
-      label_search_watchers: Rechercher des observateurs
       typeahead_placeholder: Rechercher les observateurs potentiels
     wiki_formatting:
       code: Code en ligne

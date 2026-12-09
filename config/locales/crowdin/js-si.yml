@@ -117,7 +117,6 @@ si:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: එකතු කරන්න
-    button_add_watcher: මුරකරු එකතු කරන්න
     button_advanced_filter: උසස් පෙරහන
     button_back: ආපසු
     button_back_to_list_view: ලැයිස්තු දැක්ම වෙත ආපසු
@@ -951,11 +950,6 @@ si:
       list: මේසය
       timeline: ගැන්ට්
     watchers:
-      label_add: මුරකරුවන් එකතු කරන්න
-      label_discard: තෝරා ගැනීම ඉවතලන්න
-      label_error_loading: මුරකරුවන් පැටවීම අතරතුර දෝෂයක් ඇති විය
-      label_loading: පැටවුම් මුරකරුවන්...
-      label_search_watchers: මුරකරුවන් සොයන්න
       typeahead_placeholder: හැකි මුරකරුවන් සොයන්න
     wiki_formatting:
       code: පේළිගත කේතය

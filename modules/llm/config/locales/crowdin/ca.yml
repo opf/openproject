@@ -35,6 +35,7 @@ ca:
         raw_metadata: Metadades
         external: Nom del model
       semantic_index:
+        batch_size: Batch size
         context_token_length: Longitud del context
         description: Descripció
         embedding_vector_dimensions: Dimensions
@@ -90,7 +91,6 @@ ca:
         semantic_index:
           attributes:
             base:
-              active: L'índex semàntic està actiu. Primer activeu un altre índex semàntic.
               locked_while_indexing: no es pot canviar mentre s'està indexant.
             llm_model_id:
               locked_while_indexing: cannot be changed while the semantic index is being indexed.
@@ -171,6 +171,7 @@ ca:
         edit_title: Edita «%{title}»
         new_title: Índex semàntic nou
       form:
+        batch_size_caption: Number of work packages sent to the embedding API per request.
         context_token_length_caption: Nombre màxim de tokens incrustats per paquet de treball.
         embedding_vector_dimensions_caption: Ha de coincidir amb el model seleccionat.
         fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
@@ -178,9 +179,9 @@ ca:
         model_caption: Només s'ofereixen els models que se sap que creen incrustacions.
         option_unqualified: "%{model} (ja no és apte)"
       indexing:
-        failed_requests:
-          one: Ha fallat 1 sol·licitud.
-          other: Han fallat %{count} sol·licituds.
+        failed_work_packages:
+          one: Indexing of 1 work package failed.
+          other: Indexing of %{count} work packages failed.
         not_ready:
           model_missing: The model %{model} is no longer offered by its inference provider.
           no_connection: LLM features are switched off, or no inference provider is configured.
@@ -188,7 +189,6 @@ ca:
         progress: "%{percentage}% fet"
       menu:
         delete: Suprimeix
-        locked_while_active: No es pot suprimir mentre està actiu.
         locked_while_indexing: No es pot suprimir mentre s'està indexant.
       start_indexing:
         button:
@@ -255,10 +255,12 @@ ca:
         success: S'ha afegit %{model}.
       defaults:
         chat_caption: No s'ofereixen models d'incrustació.
+        chat_provider: Chat model provider
         description: El fan servir les funcionalitats d'IA que no trien un model per si mateixes.
         embedding_caption: Només s'ofereixen els models que se sap que creen incrustacions. [Més informació](docs_url) sobre els tipus de model.
         embedding_none: No se sap de cap model que creï incrustacions. Si sabeu que n'hi ha un que en crea, obriu-lo a la llista següent i establiu-ne el tipus a Model d'incrustació.
         embedding_option_unqualified: "%{model} (no se sap si crea incrustacions)"
+        embedding_provider: Embedding model provider
         heading: Models per defecte
         success: S'han desat els models per defecte.
       destroy:

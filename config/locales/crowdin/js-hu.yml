@@ -123,7 +123,6 @@ hu:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Hozzáadás
-    button_add_watcher: Megfigyelő hozzáadása
     button_advanced_filter: Speciális szűrő
     button_back: Vissza
     button_back_to_list_view: Vissza a lista nézethez
@@ -985,11 +984,6 @@ hu:
       list: Tábla
       timeline: Gantt
     watchers:
-      label_add: Megfigyelő hozzáadása
-      label_discard: Kiválasztás elvetése
-      label_error_loading: Hiba történt a megfigyelők betöltése közben
-      label_loading: megfigyelők betöltése...
-      label_search_watchers: Megfigyelők keresése
       typeahead_placeholder: Lehetséges megfigyelők keresése
     wiki_formatting:
       code: Beágyazott kód

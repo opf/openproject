@@ -65,6 +65,74 @@ RSpec.describe Settings::UpdateParamsContract do
     end
   end
 
+  describe "ai_text_assistant_thinking validation", with_ee: %i[text_assistant], with_flag: { ai_text_actions: true } do
+    let(:gateway) { instance_double(AI::TextTransforms::Gateway) }
+    let(:params) { { ai_text_assistant_thinking: "low" } }
+
+    before do
+      allow(AI::TextTransforms::Gateway).to receive(:build).and_return(gateway)
+      allow(gateway).to receive(:check_thinking).and_return(check)
+    end
+
+    context "when the gateway accepts the value" do
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :accepted, reason: nil) }
+
+      it_behaves_like "contract is valid"
+    end
+
+    context "when the gateway rejects the value" do
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
+
+      it_behaves_like "contract is invalid", base: :ai_text_assistant_thinking_rejected
+    end
+
+    context "when the gateway cannot tell" do
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :inconclusive, reason: "timeout_error") }
+
+      it_behaves_like "contract is invalid", base: :ai_text_assistant_thinking_unchecked
+    end
+
+    context "when the server does not offer the model" do
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :inconclusive, reason: "http_404") }
+
+      it_behaves_like "contract is invalid", base: :ai_text_assistant_model_not_offered
+    end
+
+    context "when the server fails for a reason without its own message" do
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :inconclusive, reason: "http_502") }
+
+      it "says that the answer was not clear" do
+        contract.validate
+
+        expect(contract.errors.full_messages)
+          .to include("The thinking value could not be tested because the LLM server did not give a clear answer.")
+      end
+    end
+
+    context "when the value is the one already stored", with_settings: { ai_text_assistant_thinking: "low" } do
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
+
+      it "is not tested again" do
+        contract.validate
+
+        expect(gateway).not_to have_received(:check_thinking)
+      end
+    end
+
+    context "when the text assistant is not available", with_ee: false do
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :accepted, reason: nil) }
+
+      it_behaves_like "contract is invalid", base: :ai_text_assistant_unavailable
+    end
+
+    context "when the setting is not part of the params" do
+      let(:params) { {} }
+      let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
+
+      it_behaves_like "contract is valid"
+    end
+  end
+
   describe "password_login validation" do
     context "when password login remains available to everyone" do
       let(:params) { { password_login: Users::PasswordLogin::ALL } }

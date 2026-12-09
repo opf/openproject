@@ -32,6 +32,7 @@ module ITSM
     Headers = Data.define(:message_id, :in_reply_to, :references, :from_address, :from_name,
                           :to_addresses, :cc_addresses, :subject)
     DELIVERY_HEADERS = %w[Delivered-To X-Original-To].freeze
+    SIGNATURE_TYPES = %w[application/pkcs7-signature application/x-pkcs7-signature application/pgp-signature].freeze
 
     def initialize(raw)
       @raw = raw
@@ -51,6 +52,10 @@ module ITSM
     def text = @text ||= body.text
 
     def reply_text = @reply_text ||= body.reply_text
+
+    def attachments
+      @attachments ||= mail.attachments.reject { SIGNATURE_TYPES.include?(it.mime_type) }.map { Attachment.new(it) }
+    end
 
     def header_value(name) = Utf8Text.call(Array(mail.header[name]).first&.value)
 

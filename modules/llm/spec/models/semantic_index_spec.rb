@@ -37,7 +37,7 @@ RSpec.describe SemanticIndex do
 
   it "starts out as not indexed" do
     expect(semantic_index.save).to be(true)
-    expect(semantic_index.reload).to be_not_indexed
+    expect(semantic_index.reload.status).to eq("not_indexed")
   end
 
   describe "#prefill_from_model" do
@@ -74,6 +74,16 @@ RSpec.describe SemanticIndex do
       expect(semantic_index).to have_attributes(context_token_length: 4096, embedding_vector_dimensions: 512)
     end
 
+    it "takes the model's own dimensions when it does not support custom dimensions" do
+      create(:llm_capability_verdict, inference_provider: provider, model_id: second_model.external_id,
+                                      capability: "custom_dimensions", state: "unsupported")
+      semantic_index.assign_attributes(llm_model: second_model, embedding_vector_dimensions: 512)
+
+      semantic_index.prefill_from_model(previous: first_model)
+
+      expect(semantic_index).to have_attributes(embedding_vector_dimensions: 768, send_dimensions: false)
+    end
+
     it "leaves a value empty when the chosen model does not know it" do
       semantic_index.prefill_from_model(previous: nil)
       semantic_index.llm_model = create(:llm_model, inference_provider: provider)
@@ -89,6 +99,15 @@ RSpec.describe SemanticIndex do
 
     expect(semantic_index).not_to be_valid
     expect(semantic_index.errors.details[:title]).to include(error: :blank)
+  end
+
+  describe ".with_automatic_updates" do
+    it "includes only the semantic indexes with automatic updates enabled" do
+      enabled = create(:semantic_index)
+      create(:semantic_index, automatic_updates: false)
+
+      expect(described_class.with_automatic_updates).to contain_exactly(enabled)
+    end
   end
 
   %i[embedding_vector_dimensions context_token_length batch_size].each do |attribute|
@@ -108,6 +127,68 @@ RSpec.describe SemanticIndex do
       .to include(a_hash_including(error: :less_than_or_equal_to, value: WorkPackageEmbedding::DIMENSIONS + 1))
   end
 
+  describe "slots" do
+    it "takes the lowest free slot" do
+      first = create(:semantic_index)
+      create(:semantic_index)
+      first.destroy!
+
+      expect(described_class.free_slot).to eq(1)
+    end
+
+    it "is limited to five" do
+      create_list(:semantic_index, 5)
+
+      expect(described_class).to be_limit_reached
+      expect(semantic_index).not_to be_valid
+      expect(semantic_index.errors.details[:base]).to include(error: :limit_reached, count: 5)
+    end
+
+    it "rejects a slot that is taken" do
+      create(:semantic_index, slot: 2)
+      semantic_index.slot = 2
+
+      expect(semantic_index).not_to be_valid
+      expect(semantic_index.errors.details[:slot]).to include(a_hash_including(error: :taken))
+    end
+
+    it "rejects a slot outside the range" do
+      semantic_index.slot = 6
+
+      expect(semantic_index).not_to be_valid
+      expect(semantic_index.errors.details[:slot]).to include(a_hash_including(error: :inclusion))
+    end
+  end
+
+  describe "#requested_dimensions" do
+    it "is the index's dimensions while it sends them" do
+      semantic_index = build(:semantic_index, embedding_vector_dimensions: 512, send_dimensions: true)
+
+      expect(semantic_index.requested_dimensions).to eq(512)
+    end
+
+    it "is nil while it does not" do
+      semantic_index = build(:semantic_index, embedding_vector_dimensions: 512, send_dimensions: false)
+
+      expect(semantic_index.requested_dimensions).to be_nil
+    end
+
+    it "is nil for the model's own dimensions" do
+      semantic_index = build(:semantic_index, embedding_vector_dimensions: 512, send_dimensions: true)
+      semantic_index.llm_model.update!(embedding_vector_dimensions: 512)
+
+      expect(semantic_index.requested_dimensions).to be_nil
+    end
+
+    it "does not follow a later change of the model's support" do
+      semantic_index = create(:semantic_index, model_identifier: "bge-m3", embedding_vector_dimensions: 512)
+      provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "custom_dimensions")
+                .update!(state: "unsupported")
+
+      expect(semantic_index.reload.requested_dimensions).to eq(512)
+    end
+  end
+
   it "rejects a batch size above the supported maximum" do
     semantic_index.batch_size = SemanticIndex::MAX_BATCH_SIZE + 1
 
@@ -116,77 +197,48 @@ RSpec.describe SemanticIndex do
       .to include(a_hash_including(error: :less_than_or_equal_to, value: SemanticIndex::MAX_BATCH_SIZE + 1))
   end
 
-  describe "#start_indexing!" do
-    %w[not_indexed failed ready].each do |state|
-      it "starts indexing from #{state} and clears the previous error" do
-        semantic_index = create(:semantic_index, state:, error_message: "Some Error")
-
-        semantic_index.start_indexing!
-
-        expect(semantic_index.reload).to have_attributes(state: "indexing", error_message: nil)
-      end
+  describe "#status" do
+    it "is derived from the claimed batch, the embeddings and the error message" do
+      expect(create(:semantic_index).status).to eq("not_indexed")
+      expect(create(:semantic_index, :ready).status).to eq("ready")
+      expect(create(:semantic_index, :indexing).status).to eq("indexing")
+      expect(create(:semantic_index, :indexing, :ready).status).to eq("indexing")
+      expect(create(:semantic_index, error_message: "Some Error").status).to eq("failed")
     end
 
-    it "refuses to start while indexing" do
-      semantic_index = create(:semantic_index, state: "indexing")
-
-      expect { semantic_index.start_indexing! }.to raise_error(SemanticIndex::InvalidTransitionError)
-      expect(semantic_index.reload).to be_indexing
-    end
-  end
-
-  describe "finishing indexing" do
-    let(:semantic_index) { create(:semantic_index, state: "indexing") }
-
-    it "becomes ready" do
-      semantic_index.finish_indexing!
-
-      expect(semantic_index.reload).to be_ready
+    it "stays ready with an error message while the index is searchable" do
+      expect(create(:semantic_index, :ready, error_message: "Some Error").status).to eq("ready")
     end
 
-    it "fails with an error message" do
-      semantic_index.fail_indexing!("Some Error")
+    it "is no longer indexing once the claimed batch finished" do
+      semantic_index = create(:semantic_index, :ready, :indexing)
+      GoodJob::Job.where(batch_id: semantic_index.indexing_batch_id).update_all(finished_at: Time.current)
 
-      expect(semantic_index.reload).to have_attributes(state: "failed", error_message: "Some Error")
-    end
-
-    it "refuses unless indexing" do
-      semantic_index.update!(state: "not_indexed")
-
-      expect { semantic_index.finish_indexing! }.to raise_error(SemanticIndex::InvalidTransitionError)
-      expect { semantic_index.fail_indexing!("Some Error") }.to raise_error(SemanticIndex::InvalidTransitionError)
-    end
-  end
-
-  describe "#stop_indexing!" do
-    let(:semantic_index) { create(:semantic_index, state: "indexing", error_message: "Some Error") }
-
-    it "returns to not indexed and clears the error" do
-      semantic_index.stop_indexing!
-
-      expect(semantic_index.reload).to have_attributes(state: "not_indexed", error_message: nil)
-    end
-
-    it "refuses unless indexing" do
-      semantic_index.update!(state: "ready")
-
-      expect { semantic_index.stop_indexing! }.to raise_error(SemanticIndex::InvalidTransitionError)
-      expect(semantic_index.reload).to be_ready
+      expect(semantic_index.status).to eq("ready")
     end
   end
 
   describe "#searchable?" do
-    it "is true in every state except not_indexed" do
-      %w[indexing ready failed].each do |state|
-        expect(create(:semantic_index, state:)).to be_searchable, "expected #{state} to be searchable"
-      end
+    it "is true once a work package is embedded, also while re-indexing" do
+      expect(create(:semantic_index, :ready)).to be_searchable
+      expect(create(:semantic_index, :ready, :indexing)).to be_searchable
+    end
 
-      expect(create(:semantic_index, state: "not_indexed")).not_to be_searchable
+    it "is false without embedded work packages" do
+      expect(create(:semantic_index)).not_to be_searchable
+      expect(create(:semantic_index, :indexing)).not_to be_searchable
+    end
+
+    it "is false when no work package could be embedded" do
+      semantic_index = create(:semantic_index)
+      create(:work_package_embedding, semantic_index:, embedding: nil, failed_at: Time.current)
+
+      expect(semantic_index).not_to be_searchable
     end
   end
 
   describe "#active?" do
-    let(:semantic_index) { create(:semantic_index, state: "ready") }
+    let(:semantic_index) { create(:semantic_index, :ready) }
 
     it "is active once the semantic search binding references it" do
       expect { connection.feature_bindings.create!(feature_key: "semantic_search", semantic_index:) }

@@ -228,6 +228,7 @@ describe('CreatedResolvedComponent', () => {
     renderWith([]);
 
     expect(element.querySelector('canvas')).toBeNull();
+    expect(element.querySelector('svg[graph-icon] path')?.getAttribute('d')).toBeTruthy();
   });
 
   // The payload drops a series that has no points, so styling by dataset position would color
