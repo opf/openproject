@@ -71,7 +71,9 @@ module Settings
     end
 
     def modules_required_by
-      @modules_required_by ||= OpenProject::AccessControl.modules_required_by(Setting.default_projects_modules)
+      @modules_required_by ||= OpenProject::AccessControl.modules_required_by(
+        Setting.default_projects_modules & OpenProject::AccessControl.available_project_modules.map(&:to_s)
+      )
     end
 
     def required_by_caption(name)

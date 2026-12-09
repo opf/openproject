@@ -32,7 +32,7 @@ require "spec_helper"
 RSpec.describe Settings::NewProjectSettingsForm, type: :forms do
   include ViewComponent::TestHelpers
 
-  before do
+  def render_form
     render_in_view_context(described_class) do |described_class|
       primer_form_with(url: "/foo") do |f|
         render(described_class.new(f))
@@ -40,7 +40,23 @@ RSpec.describe Settings::NewProjectSettingsForm, type: :forms do
     end
   end
 
+  before do
+    render_form
+  end
+
   describe "default project modules" do
+    context "with a stored module that is no longer available",
+            with_settings: { default_projects_modules: %w[backlogs] } do
+      def render_form
+        allow(OpenProject::AccessControl).to receive(:disabled_project_modules).and_return(%i[board_view])
+        super
+      end
+
+      it "does not explain its dependencies" do
+        expect(page).to have_no_text "Backlogs requires"
+      end
+    end
+
     it "renders a check box per module" do
       expect(page).to have_field "Activity", type: :checkbox
     end
