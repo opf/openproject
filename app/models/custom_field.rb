@@ -198,6 +198,17 @@ class CustomField < ApplicationRecord
     end
   end
 
+  def resolve_legacy_option_ids(values)
+    return values if hierarchy_root.nil?
+
+    item_ids = hierarchy_root.descendants
+                             .where(legacy_option_id: values)
+                             .pluck(:legacy_option_id, :id)
+                             .to_h { |legacy_option_id, id| [legacy_option_id.to_s, id.to_s] }
+
+    values.map { |value| item_ids.fetch(value.to_s, value) }
+  end
+
   def value_of(value)
     if list?
       hierarchy_root.descendants.find_by(label: value)&.id

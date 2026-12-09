@@ -36,6 +36,10 @@ module Queries
             true
           end
 
+          def values=(values)
+            super(custom_field.resolve_legacy_option_ids(Array(values)))
+          end
+
           def autocomplete_options
             items = allowed_values.map do |name, id|
               path = name.split(" / ")

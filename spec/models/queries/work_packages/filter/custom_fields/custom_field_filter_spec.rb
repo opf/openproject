@@ -519,6 +519,21 @@ RSpec.describe Queries::WorkPackages::Filter::CustomFieldFilter do
             .to contain_exactly(last_item.id)
         end
       end
+
+      describe "#values=" do
+        let(:item) { custom_field.hierarchy_root.children.first }
+
+        before do
+          item.update_column(:legacy_option_id, 4711)
+        end
+
+        it "replaces legacy option ids with the ids of their items" do
+          instance.values = ["4711"]
+
+          expect(instance.values).to eq([item.id.to_s])
+          expect(instance).to be_valid
+        end
+      end
     end
 
     context "bool cf" do

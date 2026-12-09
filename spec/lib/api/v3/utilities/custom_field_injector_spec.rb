@@ -863,6 +863,27 @@ RSpec.describe API::V3::Utilities::CustomFieldInjector do
             expect(represented).to have_received(custom_field.attribute_setter).with([API::V3::URN_UNDISCLOSED, "3"])
           end
         end
+
+        context "with links to items and legacy custom options" do
+          let(:custom_field) { create(:list_wp_custom_field, multi_value: true, possible_values: %w[A B]) }
+          let(:item_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
+          let(:item_b) { custom_field.hierarchy_root.children.find_by!(label: "B") }
+
+          before do
+            item_a.update_column(:legacy_option_id, 4711)
+          end
+
+          it "sets the items, resolving the legacy custom options" do
+            json = {
+              cf_path => [{ href: api_v3_paths.custom_option(4711) }, { href: api_v3_paths.custom_field_item(item_b.id) }]
+            }.to_json
+
+            allow(represented).to receive(custom_field.attribute_setter)
+            modified_class.new(represented, current_user: nil).from_json(json)
+
+            expect(represented).to have_received(custom_field.attribute_setter).with([item_a.id.to_s, item_b.id.to_s])
+          end
+        end
       end
     end
   end
