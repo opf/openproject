@@ -41,7 +41,7 @@ See COPYRIGHT and LICENSE files for more details.
 %>
 
 <%= with_enterprise_banner_guard(
-      :semantic_search,
+      Llm::WorkPackages::SemanticSearch::ENTERPRISE_FEATURE,
       variant: :large,
       video: "enterprise/text_assistant.mp4"
     ) do %>

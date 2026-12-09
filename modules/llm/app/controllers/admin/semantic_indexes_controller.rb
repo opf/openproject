@@ -38,7 +38,7 @@ module Admin
     before_action :require_admin
     before_action :require_available
 
-    guard_enterprise_feature(:semantic_search) do
+    guard_enterprise_feature(Llm::WorkPackages::SemanticSearch::ENTERPRISE_FEATURE) do
       redirect_to semantic_search_path, status: :see_other
     end
 

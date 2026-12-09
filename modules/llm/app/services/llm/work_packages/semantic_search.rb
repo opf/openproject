@@ -30,6 +30,8 @@
 module Llm
   module WorkPackages
     module SemanticSearch
+      ENTERPRISE_FEATURE = :semantic_search
+
       def self.available?
         return false unless runtime.ready?
 
