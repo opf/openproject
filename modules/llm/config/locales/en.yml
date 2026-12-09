@@ -46,7 +46,7 @@ en:
         llm_feature_bindings: "Feature configuration"
         # ActiveRecord::Base.human_attribute_name strips the _id suffix.
         llm_model: "Model"
-        state: "Status"
+        status: "Status"
         title: "Display name"
     errors:
       messages:
@@ -185,13 +185,14 @@ en:
         option_unqualified: "%{model} (no longer eligible)"
       indexing:
         failed_work_packages:
-          one: "Indexing of 1 work package failed."
-          other: "Indexing of %{count} work packages failed."
+          one: "Indexing failed for 1 work package."
+          other: "Indexing failed for %{count} work packages."
         not_ready:
           model_missing: "The model %{model} is no longer offered by its inference provider."
           no_connection: "LLM features are switched off, or no inference provider is configured."
           pgvector_missing: "The pgvector extension is not installed. Install it and run the migrations again to start indexing."
         progress: "%{percentage}% done"
+        run_failed: "Indexing failed: %{error}"
       menu:
         delete: "Delete"
         locked_while_indexing: "Cannot be deleted while indexing."

@@ -74,7 +74,8 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       post semantic_indexes_path, params: valid_params
 
       expect(response).to redirect_to(llm_feature_bindings_path)
-      expect(SemanticIndex.sole).to have_attributes(title: "Nomic small", state: "not_indexed")
+      expect(SemanticIndex.sole).to have_attributes(title: "Nomic small")
+      expect(SemanticIndex.sole.status).to eq("not_indexed")
     end
 
     it "refuses to start indexing" do
@@ -84,7 +85,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
 
       expect(response).to redirect_to(llm_feature_bindings_path)
       expect(flash[:error]).to eq(I18n.t("admin.semantic_indexes.indexing.not_ready.pgvector_missing"))
-      expect(semantic_index.reload).to be_not_indexed
+      expect(semantic_index.reload.status).to eq("not_indexed")
       expect(GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name)).to be_empty
     end
   end
@@ -100,21 +101,21 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     end
 
     it "refuses to start indexing" do
-      semantic_index = create(:semantic_index, state: "indexing")
+      semantic_index = create(:semantic_index, :indexing)
 
       post start_indexing_semantic_index_path(semantic_index)
 
       expect(response).to have_http_status(:forbidden)
-      expect(semantic_index.reload).to be_indexing
+      expect(semantic_index.reload.status).to eq("indexing")
     end
 
     it "refuses to stop indexing" do
-      semantic_index = create(:semantic_index, state: "indexing")
+      semantic_index = create(:semantic_index, :indexing)
 
       post stop_indexing_semantic_index_path(semantic_index)
 
       expect(response).to have_http_status(:forbidden)
-      expect(semantic_index.reload).to be_indexing
+      expect(semantic_index.reload.status).to eq("indexing")
     end
   end
 
@@ -275,8 +276,8 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
 
       describe "an indexed semantic index" do
         let!(:semantic_index) do
-          create(:semantic_index, title: "Docs", state: :ready, llm_model: embedding_model,
-                                  context_token_length: 4096, embedding_vector_dimensions: 1536)
+          create(:semantic_index, :ready, title: "Docs", llm_model: embedding_model,
+                                          context_token_length: 4096, embedding_vector_dimensions: 1536)
         end
 
         it "shows the models of another provider, keeping its numbers" do
@@ -325,9 +326,9 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(SemanticIndex.sole).to have_attributes(title: "Nomic small", llm_model: embedding_model,
                                                     embedding_vector_dimensions: 768,
                                                     context_token_length: 2048,
-                                                    batch_size: 50,
-                                                    state: "not_indexed")
+                                                    batch_size: 50)
       expect(SemanticIndex.sole).to be_active
+      expect(SemanticIndex.sole.status).to eq("not_indexed")
     end
 
     it "re-renders the form with errors" do
@@ -377,12 +378,12 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       other_model = create(:llm_model, inference_provider: provider, external_id: "bge-m3-elsewhere")
       provider.capability_verdicts.create!(model_id: other_model.external_id, capability: "embeddings",
                                            state: "supported", source: "probe", checked_at: Time.current)
-      semantic_index.update!(state: "ready")
+      create(:work_package_embedding, semantic_index:)
 
       patch semantic_index_path(semantic_index), params: { semantic_index: { llm_model_id: other_model.id } }
 
       expect(response).to redirect_to(llm_feature_bindings_path)
-      expect(semantic_index.reload).to have_attributes(llm_model: other_model, state: "ready")
+      expect(semantic_index.reload).to have_attributes(llm_model: other_model, status: "ready")
     end
 
     it "refuses to change the parameters" do
@@ -412,53 +413,51 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
     context "when indexing", with_good_job_batches: [Llm::IndexWorkPackagesJob] do
       def index_jobs = GoodJob::Job.where(job_class: Llm::IndexWorkPackagesJob.name)
 
+      before { create(:work_package) }
+
       it "starts indexing" do
         post start_indexing_semantic_index_path(semantic_index)
 
         expect(response).to redirect_to(llm_feature_bindings_path)
         expect(flash[:notice]).to eq(I18n.t("admin.semantic_indexes.start_indexing.started", title: semantic_index.title))
-        expect(semantic_index.reload).to be_indexing
-        expect(index_jobs.pluck(:batch_id)).to eq([semantic_index.indexing_batch_id])
-      end
-
-      it "re-indexes a ready semantic index" do
-        semantic_index.update!(state: "ready")
-
-        post start_indexing_semantic_index_path(semantic_index)
-
-        expect(semantic_index.reload).to be_indexing
+        expect(semantic_index.reload.status).to eq("indexing")
         expect(index_jobs.count).to eq(1)
       end
 
-      it "refuses to start indexing twice" do
-        semantic_index.update!(state: "indexing")
+      it "re-indexes a ready semantic index" do
+        create(:work_package_embedding, semantic_index:)
 
         post start_indexing_semantic_index_path(semantic_index)
 
-        expect(flash[:error]).to eq(I18n.t("admin.semantic_indexes.start_indexing.not_indexable"))
-        expect(index_jobs).to be_empty
+        expect(semantic_index.reload.status).to eq("indexing")
+        expect(index_jobs.count).to eq(1)
       end
 
-      it "shows a stop button while indexing" do
-        semantic_index.update!(state: "indexing")
+      context "with a running batch" do
+        let!(:semantic_index) { create(:semantic_index, :indexing, title: "Qwen3 baseline") }
 
-        get llm_feature_bindings_path
+        it "refuses to start indexing twice" do
+          post start_indexing_semantic_index_path(semantic_index)
 
-        expect(page).to have_test_selector("llm-semantic-index--stop-indexing-#{semantic_index.id}")
-        expect(page).to have_no_test_selector("llm-semantic-index--start-indexing-#{semantic_index.id}")
-      end
+          expect(flash[:error]).to eq(I18n.t("admin.semantic_indexes.start_indexing.not_indexable"))
+          expect(index_jobs).to be_empty
+        end
 
-      it "stops indexing and discards the queued jobs" do
-        post start_indexing_semantic_index_path(semantic_index)
-        batch_id = semantic_index.reload.indexing_batch_id
-        expect(GoodJob::Job.where(batch_id:)).not_to be_empty
+        it "shows a stop button while indexing" do
+          get llm_feature_bindings_path
 
-        post stop_indexing_semantic_index_path(semantic_index)
+          expect(page).to have_test_selector("llm-semantic-index--stop-indexing-#{semantic_index.id}")
+          expect(page).to have_no_test_selector("llm-semantic-index--start-indexing-#{semantic_index.id}")
+        end
 
-        expect(response).to redirect_to(llm_feature_bindings_path)
-        expect(flash[:notice]).to eq(I18n.t("admin.semantic_indexes.stop_indexing.stopped", title: semantic_index.title))
-        expect(semantic_index.reload).to be_not_indexed
-        expect(GoodJob::Job.where(batch_id:).reload.map(&:status)).to all(eq(:discarded))
+        it "stops indexing" do
+          post stop_indexing_semantic_index_path(semantic_index)
+
+          expect(response).to redirect_to(llm_feature_bindings_path)
+          expect(flash[:notice])
+            .to eq(I18n.t("admin.semantic_indexes.stop_indexing.stopped", title: semantic_index.title))
+          expect(semantic_index.reload.status).to eq("not_indexed")
+        end
       end
 
       it "refuses to stop when not indexing" do
@@ -466,7 +465,7 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
 
         expect(response).to redirect_to(llm_feature_bindings_path)
         expect(flash[:error]).to eq(I18n.t("admin.semantic_indexes.stop_indexing.not_indexing"))
-        expect(semantic_index.reload).to be_not_indexed
+        expect(semantic_index.reload.status).to eq("not_indexed")
       end
     end
   end
@@ -484,8 +483,8 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
   end
 
   describe "activation" do
-    let!(:current) { create(:semantic_index, title: "Qwen3 baseline", state: "ready") }
-    let!(:candidate) { create(:semantic_index, title: "Nomic small", state: "ready") }
+    let!(:current) { create(:semantic_index, :ready, title: "Qwen3 baseline") }
+    let!(:candidate) { create(:semantic_index, :ready, title: "Nomic small") }
 
     before { connection.feature_bindings.create!(feature_key: "semantic_search", semantic_index: current) }
 
@@ -536,25 +535,22 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
 
   describe "GET status" do
     it "reports the progress of a semantic index that is indexing and keeps polling" do
-      batch = GoodJob::Batch.new.tap(&:save)
-      create(:semantic_index, state: "indexing", indexing_batch_id: batch.id)
-      [Time.current, nil, nil, nil].each do |finished_at|
-        GoodJob::Job.create!(id: SecureRandom.uuid, active_job_id: SecureRandom.uuid, batch_id: batch.id,
-                             job_class: Llm::EmbedWorkPackagesJob.name, queue_name: "default",
-                             serialized_params: {}, finished_at:)
-      end
+      semantic_index = create(:semantic_index, :indexing)
+      create(:work_package_embedding, semantic_index:)
+      create(:work_package_embedding, semantic_index:, embedding: nil, failed_at: Time.current)
+      create_list(:work_package, 2)
 
       get status_semantic_indexes_path, headers: turbo_headers
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("turbo-stream",
-                                       I18n.t("admin.semantic_indexes.indexing.progress", percentage: 25),
+                                       I18n.t("admin.semantic_indexes.indexing.progress", percentage: 50),
                                        "poll-for-changes")
       expect(response.body).to include('method="morph"', 'data-poll-for-changes-continuous-value="true"')
     end
 
-    it "morphs the box and drops the poller once indexing has finished" do
-      create(:semantic_index, state: "failed", error_message: "Some Error")
+    it "morphs the box with a recorded error and drops the poller once nothing is indexing" do
+      create(:semantic_index, error_message: "Some Error")
 
       get status_semantic_indexes_path, headers: turbo_headers
 

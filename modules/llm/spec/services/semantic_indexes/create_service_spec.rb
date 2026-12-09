@@ -46,7 +46,7 @@ RSpec.describe SemanticIndexes::CreateService do
 
   it "creates the semantic index" do
     expect(result).to be_success
-    expect(result.result).to have_attributes(title: "Nomic small", state: "not_indexed")
+    expect(result.result).to have_attributes(title: "Nomic small", status: "not_indexed")
   end
 
   it "activates the first created semantic index" do
@@ -56,7 +56,7 @@ RSpec.describe SemanticIndexes::CreateService do
   end
 
   context "when another semantic index is already active" do
-    let!(:active) { create(:semantic_index, state: "ready") }
+    let!(:active) { create(:semantic_index, :ready) }
 
     before { connection.feature_bindings.create!(feature_key: "semantic_search", semantic_index: active) }
 
