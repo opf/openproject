@@ -106,7 +106,7 @@ module ITSM
 
       def unexpected_error(error)
         OpenProject.logger.error("Email message #{message.id} failed (#{error.class.name})", exception: error)
-        failure(:unexpected_error, error.class.name)
+        failure(:unexpected_error)
       end
 
       def sent(email)
