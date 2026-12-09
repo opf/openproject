@@ -772,8 +772,6 @@ export default class SortableListsController extends Controller<HTMLElement> imp
     moveUrl:string;
     collapseSelectionOnto?:HTMLElement;
   }):Promise<void> {
-    // Comparing DOM placement (not predecessor ids) keeps non-item rows such
-    // as truncation markers out of the equation.
     if (reorderLeavesRowsInPlace({ rows, rowsContainer, previousItemId })) {
       debugLog('sortable-lists: ignoring move, the item landed at its original position');
       return;
