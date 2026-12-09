@@ -74,14 +74,18 @@ module CustomFields
         end
 
         if @value.nil? && @custom_field.hierarchical_list?
-          f.select_list(
-            name: :parent_id,
-            label: I18n.t("custom_fields.admin.projects.value_dialog.parent"),
-            validation_message: validation_message_for(:parent_id)
-          ) do |list|
-            parent_options.each do |label, id|
-              list.option(label:, value: id, selected: id.to_s == selected_parent_id.to_s)
+          if EnterpriseToken.allows_to?(:custom_field_hierarchies)
+            f.select_list(
+              name: :parent_id,
+              label: I18n.t("custom_fields.admin.projects.value_dialog.parent"),
+              validation_message: validation_message_for(:parent_id)
+            ) do |list|
+              parent_options.each do |label, id|
+                list.option(label:, value: id, selected: id.to_s == selected_parent_id.to_s)
+              end
             end
+          else
+            f.hidden(name: :parent_id, value: @custom_field.hierarchy_root.id)
           end
         end
       end

@@ -52,10 +52,10 @@ module Admin
                 add_above_action_item(menu)
                 add_below_action_item(menu)
               end
-              add_sub_item_action_item(menu) if item.project_id.nil?
+              add_sub_item_action_item(menu) if item.project_id.nil? && nesting_allowed?
             end
 
-            with_item_group(menu) { change_parent_item(menu) }
+            with_item_group(menu) { change_parent_item(menu) } if nesting_allowed?
 
             with_item_group(menu) do
               unless first_item?
@@ -81,6 +81,10 @@ module Admin
 
           def last_item?
             item.sort_order == item.parent.children.length - 1
+          end
+
+          def nesting_allowed?
+            EnterpriseToken.allows_to?(:custom_field_hierarchies)
           end
 
           def project_custom_field_context?
