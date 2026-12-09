@@ -399,6 +399,23 @@ describe('InitYjsProviderController', () => {
         });
       });
 
+      // Needed for Firefox: it closes the WebSocket before it fires `pagehide`, so the provider is
+      // already disconnected when the page is left. A check of the connection state here once kept
+      // the offline copy on every page load in Firefox.
+      describe('with every edit sent and the connection closed by Firefox before `pagehide`', () => {
+        beforeEach(() => {
+          markSynced();
+          loseConnection();
+        });
+
+        it('deletes the offline copy', () => {
+          hidePage(persisted);
+
+          expect(cache.evictNow).toHaveBeenCalledOnce();
+          expect(cache.close).not.toHaveBeenCalled();
+        });
+      });
+
       describe('with unsent edits', () => {
         beforeEach(() => {
           markSynced();
