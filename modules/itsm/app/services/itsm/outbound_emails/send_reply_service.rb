@@ -34,9 +34,13 @@ module ITSM
 
       def journal = params[:journal]
 
-      def thread = @thread ||= EmailThread.find_by!(work_package_id: journal.journable_id)
+      def thread
+        return @thread if defined?(@thread)
 
-      def sent_message = thread.sent_reply(journal)
+        @thread = EmailThread.find_by(work_package_id: journal.journable_id)
+      end
+
+      def sent_message = thread&.sent_reply(journal)
 
       def unsent_message = thread.unsent_reply(journal)
 

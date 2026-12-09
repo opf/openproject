@@ -47,9 +47,7 @@ module ITSM
       end
 
       def deliver(journal)
-        return unless available?(work_package: journal.journable, user: journal.user)
-
-        SendReplyService.new.call(journal:, queue_only: true).on_success { SendReplyJob.perform_later(journal) }
+        QueueReplyService.new.call(journal:).on_success { SendReplyJob.perform_later(journal) }
       end
 
       def delivery(journal)
@@ -66,7 +64,7 @@ module ITSM
       def delivery_changed_journal_ids(work_package:, since:)
         return [] unless ITSM.helpdesk_available?
 
-        replies(work_package.id).where("itsm_email_messages.updated_at > ?", since).pluck(:journal_id)
+        replies(work_package.id).updated_after(since).pluck(:journal_id)
       end
 
       private
@@ -81,13 +79,7 @@ module ITSM
         end
       end
 
-      def replies(work_package_id)
-        EmailMessage
-          .outbound
-          .joins(:thread)
-          .where(itsm_email_threads: { work_package_id: })
-          .where.not(journal_id: nil)
-      end
+      def replies(work_package_id) = EmailMessage.replies.of_work_package(work_package_id)
     end
   end
 end

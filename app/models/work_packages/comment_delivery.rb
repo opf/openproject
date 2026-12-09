@@ -28,9 +28,5 @@
 #++
 
 module WorkPackages
-  CommentDelivery = Data.define(:state, :label, :icon) do
-    def failed? = state == :failed
-
-    def pending? = state == :pending
-  end
+  CommentDelivery = Data.define(:state, :label, :icon)
 end

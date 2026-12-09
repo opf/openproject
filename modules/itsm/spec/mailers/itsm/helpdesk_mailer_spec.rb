@@ -194,6 +194,14 @@ RSpec.describe ITSM::HelpdeskMailer do
       it "attaches the files that can be downloaded" do
         expect(mail.attachments.map(&:filename)).to contain_exactly("printer.jpg", "manual.pdf")
       end
+
+      context "when a file is missing from the storage" do
+        before { FileUtils.rm(document.diskfile.path) }
+
+        it "attaches the other files" do
+          expect(mail.attachments.map(&:filename)).to contain_exactly("printer.jpg")
+        end
+      end
     end
   end
 end

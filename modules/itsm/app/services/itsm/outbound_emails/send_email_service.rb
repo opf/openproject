@@ -31,7 +31,7 @@ module ITSM
   module OutboundEmails
     class SendEmailService < BaseService
       include Dry::Monads::Result(SimpleError)
-      include Dry::Monads::Do.for(:send_email)
+      include Dry::Monads::Do.for(:steps)
 
       REJECTIONS = [Net::SMTPFatalError, Net::SMTPSyntaxError, Net::SMTPUnsupportedCommand].freeze
       RETRIED_ERRORS = %i[delivery_failed unreachable].freeze
@@ -40,12 +40,12 @@ module ITSM
       protected
 
       def perform
-        message = sent_message
-        return ServiceResult.success(result: message) if message
+        sent = sent_message
+        return ServiceResult.success(result: sent) if sent
 
-        send_email.either(
-          ->(sent) { ServiceResult.success(result: sent) },
-          ->(error) { failed_result(error) }
+        steps.either(
+          ->(message) { ServiceResult.success(result: message) },
+          ->(error) { failed(error) }
         )
       end
 
@@ -61,14 +61,15 @@ module ITSM
 
       def allowed = Success()
 
-      def send_email
+      def message = @message ||= unsent_message
+
+      def steps
         yield allowed
         mailbox = yield outgoing_mailbox
-        return queue_message(mailbox) if params[:queue_only]
-
         addresses = yield checked_addresses(mailbox.mail_server)
-        message = yield queue_message(mailbox)
-        deliver(message, mailbox, addresses)
+        yield queue_message(mailbox)
+        email = yield transmit(mailbox, addresses)
+        sent(email)
       end
 
       def outgoing_mailbox
@@ -81,61 +82,48 @@ module ITSM
       end
 
       def queue_message(mailbox)
-        message = unsent_message
-        message.assign_attributes(message_attributes(message, mailbox))
+        message.assign_attributes(message_attributes(mailbox))
 
-        message.save ? Success(message) : failure(:invalid, record: message)
+        message.save ? Success(message) : failure(:invalid)
       end
 
-      def message_attributes(message, mailbox)
+      def message_attributes(mailbox)
         attributes = MessageAttributes.from_thread(thread, mailbox).to_h
 
         message.persisted? ? attributes.except(:message_id) : attributes
       end
 
-      def deliver(message, mailbox, addresses)
-        send_mail(message, mailbox, addresses)
-          .either(->(email) { sent(message, email) }, ->(error) { not_sent(message, error.code, error.payload) })
-      end
-
-      def send_mail(message, mailbox, addresses)
-        email = deliver_now(message, mailbox, addresses)
-        email.perform_deliveries ? Success(email) : delivery_error(:not_delivered)
+      def transmit(mailbox, addresses)
+        email = build_email(message, mailbox, addresses).deliver_now
+        email.perform_deliveries ? Success(email) : failure(:not_delivered)
       rescue *REJECTIONS => e
-        delivery_error(:delivery_rejected, e.message)
+        failure(:delivery_rejected, e.message)
       rescue *DELIVERY_ERRORS => e
-        delivery_error(:delivery_failed, e.message)
+        failure(:delivery_failed, e.message)
       rescue StandardError => e
-        OpenProject.logger.error("Email message #{message.id} failed (#{e.class.name})", exception: e)
-        delivery_error(:unexpected_error, e.class.name)
+        unexpected_error(e)
       end
 
-      def deliver_now(message, mailbox, addresses) = build_email(message, mailbox, addresses).deliver_now
+      def unexpected_error(error)
+        OpenProject.logger.error("Email message #{message.id} failed (#{error.class.name})", exception: error)
+        failure(:unexpected_error, error.class.name)
+      end
 
-      def delivery_error(code, error_message = nil) = Failure(SimpleError.new(source: self.class, code:, payload: error_message))
-
-      def sent(message, email)
+      def sent(email)
         message.update!(status: :sent, to_addresses: Array(email.to), cc_addresses: Array(email.cc))
         Success(message)
       end
 
-      def not_sent(message, code, error_message)
-        message.update!(status: retried?(code) ? :queued : :failed, error_message:)
-        failure(code, record: message)
+      def failed(error)
+        return service_failure(error.code, result: thread) unless thread && message.persisted?
+
+        message.update!(status: retried?(error.code) ? :queued : :failed, error_message: error.payload || error.code.to_s)
+        service_failure(error.code, result: message)
       end
 
-      def failed_result(error)
-        message = unsent_message
-        if message.persisted? && message.queued? && !retried?(error.code)
-          message.update!(status: :failed, error_message: error.code.to_s)
-        end
+      def retried?(code) = params.fetch(:retry_later, false) && RETRIED_ERRORS.include?(code)
 
-        service_failure(error.code, result: error.payload)
-      end
-
-      def retried?(code) = params[:retry_later] && RETRIED_ERRORS.include?(code)
-
-      def failure(code, record: thread) = Failure(SimpleError.new(source: self.class, code:, payload: record))
+      def failure(code, error_message = nil) = Failure(SimpleError.new(source: self.class, code:, payload: error_message))
     end
   end
 end

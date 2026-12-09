@@ -35,11 +35,12 @@ RSpec.describe "Replying to the recipients of a help desk request", # rubocop:di
                with_settings: { helpdesk_enabled: true } do
   subject(:add_comment) do
     WorkPackages::ActivitiesTab::CommentService
-      .new(work_package:, user:, params: ActionController::Parameters.new(journal: { notes: "We replaced the toner.", mode: }))
+      .new(work_package:, user:, params:)
       .add
   end
 
-  let(:mode) { "email_reply" }
+  let(:params) { ActionController::Parameters.new(journal: { notes: "We replaced the toner.", audience: }) }
+  let(:audience) { "email_reply" }
   let(:project) { create(:project, enabled_module_names: %i[work_package_tracking helpdesk]) }
   let(:work_package) { create(:work_package, project:, subject: "Printer is broken") }
   let(:user) { create(:user, member_with_permissions: { project => %i[view_work_packages add_work_package_comments] }) }
@@ -65,8 +66,8 @@ RSpec.describe "Replying to the recipients of a help desk request", # rubocop:di
     expect(WorkPackages::CommentChannels.delivery(journal)).to have_attributes(state: :delivered)
   end
 
-  context "with a public comment" do
-    let(:mode) { "public" }
+  context "with a regular comment" do
+    let(:audience) { "regular" }
 
     it "emails nothing" do
       journal = perform_enqueued_jobs { add_comment }.result
