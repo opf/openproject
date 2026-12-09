@@ -6423,7 +6423,7 @@ en:
       modules:
         dependencies_enabled:
           one: "%{dependencies} was enabled as well because %{module} requires it."
-          other: "%{dependencies} were enabled as well because %{module} requires it."
+          other: "%{dependencies} were enabled as well because %{module} requires them."
         row_component:
           required_by:
             one: "The module is active. It cannot be disabled because %{modules} requires it."
