@@ -145,6 +145,26 @@ RSpec.describe MeetingAgendaItems::DropService do
       end
     end
 
+    context "when the item is deleted after validation" do
+      let(:service) { described_class.new(user:, meeting_agenda_item:, page_meeting:) }
+
+      before do
+        allow(service).to receive(:refusal_message).and_wrap_original do |original|
+          original.call.tap { MeetingAgendaItem.where(id: meeting_agenda_item.id).delete_all }
+        end
+      end
+
+      it "fails with a message that the item no longer exists, leaving its former section intact",
+         :aggregate_failures do
+        call = service.call(list_id: section_two.id.to_s, prev_id: "")
+
+        expect(call).to be_failure
+        expect(call.message).to eq(I18n.t(:error_agenda_item_not_found))
+        expect(section_one.agenda_items.reload.map { [it.id, it.position] }).to eq([[first_item.id, 1]])
+        expect(section_two.agenda_items.reload.map(&:id)).to eq([target_item.id])
+      end
+    end
+
     context "when the item fails its validations on the move" do
       before { meeting_agenda_item.update_column(:duration_in_minutes, 2000) }
 

@@ -86,6 +86,8 @@ module MeetingAgendaItems
                                       old_section: @old_section })
     rescue ActiveRecord::RecordInvalid => e
       ServiceResult.failure(result: @meeting_agenda_item, errors: e.record.errors)
+    rescue ActiveRecord::RecordNotFound
+      failure(I18n.t(:error_agenda_item_not_found))
     end
 
     def move_under_lock
@@ -103,7 +105,7 @@ module MeetingAgendaItems
     end
 
     def item_still_in_old_section?
-      @meeting_agenda_item.reload.meeting_section_id == @old_section.id
+      @meeting_agenda_item.lock!.meeting_section_id == @old_section.id
     end
 
     def move_to_target_section
