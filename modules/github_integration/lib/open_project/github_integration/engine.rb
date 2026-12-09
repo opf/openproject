@@ -68,14 +68,6 @@ module OpenProject::GithubIntegration
         permission(:show_github_content,
                    {},
                    permissible_on: %i[work_package project])
-
-        permission :introspection,
-                   {
-                     admin: %i[info]
-                   },
-                   permissible_on: :global,
-                   require: :loggedin,
-                   visible: -> { OpenProject::FeatureDecisions.deploy_targets_active? }
       end
 
       menu :work_package_split_view,
@@ -104,13 +96,6 @@ module OpenProject::GithubIntegration
         ::OpenProject::Notifications.subscribe("github.issue_comment") { |payload| NotificationHandler.issue_comment(payload) }
         ::OpenProject::Notifications.subscribe("github.pull_request") { |payload| NotificationHandler.pull_request(payload) }
       end
-    end
-
-    extend_api_response(:v3, :root) do
-      property :core_sha,
-               exec_context: :decorator,
-               getter: ->(*) { OpenProject::VERSION.core_sha },
-               if: ->(*) { current_user.admin? || current_user.allowed_globally?(:introspection) }
     end
 
     extend_api_response(:v3, :work_packages, :work_package,

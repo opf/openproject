@@ -108,10 +108,21 @@ module API
       property :core_version,
                exec_context: :decorator,
                getter: ->(*) { OpenProject::VERSION.to_semver },
-               if: ->(*) { current_user.admin? }
+               if: ->(*) { introspection_allowed? }
+
+      property :core_sha,
+               exec_context: :decorator,
+               getter: ->(*) { OpenProject::VERSION.core_sha },
+               if: ->(*) { introspection_allowed? }
 
       def _type
         "Root"
+      end
+
+      private
+
+      def introspection_allowed?
+        current_user.admin? || current_user.allowed_globally?(:introspection)
       end
     end
   end
