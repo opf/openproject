@@ -570,11 +570,11 @@ RSpec.describe "Search", :js, with_settings: { per_page_options: "5" } do
                  possible_values:,
                  searchable:).tap do |cf|
             searched_for_project.update(
-              custom_field_values: { cf.id => cf.possible_values.pluck(:id).first(2) }
+              custom_field_values: { cf.id => cf.top_level_items.pluck(:id).first(2) }
             )
           end
         end
-        let(:query) { project_list_cf.possible_values.pick(:value) }
+        let(:query) { project_list_cf.top_level_items.pick(:label) }
 
         subject do
           visit search_path(q: query, scope: "all", filter: "projects")
@@ -597,7 +597,7 @@ RSpec.describe "Search", :js, with_settings: { per_page_options: "5" } do
         end
 
         context "when using % in the query string the escaping works correctly and" do
-          let(:query) { "%#{project_list_cf.possible_values.pick(:value)}" }
+          let(:query) { "%#{project_list_cf.top_level_items.pick(:label)}" }
 
           it_behaves_like "does not find the project"
         end
