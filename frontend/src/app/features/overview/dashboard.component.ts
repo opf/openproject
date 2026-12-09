@@ -25,12 +25,12 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { Component, ElementRef, inject, Input, OnInit } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { GridPageComponent } from 'core-app/shared/components/grids/grid/page/grid-page.component';
 import { GRID_PROVIDERS } from 'core-app/shared/components/grids/grid/grid.component';
 import { OpSharedModule } from 'core-app/shared/shared.module';
 import { OpenprojectGridsModule } from 'core-app/shared/components/grids/openproject-grids.module';
-import { populateInputsFromDataset } from 'core-app/shared/components/dataset-inputs';
+import { stringAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
 
 @Component({
   templateUrl: '../../shared/components/grids/grid/page/grid-page.component.html',
@@ -42,17 +42,10 @@ import { populateInputsFromDataset } from 'core-app/shared/components/dataset-in
   providers: GRID_PROVIDERS,
   standalone: true,
 })
-export class DashboardComponent extends GridPageComponent implements OnInit {
-  @Input() projectIdentifier:string;
-
-  readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
-
-  ngOnInit() {
-    populateInputsFromDataset(this);
-    super.ngOnInit();
-  }
+export class DashboardComponent extends GridPageComponent {
+  readonly projectIdentifier = input('', { transform: stringAttribute('') });
 
   protected gridScopePath():string {
-    return this.pathHelper.projectDashboardsPath(this.projectIdentifier);
+    return this.pathHelper.projectDashboardsPath(this.projectIdentifier());
   }
 }

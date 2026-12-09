@@ -27,7 +27,7 @@
 
 import { Component, Input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Subject } from 'rxjs';
+import { Subject, of } from 'rxjs';
 import { GridResource } from 'core-app/features/hal/resources/grid-resource';
 import { GridInitializationService } from 'core-app/shared/components/grids/grid/initialization.service';
 import { GridAreaService } from 'core-app/shared/components/grids/grid/area.service';
@@ -36,6 +36,7 @@ import { PathHelperService } from 'core-app/core/path-helper/path-helper.service
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
 import { ConfigurationService } from 'core-app/core/config/configuration.service';
 import { DashboardComponent } from './dashboard.component';
+import { defineTestCustomElement } from 'core-app/shared/helpers/angular/custom-element.spec-helper';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -75,5 +76,32 @@ describe('DashboardComponent', () => {
     fixture.destroy();
     expect(grids.observed).toBe(false);
     expect(document.body).not.toHaveClass('widget-grid-layout');
+  });
+});
+
+describe('DashboardComponent as a custom element', () => {
+  const initialize = vi.fn();
+
+  beforeEach(async () => {
+    initialize.mockReset().mockReturnValue(of());
+    TestBed.overrideComponent(DashboardComponent, {
+      set: { template: '', templateUrl: undefined, styleUrls: [], imports: [], providers: [] },
+    });
+    await TestBed.configureTestingModule({
+      providers: [
+        { provide: GridAddWidgetService, useValue: {} },
+        { provide: GridAreaService, useValue: {} },
+        { provide: CurrentProjectService, useValue: {} },
+        { provide: ConfigurationService, useValue: {} },
+        { provide: GridInitializationService, useValue: { initialize } },
+        { provide: PathHelperService, useValue: { projectDashboardsPath: (id:string) => `/projects/${id}/dashboards` } },
+      ],
+    }).compileComponents();
+  });
+
+  it('scopes the grid to the project identifier attribute', async () => {
+    await defineTestCustomElement(DashboardComponent, { 'project-identifier': 'acme' });
+
+    expect(initialize).toHaveBeenCalledWith('/projects/acme/dashboards');
   });
 });
