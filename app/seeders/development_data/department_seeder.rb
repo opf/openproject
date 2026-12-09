@@ -132,14 +132,12 @@ module DevelopmentData
     def custom_value_for(field, raw_value)
       return raw_value unless field.list?
 
-      Array(raw_value).map { |label| custom_option_id(field, label) }
+      Array(raw_value).map { |label| item_id(field, label) }
     end
 
-    def custom_option_id(field, label)
-      option = field.custom_options.find { |o| o.value == label }
-      raise "Unknown option #{label.inspect} for user custom field #{field.name.inspect}" if option.nil?
-
-      option.id
+    def item_id(field, label)
+      field.value_of(label) or
+        raise "Unknown value #{label.inspect} for user custom field #{field.name.inspect}"
     end
 
     def user_custom_field(name)
