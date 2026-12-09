@@ -2,22 +2,26 @@
 zh-TW:
   activerecord:
     attributes:
+      inference_provider:
+        api_format: API 格式
+        api_key: API 金鑰
+        base_url: 主機 URL
+        custom_headers: 自訂標頭
+        title: 顯示名稱
       llm_capability_verdict:
         capability: 功能
         model_id: 模型
         state: 狀態
       llm_connection:
-        api_format: API 格式
-        api_key: API 金鑰
-        base_url: 主機 URL
         default_chat_model: 預設對話模型
         default_embedding_model: 預設嵌入模型
         env_fingerprint: 已套用的環境設定
         env_provisioned_at: 套用自環境
+        identifier: 識別碼
         llm_features_enabled: 為此實例啟用 LLM
       llm_feature_binding:
         feature_key: 功能
-        model: 模型
+        llm_model: 模型
         semantic_index: 語意索引
       llm_model:
         admin_context_window: 上下文視窗
@@ -26,29 +30,31 @@ zh-TW:
         capability_structured_output: 結構化輸出
         capability_vision: 視覺
         display_name: 顯示名稱
+        embedding_vector_dimensions: 維度
         manual: 手動輸入
         raw_metadata: 中繼資料
         external: 模型名稱
       semantic_index:
+        batch_size: Batch size
         context_token_length: 上下文長度
         description: 描述
         embedding_vector_dimensions: 維度
         llm_feature_bindings: 功能設定
-        model: 模型
+        llm_model: 模型
         state: 狀態
         title: 顯示名稱
     errors:
       messages:
         semantic_search_unavailable: 目前無法使用。
       models:
-        llm_connection:
+        inference_provider:
           attributes:
             api_format:
               not_supported: 需要 OpenProject 無法儲存的憑證，例如獨立的密鑰或區域。
             api_key:
               invalid_api_key: 遭 LLM 伺服器拒絕。
             base:
-              singleton: 只能有一個使用中的 LLM 連線。
+              in_use: 此提供者的模型仍在使用中，無法刪除。請刪除或移動這些索引，並為其餘項目選擇其他模型：%{uses}
             base_url:
               cannot_be_connected_to: 無法連線。請確認 LLM 伺服器正在執行，且 OpenProject 可以連線到它。
               models_endpoint_missing: 此位址沒有模型清單，因此也無法驗證 API 金鑰。請檢查 URL，特別是是否包含 API 版本路徑（例如 https://example.com/v1）。
@@ -58,20 +64,20 @@ zh-TW:
               ssrf_filtered: 解析為被封鎖的位址。若 LLM 伺服器在內部網路上執行，請透過 %{env_name} 環境變數允許其 IP。
             custom_headers:
               invalid: 必須將標頭名稱對應到純文字值。
+        llm_connection:
+          attributes:
             default_chat_model_id:
               cannot_chat: 依 LLM 伺服器的資訊，這是嵌入模型，無法用於對話。
-              not_available: 設定的 LLM 伺服器未提供此模型。
+              not_available: 沒有任何推論提供者提供此模型。
             default_embedding_model_id:
               cannot_embed: 依 LLM 伺服器的資訊，已知無法產生嵌入向量。
-              not_available: 設定的 LLM 伺服器未提供此模型。
-            llm_features_enabled:
-              requires_connection: 在設定連線之前無法開啟。
+              not_available: 沒有任何推論提供者提供此模型。
         llm_feature_binding:
           attributes:
             feature_key:
               not_registered: 不屬於任何已知的 AI 功能。
-            model_id:
-              not_available: 設定的 LLM 伺服器未提供此模型。
+            llm_model_id:
+              not_available: 沒有任何推論提供者提供此模型。
             semantic_index:
               not_for_chat_feature: 僅適用於會產生嵌入向量的功能。
         llm_model:
@@ -79,16 +85,67 @@ zh-TW:
             base:
               configured_from_env: 環境已將此模型設定為預設，因此無法在此移除或重新命名。
               discovered: 只能移除手動輸入的模型。LLM 伺服器回報的模型由伺服器管理。
+              in_use: "%{model} 正在使用中，無法移除：%{uses}。"
             external_id:
               conflicting_capabilities: 其下儲存的功能宣告與此模型的功能宣告衝突。
         semantic_index:
           attributes:
             base:
-              active: 此語意索引正在使用中。請先啟用另一個語意索引。
               locked_while_indexing: 建立索引期間無法變更。
-            model_id:
-              not_offered: 不是設定的 LLM 伺服器所提供的嵌入模型。
+            llm_model_id:
+              locked_while_indexing: 語意索引建立索引期間無法變更。
+              not_offered: 不是任何推論提供者所提供的嵌入模型。
+    models:
+      inference_provider:
+        other: 推論提供者
   admin:
+    inference_providers:
+      api_key:
+        none: 無
+        stored: 已儲存
+      box:
+        empty_description: 新增推論提供者，將 OpenProject 連接到 LLM 伺服器。
+        empty_title: 尚無推論提供者
+        new: 新增提供者
+        title: 推論提供者
+      delete_api_key:
+        description: OpenProject 將停止向此伺服器傳送 API 金鑰。只有在伺服器不需要驗證時，功能才能繼續運作。您可以隨時輸入新的金鑰。
+        heading: 要移除已儲存的 API 金鑰嗎？
+        menu_label: 移除 API 金鑰
+        success: 已移除 API 金鑰。
+        title: 移除 API 金鑰
+      destroy:
+        description: 其已儲存的設定（包括 API 金鑰）及模型清單將被移除。此動作無法復原。
+        heading: 要刪除 %{title} 嗎？
+        title: 刪除推論提供者
+        use: "%{use}（%{model}）"
+      dialog:
+        edit_title: 編輯「%{title}」
+        new_title: 新增推論提供者
+      form:
+        api_format_caption: 伺服器使用的 API。大多數閘道與自架伺服器請選擇 OpenAI。
+        api_format_caption_stored: 伺服器使用的 API。變更後，請在「模型」分頁重新整理模型清單。
+        api_key_caption: OpenProject 用來驗證的金鑰。若伺服器不需要驗證，請留空。
+        api_key_caption_discarded: 您輸入的金鑰未儲存，也不會再次顯示。請再輸入一次以儲存。
+        api_key_remove: 移除金鑰
+        base_url_caption: 伺服器的基本 URL，例如 https://example.com/v1。
+        base_url_caption_locked: 若要使用其他伺服器，請建立新的提供者。
+        server_description: 將 OpenProject 連接到使用 %{api_format} API 的伺服器，讓 AI 功能可以使用它。下方的主機 URL 決定要連接哪一台伺服器。
+        title_caption: 留空則使用伺服器的預設名稱。
+      health:
+        caption: 健康狀態
+        checking_models: 正在檢查模型…
+        failures:
+          other: "%{count} 項失敗"
+        healthy: 正常
+        never: 尚未檢查
+        running_checks: 正在執行檢查…
+        warnings:
+          other: "%{count} 項警告"
+      menu:
+        delete: 刪除
+        results: 結果
+        run_health_check: 執行健康檢查
     semantic_indexes:
       activate:
         body_html: 語意搜尋將立即使用 <b>%{title}</b>。
@@ -111,22 +168,23 @@ zh-TW:
         edit_title: 編輯「%{title}」
         new_title: 新增語意索引
       form:
+        batch_size_caption: Number of work packages sent to the embedding API per request.
         context_token_length_caption: 每個任務嵌入的最大 token 數。
         embedding_vector_dimensions_caption: 必須與所選模型相符。
-        immutable: 模型、上下文長度與維度在建立後無法變更。若要使用不同的參數，請建立新的語意索引。
+        fixed_parameters: 上下文長度與維度在建立後無法變更。請只使用與這些參數相容的模型。
+        locked_while_indexing: 語意索引建立索引期間，無法變更模型、上下文長度與維度。
         model_caption: 只會列出已知能產生嵌入向量的模型。
         option_unqualified: "%{model}（已不符合資格）"
       indexing:
-        failed_requests:
-          other: "%{count} 個請求失敗。"
+        failed_work_packages:
+          other: Indexing of %{count} work packages failed.
         not_ready:
-          model_missing: 此連線已不再提供模型 %{model}。
-          no_connection: 未設定使用中的 LLM 連線。
+          model_missing: 推論提供者已不再提供模型 %{model}。
+          no_connection: LLM 功能已關閉，或未設定推論提供者。
           pgvector_missing: 尚未安裝 pgvector 擴充功能。請安裝後重新執行遷移，以開始建立索引。
         progress: 已完成 %{percentage}%
       menu:
         delete: 刪除
-        locked_while_active: 使用中時無法刪除。
         locked_while_indexing: 建立索引期間無法刪除。
       start_indexing:
         button:
@@ -145,47 +203,23 @@ zh-TW:
         not_indexing: 此語意索引目前未在建立索引。
         stopped: 已停止為「%{title}」建立索引。
     llm_connections:
-      header_description: 將 OpenProject 連接到 LLM 伺服器，並檢視它提供的模型。
-      delete_api_key:
-        configured_from_env: 此連線是透過環境設定的，無法在此變更。
-        description: OpenProject 將停止在請求中傳送 API 金鑰。只有在伺服器不需要驗證時，功能才能繼續運作。您可以隨時輸入新的金鑰。
-        heading: 要移除已儲存的 API 金鑰嗎？
-        menu_label: 移除 API 金鑰
-        success: 已移除 API 金鑰。
-        title: 移除 API 金鑰
-      disabled_notice: 此實例的 LLM 功能已關閉。請先在此開啟。
-      disconnect:
-        configured_from_env: 此連線是透過環境設定的，無法在此變更。
-        description: OpenProject 將停止使用此 LLM 伺服器。在您重新連線之前，AI 功能將無法使用。
-        heading: 要中斷與 LLM 伺服器的連線嗎？
-        keeps_bindings: 各功能所選的模型會保留：%{features}。
-        keeps_models: 模型清單（包括您手動新增的模型）會保留。
-        keeps_settings: 端點與 API 格式會保留，只會移除已儲存的 API 金鑰。
-        menu_label: 中斷連線
-        success: OpenProject 已中斷與 LLM 伺服器的連線。
-        title: 中斷連線
+      disabled_notice: LLM 功能需要先開啟並連接到推論提供者。請先在此完成設定。
       form:
-        api_format_caption: 伺服器使用的 API。大多數閘道與自架伺服器請選擇 OpenAI。
-        api_key_caption: OpenProject 用來驗證的金鑰。若伺服器不需要驗證，請留空。
-        api_key_caption_discarded: 您輸入的金鑰未儲存，也不會再次顯示。請再輸入一次以儲存，或留空以保留已儲存的金鑰。
-        api_key_caption_env: 此金鑰來自環境。
-        api_key_remove: 移除金鑰
-        base_url_caption: 伺服器的基本 URL，例如 https://example.com/v1。
-        env_applied: 已於 %{time} 從環境套用。變更的變數將在下次資料庫種子初始化時生效。
-        env_changed: 環境變數自 %{time} 套用後已有變更。在下次資料庫種子初始化之前，仍會使用下方的值。
-        env_pending: 環境變數已設定此連線，但尚未套用。下次資料庫種子初始化時會取代下方的值，並鎖定此頁面。
+        env_applied: 環境變數已於 %{time} 套用。下次資料庫種子初始化時會再次套用。
+        env_changed: 環境變數自 %{time} 套用後已有變更。新值將在下次資料庫種子初始化時生效。
+        env_pending: 環境變數已設定推論提供者，但尚未套用。下次資料庫種子初始化時會套用。
         label_connecting: 正在連線至 LLM 伺服器…
-        llm_features_enabled_caption: 關閉後，所有由 LLM 驅動的 AI 功能都將停止運作。連線設定會保留。
-        server_description: 將 OpenProject 連接到使用 %{api_format} API 的伺服器，讓 AI 功能可以使用它。下方的主機 URL 決定要連接哪一台伺服器。
+        llm_features_enabled_caption: 關閉後，所有由 LLM 驅動的 AI 功能都將停止運作。推論提供者會保留。
+        llm_features_enabled_caption_env: 由環境設定時，此開關將保持鎖定。
         server_group: 伺服器
+      header_description: 將 OpenProject 連接到 LLM 伺服器，並檢視它提供的模型。
       tabs:
-        connection: 連線
+        connection: 推論提供者
         features: 功能設定
         models: 模型
       update:
         disabled: 已儲存。此實例的 LLM 功能已關閉。
-        no_models: 已儲存，但尚未儲存任何模型。可能是伺服器不提供模型清單，或端點缺少 API 版本路徑（例如 /v1）。請在「模型」分頁重新整理清單。
-        success: 已成功連線至 LLM 伺服器。
+        success: 已儲存。此實例的 LLM 功能已開啟。
     llm_feature_bindings:
       dangling: LLM 伺服器已不再提供 %{model}。在選擇其他模型之前，此功能將無法執行。
       form:
@@ -203,9 +237,10 @@ zh-TW:
         success: 檢查已執行。
       show:
         blankslate_description: 執行檢查以確認 OpenProject 能否連線到 LLM 伺服器、伺服器是否接受 API 金鑰，以及每個 AI 功能是否都有可用的模型。
-        blankslate_heading: 此連線尚未檢查
+        blankslate_heading: 此提供者尚未檢查
         download: 下載報告
         last_check: 上次檢查時間：%{datetime}。
+        provider: 推論提供者：%{title}。
         run_checks: 執行檢查
         running: 正在執行檢查...
         summary: "%{passed} 項通過、%{warnings} 項警告、%{failures} 項失敗。"
@@ -216,16 +251,19 @@ zh-TW:
         success: 已新增 %{model}。
       defaults:
         chat_caption: 不會列出嵌入模型。
+        chat_provider: Chat model provider
         description: 供未自行選擇模型的 AI 功能使用。
         embedding_caption: 只會列出已知能產生嵌入向量的模型。[深入了解](docs_url)模型類型。
         embedding_none: 沒有已知能產生嵌入向量的模型。若您知道某個模型可以，請在下方清單中開啟它，並將類型設為「嵌入模型」。
         embedding_option_unqualified: "%{model}（未知是否能產生嵌入向量）"
+        embedding_provider: Embedding model provider
         heading: 預設模型
         success: 已儲存預設模型。
       destroy:
         description: 此模型將不再提供給 AI 功能使用。
-        description_bound: 此模型目前由 %{features} 使用。在選擇其他模型之前，這些功能將停止運作。
         heading: 要移除 %{model} 嗎？
+        in_use: "%{model} 正在使用中，無法移除：%{uses}。"
+        in_use_heading: 模型使用中
         success: 已移除 %{model}。
         title: 移除模型
       edit:
@@ -234,6 +272,8 @@ zh-TW:
         context_window: 上下文視窗
         context_window_caption: 此模型可接受的 token 數。若不清楚請留空。
         context_window_known: 留空則使用 %{value}（%{source}）。
+        dimensions_caption: 每個向量包含的數值個數。若不清楚請留空。
+        dimensions_known: 留空則使用 %{value}（於檢查模型能力時測得）。
         display_name_caption: 選填，顯示用的易記名稱，會取代模型 ID 顯示。
         external_id_caption: 與伺服器要求完全一致的模型名稱。
         model_type: 模型類型
@@ -247,11 +287,14 @@ zh-TW:
       index:
         add_model: 模型
         blank_description: 伺服器未回報任何模型。伺服器可連線後請重新整理清單，或手動新增模型。
+        blank_description_unfetched: 此提供者尚無模型清單。新增提供者後會在背景擷取。若未出現，請使用「重新整理模型」。
         blank_title: 沒有可用的模型
         context_window: 上下文視窗
+        dimensions: 維度
         filter_label: 篩選模型
         identifier: 模型
         kind: 類型
+        provider_label: 推論提供者
         refresh: 重新整理模型
         source: 來源
         source_discovered: 伺服器
@@ -260,7 +303,6 @@ zh-TW:
         source_manual_description: 由管理員手動新增
         source_withdrawn: 已撤回
         source_withdrawn_description: 伺服器已不再回報
-        stale_warning: 模型清單上次重新整理後，連線設定已有變更，因此清單可能已過時。請重新整理模型以確認。
       new:
         description: 為此伺服器可使用但未公告的模型命名，並描述它的能力。
         title: 新增模型
@@ -269,6 +311,8 @@ zh-TW:
         success: 已重新整理模型清單。
       update:
         success: 已更新 %{model}。
+      uses:
+        semantic_index: 語意索引「%{title}」
   attributes:
     semantic_similarity: 相似度
   label_search_by_meaning: 依語意搜尋
@@ -314,24 +358,22 @@ zh-TW:
         api_format_supported: 端點格式可使用
         base_url_present: 已設定端點
         credentials_present: 已儲存 API 金鑰
-        enabled: 連線已開啟
+        enabled: LLM 功能已開啟
         feature_flag: AI 功能已開啟
         header: 設定
       errors:
         api_key_missing: 未儲存 API 金鑰。只有在 LLM 伺服器不需要驗證時，這才是正確的。
         catalogue_never_fetched: 從未自伺服器擷取模型清單。
         catalogue_stale: 模型清單上次擷取於 %{fetched_at}，可能已與伺服器提供的內容不符。
-        catalogue_stale_settings: 模型清單上次重新整理後，連線設定已有變更。請在「模型」分頁重新整理模型。
         chat_failed: 伺服器以狀態 %{status} 拒絕了 %{model} 的請求。
-        connection_disabled: 連線已設定但已關閉，因此不會有任何功能使用它。
+        connection_disabled: 提供者已設定，但 LLM 功能已關閉，因此不會有任何功能使用它。
         connection_error: 無法連線至伺服器。請確認伺服器正在執行，且 OpenProject 可以連線到它。
         default_model_missing: 伺服器已不再提供 %{model}。
-        default_model_unset: 尚未在「模型」分頁選擇預設模型，因此各功能將改用自己的選擇。
+        embedding_failed: 伺服器以狀態 %{status} 拒絕了 %{model} 的嵌入請求。
         empty_completion: "%{model} 回應了空白訊息。"
-        feature_flag_off: LLM 連線功能已關閉，因此尚未使用此連線。
+        feature_flag_off: LLM 功能旗標已關閉，因此尚未使用此提供者。
         features_incapable: "%{features} 無法執行，因為所選模型不支援：%{capabilities}。"
         features_model_missing: "%{features} 指向伺服器已不再提供的模型。"
-        features_unbound: "%{features} 尚未選擇模型。"
         invalid_api_key: 伺服器拒絕了已儲存的 API 金鑰。
         model_not_served: 伺服器沒有 %{model} 的路由（404）。請檢查您的帳號是否仍可使用此模型，以及主機 URL 是否包含 API 版本路徑。
         models_endpoint_missing: 伺服器在此位址沒有模型清單，因此也無法驗證 API 金鑰。請檢查 URL 是否包含 API 版本路徑（例如 https://example.com/v1）。
@@ -351,6 +393,7 @@ zh-TW:
         header: AI 功能
       inference:
         chat_round_trip: 伺服器會回應請求
+        embedding_round_trip: 伺服器會回應嵌入請求
         header: 推論
       models:
         catalogue_fresh: 模型清單為最新
@@ -375,15 +418,7 @@ zh-TW:
       supported: 支援
       unknown: 未驗證
       unsupported: 不支援
-  llm_connections:
-    side_panel:
-      health_status_component:
-        last_check: 上次檢查時間：%{datetime}。
-        never_checked: 此連線尚未檢查。
-        open_report: 開啟完整健康報告
-        run_checks: 立即執行檢查
-        running: 正在執行檢查...
-        title: 健康狀態
   menus:
     admin:
       llm_connection: LLM 設定
+  setting_llm_features_enabled: 為此實例啟用 LLM

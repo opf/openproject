@@ -177,6 +177,10 @@ pt-PT:
       remove_from_list: Eliminar cartão da lista
     chart:
       axis_criteria: Critérios de eixo
+      description:
+        caption: "%{label}: dados"
+        date: Data
+        week: Semana de
       errors:
         could_not_load: Não foi possível carregar os dados necessários para apresentar o gráfico. É possível que não existam as autorizações necessárias.
       modal_title: Configuração do gráfico do pacote de trabalho
@@ -304,6 +308,7 @@ pt-PT:
         only_start: A partir das %{from} na sua hora local.
         two_values: "%{from} - %{to} na sua hora local."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Definições avançadas
       load_error_message: Ocorreu um erro ao carregar o formulário
@@ -903,6 +908,23 @@ pt-PT:
       unselected_title: Pacote de trabalho
     two_factor_authentication:
       label_two_factor_authentication: Autenticação de dois fatores
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Ações do projeto
+            other: Ações para %{count} projetos selecionados
+        selection:
+          cleared: Seleção limpa.
+          not_selectable: Seleção inalterada. Este projeto não pode ser selecionado.
+          range_blocked: Seleção inalterada. Esse intervalo contém um projeto que não pode ser selecionado.
+          range_restarted:
+            one: Não foi possível alargar o intervalo. %{count} projeto selecionado.
+            other: Não foi possível alargar o intervalo. %{count} projetos selecionados.
+          range_unavailable: Seleção inalterada. Expanda esta lista para selecionar esse intervalo.
+          selected:
+            one: "%{count} projeto selecionado."
+            other: "%{count} projetos selecionados."
     units:
       child_work_packages:
         one: "%{count} pacote de trabalho filho"
@@ -956,6 +978,8 @@ pt-PT:
         addition_label: Adicionado à visualização dentro do período de comparação
         column_incompatible: Esta coluna não mostra alterações no modo Linha de base.
         modification_label: Modificado dentro do período de comparação
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removido da visualização dentro do período de comparação
       bulk_actions:
         delete: Eliminar em massa

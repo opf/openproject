@@ -177,6 +177,10 @@ zh-TW:
       remove_from_list: 從清單中移除
     chart:
       axis_criteria: 軸條件
+      description:
+        caption: "%{label}：資料"
+        date: 日期
+        week: 當週起始日
       errors:
         could_not_load: 無法載入用於顯示圖表的資料。可能缺少必要的權限。
       modal_title: 任務圖表設定
@@ -304,6 +308,7 @@ zh-TW:
         only_start: 從您的當地時間 %{from} 開始。
         two_values: "%{from} - %{to}（以您的當地時間為基準）。"
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: 進階設定
       load_error_message: 載入表單時出錯
@@ -900,6 +905,20 @@ zh-TW:
       unselected_title: 任務
     two_factor_authentication:
       label_two_factor_authentication: 雙因素驗證
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            other: 已選取 %{count} 個專案的動作
+        selection:
+          cleared: 已清除選取項目。
+          not_selectable: 選取範圍未變更。無法選取此專案。
+          range_blocked: 選取範圍未變更。該範圍內有無法選取的專案。
+          range_restarted:
+            other: 無法延伸選取範圍。已選取 %{count} 個專案。
+          range_unavailable: 選取範圍未變更。展開此清單以選取該範圍。
+          selected:
+            other: 已選取 %{count} 個專案。
     units:
       child_work_packages:
         other: "%{count} 個子任務"
@@ -950,6 +969,8 @@ zh-TW:
         addition_label: 在比較時間段內新增到檢視
         column_incompatible: 此列在基線模式下不顯示更改。
         modification_label: 在比較時間段內修改
+        previous_date_tooltip: 先前的日期：%{date}
+        previous_dates_tooltip: 先前的日期：%{start_date} - %{finish_date}
         removal_label: 在比較時間段內從檢視刪除
       bulk_actions:
         delete: 整批刪除

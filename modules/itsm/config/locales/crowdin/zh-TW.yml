@@ -57,6 +57,7 @@ zh-TW:
               fetch_in_progress: 正在檢查此信箱。
               inactive: 此信箱已暫停。
               processing_failed: The emails could not be processed. They stay in the mailbox and are tried again. Check the OpenProject worker logs for details.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: 郵件伺服器傳回錯誤：%{server_message}
               timeout: 郵件伺服器停止回應。
               tls_failed: 無法與郵件伺服器建立安全連線。請檢查其憑證。
@@ -141,6 +142,7 @@ zh-TW:
         edit: 編輯寄件設定
         title: 寄件電子郵件
   label_email_without_subject: "(no subject)"
+  label_email_without_text: "(no text)"
   label_helpdesk: Help desk
   label_helpdesk_role: 服務台
   label_helpdesk_user: 服務台
