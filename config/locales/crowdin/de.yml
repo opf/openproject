@@ -7270,7 +7270,7 @@ de:
           heading: Neue Variante erstellen
           inherit_description: Die Variante übernimmt standardmäßig die Einstellungen des übergeordneten Typs. Alle Änderungen am übergeordneten Typ werden somit automatisch in der Variante übernommen.
           inherit_title: Verwenden Sie dieselben Einstellungen wie für den Typ
-          lead_html: Sie sind dabei, eine neue Variante von <b>%{type_name}</b> in Ihrer Instanz anlegen. Eine Variante ist eine alternative Version eines Arbeitspakettyps. Sie basiert auf der Konfiguration des ursprünglichen Typs und ermöglicht es Ihnen, einzelne Einstellungen anzupassen, ohne einen völlig neuen Typ anlegen zu müssen. Eine Variante hat wird in Projekten immer mit dem Namen des Typs angezeigt.
+          lead_html: Sie sind dabei, eine neue Variante von <b>%{type_name}</b> in Ihrer Instanz anlegen. Eine Variante ist eine alternative Version eines Arbeitspakettyps. Sie basiert auf der Konfiguration des ursprünglichen Typs und ermöglicht es Ihnen, einzelne Einstellungen anzupassen, ohne einen völlig neuen Typ anlegen zu müssen. Eine Variante wird in Projekten immer mit dem Namen des Typs angezeigt.
           manual_description: Beginnen Sie mit einer Kopie der aktuellen Einstellungen des übergeordneten Typs und passen Sie diese eigenständig an, oder fangen Sie ganz von vorne an. Änderungen am übergeordneten Typ haben keinen Einfluss auf diese Konfiguration.
           manual_title: Manuelle Konfiguration
           next_steps: In den nächsten Schritten werden Sie Ihre Variante konfigurieren und dabei die Einstellungen auswählen, die Ihren Anforderungen am besten entsprechen.
