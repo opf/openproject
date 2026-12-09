@@ -67,7 +67,7 @@ describe('Meetings agenda controller', () => {
   async function mountAgenda(rows:string, extra = '') {
     await ctx.mount(`
       <div data-controller="meetings--agenda"
-           data-action="sortable-lists:before-move->meetings--agenda#confirmMove op-dispatched:meetings:agenda-reconciled@document->meetings--agenda#resetAfterReconcile turbo:before-morph-element->meetings--agenda#beforeMorph turbo:before-morph-attribute->meetings--agenda#keepMenuReady turbo:morph-element->meetings--agenda#afterMorph">
+           data-action="sortable-lists:before-move->meetings--agenda#confirmMove op-dispatched:meetings:agenda-reconciled@document->meetings--agenda#resetAfterReconcile">
         <ul id="agenda-list">${rows}</ul>
         ${extra}
       </div>

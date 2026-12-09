@@ -38,6 +38,22 @@ export default class AgendaController extends Controller<HTMLElement> {
 
   private discardConfirmed = false;
 
+  private abortController:AbortController|null = null;
+
+  connect():void {
+    this.abortController = new AbortController();
+    const { signal } = this.abortController;
+
+    this.element.addEventListener('turbo:before-morph-element', (event) => this.beforeMorph(event), { signal });
+    this.element.addEventListener('turbo:before-morph-attribute', (event) => this.keepMenuReady(event), { signal });
+    this.element.addEventListener('turbo:morph-element', (event) => this.afterMorph(event), { signal });
+  }
+
+  disconnect():void {
+    this.abortController?.abort();
+    this.abortController = null;
+  }
+
   // A move answers with a morph of the agenda and a redraw of the meeting
   // header, which close open editors anywhere on the meeting page.
   confirmMove(event:Event):void {
@@ -61,13 +77,13 @@ export default class AgendaController extends Controller<HTMLElement> {
     }
   }
 
-  beforeMorph(event:TurboBeforeMorphElementEvent):void {
+  private beforeMorph(event:TurboBeforeMorphElementEvent):void {
     if (isCollapsible(event.target)) {
       this.collapsedBeforeMorph.set(event.target, event.target.collapsed);
     }
   }
 
-  afterMorph(event:TurboMorphElementEvent):void {
+  private afterMorph(event:TurboMorphElementEvent):void {
     const { target } = event;
     if (!isCollapsible(target)) {
       return;
@@ -87,7 +103,7 @@ export default class AgendaController extends Controller<HTMLElement> {
 
   // Primer marks an action menu ready once it connects. A morph keeps the
   // menu connected but drops the marker, which the server never renders.
-  keepMenuReady(event:TurboBeforeMorphAttributeEvent):void {
+  private keepMenuReady(event:TurboBeforeMorphAttributeEvent):void {
     const { attributeName, mutationType } = event.detail;
     if (attributeName === 'data-ready' && mutationType === 'remove'
       && event.target instanceof Element && event.target.matches('action-menu')) {
