@@ -53,7 +53,7 @@ module Projects
 
         def toggle_checked? = @project.module_enabled?(@name)
 
-        def required? = @required_by.any?
+        def required? = @required_by.any? && toggle_checked?
 
         def required_by_text
           I18n.t("projects.settings.modules.required_by",

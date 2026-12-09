@@ -47,7 +47,7 @@ module Projects
         end
 
         def required_by
-          @required_by ||= OpenProject::AccessControl.modules_required_by(@project.enabled_module_names)
+          @required_by ||= OpenProject::AccessControl.modules_required_by(@project.enabled_module_names & module_names)
         end
       end
     end
