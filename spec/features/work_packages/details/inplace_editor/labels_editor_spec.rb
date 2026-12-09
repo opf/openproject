@@ -295,5 +295,21 @@ RSpec.describe "labels inplace editor", :js do
 
       expect_too_long_label_rejected
     end
+
+    it "closes the dropdown on the first Escape and cancels editing on the second" do
+      field.expect_state_text(label.name)
+
+      field.activate!
+      expect(page).to have_css(".ng-dropdown-panel .ng-option", text: other_label.name)
+
+      field.cancel_by_escape
+      expect(page).to have_no_css(".ng-dropdown-panel")
+      field.expect_active!
+
+      field.cancel_by_escape
+      field.expect_inactive!
+      field.expect_state_text(label.name)
+      expect(work_package.reload.labels).to contain_exactly(label)
+    end
   end
 end
