@@ -35,7 +35,7 @@ class Projects::Settings::ModulesController < Projects::SettingsController
   def toggle
     call = Projects::EnabledModulesService
              .new(model: @project, user: current_user)
-             .call(enabled_modules: toggled_module_names)
+             .call(module_name: toggled_module_name, enabled: toggled_on?)
 
     if call.success?
       render_flash_message_via_turbo_stream(message: dependencies_enabled_message, scheme: :warning)
@@ -51,16 +51,6 @@ class Projects::Settings::ModulesController < Projects::SettingsController
   end
 
   private
-
-  def toggled_module_names
-    enabled = @project.enabled_module_names
-
-    if toggled_on?
-      enabled + [toggled_module_name]
-    else
-      enabled - [toggled_module_name]
-    end
-  end
 
   def toggled_module_name = params.require(:name)
 
