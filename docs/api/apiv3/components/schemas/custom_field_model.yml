@@ -29,7 +29,6 @@ properties:
       - hierarchy
       - int
       - link
-      - list
       - string
       - text
       - user

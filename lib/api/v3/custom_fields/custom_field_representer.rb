@@ -42,7 +42,10 @@ module API
 
         property :id
         property :name
-        property :field_format
+        # List custom fields were merged into hierarchy custom fields and the API represents them identically.
+        # Reporting them as hierarchy keeps API clients working that already handle hierarchy fields.
+        property :field_format,
+                 getter: ->(*) { list? ? "hierarchy" : field_format }
 
         property :is_required
         property :is_multi_value, getter: ->(*) { multi_value }
