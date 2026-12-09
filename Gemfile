@@ -227,7 +227,7 @@ gem "yabeda-puma-plugin"
 gem "yabeda-rails"
 
 # opentelemetry
-gem "opentelemetry-exporter-otlp", "~> 0.37.0", require: false
+gem "opentelemetry-exporter-otlp", "~> 0.37.1", require: false
 gem "opentelemetry-sdk", require: false
 # opentelemetry instrumentations, see config/initializers/opentelemetry.rb
 # Available Ruby instrumentations can be found here:
