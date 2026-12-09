@@ -59,7 +59,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
 
       details = response.body.index(I18n.t("admin.text_actions.index.assistant_details_title"))
       expect(details).to be < response.body.index(I18n.t("admin.text_actions.index.section_title"))
-      expect(page).to have_css("form[action='#{llm_feature_binding_path('description_assistant')}'] " \
+      expect(page).to have_css("form[action='#{text_assistant_path}'] " \
                                "opce-autocompleter[data-input-name='\"llm_feature_binding[provider_id]\"']")
       expect(page).to have_select("llm_feature_binding[ai_text_assistant_thinking]", options: %w[Off Low High])
       expect(page).to have_field("llm_feature_binding[ai_text_assistant_temperature]")
@@ -84,7 +84,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     end
 
     it "refuses to save no model while the connection has no default" do
-      patch llm_feature_binding_path("description_assistant"),
+      patch text_assistant_path,
             params: { llm_feature_binding: { llm_model_id: "" } },
             headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
@@ -96,14 +96,14 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     it "saves the default choice while the connection has a default" do
       connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
 
-      patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: "" } }
+      patch text_assistant_path, params: { llm_feature_binding: { llm_model_id: "" } }
 
       expect(response).to redirect_to(admin_text_actions_path)
       expect(flash[:notice]).to eq(I18n.t("admin.llm_feature_bindings.update.success_text_assistant"))
     end
 
     it "saves and comes back to the page" do
-      patch llm_feature_binding_path("description_assistant"),
+      patch text_assistant_path,
             params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "low" } }
 
       expect(response).to redirect_to(admin_text_actions_path)
@@ -118,7 +118,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
         .to_return(status: 200, headers: { "Content-Type" => "application/json" },
                    body: { choices: [{ message: { role: "assistant", content: "OK" } }] }.to_json)
 
-      patch llm_feature_binding_path("description_assistant"),
+      patch text_assistant_path,
             params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_temperature: "0.5" } }
 
       expect(WebMock).to(have_requested(:post, completions).once.with do |request|
@@ -137,7 +137,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
         get admin_text_actions_path
 
         expect(page).to have_text(I18n.t("admin.llm_feature_bindings.dangling", model: "gone-model"))
-        expect(page).to have_css("form[action='#{llm_feature_binding_path('description_assistant')}']")
+        expect(page).to have_css("form[action='#{text_assistant_path}']")
       end
     end
 
@@ -237,7 +237,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
         allow(gateway).to receive(:check_temperature)
           .and_return(AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused))
 
-        patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: qwen_id } }
+        patch text_assistant_path, params: { llm_feature_binding: { llm_model_id: qwen_id } }
 
         expect(gateway).to have_received(:check_temperature).with(1.5)
         expect(flash[:error]).to include(setting_error(:ai_text_assistant_temperature_rejected))
@@ -253,7 +253,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
         let(:temperature_options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind:, min: 0.0, max: 1.0) }
 
         it "saves the model without testing the temperature" do
-          patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: qwen_id } }
+          patch text_assistant_path, params: { llm_feature_binding: { llm_model_id: qwen_id } }
 
           expect(flash[:notice]).to be_present
           expect(Setting.ai_text_assistant_temperature).to eq("1.5")
@@ -283,7 +283,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
 
       it "saves none of the settings" do
-        patch llm_feature_binding_path("description_assistant"),
+        patch text_assistant_path,
               params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "low",
                                                ai_text_assistant_temperature: "0.8" } }
 
@@ -295,7 +295,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     it "stores the default temperature" do
       connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
 
-      patch llm_feature_binding_path("description_assistant"),
+      patch text_assistant_path,
             params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_temperature: "0.4" } }
 
       expect(Setting.ai_text_assistant_temperature).to eq("0.4")
@@ -304,7 +304,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     it "renders the entered temperature again with its error when it is outside the range of the model" do
       connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
 
-      patch llm_feature_binding_path("description_assistant"),
+      patch text_assistant_path,
             params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_temperature: "3" } },
             headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
@@ -316,7 +316,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     it "keeps the stored temperature when it is outside the range of the model" do
       connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
 
-      patch llm_feature_binding_path("description_assistant"),
+      patch text_assistant_path,
             params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_temperature: "3" } }
 
       expect(Setting.ai_text_assistant_temperature).to eq("")
@@ -324,7 +324,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     end
 
     it "stores the model and the thinking effort" do
-      patch llm_feature_binding_path("description_assistant"),
+      patch text_assistant_path,
             params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "high" } }
 
       expect(response).to have_http_status(:see_other)
@@ -337,7 +337,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
 
       it "keeps the model, does not store the value and says why" do
-        patch llm_feature_binding_path("description_assistant"),
+        patch text_assistant_path,
               params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "bogus" } }
 
         expect(connection.feature_bindings.find_by(feature_key: "description_assistant").llm_model_id).to eq(qwen_id)
@@ -352,7 +352,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
 
       it "renders the section again with the entered value and the error on the field" do
-        patch llm_feature_binding_path("description_assistant"),
+        patch text_assistant_path,
               params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "bogus" } },
               headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
@@ -368,7 +368,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       it "renders the section again with the error on the model" do
         withdrawn = create(:llm_model, :withdrawn, inference_provider: provider, external_id: "no-such-model")
 
-        patch llm_feature_binding_path("description_assistant"),
+        patch text_assistant_path,
               params: { llm_feature_binding: { llm_model_id: withdrawn.id } },
               headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
@@ -383,7 +383,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :inconclusive, reason: "http_404") }
 
       it "shows the error on the model, not on the thinking effort" do
-        patch llm_feature_binding_path("description_assistant"),
+        patch text_assistant_path,
               params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "lowx" } },
               headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
@@ -400,7 +400,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
 
       it "tests the stored value against the new model" do
-        patch llm_feature_binding_path("description_assistant"),
+        patch text_assistant_path,
               params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: "low" } }
 
         expect(gateway).to have_received(:check_thinking).with("low").once
@@ -414,7 +414,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
 
       it "still tests it against the new model" do
-        patch llm_feature_binding_path("description_assistant"),
+        patch text_assistant_path,
               params: { llm_feature_binding: { llm_model_id: qwen_id, ai_text_assistant_thinking: " low " } }
 
         expect(gateway).to have_received(:check_thinking).with("low").once
@@ -428,7 +428,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       let(:check) { AI::TextTransforms::Gateway::ThinkingCheck.new(state: :rejected, reason: :refused) }
 
       it "tests the stored value against the new model" do
-        patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: qwen_id } }
+        patch text_assistant_path, params: { llm_feature_binding: { llm_model_id: qwen_id } }
 
         expect(gateway).to have_received(:check_thinking).with("low").once
         expect(flash[:error]).to include(setting_error(:ai_text_assistant_thinking_rejected))
@@ -441,7 +441,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       end
 
       it "keeps the stored value without a test" do
-        patch llm_feature_binding_path("description_assistant"), params: { llm_feature_binding: { llm_model_id: qwen_id } }
+        patch text_assistant_path, params: { llm_feature_binding: { llm_model_id: qwen_id } }
 
         expect(gateway).not_to have_received(:check_thinking)
         expect(flash[:notice]).to be_present
@@ -453,7 +453,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       it "does not test the value again" do
         connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
 
-        patch llm_feature_binding_path("description_assistant"),
+        patch text_assistant_path,
               params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_thinking: "low" } }
 
         expect(gateway).not_to have_received(:check_thinking)
@@ -467,19 +467,12 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
       it "does not store the value" do
         connection.update!(default_chat_model: provider.models.find_by!(external_id: "qwen3.6-27b"))
 
-        patch llm_feature_binding_path("description_assistant"),
+        patch text_assistant_path,
               params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_thinking: "low" } }
 
         expect(Setting.ai_text_assistant_thinking).to eq("none")
         expect(flash[:error]).to include("could not be tested because the LLM server did not answer in time")
       end
-    end
-
-    it "ignores the setting sent with another feature" do
-      patch llm_feature_binding_path("semantic_search"),
-            params: { llm_feature_binding: { llm_model_id: "", ai_text_assistant_thinking: "high" } }
-
-      expect(Setting.ai_text_assistant_thinking).to eq("none")
     end
   end
 
@@ -506,7 +499,7 @@ RSpec.describe "Admin text assistant details", :llm_server_helpers, :skip_csrf, 
     end
 
     def save(model, **settings)
-      patch llm_feature_binding_path("description_assistant"),
+      patch text_assistant_path,
             params: { llm_feature_binding: { llm_model_id: model.id, **settings } }
     end
 
