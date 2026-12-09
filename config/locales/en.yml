@@ -746,7 +746,6 @@ en:
           only_one_allowed: "(%{name}) only one value is allowed."
           smaller_than_or_equal_to: "(%{name}) must be smaller than or equal to %{count}."
         custom_field:
-          at_least_one_custom_option: "At least one option needs to be available."
           attributes:
             admin_only:
               cannot_be_true: "is not supported for this type of custom field."
@@ -790,10 +789,6 @@ en:
           attributes:
             project_ids:
               blank: "Please select a project."
-        custom_option:
-          attributes:
-            project_id:
-              additional_values_not_allowed: "cannot add values to this custom field."
         doorkeeper/application:
           attributes:
             redirect_uri:
@@ -1252,9 +1247,6 @@ en:
       custom_field_section:
         one: "Custom field section"
         other: "Custom field sections"
-      custom_option:
-        one: "Custom field option"
-        other: "Custom field options"
       custom_style:
         one: "Design"
         other: "Designs"
@@ -2682,7 +2674,6 @@ en:
     created_at: "Created on"
     creator: "Creator"
     custom_field: "Custom field"
-    custom_options: "Possible values"
     custom_values: "Custom fields"
     customized: "Customized"
     date: "Date"
@@ -3592,7 +3583,7 @@ en:
         description: "Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project."
         title: "Automations"
       custom_field_hierarchies:
-        description: "Hierarchy custom fields allow organizing hierarchical structures in work packages and projects by making use of multi-level select lists."
+        description: "Nest the values of list custom fields to build hierarchies, so work packages, projects and other resources can be organized with multi-level select lists."
       customize_life_cycle:
         description: "Create and organize different project phases than the ones provided by PM2 project cycle planning."
       define_custom_style:
@@ -3703,7 +3694,6 @@ en:
   error_code: "Error %{code}"
   error_color_could_not_be_saved: "Color could not be saved"
   error_cookie_missing: "The OpenProject cookie is missing. Please ensure that cookies are enabled, as this application will not properly function without."
-  error_custom_option_not_found: "Option does not exist."
   error_enterprise_activation_user_limit: "Your account could not be activated (user limit reached). Please contact your administrator to gain access."
   error_enterprise_plan_needed: "You need the %{plan} enterprise plan to perform this action."
   error_enterprise_token_invalid_domain: "The Enterprise edition is not active. Your Enterprise token's domain (%{actual}) does not match the system's host name (%{expected})."
@@ -4606,7 +4596,6 @@ en:
   label_help: "Help"
   label_here: here
   label_hide: "Hide"
-  label_hierarchy: "Hierarchy"
   label_hierarchy_leaf: "Hierarchy leaf"
   label_history: "History"
   label_home: "Home"
@@ -7551,7 +7540,6 @@ en:
   text_custom_field_hint_activate_per_project_and_type: >
     Custom fields need to be activated per work
     package type and per project.
-  text_custom_field_possible_values_info: "One line for each value"
   text_custom_touch_icon_instructions: >
     This is the icon that appears in your mobile or tablet when you place a
     bookmark on your homescreen.

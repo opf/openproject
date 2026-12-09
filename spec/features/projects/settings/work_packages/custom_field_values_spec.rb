@@ -42,11 +42,11 @@ RSpec.describe "Values of a work package custom field in the project settings",
            name: "Supplier", types: [feature], possible_values: %w[Acme Initech],
            project_level_value_management:, allow_additional_project_values:)
   end
-  let(:acme) { custom_field.custom_options.find_by!(value: "Acme") }
-  let(:initech) { custom_field.custom_options.find_by!(value: "Initech") }
+  let(:acme) { custom_field.top_level_items.find_by!(label: "Acme") }
+  let(:initech) { custom_field.top_level_items.find_by!(label: "Initech") }
 
   let(:own_value_row) do
-    own_value = custom_field.custom_options.find_by!(project:)
+    own_value = custom_field.top_level_items.find_by!(project:)
     find_test_selector("custom-field-project-value-#{own_value.id}")
   end
 
@@ -98,7 +98,7 @@ RSpec.describe "Values of a work package custom field in the project settings",
 
       expect_flash(message: I18n.t(:notice_successful_delete))
       expect(page).to have_no_text("Own renamed")
-      expect(custom_field.custom_options.where(project:)).to be_empty
+      expect(custom_field.top_level_items.where(project:)).to be_empty
     end
   end
 
@@ -106,7 +106,7 @@ RSpec.describe "Values of a work package custom field in the project settings",
     let(:project_level_value_management) { false }
 
     before do
-      create(:project_specific_value_restriction, project:, custom_option: acme)
+      create(:project_specific_value_restriction, project:, hierarchy_item: acme)
     end
 
     it "lists only the enabled values without toggles and adds a project-specific value" do
@@ -133,7 +133,7 @@ RSpec.describe "Values of a work package custom field in the project settings",
     let(:allow_additional_project_values) { false }
 
     before do
-      create(:custom_option, custom_field:, value: "Own", project:)
+      create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:)
     end
 
     it "toggles global values and only allows deleting project-specific values" do
@@ -155,7 +155,7 @@ RSpec.describe "Values of a work package custom field in the project settings",
       end
 
       expect_flash(message: I18n.t(:notice_successful_delete))
-      expect(custom_field.custom_options.where(project:)).to be_empty
+      expect(custom_field.top_level_items.where(project:)).to be_empty
     end
   end
 
@@ -164,8 +164,8 @@ RSpec.describe "Values of a work package custom field in the project settings",
     let(:allow_additional_project_values) { false }
 
     before do
-      create(:project_specific_value_restriction, project:, custom_option: acme)
-      create(:custom_option, custom_field:, value: "Own", project:)
+      create(:project_specific_value_restriction, project:, hierarchy_item: acme)
+      create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:)
     end
 
     it "shows the available values read-only and still allows deleting project-specific values" do
@@ -186,7 +186,7 @@ RSpec.describe "Values of a work package custom field in the project settings",
       end
 
       expect_flash(message: I18n.t(:notice_successful_delete))
-      expect(custom_field.custom_options.where(project:)).to be_empty
+      expect(custom_field.top_level_items.where(project:)).to be_empty
     end
   end
 end
