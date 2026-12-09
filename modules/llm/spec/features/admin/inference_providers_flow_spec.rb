@@ -32,6 +32,7 @@ require_module_spec_helper
 
 RSpec.describe "Setting up several inference providers",
                :js, :llm_server_helpers, :webmock,
+               with_ee: %i[semantic_search],
                with_flag: { llm_connection: true, semantic_search: true } do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 

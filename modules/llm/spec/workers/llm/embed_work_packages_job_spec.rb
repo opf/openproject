@@ -30,7 +30,7 @@
 require "spec_helper"
 require_module_spec_helper
 
-RSpec.describe Llm::EmbedWorkPackagesJob, with_flag: { semantic_search: true } do
+RSpec.describe Llm::EmbedWorkPackagesJob, with_ee: %i[semantic_search], with_flag: { semantic_search: true } do
   let(:work_package) { create(:work_package) }
   let(:other_work_package) { create(:work_package) }
   let(:semantic_index) { create(:semantic_index, :indexing) }
@@ -54,6 +54,12 @@ RSpec.describe Llm::EmbedWorkPackagesJob, with_flag: { semantic_search: true } d
   end
 
   it "does nothing with the feature flag off", with_flag: { semantic_search: false } do
+    described_class.perform_now(semantic_index.id, [work_package.id])
+
+    expect(Llm::WorkPackages::EmbedService).not_to have_received(:new)
+  end
+
+  it "does nothing without an enterprise token", with_ee: false do
     described_class.perform_now(semantic_index.id, [work_package.id])
 
     expect(Llm::WorkPackages::EmbedService).not_to have_received(:new)

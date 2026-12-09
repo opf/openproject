@@ -31,6 +31,7 @@ require "spec_helper"
 require_module_spec_helper
 
 RSpec.describe Llm::WorkPackages::SemanticSearch,
+               with_ee: %i[semantic_search],
                with_flag: { llm_connection: true, semantic_search: true },
                with_settings: { llm_features_enabled: true } do
   let!(:provider) { create(:inference_provider, :with_models) }
@@ -89,6 +90,12 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
     end
 
     it "is false with the feature flag off", with_flag: { semantic_search: false } do
+      activate_semantic_index
+
+      expect(described_class).not_to be_available
+    end
+
+    it "is false without an enterprise token", with_ee: false do
       activate_semantic_index
 
       expect(described_class).not_to be_available

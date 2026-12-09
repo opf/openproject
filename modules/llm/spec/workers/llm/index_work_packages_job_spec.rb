@@ -31,6 +31,7 @@ require "spec_helper"
 require_module_spec_helper
 
 RSpec.describe Llm::IndexWorkPackagesJob,
+               with_ee: %i[semantic_search],
                with_flag: { llm_connection: true, semantic_search: true },
                with_good_job_batches: [Llm::IndexWorkPackagesJob, Llm::EmbedWorkPackagesJob],
                with_settings: { llm_features_enabled: true } do
@@ -152,6 +153,12 @@ RSpec.describe Llm::IndexWorkPackagesJob,
   end
 
   it "does nothing with the feature flag off", with_flag: { semantic_search: false } do
+    create(:work_package)
+
+    expect { job.perform(semantic_index.id) }.not_to change(GoodJob::BatchRecord, :count)
+  end
+
+  it "does nothing without an enterprise token", with_ee: false do
     create(:work_package)
 
     expect { job.perform(semantic_index.id) }.not_to change(GoodJob::BatchRecord, :count)

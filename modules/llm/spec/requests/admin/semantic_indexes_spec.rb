@@ -31,7 +31,8 @@ require "spec_helper"
 require_module_spec_helper
 
 RSpec.describe "Admin semantic indexes", :skip_csrf,
-               type: :rails_request, with_flag: { llm_connection: true, semantic_search: true },
+               type: :rails_request, with_ee: %i[semantic_search],
+               with_flag: { llm_connection: true, semantic_search: true },
                with_settings: { llm_features_enabled: true } do
   include_context "with an embedding model offered"
 
@@ -76,6 +77,20 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       expect(response).to redirect_to(semantic_search_path)
       expect(SemanticIndex.sole).to have_attributes(title: "Nomic small")
       expect(SemanticIndex.sole.status).to eq("not_indexed")
+    end
+  end
+
+  context "without an enterprise token", with_ee: false do
+    it "redirects the dialogs to the semantic search page" do
+      get new_dialog_semantic_indexes_path
+
+      expect(response).to redirect_to(semantic_search_path)
+    end
+
+    it "redirects the write actions to the semantic search page without creating" do
+      expect { post semantic_indexes_path, params: valid_params }.not_to change(SemanticIndex, :count)
+
+      expect(response).to redirect_to(semantic_search_path)
     end
   end
 
@@ -137,6 +152,22 @@ RSpec.describe "Admin semantic indexes", :skip_csrf,
       hrefs = page.all("#main-menu a").map { URI(it["href"]).path }
       expect(hrefs.index(semantic_search_path))
         .to be_between(hrefs.index(admin_text_actions_path), hrefs.index(mcp_configurations_path))
+    end
+
+    context "without an enterprise token", with_ee: false do
+      it "renders the enterprise banner instead of the semantic indexes" do
+        create(:semantic_index, title: "Qwen3 baseline")
+
+        get semantic_search_path
+
+        expect(response).to have_http_status(:ok)
+        expect(page).to have_test_selector("op-enterprise-banner")
+        expect(page).to have_css(".op-enterprise-banner h2", text: "Semantic search")
+        expect(page).to have_text(I18n.t("ee.upsell.semantic_search.description"))
+        expect(page).to have_text(/Available starting with the .*Professional/)
+        expect(page).to have_no_test_selector("llm-semantic-index--box")
+        expect(page).to have_css("[data-name='semantic_search'] .upsell-colored")
+      end
     end
 
     it "shows the feature caption in the page header" do
