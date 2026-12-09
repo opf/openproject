@@ -63,6 +63,8 @@ Jira sprints become native OpenProject sprints. For the sprint mapping, edge cas
 
 ## Users & groups
 
+For which users and groups are imported, how project memberships and roles are set up, and what to consider regarding integration with external directories, see [Users, groups, roles and permissions](../users-groups-permissions/).
+
 | Jira field            | Becomes in OpenProject       | What you should know                                         |
 | --------------------- | ---------------------------- | ------------------------------------------------------------ |
 | Active flag           | Account status               | Created locked; unlocked automatically only after you Approve the import, and only for users who were active in Jira |
