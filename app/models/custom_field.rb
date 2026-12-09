@@ -87,6 +87,7 @@ class CustomField < ApplicationRecord
   validate :validate_value_bounds
   validate :validate_default_value
   validate :validate_regex
+  validate :validate_admin_only_allowed
 
   validates :min_length, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :max_length, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
@@ -179,6 +180,10 @@ class CustomField < ApplicationRecord
     true
   rescue RegexpError
     errors.add(:regexp, :invalid)
+  end
+
+  def validate_admin_only_allowed
+    errors.add(:admin_only, :cannot_be_true) if admin_only? && !admin_only_allowed?
   end
 
   def has_regexp?

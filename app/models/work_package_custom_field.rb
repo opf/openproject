@@ -28,8 +28,6 @@
 #++
 
 class WorkPackageCustomField < CustomField
-  validate :validate_not_admin_only
-
   def self.project_counts
     project_type_usages
       .group("#{FormConfigurationAttribute.table_name}.custom_field_id")
@@ -109,11 +107,5 @@ class WorkPackageCustomField < CustomField
 
   def to_s
     "#{name} #{field_format}"
-  end
-
-  private
-
-  def validate_not_admin_only
-    errors.add(:admin_only, :cannot_be_true) if admin_only?
   end
 end
