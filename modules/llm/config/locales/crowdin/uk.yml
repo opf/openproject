@@ -35,6 +35,7 @@ uk:
         raw_metadata: Метадані
         external: Назва моделі
       semantic_index:
+        batch_size: Batch size
         context_token_length: Довжина контексту
         description: Опис
         embedding_vector_dimensions: Розмірність
@@ -90,7 +91,6 @@ uk:
         semantic_index:
           attributes:
             base:
-              active: Цей семантичний індекс активний. Спочатку активуйте інший семантичний індекс.
               locked_while_indexing: Не можна змінити під час індексування.
             llm_model_id:
               locked_while_indexing: cannot be changed while the semantic index is being indexed.
@@ -177,6 +177,7 @@ uk:
         edit_title: Редагувати «%{title}»
         new_title: Новий семантичний індекс
       form:
+        batch_size_caption: Number of work packages sent to the embedding API per request.
         context_token_length_caption: Максимальна кількість токенів, які враховуються під час створення векторного представлення одного пакета робіт.
         embedding_vector_dimensions_caption: Має відповідати вибраній моделі.
         fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
@@ -184,11 +185,11 @@ uk:
         model_caption: Доступні лише моделі, для яких відомо, що вони створюють векторні представлення.
         option_unqualified: "%{model} (більше не підходить)"
       indexing:
-        failed_requests:
-          one: Не вдалося виконати 1 запит.
-          few: Не вдалося виконати %{count} запити.
-          many: Не вдалося виконати %{count} запитів.
-          other: Не вдалося виконати %{count} запиту.
+        failed_work_packages:
+          one: Indexing of 1 work package failed.
+          few: Indexing of %{count} work packages failed.
+          many: Indexing of %{count} work packages failed.
+          other: Indexing of %{count} work packages failed.
         not_ready:
           model_missing: The model %{model} is no longer offered by its inference provider.
           no_connection: LLM features are switched off, or no inference provider is configured.
@@ -196,7 +197,6 @@ uk:
         progress: Виконано %{percentage}%
       menu:
         delete: Видалити
-        locked_while_active: Не можна видалити, поки індекс активний.
         locked_while_indexing: Не можна видалити під час індексування.
       start_indexing:
         button:
@@ -263,10 +263,12 @@ uk:
         success: Модель %{model} додано.
       defaults:
         chat_caption: Моделі векторних представлень не пропонуються.
+        chat_provider: Chat model provider
         description: Ці моделі використовуються у функціях ШІ, для яких не вибрано окремої моделі.
         embedding_caption: Доступні лише моделі, для яких відомо, що вони створюють векторні представлення. [Докладніше](docs_url) про типи моделей.
         embedding_none: Немає моделей, для яких підтверджено створення векторних представлень. Якщо ви знаєте, що певна модель їх створює, відкрийте її в списку нижче й виберіть тип «Модель векторних представлень».
         embedding_option_unqualified: "%{model} (створення векторних представлень не підтверджено)"
+        embedding_provider: Embedding model provider
         heading: Типові моделі
         success: Типові моделі збережено.
       destroy:

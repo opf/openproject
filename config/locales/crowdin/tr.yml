@@ -88,6 +88,7 @@ tr:
         injects_type_template: Insert work package type template
         label: Label
         prompt: Prompt
+        result_mode: Result
         types: Work package types
         usage_scope: Scope
       ai/text_transform_run:
@@ -2346,6 +2347,7 @@ tr:
       form:
         injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
         label_caption: This is the name that will be visible to users in the editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Select types
         types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
         usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
@@ -2364,6 +2366,13 @@ tr:
         title: Action
       new:
         title: New text action
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Action menu
         label_toggle: Toggle %{label}
@@ -2437,12 +2446,14 @@ tr:
       pane:
         cancel: Cancel
         close: Close
+        copied: Copied
         copy: Copy
         discard: Discard
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
         generating: Generating…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Replace
         request_failed: The request failed. Close the result and try again.
         selection_gone: The selected text is no longer there, so it cannot be replaced. You can still copy it.
@@ -3366,7 +3377,7 @@ tr:
       board_view: Gelişmiş Panolar
       calculated_values: Hesaplanan değerler
       capture_external_links: Harici Bağlantıları Yakalama
-      custom_actions: Özel Eylemler
+      custom_actions: Automations
       custom_field_hierarchies: Hiyerarşiler
       customize_life_cycle: Yaşam Döngüsünü Özelleştir
       define_custom_style: Özel tema ve logo
@@ -3631,9 +3642,11 @@ tr:
       heading: Demo PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Varsayılan olarak, iş paketi listesine sütun olarak eklenen tüm nitelikler seçilir. Uzun metin alanları nitelik tablosunda mevcut değildir, ancak altında görüntülenebilir.
         input_caption_required: Görünümü herhangi bir sütun olmadan dışa aktarmak mümkün değildir. Lütfen en az bir sütun ekleyin.
         input_caption_table: Varsayılan olarak, iş paketi listesine sütun olarak eklenen tüm nitelikler seçilir. Uzun metin alanları tablo olarak dışarı aktarımda mevcut değildir.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Nitelik tablosuna sütun ekle
       format:
         label: Dosya biçimi
@@ -3646,7 +3659,8 @@ tr:
             label: XLS
       pdf:
         column_width:
-          label: Tablo sütun genişliği
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Orta
             narrow: Dar
@@ -3664,6 +3678,9 @@ tr:
             table:
               caption: İş paketleri listesini istediğiniz sütunlarla bir tablo halinde dışa aktarın.
               label: tablo
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Grafikte görüntülenen tarihler için yakınlaştırma düzeyinin ne olduğunu seçin.
           label: Yakınlaştırma düzeyi

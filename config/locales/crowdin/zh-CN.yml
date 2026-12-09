@@ -88,6 +88,7 @@ zh-CN:
         injects_type_template: 插入工作包类型模板
         label: 标签
         prompt: 提示词
+        result_mode: Result
         types: 工作包类型
         usage_scope: 范围
       ai/text_transform_run:
@@ -2222,6 +2223,7 @@ zh-CN:
       form:
         injects_type_template_caption: 如果勾选，工作包类型的描述模板会自动添加到提示词中。提示词应包含有关如何处理该模板的说明。
         label_caption: 这是用户在编辑器中看到的名称。
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: 选择类型
         types_caption: 添加可使用此操作的工作包类型。所有可用的变体都将自动包含在内。
         usage_scope_caption: 您可以限制此操作的可见位置：所有位置（包括评论、Wiki 和自定义字段）、所有工作包类型或特定工作包类型。
@@ -2240,6 +2242,13 @@ zh-CN:
         title: 操作
       new:
         title: 新建文本操作
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: 操作菜单
         label_toggle: 切换 %{label} 状态
@@ -2314,12 +2323,14 @@ zh-CN:
       pane:
         cancel: 取消
         close: 已关闭
+        copied: Copied
         copy: 复制
         discard: 放弃
         editor_gone: 编辑器已关闭，因此无法替换文本。您仍然可以复制文本。
         failed_title: 生成失败
         generating: 正在生成…
         mentions_converted: AI 建议中新增的提及已转换为纯文本，以免无意中通知到任何人。替换后，您可以在编辑器中再次提及相关人员。
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: 替换
         request_failed: 请求失败。请关闭结果后重试。
         selection_gone: 所选文本已不存在，因此无法替换。您仍然可以复制文本。
@@ -3217,7 +3228,7 @@ zh-CN:
       board_view: 高级面板
       calculated_values: 计算值
       capture_external_links: 捕获外部链接
-      custom_actions: 自定义操作
+      custom_actions: Automations
       custom_field_hierarchies: 层级
       customize_life_cycle: 自定义生命周期
       define_custom_style: 自定义主题和 Logo
@@ -3479,9 +3490,11 @@ zh-CN:
       heading: 演示 PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: 默认情况下，所有添加到当前工作包列表中的列都会被选中。长文本字段在属性表中不可用，但可以显示在其下方。
         input_caption_required: 无法导出不带任何列的视图。请至少添加一列。
         input_caption_table: 默认情况下，所有添加到当前工作包列表中的列都会被选中。长文本字段在基于表格的导出中不可用。
+        input_label_gantt: Add columns next to the chart
         input_label_report: 添加列到属性表
       format:
         label: 文件格式
@@ -3494,7 +3507,8 @@ zh-CN:
             label: XLS
       pdf:
         column_width:
-          label: 列宽
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: 正常
             narrow: 窄
@@ -3512,6 +3526,9 @@ zh-CN:
             table:
               caption: 将工作包列表导出为包含所需列的表格。
               label: 表格
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: 选择图表中显示日期的缩放级别。
           label: 缩放级别

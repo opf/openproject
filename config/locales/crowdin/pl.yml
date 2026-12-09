@@ -88,6 +88,7 @@ pl:
         injects_type_template: Wstaw szablon typu pakietu roboczego
         label: Etykieta
         prompt: Polecenie
+        result_mode: Result
         types: Typy pakietów roboczych
         usage_scope: Zakres
       ai/text_transform_run:
@@ -2588,6 +2589,7 @@ pl:
       form:
         injects_type_template_caption: Po zaznaczeniu tej opcji szablon opisu danego typu pakietu roboczego zostanie automatycznie dodany do polecenia. Polecenie powinno zawierać instrukcje dotyczące użycia szablonu.
         label_caption: Ta nazwa będzie widoczna w edytorze.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Wybierz typy
         types_caption: Dodaj typy pakietów roboczych, dla których ta akcja ma być dostępna. Wszystkie dostępne warianty zostaną uwzględnione automatycznie.
         usage_scope_caption: 'Możesz określić, gdzie akcja ma być widoczna: wszędzie (w tym w komentarzach, na stronach wiki i w polach niestandardowych), dla wszystkich typów pakietów roboczych lub tylko dla wybranych typów.'
@@ -2606,6 +2608,13 @@ pl:
         title: Akcja
       new:
         title: Nowa akcja tekstowa
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Menu akcji
         label_toggle: Przełącz „%{label}”
@@ -2685,12 +2694,14 @@ pl:
       pane:
         cancel: Anuluj
         close: Zamknij
+        copied: Copied
         copy: Kopia
         discard: Odrzuć
         editor_gone: Edytor jest już zamknięty, więc nie można zastąpić tekstu. Nadal możesz go skopiować.
         failed_title: Nie udało się wygenerować
         generating: Generowanie…
         mentions_converted: Nowe wzmianki w sugestii SI zamieniono na zwykły tekst, aby nikt nie otrzymał powiadomienia przez pomyłkę. Po zastąpieniu możesz ponownie dodać wzmianki w edytorze.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Zastąp
         request_failed: Nie udało się wykonać żądania. Zamknij wynik i spróbuj ponownie.
         selection_gone: Zaznaczonego tekstu już nie ma, więc nie można go zastąpić. Nadal możesz go skopiować.
@@ -3654,7 +3665,7 @@ pl:
       board_view: Tablice zaawansowane
       calculated_values: Obliczane wartości
       capture_external_links: Przechwyć linki zewnętrzne
-      custom_actions: Działania niestandardowe
+      custom_actions: Automations
       custom_field_hierarchies: Hierarchie
       customize_life_cycle: Dostosuj cykl życia
       define_custom_style: Niestandardowy motyw i logotyp
@@ -3921,9 +3932,11 @@ pl:
       heading: Demonstracyjny plik PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Domyślnie zaznaczone są wszystkie atrybuty dodane jako kolumny na liście pakietów roboczych. Długie pola tekstowe nie są dostępne w tabeli atrybutów, ale mogą być wyświetlane pod nią.
         input_caption_required: Nie można wyeksportować widoku bez żadnej kolumny. Dodaj co najmniej jedną kolumnę.
         input_caption_table: Domyślnie zaznaczone są wszystkie atrybuty dodane jako kolumny na liście pakietów roboczych. Długie pola tekstowe nie są dostępne w eksportach opartych na tabelach.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Dodaj kolumny do tabeli atrybutów
       format:
         label: Format pliku
@@ -3936,7 +3949,8 @@ pl:
             label: XLS
       pdf:
         column_width:
-          label: Szerokość kolumny tabeli
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Średnie
             narrow: Wąskie
@@ -3954,6 +3968,9 @@ pl:
             table:
               caption: Wyeksportuj listę pakietów roboczych w tabeli z żądanymi kolumnami.
               label: Tabela
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Wybierz poziom powiększenia dla dat wyświetlanych na wykresie.
           label: Poziomy powiększenia

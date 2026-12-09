@@ -88,6 +88,7 @@ da:
         injects_type_template: Indsæt skabelon for arbejdspakketypen
         label: Betegnelse
         prompt: Prompt
+        result_mode: Result
         types: Arbejdspakketyper
         usage_scope: Omfang
       ai/text_transform_run:
@@ -2342,6 +2343,7 @@ da:
       form:
         injects_type_template_caption: Når feltet er markeret, føjes arbejdspakketypens skabelon for beskrivelsen automatisk til prompten. Prompten bør indeholde instruktioner om, hvad der skal ske med skabelonen.
         label_caption: Det er det navn, som brugerne ser i editoren.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Vælg typer
         types_caption: Tilføj de arbejdspakketyper, som handlingen skal være tilgængelig for. Alle tilgængelige varianter medtages automatisk.
         usage_scope_caption: 'Du kan begrænse, hvor handlingen er synlig: overalt (også i kommentarer, wikier og brugerdefinerede felter), for alle arbejdspakketyper eller for bestemte arbejdspakketyper.'
@@ -2360,6 +2362,13 @@ da:
         title: Handling
       new:
         title: Ny teksthandling
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Handlingsmenu
         label_toggle: Slå %{label} til eller fra
@@ -2433,12 +2442,14 @@ da:
       pane:
         cancel: Annuller
         close: Luk
+        copied: Copied
         copy: Kopiér
         discard: Kassér
         editor_gone: Editoren er ikke længere åben, så teksten kan ikke erstattes. Du kan stadig kopiere den.
         failed_title: Genereringen mislykkedes
         generating: Genererer …
         mentions_converted: Nye omtaler i AI-forslaget er gjort til almindelig tekst, så ingen får besked ved en fejl. Når du har valgt Erstat, kan du omtale dem igen i editoren.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Erstat
         request_failed: Anmodningen mislykkedes. Luk resultatet, og prøv igen.
         selection_gone: Den markerede tekst findes ikke længere, så den kan ikke erstattes. Du kan stadig kopiere den.
@@ -3360,7 +3371,7 @@ da:
       board_view: Avancerede tavler
       calculated_values: Beregnede værdier
       capture_external_links: Opfang eksterne links
-      custom_actions: Brugerdefinerede handlinger
+      custom_actions: Automations
       custom_field_hierarchies: Hierarkier
       customize_life_cycle: Tilpas livscyklus
       define_custom_style: Eget tema og logo
@@ -3625,9 +3636,11 @@ da:
       heading: Demo-PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Som standard er alle attributter, der er tilføjet som kolonner i listen over arbejdspakker, valgt. Lange tekstfelter kan ikke stå i attributtabellen, men kan vises under den.
         input_caption_required: Visningen kan ikke eksporteres uden kolonner. Tilføj mindst én kolonne.
         input_caption_table: Som standard er alle attributter, der er tilføjet som kolonner i listen over arbejdspakker, valgt. Lange tekstfelter er ikke tilgængelige i tabelbaserede eksporter.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Tilføj kolonner til attributtabellen
       format:
         label: Filformat
@@ -3640,7 +3653,8 @@ da:
             label: XLS
       pdf:
         column_width:
-          label: Kolonnebredde i tabellen
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Mellem
             narrow: Smal
@@ -3658,6 +3672,9 @@ da:
             table:
               caption: Eksportér listen over arbejdspakker som en tabel med de ønskede kolonner.
               label: Tabel
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Vælg zoomniveauet for de datoer, der vises i diagrammet.
           label: Zoomniveauer

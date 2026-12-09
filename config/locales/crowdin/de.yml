@@ -88,6 +88,7 @@ de:
         injects_type_template: Vorlage für Arbeitspaket-Typ einfügen
         label: Label
         prompt: Eingabe
+        result_mode: Result
         types: Arbeitspaket-Typen
         usage_scope: Geltungsbereich
       ai/text_transform_run:
@@ -2342,6 +2343,7 @@ de:
       form:
         injects_type_template_caption: Bei aktiviertem Kontrollkästchen, wird die Beschreibungsvorlage des Arbeitspaket-Typs automatisch in die Eingabeaufforderung eingefügt. Die Eingabeaufforderung sollte Anweisungen dazu enthalten, wie mit der Vorlage verfahren werden soll.
         label_caption: Der Name, der dem Benutzer im Editor angezeigt wird.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Typen auswählen
         types_caption: Fügen Sie Arbeitspakettypen hinzu, für die diese Aktion verfügbar sein soll. Alle verfügbaren Varianten eines Typs werden automatisch hinzugefügt.
         usage_scope_caption: 'Sie können festlegen, wo diese Aktion sichtbar sein soll: überall (einschließlich Kommentaren, Wikis und benutzerdefinierten Feldern), für alle Arten von Arbeitspaketen oder für bestimmte Arten von Arbeitspaketen.'
@@ -2360,6 +2362,13 @@ de:
         title: Aktion
       new:
         title: Neue Textaktion
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Aktionsmenü
         label_toggle: "%{label} umschalten"
@@ -2433,12 +2442,14 @@ de:
       pane:
         cancel: Abbrechen
         close: Schließen
+        copied: Copied
         copy: Kopieren
         discard: Verwerfen
         editor_gone: Der Editor ist nicht mehr geöffnet, daher kann der Text nicht ersetzt werden. Sie können ihn jedoch weiterhin kopieren.
         failed_title: Erstellung fehlgeschlagen
         generating: Wird erstellt...
         mentions_converted: Neue Erwähnungen in den KI-Vorschlägen wurden in reinen Text umgewandelt, damit niemand versehentlich benachrichtigt wird. Nach dem Ersetzen können Sie diese Personen im Editor erneut erwähnen.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Ersetzen
         request_failed: Die Anfrage ist fehlgeschlagen. Schließen Sie das Ergebnisfenster und versuchen Sie es erneut.
         selection_gone: Der ausgewählte Text ist nicht mehr vorhanden, daher kann er nicht ersetzt werden. Sie können ihn jedoch weiterhin kopieren.
@@ -3360,7 +3371,7 @@ de:
       board_view: Erweiterte agile Boards
       calculated_values: Berechnete Werte
       capture_external_links: Externe Links abfangen
-      custom_actions: Benutzerdefinierte Aktionen
+      custom_actions: Automations
       custom_field_hierarchies: Hierarchien
       customize_life_cycle: Projektlebenszyklus anpassen
       define_custom_style: Selbstdefiniertes Logo und Farbthema
@@ -3623,9 +3634,11 @@ de:
       heading: Demo-PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Standardmäßig sind alle Attribute, die als Spalten in der Arbeitspaketliste hinzugefügt wurden, ausgewählt. Langtextfelder sind in der Attributtabelle nicht verfügbar, können aber unterhalb der Tabelle angezeigt werden.
         input_caption_required: Es ist nicht möglich, die Ansicht ohne jede Spalte zu exportieren. Bitte fügen Sie mindestens eine Spalte hinzu.
         input_caption_table: Standardmäßig sind alle Attribute, die als Spalten in der Arbeitspaketliste hinzugefügt wurden, ausgewählt. Textfelder sind in tabellenbasierten Exporten nicht verfügbar.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Spalten zur Attributtabelle hinzufügen
       format:
         label: Dateiformat
@@ -3638,7 +3651,8 @@ de:
             label: XLS
       pdf:
         column_width:
-          label: Breite der Tabellenspalten
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Mittel
             narrow: Schmal
@@ -3656,6 +3670,9 @@ de:
             table:
               caption: Exportieren Sie die Liste der Arbeitspakete in eine Tabelle mit den gewünschten Spalten.
               label: Tabelle
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Wählen Sie die Zoomstufe für die im Diagramm angezeigten Daten.
           label: Zoomstufe

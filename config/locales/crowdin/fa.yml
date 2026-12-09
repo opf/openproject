@@ -88,6 +88,7 @@ fa:
         injects_type_template: درج الگوی نوع بسته کاری
         label: برچسب
         prompt: پرامپت
+        result_mode: Result
         types: انواع بسته کاری
         usage_scope: دامنه
       ai/text_transform_run:
@@ -2340,6 +2341,7 @@ fa:
       form:
         injects_type_template_caption: اگر فعال باشد، الگوی توضیحات نوع بسته کاری به‌طور خودکار به پرامپت افزوده می‌شود. پرامپت باید شامل دستورهایی درباره نحوه استفاده از الگو باشد.
         label_caption: این نامی است که کاربران در ویرایشگر خواهند دید.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: انتخاب انواع
         types_caption: انواع بسته کاری‌ای را اضافه کنید که این عملیات باید برای آن‌ها در دسترس باشد. همه گونه‌های موجود به‌طور خودکار شامل خواهند شد.
         usage_scope_caption: 'می‌توانید محل نمایش این عملیات را محدود کنید: همه‌جا (از جمله دیدگاه‌ها، ویکی‌ها و فیلدهای سفارشی)، برای همه انواع بسته کاری، یا فقط برای انواع مشخصی از بسته کاری.'
@@ -2358,6 +2360,13 @@ fa:
         title: عملیات
       new:
         title: عملیات متنی جدید
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: منوی عملیات
         label_toggle: تغییر وضعیت %{label}
@@ -2431,12 +2440,14 @@ fa:
       pane:
         cancel: لغو
         close: بستن
+        copied: Copied
         copy: کپی
         discard: کنارگذاشتن
         editor_gone: ویرایشگر دیگر باز نیست؛ بنابراین متن قابل جایگزینی نیست، اما همچنان می‌توانید آن را کپی کنید.
         failed_title: تولید ناموفق بود
         generating: در حال تولید…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: جایگزینی
         request_failed: The request failed. Close the result and try again.
         selection_gone: متن انتخاب‌شده دیگر وجود ندارد و نمی‌توان آن را جایگزین کرد، اما همچنان می‌توانید کپی کنید.
@@ -3356,7 +3367,7 @@ fa:
       board_view: بردهای پیشرفته
       calculated_values: مقادیر محاسبه‌شده
       capture_external_links: ثبت پیوندهای خارجی
-      custom_actions: اقدام‌های سفارشی
+      custom_actions: Automations
       custom_field_hierarchies: سلسله‌مراتب‌ها
       customize_life_cycle: سفارشی‌سازی چرخه عمر
       define_custom_style: پوسته و لوگوی سفارشی
@@ -3621,9 +3632,11 @@ fa:
       heading: PDF آزمایشی
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: به‌طور پیش‌فرض همه ویژگی‌هایی که به‌عنوان ستون در فهرست بسته کاری اضافه شده‌اند انتخاب می‌شوند. فیلدهای متن بلند در جدول ویژگی‌ها در دسترس نیستند، اما می‌توانند زیر آن نمایش داده شوند.
         input_caption_required: خروجی‌گرفتن از نما بدون هیچ ستونی ممکن نیست. لطفاً حداقل یک ستون اضافه کنید.
         input_caption_table: به‌طور پیش‌فرض همه ویژگی‌هایی که به‌عنوان ستون در فهرست بسته کاری اضافه شده‌اند انتخاب می‌شوند. فیلدهای متن بلند در خروجی‌های مبتنی بر جدول در دسترس نیستند.
+        input_label_gantt: Add columns next to the chart
         input_label_report: افزودن ستون‌ها به جدول ویژگی‌ها
       format:
         label: قالب فایل
@@ -3636,7 +3649,8 @@ fa:
             label: XLS
       pdf:
         column_width:
-          label: عرض ستون جدول
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: متوسط
             narrow: باریک
@@ -3654,6 +3668,9 @@ fa:
             table:
               caption: فهرست بسته‌های کاری را در جدولی با ستون‌های دلخواه خروجی بگیرید.
               label: جدول
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: سطح بزرگ‌نمایی تاریخ‌های نمایش‌داده‌شده در نمودار را انتخاب کنید.
           label: سطوح بزرگ‌نمایی

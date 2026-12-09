@@ -88,6 +88,7 @@ uk:
         injects_type_template: Вставити шаблон типу пакета робіт
         label: Назва
         prompt: Запит до ШІ
+        result_mode: Result
         types: Типи пакетів робіт
         usage_scope: Сфера застосування
       ai/text_transform_run:
@@ -2592,6 +2593,7 @@ uk:
       form:
         injects_type_template_caption: Якщо встановити цей прапорець, шаблон опису для типу пакета робіт автоматично додаватиметься до запиту. Запит має містити інструкції щодо використання шаблону.
         label_caption: Ця назва відображатиметься в редакторі.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Вибрати типи
         types_caption: Додайте типи пакетів робіт, для яких має бути доступна ця дія. Усі доступні варіанти буде включено автоматично.
         usage_scope_caption: 'Можна вибрати, де відображатиметься ця дія: усюди (зокрема в коментарях, вікі та користувацьких полях), для всіх типів пакетів робіт або лише для окремих типів.'
@@ -2610,6 +2612,13 @@ uk:
         title: Дія
       new:
         title: Нова дія з текстом
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Меню дій
         label_toggle: Увімкнути або вимкнути «%{label}»
@@ -2689,12 +2698,14 @@ uk:
       pane:
         cancel: Скасувати
         close: Закрити
+        copied: Copied
         copy: Копіювати
         discard: Викинути
         editor_gone: Редактор уже закрито, тому текст не можна замінити. Його все ще можна скопіювати.
         failed_title: Не вдалося згенерувати текст
         generating: Генерування…
         mentions_converted: Нові згадки в тексті, запропонованому ШІ, перетворено на звичайний текст, щоб випадково не надіслати нікому сповіщення. Після натискання кнопки «Замінити» ці згадки можна знову додати в редакторі.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Замінити
         request_failed: Не вдалося виконати запит. Закрийте панель результату й повторіть спробу.
         selection_gone: Виділеного тексту більше немає, тому замінити його не можна. Ви все ще можете скопіювати результат.
@@ -3658,7 +3669,7 @@ uk:
       board_view: Покращені Дошки
       calculated_values: Розраховані значення
       capture_external_links: Відстеження зовнішніх посилань
-      custom_actions: Користувацькі дії
+      custom_actions: Automations
       custom_field_hierarchies: Ієрархії
       customize_life_cycle: Налаштування життєвого циклу
       define_custom_style: Користувацька тема й логотип
@@ -3929,9 +3940,11 @@ uk:
       heading: Демонстраційний файл PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: За замовчуванням вибрано всі атрибути, додані як стовпці в список пакетів робіт. Довгі текстові поля недоступні в таблиці атрибутів, але можуть відображатися під нею.
         input_caption_required: Неможливо експортувати подання без жодного стовпця. Додайте принаймні один стовпець.
         input_caption_table: За замовчуванням вибрано всі атрибути, додані як стовпці в список пакетів робіт. Довгі текстові поля недоступні в експортах даних таблиці.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Додати стовпці в таблицю атрибутів
       format:
         label: Формат файлу
@@ -3944,7 +3957,8 @@ uk:
             label: XLS
       pdf:
         column_width:
-          label: Ширина стовпців таблиці
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Середні
             narrow: Вузькі
@@ -3962,6 +3976,9 @@ uk:
             table:
               caption: Експортуйте список пакетів робіт у таблицю з потрібними стовпцями.
               label: Таблиця
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Виберіть рівень масштабування для дат, що відображаються на діаграмі.
           label: Рівні масштабування

@@ -88,6 +88,7 @@ fr:
         injects_type_template: Insérer un modèle de type de lot de travaux
         label: Libellé
         prompt: Invite
+        result_mode: Result
         types: Types de lot de travaux
         usage_scope: Portée
       ai/text_transform_run:
@@ -2342,6 +2343,7 @@ fr:
       form:
         injects_type_template_caption: Si cette case est cochée, le modèle de description du type de lot de travaux est automatiquement ajouté au prompt. Le prompt doit contenir des instructions sur la manière d'utiliser le modèle.
         label_caption: Il s'agit du nom qui sera visible dans l'éditeur.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Sélectionner des types
         types_caption: Ajoutez les types de lot de travaux pour lesquels cette action doit être disponible. Toutes les variantes disponibles seront automatiquement incluses.
         usage_scope_caption: 'Vous pouvez limiter l''endroit où cette action est visible : partout (y compris dans les commentaires, les wikis et les champs personnalisés), pour tous les types de lot de travaux ou pour certains types de lot de travaux.'
@@ -2360,6 +2362,13 @@ fr:
         title: Action
       new:
         title: Nouvelle action de texte
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Menu d'actions
         label_toggle: Basculer %{label}
@@ -2433,12 +2442,14 @@ fr:
       pane:
         cancel: Annuler
         close: Fermer
+        copied: Copied
         copy: Copier
         discard: Rejeter
         editor_gone: L'éditeur n'est plus ouvert, le texte ne peut donc pas être remplacé. Vous pouvez toujours le copier.
         failed_title: Échec de la génération
         generating: Génération en cours...
         mentions_converted: Les nouvelles mentions de la suggestion de l'IA ont été converties en texte brut afin que personne ne reçoive de notification par erreur. Après avoir cliqué sur Remplacer, vous pourrez de nouveau mentionner ces personnes dans l'éditeur.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Remplacer
         request_failed: La requête a échoué. Fermez le résultat et réessayez.
         selection_gone: Le texte sélectionné n'est plus présent, il ne peut donc pas être remplacé. Vous pouvez toujours le copier.
@@ -3358,7 +3369,7 @@ fr:
       board_view: Tableaux avancés
       calculated_values: Valeurs calculées
       capture_external_links: Capturer les liens externes
-      custom_actions: Actions personnalisées
+      custom_actions: Automations
       custom_field_hierarchies: Hiérarchies
       customize_life_cycle: Personnaliser le cycle de vie
       define_custom_style: Thème et logo personnalisés
@@ -3623,9 +3634,11 @@ fr:
       heading: PDF de démo
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Par défaut, tous les attributs ajoutés en tant que colonnes dans la liste des lots de travaux sont sélectionnés. Les champs de texte long ne sont pas disponibles dans le tableau des attributs, mais peuvent être affichés en dessous.
         input_caption_required: Il n'est pas possible d'exporter la vue sans aucune colonne. Veuillez ajouter au moins une colonne.
         input_caption_table: Par défaut, tous les attributs ajoutés en tant que colonnes dans la liste des lots de travaux sont sélectionnés. Les champs de texte long ne sont pas disponibles dans les exportations sous forme de tableau.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Ajouter des colonnes au tableau des attributs
       format:
         label: Format de fichier
@@ -3638,7 +3651,8 @@ fr:
             label: XLS
       pdf:
         column_width:
-          label: Largeur des colonnes du tableau
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Moyenne
             narrow: Étroite
@@ -3656,6 +3670,9 @@ fr:
             table:
               caption: Exporter la liste des lots de travaux dans un tableau avec les colonnes souhaitées.
               label: Tableau
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Sélectionnez le niveau de zoom pour les dates affichées dans le graphique.
           label: Niveaux de zoom

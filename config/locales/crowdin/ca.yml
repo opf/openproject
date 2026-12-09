@@ -88,6 +88,7 @@ ca:
         injects_type_template: Insereix la plantilla del tipus de paquet de treball
         label: Etiqueta
         prompt: Indicació
+        result_mode: Result
         types: Tipus de paquets de treball
         usage_scope: Abast
       ai/text_transform_run:
@@ -2342,6 +2343,7 @@ ca:
       form:
         injects_type_template_caption: Si es marca, la plantilla de descripció del tipus de paquet de treball s'afegeix automàticament a la indicació. La indicació hauria de contenir instruccions sobre què cal fer amb la plantilla.
         label_caption: Aquest és el nom que veuran els usuaris a l'editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Selecciona tipus
         types_caption: Afegiu els tipus de paquet de treball per als quals ha d'estar disponible aquesta acció. S'hi inclouran automàticament totes les variants disponibles.
         usage_scope_caption: 'Podeu limitar on és visible aquesta acció: a tot arreu (inclosos comentaris, wikis i camps personalitzats), a tots els tipus de paquet de treball o només a determinats tipus de paquet de treball.'
@@ -2360,6 +2362,13 @@ ca:
         title: Acció
       new:
         title: Acció de text nova
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Menú d'accions
         label_toggle: Activa o desactiva %{label}
@@ -2433,12 +2442,14 @@ ca:
       pane:
         cancel: Cancel·la
         close: Tanca
+        copied: Copied
         copy: Copia
         discard: Descarta
         editor_gone: L'editor ja no està obert, així que no es pot substituir el text. Encara el podeu copiar.
         failed_title: No s'ha pogut generar
         generating: S'està generant…
         mentions_converted: Les mencions noves del suggeriment de la IA s'han convertit en text sense format perquè no es notifiqui ningú sense voler. Després de fer clic a Substitueix, podeu tornar a mencionar aquestes persones a l'editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Substitueix
         request_failed: La sol·licitud ha fallat. Tanqueu el resultat i torneu-ho a provar.
         selection_gone: El text seleccionat ja no hi és, així que no es pot substituir. Encara el podeu copiar.
@@ -3358,7 +3369,7 @@ ca:
       board_view: Taulers avançats
       calculated_values: Valors calculats
       capture_external_links: Captura d'enllaços externs
-      custom_actions: Accions personalitzades
+      custom_actions: Automations
       custom_field_hierarchies: Jerarquies
       customize_life_cycle: Personalització del cicle de vida
       define_custom_style: Tema i logotip personalitzats
@@ -3621,9 +3632,11 @@ ca:
       heading: PDF de demostració
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Per defecte, se seleccionen tots els atributs afegits com a columnes a la llista de paquets de treball. Els camps de text llarg no estan disponibles a la taula d'atributs, però es poden mostrar a sota.
         input_caption_required: No es pot exportar la vista sense cap columna. Afegiu-hi almenys una columna.
         input_caption_table: Per defecte, se seleccionen tots els atributs afegits com a columnes a la llista de paquets de treball. Els camps de text llarg no estan disponibles a les exportacions en format de taula.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Afegeix columnes a la taula d'atributs
       format:
         label: Format de fitxer
@@ -3636,7 +3649,8 @@ ca:
             label: XLS
       pdf:
         column_width:
-          label: Amplada de les columnes de la taula
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Mitjana
             narrow: Estreta
@@ -3654,6 +3668,9 @@ ca:
             table:
               caption: Exporta la llista de paquets de treball en una taula amb les columnes que vulgueu.
               label: Taula
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Seleccioneu el nivell de zoom de les dates que es mostren al diagrama.
           label: Nivells de zoom

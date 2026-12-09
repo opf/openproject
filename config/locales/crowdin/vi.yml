@@ -88,6 +88,7 @@ vi:
         injects_type_template: Insert work package type template
         label: Label
         prompt: Prompt
+        result_mode: Result
         types: Work package types
         usage_scope: Scope
       ai/text_transform_run:
@@ -2219,6 +2220,7 @@ vi:
       form:
         injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
         label_caption: This is the name that will be visible to users in the editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Select types
         types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
         usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
@@ -2237,6 +2239,13 @@ vi:
         title: Action
       new:
         title: New text action
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Action menu
         label_toggle: Toggle %{label}
@@ -2307,12 +2316,14 @@ vi:
       pane:
         cancel: Cancel
         close: Close
+        copied: Copied
         copy: Copy
         discard: Discard
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
         generating: Generating…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Replace
         request_failed: The request failed. Close the result and try again.
         selection_gone: The selected text is no longer there, so it cannot be replaced. You can still copy it.
@@ -3212,7 +3223,7 @@ vi:
       board_view: Bảng nâng cao
       calculated_values: Giá trị được tính toán
       capture_external_links: Chụp liên kết bên ngoài
-      custom_actions: Hành động tùy chỉnh
+      custom_actions: Automations
       custom_field_hierarchies: hệ thống phân cấp
       customize_life_cycle: Tùy chỉnh vòng đời
       define_custom_style: Chủ đề và logo tùy chỉnh
@@ -3474,9 +3485,11 @@ vi:
       heading: Bản demo PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Theo mặc định, tất cả các thuộc tính được thêm dưới dạng cột trong danh sách gói công việc đều được chọn. Các trường văn bản dài không có sẵn trong bảng thuộc tính nhưng có thể hiển thị bên dưới nó.
         input_caption_required: Không thể xuất chế độ xem mà không có bất kỳ cột nào. Vui lòng thêm ít nhất một cột.
         input_caption_table: Theo mặc định, tất cả các thuộc tính được thêm dưới dạng cột trong danh sách gói công việc đều được chọn. Các trường văn bản dài không có sẵn khi xuất theo bảng.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Thêm cột vào bảng thuộc tính
       format:
         label: Định dạng tệp
@@ -3489,7 +3502,8 @@ vi:
             label: XLS
       pdf:
         column_width:
-          label: Chiều rộng cột của bảng
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Trung bình
             narrow: Thu hẹp
@@ -3507,6 +3521,9 @@ vi:
             table:
               caption: Xuất danh sách gói công việc trong một bảng có các cột mong muốn.
               label: bàn
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Chọn mức thu phóng cho các ngày được hiển thị trong biểu đồ.
           label: Mức thu phóng

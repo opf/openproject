@@ -88,6 +88,7 @@ ru:
         injects_type_template: Insert work package type template
         label: Label
         prompt: Prompt
+        result_mode: Result
         types: Work package types
         usage_scope: Scope
       ai/text_transform_run:
@@ -2588,6 +2589,7 @@ ru:
       form:
         injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
         label_caption: This is the name that will be visible to users in the editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Select types
         types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
         usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
@@ -2606,6 +2608,13 @@ ru:
         title: Action
       new:
         title: New text action
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Action menu
         label_toggle: Toggle %{label}
@@ -2685,12 +2694,14 @@ ru:
       pane:
         cancel: Cancel
         close: Close
+        copied: Copied
         copy: Copy
         discard: Discard
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
         generating: Generating…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Replace
         request_failed: The request failed. Close the result and try again.
         selection_gone: The selected text is no longer there, so it cannot be replaced. You can still copy it.
@@ -3658,7 +3669,7 @@ ru:
       board_view: Расширенные доски
       calculated_values: Рассчитываемые значения
       capture_external_links: Перехват внешних ссылок
-      custom_actions: Пользовательские действия
+      custom_actions: Automations
       custom_field_hierarchies: Иерархии
       customize_life_cycle: Настройка жизненного цикла
       define_custom_style: Пользовательская тема и логотип
@@ -3927,9 +3938,11 @@ ru:
       heading: Демо PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: По умолчанию выбраны все атрибуты, добавленные в качестве колонок в список пакетов работ. Длинные текстовые поля недоступны в таблице атрибутов, но могут быть отображены под ней.
         input_caption_required: Невозможно экспортировать без столбца. Пожалуйста, добавьте по крайней мере один столбец.
         input_caption_table: По умолчанию выбраны все атрибуты, добавленные в список пакетов работ. Длинные текстовые поля не доступны в экспорте на основе таблиц.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Добавить столбцы в таблицу атрибутов
       format:
         label: Формат файла
@@ -3942,7 +3955,8 @@ ru:
             label: XLS
       pdf:
         column_width:
-          label: Ширина столбцов таблицы
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Средний
             narrow: Узкий
@@ -3960,6 +3974,9 @@ ru:
             table:
               caption: Экспорт списка пакетов работ в таблицу с нужными столбцами.
               label: Таблица
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Выберите уровень масштабирования для дат, отображаемых на графике.
           label: Уровни масштабирования

@@ -3,234 +3,234 @@ zh-TW:
   activerecord:
     attributes:
       wikis/page_link:
-        identifier: Identifier
-        provider: Wiki Provider
+        identifier: 識別碼
+        provider: Wiki 提供者
       wikis/provider:
-        name: Name
-        universal_identifier: Universal identifier
+        name: 名稱
+        universal_identifier: 通用識別碼
       wikis/xwiki_provider:
-        authentication_method: Authentication method
+        authentication_method: 驗證方式
         authentication_methods:
-          oauth2_sso: Single-Sign-On through OpenID Connect Identity Provider
-          two_way_oauth2: Two-way OAuth 2.0 authorization code flow
-        token_exchange_scope: XWiki Scope
-        url: Instance URL
-        wiki_audience: XWiki Audience
+          oauth2_sso: 透過 OpenID Connect 身分提供者單一登入
+          two_way_oauth2: 雙向 OAuth 2.0 授權碼流程
+        token_exchange_scope: XWiki 範圍
+        url: 實例 URL
+        wiki_audience: XWiki 受眾
     errors:
       models:
         wikis/provider:
           attributes:
             url:
-              already_taken: belongs to the wiki provider that's already known as "%{name}".
-              wiki_provider_unreachable: could not be reached.
+              already_taken: 屬於已登記為「%{name}」的 Wiki 提供者。
+              wiki_provider_unreachable: 無法連線。
     models:
       wikis/inline_page_link:
-        other: Inline page links
+        other: 內嵌頁面連結
       wikis/internal_provider:
         other: 內部供應者
       wikis/page_link:
-        other: Page links
+        other: 頁面連結
       wikis/provider:
-        other: Wiki providers
+        other: Wiki 提供者
       wikis/relation_page_link:
-        other: Relation page links
+        other: 關聯頁面連結
       wikis/xwiki_provider:
-        other: XWiki providers
+        other: XWiki 提供者
   menus:
     admin:
-      external_wiki_providers: External wiki providers
-      internal_wiki_provider: Project wikis
-      wikis: Wikis
+      external_wiki_providers: 外部 Wiki 提供者
+      internal_wiki_provider: 專案 Wiki
+      wikis: Wiki
     project_settings:
       wiki: 專案維基
   permission_manage_wiki_page_links: 管理維基頁面連結
   wikis:
     admin:
       destroy_confirmation_dialog_component:
-        description_html: The wiki provider %{wiki_provider} and all the related wiki page links will be deleted. In addition, every inline wiki page link will no longer be accessible. This action is irreversible.
-        heading: Permanently delete this wiki provider?
-        title: Delete wiki provider
+        description_html: Wiki 提供者 %{wiki_provider} 及所有相關的 Wiki 頁面連結都將被刪除。此外，所有內嵌的 Wiki 頁面連結都將無法存取。此動作無法復原。
+        heading: 要永久刪除此 Wiki 提供者嗎？
+        title: 刪除 Wiki 提供者
       forms:
         general_info_form_component:
-          provider_description: Please make sure you have administration privileges in your XWiki instance before doing the setup.
+          provider_description: 開始設定前，請確認您在 XWiki 實例中具有管理權限。
         oauth_application_form_component:
-          application_id: OpenProject OAuth Application ID
-          application_secret: OpenProject OAuth Application secret
+          application_id: OpenProject OAuth 應用程式 ID
+          application_secret: OpenProject OAuth 應用程式密鑰
         oauth_client_form_component:
-          client_id: Wiki OAuth Client ID
-          client_secret: Wiki OAuth Client secret
+          client_id: Wiki OAuth 用戶端 ID
+          client_secret: Wiki OAuth 用戶端密鑰
       health_status:
         show:
           actions:
-            download_report: Download
-            rerun_checks: Re-run all checks
-            run_checks: Run checks now
-          last_check: 'Last check: %{datetime}'
-          no_health_report: No report available
-          no_health_report_description: Run the checks now for a full health status report for this wiki provider.
-          title: Health Report
+            download_report: 下載
+            rerun_checks: 重新執行所有檢查
+            run_checks: 立即執行檢查
+          last_check: 上次檢查時間：%{datetime}
+          no_health_report: 沒有可用的報告
+          no_health_report_description: 立即執行檢查，以取得此 Wiki 提供者的完整健康狀態報告。
+          title: 健康報告
       internal_provider_form:
-        checkbox_caption: Allow projects to use project wikis along with external wiki providers
-        checkbox_label: Enable OpenProject project wikis
+        checkbox_caption: 允許專案同時使用專案 Wiki 與外部 Wiki 提供者
+        checkbox_label: 啟用 OpenProject 專案 Wiki
       internal_wiki_provider:
         show:
-          description: Choose to enable or disable project wikis
+          description: 選擇啟用或停用專案 Wiki
       oauth_application_info_component:
-        confirm_replace_oauth_application: This action will reset the current OAuth credentials. After confirming you will have to reenter the credentials in your XWiki instance and all users will have to reauthorize. Are you sure you want to proceed?
-        label_oauth_client_id: OAuth Client ID
-        replace_oauth_application: Replace OpenProject OAuth application
+        confirm_replace_oauth_application: 此動作將重設目前的 OAuth 憑證。確認後，您必須在 XWiki 實例中重新輸入憑證，且所有使用者都必須重新授權。確定要繼續嗎？
+        label_oauth_client_id: OAuth 用戶端 ID
+        replace_oauth_application: 取代 OpenProject OAuth 應用程式
       oauth_client_info_component:
-        confirm_replace_oauth_client: This action will reset the current XWiki OAuth credentials. All users will need to reauthorize against XWiki. Are you sure you want to proceed?
-        label_oauth_client_id: OAuth Client ID
-        replace_oauth_client: Replace XWiki OAuth application
+        confirm_replace_oauth_client: 此動作將重設目前的 XWiki OAuth 憑證。所有使用者都必須重新向 XWiki 授權。確定要繼續嗎？
+        label_oauth_client_id: OAuth 用戶端 ID
+        replace_oauth_client: 取代 XWiki OAuth 應用程式
       redirect_uri_info_component:
-        description: The redirect URI is generated once the wiki OAuth client is configured.
+        description: 設定 Wiki OAuth 用戶端後，即會產生重新導向 URI。
         label_uri: URI
-        show_redirect_uri: Show redirect URI
+        show_redirect_uri: 顯示重新導向 URI
       side_panel:
         health_status_component:
-          last_check: 'Last check: %{datetime}'
-          open_report: Open full health report
-          run_checks: Run checks now
-          title: Health status report
+          last_check: 上次檢查時間：%{datetime}
+          open_report: 開啟完整健康報告
+          run_checks: 立即執行檢查
+          title: 健康狀態報告
       wiki_provider_list_component:
-        label_creation_time: Created
-        label_name: Name
-        label_provider: Provider
-        no_results_description: Add a wiki provider to see them here.
-        no_results_title: You don't have any wiki providers set up yet.
+        label_creation_time: 建立時間
+        label_name: 名稱
+        label_provider: 提供者
+        no_results_description: 新增 Wiki 提供者後會顯示於此。
+        no_results_title: 您尚未設定任何 Wiki 提供者。
       wiki_providers:
-        index_description: Add an external wiki service to link work packages to existing wiki pages or create new ones directly from OpenProject.
-        label_add_new: Add new wiki provider
-        label_edit: Edit XWiki provider
-        label_new_provider: New XWiki provider
-        label_wiki_platform: Wiki provider
-        name_caption: Give your wiki provider a name so that users can differentiate between multiple wiki platforms.
-        name_placeholder: XWiki knowledge base
-        new_provider_html: Read our documentation on [setting up an XWiki integration](docs_url) for more information.
-        successful_setup: Wiki provider configured successfully!
+        index_description: 新增外部 Wiki 服務，即可將任務連結到現有的 Wiki 頁面，或直接從 OpenProject 建立新頁面。
+        label_add_new: 新增 Wiki 提供者
+        label_edit: 編輯 XWiki 提供者
+        label_new_provider: 新增 XWiki 提供者
+        label_wiki_platform: Wiki 提供者
+        name_caption: 為 Wiki 提供者命名，讓使用者能區分多個 Wiki 平台。
+        name_placeholder: XWiki 知識庫
+        new_provider_html: 如需更多資訊，請參閱[設定 XWiki 整合](docs_url)的說明文件。
+        successful_setup: 已成功設定 Wiki 提供者！
         oauth:
           openproject_oauth: OpenProject OAuth
-          redirect_uri: Redirect URI
-          redirect_uri_caption: Copy this value into the Redirect URI field of your XWiki OIDC client registration.
+          redirect_uri: 重新導向 URI
+          redirect_uri_caption: 將此值複製到 XWiki OIDC 用戶端註冊的「Redirect URI」欄位。
         sections:
-          general_information: General information
-          oauth_configuration: OAuth configuration
-        url_caption: The host address of your wiki platform including the https://. It should not be longer than 255 characters.
+          general_information: 基本資訊
+          oauth_configuration: OAuth 設定
+        url_caption: Wiki 平台的主機位址，包含 https://。長度不得超過 255 個字元。
         xwiki:
           oauth:
-            openproject_oauth_description: Allow XWiki to access OpenProject data using an OAuth application.
+            openproject_oauth_description: 允許 XWiki 透過 OAuth 應用程式存取 OpenProject 資料。
             provider_oauth: Wiki OAuth
-            provider_oauth_configuration: Copy these values to the [XWiki OIDC Connection client](xwiki_oidc_link).
-            provider_oauth_description: Allow OpenProject to access XWiki data using OAuth.
-          openproject_oauth_description: Allow XWiki to access OpenProject data using an OAuth.
+            provider_oauth_configuration: 將這些值複製到 [XWiki OIDC 連線用戶端](xwiki_oidc_link)。
+            provider_oauth_description: 允許 OpenProject 透過 OAuth 存取 XWiki 資料。
+          openproject_oauth_description: 允許 XWiki 透過 OAuth 存取 OpenProject 資料。
           xwiki_oauth: XWiki OAuth
-          xwiki_oauth_description: Allow OpenProject to access XWiki data using an OAuth.
+          xwiki_oauth_description: 允許 OpenProject 透過 OAuth 存取 XWiki 資料。
     buttons:
-      connect_account: Connect %{provider} account
-      done_continue: Done, continue
-      open_wiki: Open wiki
-      save_and_continue: Save and continue
-      wiki_page: Wiki page
+      connect_account: 連結 %{provider} 帳號
+      done_continue: 完成，繼續
+      open_wiki: 開啟 Wiki
+      save_and_continue: 儲存並繼續
+      wiki_page: Wiki 頁面
     create_new_wiki_page_dialog:
-      title: Create new wiki page
+      title: 建立新的 Wiki 頁面
     deferred_inline_page_link_macro_component:
-      loading: Loading…
+      loading: 載入中…
     delete_relation_page_link_confirmation_dialog:
-      heading: Delete related wiki page link?
-      title: Delete related wiki page link
+      heading: 要刪除相關 Wiki 頁面連結嗎？
+      title: 刪除相關 Wiki 頁面連結
     errors:
       connection_error: 無法連線至維基服務提供者。
       invalid_parent: 所選頁面並非有效的父頁面。
       invalid_response: 維基服務提供者傳回了意外的回應。
       missing_token: 該使用者帳戶尚未與維基服務提供者連結。
       request_failed: 維基服務提供者發生了意外錯誤。
-      unauthorized: An authorization error occurred.
+      unauthorized: 發生授權錯誤。
     health_checks:
       authentication:
-        existing_token: User token
-        header: Authentication
-        user_bound_request: User-based request authentication
+        existing_token: 使用者權杖
+        header: 驗證
+        user_bound_request: 依使用者身分進行請求驗證
       base_configuration:
-        header: Configuration
-        provider_configured: Configuration complete
-        universal_id_known: Provider recognized
+        header: 設定
+        provider_configured: 設定完成
+        universal_id_known: 已識別提供者
       errors:
-        connection_error: OpenProject could not connect to the wiki provider.
-        not_configured: The connection could not be validated. Please finish configuration first.
-        uid_mismatch: The universal identifier reported by the wiki provider does not match the identifier that OpenProject recorded during setup.
-        xwiki_oauth_connection_error: OpenProject could not connect to the configured XWiki instance.
-        xwiki_oauth_request_error: An unexpected error occurred when trying to communicate with the XWiki instance.
-        xwiki_oauth_token_missing: OpenProject cannot test the user-level communication with XWiki as the user did not yet connect their XWiki account.
-        xwiki_oauth_unauthorized: The user token was not recognized by XWiki.
+        connection_error: OpenProject 無法連線至 Wiki 提供者。
+        not_configured: 無法驗證連線。請先完成設定。
+        uid_mismatch: Wiki 提供者回報的通用識別碼，與 OpenProject 在設定時記錄的識別碼不符。
+        xwiki_oauth_connection_error: OpenProject 無法連線至設定的 XWiki 實例。
+        xwiki_oauth_request_error: 與 XWiki 實例通訊時發生非預期的錯誤。
+        xwiki_oauth_token_missing: 由於使用者尚未連結其 XWiki 帳號，OpenProject 無法測試與 XWiki 的使用者層級通訊。
+        xwiki_oauth_unauthorized: XWiki 無法識別此使用者權杖。
     index:
-      column_last_edited: Last edited
-      column_name: Wiki page
-      column_parent: Parent
-      column_project: Project
-      column_sub_pages: Sub-pages
-      filter_by_name: Filter by page name
-      filter_placeholder: Search by name
+      column_last_edited: 最後編輯
+      column_name: Wiki 頁面
+      column_parent: 上層頁面
+      column_project: 專案
+      column_sub_pages: 子頁面
+      filter_by_name: 依頁面名稱篩選
+      filter_placeholder: 依名稱搜尋
       menu_title: Wiki
-      no_results_description: No wiki pages are available.
-      no_results_title: No wiki pages yet
+      no_results_description: 沒有可用的 Wiki 頁面。
+      no_results_title: 尚無 Wiki 頁面
       queries:
-        all: All wiki pages
-        main: Main wiki pages
+        all: 所有 Wiki 頁面
+        main: 主要 Wiki 頁面
       sub_pages_count:
-        other: "%{count} sub-pages"
+        other: "%{count} 個子頁面"
     inline_wiki_page_dialog:
       title_add: 新增現有的維基頁面
       title_create: 建立新的維基頁面
     instructions:
       xwiki:
-        integration: XWiki Administration
-        oauth_application_details_html: The client secret value will not be accessible again after you close this window. Please copy these values into the [XWiki OpenProject Integration settings](xwiki_admin_link).
+        integration: XWiki 管理
+        oauth_application_details_html: 關閉此視窗後將無法再存取用戶端密鑰值。請將這些值複製到 [XWiki 的 OpenProject 整合設定](xwiki_admin_link)中。
     link_existing_wiki_page_dialog:
-      title: Add existing wiki page
+      title: 新增現有的 Wiki 頁面
     oauth_login_component:
-      connect_button: Connect %{provider} account
-      description: Log in to %{provider} to view and manage related wiki pages from this OpenProject instance.
-      heading: Not connected to %{provider}
+      connect_button: 連結 %{provider} 帳號
+      description: 登入 %{provider}，即可在此 OpenProject 實例中檢視與管理相關的 Wiki 頁面。
+      heading: 尚未連線至 %{provider}
     page_link_component:
-      add_to_related_pages: Add to related pages
-      remove: Remove page link
+      add_to_related_pages: 加入相關頁面
+      remove: 移除頁面連結
     page_link_forms:
       labels:
-        page_title: Title
-        parent: Parent
-        wiki_page: Wiki page
+        page_title: 標題
+        parent: 上層頁面
+        wiki_page: Wiki 頁面
       search:
-        no_results: No wiki pages found
-        placeholder: Search for a wiki page (or enter its URL)
+        no_results: 找不到 Wiki 頁面
+        placeholder: 搜尋 Wiki 頁面（或輸入其 URL）
     page_links:
-      aria_label: A dynamic link to a wiki page placed using a macro.
+      aria_label: 透過巨集放置的 Wiki 頁面動態連結。
       errors:
-        page_access_forbidden: You do not have permission to access this wiki page
-        page_not_found: Linked wiki page no longer available
-        unexpected: An unexpected error occurred
+        page_access_forbidden: 您沒有存取此 Wiki 頁面的權限
+        page_not_found: 連結的 Wiki 頁面已無法使用
+        unexpected: 發生非預期的錯誤
       source:
-        parent: As parent
+        parent: 作為上層頁面
     project_settings:
       project_internal_wiki_component:
-        blankslate_description: For this instance, project wikis are disabled globally and therefore can’t be enabled per project. Please, ask your administrator to enable the global wikis in the administration settings.
-        blankslate_title: Project wikis are disabled globally
-        caption: This enables native wiki functionality for this project. Members will be able to create and read wiki pages that are stored in OpenProject.
-        enable: Enable the OpenProject wiki for this project
+        blankslate_description: 此實例已全域停用專案 Wiki，因此無法針對個別專案啟用。請聯絡管理員在管理設定中啟用全域 Wiki。
+        blankslate_title: 專案 Wiki 已全域停用
+        caption: 這會為此專案啟用內建的 Wiki 功能。成員將能建立與閱讀儲存在 OpenProject 中的 Wiki 頁面。
+        enable: 為此專案啟用 OpenProject Wiki
     provider_types:
       internal:
         name: OpenProject
       xwiki:
         name: XWiki
     relation_page_links_component:
-      empty_heading: No related pages
-      empty_text: Add wiki pages that are relevant to this work package.
-      link_existing: Existing wiki page
-      link_new: New wiki page
+      empty_heading: 沒有相關頁面
+      empty_text: 新增與此任務相關的 Wiki 頁面。
+      link_existing: 現有的 Wiki 頁面
+      link_new: 新的 Wiki 頁面
     upsell:
       xwiki:
-        description: Connect XWiki with OpenProject and keep documentation and work in sync, link pages, track references and manage everything in one place.
-        title: XWiki Integration
+        description: 將 XWiki 與 OpenProject 連接，讓文件與工作保持同步、連結頁面、追蹤參照，並在同一處管理一切。
+        title: XWiki 整合
     work_package_wikis_tab_component:
-      inline_page_links: Mentioned in description
-      referencing_pages: Referenced in
+      inline_page_links: 在描述中提及
+      referencing_pages: 被參照於

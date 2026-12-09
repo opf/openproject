@@ -88,6 +88,7 @@ es:
         injects_type_template: Insertar plantilla de tipo de paquete de trabajo
         label: Etiqueta
         prompt: Prompt
+        result_mode: Result
         types: Tipos de paquete de trabajo
         usage_scope: Ámbito
       ai/text_transform_run:
@@ -2342,6 +2343,7 @@ es:
       form:
         injects_type_template_caption: Si se marca, la plantilla de descripción del tipo de paquete de trabajo se añade automáticamente al prompt. El prompt debe contener instrucciones sobre qué hacer con la plantilla.
         label_caption: Este es el nombre que será visible para las personas usuarias en el editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Seleccionar tipos
         types_caption: Añada los tipos de paquete de trabajo para los que debería estar disponible esta acción. Se incluirán automáticamente todas las variantes disponibles.
         usage_scope_caption: 'Puede limitar dónde está visible esta acción: en todas partes (incluidos comentarios, wikis y campos personalizados), para todos los tipos de paquete de trabajo o para tipos de paquete de trabajo específicos.'
@@ -2360,6 +2362,13 @@ es:
         title: Acción
       new:
         title: Nueva acción de texto
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Menú de acciones
         label_toggle: Alternar %{label}
@@ -2433,12 +2442,14 @@ es:
       pane:
         cancel: Cancelar
         close: Cerrar
+        copied: Copied
         copy: Copiar
         discard: Descartar
         editor_gone: El editor ya no está abierto, por lo que el texto no se puede sustituir. Aún puede copiarlo.
         failed_title: Error en la generación
         generating: Generando…
         mentions_converted: Las menciones nuevas en la sugerencia de la IA se han convertido en texto sin formato para que nadie reciba notificaciones de forma involuntaria. Después de sustituir, puede volver a mencionarlas en el editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Sustituir
         request_failed: La solicitud ha fallado. Cierre el resultado e inténtelo de nuevo.
         selection_gone: El texto seleccionado ya no está presente, por lo que no se puede sustituir. Aún puede copiarlo.
@@ -3356,7 +3367,7 @@ es:
       board_view: Tableros avanzados
       calculated_values: Valores calculados
       capture_external_links: Detección de enlaces externos
-      custom_actions: Acciones personalizadas
+      custom_actions: Automations
       custom_field_hierarchies: Jerarquías
       customize_life_cycle: Personalizar el ciclo de vida
       define_custom_style: Tema y logotipo personalizados
@@ -3617,9 +3628,11 @@ es:
       heading: PDF de demostración
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Por defecto se seleccionan todos los atributos añadidos como columnas en la lista de paquetes de trabajo. Los campos de texto largo no están disponibles en la tabla de atributos, pero pueden mostrarse debajo de ella.
         input_caption_required: No es posible exportar la vista sin ninguna columna. Añada al menos una columna.
         input_caption_table: Por defecto se seleccionan todos los atributos añadidos como columnas en la lista de paquetes de trabajo. Los campos de texto largo no están disponibles en las exportaciones basadas en tablas.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Añadir columnas a la tabla de atributos
       format:
         label: Formato del archivo
@@ -3632,7 +3645,8 @@ es:
             label: XLS
       pdf:
         column_width:
-          label: Ancho de columna de la tabla
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Mediano
             narrow: Estrecho
@@ -3650,6 +3664,9 @@ es:
             table:
               caption: Exportar la lista de paquetes de trabajo en una tabla con las columnas deseadas.
               label: Tabla
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Seleccionar cuál es el nivel de zoom para las fechas que aparecen en el gráfico.
           label: Niveles de Zoom

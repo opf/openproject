@@ -88,6 +88,7 @@ ko:
         injects_type_template: 작업 패키지 유형 템플릿 삽입
         label: 레이블
         prompt: 프롬프트
+        result_mode: Result
         types: 작업 패키지 유형
         usage_scope: 범위
       ai/text_transform_run:
@@ -2217,6 +2218,7 @@ ko:
       form:
         injects_type_template_caption: 선택하면 작업 패키지 유형의 설명 템플릿이 프롬프트에 자동으로 추가됩니다. 프롬프트에는 템플릿을 처리하는 방법에 대한 지침이 포함되어야 합니다.
         label_caption: 편집기에서 사용자에게 표시될 이름입니다.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: 유형 선택
         types_caption: 이 작업을 사용할 수 있는 작업 패키지 유형을 추가합니다. 사용 가능한 모든 변형이 자동으로 포함됩니다.
         usage_scope_caption: 이 작업이 표시되는 위치를 모든 위치(댓글, 위키 및 사용자 정의 필드 포함), 모든 작업 패키지 유형 또는 특정 작업 패키지 유형으로 제한할 수 있습니다.
@@ -2235,6 +2237,13 @@ ko:
         title: 작업
       new:
         title: 새 텍스트 작업
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: 작업 메뉴
         label_toggle: "%{label} 전환"
@@ -2305,12 +2314,14 @@ ko:
       pane:
         cancel: 취소
         close: 닫기
+        copied: Copied
         copy: 복사
         discard: 취소
         editor_gone: 편집기가 더 이상 열려 있지 않아 텍스트를 바꿀 수 없습니다. 복사는 가능합니다.
         failed_title: 생성 실패
         generating: 생성 중…
         mentions_converted: 의도치 않게 알림이 전송되는 것을 방지하기 위해 AI 제안의 새 멘션이 일반 텍스트로 변경되었습니다. 바꾸기 후 편집기에서 다시 멘션할 수 있습니다.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: 바꾸기
         request_failed: 요청에 실패했습니다. 결과를 닫고 다시 시도하세요.
         selection_gone: 선택한 텍스트가 더 이상 존재하지 않아 바꿀 수 없습니다. 복사는 가능합니다.
@@ -3228,7 +3239,7 @@ ko:
       board_view: 고급 보드
       calculated_values: 계산된 값
       capture_external_links: 외부 링크 캡처
-      custom_actions: 사용자 지정 작업
+      custom_actions: Automations
       custom_field_hierarchies: 계층
       customize_life_cycle: 수명 주기 사용자 지정
       define_custom_style: 사용자 지정 테마 및 로고
@@ -3488,9 +3499,11 @@ ko:
       heading: 데모 PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: 기본적으로 작업 패키지 목록에 열로 추가된 모든 특성이 선택되어 있습니다. 긴 텍스트 필드는 특성 테이블에서 사용할 수 없지만 그 아래에 표시될 수 있습니다.
         input_caption_required: 열이 포함되지 않은 보기는 내보낼 수 없습니다. 하나 이상의 열을 추가하세요.
         input_caption_table: 기본적으로 작업 패키지 목록에 열로 추가된 모든 특성이 선택되어 있습니다. 긴 텍스트 필드는 테이블 기반 내보내기에서 사용할 수 없습니다.
+        input_label_gantt: Add columns next to the chart
         input_label_report: 특성 테이블에 열 추가
       format:
         label: 파일 형식
@@ -3503,7 +3516,8 @@ ko:
             label: XLS
       pdf:
         column_width:
-          label: 테이블 열 너비
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: 보통
             narrow: 좁음
@@ -3521,6 +3535,9 @@ ko:
             table:
               caption: 원하는 열이 포함된 테이블로 작업 패키지 목록을 내보냅니다.
               label: 테이블
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: 차트에 표시되는 날짜의 확대/축소 수준을 선택합니다.
           label: 확대/축소 수준

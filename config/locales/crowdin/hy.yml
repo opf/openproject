@@ -88,6 +88,7 @@ hy:
         injects_type_template: Insert work package type template
         label: Label
         prompt: Prompt
+        result_mode: Result
         types: Work package types
         usage_scope: Scope
       ai/text_transform_run:
@@ -2340,6 +2341,7 @@ hy:
       form:
         injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
         label_caption: This is the name that will be visible to users in the editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Select types
         types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
         usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
@@ -2358,6 +2360,13 @@ hy:
         title: Action
       new:
         title: New text action
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Action menu
         label_toggle: Toggle %{label}
@@ -2431,12 +2440,14 @@ hy:
       pane:
         cancel: Cancel
         close: Close
+        copied: Copied
         copy: Copy
         discard: Discard
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
         generating: Generating…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Replace
         request_failed: The request failed. Close the result and try again.
         selection_gone: The selected text is no longer there, so it cannot be replaced. You can still copy it.
@@ -3358,7 +3369,7 @@ hy:
       board_view: Ընդլայնված տախտակներ
       calculated_values: Հաշվարկվող արժեքներ
       capture_external_links: Արտաքին հղումների գրանցում
-      custom_actions: Հատուկ գործողություններ
+      custom_actions: Automations
       custom_field_hierarchies: Հիերարխիաներ
       customize_life_cycle: Կենսացիկլի հարմարեցում
       define_custom_style: Հատուկ թեմա և լոգո
@@ -3621,9 +3632,11 @@ hy:
       heading: Ցուցադրական PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Կանխադրված կերպով ընտրված են աշխատանքային փաթեթների ցանկում որպես սյունակ ավելացված բոլոր հատկանիշները։ Երկար տեքստային դաշտերը հասանելի չեն հատկանիշների աղյուսակում, սակայն կարող են ցուցադրվել դրանից ներքև։
         input_caption_required: Հնարավոր չէ արտահանել տեսքն առանց սյունակների։ Խնդրում ենք ավելացնել առնվազն մեկ սյունակ։
         input_caption_table: Կանխադրված կերպով ընտրված են աշխատանքային փաթեթների ցանկում որպես սյունակ ավելացված բոլոր հատկանիշները։ Երկար տեքստային դաշտերը հասանելի չեն աղյուսակի հիմքով արտահանումներում։
+        input_label_gantt: Add columns next to the chart
         input_label_report: Ավելացնել սյունակներ հատկանիշների աղյուսակում
       format:
         label: Նիշքի ձևաչափ
@@ -3636,7 +3649,8 @@ hy:
             label: XLS
       pdf:
         column_width:
-          label: Աղյուսակի սյունակի լայնություն
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Միջին
             narrow: Նեղ
@@ -3654,6 +3668,9 @@ hy:
             table:
               caption: Արտահանել աշխատանքային փաթեթների ցանկը աղյուսակի տեսքով՝ ցանկալի սյունակներով։
               label: Աղյուսակ
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Ընտրեք գծապատկերում ցուցադրվող ամսաթվերի խոշորացման մակարդակը։
           label: Խոշորացման մակարդակներ
