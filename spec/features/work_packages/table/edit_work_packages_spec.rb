@@ -164,8 +164,7 @@ RSpec.describe "Inline editing work packages", :js do
     let!(:custom_fields) do
       fields = [
         create(
-          :work_package_custom_field,
-          field_format: "list",
+          :list_wp_custom_field,
           possible_values: %w(foo bar xyz),
           is_required: false,
           is_for_all: false,
