@@ -446,9 +446,13 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     end
   end
 
-  def reassign_categories
+  def reassign_categories # rubocop:disable Metrics/AbcSize
     current_ids = current_category_ids
-    return if current_ids.empty?
+    if current_ids.empty?
+      # TODO: remove on FND-288
+      work_package.category_id = nil
+      return
+    end
 
     names = Category.where(id: current_ids).select(:name)
     new_ids = work_package.project.categories.where(name: names).order(:id).pluck(:id)

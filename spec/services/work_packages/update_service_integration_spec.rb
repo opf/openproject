@@ -414,6 +414,19 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
             expect(subject.result.reload.categories).to be_empty
           end
         end
+
+        context "when the categories are cleared in the same update" do
+          let!(:target_category) { create(:category, project: target_project, name: category.name) }
+          let(:target_permissions) { %i[move_work_packages edit_work_packages] }
+          let(:attributes) { { project_id: target_project.id, category_ids: [] } }
+
+          it "removes the category" do
+            expect(subject).to be_success
+
+            expect(subject.result.category).to be_nil
+            expect(subject.result.reload.categories).to be_empty
+          end
+        end
       end
 
       context "with multiple categories",
