@@ -100,7 +100,7 @@ RSpec.describe OpPrimer::InplaceEditFieldComponent, type: :component do
 
   [false, true].each do |multi_value|
     context "with a #{multi_value ? 'multi' : 'single'} select custom field" do
-      let(:default_options) { ["Option 1", "Option 2"].first(multi_value ? 2 : 1) }
+      let(:default_options) { multi_value ? ["Option 1", "Option 2"] : ["Option 1"] }
       let(:custom_field) do
         create(:list_project_custom_field, projects: [project], multi_value:,
                                            possible_values: ["Option 1", "Option 2", "Option 3"], default_options:)

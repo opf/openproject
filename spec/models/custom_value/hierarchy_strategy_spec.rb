@@ -31,76 +31,55 @@ require "spec_helper"
 
 RSpec.describe CustomValue::HierarchyStrategy do
   let(:instance) { described_class.new(custom_value) }
-  let(:custom_value) { instance_double(CustomValue, value:, custom_field:, customized:) }
-  let(:customized) { instance_double(Project) }
-  let(:custom_field) { build(:custom_field, hierarchy_root:) }
-  let(:hierarchy_item) { build_stubbed(:hierarchy_item) }
-  let(:hierarchy_root) { build_stubbed(:hierarchy_item) }
-
-  before do
-    allow(CustomField::Hierarchy::Item).to receive(:find_by)
-  end
+  let(:custom_value) { CustomValue.new(custom_field:, value:) }
+  let(:custom_field) { create(:list_wp_custom_field, possible_values: ["Foo Bar Baz"]) }
+  let(:hierarchy_item) { custom_field.top_level_items.first }
 
   describe "#parse_value/#typed_value" do
-    subject { instance }
-
     context "with a hierarchy item" do
-      let(:value) { hierarchy_item }
+      let(:value) { nil }
 
-      it "returns the hierarchy item and sets it for later retrieval" do
-        expect(subject.parse_value(value)).to eql hierarchy_item.id.to_s
+      it "returns the id and keeps the item for later retrieval" do
+        expect(instance.parse_value(hierarchy_item)).to eql hierarchy_item.id.to_s
 
-        expect(subject.typed_value).to eql value
-
-        expect(CustomField::Hierarchy::Item).not_to have_received(:find_by)
+        expect(instance.typed_value).to eql hierarchy_item
       end
     end
 
     context "with an id string" do
       let(:value) { hierarchy_item.id.to_s }
 
-      it "returns the string and has to later find the hierarchy item" do
-        allow(CustomField::Hierarchy::Item)
-          .to receive(:find_by)
-          .with(id: hierarchy_item.id.to_s)
-          .and_return(hierarchy_item)
+      it "returns the string and finds the hierarchy item" do
+        expect(instance.parse_value(value)).to eql value
 
-        expect(subject.parse_value(value)).to eql value
-
-        expect(subject.typed_value).to eql hierarchy_item
+        expect(instance.typed_value).to eql hierarchy_item
       end
     end
 
-    context "with an id string of missing item" do
-      let(:value) { hierarchy_item.id.to_s }
+    context "with an id string of a missing item" do
+      let(:value) { "0" }
 
-      it "returns the string and has to later find the hierarchy item" do
-        expect(subject.parse_value(value)).to eql value
-        expect(subject.typed_value).to be_nil
+      it "returns the string and finds no hierarchy item" do
+        expect(instance.parse_value(value)).to eql value
+        expect(instance.typed_value).to be_nil
       end
     end
 
     context "when value is blank" do
       let(:value) { "" }
 
-      it "is nil and does not look for the hierarchy_item" do
-        expect(subject.parse_value(value)).to be_nil
-
-        expect(subject.typed_value).to be_nil
-
-        expect(CustomField::Hierarchy::Item).not_to have_received(:find_by)
+      it "is nil" do
+        expect(instance.parse_value(value)).to be_nil
+        expect(instance.typed_value).to be_nil
       end
     end
 
     context "when value is nil" do
       let(:value) { nil }
 
-      it "is nil and does not look for the hierarchy item" do
-        expect(subject.parse_value(value)).to be_nil
-
-        expect(subject.typed_value).to be_nil
-
-        expect(CustomField::Hierarchy::Item).not_to have_received(:find_by)
+      it "is nil" do
+        expect(instance.parse_value(value)).to be_nil
+        expect(instance.typed_value).to be_nil
       end
     end
   end
@@ -111,23 +90,12 @@ RSpec.describe CustomValue::HierarchyStrategy do
     context "with an id string" do
       let(:value) { hierarchy_item.id.to_s }
 
-      before do
-        hierarchy_item.label = "Foo Bar Baz"
-
-        allow(CustomField::Hierarchy::Item)
-          .to receive(:find_by)
-          .with(id: hierarchy_item.id.to_s)
-          .and_return(hierarchy_item)
-      end
-
       it "is the hierarchy item label" do
         expect(subject).to eql "Foo Bar Baz"
       end
 
       context "when item has short value" do
-        before do
-          hierarchy_item.short = "foo"
-        end
+        before { hierarchy_item.update!(short: "foo") }
 
         it "is the hierarchy item label and short" do
           expect(subject).to eql "Foo Bar Baz (foo)"
@@ -135,74 +103,62 @@ RSpec.describe CustomValue::HierarchyStrategy do
       end
     end
 
-    context "with an id string of missing item" do
-      let(:value) { hierarchy_item.id.to_s }
+    context "with an id string of a missing item" do
+      let(:value) { "0" }
 
-      it "is the hierarchy item to_s (with db access)" do
-        expect(subject).to eql "#{hierarchy_item.id} not found"
+      it "names the missing id" do
+        expect(subject).to eql "0 not found"
       end
     end
 
     context "when value is blank" do
       let(:value) { "" }
 
-      it "returns blank and does not look for the hierarchy item" do
-        expect(subject).to eql ""
-
-        expect(CustomField::Hierarchy::Item).not_to have_received(:find_by)
-      end
+      it { is_expected.to eql "" }
     end
 
     context "when value is nil" do
       let(:value) { nil }
 
-      it "returns blank and does not look for the hierarchy item" do
-        expect(subject).to eql ""
-
-        expect(CustomField::Hierarchy::Item).not_to have_received(:find_by)
-      end
+      it { is_expected.to eql "" }
     end
   end
 
   describe "#validate_type_of_value" do
     subject { instance.validate_type_of_value }
 
-    let(:value) { hierarchy_item.id.to_s }
+    context "when value is an id of a missing item" do
+      let(:value) { "0" }
 
-    context "when value is an id of missing item" do
-      it "rejects" do
-        expect(subject).to be :invalid
-      end
+      it { is_expected.to be :invalid }
     end
 
-    context "when value is an id of existing item" do
-      before do
-        allow(CustomField::Hierarchy::Item)
-          .to receive(:find_by)
-          .with(id: hierarchy_item.id.to_s)
-          .and_return(hierarchy_item)
+    context "when value is an id of an item of the custom field" do
+      let(:value) { hierarchy_item.id.to_s }
 
-        allow(hierarchy_item)
-          .to receive(:descendant_of?)
-          .with(hierarchy_root)
-          .and_return(is_descendant)
-      end
+      it { is_expected.to be_nil }
+    end
+  end
 
-      context "when item is not a descendant of custom_field hierarchy root" do
-        let(:is_descendant) { false }
+  context "with an id of an item of another custom field" do
+    let(:other_custom_field) { create(:list_wp_custom_field, possible_values: ["Foreign"]) }
+    let(:foreign_item) { other_custom_field.top_level_items.first }
+    let(:value) { foreign_item.id.to_s }
 
-        it "rejects" do
-          expect(subject).to be :inclusion
-        end
-      end
+    it "does not resolve the item" do
+      expect(instance.typed_value).to be_nil
+      expect(instance.formatted_value).to eq("#{foreign_item.id} not found")
+    end
 
-      context "when item is a descendant of custom_field hierarchy root" do
-        let(:is_descendant) { true }
+    it "rejects the value" do
+      expect(instance.validate_type_of_value).to be :inclusion
+    end
 
-        it "accepts" do
-          expect(subject).to be_nil
-        end
-      end
+    it "still resolves the item for its own custom field in the same request" do
+      instance.typed_value
+      own_value = CustomValue.new(custom_field: other_custom_field, value:)
+
+      expect(described_class.new(own_value).typed_value).to eq(foreign_item)
     end
   end
 end

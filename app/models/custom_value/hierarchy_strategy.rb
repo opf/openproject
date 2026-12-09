@@ -41,17 +41,22 @@ class CustomValue::HierarchyStrategy < CustomValue::ARObjectStrategy
   end
 
   def validate_type_of_value
-    item = ar_object(value)
-    return :invalid unless item
+    return :invalid unless ar_class.exists?(id: value)
 
-    if !item.descendant_of?(custom_field.hierarchy_root) || !usable_in_project?
-      :inclusion
-    end
+    :inclusion if ar_object(value).nil? || !usable_in_project?
   end
 
   private
 
   def ar_class
     CustomField::Hierarchy::Item
+  end
+
+  def ar_object(value)
+    custom_field.hierarchy_root.descendants.find_by(id: value)
+  end
+
+  def cache_key
+    :"#{super}_of_custom_field_#{custom_field.id}"
   end
 end

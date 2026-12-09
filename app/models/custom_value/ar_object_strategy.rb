@@ -70,10 +70,14 @@ class CustomValue::ARObjectStrategy < CustomValue::FormatStrategy
     return @cached_ar_object if @cached_ar_object
 
     if value.present?
-      RequestStore.fetch(:"#{ar_class.name.underscore}_custom_value_#{value}") do
+      RequestStore.fetch(cache_key) do
         @cached_ar_object = ar_object(value)
       end
     end
+  end
+
+  def cache_key
+    :"#{ar_class.name.underscore}_custom_value_#{value}"
   end
 
   def ar_class
