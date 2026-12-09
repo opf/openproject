@@ -49,6 +49,12 @@ See COPYRIGHT and LICENSE files for more details.
             end
           end
 
+          unless model.root?
+            container.with_row(mb: 3) do
+              render(EnterpriseEdition::BannerComponent.new(:custom_field_hierarchies))
+            end
+          end
+
           container.with_row(mb: 3) do
             render(Primer::Beta::BorderBox.new) do |box|
               box.with_header { item_header }
