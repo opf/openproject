@@ -36,6 +36,7 @@ import {
   RefreshError,
   TokenRefreshService,
 } from 'core-stimulus/services/documents/token-refresh.service';
+import { UnsentChangesGuard } from 'core-stimulus/services/documents/unsent-changes-guard.service';
 import * as Y from 'yjs';
 
 type RefusalKind = Extract<ProviderAuthErrorKind, 'access_denied' | 'session_ended'>;
@@ -54,6 +55,9 @@ export default class extends Controller {
     documentName: String,
     tokenExpiresInSeconds: Number,
     refreshUrl: String,
+    readonly: Boolean,
+    unsentChangesKeptMessage: String,
+    unsentChangesLostMessage: String,
   };
 
   declare readonly hocuspocusUrlValue:string;
@@ -61,10 +65,14 @@ export default class extends Controller {
   declare readonly documentNameValue:string;
   declare readonly tokenExpiresInSecondsValue:number;
   declare readonly refreshUrlValue:string;
+  declare readonly readonlyValue:boolean;
+  declare readonly unsentChangesKeptMessageValue:string;
+  declare readonly unsentChangesLostMessageValue:string;
 
   declare services:Promise<PickedServices<'pathHelperService'>>;
 
   private tokenRefreshService:TokenRefreshService | null = null;
+  private unsentChangesGuard:UnsentChangesGuard | null = null;
   private ownedProvider:HocuspocusProvider | null = null;
   private cache:DocumentCache | null = null;
   private cacheProvider:HocuspocusProvider | null = null;
@@ -80,6 +88,7 @@ export default class extends Controller {
 
   connect():void {
     window.addEventListener('pagehide', this.onPageHide);
+    this.guardUnsentChanges();
 
     if (this.hasLiveSession()) {
       this.adoptLiveSession();
@@ -93,6 +102,8 @@ export default class extends Controller {
 
   disconnect():void {
     window.removeEventListener('pagehide', this.onPageHide);
+    this.unsentChangesGuard?.destroy();
+    this.unsentChangesGuard = null;
     this.run?.abort();
     this.run = null;
 
@@ -130,6 +141,27 @@ export default class extends Controller {
     if (!provider || provider !== this.ownedProvider) return false;
 
     return this.syncedProviders.has(provider) && !provider.hasUnsyncedChanges;
+  }
+
+  private guardUnsentChanges():void {
+    if (this.readonlyValue || this.unsentChangesGuard) return;
+
+    this.unsentChangesGuard = new UnsentChangesGuard(
+      () => this.hasUnsentEdits(),
+      () => (this.cache ? this.unsentChangesKeptMessageValue : this.unsentChangesLostMessageValue),
+    );
+  }
+
+  /**
+   * Counts only edits, unlike `everyEditSent()`: a document that was never synced but not edited
+   * either has nothing to warn about. Every edit counted here also keeps the offline copy.
+   * After a refusal, staying cannot get the edits sent, so there is nothing to warn about.
+   */
+  private hasUnsentEdits():boolean {
+    const provider = this.cacheProvider;
+    if (this.refusal || !provider || provider !== this.ownedProvider) return false;
+
+    return provider.hasUnsyncedChanges;
   }
 
   private releaseSessionResources():void {

@@ -34,7 +34,7 @@ export class UnsentChangesGuard {
 
   constructor(
     private readonly hasUnsentChanges:() => boolean,
-    private readonly message:string,
+    private readonly message:() => string,
   ) {
     const { signal } = this.abortController;
 
@@ -53,7 +53,7 @@ export class UnsentChangesGuard {
     if (this.leaveConfirmed || window.OpenProject.pageWasSubmitted || !this.hasUnsentChanges()) return;
 
     event.preventDefault();
-    event.returnValue = this.message;
+    event.returnValue = this.message();
   };
 
   private readonly onBeforeVisit = (event:Event):void => {
@@ -84,7 +84,7 @@ export class UnsentChangesGuard {
   private confirmLeave():boolean {
     if (this.leaveConfirmed || !this.hasUnsentChanges()) return true;
 
-    this.leaveConfirmed = window.confirm(this.message);
+    this.leaveConfirmed = window.confirm(this.message());
     return this.leaveConfirmed;
   }
 }

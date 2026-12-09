@@ -169,6 +169,9 @@ en:
         action: Log in
         description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: "Document tabs"
+      unsent_changes_warning:
+        kept: "Some of your changes have not reached the server yet. If you leave now, they will be sent the next time you open this document in this browser."
+        lost: "Some of your changes have not reached the server yet. If you leave now, they will be lost."
 
     subheader:
       filter:

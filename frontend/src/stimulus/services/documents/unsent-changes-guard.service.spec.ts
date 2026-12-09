@@ -65,7 +65,7 @@ describe('UnsentChangesGuard', () => {
     unsent = true;
     confirm = vi.fn().mockReturnValue(false);
     vi.stubGlobal('confirm', confirm);
-    guard = new UnsentChangesGuard(() => unsent, MESSAGE);
+    guard = new UnsentChangesGuard(() => unsent, () => MESSAGE);
   });
 
   afterEach(() => {
