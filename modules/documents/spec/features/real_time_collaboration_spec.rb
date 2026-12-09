@@ -32,7 +32,6 @@ require_module_spec_helper
 
 RSpec.describe "Real-time collaboration with Hocuspocus for documents",
                :js,
-               :selenium,
                with_settings: { real_time_text_collaboration_enabled: true } do
   let(:editor) { FormFields::Primerized::BlockNoteEditorInput.new }
   let(:admin) { create(:admin, firstname: "Armin", lastname: "Admin") }
@@ -66,6 +65,27 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
         wait_for { document.reload.content_binary }.to be_present
         expect(document.description).to eq("Hello Hocuspocus\n")
       end
+
+      it "keeps accepting edits while the connection is cut and syncs them once it is back" do
+        tracking_websockets do
+          visit document_path(document)
+          expect(page).to have_test_selector("blocknote-document-description")
+          editor.fill_in("Before the outage.")
+          editor.wait_for_autosave { document.reload.description&.include?("Before the outage.") }
+
+          with_capped_timers do
+            while_network_cut do
+              expect(page).to have_test_selector("document-info-line", text: "You are currently offline.", wait: 5)
+              expect(page).to have_test_selector("blocknote-document-description")
+              expect(page).to have_no_test_selector("connection-error-notice", wait: 0)
+
+              editor.fill_in("During the outage.")
+            end
+
+            wait(5).for { document.reload.description }.to include("Before the outage.").and include("During the outage.")
+          end
+        end
+      end
     end
 
     context "with readonly permission" do
@@ -87,6 +107,85 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
         sleep 5 # rubocop:disable OpenProject/NoSleepInFeatureSpecs
         expect(document.reload.content_binary).to eql(binary) # nothing changed
         expect(document.description).to eq("Hello Hocuspocus\n")
+      end
+    end
+  end
+
+  context "with an offline copy of an open document", with_settings: { login_required: true } do
+    include_context "with hocuspocus"
+
+    let(:project) { create(:project, public: false) }
+    let(:editor_role) { create(:existing_project_role, permissions: %i[view_documents manage_documents]) }
+    let(:user) { create(:user, member_with_roles: { project => editor_role }) }
+
+    def cached_document_databases
+      result = page.evaluate_async_script(<<~JS, "op-document:#{user.id}:")
+        const [prefix, done] = arguments;
+        indexedDB.databases()
+          .then((databases) => databases.map(({ name }) => name).filter((name) => name.startsWith(prefix)))
+          .catch((error) => ({ error: String(error) }))
+          .then(done);
+      JS
+      raise "Could not list IndexedDB databases: #{result['error']}" if result.is_a?(Hash)
+
+      result
+    end
+
+    context "when the membership is removed" do
+      before { login_as(user) }
+
+      it "deletes the cached document and blocks the editor" do
+        tracking_websockets do
+          visit document_path(document)
+          expect(page).to have_test_selector("blocknote-document-description")
+
+          editor.fill_in("Confidential")
+          editor.wait_for_autosave { document.reload.content_binary.present? }
+          wait_for { cached_document_databases }.not_to be_empty
+
+          user.memberships.destroy_all
+          close_tracked_websockets
+
+          expect(page).to have_test_selector("connection-error-notice", wait: 5)
+          expect(page).to have_no_test_selector("blocknote-document-description", wait: 0)
+          wait_for { cached_document_databases }.to be_empty
+        end
+      end
+    end
+
+    context "when the session is ended" do
+      before { login_with(user.login, "adminADMIN!") }
+
+      it "keeps unsent edits in the cached document and syncs them after logging in" do
+        tracking_websockets do
+          visit document_path(document)
+          expect(page).to have_test_selector("blocknote-document-description")
+
+          editor.fill_in("Confidential")
+          editor.wait_for_autosave { document.reload.description&.include?("Confidential") }
+          wait_for { cached_document_databases }.not_to be_empty
+
+          with_capped_timers do
+            while_network_cut do
+              expect(page).to have_test_selector("document-info-line", text: "You are currently offline.", wait: 5)
+
+              editor.fill_in("Unsent edit")
+              Sessions::UserSession.for_user(user).delete_all
+            end
+
+            expect(page).to have_test_selector("session-ended-notice", wait: 5)
+          end
+          expect(page).to have_no_test_selector("blocknote-document-description", wait: 0)
+          expect(page).to have_no_test_selector("connection-error-notice", wait: 0)
+          expect(cached_document_databases).not_to be_empty
+
+          within_test_selector("session-ended-notice") { click_link "Log in" }
+          login_with(user.login, "adminADMIN!", visit_signin_path: false)
+
+          expect(page).to have_current_path(document_path(document))
+          expect(page).to have_test_selector("blocknote-document-description")
+          wait(5).for { document.reload.description }.to include("Confidential").and include("Unsent edit")
+        end
       end
     end
   end
