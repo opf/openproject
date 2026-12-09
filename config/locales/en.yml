@@ -8397,6 +8397,13 @@ en:
       note_placeholder: "Why are you setting this reminder?"
       success_deletion_message: "Reminder deleted successfully."
       success_update_message: "Reminder updated successfully."
+  work_package_watchers_tab:
+    button_add_watcher: "Add watcher"
+    currently_watching: "Currently watching"
+    empty_state:
+      description: "No one is currently watching this work package."
+      not_allowed: "You are not allowed to see the list of watchers."
+      title: "No watchers"
   work_package_relations_tab:
     index:
       action_bar_title: "Add relations to other work packages to create a link between them."
