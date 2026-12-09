@@ -70,12 +70,12 @@ FactoryBot.define do
         generic_filters do
           job_title = job_title_custom_field
           language = spoken_language_custom_field
-          developer_option = job_title.custom_options.find_by(value: "Developer")
-          language_options = language.custom_options.where(value: %w[German English])
+          developer = job_title.top_level_items.find_by(label: "Developer")
+          languages = language.top_level_items.where(label: %w[German English])
 
           query = UserQuery.new
-          query.where(job_title.column_name, "=", [developer_option.id.to_s])
-          query.where(language.column_name, "=", language_options.map { |option| option.id.to_s })
+          query.where(job_title.column_name, "=", [developer.id.to_s])
+          query.where(language.column_name, "=", languages.map { |item| item.id.to_s })
           query.filters
         end
       end

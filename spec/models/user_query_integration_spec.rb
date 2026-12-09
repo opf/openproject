@@ -45,9 +45,9 @@ RSpec.describe UserQuery, "integration" do
     create(:user_custom_field, :date, name: "Birthday")
   end
 
-  shared_let(:developer_option) { job_title_cf.custom_options.find_by(value: "Developer") }
-  shared_let(:designer_option) { job_title_cf.custom_options.find_by(value: "Designer") }
-  shared_let(:pm_option) { job_title_cf.custom_options.find_by(value: "Project Manager") }
+  shared_let(:developer_option) { job_title_cf.top_level_items.find_by(label: "Developer") }
+  shared_let(:designer_option) { job_title_cf.top_level_items.find_by(label: "Designer") }
+  shared_let(:pm_option) { job_title_cf.top_level_items.find_by(label: "Project Manager") }
 
   # Alice is the logged-in user across most examples; she needs view_all_principals
   # so the existing filter/order expectations enumerate every seeded user.
@@ -183,7 +183,7 @@ RSpec.describe UserQuery, "integration" do
       expect(designer_users).to eq([carol])
       expect(pm_users).to eq([dave])
 
-      # CustomOption position drives the order — the seeded `possible_values` order is
+      # The item position drives the order — the seeded `possible_values` order is
       # Developer, Designer, Project Manager, Product Manager.
       first_titles = query.results.to_a.map { |u| u.custom_value_for(job_title_cf)&.value&.to_i }
       expect(first_titles.compact).to eq(first_titles.compact.sort_by do |id|
@@ -297,7 +297,7 @@ RSpec.describe UserQuery, "integration" do
       reloaded = described_class.find(query.id)
 
       expect(reloaded.filters.size).to eq(2)
-      cf_filter = reloaded.filters.detect { |f| f.is_a?(Queries::Filters::Shared::CustomFields::ListOptional) }
+      cf_filter = reloaded.filters.detect { |f| f.is_a?(Queries::Filters::Shared::CustomFields::Hierarchy) }
       expect(cf_filter).not_to be_nil
       expect(cf_filter.custom_field).to eq(job_title_cf)
       expect(cf_filter.values).to eq([developer_option.id.to_s])
