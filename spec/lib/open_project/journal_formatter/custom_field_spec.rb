@@ -244,7 +244,6 @@ RSpec.describe OpenProject::JournalFormatter::CustomField do
     let(:values) { [item_ids.first(2).join(","), item_ids.last(2).join(",")] }
 
     describe "with both values being a comma separated list of ids" do
-
       let(:expected) do
         I18n.t(:text_journal_changed_plain,
                label: "<strong>#{custom_field.name}</strong>",
