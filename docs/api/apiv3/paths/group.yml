@@ -5,6 +5,7 @@ delete:
   operationId: delete_group
   tags:
     - Groups
+    - Principals
   description: Deletes the group.
   parameters:
     - name: id
@@ -63,6 +64,7 @@ get:
   operationId: get_group
   tags:
     - Groups
+    - Principals
   description: Fetches a group resource.
   parameters:
     - name: id
@@ -102,6 +104,7 @@ patch:
   operationId: update_group
   tags:
     - Groups
+    - Principals
   description: |-
     Updates the given group by applying the attributes provided in the body.
 

@@ -11,8 +11,9 @@ The Jira Migrator automatically detects custom fields that are actually used in 
 creates matching OpenProject custom fields for them. 
 Fields that exist in Jira but contain no values in any imported issue are ignored.
 
-All newly created custom fields are placed in a **Jira import** group in the work package form configuration and 
-are not assigned to any existing project by default.
+All newly created custom fields are placed in a **Jira import** group in the form of the imported project's own 
+variant of the type (see [Issue type](../field-mapping/) in the field mapping). The type's default stays unchanged, 
+so the fields do not appear in other projects using the same type.
 
 ## Supported field types
 
@@ -27,7 +28,7 @@ The following Jira custom field types are imported:
 | Text field                   | Text (short)           | 
 | Text area                    | Text (long)            | 
 | Date picker                  | Date                   | 
-| Date Time Picker             | Date — **the time-of-day is not migrated, only the date** (planned: [JIM-1](https://community.openproject.org/projects/JIM/work_packages/JIM-1)) | 
+| Date Time Picker             | Date and time          |
 | Number                       | Float                  |  
 | URL                          | Link (URL)             |  
 | User picker                  | User                   |
@@ -43,13 +44,13 @@ the [Hierarchy format](../../../system-admin-guide/custom-fields/#hierarchy-cust
 Jira custom field types not listed above are skipped. This includes, but is not limited to, the following fields. (See [JIM-55](https://community.openproject.org/projects/JIM/work_packages/JIM-55/activity) for details):
 
 - Version fields
-- Sprint assignment
 - Epic links
-- Story points
 - Third-party plugin fields, with the possible exception of a ScriptRunner scripted field reporting a datetime
   return type — see [Date Time Picker](#date-time-picker) below
 
 If a field is skipped, its values are not imported and no OpenProject custom field is created for it.
+
+The Jira Story Points field is a regular Number field and is imported as a Float custom field named "Story Points", like any Number field with values on the imported issues. Its values do not go into OpenProject's own story points, so backlogs and burndown charts show no story points. See [Agile data that is currently not migrated](../sprints-and-agile-data/#agile-data-that-is-currently-not-migrated).
 
 ## Field type details and edge cases
 
@@ -71,18 +72,18 @@ Jira cascading select fields have two import modes depending on your OpenProject
   The full parent-child tree is preserved. A selected value of `Animals > Cat` is stored as the `Cat` item under the `Animals` parent.
 - **Community edition**: The field is imported as a **List** custom field. 
   The option list is flattened and each level is stored as a full path string. For example, `Animals > Cat` produces both `Animals` and `Animals / Cat` as separate list options. 
-  The selected value on each issue becomes the deepest matching path.
+  The field is created as a multi-value list, and each issue gets every level of its selection: `Animals > Cat` sets both `Animals` and `Animals / Cat`.
 
 ### Date Time Picker
 
-> **This is not a 1:1 migration.** Jira's Date Time Picker custom field type is imported as an OpenProject **Date**
-> custom field, and the time-of-day component is dropped entirely — only the date carries over. If the exact time
-> matters for your data, do not assume this field migrates cleanly.
+Jira's Date Time Picker custom field type is imported as an OpenProject **Date and time** custom field. The date
+and the time of day carry over. Values are stored in UTC and shown in each user's time zone. Seconds are kept, but
+milliseconds are dropped.
 
 A ScriptRunner scripted field that reports a datetime return type in Jira's field metadata will also be picked up
-and imported the same way, as a Date field. This is based only on the field's reported type, not on any
+and imported the same way, as a Date and time field. This is based only on the field's reported type, not on any
 ScriptRunner-specific handling — the actual value a script produces at runtime can vary, and whether it converts
-into a usable date has not been verified. If you use ScriptRunner fields, test this specifically with your own
+into a usable date and time has not been verified. If you use ScriptRunner fields, test this specifically with your own
 data before relying on it. Scripted fields reporting any other return type are not supported.
 
 ### Labels and lists
@@ -117,8 +118,8 @@ The conversion covers common elements (headings, bold, italic, links, code block
 
 ### User fields
 
-User picker and multi-user picker fields are resolved by matching the Jira user key to a user who is a member of the migrated project.
-If the Jira user was not imported because they are not a member of any selected project, the user reference is dropped for that field value.
+User picker and multi-user picker fields are resolved by matching the Jira user key to a user imported in the same run.
+Users are only imported if they are referenced elsewhere on an imported issue (as creator, reporter, assignee, watcher, comment, attachment, worklog or history author, or via an @mention). If the Jira user was not imported, the user reference is dropped for that field value.
 
 ### Field contexts
 
@@ -126,14 +127,14 @@ In Jira Data Center, a single custom field can have different allowed values in 
 The migrator handles this as follows:
 
 - Each distinct set of allowed values becomes a **separate OpenProject custom field**.
-- If multiple context groups are detected for one Jira field, each resulting custom field is named `<FieldName> (<ProjectKey>)` to disambiguate.
+- If multiple context groups are detected for one Jira field, each resulting custom field is named `<FieldName> (<ProjectKeys>)` to disambiguate, e.g. `Severity (ABC, DEF)` if a context covers several projects.
 - If all contexts share the same allowed values, a single custom field is created without a project suffix.
 - Context names are not available via the API.
   The migrator uses project keys as suffixes to disambiguate contexts, but the original context names are not preserved.
 
 During issue import, each issue is matched to the context whose projects and issue types fit. 
 If no context matches, the first available context is used as a fallback so no data is silently lost. 
-The custom field an issue resolves to is activated in that issue's project, whether it was matched or used as a fallback.
+The custom field an issue resolves to is added to that issue's type (in the "Jira import" group of the type's form), whether it was matched or used as a fallback. This also applies to existing OpenProject types that the import reuses.
 
 ### Deduplication with existing custom fields
 
@@ -141,6 +142,9 @@ If an OpenProject custom field with the same name and format already exists (fro
 the migrator reuses it instead of creating a duplicate. The existing custom field is linked to the import and its values are preserved.
 
 If a name collision exists but the formats differ, the migrator appends a numeric suffix to the new field name (e.g., `My Field (2)`).
+Such a numeric suffix is disregarded when the migrator looks for a field to reuse, so a later run reuses `My Field (2)`
+instead of creating `My Field (3)`. Only a numeric suffix is treated this way - the project-key suffixes described under
+[Field contexts](#field-contexts) stay part of the name.
 
 For **Hierarchy** and **List** fields, deduplication is attempted but not guaranteed because option lists may differ. 
 A new custom field with a numeric suffix may be created for these types.

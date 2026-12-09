@@ -1,0 +1,165 @@
+---
+it:
+  activerecord:
+    attributes:
+      repositories/gitlab_provider:
+        gitlab_user: Account del webhook
+        url: URL di GitLab
+        webhook_secret: Webhook secret
+      repositories/provider:
+        created_at: Creato
+        name: Nome
+    errors:
+      models: {}
+    models:
+      repositories/gitlab_provider:
+        one: Provider GitLab
+        other: Provider GitLab
+      repositories/provider:
+        one: Provider di repository
+        other: Provider di repository
+  permission_show_repository_content: Mostra il contenuto del repository
+  project_module_repositories: Repository
+  repositories:
+    admin:
+      buttons:
+        save_and_continue: Salva e continua
+      destroy_confirmation_dialog_component:
+        delete_result:
+          branches_and_commits: Tutti i rami e i commit ricevuti da questo provider e i relativi collegamenti alle macro-attività.
+          issues: Tutte le issue ricevute da questo provider e i relativi collegamenti alle macro-attività.
+          merge_requests: Tutte le richieste di merge e le pipeline ricevute da questo provider e i relativi collegamenti alle macro-attività.
+        description_html: 'Il provider di repository %{provider} verrà eliminato insieme a tutti i dati che OpenProject ha ricevuto da questo provider, tra cui:'
+        heading: Eliminare definitivamente questo provider di repository?
+        title: Elimina provider di repository
+      gitlab_integration:
+        go_to_repositories: Vai alla sezione Repository
+        moved_notice: GitLab è ora configurato come provider di repository nella nuova sezione Repository dell'amministrazione.
+      index_description: Collega i provider di repository per mostrare issue, richieste di merge, rami e commit nelle macro-attività a cui fanno riferimento.
+      label_add_new: Aggiungi un nuovo provider di repository
+      label_new_provider: Nuovo provider %{provider_type}
+      label_provider: Provider di repository
+      menu: Repository
+      open_provider: Aperta
+      regenerate_webhook_secret_dialog_component:
+        confirm_button: Rigenera il segreto
+        description: Il segreto attuale del webhook smetterà di funzionare immediatamente. Inserisci il nuovo segreto in tutti i webhook di questo provider.
+        heading: Rigenerare il segreto del webhook?
+        title: Rigenera il segreto del webhook
+      sections:
+        general_information: Informazioni generali
+        webhook: Webhook
+      steps:
+        general_information:
+          edit: Modifica la configurazione del provider
+          name_caption: Assegna un nome al provider per distinguerlo dagli altri.
+          title: Configurazione del provider
+          url_caption: L'indirizzo della tua istanza GitLab, incluso il prefisso https://. I webhook sono accettati per tutti i progetti sotto questo indirizzo.
+        webhook:
+          description_configured: Il segreto del webhook è configurato.
+          description_pending: Non è stato configurato alcun segreto per il webhook. Le richieste al webhook vengono accettate senza verifica, quindi soggetti non autorizzati potrebbero falsificare gli eventi.
+          edit: Mostra la configurazione del webhook
+          form_description: Crea un webhook nei tuoi progetti o gruppi GitLab usando l'URL e il token segreto indicati di seguito.
+          regenerate_secret: Rigenera il segreto
+          secret: Token segreto
+          secret_caption: Copia questo valore nel campo "Token segreto" del webhook di GitLab.
+          title: Configurazione del webhook
+          url: URL
+          url_caption: Sostituisci %{placeholder} con una chiave API dell'account del webhook.
+        webhook_user:
+          caption: Se è stato selezionato un account, le richieste al webhook autenticate con la chiave API di qualsiasi altro account vengono rifiutate.
+          description_any_user: I webhook possono essere inviati con la chiave API di qualsiasi account.
+          description_pending: Non è ancora stato selezionato alcun account per il webhook.
+          description_user: I webhook devono essere inviati con una chiave API di %{name}.
+          edit: Modifica l'account del webhook
+          form_description: L'account OpenProject la cui chiave API autentica le richieste al webhook. Questo account pubblica anche commenti automatici sulle macro-attività e deve disporre delle autorizzazioni per visualizzarle e commentarle.
+          title: Account del webhook
+      table:
+        blank_description: Aggiungi un provider di repository per visualizzarne l'attività nelle macro-attività.
+        blank_title: Nessun provider di repository ancora configurato
+        provider_type: Fornitore
+    branch_component:
+      copy_name: Copia il nome del ramo
+      create_merge_request: Crea una richiesta di merge
+      updated_at: Aggiornamento del %{date_time}.
+      updated_by: Ultimo aggiornamento a cura di %{name}.
+    commit_component:
+      authored_at: 'Data di creazione originale: %{date_time}.'
+      copy_sha: Copia lo SHA negli appunti
+      created_by: Creato da %{name}.
+      empty_message: "<empty commit message>"
+    git_snippets_dialog_component:
+      branch_name: Nome branch
+      commit_message: Messaggio del commit
+      copy_branch_name: Copia il nome del ramo
+      copy_commit_message: Copia il messaggio di commit
+      copy_create_branch_command: Copia il comando per creare un ramo con un commit vuoto
+      create_branch_with_empty_commit: Crea branch con commit vuoto
+      title: Snippet rapidi di Git
+    gitlab:
+      issue_closed_referenced_comment: "**Problema chiuso:** Il problema %{issue_number} [%{issue_title}](%{issue_url}) per [%{repository}](%{repository_url}) è stato chiuso da [%{gitlab_user}](%{gitlab_user_url}).\n"
+      issue_opened_referenced_comment: "**Problema aperto:** Il problema %{issue_number} [%{issue_title}](%{issue_url}) per [%{repository}](%{repository_url}) è stato aperto da [%{gitlab_user}](%{gitlab_user_url}).\n"
+      issue_reopened_referenced_comment: "**Problema riaperto:** Il problema %{issue_number} [%{issue_title}](%{issue_url}) per [%{repository}](%{repository_url}) è stato riaperto da [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_closed_comment: "**MR chiusa:** La richiesta di merge %{mr_number} [%{mr_title}](%{mr_url}) per [%{repository}](%{repository_url}) è stata chiusa da [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_merged_comment: "**MR effettuata:** La richiesta di merge %{mr_number} [%{mr_title}](%{mr_url}) per [%{repository}](%{repository_url}) è stata effettuata da [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_opened_comment: "**MR aperta:** La richiesta di merge %{mr_number} [%{mr_title}](%{mr_url}) per [%{repository}](%{repository_url}) è stata aperta da [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_reopened_comment: "**MR riaperta:** La richiesta di merge %{mr_number} [%{mr_title}](%{mr_url}) per [%{repository}](%{repository_url}) è stata riaperta da [%{gitlab_user}](%{gitlab_user_url}).\n"
+      note_commit_referenced_comment: "**Citazione in Commit:** [%{gitlab_user}](%{gitlab_user_url}) ha referenziato questa macro-attività in una nota di commit [%{commit_id}](%{commit_url}) su [%{repository}](%{repository_url}): %{commit_note}\n"
+      note_issue_commented_comment: "**Commento nel problema:** [%{gitlab_user}](%{gitlab_user_url}) ha commentato questa macro-attività nel problema %{issue_number} [%{issue_title}](%{issue_url}) su [%{repository}](%{repository_url}): %{issue_note}\n"
+      note_issue_referenced_comment: "**Citazione nel problema:** [%{gitlab_user}](%{gitlab_user_url}) ha inserito un riferimento a questa macro-attività nel problema %{issue_number} [%{issue_title}](%{issue_url}) su [%{repository}](%{repository_url}): %{issue_note}\n"
+      note_mr_commented_comment: "**Commento in MR:** [%{gitlab_user}](%{gitlab_user_url}) ha commentato questa macro-attività nella richiesta di merge %{mr_number} [%{mr_title}](%{mr_url}) su [%{repository}](%{repository_url}): %{mr_note}\n"
+      note_mr_referenced_comment: "**Citazione in MR:** [%{gitlab_user}](%{gitlab_user_url}) ha inserito un riferimento a questa macro-attività nella richiesta di merge %{mr_number} [%{mr_title}](%{mr_url}) su [%{repository}](%{repository_url}): %{mr_note}\n"
+      note_snippet_referenced_comment: "**Menzione nello snippet:** [%{gitlab_user}](%{gitlab_user_url}) ha menzionato questa attività nello snippet %{snippet_number} [%{snippet_title}](%{snippet_url}) nel repository [%{repository}](%{repository_url}): %{snippet_note}\n"
+      push_single_commit_comment_with_ref: "**Push in %{reference}:** [%{gitlab_user}](%{gitlab_user_url}) ha effettuato un push [%{commit_number}](%{commit_url}) a [%{repository}](%{repository_url}) il %{commit_timestamp}: %{commit_note}\n"
+    issue_component:
+      states:
+        closed: Chiusa
+        opened: Aperta
+      updated_at: Aggiornamento del %{date_time}.
+      updated_by: Ultimo aggiornamento a cura di %{name}.
+    merge_request_component:
+      pipeline_statuses:
+        canceled: Annullata
+        canceling: Annullamento in corso
+        created: Creato
+        failed: Non riuscito
+        manual: Manuale
+        pending: In sospeso
+        preparing: In preparazione
+        running: In esecuzione
+        scheduled: Programmato
+        skipped: Saltato
+        success: Completata con successo
+        waiting_for_callback: In attesa di callback
+        waiting_for_resource: In attesa di una risorsa
+      states:
+        closed: Chiusa
+        locked: Bloccata
+        merged: Integrata
+        opened: Aperta
+      updated_at: Aggiornamento del %{date_time}.
+      updated_by: Ultimo aggiornamento a cura di %{name}.
+    provider_types:
+      gitlab:
+        name: GitLab
+    work_package_tab_component:
+      blank_slates:
+        branches:
+          description_html: Per collegare un ramo, scegli un nome che inizi con %{code} o con il solo identificativo %{identifier}.
+          title: Nessun ramo
+        commits:
+          description_html: Collega un commit aggiungendo il codice %{code} o l'URL %{url} al messaggio di commit.
+          title: Nessun commit
+        issues:
+          description_html: Collega un'issue aggiungendo il codice %{code} al titolo o alla descrizione.
+          title: Nessuna issue
+        merge_requests:
+          description_html: Collega una richiesta di merge aggiungendo il codice %{code} al titolo o alla descrizione.
+          title: Nessuna richiesta di merge
+      branches: Rami
+      commits: Commit
+      description_html: Collega un elemento GitLab esistente aggiungendo il codice %{code} al titolo o alla descrizione.
+      git_snippets: Frammento di codice su Git
+      issues: Problemi
+      merge_requests: Richieste di merge
+      snippets_button_label: Frammento di codice su Git

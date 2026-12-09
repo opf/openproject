@@ -16,7 +16,7 @@
 #GNU General Public License for more details.
 #You should have received a copy of the GNU General Public License
 #along with this program; if not, write to the Free Software
-#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
 #See COPYRIGHT and LICENSE files for more details.
 #++
 ---
@@ -26,6 +26,7 @@ it:
       project:
         allow_multiple_active_sprints: Consenti la presenza di più sprint attivi
         backlog_excluded_types: Tipi di macro-attività esclusi
+        estimation_unit: Unità
         sprint_sharing: Condivisione dello sprint
         statuses_considered_closed: Stati considerati chiusi
       sprint:
@@ -33,6 +34,11 @@ it:
         finish_date: Data di fine
         goal: Obiettivo dello sprint
         name: Nome dello sprint
+        origin: Origine
+        origin_host: Host di origine
+        origin_id: ID di origine
+        origin_source: Fonte di origine
+        origin_url: URL di origine
         sharing: Condivisione
         statuses:
           active: Attivo
@@ -52,6 +58,7 @@ it:
       messages:
         cannot_start_while_receiving_shared_sprints: non può essere avviato mentre il progetto riceve sprint condivisi.
         dates_required: Per avviare lo sprint sono necessarie le date di inizio e fine.
+        finish_date_in_past: non può essere avviato finché la data di fine pianificata è nel passato.
         must_be_in_planning: deve essere in pianificazione per iniziare.
         only_one_active_sprint_allowed: è consentito un solo sprint attivo per progetto.
       models:
@@ -72,7 +79,7 @@ it:
             base:
               format: "%{message}"
               unfinished_work_packages:
-                one: C'è una macro-attività che non è stata completata in questo sprint.
+                one: C'è %{count} macro-attività che non è stata completata in questo sprint.
                 other: Ci sono %{count} macro-attività che non sono state completate in questo sprint.
             status:
               not_active: non è attivo, quindi non può essere chiuso.
@@ -133,10 +140,11 @@ it:
     bucket_destroy_modal_component:
       details: Il bucket del backlog '%{name}' verrà eliminato e tutte le macro-attività verranno spostate nella posta in arrivo del backlog. Nessuna macro-attività verrà eliminata.
       title: Eliminare il bucket del backlog?
-    burndown_chart:
-      show:
-        blankslate_description: Imposta la data di inizio e di fine dello sprint per generare un grafico di burndown.
-        blankslate_title: Non sono disponibili dati di burndown
+    created_resolved_chart:
+      series:
+        created: Creati
+        resolved: Risolti
+    estimation_unit: Unità
     excluded_work_package_types_caption: 'Scegli quali tipi di macro-attività nascondere dal backlog. Gli elementi dei tipi selezionati non compariranno automaticamente nel backlog, mantenendolo concentrato sulle attività rilevanti per il tuo team. Ad esempio, tipi come Epic o Traguardo, gestiti a un livello superiore, possono essere nascosti per mantenere il backlog focalizzato sugli elementi operativi.
 
       '
@@ -159,7 +167,7 @@ it:
       drop_zone_label: Trascina qui per aggiungere questo elemento
       label_actions: Azioni nella Posta in arrivo
       show_more:
-        one: Mostra 1 altro elemento
+        one: Mostra %{count} altro elemento
         other: Mostra altri %{count} elementi
       title: Posta in arrivo
     index_subheader_component:
@@ -182,8 +190,11 @@ it:
     rebuild: Ricostruisci
     rebuild_positions: Ricostruisce le posizioni
     remaining_hours: Lavoro residuo
+    selected_work_packages_component:
+      label:
+        one: "%{count} macro-attività selezionata"
+        other: "%{count} macro-attività selezionate"
     sharing: Condivisione dello sprint
-    show_burndown_chart: Grafico Burndown
     sprint_component:
       action_menu:
         add_existing_work_package: Aggiungi macro-attività esistente
@@ -196,6 +207,7 @@ it:
       label_complete_sprint: Completa lo sprint
       label_start_sprint: Avvia sprint
       start_sprint_disabled_reason_active_sprint: Un altro sprint è già attivo.
+      start_sprint_disabled_reason_finish_date_in_past: La data di fine pianificata è nel passato. Correggi prima le date dello sprint.
       start_sprint_disabled_reason_missing_dates: Per avviare lo sprint sono necessarie le date di inizio e fine.
       start_sprint_disabled_reason_receiving_shared_sprints: Non è possibile avviare gli sprint di questo progetto mentre riceve sprint condivisi.
       start_sprint_disabled_reason_shared_sprint: Questo sprint appartiene a un altro progetto che non supporta più sprint attivi.
@@ -206,10 +218,204 @@ it:
       shared_sprint_info_banner: Questo è uno sprint condiviso. Le modifiche saranno applicate a tutti i progetti che lo utilizzano.
       shared_sprint_warning_banner: Questo è uno sprint condiviso. Non hai i permessi necessari per modificarlo.
     sprint_reports:
+      header_infoline_component:
+        planned_html: 'Periodo pianificato: %{range}'
+        started_at: 'Ora di avvio:'
+      navigation_component:
+        next: Successiva
+        previous: Precedente
       page_header_component:
         breadcrumb: Report
         title: Report %{sprint}
+      report_unavailable_blankslate_component:
+        missing_dates:
+          description: Per visualizzare il report, servono le date di inizio e di fine dello sprint.
+          heading: Date dello sprint mancanti
+        planned_dates_in_past:
+          description: Lo sprint è stato pianificato, ma non è mai stato eseguito. Per visualizzare il report dello sprint, imposta le date di inizio e di fine pianificate nel futuro.
+          heading: Le date pianificate dello sprint sono nel passato
+      widgets:
+        burndown_chart:
+          blankslate:
+            no_estimated_hours:
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              heading: Nessun lavoro da visualizzare
+            no_story_points:
+              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              heading: Nessun lavoro da visualizzare
+            not_started:
+              description: Il grafico burndown apparirà qui dopo l'inizio dello sprint.
+              heading: Nessun lavoro da visualizzare
+            not_started_without_estimated_hours:
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
+              heading: No work to display
+            not_started_without_story_points:
+              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
+              heading: No work to display
+            too_long:
+              description: La durata dello sprint ha superato il limite di 1 anno visualizzabile nel grafico burndown.
+              heading: Nessun grafico da visualizzare
+          series:
+            guideline: Linea di riferimento
+            projection:
+              story_points: Story point rimanenti (proiezione)
+              time: Tempo stimato rimanente (proiezione)
+            remaining:
+              story_points: Story point rimanenti
+              time: Tempo stimato rimanente
+          title: Grafico burndown
+        burnup_chart:
+          blankslate:
+            no_estimated_hours:
+              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              heading: Nessun lavoro da visualizzare
+            no_story_points:
+              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              heading: Nessun lavoro da visualizzare
+            not_started:
+              description: Il grafico burnup apparirà qui dopo l'inizio dello sprint.
+              heading: Nessun lavoro da visualizzare
+            not_started_without_estimated_hours:
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
+              heading: No work to display
+            not_started_without_story_points:
+              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
+              heading: No work to display
+            too_long:
+              description: La durata dello sprint ha superato il limite di 1 anno visualizzabile nel grafico burnup.
+              heading: Nessun grafico da visualizzare
+          series:
+            completed: Lavoro completato
+            guideline: Linea di riferimento
+            projection: Volume di lavoro totale (proiezione)
+            scope: Volume di lavoro totale
+          title: Grafico burnup
+        created_resolved_chart:
+          blankslate:
+            no_work:
+              description: Il grafico di confronto tra macro-attività create e risolte apparirà qui non appena verrà creata o risolta una macro-attività nello sprint.
+              heading: Nessun lavoro da visualizzare
+            too_long:
+              description: La durata dello sprint ha superato il limite di 1 anno visualizzabile nel grafico di confronto tra macro-attività create e risolte.
+              heading: Nessun grafico da visualizzare
+          title: Pacchetti di lavoro creati e risolti a confronto
+        epic_progress:
+          blankslate:
+            no_epics:
+              description: Il grafico di avanzamento delle epic apparirà qui quando lo sprint conterrà pacchetti di lavoro collegati a un'epic.
+              heading: Nessuna epic da visualizzare
+          card:
+            progress:
+              story_points:
+                one: "%{resolved} / %{count} story point"
+                other: "%{resolved} / %{count} story point"
+              time: "%{resolved} / %{count}"
+              work_packages:
+                one: "%{resolved} / %{count} macro-attività"
+                other: "%{resolved} / %{count} macro-attività"
+            progress_label:
+              story_points:
+                one: "%{epic}: story point completati (%{resolved} su %{count})"
+                other: "%{epic}: story point completati (%{resolved} su %{count})"
+              time: "%{epic}: completamento di %{resolved} su %{count}"
+              work_packages:
+                one: "%{epic}: macro-attività completate (%{resolved} su %{count})"
+                other: "%{epic}: macro-attività completate (%{resolved} su %{count})"
+            work_package_completed: "(%{percentage})"
+          title: Avanzamento delle epic
+        velocity_chart:
+          average:
+            one: 'Media dello sprint precedente:'
+            other: 'Media dei %{count} sprint precedenti:'
+          average_legend: Media
+          committed: Impegno iniziale
+          completed: Completate
+          story_points: "%{value} SP"
+          summary:
+            story_points:
+              one: Grafico a barre degli story point previsti all'inizio e completati nell'ultimo sprint.
+              other: Grafico a barre degli story point previsti all'inizio e completati negli ultimi %{count} sprint.
+            time:
+              one: Grafico a barre del tempo stimato per il lavoro previsto all'inizio e per quello completato nell'ultimo sprint.
+              other: Grafico a barre del tempo stimato per il lavoro previsto all'inizio e per quello completato negli ultimi %{count} sprint.
+          summary_average: 'Velocità media: %{average}.'
+          title: Grafico della velocità
+          velocity: "%{sprint}:"
+          y_axis_title:
+            story_points: Punti story
+            time: Tempo stimato
+        work_package_graph:
+          blankslate:
+            no_work:
+              description: Il grafico delle macro-attività apparirà qui non appena verrà aggiunta una macro-attività allo sprint.
+              heading: Nessun lavoro da visualizzare
+          summary:
+            completed: 'Grafico a barre delle macro-attività presenti nello sprint al momento della sua conclusione, suddivise per stato: %{description}.'
+            current: 'Grafico a barre delle macro-attività attualmente presenti nello sprint, suddivise per stato: %{description}.'
+          title: Grafico delle macro-attività
+        work_package_overview:
+          blocks:
+            changed_after_start:
+              change_html: "+%{added} %{divider} -%{removed}"
+              heading: Cambio di ambito
+              story_points_change_html: "+%{added} %{divider} -%{removed} story point"
+            completed:
+              heading: Completate
+            initially_planned:
+              heading: Pianificate inizialmente
+            unfinished:
+              heading: Non completate
+          breakdown_block:
+            blocks:
+              show_all: Vedi tutto
+              show_all_label: 'Visualizza tutto: %{heading}'
+          closed_work_packages: Macro-attività chiuse
+          completed_estimated_time: Tempo stimato dei pacchetti di lavoro completati
+          completed_story_points: Story point completati
+          progress_summary:
+            story_points:
+              one: "%{percentage} (%{resolved} su %{count} story point)"
+              other: "%{percentage} (%{resolved} su %{count} story point)"
+            time: "%{percentage} (%{resolved} su %{count})"
+            work_packages:
+              one: "%{percentage} (%{resolved} su %{count} macro-attività)"
+              other: "%{percentage} (%{resolved} su %{count} macro-attività)"
+          title: Pacchetti di lavoro dello sprint
+        work_package_table:
+          added:
+            blankslate:
+              empty:
+                description: Work packages that were added after the sprint starts will appear here.
+              not_started:
+                description: Le macro-attività aggiunte appariranno qui dopo l'inizio dello sprint.
+            title: Aumento del volume di lavoro dopo l'inizio dello sprint
+          blankslate:
+            heading: Nessuna macro-attività da visualizzare
+          completed:
+            blankslate:
+              empty:
+                description: Le macro-attività completate durante lo sprint appariranno qui.
+              not_started:
+                description: Le macro-attività completate appariranno qui dopo l'inizio dello sprint.
+            title: Lavoro completato
+          removed:
+            blankslate:
+              empty:
+                description: Work packages that were removed after the sprint starts will appear here.
+              not_started:
+                description: Le macro-attività rimosse appariranno qui dopo l'inizio dello sprint.
+            title: Riduzione del volume di lavoro dopo l'inizio dello sprint
+          unfinished:
+            blankslate:
+              empty:
+                description: Tutte le macro-attività di questo sprint sono state completate.
+                heading: Ottimo, tutto fatto!
+              not_started:
+                description: Le macro-attività non completate appariranno qui dopo l'inizio dello sprint.
+            title: Lavoro non completato
     sprints:
+      date_cell_component:
+        planned: "(pianificato)"
       row_component:
         action_menu:
           edit_sprint: Modifica sprint
@@ -238,32 +444,51 @@ it:
       header_backlogs: Modulo backlog
     work_package_card_menu_component:
       action_menu:
-        copy_url_to_clipboard: Copia URL negli appunti
         copy_work_package_id: Copia ID macro-attività
         move_menu: Sposta alla posizione
         move_to_backlog_bucket: Sposta nel bucket del backlog
         move_to_inbox: Sposta nella casella del backlog
         move_to_sprint: Sposta nello sprint
+        no_batch_actions: Nessuna azione disponibile per le macro-attività selezionate.
+        stale_selection: La selezione è cambiata. Aggiornala prima di spostare le macro-attività.
     work_package_is_closed: Il pacchetto di lavoro è fatto, quando
     work_packages:
       add_existing_dialog:
         invalid_target: La destinazione selezionata per l'aggiunta non è valida.
         target_not_found: Lo sprint o il backlog a cui stai tentando di aggiungere l'elemento non è stato trovato.
+      batch_update_service:
+        mixed_projects: Tutte le macro-attività di un gruppo devono appartenere allo stesso progetto.
+        stale_batch: Almeno una macro-attività è stata modificata durante la preparazione dello spostamento. Controlla le posizioni attuali e riprova.
+        stale_predecessor: La macro-attività dopo la quale eseguire l'inserimento è stata spostata altrove. Controlla le posizioni attuali e riprova.
+        unavailable_target: L'elenco di destinazione non è più disponibile. Ricarica la pagina e riprova.
+        unexpected_failure: Non è stato possibile spostare le macro-attività. Riprova.
       move:
         moved_announcement: "%{label} spostato in %{list}, posizione %{position} di %{total}"
+      move_collection:
+        invalid_ids: L'elenco delle macro-attività da spostare non è valido.
+        member_failed: "%{work_package}: %{reason}"
+        moved_announcement:
+          one: "%{count} macro-attività spostata in %{list}, in posizione %{first} su %{total}"
+          other: "%{count} macro-attività spostate in %{list}, nelle posizioni da %{first} a %{last} su %{total}"
+        too_many_work_packages: Non è possibile spostare più di %{max} macro-attività alla volta.
+        work_packages_not_found: Almeno una macro-attività non è stata trovata in questo progetto.
+      move_to_bucket_dialog:
+        no_available_destinations: Non ci sono bucket del backlog disponibili per queste macro-attività.
+      move_to_sprint_dialog:
+        no_available_destinations: Non ci sono sprint disponibili per queste macro-attività.
       update_service:
         invalid_target_type: 'list_type deve essere uno dei seguenti valori: backlog_bucket con un list_id, sprint con un list_id oppure inbox senza list_id.'
         missing_target: È necessario che sia presente list_type o list_id.
-  burndown:
-    story_points: Punti story
-    story_points_ideal: Punti story (ideali)
   ee:
     features:
       multiple_active_sprints: Più sprint attivi
+      sprint_report_pro_widgets: Report completo dello sprint
       sprint_sharing: Condivisione dello sprint
     upsell:
       multiple_active_sprints:
         description: Esegui più sprint in parallelo per team diversi nel tuo progetto, per un maggiore controllo e una maggiore flessibilità.
+      sprint_report_pro_widgets:
+        description: Aggiungi altri grafici, personalizza il report e accedi a dati dettagliati sulla pianificazione del lavoro del tuo team.
       sprint_sharing:
         description: Condividi gli sprint tra progetti per allineare i team e coordinare il lavoro in contesti Agile scalati (SAFe).
   label_all_sprints: Tutti gli sprint
@@ -286,15 +511,17 @@ it:
   notice_unsuccessful_finish_with_reason: 'Impossibile completare lo sprint: %{reason}'
   notice_unsuccessful_start: Impossibile avviare lo sprint.
   notice_unsuccessful_start_with_reason: 'Impossibile avviare lo sprint: %{reason}'
-  notice_work_package_invisible_after_move: 'La macro-attività è stata spostata in %{backlog}, ma non è visibile perché il suo tipo o stato è escluso dal backlog.
+  notice_work_package_invisible_after_move:
+    one: 'La macro-attività è stata spostata in %{backlog}, ma non è visibile perché il tipo o lo stato è escluso dal backlog.
 
-    '
+      '
+    other: "%{count} macro-attività sono state spostate in %{backlog}, ma non sono visibili perché il tipo o lo stato è escluso dal backlog.\n"
   permission_create_sprints: Crea gli sprint
-  permission_manage_sprint_items: Gestisci gli elementi dello sprint
-  permission_select_backlog_types_and_statuses: Seleziona tipi e stati del backlog
-  permission_select_backlog_types_and_statuses_explanation: 'Consente di scegliere quali tipi di macro-attività nascondere dal backlog. Consente inoltre di definire quali stati rappresentano una condizione di chiusura o completamento nel flusso di lavoro del progetto.
+  permission_manage_backlogs_configuration: Gestisci la configurazione del modulo Backlog
+  permission_manage_backlogs_configuration_explanation: 'Consente di configurare il modulo Backlog scegliendo quali tipi di macro-attività nascondere nel backlog, quali stati del flusso di lavoro del progetto indicano la chiusura o il completamento e quale unità usare per misurare la velocità.
 
     '
+  permission_manage_sprint_items: Gestisci gli elementi dello sprint
   permission_share_sprint: Condividi lo sprint
   permission_start_complete_sprint: Iniziare/completa lo sprint
   permission_view_sprints: Visualizza gli sprint
@@ -307,6 +534,18 @@ it:
       backlog_buckets: Bucket del backlog
       sprints: Sprint
     settings:
+      backlog_estimation_unit:
+        estimation_unit: Unità
+        options:
+          none:
+            caption: Nei grafici verrà usato il numero di macro-attività come unità predefinita. Alcuni grafici del report dello sprint non verranno visualizzati.
+            label: Nessuno
+          story_points:
+            caption: Le schede e i grafici mostreranno gli story point.
+            label: Punti story
+          time:
+            caption: The cards and charts will display estimated time.
+            label: Estimated time
       backlog_sharing:
         options:
           no_sharing:
@@ -327,6 +566,9 @@ it:
             label: Sottoprogetti
         sprint_sharing: Condividi sprint
       backlogs:
+        estimation_unit_form_component:
+          description: Seleziona l'unità di misura predefinita per impegno, velocità e capacità più adatta al flusso di lavoro del tuo team agile. Questi valori verranno mostrati nel backlog e nei report degli sprint.
+          heading: Unità di misura predefinita per velocità, impegno e capacità
         multiple_active_sprints:
           description: Per impostazione predefinita, per ogni progetto può essere attivo un solo sprint alla volta. È possibile modificare questa impostazione in modo che in tale progetto possano essere attivi più sprint in parallelo.
           heading: Numero di sprint attivi

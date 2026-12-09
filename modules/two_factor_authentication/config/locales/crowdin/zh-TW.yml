@@ -46,7 +46,7 @@ zh-TW:
   notice_developer_strategy_otp: '開發者策略生成了以下一次性密碼: %{token} (通道: %{channel})'
   notice_phone_number_format: '請輸入以下格式的號碼: + XX XXXXXXXX。'
   plugin_openproject_two_factor_authentication:
-    description: 該 OpenProject 插件基於 TOTP 標準通過使用一次性密碼(如 Google Authenticator) 、通過簡訊或語音發送到用戶手機，對用戶進行兩階短驗證。
+    description: 此 OpenProject 外掛程式使用一次性密碼為使用者提供兩階段驗證，可透過 TOTP 標準（例如 Google Authenticator），或以簡訊、語音電話傳送至使用者手機。
     name: OpenProject 兩階段驗證
   text_otp_not_receive: 其他驗證方法
   text_send_otp_again: '通過以下操作，重新發送一次性密碼:'
@@ -57,7 +57,7 @@ zh-TW:
       button_register_mobile_phone_for_user: 註冊手機
       delete_all_are_you_sure: 確實要刪除此使用者的所有2FA 設備嗎？
       no_devices_for_user: 沒有為該使用者註冊的 2FA 設備。
-      only_sms_allowed: 只能為其他用戶設置短信發送。
+      only_sms_allowed: 只能為其他使用者設定簡訊傳送。
       self_edit_forbidden: 無法於此路徑編輯您擁有的2FA設備．請至 我的帳號 > 雙重認證．
       self_edit_path_html: To add or modify your own 2FA devices, please go to the [Two-factor authentication on your account page](self_edit_link)
       text_2fa_disabled: 使用者沒有透過「我的帳戶頁面」設定 2FA 裝置
@@ -124,13 +124,13 @@ zh-TW:
         title: 基於應用程式的身份驗證器
       webauthn:
         description: 註冊 FIDO2 裝置（例如 YubiKey）或您行動裝置的安全區域（Secure Enclave）。
-        further_steps: 選擇名稱後，可以點擊“繼續”按鈕。瀏覽器將提示您出示 WebAuthn 設備。完成後，設備註冊即告完成。
+        further_steps: 選擇名稱後，按一下「繼續」按鈕。瀏覽器會提示您出示 WebAuthn 裝置。完成後，裝置即註冊完成。
         title: WebAuthn
     error_2fa_disabled: 2FA 發送已被禁用。
     error_invalid_backup_code: 不正確2FA 備份代碼
     error_is_enforced_not_active: '配置錯誤: 已強制執行兩階段驗證, 但無規則可套用。'
     error_no_device: 未為該使用者找到已註冊的2FA 設備, 儘管此實例是必需的。
-    error_no_matching_strategy: 沒有匹配的2FA 策略可供此使用者使用。請聯繫您的系統管理員。
+    error_no_matching_strategy: No matching 2FA strategy available for this user. Please contact your administrator.
     forced_registration:
       required_to_add_device: The administrator has enforced two-factor authentication for this instance. To sign in, please add a two factor authentication method.
     label_2fa_disabled: 兩階段驗證已關閉
@@ -181,7 +181,7 @@ zh-TW:
       sns: 亞馬遜 SNS
       totp: 驗證程式應用程式
       webauthn: WebAuthn
-    text_2fa_disabled: To enable two-factor authentication, use the button below to register a new 2FA device. If you already have a device, you need to make it a default.
+    text_2fa_disabled: 若要啟用兩階段驗證，請使用下方按鈕註冊新的 2FA 裝置。若您已有裝置，需將其設為預設。
     text_2fa_enabled: 於每次登錄, 您都將被要求從預設的2FA 設備中取得 OTP 密碼。
     text_otp_delivery_message_sms: "%{app_title} 一次性密碼為 %{token}"
     text_otp_delivery_message_voice: '您的 %{app_title} 一次性密碼為: %{pause} %{token}。 %{pause} 重複: %{pause} %{token}'

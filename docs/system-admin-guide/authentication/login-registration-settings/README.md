@@ -27,9 +27,9 @@ Under the _Login_ tab you can adjust following settings:
 
 1. Enable or disable the **autologin option**. This allows a user to remain logged in, even if they leave the site. If this option is activated, the “Stay signed in” option will appear on the login screen to be selected.
 
-2. Activate the **session expiration option**. 
+2. Enable or disable the **session expiration option**. It is enabled by default.
 
-3. Set the **duration for inactivity time**, after which a session will expire. Note that any value below 5 will be treated as disabling the session expiration setting. This setting is not visible if the *Session expiration* is not selected.
+3. Set the **duration for inactivity time**, after which a session will expire. The default is 15 minutes. Note that any value below 5 will be treated as disabling the session expiration setting. This setting is not visible if the *Session expiration* is not selected.
 
 4. Define whether **user login, name, and mail address** should be logged for all requests.
 

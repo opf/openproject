@@ -4,7 +4,7 @@ post:
   summary: Creation of a new folder
   operationId: create_storage_folder
   tags:
-    - File links
+    - Storages
   description: Creates a new folder under the given parent
   parameters:
     - name: id

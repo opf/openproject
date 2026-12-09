@@ -102,7 +102,7 @@ zh-CN:
     not_recommended: 不推荐
     recommended: 推荐
     x_bcf_issues:
-      one: 一个 BCF 问题
+      one: "%{count} 个 BCF 问题"
       other: "%{count} 个 BCF 问题"
       zero: 无 BCF 问题
   bim:
@@ -140,8 +140,10 @@ zh-CN:
       processing_default: 以下默认 IFC 模型仍在处理，因此不可用：
   oauth:
     scopes:
-      bcf_v2_1: BCF v2.1 API 的完全访问权限
+      bcf_v2_1: 访问 BCF v2.1 API
       bcf_v2_1_text: 应用程序将获得 OpenProject BCF API v2.1 的完全读写访问权限来代表您执行操作。
+      explanations_admin:
+        bcf_v2_1: 应用程序将获得对 OpenProject BCF API v2.1 的完全读写访问权限，以代表用户执行操作。
   permission_delete_bcf: 删除 BCF 问题
   permission_manage_bcf: 导入和管理 BCF 问题
   permission_manage_bcf_explanation: |

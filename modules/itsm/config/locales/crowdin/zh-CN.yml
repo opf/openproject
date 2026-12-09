@@ -1,0 +1,148 @@
+---
+zh-CN:
+  activerecord:
+    attributes:
+      itsm/email_message:
+        direction: 方向
+        from_address: 从
+        journal: 日志
+        message_id: 消息 ID
+        status: 状态
+        subject: 主题
+      itsm/email_thread:
+        recipients: 收件人
+        requester_email: 请求人电子邮件地址
+        requester_name: 请求人姓名
+        work_package: 工作包
+      itsm/incoming_mailbox:
+        active: 进行中
+        aliases: 已知电子邮件地址
+        email: 电子邮件地址
+        mail_server: IMAP 服务器
+        password: 密码
+        project: 项目
+        username: 用户名
+      itsm/mail_server:
+        encryption: 加密
+        host: 服务器名称
+        incoming_mailboxes: 收件箱
+        name: 姓名
+        outgoing_mailboxes: 发件箱
+        port: 端口
+        protocol: 协议
+      itsm/outgoing_mailbox:
+        mail_server: SMTP 服务器
+        password: 密码
+        project: 项目
+        sender_email: 发件人电子邮件地址
+        sender_name: 发件人姓名
+        username: 用户名
+    errors:
+      models:
+        itsm/email_message:
+          delivery_failed: 无法发送电子邮件。
+          delivery_rejected: SMTP 服务器拒绝了该电子邮件。
+          not_delivered: 由于所有收件人已被屏蔽或已达到电子邮件限制，电子邮件未发送。
+          unexpected_error: 由于发生意外错误，无法发送电子邮件。
+        itsm/email_thread:
+          address_not_allowed: 不允许使用该 SMTP 服务器地址。
+          no_outgoing_mailbox: 该项目没有发件箱。
+          too_many_confirmations: 最近向请求者发送了过多确认信息。
+          unreachable: 无法连接到 SMTP 服务器。
+        itsm/incoming_mailbox:
+          attributes:
+            base:
+              address_not_allowed: 邮件服务器解析为被屏蔽的地址。如果它在内部网络上运行，请通过 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 环境变量允许其 IP。
+              authentication_failed: '邮件服务器拒绝登录：%{server_message} '
+              fetch_in_progress: 正在检查该邮箱。
+              inactive: 该邮箱已暂停。
+              processing_failed: 无法处理电子邮件。电子邮件将保留在邮箱中，系统会再次尝试进行处理。请检查 OpenProject 工作日志以了解详细信息。
+              server_error: '邮件服务器返回错误：%{server_message} '
+              timeout: 邮件服务器已停止响应。
+              tls_failed: 无法与邮件服务器建立安全连接。请检查其证书。
+              unreachable: 无法连接到邮件服务器。
+              work_package_not_created: 无法通过电子邮件创建工作包，例如必填自定义字段没有默认值等原因。电子邮件将保留在邮箱中，系统会再次尝试进行处理。请检查 OpenProject 工作日志以了解详细信息。
+    models:
+      itsm/email_message:
+        other: 电子邮件消息
+      itsm/email_thread:
+        other: 电子邮件会话串
+      itsm/helpdesk_role:
+        other: 服务台角色
+      itsm/incoming_mailbox:
+        other: 收件箱
+      itsm/mail_server:
+        other: 邮件服务器
+      itsm/outgoing_mailbox:
+        other: 发件箱
+  itsm:
+    admin:
+      description: 启用通过 IMAP 服务器发送电子邮件来创建工作包，并通过 SMTP 服务器进行回复的功能。
+      enable_helpdesk: 在此实例中启用服务台
+      helpdesk_not_enabled: '无法启用服务台，因为无法创建其角色或用户：%{reason} '
+      helpdesk_set_by_environment: 服务台功能由环境变量设置，无法在此处更改。
+      imap_server_configuration_component:
+        description: 配置 IMAP 服务器以将收到的电子邮件转换为工作包。
+        edit: 编辑 IMAP 服务器配置
+        title: IMAP 服务器配置
+      mail_servers: 邮件服务器
+      port: 端口
+      server_configuration_form:
+        encryption: 加密
+        imap:
+          instruction: '配置 IMAP 服务器以将收到的电子邮件转换为工作包。请注意，OpenProject 没有阻止电子邮件伪造的机制，请确保所配置的邮件服务器执行 SPF、DKIM 和 DMARC 检查，并隔离未通过检查的电子邮件。
+
+            '
+          title: IMAP 服务器配置
+        name: 服务器名称
+        port: 服务器端口
+        smtp:
+          instruction: 配置 SMTP 服务器以直接从工作包动态中回复电子邮件。
+          title: SMTP 服务器配置
+      smtp_server_configuration_component:
+        description: 配置 SMTP 服务器以直接从工作包动态中回复电子邮件。
+        edit: 编辑 SMTP 服务器配置
+        title: SMTP 服务器配置
+    helpdesk_mailer:
+      confirmation:
+        greeting: 您好 %{name}，
+        received: 我们已收到您的请求“%{subject}”，并将其记录为 %{id}。
+        reply: 如需向您的请求添加信息，请回复此电子邮件。
+    project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
+
+            '
+          incoming_email: Incoming email
+          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+
+            '
+        outgoing_mail_configuration_form_component:
+          outgoing_email: Outgoing email
+          outgoing_email_description: Configure an SMTP server details as outcoming emails.
+          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
+
+            '
+      helpdesk_component:
+        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+
+          '
+        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
+
+          '
+        mailbox_configuration: Mailbox configuration
+      incoming_mail_configuration_component:
+        description: Configure an IMAP mailbox for incoming emails.
+        edit: Edit incoming mail configuration
+        title: Incoming email
+      outgoing_mail_configuration_component:
+        description: Configure an SMTP mailbox for outgoing emails.
+        edit: Edit outgoing mail configuration
+        title: Outgoing email
+  label_email_without_subject: "（无主题）"
+  label_helpdesk: 服务台
+  label_helpdesk_role: 服务台
+  label_helpdesk_user: 服务台
+  permission_manage_helpdesk: 管理服务台
+  project_module_helpdesk: 服务台

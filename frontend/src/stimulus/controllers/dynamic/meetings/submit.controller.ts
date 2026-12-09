@@ -20,13 +20,13 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
 import { ApplicationController, useMeta } from 'stimulus-use';
+import { type TurboBeforeVisitEvent } from '@hotwired/turbo';
 import { useAngularServices, type PickedServices, type ServiceKey } from 'core-stimulus/mixins/use-angular-services';
 import { BeforeunloadController } from '../../beforeunload.controller';
 import { appendCollapsedState } from '../../../helpers/meetings-helpers';
@@ -38,7 +38,7 @@ export default class extends ApplicationController {
   declare services:Promise<PickedServices<'turboRequests'>>;
 
   private beforeUnloadController:BeforeunloadController;
-  private boundBeforeUnloadHandler = this.beforeUnloadHandler.bind(this);
+  private abortController:AbortController;
 
   static metaNames = ['csrf-token'];
 
@@ -54,7 +54,10 @@ export default class extends ApplicationController {
   connect():void {
     useMeta(this, { suffix: false });
 
-    window.addEventListener('beforeunload', this.boundBeforeUnloadHandler);
+    this.abortController = new AbortController();
+    const { signal } = this.abortController;
+    window.addEventListener('beforeunload', (event) => this.beforeUnloadHandler(event), { signal });
+    document.addEventListener('turbo:before-visit', (event) => this.beforeVisitHandler(event), { signal });
     this.beforeUnloadController = this.application.getControllerForElementAndIdentifier(document.body, 'beforeunload') as BeforeunloadController;
   }
 
@@ -114,7 +117,7 @@ export default class extends ApplicationController {
   }
 
   private handleClick(url:string, method:string):void {
-    if (hasUnsavedChanges()) {
+    if (hasUnsavedChanges(this.element)) {
       if (window.confirm(I18n.t('js.text_are_you_sure_to_cancel'))) {
         window.OpenProject.pageState = 'pristine';
         void this.sendRequest(url, method);
@@ -125,7 +128,17 @@ export default class extends ApplicationController {
   }
 
   private beforeUnloadHandler(event:BeforeUnloadEvent):void {
-    if (hasUnsavedChanges()) {
+    if (hasUnsavedChanges(this.element)) {
+      event.preventDefault();
+    }
+  }
+
+  private beforeVisitHandler(event:TurboBeforeVisitEvent):void {
+    if (window.OpenProject.pageHasUnsavedChanges) {
+      return;
+    }
+
+    if (hasUnsavedChanges(this.element) && !window.confirm(I18n.t('js.text_are_you_sure_to_cancel'))) {
       event.preventDefault();
     }
   }
@@ -142,7 +155,7 @@ export default class extends ApplicationController {
   }
 
   disconnect():void {
-    window.removeEventListener('beforeunload', this.boundBeforeUnloadHandler);
+    this.abortController.abort();
     super.disconnect();
   }
 }

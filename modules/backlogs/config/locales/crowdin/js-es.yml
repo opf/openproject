@@ -16,15 +16,66 @@
 #GNU General Public License for more details.
 #You should have received a copy of the GNU General Public License
 #along with this program; if not, write to the Free Software
-#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
 #See COPYRIGHT and LICENSE files for more details.
 #++
 ---
 es:
   js:
-    burndown:
-      day: Día
-      points: Puntos
+    backlogs:
+      action_menu:
+        menu_label:
+          one: Acciones del paquete de trabajo
+          other: Acciones para %{count} paquetes de trabajo seleccionados
+      announcements:
+        batch_too_large: No se pueden trasladar %{count} paquetes de trabajo a la vez. Seleccione no más de %{max}.
+        fallback_item_label: Paquete de trabajo
+        fallback_list_name: otra lista
+        menu_scope_changed: La selección del menú ha cambiado. Vuelva a abrir el menú antes de mover paquetes de trabajo.
+        move_failed_check_position: No se pudo trasladar. Compruebe la posición actual del paquete de trabajo.
+        move_failed_check_positions_batch:
+          other: No se pudo trasladar. Compruebe las posiciones actuales de los paquetes de trabajo.
+        move_failed_rolled_back: No se pudo trasladar. %{label} regresó a su posición anterior.
+        move_failed_rolled_back_batch:
+          other: No se pudo trasladar. %{count} paquetes de trabajo regresaron a sus posiciones anteriores.
+        moved: "%{label} se trasladó a la posición %{position} de %{total}"
+        moved_batch:
+          other: "%{count} paquetes de trabajo se han trasladado a las posiciones %{first}-%{last} de %{total}"
+        moved_batch_to_list:
+          other: "%{count} paquetes de trabajo se han trasladado a %{list}, a las posiciones %{first}-%{last} de %{total}"
+        moved_to_list: "%{label} se trasladó a %{list}, a la posición %{position} de %{total}"
+      selection:
+        card_state: Seleccionado
+        cleared: Selección eliminada.
+        not_selectable: La selección no ha cambiado. Este paquete de trabajo no influye en el orden de esta lista.
+        range_blocked: La selección no ha cambiado. Ese rango contiene un paquete de trabajo que no influye en el orden de esta lista.
+        range_restarted:
+          one: No se ha podido ampliar el rango. %{count} paquete de trabajo seleccionado.
+          other: No se ha podido ampliar el rango. %{count} paquetes de trabajo seleccionados.
+        range_unavailable: La selección no ha cambiado. Amplíe esta lista para seleccionar ese rango.
+        selected:
+          one: "%{count} paquete de trabajo seleccionado."
+          other: "%{count} paquetes de trabajo seleccionados."
+    burndown_chart:
+      chart_day: 'Día %{day}: %{values}'
+      chart_label: Diagrama Burndown
+      chart_summary: 'Datos del gráfico burndown: %{days}.'
+      chart_value: "%{label}: %{value}"
+    burnup_chart:
+      chart_day: 'Día %{day}: %{values}'
+      chart_label: Gráfico burnup
+      chart_summary: 'Datos del gráfico burnup: %{days}.'
+      chart_value: "%{label}: %{value}"
+    created_resolved_chart:
+      chart_label: Gráfico de creados frente a resueltos
+      chart_summary: 'Datos del gráfico de creados frente a resueltos: %{from} – %{to}. %{values}.'
+      chart_value: "%{label}: %{value}"
+      work_packages: Paquetes de trabajo
+    sprint_charts:
+      non_working_day: Día no laborable
+      y_axis_title:
+        story_points: Puntos de historia
+        time: Tiempo estimado
     work_packages:
       properties:
         storyPoints: Puntos de Historia

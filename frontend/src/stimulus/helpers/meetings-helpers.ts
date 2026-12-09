@@ -20,8 +20,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 // See COPYRIGHT and LICENSE files for more details.
 //++
@@ -38,20 +37,14 @@ export function appendCollapsedState(
   }
 }
 
-export function hasUnsavedChanges():boolean {
-  let hasTextChanges = false;
+export function hasUnsavedChanges(root:ParentNode):boolean {
+  const inputs = root.querySelectorAll<HTMLInputElement>('input[type="text"], input[type="number"], input[type="hidden"][data-initial-value]');
+  const hasTextChanges = Array.from(inputs).some((input) => {
+    const { initialValue } = input.dataset;
 
-  document.querySelectorAll('input[type="text"], input[type="number"]').forEach((input) => {
-    const currentValue = (input as HTMLInputElement).value;
-    const initialValue = (input as HTMLInputElement).dataset.initialValue;
-
-    if (initialValue === undefined) {
-      if (currentValue.trim().length > 0) {
-        hasTextChanges = true;
-      }
-    } else if (currentValue !== initialValue) {
-      hasTextChanges = true;
-    }
+    return initialValue === undefined
+      ? input.value.trim() !== input.defaultValue.trim()
+      : input.value !== initialValue;
   });
 
   return hasTextChanges || window.OpenProject.pageWasEdited;

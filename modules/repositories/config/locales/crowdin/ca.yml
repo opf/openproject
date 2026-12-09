@@ -1,0 +1,165 @@
+---
+ca:
+  activerecord:
+    attributes:
+      repositories/gitlab_provider:
+        gitlab_user: Usuari del webhook
+        url: URL de GitLab
+        webhook_secret: Secret del webhook
+      repositories/provider:
+        created_at: Creats
+        name: Nom
+    errors:
+      models: {}
+    models:
+      repositories/gitlab_provider:
+        one: Proveïdor de GitLab
+        other: Proveïdors de GitLab
+      repositories/provider:
+        one: Proveïdor de repositoris
+        other: Proveïdors de repositoris
+  permission_show_repository_content: Mostrar el contingut del repositori
+  project_module_repositories: Repositoris
+  repositories:
+    admin:
+      buttons:
+        save_and_continue: Desa i continua
+      destroy_confirmation_dialog_component:
+        delete_result:
+          branches_and_commits: Totes les branques i comissions rebudes d'aquest proveïdor i els seus enllaços amb paquets de treball.
+          issues: Totes les incidències rebudes d'aquest proveïdor i els seus enllaços amb paquets de treball.
+          merge_requests: Totes les sol·licituds de fusió i canalitzacions rebudes d'aquest proveïdor i els seus enllaços amb paquets de treball.
+        description_html: 'El proveïdor de repositoris %{provider} se suprimirà juntament amb totes les dades que OpenProject n''ha rebut. Això inclou:'
+        heading: Voleu suprimir definitivament aquest proveïdor de repositoris?
+        title: Suprimeix el proveïdor de repositoris
+      gitlab_integration:
+        go_to_repositories: Ves a Repositoris
+        moved_notice: Ara GitLab es configura com a proveïdor de repositoris a la nova secció Repositoris de l'administració.
+      index_description: Connecteu proveïdors de repositoris per mostrar incidències, sol·licituds de fusió, branques i comissions als paquets de treball a què fan referència.
+      label_add_new: Afegeix un proveïdor de repositoris nou
+      label_new_provider: Proveïdor de %{provider_type} nou
+      label_provider: Proveïdor de repositoris
+      menu: Repositoris
+      open_provider: Oberta
+      regenerate_webhook_secret_dialog_component:
+        confirm_button: Regenera el secret
+        description: El secret actual del webhook deixarà de funcionar immediatament. Heu d'introduir el secret nou a tots els webhooks d'aquest proveïdor.
+        heading: Voleu regenerar el secret del webhook?
+        title: Regenera el secret del webhook
+      sections:
+        general_information: Informació general
+        webhook: Webhook
+      steps:
+        general_information:
+          edit: Edita la configuració del proveïdor
+          name_caption: Doneu un nom al proveïdor perquè els usuaris puguin distingir els diferents proveïdors.
+          title: Configuració del proveïdor
+          url_caption: L'adreça de la vostra instància de GitLab, inclòs el https://. S'accepten webhooks de tots els projectes que hi ha sota aquesta adreça.
+        webhook:
+          description_configured: El secret del webhook està configurat.
+          description_pending: No hi ha cap secret del webhook configurat. Les sol·licituds al webhook s'accepten sense verificació, cosa que pot permetre que tercers no autoritzats falsifiquin esdeveniments.
+          edit: Mostra la configuració del webhook
+          form_description: Creeu un webhook als vostres projectes o grups de GitLab amb l'URL i el token secret següents.
+          regenerate_secret: Regenera el secret
+          secret: Token secret
+          secret_caption: Copieu aquest valor al camp «Secret token» del webhook de GitLab.
+          title: Configuració del webhook
+          url: URL
+          url_caption: Substituïu %{placeholder} per una clau d'API de l'usuari del webhook.
+        webhook_user:
+          caption: Si s'estableix, es rebutgen les sol·licituds de webhook autenticades amb la clau d'API de qualsevol altre usuari.
+          description_any_user: Els webhooks es poden enviar amb la clau d'API de qualsevol usuari.
+          description_pending: Encara no s'ha triat cap usuari del webhook.
+          description_user: Els webhooks s'han d'enviar amb una clau d'API de %{name}.
+          edit: Edita l'usuari del webhook
+          form_description: L'usuari d'OpenProject la clau d'API del qual autentica les sol·licituds de webhook. Aquest usuari també publica comentaris automàtics als paquets de treball i necessita permís per veure'ls i comentar-los.
+          title: Usuari del webhook
+      table:
+        blank_description: Afegiu un proveïdor de repositoris per veure'n l'activitat als paquets de treball.
+        blank_title: Encara no hi ha cap proveïdor de repositoris configurat
+        provider_type: Proveïdor
+    branch_component:
+      copy_name: Copia el nom de la branca
+      create_merge_request: Crea una sol·licitud de fusió
+      updated_at: Actualitzada el %{date_time}.
+      updated_by: Actualitzada per última vegada per %{name}.
+    commit_component:
+      authored_at: Escrita el %{date_time}.
+      copy_sha: Copia l'SHA al porta-retalls
+      created_by: Creada per %{name}.
+      empty_message: "<empty commit message>"
+    git_snippets_dialog_component:
+      branch_name: Nom de la branca
+      commit_message: Missatge de la comissió
+      copy_branch_name: Copia el nom de la branca
+      copy_commit_message: Copia el missatge de la comissió
+      copy_create_branch_command: Copia l'ordre per crear una branca amb una comissió buida
+      create_branch_with_empty_commit: Crea una branca amb una comissió buida
+      title: Fragments ràpids de Git
+    gitlab:
+      issue_closed_referenced_comment: "**Incidència tancada:** [%{gitlab_user}](%{gitlab_user_url}) ha tancat la incidència %{issue_number} [%{issue_title}](%{issue_url}) de [%{repository}](%{repository_url}).\n"
+      issue_opened_referenced_comment: "**Incidència oberta:** [%{gitlab_user}](%{gitlab_user_url}) ha obert la incidència %{issue_number} [%{issue_title}](%{issue_url}) de [%{repository}](%{repository_url}).\n"
+      issue_reopened_referenced_comment: "**Incidència reoberta:** [%{gitlab_user}](%{gitlab_user_url}) ha reobert la incidència %{issue_number} [%{issue_title}](%{issue_url}) de [%{repository}](%{repository_url}).\n"
+      merge_request_closed_comment: "**MR tancada:** [%{gitlab_user}](%{gitlab_user_url}) ha tancat la sol·licitud de fusió %{mr_number} [%{mr_title}](%{mr_url}) de [%{repository}](%{repository_url}).\n"
+      merge_request_merged_comment: "**MR fusionada:** [%{gitlab_user}](%{gitlab_user_url}) ha fusionat la sol·licitud de fusió %{mr_number} [%{mr_title}](%{mr_url}) de [%{repository}](%{repository_url}).\n"
+      merge_request_opened_comment: "**MR oberta:** [%{gitlab_user}](%{gitlab_user_url}) ha obert la sol·licitud de fusió %{mr_number} [%{mr_title}](%{mr_url}) de [%{repository}](%{repository_url}).\n"
+      merge_request_reopened_comment: "**MR reoberta:** [%{gitlab_user}](%{gitlab_user_url}) ha reobert la sol·licitud de fusió %{mr_number} [%{mr_title}](%{mr_url}) de [%{repository}](%{repository_url}).\n"
+      note_commit_referenced_comment: "**Referenciat en una comissió:** [%{gitlab_user}](%{gitlab_user_url}) ha fet referència a aquest paquet de treball en una nota de la comissió [%{commit_id}](%{commit_url}) a [%{repository}](%{repository_url}): %{commit_note}\n"
+      note_issue_commented_comment: "**Comentat en una incidència:** [%{gitlab_user}](%{gitlab_user_url}) ha comentat aquest paquet de treball a la incidència %{issue_number} [%{issue_title}](%{issue_url}) a [%{repository}](%{repository_url}): %{issue_note}\n"
+      note_issue_referenced_comment: "**Referenciat en una incidència:** [%{gitlab_user}](%{gitlab_user_url}) ha fet referència a aquest paquet de treball a la incidència %{issue_number} [%{issue_title}](%{issue_url}) a [%{repository}](%{repository_url}): %{issue_note}\n"
+      note_mr_commented_comment: "**Comentat en una MR:** [%{gitlab_user}](%{gitlab_user_url}) ha comentat aquest paquet de treball a la sol·licitud de fusió %{mr_number} [%{mr_title}](%{mr_url}) a [%{repository}](%{repository_url}): %{mr_note}\n"
+      note_mr_referenced_comment: "**Referenciat en una MR:** [%{gitlab_user}](%{gitlab_user_url}) ha fet referència a aquest paquet de treball a la sol·licitud de fusió %{mr_number} [%{mr_title}](%{mr_url}) a [%{repository}](%{repository_url}): %{mr_note}\n"
+      note_snippet_referenced_comment: "**Referenciat en un fragment de codi:** [%{gitlab_user}](%{gitlab_user_url}) ha fet referència a aquest paquet de treball al fragment de codi %{snippet_number} [%{snippet_title}](%{snippet_url}) a [%{repository}](%{repository_url}): %{snippet_note}\n"
+      push_single_commit_comment_with_ref: "**Pujat a %{reference}:** [%{gitlab_user}](%{gitlab_user_url}) ha pujat [%{commit_number}](%{commit_url}) a [%{repository}](%{repository_url}) el %{commit_timestamp}: %{commit_note}\n"
+    issue_component:
+      states:
+        closed: Tancada
+        opened: Oberta
+      updated_at: Actualitzada el %{date_time}.
+      updated_by: Actualitzada per última vegada per %{name}.
+    merge_request_component:
+      pipeline_statuses:
+        canceled: Cancel·lada
+        canceling: S'està cancel·lant
+        created: Creats
+        failed: Error
+        manual: Manual
+        pending: Pendent
+        preparing: S'està preparant
+        running: En execució
+        scheduled: Programada
+        skipped: Omesa
+        success: Correcta
+        waiting_for_callback: S'està esperant la crida de retorn
+        waiting_for_resource: S'està esperant un recurs
+      states:
+        closed: Tancada
+        locked: Bloquejada
+        merged: Fusionada
+        opened: Oberta
+      updated_at: Actualitzada el %{date_time}.
+      updated_by: Actualitzada per última vegada per %{name}.
+    provider_types:
+      gitlab:
+        name: GitLab
+    work_package_tab_component:
+      blank_slates:
+        branches:
+          description_html: Enllaceu una branca posant-li un nom que comenci per %{code} o només per %{identifier}.
+          title: No hi ha branques
+        commits:
+          description_html: Enllaceu una comissió afegint el codi %{code} o l'URL %{url} al missatge de la comissió.
+          title: No hi ha comissions
+        issues:
+          description_html: Enllaceu una incidència afegint el codi %{code} al títol o a la descripció.
+          title: No hi ha incidències
+        merge_requests:
+          description_html: Enllaceu una sol·licitud de fusió afegint el codi %{code} al títol o a la descripció.
+          title: No hi ha sol·licituds de fusió
+      branches: Branques
+      commits: Comissions
+      description_html: Enllaceu un element existent de GitLab afegint el codi %{code} al títol o a la descripció.
+      git_snippets: Fragments de Git
+      issues: Incidències
+      merge_requests: Sol·licituds de fusió
+      snippets_button_label: Fragments de Git

@@ -12,6 +12,8 @@ ro:
       models:
         grids/grid:
           end_before_start: valoarea finală trebuie să fie mai mare decât valoarea inițială.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: se află în afara rețelei.
           overlaps: suprapunere.
     models:
@@ -33,9 +35,9 @@ ro:
         title: Membri
         view_all_members: Vizualizează toți participanții
         x_more:
-          one: şi încă un membru.
-          few: şi încă %{count} membrii.
-          other: şi încă %{count} membrii.
+          one: and %{count} more member.
+          few: and %{count} more members.
+          other: and %{count} more members.
       news:
         no_results: Nimic nou de raportat.
       not_available: Acest widget nu este disponibil.

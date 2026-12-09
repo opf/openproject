@@ -16,15 +16,66 @@
 #GNU General Public License for more details.
 #You should have received a copy of the GNU General Public License
 #along with this program; if not, write to the Free Software
-#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+#Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
 #See COPYRIGHT and LICENSE files for more details.
 #++
 ---
 ca:
   js:
-    burndown:
-      day: Day
-      points: Points
+    backlogs:
+      action_menu:
+        menu_label:
+          one: Accions del paquet de treball
+          other: Accions per als %{count} paquets de treball seleccionats
+      announcements:
+        batch_too_large: No es poden moure %{count} paquets de treball alhora. Seleccioneu-ne %{max} com a màxim.
+        fallback_item_label: Paquet de treball
+        fallback_list_name: una altra llista
+        menu_scope_changed: La selecció del menú ha canviat. Torneu a obrir el menú abans de moure paquets de treball.
+        move_failed_check_position: No s'ha pogut moure. Comproveu la posició actual del paquet de treball.
+        move_failed_check_positions_batch:
+          other: No s'han pogut moure. Comproveu les posicions actuals dels paquets de treball.
+        move_failed_rolled_back: No s'ha pogut moure. %{label} ha tornat a la posició anterior.
+        move_failed_rolled_back_batch:
+          other: No s'han pogut moure. %{count} paquets de treball han tornat a les posicions anteriors.
+        moved: "%{label} s'ha mogut a la posició %{position} de %{total}"
+        moved_batch:
+          other: "%{count} paquets de treball s'han mogut a les posicions %{first} a %{last} de %{total}"
+        moved_batch_to_list:
+          other: "%{count} paquets de treball s'han mogut a %{list}, posicions %{first} a %{last} de %{total}"
+        moved_to_list: "%{label} s'ha mogut a %{list}, posició %{position} de %{total}"
+      selection:
+        card_state: Seleccionats
+        cleared: S'ha esborrat la selecció.
+        not_selectable: La selecció no ha canviat. Aquest paquet de treball no participa en l'ordenació d'aquesta llista.
+        range_blocked: La selecció no ha canviat. Aquest interval conté un paquet de treball que no participa en l'ordenació d'aquesta llista.
+        range_restarted:
+          one: No s'ha pogut ampliar l'interval. %{count} paquet de treball seleccionat.
+          other: No s'ha pogut ampliar l'interval. %{count} paquets de treball seleccionats.
+        range_unavailable: La selecció no ha canviat. Amplieu aquesta llista per seleccionar aquest interval.
+        selected:
+          one: "%{count} paquet de treball seleccionat."
+          other: "%{count} paquets de treball seleccionats."
+    burndown_chart:
+      chart_day: 'Dia %{day}: %{values}'
+      chart_label: Gràfica de burndown
+      chart_summary: 'Dades del gràfic burndown: %{days}.'
+      chart_value: "%{label}: %{value}"
+    burnup_chart:
+      chart_day: 'Dia %{day}: %{values}'
+      chart_label: Gràfica de burnup
+      chart_summary: 'Dades del gràfic burnup: %{days}.'
+      chart_value: "%{label}: %{value}"
+    created_resolved_chart:
+      chart_label: Gràfic de creats i resolts
+      chart_summary: 'Dades del gràfic de creats i resolts: %{from} – %{to}. %{values}.'
+      chart_value: "%{label}: %{value}"
+      work_packages: Paquets de treball
+    sprint_charts:
+      non_working_day: Dia no laborable
+      y_axis_title:
+        story_points: Punts d'història
+        time: Temps estimat
     work_packages:
       properties:
         storyPoints: Punts d'història

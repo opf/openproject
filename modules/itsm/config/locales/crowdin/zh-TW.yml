@@ -1,0 +1,148 @@
+---
+zh-TW:
+  activerecord:
+    attributes:
+      itsm/email_message:
+        direction: Direction
+        from_address: From
+        journal: Journal
+        message_id: Message ID
+        status: Status
+        subject: Subject
+      itsm/email_thread:
+        recipients: Recipients
+        requester_email: Requester email
+        requester_name: Requester name
+        work_package: Work package
+      itsm/incoming_mailbox:
+        active: Active
+        aliases: Known email addresses
+        email: Email address
+        mail_server: IMAP server
+        password: Password
+        project: Project
+        username: Username
+      itsm/mail_server:
+        encryption: Encryption
+        host: Server name
+        incoming_mailboxes: Incoming mailboxes
+        name: Name
+        outgoing_mailboxes: Outgoing mailboxes
+        port: Port
+        protocol: Protocol
+      itsm/outgoing_mailbox:
+        mail_server: SMTP server
+        password: Password
+        project: Project
+        sender_email: Sender email
+        sender_name: Sender name
+        username: Username
+    errors:
+      models:
+        itsm/email_message:
+          delivery_failed: 無法寄出電子郵件。
+          delivery_rejected: SMTP 伺服器拒絕了此電子郵件。
+          not_delivered: 由於所有收件者都已被封鎖或已達郵件數量上限，電子郵件未寄出。
+          unexpected_error: 發生非預期的錯誤，無法寄出電子郵件。
+        itsm/email_thread:
+          address_not_allowed: 不允許使用此 SMTP 伺服器位址。
+          no_outgoing_mailbox: 此專案沒有寄件信箱。
+          too_many_confirmations: 最近寄給申請人的確認信過多。
+          unreachable: 無法連線至 SMTP 伺服器。
+        itsm/incoming_mailbox:
+          attributes:
+            base:
+              address_not_allowed: 郵件伺服器解析為被封鎖的位址。若伺服器在內部網路上執行，請透過 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 環境變數允許其 IP。
+              authentication_failed: 郵件伺服器拒絕登入：%{server_message}
+              fetch_in_progress: 正在檢查此信箱。
+              inactive: 此信箱已暫停。
+              processing_failed: The emails could not be processed. They stay in the mailbox and are tried again. Check the OpenProject worker logs for details.
+              server_error: 郵件伺服器傳回錯誤：%{server_message}
+              timeout: 郵件伺服器停止回應。
+              tls_failed: 無法與郵件伺服器建立安全連線。請檢查其憑證。
+              unreachable: 無法連線至郵件伺服器。
+              work_package_not_created: No work package could be created from an email, for example because of a required custom field without a default value. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
+    models:
+      itsm/email_message:
+        other: Email messages
+      itsm/email_thread:
+        other: Email threads
+      itsm/helpdesk_role:
+        other: 服務台角色
+      itsm/incoming_mailbox:
+        other: Incoming mailboxes
+      itsm/mail_server:
+        other: Mail servers
+      itsm/outgoing_mailbox:
+        other: Outgoing mailboxes
+  itsm:
+    admin:
+      description: 啟用透過 IMAP 伺服器以寄送電子郵件建立任務，並透過 SMTP 伺服器回覆這些郵件的功能。
+      enable_helpdesk: 在此實例中啟用服務台
+      helpdesk_not_enabled: 無法開啟服務台，因為無法建立其角色或使用者：%{reason}
+      helpdesk_set_by_environment: 服務台功能由環境變數設定，無法在此變更。
+      imap_server_configuration_component:
+        description: 設定 IMAP 伺服器，將收到的電子郵件轉換為任務。
+        edit: 編輯 IMAP 伺服器設定
+        title: IMAP 伺服器設定
+      mail_servers: 郵件伺服器
+      port: 連接埠
+      server_configuration_form:
+        encryption: 加密
+        imap:
+          instruction: '設定 IMAP 伺服器，將收到的電子郵件轉換為任務。請注意，OpenProject 沒有防止電子郵件偽造的機制，請確認所設定的郵件伺服器會執行 SPF、DKIM 與 DMARC 檢查，並隔離未通過檢查的郵件。
+
+            '
+          title: IMAP 伺服器設定
+        name: 伺服器名稱
+        port: 伺服器連接埠
+        smtp:
+          instruction: 設定 SMTP 伺服器，即可直接從任務活動中回覆電子郵件。
+          title: SMTP 伺服器設定
+      smtp_server_configuration_component:
+        description: 設定 SMTP 伺服器，即可直接從任務活動中回覆電子郵件。
+        edit: 編輯 SMTP 伺服器設定
+        title: SMTP 伺服器設定
+    helpdesk_mailer:
+      confirmation:
+        greeting: "%{name} 您好："
+        received: 我們已收到您的請求「%{subject}」，並記錄為 %{id}。
+        reply: 若要補充請求資訊，請直接回覆此電子郵件。
+    project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: '此信箱的電子郵件地址將用於設定寄出郵件的 `reply_to` 標頭。
+
+            '
+          incoming_email: 收件電子郵件
+          incoming_email_description: '設定 IMAP 信箱作為收件電子郵件。請注意，OpenProject 會將無法處理的郵件留在收件匣中，專案管理員須負責處理剩餘的郵件。
+
+            '
+        outgoing_mail_configuration_form_component:
+          outgoing_email: 寄件電子郵件
+          outgoing_email_description: 設定 SMTP 伺服器詳細資料作為寄件電子郵件。
+          sender_email_caption: '此信箱的電子郵件地址將作為寄出郵件的寄件地址顯示。
+
+            '
+      helpdesk_component:
+        helpdesk_disabled: '整個實例已停用服務台功能。請聯絡您的系統管理員。
+
+          '
+        mail_server_configuration_missing: 'IMAP 與 SMTP 郵件伺服器的設定不完整或遺漏。請聯絡您的系統管理員。
+
+          '
+        mailbox_configuration: 信箱設定
+      incoming_mail_configuration_component:
+        description: 設定接收電子郵件的 IMAP 信箱。
+        edit: 編輯收件設定
+        title: 收件電子郵件
+      outgoing_mail_configuration_component:
+        description: 設定寄送電子郵件的 SMTP 信箱。
+        edit: 編輯寄件設定
+        title: 寄件電子郵件
+  label_email_without_subject: "(no subject)"
+  label_helpdesk: Help desk
+  label_helpdesk_role: 服務台
+  label_helpdesk_user: 服務台
+  permission_manage_helpdesk: Manage help desk
+  project_module_helpdesk: Help desk

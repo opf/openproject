@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -223,6 +222,39 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
     end
   end
 
+  describe "datetime field (com.atlassian.jira.plugin.system.customfieldtypes:datetime)" do
+    # Jira value: ISO 8601 timestamp with milliseconds and offset "2024-06-15T14:30:45.123+0200".
+    let!(:jira_field) do
+      create(:jira_field, jira_import:,
+                          origin_id: "customfield_10262",
+                          payload: {
+                            "id" => "customfield_10262",
+                            "name" => "CF Datetime",
+                            "schema" => {
+                              "type" => "datetime",
+                              "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:datetime",
+                              "customId" => 10262
+                            }
+                          })
+    end
+    let!(:jira_issue) do
+      create(:jira_issue, jira_import:,
+                          origin_id: "10200",
+                          jira_project:,
+                          payload: issue_payload)
+    end
+
+    before { import_project }
+
+    it "creates a 'datetime' custom field" do
+      expect(WorkPackageCustomField.find_by!(name: "CF Datetime").field_format).to eq("datetime")
+    end
+
+    it "stores the date and time of day in UTC on the work package" do
+      expect(cf_value("CF Datetime")).to eq(Time.utc(2024, 6, 15, 12, 30, 45))
+    end
+  end
+
   describe "URL field (com.atlassian.jira.plugin.system.customfieldtypes:url)" do
     let!(:jira_field) do
       create(:jira_field, jira_import:,
@@ -409,9 +441,11 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
       expect(cf_value("CF Booleans")).to contain_exactly("Check 1")
     end
 
-    it "adds the list custom field to the work package type" do
+    it "adds the list custom field to the project's type variant" do
       type = Type.find_by!(name: "Task")
-      expect(type.default_variant.custom_fields.pluck(:name)).to include("CF Booleans")
+      type_variant = imported_wp.type_variant
+      expect(type_variant.custom_fields.pluck(:name)).to include("CF Booleans")
+      expect(type.default_variant.custom_fields.pluck(:name)).not_to include("CF Booleans")
     end
   end
 
@@ -615,9 +649,11 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
       expect(cf_value("CF Radio")).to eq("Option A")
     end
 
-    it "adds the list custom field to the work package type" do
+    it "adds the list custom field to the project's type variant" do
       type = Type.find_by!(name: "Task")
-      expect(type.default_variant.custom_fields.pluck(:name)).to include("CF Radio")
+      type_variant = imported_wp.type_variant
+      expect(type_variant.custom_fields.pluck(:name)).to include("CF Radio")
+      expect(type.default_variant.custom_fields.pluck(:name)).not_to include("CF Radio")
     end
   end
 
@@ -1009,10 +1045,9 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
 
       before { import_project }
 
-      it "activates the fallback custom field in the project and keeps the value" do
+      it "puts the fallback custom field on the project's type variant and keeps the value" do
         cf = WorkPackageCustomField.find_by!(name: "CF List")
-        expect(imported_wp.project.work_package_custom_fields).to include(cf)
-        expect(imported_wp.type.default_variant.custom_fields).to include(cf)
+        expect(imported_wp.type_variant.custom_fields).to include(cf)
         expect(cf_value("CF List")).to eq("Cat")
       end
     end
@@ -1051,6 +1086,44 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
     end
   end
 
+  describe "a field whose first value appears on a later issue of an already imported type" do
+    let!(:jira_field) do
+      create(:jira_field, jira_import:,
+                          origin_id: "customfield_10275",
+                          payload: {
+                            "id" => "customfield_10275",
+                            "name" => "CF Text",
+                            "schema" => {
+                              "type" => "string",
+                              "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:textarea",
+                              "customId" => 10275
+                            }
+                          })
+    end
+    let!(:jira_issue_without_value) do
+      create(:jira_issue, jira_import:,
+                          origin_id: "10199",
+                          jira_project:,
+                          payload: issue_payload.deep_dup.tap do |payload|
+                            payload["key"] = "DYX-3"
+                            payload["fields"]["summary"] = "Issue without the text value"
+                            payload["fields"].delete("customfield_10275")
+                          end)
+    end
+    let!(:jira_issue) do
+      create(:jira_issue, jira_import:,
+                          origin_id: "10200",
+                          jira_project:,
+                          payload: issue_payload)
+    end
+
+    before { import_project }
+
+    it "sets the field's value on the issue that introduced it" do
+      expect(cf_value("CF Text")).to include("**bold**")
+    end
+  end
+
   describe "all custom field types in a single import run", with_ee: [:custom_field_hierarchies] do
     # Registers all field types at once and verifies the correct number of
     # OP custom fields are created:
@@ -1068,6 +1141,9 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
         { id: "customfield_10261", name: "CF Date",
           schema: { "type" => "date",
                     "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:datepicker" } },
+        { id: "customfield_10262", name: "CF Datetime",
+          schema: { "type" => "datetime",
+                    "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:datetime" } },
         { id: "customfield_10257", name: "CF URL",
           schema: { "type" => "string",
                     "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:url" } },
@@ -1140,7 +1216,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
 
     it "creates the correct number of OpenProject custom fields" do
       expect { import_project }
-        .to change(WorkPackageCustomField, :count).by(13)
+        .to change(WorkPackageCustomField, :count).by(14)
     end
 
     context "on after the import" do
@@ -1152,6 +1228,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
           "CF Text" => "text",
           "CF Number" => "float",
           "CF Date" => "date",
+          "CF Datetime" => "datetime",
           "CF URL" => "link",
           "CF User" => "user",
           "CF Labels" => "list",
@@ -1171,6 +1248,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
           expect(cf_value("CF String")).to eq("my plain string value")
           expect(cf_value("CF Number").to_f).to eq(42.5)
           expect(cf_value("CF Date")).to eq(Date.parse("2024-06-15"))
+          expect(cf_value("CF Datetime")).to eq(Time.utc(2024, 6, 15, 12, 30, 45))
           expect(cf_value("CF URL")).to eq("https://example.com")
           expect(cf_value("CF Text")).to include("**bold**")
         end
@@ -1355,24 +1433,6 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
       end
     end
 
-    it "enables the custom field without reading the issues" do
-      Import::JiraFetchCustomFieldJob.new.tap do |job|
-        job.send(:prepare_jira_import_ivars, jira_import.id)
-        index = Import::JiraCustomField::IssueValueIndex.scan(jira_import)
-        Import::JiraCustomField::IssueValueIndex.serialize(index).each do |origin_id, issue_values|
-          Import::JiraField.where(jira_import:, origin_id:).update_all(issue_values:)
-        end
-      end
-      Import::JiraCreateCustomFieldsJob.perform_now(jira_import.id)
-      Import::JiraIssue.where(jira_import:).delete_all
-
-      import_both_projects
-
-      custom_field = WorkPackageCustomField.sole
-      expect(WorkPackage.count).to eq(0)
-      expect(op_project(jira_project).work_package_custom_fields).to include(custom_field)
-    end
-
     context "with a hierarchy field", with_ee: [:custom_field_hierarchies] do
       let!(:jira_field) do
         create(:jira_field, jira_import:,
@@ -1402,6 +1462,63 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
         expect(custom_field.hierarchy_root.children.pluck(:label)).to eq(["Critical"])
         expect(custom_field.hierarchy_root.children.sole.children.pluck(:label)).to eq(["Security"])
       end
+    end
+  end
+
+  describe "a custom field an earlier import run had to name with a counter" do
+    let!(:jira_field) do
+      create(:jira_field, jira_import:,
+                          origin_id: "customfield_10254",
+                          payload: {
+                            "id" => "customfield_10254",
+                            "name" => "CF Number",
+                            "schema" => {
+                              "type" => "number",
+                              "custom" => "com.atlassian.jira.plugin.system.customfieldtypes:float",
+                              "customId" => 10254
+                            }
+                          })
+    end
+    let!(:jira_issue) do
+      create(:jira_issue, jira_import:,
+                          origin_id: "10200",
+                          jira_project:,
+                          payload: issue_payload)
+    end
+
+    # An existing field of an incompatible format cannot be reused, so the first run has to fall
+    # back to the next free name.
+    let!(:incompatible_custom_field) { create(:integer_wp_custom_field, name: "CF Number") }
+
+    let(:second_jira_import) do
+      create(:jira_import, jira:, author:,
+                           projects: [{ "id" => jira_project_id, "key" => jira_project_key,
+                                        "name" => jira_project_name }])
+    end
+
+    def run_second_import
+      second_jira_project = create(:jira_project, jira_import: second_jira_import,
+                                                  origin_id: jira_project_id,
+                                                  payload: jira_project_payload)
+      create(:jira_field, jira_import: second_jira_import,
+                          origin_id: jira_field.origin_id,
+                          payload: jira_field.payload)
+      create(:jira_issue, jira_import: second_jira_import,
+                          origin_id: "10200",
+                          jira_project: second_jira_project,
+                          payload: issue_payload)
+      Import::JiraCreateCustomFieldsJob.perform_now(second_jira_import.id)
+    end
+
+    before { import_project }
+
+    it "names it with the next free counter" do
+      expect(WorkPackageCustomField.pluck(:name)).to contain_exactly("CF Number", "CF Number (2)")
+    end
+
+    it "reuses it on a later import run instead of allocating the next counter" do
+      expect { run_second_import }.not_to change(WorkPackageCustomField, :count)
+      expect(WorkPackageCustomField.pluck(:name)).to contain_exactly("CF Number", "CF Number (2)")
     end
   end
 end

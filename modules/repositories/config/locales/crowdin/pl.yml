@@ -1,0 +1,169 @@
+---
+pl:
+  activerecord:
+    attributes:
+      repositories/gitlab_provider:
+        gitlab_user: Użytkownik webhooka
+        url: Adres URL GitLab
+        webhook_secret: Klucz tajny obiektu webhook
+      repositories/provider:
+        created_at: Utworzono
+        name: Nazwa
+    errors:
+      models: {}
+    models:
+      repositories/gitlab_provider:
+        one: Dostawca GitLab
+        few: Dostawcy GitLab
+        many: Dostawcy GitLab
+        other: Dostawcy GitLab
+      repositories/provider:
+        one: Dostawca repozytoriów
+        few: Dostawcy repozytoriów
+        many: Dostawcy repozytoriów
+        other: Dostawcy repozytoriów
+  permission_show_repository_content: Pokaż zawartość repozytorium
+  project_module_repositories: Repozytoria
+  repositories:
+    admin:
+      buttons:
+        save_and_continue: Zapisz i kontynuuj
+      destroy_confirmation_dialog_component:
+        delete_result:
+          branches_and_commits: Wszystkie gałęzie i zmiany otrzymane od tego dostawcy oraz ich linki do pakietów roboczych.
+          issues: Wszystkie problemy otrzymane od tego dostawcy oraz ich linki do pakietów roboczych.
+          merge_requests: Wszystkie żądania scalenia i potoki otrzymane od tego dostawcy oraz ich linki do pakietów roboczych.
+        description_html: 'Dostawca repozytoriów %{provider} zostanie usunięty wraz z wszystkimi danymi otrzymanymi od niego przez OpenProject. Obejmuje to:'
+        heading: Czy trwale usunąć tego dostawcę repozytoriów?
+        title: Usuń dostawcę repozytoriów
+      gitlab_integration:
+        go_to_repositories: Przejdź do repozytoriów
+        moved_notice: GitLab konfiguruje się teraz jako dostawcę repozytoriów w nowej sekcji Repozytoria w panelu administracyjnym.
+      index_description: Połącz dostawców repozytoriów, aby wyświetlać problemy, żądania scalenia, gałęzie i zmiany w pakietach roboczych, do których się odnoszą.
+      label_add_new: Dodaj nowego dostawcę repozytoriów
+      label_new_provider: Nowy dostawca %{provider_type}
+      label_provider: Dostawca repozytoriów
+      menu: Repozytoria
+      open_provider: Otwórz
+      regenerate_webhook_secret_dialog_component:
+        confirm_button: Wygeneruj ponownie klucz tajny
+        description: Obecny klucz tajny webhooka natychmiast przestanie działać. Nowy klucz tajny trzeba wprowadzić we wszystkich webhookach tego dostawcy.
+        heading: Wygenerować ponownie klucz tajny webhooka?
+        title: Wygeneruj ponownie klucz tajny webhooka
+      sections:
+        general_information: Informacje ogólne
+        webhook: Webhook
+      steps:
+        general_information:
+          edit: Edytuj konfigurację dostawcy
+          name_caption: Nadaj dostawcy nazwę, aby można go było odróżnić od innych dostawców.
+          title: Konfiguracja dostawcy
+          url_caption: Adres Twojego wystąpienia GitLab wraz z prefiksem https://. Żądania webhooków są przyjmowane ze wszystkich projektów pod tym adresem.
+        webhook:
+          description_configured: Klucz tajny webhooka jest skonfigurowany.
+          description_pending: Nie skonfigurowano klucza tajnego webhooka. Żądania do webhooka są przyjmowane bez weryfikacji, co może umożliwić nieuprawnionym osobom fałszowanie zdarzeń.
+          edit: Pokaż konfigurację webhooka
+          form_description: Utwórz webhook w projektach lub grupach w GitLab, używając poniższego adresu URL i klucza tajnego.
+          regenerate_secret: Wygeneruj ponownie klucz tajny
+          secret: Tajny token
+          secret_caption: Skopiuj tę wartość do pola „Tajny token” w konfiguracji webhooka w GitLab.
+          title: Konfiguracja webhooka
+          url: ADRES URL
+          url_caption: Zastąp %{placeholder} kluczem interfejsu API użytkownika webhooka.
+        webhook_user:
+          caption: Po włączeniu tej opcji żądania webhooków uwierzytelnione za pomocą klucza interfejsu API każdego innego użytkownika są odrzucane.
+          description_any_user: Webhooki można wysyłać przy użyciu klucza interfejsu API dowolnego użytkownika.
+          description_pending: Nie wybrano jeszcze użytkownika webhooka.
+          description_user: Webhooki należy wysyłać przy użyciu klucza interfejsu API %{name}.
+          edit: Edytuj użytkownika webhooka
+          form_description: Użytkownik OpenProject, którego klucz interfejsu API służy do uwierzytelniania żądań webhooków. Użytkownik ten publikuje również zautomatyzowane komentarze do pakietów roboczych i wymaga uprawnień do ich przeglądania oraz komentowania.
+          title: Użytkownik webhooka
+      table:
+        blank_description: Dodaj dostawcę repozytoriów, aby wyświetlać jego aktywność w pakietach roboczych.
+        blank_title: Nie skonfigurowano jeszcze żadnych dostawców repozytoriów
+        provider_type: Dostawca
+    branch_component:
+      copy_name: Skopiuj nazwę gałęzi
+      create_merge_request: Utwórz żądanie scalenia
+      updated_at: Zaktualizowano %{date_time}.
+      updated_by: 'Ostatnia aktualizacja: %{name}.'
+    commit_component:
+      authored_at: Utworzono %{date_time}.
+      copy_sha: Skopiuj SHA do schowka
+      created_by: 'Autor: %{name}.'
+      empty_message: "<empty commit message>"
+    git_snippets_dialog_component:
+      branch_name: Nazwa gałęzi
+      commit_message: Wiadomość o zmianach
+      copy_branch_name: Skopiuj nazwę gałęzi
+      copy_commit_message: Skopiuj opis zmiany
+      copy_create_branch_command: Skopiuj polecenie, aby utworzyć gałąź z pustą zmianą
+      create_branch_with_empty_commit: Utwórz gałąź z pustą zmianą
+      title: Krótkie fragmenty kodu w Git
+    gitlab:
+      issue_closed_referenced_comment: "**Zamknięto problem:** problem %{issue_number} [%{issue_title}](%{issue_url}) dotyczący [%{repository}](%{repository_url}) został zamknięty przez [%{gitlab_user}](%{gitlab_user_url}).\n"
+      issue_opened_referenced_comment: "**Otwarto problem:** problem %{issue_number} [%{issue_title}](%{issue_url}) dotyczący [%{repository}](%{repository_url}) został otwarty przez [%{gitlab_user}](%{gitlab_user_url}).\n"
+      issue_reopened_referenced_comment: "**Ponownie otwarto problem:** problem %{issue_number} [%{issue_title}](%{issue_url}) dotyczący [%{repository}](%{repository_url}) został ponownie otwarty przez [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_closed_comment: "**Zamknięto MR:** żądanie scalenia %{mr_number} [%{mr_title}](%{mr_url}) dla [%{repository}](%{repository_url}) zostało zamknięte przez [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_merged_comment: "**Scalono MR:** żądanie scalenia %{mr_number} [%{mr_title}](%{mr_url}) dla [%{repository}](%{repository_url}) zostało scalone przez [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_opened_comment: "**Otwarto MR:** żądanie scalenia %{mr_number} [%{mr_title}](%{mr_url}) dla [%{repository}](%{repository_url}) zostało otwarte przez [%{gitlab_user}](%{gitlab_user_url}).\n"
+      merge_request_reopened_comment: "**Ponownie otwarto MR:** żądanie scalenia %{mr_number} [%{mr_title}](%{mr_url}) dla [%{repository}](%{repository_url}) zostało ponownie otwarte przez [%{gitlab_user}](%{gitlab_user_url}).\n"
+      note_commit_referenced_comment: "**Odniesienie w zatwierdzeniu:** [%{gitlab_user}](%{gitlab_user_url}) odniósł się do tego WP w uwadze do zatwierdzenia [%{commit_id}](%{commit_url}) na [%{repository}](%{repository_url}): %{commit_note}\n"
+      note_issue_commented_comment: "**Komentarz w problemie:** użytkownik [%{gitlab_user}](%{gitlab_user_url}) skomentował WP w problemie %{issue_number} [%{issue_title}](%{issue_url}) na [%{repository}](%{repository_url}): %{issue_note}\n"
+      note_issue_referenced_comment: "**Odniesienia w problemie:** użytkownik [%{gitlab_user}](%{gitlab_user_url}) odniósł się do tego WP w problemie %{issue_number} [%{issue_title}](%{issue_url}) na [%{repository}](%{repository_url}): %{issue_note}\n"
+      note_mr_commented_comment: "**Komentarz w MR:** użytkownik [%{gitlab_user}](%{gitlab_user_url}) skomentował WP w żądaniu scalenia %{mr_number} [%{mr_title}](%{mr_url}) na [%{repository}](%{repository_url}): %{mr_note}\n"
+      note_mr_referenced_comment: "**Odniesienie w MR:** użytkownik [%{gitlab_user}](%{gitlab_user_url}) odniósł się do tego WP w żądaniu scalenia %{mr_number} [%{mr_title}](%{mr_url}) na [%{repository}](%{repository_url}): %{mr_note}\n"
+      note_snippet_referenced_comment: "**Wzmianka we fragmencie kodu:** [%{gitlab_user}](%{gitlab_user_url}) wspomina o tym pakiecie roboczym we fragmencie kodu nr %{snippet_number} [%{snippet_title}](%{snippet_url}) w repozytorium [%{repository}](%{repository_url}): %{snippet_note}\n"
+      push_single_commit_comment_with_ref: "**Wypchnięto w %{reference}:** użytkownik [%{gitlab_user}](%{gitlab_user_url}) wypchnął [%{commit_number}](%{commit_url}) do [%{repository}](%{repository_url}) o %{commit_timestamp}: %{commit_note}\n"
+    issue_component:
+      states:
+        closed: Zakończone
+        opened: Otwórz
+      updated_at: Zaktualizowano %{date_time}.
+      updated_by: 'Ostatnia aktualizacja: %{name}.'
+    merge_request_component:
+      pipeline_statuses:
+        canceled: Anulowano
+        canceling: Anulowanie
+        created: Utworzono
+        failed: Niepowodzenie
+        manual: Ręczny
+        pending: Oczekiwanie
+        preparing: Przygotowywanie
+        running: Aktywny
+        scheduled: Zaplanowano
+        skipped: Pominięto
+        success: Sukces
+        waiting_for_callback: Oczekiwanie na wywołanie zwrotne
+        waiting_for_resource: Oczekiwanie na zasób
+      states:
+        closed: Zakończone
+        locked: Zablokowani
+        merged: Scalono
+        opened: Otwórz
+      updated_at: Zaktualizowano %{date_time}.
+      updated_by: 'Ostatnia aktualizacja: %{name}.'
+    provider_types:
+      gitlab:
+        name: GitLab
+    work_package_tab_component:
+      blank_slates:
+        branches:
+          description_html: Aby powiązać gałąź, nadaj jej nazwę zaczynającą się od %{code} lub samego %{identifier}.
+          title: Brak gałęzi
+        commits:
+          description_html: Aby powiązać zmianę, dodaj kod %{code} lub adres URL %{url} do opisu zmiany.
+          title: Brak zmian
+        issues:
+          description_html: Aby powiązać problem, dodaj kod %{code} do jego tytułu lub opisu.
+          title: Brak problemów
+        merge_requests:
+          description_html: Aby powiązać żądanie scalenia, dodaj kod %{code} do jego tytułu lub opisu.
+          title: Brak żądań scalenia
+      branches: Gałęzie
+      commits: Zmiany
+      description_html: Aby powiązać istniejący element GitLab, dodaj kod %{code} do jego tytułu lub opisu.
+      git_snippets: Fragmenty git
+      issues: Problemy
+      merge_requests: Żądania scalania
+      snippets_button_label: Fragmenty git

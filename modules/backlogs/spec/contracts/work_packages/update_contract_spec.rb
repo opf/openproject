@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -95,7 +94,7 @@ RSpec.describe WorkPackages::UpdateContract do
       end
 
       context "when sprint is not assignable but the assignment did not change" do
-        let(:completed_sprint) { build_stubbed(:sprint, status: :completed) }
+        let(:completed_sprint) { build_stubbed(:sprint, :completed) }
         let(:work_package_sprint) { completed_sprint }
         let(:assignable_sprints) { [] }
 

@@ -22,8 +22,7 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program; if not, write to the Free Software
-# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
@@ -46,6 +45,7 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     set_attachments_attributes(attributes)
     claim_attachments_referenced_in_description(attributes)
     set_versions_attributes(attributes)
+    set_labels_attributes(attributes)
     set_static_attributes(attributes)
 
     model.change_by_system do
@@ -84,6 +84,15 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     model.observed_in_version_ids_replacements = Array(observed_in_ids).map(&:to_i) if observed_in_ids
   end
 
+  def set_labels_attributes(attributes)
+    label_ids = attributes.delete(:label_ids)
+    label_names = attributes.delete(:label_names)
+
+    model.label_id_replacements = label_ids if label_ids
+
+    model.label_name_replacements = label_names if label_names
+  end
+
   def set_static_attributes(attributes)
     assignable_attributes = attributes.select do |key, _|
       !CustomField.custom_field_attribute?(key) && work_package.respond_to?("#{key}=")
@@ -108,6 +117,7 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     reassign_invalid_status_if_type_changed
     set_templated_description
     set_cause_for_readonly_attributes
+    set_cause_for_status_change_by_type
   end
 
   def derivable_date_attribute
@@ -170,7 +180,7 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     work_package.values_at(*fields).one?(&:present?)
   end
 
-  # rubocop:disable Metrics/AbcSize
+  # rubocop:disable-next Metrics/AbcSize
   def update_derivable_date_attribute
     case derivable_date_attribute
     when :duration
@@ -190,7 +200,6 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
       work_package.start_date = days.start_date(work_package.due_date, work_package.duration)
     end
   end
-  # rubocop:enable Metrics/AbcSize
 
   def invalid_duration?
     return false if work_package.duration.nil?
@@ -258,7 +267,7 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
     TypeVariant
       .pluck(:default_work_package_description)
       .compact
-      .map(&method(:normalize_whitespace))
+      .map { |desc| normalize_whitespace(desc) }
       .include?(normalize_whitespace(work_package.description))
   end
 
@@ -271,7 +280,22 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
       CustomField.custom_field_attribute?(key) && work_package.respond_to?(key)
     end
 
-    work_package.attributes = assignable_attributes
+    work_package.attributes = assignable_attributes.to_h do |key, value|
+      [key, retain_undisclosed_custom_values(key, value)]
+    end
+  end
+
+  # Values of a multi value custom field coming from the API carry the undisclosed URN in place
+  # of the stored values that are no longer available in the project.
+  def retain_undisclosed_custom_values(key, values)
+    return values unless Array(values).include?(API::V3::URN_UNDISCLOSED)
+
+    custom_field = work_package.all_available_custom_fields.find { it.attribute_name == key.to_s }
+    undisclosed_values = Array(work_package.custom_value_for(custom_field))
+                           .reject(&:available_in_project?)
+                           .map(&:value)
+
+    values - [API::V3::URN_UNDISCLOSED] + undisclosed_values
   end
 
   def custom_field_context_changed?
@@ -441,12 +465,12 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
   end
 
   def reassign_invalid_status_if_type_changed
-    # Checks that the issue can not be moved to a type with the status unchanged
-    # and the target type does not have this status
     return unless work_package.type_id_changed?
     return unless work_package.type_variant
+    return if work_package.status.is_a?(Status::InexistentStatus)
 
-    reassign_status work_package.type_variant.statuses(include_default: true)
+    new_status = work_package.type_variant.status_after_change_from(work_package.status)
+    work_package.status = new_status if new_status.present?
   end
 
   def new_start_date
@@ -526,8 +550,14 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
   def set_cause_for_readonly_attributes
     return unless work_package.changes.keys.intersect?(%w(created_at updated_at author))
 
-    work_package.journal_cause = {
-      "type" => "default_attribute_written"
-    }
+    work_package.journal_cause = Journal::CausedByDefaultAttributeWritten.new
+  end
+
+  def set_cause_for_status_change_by_type
+    return if work_package.new_record? || work_package.journal_cause.present?
+    return unless work_package.type_id_changed? && work_package.status_id_changed?
+
+    work_package.journal_cause = Journal::CausedByTypeChange.new(old_type_id: work_package.type_id_was,
+                                                                 new_type_id: work_package.type_id)
   end
 end

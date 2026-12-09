@@ -12,6 +12,8 @@ de:
       models:
         grids/grid:
           end_before_start: der Endwert muss größer sein als der Startwert.
+          invalid_query: reference a query that does not belong to you and the project.
+          query_unchangeable: cannot have their query replaced once it is set.
           outside: ist außerhalb des Rasters.
           overlaps: überlappen.
     models:
@@ -31,7 +33,7 @@ de:
         title: Mitglieder
         view_all_members: Alle Mitglieder anzeigen
         x_more:
-          one: und ein weiteres Mitglied.
+          one: und %{count} weiteres Mitglied.
           other: und %{count} weitere Mitglieder.
       news:
         no_results: Nichts Neues zu berichten.
