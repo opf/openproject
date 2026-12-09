@@ -53,11 +53,11 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
   end
 
   def item_selector(item)
-    "[data-sortable-lists--item-type-value='meeting_agenda_item'][data-sortable-lists--item-id-value='#{item.id}']"
+    "#meeting-agenda-item-#{item.id}"
   end
 
   def section_selector(section)
-    "[data-sortable-lists--item-type-value='meeting_section'][data-sortable-lists--item-id-value='#{section.id}']"
+    "#meeting-sections-show-component-#{section.id}"
   end
 
   def drag_handle(element)
@@ -96,7 +96,7 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
   end
 
   def expect_items_in_order(section, *items)
-    within("#meeting-sections-show-component-#{section.id}") do
+    within(section_selector(section)) do
       expect(page).to have_css(items.map { |item| "li.Box-row#{item_selector(item)}" }.join(" + "))
     end
   end
@@ -239,7 +239,9 @@ RSpec.describe "Meeting drag and drop", :js, :selenium do
     drag_item(second_item, before: first_item)
 
     expect(page).to have_text("This agenda item is not editable anymore.")
-    expect(page).to have_no_css(item_selector(first_item))
+    within(item_selector(first_item)) do
+      expect(page).to have_no_test_selector("op-meeting-agenda-item-drag-handle")
+    end
     expect_main_add_button(disabled: true)
     within("#meetings-side-panel-state-component") do
       expect(page).to have_link("Reopen meeting")
