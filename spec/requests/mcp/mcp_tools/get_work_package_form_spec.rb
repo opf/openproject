@@ -282,6 +282,7 @@ RSpec.describe McpTools::GetWorkPackageForm do
       mcp_request
 
       expect(result_item.fetch("error")).to eq("The given project could not be found.")
+      expect(parsed_results.fetch("isError")).to be(true)
     end
   end
 
