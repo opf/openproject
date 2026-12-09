@@ -97,6 +97,8 @@ module WorkPackages
           @delivery = WorkPackages::CommentChannels.delivery(journal)
         end
 
+        def delivery_icon_id = "op-journal-#{journal.id}-delivery"
+
         def delivery_icon_color
           case delivery.state
           in :failed then :danger

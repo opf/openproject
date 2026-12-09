@@ -28,5 +28,9 @@
 #++
 
 module WorkPackages
-  CommentDelivery = Data.define(:state, :label, :icon)
+  CommentDelivery = Data.define(:state, :label, :icon, :reason) do
+    def initialize(state:, label:, icon:, reason: nil) = super
+
+    def description = [label, reason].compact.join(". ")
+  end
 end

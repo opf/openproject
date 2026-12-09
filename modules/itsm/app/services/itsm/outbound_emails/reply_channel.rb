@@ -53,10 +53,12 @@ module ITSM
       def delivery(journal)
         return unless ITSM.helpdesk_available?
 
-        case reply_statuses(journal.journable_id)[journal.id]
-        in "queued" then delivery_in(:pending, :clock)
+        status, error_message = reply_statuses(journal.journable_id)[journal.id]
+
+        case status
+        in "queued" then delivery_in(:pending, :clock, retrying_reason(error_message))
         in "sent" then delivery_in(:delivered, icon)
-        in "failed" then delivery_in(:failed, :alert)
+        in "failed" then delivery_in(:failed, :alert, ReplyFailure.reason(error_message))
         in nil then nil
         end
       end
@@ -69,13 +71,17 @@ module ITSM
 
       private
 
-      def delivery_in(state, icon)
-        WorkPackages::CommentDelivery.new(state:, icon:, label: I18n.t("itsm.reply_channel.delivery.#{state}"))
+      def delivery_in(state, icon, reason = nil)
+        WorkPackages::CommentDelivery.new(state:, icon:, reason:, label: I18n.t("itsm.reply_channel.delivery.#{state}"))
+      end
+
+      def retrying_reason(error_message)
+        I18n.t("itsm.reply_channel.delivery.reasons.retrying") if error_message.present?
       end
 
       def reply_statuses(work_package_id)
         RequestStore.fetch(:"itsm_reply_statuses_#{work_package_id}") do
-          replies(work_package_id).pluck(:journal_id, :status).to_h
+          replies(work_package_id).pluck(:journal_id, :status, :error_message).to_h { |id, *rest| [id, rest] }
         end
       end
 

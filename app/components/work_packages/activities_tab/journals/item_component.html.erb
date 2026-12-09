@@ -96,10 +96,18 @@
                         Primer::Beta::Octicon.new(
                           delivery.icon,
                           size: :small,
-                          aria: { label: delivery.label },
-                          title: delivery.label,
+                          id: delivery_icon_id,
+                          aria: { label: delivery.description },
                           data: { test_selector: "op-journal-delivered-icon" },
                           color: delivery_icon_color
+                        )
+                      ) +
+                      render(
+                        Primer::Alpha::Tooltip.new(
+                          for_id: delivery_icon_id,
+                          type: :label,
+                          text: delivery.description,
+                          direction: :s
                         )
                       )
                     end

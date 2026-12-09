@@ -153,15 +153,19 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
 
         expect(page).to have_test_selector("op-journal-delivered-icon")
         expect(page).to have_css("[aria-label='Sent by letter']")
+        expect(page).to have_css("tool-tip[for='op-journal-#{journal.id}-delivery']", text: "Sent by letter", visible: :all)
       end
 
       context "when the comment could not be delivered" do
-        let(:delivery) { WorkPackages::CommentDelivery.new(state: :failed, label: "Letter lost", icon: :alert) }
+        let(:delivery) do
+          WorkPackages::CommentDelivery.new(state: :failed, label: "Letter lost", icon: :alert, reason: "No such street.")
+        end
 
-        it "shows the failure on the icon" do
+        it "shows the failure and its reason on the icon" do
           rendered_component
 
-          expect(page).to have_css("[aria-label='Letter lost'].color-fg-danger")
+          expect(page).to have_css("[aria-label='Letter lost. No such street.'].color-fg-danger")
+          expect(page).to have_css("tool-tip", text: "Letter lost. No such street.", visible: :all)
         end
       end
     end

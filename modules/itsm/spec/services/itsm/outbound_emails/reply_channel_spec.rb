@@ -112,20 +112,45 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     end
 
     context "with an email for the comment that was not sent yet" do
-      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued") }
+      let(:error_message) { nil }
+
+      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", error_message:) }
 
       it "is pending" do
-        expect(delivery).to have_attributes(state: :pending, label: "Sending to the recipients by email", icon: :clock)
+        expect(delivery).to have_attributes(state: :pending,
+                                            label: "Sending to the recipients by email",
+                                            icon: :clock,
+                                            reason: nil)
+      end
+
+      context "when the last attempt failed" do
+        let(:error_message) { "unreachable" }
+
+        it "is pending and says it's trying again" do
+          expect(delivery).to have_attributes(state: :pending,
+                                              reason: "The mail server can't be reached or is busy. Trying again.")
+        end
       end
     end
 
     context "with an email for the comment that could not be sent" do
-      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "failed") }
+      let(:error_message) { "not_available" }
 
-      it "is failed" do
+      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "failed", error_message:) }
+
+      it "is failed with the reason" do
         expect(delivery).to have_attributes(state: :failed,
                                             label: "Could not be sent to the recipients by email",
-                                            icon: :alert)
+                                            icon: :alert,
+                                            reason: "Replying is no longer possible for this work package.")
+      end
+
+      context "when the mail server rejected a recipient" do
+        let(:error_message) { "550 5.1.1 <colleague@customer.example>: Recipient address rejected" }
+
+        it "names the rejected address" do
+          expect(delivery.reason).to eq("The mail server rejected colleague@customer.example.")
+        end
       end
     end
 
