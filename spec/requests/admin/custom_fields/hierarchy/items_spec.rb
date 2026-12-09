@@ -1000,4 +1000,37 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
 
     it_behaves_like "managing hierarchy items"
   end
+
+  context "for a version custom field", with_ee: %i[custom_field_hierarchies] do
+    let(:items_path) { "/admin/settings/version_custom_fields/#{custom_field.id}/items" }
+    let(:custom_field) { create(:version_custom_field, :hierarchy) }
+
+    it_behaves_like "managing hierarchy items"
+  end
+
+  context "for a group custom field", with_ee: %i[custom_field_hierarchies] do
+    let(:items_path) { "/admin/settings/group_custom_fields/#{custom_field.id}/items" }
+    let(:custom_field) { create(:group_custom_field, :hierarchy) }
+
+    it_behaves_like "managing hierarchy items"
+  end
+
+  context "for a time entry custom field", with_ee: %i[custom_field_hierarchies] do
+    let(:items_path) { "/admin/settings/time_entry_custom_fields/#{custom_field.id}/items" }
+    let(:custom_field) { create(:time_entry_custom_field, :hierarchy) }
+
+    it_behaves_like "managing hierarchy items"
+  end
+
+  context "for a custom field of another type than the one in the path" do
+    let(:custom_field) { create(:user_custom_field, :hierarchy) }
+
+    before { login_as admin }
+
+    it "responds with not found" do
+      get "/admin/settings/work_package_custom_fields/#{custom_field.id}/items"
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
 end

@@ -81,8 +81,8 @@ See COPYRIGHT and LICENSE files for more details.
                                       "data-hierarchy-item-id": item.id,
                                       "data-sort-order": item.sort_order,
                                       "data-frame-id": Admin::CustomFields::Hierarchy::ItemsComponent.wrapper_key,
-                                      "data-move-url": move_custom_field_item_url(root.custom_field_id, item),
-                                      "data-index-url": custom_field_item_url(root.custom_field_id, item.parent)
+                                      "data-move-url": move_custom_field_item_path(root.custom_field, item),
+                                      "data-index-url": custom_field_item_path(root.custom_field, item.parent)
                                     }
                                   else
                                     {}
