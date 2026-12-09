@@ -117,7 +117,6 @@ lv:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Pievienot
-    button_add_watcher: Pievienot sekotāju
     button_advanced_filter: Advanced filter
     button_back: Atpakaļ
     button_back_to_list_view: Back to list view
@@ -960,11 +959,6 @@ lv:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: Pievienot sekotājus
-      label_discard: Atmest atlasi
-      label_error_loading: Radās kļūda, ielādējot vērotājus
-      label_loading: ielādē vērotājus...
-      label_search_watchers: Meklēt vērotājus
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: Inline kods

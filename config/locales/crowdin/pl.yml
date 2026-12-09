@@ -1899,7 +1899,6 @@ pl:
       connection_check:
         authorization:
           administrator: Administrator Jira
-          credentials_accepted: Zaakceptowano poświadczenia
           header: Autoryzacja
         configuration:
           credentials_present: Poświadczenia
@@ -1919,9 +1918,12 @@ pl:
           basic_auth_password_missing: Nie wprowadzono hasła do uwierzytelniania podstawowego.
           basic_auth_required: Jira Migrator wymaga uwierzytelniania podstawowego dla Jira %{version}. Wybierz uwierzytelnianie podstawowe i wprowadź nazwę użytkownika oraz hasło administratora Jira.
           basic_auth_username_missing: Nie wprowadzono nazwy użytkownika do uwierzytelniania podstawowego.
-          credentials_rejected: Jira odrzuciła poświadczenia. Sprawdź, czy są poprawne i czy nie wygasły.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: Serwer pod tym adresem URL nie zwrócił odpowiedzi w formacie JSON. Sprawdź adres URL.
           invalid_url: Wprowadź poprawny adres URL zaczynający się od przedrostka http:// lub https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: Konto Jira powiązane z tymi poświadczeniami nie ma uprawnień administracyjnych. Użyj poświadczeń konta administratora Jira.
           not_found: Serwer pod tym adresem URL nie ma interfejsu API Jira. Sprawdź adres URL.
           not_jira: Serwer pod tym adresem URL nie odpowiedział jak Jira. Sprawdź adres URL.
@@ -1929,6 +1931,7 @@ pl:
           ssl_error: Nie udało się nawiązać bezpiecznego połączenia z Jira. Sprawdź, czy certyfikat Jira jest ważny i czy OpenProject mu ufa.
           ssrf_blocked: Nazwa hosta Jira wskazuje na prywatny adres IP, blokowany przez OpenProject. Jeśli Jira działa w sieci wewnętrznej, dodaj adres IP jej serwera do zmiennej środowiskowej OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST i uruchom ponownie OpenProject.
           timeout: Jira nie odpowiedziała na czas. Sprawdź, czy adres URL jest poprawny i czy OpenProject może połączyć się z serwerem Jira.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira zwróciła odpowiedź, której OpenProject się nie spodziewał. Sprawdź, czy adres URL wskazuje na Jira.
           unknown_version: OpenProject nie zdołał ustalić wersji Jira. Import może nie działać zgodnie z oczekiwaniami. Kontynuuj na własne ryzyko.
           unreachable: Nie udało się połączyć z Jira. Sprawdź, czy adres URL jest poprawny i czy OpenProject może połączyć się z serwerem Jira.
@@ -1938,6 +1941,7 @@ pl:
         not_checked: Jeszcze nie sprawdzono.
         server:
           auth_method_supported: Metoda uwierzytelniania
+          credentials_accepted: Credentials accepted
           header: Serwer Jira
           reachable: Serwer osiągalny
           responds_as_jira: Odpowiada jako Jira
@@ -7440,7 +7444,10 @@ pl:
         label_built_in_attribute_actions: Wbudowane działania atrybutów
       custom_field_row_component:
         label_user_custom_field_actions: Działania atrybutów użytkownika
-      label_move_to_section: Przenieś do %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Dodaj atrybut użytkownika
         label_edit_section: Edytuj tytuł
@@ -8532,6 +8539,13 @@ pl:
       note_placeholder: Dlaczego ustawiasz to przypomnienie?
       success_deletion_message: Przypomnienie zostało usunięte.
       success_update_message: Przypomnienie zostało zaktualizowane.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Dodaj relacje do innych pakietów roboczych, aby utworzyć powiązanie między nimi.

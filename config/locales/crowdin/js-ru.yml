@@ -117,7 +117,6 @@ ru:
       toggle_title: Базовый уровень
     breadcrumb: Навигационная цепочка
     button_add: Добавить
-    button_add_watcher: Добавить наблюдателя
     button_advanced_filter: Расширенный фильтр
     button_back: Назад
     button_back_to_list_view: Вернуться к просмотру списка
@@ -971,11 +970,6 @@ ru:
       list: Таблица
       timeline: Гант
     watchers:
-      label_add: Добавить наблюдателей
-      label_discard: Отменить выбор
-      label_error_loading: При загрузке наблюдателей произошла ошибка
-      label_loading: Загрузка наблюдателей...
-      label_search_watchers: Поиск наблюдателей
       typeahead_placeholder: Поиск возможных наблюдателей
     wiki_formatting:
       code: Встроенный код

@@ -117,7 +117,6 @@ th:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: เพิ่ม
-    button_add_watcher: เพิ่มผู้ดูข้อมูล
     button_advanced_filter: ตัวกรองขั้นสูง
     button_back: ย้อนกลับ
     button_back_to_list_view: กลับไปยังรายการก่อนหน้า
@@ -942,11 +941,6 @@ th:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: เพิ่มผู้เฝ้าดู
-      label_discard: Discard selection
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: loading watchers...
-      label_search_watchers: Search watchers
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: Inline Code

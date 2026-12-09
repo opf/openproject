@@ -1903,7 +1903,6 @@ uk:
       connection_check:
         authorization:
           administrator: Адміністратор Jira
-          credentials_accepted: Облікові дані прийнято
           header: Авторизація
         configuration:
           credentials_present: Облікові дані
@@ -1923,9 +1922,12 @@ uk:
           basic_auth_password_missing: Не введено пароль для базової автентифікації.
           basic_auth_required: Для підключення до Jira %{version} засіб міграції використовує базову автентифікацію. Виберіть цей метод і введіть ім’я користувача й пароль адміністратора Jira.
           basic_auth_username_missing: Не введено ім’я користувача для базової автентифікації.
-          credentials_rejected: Jira відхилила облікові дані. Перевірте, чи вони правильні та чи не закінчився строк їхньої дії.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: Сервер за цим URL не повернув відповідь у форматі JSON. Перевірте URL.
           invalid_url: Введіть дійсний URL, який починається з http:// або https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: Ці облікові дані належать користувачеві без прав адміністратора Jira. Використайте облікові дані адміністратора Jira.
           not_found: На сервері за цим URL немає API Jira. Перевірте URL.
           not_jira: Відповідь сервера за цим URL не схожа на відповідь Jira. Перевірте URL.
@@ -1933,6 +1935,7 @@ uk:
           ssl_error: Не вдалося встановити захищене з’єднання з Jira. Переконайтеся, що сертифікат Jira дійсний і що OpenProject йому довіряє.
           ssrf_blocked: Ім’я хоста Jira відповідає приватній IP-адресі, яку OpenProject блокує. Якщо Jira працює у внутрішній мережі, додайте її IP-адресу до змінної середовища OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST і перезапустіть OpenProject.
           timeout: Jira не відповіла вчасно. Перевірте URL і переконайтеся, що сервер Jira доступний з OpenProject.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: OpenProject отримав неочікувану відповідь від Jira. Переконайтеся, що URL веде до Jira.
           unknown_version: OpenProject не вдалося визначити версію Jira. Імпорт може працювати не так, як очікується. Продовжуйте на власний ризик.
           unreachable: Не вдалося з’єднатися з Jira. Перевірте URL і переконайтеся, що сервер Jira доступний з OpenProject.
@@ -1942,6 +1945,7 @@ uk:
         not_checked: Ще не перевірено.
         server:
           auth_method_supported: Метод автентифікації
+          credentials_accepted: Credentials accepted
           header: Сервер Jira
           reachable: Сервер доступний
           responds_as_jira: Сервер відповідає як Jira
@@ -7455,7 +7459,10 @@ uk:
         label_built_in_attribute_actions: Дії з вбудованими атрибутами
       custom_field_row_component:
         label_user_custom_field_actions: Дії з атрибутами користувача
-      label_move_to_section: Перемістити до розділу «%{name}»
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Додати атрибут користувача
         label_edit_section: Редагувати назву
@@ -8545,6 +8552,13 @@ uk:
       note_placeholder: Навіщо ви встановлюєте це нагадування?
       success_deletion_message: Нагадування видалено.
       success_update_message: Нагадування оновлено.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Додавайте зв’язки з іншими пакетами робіт.

@@ -1679,7 +1679,6 @@ de:
       connection_check:
         authorization:
           administrator: Jira-Administrator
-          credentials_accepted: Zugangsdaten akzeptiert
           header: Authentifizierung
         configuration:
           credentials_present: Zugangsdaten
@@ -1699,9 +1698,12 @@ de:
           basic_auth_password_missing: Bei der Basisauthentifizierung wurde kein Passwort eingegeben.
           basic_auth_required: Der Jira Migrator benötigt eine Basic-Authentifizierung für Jira %{version}. Wählen Sie „Basic-Authentifizierung“ aus und geben Sie den Benutzernamen und das Passwort eines Jira-Administrators ein.
           basic_auth_username_missing: Für die Basic-Authentifizierung wurde kein Benutzername eingegeben.
-          credentials_rejected: Jira hat die Anmeldedaten abgelehnt. Bitte überprüfen Sie, ob diese korrekt sind und nicht abgelaufen sind.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: Der Server unter dieser URL hat keine Antwort im JSON-Format zurückgegeben. Bitte überprüfen Sie die URL.
           invalid_url: Geben Sie eine gültige URL ein, die mit http:// oder https:// beginnt.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: Der Jira-Benutzer, zu dem diese Anmeldedaten gehören, ist kein Jira-Administrator. Verwenden Sie die Anmeldedaten eines Jira-Administrators.
           not_found: Der Server unter dieser URL verfügt über keine Jira-API. Bitte überprüfen Sie die URL.
           not_jira: Der Server unter dieser URL hat nicht wie als Jira geantwortet. Bitte überprüfen Sie die URL.
@@ -1709,6 +1711,7 @@ de:
           ssl_error: Die sichere Verbindung zu Jira ist fehlgeschlagen. Bitte überprüfen Sie, ob das Jira-Zertifikat gültig ist und von OpenProject als vertrauenswürdig eingestuft wird.
           ssrf_blocked: Der Jira-Host wird auf eine private IP-Adresse aufgelöst, die von OpenProject blockiert wird. Falls Jira in einem internen Netzwerk ausgeführt wird, fügen Sie dessen IP-Adresse der Umgebungsvariablen „OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST“ hinzu und starten Sie OpenProject neu.
           timeout: Jira hat nicht rechtzeitig geantwortet. Überprüfen Sie die URL und stellen Sie sicher, dass OpenProject den Jira-Server erreichen kann.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira hat auf eine Weise geantwortet, mit der OpenProject nicht gerechnet hatte. Bitte überprüfen Sie, ob die URL auf Jira verweist.
           unknown_version: OpenProject konnte die Jira-Version nicht ermitteln. Der Import funktioniert möglicherweise nicht wie erwartet. Fahren Sie auf eigene Gefahr fort.
           unreachable: Jira konnte nicht erreicht werden. Überprüfen Sie die URL und stellen Sie sicher, dass OpenProject den Jira-Server erreichen kann.
@@ -1718,6 +1721,7 @@ de:
         not_checked: Noch nicht überprüft.
         server:
           auth_method_supported: Authentifizierungsmethode
+          credentials_accepted: Credentials accepted
           header: Jira-Server
           reachable: Server erreichbar
           responds_as_jira: Antwortet als Jira
@@ -7067,7 +7071,10 @@ de:
         label_built_in_attribute_actions: Vordefinierte Attribut-Aktionen
       custom_field_row_component:
         label_user_custom_field_actions: Aktionen für Benutzerattribute
-      label_move_to_section: Zu %{name} verschieben
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Benutzerattribut hinzufügen
         label_edit_section: Titel bearbeiten
@@ -7507,7 +7514,7 @@ de:
           heading: Neue Variante erstellen
           inherit_description: Die Variante übernimmt standardmäßig die Einstellungen des übergeordneten Typs. Alle Änderungen am übergeordneten Typ werden somit automatisch in der Variante übernommen.
           inherit_title: Verwenden Sie dieselben Einstellungen wie für den Typ
-          lead_html: Sie sind dabei, eine neue Variante von <b>%{type_name}</b> in Ihrer Instanz anlegen. Eine Variante ist eine alternative Version eines Arbeitspakettyps. Sie basiert auf der Konfiguration des ursprünglichen Typs und ermöglicht es Ihnen, einzelne Einstellungen anzupassen, ohne einen völlig neuen Typ anlegen zu müssen. Eine Variante hat wird in Projekten immer mit dem Namen des Typs angezeigt.
+          lead_html: Sie sind dabei, eine neue Variante von <b>%{type_name}</b> in Ihrer Instanz anlegen. Eine Variante ist eine alternative Version eines Arbeitspakettyps. Sie basiert auf der Konfiguration des ursprünglichen Typs und ermöglicht es Ihnen, einzelne Einstellungen anzupassen, ohne einen völlig neuen Typ anlegen zu müssen. Eine Variante wird in Projekten immer mit dem Namen des Typs angezeigt.
           manual_description: Beginnen Sie mit einer Kopie der aktuellen Einstellungen des übergeordneten Typs und passen Sie diese eigenständig an, oder fangen Sie ganz von vorne an. Änderungen am übergeordneten Typ haben keinen Einfluss auf diese Konfiguration.
           manual_title: Manuelle Konfiguration
           next_steps: In den nächsten Schritten werden Sie Ihre Variante konfigurieren und dabei die Einstellungen auswählen, die Ihren Anforderungen am besten entsprechen.
@@ -8135,6 +8142,13 @@ de:
       note_placeholder: Warum richten Sie diese Erinnerung ein?
       success_deletion_message: Erinnerung erfolgreich gelöscht.
       success_update_message: Erinnerung aktualisiert erfolgreich.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Fügen Sie eine Beziehung mit einem anderen Arbeitspaket hinzu, um eine Verbindung zwischen ihnen herzustellen.

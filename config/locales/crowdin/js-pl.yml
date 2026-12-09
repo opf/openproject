@@ -117,7 +117,6 @@ pl:
       toggle_title: Linia odniesienia
     breadcrumb: Ścieżka
     button_add: Dodaj
-    button_add_watcher: Dodaj obserwatora
     button_advanced_filter: Zaawansowane filtrowanie
     button_back: Wstecz
     button_back_to_list_view: Wróć do widoku listy
@@ -969,11 +968,6 @@ pl:
       list: Tabela
       timeline: Wykres Gantta
     watchers:
-      label_add: Dodawanie obserwatorów
-      label_discard: Odznacz wszystkie
-      label_error_loading: Wystąpił błąd podczas ładowania obserwatorów.
-      label_loading: ładowanie obserwatorów...
-      label_search_watchers: Szukaj obserwatorów
       typeahead_placeholder: Szukaj możliwych obserwatorów
     wiki_formatting:
       code: Inline Code

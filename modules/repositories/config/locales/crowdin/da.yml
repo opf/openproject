@@ -118,6 +118,7 @@ da:
       updated_at: Opdateret %{date_time}.
       updated_by: Senest opdateret af %{name}.
     merge_request_component:
+      job_list_title: Jobs of the pipeline
       pipeline_statuses:
         canceled: Annulleret
         canceling: Annullerer
@@ -132,6 +133,7 @@ da:
         success: Lykkedes
         waiting_for_callback: Venter på callback
         waiting_for_resource: Venter på ressource
+      show_pipeline_details: Show pipeline details
       states:
         closed: Lukket
         locked: Låst

@@ -117,7 +117,6 @@ sl:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Dodaj
-    button_add_watcher: Dodaj spremljevalca
     button_advanced_filter: Napredni filter
     button_back: Nazaj
     button_back_to_list_view: Nazaj na pregled seznama
@@ -971,11 +970,6 @@ sl:
       list: Tabela
       timeline: Gant
     watchers:
-      label_add: Dodaj opazovalce
-      label_discard: Zavrži izbor
-      label_error_loading: Zgodila se je napaka med nalaganjem opazovalcev
-      label_loading: branje udeležencev ...
-      label_search_watchers: Išči udeležence
       typeahead_placeholder: Išči potencialne udeležence
     wiki_formatting:
       code: 'Vgrajena koda

@@ -1679,7 +1679,6 @@ pt-BR:
       connection_check:
         authorization:
           administrator: Administrador do Jira
-          credentials_accepted: Credenciais aceitas
           header: Autorização
         configuration:
           credentials_present: Credenciais
@@ -1699,9 +1698,12 @@ pt-BR:
           basic_auth_password_missing: Nenhuma senha foi informada para a autenticação básica.
           basic_auth_required: O Migrador do Jira requer autenticação básica para o Jira %{version}. Selecione a autenticação básica e informe o nome de usuário e a senha de um administrador do Jira.
           basic_auth_username_missing: Nenhum nome de usuário foi informado para a autenticação básica.
-          credentials_rejected: O Jira rejeitou as credenciais. Verifique se estão corretas e se não expiraram.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: O servidor neste URL não respondeu com JSON. Verifique o URL.
           invalid_url: Informe um URL válido que comece com http:// ou https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: O usuário do Jira destas credenciais não é um administrador do Jira. Use as credenciais de um administrador do Jira.
           not_found: O servidor neste URL não tem a API do Jira. Verifique o URL.
           not_jira: O servidor neste URL não respondeu como o Jira. Verifique o URL.
@@ -1709,6 +1711,7 @@ pt-BR:
           ssl_error: A conexão segura com o Jira falhou. Verifique se o certificado do Jira é válido e confiável para o OpenProject.
           ssrf_blocked: O host do Jira é resolvido para um endereço IP privado, que é bloqueado pelo OpenProject. Se o Jira estiver em uma rede interna, adicione o endereço IP dele à variável de ambiente OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST e reinicie o OpenProject.
           timeout: O Jira não respondeu a tempo. Verifique o URL e se o OpenProject consegue acessar o servidor do Jira.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: O Jira respondeu de uma forma inesperada para o OpenProject. Verifique se o URL aponta para o Jira.
           unknown_version: O OpenProject não conseguiu determinar a versão do Jira. A importação pode não funcionar como esperado. Prossiga por sua conta e risco.
           unreachable: Não foi possível acessar o Jira. Verifique o URL e se o OpenProject consegue acessar o servidor do Jira.
@@ -1718,6 +1721,7 @@ pt-BR:
         not_checked: Ainda não verificado.
         server:
           auth_method_supported: Método de autenticação
+          credentials_accepted: Credentials accepted
           header: Servidor do Jira
           reachable: Servidor acessível
           responds_as_jira: Responde como Jira
@@ -7059,7 +7063,10 @@ pt-BR:
         label_built_in_attribute_actions: Ações de atributos integrados
       custom_field_row_component:
         label_user_custom_field_actions: Ações de atributos de usuário
-      label_move_to_section: Mover para %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Adicionar um atributo de usuário
         label_edit_section: Editar título
@@ -8121,6 +8128,13 @@ pt-BR:
       note_placeholder: Por que você está configurando este lembrete?
       success_deletion_message: Lembrete excluído com sucesso.
       success_update_message: Lembrete atualizado com sucesso.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Adicione relações com outros pacotes de trabalho para criar um vínculo entre eles.

@@ -1679,7 +1679,6 @@ it:
       connection_check:
         authorization:
           administrator: Permessi di amministrazione di Jira
-          credentials_accepted: Credenziali accettate
           header: Autorizzazione
         configuration:
           credentials_present: Credenziali
@@ -1699,9 +1698,12 @@ it:
           basic_auth_password_missing: Non è stata inserita alcuna password per l'autenticazione di base.
           basic_auth_required: Lo strumento di migrazione da Jira richiede l'autenticazione di base per Jira %{version}. Seleziona l'autenticazione di base e inserisci il nome utente e la password di un account con permessi di amministrazione di Jira.
           basic_auth_username_missing: Non è stato inserito alcun nome utente per l'autenticazione di base.
-          credentials_rejected: Jira ha rifiutato le credenziali. Verifica che siano corrette e che non siano scadute.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: Il server a questo URL non ha risposto in formato JSON. Verifica l'URL.
           invalid_url: Inserisci un URL valido che inizi con http:// o https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: L'account Jira associato a queste credenziali non dispone dei permessi di amministrazione. Usa le credenziali di un account con permessi di amministrazione di Jira.
           not_found: Il server a questo URL non espone un'API di Jira. Verifica l'URL.
           not_jira: Il server a questo URL non ha risposto come un server Jira. Verifica l'URL.
@@ -1709,6 +1711,7 @@ it:
           ssl_error: Non è stato possibile stabilire una connessione sicura a Jira. Verifica che il certificato di Jira sia valido e considerato attendibile da OpenProject.
           ssrf_blocked: Il nome host di Jira viene risolto in un indirizzo IP privato che OpenProject blocca. Se Jira è in esecuzione su una rete interna, aggiungi il suo indirizzo IP alla variabile d'ambiente OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST e riavvia OpenProject.
           timeout: Jira non ha risposto entro il tempo previsto. Verifica l'URL e assicurati che OpenProject possa raggiungere il server Jira.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira ha restituito una risposta imprevista per OpenProject. Verifica che l'URL punti a Jira.
           unknown_version: OpenProject non ha potuto determinare la versione di Jira. L'importazione potrebbe non funzionare come previsto. Procedi a tuo rischio.
           unreachable: Impossibile raggiungere Jira. Verifica l'URL e assicurati che OpenProject possa raggiungere il server Jira.
@@ -1718,6 +1721,7 @@ it:
         not_checked: Verifica non ancora eseguita.
         server:
           auth_method_supported: Metodo di autenticazione
+          credentials_accepted: Credentials accepted
           header: Server Jira
           reachable: Server raggiungibile
           responds_as_jira: Risponde come server Jira
@@ -7063,7 +7067,10 @@ it:
         label_built_in_attribute_actions: Azioni integrate degli attributi
       custom_field_row_component:
         label_user_custom_field_actions: Azioni degli attributi utente
-      label_move_to_section: Sposta in %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Aggiungi un attributo utente
         label_edit_section: Modifica titolo
@@ -8129,6 +8136,13 @@ it:
       note_placeholder: Perché stai impostando questo promemoria?
       success_deletion_message: Promemoria eliminato con successo.
       success_update_message: Promemoria aggiornato con successo.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Aggiungi relazioni ad altre macro-attività per creare un collegamento tra di esse.

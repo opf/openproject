@@ -122,6 +122,7 @@ uk:
       updated_at: 'Оновлено: %{date_time}.'
       updated_by: Востаннє оновлено користувачем %{name}.
     merge_request_component:
+      job_list_title: Jobs of the pipeline
       pipeline_statuses:
         canceled: Скасовано
         canceling: Триває скасування
@@ -136,6 +137,7 @@ uk:
         success: Успішно
         waiting_for_callback: Очікування зворотного виклику
         waiting_for_resource: Очікування ресурсу
+      show_pipeline_details: Show pipeline details
       states:
         closed: Закрито
         locked: Заблоковані
