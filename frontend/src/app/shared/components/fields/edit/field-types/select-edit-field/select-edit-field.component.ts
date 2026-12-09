@@ -41,7 +41,7 @@ import { HalResourceNotificationService } from 'core-app/features/hal/services/h
 import { HalResourceSortingService } from 'core-app/features/hal/services/hal-resource-sorting.service';
 import { EditFieldComponent } from '../../edit-field.component';
 import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
-import { EventHandler } from 'ng-dynamic-component';
+import { DynamicOutputs } from 'core-app/shared/components/dynamic-component/dynamic-outputs.directive';
 import { closeOnOverflowContainerScroll } from 'core-app/shared/components/fields/edit/field-types/close-on-overflow-container-scroll';
 
 export interface ValueOption {
@@ -67,7 +67,7 @@ export class SelectEditFieldComponent extends EditFieldComponent implements OnIn
 
   public appendTo:string|null|undefined = null;
 
-  public referenceOutputs:Record<string, EventHandler> = {
+  public referenceOutputs:DynamicOutputs = {
     onCreate: (newElement:HalResource) => this.onCreate(newElement),
     onChange: (value:HalResource) => this.onChange(value),
     onAddNew: (value:HalResource) => this.onNewValueAdded(value),
