@@ -30,6 +30,19 @@
 require "spec_helper"
 
 RSpec.describe WorkPackageCustomField do
+  describe "admin only" do
+    it "cannot be enabled" do
+      custom_field = build(:wp_custom_field, admin_only: true)
+
+      expect(custom_field).not_to be_valid
+      expect(custom_field.errors.details[:admin_only]).to contain_exactly(error: :cannot_be_true)
+    end
+
+    it "is valid when disabled" do
+      expect(build(:wp_custom_field, admin_only: false)).to be_valid
+    end
+  end
+
   describe ".summable" do
     let!(:list_custom_field) do
       create(:list_wp_custom_field)
