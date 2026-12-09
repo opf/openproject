@@ -41,6 +41,16 @@ export interface ModalData {
   notFullscreen:boolean;
   mobileTopPosition:boolean;
   target:PortalOutletTarget;
+  /**
+   * Element to restore focus to when the modal closes. Defaults to the
+   * currently focused element if not given. Pass this explicitly when the
+   * modal is opened from something that disappears by the time the modal
+   * closes (e.g. a menu item in a menu that closes as the modal opens) -
+   * pass the menu's trigger button instead. Pass `null` to opt out of focus
+   * restoration entirely (e.g. when the currently focused element would
+   * re-open this same modal once refocused).
+   */
+  triggerElement?:HTMLElement|null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -74,12 +84,13 @@ export class OpModalService {
     notFullscreen = false,
     mobileTopPosition = false,
     target = PortalOutletTarget.Default,
+    triggerElement?:HTMLElement|null,
   ):Observable<T>|null {
     if (this.activeModalInstance$.value) {
       return null;
     }
 
-    return this.show(modal, injector, locals, notFullscreen, mobileTopPosition, target);
+    return this.show(modal, injector, locals, notFullscreen, mobileTopPosition, target, triggerElement);
   }
 
   /**
@@ -92,6 +103,7 @@ export class OpModalService {
    * @param notFullscreen
    * @param mobileTopPosition
    * @param target An optional target override for the modal portal outlet
+   * @param triggerElement Element to restore focus to on close, see {@link ModalData.triggerElement}
    */
   public show<T extends OpModalComponent>(
     modal:ComponentType<T>,
@@ -100,6 +112,7 @@ export class OpModalService {
     notFullscreen = false,
     mobileTopPosition = false,
     target = PortalOutletTarget.Default,
+    triggerElement?:HTMLElement|null,
   ):Observable<T> {
     this.close();
 
@@ -114,6 +127,7 @@ export class OpModalService {
       notFullscreen,
       mobileTopPosition,
       target,
+      triggerElement,
     });
 
     return this.activeModalInstance$
