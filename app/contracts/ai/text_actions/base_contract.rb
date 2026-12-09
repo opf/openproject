@@ -37,6 +37,19 @@ module AI
       attribute :usage_scope
       attribute :injects_type_template
       attribute :result_mode
+      attribute :temperature
+
+      validate :temperature_within_model_range
+
+      private
+
+      def temperature_within_model_range
+        temperature = model.temperature
+        return if temperature.nil? || !model.temperature_changed? || !temperature.finite? || temperature.negative?
+
+        key, options = AI::TextTransforms::SettingsCheck.new.temperature_problem(temperature)
+        errors.add(:temperature, key, **options) if key
+      end
     end
   end
 end

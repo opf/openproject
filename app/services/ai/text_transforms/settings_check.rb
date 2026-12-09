@@ -44,18 +44,56 @@ module AI
         thinking_error(value) if gateway.thinking_options.kind == :free_text
       end
 
+      def temperature_error(value, thinking: nil)
+        return if value.blank?
+
+        temperature = Float(value, exception: false)
+        return [:ai_text_assistant_temperature_not_a_number, {}] unless temperature&.finite?
+        return [:ai_text_assistant_temperature_negative, {}] if temperature.negative?
+
+        setting_error(temperature_problem(temperature, thinking:), :ai_text_assistant_temperature)
+      end
+
+      def temperature_problem(temperature, thinking: nil)
+        bounds = gateway.temperature_options
+
+        case bounds.kind
+        when :unsupported then [:not_allowed, {}]
+        when :range then range_problem(temperature, bounds)
+        when :free_text then check_problem(gateway.check_temperature(temperature, **{ thinking: }.compact))
+        end
+      end
+
+      def temperature_retest_error(value)
+        temperature_error(value) if gateway.temperature_options.kind == :free_text
+      end
+
       def message(key, options) = I18n.t(key, scope: ERROR_SCOPE, **options)
 
       private
 
       attr_reader :gateway
 
-      def error_for(check, setting)
-        return if check.accepted?
-        return [:"#{setting}_rejected", {}] if check.rejected?
-        return [:ai_text_assistant_model_not_offered, {}] if check.reason.to_s == "http_404"
+      def range_problem(temperature, bounds)
+        [:out_of_range, { min: bounds.min, max: bounds.max }] unless (bounds.min..bounds.max).cover?(temperature)
+      end
 
-        [:"#{setting}_unchecked", { reason: check.reason_message }]
+      def check_problem(check)
+        return if check.accepted?
+        return [:rejected, {}] if check.rejected?
+        return [:model_not_offered, {}] if check.reason.to_s == "http_404"
+
+        [:unchecked, { reason: check.reason_message }]
+      end
+
+      def error_for(check, setting) = setting_error(check_problem(check), setting)
+
+      def setting_error(problem, setting)
+        key, options = problem
+        return if key.nil?
+        return [:ai_text_assistant_model_not_offered, {}] if key == :model_not_offered
+
+        [:"#{setting}_#{key}", options]
       end
     end
   end

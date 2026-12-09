@@ -50,9 +50,17 @@ module LlmConnections
     attr_reader :feature, :connection, :binding, :picked_provider_id, :settings_errors, :submitted_settings
 
     def thinking_options
+      text_assistant_gateway&.thinking_options
+    end
+
+    def temperature_options
+      text_assistant_gateway&.temperature_options
+    end
+
+    def text_assistant_gateway
       return unless text_assistant?
 
-      AI::TextTransforms::Gateway.build.thinking_options
+      @text_assistant_gateway ||= AI::TextTransforms::Gateway.build
     end
 
     def text_assistant?

@@ -56,6 +56,7 @@ module AI
     validates :prompt, presence: true
     validates :types, presence: true, if: :specific_work_package_types?
     validates :injects_type_template, absence: true, if: :everywhere?
+    validates :temperature, numericality: { greater_than_or_equal_to: 0, less_than: Float::INFINITY }, allow_nil: true
 
     scope :active, -> { where(active: true) }
     scope :ordered, -> { order(:position, :id) }
