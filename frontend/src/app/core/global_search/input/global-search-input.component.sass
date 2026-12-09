@@ -93,18 +93,20 @@ $search-input-height: 30px
       width: $search-input-width-expanded
       background: var(--overlay-bgColor)
       border-radius: var(--borderRadius-medium)
+      .ng-select-container
+        min-height: var(--control-large-size)
+        background: var(--bgColor-default) !important
+        border-color: var(--control-borderColor-rest) !important
       .ng-input input.global-search--input, .ng-clear-wrapper
         color: var(--body-font-color) !important
       .ng-placeholder
         color: var(--body-font-color) !important
 
-    .ng-dropdown-header
+    .ng-dropdown-panel .ng-dropdown-header
       border-bottom: none
-      color: var(--fgColor-muted)
-      line-height: 1rem
-      margin-top: 0.5rem
-      padding: 0.5rem 0.75rem
-      text-transform: uppercase
+      color: var(--fgColor-default)
+      line-height: var(--text-body-lineHeight-medium)
+      padding: var(--base-size-16)
 
       &:empty
         display: none
@@ -113,101 +115,91 @@ $search-input-height: 30px
       display: flex
       align-items: center
       justify-content: space-between
-      margin: -0.5rem -0.75rem
-      padding: 0 var(--base-size-8) 0 var(--base-size-16)
-      border-bottom: 1px solid var(--borderColor-default)
-      text-transform: none
+      flex-wrap: wrap
+      gap: var(--base-size-12)
 
     .global-search--tabs
-      display: flex
-      gap: var(--base-size-24)
+      max-width: 100%
+      overflow-x: auto
 
     .global-search--tab
-      @include unset-button-styles
-      padding: var(--base-size-12) 0 var(--base-size-8)
-      color: var(--fgColor-muted)
-      border-bottom: 2px solid transparent
-      font-weight: var(--base-text-weight-semibold)
-
-      &:hover
-        color: var(--fgColor-default)
-
-      &.-selected
-        color: var(--fgColor-default)
-        border-bottom-color: var(--borderColor-accent-emphasis)
+      white-space: nowrap
 
     .global-search--project-scope-select
-      max-width: 230px
-      padding: var(--base-size-4) var(--base-size-24) var(--base-size-4) var(--base-size-8)
-      color: var(--fgColor-default)
-      background-color: var(--bgColor-default)
-      border: 1px solid var(--borderColor-default)
-      border-radius: var(--borderRadius-small)
-      font-size: var(--text-body-size-small)
+      width: auto
+      max-width: 100%
+      flex-shrink: 0
+      font-size: var(--text-body-size-medium)
 
     .global-search--quick-filters
       display: flex
       align-items: center
       flex-wrap: wrap
       gap: var(--base-size-8)
-      margin: var(--base-size-8) -0.75rem -0.5rem
-      padding: var(--base-size-8) var(--base-size-16)
-      background-color: var(--bgColor-muted)
-      border-bottom: 1px solid var(--borderColor-default)
-      text-transform: none
+      padding-top: var(--base-size-12)
+
+    .global-search--recent-heading
+      margin-top: var(--base-size-16)
+      line-height: var(--text-title-lineHeight-small)
 
     .global-search--result-card,
     .global-search--result-card:hover
       display: flex
-      align-items: flex-start
-      gap: var(--base-size-12)
-      line-height: 1.25
+      padding: 0
+      min-height: 0
+      line-height: var(--text-body-lineHeight-medium)
+
+    .global-search--option-meta
+      display: flex
+      flex-direction: column
+      gap: var(--base-size-4)
+      min-width: 0
+      width: 100%
 
     .global-search--result-icon
-      display: flex
+      display: inline-flex
       align-items: center
-      justify-content: center
-      width: var(--base-size-24)
-      min-width: var(--base-size-24)
-      height: var(--base-size-24)
-      margin-top: var(--base-size-4)
       color: var(--fgColor-muted)
+      flex-shrink: 0
 
     .global-search--result-kind-line
       display: flex
+      flex-wrap: wrap
       align-items: center
-      gap: var(--base-size-4)
+      gap: var(--base-size-8)
       min-height: var(--base-size-20)
       color: var(--fgColor-muted)
-      font-size: var(--text-body-size-small)
+      font-size: var(--text-body-size-medium)
+      line-height: var(--text-body-lineHeight-small)
 
     .global-search--result-kind
-      color: var(--fgColor-accent)
-      font-weight: var(--base-text-weight-semibold)
-      text-transform: uppercase
+      color: var(--fgColor-muted)
 
     .global-search--result-title
       color: var(--fgColor-default)
-      font-weight: var(--base-text-weight-medium)
+      font-size: var(--text-body-size-large)
+      font-weight: var(--base-text-weight-semibold)
+      line-height: var(--text-body-lineHeight-medium)
 
     .global-search--result-project
       color: var(--fgColor-muted)
-      font-size: var(--text-body-size-small)
+      overflow-wrap: anywhere
 
     .ng-dropdown-panel-items.scroll-host
       @include styled-scroll-bar
       max-height: 80vh
       height: auto
 
-    .ng-dropdown-panel
+    &.ng-select .ng-dropdown-panel
       width: $search-input-width-expanded !important
-      border-radius: 0 0 var(--borderRadius-medium) var(--borderRadius-medium)
-      box-shadow: var(--shadow-floating-small)
+      border: 1px solid var(--borderColor-default)
+      border-radius: var(--borderRadius-medium)
+      box-shadow: var(--shadow-floating-medium)
 
-    .ng-option
+    .ng-dropdown-panel .ng-option
       border-bottom: 1px solid var(--borderColor-default)
       white-space: normal
-      padding: 5px 10px
+      padding: var(--base-size-16)
       // We do not want the default highlighting of ng-select to take place as
       // it will highlight the element last hovered over/navigated to even
       // though the selection might have changed in the meantime.
@@ -222,7 +214,7 @@ $search-input-height: 30px
         background-color: var(--control-transparent-bgColor-hover) !important
 
     &.-markable
-      .ng-option
+      .ng-dropdown-panel .ng-option
         &.ng-option-marked
           background-color: var(--drop-down-hover-bg-color)
         &.ng-option-selected
