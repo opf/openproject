@@ -47,11 +47,12 @@ RSpec.describe "API v3 work packages semantic search", content_type: :json,
   # Far away from the query vector: never within the semantic search distance.
   let(:unrelated_wp) { create(:work_package, project:, subject: "Quarterly roadmap planning") }
 
-  let(:semantic_index) { create(:semantic_index, state: "ready") }
+  let(:semantic_index) { create(:semantic_index) }
 
   before do
+    create(:inference_provider, :with_models)
     create(:llm_feature_binding,
-           llm_connection: create(:llm_connection, :with_models),
+           llm_connection: LlmConnection.current,
            feature_key: "semantic_search",
            semantic_index:)
     create(:work_package_embedding, work_package: similar_wp, semantic_index:, embedding: [0.1, 0.2, 0.3])

@@ -30,7 +30,10 @@
 module Llm
   module WorkPackages
     module SemanticSearch
+      ENTERPRISE_FEATURE = :semantic_search
+
       def self.available?
+        return false unless EnterpriseToken.allows_to?(ENTERPRISE_FEATURE)
         return false unless runtime.ready?
 
         active_semantic_index&.searchable? || false
@@ -60,7 +63,7 @@ module Llm
 
       private_class_method def self.embed(query)
         vector = runtime.embed(query,
-                               dimensions: active_semantic_index.embedding_vector_dimensions).vectors
+                               dimensions: active_semantic_index.requested_dimensions).vectors
         WorkPackageEmbedding.vector_literal(vector) if vector.present?
       rescue Llm::Errors::Error
         nil

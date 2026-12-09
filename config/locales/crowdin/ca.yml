@@ -88,6 +88,7 @@ ca:
         injects_type_template: Insereix la plantilla del tipus de paquet de treball
         label: Etiqueta
         prompt: Indicació
+        result_mode: Result
         types: Tipus de paquets de treball
         usage_scope: Abast
       ai/text_transform_run:
@@ -609,6 +610,7 @@ ca:
         blocked_domain: no està permès. Feu servir una adreça de correu electrònic d'un altre domini.
         cannot_delete_mapping: és obligatori i no es pot suprimir.
         cant_link_a_work_package_with_a_descendant: Un paquet de treball no es pot enllaçar a una de les seves subtasques.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Aquesta relació crearia una dependència circular.
         configured_via_env: La configuració d'aquest objecte es gestiona mitjançant variables d'entorn i no es pot canviar en temps d'execució.
         confirmation: no coincideix amb el %{attribute}.
@@ -1100,7 +1102,7 @@ ca:
             priority_id:
               only_active_priorities_allowed: ha de ser activa.
             project_id:
-              descendants_would_cross_projects: 'cannot be changed: one or more descendants would stay behind in a different project than their parent, which is not allowed while cross-project work package relations are disabled.'
+              descendants_would_cross_projects: 'no es pot canviar: un o més descendents quedarien en un projecte diferent del del seu pare, cosa que no es permet mentre les relacions de paquets de treball entre projectes estiguin desactivades.'
             remaining_hours:
               cant_exceed_work: no pot ser superior a Treball.
               must_be_empty_when_work_is_empty_and_percent_complete_is_100p: ha d'estar en blanc quan Treball està en blanc i % completat és 100%.
@@ -1671,13 +1673,12 @@ ca:
         projects: Projectes
         server_url: URL del servidor
       configuration:
-        edit: Edit configuration
+        edit: Edita la configuració
         new: Configuració nova
         title: Configuració de Jira
       connection_check:
         authorization:
           administrator: Administrador de Jira
-          credentials_accepted: Credencials acceptades
           header: Autorització
         configuration:
           credentials_present: Credencials
@@ -1697,9 +1698,12 @@ ca:
           basic_auth_password_missing: No s'ha introduït cap contrasenya per a l'autenticació bàsica.
           basic_auth_required: El migrador de Jira necessita autenticació bàsica per a Jira %{version}. Seleccioneu l'autenticació bàsica i introduïu el nom d'usuari i la contrasenya d'un administrador de Jira.
           basic_auth_username_missing: No s'ha introduït cap nom d'usuari per a l'autenticació bàsica.
-          credentials_rejected: Jira ha rebutjat les credencials. Comproveu que siguin correctes i que no hagin caducat.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: El servidor d'aquest URL no ha respost amb JSON. Comproveu l'URL.
           invalid_url: Introduïu un URL vàlid que comenci per http:// o https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: L'usuari de Jira associat a aquestes credencials no és administrador de Jira. Utilitzeu les credencials d'un administrador de Jira.
           not_found: El servidor d'aquest URL no té cap API de Jira. Comproveu l'URL.
           not_jira: El servidor d'aquest URL no ha respost com ho faria Jira. Comproveu l'URL.
@@ -1707,6 +1711,7 @@ ca:
           ssl_error: La connexió segura amb Jira ha fallat. Comproveu que el certificat de Jira sigui vàlid i que OpenProject hi confiï.
           ssrf_blocked: L'amfitrió de Jira es resol a una adreça IP privada, que OpenProject bloqueja. Si Jira s'executa en una xarxa interna, afegiu-ne l'adreça IP a la variable d'entorn OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST i reinicieu OpenProject.
           timeout: Jira no ha respost a temps. Comproveu l'URL i que OpenProject pugui accedir al servidor de Jira.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira ha respost d'una manera que OpenProject no esperava. Comproveu que l'URL apunti a Jira.
           unknown_version: OpenProject no ha pogut determinar la versió de Jira. És possible que la importació no funcioni com s'espera. Continueu sota la vostra responsabilitat.
           unreachable: No s'ha pogut accedir a Jira. Comproveu l'URL i que OpenProject pugui accedir al servidor de Jira.
@@ -1716,6 +1721,7 @@ ca:
         not_checked: Encara no s'ha comprovat.
         server:
           auth_method_supported: Mètode d'autenticació
+          credentials_accepted: Credentials accepted
           header: Servidor de Jira
           reachable: Servidor accessible
           responds_as_jira: Respon com a Jira
@@ -1795,7 +1801,7 @@ ca:
           JiraCreateUsersJob:
             title: Crea usuaris
           JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
+            title: Crea les transicions del flux de treball de «JiraMember»
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Baixa els fitxers adjunts dels paquets de treball de «%{jira_project_name}»
           JiraFetchCustomFieldJob:
@@ -1825,7 +1831,7 @@ ca:
           JiraRevertImportJob:
             title: S'està revertint aquesta execució de la importació de Jira
         project_identifier_taken: 'Esteu intentant importar un projecte amb un identificador que ja s''utilitza: %{taken_identifier}. Actualitzeu l''identificador del projecte a Jira i feu clic a «Torna-ho a provar».'
-        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
+        project_variants_not_allowed: El tipus «%{type}» no permet variants específiques del projecte. Permeteu-les a la configuració del tipus i torneu a provar la importació.
         remove_error: No es pot eliminar una execució d'importació de Jira mentre s'està executant
         side_panel:
           open_history: Obre l'historial d'execucions
@@ -1852,7 +1858,7 @@ ca:
           reverting: S'està revertint
         step_not_available: Aquesta acció no està disponible en l'estat actual de l'execució de la importació.
         title: Execució d'importació
-        type_variant_description: Imported from Jira project %{project_name}
+        type_variant_description: Importat del projecte de Jira %{project_name}
         wizard:
           application_trace: Traça de l'aplicació
           button_abort: Interromp
@@ -2341,6 +2347,7 @@ ca:
       form:
         injects_type_template_caption: Si es marca, la plantilla de descripció del tipus de paquet de treball s'afegeix automàticament a la indicació. La indicació hauria de contenir instruccions sobre què cal fer amb la plantilla.
         label_caption: Aquest és el nom que veuran els usuaris a l'editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Selecciona tipus
         types_caption: Afegiu els tipus de paquet de treball per als quals ha d'estar disponible aquesta acció. S'hi inclouran automàticament totes les variants disponibles.
         usage_scope_caption: 'Podeu limitar on és visible aquesta acció: a tot arreu (inclosos comentaris, wikis i camps personalitzats), a tots els tipus de paquet de treball o només a determinats tipus de paquet de treball.'
@@ -2359,6 +2366,13 @@ ca:
         title: Acció
       new:
         title: Acció de text nova
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Menú d'accions
         label_toggle: Activa o desactiva %{label}
@@ -2424,7 +2438,7 @@ ca:
       errors:
         connection_failed: No s'ha pogut connectar amb el servei d'IA.
         context_too_long: El text és massa llarg per al model d'IA. Escurceu-lo i torneu-ho a provar.
-        interrupted: Generating the text was interrupted before it finished.
+        interrupted: La generació del text s'ha interromput abans d'acabar.
         not_available: L'assistent de text no està disponible.
         rate_limited: El servei d'IA està ocupat. Torneu-ho a provar d'aquí a un moment.
         timeout: El servei d'IA no ha respost a temps.
@@ -2432,12 +2446,14 @@ ca:
       pane:
         cancel: Cancel·la
         close: Tanca
+        copied: Copied
         copy: Copia
         discard: Descarta
         editor_gone: L'editor ja no està obert, així que no es pot substituir el text. Encara el podeu copiar.
         failed_title: No s'ha pogut generar
         generating: S'està generant…
         mentions_converted: Les mencions noves del suggeriment de la IA s'han convertit en text sense format perquè no es notifiqui ningú sense voler. Després de fer clic a Substitueix, podeu tornar a mencionar aquestes persones a l'editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Substitueix
         request_failed: La sol·licitud ha fallat. Tanqueu el resultat i torneu-ho a provar.
         selection_gone: El text seleccionat ja no hi és, així que no es pot substituir. Encara el podeu copiar.
@@ -3357,7 +3373,7 @@ ca:
       board_view: Taulers avançats
       calculated_values: Valors calculats
       capture_external_links: Captura d'enllaços externs
-      custom_actions: Accions personalitzades
+      custom_actions: Automations
       custom_field_hierarchies: Jerarquies
       customize_life_cycle: Personalització del cicle de vida
       define_custom_style: Tema i logotip personalitzats
@@ -3620,9 +3636,11 @@ ca:
       heading: PDF de demostració
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Per defecte, se seleccionen tots els atributs afegits com a columnes a la llista de paquets de treball. Els camps de text llarg no estan disponibles a la taula d'atributs, però es poden mostrar a sota.
         input_caption_required: No es pot exportar la vista sense cap columna. Afegiu-hi almenys una columna.
         input_caption_table: Per defecte, se seleccionen tots els atributs afegits com a columnes a la llista de paquets de treball. Els camps de text llarg no estan disponibles a les exportacions en format de taula.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Afegeix columnes a la taula d'atributs
       format:
         label: Format de fitxer
@@ -3635,7 +3653,8 @@ ca:
             label: XLS
       pdf:
         column_width:
-          label: Amplada de les columnes de la taula
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Mitjana
             narrow: Estreta
@@ -3653,6 +3672,9 @@ ca:
             table:
               caption: Exporta la llista de paquets de treball en una taula amb les columnes que vulgueu.
               label: Taula
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Seleccioneu el nivell de zoom de les dates que es mostren al diagrama.
           label: Nivells de zoom
@@ -4072,6 +4094,7 @@ ca:
         totals_removed_from_childless_work_packages: Amb l'<a href="%{href}" target="_blank">actualització de versió</a>, s'han eliminat automàticament els totals de treball i progrés dels paquets de treball que no són pares. És una tasca de manteniment i es pot ignorar sense problemes.
       total_percent_complete_mode_changed_to_simple_average: Els valors de treball dels paquets de treball fills s'ignoren.
       total_percent_complete_mode_changed_to_work_weighted_average: Els paquets de treball fills sense treball s'ignoren.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: per canvis a un paquet de treball relacionat
       work_package_children_changed_times: per canvis en el fill %{link}
       work_package_children_changed_values: en canviar valors del paquet de treball fill %{link}
@@ -4110,6 +4133,7 @@ ca:
       system_update: 'Actualització del sistema OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: El càlcul dels totals de % completat ara es basa en una mitjana simple només dels valors de % completat.
       total_percent_complete_mode_changed_to_work_weighted_average: El càlcul dels totals de % completat ara es pondera pel treball.
+      type_changed: Status updated
       work_package_children_changed_values: Actualitzat automàticament
       work_package_duplicate_closed: 'Paquet de treball duplicat actualitzat:'
       work_package_parent_deleted: S'ha eliminat el pare
@@ -4298,11 +4322,12 @@ ca:
   label_delete_project: Eliminar projecte
   label_delete_user: Eliminar usuari
   label_deleted: suprimit
-  label_deleted_category: "(deleted category)"
+  label_deleted_category: "(categoria suprimida)"
   label_deleted_custom_field: "(camp personalitzat suprimit)"
   label_deleted_custom_item: "(valor suprimit)"
   label_deleted_custom_option: "(opció eliminada)"
   label_deleted_label: "(etiqueta suprimida)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(versió suprimida)"
   label_departments: Organització
   label_departments_description_html: 'Definiu l''estructura de la vostra empresa creant departaments i subdepartaments de manera jeràrquica. Això us permet reflectir les línies jeràrquiques i mantenir una visió general clara i estructurada de la vostra organització dins d''OpenProject. També podeu importar una estructura organitzativa existent mitjançant la [sincronització de departaments d''LDAP](ldap_docs_article).
@@ -7030,7 +7055,10 @@ ca:
         label_built_in_attribute_actions: Accions de l'atribut integrat
       custom_field_row_component:
         label_user_custom_field_actions: Accions de l'atribut d'usuari
-      label_move_to_section: Mou a %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Afegeix un atribut d'usuari
         label_edit_section: Edita el títol
@@ -8101,6 +8129,13 @@ ca:
       note_placeholder: Per què definiu aquest recordatori?
       success_deletion_message: S'ha suprimit el recordatori correctament.
       success_update_message: S'ha actualitzat el recordatori correctament.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Afegiu relacions amb altres paquets de treball per crear un enllaç entre ells.
@@ -8224,8 +8259,8 @@ ca:
         other: No podeu suprimir %{count} descendents perquè no teniu els permisos necessaris a %{projects}. Es conservaran, però s'eliminaran totes les relacions jeràrquiques.
     bulk_move_dialog:
       descendants_choice:
-        heading: The selected work packages have descendants. Do you want to move them as well?
-        self_only_label: Move just the selected work packages
+        heading: Els paquets de treball seleccionats tenen descendents. Voleu moure'ls també?
+        self_only_label: Mou només els paquets de treball seleccionats
     datepicker_modal:
       banner:
         description:
@@ -8441,16 +8476,16 @@ ca:
       unsupported_for_multiple_projects: Moure o copiar en massa no està soportat per paquets de treball de múltiples projectes
     move_dialog:
       descendants_choice:
-        heading: This work package has descendants. Do you want to move them as well?
-        self_only_label: Move just this work package
+        heading: Aquest paquet de treball té descendents. Voleu moure'ls també?
+        self_only_label: Mou només aquest paquet de treball
     move_dialog_shared:
       descendants_choice:
-        self_only_caption: Child work packages will remain in their current project but will still keep this as the parent.
-        title: Move all descendants too?
-        with_descendants_caption: Child work packages will also be moved to the new project.
-        with_descendants_label: Include all descendants
-      permission_banner: Only work packages that you have the permission to edit will be moved. Others will remain in the current project.
-      same_project_required_notice: Cross-project work package relations are disabled, so all descendants will be moved along. The move will fail if you do not have permission to move all of them.
+        self_only_caption: Els paquets de treball fills es quedaran al projecte actual, però aquest continuarà sent-ne el pare.
+        title: Voleu moure també tots els descendents?
+        with_descendants_caption: Els paquets de treball fills també es mouran al projecte nou.
+        with_descendants_label: Inclou tots els descendents
+      permission_banner: Només es mouran els paquets de treball que tingueu permís per editar. La resta es quedaran al projecte actual.
+      same_project_required_notice: Les relacions de paquets de treball entre projectes estan desactivades, de manera que també es mouran tots els descendents. El moviment fallarà si no teniu permís per moure'ls tots.
     sharing:
       missing_workflow_warning:
         link_message: Configura els fluxos de treball a l'administració.

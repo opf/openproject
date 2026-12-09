@@ -46,7 +46,6 @@ delete:
         **Required permission:** logged in
   tags:
     - Projects
-    - Favorites
   description: |-
     Removes the project from the current user's favorites.
 
@@ -100,7 +99,6 @@ post:
         **Required permission:** logged in
   tags:
     - Projects
-    - Favorites
   description: |-
     Adds the project to the current user's favorites.
 

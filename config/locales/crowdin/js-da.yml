@@ -117,7 +117,6 @@ da:
       toggle_title: Baseline
     breadcrumb: Brødkrumme
     button_add: Tilføj
-    button_add_watcher: Tilføj følger
     button_advanced_filter: Avanceret filter
     button_back: Tilbage
     button_back_to_list_view: Tilbage til listevisning
@@ -597,7 +596,7 @@ da:
     label_to_do_work_packages: ikke startet
     label_today: I dag
     label_total_amount: 'I alt: %{amount}'
-    label_total_progress: 'Samlet fremdrift: %{percent} %'
+    label_total_progress: 'Samlet fremdrift: %{percent}%'
     label_total_sum: I alt
     label_unwatch: Stop med at følge
     label_unwatch_work_package: Stop med at følge arbejdspakke
@@ -951,11 +950,6 @@ da:
       list: Tabel
       timeline: Gantt
     watchers:
-      label_add: Tilføj følgere
-      label_discard: Kassér valg
-      label_error_loading: Der opstod en fejl under indlæsning af følgerne
-      label_loading: indlæser følgere...
-      label_search_watchers: Søg efter følgere
       typeahead_placeholder: Søg efter mulige følgere
     wiki_formatting:
       code: Kode i linjen
@@ -978,6 +972,8 @@ da:
         addition_label: Tilføjet til visningen i sammenligningsperioden
         column_incompatible: Kolonnen viser ikke ændringer i Baseline-tilstand.
         modification_label: Ændret i sammenligningsperioden
+        previous_date_tooltip: 'Tidligere dato: %{date}'
+        previous_dates_tooltip: 'Tidligere datoer: %{start_date} - %{finish_date}'
         removal_label: Fjernet fra visningen i sammenligningsperioden
       bulk_actions:
         delete: Slet valgte

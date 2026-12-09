@@ -29,10 +29,15 @@
 
 module SemanticIndexes
   class Form < ApplicationForm
-    def initialize(model_options:, locked: false)
+    include LlmConnections::ModelChoiceFields
+
+    def initialize(provider:, selected_model:, model_options:, locked: false, autofocus: true)
       super()
+      @provider = provider
+      @selected_model = selected_model
       @model_options = model_options
       @locked = locked
+      @autofocus = autofocus
     end
 
     form do |f|
@@ -40,7 +45,7 @@ module SemanticIndexes
         name: :title,
         label: SemanticIndex.human_attribute_name(:title),
         required: true,
-        autofocus: true
+        autofocus:
       )
 
       f.text_area(
@@ -49,15 +54,18 @@ module SemanticIndexes
         rows: 3
       )
 
-      if locked
-        f.text_field(
-          name: :model_id,
-          label: SemanticIndex.human_attribute_name(:model_id),
-          disabled: true
-        )
-      else
-        model_autocompleter(f)
-      end
+      f.hidden(name: :prefilled_from_model_id, value: selected_model&.id) unless locked
+
+      provider_autocompleter(f,
+                             name: :provider_id,
+                             label: InferenceProvider.model_name.human,
+                             provider:,
+                             clearable: false,
+                             disabled: model.indexing?,
+                             append_to: dialog_selector,
+                             data: { test_selector: "llm-semantic-index--provider" })
+
+      model_autocompleter(f)
 
       f.text_field(
         name: :context_token_length,
@@ -75,44 +83,86 @@ module SemanticIndexes
         type: :number,
         min: 1,
         label: SemanticIndex.human_attribute_name(:embedding_vector_dimensions),
-        caption: I18n.t("admin.semantic_indexes.form.embedding_vector_dimensions_caption"),
+        caption: dimensions_caption,
         required: true,
         disabled: locked,
+        readonly: fixed_dimensions?,
         input_width: :small
       )
+
+      f.text_field(
+        name: :batch_size,
+        type: :number,
+        min: 1,
+        max: SemanticIndex::MAX_BATCH_SIZE,
+        label: SemanticIndex.human_attribute_name(:batch_size),
+        caption: I18n.t("admin.semantic_indexes.form.batch_size_caption"),
+        required: true,
+        input_width: :small
+      )
+
+      # only settable on creation; afterwards the action menu toggles it
+      unless locked
+        f.check_box(
+          name: :automatic_updates,
+          label: SemanticIndex.human_attribute_name(:automatic_updates),
+          caption: I18n.t("admin.semantic_indexes.form.automatic_updates_caption")
+        )
+      end
     end
 
     private
 
-    attr_reader :model_options, :locked
+    attr_reader :provider, :selected_model, :model_options, :locked, :autofocus
+
+    def dialog_selector = "##{LlmConnections::SemanticIndexes::DialogComponent::DIALOG_ID}"
 
     def model_autocompleter(form)
-      form.autocompleter(
-        name: :model_id,
-        label: SemanticIndex.human_attribute_name(:model_id),
-        caption: I18n.t("admin.semantic_indexes.form.model_caption"),
-        required: true,
-        autocomplete_options: {
-          decorated: true,
-          inputValue: selected_model_id,
-          append_to: "##{LlmConnections::SemanticIndexes::DialogComponent::DIALOG_ID}",
-          data: { test_selector: "llm-semantic-index--model" }
-        }
-      ) do |list|
-        model_options.each do |option|
-          list.option(label: option_label(option),
-                      value: option.model_id,
-                      selected: selected_model_id == option.model_id)
-        end
-      end
+      choice_autocompleter(form,
+                           name: :llm_model_id,
+                           label: SemanticIndex.human_attribute_name(:llm_model_id),
+                           caption: I18n.t("admin.semantic_indexes.form.model_caption"),
+                           required: true,
+                           options: model_options.map { |option| [option_label(option), option.model] },
+                           selected: selected_model,
+                           disabled: model.indexing?,
+                           append_to: dialog_selector,
+                           focusDirectly: !autofocus,
+                           data: { test_selector: "llm-semantic-index--model" },
+                           **refresh_on_change)
     end
 
-    def selected_model_id = model.model_id
+    def refresh_on_change
+      locked ? {} : { hiddenFieldAction: REFRESH_ON_CHANGE }
+    end
+
+    def custom_dimensions_state = model.llm_model&.custom_dimensions_state
+
+    def fixed_dimensions? = !locked && custom_dimensions_state == "unsupported"
+
+    def dimensions_caption
+      key = if locked || model.llm_model.nil? then "embedding_vector_dimensions_caption"
+            elsif custom_dimensions_state == "supported" then "dimensions_custom_caption"
+            elsif custom_dimensions_state == "unsupported" then "dimensions_fixed_caption"
+            else "dimensions_unknown_caption"
+            end
+
+      I18n.t("admin.semantic_indexes.form.#{key}")
+    end
 
     def option_label(option)
-      return option.model_id if option.qualifies
+      llm_model = option.model
+      # provider is picked in its own field, so the label must not repeat it
+      name = llm_model.name
+      return I18n.t("admin.semantic_indexes.form.option_unqualified", model: name) unless option.qualifies
+      return I18n.t("admin.semantic_indexes.form.option_too_large", model: name) if too_large?(llm_model)
 
-      I18n.t("admin.semantic_indexes.form.option_unqualified", model: option.model_id)
+      name
+    end
+
+    def too_large?(llm_model)
+      llm_model.custom_dimensions_state == "unsupported" &&
+        llm_model.dimensions.to_i > WorkPackageEmbedding::DIMENSIONS
     end
   end
 end

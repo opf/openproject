@@ -46,6 +46,19 @@ module OpenProject::Llm
            caption: :"menus.admin.llm_connection",
            parent: :ai,
            first: true
+
+      menu :admin_menu,
+           :semantic_search,
+           { controller: "/admin/semantic_searches", action: :show },
+           if: ->(_) {
+             User.current.admin? &&
+               OpenProject::FeatureDecisions.llm_connection_active? &&
+               OpenProject::FeatureDecisions.semantic_search_active?
+           },
+           caption: :"menus.admin.semantic_search",
+           enterprise_feature: "semantic_search",
+           parent: :ai,
+           after: :text_actions
     end
 
     class_inflection_override("ruby_llm_provider_headers" => "RubyLLMProviderHeaders")
@@ -161,14 +174,6 @@ module OpenProject::Llm
       OpenProject::Llm::Hooks
     end
 
-    initializer "openproject_llm.event_subscriptions" do
-      Rails.application.config.after_initialize do
-        OpenProject::Notifications.subscribe(OpenProject::Events::AGGREGATED_WORK_PACKAGE_JOURNAL_READY) do |payload|
-          Llm::WorkPackages::RefreshEmbedding.call(payload[:journal])
-        end
-      end
-    end
-
     config.to_prepare do
       ::Queries::Register.register(::Query) do
         filter Queries::WorkPackages::Filter::SemanticSearchFilter
@@ -197,6 +202,10 @@ module OpenProject::Llm
         "Llm::PruneHealthReportsJob": {
           cron: "25 3 * * *", # runs at 3:25 nightly
           class: ::Llm::PruneHealthReportsJob.name
+        },
+        "Llm::IndexWorkPackagesJob": {
+          cron: "*/5 * * * *", # syncs the semantic indexes with automatic updates enabled, every five minutes
+          class: ::Llm::IndexWorkPackagesJob.name
         }
       }
     end

@@ -234,6 +234,33 @@ RSpec.describe Import::JiraImport do
     end
   end
 
+  describe "#find_op_leg_by_name!" do
+    let(:status) { create(:status, name: "In Progress") }
+
+    context "when the import references a record by name" do
+      before do
+        create(:jira_open_project_reference, jira_import:, op_entity_class: "Status", op_entity_id: status.id.to_s)
+      end
+
+      it "returns it, ignoring case" do
+        expect(jira_import.find_op_leg_by_name!(Status, "in progress")).to eq(status)
+      end
+    end
+
+    context "when the named reference belongs to another import" do
+      let(:other_import) { create(:jira_import, jira:, author:) }
+
+      before do
+        create(:jira_open_project_reference, jira_import: other_import,
+                                             op_entity_class: "Status", op_entity_id: status.id.to_s)
+      end
+
+      it "raises a RecordNotFound" do
+        expect { jira_import.find_op_leg_by_name!(Status, "In Progress") }.to raise_error(ActiveRecord::RecordNotFound)
+      end
+    end
+  end
+
   describe "#find_jira_leg" do
     let(:jira_project) { create(:jira_project, jira_import:) }
     let(:jira_version) { create(:jira_version, jira_import:, jira_project:) }

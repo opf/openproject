@@ -117,7 +117,6 @@ id:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Tambah
-    button_add_watcher: Tambah pemantau
     button_advanced_filter: Advanced filter
     button_back: Kembali
     button_back_to_list_view: Kembali ke tampilan daftar
@@ -942,11 +941,6 @@ id:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: Tambah pemantau
-      label_discard: Hapus pilihan
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: memuat pengamat...
-      label_search_watchers: Cari pengamat
       typeahead_placeholder: Mencari pengawas yang memungkinkan
     wiki_formatting:
       code: Kode inline
@@ -969,6 +963,8 @@ id:
         addition_label: Added to view within the comparison time period
         column_incompatible: This column does not show changes in Baseline mode.
         modification_label: Modified within the comparison time period
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removed from view within the comparison time period
       bulk_actions:
         delete: Penghapusan massal

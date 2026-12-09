@@ -35,8 +35,7 @@ Review this against how your teams actually use Jira. If anything here would be 
 
 **Not migrated at all, for any issue:**
 
-- [ ] Web links (workaround planned: [JIM-206](https://community.openproject.org/projects/JIM/work_packages/JIM-206)).
-- [ ] Votes (workaround planned: [JIM-207](https://community.openproject.org/projects/JIM/work_packages/JIM-207), open feature request: [OP-3251](https://community.openproject.org/projects/OP/work_packages/OP-3251))
+- [ ] Votes (workaround: the number of votes is migrated into the custom field "Votes migrated from Jira", open feature request: [OP-3251](https://community.openproject.org/projects/OP/work_packages/OP-3251))
 - [ ] Security Level (Planned: [JIM-219](https://community.openproject.org/projects/JIM/work_packages/JIM-219)) - **Note: The Security Level is currently ignored. Thus, issues with a Security Level set will be imported as regular work packages at this point.**
 - [ ] Components (Planned: [JIM-107](https://community.openproject.org/projects/JIM/work_packages/JIM-107))
 - [ ] Visibility settings of comments (Planned: [JIM-335](https://community.openproject.org/projects/JIM/work_packages/JIM-335)) - **Note: The visibility setting is currently ignored. Thus, comments with a viewing restriction will be imported as regular comment at this point.**
@@ -48,7 +47,6 @@ Review this against how your teams actually use Jira. If anything here would be 
 **Not migrated, specific to custom fields:**
 
 - [ ] Epic Link / Epic Name
-- [ ] Story Points (native OpenProject field, currently Story Points are imported into a custom field instead)
 - [ ] User picker / multi-user picker values, unless the referenced user is also referenced elsewhere on an imported issue (as creator, reporter, assignee, watcher, comment, attachment, worklog or history author, or an @mention). Otherwise the value comes across empty, with no reliable way to prevent this in advance.
 - [ ] Version-picker
 - [ ] Project-picker
@@ -91,6 +89,8 @@ For anything on this list your teams actually rely on, decide now how you'll han
 - [ ] Check that all Jira project keys only contain uppercase letters, digits, and underscore and that they start with a letter (Regular expression: `\A[A-Z][A-Z0-9_]*\z`). Jira's default rules already enforce this, but a custom `jira.projectkey.pattern` can override it. OpenProject currently does not support other formats: [JIM-190](https://community.openproject.org/projects/JIM/work_packages/JIM-190).
 - [ ] Check that no Jira project key is a reserved OpenProject identifier (`NEW`, `MENU`, `QUERIES`, `FILTERS`, `IDENTIFIER_UPDATE_DIALOG`, `IDENTIFIER_SUGGESTION`) or matches the current or a former identifier of an existing OpenProject project, regardless of case. Such projects cannot be imported. Former identifiers stay reserved after a project has been renamed.
 - [ ] If Labels-type custom fields are in use, be aware the migrator can only recover option values that actually appear on an imported issue — Jira exposes no allowed values for them, so values that exist in your data but on no imported issue won't come across as selectable options. If you want them migrated to OpenProject, add the values at least temporarily to at least one Jira issue. Option-based fields (select, radio button, multi-select, checkbox, cascading select) are not affected: their full option set comes across, used or not. The exception is Jira Data Center older than 9.3, where the options have to be read off an edit screen — there, a field on no edit screen reports no options and the same "only what an issue uses" limitation applies.
+- [ ] Check that your story points field is numeric and named "Story Points" (not case-sensitive). A field with a different name or type (e.g. "Story Points" as text or select), is not imported into OpenProject's own story points, but as a regular custom field. Rename or convert the field in Jira if needed.
+- [ ] Check that your story point values are whole numbers from 0 to 9,999. Fractions are rounded up (e.g. 2.5 becomes 3), and values outside the range are left out of the import. Fix such values in Jira first if you need them exactly.
 - [ ] Minimize your Jira data customizations as described [here](https://support.atlassian.com/migration/docs/clean-up-your-server-instance-before-migration/#Minimize-your-Jira-data-customizations).
 - [ ] Standardize Type, Status, and Priority names across all projects you intend to migrate together where you actually want them to merge into one OpenProject record. Matching/uniqueness is case-insensitive, but genuinely different spellings (`"To-Do"` vs `"To Do"`, `"Doing"` vs `"In Progress"`) are treated as distinct and will each become their own OpenProject status/type/priority.
 - [ ] Standardize Status's categories (i.e. "To Do", "In Progress", "Done") across all projects. Whether a status counts as "closed" in OpenProject is taken from Jira's status category the first time that status is created. If a later project has the same name with a different category, it is not changed again. If this applies to you, either rename one of them in Jira, assign them to the same status category or adapt the resulting `is_closed` value manually afterward.

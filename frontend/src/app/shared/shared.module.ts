@@ -32,7 +32,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { PortalModule } from '@angular/cdk/portal';
 import { CommonModule } from '@angular/common';
-import { DynamicModule } from 'ng-dynamic-component';
+import { DynamicOutputsDirective } from 'core-app/shared/components/dynamic-component/dynamic-outputs.directive';
 import { OpSpotModule } from 'core-app/spot/spot.module';
 import { CurrentUserModule } from 'core-app/core/current-user/current-user.module';
 import {
@@ -86,7 +86,11 @@ import { PrimerIconButtonComponent } from './components/primer/icon-button.compo
 import { OpTooltipDirective } from './components/primer/tooltip.directive';
 import { OpActionMenuComponent } from './components/op-context-menu/action-menu/op-action-menu.component';
 import { OpActionMenuTriggerDirective } from './components/op-context-menu/action-menu/op-action-menu-trigger.directive';
-import { DynamicIconDirective } from './components/primer/dynamic-icon.directive';
+import { OcticonOutletDirective } from './components/primer/octicon-outlet.directive';
+import {
+  OpHierarchyIconComponent,
+  TriangleDownIconComponent,
+} from '@openproject/octicons-angular';
 
 export function bootstrapModule(injector:Injector):void {
   // Ensure error reporter is run
@@ -132,7 +136,10 @@ export function bootstrapModule(injector:Injector):void {
     OpTooltipDirective,
     OpActionMenuComponent,
     OpActionMenuTriggerDirective,
-    DynamicIconDirective,
+    OcticonOutletDirective,
+    OpHierarchyIconComponent,
+    TriangleDownIconComponent,
+    DynamicOutputsDirective,
   ],
   exports: [
     // Re-export all commonly used
@@ -176,7 +183,7 @@ export function bootstrapModule(injector:Injector):void {
     OpBreadcrumbsComponent,
     EditableToolbarTitleComponent,
 
-    DynamicModule,
+    DynamicOutputsDirective,
 
     OpOptionListComponent,
     OpProjectIncludeComponent,

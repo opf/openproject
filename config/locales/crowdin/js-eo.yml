@@ -117,7 +117,6 @@ eo:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Aldoni
-    button_add_watcher: Aldoni observanton
     button_advanced_filter: Altnivela filtrilo
     button_back: Reen
     button_back_to_list_view: Reen al la listo
@@ -951,11 +950,6 @@ eo:
       list: Tabelo
       timeline: Gantt
     watchers:
-      label_add: Aldoni observantojn
-      label_discard: Discard selection
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: loading watchers...
-      label_search_watchers: Serĉi atentantojn
       typeahead_placeholder: Serĉi por eblaj atentantoj
     wiki_formatting:
       code: Enlinia Kodo
@@ -978,6 +972,8 @@ eo:
         addition_label: Added to view within the comparison time period
         column_incompatible: This column does not show changes in Baseline mode.
         modification_label: Modified within the comparison time period
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removed from view within the comparison time period
       bulk_actions:
         delete: Bulk delete

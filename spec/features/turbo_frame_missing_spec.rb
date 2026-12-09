@@ -43,9 +43,9 @@ RSpec.describe "Turbo frame-missing fallback", :js do
   end
 
   def intercept_requests
-    browser = page.driver.browser
-    browser.network.intercept
-    browser.on(:request) do |request|
+    ferrum_page = page.driver.current_page
+    ferrum_page.network.intercept
+    ferrum_page.on(:request) do |request|
       path = URI(request.url).path
       requests[path] += 1
 

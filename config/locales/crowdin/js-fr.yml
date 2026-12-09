@@ -117,7 +117,6 @@ fr:
       toggle_title: Référence
     breadcrumb: Fil d'Ariane
     button_add: Ajouter
-    button_add_watcher: Ajouter observateur
     button_advanced_filter: Filtre avancé
     button_back: Retour
     button_back_to_list_view: Retour à la liste
@@ -951,11 +950,6 @@ fr:
       list: Tableau
       timeline: Gantt
     watchers:
-      label_add: Ajouter des observateurs
-      label_discard: Annuler la sélection
-      label_error_loading: Une erreur s'est produite lors du chargement des observateurs
-      label_loading: chargement des observateurs...
-      label_search_watchers: Rechercher des observateurs
       typeahead_placeholder: Rechercher les observateurs potentiels
     wiki_formatting:
       code: Code en ligne
@@ -978,6 +972,8 @@ fr:
         addition_label: Ajouté à la vue dans la période de temps de comparaison
         column_incompatible: Cette colonne n'affiche pas les changements en mode Référence.
         modification_label: Modifié dans la période de temps de comparaison
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Retiré de la vue pendant la période de temps de comparaison
       bulk_actions:
         delete: Supprimer en bloc

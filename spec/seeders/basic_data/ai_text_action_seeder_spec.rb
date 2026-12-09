@@ -55,16 +55,23 @@ RSpec.describe BasicData::AiTextActionSeeder do
           injects_type_template: true
           position: 2
           prompt: Sort the text into the template.
+        - reference: :ai_action_suggest_subject
+          label: Suggest subject
+          usage_scope: all_work_package_types
+          result_mode: copy
+          position: 3
+          prompt: Suggest a subject.
       SEEDING_DATA_YAML
     end
 
     it "creates the corresponding actions with the given attributes" do
-      expect(AI::TextAction.count).to eq(2)
+      expect(AI::TextAction.count).to eq(3)
       expect(AI::TextAction.find_by(label: "Fix grammar")).to have_attributes(
         prompt: "Fix the grammar.",
         usage_scope: "everywhere",
         active: true,
         injects_type_template: false,
+        result_mode: "replace",
         position: 1
       )
       expect(AI::TextAction.find_by(label: "Sort into template")).to have_attributes(
@@ -72,7 +79,13 @@ RSpec.describe BasicData::AiTextActionSeeder do
         usage_scope: "all_work_package_types",
         active: true,
         injects_type_template: true,
+        result_mode: "replace",
         position: 2
+      )
+      expect(AI::TextAction.find_by(label: "Suggest subject")).to have_attributes(
+        usage_scope: "all_work_package_types",
+        result_mode: "copy",
+        position: 3
       )
     end
 
@@ -93,7 +106,7 @@ RSpec.describe BasicData::AiTextActionSeeder do
       end
 
       it "does not create additional actions" do
-        expect(AI::TextAction.count).to eq(2)
+        expect(AI::TextAction.count).to eq(3)
       end
 
       it "registers existing matching actions as references in the seed data" do

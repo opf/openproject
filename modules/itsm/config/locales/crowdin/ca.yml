@@ -57,6 +57,7 @@ ca:
               fetch_in_progress: Ja s'està comprovant la bústia.
               inactive: La bústia està en pausa.
               processing_failed: No s'han pogut processar els correus electrònics. Es queden a la bústia i es tornarà a intentar. Consulteu els registres del worker d'OpenProject per a més detalls.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: 'El servidor de correu ha retornat un error: %{server_message}'
               timeout: El servidor de correu ha deixat de respondre.
               tls_failed: No s'ha pogut establir una connexió segura amb el servidor de correu. Comproveu-ne el certificat.
@@ -117,36 +118,37 @@ ca:
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
-          email_caption: 'The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
+          email_caption: 'L''adreça de correu electrònic d''aquesta bústia s''utilitzarà per establir la capçalera `reply_to` dels correus electrònics sortints.
 
             '
-          incoming_email: Incoming email
-          incoming_email_description: 'Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+          incoming_email: Correu entrant
+          incoming_email_description: 'Configureu una bústia IMAP com a correu entrant. Tingueu en compte que OpenProject deixa a la safata d''entrada els correus electrònics que no es poden processar i que els administradors del projecte són els responsables de processar els que hi quedin.
 
             '
         outgoing_mail_configuration_form_component:
-          outgoing_email: Outgoing email
-          outgoing_email_description: Configure an SMTP server details as outcoming emails.
-          sender_email_caption: 'The email address of this mailbox will be visible as the sending address for outgoing emails.
+          outgoing_email: Correu sortint
+          outgoing_email_description: Configureu les dades d'un servidor SMTP per al correu sortint.
+          sender_email_caption: 'L''adreça de correu electrònic d''aquesta bústia es mostrarà com a adreça del remitent dels correus electrònics sortints.
 
             '
       helpdesk_component:
-        helpdesk_disabled: 'The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+        helpdesk_disabled: 'La funcionalitat de servei d''assistència està desactivada per a tota la instància. Poseu-vos en contacte amb l''administrador del sistema.
 
           '
-        mail_server_configuration_missing: 'The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
+        mail_server_configuration_missing: 'La configuració dels servidors de correu IMAP i SMTP és incompleta o no existeix. Poseu-vos en contacte amb l''administrador del sistema.
 
           '
-        mailbox_configuration: Mailbox configuration
+        mailbox_configuration: Configuració de la bústia
       incoming_mail_configuration_component:
-        description: Configure an IMAP mailbox for incoming emails.
-        edit: Edit incoming mail configuration
-        title: Incoming email
+        description: Configureu una bústia IMAP per als correus electrònics entrants.
+        edit: Edita la configuració del correu entrant
+        title: Correu entrant
       outgoing_mail_configuration_component:
-        description: Configure an SMTP mailbox for outgoing emails.
-        edit: Edit outgoing mail configuration
-        title: Outgoing email
+        description: Configureu una bústia SMTP per als correus electrònics sortints.
+        edit: Edita la configuració del correu sortint
+        title: Correu sortint
   label_email_without_subject: "(sense assumpte)"
+  label_email_without_text: "(no text)"
   label_helpdesk: Servei d'assistència
   label_helpdesk_role: Servei d'assistència
   label_helpdesk_user: Servei d'assistència

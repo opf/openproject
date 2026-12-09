@@ -117,7 +117,6 @@ ar:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: أَضِفْ
-    button_add_watcher: إضافة مراقب
     button_advanced_filter: Advanced filter
     button_back: الرجوع للخلف
     button_back_to_list_view: Back to list view
@@ -987,11 +986,6 @@ ar:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: إضافة مراقب
-      label_discard: تجاهل التحديد
-      label_error_loading: حدث خطأ خلال تحميل المشاهدين
-      label_loading: تحميل مشاهدين...
-      label_search_watchers: البحث عن مشاهدين
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: الرمز المُتّضَمَّن
@@ -1014,6 +1008,8 @@ ar:
         addition_label: Added to view within the comparison time period
         column_incompatible: This column does not show changes in Baseline mode.
         modification_label: Modified within the comparison time period
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removed from view within the comparison time period
       bulk_actions:
         delete: Bulk delete

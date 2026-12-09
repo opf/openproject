@@ -49,6 +49,18 @@ module AI
           rows: 8
         )
 
+        f.text_field(
+          name: :temperature,
+          label: attribute_name(:temperature),
+          type: :number,
+          input_width: :xlarge,
+          step: "any",
+          min: temperature_options.min,
+          max: temperature_max(model.temperature_was),
+          disabled: temperature_options.kind == :unsupported,
+          caption: temperature_caption
+        )
+
         f.select_list(
           name: :usage_scope,
           label: attribute_name(:usage_scope),
@@ -104,6 +116,20 @@ module AI
           )
         end
 
+        f.radio_button_group(
+          name: :result_mode,
+          label: attribute_name(:result_mode),
+          caption: I18n.t("admin.text_actions.form.result_mode_caption")
+        ) do |group|
+          AI::TextAction.result_modes.each_key do |mode|
+            group.radio_button(
+              value: mode,
+              label: I18n.t("admin.text_actions.result_modes.#{mode}.label"),
+              caption: I18n.t("admin.text_actions.result_modes.#{mode}.caption")
+            )
+          end
+        end
+
         f.submit(
           name: :submit,
           label: model.persisted? ? I18n.t(:button_save) : I18n.t(:button_create),
@@ -112,6 +138,25 @@ module AI
       end
 
       private
+
+      def temperature_options
+        @temperature_options ||= AI::TextTransforms::Gateway.build.temperature_options
+      end
+
+      def temperature_max(stored)
+        return if temperature_options.max.nil?
+
+        [temperature_options.max, stored].compact.max
+      end
+
+      def temperature_caption
+        return I18n.t("admin.text_actions.form.temperature_muted_by_thinking") if temperature_options.muted_by_thinking
+
+        key = { unsupported: "temperature_unsupported", free_text: "temperature_caption_free_text" }
+                .fetch(temperature_options.kind, "temperature_caption")
+
+        I18n.t("admin.text_actions.form.#{key}")
+      end
 
       def types_form_control
         render(

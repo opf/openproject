@@ -88,6 +88,7 @@ hy:
         injects_type_template: Insert work package type template
         label: Label
         prompt: Prompt
+        result_mode: Result
         types: Work package types
         usage_scope: Scope
       ai/text_transform_run:
@@ -609,6 +610,7 @@ hy:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: պարտադիր է։ Հնարավոր չէ ջնջել։
         cant_link_a_work_package_with_a_descendant: Աշխատանքային փաթեթը չի կարող կապվել իր ենթաառաջադրանքներից մեկի հետ։
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Այս կապը կստեղծի ցիկլային կախվածություն։
         configured_via_env: Այս օբյեկտի կազմաձևումը կառավարվում է միջավայրի փոփոխականներով և չի կարող փոփոխվել աշխատանքի ընթացքում։
         confirmation: չի համապատասխանում %{attribute}-ին։
@@ -1677,7 +1679,6 @@ hy:
       connection_check:
         authorization:
           administrator: Jira administrator
-          credentials_accepted: Credentials accepted
           header: Authorization
         configuration:
           credentials_present: Credentials
@@ -1697,9 +1698,12 @@ hy:
           basic_auth_password_missing: No password is entered for basic auth.
           basic_auth_required: The Jira Migrator needs basic auth for Jira %{version}. Select basic auth and enter the username and password of a Jira administrator.
           basic_auth_username_missing: No username is entered for basic auth.
-          credentials_rejected: Jira rejected the credentials. Check that they are correct and have not expired.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: The server at this URL did not answer with JSON. Check the URL.
           invalid_url: Enter a valid URL that starts with http:// or https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: The Jira user behind these credentials is not a Jira administrator. Use the credentials of a Jira administrator.
           not_found: The server at this URL has no Jira API. Check the URL.
           not_jira: The server at this URL did not answer like Jira. Check the URL.
@@ -1707,6 +1711,7 @@ hy:
           ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
           ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
           timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
           unknown_version: OpenProject could not determine the Jira version. The import might not work as expected. Proceed at your own risk.
           unreachable: Jira could not be reached. Check the URL and that OpenProject can reach the Jira server.
@@ -1716,6 +1721,7 @@ hy:
         not_checked: Not checked yet.
         server:
           auth_method_supported: Authentication method
+          credentials_accepted: Credentials accepted
           header: Jira server
           reachable: Server reachable
           responds_as_jira: Responds as Jira
@@ -2339,6 +2345,7 @@ hy:
       form:
         injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
         label_caption: This is the name that will be visible to users in the editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Select types
         types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
         usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
@@ -2357,6 +2364,13 @@ hy:
         title: Action
       new:
         title: New text action
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Action menu
         label_toggle: Toggle %{label}
@@ -2430,12 +2444,14 @@ hy:
       pane:
         cancel: Cancel
         close: Close
+        copied: Copied
         copy: Copy
         discard: Discard
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
         generating: Generating…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Replace
         request_failed: The request failed. Close the result and try again.
         selection_gone: The selected text is no longer there, so it cannot be replaced. You can still copy it.
@@ -3357,7 +3373,7 @@ hy:
       board_view: Ընդլայնված տախտակներ
       calculated_values: Հաշվարկվող արժեքներ
       capture_external_links: Արտաքին հղումների գրանցում
-      custom_actions: Հատուկ գործողություններ
+      custom_actions: Automations
       custom_field_hierarchies: Հիերարխիաներ
       customize_life_cycle: Կենսացիկլի հարմարեցում
       define_custom_style: Հատուկ թեմա և լոգո
@@ -3620,9 +3636,11 @@ hy:
       heading: Ցուցադրական PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Կանխադրված կերպով ընտրված են աշխատանքային փաթեթների ցանկում որպես սյունակ ավելացված բոլոր հատկանիշները։ Երկար տեքստային դաշտերը հասանելի չեն հատկանիշների աղյուսակում, սակայն կարող են ցուցադրվել դրանից ներքև։
         input_caption_required: Հնարավոր չէ արտահանել տեսքն առանց սյունակների։ Խնդրում ենք ավելացնել առնվազն մեկ սյունակ։
         input_caption_table: Կանխադրված կերպով ընտրված են աշխատանքային փաթեթների ցանկում որպես սյունակ ավելացված բոլոր հատկանիշները։ Երկար տեքստային դաշտերը հասանելի չեն աղյուսակի հիմքով արտահանումներում։
+        input_label_gantt: Add columns next to the chart
         input_label_report: Ավելացնել սյունակներ հատկանիշների աղյուսակում
       format:
         label: Նիշքի ձևաչափ
@@ -3635,7 +3653,8 @@ hy:
             label: XLS
       pdf:
         column_width:
-          label: Աղյուսակի սյունակի լայնություն
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Միջին
             narrow: Նեղ
@@ -3653,6 +3672,9 @@ hy:
             table:
               caption: Արտահանել աշխատանքային փաթեթների ցանկը աղյուսակի տեսքով՝ ցանկալի սյունակներով։
               label: Աղյուսակ
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Ընտրեք գծապատկերում ցուցադրվող ամսաթվերի խոշորացման մակարդակը։
           label: Խոշորացման մակարդակներ
@@ -4072,6 +4094,7 @@ hy:
         totals_removed_from_childless_work_packages: Աշխատանքի և առաջընթացի ընդհանուր գումարներն ավտոմատ կերպով հեռացվել են ոչ ծնող աշխատանքային փաթեթներից <a href="%{href}" target="_blank">տարբերակի թարմացման</a> հետ։ Սա սպասարկման աշխատանք է և կարող է անվտանգ կերպով անտեսվել։
       total_percent_complete_mode_changed_to_simple_average: Դուստր աշխատանքային փաթեթների «Աշխատանք» արժեքներն անտեսվում են։
       total_percent_complete_mode_changed_to_work_weighted_average: Առանց «Աշխատանք» արժեքի դուստր աշխատանքային փաթեթներն անտեսվում են։
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: կապակցված աշխատանքային փաթեթի փոփոխությունների հետևանքով
       work_package_children_changed_times: դուստր %{link}-ի փոփոխությունների հետևանքով
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -4110,6 +4133,7 @@ hy:
       system_update: OpenProject-ի համակարգային թարմացում՝
       total_percent_complete_mode_changed_to_simple_average: "«Կատարման %» ընդհանուր արժեքների հաշվարկն այժմ հիմնված է միայն «Կատարման %» արժեքների պարզ միջինի վրա։"
       total_percent_complete_mode_changed_to_work_weighted_average: "«Կատարման %» ընդհանուր արժեքների հաշվարկն այժմ կշռվում է ըստ «Աշխատանք» արժեքի։"
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: Կրկնօրինակ աշխատանքային փաթեթը թարմացվել է՝
       work_package_parent_deleted: Ծնողը հեռացվել է
@@ -4303,6 +4327,7 @@ hy:
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(ջնջված ընտրանք)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Կազմակերպություն
   label_departments_description_html: 'Սահմանեք Ձեր ընկերության կառուցվածքը՝ հիերարխիկ կերպով ստեղծելով ստորաբաժանումներ և ենթաստորաբաժանումներ։ Սա թույլ է տալիս արտացոլել հաշվետվողականության կապերը և OpenProject-ում պահպանել Ձեր կազմակերպության հստակ ու կառուցվածքային պատկերը։ Կարող եք նաև ներմուծել առկա կազմակերպական կառուցվածքը [LDAP ստորաբաժանումների համաժամացման](ldap_docs_article) միջոցով։
@@ -7039,7 +7064,10 @@ hy:
         label_built_in_attribute_actions: Ներկառուցված հատկանիշի գործողություններ
       custom_field_row_component:
         label_user_custom_field_actions: Օգտատիրոջ հատկանիշի գործողություններ
-      label_move_to_section: Move to %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Ավելացնել օգտատիրոջ հատկանիշ
         label_edit_section: Խմբագրել վերնագիրը
@@ -8110,6 +8138,13 @@ hy:
       note_placeholder: Ինչո՞ւ եք սահմանում այս հիշեցումը։
       success_deletion_message: Հիշեցումը հաջողությամբ ջնջվել է։
       success_update_message: Հիշեցումը հաջողությամբ թարմացվել է։
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Ավելացրեք կապեր այլ աշխատանքային փաթեթների հետ՝ դրանց միջև հղում ստեղծելու համար։

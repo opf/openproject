@@ -117,7 +117,6 @@ ca:
       toggle_title: Base de referència
     breadcrumb: Ruta de navegació
     button_add: Afegir
-    button_add_watcher: Afegir observador
     button_advanced_filter: Filtres avançats
     button_back: Endarrere
     button_back_to_list_view: Tornar a la vista de llista
@@ -951,11 +950,6 @@ ca:
       list: Taula
       timeline: Gantt
     watchers:
-      label_add: Afegir observadors
-      label_discard: Descartar la selecció
-      label_error_loading: S'ha produït un error carregant dels observadors
-      label_loading: carregant observadors...
-      label_search_watchers: Cercar observadors
       typeahead_placeholder: Cercar possibles observadors
     wiki_formatting:
       code: Codi entre línies
@@ -978,6 +972,8 @@ ca:
         addition_label: Afegit a la vista en el període de temps de la comparació
         column_incompatible: Aquesta columna no mostra els canvis en el mode de línia de base.
         modification_label: Modificat dins del període de temps de la comparació
+        previous_date_tooltip: 'Data anterior: %{date}'
+        previous_dates_tooltip: 'Dates anteriors: %{start_date} - %{finish_date}'
         removal_label: Eliminat de la vista en el període de temps de la comparació
       bulk_actions:
         delete: Eliminació massiva

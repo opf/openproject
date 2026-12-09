@@ -38,7 +38,7 @@ RSpec.describe "API v3 Work package resource",
 
   shared_let(:closed_status) { create(:closed_status) }
   shared_let(:project) do
-    create(:project, identifier: "test_project", public: false)
+    create(:project, public: false)
   end
 
   let(:work_package) do
@@ -1415,6 +1415,27 @@ RSpec.describe "API v3 Work package resource",
 
           expect(work_package.attachments)
             .to match_array(attachment)
+        end
+      end
+
+      context "with minimal response requested" do
+        before do
+          header("Prefer", "return=minimal")
+        end
+
+        let(:params) { valid_params.merge(subject: "Updated subject") }
+        let!(:original_lock_version) { work_package.lock_version }
+
+        include_context "with application/hal+json content type"
+        include_context "patch request"
+
+        it "responds with 204 and an empty body" do
+          expect(response).to have_http_status(:no_content)
+          expect(response.body).to be_empty
+        end
+
+        it "changes lock version" do
+          expect(work_package.reload.lock_version).not_to eq(original_lock_version)
         end
       end
     end

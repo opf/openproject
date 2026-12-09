@@ -30,24 +30,51 @@
 module Admin
   # Assigns a model to each registered AI feature.
   class LlmFeatureBindingsController < ApplicationController
+    include OpTurbo::ComponentStream
+
     layout "admin"
     menu_item :llm_connection
+
+    SETTINGS = %i[ai_text_assistant_thinking ai_text_assistant_temperature].freeze
+    RETESTS = {
+      ai_text_assistant_thinking: :thinking_retest_error,
+      ai_text_assistant_temperature: :temperature_retest_error
+    }.freeze
 
     before_action :require_feature
     before_action :require_admin
     before_action :set_connection
-    before_action :require_enabled_connection
+    before_action :require_available
 
     def index
-      @features = OpenProject::Llm::Features.enabled
+      @features = OpenProject::Llm::Features.enabled.reject(&:embedding?)
       @bindings = bindings_by_feature_key
     end
 
     def update
       feature = OpenProject::Llm::Features[params[:id]]
-      assign(feature)
+      binding = binding_for(feature)
+      model_changed = assign_model(binding)
+      return render_errors(feature, binding) unless binding.save
 
+      verdict = probe_capabilities(feature, binding)
+      errors = settings_errors(feature, model_changed:)
+      return render_errors(feature, binding, errors) if errors.any?
+
+      confirm_assignment(feature, verdict)
       redirect_to llm_feature_bindings_path, status: :see_other
+    rescue OpenProject::Llm::UnknownFeature
+      render_404
+    end
+
+    def refresh_form
+      feature = OpenProject::Llm::Features[params[:id]]
+
+      binding = binding_for(feature)
+      assign_model(binding)
+
+      update_via_turbo_stream(component: form_component(feature, binding))
+      respond_with_turbo_streams
     rescue OpenProject::Llm::UnknownFeature
       render_404
     end
@@ -55,11 +82,11 @@ module Admin
     private
 
     def set_connection
-      @connection = LlmConnection.active_connection
+      @connection = LlmConnection.current
     end
 
-    def require_enabled_connection
-      return if Setting.llm_features_enabled? && @connection.configured?
+    def require_available
+      return if LlmConnection.available?
 
       flash[:notice] = t("admin.llm_connections.disabled_notice")
       redirect_to llm_connection_path, status: :see_other
@@ -79,15 +106,74 @@ module Admin
       @connection.feature_bindings.find_or_initialize_by(feature_key: feature.key.to_s)
     end
 
-    def assign(feature)
-      binding = build_binding(feature)
+    def assign_model(binding)
+      previous_model = binding.resolved_model
+      binding.llm_model_id = binding_params[:llm_model_id].presence
+      binding.resolved_model != previous_model
+    end
 
-      unless binding.save
-        flash[:error] = binding.errors.full_messages.join(", ")
-        return
+    def settings_errors(feature, model_changed:)
+      settings = submitted_settings(feature)
+      errors = model_changed && retest?(feature) ? retest_errors(settings) : {}
+      return errors if errors.any? || settings.empty?
+
+      call = ::Settings::UpdateService.new(user: current_user).call(settings)
+      call.success? ? {} : errors_by_setting(call.errors, settings)
+    end
+
+    def retest?(feature)
+      feature.key == :description_assistant &&
+        OpenProject::FeatureDecisions.ai_text_actions_active? &&
+        EnterpriseToken.allows_to?(:text_assistant)
+    end
+
+    def retest_errors(settings)
+      check = AI::TextTransforms::SettingsCheck.new
+
+      kept_values(settings).each_with_object({}) do |(name, value), errors|
+        key, options = check.public_send(RETESTS.fetch(name), value)
+        errors[field_for(key, name)] = check.message(key, options) if key
       end
+    end
 
-      confirm_assignment(feature, probe_capabilities(feature, binding))
+    def kept_values(settings)
+      SETTINGS.index_with { |name| Setting.public_send(name).to_s }
+              .select { |name, value| value.present? && settings.fetch(name, value) == value }
+    end
+
+    def submitted_settings(feature)
+      return {} unless feature.key == :description_assistant
+
+      binding_params.slice(*SETTINGS).to_h.symbolize_keys.transform_values { |value| value.to_s.strip }
+    end
+
+    def errors_by_setting(errors, settings)
+      errors.each_with_object({}) do |error, by_setting|
+        field = field_for(error.type, settings.keys.first)
+        by_setting[field] = [by_setting[field], error.message].compact.join(" ")
+      end
+    end
+
+    def field_for(key, fallback)
+      return :llm_model_id if key.to_s.start_with?("ai_text_assistant_model")
+
+      SETTINGS.find { |name| key.to_s.start_with?(name.to_s) } || fallback
+    end
+
+    def render_errors(feature, binding, settings_errors = {})
+      update_via_turbo_stream(component: form_component(feature, binding, settings_errors))
+      respond_with_turbo_streams(status: :unprocessable_content) do |format|
+        format.html do
+          flash[:error] = (binding.errors.full_messages + settings_errors.values).join(" ")
+          redirect_to llm_feature_bindings_path, status: :see_other
+        end
+      end
+    end
+
+    def form_component(feature, binding, settings_errors = {})
+      LlmConnections::FeatureBindingFormComponent.new(feature:, connection: @connection, binding:, settings_errors:,
+                                                      submitted_settings: submitted_settings(feature),
+                                                      picked_provider_id: params.dig(:llm_feature_binding, :provider_id))
     end
 
     # The probe may just have proven the chosen model cannot do what the feature
@@ -103,22 +189,19 @@ module Admin
       end
     end
 
-    def build_binding(feature)
-      binding = binding_for(feature)
-      binding.model_id = binding_params[:model_id].presence
-      binding
-    end
-
     def binding_params
-      @binding_params ||= params.expect(llm_feature_binding: %i[model_id])
+      @binding_params ||= params.expect(llm_feature_binding: [:llm_model_id, *SETTINGS])
     end
 
     # The verdict that actually matters is the one for the model an administrator
     # just chose, so it is fetched now rather than left unknown until first use.
     def probe_capabilities(feature, binding)
-      return if feature.requires.empty? || binding.model_id.blank?
+      return if feature.requires.empty? || binding.llm_model.blank?
 
-      LlmConnections::DetectCapabilitiesService.new(@connection).detect(binding.model_id).result
+      LlmConnections::DetectCapabilitiesService
+        .new(binding.llm_model.inference_provider)
+        .detect(binding.llm_model.external_id)
+        .result
     end
   end
 end

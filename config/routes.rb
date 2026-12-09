@@ -1091,6 +1091,7 @@ Rails.application.routes.draw do
                 param: :key, only: [] do
         member do
           put :drop
+          get :move_dialog
         end
       end
 
@@ -1384,6 +1385,9 @@ Rails.application.routes.draw do
 
     resources :relations_tab, only: %i[index], controller: "work_package_relations_tab"
     resources :relations, only: %i[new create edit update destroy], controller: "work_package_relations"
+
+    resources :watchers_tab, only: %i[index], controller: "work_package_watchers_tab"
+    resources :watchers, only: %i[new create destroy], controller: "work_package_watchers"
 
     resources :reminders,
               controller: "work_packages/reminders",

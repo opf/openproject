@@ -25,7 +25,7 @@ This is where you act on what you decided in the "confirm you can accept what do
 - [ ] **Workflows** (which status transitions are allowed for which roles) — only a basic, permissive setup is created automatically, in the workflow of each imported project's type variant. Recreate the transitions you need under Administration → Work packages → Workflows. Planned: [JIM-153](https://community.openproject.org/projects/JIM/work_packages/JIM-153).
 - [ ] **Permission schemes / roles**, beyond the one basic role the import creates — set these up under Administration → Roles and permissions. Planned: [JIM-97](https://community.openproject.org/projects/JIM/work_packages/JIM-97).
 - [ ] **Agile boards** (Scrum/Kanban setup, filters, swimlanes) — recreate using OpenProject's Backlogs or Agile boards module. Planned: [JIM-106](https://community.openproject.org/projects/JIM/work_packages/JIM-106).
-- [ ] **Epic Links, Story Points** - recreate from whatever you exported beforehand.
+- [ ] **Epic Links** - recreate from whatever you exported beforehand.
 - [ ] Anything from **Confluence** — entirely out of scope for this tool; plan a separate migration for it if needed.
 
 ## Clean-up and verification

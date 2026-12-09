@@ -66,7 +66,7 @@ zh-TW:
         spent_units: 支出單位
     errors:
       messages:
-        cost_type_in_use_cannot_disable: cannot be disabled because costs have already been logged for it in this project.
+        cost_type_in_use_cannot_disable: 無法停用，因為此專案中已有此類型的成本紀錄。
       models:
         cost_types_project:
           attributes:
@@ -174,7 +174,7 @@ zh-TW:
         for_all_projects_hint: 此成本類型已於所有專案中啟用。
         heading: 費用類別
         hint: Select which cost types are displayed in your project when members log their costs.
-        in_use_hint: This cost type cannot be disabled because costs have already been logged for it in this project.
+        in_use_hint: 此專案中已有此成本類型的成本紀錄，因此無法停用。
         none_active: 目前此專案中沒有任何成本類型處於有效狀態。
       time_and_costs: 時間與費用
       time_entry_activities:

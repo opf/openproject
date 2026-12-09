@@ -1,0 +1,8 @@
+---
+description: |-
+  Placeholder users are principals that stand in for people who do not (yet) have an account. They can be added
+  as project members and assigned to work packages, but cannot log in. Managing them requires the global
+  `manage_placeholder_user` permission.
+
+  The properties and links of the resource are documented in the `PlaceholderUserModel` schema.
+name: Placeholder users

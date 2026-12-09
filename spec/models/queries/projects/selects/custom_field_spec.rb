@@ -54,8 +54,13 @@ RSpec.describe Queries::Projects::Selects::CustomField do
     let(:id) { 42 }
 
     before do
+      visible_scope = instance_double(ActiveRecord::Relation)
       allow(ProjectCustomField)
         .to receive(:visible)
+              .and_return(visible_scope)
+      allow(visible_scope)
+        .to receive(:preload)
+              .with(:custom_options)
               .and_return([custom_field].compact)
     end
 

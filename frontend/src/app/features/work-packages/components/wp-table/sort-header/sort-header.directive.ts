@@ -58,6 +58,7 @@ import { OpActionMenuComponent } from 'core-app/shared/components/op-context-men
 import { OpContextMenuCloseReason, OpContextMenuItem } from 'core-app/shared/components/op-context-menu/op-context-menu.types';
 import { FocusPosition, samePosition } from 'core-app/features/work-packages/components/wp-fast-table/handlers/state/keyboard/focus-position';
 import { primarySortDirection } from './primary-sort-direction';
+import { SortAscIconComponent, SortDescIconComponent } from '@openproject/octicons-angular';
 import { ColumnMenuHost, ColumnMenuItems } from './column-menu-items';
 
 @Component({
@@ -125,6 +126,14 @@ export class SortHeaderDirective implements ColumnMenuHost {
   readonly directionClass = computed(() => {
     this.sortState();
     return primarySortDirection(this.wpTableSortBy.current, this.headerColumn()) ?? '';
+  });
+
+  protected readonly sortIcon = computed(() => {
+    switch (this.directionClass()) {
+      case 'asc': return SortAscIconComponent;
+      case 'desc': return SortDescIconComponent;
+      default: return null;
+    }
   });
 
   readonly columnType = computed<'plain'|'hierarchy'|'relation'|'sort'>(() => {

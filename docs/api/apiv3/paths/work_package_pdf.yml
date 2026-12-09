@@ -4,7 +4,7 @@ get:
   summary: Export a work package as PDF
   operationId: get_work_package_pdf
   tags:
-    - Work Packages
+    - Work packages
   description: |-
     Renders a single work package as a PDF document and returns it as a file download.
 
