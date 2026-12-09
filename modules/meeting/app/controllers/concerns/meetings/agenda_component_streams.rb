@@ -502,11 +502,6 @@ module Meetings
         dispatch_event_via_turbo_stream(Meetings::ShowComponent::AGENDA_RECONCILED_EVENT)
       end
 
-      def announce_section_rename_via_turbo_stream(meeting_section: @meeting_section)
-        dispatch_event_via_turbo_stream(Meetings::ShowComponent::SECTION_RENAMED_EVENT,
-                                        detail: { id: meeting_section.id.to_s, title: meeting_section.display_title })
-      end
-
       def respond_with_refused_move(message, meeting: @meeting)
         render_error_flash_message_via_turbo_stream(message:)
         update_agenda_after_move_via_turbo_stream(meeting:)

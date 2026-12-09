@@ -34,7 +34,6 @@ module Meetings
 
     AGENDA_ID = "meetings-show-component-agenda"
     AGENDA_RECONCILED_EVENT = "op-dispatched:meetings:agenda-reconciled"
-    SECTION_RENAMED_EVENT = "op-dispatched:meetings:section-renamed"
 
     def initialize(meeting:, state: :show)
       super
@@ -57,8 +56,7 @@ module Meetings
       {
         controller: "sortable-lists meetings--agenda",
         action: "sortable-lists:before-move->meetings--agenda#confirmMove " \
-                "#{AGENDA_RECONCILED_EVENT}@document->meetings--agenda#resetAfterReconcile " \
-                "#{SECTION_RENAMED_EVENT}@document->meetings--agenda#renameSection",
+                "#{AGENDA_RECONCILED_EVENT}@document->meetings--agenda#resetAfterReconcile",
         sortable_lists_move_url_templates_value: move_url_templates.to_json,
         sortable_lists_sortable_lists__list_outlet: "##{AGENDA_ID} [data-controller~='sortable-lists--list']",
         sortable_lists_sortable_lists__item_outlet: "##{AGENDA_ID} [data-controller~='sortable-lists--item']"

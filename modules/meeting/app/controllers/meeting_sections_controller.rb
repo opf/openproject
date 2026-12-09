@@ -109,7 +109,6 @@ class MeetingSectionsController < ApplicationController
       update_header_component_via_turbo_stream
       update_sidebar_details_component_via_turbo_stream
       update_new_button_via_turbo_stream(disabled: false)
-      announce_section_rename_via_turbo_stream
     else
       # show errors
       update_section_header_via_turbo_stream(state: :edit)

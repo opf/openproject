@@ -67,7 +67,7 @@ describe('Meetings agenda controller', () => {
   async function mountAgenda(rows:string, extra = '') {
     await ctx.mount(`
       <div data-controller="meetings--agenda"
-           data-action="sortable-lists:before-move->meetings--agenda#confirmMove op-dispatched:meetings:agenda-reconciled@document->meetings--agenda#resetAfterReconcile op-dispatched:meetings:section-renamed@document->meetings--agenda#renameSection">
+           data-action="sortable-lists:before-move->meetings--agenda#confirmMove op-dispatched:meetings:agenda-reconciled@document->meetings--agenda#resetAfterReconcile">
         <ul id="agenda-list">${rows}</ul>
         ${extra}
       </div>
@@ -169,43 +169,6 @@ describe('Meetings agenda controller', () => {
       expect(rowIds()).toEqual(['item-2', 'item-1']);
       expect(ctx.screen.queryByRole('textbox', { name: 'Title 2' })).toBeNull();
       expect(ctx.container.querySelector('#show-2')).toHaveTextContent('Second');
-    });
-  });
-
-  describe('renaming a section', () => {
-    const section = (id:string, title:string) => `
-      <div data-sortable-lists--item-type-value="meeting_section" data-sortable-lists--item-id-value="${id}"
-           data-sortable-lists--item-label-value="${title}">
-        <ul data-sortable-lists--list-type-value="meeting_agenda_item" data-sortable-lists--list-id-value="${id}"
-            data-sortable-lists--list-name-value="${title}"></ul>
-      </div>`;
-
-    const rename = (detail:unknown) => document.dispatchEvent(
-      new CustomEvent('op-dispatched:meetings:section-renamed', { detail }),
-    );
-
-    const names = (id:string) => {
-      const item = ctx.container.querySelector(`[data-sortable-lists--item-id-value="${id}"]`)!;
-      const list = ctx.container.querySelector(`[data-sortable-lists--list-id-value="${id}"]`)!;
-      return [item.getAttribute('data-sortable-lists--item-label-value'), list.getAttribute('data-sortable-lists--list-name-value')];
-    };
-
-    it('names the renamed section and its item list by the new title, leaving other sections alone', async () => {
-      await mountAgenda('', section('1', 'Untitled') + section('2', 'Other'));
-
-      rename({ id: '1', title: 'Decisions' });
-
-      expect(names('1')).toEqual(['Decisions', 'Decisions']);
-      expect(names('2')).toEqual(['Other', 'Other']);
-    });
-
-    it('ignores a rename without an id and a title', async () => {
-      await mountAgenda('', section('1', 'Untitled'));
-
-      rename({ id: 1, title: 'Decisions' });
-      rename(null);
-
-      expect(names('1')).toEqual(['Untitled', 'Untitled']);
     });
   });
 
