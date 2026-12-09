@@ -106,11 +106,15 @@ class CustomValue < ApplicationRecord
     return false unless custom_field.multi_value?
 
     [custom_field.default_value, value].all?(&:blank?) \
-      || custom_field.default_value&.include?(custom_field.cast_value(value))
+      || custom_field.default_value&.include?(value_comparable_with_default)
   end
 
   def value_is_same_as_default?
-    custom_field.cast_value(value) == custom_field.default_value
+    value_comparable_with_default == custom_field.default_value
+  end
+
+  def value_comparable_with_default
+    custom_field.list? ? value.presence : custom_field.cast_value(value)
   end
 
   def validate_presence_of_required_value

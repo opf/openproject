@@ -77,7 +77,7 @@ module CustomFieldsHelper
                         id: field_id,
                         multiple: custom_field.multi_value?,
                         include_blank: I18n.t(:label_no_change_option))
-    when "hierarchy", "weighted_item_list"
+    when "weighted_item_list"
       base_options = []
       result = custom_field.hierarchy_root.descendants_preordered
         .select { |item| usable_in_all?(custom_field, usable_in, item.id) }

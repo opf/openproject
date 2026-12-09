@@ -69,13 +69,13 @@ RSpec.describe CustomFieldsHelper do
 
       context "for a list custom field" do
         let(:custom_field) { create(:list_wp_custom_field, :project_specific_allowlist, possible_values: %w[A B]) }
-        let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-        let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
+        let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+        let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
 
         before do
-          create(:project_specific_value_restriction, project:, custom_option: option_a)
-          create(:project_specific_value_restriction, project:, custom_option: option_b)
-          create(:project_specific_value_restriction, project: other_project, custom_option: option_a)
+          create(:project_specific_value_restriction, project:, hierarchy_item: option_a)
+          create(:project_specific_value_restriction, project:, hierarchy_item: option_b)
+          create(:project_specific_value_restriction, project: other_project, hierarchy_item: option_a)
         end
 
         context "for a single project" do
