@@ -48,7 +48,8 @@ RSpec.describe Meetings::ShowComponent, type: :component do
     expect(root["data-controller"]).to eq("sortable-lists meetings--agenda")
     expect(root["data-action"].split).to contain_exactly(
       "sortable-lists:before-move->meetings--agenda#confirmMove",
-      "op-dispatched:meetings:agenda-reconciled@document->meetings--agenda#resetAfterReconcile"
+      "op-dispatched:meetings:agenda-reconciled@document->meetings--agenda#resetAfterReconcile",
+      "op-dispatched:meetings:section-renamed@document->meetings--agenda#renameSection"
     )
     expect(root["data-sortable-lists-sortable-lists--list-outlet"])
       .to eq("#meetings-show-component-agenda [data-controller~='sortable-lists--list']")

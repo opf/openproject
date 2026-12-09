@@ -33,6 +33,11 @@ import { hasUnsavedChanges } from '../../../helpers/meetings-helpers';
 const isCollapsible = (node:EventTarget|null):node is CollapsibleElement => node instanceof Element
   && node.matches('collapsible-header, collapsible-section');
 
+const isSectionRename = (detail:unknown):detail is { id:string; title:string } => typeof detail === 'object'
+  && detail !== null
+  && typeof (detail as { id?:unknown }).id === 'string'
+  && typeof (detail as { title?:unknown }).title === 'string';
+
 export default class AgendaController extends Controller<HTMLElement> {
   private readonly collapsedBeforeMorph = new WeakMap<Element, boolean>();
 
@@ -75,6 +80,24 @@ export default class AgendaController extends Controller<HTMLElement> {
       this.discardConfirmed = false;
       window.OpenProject.pageState = 'pristine';
     }
+  }
+
+  // The section header is replaced on its own, so the sortable-lists names of
+  // the section and its item list would otherwise keep the old title until
+  // the next morph of the agenda.
+  renameSection(event:Event):void {
+    const { detail } = event as CustomEvent<unknown>;
+    if (!isSectionRename(detail)) {
+      return;
+    }
+
+    const id = CSS.escape(detail.id);
+    this.element
+      .querySelector(`[data-sortable-lists--item-type-value="meeting_section"][data-sortable-lists--item-id-value="${id}"]`)
+      ?.setAttribute('data-sortable-lists--item-label-value', detail.title);
+    this.element
+      .querySelector(`[data-sortable-lists--list-type-value="meeting_agenda_item"][data-sortable-lists--list-id-value="${id}"]`)
+      ?.setAttribute('data-sortable-lists--list-name-value', detail.title);
   }
 
   private beforeMorph(event:TurboBeforeMorphElementEvent):void {

@@ -110,6 +110,27 @@ RSpec.describe "Meeting sections requests",
         expect(response).to have_http_status(:forbidden)
       end
     end
+
+    context "when renaming a section with the manage_agendas permission" do
+      let(:agenda_manager) { create(:user, member_with_permissions: { project => %i[view_meetings manage_agendas] }) }
+      let(:section) { create(:meeting_section, meeting:, title: "Old title") }
+
+      before do
+        login_as agenda_manager
+      end
+
+      it "tells the agenda the new title, so moves announce it", :aggregate_failures do
+        put project_meeting_section_path(project, meeting, section),
+            params: { meeting_section: { title: "New title" } },
+            as: :turbo_stream
+
+        expect(response).to have_http_status(:ok)
+        expect(response).to have_turbo_stream(action: "dispatchEvent") do |streams|
+          rename = streams.find { it["event-name"] == Meetings::ShowComponent::SECTION_RENAMED_EVENT }
+          expect(JSON.parse(rename["detail"])).to eq("id" => section.id.to_s, "title" => "New title")
+        end
+      end
+    end
   end
 
   describe "destroy" do
