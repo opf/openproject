@@ -72,6 +72,8 @@ Rails.application.routes.draw do
       end
     end
 
+    resource :semantic_search, only: %i[show], controller: "admin/semantic_searches"
+
     resources :semantic_indexes, only: %i[create update destroy], controller: "admin/semantic_indexes" do
       collection do
         get :new_dialog, defaults: { format: :turbo_stream }

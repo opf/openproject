@@ -90,26 +90,15 @@ def hold_or_continue(request, path, holding, held)
   end
 end
 
-# Ferrum is yet support `fill_options` as a Hash
+# Clears a field with Backspace, as a user would, without the blur that
+# `set` and `fill_in` end with, which would close the editor or menu that
+# the field belongs to.
 def clear_input_field_contents(input_element)
-  if input_element.is_a? String
-    input_element = find_field(input_element)
-  end
+  input_element = find_field(input_element) if input_element.is_a?(String)
+  length = input_element.value.to_s.length
+  return if length.zero?
 
-  return unless input_element.value.length.positive?
-
-  # Move to the end of the input field and then backspace to clear the field.
-  rights = Array.new(input_element.value.length, :right)
-  backspaces = Array.new(input_element.value.length, :backspace)
-  input_element.native.node.type(*rights)
-  input_element.native.node.type(*backspaces)
-end
-
-def send_keys_without_click(element, *keys)
-  return element.send_keys(*keys) unless using_cuprite?
-
-  element.native.node.focus
-  page.driver.current_page.keyboard.type(*keys)
+  input_element.send_keys(:end, *Array.new(length, :backspace))
 end
 
 def wait_for_request(url_pattern, method: "GET", wait: Capybara.default_max_wait_time)
