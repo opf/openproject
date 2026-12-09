@@ -62,6 +62,7 @@ import {
   resolveItemPosition,
   resolveItemType,
   resolveMoveAvailability,
+  reorderLeavesRowsInPlace,
   restoreRowPositions,
   rowOf,
   rowsRemainAt,
@@ -771,6 +772,13 @@ export default class SortableListsController extends Controller<HTMLElement> imp
     moveUrl:string;
     collapseSelectionOnto?:HTMLElement;
   }):Promise<void> {
+    // Comparing DOM placement (not predecessor ids) keeps non-item rows such
+    // as truncation markers out of the equation.
+    if (reorderLeavesRowsInPlace({ rows, rowsContainer, previousItemId })) {
+      debugLog('sortable-lists: ignoring move, the item landed at its original position');
+      return;
+    }
+
     if (!this.confirmMove({ rows, items, listData, previousItemId })) {
       debugLog('sortable-lists: move cancelled by a before-move listener');
       return;
@@ -790,15 +798,6 @@ export default class SortableListsController extends Controller<HTMLElement> imp
     const retainSelection = rows.length > 1 && !announcementContext.crossList;
     const rollback = captureRowPositions(rows);
     reorderRows({ rows, rowsContainer, previousItemId });
-
-    // The reorder resolving back to the block's current DOM position means
-    // the move is a no-op — nothing to persist, so no request. Comparing DOM
-    // placement (not predecessor ids) keeps non-item rows such as truncation
-    // markers out of the equation.
-    if (rowsRemainAt(rollback)) {
-      debugLog('sortable-lists: ignoring move, the item landed at its original position');
-      return;
-    }
 
     this.announceMove(announcementContext, rows, rowsContainer);
 

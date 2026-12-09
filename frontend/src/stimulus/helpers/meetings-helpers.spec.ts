@@ -101,6 +101,16 @@ describe('hasUnsavedChanges', () => {
     expect(hasUnsavedChanges(root)).toBe(false);
   });
 
+  it('treats a form re-rendered with a rejected draft as dirty', () => {
+    const root = render(`
+      <div data-root>
+        <div data-meetings-unsaved-draft="true"><input type="text" value="Rejected title"></div>
+      </div>
+    `);
+
+    expect(hasUnsavedChanges(root)).toBe(true);
+  });
+
   it('reports pageWasEdited', () => {
     window.OpenProject.pageState = 'edited';
     const root = render('<div data-root><input type="text" data-initial-value="A" value="A"></div>');

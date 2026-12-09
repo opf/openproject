@@ -102,7 +102,6 @@ Rails.application.routes.draw do
         member do
           get :cancel_edit
           put :drop
-          put :move
           get :move_to_next_dialog, action: :move_to_next_meeting_dialog
           post :move_to_next, action: :move_to_next_meeting
           get :duplicate_in_next_dialog, action: :duplicate_in_next_meeting_dialog
@@ -137,7 +136,6 @@ Rails.application.routes.draw do
         member do
           post :cancel_edit
           put :drop
-          put :move
         end
       end
 
