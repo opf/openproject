@@ -31,6 +31,7 @@ require "spec_helper"
 require_module_spec_helper
 
 RSpec.describe "Semantic search in the global search", :js,
+               with_ee: %i[semantic_search],
                with_flag: { llm_connection: true, semantic_search: true },
                with_settings: { llm_features_enabled: true } do
   create_shared_association_defaults_for_work_package_factory

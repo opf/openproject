@@ -33,6 +33,7 @@ module Llm
       ENTERPRISE_FEATURE = :semantic_search
 
       def self.available?
+        return false unless EnterpriseToken.allows_to?(ENTERPRISE_FEATURE)
         return false unless runtime.ready?
 
         active_semantic_index&.searchable? || false
