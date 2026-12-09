@@ -44,10 +44,6 @@ module OpenProject::GithubIntegration
       }
     end
 
-    initializer "github.feature_decisions" do
-      OpenProject::FeatureDecisions.add :deploy_targets
-    end
-
     register(
       "openproject-github_integration",
       author_url: "https://www.openproject.org/",
@@ -68,22 +64,6 @@ module OpenProject::GithubIntegration
                    {},
                    permissible_on: %i[work_package project])
       end
-    end
-
-    add_cron_jobs do
-      jobs = {}
-
-      # Enabling the feature flag at runtime won't enable
-      # the cron job. So if you want this feature, enable it
-      # at start-time.
-      if OpenProject::FeatureDecisions.deploy_targets_active?
-        jobs[:"Cron::CheckDeployStatusJob"] = {
-          cron: "15,45 * * * *", # runs every half hour
-          class: ::Cron::CheckDeployStatusJob.name
-        }
-      end
-
-      jobs
     end
   end
 end

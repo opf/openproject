@@ -59,15 +59,20 @@ class FillFromGithub < ActiveRecord::Migration[8.1]
     base_url = URI.parse(pr_url).tap { |u| u.path = "" }
     # Read through Setting rather than the settings table so that ENV overrides are respected.
     # This requires the github_integration plugin to stay registered until this migration is squashed.
-    settings = Setting.plugin_openproject_github_integration.stringify_keys
-    options = settings.except("github_user_id").merge("url" => base_url)
-    options["webhook_user_id"] = settings["github_user_id"] if settings.key?("github_user_id")
+    options = provider_options(Setting.plugin_openproject_github_integration.stringify_keys, base_url)
 
     select_value(<<~SQL.squish)
       INSERT INTO repository_providers (name, type, options, created_at, updated_at)
       VALUES ('GitHub', 'Repositories::GithubProvider', #{quote(options.to_json)}, NOW(), NOW())
       RETURNING id
     SQL
+  end
+
+  def provider_options(settings, base_url)
+    options = settings.except("github_user_id", "github_access_token").merge("url" => base_url)
+    options["webhook_user_id"] = settings["github_user_id"] if settings.key?("github_user_id")
+    options["api_token"] = settings["github_access_token"] if settings["github_access_token"].present?
+    options
   end
 
   def insert_users(provider_id)

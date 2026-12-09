@@ -31,6 +31,4 @@ Rails.application.routes.draw do
       resource :settings, only: %i[show update]
     end
   end
-
-  resources :deploy_targets, only: %i[index new create destroy]
 end

@@ -45,6 +45,10 @@ module Repositories::Gitlab
       end
     end
 
+    namespace("queries") do
+      register(:commit_contained, Repositories::Gitlab::Queries::CommitContained)
+    end
+
     namespace("contracts") do
       register(:create, Repositories::GitlabProviders::CreateContract)
       register(:update, Repositories::GitlabProviders::UpdateContract)

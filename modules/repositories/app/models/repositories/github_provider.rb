@@ -31,10 +31,20 @@
 module Repositories
   class GithubProvider < Provider
     store_attribute :options, :webhook_secret, :string
+    store_attribute :options, :api_token, :string
+
+    # Like the webhook user, the token is optional and its key is stored even when blank
+    def api_token=(value)
+      super
+      options["api_token"] = api_token
+    end
+
+    def api_token_configured? = options.key?("api_token")
 
     class << self
       def registry_prefix = "github"
       def icon = :"mark-github"
+      def supports_deploy_targets? = true
       def generate_webhook_secret = SecureRandom.hex(32)
     end
   end

@@ -75,6 +75,10 @@ module OpenProject::Repositories
       end
     end
 
+    initializer "repositories.feature_decisions" do
+      OpenProject::FeatureDecisions.add :deploy_targets
+    end
+
     initializer "repositories.resource_colors" do
       Rails.application.reloader.to_prepare do
         ::Highlighting::Registry.register_static(key: "repositories_issue_status",
@@ -117,6 +121,21 @@ module OpenProject::Repositories
         ::OpenProject::Notifications.subscribe("github.#{event}") do |payload|
           ::Repositories::Github::NotificationHandlers.public_send(event, payload)
         end
+      end
+    end
+
+    add_cron_jobs do
+      # Enabling the feature flag at runtime won't enable the cron job.
+      # So if you want this feature, enable it at start-time.
+      if OpenProject::FeatureDecisions.deploy_targets_active?
+        {
+          "Repositories::CheckDeployStatusJob": {
+            cron: "15,45 * * * *", # runs every half hour
+            class: ::Repositories::CheckDeployStatusJob.name
+          }
+        }
+      else
+        {}
       end
     end
 

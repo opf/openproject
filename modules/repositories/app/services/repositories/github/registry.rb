@@ -37,12 +37,18 @@ module Repositories::Github
       register(:general_information, Repositories::Admin::GeneralInfoComponent)
       register(:webhook_user, Repositories::Admin::WebhookUserInfoComponent)
       register(:webhook, Repositories::Admin::WebhookInfoComponent)
+      register(:api_token, Repositories::Admin::APITokenInfoComponent)
 
       namespace("forms") do
         register(:general_information, Repositories::Admin::Forms::GeneralInfoFormComponent)
         register(:webhook_user, Repositories::Admin::Forms::WebhookUserFormComponent)
         register(:webhook, Repositories::Admin::Forms::WebhookFormComponent)
+        register(:api_token, Repositories::Admin::Forms::APITokenFormComponent)
       end
+    end
+
+    namespace("queries") do
+      register(:commit_contained, Repositories::Github::Queries::CommitContained)
     end
 
     namespace("contracts") do

@@ -31,23 +31,13 @@ module GithubIntegration
   module Admin
     class PageHeaderComponent < ApplicationComponent
       def tabs
-        result = [
+        [
           {
             name: "settings",
             path: github_integration_admin_settings_path,
             label: t(:label_setting_plural)
           }
         ]
-
-        if OpenProject::FeatureDecisions.deploy_targets_active?
-          result << {
-            name: "deploy_targets",
-            path: deploy_targets_path,
-            label: t(:label_deploy_target_plural)
-          }
-        end
-
-        result
       end
 
       def breadcrumb_items
