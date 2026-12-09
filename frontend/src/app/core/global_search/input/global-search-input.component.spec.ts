@@ -27,27 +27,95 @@
 
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { HalSource } from 'core-app/features/hal/interfaces';
+import { of } from 'rxjs';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
-import { GlobalSearchInputComponent } from './global-search-input.component';
+import { MeetingResource } from 'core-app/features/hal/resources/meeting-resource';
+import { WikiPageResource } from 'core-app/features/hal/resources/wiki-page-resource';
+import {
+  GlobalSearchInputComponent,
+  lastUpdatedRange,
+  searchResultMatchesType,
+  searchResultTypeFromFilter,
+} from './global-search-input.component';
+
+describe('lastUpdatedRange', () => {
+  const now = new Date(2026, 8, 5, 14, 30);
+  const startOfToday = new Date(2026, 8, 5);
+
+  it('does not add a range for any time', () => {
+    expect(lastUpdatedRange('any_time', now)).toBeUndefined();
+  });
+
+  it('uses the local start of today for today', () => {
+    expect(lastUpdatedRange('today', now)).toEqual([
+      startOfToday.toISOString(),
+      '',
+    ]);
+  });
+
+  it('bounds yesterday between two local midnights', () => {
+    expect(lastUpdatedRange('yesterday', now)).toEqual([
+      new Date(2026, 8, 4).toISOString(),
+      startOfToday.toISOString(),
+    ]);
+  });
+
+  it('uses rolling periods relative to the current time', () => {
+    expect(lastUpdatedRange('past_7_days', now)?.[0]).toBe(
+      new Date(2026, 7, 29, 14, 30).toISOString(),
+    );
+    expect(lastUpdatedRange('past_30_days', now)?.[0]).toBe(
+      new Date(2026, 7, 6, 14, 30).toISOString(),
+    );
+    expect(lastUpdatedRange('past_year', now)?.[0]).toBe(
+      new Date(2025, 8, 5, 14, 30).toISOString(),
+    );
+  });
+});
+
+describe('searchResultMatchesType', () => {
+  const workPackage = Object.create(WorkPackageResource.prototype) as WorkPackageResource;
+  const meeting = Object.create(MeetingResource.prototype) as MeetingResource;
+  const wikiPage = Object.create(WikiPageResource.prototype) as WikiPageResource;
+
+  it('shows every resource in the all tab', () => {
+    expect([workPackage, meeting, wikiPage].every((item) => searchResultMatchesType('all', item))).toBe(true);
+  });
+
+  it('shows only work packages in the work packages tab', () => {
+    expect(searchResultMatchesType('work_packages', workPackage)).toBe(true);
+    expect(searchResultMatchesType('work_packages', meeting)).toBe(false);
+    expect(searchResultMatchesType('work_packages', wikiPage)).toBe(false);
+  });
+
+  it('shows only the selected content type in the other tabs', () => {
+    expect(searchResultMatchesType('meetings', meeting)).toBe(true);
+    expect(searchResultMatchesType('meetings', wikiPage)).toBe(false);
+    expect(searchResultMatchesType('wiki_pages', wikiPage)).toBe(true);
+    expect(searchResultMatchesType('wiki_pages', meeting)).toBe(false);
+  });
+});
 
 import { TestBed } from '@angular/core/testing';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { of } from 'rxjs';
 import { screen, waitFor } from '@testing-library/dom';
 import { HalResourceNotificationService } from 'core-app/features/hal/services/hal-resource-notification.service';
 import { States } from 'core-app/core/states/states.service';
 import { GlobalSearchService } from 'core-app/core/global_search/services/global-search.service';
+import { CurrentUserService } from 'core-app/core/current-user/current-user.service';
 import { RecentItemsService } from 'core-app/core/recent-items.service';
 import { OpenprojectAutocompleterModule } from 'core-app/shared/components/autocompleter/openproject-autocompleter.module';
 import { IconModule } from 'core-app/shared/components/icon/icon.module';
+import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
+import { GlobalSearchQuickFilterComponent } from 'core-app/core/global_search/input/global-search-quick-filter.component';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
 
 @Component({
   templateUrl: './global-search-input.component.html',
-  imports: [CommonModule, OpenprojectAutocompleterModule, IconModule, OpTooltipDirective],
+  imports: [CommonModule, OpenprojectAutocompleterModule, IconModule, OpTooltipDirective, DynamicIconDirective, GlobalSearchQuickFilterComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class TestGlobalSearchComponent extends GlobalSearchInputComponent {}
@@ -65,13 +133,14 @@ describe('global search projected options', () => {
     header.remove();
   });
 
-  it('renders searched work packages through the shared work package option', async () => {
+  it('renders searched work packages in the global search result card', async () => {
     await TestBed.configureTestingModule({
       imports: [TestGlobalSearchComponent],
       providers: [
         States, provideHttpClient(withXhr()), provideHttpClientTesting(),
         { provide: HalResourceNotificationService, useValue: {} },
         { provide: GlobalSearchService, useValue: {} },
+        { provide: CurrentUserService, useValue: { userId: '4' } },
         { provide: RecentItemsService, useValue: { recentItems$: of([]) } },
       ],
     }).compileComponents();
@@ -79,17 +148,33 @@ describe('global search projected options', () => {
     const component = fixture.componentInstance;
     const workPackage = Object.create(WorkPackageResource.prototype) as WorkPackageResource;
     workPackage.$source = { id: 42, _links: {}, _embedded: {} };
+    workPackage.type = { id: '1', name: 'Task' } as WorkPackageResource['type'];
+    workPackage.status = { id: '1', name: 'New' } as WorkPackageResource['status'];
+    workPackage.project = { id: '1', name: 'Demo project' } as WorkPackageResource['project'];
     workPackage.subject = 'Needle in a thread';
     component.autocompleterOptions.getOptionsFn = () => of([
-      { projectScope: 'all_projects', text: 'All projects' }, workPackage,
+      workPackage,
     ]);
     fixture.detectChanges();
     await waitFor(() => expect(component.ngSelectComponent.ngSelectInstance).toBeDefined());
 
     component.ngSelectComponent.ngSelectInstance.filter('Needle');
 
-    expect(await screen.findByText('Needle in a thread')).toHaveClass('op-autocompleter--wp-subject');
-    expect(await screen.findByText('All projects', { exact: false })).toHaveClass('global-search--project-scope');
+    expect(await screen.findByText('Needle in a thread')).toHaveClass('global-search--result-title');
+    expect(await screen.findByRole('combobox', { name: component.text.project })).toBeVisible();
+  });
+});
+
+describe('searchResultTypeFromFilter', () => {
+  it('preserves the selected resource type from the search results page', () => {
+    expect(searchResultTypeFromFilter('work_packages')).toBe('work_packages');
+    expect(searchResultTypeFromFilter('meetings')).toBe('meetings');
+    expect(searchResultTypeFromFilter('wiki_pages')).toBe('wiki_pages');
+  });
+
+  it('uses all resource types without a supported search filter', () => {
+    expect(searchResultTypeFromFilter(null)).toBe('all');
+    expect(searchResultTypeFromFilter('projects')).toBe('all');
   });
 });
 
@@ -97,8 +182,10 @@ describe('global search projected options', () => {
 // a real component instance whose many injected dependencies this branch never uses.
 describe('GlobalSearchInputComponent#followItem', () => {
   let wpPathArgs:string[];
-  let searchInScopeArgs:string[];
-  let context:Pick<GlobalSearchInputComponent, 'wpPath'|'selectedItem'> & { searchInScope:(scope:string) => void };
+  let context:Pick<
+    GlobalSearchInputComponent,
+    'wpPath'|'selectedItem'|'isWorkPackage'|'isMeeting'|'isWikiPage'
+  >;
 
   function callFollowItem(item:Parameters<GlobalSearchInputComponent['followItem']>[0]):void {
     GlobalSearchInputComponent.prototype.followItem.call(context, item);
@@ -106,7 +193,6 @@ describe('GlobalSearchInputComponent#followItem', () => {
 
   beforeEach(() => {
     wpPathArgs = [];
-    searchInScopeArgs = [];
     context = {
       wpPath: (id:string):string => {
         wpPathArgs.push(id);
@@ -114,9 +200,9 @@ describe('GlobalSearchInputComponent#followItem', () => {
         return '#stub';
       },
       selectedItem: undefined,
-      searchInScope: (scope:string):void => {
-        searchInScopeArgs.push(scope);
-      },
+      isWorkPackage: (item):item is WorkPackageResource => item instanceof WorkPackageResource,
+      isMeeting: (_item):_item is MeetingResource => false,
+      isWikiPage: (_item):_item is WikiPageResource => false,
     };
   });
 
@@ -160,19 +246,64 @@ describe('GlobalSearchInputComponent#followItem', () => {
     });
   });
 
-  describe('when item is a scope option (not a HalResource)', () => {
-    it('delegates to searchInScope and does not call wpPath', () => {
-      callFollowItem({ projectScope: 'current_project', text: 'In this project ↵' });
-      expect(searchInScopeArgs).toEqual(['current_project']);
-      expect(wpPathArgs).toEqual([]);
-    });
-  });
-
   describe('when item is undefined', () => {
     it('does nothing', () => {
       callFollowItem(undefined);
       expect(wpPathArgs).toEqual([]);
-      expect(searchInScopeArgs).toEqual([]);
     });
+  });
+});
+
+describe('GlobalSearchInputComponent#onFocusOut', () => {
+  it('keeps the search open when focus moves to the project scope selector', () => {
+    const componentElement = document.createElement('div');
+    const projectScopeSelect = document.createElement('select');
+    componentElement.append(projectScopeSelect);
+
+    let setOpenCalled = false;
+    const context = {
+      elementRef: { nativeElement: componentElement },
+      ngSelectComponent: {
+        ngSelectInstance: {
+          isOpen: {
+            set: (_value:boolean):void => {
+              setOpenCalled = true;
+            },
+          },
+        },
+      },
+    };
+    const event = { relatedTarget: null } as unknown as FocusEvent;
+    const mouseDownEvent = new MouseEvent('mousedown');
+
+    GlobalSearchInputComponent.prototype.onProjectScopeMouseDown.call(
+      context as unknown as GlobalSearchInputComponent,
+      mouseDownEvent,
+    );
+
+    GlobalSearchInputComponent.prototype.onFocusOut.call(
+      context as unknown as GlobalSearchInputComponent,
+      event,
+    );
+
+    expect(setOpenCalled).toBe(false);
+  });
+});
+
+describe('GlobalSearchInputComponent#onEnterBeforeResultsLoaded', () => {
+  it('submits in the explicitly selected project scope', () => {
+    const submittedScopes:string[] = [];
+    const context = {
+      markable$: of(false),
+      selectedItem: undefined,
+      selectedProjectScope: 'all_projects',
+      searchInScope: (scope:string):void => { submittedScopes.push(scope); },
+    };
+
+    GlobalSearchInputComponent.prototype.onEnterBeforeResultsLoaded.call(
+      context as unknown as GlobalSearchInputComponent,
+    );
+
+    expect(submittedScopes).toEqual(['all_projects']);
   });
 });

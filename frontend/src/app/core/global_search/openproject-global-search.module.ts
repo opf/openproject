@@ -36,6 +36,8 @@ import {
 import { OpSharedModule } from 'core-app/shared/shared.module';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
 import { RecentItemsService } from 'core-app/core/recent-items.service';
+import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
+import { GlobalSearchQuickFilterComponent } from 'core-app/core/global_search/input/global-search-quick-filter.component';
 
 @NgModule({
   imports: [
@@ -43,6 +45,8 @@ import { RecentItemsService } from 'core-app/core/recent-items.service';
     OpenprojectWorkPackagesModule,
     OpenprojectAutocompleterModule,
     OpTooltipDirective,
+    DynamicIconDirective,
+    GlobalSearchQuickFilterComponent,
   ],
   providers: [
     GlobalSearchService,

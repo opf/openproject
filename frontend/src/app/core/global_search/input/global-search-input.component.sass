@@ -2,7 +2,7 @@
 
 // search bar has a min-width of 300px and should adapt to every screen size
 $search-input-width: calc(300px + 3vw)
-$search-input-width-expanded: 500px
+$search-input-width-expanded: min(740px, calc(100vw - 280px))
 $search-input-height: 30px
 
 .top-menu-search
@@ -93,34 +93,113 @@ $search-input-height: 30px
       width: $search-input-width-expanded
       background: var(--overlay-bgColor)
       border-radius: var(--borderRadius-medium)
+      .ng-select-container
+        min-height: var(--control-large-size)
+        background: var(--bgColor-default) !important
+        border-color: var(--control-borderColor-rest) !important
       .ng-input input.global-search--input, .ng-clear-wrapper
         color: var(--body-font-color) !important
       .ng-placeholder
         color: var(--body-font-color) !important
 
-    .ng-dropdown-header
+    .ng-dropdown-panel .ng-dropdown-header
       border-bottom: none
-      color: var(--fgColor-muted)
-      line-height: 1rem
-      margin-top: 0.5rem
-      padding: 0.5rem 0.75rem
-      text-transform: uppercase
+      color: var(--fgColor-default)
+      line-height: var(--text-body-lineHeight-medium)
+      padding: var(--base-size-16)
 
       &:empty
         display: none
+
+    .global-search--toolbar
+      display: flex
+      align-items: center
+      justify-content: space-between
+      flex-wrap: wrap
+      gap: var(--base-size-12)
+
+    .global-search--tabs
+      max-width: 100%
+      overflow-x: auto
+
+    .global-search--tab
+      white-space: nowrap
+
+    .global-search--project-scope-select
+      width: auto
+      max-width: 100%
+      flex-shrink: 0
+      font-size: var(--text-body-size-medium)
+
+    .global-search--quick-filters
+      display: flex
+      align-items: center
+      flex-wrap: wrap
+      gap: var(--base-size-8)
+      padding-top: var(--base-size-12)
+
+    .global-search--recent-heading
+      margin-top: var(--base-size-16)
+      line-height: var(--text-title-lineHeight-small)
+
+    .global-search--result-card,
+    .global-search--result-card:hover
+      display: flex
+      padding: 0
+      min-height: 0
+      line-height: var(--text-body-lineHeight-medium)
+
+    .global-search--option-meta
+      display: flex
+      flex-direction: column
+      gap: var(--base-size-4)
+      min-width: 0
+      width: 100%
+
+    .global-search--result-icon
+      display: inline-flex
+      align-items: center
+      color: var(--fgColor-muted)
+      flex-shrink: 0
+
+    .global-search--result-kind-line
+      display: flex
+      flex-wrap: wrap
+      align-items: center
+      gap: var(--base-size-8)
+      min-height: var(--base-size-20)
+      color: var(--fgColor-muted)
+      font-size: var(--text-body-size-medium)
+      line-height: var(--text-body-lineHeight-small)
+
+    .global-search--result-kind
+      color: var(--fgColor-muted)
+
+    .global-search--result-title
+      color: var(--fgColor-default)
+      font-size: var(--text-body-size-large)
+      font-weight: var(--base-text-weight-semibold)
+      line-height: var(--text-body-lineHeight-medium)
+
+    .global-search--result-project
+      color: var(--fgColor-muted)
+      overflow-wrap: anywhere
 
     .ng-dropdown-panel-items.scroll-host
       @include styled-scroll-bar
       max-height: 80vh
       height: auto
 
-    .ng-dropdown-panel
+    &.ng-select .ng-dropdown-panel
       width: $search-input-width-expanded !important
+      border: 1px solid var(--borderColor-default)
+      border-radius: var(--borderRadius-medium)
+      box-shadow: var(--shadow-floating-medium)
 
-    .ng-option
+    .ng-dropdown-panel .ng-option
       border-bottom: 1px solid var(--borderColor-default)
       white-space: normal
-      padding: 5px 10px
+      padding: var(--base-size-16)
       // We do not want the default highlighting of ng-select to take place as
       // it will highlight the element last hovered over/navigated to even
       // though the selection might have changed in the meantime.
@@ -135,7 +214,7 @@ $search-input-height: 30px
         background-color: var(--control-transparent-bgColor-hover) !important
 
     &.-markable
-      .ng-option
+      .ng-dropdown-panel .ng-option
         &.ng-option-marked
           background-color: var(--drop-down-hover-bg-color)
         &.ng-option-selected

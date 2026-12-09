@@ -47,7 +47,7 @@
     [searchFn]="customSearchFn"
     [virtualScroll]="false"
     (focus)="onFocus()"
-    (blur)="onFocusOut()"
+    (blur)="onFocusOut($event)"
     (search)="search()"
     (close)="onClose()"
     (change)="followItem($event)"
@@ -60,33 +60,113 @@
     [getOptionsFn]="autocompleterOptions.getOptionsFn"
     >
     <ng-template op-autocompleter-header-tmp>
+      <div class="global-search--toolbar">
+          <div class="SegmentedControl global-search--tabs" role="tablist">
+            @for (resultType of resultTypes; track resultType) {
+              <div
+                class="SegmentedControl-item"
+                [class.SegmentedControl-item--selected]="activeResultType === resultType"
+                role="presentation"
+              >
+                <button
+                  type="button"
+                  class="Button Button--invisible Button--medium global-search--tab"
+                  role="tab"
+                  [class.-selected]="activeResultType === resultType"
+                  [attr.aria-selected]="activeResultType === resultType"
+                  (mousedown)="$event.preventDefault()"
+                  (click)="$event.stopPropagation(); selectResultType(resultType)"
+                >
+                  <span class="Button-content"><span class="Button-label">{{ text[resultType] }}</span></span>
+                </button>
+              </div>
+            }
+          </div>
+          <select
+            class="FormControl-select FormControl-medium global-search--project-scope-select"
+            [attr.aria-label]="text.project"
+            [value]="selectedProjectScope"
+            (mousedown)="onProjectScopeMouseDown($event)"
+            (click)="$event.stopPropagation()"
+            (blur)="onProjectScopeBlur()"
+            (change)="selectProjectScope($event)"
+          >
+            @for (projectScope of projectScopes; track projectScope) {
+              <option [value]="projectScope">{{ text[projectScope] }}</option>
+            }
+          </select>
+        </div>
+      <div class="global-search--quick-filters">
+          <op-global-search-quick-filter
+            [label]="text.last_updated"
+            [options]="lastUpdatedFilters"
+            [labels]="text"
+            [selectedValue]="selectedLastUpdatedFilter"
+            (valueChange)="selectLastUpdatedFilter($event)"
+          />
+          @if (activeResultType === 'work_packages') {
+            <op-global-search-quick-filter
+              [label]="text.status"
+              [options]="workPackageStatusFilters"
+              [labels]="text"
+              [selectedValue]="selectedWorkPackageStatusFilter"
+              (valueChange)="selectWorkPackageStatusFilter($event)"
+            />
+            <op-global-search-quick-filter
+              [label]="text.involvement"
+              [options]="workPackageInvolvementFilters"
+              [labels]="text"
+              [selectedValue]="selectedWorkPackageInvolvementFilter"
+              (valueChange)="selectWorkPackageInvolvementFilter($event)"
+            />
+          }
+          @if (activeResultType === 'meetings') {
+            <op-global-search-quick-filter
+              [label]="text.meeting_date"
+              [options]="meetingTimeFilters"
+              [labels]="text"
+              [selectedValue]="selectedMeetingTimeFilter"
+              (valueChange)="selectMeetingTimeFilter($event)"
+            />
+            <op-global-search-quick-filter
+              [label]="text.involvement"
+              [options]="meetingInvolvementFilters"
+              [labels]="text"
+              [selectedValue]="selectedMeetingInvolvementFilter"
+              (valueChange)="selectMeetingInvolvementFilter($event)"
+            />
+          }
+      </div>
       @if (!searchTerm && (hasRecentItems$ | async)) {
-        <div>{{text.recently_viewed}}</div>
+        <div class="global-search--recent-heading f4 text-semibold">{{ text.recently_viewed }}</div>
       }
     </ng-template>
     <ng-template op-autocompleter-option-tmp let-item let-index="index" let-search="search">
-      @if (isSearchOption(item)) {
-        <div>
-          <a tabindex="0"
-             href="#"
-             class="global-search--option"
-             (click)="$event.preventDefault(); followItem(item)"
-             (keydown.enter)="$event.preventDefault(); followItem(item)"
-             (keydown.space)="$event.preventDefault(); followItem(item)">
-            <div class="global-search--search-term">{{ currentValue }}</div>
-            <div class="global-search--project-scope" title="{{ item.projectScope }}">{{ item.text }} ↵</div>
-          </a>
-        </div>
-      } @else if (isWorkPackage(item)) {
+      @if (isWorkPackage(item) || isMeeting(item) || isWikiPage(item)) {
         <a
-          class="global-search--option"
-          [href]="wpPath(item.displayId)"
-          (click)="redirectToWp(item.displayId, $event)"
-          style="line-height: 1"
-          >
-          <ng-container [ngTemplateOutlet]="ngSelectComponent.workPackageOption"
-            [ngTemplateOutletContext]="{$implicit: item, search: search}"
-           />
+          class="global-search--option global-search--result-card"
+          [href]="resultPath(item)"
+          (click)="redirectToResult(item, $event)"
+        >
+          <div class="global-search--option-meta">
+            <div class="global-search--result-kind-line">
+              @if (isWorkPackage(item)) {
+                <span>{{ item.formattedId }}</span>
+                <span [ngClass]="highlighting('type', item.type.id)">{{ item.type.name }}</span>
+                <span
+                  class="Label Label--small Label--inline __hl_background"
+                  [ngClass]="'__hl_status_' + item.status.id"
+                >{{ item.status.name }}</span>
+              } @else {
+                <span class="global-search--result-icon" aria-hidden="true">
+                  <svg octicon [icon]="resultIcon(item)" size="small"></svg>
+                </span>
+              }
+              <span class="global-search--result-kind" [class.sr-only]="isWorkPackage(item)">{{ resultTypeLabel(item) }}</span>
+              <span class="global-search--result-project">- {{ item.project.name }}</span>
+            </div>
+            <span class="global-search--result-title">{{ resultTitle(item) }}</span>
+          </div>
         </a>
       }
     </ng-template>
