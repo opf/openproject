@@ -478,7 +478,7 @@ GEM
     crack (1.0.1)
       bigdecimal
       rexml
-    crass (1.0.8)
+    crass (1.0.9)
     css_parser (3.4.0)
       addressable
       base64
@@ -1387,8 +1387,8 @@ GEM
     rubyzip (3.4.1)
     safety_net_attestation (0.5.0)
       jwt (>= 2.0, < 4.0)
-    sanitize (7.0.2)
-      crass (~> 1.0.8)
+    sanitize (7.0.3)
+      crass (~> 1.0.9)
       nokogiri (>= 1.19.7)
     sawyer (0.9.3)
       addressable (>= 2.3.5)
@@ -1769,7 +1769,7 @@ DEPENDENCIES
   ruby-prof
   ruby-progressbar (~> 1.13.0)
   rubytree (~> 2.2.2)
-  sanitize (~> 7.0.2)
+  sanitize (~> 7.0.3)
   scimitar (~> 2.13)
   selenium-devtools
   selenium-webdriver (~> 4.53)
@@ -1897,7 +1897,7 @@ CHECKSUMS
   costs (1.0.0)
   counter_culture (3.14.0) sha256=386f10ba78837123443597212284f166a498abf36af4b6e85e2f280b908760f3
   crack (1.0.1) sha256=ff4a10390cd31d66440b7524eb1841874db86201d5b70032028553130b6d4c7e
-  crass (1.0.8) sha256=7a0145c7a2c59f8e7923b3a69ce819c444823a00a5127d805298fea13be24efe
+  crass (1.0.9) sha256=5d39d4246b0b2d42abf3af08dde783c0d1015d3e7dbec0e764bbf0c61baa215c
   css_parser (3.4.0) sha256=0df3355c4e53fb872dd4cb46b10969c8722a010bc0fa38deb6589cd7e0387d15
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   cuprite (0.21) sha256=fa5b3232fda92d15eaf6a5404eefee4c7289aac33acd1e20462d1850e9bc58bf
@@ -2268,7 +2268,7 @@ CHECKSUMS
   rubytree (2.2.3) sha256=e007c42d04374b31e21ccee85d756cce0ced708131251a8d0f6c84dc9e1cbdf7
   rubyzip (3.4.1) sha256=0a79e745b5c25872ebd148457df5665da8530ed8626c993b01457128f173ca02
   safety_net_attestation (0.5.0) sha256=c8cd01dd550dbe8553862918af6355a04672db11d218ec96104ce3955293f2aa
-  sanitize (7.0.2) sha256=84c14aca3f69ee42da4ccd8aef5ee0f70c94bd600a652260b37fbfe833a77b97
+  sanitize (7.0.3) sha256=7f92d7b56843ecb36924bc5b7a360a09af281aeef88fd603fe02c7070c2f9d78
   sawyer (0.9.3) sha256=0d0f19298408047037638639fe62f4794483fb04320269169bd41af2bdcf5e41
   schematist (1.1.0) sha256=905d8f0286830926e77e0d631bee325ee741c4b99640bc99735593b40ba73e7b
   scimitar (2.15.0) sha256=700901afab9303b705a8f37644cd733ee3c3819b168d24a14a48dec060b16d63
