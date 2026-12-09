@@ -205,11 +205,11 @@ module OpPrimer
     #   when the list has no items. `:static` (default) renders the generic
     #   empty state unless a custom one is declared via `with_empty_state`.
     #   `:none` suppresses the empty state entirely, including any declared
-    #   slot. `:dynamic` reserves client-side lifecycle handling for
-    #   sortable and filtered lists; no markup is added by this param yet.
+    #   slot. `:dynamic` maintains the empty state client-side for sortable
+    #   and filtered lists.
     # @param interactive [Boolean] whether dynamic list updates should be
     #   announced politely to assistive technology. This affects the counter
-    #   and empty-state content.
+    #   and empty-state content. Defaults to `false`.
     # @param collapsible [Boolean] whether the header renders a collapsible
     #   toggle. Defaults to `false`.
     # @param current_user [User] user context passed to work-package items.

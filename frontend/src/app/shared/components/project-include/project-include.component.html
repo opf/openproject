@@ -41,6 +41,8 @@
         class="spot-container op-project-list-modal--body"
         data-searchable-list-parent="true"
         >
+        @let loading = loading$ | async;
+        @let noResults = loading === false && projects.length === 0;
         <spot-text-field
           [placeholder]="text.search_placeholder"
           name="project-include-search"
@@ -55,7 +57,7 @@
           >
           <svg search-icon slot="before" size="small" />
         </spot-text-field>
-        @if ((loading$ | async) === false) {
+        @if (loading === false) {
           @if (projects.length > 0) {
             <ul
               class="op-project-include--list"
@@ -71,16 +73,22 @@
               data-test-selector="project-include-list"
               data-list-root="true"
             ></ul>
-          } @else {
-            <span class="op-project-list-modal--no-results">
-              {{text.no_results}}
-            </span>
           }
         } @else {
           <op-loading-project-list class="op-project-list-modal--loading"
             data-test-selector="op-project-include--loading"
            />
         }
+        <div
+          role="status"
+          aria-live="polite"
+          class="width-full"
+          [class.flex-1]="noResults"
+          >
+          @if (noResults) {
+            <op-no-results class="width-full" [title]="text.no_results" />
+          }
+        </div>
         <div class="spot-action-bar">
           <div class="spot-action-bar--left">
             <!-- eslint-disable-next-line @angular-eslint/template/label-has-associated-control -->
@@ -94,7 +102,7 @@
           </div>
           <div class="spot-action-bar--right">
             <button
-              [disabled]="(loading$ | async)"
+              [disabled]="loading"
               class="button spot-action-bar--action"
               type="button"
               (click)="clearSelection()"
@@ -102,7 +110,7 @@
               {{ text.clear_selection }}
             </button>
             <button
-              [disabled]="(loading$ | async)"
+              [disabled]="loading"
               class="button -primary spot-action-bar--action"
               >
               {{ text.apply }}

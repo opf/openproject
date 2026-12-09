@@ -1679,7 +1679,6 @@ da:
       connection_check:
         authorization:
           administrator: Jira-administrator
-          credentials_accepted: Legitimationsoplysningerne er godkendt
           header: Autorisation
         configuration:
           credentials_present: Legitimationsoplysninger
@@ -1699,9 +1698,12 @@ da:
           basic_auth_password_missing: Der er ikke angivet nogen adgangskode til basic auth.
           basic_auth_required: Jira-migreringen kræver basic auth til Jira %{version}. Vælg basic auth, og angiv brugernavn og adgangskode for en Jira-administrator.
           basic_auth_username_missing: Der er ikke angivet noget brugernavn til basic auth.
-          credentials_rejected: Jira afviste legitimationsoplysningerne. Kontrollér, at de er korrekte og ikke er udløbet.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: Serveren på denne URL svarede ikke med JSON. Kontrollér URL'en.
           invalid_url: Angiv en gyldig URL, der starter med http:// eller https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: Jira-brugeren bag legitimationsoplysningerne er ikke Jira-administrator. Brug en Jira-administrators legitimationsoplysninger.
           not_found: Serveren på denne URL har intet Jira-API. Kontrollér URL'en.
           not_jira: Serveren på denne URL svarede ikke som Jira. Kontrollér URL'en.
@@ -1709,6 +1711,7 @@ da:
           ssl_error: Den sikre forbindelse til Jira mislykkedes. Kontrollér, at Jiras certifikat er gyldigt, og at OpenProject har tillid til det.
           ssrf_blocked: Jira-værten peger på en privat IP-adresse, som OpenProject blokerer. Hvis Jira kører på et internt netværk, så føj dens IP-adresse til miljøvariablen OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST, og genstart OpenProject.
           timeout: Jira svarede ikke i tide. Kontrollér URL'en, og at OpenProject kan nå Jira-serveren.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira svarede på en måde, som OpenProject ikke forventede. Kontrollér, at URL'en peger på Jira.
           unknown_version: OpenProject kunne ikke finde ud af, hvilken version af Jira der kører. Importen fungerer måske ikke som forventet. Fortsæt på eget ansvar.
           unreachable: Jira kunne ikke nås. Kontrollér URL'en, og at OpenProject kan nå Jira-serveren.
@@ -1718,6 +1721,7 @@ da:
         not_checked: Endnu ikke tjekket.
         server:
           auth_method_supported: Godkendelsesmetode
+          credentials_accepted: Credentials accepted
           header: Jira-server
           reachable: Serveren kan nås
           responds_as_jira: Svarer som Jira
@@ -7059,7 +7063,10 @@ da:
         label_built_in_attribute_actions: Handlinger for indbygget attribut
       custom_field_row_component:
         label_user_custom_field_actions: Handlinger for brugerattribut
-      label_move_to_section: Flyt til %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Tilføj en brugerattribut
         label_edit_section: Rediger titel
@@ -8128,6 +8135,13 @@ da:
       note_placeholder: Hvorfor angiver du påmindelsen?
       success_deletion_message: Påmindelsen er slettet.
       success_update_message: Påmindelsen er opdateret.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Tilføj relationer til andre arbejdspakker for at forbinde dem.

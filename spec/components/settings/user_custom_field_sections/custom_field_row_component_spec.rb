@@ -34,20 +34,11 @@ RSpec.describe Settings::UserCustomFieldSections::CustomFieldRowComponent, type:
 
   let(:section) { create(:user_custom_field_section) }
   let(:field) { create(:user_custom_field, custom_field_section: section) }
-  let(:other_sections) { UserCustomFieldSection.where.not(id: section.id).order(:position) }
-
-  before do
-    # Basic data seeding, and the user_custom_field factory's own implicit
-    # section association, can both leave extra sections lying around; the
-    # "Move to section" assertions below need to control the full set of
-    # candidate sections themselves.
-    field
-    UserCustomFieldSection.where.not(id: section.id).destroy_all
-  end
+  let(:many_sections) { true }
 
   subject do
     with_request_url "/admin/settings/user_custom_fields" do
-      render_inline(described_class.new(user_custom_field: field, other_sections:))
+      render_inline(described_class.new(user_custom_field: field, many_sections:))
     end
   end
 
@@ -74,38 +65,25 @@ RSpec.describe Settings::UserCustomFieldSections::CustomFieldRowComponent, type:
     expect(page).to have_css(".ActionList-sectionDivider[data-sortable-lists--item-target='moveDivider']", count: 1)
   end
 
-  context "with another section to move to" do
-    let!(:other_section) { create(:user_custom_field_section, name: "Other section") }
-
-    it "renders a move item per other section in the main menu" do
+  context "when the field can move between sections" do
+    it "opens the move dialog for this field" do
       subject
 
-      expect(page).to have_no_selector(:menuitem, "Move to section", exact: true)
-      expect(page).to have_selector(:menuitem, "Move to #{other_section.name}", exact: true)
-    end
-
-    it "submits the destination section's id with no anchor, landing the field first" do
-      subject
-
-      item = page.find(:menuitem, "Move to #{other_section.name}")
-      form = page.find("form##{item[:form]}", visible: :all)
-
-      expect(item[:name]).to eq("list_id")
-      expect(item[:value]).to eq(other_section.id.to_s)
-      expect(form[:action]).to eq(drop_admin_settings_user_custom_field_section_field_path(field.id))
-      expect(form).to have_css("input[name='list_type'][value='user_field']", visible: :all)
-      expect(form).to have_css("input[name='prev_id'][value='']", visible: :all)
+      expect(page).to have_async_dialog_trigger(
+        "Move to section…",
+        href: move_dialog_admin_settings_user_custom_field_section_field_path(field.id)
+      )
     end
   end
 
-  context "with no other section" do
+  context "when there is no other section to move to" do
+    let(:many_sections) { false }
+
     it "renders no move-to-section item" do
       subject
 
-      expect(page).to have_css("li[data-sortable-lists--item-target='moveItem']",
-                               count: SortableLists::MoveMenu::DIRECTIONS.size)
+      expect(page).to have_no_selector(:menuitem, "Move to section…")
       expect(page).to have_selector(:menuitem, count: SortableLists::MoveMenu::DIRECTIONS.size + 2)
-      expect(page).to have_no_css("form", visible: :all)
     end
   end
 end

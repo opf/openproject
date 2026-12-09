@@ -82,6 +82,15 @@ module FormFields
         insert_equation("/inline equation", latex)
       end
 
+      def insert_code_block(code, language:)
+        send_keys_to_editor("/code block")
+        send_keys(:enter)
+        send_keys(code)
+        code_block = shadow_root.find("[data-content-type='codeBlock']")
+        code_block.hover
+        code_block.find("select").find("option", exact_text: language).select_option
+      end
+
       def click_formatting_toolbar_button(label)
         shadow_root.find("button[aria-label='#{label}']").click
       end
@@ -185,14 +194,14 @@ module FormFields
         # capybara does not yet support getting content directly
         # on shadow roots
         page.evaluate_script(<<~JS)
-          document.querySelector('op-block-note')
-            .shadowRoot
-            .innerHTML;
+          document.querySelector('op-block-note')?.shadowRoot?.innerHTML ?? '';
         JS
       end
 
       def shadow_root
-        page.find("op-block-note").shadow_root
+        page.document.synchronize do
+          page.find("op-block-note").shadow_root or raise Capybara::ElementNotFound, "op-block-note has no shadow root yet"
+        end
       end
 
       # Simulates pasting one or more links into the editor — a common user
@@ -268,6 +277,12 @@ module FormFields
         JS
       end
 
+      def code_block_language_picker_background
+        page.evaluate_script(<<~JS)
+          getComputedStyle(#{shadow_root_query}.querySelector('[data-content-type="codeBlock"] select')).background
+        JS
+      end
+
       def heading_to_paragraph_font_size_ratio
         heading_font_size, paragraph_font_size = page.evaluate_script(<<~JS)
           [
@@ -308,8 +323,6 @@ module FormFields
         (x + (width / 2)).between?(left, left + container_width)
       end
 
-      # Attention: This only works with selenium, not with cuprite,
-      # as cuprite does not support shadow dom (yet).
       def send_keys_to_editor(keys)
         element.send_keys(keys)
       end

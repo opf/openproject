@@ -76,7 +76,7 @@
           <ng-container *ngTemplateOutlet="leadingVisual; context: { item: item }" />
           <ng-container *ngTemplateOutlet="itemLabel; context: { item: item }" />
           <span class="ActionListItem-visual ActionListItem-visual--trailing">
-            <svg octicon size="small" icon="chevron-right"></svg>
+            <svg chevron-right-icon size="small"></svg>
           </span>
         </button>
         <anchored-position data-target="action-menu.overlay"
@@ -138,12 +138,12 @@
 <ng-template #leadingVisual let-item="item">
   @if (item.checked !== undefined) {
     <span class="ActionListItem-visual ActionListItem-action--leading">
-      <svg octicon size="small" icon="check" class="ActionListItem-singleSelectCheckmark"></svg>
+      <svg check-icon size="small" class="ActionListItem-singleSelectCheckmark"></svg>
     </span>
   }
   @if (item.octicon) {
     <span class="ActionListItem-visual ActionListItem-visual--leading">
-      <svg octicon size="small" [icon]="item.octicon" [class]="item.octiconClass"></svg>
+      <ng-container [opOcticonOutlet]="item.octicon" [iconClass]="item.octiconClass" />
     </span>
   } @else if (item.icon) {
     <span class="ActionListItem-visual ActionListItem-visual--leading">

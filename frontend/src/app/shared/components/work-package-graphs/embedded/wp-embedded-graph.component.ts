@@ -37,6 +37,7 @@ import { getCSSVariable } from 'core-app/shared/helpers/dom-helpers';
 import PrimerColorsPlugin from './../plugin.primer-colors';
 import { ChartTypeIdentifier, chartTypeLocaleKey, normalizeChartType } from './../chart-type';
 import { NoResultsComponent } from 'core-app/shared/components/blankslate/no-results.component';
+import { GraphIconComponent } from '@openproject/octicons-angular';
 
 export interface WorkPackageEmbeddedGraphDataset {
   label:string;
@@ -67,6 +68,8 @@ interface ChartDataSet {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class WorkPackageEmbeddedGraphComponent implements OnChanges {
+  protected readonly noResultsIcon = GraphIconComponent;
+
   readonly i18n = inject(I18nService);
 
   readonly chartDescriptionId = generateId('work-package-chart-description');

@@ -1569,7 +1569,6 @@ zh-TW:
       connection_check:
         authorization:
           administrator: Jira 管理員
-          credentials_accepted: 已接受憑證
           header: 授權
         configuration:
           credentials_present: 憑證
@@ -1589,9 +1588,12 @@ zh-TW:
           basic_auth_password_missing: 未輸入基本驗證的密碼。
           basic_auth_required: Jira %{version} 需要使用基本驗證才能使用 Jira Migrator。請選擇基本驗證，並輸入 Jira 管理員的使用者名稱與密碼。
           basic_auth_username_missing: 未輸入基本驗證的使用者名稱。
-          credentials_rejected: Jira 拒絕了憑證。請確認憑證正確且未過期。
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: 此 URL 上的伺服器未以 JSON 回應。請檢查 URL。
           invalid_url: 請輸入以 http:// 或 https:// 開頭的有效 URL。
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: 這些憑證所屬的 Jira 使用者不是 Jira 管理員。請使用 Jira 管理員的憑證。
           not_found: 此 URL 上的伺服器沒有 Jira API。請檢查 URL。
           not_jira: 此 URL 上的伺服器回應方式不像 Jira。請檢查 URL。
@@ -1599,6 +1601,7 @@ zh-TW:
           ssl_error: 與 Jira 的安全連線失敗。請確認 Jira 憑證有效且受 OpenProject 信任。
           ssrf_blocked: Jira 主機解析為私人 IP 位址，OpenProject 會封鎖此類位址。若 Jira 在內部網路上執行，請將其 IP 位址加入 OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST 環境變數，並重新啟動 OpenProject。
           timeout: Jira 未在時限內回應。請檢查 URL，以及 OpenProject 能否連線至 Jira 伺服器。
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira 的回應方式不符合 OpenProject 的預期。請確認 URL 指向 Jira。
           unknown_version: OpenProject 無法判斷 Jira 的版本。匯入可能無法如預期運作。請自行承擔風險繼續。
           unreachable: 無法連線至 Jira。請檢查 URL，以及 OpenProject 能否連線至 Jira 伺服器。
@@ -1608,6 +1611,7 @@ zh-TW:
         not_checked: 尚未檢查。
         server:
           auth_method_supported: 驗證方式
+          credentials_accepted: Credentials accepted
           header: Jira 伺服器
           reachable: 伺服器可連線
           responds_as_jira: 以 Jira 身分回應
@@ -6867,7 +6871,10 @@ zh-TW:
         label_built_in_attribute_actions: 內建屬性動作
       custom_field_row_component:
         label_user_custom_field_actions: 使用者屬性動作
-      label_move_to_section: 移至 %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: 新增使用者屬性
         label_edit_section: 編輯標題
@@ -7922,6 +7929,13 @@ zh-TW:
       note_placeholder: 為什麼要設定這個提醒？
       success_deletion_message: 提醒已成功刪除。
       success_update_message: 提醒成功更新
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: 新增關係至其他任務，以建立它們之間的連結。

@@ -117,7 +117,6 @@ fa:
       toggle_title: خط مبنا
     breadcrumb: مسیر راهنما
     button_add: افزودن
-    button_add_watcher: افزودن دنبال‌کننده
     button_advanced_filter: فیلتر پیشرفته
     button_back: بازگشت
     button_back_to_list_view: بازگشت به نمای فهرست
@@ -951,11 +950,6 @@ fa:
       list: جدول
       timeline: گانت
     watchers:
-      label_add: افزودن دنبال‌کنندگان
-      label_discard: لغو انتخاب
-      label_error_loading: هنگام بارگذاری دنبال‌کنندگان خطایی رخ داد
-      label_loading: در حال بارگذاری دنبال‌کنندگان...
-      label_search_watchers: جستجوی دنبال‌کنندگان
       typeahead_placeholder: جستجوی دنبال‌کنندگان ممکن
     wiki_formatting:
       code: کد درون‌خطی

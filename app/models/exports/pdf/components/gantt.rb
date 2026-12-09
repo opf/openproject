@@ -78,6 +78,10 @@ module Exports::PDF::Components::Gantt
     ActiveModel::Type::Boolean.new.cast(options[:gantt_include_without_dates])
   end
 
+  def gantt_repeat_id?
+    ActiveModel::Type::Boolean.new.cast(options[:gantt_repeat_id])
+  end
+
   def gantt_settings_mode
     mode = options[:gantt_mode] || GANTT_MODE_DEFAULT
     mode = GANTT_MODE_DEFAULT if GANTT_MODE_NAMES.exclude?(mode)
@@ -107,7 +111,7 @@ module Exports::PDF::Components::Gantt
   def write_gantt(mode, column_width, id_wp_meta_map, work_packages)
     builder = gantt_builder(mode, column_width)
     pages = builder.build(work_packages, id_wp_meta_map, query, column_objects,
-                          cell_value: method(:gantt_text_cell_value))
+                          cell_value: method(:gantt_text_cell_value), repeat_id: gantt_repeat_id?)
     pages = pages.filter { |page| page.columns.pluck(:work_packages).flatten.any? } if options[:filter_empty]
     painter = GanttPainter.new(pdf)
     painter.paint(pages)

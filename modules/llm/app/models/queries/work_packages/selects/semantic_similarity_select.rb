@@ -50,6 +50,6 @@ class Queries::WorkPackages::Selects::SemanticSimilaritySelect < Queries::WorkPa
     vector = Llm::WorkPackages::SemanticSearch.query_vector(filter.values.first)
     return NO_SIMILARITY_SQL if vector.nil? || semantic_index.nil?
 
-    WorkPackageEmbedding.distance_to_work_package_sql(vector, semantic_index_id: semantic_index.id)
+    WorkPackageEmbedding.distance_to_work_package_sql(vector, slot: semantic_index.slot)
   end
 end

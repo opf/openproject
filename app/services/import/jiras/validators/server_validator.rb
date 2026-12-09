@@ -39,39 +39,38 @@ module Import
         private
 
         def validate
-          register_checks(:reachable, :responds_as_jira, :version_supported, :auth_method_supported)
-          check_reachable
-          # Jira 10 rejects wrong credentials here, but Jira 8 answers anyway.
-          # The authorization group checks the credentials on both.
-          return if credentials_rejected?
-
+          register_checks(:reachable, :credentials_accepted, :responds_as_jira, :version_supported, :auth_method_supported)
+          check_reachable_and_credentials
           check_responds_as_jira
           check_version_supported
           check_auth_method_supported
         end
 
-        def check_reachable
-          @server_info = subject.client.server_info
+        def check_reachable_and_credentials
+          subject.client.myself
           pass_check(:reachable)
+          pass_check(:credentials_accepted)
         rescue Import::JiraClient::ConnectionError => e
           fail_check(:reachable, e.reason)
-        rescue Import::JiraClient::Error => e
-          @server_error = e
+        rescue Import::JiraClient::UnauthorizedError, Import::JiraClient::ForbiddenError => e
           pass_check(:reachable)
-        end
-
-        def credentials_rejected?
-          @server_error&.reason == :credentials_rejected
+          fail_check(:credentials_accepted, e.reason, context: e.context)
+        rescue Import::JiraClient::Error
+          pass_check(:reachable)
+          skip_check(:credentials_accepted)
         end
 
         def check_responds_as_jira
+          @server_info = subject.client.server_info
           return pass_check(:responds_as_jira) if @server_info.is_a?(Hash) && @server_info.key?("version")
-          return fail_check(:responds_as_jira, :not_jira) if @server_error.nil?
 
-          fail_check(:responds_as_jira, @server_error.reason, context: @server_error.context)
+          fail_check(:responds_as_jira, :not_jira)
+        rescue Import::JiraClient::Error => e
+          fail_check(:responds_as_jira, e.reason, context: e.context)
         end
 
         def check_version_supported
+          return warn_check(:version_supported, :jira_cloud) if cloud?
           return warn_check(:version_supported, :unknown_version) if version.nil?
           return pass_check(:version_supported) if SUPPORTED_VERSIONS.satisfied_by?(version)
 
@@ -84,6 +83,10 @@ module Import
           else
             pass_check(:auth_method_supported)
           end
+        end
+
+        def cloud?
+          @server_info["deploymentType"] == "Cloud"
         end
 
         def basic_auth_only_version?

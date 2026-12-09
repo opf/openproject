@@ -117,7 +117,6 @@ zh-TW:
       toggle_title: 差異線
     breadcrumb: 導覽軌跡
     button_add: 增加
-    button_add_watcher: 新增監看者
     button_advanced_filter: 進階篩選
     button_back: 返回
     button_back_to_list_view: 返回清單
@@ -942,11 +941,6 @@ zh-TW:
       list: 表格
       timeline: 甘特圖
     watchers:
-      label_add: 新增監看者
-      label_discard: 放棄選擇
-      label_error_loading: 載入監看者時發生錯誤
-      label_loading: 正在載入監看者...
-      label_search_watchers: 搜尋監看者
       typeahead_placeholder: 尋找可能的監看者
     wiki_formatting:
       code: 內嵌代碼

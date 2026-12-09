@@ -56,10 +56,7 @@ class Widget::Table < Widget::Base
 
   def call
     if @subject.result.count <= 0
-      content_tag(:div, "", class: "generic-table--no-results-container") do
-        content_tag(:i, "", class: "icon-info1") +
-          content_tag(:span, I18n.t(:no_results_title_text), class: "generic-table--no-results-title")
-      end
+      helpers.no_results_box(custom_title: I18n.t(:no_results_title_text))
     else
       render_widget(resolve_table, @subject, **@options)
     end

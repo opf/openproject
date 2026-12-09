@@ -43,6 +43,7 @@ import {
 import { type Edge } from 'core-common/drag-and-drop/reorder';
 import { type SortableListsDropEvent } from 'core-app/shared/directives/sortable-lists/sortable-lists.directive';
 import { DraggableAutocompleteComponent, DraggableOption } from './draggable-autocomplete.component';
+import { XIconComponent } from '@openproject/octicons-angular';
 
 // `component.reorder` only reads `sourceId`/`targetId`/`edge`; the
 // transaction bookkeeping fields are irrelevant to these unit tests but
@@ -72,7 +73,7 @@ describe('DraggableAutocompleteComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [DraggableAutocompleteComponent],
-      imports: [NgSelectModule, OpSortableListsDirective, OpSortableListsItemDirective],
+      imports: [NgSelectModule, OpSortableListsDirective, OpSortableListsItemDirective, XIconComponent],
       providers: [
         { provide: I18nService, useValue: i18nStub },
         { provide: AlternativeSearchService, useValue: alternativeSearchStub },
@@ -219,6 +220,7 @@ describe('DraggableAutocompleteComponent', () => {
 
     expect(removeButton.tagName).toBe('BUTTON');
     expect(removeButton.getAttribute('aria-label')).toBe('label');
+    expect(removeButton.querySelector('svg[x-icon] path')?.getAttribute('d')).toBeTruthy();
   });
 
   describe('driven from outside the component', () => {

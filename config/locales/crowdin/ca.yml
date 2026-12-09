@@ -1679,7 +1679,6 @@ ca:
       connection_check:
         authorization:
           administrator: Administrador de Jira
-          credentials_accepted: Credencials acceptades
           header: Autorització
         configuration:
           credentials_present: Credencials
@@ -1699,9 +1698,12 @@ ca:
           basic_auth_password_missing: No s'ha introduït cap contrasenya per a l'autenticació bàsica.
           basic_auth_required: El migrador de Jira necessita autenticació bàsica per a Jira %{version}. Seleccioneu l'autenticació bàsica i introduïu el nom d'usuari i la contrasenya d'un administrador de Jira.
           basic_auth_username_missing: No s'ha introduït cap nom d'usuari per a l'autenticació bàsica.
-          credentials_rejected: Jira ha rebutjat les credencials. Comproveu que siguin correctes i que no hagin caducat.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: El servidor d'aquest URL no ha respost amb JSON. Comproveu l'URL.
           invalid_url: Introduïu un URL vàlid que comenci per http:// o https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: L'usuari de Jira associat a aquestes credencials no és administrador de Jira. Utilitzeu les credencials d'un administrador de Jira.
           not_found: El servidor d'aquest URL no té cap API de Jira. Comproveu l'URL.
           not_jira: El servidor d'aquest URL no ha respost com ho faria Jira. Comproveu l'URL.
@@ -1709,6 +1711,7 @@ ca:
           ssl_error: La connexió segura amb Jira ha fallat. Comproveu que el certificat de Jira sigui vàlid i que OpenProject hi confiï.
           ssrf_blocked: L'amfitrió de Jira es resol a una adreça IP privada, que OpenProject bloqueja. Si Jira s'executa en una xarxa interna, afegiu-ne l'adreça IP a la variable d'entorn OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST i reinicieu OpenProject.
           timeout: Jira no ha respost a temps. Comproveu l'URL i que OpenProject pugui accedir al servidor de Jira.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira ha respost d'una manera que OpenProject no esperava. Comproveu que l'URL apunti a Jira.
           unknown_version: OpenProject no ha pogut determinar la versió de Jira. És possible que la importació no funcioni com s'espera. Continueu sota la vostra responsabilitat.
           unreachable: No s'ha pogut accedir a Jira. Comproveu l'URL i que OpenProject pugui accedir al servidor de Jira.
@@ -1718,6 +1721,7 @@ ca:
         not_checked: Encara no s'ha comprovat.
         server:
           auth_method_supported: Mètode d'autenticació
+          credentials_accepted: Credentials accepted
           header: Servidor de Jira
           reachable: Servidor accessible
           responds_as_jira: Respon com a Jira
@@ -7051,7 +7055,10 @@ ca:
         label_built_in_attribute_actions: Accions de l'atribut integrat
       custom_field_row_component:
         label_user_custom_field_actions: Accions de l'atribut d'usuari
-      label_move_to_section: Mou a %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Afegeix un atribut d'usuari
         label_edit_section: Edita el títol
@@ -8122,6 +8129,13 @@ ca:
       note_placeholder: Per què definiu aquest recordatori?
       success_deletion_message: S'ha suprimit el recordatori correctament.
       success_update_message: S'ha actualitzat el recordatori correctament.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Afegiu relacions amb altres paquets de treball per crear un enllaç entre ells.
