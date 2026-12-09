@@ -6,13 +6,17 @@
           banner
         end
       end
-      flex.with_row(id: insert_target_modifier_id, data: sections_list_data) do
-        render(
-          MeetingSections::ShowComponent.with_collection(
-            sections_except_backlog,
-            multiple_sections: sections_except_backlog.many?
-          )
-        )
+      if sections_except_backlog.any?
+        flex.with_row do
+          render(Primer::Alpha::Stack.new(gap: :normal, mt: 3, id: insert_target_modifier_id, data: sections_list_data)) do
+            render(
+              MeetingSections::ShowComponent.with_collection(
+                sections_except_backlog,
+                multiple_sections: sections_except_backlog.many?
+              )
+            )
+          end
+        end
       end
       if empty?
         flex.with_row do

@@ -102,6 +102,12 @@ module MeetingSections
       }.compact
     end
 
+    def box_data
+      return agenda_items_list_data if section_item_data.empty?
+
+      agenda_items_list_data.merge(sortable_lists__item_target: "preview")
+    end
+
     # Vote-sorted sections accept drops, but place the item by its votes, so
     # the client's placement and announcement can disagree until the morph
     # (https://community.openproject.org/wp/DREAM-884).

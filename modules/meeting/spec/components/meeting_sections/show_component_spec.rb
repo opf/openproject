@@ -62,6 +62,10 @@ RSpec.describe MeetingSections::ShowComponent, type: :component do
     end
   end
 
+  it "uses its Border Box as the drag preview" do
+    expect(rendered_component).to have_css(".Box[data-sortable-lists--item-target='preview']", count: 1)
+  end
+
   it_behaves_like "a Border Box sortable list", row_count: 3
 
   context "for the only, untitled section" do
@@ -84,6 +88,7 @@ RSpec.describe MeetingSections::ShowComponent, type: :component do
 
     it "wires the backlog as an agenda item list, but not as a sortable section", :aggregate_failures do
       expect(rendered_component).to have_no_sortable_item(meeting.backlog)
+      expect(rendered_component).to have_no_css("[data-sortable-lists--item-target='preview']")
       expect(rendered_component)
         .to have_css(".Box[data-controller~='sortable-lists--list'][data-sortable-lists--list-id-value='#{meeting.backlog.id}']")
     end
