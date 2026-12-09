@@ -151,6 +151,16 @@ RSpec.describe CustomFields::Hierarchy::Items::CreateContract,
     end
   end
 
+  context "without any enterprise feature", with_ee: false do
+    it_behaves_like "contract is valid"
+
+    context "with an item as parent" do
+      let(:parent) { luke }
+
+      it_behaves_like "contract is invalid", base: :error_enterprise_only
+    end
+  end
+
   context "as a user allowed to manage custom field values in the project" do
     let(:current_user) { build_stubbed(:user) }
 
