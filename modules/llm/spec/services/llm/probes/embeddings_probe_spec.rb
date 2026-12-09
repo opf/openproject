@@ -30,7 +30,7 @@
 require "spec_helper"
 
 RSpec.describe Llm::Probes::EmbeddingsProbe, :webmock do
-  subject(:result) { described_class.new(connection).call("some-model") }
+  subject(:result) { described_class.new(connection).call("some-model")[:embeddings] }
 
   let(:connection) { build(:inference_provider, base_url: "https://example.com/v1") }
 
@@ -129,5 +129,56 @@ RSpec.describe Llm::Probes::EmbeddingsProbe, :webmock do
     before { stub_embeddings(status: 400, body: { error: "nope" }) }
 
     it { expect(described_class).not_to be_server_wide(result.detail["reason"]) }
+  end
+
+  describe "custom dimensions" do
+    subject(:results) { described_class.new(connection).call("some-model") }
+
+    let(:embeddings_url) { "https://example.com/v1/embeddings" }
+
+    def answer(status: 200)
+      stub_request(:post, embeddings_url).to_return do |request|
+        { status:, headers: { "Content-Type" => "application/json" },
+          body: yield(JSON.parse(request.body)["dimensions"]).to_json }
+      end
+    end
+
+    def vector_of(size) = { data: [{ embedding: Array.new(size, 0.1) }] }
+
+    it "is supported when the model answers at the size asked for" do
+      answer { |requested_dimensions| vector_of(requested_dimensions || 3) }
+
+      expect(results[:custom_dimensions]).to have_attributes(state: :supported, detail: { "dimensions" => 2 })
+    end
+
+    it "is unsupported when the model answers at its own size regardless" do
+      answer { vector_of(3) }
+
+      expect(results[:custom_dimensions])
+        .to have_attributes(state: :unsupported, detail: { "reason" => "ignored", "dimensions" => 3 })
+    end
+
+    it "is unsupported when the server refuses the size" do
+      stub_request(:post, embeddings_url).to_return(status: 200, headers: { "Content-Type" => "application/json" },
+                                                    body: vector_of(3).to_json)
+      stub_request(:post, embeddings_url).with(body: hash_including("dimensions" => 2))
+        .to_return(status: 400, headers: { "Content-Type" => "application/json" },
+                   body: { error: { message: "only supports [1, 3] matryoshka dimensions" } }.to_json)
+
+      expect(results[:custom_dimensions]).to have_attributes(state: :unsupported, detail: { "http_status" => 400 })
+    end
+
+    it "is unknown when the request fails for another reason" do
+      answer { |requested_dimensions| requested_dimensions ? { data: [] } : vector_of(3) }
+
+      expect(results[:custom_dimensions].state).to eq(:unknown)
+    end
+
+    it "is not asked of a model that does not embed" do
+      answer(status: 400) { { error: "nope" } }
+
+      expect(results).to eq(embeddings: results[:embeddings])
+      expect(a_request(:post, embeddings_url)).to have_been_made.once
+    end
   end
 end

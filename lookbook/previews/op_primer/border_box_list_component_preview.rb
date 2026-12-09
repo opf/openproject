@@ -266,7 +266,7 @@ module OpPrimer
         interactive: boolean_preview_param(interactive),
         collapsible: boolean_preview_param(collapsible)
       ) do |list|
-        list.with_header(title: "Empty list", count: 0)
+        list.with_header(title: "Empty list", title_tag: :h3, count: 0)
         list.with_empty_state(
           title: "No items yet",
           description: "There is nothing to show."

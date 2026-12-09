@@ -115,7 +115,6 @@ es:
       toggle_title: Referencia
     breadcrumb: Ruta de navegación
     button_add: Añadir
-    button_add_watcher: Añadir observador
     button_advanced_filter: Filtro avanzado
     button_back: Atrás
     button_back_to_list_view: Volver a la lista
@@ -949,11 +948,6 @@ es:
       list: Tabla
       timeline: Gantt
     watchers:
-      label_add: Agregar observadores
-      label_discard: Descartar selección
-      label_error_loading: Se ha producido un error al cargar los observadores
-      label_loading: cargando observados...
-      label_search_watchers: Buscar observadores
       typeahead_placeholder: Buscar posibles observadores
     wiki_formatting:
       code: Codigo en línea

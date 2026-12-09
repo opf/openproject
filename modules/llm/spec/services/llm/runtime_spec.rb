@@ -98,7 +98,7 @@ RSpec.describe Llm::Runtime, with_flag: { llm_connection: true, semantic_search:
       # semantic_search's vectors were written with the index's model; a different
       # one at query time is silently wrong answers, not a preference.
       it "is ignored by a feature that is not overridable" do
-        semantic_index = create(:semantic_index, state: "ready", model_identifier: "bge-m3", embedding_vector_dimensions: 3)
+        semantic_index = create(:semantic_index, :ready, model_identifier: "bge-m3", embedding_vector_dimensions: 3)
         create(:llm_feature_binding, llm_connection: connection, feature_key: "semantic_search",
                                      semantic_index:)
         create(:llm_capability_verdict, inference_provider: provider, model_id: "bge-m3", capability: "embeddings",
@@ -149,8 +149,7 @@ RSpec.describe Llm::Runtime, with_flag: { llm_connection: true, semantic_search:
     let(:connection) { LlmConnection.current }
 
     before do
-      semantic_index = create(:semantic_index, state: "ready", model_identifier: "qwen3.6-27b",
-                                               embedding_vector_dimensions: 3)
+      semantic_index = create(:semantic_index, :ready, model_identifier: "qwen3.6-27b", embedding_vector_dimensions: 3)
       create(:llm_feature_binding, llm_connection: connection, feature_key: "semantic_search", semantic_index:)
     end
 

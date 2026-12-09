@@ -117,7 +117,6 @@ az:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Əlavə et
-    button_add_watcher: Nəzarətçi əlavə et
     button_advanced_filter: Qabaqcıl filtr
     button_back: Geri
     button_back_to_list_view: Siyahı görünüşünə qayıt
@@ -951,11 +950,6 @@ az:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: Add watchers
-      label_discard: Discard selection
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: loading watchers...
-      label_search_watchers: Search watchers
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: Inline Code

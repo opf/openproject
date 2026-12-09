@@ -498,6 +498,12 @@ RSpec.describe "work package export", :js do
           export!
         end
 
+        it "exports with the work package ID repeated on every page" do
+          check I18n.t("export.dialog.pdf.gantt_repeat_id.label")
+          expected_params[:gantt_repeat_id] = "true"
+          export!
+        end
+
         it "exports the selected text columns and restores a saved selection" do
           gantt_tab = find("[data-pdf-export-type='gantt']")
           captions = ->(names) { names.map { |name| WorkPackage.human_attribute_name(name) } }

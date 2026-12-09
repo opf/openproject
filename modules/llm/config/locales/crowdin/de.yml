@@ -35,6 +35,7 @@ de:
         raw_metadata: Metadaten
         external: Modellname
       semantic_index:
+        batch_size: Batch size
         context_token_length: Kontextlänge
         description: Beschreibung
         embedding_vector_dimensions: Dimensionen
@@ -90,7 +91,6 @@ de:
         semantic_index:
           attributes:
             base:
-              active: Der semantische Index ist aktiv. Aktivieren Sie zuerst einen anderen semantischen Index.
               locked_while_indexing: kann während der Indizierung nicht geändert werden.
             llm_model_id:
               locked_while_indexing: cannot be changed while the semantic index is being indexed.
@@ -171,6 +171,7 @@ de:
         edit_title: "„%{title}“ bearbeiten"
         new_title: Neuer semantischer Index
       form:
+        batch_size_caption: Number of work packages sent to the embedding API per request.
         context_token_length_caption: Maximale Anzahl an Token, die pro Arbeitspaket in das Embedding einfließen.
         embedding_vector_dimensions_caption: Muss zum ausgewählten Modell passen.
         fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
@@ -178,9 +179,9 @@ de:
         model_caption: Es werden nur Modelle angeboten, von denen bekannt ist, dass sie Embeddings erzeugen.
         option_unqualified: "%{model} (nicht mehr geeignet)"
       indexing:
-        failed_requests:
-          one: 1 Anfrage ist fehlgeschlagen.
-          other: "%{count} Anfragen sind fehlgeschlagen."
+        failed_work_packages:
+          one: Indexing of 1 work package failed.
+          other: Indexing of %{count} work packages failed.
         not_ready:
           model_missing: The model %{model} is no longer offered by its inference provider.
           no_connection: LLM features are switched off, or no inference provider is configured.
@@ -188,7 +189,6 @@ de:
         progress: "%{percentage}% erledigt"
       menu:
         delete: Löschen
-        locked_while_active: Kann nicht gelöscht werden, solange er aktiv ist.
         locked_while_indexing: Kann während der Indizierung nicht gelöscht werden.
       start_indexing:
         button:
@@ -255,10 +255,12 @@ de:
         success: "%{model} wurde hinzugefügt."
       defaults:
         chat_caption: Embedding-Modelle werden nicht angeboten.
+        chat_provider: Chat model provider
         description: Wird von KI-Funktionen verwendet, die nicht selbst ein Modell auswählen.
         embedding_caption: Es werden nur Modelle angeboten, von denen bekannt ist, dass sie Embeddings erzeugen. [Weitere Informationen](docs_url) zu Modelltypen.
         embedding_none: Von keinem Modell ist bekannt, dass es Embeddings erzeugt. Wenn Sie wissen, dass ein Modell dies kann, öffnen Sie es in der Liste unten und setzen Sie seinen Typ auf „Embedding-Modell“.
         embedding_option_unqualified: "%{model} (nicht als Embedding-Modell bekannt)"
+        embedding_provider: Embedding model provider
         heading: Standardmodelle
         success: Die Standardmodelle wurden gespeichert.
       destroy:

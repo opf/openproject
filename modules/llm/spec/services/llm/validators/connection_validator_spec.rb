@@ -293,7 +293,7 @@ RSpec.describe Llm::Validators::ConnectionValidator, :llm_server_helpers, :webmo
     it "does not blame this provider for a Semantic Index whose model is gone elsewhere" do
       create(:llm_capability_verdict, inference_provider: other, model_id: other_model.external_id,
                                       capability: "embeddings", state: "supported", source: "probe")
-      semantic_index = create(:semantic_index, state: "ready", llm_model: other_model)
+      semantic_index = create(:semantic_index, :ready, llm_model: other_model)
       connection.feature_bindings.create!(feature_key: "semantic_search", semantic_index:)
       other_model.update!(active: false)
 
@@ -359,7 +359,7 @@ RSpec.describe Llm::Validators::ConnectionValidator, :llm_server_helpers, :webmo
     end
 
     describe "the active Semantic Index" do
-      let(:semantic_index) { create(:semantic_index, state: "ready") }
+      let(:semantic_index) { create(:semantic_index, :ready) }
 
       before do
         provider.capability_verdicts.create!(model_id: "bge-m3", capability: "embeddings",

@@ -117,7 +117,6 @@ li:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Add
-    button_add_watcher: Add watcher
     button_advanced_filter: Advanced filter
     button_back: Back
     button_back_to_list_view: Back to list view
@@ -951,11 +950,6 @@ li:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: Add watchers
-      label_discard: Discard selection
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: loading watchers...
-      label_search_watchers: Search watchers
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: Inline Code

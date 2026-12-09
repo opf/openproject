@@ -29,11 +29,8 @@
 
 require "spec_helper"
 
-# The import only produces valid data with semantic identifiers enabled: Jira project keys are
-# uppercase, which Projects::Identifier rejects in classic mode.
 RSpec.describe Import::JiraDownloadProjectWorkPackageAttachmentsJob,
-               :webmock,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+               :webmock do
   include_context "with a jira demo issue"
   include_context "with ssrf stubs"
 
@@ -46,8 +43,7 @@ RSpec.describe Import::JiraDownloadProjectWorkPackageAttachmentsJob,
     stub_request(:get, download_attachment_url)
       .to_return(status: 200, body: attachment_content, headers: { "Content-Type" => "image/jpg" })
 
-    create_project_role
-    create_project
+    set_up_project_for_work_packages
     create_work_packages
   end
 

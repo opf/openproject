@@ -13,7 +13,7 @@ zh-TW:
         item_2:
           name: 高
         item_3:
-          name: 關鍵的
+          name: 緊急
       statuses:
         item_0:
           name: 新增
@@ -47,7 +47,7 @@ zh-TW:
           name: 衝突
       global_queries:
         item_0:
-          name: 嵌入式表：子集
+          name: 內嵌表格：子項目
       type_configuration:
         item_0:
           form_configuration:
@@ -57,15 +57,15 @@ zh-TW:
         item_0:
           name: 建築師
         item_1:
-          name: BIM協調者
+          name: BIM 協調者
         item_2:
-          name: BIM管理者
+          name: BIM 管理者
         item_3:
-          name: BIM Modelers
+          name: BIM 建模人員
         item_4:
-          name: 主BIM協調者
+          name: 主 BIM 協調者
         item_5:
-          name: MEP工程師
+          name: MEP 機電工程師
         item_6:
           name: 規劃師
         item_7:
@@ -73,18 +73,18 @@ zh-TW:
       welcome:
         title: 歡迎使用 OpenProject BIM版本！
         text: |
-          Checkout the demo projects to get started with some examples.
+          瀏覽範例專案，從實際範例開始上手。
 
-          * [(Demo) Construction project]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project): Planning, BIM process, BCF management, and constructing, all at a glance.
-              * [(Demo) Planning & constructing]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): Classical planning and construction management.
-              * [(Demo) Bim project]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): BIM process and coordination.
-                  * [(Demo) BCF management]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project): BCF management.
+          * [(範例) 營建專案]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project)：規劃、BIM 流程、BCF 管理與施工，一覽無遺。
+              * [(範例) 規劃 & 興建]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project)：傳統的規劃與施工管理。
+              * [(範例) BIM 專案]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project)：BIM 流程與協調整合。
+                  * [(範例) BCF 管理]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project)：BCF 管理。
 
-          Also, you can create a blank [new project]({{opSetting:base_url}}/projects/new).
+          您也可以建立一個空白的[新專案]({{opSetting:base_url}}/projects/new)。
 
-          Never stop collaborating. With open source and open mind.
+          持續協作，以開源精神與開放心態。
 
-          You can change this welcome text [here]({{opSetting:base_url}}/admin/settings/general).
+          您可以在[這裡]({{opSetting:base_url}}/admin/settings/general)變更此歡迎文字。
       projects:
         demo-construction-project:
           name: "(範例) 營建專案"
@@ -101,7 +101,7 @@ zh-TW:
             item_0: 類別 1 ( 將於專案設定變更 )
           queries:
             item_0:
-              name: 計畫方案
+              name: 專案計畫
             item_1:
               name: 里程碑
             item_2:
@@ -120,25 +120,25 @@ zh-TW:
                 options:
                   name: 開始使用
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    很高興您的加入！建議您先試試以下幾項功能，開始使用 OpenProject。
 
-                    But before you jump right into it, you should know that this exemplary project is split up into two different projects:
+                    在開始之前，請先了解這個範例專案分為兩個不同的子專案：
 
-                    1.  [Construction project]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): Here you will find the classical roles, some workflows and work packages for your construction project.
-                    2.  [Creating BIM Model]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): This project also offers roles, workflows and work packages but especially in the BIM context.
+                    1.  [營建專案]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project)：這裡有營建專案的典型角色、工作流程與工作套件。
+                    2.  [建立 BIM 模型]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project)：此專案同樣提供角色、工作流程與工作套件，但特別針對 BIM 情境。
 
-                    _Try the following steps:_
+                    _試試以下步驟：_
 
-                    1.  _Invite new members to your project_: → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/members) in the project navigation.
-                    2.  _View the work in your projects_: → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    3.  _Create a new work package_: → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    4.  _Create and update a Gantt chart_: → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    5.  _Activate further modules_: → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/settings/modules).
-                    6.  _Check out the tile view to get an overview of your BCF issues:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    7.  _Agile working? Check out our brand new boards:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/boards)
+                    1.  _邀請新成員加入專案_： → 前往 [成員]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/members)（位於專案導覽列）。
+                    2.  _檢視專案中的工作_： → 前往 [工作套件]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
+                    3.  _建立新的工作套件_： → 前往 [工作套件 → 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _建立並更新甘特圖_： → 前往 [甘特圖]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
+                    5.  _啟用更多模組_： → 前往 [專案設定 → 模組]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/settings/modules).
+                    6.  _使用卡片檢視總覽您的 BCF 問題：_ → 前往 [工作套件]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    7.  _敏捷工作？試試我們全新的看板：_ → 前往 [看板]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/boards)
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    您可以在這裡找到我們的[使用者指南](https://www.openproject.org/docs/user-guide/)。
+                    如有任何問題或需要協助，歡迎與我們聯絡：[support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: 成員
@@ -149,7 +149,7 @@ zh-TW:
                 options:
                   name: 里程碑
         demo-planning-constructing-project:
-          name: "(示範) 規劃 & 興建"
+          name: "(範例) 規劃 & 興建"
           status_explanation: 所有任務皆依計劃進行，相關人員知道他們的任務，系統完成設定。
           description: 此為本示範建築專案的目標簡短摘要。
           news:
@@ -179,21 +179,21 @@ zh-TW:
                 options:
                   name: 開始
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    很高興您的加入！建議您先試試以下幾項功能，開始使用 OpenProject。
 
-                    Here you will find the classical roles, some workflows and work packages for your construction project.
+                    這裡有營建專案的典型角色、工作流程與工作套件。
 
-                    _Try the following steps:_
+                    _試試以下步驟：_
 
-                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/members) in the project navigation.
-                    2.  _View the work in your projects:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    3.  _Create a new work package:_ → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    4.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    5.  _Activate further modules:_ → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/settings/modules).
-                    6.  _Working agile? Create a new board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/boards)
+                    1.  _邀請新成員加入專案：_ → 前往 [成員]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/members)（位於專案導覽列）。
+                    2.  _檢視專案中的工作：_ → 前往 [工作套件]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
+                    3.  _建立新的工作套件：_ → 前往 [工作套件 → 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _建立並更新甘特圖：_ → 前往 [甘特圖]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
+                    5.  _啟用更多模組：_ → 前往 [專案設定 → 模組]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/settings/modules).
+                    6.  _敏捷工作？建立新的看板：_ → 前往 [看板]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/boards)
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    您可以在這裡找到我們的[使用者指南](https://www.openproject.org/docs/user-guide/)。
+                    如有任何問題或需要協助，歡迎與我們聯絡：[support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: 成員
@@ -205,24 +205,24 @@ zh-TW:
                   name: 里程碑
           work_packages:
             item_0:
-              subject: 專案啟動建置專案
+              subject: 營建專案啟動
               description: |-
-                The project kick off initializes the start of the project in your company. Everybody being part of this project should be invited to the kick off for a first briefing.
+                專案啟動會議代表專案在公司內正式開始。所有參與此專案的人員都應受邀參加啟動會議，進行初步簡報。
 
-                The next step could be checking out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
+                下一步可以查看[甘特圖]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D)，檢視時程並調整日程。
             item_1:
-              subject: " 基本評估"
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              subject: 基本評估
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
               children:
                 item_0:
                   subject: 收集首要專案資訊
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 根據客戶需求定義任務
                     * 應定義時間範圍和成本估算
 
-                    ＃＃ 描述
+                    ## 描述
 
                     * 透過與客戶舉行研討會來確定客戶需求
                     * 每個需求代表一個任務及其對應的工作套件
@@ -230,23 +230,23 @@ zh-TW:
                 item_1:
                   subject: 結果彙整
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 建立有用的結果概述
                     * 檢查已完成的工作並總結結果
                     * 與客戶溝通所有相關結果
                     * 確定專案的基本邊界條件
 
-                    ＃＃ 描述
+                    ## 描述
 
                     * 每個主題都有自己的概述，該概述將用作結果目錄
                     * 此概述告知所有參與者所做的決定
                 item_2:
                   subject: 結束基本評估
-                  description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+                  description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
             item_2:
               subject: 初步規劃
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
               children:
                 item_0:
                   subject: 發展初稿
@@ -278,20 +278,20 @@ zh-TW:
                     *   ...
             item_3:
               subject: 初步規劃通過
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
             item_4:
               subject: 設計規劃
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
               children:
                 item_0:
                   subject: 設計將完成
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 設計完成
                     * 各方對設計規劃階段的結果感到滿意
 
-                    ＃＃ 描述
+                    ## 描述
 
                     * 專案設計即將完成
                     * 各方均同意設計
@@ -299,20 +299,20 @@ zh-TW:
                     * ...
                 item_1:
                   subject: 設計凍結
-                  description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+                  description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
             item_5:
               subject: 施工階段
               children:
                 item_0:
                   subject: 開始建造
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 破土儀式
                     * 設置施工現場
                     * ...
 
-                    ＃＃ 描述
+                    ## 描述
 
                     * 為專案準備場地
                     * 讓團隊團結起來
@@ -320,12 +320,12 @@ zh-TW:
                 item_1:
                   subject: 地基
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 奠基石
                     * ...
 
-                    ＃＃ 描述
+                    ## 描述
 
                     * 設定混凝土攪拌機
                     * 建立混凝土供應鏈
@@ -333,13 +333,13 @@ zh-TW:
                 item_2:
                   subject: 建築/施工
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 封頂儀式
                     * 牆壁和天花板已完成
                     * ...
 
-                    ＃＃ 描述
+                    ## 描述
 
                     * 創建建築物的所有結構層
                     * 安裝門窗
@@ -348,13 +348,13 @@ zh-TW:
                 item_3:
                   subject: 建築立面將完成
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 立面已完成
                     * 整棟建築都是防水的
                     * ...
 
-                    ＃＃ 描述
+                    ## 描述
 
                     * 安裝立面的所有元素
                     * 完成屋頂
@@ -362,26 +362,26 @@ zh-TW:
                 item_4:
                   subject: 安裝大樓服務系統
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 所有建築服務系統已準備好可供使用
 
-                    ＃＃ 描述
+                    ## 描述
 
-                    * 安裝冷氣系統
+                    * 安裝暖氣系統
                     * 安裝氣候系統
                     * 電氣安裝
                     * ...
                 item_5:
                   subject: 最後的修整
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 鑰匙的移交
                     * 客戶對他的建築感到滿意
                     * ...
 
-                    ＃＃ 描述
+                    ## 描述
 
                     * 完成大樓服務系統的安裝
                     * 完成內部施工
@@ -390,11 +390,11 @@ zh-TW:
                 item_6:
                   subject: 喬遷派對
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 盡情狂歡！
 
-                    ＃＃ 描述
+                    ## 描述
 
                     * 邀請施工團隊
                     * 邀請你的朋友
@@ -430,24 +430,24 @@ zh-TW:
                 options:
                   name: 開始
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    很高興您的加入！建議您先試試以下幾項功能，開始使用 OpenProject。
 
-                    This demo project offers roles, workflows and work packages that are specialized for BIM.
+                    這個範例專案提供專為 BIM 設計的角色、工作流程與工作套件。
 
-                    _Try the following steps:_
+                    _試試以下步驟：_
 
-                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/members) in the project navigation.
-                    2.  _Upload and view 3D-models in IFC format:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) in the project navigation.
-                    3.  _Create and manage BCF issues linked directly in the IFC model:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Create.
-                    4.  _View the work in your projects:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    5.  _Create a new work package:_ → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    6.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    7.  _Activate further modules:_ → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/settings/modules).
-                    8.  _Check out the tile view to get an overview of your BCF issues:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    9.  _Working agile? Create a new board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/boards)
+                    1.  _邀請新成員加入專案：_ → 前往 [成員]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/members)（位於專案導覽列）。
+                    2.  _上傳並檢視 IFC 格式的 3D 模型：_ → 前往 [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf)（位於專案導覽列）。
+                    3.  _建立並管理直接連結至 IFC 模型的 BCF 問題：_ → 前往 [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → 建立。
+                    4.  _檢視專案中的工作：_ → 前往 [工作套件]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
+                    5.  _建立新的工作套件：_ → 前往 [工作套件 → 建立]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    6.  _建立並更新甘特圖：_ → 前往 [甘特圖]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D)（位於專案導覽列）。
+                    7.  _啟用更多模組：_ → 前往 [專案設定 → 模組]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/settings/modules).
+                    8.  _使用卡片檢視總覽您的 BCF 問題：_ → 前往 [工作套件]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    9.  _敏捷工作？建立新的看板：_ → 前往 [看板]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/boards)
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    您可以在這裡找到我們的[使用者指南](https://www.openproject.org/docs/user-guide/)。
+                    如有任何問題或需要協助，歡迎與我們聯絡：[support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: 成員
@@ -461,23 +461,23 @@ zh-TW:
             item_0:
               subject: 專案啟動，建立 BIM 模型
               description: |-
-                The project Kickoff initializes the start of the project in your company. The whole project team should be invited to the Kickoff for a first briefing.
+                專案啟動會議代表專案在公司內正式開始。整個專案團隊都應受邀參加啟動會議，進行初步簡報。
 
-                The next step could be to check out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
+                下一步可以查看[甘特圖]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D)，檢視時程並調整日程。
             item_1:
               subject: 專案準備
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
               children:
                 item_0:
                   subject: 收集 BIM 模型的專案特定資料和訊息
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 確定客戶的資訊策略（例如使用簡單的語言問題）
                     * 如果提供，分析 BIM 模型的客戶資訊要求
                     * 根據客戶需求制定訊息傳遞策略
 
-                    ＃＃ 描述
+                    ## 描述
 
                     * 分析客戶使用 BIM 方法的需求和目標
                     * 該任務的結果應該是：
@@ -487,158 +487,158 @@ zh-TW:
                 item_1:
                   subject: 建立 BIM 執行計畫
                   description: |-
-                    ＃ 目標
+                    # 目標
 
                     * BIM執行計劃將根據交換需求規格（ERS）定義
                     * 所有團隊成員和合作夥伴都有一個如何實現每個專案目標的計劃
 
-                    ＃ 描述
+                    # 描述
 
                     * 根據識別的用例，將定義單獨的資訊交付手冊
                     * 為了處理技術接口，將定義、分析和驗證軟體拓撲
                     * ...
                 item_2:
                   subject: 完成 BIM 執行計畫
-                  description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+                  description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
             item_2:
               subject: 準備階段結束
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
             item_3:
               subject: 建立初始 BIM 模型
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
               children:
                 item_0:
-                  subject: Modeling initial BIM model
+                  subject: 建立初始 BIM 模型
                   description: |-
-                    # Goal
+                    # 目標
 
-                    *   Modeling the initial BIM model
-                    *   Creating a BIM model for the whole project team
+                    *   建立初始 BIM 模型
+                    *   為整個專案團隊建立 BIM 模型
 
-                    # Description
+                    # 描述
 
-                    *   According to the gathered data from the customer, the initial model will be modeled
-                    *   The model shall be modeled according to the LOD Matrices and contain the information needed
+                    *   依據向客戶蒐集的資料建立初始模型
+                    *   模型應依照 LOD 矩陣建立，並包含所需資訊
                     *   ...
                 item_1:
                   subject: 初始、內部模型檢查與修改
                   description: |-
-                    ＃ 目標
+                    # 目標
 
                     * 根據定義的標準提交BIM模型
 
-                    ＃ 描述
+                    # 描述
 
                     * 應根據定義的標準（慣例、LOD...）檢查模型並進行修訂
                     * ...
                 item_2:
                   subject: 提交初始 BIM 模型
-                  description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+                  description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
             item_4:
-              subject: Modeling, first cycle
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              subject: 建模，第一個週期
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
               children:
                 item_0:
                   subject: 參照外部 BIM 模型
                   description: |-
-                    # Goal
+                    # 目標
 
-                    *   Having a foundation for developing the internal model/ offering answers
-                    *   Using the external model to develop the internal model
+                    *   作為發展內部模型／提供解答的基礎
+                    *   運用外部模型來發展內部模型
 
-                    # Description
+                    # 描述
 
-                    *   The external model will be referenced in the BIM platform, thus used for modeling the internal model
+                    *   在 BIM 平台中參照外部模型，用以建立內部模型
                     *   ...
                 item_1:
-                  subject: Modeling the BIM model
+                  subject: 建立 BIM 模型
                   description: |-
-                    ＃ 目標
+                    # 目標
 
                     * 為專案建立 BIM 模型
                     * 為整個專案團隊建立 BIM 模型
 
-                    ＃ 描述
+                    # 描述
 
                     * 模型將根據BIM執行計劃創建
                     * ...
                 item_2:
                   subject: 第一個週期、內部模型檢查與修改
                   description: |-
-                    ＃ 目標
+                    # 目標
 
                     * 根據定義的標準提交BIM模型
 
-                    ＃ 描述
+                    # 描述
 
                     * 應根據定義的標準（慣例、LOD...）檢查模型並進行修訂
                     * ...
                 item_3:
                   subject: 提交 BIM 模型
-                  description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+                  description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
             item_5:
               subject: 協調整合，第一個週期
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
               children:
                 item_0:
                   subject: 協調整合不同的 BIM 模型
                   description: |-
-                    ＃ 目標
+                    # 目標
 
                     * 組裝整個專案團隊的不同BIM模型
                     * 協調已發現的問題
 
-                    ＃ 描述
+                    # 描述
 
                     * 不同的BIM模型將被組裝和檢查
-                    * 已識別的型號特定問題將透過 BCF 檔案傳達
+                    * 已識別的模型相關問題將透過 BCF 檔案傳達
                     * ...
                 item_1:
                   subject: 問題管理，第一個週期
                 item_2:
                   subject: 完成協調整合，第一個週期
-                  description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+                  description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
             item_6:
-              subject: Modeling & coordinating, second cycle
+              subject: 建模與協調整合，第二個週期
               description: "## 目標\r\n\r\n* ...\r\n\r\n## 描述\r\n\r\n* \\ ..."
             item_7:
-              subject: Modeling & coordinating, ... cycle
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              subject: 建模與協調整合，第 ... 個週期
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
             item_8:
-              subject: Modeling & coordinating, (n-th minus 1) cycle
+              subject: 建模與協調整合，第 (n-1) 個週期
               description: "## 目標\r\n\r\n* ...\r\n\r\n## 描述\r\n\r\n* \\ ..."
             item_9:
-              subject: Modeling & coordinating n-th cycle
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              subject: 建模與協調整合，第 n 個週期
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
             item_10:
-              subject: Finishing modeling & coordinating, n-th cycle
-              description: 此類型在層級上是「衝突&quot;」類型&quot;的父代。因此，「請求&quot;」和「請求&quot;」代表一般註釋。
+              subject: 完成建模與協調整合，第 n 個週期
+              description: 此類型在階層上是「衝突」與「請求」類型的父類型，因此代表一般備註。
             item_11:
               subject: 施工階段使用模型
               children:
                 item_0:
-                  subject: 提交模型給施工人員
+                  subject: 將模型移交施工團隊
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 每個人都知道模型和他們的任務
                     * 每個人都可以獲得所有基於模型的相關信息
                     * ...
 
-                    ＃＃ 描述
+                    ## 描述
 
-                    * 施工現場開球包含模型介紹
+                    * 施工現場啟動會議包含模型介紹
                     * 所有物件都應具有指派的任務所需的資訊。如果沒有，則需要對模型進行資料豐富
                     * ...
                 item_1:
-                  subject: 示範系統建立中
+                  subject: 建造建築物
                   description: |-
-                    ＃＃ 目標
+                    ## 目標
 
                     * 施工現場發現的新問題將基於模型進行處理
                     * 將使用 BCF 檔案和 BIM 模型記錄問題
 
-                    ＃＃ 描述
+                    ## 描述
 
                     * 新問題將使用 BCF 檔案作為模型的便箋進行記錄
                     * BCF 文件將用於分配、追蹤和糾正問題
@@ -650,20 +650,20 @@ zh-TW:
             item_13:
               subject: 移交物業管理
               description: |-
-                ＃＃ 目標
+                ## 目標
 
                 * BIM模型將用於設施管理
                 * 該模型提供了調試和運營建築物的所有相關信息
                 * ...
 
-                ＃＃ 描述
+                ## 描述
 
                 * 此模型包含設施經理的相關信息
                 * 此模型可用於大樓的作業系統
                 * ...
             item_14:
               subject: 資產管理
-              description: 享受您的建立一切:)
+              description: 好好享受您的建築吧 :)
         demo-bcf-management-project:
           name: "(範例) BCF 管理"
           status_explanation: 所有任務皆依計劃進行，相關人員知道他們的任務，系統完成設定。
@@ -685,7 +685,7 @@ zh-TW:
             item_2:
               name: 請求
             item_3:
-              name: 註記
+              name: 備註
             item_4:
               name: 專案計畫
             item_5:
@@ -706,23 +706,23 @@ zh-TW:
                 options:
                   name: 開始
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    很高興您的加入！建議您先試試以下幾項功能，開始使用 OpenProject。
 
-                    This demo project shows BCF management functionalities.
+                    這個範例專案展示 BCF 管理功能。
 
-                    _Try the following steps:_
+                    _試試以下步驟：_
 
-                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/members?show_add_members=true) in the project navigation.
-                    2.  _Upload and view 3D-models in IFC format:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) in the project navigation.
-                    3.  _Create and manage BCF issues linked directly in the IFC model:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Create.
-                    4.  _View the BCF files in your project:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) in the project navigation.
-                    5.  _Load your BCF files:_ → Go to [BCF → Import.]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/issues/upload)
-                    6.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) in the project navigation.
-                    7.  _Activate further modules:_ → Go to [Project settings → Modules.]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/settings/modules)
-                    8.  _You love the agile approach? Create a board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/boards).
+                    1.  _邀請新成員加入專案：_ → 前往 [成員]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/members?show_add_members=true)（位於專案導覽列）。
+                    2.  _上傳並檢視 IFC 格式的 3D 模型：_ → 前往 [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf)（位於專案導覽列）。
+                    3.  _建立並管理直接連結至 IFC 模型的 BCF 問題：_ → 前往 [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → 建立。
+                    4.  _檢視專案中的 BCF 檔案：_ → 前往 [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)（位於專案導覽列）。
+                    5.  _載入您的 BCF 檔案：_ → 前往 [BCF → 匯入]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/issues/upload)
+                    6.  _建立並更新甘特圖：_ → 前往 [甘特圖]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D)（位於專案導覽列）。
+                    7.  _啟用更多模組：_ → 前往 [專案設定 → 模組]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/settings/modules)
+                    8.  _喜歡敏捷方法？建立看板：_ → 前往 [看板]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/boards)。
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    您可以在這裡找到我們的[使用者指南](https://www.openproject.org/docs/user-guide/)。
+                    如有任何問題或需要協助，歡迎與我們聯絡：[support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: 成員

@@ -29,9 +29,9 @@ module OpenProject
   module Cache
     module CacheKey
       def self.key(*parts)
-        version_part = expand([OpenProject::VERSION, OpenProject::VERSION.product_sha].compact)
+        @version_part ||= [expand(OpenProject::VERSION).freeze].freeze
 
-        [version_part] + parts.flatten(1)
+        @version_part + parts.flatten(1)
       end
 
       ##
@@ -42,6 +42,11 @@ module OpenProject
         key = ActiveSupport::Cache.expand_cache_key cacheable
 
         Digest::SHA2.hexdigest(key)
+      end
+
+      # reset the version prefix; used for testing
+      def self.reset_version_prefix!
+        @version_part = nil
       end
     end
   end

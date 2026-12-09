@@ -25,42 +25,42 @@ zh-TW:
     attributes:
       project:
         allow_multiple_active_sprints: 允許多個活躍的衝刺
-        backlog_excluded_types: 不包含的工作包類型
+        backlog_excluded_types: 排除的任務類型
         estimation_unit: 單位
-        sprint_sharing: Sprint 共用
+        sprint_sharing: 衝刺共用
         statuses_considered_closed: 被視為已關閉的狀態
       sprint:
         duration: 持續時間
         finish_date: 完成日期
         goal: 衝刺目標
-        name: Sprint 名稱
-        origin: Origin
-        origin_host: Origin host
-        origin_id: Origin ID
-        origin_source: Origin source
-        origin_url: Origin URL
-        sharing: 共享
+        name: 衝刺名稱
+        origin: 來源
+        origin_host: 來源主機
+        origin_id: 來源 ID
+        origin_source: 來源系統
+        origin_url: 來源 URL
+        sharing: 共用
         statuses:
-          active: 啟用
+          active: 進行中
           completed: 已完成
           in_planning: 規劃中
-        work_packages: 工作項目
+        work_packages: 任務
       sprint_goal:
         text: 衝刺目標
       work_package:
-        backlog_bucket: 待處理事項區
+        backlog_bucket: 待辦事項區
         backlog_inbox: 待辦事項收件匣
         backlogs_work_package_type: 待辦事項類型
         position: 位置
         sprint: 衝刺
-        story_points: 需求重要性
+        story_points: 故事點數
     errors:
       messages:
         cannot_start_while_receiving_shared_sprints: 當專案正在接收共享衝刺時，無法啟動。
         dates_required: 要開始衝刺，必須要有開始和結束日期。
-        finish_date_in_past: cannot be started as long as the planned finish date is in the past.
+        finish_date_in_past: 在規劃的完成日期已過時無法開始。
         must_be_in_planning: 必須在規劃中開始。
-        only_one_active_sprint_allowed: 每個專案只允許一個活動衝刺。
+        only_one_active_sprint_allowed: 每個專案只允許一個進行中的衝刺。
       models:
         project:
           attributes:
@@ -68,18 +68,18 @@ zh-TW:
               locked_by_multiple_active_sprints: 當有多個活躍的衝刺正在進行時，此設定無法變更。
               requires_no_sharing: 僅當衝刺共享設定為「不共享」時，才可啟用此功能。
             sprint_sharing:
-              active_or_borrowed_sprint_blocks_receiving: 無法設定為「接收」，因為該專案目前有正在進行或借用的衝刺。請先關閉或解除指派這些工作包。
+              active_or_borrowed_sprint_blocks_receiving: 無法設定為「接收」，因為該專案目前有正在進行或借用的衝刺。請先關閉或解除指派這些任務。
               locked_by_multiple_active_sprints: 當有多個活躍的衝刺正在進行時，此設定無法變更。
               share_all_projects_already_taken: 無法設定，因為專案 "%{name}" 已經與所有專案共用。
               share_all_projects_already_taken_anonymous: 無法設定，因為另一個專案已經與所有專案共用。
-              work_packages_still_linked_to_shared_sprints: 由於工作包仍與共用衝刺相關聯，因此無法進行變更。請先取消指派。
-          receiving_sprints: 正在接收共享衝刺的同時。無法建立自己的衝刺。
+              work_packages_still_linked_to_shared_sprints: 由於任務仍與共用衝刺相關聯，因此無法進行變更。請先取消指派。
+          receiving_sprints: 正在接收共用衝刺時，無法建立自己的衝刺。
         sprint:
           attributes:
             base:
               format: "%{message}"
               unfinished_work_packages:
-                other: There are %{count} work packages that were not completed in this sprint.
+                other: 此衝刺中有 %{count} 個任務未完成。
             status:
               not_active: 目前處於非活躍狀態，因此無法關閉。
         sprint_goal:
@@ -87,89 +87,89 @@ zh-TW:
         work_package:
           attributes:
             backlog_bucket:
-              backlog_bucket_from_another_project: 必須與工作包屬於同一個專案。
+              backlog_bucket_from_another_project: 必須與任務屬於同一個專案。
             blocks_ids:
-              can_only_contain_work_packages_of_current_sprint: 只能包含當前衝刺（Sprint）中的工作套件 ID。
-              must_block_at_least_one_work_package: 必須包含至少一個項目的 ID
+              can_only_contain_work_packages_of_current_sprint: 只能包含目前衝刺中的任務 ID。
+              must_block_at_least_one_work_package: 必須包含至少一個任務的 ID
             sprint:
-              not_assignable: 無法指派，因為該任務要麼未與專案共享，要麼已經完成。
-              not_eligible_for_moving: 工作任務被移出的項目中沒有活耀的衝刺。
+              not_assignable: 無法指派，因為該衝刺未與專案共用，或已經完成。
+              not_eligible_for_moving: 任務所在的專案中沒有進行中的衝刺。
             version_id:
               task_version_must_be_the_same_as_story_version: 必須與上層「使用者需求」(User Story)的版本相同。
-          backlog_bucket_xor_sprint: 無法同時指派給衝刺和待辦事項區塊。
+          backlog_bucket_xor_sprint: 無法同時指派給衝刺和待辦事項區。
     models:
       backlog_bucket:
-        other: 待處理事項區
+        other: 待辦事項區
       sprint:
         other: 衝刺
       sprint_goal:
         other: 衝刺目標
   backlogs:
     add_existing_work_package_dialog_component:
-      title_without_container: 新增現有的工作套件
+      title_without_container: 新增現有的任務
     administration_blankslate:
-      text: 我們目前正在重新設計 Backlogs 模組。在不久的將來，Sprint 和 Backlogs 的管理設定將在此處顯示。專案層級的設定仍然可用。
-      title: Backlog 管理設定不斷演進
+      text: 我們正在重新設計待辦事項模組。衝刺與待辦事項的管理設定不久後將顯示於此。專案層級的設定仍可使用。
+      title: 待辦事項管理設定持續改進中
     backlog_component:
-      button_new_backlog_bucket: 新的待辦事項區塊
+      button_new_backlog_bucket: 新增待辦事項區
     backlog_filter_select_panel_component:
       label_backlog_bucket_filter:
-        one: 待處理事項區
-        other: 待處理事項區
-        zero: 所有待處理事項區塊
+        one: 待辦事項區
+        other: 待辦事項區
+        zero: 所有待辦事項區
       label_sprint_filter:
         one: 衝刺
         other: 衝刺
         zero: 所有衝刺
       select_panel_title: 選擇項目
-    blankslate_filtered_title: 沒有任何工作包符合篩選條件。
+    blankslate_filtered_title: 沒有任何任務符合篩選條件。
     bucket_component:
       action_menu:
-        add_existing_work_package: 新增現有的工作套件
-        add_new_work_package: 新增工作項目
-        delete_backlog_bucket: 刪除積壓桶
-        edit_backlog_bucket: 編輯積壓項目區
+        add_existing_work_package: 新增現有的任務
+        add_new_work_package: 新增任務
+        delete_backlog_bucket: 刪除待辦事項區
+        edit_backlog_bucket: 編輯待辦事項區
       blankslate_description: 將項目拖曳至此處以新增
-      blankslate_title: 待處理事項區為空
+      blankslate_title: 待辦事項區是空的
       drop_zone_label: 將此項目拖放至此處以新增
-      label_actions: 待處理事項區塊的操作
+      label_actions: 待辦事項區動作
     bucket_destroy_modal_component:
-      details: 待辦事項桶「%{name}」將被刪除，所有工作包將移至待辦事項收件匣。不會刪除任何工作包。
-      title: 刪除積壓桶？
+      details: 待辦事項區「%{name}」將被刪除，其中所有任務將移至待辦事項收件匣。不會刪除任何任務。
+      title: 要刪除待辦事項區嗎？
     created_resolved_chart:
       series:
-        created: Created
-        resolved: Resolved
+        created: 已建立
+        resolved: 已解決
     estimation_unit: 單位
-    excluded_work_package_types_caption: '選擇要從待辦清單中隱藏哪些工作包類型。所選類型的項目將不會自動出現在待辦清單中，使待辦清單能專注於對您的團隊至關重要的工作。例如，可將「史詩」或「里程碑」這類在更高層級管理的類型隱藏起來，讓待辦清單專注於可執行的項目。
+    excluded_work_package_types_caption: '選擇要從待辦清單中隱藏哪些任務類型。所選類型的項目將不會自動出現在待辦清單中，使待辦清單能專注於對您的團隊至關重要的工作。例如，可將「史詩」或「里程碑」這類在更高層級管理的類型隱藏起來，讓待辦清單專注於可執行的項目。
 
       '
     finish_sprint_dialog_component:
       actions:
-        move_to_bottom_of_backlog: 將其移至積壓工作的底部
-        move_to_sprint: 將它們移到另一個衝刺階段
-        move_to_top_of_backlog: 將其移至積壓工作的頂端
+        move_to_bottom_of_backlog: 移至待辦事項底部
+        move_to_sprint: 移至另一個衝刺
+        move_to_top_of_backlog: 移至待辦事項頂端
       body: "%{message} 您想用這些做什麼？"
       button_complete_sprint: 完成衝刺
-      legend: 對未完成的工作項目採取行動
+      legend: 對未完成的任務採取行動
       select_sprint_label: 選擇衝刺
-      title: 有進行中的工作項目
+      title: 仍有未完成的任務
     inbox_component:
       action_menu:
-        add_existing_work_package: 新增現有的工作套件
-        add_new_work_package: 新增工作項目
-      blankslate_description: 未歸屬於任何衝刺或待辦事項區塊的開放式工作包，會自動顯示在此處
-      blankslate_title: 積壓收件匣為空
+        add_existing_work_package: 新增現有的任務
+        add_new_work_package: 新增任務
+      blankslate_description: 未歸屬於任何衝刺或待辦事項區的未結任務，會自動顯示在此處
+      blankslate_title: 待辦事項收件匣是空的
       drop_zone_label: 將此項目拖放至此處以新增
       label_actions: 收件匣操作
       show_more:
-        other: Show %{count} more items
+        other: 再顯示 %{count} 個項目
       title: 收件匣
     index_subheader_component:
-      label_search_by_subject: 依主題搜尋工作項目
-    label_burndown_chart: 未完成圖
+      label_search_by_subject: 依主旨搜尋任務
+    label_burndown_chart: 燃盡圖
     label_is_done_status: 狀態 %{status_name} 表示完成
-    label_sprint_board: 衝刺目標
+    label_sprint_board: 衝刺看板
     label_sprint_report: 衝刺報告
     move_to_bucket_dialog_component:
       title: 移至待辦事項區
@@ -186,21 +186,21 @@ zh-TW:
     remaining_hours: 剩餘工時
     selected_work_packages_component:
       label:
-        other: "%{count} selected work packages"
+        other: 已選取 %{count} 個任務
     sharing: 共用衝刺
     sprint_component:
       action_menu:
-        add_existing_work_package: 新增現有的工作套件
-        add_new_work_package: 新增工作項目
+        add_existing_work_package: 新增現有的任務
+        add_new_work_package: 新增任務
         edit_sprint: 編輯衝刺
       blankslate_description: 尚未規劃任何項目。將項目拖曳至此即可新增。
       blankslate_title: "%{name} 為空"
       drop_zone_label: 將此項目拖放至此處以新增
-      label_actions: 衝刺行動
+      label_actions: 衝刺動作
       label_complete_sprint: 完成衝刺
       label_start_sprint: 開始衝刺
-      start_sprint_disabled_reason_active_sprint: 另一個衝刺已經展開。
-      start_sprint_disabled_reason_finish_date_in_past: The planned finish date is in the past. Correct the sprint dates first.
+      start_sprint_disabled_reason_active_sprint: 已有另一個衝刺正在進行。
+      start_sprint_disabled_reason_finish_date_in_past: 規劃的完成日期已過。請先修正衝刺日期。
       start_sprint_disabled_reason_missing_dates: 必須填寫開始和結束日期，才能啟動衝刺。
       start_sprint_disabled_reason_receiving_shared_sprints: 當此專案正在接收共用衝刺時，其自身的衝刺將無法啟動。
       start_sprint_disabled_reason_shared_sprint: 此衝刺來自另一個不支援同時進行多個衝刺的專案。
@@ -212,196 +212,196 @@ zh-TW:
       shared_sprint_warning_banner: 這是個共享的衝刺。您沒有編輯它的必要權限。
     sprint_reports:
       header_infoline_component:
-        planned_html: 'Planned: %{range}'
-        started_at: 'Start time:'
+        planned_html: 規劃：%{range}
+        started_at: 開始時間：
       navigation_component:
-        next: Next
-        previous: Previous
+        next: 下一個
+        previous: 上一個
       page_header_component:
         breadcrumb: 報告
         title: "%{sprint} 報告"
       report_unavailable_blankslate_component:
         missing_dates:
-          description: Sprint start and finish dates are necessary for the report to show.
-          heading: Missing sprint dates
+          description: 需要衝刺的開始與完成日期才能顯示報告。
+          heading: 缺少衝刺日期
         planned_dates_in_past:
-          description: The sprint was planned, but it was never executed. Change the planned start and finish dates to a future time in order to see the sprint report.
-          heading: Planned sprint dates are in the past
+          description: 此衝刺已規劃但從未執行。請將規劃的開始與完成日期改為未來的時間，以查看衝刺報告。
+          heading: 規劃的衝刺日期已過
       widgets:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: 衝刺中有含預估時間的未結任務後，燃盡圖就會顯示於此。
+              heading: 沒有可顯示的工作
             no_story_points:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: 衝刺中有含預估故事點數的未結任務後，燃盡圖就會顯示於此。
+              heading: 沒有可顯示的工作
             not_started:
-              description: The burndown chart will appear here after the sprint starts.
-              heading: No work to display
+              description: 衝刺開始後，燃盡圖就會顯示於此。
+              heading: 沒有可顯示的工作
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: 衝刺開始且其中有含預估時間的未結任務後，燃盡圖就會顯示於此。
+              heading: 沒有可顯示的工作
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: 衝刺開始且其中有含預估故事點數的未結任務後，燃盡圖就會顯示於此。
+              heading: 沒有可顯示的工作
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the burndown chart's timespan.
-              heading: No chart to display
+              description: 衝刺期間超過燃盡圖 1 年的時間範圍上限。
+              heading: 沒有可顯示的圖表
           series:
-            guideline: Guideline
+            guideline: 參考線
             projection:
-              story_points: Remaining story points (projection)
-              time: Remaining estimated time (projection)
+              story_points: 剩餘故事點數（預測）
+              time: 剩餘預估時間（預測）
             remaining:
-              story_points: Remaining story points
-              time: Remaining estimated time
-          title: Burndown chart
+              story_points: 剩餘故事點數
+              time: 剩餘預估時間
+          title: 燃盡圖
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: 衝刺中有含預估時間的任務後，燃起圖就會顯示於此。
+              heading: 沒有可顯示的工作
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: 衝刺中有含預估故事點數的任務後，燃起圖就會顯示於此。
+              heading: 沒有可顯示的工作
             not_started:
-              description: The burnup chart will appear here after the sprint starts.
-              heading: No work to display
+              description: 衝刺開始後，燃起圖就會顯示於此。
+              heading: 沒有可顯示的工作
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: 衝刺開始且其中有含預估時間的任務後，燃起圖就會顯示於此。
+              heading: 沒有可顯示的工作
             not_started_without_story_points:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: 衝刺開始且其中有含預估故事點數的任務後，燃起圖就會顯示於此。
+              heading: 沒有可顯示的工作
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the burnup chart's timespan.
-              heading: No chart to display
+              description: 衝刺期間超過燃起圖 1 年的時間範圍上限。
+              heading: 沒有可顯示的圖表
           series:
-            completed: Completed work
-            guideline: Guideline
-            projection: Total work scope (projection)
-            scope: Total work scope
-          title: Burnup chart
+            completed: 已完成的工作
+            guideline: 參考線
+            projection: 工作總範圍（預測）
+            scope: 工作總範圍
+          title: 燃起圖
         created_resolved_chart:
           blankslate:
             no_work:
-              description: The created vs resolved chart will appear here once a work package has been created or resolved within the sprint.
-              heading: No work to display
+              description: 衝刺期間有任務建立或解決後，「已建立 vs. 已解決」圖表就會顯示於此。
+              heading: 沒有可顯示的工作
             too_long:
-              description: The sprint duration exceeded the 1-year limit of the created vs resolved chart's timespan.
-              heading: No chart to display
-          title: Created vs resolved work packages
+              description: 衝刺期間超過「已建立 vs. 已解決」圖表 1 年的時間範圍上限。
+              heading: 沒有可顯示的圖表
+          title: 已建立 vs. 已解決的任務
         epic_progress:
           blankslate:
             no_epics:
-              description: The epic progress chart will appear here once the sprint contains work packages tied to an epic.
-              heading: No epics to display
+              description: 衝刺中有與 Epic 關聯的任務後，Epic 進度圖表就會顯示於此。
+              heading: 沒有可顯示的 Epic
           card:
             progress:
               story_points:
-                other: "%{resolved} / %{count} story points"
+                other: "%{resolved} / %{count} 故事點數"
               time: "%{resolved} / %{count}"
               work_packages:
-                other: "%{resolved} / %{count} work packages"
+                other: "%{resolved} / %{count} 個任務"
             progress_label:
               story_points:
-                other: "%{epic}: %{resolved} of %{count} story points completed"
-              time: "%{epic}: %{resolved} of %{count} completed"
+                other: "%{epic}：已完成 %{resolved} / %{count} 故事點數"
+              time: "%{epic}：已完成 %{resolved} / %{count}"
               work_packages:
-                other: "%{epic}: %{resolved} of %{count} work packages completed"
+                other: "%{epic}：已完成 %{resolved} / %{count} 個任務"
             work_package_completed: "(%{percentage})"
-          title: Epic progress
+          title: Epic 進度
         velocity_chart:
           average:
-            other: 'Average of previous %{count} sprints:'
-          average_legend: Average
-          committed: Committed
-          completed: Completed
+            other: 前 %{count} 個衝刺的平均：
+          average_legend: 平均
+          committed: 承諾
+          completed: 已完成
           story_points: "%{value} SP"
           summary:
             story_points:
-              other: Bar chart of committed and completed story points of the last %{count} sprints.
+              other: 最近 %{count} 個衝刺已承諾與已完成故事點數的長條圖。
             time:
-              other: Bar chart of committed and completed estimated time of the last %{count} sprints.
-          summary_average: 'Average velocity: %{average}.'
+              other: 最近 %{count} 個衝刺已承諾與已完成預估時間的長條圖。
+          summary_average: 平均速度：%{average}。
           summary_story_points:
-            other: "%{value} story points"
-          title: Velocity chart
+            other: "%{value} 故事點數"
+          title: 速度圖
           velocity: "%{sprint}:"
           y_axis_title:
-            story_points: Story points
-            time: Estimated time
+            story_points: 故事點數
+            time: 預估時間
         work_package_graph:
           blankslate:
             no_work:
-              description: The work package graph will appear here once the sprint has received a work package.
-              heading: No work to display
+              description: 衝刺加入任務後，任務圖表就會顯示於此。
+              heading: 沒有可顯示的工作
           summary:
-            completed: 'Bar chart of the work packages in the sprint when it was completed, by status: %{description}.'
-            current: 'Bar chart of the work packages currently in the sprint, by status: %{description}.'
-          title: 工作套件圖表
+            completed: 衝刺完成時其中任務依狀態分布的長條圖：%{description}。
+            current: 目前衝刺中任務依狀態分布的長條圖：%{description}。
+          title: 任務圖表
         work_package_overview:
           blocks:
             changed_after_start:
               change_html: "+%{added} %{divider} -%{removed}"
               heading: 範圍變更
-              story_points_change_html: "+%{added} %{divider} -%{removed} story points"
+              story_points_change_html: "+%{added} %{divider} -%{removed} 故事點數"
             completed:
               heading: 已完成
             initially_planned:
-              heading: 最初的計畫是
+              heading: 原先規劃
             unfinished:
               heading: 未完成
           breakdown_block:
             blocks:
               show_all: 查看全部
-              show_all_label: 'View all: %{heading}'
-          closed_work_packages: 已關閉的工作項目
-          completed_estimated_time: Completed estimated time
-          completed_story_points: Completed story points
+              show_all_label: 檢視全部：%{heading}
+          closed_work_packages: 已關閉的任務
+          completed_estimated_time: 已完成的預估時間
+          completed_story_points: 已完成的故事點數
           progress_summary:
             story_points:
-              other: "%{percentage} (%{resolved} of %{count} story points)"
-            time: "%{percentage} (%{resolved} of %{count})"
+              other: "%{percentage}（%{resolved} / %{count} 故事點數）"
+            time: "%{percentage}（%{resolved} / %{count}）"
             work_packages:
-              other: "%{percentage} (%{resolved} of %{count} work packages)"
-          title: Work packages within the sprint
+              other: "%{percentage}（%{resolved} / %{count} 個任務）"
+          title: 衝刺中的任務
         work_package_table:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint starts will appear here.
+                description: 衝刺開始後新增的任務將顯示於此。
               not_started:
-                description: Added work packages will appear here after the sprint starts.
-            title: Scope increase after sprint start
+                description: 衝刺開始後，新增的任務將顯示於此。
+            title: 衝刺開始後增加的範圍
           blankslate:
-            heading: No work packages to display
+            heading: 沒有可顯示的任務
           completed:
             blankslate:
               empty:
-                description: Work packages that were completed in the sprint will appear here.
+                description: 衝刺中已完成的任務將顯示於此。
               not_started:
-                description: Completed work packages will appear here after the sprint starts.
-            title: Completed work
+                description: 衝刺開始後，已完成的任務將顯示於此。
+            title: 已完成的工作
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint starts will appear here.
+                description: 衝刺開始後移除的任務將顯示於此。
               not_started:
-                description: Removed work packages will appear here after the sprint starts.
-            title: Scope decrease after sprint start
+                description: 衝刺開始後，移除的任務將顯示於此。
+            title: 衝刺開始後減少的範圍
           unfinished:
             blankslate:
               empty:
-                description: All work packages in this sprint are completed.
-                heading: Wow, all done!
+                description: 此衝刺中的所有任務皆已完成。
+                heading: 太棒了，全部完成！
               not_started:
-                description: Unfinished work packages will appear here after the sprint starts.
-            title: Unfinished work
+                description: 衝刺開始後，未完成的任務將顯示於此。
+            title: 未完成的工作
     sprints:
       date_cell_component:
-        planned: "(planned)"
+        planned: "（規劃）"
       row_component:
         action_menu:
           edit_sprint: 編輯衝刺
@@ -411,13 +411,13 @@ zh-TW:
         create_and_manage_description_html: 要開始規劃您的衝刺，請在此建立一個，或前往 %{settings_link} 接收來自其他專案的衝刺。
         create_description_text: 若要開始規劃您的衝刺，請在此建立一個。
         manage_description_html: 要開始規劃您的衝刺，請前往 %{settings_link}，以取得來自其他專案的衝刺。
-        no_actions_description_text: 此專案目前尚無任何衝刺任務。
+        no_actions_description_text: 此專案目前尚無任何衝刺。
         receive_and_manage_description_html: 此專案會接收來自另一個專案的衝刺。請在 %{settings_link} 中進行管理。
         receive_description_text: 此專案會接收來自另一個專案的共享衝刺，但目前沒有可用的衝刺。
         settings_link_text: 專案設定
         title: 目前尚無衝刺
-      button_new_sprint: 新的衝刺階段
-    statuses_considered_closed_caption: '請選擇代表工作流程中「已關閉」或「已完成」狀態的狀態。這些狀態將在報表（例如燃盡圖）和衝刺規劃中被視為「已關閉」狀態。例如，「已完成」、「已解決」或「不予修復」等狀態，在您的流程中都可能代表已關閉的工作項目。
+      button_new_sprint: 新增衝刺
+    statuses_considered_closed_caption: '請選擇代表工作流程中「已關閉」或「已完成」狀態的狀態。這些狀態將在報表（例如燃盡圖）和衝刺規劃中被視為「已關閉」狀態。例如，「已完成」、「已解決」或「不予修復」等狀態，在您的流程中都可能代表已關閉的任務。
 
       '
     story_points:
@@ -429,77 +429,77 @@ zh-TW:
       header_backlogs: 待辦清單模組
     work_package_card_menu_component:
       action_menu:
-        copy_work_package_id: 複製工作項目 ID
-        move_menu: 移動至該位置
+        copy_work_package_id: 複製任務 ID
+        move_menu: 移至…
         move_to_backlog_bucket: 移至待辦事項區
         move_to_inbox: 移至待辦事項收件匣
         move_to_sprint: 移動到衝刺
-        no_batch_actions: No actions available for the selected work packages.
-        stale_selection: The selection has changed. Refresh it before moving work packages.
-    work_package_is_closed: 視為工作套件已完成
+        no_batch_actions: 所選任務沒有可用的動作。
+        stale_selection: 選取範圍已變更。請重新整理後再移動任務。
+    work_package_is_closed: 視為任務已完成
     work_packages:
       add_existing_dialog:
         invalid_target: 您嘗試新增的目標無效。
         target_not_found: 找不到您嘗試新增的衝刺或待辦事項清單。
       batch_update_service:
-        mixed_projects: 同一批次中的所有工作包必須屬於同一個專案。
-        stale_batch: 在籌備搬遷期間，至少有一個工作包發生了變更。請確認目前的狀態，並請重新嘗試。
-        stale_predecessor: 原本應插入於此處後的工作包已移至其他位置。請確認當前位置並重新嘗試。
+        mixed_projects: 同一批次中的所有任務必須屬於同一個專案。
+        stale_batch: 準備移動期間，至少有一個任務已變更。請確認目前狀態後再試一次。
+        stale_predecessor: 原本要插入其後的任務已移至其他位置。請確認目前位置後再試一次。
         unavailable_target: 目的地清單已無法使用。請重新載入頁面並再次嘗試。
-        unexpected_failure: 無法移動這些工作包。請重試。
+        unexpected_failure: 無法移動這些任務。請重試。
       move:
-        moved_announcement: "%{label} 已移至 %{list}，位置 %{position} 的 %{total}"
+        moved_announcement: "%{label} 已移至 %{list}，第 %{position} 個位置（共 %{total} 個）"
       move_collection:
-        invalid_ids: 待移轉的工作包清單無效。
+        invalid_ids: 要移動的任務清單無效。
         member_failed: "%{work_package}: %{reason}"
         moved_announcement:
-          other: "%{count} work packages moved to %{list}, positions %{first} through %{last} of %{total}"
-        too_many_work_packages: 一次最多只能移動 %{max} 個工作包。
-        work_packages_not_found: 在此專案中，至少有一個工作包無法找到。
+          other: "%{count} 個任務已移至 %{list}，第 %{first} 至 %{last} 個位置（共 %{total} 個）"
+        too_many_work_packages: 一次最多只能移動 %{max} 個任務。
+        work_packages_not_found: 在此專案中，至少有一個任務無法找到。
       move_to_bucket_dialog:
-        no_available_destinations: There are no available backlog buckets for these work packages.
+        no_available_destinations: 這些任務沒有可用的待辦事項區。
       move_to_sprint_dialog:
-        no_available_destinations: There are no available sprints for these work packages.
+        no_available_destinations: 這些任務沒有可用的衝刺。
       update_service:
         invalid_target_type: list_type 必須為以下其中一種：帶有 list_id 的 backlog_bucket、帶有 list_id 的 sprint，或不帶有 list_id 的 inbox。
         missing_target: 必須包含 list_type 或 list_id。
   ee:
     features:
       multiple_active_sprints: 多個正在進行的衝刺
-      sprint_report_pro_widgets: Full sprint report
+      sprint_report_pro_widgets: 完整衝刺報告
       sprint_sharing: 共用衝刺
     upsell:
       multiple_active_sprints:
         description: 為專案中的不同團隊並行執行多個衝刺，以獲得更大的掌控力與靈活性。
       sprint_report_pro_widgets:
-        description: Add more charts, customize your report and access in-depth data about planning your team’s work.
+        description: 新增更多圖表、自訂報告，並深入取得團隊工作規劃的資料。
       sprint_sharing:
         description: 在跨專案環境中共享衝刺，以在擴展式敏捷（SAFe）架構下統一團隊方向並協調工作。
   label_all_sprints: 所有衝刺
   label_backlog: 待辦事項
   label_backlog_and_sprints: 待辦事項清單與衝刺
-  label_backlog_bucket_edit: 編輯待辦事項區塊
-  label_backlog_bucket_new: 新的待辦事項區塊
+  label_backlog_bucket_edit: 編輯待辦事項區
+  label_backlog_bucket_new: 新增待辦事項區
   label_backlogs: 待辦事項
   label_burndown_chart: 燃盡圖
   label_inbox: 收件匣
-  label_points_burn_down: 減少
-  label_points_burn_up: 增加
-  label_sprint_board: 衝刺板
+  label_points_burn_down: 燃盡
+  label_points_burn_up: 燃起
+  label_sprint_board: 衝刺看板
   label_sprint_edit: 編輯衝刺
-  label_sprint_new: 新的衝刺階段
+  label_sprint_new: 新增衝刺
   label_task_board: 任務看板
   notice_successful_finish: 衝刺已完成。
   notice_successful_start: 衝刺開始。
   notice_unsuccessful_finish: 無法完成該衝刺。
-  notice_unsuccessful_finish_with_reason: 無法完成該衝刺： %{reason}
+  notice_unsuccessful_finish_with_reason: 無法完成衝刺：%{reason}
   notice_unsuccessful_start: 無法啟動衝刺。
-  notice_unsuccessful_start_with_reason: 無法完成該衝刺： %{reason}
+  notice_unsuccessful_start_with_reason: 無法啟動衝刺：%{reason}
   notice_work_package_invisible_after_move:
-    other: "%{count} 工作包已移至 %{backlog}，但由於其類型或狀態被排除在待辦清單之外，因此無法顯示。\n"
+    other: "%{count} 個任務已移至 %{backlog}，但因其類型或狀態被排除在待辦事項之外，因此不會顯示。\n"
   permission_create_sprints: 建立衝刺
-  permission_manage_backlogs_configuration: Manage backlogs configuration
-  permission_manage_backlogs_configuration_explanation: 'Allows configuring the backlogs module including: choosing which work package types to hide from the backlog, defining which statuses represent a closed or finished state in the project''s workflow and selecting the unit for velocity.
+  permission_manage_backlogs_configuration: 管理待辦事項設定
+  permission_manage_backlogs_configuration_explanation: '允許設定待辦事項模組，包括：選擇要在待辦事項中隱藏的任務類型、定義專案工作流程中代表已關閉或已完成的狀態，以及選擇速度的單位。
 
     '
   permission_manage_sprint_items: 管理衝刺項目
@@ -512,32 +512,32 @@ zh-TW:
   project_module_backlogs: 待辦事項
   projects:
     copy:
-      backlog_buckets: 待處理事項區
+      backlog_buckets: 待辦事項區
       sprints: 衝刺
     settings:
       backlog_estimation_unit:
         estimation_unit: 單位
         options:
           none:
-            caption: 工作包的數量將作為圖表中的預設單位。部分衝刺報告圖表將不會顯示。
+            caption: 任務的數量將作為圖表中的預設單位。部分衝刺報告圖表將不會顯示。
             label: 無
           story_points:
             caption: 這些卡片和圖表將顯示故事點數。
             label: 故事點數
           time:
-            caption: The cards and charts will display estimated time.
-            label: Estimated time
+            caption: 卡片與圖表將顯示預估時間。
+            label: 預估時間
       backlog_sharing:
         options:
           no_sharing:
             caption: 在此專案中建立的衝刺，僅限於此專案內可用且可見。此外，子專案亦無法查看這些衝刺。
-            label: 請勿共享
+            label: 不共用
           receive_shared:
             caption: 此專案只能使用其他專案共用的衝刺。
             label: 接收共享的衝刺
             warning: 此專案僅能使用其他專案共享的衝刺。過去在此專案中建立但未使用的衝刺，將不再顯示。
           share_all_projects:
-            caption: 在此專案中建立的衝刺，將可供此執行個體中的所有專案使用。若您選取此選項，其他專案將無法再使用該衝刺。
+            caption: 在此專案中建立的衝刺，將可供此實例中的所有專案使用。若選擇此選項，其他專案將無法再使用此共用方式。
             disabled_caption: 由於專案「%{name}」目前正與所有專案共用此功能，且僅能由一個專案執行此操作，因此此選項不可用。
             disabled_caption_anonymous: 由於目前有另一個專案正與所有專案共享資源，且僅能由一個專案執行此操作，因此此選項不可用。
             label: 所有專案
@@ -549,7 +549,7 @@ zh-TW:
       backlogs:
         estimation_unit_form_component:
           description: 請選擇與您敏捷團隊工作流程相符的「工作量」、「速度」及「產能」預設單位。這些單位將顯示於待辦事項清單和衝刺報告中。
-          heading: 速度、功和容量的預設單位
+          heading: 速度、工作量與產能的預設單位
         multiple_active_sprints:
           description: 預設情況下，每個專案一次只能有一個衝刺處於活躍狀態。您可以變更此設定，讓該專案中能同時有多個衝刺處於活躍狀態。
           heading: 正在進行的衝刺數量
@@ -559,7 +559,7 @@ zh-TW:
         sharing_form_component:
           disabled_due_to_multiple_active_sprints: 當啟用多個活躍衝刺時，將無法使用衝刺共享功能。
           sharing_description: 此專案可以分享自身的衝刺、接收他人分享的衝刺，或獨立處理衝刺（不進行共享）。
-          sharing_fallback_description: 由於缺乏企業級計畫，共享選項僅限於該專案自身的衝刺階段。目前啟用的設定將維持有效。
+          sharing_fallback_description: 由於沒有企業版方案，共用選項僅限於此專案自身的衝刺。目前啟用的設定將維持有效。
   query_fields:
     backlog_inbox: 待辦事項收件匣
   remaining_hours: 剩餘工時

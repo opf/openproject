@@ -47,6 +47,8 @@ class MeetingAgendaItem < ApplicationRecord
   belongs_to :author, class_name: "User", optional: false
   belongs_to :presenter, class_name: "User", optional: true
 
+  delegate :agenda_editable?, to: :meeting, allow_nil: true
+
   has_many :outcomes,
            -> { order(id: :asc) },
            class_name: "MeetingOutcome",

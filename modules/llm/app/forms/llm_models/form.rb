@@ -101,6 +101,10 @@ module LlmModels
           input_width: :medium,
           data: { test_selector: "llm-model--dimensions" }
         )
+
+        Llm::Capabilities::EMBEDDING_PARAMETERS.each do |capability|
+          capability_select(embedding, capability, caption: I18n.t("admin.llm_models.form.#{capability}_caption"))
+        end
       end
 
       # An embedding model answers no chat request, so the capabilities that only
@@ -114,19 +118,7 @@ module LlmModels
           test_selector: "llm-model--chat-capabilities"
         }
       ) do |chat|
-        Llm::Capabilities::CHAT.each do |capability|
-          chat.select_list(
-            name: :"capability_#{capability}",
-            label: Llm::Capabilities.label(capability),
-            include_blank: false,
-            input_width: :medium,
-            data: { test_selector: "llm-model--capability-#{capability}" }
-          ) do |select|
-            select.option(value: "", label: inherited_state_label(capability))
-            select.option(value: "supported", label: I18n.t("admin.llm_models.form.state_supported"))
-            select.option(value: "unsupported", label: I18n.t("admin.llm_models.form.state_unsupported"))
-          end
-        end
+        Llm::Capabilities::CHAT.each { |capability| capability_select(chat, capability) }
       end
 
       f.submit(
@@ -140,6 +132,21 @@ module LlmModels
     private
 
     def new_record? = model.new_record?
+
+    def capability_select(group, capability, caption: nil)
+      group.select_list(
+        name: :"capability_#{capability}",
+        label: Llm::Capabilities.label(capability),
+        caption:,
+        include_blank: false,
+        input_width: :medium,
+        data: { test_selector: "llm-model--capability-#{capability}" }
+      ) do |select|
+        select.option(value: "", label: inherited_state_label(capability))
+        select.option(value: "supported", label: I18n.t("admin.llm_models.form.state_supported"))
+        select.option(value: "unsupported", label: I18n.t("admin.llm_models.form.state_unsupported"))
+      end
+    end
 
     def model_type_caption
       link_translate("admin.llm_models.form.model_type_caption",

@@ -117,7 +117,6 @@ ko:
       toggle_title: 기준선
     breadcrumb: 이동 경로
     button_add: 추가
-    button_add_watcher: 주시자 추가
     button_advanced_filter: 고급 필터
     button_back: 뒤로
     button_back_to_list_view: 목록으로 돌아가기
@@ -942,11 +941,6 @@ ko:
       list: 테이블
       timeline: Gantt
     watchers:
-      label_add: 주시자 추가
-      label_discard: 선택 취소
-      label_error_loading: 관찰자를 로드하는 동안 오류가 발생 했습니다.
-      label_loading: 관찰자 로딩 중...
-      label_search_watchers: 관찰자 검색
       typeahead_placeholder: 가능한 전문가를 검색합니다
     wiki_formatting:
       code: 인라인 코드

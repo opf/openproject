@@ -343,7 +343,7 @@ RSpec.describe "Admin AI feature configuration", :llm_server_helpers, :skip_csrf
       patch llm_feature_binding_path("semantic_search"),
             params: { llm_feature_binding: { llm_model_id: provider.models.find_by!(external_id: "bge-m3").id } }
 
-      expect(request).to have_been_made.once
+      expect(request).to have_been_made.twice
       verdict = provider.capability_verdicts.find_by(model_id: "bge-m3", capability: "embeddings")
       expect(verdict.state).to eq("supported")
       expect(verdict.dimensions).to eq(2)

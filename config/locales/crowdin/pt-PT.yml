@@ -88,6 +88,7 @@ pt-PT:
         injects_type_template: Inserir modelo de tipo de pacote de trabalho
         label: Etiqueta
         prompt: Prompt
+        result_mode: Result
         types: Tipos de pacote de trabalho
         usage_scope: Âmbito
       ai/text_transform_run:
@@ -1678,7 +1679,6 @@ pt-PT:
       connection_check:
         authorization:
           administrator: Administrador do Jira
-          credentials_accepted: Credenciais aceites
           header: Autorização
         configuration:
           credentials_present: Credenciais
@@ -1698,9 +1698,12 @@ pt-PT:
           basic_auth_password_missing: Não foi introduzida nenhuma palavra-passe para a autenticação básica.
           basic_auth_required: O Jira Migrator necessita de autenticação básica para o Jira %{version}. Selecione a autenticação básica e introduza o nome de utilizador e a palavra-passe de um administrador do Jira.
           basic_auth_username_missing: Não foi introduzido nenhum nome de utilizador para a autenticação básica.
-          credentials_rejected: O Jira rejeitou as credenciais. Verifique se estão corretas e se não expiraram.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: O servidor neste URL não respondeu com JSON. Verifique o URL.
           invalid_url: Introduza um URL válido que comece por http:// ou https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: O utilizador do Jira associado a estas credenciais não é um administrador do Jira. Utilize as credenciais de um administrador do Jira.
           not_found: O servidor neste URL não tem API do Jira. Verifique o URL.
           not_jira: O servidor neste URL não respondeu como o Jira. Verifique o URL.
@@ -1708,6 +1711,7 @@ pt-PT:
           ssl_error: A ligação segura ao Jira falhou. Verifique se o certificado do Jira é válido e de confiança para o OpenProject.
           ssrf_blocked: O anfitrião do Jira resolve para um endereço IP privado, que o OpenProject bloqueia. Se o Jira for executado numa rede interna, adicione o respetivo endereço IP à variável de ambiente OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST e reinicie o OpenProject.
           timeout: O Jira não respondeu a tempo. Verifique o URL e se o OpenProject consegue aceder ao servidor Jira.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: O Jira respondeu de uma forma que o OpenProject não esperava. Verifique se o URL aponta para o Jira.
           unknown_version: O OpenProject não conseguiu determinar a versão do Jira. A importação pode não funcionar como esperado. Prossiga por sua conta e risco.
           unreachable: Não foi possível aceder ao Jira. Verifique o URL e se o OpenProject consegue aceder ao servidor Jira.
@@ -1717,6 +1721,7 @@ pt-PT:
         not_checked: Ainda não verificado.
         server:
           auth_method_supported: Método de autenticação
+          credentials_accepted: Credentials accepted
           header: Servidor Jira
           reachable: Servidor acessível
           responds_as_jira: Responde como Jira
@@ -2342,6 +2347,7 @@ pt-PT:
       form:
         injects_type_template_caption: Se esta opção estiver selecionada, o modelo de descrição do tipo de pacote de trabalho é adicionado automaticamente ao prompt. O prompt deve conter instruções sobre o que fazer com o modelo.
         label_caption: Este é o nome que será visível para os utilizadores no editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Selecionar tipos
         types_caption: Adicione tipos de pacote de trabalho para os quais esta ação deve estar disponível. Todas as variantes disponíveis serão incluídas automaticamente.
         usage_scope_caption: 'Pode limitar onde esta ação está visível: em todo o lado (incluindo comentários, wikis e campos personalizados), para todos os tipos de pacote de trabalho ou para determinados tipos de pacote de trabalho.'
@@ -2360,6 +2366,13 @@ pt-PT:
         title: Ação
       new:
         title: Nova ação de texto
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Menu de ações
         label_toggle: Alternar %{label}
@@ -2433,12 +2446,14 @@ pt-PT:
       pane:
         cancel: Cancelar
         close: Fechar
+        copied: Copied
         copy: Copiar
         discard: Descartar
         editor_gone: O editor já não está aberto, pelo que o texto não pode ser substituído. Ainda pode copiá-lo.
         failed_title: A geração falhou
         generating: A gerar…
         mentions_converted: As novas menções na sugestão da IA foram convertidas em texto simples para que ninguém seja notificado involuntariamente. Após Substituir, pode mencioná-las novamente no editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Substituir
         request_failed: O pedido falhou. Feche o resultado e tente novamente.
         selection_gone: O texto selecionado já não existe, pelo que não pode ser substituído. Ainda pode copiá-lo.
@@ -3360,7 +3375,7 @@ pt-PT:
       board_view: Quadros avançados
       calculated_values: Valores calculados
       capture_external_links: Capturar links externos
-      custom_actions: Ações personalizadas
+      custom_actions: Automations
       custom_field_hierarchies: Hierarquias
       customize_life_cycle: Personalizar ciclo de vida
       define_custom_style: Tema e logótipo personalizados
@@ -3625,9 +3640,11 @@ pt-PT:
       heading: PDF de demonstração
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Por defeito, todos os atributos adicionados como colunas na lista de pacotes de trabalho são selecionados. Os campos de texto longo não estão disponíveis na tabela de atributos, mas podem ser apresentados por baixo desta.
         input_caption_required: Não é possível exportar a vista sem qualquer coluna. Adicione, pelo menos, uma coluna.
         input_caption_table: Por defeito, todos os atributos adicionados como colunas na lista de pacotes de trabalho são selecionados. Os campos de texto longo não estão disponíveis nas exportações baseadas em tabelas.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Adicione colunas à tabela de atributos
       format:
         label: Formato do ficheiro
@@ -3640,7 +3657,8 @@ pt-PT:
             label: XLS
       pdf:
         column_width:
-          label: Largura da coluna da tabela
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Médio
             narrow: Estreito
@@ -3658,6 +3676,9 @@ pt-PT:
             table:
               caption: Exporte a lista de pacotes de trabalho numa tabela com as colunas desejadas.
               label: Tabela
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Selecione o nível de amplicação para as datas apresentadas no gráfico.
           label: Níveis de ampliação
@@ -7035,7 +7056,10 @@ pt-PT:
         label_built_in_attribute_actions: Ações de atributo incorporadas
       custom_field_row_component:
         label_user_custom_field_actions: Ações de atributos do utilizador
-      label_move_to_section: Mover para %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Adicionar um atributo de utilizador
         label_edit_section: Editar título
@@ -8105,6 +8129,13 @@ pt-PT:
       note_placeholder: Porque está a definir este lembrete?
       success_deletion_message: Lembrete eliminado com sucesso.
       success_update_message: Lembrete atualizado com sucesso.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Adicione relações a outros pacotes de trabalho para criar uma ligação entre eles.

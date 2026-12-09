@@ -133,6 +133,7 @@ describe('WidgetTimeEntriesProjectComponent rendering', () => {
     await load([]);
 
     expect(host.querySelector('op-no-results')).toHaveTextContent('js.grid.widgets.time_entries_list.no_results');
+    expect(host.querySelector('op-no-results svg[clock-icon].blankslate-icon path')?.getAttribute('d')).toBeTruthy();
   });
 
   it('waits for schema labels before rendering grouped rows', async () => {

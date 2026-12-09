@@ -724,6 +724,39 @@ RSpec.describe "Admin LLM models", :llm_server_helpers, :skip_csrf, :webmock,
         expect(verdict.source).to eq("probe")
       end
 
+      it "asserts whether an embedding model accepts custom dimensions" do
+        patch llm_model_path(llm_model),
+              params: { llm_model: { model_type: "embedding", capability_custom_dimensions: "unsupported" } }
+
+        verdicts = provider.capability_verdicts.for_model("hand-typed").pluck(:capability, :state, :source)
+        expect(verdicts).to contain_exactly(%w[embeddings supported admin], %w[custom_dimensions unsupported admin])
+        expect(llm_model.reload.custom_dimensions_state).to eq("unsupported")
+      end
+
+      it "drops the custom dimensions assertion when a model becomes a chat model" do
+        patch llm_model_path(llm_model),
+              params: { llm_model: { model_type: "embedding", capability_custom_dimensions: "unsupported" } }
+
+        patch llm_model_path(llm_model),
+              params: { llm_model: { model_type: "chat", capability_custom_dimensions: "unsupported" } }
+
+        verdicts = provider.capability_verdicts.for_model("hand-typed").pluck(:capability, :state)
+        expect(verdicts).to contain_exactly(%w[embeddings unsupported])
+      end
+
+      it "offers what a probe found about custom dimensions without adopting it" do
+        create(:llm_capability_verdict, inference_provider: provider, model_id: "hand-typed", capability: "embeddings",
+                                        state: "supported", source: "admin")
+        create(:llm_capability_verdict, inference_provider: provider, model_id: "hand-typed",
+                                        capability: "custom_dimensions", state: "unsupported", source: "probe")
+
+        get edit_llm_model_path(llm_model)
+
+        select = page.find("[data-test-selector='llm-model--capability-custom_dimensions']", visible: :all)
+        expect(select).to have_css("option[selected][value='']",
+                                   text: "Inherit from server (not supported)", visible: :all)
+      end
+
       it "re-renders the form when an asserted state is not a state" do
         patch llm_model_path(llm_model), params: { llm_model: { model_type: "chat", capability_vision: "maybe" } }
 

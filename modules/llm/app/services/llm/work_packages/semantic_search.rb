@@ -60,7 +60,7 @@ module Llm
 
       private_class_method def self.embed(query)
         vector = runtime.embed(query,
-                               dimensions: active_semantic_index.embedding_vector_dimensions).vectors
+                               dimensions: active_semantic_index.requested_dimensions).vectors
         WorkPackageEmbedding.vector_literal(vector) if vector.present?
       rescue Llm::Errors::Error
         nil

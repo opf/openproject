@@ -117,7 +117,6 @@ hy:
       toggle_title: Ելակետ
     breadcrumb: Նավիգացիոն շղթա
     button_add: Ավելացնել
-    button_add_watcher: Ավելացնել հետևող
     button_advanced_filter: Ընդլայնված զտիչ
     button_back: Հետ
     button_back_to_list_view: Վերադառնալ ցուցակի տեսքին
@@ -951,11 +950,6 @@ hy:
       list: Աղյուսակ
       timeline: Գանտ
     watchers:
-      label_add: Ավելացնել հետևողներ
-      label_discard: Հրաժարվել ընտրությունից
-      label_error_loading: Հետևողներին բեռնելիս սխալ առաջացավ
-      label_loading: հետևողները բեռնվում են...
-      label_search_watchers: Որոնել հետևողներ
       typeahead_placeholder: Որոնել հնարավոր հետևողներ
     wiki_formatting:
       code: Ներտողային կոդ

@@ -117,7 +117,6 @@ de:
       toggle_title: Grundlinie
     breadcrumb: Navigationspfad
     button_add: Hinzufügen
-    button_add_watcher: Beobachter hinzufügen
     button_advanced_filter: Erweiterte Filter
     button_back: Zurück
     button_back_to_list_view: Zurück zur Listenansicht
@@ -953,11 +952,6 @@ de:
       list: Tabelle
       timeline: Gantt
     watchers:
-      label_add: Beobachter hinzufügen
-      label_discard: Auswahl verwerfen
-      label_error_loading: Beim Laden der Beobachter ist ein Fehler aufgetreten
-      label_loading: Lade Beobachter...
-      label_search_watchers: Beobachter suchen
       typeahead_placeholder: Nach möglichen Beobachtern suchen
     wiki_formatting:
       code: Quelltext

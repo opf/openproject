@@ -117,7 +117,6 @@ cs:
       toggle_title: Směrný plán
     breadcrumb: Navigační lišta
     button_add: Přidat
-    button_add_watcher: Přidat sledující
     button_advanced_filter: Pokročilý filtr
     button_back: Zpět
     button_back_to_list_view: Zpět na seznam
@@ -973,11 +972,6 @@ cs:
       list: Tabulka
       timeline: Ganttův diagram
     watchers:
-      label_add: Přidat sledující
-      label_discard: Zrušit výběr
-      label_error_loading: Při načítání pozorovatelů došlo k chybě
-      label_loading: načítám sledující...
-      label_search_watchers: Hledat sledující
       typeahead_placeholder: Hledání možných přihlížejících
     wiki_formatting:
       code: Vložený kód

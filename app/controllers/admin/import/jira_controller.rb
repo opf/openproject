@@ -124,7 +124,7 @@ module Admin::Import
 
       if result.failure?
         stream_form_component { |format| format.html { render failure_view } }
-      elsif @jira.saved_change_to_connection?
+      elsif @jira.saved_change_to_connection? || @jira.missing_credential
         redirect_after_connection_check(notice:)
       else
         redirect_to_saved_configuration(notice:)

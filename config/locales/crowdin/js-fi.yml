@@ -117,7 +117,6 @@ fi:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Lisää
-    button_add_watcher: Lisää seuraaja
     button_advanced_filter: Edistynyt suodatin
     button_back: Takaisin
     button_back_to_list_view: Takaisin listaan
@@ -951,11 +950,6 @@ fi:
       list: Taulukko
       timeline: Gantt
     watchers:
-      label_add: Lisää seuraajia
-      label_discard: Poista valinta
-      label_error_loading: Virhe ladattaessa seuraajia
-      label_loading: ladataan seuraajia...
-      label_search_watchers: Etsi seuraajia
       typeahead_placeholder: Etsi mahdollisia seuraajia
     wiki_formatting:
       code: Koodi
