@@ -42,8 +42,8 @@ module Import
         .where(id: @project.id)
         .update_all(["wp_sequence_counter = (SELECT COALESCE(MAX(sequence_number), 0) " \
                      "FROM work_packages WHERE project_id = ?)", @project.id])
-      Import::JiraProjectSettings.allow_multiple_active_sprints_if_several_active(@project)
-      Import::JiraProjectSettings.enable_backlogs_for_story_points(@project)
+      Import::ProjectSettings.allow_multiple_active_sprints_if_several_active(@project)
+      Import::ProjectSettings.enable_backlogs_for_story_points(@project)
     end
 
     def text

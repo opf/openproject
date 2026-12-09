@@ -177,7 +177,7 @@ module Import
       return unless sprint.active?
       return unless Sprint.for_project(project).active.where.not(id: sprint.id).exists?
 
-      Import::JiraProjectSettings.allow_multiple_active_sprints(project)
+      Import::ProjectSettings.allow_multiple_active_sprints(project)
     end
 
     def delete_type_variant_configurations

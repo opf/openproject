@@ -29,7 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraProjectSettings do
+RSpec.describe Import::ProjectSettings do
   let(:project) { create(:project, enabled_module_names: %w[work_package_tracking]) }
 
   describe ".enable_backlogs" do

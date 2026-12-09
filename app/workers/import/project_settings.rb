@@ -28,7 +28,7 @@
 #++
 
 module Import
-  module JiraProjectSettings
+  module ProjectSettings
     module_function
 
     def enable_backlogs(project)
