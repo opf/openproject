@@ -121,7 +121,7 @@ RSpec.describe MeetingAgendaItems::DropService do
 
       it "fails without renumbering either section", :aggregate_failures do
         expect(service_call).to be_failure
-        expect(service_call.message).to eq(I18n.t(:error_invalid_list_move_anchor))
+        expect(service_call.message).to eq(I18n.t(:error_agenda_item_moved))
         expect(first_item.reload.position).to eq(1)
         expect(section_two.agenda_items.reload.map { [it.id, it.position] })
           .to eq([[target_item.id, 1], [meeting_agenda_item.id, 2]])

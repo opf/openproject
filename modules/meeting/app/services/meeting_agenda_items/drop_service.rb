@@ -78,8 +78,12 @@ module MeetingAgendaItems
     end
 
     def perform_drop
-      moved = MeetingSection.transaction { move_under_lock || raise(ActiveRecord::Rollback) }
-      return failure(I18n.t(:error_invalid_list_move_anchor)) unless moved
+      refusal = nil
+      MeetingSection.transaction do
+        refusal = move_under_lock
+        raise ActiveRecord::Rollback if refusal
+      end
+      return failure(refusal) if refusal
 
       ServiceResult.success(result: { section_changed: section_changed?,
                                       current_section: target_section,
@@ -91,10 +95,11 @@ module MeetingAgendaItems
     end
 
     def move_under_lock
-      return false unless lock_sections && item_still_in_old_section?
+      return I18n.t(:error_invalid_list_move_anchor) unless lock_sections
+      return I18n.t(:error_agenda_item_moved) unless item_still_in_old_section?
 
       move_to_target_section if section_changed?
-      move_after_anchor
+      I18n.t(:error_invalid_list_move_anchor) unless move_after_anchor
     end
 
     # A concurrent move may have deleted a default section or moved the item

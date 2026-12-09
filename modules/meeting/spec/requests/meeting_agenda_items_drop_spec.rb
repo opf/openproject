@@ -292,6 +292,24 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
         expect(item_ids(meeting.backlog)).to eq([backlog_item.id])
       end
 
+      it "422s moving an item another user moved to the backlog in the meantime" do
+        allow(MeetingAgendaItems::DropService).to receive(:new).and_wrap_original do |original, **kwargs|
+          original.call(**kwargs).tap do |service|
+            allow(service).to receive(:refusal_message).and_wrap_original do |refusal_message|
+              refusal_message.call.tap do
+                MeetingAgendaItem.find(first_item.id).tap(&:remove_from_list).update!(meeting_section: meeting.backlog)
+              end
+            end
+          end
+        end
+
+        move_to_backlog(first_item)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include(I18n.t(:error_agenda_item_moved), "meeting-agenda-items-list-component")
+        expect(item_ids(meeting.backlog)).to eq([backlog_item.id, first_item.id])
+      end
+
       it "422s moving an item to the backlog of a meeting without one" do
         backlog_item.destroy!
         meeting.own_backlog.destroy!
