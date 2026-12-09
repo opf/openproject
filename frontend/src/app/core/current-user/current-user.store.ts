@@ -45,7 +45,7 @@ export function createInitialState():CurrentUserState {
   };
 }
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 @StoreConfig({ name: 'current-user' })
 export class CurrentUserStore extends Store<CurrentUserState> {
   constructor() {

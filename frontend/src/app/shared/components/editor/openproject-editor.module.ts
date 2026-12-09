@@ -35,8 +35,6 @@ import {
 } from 'core-app/shared/components/editor/components/ckeditor-augmented-textarea/ckeditor-augmented-textarea.component';
 import { OpCkeditorComponent } from 'core-app/shared/components/editor/components/ckeditor/op-ckeditor.component';
 import { CKEditorSetupService } from 'core-app/shared/components/editor/components/ckeditor/ckeditor-setup.service';
-import { CKEditorPreviewService } from 'core-app/shared/components/editor/components/ckeditor/ckeditor-preview.service';
-import { EditorMacrosService } from 'core-app/shared/components/modals/editor/editor-macros.service';
 import {
   WikiIncludePageMacroModalComponent,
 } from 'core-app/shared/components/modals/editor/macro-wiki-include-page-modal/wiki-include-page-macro.modal';
@@ -54,22 +52,17 @@ export function initializeServices(injector:Injector) {
   };
 }
 
+export const EDITOR_APP_INITIALIZER = provideAppInitializer(() => {
+  const initializerFn = (initializeServices)(inject(Injector));
+  return initializerFn();
+});
+
 @NgModule({
   imports: [
     FormsModule,
     CommonModule,
     OpenprojectAttachmentsModule,
     OpenprojectModalModule,
-  ],
-  providers: [
-    // CKEditor
-    EditorMacrosService,
-    CKEditorSetupService,
-    CKEditorPreviewService,
-    provideAppInitializer(() => {
-      const initializerFn = (initializeServices)(inject(Injector));
-      return initializerFn();
-    }),
   ],
   exports: [
     CkeditorAugmentedTextareaComponent,

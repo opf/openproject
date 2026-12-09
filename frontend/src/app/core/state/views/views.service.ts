@@ -35,7 +35,7 @@ import {
   ResourceStoreService,
 } from 'core-app/core/state/resource-store.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 @EffectHandler
 export class ViewsResourceService extends ResourceStoreService<IView> {
   readonly actions$ = inject(ActionsService);

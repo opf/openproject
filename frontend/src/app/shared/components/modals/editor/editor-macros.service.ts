@@ -41,7 +41,7 @@ import {
 } from 'core-app/shared/components/modals/editor/macro-child-pages-modal/child-pages-macro.modal';
 import { PortalOutletTarget } from 'core-app/shared/components/modal/portal-outlet-target.enum';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class EditorMacrosService {
   readonly opModalService = inject(OpModalService);
   readonly injector = inject(Injector);

@@ -29,7 +29,7 @@ import { Injectable, inject } from '@angular/core';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { HalLink } from 'core-app/features/hal/hal-link/hal-link';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class BcfPathHelperService {
   readonly pathHelper = inject(PathHelperService);
 

@@ -27,7 +27,7 @@
 
 import { Injectable, DOCUMENT, inject } from '@angular/core';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class BcfDetectorService {
   private documentElement = inject<Document>(DOCUMENT);
 

@@ -25,56 +25,29 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, ElementRef, Injector, Input, OnDestroy, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, Input, OnDestroy, inject } from '@angular/core';
 import { populateInputsFromDataset } from 'core-app/shared/components/dataset-inputs';
 import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
-import { BoardConfigurationService } from 'core-app/features/boards/board/configuration-modal/board-configuration.service';
-import { BoardActionsRegistryService } from 'core-app/features/boards/board/board-actions/board-actions-registry.service';
-import { BoardStatusActionService } from 'core-app/features/boards/board/board-actions/status/status-action.service';
-import { BoardVersionActionService } from 'core-app/features/boards/board/board-actions/version/version-action.service';
-import { BoardAssigneeActionService } from 'core-app/features/boards/board/board-actions/assignee/assignee-action.service';
-import { BoardSubprojectActionService } from 'core-app/features/boards/board/board-actions/subproject/subproject-action.service';
-import { BoardSubtasksActionService } from 'core-app/features/boards/board/board-actions/subtasks/board-subtasks-action.service';
-import { QueryUpdatedService } from 'core-app/features/boards/board/query-updated/query-updated.service';
+import { BoardContentComponent } from './board-content.component';
 
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'board-entry',
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  template: '<board-partitioned-page [boardId]="boardId"><board-list-container [boardId]="boardId" /></board-partitioned-page>',
+  imports: [BoardContentComponent],
+  template: '@defer (on immediate) { <op-board-content [boardId]="boardId" /> }',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    BoardConfigurationService,
-    BoardStatusActionService,
-    BoardVersionActionService,
-    BoardAssigneeActionService,
-    BoardSubprojectActionService,
-    BoardSubtasksActionService,
-    QueryUpdatedService,
-  ],
-  standalone: false,
 })
 export class BoardEntryComponent implements OnDestroy {
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
-  readonly injector = inject(Injector);
 
   @Input() boardId:string;
 
   constructor() {
-    const injector = this.injector;
-
     populateInputsFromDataset(this);
-
     document.body.classList.add('router--boards-full-view');
-
-    const registry = injector.get(BoardActionsRegistryService);
-    registry.add('status', injector.get(BoardStatusActionService));
-    registry.add('assignee', injector.get(BoardAssigneeActionService));
-    registry.add('version', injector.get(BoardVersionActionService));
-    registry.add('subproject', injector.get(BoardSubprojectActionService));
-    registry.add('subtasks', injector.get(BoardSubtasksActionService));
   }
 
   ngOnDestroy() {

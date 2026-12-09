@@ -43,7 +43,7 @@ import {
   storageFailedAuthorization,
 } from 'core-app/shared/components/storages/storages-constants.const';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class StorageInformationService {
   private readonly i18n = inject(I18nService);
   private readonly currentUserService = inject(CurrentUserService);

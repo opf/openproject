@@ -33,7 +33,6 @@ import {
 import { CommonModule } from '@angular/common';
 import { A11yModule } from '@angular/cdk/a11y';
 
-import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { IconModule } from 'core-app/shared/components/icon/icon.module';
 import { SpotCheckboxComponent } from './components/checkbox/checkbox.component';
 import { SpotSwitchComponent } from './components/switch/switch.component';
@@ -58,9 +57,6 @@ import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.di
     OpTooltipDirective,
   ],
 
-  providers: [
-    I18nService,
-  ],
 
   declarations: [
     SpotBreadcrumbsComponent,

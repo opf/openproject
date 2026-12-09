@@ -27,7 +27,6 @@
 
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CookieService } from 'ngx-cookie-service';
 
 import { IconModule } from 'core-app/shared/components/icon/icon.module';
 import { OpSpotModule } from 'core-app/spot/spot.module';
@@ -57,9 +56,6 @@ import {
   UploadConflictModalComponent,
 } from 'core-app/shared/components/storages/upload-conflict-modal/upload-conflict-modal.component';
 import {
-  StorageInformationService,
-} from 'core-app/shared/components/storages/storage-information/storage-information.service';
-import {
   StorageLoginButtonComponent,
 } from 'core-app/shared/components/storages/storage-login-button/storage-login-button.component';
 import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.directive';
@@ -86,11 +82,6 @@ import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.di
   ],
   exports: [
     StorageComponent,
-  ],
-  providers: [
-    SortFilesPipe,
-    CookieService,
-    StorageInformationService,
   ],
 })
 

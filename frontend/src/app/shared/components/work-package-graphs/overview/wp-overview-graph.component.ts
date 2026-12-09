@@ -29,10 +29,10 @@ import {
   ChangeDetectionStrategy, ChangeDetectorRef, Component, InputSignal, OnInit, ViewChild, inject, input,
   booleanAttribute, model,
 } from '@angular/core';
-import {
-  WorkPackageEmbeddedGraphComponent,
+import type {
   WorkPackageEmbeddedGraphDataset,
 } from 'core-app/shared/components/work-package-graphs/embedded/wp-embedded-graph.component';
+import type { DeferredWpEmbeddedGraphComponent } from 'core-app/shared/components/deferred-elements/deferred-elements';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { ChartOptions } from 'chart.js';
 import {
@@ -67,9 +67,9 @@ export class WorkPackageOverviewGraphComponent implements OnInit {
 
   readonly globalScope = input(false, { transform: booleanAttribute });
 
-  @ViewChild('wpEmbeddedGraphMulti') private embeddedGraphMulti:WorkPackageEmbeddedGraphComponent;
+  @ViewChild('wpEmbeddedGraphMulti') private embeddedGraphMulti:DeferredWpEmbeddedGraphComponent;
 
-  @ViewChild('wpEmbeddedGraphSingle') private embeddedGraphSingle:WorkPackageEmbeddedGraphComponent;
+  @ViewChild('wpEmbeddedGraphSingle') private embeddedGraphSingle:DeferredWpEmbeddedGraphComponent;
 
   readonly groupBy = model('status');
 

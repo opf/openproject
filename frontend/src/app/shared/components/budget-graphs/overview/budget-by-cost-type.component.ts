@@ -45,7 +45,7 @@ import PrimerColorsPlugin from 'core-app/shared/components/work-package-graphs/p
 import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2-charts';
 
 @Component({
-  selector: 'opce-budget-by-cost-type',
+  selector: 'op-budget-by-cost-type',
   templateUrl: './budget-by-cost-type.component.html',
   imports: [BaseChartDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,

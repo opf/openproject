@@ -29,15 +29,11 @@ import {
   Injector,
   NgModule,
   inject,
-  runInInjectionContext,
-} from '@angular/core';
+  runInInjectionContext, Provider } from '@angular/core';
 import { OpSharedModule } from 'core-app/shared/shared.module';
 import { NgxGalleryModule } from '@kolkov/ngx-gallery';
 import { DisplayFieldService } from 'core-app/shared/components/fields/display/display-field.service';
 import { BcfThumbnailDisplayField } from 'core-app/features/bim/bcf/fields/display/bcf-thumbnail-field.module';
-import { BcfDetectorService } from 'core-app/features/bim/bcf/helper/bcf-detector.service';
-import { BcfPathHelperService } from 'core-app/features/bim/bcf/helper/bcf-path-helper.service';
-import { ViewpointsService } from 'core-app/features/bim/bcf/helper/viewpoints.service';
 import { BcfImportButtonComponent } from 'core-app/features/bim/ifc_models/toolbar/import-export-bcf/bcf-import-button.component';
 import { BcfExportButtonComponent } from 'core-app/features/bim/ifc_models/toolbar/import-export-bcf/bcf-export-button.component';
 import { IFCViewerService } from 'core-app/features/bim/ifc_models/ifc-viewer/ifc-viewer.service';
@@ -67,21 +63,17 @@ export const viewerBridgeServiceFactory = (injector:Injector) => {
   return ifcViewerService ?? runInInjectionContext(injector, () => new IFCViewerService());
 };
 
+export const VIEWER_BRIDGE_SERVICE_PROVIDER:Provider = {
+  provide: ViewerBridgeService,
+  useFactory: (injector:Injector) => viewerBridgeServiceFactory(injector),
+  deps: [Injector],
+};
+
 @NgModule({
   imports: [
     OpSharedModule,
     NgxGalleryModule,
     OpTooltipDirective,
-  ],
-  providers: [
-    {
-      provide: ViewerBridgeService,
-      useFactory: viewerBridgeServiceFactory,
-      deps: [Injector],
-    },
-    BcfDetectorService,
-    BcfPathHelperService,
-    ViewpointsService,
   ],
   declarations: [
     BcfWpAttributeGroupComponent,

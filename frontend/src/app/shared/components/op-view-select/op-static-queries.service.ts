@@ -30,7 +30,7 @@ import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { Injectable, inject } from '@angular/core';
 import { UrlParamsService } from 'core-app/core/navigation/url-params.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class StaticQueriesService {
   private readonly I18n = inject(I18nService);
   private readonly urlParams = inject(UrlParamsService);
