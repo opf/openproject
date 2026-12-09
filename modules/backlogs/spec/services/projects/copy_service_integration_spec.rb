@@ -70,6 +70,21 @@ RSpec.describe Projects::CopyService, "integration", type: :model do
           end
         end
 
+        context "when the source project is set to receive and Backlogs is no longer available" do
+          before do
+            source.sprint_sharing = Projects::SprintSettings::RECEIVE_SHARED
+            source.save!
+
+            allow(OpenProject::AccessControl).to receive(:disabled_project_modules).and_return(%i[board_view])
+          end
+
+          it "copies the project without Backlogs and without sharing sprints" do
+            expect(subject).to be_success
+            expect(project_copy.reload.enabled_module_names).not_to include("backlogs")
+            expect(project_copy.sprint_sharing).to eq Projects::SprintSettings::NO_SHARING
+          end
+        end
+
         context "when the source project is set to share with subprojects" do
           before do
             source.sprint_sharing = Projects::SprintSettings::SHARE_SUBPROJECTS
