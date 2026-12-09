@@ -31,28 +31,40 @@ module Settings
   class NewProjectSettingsForm < ApplicationForm
     settings_form do |f|
       f.check_box(
-        name: :default_projects_public
+        name: :default_projects_public,
+        **submitted_checked(:default_projects_public)
       )
 
       f.check_box(
-        name: :default_projects_wiki
+        name: :default_projects_wiki,
+        **submitted_checked(:default_projects_wiki)
       )
 
       f.check_box(
         name: :default_projects_internal_comments,
-        caption: I18n.t(:setting_default_projects_internal_comments_caption)
+        caption: I18n.t(:setting_default_projects_internal_comments_caption),
+        **submitted_checked(:default_projects_internal_comments)
       )
+
+      locked_module_names.each do |name|
+        f.hidden(name: "settings[default_projects_modules][]",
+                 id: "default_projects_modules_#{name}_locked",
+                 value: name,
+                 scope_name_to_model: false)
+      end
 
       f.check_box_group(
         name: :default_projects_modules,
         label: I18n.t(:setting_default_projects_modules)
       ) do |check_box_group|
-        OpenProject::AccessControl.available_project_modules(sorted: true).each do |m|
+        available_module_names.each do |name|
           check_box_group.check_box(
-            value: m.to_s,
-            label: helpers.project_module_label(m),
-            checked: Setting.default_projects_modules.include?(m.to_s),
-            caption: required_by_caption(m)
+            value: name,
+            label: helpers.project_module_label(name),
+            checked: selected_module_names.include?(name) || locked_module_names.include?(name),
+            disabled: locked_module_names.include?(name) || !Setting.default_projects_modules_writable?,
+            caption: required_by_caption(name),
+            data: { action: "change->refresh-on-form-changes#triggerTurboStream" }
           )
         end
       end
@@ -70,23 +82,63 @@ module Settings
       f.submit
     end
 
+    # @param submitted [Hash, ActionController::Parameters, nil] the posted settings to render
+    #   instead of the stored ones, e.g. when refreshing the form while it is edited.
+    def initialize(submitted: nil)
+      super()
+      @submitted = submitted
+    end
+
+    private
+
+    # Disabled fields, e.g. ones set by configuration, are not submitted and keep their stored value.
+    def submitted?(name)
+      !@submitted.nil? && @submitted.key?(name.to_s)
+    end
+
+    def submitted_checked(name)
+      return {} unless submitted?(name)
+
+      { checked: @submitted[name.to_s] == "1" }
+    end
+
+    def available_module_names
+      @available_module_names ||= OpenProject::AccessControl.available_project_modules(sorted: true).map(&:to_s)
+    end
+
+    def selected_module_names
+      @selected_module_names ||= begin
+        names = if @submitted.nil? || !Setting.default_projects_modules_writable?
+                  Setting.default_projects_modules
+                else
+                  Array(@submitted["default_projects_modules"])
+                end
+        names.map(&:to_s) & available_module_names
+      end
+    end
+
     def modules_required_by
-      @modules_required_by ||= OpenProject::AccessControl.modules_required_by(
-        Setting.default_projects_modules & OpenProject::AccessControl.available_project_modules.map(&:to_s)
-      )
+      @modules_required_by ||= OpenProject::AccessControl.modules_required_by(selected_module_names)
+    end
+
+    def locked_module_names
+      @locked_module_names ||=
+        Setting.default_projects_modules_writable? ? modules_required_by.keys & available_module_names : []
     end
 
     def required_by_caption(name)
-      required_by = modules_required_by.fetch(name.to_s, [])
+      required_by = modules_required_by.fetch(name, [])
 
       return if required_by.empty?
 
-      key = Setting.default_projects_modules.include?(name.to_s) ? :module_required_by : :module_required_by_unchecked
-
-      I18n.t(key,
+      I18n.t(:module_required_by,
              scope: "settings.projects",
              count: required_by.size,
              modules: required_by.map { helpers.project_module_label(it) }.to_sentence)
+    end
+
+    def selected_role_id
+      submitted?(:new_project_user_role_id) ? @submitted["new_project_user_role_id"].to_i : Setting.new_project_user_role_id
     end
 
     # Adds the role options to the new_project_user_role_id select. Roles that pass the
@@ -105,7 +157,7 @@ module Settings
       select.option(
         value: role.id.to_s,
         label: role.name,
-        selected: Setting.new_project_user_role_id == role.id
+        selected: selected_role_id == role.id
       )
     end
 
@@ -113,7 +165,7 @@ module Settings
       select.option(
         value: role.id.to_s,
         label: I18n.t(:label_role_missing_permissions, role: role.name),
-        selected: true
+        selected: selected_role_id == role.id
       )
     end
   end
