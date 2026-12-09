@@ -1427,7 +1427,7 @@ module Pages
         choose I18n.t("backlogs.finish_sprint_dialog_component.actions.move_to_sprint")
         select sprint_name, from: "Select sprint"
 
-        click_button "Apply"
+        click_button "Resolve"
       end
     end
 
@@ -1435,7 +1435,7 @@ module Pages
       within resolve_conflict_modal_selector do
         choose I18n.t("backlogs.finish_sprint_dialog_component.actions.move_to_top_of_backlog")
 
-        click_button "Apply"
+        click_button "Resolve"
       end
     end
 

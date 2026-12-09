@@ -177,8 +177,8 @@ RSpec.describe Backlogs::SprintsComponent, type: :component do
 
   describe "leftover banner" do
     let(:banner_text) do
-      "One or more sprints in this project are in conflict with the sprint sharing settings. " \
-        "Please resolve this by moving the contained work packages to the backlog or an eligible sprint."
+      "One or more sprints in this workspace are in conflict with the sprint sharing settings. " \
+        "You can resolve this by moving the contained work packages to the backlog or an eligible sprint."
     end
     let(:own_sprint) { create(:sprint, project:) }
     let(:leftover_sprint) { create(:sprint, project: create(:project)) }

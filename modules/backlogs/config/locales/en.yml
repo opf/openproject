@@ -219,7 +219,7 @@ en:
     remaining_hours: "Remaining work"
     resolve_leftover_sprint_dialog_component:
       body: "The sprint does not match the configured sharing scenario, but it still contains work packages. What would you like to do with these?"
-      button_apply: "Apply"
+      button_resolve: "Resolve"
       invalid_target: "The selected destination is not available."
       title: "Resolve sprint sharing conflict"
 
@@ -475,7 +475,7 @@ en:
         settings_link_text: "project settings"
         title: "No sprints present yet"
       button_new_sprint: "New sprint"
-      leftover_banner: "One or more sprints in this project are in conflict with the sprint sharing settings. Please resolve this by moving the contained work packages to the backlog or an eligible sprint."
+      leftover_banner: "One or more sprints in this workspace are in conflict with the sprint sharing settings. You can resolve this by moving the contained work packages to the backlog or an eligible sprint."
     statuses_considered_closed_caption: >
       Choose the statuses that represent a closed or finished state in your workflow.
       These will be treated as the "Closed" state across reporting (e.g. burndown) and sprint planning.
