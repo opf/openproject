@@ -117,6 +117,13 @@ Rails.application.reloader.to_prepare do
                      permissible_on: :global,
                      require: :loggedin
 
+      map.permission :introspection,
+                     {
+                       admin: %i[info]
+                     },
+                     permissible_on: :global,
+                     require: :loggedin
+
       map.permission :view_project,
                      {
                        projects: %i[show list_row_menu],
