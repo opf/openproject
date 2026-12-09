@@ -230,6 +230,13 @@ RSpec.describe "Dragging work packages in and between sprints",
   end
 
   context "in a shared sprint" do
+    let!(:project) do
+      create(:project,
+             types: [type],
+             enabled_module_names: %w(work_package_tracking backlogs),
+             sprint_sharing: "share_all_projects")
+    end
+    let!(:project2) { create(:project, sprint_sharing: "receive_shared") }
     let(:backlogs_page) { Pages::Backlog.new(project2) }
 
     it "displays work packages in correct order and allows dragging them around in a shared sprint" do

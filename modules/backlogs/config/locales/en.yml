@@ -37,6 +37,7 @@ en:
         sprint_sharing: "Sprint sharing"
         statuses_considered_closed: "Statuses considered closed"
       sprint:
+        assignable_to_workspace: "Assignable to workspace"
         duration: "Duration"
         finish_date: "Finish date"
         goal: "Sprint goal"

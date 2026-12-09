@@ -147,6 +147,13 @@ RSpec.describe "Create work package", :js do
   end
 
   context "in a shared sprint" do
+    let!(:project) do
+      create(:project,
+             types: [type, type2],
+             enabled_module_names: %w(work_package_tracking backlogs),
+             sprint_sharing: "share_all_projects")
+    end
+    let!(:project2) { create(:project, sprint_sharing: "receive_shared") }
     let(:backlogs_page) { Pages::Backlog.new(project2) }
 
     it "allows creating a new story" do
