@@ -49,6 +49,6 @@ class Queries::WorkPackages::Selects::SemanticSimilaritySelect < Queries::WorkPa
     ids = filter.semantic_work_package_ids
     return NO_SIMILARITY_SQL if ids.empty?
 
-    "array_position(ARRAY[#{ids.join(',')}]::bigint[], #{WorkPackage.table_name}.id::bigint)"
+    WorkPackage.sanitize_sql_array(["array_position(ARRAY[?]::bigint[], #{WorkPackage.table_name}.id::bigint)", ids])
   end
 end

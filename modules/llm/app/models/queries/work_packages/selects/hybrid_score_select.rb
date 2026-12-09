@@ -49,7 +49,9 @@ class Queries::WorkPackages::Selects::HybridScoreSelect < Queries::WorkPackages:
   def self.rank_score_sql(ids)
     return NO_SCORE_SQL if ids.empty?
 
-    "COALESCE(array_position(ARRAY[#{ids.reverse.join(',')}]::bigint[], #{WorkPackage.table_name}.id::bigint), 0)"
+    WorkPackage.sanitize_sql_array(
+      ["COALESCE(array_position(ARRAY[?]::bigint[], #{WorkPackage.table_name}.id::bigint), 0)", ids.reverse]
+    )
   end
   private_class_method :rank_score_sql
 end

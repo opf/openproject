@@ -46,7 +46,7 @@ module Queries::WorkPackages::Filter::SemanticSearchMixin
     ids = semantic_work_package_ids
     return "1=0" if ids.empty?
 
-    "#{WorkPackage.table_name}.id IN (#{ids.join(',')})"
+    WorkPackage.sanitize_sql_array(["#{WorkPackage.table_name}.id IN (?)", ids])
   end
 
   private
