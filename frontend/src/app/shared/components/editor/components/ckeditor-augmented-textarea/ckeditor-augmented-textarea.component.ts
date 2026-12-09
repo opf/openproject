@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, inject } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild, inject, input } from '@angular/core';
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { HalResource } from 'core-app/features/hal/resources/hal-resource';
 import { HalResourceService } from 'core-app/features/hal/services/hal-resource.service';
@@ -34,6 +34,7 @@ import { filter, takeUntil } from 'rxjs/operators';
 import { ToastService } from 'core-app/shared/components/toaster/toast.service';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import {
+  CKEDITOR_TYPES,
   ICKEditorMacroType,
   ICKEditorType,
 } from 'core-app/shared/components/editor/components/ckeditor/ckeditor-setup.service';
@@ -46,13 +47,38 @@ import {
 } from 'core-app/shared/components/editor/components/ckeditor/ckeditor.types';
 import { fromEvent, Subscription } from 'rxjs';
 import { AttachmentCollectionResource } from 'core-app/features/hal/resources/attachment-collection-resource';
-import { populateInputsFromDataset } from 'core-app/shared/components/dataset-inputs';
+import {
+  booleanAttributeOr, enumAttribute, jsonAttribute, optionalStringAttribute, stringAttribute,
+} from 'core-app/shared/helpers/angular/attribute-inputs';
 import { navigator } from '@hotwired/turbo';
 import { attributeTokenList, ensureId } from 'core-app/shared/helpers/dom-helpers';
 
+const MACRO_TOKENS = ['none', 'resource', 'wiki'] as const;
+
+function macrosAttribute(value:boolean|string|string[]|null|undefined):ICKEditorMacroType|undefined {
+  if (typeof value !== 'string') {
+    return value ?? undefined;
+  }
+
+  const trimmed = value.trim();
+
+  if (trimmed === '' || trimmed === 'true') {
+    return true;
+  }
+
+  if (trimmed === 'false') {
+    return false;
+  }
+
+  if (trimmed.startsWith('[')) {
+    return jsonAttribute<string[]>([])(trimmed);
+  }
+
+  return enumAttribute(MACRO_TOKENS, undefined)(trimmed);
+}
+
 @Component({
   templateUrl: './ckeditor-augmented-textarea.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
 })
 export class CkeditorAugmentedTextareaComponent extends UntilDestroyedMixin implements OnInit {
@@ -67,27 +93,29 @@ export class CkeditorAugmentedTextareaComponent extends UntilDestroyedMixin impl
   // submissions from multiple CKEditor instances on the same form.
   private static inFlight = new WeakMap<HTMLFormElement, boolean>();
 
-  @Input() public textAreaId:string;
+  readonly textAreaId = input('', { transform: stringAttribute('') });
 
-  @Input() public previewContext:string;
+  readonly previewContext = input(undefined, { transform: optionalStringAttribute() });
 
-  @Input() public macros:ICKEditorMacroType;
+  readonly macros = input<ICKEditorMacroType|undefined, boolean|string|string[]|null|undefined>(undefined, { transform: macrosAttribute });
 
-  @Input() public removePlugins:string[] = [];
+  readonly removePlugins = input<string[], string[]|string|null|undefined>([], { transform: jsonAttribute<string[]>([]) });
 
-  @Input() public additionalToolbarItems:string[] = [];
+  readonly additionalToolbarItems = input<string[], string[]|string|null|undefined>([], { transform: jsonAttribute<string[]>([]) });
 
-  @Input() public resource?:object;
+  readonly resource = input<object|null, object|string|null|undefined>(null, { transform: jsonAttribute<object|null>(null) });
 
-  @Input() public turboMode = false;
+  readonly turboMode = input(false, { transform: booleanAttributeOr(false) });
 
-  @Input() public editorType:ICKEditorType = 'full';
+  readonly editorType = input<ICKEditorType, string|null|undefined>('full', {
+    transform: enumAttribute(CKEDITOR_TYPES, 'full'),
+  });
 
-  @Input() public showAttachments = true;
+  readonly showAttachments = input(true, { transform: booleanAttributeOr(true) });
 
-  @Input() public primerized = false;
+  readonly primerized = input(false, { transform: booleanAttributeOr(false) });
 
-  @Input() public storageKey?:string;
+  readonly storageKey = input(undefined, { transform: optionalStringAttribute() });
 
   // Output save requests (ctrl+enter and cmd+enter)
   @Output() saveRequested = new EventEmitter<string>();
@@ -134,20 +162,16 @@ export class CkeditorAugmentedTextareaComponent extends UntilDestroyedMixin impl
 
   private labelClickSubscription:Subscription;
 
-  constructor() {
-    super();
-    populateInputsFromDataset(this);
-  }
-
   ngOnInit() {
     this.element = this.elementRef.nativeElement;
 
     // Parse the resource if any exists
-    this.halResource = this.resource ? this.halResourceService.createHalResource(this.resource, true) : undefined;
+    const resource = this.resource();
+    this.halResource = resource ? this.halResourceService.createHalResource(resource, true) : undefined;
 
     this.formElement = this.element.closest('form')!;
 
-    this.wrappedTextArea = document.getElementById(this.textAreaId) as HTMLTextAreaElement;
+    this.wrappedTextArea = document.getElementById(this.textAreaId()) as HTMLTextAreaElement;
 
     this.wrappedTextArea.style.display = 'none';
     this.wrappedTextArea.required = false;
@@ -155,18 +179,19 @@ export class CkeditorAugmentedTextareaComponent extends UntilDestroyedMixin impl
     this.readOnly = this.wrappedTextArea.disabled;
 
     this.context = {
-      type: this.editorType,
+      type: this.editorType(),
       resource: this.halResource,
       field: this.wrappedTextArea.name,
-      previewContext: this.previewContext,
-      removePlugins: this.removePlugins,
-      additionalToolbarItems: this.additionalToolbarItems,
-      storageKey: this.storageKey,
+      previewContext: this.previewContext(),
+      removePlugins: this.removePlugins(),
+      additionalToolbarItems: this.additionalToolbarItems(),
+      storageKey: this.storageKey(),
     };
+    const macros = this.macros();
     if (this.readOnly) {
       this.context.macros = 'none';
-    } else if (this.macros) {
-      this.context.macros = this.macros;
+    } else if (macros) {
+      this.context.macros = macros;
     }
 
     this.registerFormSubmitListener();
@@ -229,7 +254,7 @@ export class CkeditorAugmentedTextareaComponent extends UntilDestroyedMixin impl
       // with turboMode (Primer rich_text_area default). Turbo's submitForm skips
       // the submit event and would bypass other submit interceptors.
       const turboDisabled = this.formElement.dataset.turbo === 'false';
-      if (this.turboMode && !turboDisabled && !this.formElement.dataset.action) {
+      if (this.turboMode() && !turboDisabled && !this.formElement.dataset.action) {
         navigator.submitForm(this.formElement, evt?.submitter ?? undefined);
       } else {
         this.formElement.requestSubmit(evt?.submitter);
@@ -331,7 +356,7 @@ export class CkeditorAugmentedTextareaComponent extends UntilDestroyedMixin impl
   private setLabel() {
     const label = this.wrappedTextArea.labels?.[0];
     if (!label) {
-      console.error(`Please provide a label for the textarea with id ${this.textAreaId}`);
+      console.error(`Please provide a label for the textarea with id ${this.textAreaId()}`);
       return;
     }
 

@@ -25,16 +25,15 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, HostBinding, Injector, Input, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, HostBinding, Injector, inject, input } from '@angular/core';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
-import { populateInputsFromDataset } from 'core-app/shared/components/dataset-inputs';
+import { stringAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
 import { OpModalService } from 'core-app/shared/components/modal/modal.service';
 import { StaticAttributeHelpTextModalComponent } from './static-attribute-help-text.modal';
 
 
 @Component({
   selector: 'opce-static-attribute-help-text',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './static-attribute-help-text.component.html',
   standalone: false,
 })
@@ -45,10 +44,9 @@ export class StaticAttributeHelpTextComponent {
   protected injector = inject(Injector);
   protected I18n = inject(I18nService);
 
-  // Attribute pass the modal title and content
-  @Input() public title:string;
+  readonly helpTitle = input('', { transform: stringAttribute('') });
 
-  @Input() public content:string;
+  readonly content = input('', { transform: stringAttribute('') });
 
   @HostBinding('class.form--field-inline-buttons-container') className = true;
 
@@ -56,12 +54,8 @@ export class StaticAttributeHelpTextComponent {
     open_dialog: this.I18n.t('js.help_texts.show_modal'),
   };
 
-  constructor() {
-    populateInputsFromDataset(this);
-  }
-
   public handleClick(event:Event):void {
-    this.opModalService.show(StaticAttributeHelpTextModalComponent, this.injector, { title: this.title, content: this.content });
+    this.opModalService.show(StaticAttributeHelpTextModalComponent, this.injector, { title: this.helpTitle(), content: this.content() });
 
     event.preventDefault();
   }

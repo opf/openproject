@@ -32,7 +32,8 @@ module Primer
     module Forms
       # :nodoc:
       class StorageManualProjectFolderSelection < Primer::Forms::BaseComponent
-        include AngularHelper
+        include ActionView::Helpers::TagHelper
+        include CustomElementHelper
 
         delegate :builder, :form, to: :@input
 

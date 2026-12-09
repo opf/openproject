@@ -24,9 +24,10 @@
         ) { I18n.t(:"storages.label_no_selected_folder") }
       %>
     <% else %>
-        <%= angular_component_tag "opce-storage-login-button",
-                                  data: @storage_login_button_options.delete(:data) { {} },
-                                  inputs: @storage_login_button_options.delete(:inputs) { {} } %>
+        <%= custom_element_tag.opce_storage_login_button(
+              data: @storage_login_button_options.delete(:data) { {} },
+              input: @storage_login_button_options.delete(:input)
+            ) %>
     <% end %>
   <% end %>
 <% end %>

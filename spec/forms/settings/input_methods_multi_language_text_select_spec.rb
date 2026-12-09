@@ -75,7 +75,7 @@ RSpec.describe Settings::InputMethods, "#multi_language_text_select", :aggregate
 
       expect(wrapper).to have_element :textarea, id: "settings_ultimate_answer_en", stimulus_target => "textArea", visible: :all
       expect(wrapper).to have_element "opce-ckeditor-augmented-textarea",
-                                      "data-text-area-id": '"settings_ultimate_answer_en"'
+                                      "text-area-id": "settings_ultimate_answer_en"
     end
   end
 end
