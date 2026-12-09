@@ -60,14 +60,12 @@ RSpec.describe Admin::CustomFields::Projects::ValueDialogComponent, type: :compo
       expect(rendered).to have_button(I18n.t(:button_add))
     end
 
-    it "does not ask for a parent, short name or weight" do
-      expect(rendered).to have_no_field(I18n.t("custom_fields.admin.projects.value_dialog.parent"))
-      expect(rendered).to have_no_field(I18n.t("custom_fields.admin.items.placeholder.short"))
+    it "does not ask for a weight" do
       expect(rendered).to have_no_field(I18n.t("custom_fields.admin.items.placeholder.weight"))
     end
 
     context "when editing a value of the project" do
-      let(:value) { custom_field.custom_options.create!(value: "Own", project:) }
+      let(:value) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:) }
 
       it "updates the value" do
         expect(rendered).to have_text(I18n.t("custom_fields.admin.projects.value_dialog.edit_title"))

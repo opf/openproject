@@ -62,7 +62,7 @@ RSpec.describe "Admin work package custom field projects", :skip_csrf, type: :ra
     context "with project-specific values enabled" do
       before do
         create(:project_specific_value_restriction, project: using_project,
-                                                    custom_option: custom_field.custom_options.first)
+                                                    hierarchy_item: custom_field.top_level_items.first)
         get projects_path
       end
 
@@ -78,8 +78,8 @@ RSpec.describe "Admin work package custom field projects", :skip_csrf, type: :ra
       it "shows None and All instead of counts when no or all values are enabled" do
         unconfigured_project = create(:project, types: [feature])
         fully_configured_project = create(:project, types: [feature])
-        custom_field.custom_options.each do |option|
-          create(:project_specific_value_restriction, project: fully_configured_project, custom_option: option)
+        custom_field.top_level_items.each do |option|
+          create(:project_specific_value_restriction, project: fully_configured_project, hierarchy_item: option)
         end
 
         get projects_path
@@ -120,7 +120,7 @@ RSpec.describe "Admin work package custom field projects", :skip_csrf, type: :ra
         it "keeps the filters when paginating" do
           another_project = create(:project, name: "Another using project", types: [feature])
           create(:project_specific_value_restriction, project: another_project,
-                                                      custom_option: custom_field.custom_options.first)
+                                                      hierarchy_item: custom_field.top_level_items.first)
           filters = [{ name_and_identifier: { operator: "~", values: ["using"] } }, project_specific_values_filter]
 
           get projects_path, params: { filters: filters.to_json }
@@ -198,8 +198,8 @@ RSpec.describe "Admin work package custom field projects", :skip_csrf, type: :ra
       end
 
       before do
-        create(:custom_option, custom_field:, value: "Own", project: using_project)
-        create(:custom_option, custom_field:, value: "Other", project: using_project)
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: using_project)
+        create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Other", project: using_project)
         get projects_path
       end
 
@@ -232,7 +232,7 @@ RSpec.describe "Admin work package custom field projects", :skip_csrf, type: :ra
       end
 
       context "when project admins can no longer add values but projects already added some" do
-        before { create(:custom_option, custom_field:, value: "Own", project: using_project) }
+        before { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project: using_project) }
 
         it "warns that the values stay available instead" do
           get projects_path
