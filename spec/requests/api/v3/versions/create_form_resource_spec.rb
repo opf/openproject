@@ -167,8 +167,10 @@ RSpec.describe API::V3::Versions::CreateFormAPI, content_type: :json do
         expect(body)
           .to be_json_eql(api_v3_paths.project(project.id).to_json)
           .at_path("_embedded/payload/_links/definingProject/href")
+      end
 
-        expect(last_response.body)
+      it "has the custom field values prefilled in the payload" do
+        expect(subject.body)
           .to be_json_eql(api_v3_paths.custom_field_item(list_cf.top_level_items.first.id).to_json)
           .at_path("_embedded/payload/_links/customField#{list_cf.id}/href")
 
