@@ -242,6 +242,14 @@ RSpec.describe MeetingAgendaItems::DropService do
           expect(service_call).to be_success
           expect(section_one.agenda_items.reload.map(&:id)).to eq([first_item.id, later_item.id, meeting_agenda_item.id])
         end
+
+        it "fails without moving an item that no longer validates", :aggregate_failures do
+          meeting_agenda_item.update_column(:title, "")
+
+          expect(service_call).to be_failure
+          expect(service_call.errors.details[:title]).to include(error: :blank)
+          expect(section_one.agenda_items.reload.map(&:id)).to eq([first_item.id, meeting_agenda_item.id, later_item.id])
+        end
       end
     end
 

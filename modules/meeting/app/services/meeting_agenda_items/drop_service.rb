@@ -122,7 +122,7 @@ module MeetingAgendaItems
 
     def append_to_target_section
       @meeting_agenda_item.move_to_bottom
-      true
+      @meeting_agenda_item.errors.none? || raise(ActiveRecord::RecordInvalid, @meeting_agenda_item)
     end
 
     def valid_anchor?
