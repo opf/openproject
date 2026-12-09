@@ -902,8 +902,8 @@ module Settings
         default: 60000
       },
       oauth_allow_remapping_of_existing_users: {
-        description: "When set to false, prevent users from other identity providers to take over accounts " \
-                     "that exist in OpenProject.",
+        description: "Deprecated. Only read once during the upgrade, to copy its value to the remapping option " \
+                     "of each existing identity provider.",
         format: :boolean,
         default: true
       },
