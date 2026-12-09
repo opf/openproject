@@ -95,6 +95,15 @@ describe('HalResourceEditFieldHandler focus ownership', () => {
     expect(cancel).not.toHaveBeenCalled();
   });
 
+  it('cancels an editor on Escape that its popup has not consumed', async () => {
+    const event = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true });
+    const cancel = vi.spyOn(handler, 'handleUserCancel');
+
+    await handler.handleUserKeydown(event, true);
+
+    expect(cancel).toHaveBeenCalledOnce();
+  });
+
   it('preserves focus in an unregistered foreign overlay', () => {
     external.focus();
 
