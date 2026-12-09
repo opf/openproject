@@ -85,7 +85,7 @@ RSpec.describe "Team planner context menu",
     menu.expect_open
     expect(page).to have_selector(:menuitem, "Open details view", focused: true)
 
-    page.driver.browser.keyboard.type(:down)
+    page.driver.current_page.keyboard.type(:down)
     expect(page).to have_selector(:menuitem, "Open fullscreen view", focused: true)
 
     menu.press_escape
