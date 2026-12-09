@@ -82,7 +82,7 @@ module Projects
 
     def append_module_dependencies
       names = model.enabled_module_names
-      with_dependencies = OpenProject::AccessControl.modules_with_dependencies_appended(names)
+      with_dependencies = OpenProject::AccessControl.available_modules_with_dependencies(names)
 
       model.enabled_module_names = with_dependencies unless with_dependencies == names
     end

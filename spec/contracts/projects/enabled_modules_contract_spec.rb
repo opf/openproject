@@ -57,6 +57,18 @@ RSpec.describe Projects::EnabledModulesContract do
       it_behaves_like "contract is invalid", enabled_modules: :inclusion
     end
 
+    context "when a registered module that is not available is added" do
+      let(:project) { create(:project, enabled_module_names: %w[work_package_tracking]) }
+
+      before do
+        allow(OpenProject::AccessControl).to receive(:disabled_project_modules).and_return(%i[activity])
+
+        project.enabled_module_names = %w[work_package_tracking activity]
+      end
+
+      it_behaves_like "contract is invalid", enabled_modules: :inclusion
+    end
+
     context "when the project already holds an unregistered module" do
       let(:project) { create(:project, enabled_module_names: %w[work_package_tracking]) }
 

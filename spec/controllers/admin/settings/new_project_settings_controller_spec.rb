@@ -64,7 +64,7 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
 
       context "without activated activity module" do
         before do
-          Setting.default_projects_modules = %w[wiki]
+          Setting.default_projects_modules = %w[news]
         end
 
         it "contains an unchecked checkbox for activity" do
@@ -196,14 +196,14 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
               params: {
                 tab: "settings",
                 settings: {
-                  default_projects_modules: ["wiki"]
+                  default_projects_modules: ["news"]
                 }
               }
 
         expect(response).to be_redirect
         expect(response).to redirect_to action: "show", tab: "settings"
 
-        expect(Setting.default_projects_modules).to eq(["wiki"])
+        expect(Setting.default_projects_modules).to eq(["news"])
       end
 
       it "stores the activity in the default_projects_modules if checked" do
@@ -211,14 +211,14 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
               params: {
                 tab: "settings",
                 settings: {
-                  default_projects_modules: ["activity", "wiki"]
+                  default_projects_modules: ["activity", "news"]
                 }
               }
 
         expect(response).to be_redirect
         expect(response).to redirect_to action: "show", tab: "settings"
 
-        expect(Setting.default_projects_modules).to eq(["activity", "wiki"])
+        expect(Setting.default_projects_modules).to eq(["activity", "news"])
       end
 
       it "keeps a required module when the module requiring it is unchecked" do
@@ -260,6 +260,36 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
 
         expect(Setting.default_projects_modules)
           .to contain_exactly("backlogs", "board_view", "work_package_tracking")
+      end
+
+      context "when a module is not available" do
+        before do
+          allow(OpenProject::AccessControl).to receive(:disabled_project_modules).and_return(%i[board_view])
+        end
+
+        it "does not store a module whose dependency is not available" do
+          patch "update",
+                params: {
+                  tab: "settings",
+                  settings: {
+                    default_projects_modules: %w[backlogs activity]
+                  }
+                }
+
+          expect(Setting.default_projects_modules).to eq(%w[activity])
+        end
+
+        it "does not store the module itself" do
+          patch "update",
+                params: {
+                  tab: "settings",
+                  settings: {
+                    default_projects_modules: %w[board_view activity]
+                  }
+                }
+
+          expect(Setting.default_projects_modules).to eq(%w[activity])
+        end
       end
     end
 

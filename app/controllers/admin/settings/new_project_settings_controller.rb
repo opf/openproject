@@ -41,7 +41,7 @@ module Admin::Settings
 
         next if modules.blank?
 
-        settings[:default_projects_modules] = OpenProject::AccessControl.modules_with_dependencies_appended(modules)
+        settings[:default_projects_modules] = OpenProject::AccessControl.available_modules_with_dependencies(modules)
       end
     end
   end

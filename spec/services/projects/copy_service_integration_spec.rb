@@ -41,7 +41,7 @@ RSpec.describe(
     create(:project,
            :with_internal_wiki,
            name: "Source Project Name",
-           enabled_module_names: %i[work_package_tracking storages])
+           enabled_module_names: %i[work_package_tracking news])
   end
   shared_let(:source_wp) { create(:work_package, project: source, subject: "source wp") }
   shared_let(:source_wp_locked) do
@@ -443,6 +443,21 @@ RSpec.describe(
       it "succeeds and resets wp_sequence_counter to 0 on the copy" do
         expect(subject).to be_success
         expect(project_copy.wp_sequence_counter).to eq(0)
+      end
+    end
+
+    context "when the source project holds a module whose dependency is no longer available" do
+      before do
+        EnabledModule.create!(project: source, name: "backlogs")
+        EnabledModule.create!(project: source, name: "board_view")
+        source.reload
+
+        allow(OpenProject::AccessControl).to receive(:disabled_project_modules).and_return(%i[board_view])
+      end
+
+      it "does not enable the unavailable modules on the copy" do
+        expect(subject).to be_success
+        expect(project_copy.reload.enabled_module_names).not_to include("backlogs", "board_view")
       end
     end
 

@@ -138,7 +138,7 @@ module OpenProject
       end
 
       def available_project_modules(sorted: false)
-        modules = project_modules - disabled_project_modules
+        modules = without_unavailable_dependencies(project_modules - disabled_project_modules)
 
         modules.sort_by! { |name| I18n.t(:"project_module_#{name}") } if sorted
 
@@ -189,6 +189,12 @@ module OpenProject
         end
 
         resolved
+      end
+
+      def available_modules_with_dependencies(names)
+        available = available_project_modules.map(&:to_s)
+
+        modules_with_dependencies_appended(Array(names).map(&:to_s) & available)
       end
 
       # Maps each module onto those of the given modules that depend on it, directly or
@@ -258,6 +264,17 @@ module OpenProject
 
       def module_dependencies
         @module_dependencies ||= modules.to_h { |mod| [mod[:name].to_s, Array(mod[:dependencies]).map(&:to_s)] }
+      end
+
+      def without_unavailable_dependencies(candidates)
+        loop do
+          names = candidates.map(&:to_s)
+          remaining = candidates.select { |name| (module_dependencies.fetch(name.to_s, []) - names).empty? }
+
+          return remaining if remaining.size == candidates.size
+
+          candidates = remaining
+        end
       end
 
       def normalized_controller_action_string(action)

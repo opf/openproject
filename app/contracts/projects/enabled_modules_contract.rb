@@ -30,7 +30,7 @@
 module Projects
   class EnabledModulesContract < ModelContract
     validate :validate_permission
-    validate :validate_modules_known
+    validate :validate_modules_available
 
     protected
 
@@ -43,14 +43,14 @@ module Projects
     end
 
     # Only the modules this change adds are checked. Projects still hold names of modules that
-    # have since been removed or renamed, and those must not block unrelated edits. The
+    # have since been removed, renamed or disabled, and those must not block unrelated edits. The
     # assignment has already been written by the time this runs, so the added records are the
     # ones that were new before it.
-    def validate_modules_known
-      known = OpenProject::AccessControl.project_modules.map(&:to_s)
+    def validate_modules_available
+      available = OpenProject::AccessControl.available_project_modules.map(&:to_s)
       added = model.enabled_modules.select(&:previously_new_record?).map(&:name)
 
-      (added - known).each { errors.add(:enabled_modules, :inclusion) }
+      (added - available).each { errors.add(:enabled_modules, :inclusion) }
     end
   end
 end
