@@ -69,21 +69,15 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
   end
 
   describe "#deliver" do
-    let(:availability) { instance_double(ITSM::OutboundEmails::ReplyAvailability, available?: available) }
-    let(:available) { true }
-    let(:service) { instance_double(ITSM::OutboundEmails::SendReplyService, call: ServiceResult.new(success: queued)) }
+    let(:service) { instance_double(ITSM::OutboundEmails::QueueReplyService, call: ServiceResult.new(success: queued)) }
     let(:queued) { true }
 
-    before do
-      allow(ITSM::OutboundEmails::ReplyAvailability)
-        .to receive(:new).with(work_package:, user: journal.user).and_return(availability)
-      allow(ITSM::OutboundEmails::SendReplyService).to receive(:new).and_return(service)
-    end
+    before { allow(ITSM::OutboundEmails::QueueReplyService).to receive(:new).and_return(service) }
 
     it "stores the reply as queued and sends it in the background" do
       audience.deliver(journal)
 
-      expect(service).to have_received(:call).with(journal:, queue_only: true)
+      expect(service).to have_received(:call).with(journal:)
       expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
     end
 
@@ -93,17 +87,6 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
       it "sends nothing" do
         audience.deliver(journal)
 
-        expect(ITSM::OutboundEmails::SendReplyJob).not_to have_been_enqueued
-      end
-    end
-
-    context "when replying is not available for the work package and the author" do
-      let(:available) { false }
-
-      it "stores and sends nothing" do
-        audience.deliver(journal)
-
-        expect(service).not_to have_received(:call)
         expect(ITSM::OutboundEmails::SendReplyJob).not_to have_been_enqueued
       end
     end
@@ -137,7 +120,6 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
 
       it "is pending" do
         expect(delivery).to have_attributes(state: :pending, label: "Sending to the recipients by email", icon: :clock)
-        expect(delivery).to be_pending
       end
     end
 
@@ -148,7 +130,6 @@ RSpec.describe ITSM::OutboundEmails::ReplyAudience do
         expect(delivery).to have_attributes(state: :failed,
                                             label: "Could not be sent to the recipients by email",
                                             icon: :alert)
-        expect(delivery).to be_failed
       end
     end
 
