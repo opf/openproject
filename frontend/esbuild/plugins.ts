@@ -32,13 +32,7 @@ import * as path from 'node:path';
 const customConfigPlugin:Plugin = {
   name: 'custom-config',
   setup({ initialOptions: options }) {
-    // Dedupe lodash: i18n-js ships a CJS build that requires bare lodash
-    // submodules (lodash/get, /has, /merge, /uniq, /zipObject, /sortBy,
-    // /repeat, /camelCase, /snakeCase, /range, /isObject, /flattenDeep),
-    // bundling a second full copy of lodash next to the lodash-es modules the
-    // app already uses. lodash-es exposes the same functions as per-module
-    // ESM files (same version, identical code), so aliasing CJS lodash to
-    // lodash-es shares one tree-shakable copy.
+    // i18n-js imports bare lodash submodules; alias them so lodash is bundled once.
     options.alias = { ...(options.alias ?? {}), lodash: 'lodash-es' };
     if (options.minifySyntax) {
       // Primer elements use Catalyst which gets their tag names from their class names.
