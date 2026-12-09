@@ -353,6 +353,15 @@ RSpec.describe Header::ProjectsController do
       expect(child_node[:deferred_children_path]).to be_present
     end
 
+    context "when the path parameter is missing" do
+      subject(:make_request) { get :children, params: { parent_id: parent_project.id } }
+
+      it "responds with 400 instead of raising" do
+        make_request
+        expect(response).to have_http_status(:bad_request)
+      end
+    end
+
     context "when the requested parent has no children" do
       subject(:make_request) { get :children, params: { parent_id: grandchild_project.id, path: "[]" } }
 
