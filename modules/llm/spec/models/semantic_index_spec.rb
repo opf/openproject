@@ -173,6 +173,13 @@ RSpec.describe SemanticIndex do
       expect(semantic_index.requested_dimensions).to be_nil
     end
 
+    it "is nil for the model's own dimensions" do
+      semantic_index = build(:semantic_index, embedding_vector_dimensions: 512, send_dimensions: true)
+      semantic_index.llm_model.update!(embedding_vector_dimensions: 512)
+
+      expect(semantic_index.requested_dimensions).to be_nil
+    end
+
     it "does not follow a later change of the model's support" do
       semantic_index = create(:semantic_index, model_identifier: "bge-m3", embedding_vector_dimensions: 512)
       provider.capability_verdicts.find_by!(model_id: "bge-m3", capability: "custom_dimensions")

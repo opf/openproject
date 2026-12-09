@@ -97,7 +97,7 @@ class SemanticIndex < ApplicationRecord
   end
 
   def requested_dimensions
-    embedding_vector_dimensions if send_dimensions?
+    embedding_vector_dimensions if send_dimensions? && embedding_vector_dimensions != llm_model.dimensions
   end
 
   def indexing? = index_job_pending? || indexing_batch_running?
