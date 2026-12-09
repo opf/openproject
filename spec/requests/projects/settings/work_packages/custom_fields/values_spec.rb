@@ -43,8 +43,8 @@ RSpec.describe "Project settings for the values of a work package custom field",
     create(:list_wp_custom_field, :project_specific_allowlist,
            types: [feature], possible_values: %w[A B], project_level_value_management:, allow_additional_project_values:)
   end
-  let(:global_option) { custom_field.custom_options.find_by!(value: "A") }
-  let(:own_option) { create(:custom_option, custom_field:, value: "Own", project:) }
+  let(:global_option) { custom_field.top_level_items.find_by!(label: "A") }
+  let(:own_option) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:) }
 
   let(:values_path) { project_settings_work_packages_custom_field_values_path(project, custom_field) }
   let(:new_value_path) { new_project_settings_work_packages_custom_field_value_path(project, custom_field) }
@@ -93,10 +93,10 @@ RSpec.describe "Project settings for the values of a work package custom field",
     end
 
     it "adds a value to the project" do
-      post values_path, params: { label: "Own" }
+      post values_path, params: { label: "Own", parent_id: custom_field.hierarchy_root.id }
 
       expect(response).to redirect_to(values_path)
-      expect(custom_field.custom_options.find_by!(value: "Own").project).to eq(project)
+      expect(custom_field.top_level_items.find_by!(label: "Own").project).to eq(project)
     end
 
     it "edits a value of the project in a dialog" do
@@ -110,7 +110,7 @@ RSpec.describe "Project settings for the values of a work package custom field",
       patch value_path.call(own_option), params: { label: "Renamed" }
 
       expect(response).to redirect_to(values_path)
-      expect(own_option.reload.value).to eq("Renamed")
+      expect(own_option.reload.label).to eq("Renamed")
     end
 
     it "asks for confirmation before deleting a value of the project" do
@@ -124,16 +124,17 @@ RSpec.describe "Project settings for the values of a work package custom field",
       delete value_path.call(own_option)
 
       expect(response).to redirect_to(values_path)
-      expect(CustomOption.exists?(own_option.id)).to be(false)
+      expect(CustomField::Hierarchy::Item.exists?(own_option.id)).to be(false)
     end
 
     it "does not find a value of another project" do
-      foreign_option = create(:custom_option, custom_field:, value: "Foreign", project: other_project)
+      foreign_option = create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Foreign",
+                                               project: other_project)
 
       delete value_path.call(foreign_option)
 
       expect(response).to have_http_status(:not_found)
-      expect(CustomOption.exists?(foreign_option.id)).to be(true)
+      expect(CustomField::Hierarchy::Item.exists?(foreign_option.id)).to be(true)
     end
 
     it "enables a global value in the project" do
@@ -147,11 +148,11 @@ RSpec.describe "Project settings for the values of a work package custom field",
       post enable_all_path
 
       expect(response).to redirect_to(values_path)
-      expect(custom_field.usable_values_in(project)).to include(*custom_field.custom_options)
+      expect(custom_field.usable_values_in(project)).to include(*custom_field.top_level_items)
     end
 
     it "disables all global values in the project" do
-      create(:project_specific_value_restriction, project:, custom_option: global_option)
+      create(:project_specific_value_restriction, project:, hierarchy_item: global_option)
 
       post disable_all_path
 
@@ -222,7 +223,7 @@ RSpec.describe "Project settings for the values of a work package custom field",
       post values_path, params: { label: "Own" }
 
       expect(response).to have_http_status(:not_found)
-      expect(custom_field.custom_options.where(project:)).to be_empty
+      expect(custom_field.top_level_items.where(project:)).to be_empty
     end
 
     it "does not edit a value the project added before" do
@@ -235,14 +236,14 @@ RSpec.describe "Project settings for the values of a work package custom field",
       patch value_path.call(own_option), params: { label: "Renamed" }
 
       expect(response).to have_http_status(:not_found)
-      expect(own_option.reload.value).to eq("Own")
+      expect(own_option.reload.label).to eq("Own")
     end
 
     it "deletes a value the project added before" do
       delete value_path.call(own_option)
 
       expect(response).to redirect_to(values_path)
-      expect(CustomOption.exists?(own_option.id)).to be(false)
+      expect(CustomField::Hierarchy::Item.exists?(own_option.id)).to be(false)
     end
 
     it "enables a global value in the project" do
@@ -256,7 +257,7 @@ RSpec.describe "Project settings for the values of a work package custom field",
       post enable_all_path
 
       expect(response).to redirect_to(values_path)
-      expect(custom_field.usable_values_in(project)).to include(*custom_field.custom_options)
+      expect(custom_field.usable_values_in(project)).to include(*custom_field.top_level_items)
     end
   end
 
@@ -272,10 +273,10 @@ RSpec.describe "Project settings for the values of a work package custom field",
     end
 
     it "adds a value to the project" do
-      post values_path, params: { label: "Own" }
+      post values_path, params: { label: "Own", parent_id: custom_field.hierarchy_root.id }
 
       expect(response).to redirect_to(values_path)
-      expect(custom_field.custom_options.find_by!(value: "Own").project).to eq(project)
+      expect(custom_field.top_level_items.find_by!(label: "Own").project).to eq(project)
     end
 
     it "does not enable a global value in the project" do
@@ -294,7 +295,7 @@ RSpec.describe "Project settings for the values of a work package custom field",
     end
 
     it "does not disable all global values in the project" do
-      create(:project_specific_value_restriction, project:, custom_option: global_option)
+      create(:project_specific_value_restriction, project:, hierarchy_item: global_option)
 
       post disable_all_path
 
@@ -369,7 +370,7 @@ RSpec.describe "Project settings for the values of a work package custom field",
       delete value_path.call(own_option)
 
       expect(response).to redirect_to(values_path)
-      expect(CustomOption.exists?(own_option.id)).to be(false)
+      expect(CustomField::Hierarchy::Item.exists?(own_option.id)).to be(false)
     end
   end
 
@@ -405,10 +406,10 @@ RSpec.describe "Project settings for the values of a work package custom field",
     end
 
     it "adds a value to the project" do
-      post values_path, params: { label: "Own" }
+      post values_path, params: { label: "Own", parent_id: custom_field.hierarchy_root.id }
 
       expect(response).to redirect_to(values_path)
-      expect(custom_field.custom_options.find_by!(value: "Own").project).to eq(project)
+      expect(custom_field.top_level_items.find_by!(label: "Own").project).to eq(project)
     end
 
     it "does not enable or disable a global value" do
@@ -429,21 +430,21 @@ RSpec.describe "Project settings for the values of a work package custom field",
       post values_path, params: { label: "Own" }, as: :turbo_stream
 
       expect(response).to have_http_status(:unprocessable_content)
-      expect(custom_field.custom_options.where(project:)).to be_empty
+      expect(custom_field.top_level_items.where(project:)).to be_empty
     end
 
     it "does not rename a value the project added before" do
       patch value_path.call(own_option), params: { label: "Renamed" }, as: :turbo_stream
 
       expect(response).to have_http_status(:unprocessable_content)
-      expect(own_option.reload.value).to eq("Own")
+      expect(own_option.reload.label).to eq("Own")
     end
 
     it "deletes a value the project added before" do
       delete value_path.call(own_option)
 
       expect(response).to redirect_to(values_path)
-      expect(CustomOption.exists?(own_option.id)).to be(false)
+      expect(CustomField::Hierarchy::Item.exists?(own_option.id)).to be(false)
     end
 
     it "does not enable a global value in the project" do
@@ -485,7 +486,7 @@ RSpec.describe "Project settings for the values of a work package custom field",
       post values_path, params: { label: "Own" }
 
       expect(response).to have_http_status(:forbidden)
-      expect(custom_field.custom_options.where(project:)).to be_empty
+      expect(custom_field.top_level_items.where(project:)).to be_empty
     end
   end
 end
