@@ -49,7 +49,7 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
       end
 
       def required_by_message(*modules)
-        I18n.t("projects.settings.modules.required_by",
+        I18n.t("settings.projects.module_required_by",
                count: modules.size,
                modules: modules.map { I18n.t("project_module_#{it}") }.to_sentence)
       end

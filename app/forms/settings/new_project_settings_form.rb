@@ -79,7 +79,7 @@ module Settings
 
       return if required_by.empty?
 
-      I18n.t("projects.settings.modules.required_by",
+      I18n.t("settings.projects.module_required_by",
              count: required_by.size,
              modules: required_by.map { helpers.project_module_label(it) }.to_sentence)
     end

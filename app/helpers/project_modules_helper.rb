@@ -28,6 +28,8 @@
 #++
 
 module ProjectModulesHelper
+  include Redmine::I18n
+
   ##
   # Returns the localized name of a project module, humanized for modules a plugin
   # registered without a translation.
@@ -36,5 +38,11 @@ module ProjectModulesHelper
   # @return [String] the localized name.
   def project_module_label(name)
     l_or_humanize(name, prefix: "project_module_")
+  end
+
+  def project_module_upsell?(name)
+    feature = OpenProject::AccessControl.module_enterprise_feature?(name.to_sym)
+
+    feature.present? && !EnterpriseToken.allows_to?(feature)
   end
 end

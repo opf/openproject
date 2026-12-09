@@ -32,6 +32,7 @@ module Projects
     module Modules
       class RowComponent < ApplicationComponent
         include OpPrimer::ComponentHelpers
+        include ProjectModulesHelper
 
         def initialize(project:, name:, required_by:)
           super
@@ -43,9 +44,7 @@ module Projects
 
         private
 
-        def module_label
-          helpers.project_module_label(@name)
-        end
+        def module_label = project_module_label(@name)
 
         def toggle_path
           toggle_project_settings_modules_path(@project, name: @name)
@@ -56,16 +55,12 @@ module Projects
         def required? = @required_by.any? && toggle_checked?
 
         def required_by_text
-          I18n.t("projects.settings.modules.required_by",
-                 count: @required_by.size,
-                 modules: @required_by.map { helpers.project_module_label(it) }.to_sentence)
+          t(".required_by",
+            count: @required_by.size,
+            modules: @required_by.map { project_module_label(it) }.to_sentence)
         end
 
-        def enterprise_upsell?
-          feature = OpenProject::AccessControl.module_enterprise_feature?(@name.to_sym)
-
-          feature.present? && !EnterpriseToken.allows_to?(feature)
-        end
+        def enterprise_upsell? = project_module_upsell?(@name)
       end
     end
   end

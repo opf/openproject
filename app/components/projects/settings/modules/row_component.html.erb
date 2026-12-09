@@ -26,7 +26,7 @@
           render(
             Primer::OpenProject::InlineMessage.new(
               scheme: :unavailable,
-              data: { test_selector: "project-module-required-#{@name}" }
+              test_selector: "project-module-required-#{@name}"
             )
           ) { required_by_text }
         end
@@ -36,7 +36,7 @@
             src: toggle_path,
             aria: { label: module_label },
             csrf_token: form_authenticity_token,
-            data: { test_selector: "toggle-project-module-#{@name}" },
+            test_selector: "toggle-project-module-#{@name}",
             checked: toggle_checked?,
             turbo: true,
             size: :small,

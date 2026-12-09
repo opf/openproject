@@ -50,7 +50,7 @@ RSpec.describe "Backlogs project module dependencies", :js do
 
     modules_settings_page.expect_module_required(
       "board_view",
-      I18n.t("projects.settings.modules.required_by",
+      I18n.t("projects.settings.modules.row_component.required_by",
              count: 1,
              modules: I18n.t("project_module_backlogs"))
     )
@@ -76,7 +76,7 @@ RSpec.describe "Backlogs project module dependencies", :js do
 
       modules_settings_page.expect_module_required(
         "work_package_tracking",
-        I18n.t("projects.settings.modules.required_by",
+        I18n.t("projects.settings.modules.row_component.required_by",
                count: 2,
                modules: [I18n.t("project_module_backlogs"),
                          I18n.t("project_module_board_view")].to_sentence)
@@ -92,7 +92,7 @@ RSpec.describe "Backlogs project module dependencies", :js do
 
       modules_settings_page.expect_module_required(
         "board_view",
-        I18n.t("projects.settings.modules.required_by",
+        I18n.t("projects.settings.modules.row_component.required_by",
                count: 1,
                modules: I18n.t("project_module_backlogs"))
       )

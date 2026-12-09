@@ -69,7 +69,7 @@ RSpec.describe "Projects module administration", :js do
 
     modules_settings_page.expect_module_required(
       "work_package_tracking",
-      I18n.t("projects.settings.modules.required_by",
+      I18n.t("projects.settings.modules.row_component.required_by",
              count: 1,
              modules: I18n.t("project_module_calendar_view"))
     )
