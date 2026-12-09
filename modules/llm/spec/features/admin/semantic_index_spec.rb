@@ -79,6 +79,8 @@ RSpec.describe "Semantic index administration",
                                      admin_context_window: 2048)
     create(:llm_capability_verdict, inference_provider: other_provider, model_id: "nomic-embed",
                                     capability: "embeddings", state: "supported", source: "probe")
+    create(:llm_capability_verdict, inference_provider: other_provider, model_id: "nomic-embed",
+                                    capability: "custom_dimensions", state: "supported", source: "probe")
 
     visit llm_feature_bindings_path
     find_test_selector("llm-semantic-index--new-button").click

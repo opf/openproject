@@ -67,7 +67,7 @@ module Llm
       def embed
         session.embed(texts,
                       model: semantic_index.llm_model.external_id,
-                      dimensions: semantic_index.embedding_vector_dimensions).vectors
+                      dimensions: semantic_index.requested_dimensions).vectors
       end
 
       def texts

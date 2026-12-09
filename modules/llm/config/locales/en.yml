@@ -28,6 +28,7 @@ en:
         semantic_index: "Semantic Index"
       llm_model:
         admin_context_window: "Context window"
+        capability_custom_dimensions: "Custom dimensions"
         capability_function_calling: "Tool calling"
         capability_reasoning: "Reasoning"
         capability_structured_output: "Structured output"
@@ -100,6 +101,9 @@ en:
               limit_reached: "At most %{count} semantic indexes can exist. Delete one to create another."
               locked_while_indexing: "cannot be changed while it is being indexed."
             llm_model_id:
+              custom_dimensions_unknown: "could not be checked for custom dimensions support. Set it in the model's settings."
+              dimensions_too_large: "has fixed vectors of %{size} dimensions, more than the %{maximum} that can be stored."
+              dimensions_unknown: "has fixed dimensions that are unknown. Set them in the model's settings."
               locked_while_indexing: "cannot be changed while the semantic index is being indexed."
               not_offered: "is not an embedding model offered by any inference provider."
     models:
@@ -186,10 +190,14 @@ en:
         automatic_updates_caption: "When enabled the index will automatically update in the background without requiring user action."
         batch_size_caption: "Number of work packages sent to the embedding API per request."
         context_token_length_caption: "Maximum number of tokens embedded per work package."
+        dimensions_custom_caption: "This model supports custom dimensions."
+        dimensions_fixed_caption: "Fixed by the model, which does not support custom dimensions."
+        dimensions_unknown_caption: "Custom dimensions support could not be checked. Set it in the model's settings."
         embedding_vector_dimensions_caption: "Must match the selected model."
         fixed_parameters: "Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters."
         locked_while_indexing: "Model, context length and dimensions can't be changed while the semantic index is being indexed."
         model_caption: "Only models known to create embeddings are offered."
+        option_too_large: "%{model} (vectors too large)"
         option_unqualified: "%{model} (no longer eligible)"
       indexing:
         failed_work_packages:
@@ -284,6 +292,7 @@ en:
         context_window: "Context window"
         context_window_caption: "How many tokens this model accepts. Leave blank if you do not know."
         context_window_known: "Leave blank to use %{value}, %{source}."
+        custom_dimensions_caption: "Whether features can request vectors with custom dimensions."
         dimensions_caption: "How many numbers each vector has. Leave blank if you do not know."
         dimensions_known: "Leave blank to use %{value}, measured when the model's capabilities were checked."
         display_name_caption: "An optional friendly name shown instead of the model id."
@@ -344,6 +353,8 @@ en:
       vertexai: "Google Vertex AI"
       xai: "xAI"
     capabilities:
+      custom_dimensions:
+        label: "Custom dimensions"
       embeddings:
         label: "Embeddings"
       function_calling:

@@ -129,6 +129,14 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
         expect(session_double).to have_received(:embed).with("some query", model: "bge-m3", dimensions: 3)
       end
 
+      it "leaves the dimensions out for an index that does not send them" do
+        SemanticIndex.active.update_columns(send_dimensions: false)
+
+        described_class.query_vector("some query")
+
+        expect(session_double).to have_received(:embed).with("some query", model: "bge-m3", dimensions: nil)
+      end
+
       it "embeds the same query only once per request" do
         2.times { described_class.query_vector("some query") }
 

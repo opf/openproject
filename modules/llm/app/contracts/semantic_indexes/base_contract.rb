@@ -38,10 +38,31 @@ module SemanticIndexes
     attribute :automatic_updates
     attribute :embedding_vector_dimensions, writable: -> { model.new_record? }
     attribute :context_token_length, writable: -> { model.new_record? }
+    attribute :send_dimensions, writable: -> { model.new_record? }
 
     validate :model_offered, if: -> { model.llm_model_id.present? && model.llm_model_id_changed? }
+    validate :custom_dimensions_support_known, if: -> { model.llm_model.present? && model.new_record? }
 
     private
+
+    def custom_dimensions_support_known
+      case model.llm_model.custom_dimensions_state
+      when nil
+        errors.add(:llm_model_id, :custom_dimensions_unknown)
+      when "unsupported"
+        own_dimensions_storable
+      end
+    end
+
+    def own_dimensions_storable
+      size = model.llm_model.dimensions
+
+      if size.nil?
+        errors.add(:llm_model_id, :dimensions_unknown)
+      elsif size > WorkPackageEmbedding::DIMENSIONS
+        errors.add(:llm_model_id, :dimensions_too_large, size:, maximum: WorkPackageEmbedding::DIMENSIONS)
+      end
+    end
 
     def model_offered
       return if model.llm_model&.offers_embeddings?
