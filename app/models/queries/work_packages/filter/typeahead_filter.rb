@@ -34,7 +34,10 @@ class Queries::WorkPackages::Filter::TypeaheadFilter <
   end
 
   def joins
-    %i[type status]
+    [:type, :status, <<~SQL.squish]
+      INNER JOIN #{Project.table_name} typeahead_projects
+      ON typeahead_projects.id = #{WorkPackage.table_name}.project_id
+    SQL
   end
 
   def where
@@ -67,7 +70,7 @@ class Queries::WorkPackages::Filter::TypeaheadFilter <
   end
 
   def project_name_condition(string)
-    Queries::Operators::Contains.sql_for_field([string], Project.table_name, "name")
+    Queries::Operators::Contains.sql_for_field([string], "typeahead_projects", "name")
   end
 
   def type_name_condition(string)
