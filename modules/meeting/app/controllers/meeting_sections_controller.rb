@@ -109,8 +109,7 @@ class MeetingSectionsController < ApplicationController
       update_header_component_via_turbo_stream
       update_sidebar_details_component_via_turbo_stream
       update_new_button_via_turbo_stream(disabled: false)
-      dispatch_event_via_turbo_stream(Meetings::ShowComponent::SECTION_RENAMED_EVENT,
-                                      detail: { id: @meeting_section.id.to_s, title: @meeting_section.display_title })
+      announce_section_rename_via_turbo_stream
     else
       # show errors
       update_section_header_via_turbo_stream(state: :edit)
