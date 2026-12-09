@@ -49,10 +49,10 @@ module Projects
       ServiceResult.new(success: errors.empty?, result: model, errors:)
     end
 
-    # Modules that are no longer available are kept as they are, but their dependencies are not
-    # reinstated, so that a dependency can still be disabled.
+    # Modules that are no longer available are kept as they are unless they are the ones being
+    # disabled, but their dependencies are not reinstated, so that a dependency can still be disabled.
     def before_perform(_service_result)
-      unavailable = model.enabled_module_names - available_module_names
+      unavailable = model.enabled_module_names - available_module_names - (enabling? ? [] : [module_name])
       selected = OpenProject::AccessControl.available_modules_with_dependencies(toggled_available_module_names)
 
       model.enabled_module_names = unavailable + selected

@@ -43,11 +43,26 @@ module Projects
         private
 
         def module_names
-          OpenProject::AccessControl.available_project_modules(sorted: true).map(&:to_s)
+          (available_module_names + disable_only_module_names).sort_by { I18n.t(:"project_module_#{it}") }
         end
 
         def required_by
-          @required_by ||= OpenProject::AccessControl.modules_required_by(@project.enabled_module_names & module_names)
+          @required_by ||= OpenProject::AccessControl.modules_required_by(@project.enabled_module_names & available_module_names)
+        end
+
+        def unavailable_dependencies(name)
+          return [] unless disable_only_module_names.include?(name)
+
+          OpenProject::AccessControl.unavailable_dependencies(name)
+        end
+
+        def available_module_names
+          @available_module_names ||= OpenProject::AccessControl.available_project_modules.map(&:to_s)
+        end
+
+        def disable_only_module_names
+          @disable_only_module_names ||=
+            OpenProject::AccessControl.project_modules_lacking_dependencies.map(&:to_s) & @project.enabled_module_names
         end
       end
     end

@@ -79,9 +79,15 @@ RSpec.describe Projects::EnabledModulesService, type: :model do
       allow(OpenProject::AccessControl).to receive(:disabled_project_modules).and_return(%i[backlogs])
     end
 
-    it "disables a dependency of that module" do
+    it "disables a dependency of that module and keeps the module" do
       expect(toggle("board_view", enabled: false)).to be_success
       expect(enabled_module_names).not_to include("board_view")
+      expect(enabled_module_names).to include("backlogs")
+    end
+
+    it "disables that module when asked to" do
+      expect(toggle("backlogs", enabled: false)).to be_success
+      expect(enabled_module_names).not_to include("backlogs")
     end
 
     it "keeps that module" do

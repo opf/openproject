@@ -34,9 +34,10 @@ RSpec.describe Projects::Settings::Modules::RowComponent, type: :component do
   let(:enabled_module_names) { %w[work_package_tracking] }
   let(:name) { "activity" }
   let(:required_by) { [] }
+  let(:unavailable_dependencies) { [] }
 
   subject(:rendered_component) do
-    render_inline(described_class.new(project:, name:, required_by:))
+    render_inline(described_class.new(project:, name:, required_by:, unavailable_dependencies:))
   end
 
   it "renders a switch named after the module" do
@@ -63,6 +64,18 @@ RSpec.describe Projects::Settings::Modules::RowComponent, type: :component do
         expect(rendered_component).to have_button accessible_name: "Boards", aria: { pressed: false }
         expect(rendered_component).to have_no_text "It cannot be disabled"
       end
+    end
+  end
+
+  context "when a module the enabled module requires is not available" do
+    let(:name) { "backlogs" }
+    let(:enabled_module_names) { %w[work_package_tracking board_view backlogs] }
+    let(:unavailable_dependencies) { %w[board_view] }
+
+    it "explains why the module no longer works, next to a switch to disable it" do
+      expect(rendered_component).to have_button accessible_name: "Backlogs", aria: { pressed: true }
+      expect(rendered_component).to have_text "The module no longer works because Boards is not available. " \
+                                              "It can only be disabled."
     end
   end
 end

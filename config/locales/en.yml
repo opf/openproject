@@ -6428,6 +6428,9 @@ en:
           required_by:
             one: "The module is active. It cannot be disabled because %{modules} requires it."
             other: "The module is active. It cannot be disabled because %{modules} require it."
+          unavailable_dependencies:
+            one: "The module no longer works because %{modules} is not available. It can only be disabled."
+            other: "The module no longer works because %{modules} are not available. It can only be disabled."
         show:
           description: "Enabling a module allows using its functionality in this project."
           heading: "Active modules"

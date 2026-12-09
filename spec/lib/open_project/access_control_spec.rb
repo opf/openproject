@@ -336,6 +336,27 @@ RSpec.describe OpenProject::AccessControl do
     end
   end
 
+  describe ".project_modules_lacking_dependencies and .unavailable_dependencies" do
+    include_context "with blank access control state"
+
+    before do
+      described_class.map do |map|
+        map.project_module :standalone_module
+        map.project_module :hidden_module, if: ->(*) { false }
+        map.project_module :middle_module, dependencies: :hidden_module
+        map.project_module :top_module, dependencies: :middle_module
+      end
+    end
+
+    it "lists the modules that are only unavailable because of a dependency" do
+      expect(described_class.project_modules_lacking_dependencies).to contain_exactly(:middle_module, :top_module)
+    end
+
+    it "names the dependencies that are not available" do
+      expect(described_class.unavailable_dependencies("top_module")).to contain_exactly("middle_module", "hidden_module")
+    end
+  end
+
   describe ".modules_required_by" do
     include_context "with blank access control state"
 

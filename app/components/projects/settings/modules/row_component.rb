@@ -34,12 +34,13 @@ module Projects
         include OpPrimer::ComponentHelpers
         include ProjectModulesHelper
 
-        def initialize(project:, name:, required_by:)
+        def initialize(project:, name:, required_by:, unavailable_dependencies: [])
           super
 
           @project = project
           @name = name.to_s
           @required_by = required_by
+          @unavailable_dependencies = unavailable_dependencies
         end
 
         private
@@ -61,6 +62,14 @@ module Projects
         end
 
         def enterprise_upsell? = project_module_upsell?(@name)
+
+        def unavailable_dependencies? = @unavailable_dependencies.any?
+
+        def unavailable_dependencies_text
+          t(".unavailable_dependencies",
+            count: @unavailable_dependencies.size,
+            modules: @unavailable_dependencies.map { project_module_label(it) }.to_sentence)
+        end
       end
     end
   end

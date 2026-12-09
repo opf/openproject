@@ -145,6 +145,15 @@ module OpenProject
         modules
       end
 
+      # Modules that would be available if not for a dependency that is not.
+      def project_modules_lacking_dependencies
+        project_modules - disabled_project_modules - disabled_module_names - available_project_modules
+      end
+
+      def unavailable_dependencies(name)
+        modules_with_dependencies_appended([name]) - [name.to_s] - available_project_modules.map(&:to_s)
+      end
+
       def default_project_modules
         enabled_by_default = @modules.filter_map do |entry|
           condition = entry[:enabled_by_default]

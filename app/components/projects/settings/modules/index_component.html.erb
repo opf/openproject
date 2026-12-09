@@ -11,7 +11,8 @@
             Projects::Settings::Modules::RowComponent.new(
               project: @project,
               name:,
-              required_by: required_by.fetch(name, [])
+              required_by: required_by.fetch(name, []),
+              unavailable_dependencies: unavailable_dependencies(name)
             )
           )
         end

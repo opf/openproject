@@ -43,5 +43,24 @@ RSpec.describe Projects::Settings::Modules::IndexComponent, type: :component do
       expect(rendered_component).to have_button accessible_name: "Boards", aria: { pressed: true }
       expect(rendered_component).to have_no_text "Backlogs requires it"
     end
+
+    it "does not list that module" do
+      expect(rendered_component).to have_no_button accessible_name: "Backlogs"
+    end
+  end
+
+  context "when a module the enabled Backlogs requires is disabled by configuration" do
+    before do
+      allow(OpenProject::AccessControl).to receive(:disabled_project_modules).and_return(%i[board_view])
+    end
+
+    it "lists Backlogs, so that it can be disabled" do
+      expect(rendered_component).to have_button accessible_name: "Backlogs", aria: { pressed: true }
+      expect(rendered_component).to have_text "The module no longer works because Boards is not available."
+    end
+
+    it "does not lock the modules Backlogs requires" do
+      expect(rendered_component).to have_no_text "Backlogs requires it"
+    end
   end
 end
