@@ -41,7 +41,7 @@ describe('GlobalSearchWorkPackagesComponent as a custom element', () => {
   let filters:{ semanticSearchAvailable:boolean; semanticSearchEnabled:boolean };
   let currentProject:{ id:string|null };
 
-  beforeEach(() => {
+  beforeEach(async () => {
     currentProject = { id: null };
     filters = { semanticSearchAvailable: false, semanticSearchEnabled: false };
     TestBed.configureTestingModule({
@@ -54,8 +54,9 @@ describe('GlobalSearchWorkPackagesComponent as a custom element', () => {
       ],
     });
     TestBed.overrideComponent(GlobalSearchWorkPackagesComponent, {
-      set: { template: '', hostDirectives: [] },
+      set: { imports: [], template: '', hostDirectives: [] },
     });
+    await TestBed.compileComponents();
   });
 
   const instanceOf = (element:HTMLElement) => (

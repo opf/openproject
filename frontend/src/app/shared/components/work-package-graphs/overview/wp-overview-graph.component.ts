@@ -29,10 +29,10 @@ import {
   ChangeDetectorRef, Component, DestroyRef, InputSignal, ViewChild, effect, inject, input, model, untracked,
 } from '@angular/core';
 import { booleanAttributeOr, jsonAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
-import {
-  WorkPackageEmbeddedGraphComponent,
+import type {
   WorkPackageEmbeddedGraphDataset,
 } from 'core-app/shared/components/work-package-graphs/embedded/wp-embedded-graph.component';
+import type { DeferredWpEmbeddedGraphComponent } from 'core-app/shared/components/deferred-elements/deferred-elements';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { ChartOptions } from 'chart.js';
 import {
@@ -65,9 +65,9 @@ export class WorkPackageOverviewGraphComponent {
 
   readonly globalScope = input(false, { transform: booleanAttributeOr(false) });
 
-  @ViewChild('wpEmbeddedGraphMulti') private embeddedGraphMulti:WorkPackageEmbeddedGraphComponent;
+  @ViewChild('wpEmbeddedGraphMulti') private embeddedGraphMulti:DeferredWpEmbeddedGraphComponent;
 
-  @ViewChild('wpEmbeddedGraphSingle') private embeddedGraphSingle:WorkPackageEmbeddedGraphComponent;
+  @ViewChild('wpEmbeddedGraphSingle') private embeddedGraphSingle:DeferredWpEmbeddedGraphComponent;
 
   readonly groupBy = model('status');
 

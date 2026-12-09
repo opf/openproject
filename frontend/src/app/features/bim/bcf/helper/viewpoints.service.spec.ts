@@ -38,7 +38,7 @@ import { ViewpointsService } from './viewpoints.service';
 describe('ViewpointsService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [OpenprojectHalModule],
+      imports: [OpenprojectHalModule.forRoot()],
       providers: [
         ViewpointsService,
         provideHttpClient(),

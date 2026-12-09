@@ -28,15 +28,14 @@
 import { ApplicationRef, Injectable, Injector, inject } from '@angular/core';
 import { ComponentPortal, ComponentType, DomPortalOutlet } from '@angular/cdk/portal';
 import { FocusHelperService } from 'core-app/shared/directives/focus/focus-helper';
-import {
-  ExternalQueryConfigurationComponent,
+import type {
   QueryConfigurationLocals,
 } from 'core-app/features/work-packages/components/wp-table/external-configuration/external-query-configuration.component';
 import { OpQueryConfigurationLocalsToken } from 'core-app/features/work-packages/components/wp-table/external-configuration/external-query-configuration.constants';
 
 export type Class = ComponentType<unknown>;
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ExternalQueryConfigurationService {
   readonly FocusHelper = inject(FocusHelperService);
   private appRef = inject(ApplicationRef);
@@ -70,12 +69,15 @@ export class ExternalQueryConfigurationService {
   /**
    * Open a Modal reference and append it to the portal
    */
-  public show(data:Partial<QueryConfigurationLocals>) {
+  public async show(data:Partial<QueryConfigurationLocals>, signal?:AbortSignal):Promise<void> {
+    const component = await this.externalQueryConfigurationComponent();
+    if (signal?.aborted) return;
+
     this.detach();
 
     // Create a portal for the given component class and render it
     const portal = new ComponentPortal(
-      this.externalQueryConfigurationComponent(),
+      component,
       null,
       this.injectorFor(data),
     );
@@ -113,7 +115,8 @@ export class ExternalQueryConfigurationService {
     });
   }
 
-  externalQueryConfigurationComponent():Class {
+  async externalQueryConfigurationComponent():Promise<Class> {
+    const { ExternalQueryConfigurationComponent } = await import('core-app/features/work-packages/components/wp-table/external-configuration/external-query-configuration.component');
     return ExternalQueryConfigurationComponent;
   }
 }

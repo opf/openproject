@@ -32,9 +32,9 @@ import { defineTestCustomElement } from 'core-app/shared/helpers/angular/custom-
 describe('WorkPackageSplitViewEntryComponent as a custom element', () => {
   beforeEach(async () => {
     TestBed.overrideComponent(WorkPackageSplitViewEntryComponent, {
-      set: { template: '<span class="out">{{ workPackageId() }}|{{ activeTab() }}|{{ resizerClass() }}</span>' },
+      set: { imports: [], template: '<span class="out">{{ workPackageId() }}|{{ activeTab() }}|{{ resizerClass() }}</span>' },
     });
-    await TestBed.configureTestingModule({ declarations: [WorkPackageSplitViewEntryComponent] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [WorkPackageSplitViewEntryComponent] }).compileComponents();
   });
 
   it('reads the inputs from the attributes', async () => {

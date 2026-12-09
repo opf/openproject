@@ -25,11 +25,15 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { AfterViewInit, Component, OnDestroy, input } from '@angular/core';
+import { Component, OnDestroy, input } from '@angular/core';
 import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
 import { optionalStringAttribute, stringAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
+import {
+  WorkPackageSplitCreateContentComponent,
+} from 'core-app/features/work-packages/routing/deferred-wp-content';
+import { DeferredPageErrorComponent, DeferredPageLoadingComponent } from 'core-app/shared/components/deferred-elements/deferred-page-states';
 
 const splitCreateBodyClass = 'router--work-packages-partitioned-split-view-new';
 
@@ -45,15 +49,14 @@ let splitCreateInstanceCount = 0;
  */
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
-  standalone: false,
+  imports: [DeferredPageLoadingComponent, DeferredPageErrorComponent, WorkPackageSplitCreateContentComponent],
   template: `
-    <wp-new-split-view
-      [stateParams]="{ projectPath: projectIdentifier(), type: type(), parent_id: parentId() }"
-      [resizerClass]="resizerClass()"
-    />
+    @defer (on immediate) {
+      <op-wp-split-create-content [projectIdentifier]="projectIdentifier()" [type]="type()" [parentId]="parentId()" [resizerClass]="resizerClass()" />
+    } @loading (after 300ms) { <op-deferred-page-loading /> } @error { <op-deferred-page-error /> }
   `,
 })
-export class WorkPackageSplitCreateEntryComponent implements AfterViewInit, OnDestroy {
+export class WorkPackageSplitCreateEntryComponent implements OnDestroy {
   readonly projectIdentifier = input(undefined, { transform: optionalStringAttribute() });
   readonly type = input(undefined, { transform: optionalStringAttribute() });
   readonly parentId = input(undefined, { transform: optionalStringAttribute() });
@@ -62,13 +65,6 @@ export class WorkPackageSplitCreateEntryComponent implements AfterViewInit, OnDe
   constructor() {
     splitCreateInstanceCount += 1;
     document.body.classList.add(splitCreateBodyClass);
-  }
-
-  ngAfterViewInit():void {
-    // wp-new-split-view sets pageState = 'edited' unconditionally on mount,
-    // which would block Turbo navigation in the split panel context.
-    // Reset it here after all children have initialized.
-    window.OpenProject.pageState = 'pristine';
   }
 
   ngOnDestroy():void {

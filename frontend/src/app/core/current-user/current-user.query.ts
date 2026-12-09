@@ -29,7 +29,7 @@ import { Injectable, inject } from '@angular/core';
 import { Query } from '@datorama/akita';
 import { CurrentUserState, CurrentUserStore } from './current-user.store';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class CurrentUserQuery extends Query<CurrentUserState> {
   protected store:CurrentUserStore;
 

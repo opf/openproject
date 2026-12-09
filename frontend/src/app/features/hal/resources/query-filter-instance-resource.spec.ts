@@ -44,7 +44,7 @@ describe('queryFilterValueId', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OpenprojectHalModule],
+      imports: [OpenprojectHalModule.forRoot()],
       providers: [
         HalResourceService,
         States,

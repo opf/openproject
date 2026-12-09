@@ -26,24 +26,29 @@
 //++
 
 import { Component, computed, input } from '@angular/core';
-import { WorkPackageTableConfigurationObject } from 'core-app/features/work-packages/components/wp-table/wp-table-configuration';
-import { QueryRequestParams } from 'core-app/features/work-packages/components/wp-query/url-params-helper';
+import type { WorkPackageTableConfigurationObject } from 'core-app/features/work-packages/components/wp-table/wp-table-configuration';
+import type { QueryRequestParams } from 'core-app/features/work-packages/components/wp-query/url-params-helper';
 import { booleanAttributeOr, jsonAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
 import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
+import {
+  WorkPackageEmbeddedTableContentComponent,
+} from 'core-app/features/work-packages/routing/deferred-wp-content';
 
 export const wpTableEntrySelector = 'wp-embedded-table-entry';
 
 @Component({
   selector: wpTableEntrySelector,
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
+  imports: [WorkPackageEmbeddedTableContentComponent],
   template: `
-      <wp-embedded-table [queryProps]="tableQueryProps()"
-                         [initialLoadingIndicator]="initialLoadingIndicator()"
-                         [configuration]="configuration()" />
+    @defer (on idle) {
+      <op-wp-embedded-table-content [queryProps]="tableQueryProps()" [initialLoadingIndicator]="initialLoadingIndicator()" [configuration]="configuration()" />
+    } @placeholder {
+      <div class="op-deferred-element--placeholder"></div>
+    }
   `,
-  standalone: false,
 })
 export class WorkPackageEmbeddedTableEntryComponent {
   readonly queryProps = input<Partial<QueryRequestParams>>({}, { transform: jsonAttribute<Partial<QueryRequestParams>>({}) });

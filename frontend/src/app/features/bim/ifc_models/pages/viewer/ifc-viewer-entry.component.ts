@@ -25,10 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  WorkPackageIsolatedQuerySpaceDirective,
-} from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
+import { Component } from '@angular/core';
 
 /**
  * An entry component to be rendered by Rails for the BIM/BCF list (left pane: IFC
@@ -37,14 +34,12 @@ import {
  */
 @Component({
   selector: 'op-ifc-viewer-entry',
-  hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
   standalone: false,
   template: `
     <op-ifc-viewer-page>
       <op-bcf-content-left />
     </op-ifc-viewer-page>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IfcViewerEntryComponent {
   constructor() {

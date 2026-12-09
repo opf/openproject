@@ -30,6 +30,10 @@ import {
   WorkPackageIsolatedQuerySpaceDirective,
 } from 'core-app/features/work-packages/directives/query-space/wp-isolated-query-space.directive';
 import { stringAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
+import {
+  WorkPackageSplitViewContentComponent,
+} from 'core-app/features/work-packages/routing/deferred-wp-content';
+import { DeferredPageErrorComponent, DeferredPageLoadingComponent } from 'core-app/shared/components/deferred-elements/deferred-page-states';
 
 const splitViewBodyClass = 'router--work-packages-partitioned-split-view-details';
 
@@ -45,14 +49,12 @@ let splitViewInstanceCount = 0;
  */
 @Component({
   hostDirectives: [WorkPackageIsolatedQuerySpaceDirective],
+  imports: [DeferredPageLoadingComponent, DeferredPageErrorComponent, WorkPackageSplitViewContentComponent],
   template: `
-    <op-wp-split-view [workPackageId]="workPackageId()"
-      [activeTab]="activeTab()"
-      [showTabs]="false"
-      [resizerClass]="resizerClass()"
-     />
+    @defer (on immediate) {
+      <op-wp-split-view-content [workPackageId]="workPackageId()" [activeTab]="activeTab()" [resizerClass]="resizerClass()" />
+    } @loading (after 300ms) { <op-deferred-page-loading /> } @error { <op-deferred-page-error /> }
   `,
-  standalone: false,
 })
 export class WorkPackageSplitViewEntryComponent implements OnDestroy {
   readonly workPackageId = input('', { transform: stringAttribute('') });

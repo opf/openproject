@@ -40,7 +40,7 @@ import { CallableHalLink } from 'core-app/features/hal/hal-link/hal-link';
 
 export const fallbackSchemaId = '__fallback';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class SchemaCacheService extends StateCacheService<SchemaResource> {
   readonly states:States;
   readonly halResourceService = inject(HalResourceService);

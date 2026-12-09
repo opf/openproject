@@ -34,9 +34,6 @@ import {
   WorkPackageEmbeddedTableComponent,
 } from 'core-app/features/work-packages/components/wp-table/embedded/wp-embedded-table.component';
 import {
-  WorkPackageEmbeddedTableEntryComponent,
-} from 'core-app/features/work-packages/components/wp-table/embedded/wp-embedded-table-entry.component';
-import {
   WorkPackageTablePaginationComponent,
 } from 'core-app/features/work-packages/components/wp-table/table-pagination/wp-table-pagination.component';
 import {
@@ -160,9 +157,6 @@ import {
 import {
   WorkPackageNewFullViewComponent,
 } from 'core-app/features/work-packages/components/wp-new/wp-new-full-view.component';
-import {
-  EmbeddedTablesMacroComponent,
-} from 'core-app/features/work-packages/components/wp-table/embedded/embedded-tables-macro.component';
 import { OpenprojectEditorModule } from 'core-app/shared/components/editor/openproject-editor.module';
 import {
   WorkPackageTableSumsRowController,
@@ -171,24 +165,8 @@ import {
   ExternalQueryConfigurationComponent,
 } from 'core-app/features/work-packages/components/wp-table/external-configuration/external-query-configuration.component';
 import {
-  ExternalQueryConfigurationService,
-} from 'core-app/features/work-packages/components/wp-table/external-configuration/external-query-configuration.service';
-import {
   ExternalRelationQueryConfigurationComponent,
 } from 'core-app/features/work-packages/components/wp-table/external-configuration/external-relation-query-configuration.component';
-import {
-  ExternalRelationQueryConfigurationService,
-} from 'core-app/features/work-packages/components/wp-table/external-configuration/external-relation-query-configuration.service';
-import {
-  WorkPackagesListInvalidQueryService,
-} from 'core-app/features/work-packages/components/wp-list/wp-list-invalid-query.service';
-import { SchemaCacheService } from 'core-app/core/schemas/schema-cache.service';
-import {
-  WorkPackageWatchersService,
-} from 'core-app/features/work-packages/components/wp-single-view-tabs/watchers-tab/wp-watchers.service';
-import {
-  WorkPackagesActivityService,
-} from 'core-app/features/work-packages/components/wp-single-view-tabs/activity-panel/wp-activity.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import {
   WorkPackageChildrenQueryComponent,
@@ -205,13 +183,9 @@ import {
 import {
   WorkPackagesFullViewComponent,
 } from 'core-app/features/work-packages/routing/wp-full-view/wp-full-view.component';
-import { QueryFiltersService } from 'core-app/features/work-packages/components/wp-query/query-filters.service';
 import {
   WorkPackageCardViewComponent,
 } from 'core-app/features/work-packages/components/wp-card-view/wp-card-view.component';
-import {
-  WorkPackageRelationsService,
-} from 'core-app/features/work-packages/components/wp-relations/wp-relations.service';
 import { OpenprojectBcfModule } from 'core-app/features/bim/bcf/openproject-bcf.module';
 import {
   WorkPackageRelationsAutocompleteComponent,
@@ -222,15 +196,9 @@ import {
 import {
   WorkPackagesTableConfigMenuComponent,
 } from 'core-app/features/work-packages/components/wp-table/config-menu/config-menu.component';
-import { HalEventsService } from 'core-app/features/hal/services/hal-events.service';
-import {
-  WorkPackageNotificationService,
-} from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
 import {
   WorkPackageEditActionsBarComponent,
 } from 'core-app/features/work-packages/components/edit-actions-bar/wp-edit-actions-bar.component';
-import { HalResource } from 'core-app/features/hal/resources/hal-resource';
-import { WorkPackageChangeset } from 'core-app/features/work-packages/components/wp-edit/work-package-changeset';
 import {
   WorkPackageSingleCardComponent,
 } from 'core-app/features/work-packages/components/wp-card-view/wp-single-card/wp-single-card.component';
@@ -243,9 +211,6 @@ import {
 import {
   WorkPackageViewPageComponent,
 } from 'core-app/features/work-packages/routing/wp-view-page/wp-view-page.component';
-import {
-  WorkPackageViewPageEntryComponent,
-} from 'core-app/features/work-packages/routing/wp-view-page/wp-view-page-entry.component';
 import {
   WorkPackageSettingsButtonComponent,
 } from 'core-app/features/work-packages/components/wp-buttons/wp-settings-button/wp-settings-button.component';
@@ -305,7 +270,6 @@ import {
   WorkPackageCopyFullViewComponent,
 } from 'core-app/features/work-packages/components/wp-copy/wp-copy-full-view.component';
 import { OpenprojectTabsModule } from 'core-app/shared/components/tabs/openproject-tabs.module';
-import { TimeEntryChangeset } from 'core-app/features/work-packages/helpers/time-entries/time-entry-changeset';
 
 import { OpAttachmentsComponent } from 'core-app/shared/components/attachments/attachments.component';
 import {
@@ -356,13 +320,8 @@ import {
 import {
   WorkPackageFilesTabComponent,
 } from 'core-app/features/work-packages/components/wp-single-view-tabs/files-tab/op-files-tab.component';
-import { WorkPackagesQueryViewService } from 'core-app/features/work-packages/components/wp-list/wp-query-view.service';
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 import { OpenprojectStoragesModule } from 'core-app/shared/components/storages/openproject-storages.module';
-import { FileLinksResourceService } from 'core-app/core/state/file-links/file-links.service';
-import { StoragesResourceService } from 'core-app/core/state/storages/storages.service';
-import { StorageFilesResourceService } from 'core-app/core/state/storage-files/storage-files.service';
-import { ProjectStoragesResourceService } from 'core-app/core/state/project-storages/project-storages.service';
 import {
   OpBaselineModalComponent,
 } from 'core-app/features/work-packages/components/wp-baseline/baseline-modal/baseline-modal.component';
@@ -380,7 +339,6 @@ import {
   WorkPackageTimerButtonComponent,
 } from 'core-app/features/work-packages/components/wp-timer-button/wp-timer-button.component';
 import { OpenprojectTimeEntriesModule } from 'core-app/shared/components/time_entries/openproject-time-entries.module';
-import { RecentItemsService } from 'core-app/core/recent-items.service';
 import {
   WorkPackageReminderButtonComponent,
 } from 'core-app/features/work-packages/components/wp-buttons/wp-reminder-button/wp-reminder-button.component';
@@ -393,24 +351,17 @@ import {
 import {
   WorkPackageShareModalComponent,
 } from 'core-app/features/work-packages/components/wp-share-modal/wp-share.modal';
-import {
-  WorkPackageSplitViewEntryComponent,
-} from 'core-app/features/work-packages/routing/wp-split-view/wp-split-view-entry.component';
 import { OpWpDatePickerModalComponent } from 'core-app/shared/components/datepicker/wp-date-picker-modal/wp-date-picker.modal';
 import { OpenprojectEnterpriseModule } from 'core-app/features/enterprise/openproject-enterprise.module';
 import {
   WorkPackageReminderContextMenuDirective,
 } from 'core-app/features/work-packages/components/wp-buttons/wp-reminder-button/wp-reminder-context-menu.directive';
-import { WorkPackageFullCopyEntryComponent } from 'core-app/features/work-packages/routing/wp-full-copy/wp-full-copy-entry.component';
-import { WorkPackageFullCreateEntryComponent } from 'core-app/features/work-packages/routing/wp-full-create/wp-full-create-entry.component';
-import { WorkPackageFullViewEntryComponent } from 'core-app/features/work-packages/routing/wp-full-view/wp-full-view-entry.component';
-import {
-  WorkPackageSplitCreateEntryComponent,
-} from 'core-app/features/work-packages/routing/wp-split-create/wp-split-create-entry.component';
 import { WorkPackageProjectAttributesTabComponent } from 'core-app/features/work-packages/components/wp-single-view-tabs/project-attributes-tab/op-project-attributes-tab.component';
 
 import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
 import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.component';
+
+import { SortHeaderDirective } from 'core-app/features/work-packages/components/wp-table/sort-header/sort-header.directive';
 
 @NgModule({
   imports: [
@@ -455,47 +406,11 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
     DynamicIconDirective,
     PrimerButtonComponent,
   ],
-  providers: [
-    // Notification service
-    WorkPackageNotificationService,
-
-    // External query configuration
-    ExternalQueryConfigurationService,
-    ExternalRelationQueryConfigurationService,
-
-    // Global work package states / services
-    SchemaCacheService,
-
-    // Global query/table state services
-    // For any service that depends on the isolated query space,
-    // they should be provided in wp-isolated-query-space.directive instead
-    QueryFiltersService,
-    WorkPackagesListInvalidQueryService,
-
-    // Provide a separate service for creation events of WP Inline create
-    // This can be hierarchically injected to provide isolated events on an embedded table
-    WorkPackageRelationsService,
-
-    WorkPackagesActivityService,
-    WorkPackageRelationsService,
-    WorkPackageWatchersService,
-
-    WorkPackagesQueryViewService,
-
-    HalEventsService,
-    FileLinksResourceService,
-    StorageFilesResourceService,
-
-    StoragesResourceService,
-    ProjectStoragesResourceService,
-
-    RecentItemsService,
-  ],
   declarations: [
+    SortHeaderDirective,
     // Routing
     PartitionedQuerySpacePageComponent,
     WorkPackageViewPageComponent,
-    WorkPackageViewPageEntryComponent,
 
     // WP list side
     WorkPackageListViewComponent,
@@ -512,7 +427,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
 
     // Embedded table
     WorkPackageEmbeddedTableComponent,
-    WorkPackageEmbeddedTableEntryComponent,
 
     // External query configuration
     ExternalQueryConfigurationComponent,
@@ -600,8 +514,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
     // Split view
     WorkPackageDetailsViewButtonComponent,
     WorkPackageSplitViewComponent,
-    WorkPackageSplitViewEntryComponent,
-    WorkPackageSplitCreateEntryComponent,
     WorkPackageBreadcrumbComponent,
     WorkPackageSplitViewToolbarComponent,
     WorkPackageWatcherButtonComponent,
@@ -611,9 +523,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
 
     // Full view
     WorkPackagesFullViewComponent,
-    WorkPackageFullViewEntryComponent,
-    WorkPackageFullCopyEntryComponent,
-    WorkPackageFullCreateEntryComponent,
 
     // Modals
     WpTableConfigurationModalComponent,
@@ -637,7 +546,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
 
     // CKEditor macros which could not be included in the
     // editor module to avoid circular dependencies
-    EmbeddedTablesMacroComponent,
     WpButtonMacroModalComponent,
 
     // Card view
@@ -656,10 +564,15 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
     OpWpDatePickerModalComponent,
   ],
   exports: [
+    WorkPackageNewSplitViewComponent,
+    WorkPackagesFullViewComponent,
+    WorkPackageViewPageComponent,
+    WorkPackageListViewComponent,
+    WorkPackageNewFullViewComponent,
+    WorkPackageCopyFullViewComponent,
     WorkPackagesTableComponent,
     WorkPackageTablePaginationComponent,
     WorkPackageEmbeddedTableComponent,
-    WorkPackageEmbeddedTableEntryComponent,
     WorkPackageCardViewComponent,
     WorkPackageSingleCardComponent,
     WorkPackageFilterButtonComponent,
@@ -728,17 +641,5 @@ export class OpenprojectWorkPackagesModule {
     });
 
     hookService.register('workPackageAttachmentListComponent', () => OpAttachmentsComponent);
-
-    /** Return specialized work package changeset for editing service */
-    hookService.register('halResourceChangesetClass', (resource:HalResource) => {
-      switch (resource._type) {
-        case 'WorkPackage':
-          return WorkPackageChangeset;
-        case 'TimeEntry':
-          return TimeEntryChangeset;
-        default:
-          return null;
-      }
-    });
   }
 }

@@ -48,7 +48,7 @@ import { BaseChartDirective, provideCharts, withDefaultRegisterables } from 'ng2
 const EMPTY_BAR_CHART_DATA:ChartData<'bar'> = { labels: [], datasets: [] };
 
 @Component({
-  selector: 'opce-actual-costs',
+  selector: 'op-actual-costs',
   templateUrl: './actual-costs.component.html',
   imports: [BaseChartDirective],
   providers: [provideCharts(withDefaultRegisterables(PrimerColorsPlugin))],

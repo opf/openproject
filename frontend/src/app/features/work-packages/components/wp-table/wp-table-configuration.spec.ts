@@ -91,15 +91,15 @@ describe('WorkPackageTableConfiguration', () => {
 });
 
 describe('embedded table configuration attributes', () => {
-  it.each([null, 'demo-project'])('hydrates serialized configuration with project %s', (projectIdentifier) => {
+  it.each([null, 'demo-project'])('hydrates serialized configuration with project %s', async (projectIdentifier) => {
     const provided:WorkPackageTableConfigurationObject = {
       projectContext: false,
       projectIdentifier,
       actionsColumnEnabled: false,
       filterButtonText: 'Refine',
     };
-    TestBed.overrideComponent(WorkPackageEmbeddedTableEntryComponent, { set: { template: '' } });
-    TestBed.configureTestingModule({ declarations: [WorkPackageEmbeddedTableEntryComponent] });
+    TestBed.overrideComponent(WorkPackageEmbeddedTableEntryComponent, { set: { imports: [], template: '' } });
+    await TestBed.configureTestingModule({ imports: [WorkPackageEmbeddedTableEntryComponent] }).compileComponents();
     const fixture = TestBed.createComponent(WorkPackageEmbeddedTableEntryComponent);
     fixture.componentRef.setInput('configuration', JSON.stringify(provided));
     fixture.componentRef.setInput('queryProps', JSON.stringify({ columns: ['id', 'subject'] }));

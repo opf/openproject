@@ -37,14 +37,11 @@ import { OpenprojectFieldsModule } from 'core-app/shared/components/fields/openp
 import { OpSharedModule } from 'core-app/shared/shared.module';
 import { OpSpotModule } from 'core-app/spot/spot.module';
 import { OpDragScrollDirective } from 'core-app/shared/directives/op-drag-scroll/op-drag-scroll.directive';
-import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
-import { OpenprojectBoardsModule } from 'core-app/features/boards/openproject-boards.module';
 import { OpenprojectBimModule } from 'core-app/features/bim/openproject-bim.module';
 import { OpenprojectAttachmentsModule } from 'core-app/shared/components/attachments/openproject-attachments.module';
 import { OpenprojectEditorModule } from 'core-app/shared/components/editor/openproject-editor.module';
 import { OpenprojectGridsModule } from 'core-app/shared/components/grids/openproject-grids.module';
 import { BrowserModule } from '@angular/platform-browser';
-import { OpenprojectCalendarModule } from 'core-app/features/calendar/openproject-calendar.module';
 import { OpenprojectGlobalSearchModule } from 'core-app/core/global_search/openproject-global-search.module';
 import {
   OpenprojectWorkPackageGraphsModule,
@@ -148,12 +145,11 @@ import {
   BoardEntryComponent,
 } from 'core-app/features/boards/board/board-partitioned-page/board-entry.component';
 import { CalendarEntryComponent } from 'core-app/features/calendar/calendar-entry.component';
-import { IfcViewerEntryComponent } from 'core-app/features/bim/ifc_models/pages/viewer/ifc-viewer-entry.component';
 import {
-  BcfContentRightEntryComponent,
-} from 'core-app/features/bim/ifc_models/bcf/split/right/bcf-content-right-entry.component';
+  DeferredBcfContentRightEntryComponent,
+  DeferredIfcViewerEntryComponent,
+} from 'core-app/features/bim/ifc_models/deferred-ifc-entries';
 import { TeamPlannerEntryComponent } from 'core-app/features/team-planner/team-planner/team-planner-entry.component';
-import { TeamPlannerModule } from 'core-app/features/team-planner/team-planner/team-planner.module';
 import {
   StorageLoginButtonComponent,
 } from 'core-app/shared/components/storages/storage-login-button/storage-login-button.component';
@@ -209,14 +205,21 @@ import { WorkPackageFullViewEntryComponent } from 'core-app/features/work-packag
 import { WorkPackageViewPageEntryComponent } from 'core-app/features/work-packages/routing/wp-view-page/wp-view-page-entry.component';
 import { MyPageComponent } from './features/my-page/my-page.component';
 import { DashboardComponent } from './features/overview/dashboard.component';
-import { BurndownChartComponent } from './features/backlogs/burndown-chart.component';
-import { BurnupChartComponent } from './features/backlogs/burnup-chart.component';
-import { CreatedResolvedComponent } from './features/backlogs/created-resolved-chart.component';
-import { VelocityChartComponent } from './features/backlogs/velocity-chart.component';
-import { SprintWorkPackageGraphComponent } from './features/backlogs/sprint-work-package-graph.component';
-import { BudgetByCostTypeComponent } from './shared/components/budget-graphs/overview/budget-by-cost-type.component';
-import { ActualCostsComponent } from './shared/components/budget-graphs/overview/actual-costs.component';
-import { ProjectTimelineGraphComponent } from './shared/components/project-timeline-graph/project-timeline-graph.component';
+import { provideResourceChangesetHooks } from 'core-app/features/work-packages/resource-changeset-hooks';
+import { CURRENT_USER_INITIALIZER } from 'core-app/core/current-user/current-user.module';
+import { SHARED_INITIALIZER } from 'core-app/shared/shared.module';
+import { VIEWER_BRIDGE_SERVICE_PROVIDER } from 'core-app/features/bim/bcf/openproject-bcf.module';
+import { EDITOR_APP_INITIALIZER } from 'core-app/shared/components/editor/openproject-editor.module';
+import {
+  DeferredActualCostsComponent,
+  DeferredBudgetByCostTypeComponent,
+  DeferredBurndownChartComponent,
+  DeferredBurnupChartComponent,
+  DeferredCreatedResolvedChartComponent,
+  DeferredProjectTimelineGraphComponent,
+  DeferredSprintWorkPackageGraphComponent,
+  DeferredVelocityChartComponent,
+} from './shared/components/deferred-elements/deferred-elements';
 
 export function initializeServices(injector:Injector) {
   return () => {
@@ -280,7 +283,7 @@ export function initializeServices(injector:Injector) {
     // State module
     OpenProjectStateModule,
     // Hal Module
-    OpenprojectHalModule,
+    OpenprojectHalModule.forRoot(),
     OpenProjectJobStatusModule,
 
     // CKEditor
@@ -291,10 +294,8 @@ export function initializeServices(injector:Injector) {
     OpenprojectAttachmentsModule,
 
     // Work packages
-    OpenprojectWorkPackagesModule,
 
     // Boards
-    OpenprojectBoardsModule,
 
     // BIM/BCF
     OpenprojectBimModule,
@@ -302,9 +303,7 @@ export function initializeServices(injector:Injector) {
     // Work packages in graph representation
     OpenprojectWorkPackageGraphsModule,
     // Calendar module
-    OpenprojectCalendarModule,
     // Team Planner module
-    TeamPlannerModule,
 
     // MyPage
     OpenprojectMyPageModule,
@@ -346,6 +345,9 @@ export function initializeServices(injector:Injector) {
     OpenProjectMyAccountModule,
   ],
   providers: [
+    CURRENT_USER_INITIALIZER,
+    provideResourceChangesetHooks(),
+    SHARED_INITIALIZER,
     { provide: States, useValue: new States() },
     { provide: HTTP_INTERCEPTORS, useClass: OpenProjectHeaderInterceptor, multi: true },
     provideAppInitializer(() => {
@@ -361,6 +363,8 @@ export function initializeServices(injector:Injector) {
     ConfirmDialogService,
     RevitAddInSettingsButtonService,
     CopyToClipboardService,
+    VIEWER_BRIDGE_SERVICE_PROVIDER,
+    EDITOR_APP_INITIALIZER,
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
   ],
 })
@@ -401,8 +405,8 @@ export class OpenProjectModule implements DoBootstrap {
     registerCustomElement('opce-wp-split-view', WorkPackageSplitViewEntryComponent, { injector });
     registerCustomElement('opce-wp-split-create', WorkPackageSplitCreateEntryComponent, { injector });
     registerCustomElement('opce-board-view', BoardEntryComponent, { injector });
-    registerCustomElement('opce-ifc-viewer-view', IfcViewerEntryComponent, { injector });
-    registerCustomElement('opce-bcf-content-right', BcfContentRightEntryComponent, { injector });
+    registerCustomElement('opce-ifc-viewer-view', DeferredIfcViewerEntryComponent, { injector });
+    registerCustomElement('opce-bcf-content-right', DeferredBcfContentRightEntryComponent, { injector });
     registerCustomElement('opce-calendar-view', CalendarEntryComponent, { injector });
     registerCustomElement('opce-team-planner-view', TeamPlannerEntryComponent, { injector });
     registerCustomElement('opce-wp-full-view', WorkPackageFullViewEntryComponent, { injector });
@@ -429,13 +433,13 @@ export class OpenProjectModule implements DoBootstrap {
 
     registerCustomElement('opce-my-page', MyPageComponent, { injector });
     registerCustomElement('opce-dashboard', DashboardComponent, { injector });
-    registerCustomElement('opce-burndown-chart', BurndownChartComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-burnup-chart', BurnupChartComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-created-resolved-chart', CreatedResolvedComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-velocity-chart', VelocityChartComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-sprint-work-package-graph', SprintWorkPackageGraphComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-budget-by-cost-type', BudgetByCostTypeComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-actual-costs', ActualCostsComponent, { injector }, { attributeInputs: true });
-    registerCustomElement('opce-project-timeline-graph', ProjectTimelineGraphComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-burndown-chart', DeferredBurndownChartComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-burnup-chart', DeferredBurnupChartComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-created-resolved-chart', DeferredCreatedResolvedChartComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-velocity-chart', DeferredVelocityChartComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-sprint-work-package-graph', DeferredSprintWorkPackageGraphComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-budget-by-cost-type', DeferredBudgetByCostTypeComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-actual-costs', DeferredActualCostsComponent, { injector }, { attributeInputs: true });
+    registerCustomElement('opce-project-timeline-graph', DeferredProjectTimelineGraphComponent, { injector }, { attributeInputs: true });
   }
 }

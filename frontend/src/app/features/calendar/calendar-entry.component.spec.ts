@@ -32,9 +32,9 @@ import { defineTestCustomElement } from 'core-app/shared/helpers/angular/custom-
 describe('CalendarEntryComponent as a custom element', () => {
   beforeEach(async () => {
     TestBed.overrideComponent(CalendarEntryComponent, {
-      set: { template: '<span class="query">{{ queryId() }}</span>' },
+      set: { imports: [], template: '<span class="query">{{ queryId() }}</span>' },
     });
-    await TestBed.configureTestingModule({ declarations: [CalendarEntryComponent] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [CalendarEntryComponent] }).compileComponents();
   });
 
   it('reads the query id from the attribute', async () => {

@@ -31,8 +31,8 @@ import { defineTestCustomElement } from 'core-app/shared/helpers/angular/custom-
 
 describe('TeamPlannerEntryComponent as a custom element', () => {
   beforeEach(async () => {
-    TestBed.overrideComponent(TeamPlannerEntryComponent, { set: { template: '<span class="planner"></span>' } });
-    await TestBed.configureTestingModule({ declarations: [TeamPlannerEntryComponent] }).compileComponents();
+    TestBed.overrideComponent(TeamPlannerEntryComponent, { set: { template: '<span class="planner"></span>', imports: [] } });
+    await TestBed.configureTestingModule({ imports: [TeamPlannerEntryComponent] }).compileComponents();
   });
 
   it('renders and marks the page body without dataset inputs', async () => {

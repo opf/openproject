@@ -31,13 +31,14 @@ import {
 } from 'core-app/features/work-packages/components/wp-table/wp-table-configuration';
 import { QueryRequestParams } from 'core-app/features/work-packages/components/wp-query/url-params-helper';
 import { jsonAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
+import { WorkPackageEmbeddedTableEntryComponent } from 'core-app/features/work-packages/components/wp-table/embedded/wp-embedded-table-entry.component';
 
 @Component({
   template: `
     <wp-embedded-table-entry [queryProps]="effectiveQueryProps()"
                              [configuration]="configuration" />
   `,
-  standalone: false,
+  imports: [WorkPackageEmbeddedTableEntryComponent],
 })
 export class EmbeddedTablesMacroComponent {
   readonly queryProps = input<Partial<QueryRequestParams>|null>(null, { transform: jsonAttribute<Partial<QueryRequestParams>|null>(null) });

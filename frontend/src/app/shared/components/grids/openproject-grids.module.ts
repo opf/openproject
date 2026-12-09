@@ -29,10 +29,10 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { DynamicModule } from 'ng-dynamic-component';
 import { OpSharedModule } from 'core-app/shared/shared.module';
 import { OpenprojectModalModule } from 'core-app/shared/components/modal/modal.module';
-import { OpenprojectCalendarModule } from 'core-app/features/calendar/openproject-calendar.module';
+import { DeferredWpCalendarWidgetComponent } from 'core-app/features/calendar/deferred-calendar-widget';
+import { DeferredWpEmbeddedTableComponent } from 'core-app/features/work-packages/routing/deferred-wp-embedded-table';
 import { FormsModule } from '@angular/forms';
 import { DragDropModule } from '@angular/cdk/drag-drop';
-import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
 import { WidgetWpCalendarComponent } from 'core-app/shared/components/grids/widgets/wp-calendar/wp-calendar.component';
 import {
   WidgetTimeEntriesCurrentUserComponent,
@@ -85,9 +85,9 @@ import { OpTooltipDirective } from 'core-app/shared/components/primer/tooltip.di
 
     OpSharedModule,
     OpenprojectModalModule,
-    OpenprojectWorkPackagesModule,
     OpenprojectWorkPackageGraphsModule,
-    OpenprojectCalendarModule,
+    DeferredWpCalendarWidgetComponent,
+    DeferredWpEmbeddedTableComponent,
     OpenprojectTimeEntriesModule,
     OpenprojectEnterpriseModule,
 

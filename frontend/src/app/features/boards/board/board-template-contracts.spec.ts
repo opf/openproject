@@ -59,7 +59,7 @@ describe('board template contracts', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [CommonModule, FormsModule, OpenprojectHalModule, OpTooltipDirective],
+      imports: [CommonModule, FormsModule, OpenprojectHalModule.forRoot(), OpTooltipDirective],
       declarations: [VersionBoardHeaderComponent, BoardHighlightingTabComponent, BoardsMenuButtonComponent, BoardsToolbarMenuDirective, OpIconComponent],
       providers: [
         provideHttpClient(),

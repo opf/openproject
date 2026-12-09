@@ -32,9 +32,9 @@ import { defineTestCustomElement } from 'core-app/shared/helpers/angular/custom-
 describe('WorkPackageFullCopyEntryComponent as a custom element', () => {
   beforeEach(async () => {
     TestBed.overrideComponent(WorkPackageFullCopyEntryComponent, {
-      set: { template: '<span class="out">{{ type() }}|{{ copiedFromWorkPackageId() }}|{{ parentId() ?? "none" }}|{{ projectIdentifier() ?? "none" }}</span>' },
+      set: { imports: [], template: '<span class="out">{{ type() }}|{{ copiedFromWorkPackageId() }}|{{ parentId() ?? "none" }}|{{ projectIdentifier() ?? "none" }}</span>' },
     });
-    await TestBed.configureTestingModule({ declarations: [WorkPackageFullCopyEntryComponent] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [WorkPackageFullCopyEntryComponent] }).compileComponents();
   });
 
   it('reads the inputs from the attributes', async () => {

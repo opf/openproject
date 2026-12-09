@@ -27,47 +27,24 @@
 
 import { NgModule } from '@angular/core';
 import { OpSharedModule } from 'core-app/shared/shared.module';
-import { OpenprojectModalModule } from 'core-app/shared/components/modal/modal.module';
-import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
-import { WpGraphConfigurationModalComponent } from 'core-app/shared/components/work-package-graphs/configuration-modal/wp-graph-configuration.modal';
-import { WpGraphConfigurationFiltersTabComponent } from 'core-app/shared/components/work-package-graphs/configuration-modal/tabs/filters-tab.component';
-import { WpGraphConfigurationSettingsTabComponent } from 'core-app/shared/components/work-package-graphs/configuration-modal/tabs/settings-tab.component';
-import { WpGraphConfigurationFiltersTabInnerComponent } from 'core-app/shared/components/work-package-graphs/configuration-modal/tabs/filters-tab-inner.component';
-import { WpGraphConfigurationSettingsTabInnerComponent } from 'core-app/shared/components/work-package-graphs/configuration-modal/tabs/settings-tab-inner.component';
-import { WorkPackageEmbeddedGraphComponent } from 'core-app/shared/components/work-package-graphs/embedded/wp-embedded-graph.component';
+import { DeferredWpEmbeddedGraphComponent } from 'core-app/shared/components/deferred-elements/deferred-elements';
 import { WorkPackageOverviewGraphComponent } from 'core-app/shared/components/work-package-graphs/overview/wp-overview-graph.component';
-import { OpenprojectTabsModule } from 'core-app/shared/components/tabs/openproject-tabs.module';
 
 @NgModule({
   imports: [
     // Commons
     OpSharedModule,
-    OpenprojectModalModule,
-
-    OpenprojectWorkPackagesModule,
-
-    OpenprojectTabsModule,
 
     // Embedded graphs
-    WorkPackageEmbeddedGraphComponent,
+    DeferredWpEmbeddedGraphComponent,
   ],
   declarations: [
-    // Modals
-    WpGraphConfigurationModalComponent,
-    WpGraphConfigurationFiltersTabComponent,
-    WpGraphConfigurationFiltersTabInnerComponent,
-    WpGraphConfigurationSettingsTabComponent,
-    WpGraphConfigurationSettingsTabInnerComponent,
-
     // Work package graphs on version page
     WorkPackageOverviewGraphComponent,
   ],
   exports: [
-    // Modals
-    WpGraphConfigurationModalComponent,
-
     // Embedded graphs
-    WorkPackageEmbeddedGraphComponent,
+    DeferredWpEmbeddedGraphComponent,
     WorkPackageOverviewGraphComponent,
   ]
 })

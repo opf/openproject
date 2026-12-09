@@ -31,17 +31,12 @@ import { ComponentType } from '@angular/cdk/portal';
 import {
   WidgetAbstractMenuComponent,
 } from 'core-app/shared/components/grids/widgets/menu/widget-abstract-menu.component';
-import {
-  WpGraphConfigurationModalComponent,
-} from 'core-app/shared/components/work-package-graphs/configuration-modal/wp-graph-configuration.modal';
-import {
-  WpTableConfigurationModalComponent,
-} from 'core-app/features/work-packages/components/wp-table/configuration-modal/wp-table-configuration.modal';
+import type { OpModalComponent } from 'core-app/shared/components/modal/modal.component';
 import { OpContextMenuItem } from 'core-app/shared/components/op-context-menu/op-context-menu.types';
 
 @Directive()
-export abstract class WidgetWpSetMenuComponent extends WidgetAbstractMenuComponent {
-  protected configurationComponent:ComponentType<WpGraphConfigurationModalComponent | WpTableConfigurationModalComponent>;
+export abstract class WidgetWpSetMenuComponent<M extends OpModalComponent = OpModalComponent> extends WidgetAbstractMenuComponent {
+  protected abstract loadConfigurationComponent():Promise<ComponentType<M>>;
 
   readonly opModalService = inject(OpModalService);
 
@@ -64,17 +59,17 @@ export abstract class WidgetWpSetMenuComponent extends WidgetAbstractMenuCompone
     return {
       linkText: this.i18n.t('js.toolbar.settings.configure_view'),
       onClick: () => {
-        this.opModalService
-          .show(this.configurationComponent, this.injector, this.locals)
-          .subscribe((modal) => modal.closingEvent.subscribe(() => {
-            if (modal instanceof WpGraphConfigurationModalComponent) {
-              this.onConfigured.emit(modal.configuration);
-            }
-          }));
+        void this.loadConfigurationComponent().then((component) => {
+          this.opModalService
+            .show(component, this.injector, this.locals)
+            .subscribe((modal) => modal.closingEvent.subscribe(() => this.configurationClosed(modal)));
+        });
         return true;
       },
     };
   }
+
+  protected configurationClosed(_modal:M):void {}
 
   protected configurationAllowed():Promise<boolean> {
     return Promise.resolve(true);

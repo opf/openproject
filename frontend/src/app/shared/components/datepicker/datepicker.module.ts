@@ -33,7 +33,6 @@ import {
 } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
-import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { OpModalSingleDatePickerComponent } from './modal-single-date-picker/modal-single-date-picker.component';
 import { OpBasicDatePickerModule } from './basic-datepicker.module';
 import { OpSpotModule } from 'core-app/spot/spot.module';
@@ -54,9 +53,6 @@ import { OpWpDatePickerInstanceComponent } from 'core-app/shared/components/date
     OpenprojectContentLoaderModule,
   ],
 
-  providers: [
-    I18nService,
-  ],
 
   declarations: [
     OpModalSingleDatePickerComponent,

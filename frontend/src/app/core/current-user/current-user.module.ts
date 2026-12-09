@@ -25,11 +25,9 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { Injector, NgModule, inject } from '@angular/core';
+import { EnvironmentProviders, Injector, NgModule, inject, provideEnvironmentInitializer } from '@angular/core';
 
 import { CurrentUserService } from './current-user.service';
-import { CurrentUserStore } from './current-user.store';
-import { CurrentUserQuery } from './current-user.query';
 import { firstValueFrom } from 'rxjs';
 import { getMetaValue } from '../setup/globals/global-helpers';
 
@@ -54,17 +52,9 @@ export function bootstrapModule(injector:Injector):void {
   document.addEventListener('turbo:load', () => loadUserMetadata(currentUserService));
 }
 
+export const CURRENT_USER_INITIALIZER:EnvironmentProviders = provideEnvironmentInitializer(() => bootstrapModule(inject(Injector)));
+
 @NgModule({
-  providers: [
-    CurrentUserService,
-    CurrentUserStore,
-    CurrentUserQuery,
-  ],
 })
 export class CurrentUserModule {
-  constructor() {
-    const injector = inject(Injector);
-
-    bootstrapModule(injector);
-  }
 }

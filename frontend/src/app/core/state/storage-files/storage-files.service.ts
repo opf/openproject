@@ -41,7 +41,7 @@ import { ID, QueryEntity } from '@datorama/akita';
 import { IStorageFile } from 'core-app/core/state/storage-files/storage-file.model';
 import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class StorageFilesResourceService {
   private readonly httpClient = inject(HttpClient);
   private readonly apiV3Service = inject(ApiV3Service);

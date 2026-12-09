@@ -30,10 +30,8 @@ import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { WorkPackagesCalendarComponent } from 'core-app/features/calendar/wp-calendar/wp-calendar.component';
-import { OpenprojectWorkPackagesModule } from 'core-app/features/work-packages/openproject-work-packages.module';
 import { OpenprojectFieldsModule } from 'core-app/shared/components/fields/openproject-fields.module';
 import { WorkPackagesCalendarPageComponent } from 'core-app/features/calendar/wp-calendar-page/wp-calendar-page.component';
-import { CalendarEntryComponent } from 'core-app/features/calendar/calendar-entry.component';
 import { QueryGetIcalUrlModalComponent } from 'core-app/shared/components/modals/get-ical-url-modal/query-get-ical-url.modal';
 
 @NgModule({
@@ -42,7 +40,6 @@ import { QueryGetIcalUrlModalComponent } from 'core-app/shared/components/modals
     OpSharedModule,
 
     // Work Package module
-    OpenprojectWorkPackagesModule,
 
     // Editable fields e.g. for modals
     OpenprojectFieldsModule,
@@ -55,13 +52,13 @@ import { QueryGetIcalUrlModalComponent } from 'core-app/shared/components/modals
   ],
   declarations: [
     // Work package calendars
-    CalendarEntryComponent,
     WorkPackagesCalendarPageComponent,
     WorkPackagesCalendarComponent,
     QueryGetIcalUrlModalComponent,
   ],
   exports: [
     WorkPackagesCalendarComponent,
+    WorkPackagesCalendarPageComponent,
   ],
 })
 export class OpenprojectCalendarModule {

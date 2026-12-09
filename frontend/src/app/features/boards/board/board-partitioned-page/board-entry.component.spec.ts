@@ -27,12 +27,6 @@
 
 import { TestBed } from '@angular/core/testing';
 import { BoardEntryComponent } from 'core-app/features/boards/board/board-partitioned-page/board-entry.component';
-import { BoardActionsRegistryService } from 'core-app/features/boards/board/board-actions/board-actions-registry.service';
-import { BoardStatusActionService } from 'core-app/features/boards/board/board-actions/status/status-action.service';
-import { BoardVersionActionService } from 'core-app/features/boards/board/board-actions/version/version-action.service';
-import { BoardAssigneeActionService } from 'core-app/features/boards/board/board-actions/assignee/assignee-action.service';
-import { BoardSubprojectActionService } from 'core-app/features/boards/board/board-actions/subproject/subproject-action.service';
-import { BoardSubtasksActionService } from 'core-app/features/boards/board/board-actions/subtasks/board-subtasks-action.service';
 import { defineTestCustomElement } from 'core-app/shared/helpers/angular/custom-element.spec-helper';
 
 describe('BoardEntryComponent as a custom element', () => {
@@ -40,19 +34,10 @@ describe('BoardEntryComponent as a custom element', () => {
     TestBed.overrideComponent(BoardEntryComponent, {
       set: {
         template: '<span class="board">{{ boardId() }}</span>',
-        providers: [
-          { provide: BoardStatusActionService, useValue: {} },
-          { provide: BoardVersionActionService, useValue: {} },
-          { provide: BoardAssigneeActionService, useValue: {} },
-          { provide: BoardSubprojectActionService, useValue: {} },
-          { provide: BoardSubtasksActionService, useValue: {} },
-        ],
+        imports: [],
       },
     });
-    await TestBed.configureTestingModule({
-      declarations: [BoardEntryComponent],
-      providers: [{ provide: BoardActionsRegistryService, useValue: { add: () => {} } }],
-    }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [BoardEntryComponent] }).compileComponents();
   });
 
   it('reads the board id from the attribute', async () => {

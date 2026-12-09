@@ -74,7 +74,7 @@ describe('TeamPlannerComponent resource and event contracts', () => {
     onCardClicked.mockClear();
     filters.next([]);
     TestBed.configureTestingModule({
-      imports: [CommonModule, OpenprojectHalModule],
+      imports: [CommonModule, OpenprojectHalModule.forRoot()],
       declarations: [TeamPlannerComponent],
       providers: [
         provideHttpClient(),

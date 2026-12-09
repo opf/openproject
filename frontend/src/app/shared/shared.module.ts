@@ -26,7 +26,7 @@
 //++
 
 import { FormsModule } from '@angular/forms';
-import { Injector, NgModule, inject } from '@angular/core';
+import { EnvironmentProviders, Injector, NgModule, inject, provideEnvironmentInitializer } from '@angular/core';
 import { A11yModule } from '@angular/cdk/a11y';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { DragDropModule } from '@angular/cdk/drag-drop';
@@ -45,17 +45,12 @@ import {
 } from 'core-app/shared/components/op-context-menu/icon-triggered-context-menu/icon-triggered-context-menu.component';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
 import {
-  SortHeaderDirective,
-} from 'core-app/features/work-packages/components/wp-table/sort-header/sort-header.directive';
-import {
   ZenModeButtonComponent,
 } from 'core-app/features/work-packages/components/wp-buttons/zen-mode-toggle-button/zen-mode-toggle-button.component';
 import { OPContextMenuComponent } from 'core-app/shared/components/op-context-menu/op-context-menu.component';
 import { OpenprojectPrincipalRenderingModule } from 'core-app/shared/components/principal/principal-rendering.module';
 import { FocusModule } from 'core-app/shared/directives/focus/focus.module';
 import { TablePaginationComponent } from 'core-app/shared/components/table-pagination/table-pagination.component';
-import { StaticQueriesService } from 'core-app/shared/components/op-view-select/op-static-queries.service';
-import { CopyToClipboardService } from './components/copy-to-clipboard/copy-to-clipboard.service';
 import { OpDateTimeComponent } from './components/date/op-date-time.component';
 import { ToastComponent } from './components/toaster/toast.component';
 import { ToastsContainerComponent } from './components/toaster/toasts-container.component';
@@ -72,7 +67,6 @@ import { OpLoadingProjectListComponent } from './components/searchable-project-l
 import {
   OpNonWorkingDaysListComponent,
 } from './components/op-non-working-days-list/op-non-working-days-list.component';
-import { ViewsResourceService } from 'core-app/core/state/views/views.service';
 import {
   OpenprojectContentLoaderModule,
 } from 'core-app/shared/components/op-content-loader/openproject-content-loader.module';
@@ -97,6 +91,8 @@ export function bootstrapModule(injector:Injector):void {
     'router state': window.location.pathname,
   }));
 }
+
+export const SHARED_INITIALIZER:EnvironmentProviders = provideEnvironmentInitializer(() => bootstrapModule(inject(Injector)));
 
 @NgModule({
   imports: [
@@ -164,7 +160,6 @@ export function bootstrapModule(injector:Injector):void {
     ResizerComponent,
 
     TablePaginationComponent,
-    SortHeaderDirective,
 
     ZenModeButtonComponent,
 
@@ -191,11 +186,6 @@ export function bootstrapModule(injector:Injector):void {
     OpActionMenuComponent,
     OpActionMenuTriggerDirective,
   ],
-  providers: [
-    CopyToClipboardService,
-    StaticQueriesService,
-    ViewsResourceService,
-  ],
   declarations: [
     ToastsContainerComponent,
     ToastComponent,
@@ -208,7 +198,6 @@ export function bootstrapModule(injector:Injector):void {
     ResizerComponent,
 
     TablePaginationComponent,
-    SortHeaderDirective,
 
     // Zen mode button
     ZenModeButtonComponent,
@@ -229,9 +218,4 @@ export function bootstrapModule(injector:Injector):void {
   ],
 })
 export class OpSharedModule {
-  constructor() {
-    const injector = inject(Injector);
-
-    bootstrapModule(injector);
-  }
 }

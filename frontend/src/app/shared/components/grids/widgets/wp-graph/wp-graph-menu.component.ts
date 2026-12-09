@@ -26,7 +26,7 @@
 //++
 
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { WpGraphConfigurationModalComponent } from 'core-app/shared/components/work-package-graphs/configuration-modal/wp-graph-configuration.modal';
+import type { WpGraphConfigurationModalComponent } from 'core-app/shared/components/work-package-graphs/configuration-modal/wp-graph-configuration.modal';
 import { WidgetWpSetMenuComponent } from 'core-app/shared/components/grids/widgets/menu/wp-set-menu.component';
 
 @Component({
@@ -39,6 +39,13 @@ import { WidgetWpSetMenuComponent } from 'core-app/shared/components/grids/widge
   // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
   changeDetection: ChangeDetectionStrategy.Eager,
 })
-export class WidgetWpGraphMenuComponent extends WidgetWpSetMenuComponent {
-  protected configurationComponent = WpGraphConfigurationModalComponent;
+export class WidgetWpGraphMenuComponent extends WidgetWpSetMenuComponent<WpGraphConfigurationModalComponent> {
+  protected async loadConfigurationComponent() {
+    const { WpGraphConfigurationModalComponent } = await import('core-app/shared/components/work-package-graphs/configuration-modal/wp-graph-configuration.module');
+    return WpGraphConfigurationModalComponent;
+  }
+
+  protected configurationClosed(modal:WpGraphConfigurationModalComponent):void {
+    this.onConfigured.emit(modal.configuration);
+  }
 }

@@ -16,7 +16,7 @@
       {{chartDescription}}
     </canvas>
   }
-  @if (!hasDataToDisplay && initialized) {
+  @if (!hasDataToDisplay && (initialized || loaded)) {
     <op-no-results icon="graph" [headingLevel]="4" [title]="text.noResults" />
   }
 </div>

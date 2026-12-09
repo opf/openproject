@@ -52,7 +52,7 @@ export class RelationStateGroup extends StatesGroup {
   }
 }
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class WorkPackageRelationsService extends StateCacheService<RelationsStateValue> {
   private PathHelper = inject(PathHelperService);
   private apiV3Service = inject(ApiV3Service);

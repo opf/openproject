@@ -302,6 +302,8 @@ en:
 
     error:
       cannot_save_changes_with_message: "Cannot save your changes due to the following error: %{error}"
+      deferred_content_loading: "This part of the page could not be loaded."
+      deferred_content_reload: "Reload page"
       embedded_table_loading: "The embedded view could not be loaded: %{message}"
       internal: "An internal error has occurred."
       query_saving: "The view could not be saved."
