@@ -25,8 +25,9 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { HocuspocusProviderWebsocket, type HocuspocusProvider } from '@hocuspocus/provider';
+import { HocuspocusProvider, HocuspocusProviderWebsocket, WebSocketStatus } from '@hocuspocus/provider';
 import { vi } from 'vitest';
+import * as Y from 'yjs';
 import { LiveCollaborationManager } from 'core-stimulus/helpers/live-collaboration-helpers';
 import { DocumentCache } from 'core-stimulus/services/documents/document-cache.service';
 import {
@@ -44,7 +45,7 @@ import InitYjsProviderController from './init-yjs-provider.controller';
 
 describe('InitYjsProviderController', () => {
   let ctx:StimulusTestContext;
-  let cache:{ evict:ReturnType<typeof vi.fn>; close:ReturnType<typeof vi.fn> };
+  let cache:{ evict:ReturnType<typeof vi.fn>; evictNow:ReturnType<typeof vi.fn>; close:ReturnType<typeof vi.fn> };
   let provider:HocuspocusProvider;
   let authErrors:CustomEvent<{ kind:string }>[];
 
@@ -52,7 +53,7 @@ describe('InitYjsProviderController', () => {
 
   beforeEach(async () => {
     authErrors = [];
-    cache = { evict: vi.fn().mockResolvedValue(undefined), close: vi.fn() };
+    cache = { evict: vi.fn().mockResolvedValue(undefined), evictNow: vi.fn(), close: vi.fn() };
     document.addEventListener(PROVIDER_AUTH_ERROR_EVENT, recordAuthError);
 
     stubPluginContext({ services: { pathHelperService: { loginPath: () => '/op/login' } } });
@@ -191,6 +192,132 @@ describe('InitYjsProviderController', () => {
         await vi.advanceTimersByTimeAsync(8000);
 
         expect(fetchToken).toHaveBeenCalledOnce();
+      });
+    });
+  });
+
+  describe('when the user leaves the document', () => {
+    const markSynced = (target:HocuspocusProvider = provider) => {
+      target.configuration.websocketProvider.status = WebSocketStatus.Connected;
+      target.isSynced = true;
+      target.unsyncedChanges = 0;
+    };
+
+    const hidePage = (persisted = false) => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted }));
+
+    const leave = async () => {
+      ctx.container.querySelector('[data-controller="init-yjs-provider"]')!.remove();
+      await ctx.nextFrame();
+    };
+
+    describe('by navigating within the application', () => {
+      describe('with every edit sent', () => {
+        beforeEach(() => markSynced());
+
+        it('deletes the offline copy', async () => {
+          await leave();
+
+          expect(cache.evictNow).toHaveBeenCalledOnce();
+          expect(cache.close).not.toHaveBeenCalled();
+        });
+      });
+
+      describe('with unsent edits', () => {
+        beforeEach(() => {
+          markSynced();
+          provider.incrementUnsyncedChanges();
+        });
+
+        it('keeps the offline copy', async () => {
+          await leave();
+
+          expect(cache.close).toHaveBeenCalledOnce();
+          expect(cache.evictNow).not.toHaveBeenCalled();
+        });
+      });
+
+      describe('before the provider has synced', () => {
+        beforeEach(() => {
+          markSynced();
+          provider.isSynced = false;
+        });
+
+        it('keeps the offline copy', async () => {
+          await leave();
+
+          expect(cache.close).toHaveBeenCalledOnce();
+          expect(cache.evictNow).not.toHaveBeenCalled();
+        });
+      });
+
+      describe('with every edit sent but the connection lost', () => {
+        beforeEach(() => {
+          markSynced();
+          provider.configuration.websocketProvider.status = WebSocketStatus.Disconnected;
+        });
+
+        it('keeps the offline copy', async () => {
+          await leave();
+
+          expect(cache.close).toHaveBeenCalledOnce();
+          expect(cache.evictNow).not.toHaveBeenCalled();
+        });
+      });
+
+      describe('after the session ended', () => {
+        beforeEach(async () => {
+          vi.spyOn(TokenRefreshService, 'fetchToken').mockRejectedValue(new RefreshError('session_ended', 'HTTP 401', 401));
+          const requestToken = provider.configuration.token as () => Promise<string>;
+          await requestToken();
+          await requestToken().catch(() => undefined);
+          markSynced();
+        });
+
+        it('keeps the offline copy', async () => {
+          await leave();
+
+          expect(cache.close).toHaveBeenCalledOnce();
+          expect(cache.evictNow).not.toHaveBeenCalled();
+        });
+      });
+    });
+
+    describe('by closing, reloading or leaving the page', () => {
+      describe('with every edit sent', () => {
+        beforeEach(() => markSynced());
+
+        it('deletes the offline copy when the page enters the back/forward cache', () => {
+          hidePage(true);
+
+          expect(cache.evictNow).toHaveBeenCalledOnce();
+        });
+
+        it('deletes the offline copy once when the controller disconnects afterwards', async () => {
+          hidePage();
+          await leave();
+
+          expect(cache.evictNow).toHaveBeenCalledOnce();
+          expect(cache.close).not.toHaveBeenCalled();
+        });
+      });
+    });
+
+    describe('with a session adopted from another controller', () => {
+      beforeEach(() => {
+        const adopted = new HocuspocusProvider({
+          url: 'ws://collab.test', name: 'document-1', document: new Y.Doc(), token: 'other-token',
+        });
+        LiveCollaborationManager.initializeYjsProvider(adopted, adopted.document, 'document-1');
+        ctx.getController<InitYjsProviderController>('init-yjs-provider').connect();
+        markSynced(adopted);
+      });
+
+      it('deletes nothing', async () => {
+        hidePage();
+        await leave();
+
+        expect(cache.evictNow).not.toHaveBeenCalled();
+        expect(cache.close).toHaveBeenCalledOnce();
       });
     });
   });
