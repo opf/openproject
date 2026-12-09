@@ -25,12 +25,14 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import type { TurboVisitEvent } from '@hotwired/turbo';
+import { navigator, type TurboVisitEvent, type Visit } from '@hotwired/turbo';
 
 export class UnsentChangesGuard {
   private readonly abortController = new AbortController();
   private leaveConfirmed = false;
-  private visitAction:string | null = null;
+  private followingStreamLink = false;
+  private restoringHistory = false;
+  private historyIndex = UnsentChangesGuard.restorationIndex() ?? 0;
 
   constructor(
     private readonly hasUnsentChanges:() => boolean,
@@ -39,9 +41,9 @@ export class UnsentChangesGuard {
     const { signal } = this.abortController;
 
     window.addEventListener('beforeunload', this.onBeforeUnload, { signal });
+    document.addEventListener('turbo:click', this.onClick, { signal });
     document.addEventListener('turbo:before-visit', this.onBeforeVisit, { signal });
     document.addEventListener('turbo:visit', this.onVisit, { signal });
-    document.addEventListener('turbo:before-render', this.onBeforeRender, { signal });
     document.addEventListener('turbo:load', this.onLoad, { signal });
   }
 
@@ -56,29 +58,46 @@ export class UnsentChangesGuard {
     event.returnValue = this.message();
   };
 
-  private readonly onBeforeVisit = (event:Event):void => {
-    if (this.confirmLeave()) return;
+  private readonly onClick = (event:Event):void => {
+    if (!(event.target instanceof Element) || !event.target.closest('[data-turbo-stream]')) return;
 
-    event.preventDefault();
+    this.followingStreamLink = true;
+    queueMicrotask(() => { this.followingStreamLink = false; });
   };
 
-  private readonly onVisit = (event:Event):void => {
-    this.visitAction = (event as TurboVisitEvent).detail.action;
+  private readonly onBeforeVisit = (event:Event):void => {
+    if (event.defaultPrevented || this.followingStreamLink || this.confirmLeave()) return;
+
+    event.preventDefault();
   };
 
   /**
-   * Back and forward navigation skips `turbo:before-visit`: the browser has already moved through
-   * the history, so the render is the last point to keep the document.
+   * Back and forward start a restore visit without `turbo:before-visit`, after the browser has
+   * already moved through the history. The visit renders on the next frame at the earliest, so
+   * cancelling it here keeps the document; the history is then moved back to the document, and
+   * the restore visit that this move starts is cancelled as well.
    */
-  private readonly onBeforeRender = (event:Event):void => {
-    if (this.visitAction !== 'restore' || this.confirmLeave()) return;
+  private readonly onVisit = (event:Event):void => {
+    if ((event as TurboVisitEvent).detail.action !== 'restore') return;
 
-    event.preventDefault();
+    const index = UnsentChangesGuard.restorationIndex();
+
+    if (this.restoringHistory) {
+      this.restoringHistory = false;
+      UnsentChangesGuard.cancelVisit();
+      return;
+    }
+
+    if (index === null || this.confirmLeave()) return;
+
+    UnsentChangesGuard.cancelVisit();
+    this.restoringHistory = true;
+    history.go(this.historyIndex - index);
   };
 
   private readonly onLoad = ():void => {
     this.leaveConfirmed = false;
-    this.visitAction = null;
+    this.historyIndex = UnsentChangesGuard.restorationIndex() ?? 0;
   };
 
   private confirmLeave():boolean {
@@ -86,5 +105,17 @@ export class UnsentChangesGuard {
 
     this.leaveConfirmed = window.confirm(this.message());
     return this.leaveConfirmed;
+  }
+
+  private static restorationIndex():number|null {
+    const index = (history.state as { turbo?:{ restorationIndex?:unknown } } | null)?.turbo?.restorationIndex;
+    return typeof index === 'number' ? index : null;
+  }
+
+  /** Turbo exposes the current visit only on its navigator, outside its typings. */
+  private static cancelVisit():void {
+    (navigator as typeof navigator & { currentVisit?:Visit }).currentVisit?.cancel();
+    document.documentElement.removeAttribute('aria-busy');
+    document.documentElement.removeAttribute('data-turbo-visit-direction');
   }
 }

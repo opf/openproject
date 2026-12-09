@@ -26,6 +26,7 @@
 //++
 
 import { vi } from 'vitest';
+import { navigator } from '@hotwired/turbo';
 import { OpenProject } from 'core-app/core/setup/globals/openproject';
 import { UnsentChangesGuard } from './unsent-changes-guard.service';
 
@@ -36,6 +37,7 @@ describe('UnsentChangesGuard', () => {
   let unsent:boolean;
   let confirm:ReturnType<typeof vi.fn>;
   let guard:UnsentChangesGuard;
+  let originalHistoryState:unknown;
 
   const unload = () => {
     const event = new Event('beforeunload', { cancelable: true });
@@ -49,14 +51,13 @@ describe('UnsentChangesGuard', () => {
     return event;
   };
 
-  const startVisit = (action:string) => {
-    document.dispatchEvent(new CustomEvent('turbo:visit', { detail: { url: 'http://example.com/home', action } }));
+  const clickLink = (link:HTMLAnchorElement) => {
+    link.dispatchEvent(new CustomEvent('turbo:click', { bubbles: true, detail: { url: link.href } }));
   };
 
-  const render = () => {
-    const event = new CustomEvent('turbo:before-render', { detail: {}, cancelable: true });
-    document.dispatchEvent(event);
-    return event;
+  const restoreTo = (restorationIndex:number) => {
+    history.replaceState({ ...(originalHistoryState as object), turbo: { restorationIndex } }, '');
+    document.dispatchEvent(new CustomEvent('turbo:visit', { detail: { url: 'http://example.com/list', action: 'restore' } }));
   };
 
   beforeEach(() => {
@@ -65,11 +66,14 @@ describe('UnsentChangesGuard', () => {
     unsent = true;
     confirm = vi.fn().mockReturnValue(false);
     vi.stubGlobal('confirm', confirm);
+    originalHistoryState = history.state;
+    history.replaceState({ ...(originalHistoryState as object), turbo: { restorationIndex: 3 } }, '');
     guard = new UnsentChangesGuard(() => unsent, () => MESSAGE);
   });
 
   afterEach(() => {
     guard.destroy();
+    history.replaceState(originalHistoryState, '');
     window.OpenProject = originalOpenProject;
     vi.unstubAllGlobals();
   });
@@ -131,23 +135,117 @@ describe('UnsentChangesGuard', () => {
     });
   });
 
-  describe('when going back or forward in the history', () => {
-    it('keeps the page when the user cancels', () => {
-      startVisit('restore');
-      const event = render();
+  describe('when following a link that only updates the page', () => {
+    let link:HTMLAnchorElement;
 
-      expect(confirm).toHaveBeenCalledWith(MESSAGE);
-      expect(event.defaultPrevented).toBe(true);
+    beforeEach(() => {
+      link = document.createElement('a');
+      link.href = '/documents/1/edit_title';
+      link.dataset.turboStream = 'true';
+      document.body.append(link);
     });
 
-    it('does not ask again for a visit that was already confirmed', () => {
-      confirm.mockReturnValue(true);
-      visit();
-      startVisit('advance');
-      confirm.mockClear();
+    afterEach(() => link.remove());
 
-      expect(render().defaultPrevented).toBe(false);
+    it('does not ask, since the document is not left', () => {
+      clickLink(link);
+
+      expect(visit().defaultPrevented).toBe(false);
       expect(confirm).not.toHaveBeenCalled();
+    });
+
+    it('asks again for the next navigation', async () => {
+      clickLink(link);
+      await Promise.resolve();
+
+      expect(visit().defaultPrevented).toBe(true);
+    });
+  });
+
+  describe('when another guard already stopped the navigation', () => {
+    it('does not ask a second time', () => {
+      const cancel = (event:Event) => event.preventDefault();
+      document.addEventListener('turbo:before-visit', cancel, { capture: true });
+
+      try {
+        expect(visit().defaultPrevented).toBe(true);
+        expect(confirm).not.toHaveBeenCalled();
+      } finally {
+        document.removeEventListener('turbo:before-visit', cancel, { capture: true });
+      }
+    });
+  });
+
+  describe('when going back or forward in the history', () => {
+    type TurboNavigator = typeof navigator & { currentVisit?:{ cancel:() => void } };
+    let cancel:ReturnType<typeof vi.fn<() => void>>;
+    let go:ReturnType<typeof vi.spyOn>;
+
+    beforeEach(() => {
+      cancel = vi.fn<() => void>();
+      (navigator as TurboNavigator).currentVisit = { cancel };
+      go = vi.spyOn(history, 'go').mockImplementation(() => undefined);
+    });
+
+    afterEach(() => {
+      delete (navigator as TurboNavigator).currentVisit;
+      go.mockRestore();
+      document.documentElement.removeAttribute('aria-busy');
+    });
+
+    it('keeps the document and moves the history back to it when the user cancels', () => {
+      document.documentElement.setAttribute('aria-busy', 'true');
+      restoreTo(2);
+
+      expect(confirm).toHaveBeenCalledWith(MESSAGE);
+      expect(cancel).toHaveBeenCalledOnce();
+      expect(go).toHaveBeenCalledWith(1);
+      expect(document.documentElement.hasAttribute('aria-busy')).toBe(false);
+    });
+
+    it('cancels the visit back to the document without asking again', () => {
+      restoreTo(2);
+      restoreTo(3);
+
+      expect(cancel).toHaveBeenCalledTimes(2);
+      expect(confirm).toHaveBeenCalledOnce();
+    });
+
+    it('moves forward to the document when the user cancels going forward', () => {
+      restoreTo(5);
+
+      expect(go).toHaveBeenCalledWith(-2);
+    });
+
+    it('asks again on the next move after staying', () => {
+      restoreTo(2);
+      restoreTo(3);
+      restoreTo(2);
+
+      expect(confirm).toHaveBeenCalledTimes(2);
+    });
+
+    it('lets the visit go on when the user confirms', () => {
+      confirm.mockReturnValue(true);
+      restoreTo(2);
+
+      expect(cancel).not.toHaveBeenCalled();
+      expect(go).not.toHaveBeenCalled();
+    });
+
+    it('does not ask once every change is sent', () => {
+      unsent = false;
+      restoreTo(2);
+
+      expect(confirm).not.toHaveBeenCalled();
+      expect(cancel).not.toHaveBeenCalled();
+    });
+
+    it('ignores visits that are not restorations', () => {
+      document.dispatchEvent(new CustomEvent('turbo:visit', { detail: { url: '/home', action: 'advance' } }));
+
+      expect(confirm).not.toHaveBeenCalled();
+      expect(cancel).not.toHaveBeenCalled();
     });
   });
 

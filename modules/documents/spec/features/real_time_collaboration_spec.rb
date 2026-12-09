@@ -220,8 +220,8 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
 
       before { login_as(user) }
 
-      def make_unsent_edit
-        visit document_path(document)
+      def make_unsent_edit(open_document: -> { visit document_path(document) })
+        open_document.call
         expect(page).to have_test_selector("blocknote-document-description")
 
         editor.fill_in("Saved edit")
@@ -247,6 +247,24 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
           accept_confirm(warning) { click_link "Home" }
           expect(page).to have_current_path(home_path)
           expect(cached_document_databases).not_to be_empty
+        end
+      end
+
+      it "asks before going back and keeps the application working when staying" do
+        tracking_websockets do
+          make_unsent_edit(open_document: -> {
+            title = document.title
+            visit project_documents_path(project)
+            click_link title
+          })
+
+          dismiss_confirm(warning) { page.go_back }
+          expect(page).to have_current_path(document_path(document))
+          expect(page).to have_test_selector("blocknote-document-description")
+          expect(editor.content).to have_text("Unsent edit")
+
+          accept_confirm(warning) { click_link "Home" }
+          expect(page).to have_current_path(home_path)
         end
       end
 
