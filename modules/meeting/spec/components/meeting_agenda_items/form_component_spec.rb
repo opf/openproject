@@ -65,7 +65,7 @@ RSpec.describe MeetingAgendaItems::FormComponent, type: :component do
   end
 
   it "does not mark a fresh form as an unsaved draft" do
-    expect(rendered_component).to have_no_element "[data-meetings-unsaved-draft]"
+    expect(rendered_component).to have_no_css "[data-meetings-unsaved-draft]"
   end
 
   context "when re-rendered with the errors of a rejected save" do
