@@ -46,7 +46,7 @@ module Admin
         end
 
         def items_addable?
-          model.project_id.nil?
+          model.project_id.nil? && (model.root? || EnterpriseToken.allows_to?(:custom_field_hierarchies))
         end
 
         def new_item_path
