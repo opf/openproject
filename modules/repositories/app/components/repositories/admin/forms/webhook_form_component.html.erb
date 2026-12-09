@@ -73,7 +73,7 @@ See COPYRIGHT and LICENSE files for more details.
         flex_layout(justify_content: :flex_start) do |buttons|
           buttons.with_column(mr: 2) do
             render(Primer::Beta::Button.new(scheme: :primary, tag: :a, href: done_path, data: { turbo_frame: "_top" })) do
-              t(:button_finish_setup)
+              done_label
             end
           end
 

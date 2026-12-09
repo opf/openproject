@@ -48,7 +48,16 @@ module Repositories::Admin::Forms
     def title = t("repositories.admin.steps.#{self.class.step_name}.title")
 
     def submit_or_cancel_form(form, **)
-      Repositories::Admin::SubmitOrCancelForm.new(form, provider:, in_wizard:, **)
+      Repositories::Admin::SubmitOrCancelForm.new(form, provider:, in_wizard:, finishes_wizard: finishes_wizard?, **)
+    end
+
+    # Whether completing this step leaves no other pending step in the wizard
+    def finishes_wizard?
+      return false unless in_wizard
+      return @finishes_wizard if defined?(@finishes_wizard)
+
+      wizard = provider.resolve("components.setup_wizard", user: User.current)
+      @finishes_wizard = (wizard.pending_steps - [self.class.step_name]).empty?
     end
   end
 end

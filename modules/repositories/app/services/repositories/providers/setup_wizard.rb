@@ -41,6 +41,11 @@ module Repositories::Providers
          completed_if: ->(provider) { provider.webhook_secret.present? },
          preparation: :generate_webhook_secret
 
+    step :api_token,
+         section: :api,
+         if: ->(provider) { OpenProject::FeatureDecisions.deploy_targets_active? && provider.respond_to?(:api_token) },
+         completed_if: ->(provider) { provider.api_token_configured? }
+
     private
 
     def generate_webhook_secret(provider)

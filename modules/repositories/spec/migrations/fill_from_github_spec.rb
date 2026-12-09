@@ -119,7 +119,8 @@ RSpec.describe FillFromGithub, type: :model do
   end
 
   context "with GitHub data", with_settings: {
-    plugin_openproject_github_integration: { github_user_id: "42", webhook_secret: "it's s3cret" }
+    plugin_openproject_github_integration: { github_user_id: "42", webhook_secret: "it's s3cret",
+                                             github_access_token: "ghp_token" }
   } do
     let!(:alice) do
       create_github_user(github_login: "alice", github_avatar_url: "#{base_url}/avatars/alice-old", updated_at: 2.days.ago)
@@ -141,9 +142,11 @@ RSpec.describe FillFromGithub, type: :model do
         name: "GitHub",
         url: base_url,
         webhook_user_id: 42,
-        webhook_secret: "it's s3cret"
+        webhook_secret: "it's s3cret",
+        api_token: "ghp_token"
       )
       expect(provider.options).not_to have_key("github_user_id")
+      expect(provider.options).not_to have_key("github_access_token")
     end
 
     it "copies duplicated GitHub users only once, keeping the most recently updated one" do
