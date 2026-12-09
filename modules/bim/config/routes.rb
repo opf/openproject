@@ -57,8 +57,8 @@ Rails.application.routes.draw do
         collection do
           get :defaults
           get :direct_upload_finished
-          post :set_direct_upload_file_name
-          post :set_direct_upload_default_value
+          post :validate_direct_upload_file
+          post :set_direct_upload_attributes
         end
       end
     end

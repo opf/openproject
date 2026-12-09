@@ -40,7 +40,7 @@ RSpec.describe "direct IFC upload",
 
     context "when the file size exceeds the allowed maximum", with_settings: { attachment_max_size: 1 } do
       it "invalidates the form via JavaScript preventing submission" do
-        visit new_bcf_project_ifc_model_path(project_id: project.identifier)
+        visit_new_ifc_model_page
 
         page.attach_file("file", ifc_fixture.path, visible: :all)
 

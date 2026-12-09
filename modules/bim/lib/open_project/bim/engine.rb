@@ -61,8 +61,8 @@ module OpenProject::Bim
                                                      update
                                                      create
                                                      new
-                                                     set_direct_upload_file_name
-                                                     set_direct_upload_default_value
+                                                     validate_direct_upload_file
+                                                     set_direct_upload_attributes
                                                      direct_upload_finished]
                    },
                    permissible_on: :project,

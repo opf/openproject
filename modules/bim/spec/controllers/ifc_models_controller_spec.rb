@@ -52,62 +52,157 @@ RSpec.describe Bim::IfcModels::IfcModelsController do
 
   describe "#direct_upload_finished" do
     let(:pending_attachment) { create(:pending_direct_upload, author: user, container: nil, filename: "model.ifc") }
-    let(:callback_nonce) { SecureRandom.hex(32) }
+    let!(:pending_upload) do
+      Bim::IfcModels::PendingUpload.create!(attachment: pending_attachment, project:, title: "My model", is_default: true)
+    end
+    let(:token_payload) do
+      {
+        attachment_id: pending_attachment.id,
+        project_id: project.id,
+        user_id: user.id
+      }
+    end
+    let(:du_token) { sign_callback(token_payload) }
 
-    before do
-      session[:pending_ifc_model_title] = "My model"
-      session[:pending_ifc_model_is_default] = "0"
-      session[:pending_ifc_model_ifc_model_id] = nil
-      session[:pending_ifc_model_attachment_id] = pending_attachment.id
-      session[:pending_ifc_model_project_id] = project.id
-      session[:pending_ifc_model_callback_nonce] = callback_nonce
-      allow(Attachments::FinishDirectUploadJob).to receive(:perform_later)
+    def sign_callback(payload)
+      purpose = Bim::IfcModels::IfcModelsController::DIRECT_UPLOAD_CALLBACK_PURPOSE
+
+      Rails.application.message_verifier(purpose).generate(
+        payload,
+        purpose:,
+        expires_in: OpenProject::Configuration.fog_direct_upload_expires_in.to_i.seconds
+      )
     end
 
-    it "rejects callbacks with tampered tokens" do
-      allow(Bim::IfcModels::CreateService).to receive(:new)
-
+    def finish_upload(token = du_token)
       get :direct_upload_finished,
           params: {
             project_id: project.identifier,
             key: "uploads/attachment/file/#{pending_attachment.id}/model.ifc",
-            du_token: "tampered-token"
+            du_token: token
           }
-
-      expect(Bim::IfcModels::CreateService).not_to have_received(:new)
-      expect(response).to redirect_to(action: :new)
-      expect(flash[:error]).to eq("Direct upload failed.")
-      expect(Attachments::FinishDirectUploadJob).not_to have_received(:perform_later)
     end
 
-    it "rejects callbacks trying to claim another upload" do
-      victim = create(:user)
-      victim_attachment = create(:pending_direct_upload, author: victim, container: nil, filename: "victim.ifc")
-      forged_token = Rails.application.message_verifier(Bim::IfcModels::IfcModelsController::DIRECT_UPLOAD_CALLBACK_PURPOSE).generate(
-        {
-          attachment_id: victim_attachment.id,
-          project_id: project.id,
-          user_id: user.id,
-          nonce: callback_nonce
-        },
-        purpose: Bim::IfcModels::IfcModelsController::DIRECT_UPLOAD_CALLBACK_PURPOSE,
-        expires_in: Bim::IfcModels::IfcModelsController::DIRECT_UPLOAD_CALLBACK_TTL
-      )
+    before do
+      allow(Attachments::FinishDirectUploadJob).to receive(:perform_later)
+      allow_any_instance_of(Bim::IfcModels::BaseContract).to receive(:ifc_attachment_is_ifc).and_return true # rubocop:disable RSpec/AnyInstance
+    end
 
-      session[:pending_ifc_model_attachment_id] = victim_attachment.id
-      allow(Bim::IfcModels::CreateService).to receive(:new)
+    shared_examples "rejects the callback" do
+      it "creates no model and redirects back to the form" do
+        expect { finish_upload }.not_to change(Bim::IfcModels::IfcModel, :count)
 
-      get :direct_upload_finished,
-          params: {
-            project_id: project.identifier,
-            key: "uploads/attachment/file/#{victim_attachment.id}/victim.ifc",
-            du_token: forged_token
-          }
+        expect(response).to redirect_to(action: :new)
+        expect(flash[:error]).to eq("Direct upload failed.")
+        expect(Attachments::FinishDirectUploadJob).not_to have_received(:perform_later)
+      end
+    end
 
-      expect(response).to redirect_to(action: :new)
-      expect(flash[:error]).to eq("Direct upload failed.")
-      expect(Bim::IfcModels::CreateService).not_to have_received(:new)
-      expect(Attachments::FinishDirectUploadJob).not_to have_received(:perform_later)
+    it "creates the model with the stored title and default flag and removes the pending upload" do
+      expect { finish_upload }.to change(Bim::IfcModels::IfcModel, :count).by(1)
+
+      model = Bim::IfcModels::IfcModel.last
+      expect(model).to have_attributes(title: "My model", is_default: true, project:)
+      expect(model.ifc_attachment).to eq(pending_attachment)
+      expect(Bim::IfcModels::PendingUpload).not_to exist(pending_upload.id)
+      expect(response).to redirect_to(action: :index)
+      expect(Attachments::FinishDirectUploadJob)
+        .to have_received(:perform_later).with(pending_attachment.id, allowlist: false)
+    end
+
+    context "when the stored default flag is false" do
+      before { pending_upload.update!(is_default: false) }
+
+      it "creates a non-default model" do
+        finish_upload
+
+        expect(Bim::IfcModels::IfcModel.last.is_default).to be(false)
+      end
+    end
+
+    context "when no attributes were stored for the upload" do
+      before { pending_upload.destroy! }
+
+      it_behaves_like "rejects the callback"
+    end
+
+    context "when the attributes were stored for another project" do
+      before { pending_upload.update!(project: other_project) }
+
+      it_behaves_like "rejects the callback"
+    end
+
+    context "with a tampered token" do
+      let(:du_token) { "tampered-token" }
+
+      it_behaves_like "rejects the callback"
+    end
+
+    context "without a token" do
+      let(:du_token) { nil }
+
+      it_behaves_like "rejects the callback"
+    end
+
+    context "with a token issued for another user" do
+      let(:token_payload) { super().merge(user_id: create(:user).id) }
+
+      it_behaves_like "rejects the callback"
+    end
+
+    context "with a token issued for another project" do
+      let(:token_payload) { super().merge(project_id: other_project.id) }
+
+      it_behaves_like "rejects the callback"
+    end
+
+    context "with a token trying to claim another user's upload" do
+      let(:victim_attachment) { create(:pending_direct_upload, author: create(:user), container: nil, filename: "victim.ifc") }
+      let(:token_payload) { super().merge(attachment_id: victim_attachment.id) }
+
+      before do
+        Bim::IfcModels::PendingUpload.create!(attachment: victim_attachment, project:, title: "Victim")
+      end
+
+      it_behaves_like "rejects the callback"
+    end
+
+    context "with an expired token" do
+      it "rejects the callback" do
+        token = du_token
+
+        travel(OpenProject::Configuration.fog_direct_upload_expires_in.to_i.seconds + 1.minute) do
+          expect { finish_upload(token) }.not_to change(Bim::IfcModels::IfcModel, :count)
+        end
+
+        expect(response).to redirect_to(action: :new)
+      end
+    end
+
+    context "when the callback is replayed" do
+      it "creates only one model" do
+        finish_upload
+
+        expect { finish_upload }.not_to change(Bim::IfcModels::IfcModel, :count)
+        expect(response).to redirect_to(action: :new)
+        expect(Attachments::FinishDirectUploadJob).to have_received(:perform_later).once
+      end
+    end
+
+    context "when the model cannot be created" do
+      before do
+        allow_any_instance_of(Bim::IfcModels::BaseContract).to receive(:ifc_attachment_is_ifc) do |contract| # rubocop:disable RSpec/AnyInstance
+          contract.errors.add(:base, "Not an IFC file")
+        end
+      end
+
+      it "removes the attachment together with its pending upload" do
+        expect { finish_upload }.not_to change(Bim::IfcModels::IfcModel, :count)
+
+        expect(Attachment).not_to exist(pending_attachment.id)
+        expect(Bim::IfcModels::PendingUpload).not_to exist(pending_upload.id)
+        expect(response).to redirect_to(action: :new)
+      end
     end
   end
 
