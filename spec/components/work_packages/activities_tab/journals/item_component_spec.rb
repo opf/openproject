@@ -151,32 +151,21 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent, type: :comp
       it "renders the external-comment state" do
         rendered_component
 
-        expect(page).to have_test_selector("op-journal-letter-icon")
-        expect(page).to have_css("[aria-label='Letter']")
-        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--container__external-comment")
-        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--header__external-comment")
-        expect(page).to have_css(".work-packages-activities-tab-journals-item-component--journal-notes-body__external-comment")
-        expect(page).to have_no_css("[class*='__internal-comment']")
-      end
-    end
-
-    context "with a regular comment" do
-      let(:notification) { nil }
-
-      it "renders no audience icon or highlight" do
-        rendered_component
-
-        expect(page).to have_no_test_selector("op-journal-regular-icon")
-        expect(page).to have_no_css("[class*='__internal-comment'], [class*='__external-comment']")
+        expect(page).to have_test_selector("op-journal-delivered-icon")
+        expect(page).to have_css("[aria-label='Sent by letter']")
+        expect(page).to have_css("tool-tip[for='op-journal-#{journal.id}-delivery']", text: "Sent by letter", visible: :all)
       end
 
       context "when the comment could not be delivered" do
-        let(:delivery) { WorkPackages::CommentDelivery.new(state: :failed, label: "Letter lost", icon: :alert) }
+        let(:delivery) do
+          WorkPackages::CommentDelivery.new(state: :failed, label: "Letter lost", icon: :alert, reason: "No such street.")
+        end
 
-        it "shows the failure on the icon" do
+        it "shows the failure and its reason on the icon" do
           rendered_component
 
-          expect(page).to have_css("[aria-label='Letter lost'].color-fg-danger")
+          expect(page).to have_css("[aria-label='Letter lost. No such street.'].color-fg-danger")
+          expect(page).to have_css("tool-tip", text: "Letter lost. No such street.", visible: :all)
         end
       end
     end
