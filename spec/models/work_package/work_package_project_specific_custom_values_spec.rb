@@ -110,9 +110,9 @@ RSpec.describe WorkPackage, "with project-specific custom field values" do
     let(:custom_field) do
       create(:list_wp_custom_field, :project_specific_allowlist, types: [type], possible_values: %w[A B C])
     end
-    let(:option_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
-    let(:option_b) { custom_field.hierarchy_root.children.find_by!(label: "B") }
-    let(:option_c) { custom_field.hierarchy_root.children.find_by!(label: "C") }
+    let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+    let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
+    let(:option_c) { custom_field.top_level_items.find_by!(label: "C") }
 
     before do
       create(:project_specific_value_restriction, project:, hierarchy_item: option_a)

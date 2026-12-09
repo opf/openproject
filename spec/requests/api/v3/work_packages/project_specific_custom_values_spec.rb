@@ -43,9 +43,9 @@ RSpec.describe "API v3 work packages with project-specific custom field values",
            types: [type], possible_values: %w[A B C], multi_value:)
   end
   let(:multi_value) { false }
-  let(:item_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
-  let(:item_b) { custom_field.hierarchy_root.children.find_by!(label: "B") }
-  let(:item_c) { custom_field.hierarchy_root.children.find_by!(label: "C") }
+  let(:item_a) { custom_field.top_level_items.find_by!(label: "A") }
+  let(:item_b) { custom_field.top_level_items.find_by!(label: "B") }
+  let(:item_c) { custom_field.top_level_items.find_by!(label: "C") }
   let(:work_package) do
     create(:work_package, project:, type:, custom_values: { custom_field.id => stored_values }).reload
   end

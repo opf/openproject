@@ -842,7 +842,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
 
     it "populates child items under parents" do
       cf = WorkPackageCustomField.find_by!(name: "CF Cascading")
-      critical = cf.hierarchy_root.children.find_by(label: "Critical")
+      critical = cf.top_level_items.find_by(label: "Critical")
       expect(critical.children.pluck(:label)).to contain_exactly("Security", "Performance")
     end
 
@@ -1458,8 +1458,8 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob,
 
         custom_field = WorkPackageCustomField.sole
         expect(custom_field.name).to eq("CF Cascading")
-        expect(custom_field.hierarchy_root.children.pluck(:label)).to eq(["Critical"])
-        expect(custom_field.hierarchy_root.children.sole.children.pluck(:label)).to eq(["Security"])
+        expect(custom_field.top_level_items.pluck(:label)).to eq(["Critical"])
+        expect(custom_field.top_level_items.sole.children.pluck(:label)).to eq(["Security"])
       end
     end
   end

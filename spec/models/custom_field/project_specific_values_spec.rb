@@ -159,9 +159,9 @@ RSpec.describe CustomField::ProjectSpecificValues do
 
     context "for a list custom field" do
       let(:custom_field) { create(:list_wp_custom_field, *traits, possible_values: %w[A B C]) }
-      let(:option_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
-      let(:option_b) { custom_field.hierarchy_root.children.find_by!(label: "B") }
-      let(:option_c) { custom_field.hierarchy_root.children.find_by!(label: "C") }
+      let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+      let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
+      let(:option_c) { custom_field.top_level_items.find_by!(label: "C") }
 
       context "without project-specific restrictions enabled" do
         let(:traits) { [] }
@@ -236,10 +236,10 @@ RSpec.describe CustomField::ProjectSpecificValues do
       let(:custom_field) { create(:list_wp_custom_field, :project_specific_allowlist, possible_values: %w[A B C]) }
 
       before do
-        create(:project_specific_value_restriction, project:, hierarchy_item: custom_field.hierarchy_root.children.first)
-        create(:project_specific_value_restriction, project:, hierarchy_item: custom_field.hierarchy_root.children.second)
+        create(:project_specific_value_restriction, project:, hierarchy_item: custom_field.top_level_items.first)
+        create(:project_specific_value_restriction, project:, hierarchy_item: custom_field.top_level_items.second)
         create(:project_specific_value_restriction, project: other_project,
-                                                    hierarchy_item: custom_field.hierarchy_root.children.third)
+                                                    hierarchy_item: custom_field.top_level_items.third)
       end
 
       it "counts the global options usable in each project" do
@@ -316,8 +316,8 @@ RSpec.describe CustomField::ProjectSpecificValues do
   describe "values added by projects" do
     context "for a list custom field" do
       let(:custom_field) { create(:list_wp_custom_field, *traits, possible_values: %w[A B]) }
-      let(:option_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
-      let(:option_b) { custom_field.hierarchy_root.children.find_by!(label: "B") }
+      let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+      let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
       let!(:own_option) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:) }
       let!(:foreign_option) do
         create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Foreign", project: other_project)
@@ -485,11 +485,11 @@ RSpec.describe CustomField::ProjectSpecificValues do
 
     context "for a list custom field" do
       let(:custom_field) { create(:list_wp_custom_field, *traits, types: [type], possible_values: %w[A B C D E]) }
-      let(:option_a) { custom_field.hierarchy_root.children.find_by!(label: "A") }
-      let(:option_b) { custom_field.hierarchy_root.children.find_by!(label: "B") }
-      let(:option_c) { custom_field.hierarchy_root.children.find_by!(label: "C") }
-      let(:option_d) { custom_field.hierarchy_root.children.find_by!(label: "D") }
-      let(:option_e) { custom_field.hierarchy_root.children.find_by!(label: "E") }
+      let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+      let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
+      let(:option_c) { custom_field.top_level_items.find_by!(label: "C") }
+      let(:option_d) { custom_field.top_level_items.find_by!(label: "D") }
+      let(:option_e) { custom_field.top_level_items.find_by!(label: "E") }
 
       context "without project-specific restrictions enabled" do
         let(:traits) { [] }

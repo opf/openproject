@@ -49,7 +49,7 @@ RSpec.describe "API::V3::Projects::Copy::CopyAPI", content_type: :json, with_goo
            enabled_module_names: %w[work_package_tracking],
            custom_field_values: {
              text_custom_field.id => "source text",
-             list_custom_field.id => list_custom_field.hierarchy_root.children.last.id
+             list_custom_field.id => list_custom_field.top_level_items.last.id
            })
   end
 
@@ -141,7 +141,7 @@ RSpec.describe "API::V3::Projects::Copy::CopyAPI", content_type: :json, with_goo
 
         expect(project.custom_value_for(text_custom_field).value).to eq "CF text"
         expect(project.custom_value_for(list_custom_field).formatted_value)
-          .to eq list_custom_field.hierarchy_root.children.last.label
+          .to eq list_custom_field.top_level_items.last.label
       end
     end
 

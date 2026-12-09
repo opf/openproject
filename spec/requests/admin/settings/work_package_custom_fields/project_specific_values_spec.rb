@@ -240,7 +240,7 @@ RSpec.describe "Admin project-specific values of a work package custom field", :
           post values_path, params: { label: "Own", parent_id: custom_field.hierarchy_root.id }
 
           expect(response).to redirect_to(values_path)
-          expect(custom_field.hierarchy_root.children.find_by!(label: "Own").project).to eq(using_project)
+          expect(custom_field.top_level_items.find_by!(label: "Own").project).to eq(using_project)
         end
 
         it "does not find a value of another project as parent" do
