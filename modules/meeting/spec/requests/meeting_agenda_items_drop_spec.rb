@@ -325,6 +325,17 @@ RSpec.describe "Meeting agenda item drops", :skip_csrf, type: :rails_request do
                                                "meeting-sections-backlogs-container-component")
         end
 
+        it "refuses an item deleted in the meantime with a flash alone" do
+          first_item.destroy!
+
+          present_move_to_backlog(first_item)
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(response.body).to include(I18n.t(:error_agenda_item_not_found))
+          expect(response.body).not_to include("meeting-agenda-items-list-component", "meetings-header-component",
+                                               "meeting-sections-backlogs-container-component")
+        end
+
         it "refuses a move the service rejects with a flash alone" do
           meeting.update_column(:state, Meeting.states[:closed])
 

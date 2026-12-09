@@ -45,15 +45,15 @@ class MeetingAgendaItemsController < ApplicationController
 
   before_action :set_meeting
   before_action :set_agenda_item_type, only: %i[new create]
+  before_action :set_presentation_mode,
+                only: %i[new cancel_new edit cancel_edit create update destroy move_to_backlog move_to_section_dialog
+                         convert_to_work_package move_to_next_meeting move_to_next_meeting_dialog]
   before_action :set_meeting_agenda_item,
                 except: %i[new cancel_new create drop move_to_backlog move_to_current_meeting]
   before_action :set_agenda_item_to_move, only: %i[drop move_to_backlog move_to_current_meeting]
   before_action :set_current_occurrence,
                 only: %i[new cancel_new edit cancel_edit create update destroy move_to_section_dialog
                          convert_to_work_package]
-  before_action :set_presentation_mode,
-                only: %i[new cancel_new edit cancel_edit create update destroy move_to_backlog move_to_section_dialog
-                         convert_to_work_package move_to_next_meeting move_to_next_meeting_dialog]
   before_action :check_recurring_meeting_param,
                 only: %i[move_to_next_meeting move_to_next_meeting_dialog duplicate_in_next_meeting
                          duplicate_in_next_meeting_dialog]
@@ -201,14 +201,14 @@ class MeetingAgendaItemsController < ApplicationController
 
   def move_to_backlog
     backlog = @meeting.backlog
-    return refuse_move_to_backlog(I18n.t(:text_meeting_without_backlog)) if backlog.nil?
-    return refuse_move_to_backlog(I18n.t(:text_agenda_item_already_in_backlog)) if @meeting_agenda_item.in_backlog?
+    return refuse_move(I18n.t(:text_meeting_without_backlog)) if backlog.nil?
+    return refuse_move(I18n.t(:text_agenda_item_already_in_backlog)) if @meeting_agenda_item.in_backlog?
 
     previous_index = presentation_previous_index
     call = append_agenda_item(backlog)
 
     if call.failure?
-      refuse_move_to_backlog(call.message)
+      refuse_move(call.message)
     elsif @presentation_mode
       advance_presentation_after_move(previous_index, t(:text_agenda_item_moved_to_backlog))
     else
@@ -576,7 +576,7 @@ class MeetingAgendaItemsController < ApplicationController
       .call(list_id: section.id.to_s, append: true)
   end
 
-  def refuse_move_to_backlog(message)
+  def refuse_move(message)
     return respond_with_refused_move(message) unless @presentation_mode
 
     render_error_flash_message_via_turbo_stream(message:)
@@ -605,6 +605,6 @@ class MeetingAgendaItemsController < ApplicationController
     backlog = @meeting.backlog
     scope = scope.or(MeetingAgendaItem.where(meeting_section_id: backlog.id)) if backlog
     @meeting_agenda_item = scope.find_by(id: params.expect(:id))
-    respond_with_refused_move(I18n.t(:error_agenda_item_not_found)) unless @meeting_agenda_item
+    refuse_move(I18n.t(:error_agenda_item_not_found)) unless @meeting_agenda_item
   end
 end
