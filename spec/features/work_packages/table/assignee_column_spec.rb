@@ -28,6 +28,7 @@
 #++
 
 require "spec_helper"
+require "features/work_packages/details/inplace_editor/shared_examples"
 
 RSpec.describe "Work package table assignee column", :js do
   let(:project) { create(:project) }
@@ -47,20 +48,9 @@ RSpec.describe "Work package table assignee column", :js do
     wp_table.expect_work_package_listed(work_package)
   end
 
-  it "closes the dropdown on the first Escape and cancels editing on the second" do
-    field = wp_table.edit_field(work_package, :assignee)
-    field.expect_text user.name
-
-    field.activate!
-    expect(page).to have_css(".ng-dropdown-panel .ng-option", text: other_user.name)
-
-    field.cancel_by_escape
-    expect(page).to have_no_css(".ng-dropdown-panel")
-    field.expect_active!
-
-    field.cancel_by_escape
-    field.expect_inactive!
-    field.expect_text user.name
-    expect(work_package.reload.assigned_to).to eq(user)
+  it_behaves_like "an autocomplete field closing its dropdown before cancelling", :assigned_to do
+    let(:field) { wp_table.edit_field(work_package, :assignee) }
+    let(:displayed_text) { user.name }
+    let(:option_text) { other_user.name }
   end
 end

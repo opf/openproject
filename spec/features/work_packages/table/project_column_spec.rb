@@ -28,6 +28,7 @@
 #++
 
 require "spec_helper"
+require "features/work_packages/details/inplace_editor/shared_examples"
 
 RSpec.describe "Work package table project column", :js do
   let(:project) { create(:project, name: "Alpha") }
@@ -48,20 +49,9 @@ RSpec.describe "Work package table project column", :js do
     wp_table.expect_work_package_listed(work_package)
   end
 
-  it "closes the dropdown on the first Escape and cancels editing on the second" do
-    field = wp_table.edit_field(work_package, :project)
-    field.expect_text project.name
-
-    field.activate!
-    expect(page).to have_css(".ng-dropdown-panel .ng-option", text: other_project.name)
-
-    field.cancel_by_escape
-    expect(page).to have_no_css(".ng-dropdown-panel")
-    field.expect_active!
-
-    field.cancel_by_escape
-    field.expect_inactive!
-    field.expect_text project.name
-    expect(work_package.reload.project).to eq(project)
+  it_behaves_like "an autocomplete field closing its dropdown before cancelling", :project do
+    let(:field) { wp_table.edit_field(work_package, :project) }
+    let(:displayed_text) { project.name }
+    let(:option_text) { other_project.name }
   end
 end

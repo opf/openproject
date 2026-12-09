@@ -30,7 +30,7 @@ import { buildTable, TableHarness } from 'core-app/features/work-packages/compon
 import { TableEditForm } from 'core-app/features/work-packages/components/wp-edit-form/table-edit-form';
 import { HalResourceEditFieldHandler } from './hal-resource-edit-field-handler';
 
-describe('HalResourceEditFieldHandler focus ownership', () => {
+describe('HalResourceEditFieldHandler', () => {
   let harness:TableHarness;
   let form:TableEditForm;
   let handler:HalResourceEditFieldHandler;
@@ -85,23 +85,19 @@ describe('HalResourceEditFieldHandler focus ownership', () => {
     expect(input).toHaveFocus();
   });
 
-  it('does not cancel an editor when its popup has consumed Escape', async () => {
+  it.each([
+    { popup: 'has', consumed: true, cancels: 0 },
+    { popup: 'has not', consumed: false, cancels: 1 },
+  ])('cancels the editor $cancels time(s) when its popup $popup consumed Escape', async ({ consumed, cancels }) => {
     const event = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true });
-    event.preventDefault();
+    if (consumed) {
+      event.preventDefault();
+    }
     const cancel = vi.spyOn(handler, 'handleUserCancel');
 
     await handler.handleUserKeydown(event, true);
 
-    expect(cancel).not.toHaveBeenCalled();
-  });
-
-  it('cancels an editor on Escape that its popup has not consumed', async () => {
-    const event = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true });
-    const cancel = vi.spyOn(handler, 'handleUserCancel');
-
-    await handler.handleUserKeydown(event, true);
-
-    expect(cancel).toHaveBeenCalledOnce();
+    expect(cancel).toHaveBeenCalledTimes(cancels);
   });
 
   it('preserves focus in an unregistered foreign overlay', () => {
