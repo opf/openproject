@@ -56,7 +56,7 @@ OpenProject::CustomFieldFormat.tap do |formats|
                    label: :label_list,
                    order: 6,
                    multi_value_possible: true,
-                   formatter: "CustomValue::ListStrategy")
+                   formatter: "CustomValue::HierarchyStrategy")
   formats.register("date",
                    label: :label_date,
                    order: 7,
@@ -90,14 +90,6 @@ OpenProject::CustomFieldFormat.tap do |formats|
                    label: nil,
                    order: 12,
                    formatter: "CustomValue::EmptyStrategy")
-
-  formats.register("hierarchy",
-                   label: :label_hierarchy,
-                   only: %w(Project User WorkPackage),
-                   order: 13,
-                   multi_value_possible: true,
-                   enterprise_feature: :custom_field_hierarchies,
-                   formatter: "CustomValue::HierarchyStrategy")
 
   formats.register("weighted_item_list",
                    label: :label_weighted_item_list,

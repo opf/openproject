@@ -109,8 +109,6 @@ module Exports::PDF::Components::WpTable
   def transform_custom_field_keys(groups, query)
     custom_field = query.group_by_column.custom_field
     if custom_field.list?
-      transform_list_custom_field_keys(custom_field, groups)
-    elsif custom_field.field_format_hierarchy?
       transform_hierarchy_custom_field_keys(custom_field, groups)
     else
       transform_single_custom_field_keys(custom_field, groups)
@@ -119,16 +117,6 @@ module Exports::PDF::Components::WpTable
 
   def transform_single_custom_field_keys(custom_field, groups)
     groups.transform_keys { |key| custom_field.cast_value(key) }
-  end
-
-  def transform_list_custom_field_keys(custom_field, groups)
-    groups.transform_keys do |key|
-      if custom_field.multi_value?
-        key.map { |option| option&.value }.presence
-      else
-        key&.value
-      end
-    end
   end
 
   # hierarchy groups from c) are keyed by an array of items, even for single value custom fields

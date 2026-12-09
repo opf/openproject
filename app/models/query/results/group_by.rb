@@ -88,8 +88,6 @@ module ::Query::Results::GroupBy
     custom_field = query.group_by_column.custom_field
 
     if custom_field.list?
-      transform_list_custom_field_keys(custom_field, groups)
-    elsif custom_field.field_format_hierarchy?
       transform_hierarchy_custom_field_keys(custom_field, groups)
     else
       transform_single_custom_field_keys(custom_field, groups)
@@ -118,34 +116,10 @@ module ::Query::Results::GroupBy
       .group_by { |item| item.id.to_s }
   end
 
-  def transform_list_custom_field_keys(custom_field, groups)
-    options = custom_options_for_keys(custom_field, groups)
-
-    groups.transform_keys do |key|
-      if custom_field.multi_value?
-        Array(key&.split(".")).map.map { |subkey| custom_field_group_value(subkey, options) }
-      else
-        custom_field_group_value(key, options)
-      end
-    end
-  end
-
   def custom_field_group_value(key, values_by_key)
     return CustomField::UnavailableValue.new if key == CustomField::UnavailableValue::GROUP_KEY
 
     values_by_key[key]&.first
-  end
-
-  def custom_options_for_keys(custom_field, groups)
-    keys = groups.keys.map { |k| k ? k.split(".") : [] }
-    # Because of multi select cfs we might end up having overlapping groups
-    # (e.g. group "1" and group "1.3" and group "3" which represent concatenated ids).
-    # This can result in us having ids in the keys array multiple times (e.g. ["1", "1", "3", "3"]).
-    # If we were to use the keys array with duplicates to find the actual custom options,
-    # AR would throw an error as the number of records returned does not match the number
-    # of ids searched for.
-    option_ids = keys.flatten.uniq - [CustomField::UnavailableValue::GROUP_KEY]
-    custom_field.custom_options.find(option_ids).group_by { |o| o.id.to_s }
   end
 
   def transform_single_custom_field_keys(custom_field, groups)
