@@ -72,7 +72,7 @@ RSpec.describe "Work package details toolbar", :js do
     let(:more_button) { find(:button, accessible_name: /\AMore\z/) }
 
     def press_keys(*keys)
-      page.driver.browser.keyboard.type(*keys)
+      page.driver.current_page.keyboard.type(*keys)
     end
 
     before do

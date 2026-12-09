@@ -35,7 +35,7 @@ RSpec.shared_context "with axe on Cuprite" do
     previous_legacy_mode = configuration.legacy_mode
     # axe's legacy mode reaches past the driver to the browser, which has no
     # equivalent of Capybara::Cuprite::Driver#evaluate_async_script.
-    Capybara::Cuprite::Browser.class_eval do
+    Ferrum::Browser.class_eval do
       define_method(:execute_async_script) do |script, *args|
         evaluate(Capybara::Cuprite::Driver::CALLBACK_JS.sub("SCRIPT") { script }, *args, timeout: 120)
       end

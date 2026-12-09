@@ -70,6 +70,7 @@ module Import
 
       setup_system_field_custom_fields(jira_project)
       @sprint_field = Import::JiraIssueSprintField.from_staged_fields(@jira_import)
+      @story_points_field = Import::JiraAgileFields::StoryPoints.from_staged_fields(@jira_import)
 
       cursor ||= @jira_import.get_job_cursor(self)
       enumerator_builder.active_record_on_records(
@@ -183,26 +184,20 @@ module Import
     end
 
     def setup_system_field_custom_fields(jira_project)
+      project_issues = Import::JiraIssue.where(jira_import_id: @jira_import.id, jira_project_id: jira_project.id)
       @system_field_cfs = SYSTEM_FIELD_CUSTOM_FIELDS.keys.filter_map do |field|
         next if exclude_system_field?(field)
 
         custom_field = system_field_custom_field(field)
-        next unless custom_field && issues_with_field?(jira_project, field)
+        next unless custom_field && system_field_used?(project_issues, field)
 
         [field, custom_field]
       end.to_h
     end
 
-    def issues_with_field?(jira_project, field)
-      Import::JiraIssue
-        .where(jira_import_id: @jira_import.id, jira_project_id: jira_project.id)
-        .with_field_set(field)
-        .exists?
-    end
-
     def system_field_cf_attrs(jira_issue, attachment_paths_by_name:)
       @system_field_cfs.each_with_object({}) do |(field, custom_field), attrs|
-        raw = jira_issue.payload.dig("fields", field)
+        raw = system_field_value(jira_issue, field)
         next if raw.blank?
 
         attrs[custom_field.attribute_getter] =
@@ -303,6 +298,7 @@ module Import
             target_versions:,
             observed_in_versions:,
             sprint: sprint_for(jira_issue),
+            story_points: @story_points_field.value(jira_issue),
             start_date: nil,
             due_date:,
             # Otherwise SetAttributesService moves the due date to the next working day.

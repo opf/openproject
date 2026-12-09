@@ -74,4 +74,10 @@ RSpec.describe MeetingSection do
       it { is_expected.to eq 15 }
     end
   end
+
+  describe "#agenda_editable?" do
+    let(:user) { build_stubbed(:user) }
+
+    it { is_expected.to delegate_method(:agenda_editable?).to(:meeting).with_arguments(user).allow_nil }
+  end
 end

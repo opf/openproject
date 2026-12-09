@@ -117,7 +117,6 @@ eo:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Aldoni
-    button_add_watcher: Aldoni observanton
     button_advanced_filter: Altnivela filtrilo
     button_back: Reen
     button_back_to_list_view: Reen al la listo
@@ -951,11 +950,6 @@ eo:
       list: Tabelo
       timeline: Gantt
     watchers:
-      label_add: Aldoni observantojn
-      label_discard: Discard selection
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: loading watchers...
-      label_search_watchers: Serĉi atentantojn
       typeahead_placeholder: Serĉi por eblaj atentantoj
     wiki_formatting:
       code: Enlinia Kodo

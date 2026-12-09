@@ -117,7 +117,6 @@ et:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Lisamine
-    button_add_watcher: Lisa jälgija
     button_advanced_filter: Advanced filter
     button_back: Tagasi
     button_back_to_list_view: Back to list view
@@ -951,11 +950,6 @@ et:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: Jälgijaid lisada
-      label_discard: Discard selection
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: loading watchers...
-      label_search_watchers: Search watchers
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: Tekstisisene kood

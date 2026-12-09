@@ -48,6 +48,7 @@ describe('InlineCreateCancelButton', () => {
     const button = await screen.findByRole('button', { name: 'Cancel' });
     expect(button).toHaveClass('Button--invisible', 'Button--iconOnly');
     expect(cancelButton.element).toHaveClass(inlineCreateCancelClassName);
+    expect(button.querySelector('svg[x-icon].Button-visual path')?.getAttribute('d')).toBeTruthy();
   });
 
   it('aligns its tooltip with its end edge', async () => {

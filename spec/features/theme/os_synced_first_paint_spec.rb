@@ -33,22 +33,22 @@ RSpec.describe "OS-synced theme without the JS bundle", :js do
   shared_let(:user) { create(:user, preferences: { theme: "sync_with_os" }) }
 
   def emulate_media(**features)
-    page.driver.browser.page.command(
+    page.driver.current_page.command(
       "Emulation.setEmulatedMedia",
       features: features.map { |name, value| { name: name.to_s.tr("_", "-"), value: } }
     )
   end
 
   def without_external_scripts
-    browser = page.driver.browser
-    browser.network.intercept(resource_type: "Script")
-    handler = browser.on(:request) { |request, *| request.abort }
+    ferrum_page = page.driver.current_page
+    ferrum_page.network.intercept(resource_type: "Script")
+    handler = ferrum_page.on(:request) { |request, *| request.abort }
 
     begin
       yield
     ensure
-      browser.page.off(:request, handler)
-      browser.page.command("Fetch.disable")
+      ferrum_page.off(:request, handler)
+      ferrum_page.command("Fetch.disable")
     end
   end
 

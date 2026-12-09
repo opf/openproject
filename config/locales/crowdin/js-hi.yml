@@ -117,7 +117,6 @@ hi:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: जोड़ें
-    button_add_watcher: द्रष्टा जोड़ें
     button_advanced_filter: Advanced filter
     button_back: वापस जाएँ
     button_back_to_list_view: Back to list view
@@ -951,11 +950,6 @@ hi:
       list: Table
       timeline: गैन्ट
     watchers:
-      label_add: Add watchers
-      label_discard: Discard selection
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: loading watchers...
-      label_search_watchers: Search watchers
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: Inline Code

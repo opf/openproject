@@ -117,7 +117,6 @@ ja:
       toggle_title: ベースライン
     breadcrumb: パンくず
     button_add: 追加
-    button_add_watcher: ウォッチャーを追加
     button_advanced_filter: 詳細フィルター
     button_back: 戻る
     button_back_to_list_view: リスト表示に戻る
@@ -942,11 +941,6 @@ ja:
       list: 表
       timeline: ガント
     watchers:
-      label_add: ウォッチャーの追加
-      label_discard: 選択範囲を破棄する
-      label_error_loading: ウォッチャーを読み込み中にエラーが発生しました。
-      label_loading: ウォッチャーを読み込み中...
-      label_search_watchers: ウォッチャーを検索
       typeahead_placeholder: ウォッチャーの選択肢を検索
     wiki_formatting:
       code: インライン コード

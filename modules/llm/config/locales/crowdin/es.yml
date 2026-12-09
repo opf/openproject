@@ -35,6 +35,7 @@ es:
         raw_metadata: Metadatos
         external: Nombre del modelo
       semantic_index:
+        batch_size: Batch size
         context_token_length: Longitud de contexto
         description: Descripción
         embedding_vector_dimensions: Dimensiones
@@ -90,7 +91,6 @@ es:
         semantic_index:
           attributes:
             base:
-              active: El índice semántico está activo. Active primero otro índice semántico.
               locked_while_indexing: no se puede cambiar mientras se está indexando.
             llm_model_id:
               locked_while_indexing: cannot be changed while the semantic index is being indexed.
@@ -171,6 +171,7 @@ es:
         edit_title: Editar «%{title}»
         new_title: Nuevo índice semántico
       form:
+        batch_size_caption: Number of work packages sent to the embedding API per request.
         context_token_length_caption: Número máximo de tokens incrustados por paquete de trabajo.
         embedding_vector_dimensions_caption: Debe coincidir con el modelo seleccionado.
         fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
@@ -178,9 +179,9 @@ es:
         model_caption: Solo se ofrecen modelos que se sabe que crean incrustaciones.
         option_unqualified: "%{model} (ya no es apto)"
       indexing:
-        failed_requests:
-          one: Falló 1 solicitud.
-          other: Fallaron %{count} solicitudes.
+        failed_work_packages:
+          one: Indexing of 1 work package failed.
+          other: Indexing of %{count} work packages failed.
         not_ready:
           model_missing: The model %{model} is no longer offered by its inference provider.
           no_connection: LLM features are switched off, or no inference provider is configured.
@@ -188,7 +189,6 @@ es:
         progress: "%{percentage} % completado"
       menu:
         delete: Eliminar
-        locked_while_active: No se puede eliminar mientras esté activo.
         locked_while_indexing: No se puede eliminar durante la indexación.
       start_indexing:
         button:
@@ -255,10 +255,12 @@ es:
         success: Se ha añadido %{model}.
       defaults:
         chat_caption: No se ofrecen modelos de incrustación.
+        chat_provider: Chat model provider
         description: Utilizado por funciones de IA que no eligen un modelo por sí mismas.
         embedding_caption: Solo se ofrecen modelos que se sabe que crean incrustaciones. [Más información](docs_url) sobre los tipos de modelos.
         embedding_none: No se conoce ningún modelo que cree incrustaciones. Si sabe que alguno lo hace, ábralo en la lista que aparece a continuación y establezca su tipo en Modelo de incrustación.
         embedding_option_unqualified: "%{model} (no se sabe que cree incrustaciones)"
+        embedding_provider: Embedding model provider
         heading: Modelos predeterminados
         success: Se han guardado los modelos predeterminados.
       destroy:

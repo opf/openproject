@@ -88,6 +88,7 @@ fr:
         injects_type_template: Insérer un modèle de type de lot de travaux
         label: Libellé
         prompt: Invite
+        result_mode: Result
         types: Types de lot de travaux
         usage_scope: Portée
       ai/text_transform_run:
@@ -1678,7 +1679,6 @@ fr:
       connection_check:
         authorization:
           administrator: Compte d'administration Jira
-          credentials_accepted: Identifiants acceptés
           header: Autorisation
         configuration:
           credentials_present: Identifiants
@@ -1698,9 +1698,12 @@ fr:
           basic_auth_password_missing: Aucun mot de passe n'a été saisi pour l'authentification de base.
           basic_auth_required: Le Jira Migrator nécessite l'authentification de base pour Jira %{version}. Sélectionnez l'authentification de base et saisissez le nom d'utilisateur et le mot de passe d'un compte d'administration Jira.
           basic_auth_username_missing: Aucun nom d'utilisateur n'a été saisi pour l'authentification de base.
-          credentials_rejected: Jira a rejeté les identifiants. Vérifiez qu'ils sont corrects et n'ont pas expiré.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: Le serveur situé à cette URL n'a pas renvoyé de réponse au format JSON. Vérifiez l'URL.
           invalid_url: Saisissez une URL valide commençant par http:// ou https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: Le compte Jira associé à ces identifiants n'est pas un compte d'administration Jira. Utilisez les identifiants d'un compte d'administration Jira.
           not_found: Le serveur situé à cette URL ne dispose pas d'API Jira. Vérifiez l'URL.
           not_jira: Le serveur situé à cette URL n'a pas renvoyé de réponse de type Jira. Vérifiez l'URL.
@@ -1708,6 +1711,7 @@ fr:
           ssl_error: La connexion sécurisée à Jira a échoué. Vérifiez que le certificat de Jira est valide et reconnu par OpenProject.
           ssrf_blocked: L'hôte Jira se résout en une adresse IP privée, bloquée par OpenProject. Si Jira s'exécute sur un réseau interne, ajoutez son adresse IP à la variable d'environnement OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST et redémarrez OpenProject.
           timeout: Jira n'a pas répondu à temps. Vérifiez l'URL et assurez-vous qu'OpenProject peut joindre le serveur Jira.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira a répondu d'une manière qu'OpenProject n'attendait pas. Vérifiez que l'URL pointe vers Jira.
           unknown_version: OpenProject n'a pas pu déterminer la version de Jira. L'importation risque de ne pas fonctionner comme prévu. Poursuivez à vos risques et périls.
           unreachable: Impossible de joindre Jira. Vérifiez l'URL et assurez-vous qu'OpenProject peut joindre le serveur Jira.
@@ -1717,6 +1721,7 @@ fr:
         not_checked: Aucune vérification effectuée pour l'instant.
         server:
           auth_method_supported: Méthode d'authentification
+          credentials_accepted: Credentials accepted
           header: Serveur Jira
           reachable: Serveur joignable
           responds_as_jira: Réponse de type Jira
@@ -2342,6 +2347,7 @@ fr:
       form:
         injects_type_template_caption: Si cette case est cochée, le modèle de description du type de lot de travaux est automatiquement ajouté au prompt. Le prompt doit contenir des instructions sur la manière d'utiliser le modèle.
         label_caption: Il s'agit du nom qui sera visible dans l'éditeur.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Sélectionner des types
         types_caption: Ajoutez les types de lot de travaux pour lesquels cette action doit être disponible. Toutes les variantes disponibles seront automatiquement incluses.
         usage_scope_caption: 'Vous pouvez limiter l''endroit où cette action est visible : partout (y compris dans les commentaires, les wikis et les champs personnalisés), pour tous les types de lot de travaux ou pour certains types de lot de travaux.'
@@ -2360,6 +2366,13 @@ fr:
         title: Action
       new:
         title: Nouvelle action de texte
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Menu d'actions
         label_toggle: Basculer %{label}
@@ -2433,12 +2446,14 @@ fr:
       pane:
         cancel: Annuler
         close: Fermer
+        copied: Copied
         copy: Copier
         discard: Rejeter
         editor_gone: L'éditeur n'est plus ouvert, le texte ne peut donc pas être remplacé. Vous pouvez toujours le copier.
         failed_title: Échec de la génération
         generating: Génération en cours...
         mentions_converted: Les nouvelles mentions de la suggestion de l'IA ont été converties en texte brut afin que personne ne reçoive de notification par erreur. Après avoir cliqué sur Remplacer, vous pourrez de nouveau mentionner ces personnes dans l'éditeur.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Remplacer
         request_failed: La requête a échoué. Fermez le résultat et réessayez.
         selection_gone: Le texte sélectionné n'est plus présent, il ne peut donc pas être remplacé. Vous pouvez toujours le copier.
@@ -3358,7 +3373,7 @@ fr:
       board_view: Tableaux avancés
       calculated_values: Valeurs calculées
       capture_external_links: Capturer les liens externes
-      custom_actions: Actions personnalisées
+      custom_actions: Automations
       custom_field_hierarchies: Hiérarchies
       customize_life_cycle: Personnaliser le cycle de vie
       define_custom_style: Thème et logo personnalisés
@@ -3623,9 +3638,11 @@ fr:
       heading: PDF de démo
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Par défaut, tous les attributs ajoutés en tant que colonnes dans la liste des lots de travaux sont sélectionnés. Les champs de texte long ne sont pas disponibles dans le tableau des attributs, mais peuvent être affichés en dessous.
         input_caption_required: Il n'est pas possible d'exporter la vue sans aucune colonne. Veuillez ajouter au moins une colonne.
         input_caption_table: Par défaut, tous les attributs ajoutés en tant que colonnes dans la liste des lots de travaux sont sélectionnés. Les champs de texte long ne sont pas disponibles dans les exportations sous forme de tableau.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Ajouter des colonnes au tableau des attributs
       format:
         label: Format de fichier
@@ -3638,7 +3655,8 @@ fr:
             label: XLS
       pdf:
         column_width:
-          label: Largeur des colonnes du tableau
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Moyenne
             narrow: Étroite
@@ -3656,6 +3674,9 @@ fr:
             table:
               caption: Exporter la liste des lots de travaux dans un tableau avec les colonnes souhaitées.
               label: Tableau
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
         gantt_zoom_levels:
           caption: Sélectionnez le niveau de zoom pour les dates affichées dans le graphique.
           label: Niveaux de zoom
@@ -7047,7 +7068,10 @@ fr:
         label_built_in_attribute_actions: Actions d'attributs intégrés
       custom_field_row_component:
         label_user_custom_field_actions: Actions des attributs de l'utilisateur
-      label_move_to_section: Déplacer vers %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Ajouter un attribut d'utilisateur
         label_edit_section: Modifier le titre
@@ -8113,6 +8137,13 @@ fr:
       note_placeholder: Pourquoi définissez-vous ce rappel ?
       success_deletion_message: Rappel supprimé avec succès.
       success_update_message: Rappel mis à jour avec succès.
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Ajoutez des relations à d'autres lots de travaux pour créer un lien entre eux.

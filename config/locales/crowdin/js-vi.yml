@@ -117,7 +117,6 @@ vi:
       toggle_title: Đường cơ sở
     breadcrumb: vụn bánh mì
     button_add: Thêm
-    button_add_watcher: Thêm người theo dõi
     button_advanced_filter: Bộ lọc nâng cao
     button_back: Quay lại
     button_back_to_list_view: Quay lại danh sách
@@ -942,11 +941,6 @@ vi:
       list: bàn
       timeline: Gantt
     watchers:
-      label_add: Thêm người theo dõi
-      label_discard: Hủy lựa chọn
-      label_error_loading: Lỗi khi tải về danh sách người theo dõi
-      label_loading: đang tải người theo dõi...
-      label_search_watchers: Người theo dõi tìm kiếm
       typeahead_placeholder: Tìm kiếm người theo dõi có thể
     wiki_formatting:
       code: Mã nội tuyến

@@ -35,6 +35,7 @@ lv:
         raw_metadata: Metadata
         external: Model name
       semantic_index:
+        batch_size: Batch size
         context_token_length: Context length
         description: Description
         embedding_vector_dimensions: Dimensions
@@ -90,7 +91,6 @@ lv:
         semantic_index:
           attributes:
             base:
-              active: The semantic index is active. Activate another semantic index first.
               locked_while_indexing: cannot be changed while it is being indexed.
             llm_model_id:
               locked_while_indexing: cannot be changed while the semantic index is being indexed.
@@ -174,6 +174,7 @@ lv:
         edit_title: Edit "%{title}"
         new_title: New semantic index
       form:
+        batch_size_caption: Number of work packages sent to the embedding API per request.
         context_token_length_caption: Maximum number of tokens embedded per work package.
         embedding_vector_dimensions_caption: Must match the selected model.
         fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
@@ -181,10 +182,10 @@ lv:
         model_caption: Only models known to create embeddings are offered.
         option_unqualified: "%{model} (no longer eligible)"
       indexing:
-        failed_requests:
-          zero: "%{count} requests failed."
-          one: 1 request failed.
-          other: "%{count} requests failed."
+        failed_work_packages:
+          zero: Indexing of %{count} work packages failed.
+          one: Indexing of 1 work package failed.
+          other: Indexing of %{count} work packages failed.
         not_ready:
           model_missing: The model %{model} is no longer offered by its inference provider.
           no_connection: LLM features are switched off, or no inference provider is configured.
@@ -192,7 +193,6 @@ lv:
         progress: "%{percentage}% done"
       menu:
         delete: Delete
-        locked_while_active: Cannot be deleted while it is active.
         locked_while_indexing: Cannot be deleted while indexing.
       start_indexing:
         button:
@@ -259,10 +259,12 @@ lv:
         success: "%{model} has been added."
       defaults:
         chat_caption: Embedding models are not offered.
+        chat_provider: Chat model provider
         description: Used by AI features that do not choose a model themselves.
         embedding_caption: Only models known to create embeddings are offered. [Read more](docs_url) about model types.
         embedding_none: No model is known to create embeddings. If you know one does, open it in the list below and set its type to Embedding model.
         embedding_option_unqualified: "%{model} (not known to create embeddings)"
+        embedding_provider: Embedding model provider
         heading: Default models
         success: The default models have been saved.
       destroy:

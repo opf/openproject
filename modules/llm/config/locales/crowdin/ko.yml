@@ -35,6 +35,7 @@ ko:
         raw_metadata: 메타데이터
         external: 모델 이름
       semantic_index:
+        batch_size: Batch size
         context_token_length: 컨텍스트 길이
         description: 설명
         embedding_vector_dimensions: 차원
@@ -90,7 +91,6 @@ ko:
         semantic_index:
           attributes:
             base:
-              active: 시맨틱 색인이 활성화되어 있습니다. 먼저 다른 시맨틱 색인을 활성화하세요.
               locked_while_indexing: "- 색인이 생성되는 동안에는 변경할 수 없습니다."
             llm_model_id:
               locked_while_indexing: cannot be changed while the semantic index is being indexed.
@@ -168,6 +168,7 @@ ko:
         edit_title: '"%{title}" 편집'
         new_title: 새 시맨틱 색인
       form:
+        batch_size_caption: Number of work packages sent to the embedding API per request.
         context_token_length_caption: 작업 패키지당 임베딩되는 최대 토큰 수입니다.
         embedding_vector_dimensions_caption: 선택한 모델과 일치해야 합니다.
         fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
@@ -175,8 +176,8 @@ ko:
         model_caption: 임베딩을 생성하는 것으로 알려진 모델만 제공됩니다.
         option_unqualified: "%{model}(더 이상 적합하지 않음)"
       indexing:
-        failed_requests:
-          other: "%{count}개 요청이 실패했습니다."
+        failed_work_packages:
+          other: Indexing of %{count} work packages failed.
         not_ready:
           model_missing: The model %{model} is no longer offered by its inference provider.
           no_connection: LLM features are switched off, or no inference provider is configured.
@@ -184,7 +185,6 @@ ko:
         progress: "%{percentage}% 완료"
       menu:
         delete: 삭제
-        locked_while_active: 활성 상태인 동안에는 삭제할 수 없습니다.
         locked_while_indexing: 색인 생성 중에는 삭제할 수 없습니다.
       start_indexing:
         button:
@@ -251,10 +251,12 @@ ko:
         success: "%{model} 모델이 추가되었습니다."
       defaults:
         chat_caption: 임베딩 모델은 제공되지 않습니다.
+        chat_provider: Chat model provider
         description: 모델을 직접 선택하지 않는 AI 기능에서 사용됩니다.
         embedding_caption: 임베딩을 생성하는 것으로 알려진 모델만 제공됩니다. 모델 유형에 대해 [자세히 알아보세요](docs_url).
         embedding_none: 임베딩을 생성하는 것으로 알려진 모델이 없습니다. 임베딩을 생성하는 모델을 알고 있다면 아래 목록에서 해당 모델을 열고 유형을 임베딩 모델로 설정하세요.
         embedding_option_unqualified: "%{model}(임베딩을 생성하는 것으로 알려져 있지 않음)"
+        embedding_provider: Embedding model provider
         heading: 기본 모델
         success: 기본 모델이 저장되었습니다.
       destroy:

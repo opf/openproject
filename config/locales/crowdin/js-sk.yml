@@ -117,7 +117,6 @@ sk:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Pridať
-    button_add_watcher: Pridať pozorovateľa
     button_advanced_filter: Rozšírený filter
     button_back: Späť
     button_back_to_list_view: Späť na zobrazenie zoznamu
@@ -969,11 +968,6 @@ sk:
       list: Table
       timeline: Ganttov graf
     watchers:
-      label_add: Pridať pozorovateľov
-      label_discard: Zrušiť výber
-      label_error_loading: Vyskytla sa chyba pri načítavaní pozorovateľov
-      label_loading: načítanie pozorovateľov...
-      label_search_watchers: Hľadať pozorovateľov
       typeahead_placeholder: Vyhľadajte možných pozorovateľov
     wiki_formatting:
       code: Zdrojový kód

@@ -29,17 +29,12 @@
 
 import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
-import { DynamicIconName } from 'core-app/shared/components/primer/dynamic-icon-map';
 
 @Component({
   selector: 'blankslate-icon',
-  template: '<svg octicon class="octicon blankslate-icon" [icon]="icon()" aria-hidden="true" />',
-  imports: [DynamicIconDirective],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  template: '<ng-content />',
 })
 export class BlankslateIconComponent {
-  readonly icon = input.required<DynamicIconName>();
 }
 
 export type BlankslateHeadingLevel = 2|3|4|5|6;

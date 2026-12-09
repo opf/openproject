@@ -117,7 +117,6 @@ he:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: הוספה
-    button_add_watcher: הוספת צופה
     button_advanced_filter: סינון מתקדם
     button_back: חזרה
     button_back_to_list_view: חזור לרשימה
@@ -960,11 +959,6 @@ he:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: Add watchers
-      label_discard: Discard selection
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: loading watchers...
-      label_search_watchers: Search watchers
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: קוד מוטבע

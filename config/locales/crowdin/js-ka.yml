@@ -117,7 +117,6 @@ ka:
       toggle_title: ბაზისური ხაზი
     breadcrumb: Breadcrumb
     button_add: დამატება
-    button_add_watcher: მაყურებლის დამატება
     button_advanced_filter: Advanced filter
     button_back: უკან
     button_back_to_list_view: Back to list view
@@ -951,11 +950,6 @@ ka:
       list: ცხრილი
       timeline: განტი
     watchers:
-      label_add: მაყურებლების დამატება
-      label_discard: Discard selection
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: loading watchers...
-      label_search_watchers: Search watchers
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: ხაზშივე კოდი

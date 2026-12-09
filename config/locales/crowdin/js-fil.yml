@@ -117,7 +117,6 @@ fil:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Magdagdag
-    button_add_watcher: Magdagdag ng manunuod
     button_advanced_filter: Advanced filter
     button_back: Bumalik
     button_back_to_list_view: Bumalik sa listahan ng view
@@ -951,11 +950,6 @@ fil:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: Magdagdag ng manunuod
-      label_discard: Itapon ang napili
-      label_error_loading: Isang mali ang naganap habang naglo-load ng mga manunuod
-      label_loading: naglo-load ang mga manunuod...
-      label_search_watchers: Hanapin ang mga manunuod
       typeahead_placeholder: Maghanap ng posibleng watchers
     wiki_formatting:
       code: Inline Code
