@@ -751,7 +751,8 @@ module Exports::PDF::Components::Gantt
     def build_row_text_lines(entry, top, page_index)
       text_layout = text_layout_for(page_index)
       return [] if text_layout.nil?
-      return page_index == 0 ? [build_group_row_title(entry, top)] : [] if entry.group?
+      return [] if entry.group? && page_index > 0
+      return [build_group_row_title(entry, top)] if entry.group?
 
       text_layout.columns.map do |layout_column|
         build_text_cell(text_layout.value(entry.work_package, layout_column.column),
