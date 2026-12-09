@@ -121,7 +121,7 @@ RSpec.describe MeetingAgendaItems::DropService do
 
       it "fails without renumbering either section", :aggregate_failures do
         expect(service_call).to be_failure
-        expect(service_call.message).to eq(I18n.t(:error_invalid_list_move_anchor))
+        expect(service_call.message).to eq(I18n.t(:error_agenda_item_moved))
         expect(first_item.reload.position).to eq(1)
         expect(section_two.agenda_items.reload.map { [it.id, it.position] })
           .to eq([[target_item.id, 1], [meeting_agenda_item.id, 2]])
@@ -200,6 +200,56 @@ RSpec.describe MeetingAgendaItems::DropService do
       it "fails without changing the agenda item", :aggregate_failures do
         expect { service_call }.not_to change { meeting_agenda_item.reload.attributes }
         expect(service_call).to be_failure
+      end
+    end
+
+    context "when appending to the destination" do
+      let!(:last_item) { create(:meeting_agenda_item, meeting:, meeting_section: section_two) }
+
+      subject(:service_call) do
+        described_class
+          .new(user:, meeting_agenda_item:, page_meeting:)
+          .call(list_id: list_id.to_s, append: true)
+      end
+
+      it "places the item after the destination's last item" do
+        expect(service_call).to be_success
+        expect(section_two.agenda_items.reload.map(&:id)).to eq([target_item.id, last_item.id, meeting_agenda_item.id])
+      end
+
+      it "resolves the last item when it moves, not when the menu was rendered" do
+        last_item.update!(meeting_section: section_one)
+
+        expect(service_call).to be_success
+        expect(section_two.agenda_items.reload.map(&:id)).to eq([target_item.id, meeting_agenda_item.id])
+      end
+
+      it "appends the second of two moves after the first" do
+        other_item = create(:meeting_agenda_item, meeting:, meeting_section: section_one)
+        service_call
+        described_class.new(user:, meeting_agenda_item: other_item, page_meeting:).call(list_id: list_id.to_s, append: true)
+
+        expect(section_two.agenda_items.reload.map(&:id))
+          .to eq([target_item.id, last_item.id, meeting_agenda_item.id, other_item.id])
+      end
+
+      context "within the item's own section" do
+        let(:list_id) { section_one.id }
+        let!(:meeting_agenda_item) { create(:meeting_agenda_item, meeting:, meeting_section: section_one) }
+        let!(:later_item) { create(:meeting_agenda_item, meeting:, meeting_section: section_one) }
+
+        it "moves the item to the end" do
+          expect(service_call).to be_success
+          expect(section_one.agenda_items.reload.map(&:id)).to eq([first_item.id, later_item.id, meeting_agenda_item.id])
+        end
+
+        it "fails without moving an item that no longer validates", :aggregate_failures do
+          meeting_agenda_item.update_column(:title, "")
+
+          expect(service_call).to be_failure
+          expect(service_call.errors.details[:title]).to include(error: :blank)
+          expect(section_one.agenda_items.reload.map(&:id)).to eq([first_item.id, meeting_agenda_item.id, later_item.id])
+        end
       end
     end
 

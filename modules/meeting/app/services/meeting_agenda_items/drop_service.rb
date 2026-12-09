@@ -78,8 +78,12 @@ module MeetingAgendaItems
     end
 
     def perform_drop
-      moved = MeetingSection.transaction { move_under_lock || raise(ActiveRecord::Rollback) }
-      return failure(I18n.t(:error_invalid_list_move_anchor)) unless moved
+      refusal = nil
+      MeetingSection.transaction do
+        refusal = move_under_lock
+        raise ActiveRecord::Rollback if refusal
+      end
+      return failure(refusal) if refusal
 
       ServiceResult.success(result: { section_changed: section_changed?,
                                       current_section: target_section,
@@ -91,17 +95,26 @@ module MeetingAgendaItems
     end
 
     def move_under_lock
-      return false unless lock_sections && item_still_in_old_section?
+      return I18n.t(:error_invalid_list_move_anchor) unless lock_sections
+      return I18n.t(:error_agenda_item_moved) unless item_still_in_old_section?
 
       move_to_target_section if section_changed?
-      move_after_anchor
+      I18n.t(:error_invalid_list_move_anchor) unless move_after_anchor
     end
 
     # A concurrent move may have deleted a default section or moved the item
     # between validation and the lock.
+    # Moving the last item out of a default section destroys it, which shifts the
+    # positions of its meeting's other sections, so those are locked up front too.
     def lock_sections
       ids = [@old_section.id, target_section.id].uniq
-      MeetingSection.where(id: ids).reorder(:id).lock.load.size == ids.size
+      locked_ids = MeetingSection
+        .where(id: ids)
+        .or(MeetingSection.where(meeting_id: @old_section.meeting_id, backlog: false))
+        .reorder(:id)
+        .lock
+        .ids
+      ids.all? { |id| locked_ids.include?(id) }
     end
 
     def item_still_in_old_section?
@@ -115,11 +128,19 @@ module MeetingAgendaItems
 
     def move_after_anchor
       return true if @meeting_agenda_item.vote_based_ordering?
+      return append_to_target_section if params[:append]
 
       @meeting_agenda_item.move_after_anchor(params[:prev_id], scope: target_section.agenda_items)
     end
 
+    def append_to_target_section
+      @meeting_agenda_item.move_to_bottom
+      @meeting_agenda_item.errors.none? || raise(ActiveRecord::RecordInvalid, @meeting_agenda_item)
+    end
+
     def valid_anchor?
+      return true if params[:append]
+
       prev_id = params[:prev_id]
       return true if prev_id.nil? || prev_id == ""
 
