@@ -29,81 +29,25 @@ module API
   module V3
     module CustomOptions
       class CustomOptionsAPI < ::API::OpenProjectAPI
+        helpers ::API::V3::CustomFields::ProjectSpecificValuesHelper
+
         resources :custom_options do
-          namespace ":id" do
-            params do
-              requires :id, type: Integer
+          route_param :id, type: Integer, desc: "Legacy custom option ID" do
+            after_validation do
+              authorize_logged_in
+              authorize_custom_field_item(CustomField::Hierarchy::Item.find_by!(legacy_option_id: params[:id]))
             end
 
-            helpers ::API::V3::CustomFields::ProjectSpecificValuesHelper
-
-            helpers do
-              def authorize_custom_option_visibility(custom_option)
-                case custom_option.custom_field
-                when WorkPackageCustomField
-                  authorized_work_package_option(custom_option)
-                when ProjectCustomField
-                  authorized_project_custom_option(custom_option)
-                when TimeEntryCustomField
-                  authorize_in_any_work_package(:log_own_time) do
-                    authorize_in_any_project(:log_time) do
-                      raise API::Errors::NotFound
-                    end
-                  end
-                when UserCustomField
-                  authorized_user_custom_option(custom_option)
-                when GroupCustomField
-                  authorized_group_custom_option(custom_option)
-                else
-                  raise API::Errors::NotFound
-                end
-              end
-
-              def authorized_work_package_option(custom_option)
-                allowed = (current_user.admin? || !custom_option.custom_field.admin_only?) &&
-                  WorkPackageCustomField
-                    .on_visible_type_and_project(
-                      current_user, projects: Project.with_visible_work_packages(current_user)
-                    )
-                    .exists?(id: custom_option.custom_field_id)
-
-                if !allowed || hidden_value?(custom_option, visible_value_ids(custom_option.custom_field))
-                  raise API::Errors::NotFound
-                end
-              end
-
-              def authorized_project_custom_option(custom_option)
-                unless ProjectCustomField
-                  .visible(current_user)
-                  .exists?(id: custom_option.custom_field_id)
-                  raise API::Errors::NotFound
-                end
-              end
-
-              def authorized_user_custom_option(custom_option)
-                unless UserCustomField
-                  .visible(current_user)
-                  .exists?(id: custom_option.custom_field_id)
-                  raise API::Errors::NotFound
-                end
-              end
-
-              def authorized_group_custom_option(custom_option)
-                unless GroupCustomField
-                  .visible(current_user)
-                  .exists?(id: custom_option.custom_field_id)
-                  raise API::Errors::NotFound
-                end
-              end
-            end
-
-            get do
-              co = CustomOption.find(params[:id])
-
-              authorize_custom_option_visibility(co)
-
-              CustomOptionRepresenter.new(co, current_user:)
-            end
+            get &::API::V3::Utilities::Endpoints::Show
+                   .new(model: CustomField::Hierarchy::Item,
+                        render_representer: ::API::V3::CustomFields::Hierarchy::HierarchyItemRepresenter,
+                        instance_generator: ->(*) do
+                          ::API::V3::CustomFields::Hierarchy::HierarchicalItemAggregate
+                            .new(item: @custom_field_item,
+                                 depth: @custom_field_item.depth - 1,
+                                 visible_ids: @visible_value_ids)
+                        end)
+                   .mount
           end
         end
       end

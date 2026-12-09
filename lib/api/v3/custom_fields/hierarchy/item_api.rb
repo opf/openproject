@@ -36,14 +36,7 @@ module API
             route_param :id, type: Integer, desc: "Custom Field Item ID" do
               after_validation do
                 authorize_logged_in
-
-                @custom_field_item = CustomField::Hierarchy::Item.find(params[:id])
-                custom_field = CustomField.visible.find(@custom_field_item.root.custom_field_id)
-
-                @visible_value_ids = visible_value_ids(custom_field)
-                if !@custom_field_item.root? && hidden_value?(@custom_field_item, @visible_value_ids)
-                  raise ::API::Errors::NotFound
-                end
+                authorize_custom_field_item(CustomField::Hierarchy::Item.find(params[:id]))
               end
 
               get &::API::V3::Utilities::Endpoints::Show
