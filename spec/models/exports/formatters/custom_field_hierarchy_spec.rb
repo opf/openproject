@@ -29,7 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Exports::Formatters::CustomField, with_ee: [:custom_field_hierarchies] do
+RSpec.describe Exports::Formatters::CustomField do
   let(:custom_field) { create(:custom_field, :hierarchy) }
   let(:root) { custom_field.hierarchy_root }
   let!(:homer) { create(:hierarchy_item, parent: root, label: "Homer", short: "HS") }
@@ -49,8 +49,8 @@ RSpec.describe Exports::Formatters::CustomField, with_ee: [:custom_field_hierarc
 
   describe "#format_for_export" do
     describe "with empty values" do
-      it "returns empty string" do
-        expect(subject.format_for_export(work_package, custom_field)).to eq("")
+      it "returns no values" do
+        expect(subject.format_for_export(work_package, custom_field)).to eq([])
       end
     end
 
@@ -60,7 +60,7 @@ RSpec.describe Exports::Formatters::CustomField, with_ee: [:custom_field_hierarc
       end
 
       it "returns the ancestors, label and short" do
-        expect(subject.format_for_export(work_package, custom_field)).to eq("Homer / Bart (BS)")
+        expect(subject.format_for_export(work_package, custom_field)).to eq(["Homer / Bart (BS)"])
       end
     end
 
@@ -70,7 +70,7 @@ RSpec.describe Exports::Formatters::CustomField, with_ee: [:custom_field_hierarc
       end
 
       it "returns the ancestors and label" do
-        expect(subject.format_for_export(work_package, custom_field)).to eq("Homer / Lisa")
+        expect(subject.format_for_export(work_package, custom_field)).to eq(["Homer / Lisa"])
       end
     end
 
@@ -84,9 +84,9 @@ RSpec.describe Exports::Formatters::CustomField, with_ee: [:custom_field_hierarc
         ]
       end
 
-      it "returns multiple comma-separated values" do
+      it "returns all values" do
         expect(subject.format_for_export(work_package, custom_field))
-          .to eq("Homer (HS), Homer / Bart (BS), Homer / Lisa, Homer / Lisa / Zia")
+          .to eq(["Homer (HS)", "Homer / Bart (BS)", "Homer / Lisa", "Homer / Lisa / Zia"])
       end
     end
   end
