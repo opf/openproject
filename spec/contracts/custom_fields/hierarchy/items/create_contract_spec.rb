@@ -45,7 +45,8 @@ RSpec.describe CustomFields::Hierarchy::Items::CreateContract,
   let(:label) { "Leia" }
   let(:short) { "LO" }
   let(:item_project) { nil }
-  let(:item) { CustomField::Hierarchy::Item.new(parent:, label:, short:, project: item_project) }
+  let(:default_value) { false }
+  let(:item) { CustomField::Hierarchy::Item.new(parent:, label:, short:, project: item_project, default_value:) }
 
   subject(:contract) { described_class.new(item, current_user) }
 
@@ -103,10 +104,22 @@ RSpec.describe CustomFields::Hierarchy::Items::CreateContract,
     it_behaves_like "contract is invalid", parent: :other_project
   end
 
+  context "as the default value" do
+    let(:default_value) { true }
+
+    it_behaves_like "contract is valid"
+  end
+
   context "for a project" do
     let(:item_project) { project }
 
     it_behaves_like "contract is valid"
+
+    context "as the default value" do
+      let(:default_value) { true }
+
+      it_behaves_like "contract is invalid", default_value: :project_value
+    end
 
     context "when the custom field does not allow additional project values" do
       let(:custom_field) { create(:hierarchy_wp_custom_field, allow_additional_project_values: false) }

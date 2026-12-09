@@ -43,7 +43,7 @@ module CustomFields
           end
         end
 
-        item_form.group(layout: :horizontal) do |input_group|
+        item_form.group(layout: :horizontal, align_items: :baseline) do |input_group|
           input_group.text_field(
             name: :label,
             label: I18n.t("custom_fields.admin.items.placeholder.label"),
@@ -60,6 +60,10 @@ module CustomFields
             weight_input_field(input_group)
           else
             raise ArgumentError, "Unsupported secondary input format: #{secondary_input_format}"
+          end
+
+          if root.custom_field.list? && @target_item.project_id.nil?
+            input_group.check_box(name: :default_value, label: I18n.t(:label_default))
           end
         end
 

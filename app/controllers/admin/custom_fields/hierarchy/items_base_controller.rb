@@ -149,11 +149,11 @@ module Admin
         private
 
         def create_item_params
-          params.expect(custom_field_hierarchy_item: %i[label short weight sort_order])
+          params.expect(custom_field_hierarchy_item: %i[label short weight sort_order default_value])
         end
 
         def update_item_params
-          params.expect(custom_field_hierarchy_item: %i[label short weight])
+          params.expect(custom_field_hierarchy_item: %i[label short weight default_value])
         end
 
         def find_new_parent
