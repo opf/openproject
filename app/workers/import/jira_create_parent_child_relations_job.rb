@@ -58,12 +58,20 @@ module Import
       @jira_import = Import::JiraImport.find(jira_import_id)
       @jira_base_url = @jira_import.jira.url
       @epic_link_field_ids = find_epic_link_field_ids
+      @epic_key_to_issue_map = build_epic_key_map
 
       cursor ||= @jira_import.get_job_cursor(self)
       enumerator_builder.active_record_on_records(
         Import::JiraIssue.where(jira_import_id:, jira_project_id:),
         cursor:
       )
+    end
+
+    def build_epic_key_map
+      Import::JiraIssue
+        .where(jira_import: @jira_import)
+        .where("payload -> 'fields' -> 'issuetype' ->> 'name' ILIKE 'epic'")
+        .index_by { |issue| issue.payload["key"] }
     end
 
     def each_iteration(jira_issue, _jira_import_id, _jira_project_id)
@@ -141,12 +149,12 @@ module Import
     end
 
     def find_epic_work_package(epic_key)
-      epic_jira_issue = Import::JiraIssue
-        .where(jira_import: @jira_import)
-        .where("payload ->> 'key' = ?", epic_key)
-        .first
+      epic_jira_issue = @epic_key_to_issue_map[epic_key]
 
       return @jira_import.find_op_leg(epic_jira_issue) if epic_jira_issue
+
+      # Only look outside current import if cross-project relations are allowed
+      return unless Setting.cross_project_work_package_relations?
 
       WorkPackage.find_by_display_id(epic_key)
     end
@@ -177,33 +185,51 @@ module Import
 
       if child_jira_issue
         @jira_import.find_op_leg(child_jira_issue)
-      else
+      elsif Setting.cross_project_work_package_relations?
+        # Only look outside current import if cross-project relations are allowed
         WorkPackage.find_by(origin_source: "jira_data_center", origin_id: child_origin_id, origin_host: @jira_base_url)
       end
     end
 
-    # rubocop:disable-next Metrics/AbcSize
     def set_parent(child_wp, parent_wp, retries: 0)
       Rails.logger.debug { "Setting parent of #{child_wp.id} to #{parent_wp.id}" }
       child_updated_at = child_wp.updated_at
       parent_updated_at = parent_wp.updated_at
 
+      ActiveRecord::Base.transaction do
+        update_parent!(child_wp, parent_wp)
+        restore_updated_at(child_wp, parent_wp, child_updated_at, parent_updated_at)
+      end
+    rescue ActiveRecord::StaleObjectError
+      handle_stale_object_error(child_wp, parent_wp, retries)
+    end
+
+    def update_parent!(child_wp, parent_wp)
       call = WorkPackages::UpdateService
         .new(user: User.system, model: child_wp, contract_class: EmptyContract)
         .with_state(bulk_duplicate_in_progress: true)
         .call(parent_id: parent_wp.id)
 
       raise call.message if call.failure?
+    end
 
-      WorkPackage.where(id: child_wp.id).update_all(updated_at: child_updated_at)
-      WorkPackage.where(id: parent_wp.id).update_all(updated_at: parent_updated_at)
-    rescue ActiveRecord::StaleObjectError
+    def handle_stale_object_error(child_wp, parent_wp, retries)
       child_wp.reload
       return if child_wp.parent_id.present?
 
-      raise if retries >= MAX_STALE_RETRIES
+      raise ActiveRecord::StaleObjectError.new(child_wp, :update) if retries >= MAX_STALE_RETRIES
 
       set_parent(child_wp, parent_wp, retries: retries + 1)
+    end
+
+    def restore_updated_at(child_wp, parent_wp, child_updated_at, parent_updated_at)
+      # Atomically restore updated_at for both work packages in a single query
+      sql = WorkPackage.sanitize_sql_array([
+                                             "updated_at = CASE id WHEN ? THEN ?::timestamp WHEN ? THEN ?::timestamp END",
+                                             child_wp.id, child_updated_at.iso8601(6),
+                                             parent_wp.id, parent_updated_at.iso8601(6)
+                                           ])
+      WorkPackage.where(id: [child_wp.id, parent_wp.id]).update_all(sql)
     end
   end
 end

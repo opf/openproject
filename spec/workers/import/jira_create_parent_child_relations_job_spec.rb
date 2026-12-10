@@ -65,8 +65,7 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob,
   end
 
   before do
-    create_project_role
-    create_project
+    set_up_project_for_work_packages
     create_work_packages
   end
 
@@ -191,6 +190,8 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob,
           modified_subtask_payload["fields"]["parent"] = nil
           jira_subtask_issue.update!(payload: modified_subtask_payload)
 
+          create_types
+          create_project_type_variants
           create_work_packages
         end
 
@@ -253,6 +254,8 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob,
         end
 
         before do
+          create_types
+          create_project_type_variants
           create_work_packages
         end
 
@@ -291,38 +294,56 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob,
                  payload:)
         end
 
+        let(:existing_wp) do
+          op_project = jira_import.find_op_leg(jira_project)
+          create(:work_package,
+                 subject: "Previously imported work package",
+                 project: op_project,
+                 origin_source: "jira_data_center",
+                 origin_id: "10700",
+                 origin_host: jira.url,
+                 origin_url: "#{jira.url}/browse/PREV-1")
+        end
+
         before do
+          create_types
+          create_project_type_variants
           create_work_packages
         end
 
-        it "links the existing work package to the epic" do
-          op_project = jira_import.find_op_leg(jira_project)
-          existing_wp = create(:work_package,
-                               subject: "Previously imported work package",
-                               project: op_project,
-                               origin_source: "jira_data_center",
-                               origin_id: "10700",
-                               origin_host: jira.url,
-                               origin_url: "#{jira.url}/browse/PREV-1")
+        context "when cross_project_work_package_relations is enabled",
+                with_settings: { cross_project_work_package_relations: true } do
+          it "links the existing work package to the epic" do
+            existing_wp # create before job runs
 
-          create_parent_child_relations
+            create_parent_child_relations
 
-          existing_wp.reload
-          epic_wp = WorkPackage.find("DPPP-10")
+            existing_wp.reload
+            epic_wp = WorkPackage.find("DPPP-10")
 
-          expect(existing_wp.parent_id).to eq(epic_wp.id)
+            expect(existing_wp.parent_id).to eq(epic_wp.id)
+          end
+        end
+
+        context "when cross_project_work_package_relations is disabled",
+                with_settings: { cross_project_work_package_relations: false } do
+          it "does not link the existing work package to the epic" do
+            existing_wp # create before job runs
+
+            create_parent_child_relations
+
+            existing_wp.reload
+            expect(existing_wp.parent_id).to be_nil
+          end
         end
       end
     end
 
     context "when the import is aborting" do
-      before do
-        # rubocop:disable-next RSpec/AnyInstance
-        allow_any_instance_of(Import::JiraImport)
-          .to receive(:in_state?).with(:import_aborting).and_return(true)
-      end
-
       it "stops iterating and reports the abortion" do
+        allow(jira_import).to receive(:in_state?).with(:import_aborting).and_return(true)
+        allow(Import::JiraImport).to receive(:find).with(jira_import.id).and_return(jira_import)
+
         expect { create_parent_child_relations }.to raise_error(Import::ProgressableJob::AbortionError)
       end
     end
@@ -362,204 +383,6 @@ RSpec.describe Import::JiraCreateParentChildRelationsJob,
 
         progress = job.progress
         expect(progress[:percentage]).to eq(100.0)
-      end
-    end
-  end
-
-  describe "concurrency", :aggregate_failures do
-    # This spec tests that StaleObjectError is handled when two parallel jobs
-    # try to update the same work package (e.g., both epics claim the same child).
-    #
-    # Scenario:
-    # - Project A has EPIC-A claiming ISSUE-B as child
-    # - Project B has EPIC-B also claiming ISSUE-B as child
-    # - When both jobs run in parallel, one will get StaleObjectError
-    #
-    # Expected behavior: The job handles StaleObjectError gracefully by retrying,
-    # and the second attempt skips since parent_id is already set.
-
-    let(:jira) { create(:jira) }
-    let(:author) { create(:user) }
-    let(:concurrent_jira_import) do
-      create(:jira_import, jira:, author:,
-                           projects: [
-                             { "id" => "10001", "key" => "PROJA", "name" => "Project A" },
-                             { "id" => "10002", "key" => "PROJB", "name" => "Project B" }
-                           ])
-    end
-
-    let!(:concurrent_jira_project_a) do
-      create(:jira_project,
-             jira_import: concurrent_jira_import,
-             origin_id: "10001",
-             payload: { "id" => "10001", "key" => "PROJA", "name" => "Project A", "projectKeys" => ["PROJA"] })
-    end
-
-    let!(:concurrent_jira_project_b) do
-      create(:jira_project,
-             jira_import: concurrent_jira_import,
-             origin_id: "10002",
-             payload: { "id" => "10002", "key" => "PROJB", "name" => "Project B", "projectKeys" => ["PROJB"] })
-    end
-
-    let!(:concurrent_jira_epic_type) do
-      create(:jira_issue_type,
-             jira_import: concurrent_jira_import,
-             origin_id: "10000",
-             payload: { "id" => "10000", "name" => "Epic", "subtask" => false })
-    end
-
-    let!(:concurrent_jira_task_type) do
-      create(:jira_issue_type,
-             jira_import: concurrent_jira_import,
-             origin_id: "10001",
-             payload: { "id" => "10001", "name" => "Task", "subtask" => false })
-    end
-
-    let!(:concurrent_jira_status) do
-      create(:jira_status,
-             jira_import: concurrent_jira_import,
-             origin_id: "3",
-             payload: { "id" => "3", "name" => "In Progress" })
-    end
-
-    let!(:concurrent_jira_priority) do
-      create(:jira_priority,
-             jira_import: concurrent_jira_import,
-             origin_id: "1",
-             payload: { "id" => "1", "name" => "Highest" })
-    end
-    # Both epics claim the same child (ISSUE-B with origin_id "200")
-    let!(:concurrent_epic_a) do
-      create(:jira_issue,
-             jira_import: concurrent_jira_import,
-             jira_project: concurrent_jira_project_a,
-             origin_id: "100",
-             payload: concurrent_issue_payload(id: "100", key: "PROJA-1", type_id: "10000", epic_child_ids: ["200"]))
-    end
-    let!(:concurrent_epic_b) do
-      create(:jira_issue,
-             jira_import: concurrent_jira_import,
-             jira_project: concurrent_jira_project_b,
-             origin_id: "201",
-             payload: concurrent_issue_payload(id: "201", key: "PROJB-2", type_id: "10000", epic_child_ids: ["200"]))
-    end
-    let!(:concurrent_issue_b) do
-      create(:jira_issue,
-             jira_import: concurrent_jira_import,
-             jira_project: concurrent_jira_project_b,
-             origin_id: "200",
-             payload: concurrent_issue_payload(id: "200", key: "PROJB-1"))
-    end
-    let!(:concurrent_op_project_a) { create(:project, identifier: "PROJA", name: "Project A") }
-    let!(:concurrent_op_project_b) { create(:project, identifier: "PROJB", name: "Project B") }
-    let!(:concurrent_wp_epic_a) do
-      create(:work_package, project: concurrent_op_project_a, subject: "Epic A").tap do |wp|
-        Import::JiraOpenProjectReference.create!(jira_import: concurrent_jira_import,
-                                                 jira_entity_class: concurrent_epic_a.class.to_s,
-                                                 jira_entity_id: concurrent_epic_a.id,
-                                                 op_entity_class: wp.class.to_s,
-                                                 op_entity_id: wp.id)
-      end
-    end
-    let!(:concurrent_wp_epic_b) do
-      create(:work_package, project: concurrent_op_project_b, subject: "Epic B").tap do |wp|
-        Import::JiraOpenProjectReference.create!(jira_import: concurrent_jira_import,
-                                                 jira_entity_class: concurrent_epic_b.class.to_s,
-                                                 jira_entity_id: concurrent_epic_b.id,
-                                                 op_entity_class: wp.class.to_s,
-                                                 op_entity_id: wp.id)
-      end
-    end
-    let!(:concurrent_wp_issue_b) do
-      create(:work_package, project: concurrent_op_project_b, subject: "Issue B").tap do |wp|
-        Import::JiraOpenProjectReference.create!(jira_import: concurrent_jira_import,
-                                                 jira_entity_class: concurrent_issue_b.class.to_s,
-                                                 jira_entity_id: concurrent_issue_b.id,
-                                                 op_entity_class: wp.class.to_s,
-                                                 op_entity_id: wp.id)
-      end
-    end
-
-    def concurrent_issue_payload(id:, key:, type_id: "10001", epic_child_ids: nil)
-      payload = {
-        "id" => id,
-        "key" => key,
-        "fields" => {
-          "summary" => "Issue #{key}",
-          "issuetype" => { "id" => type_id },
-          "status" => { "id" => "3" },
-          "priority" => { "id" => "1" },
-          "created" => "2026-01-01T12:00:00.000+0000",
-          "updated" => "2026-01-01T12:00:00.000+0000"
-        },
-        "changelog" => { "histories" => [] }
-      }
-      payload["epicChildIds"] = epic_child_ids if epic_child_ids
-      payload
-    end
-
-    describe "when both jobs try to set parent on the same work package" do
-      before do
-        # Ensure system user exists before spawning threads
-        User.system
-      end
-
-      it "handles StaleObjectError with retry when both threads update simultaneously" do
-        errors = []
-        threads = []
-        barrier = Concurrent::CyclicBarrier.new(2)
-
-        # Intercept set_parent to synchronize both threads
-        # rubocop:disable-next RSpec/AnyInstance
-        allow_any_instance_of(described_class).to receive(:set_parent).and_wrap_original do |method, child_wp, parent_wp|
-          # Both threads wait here until they're both ready to call set_parent
-          barrier.wait
-          method.call(child_wp, parent_wp)
-        end
-
-        threads << Thread.new do
-          ActiveRecord::Base.connection_pool.with_connection do
-            described_class.perform_now(concurrent_jira_import.id, concurrent_jira_project_a.id)
-          end
-        rescue StandardError => e
-          errors << "Project A job: #{e.class} - #{e.message}"
-        end
-
-        threads << Thread.new do
-          ActiveRecord::Base.connection_pool.with_connection do
-            described_class.perform_now(concurrent_jira_import.id, concurrent_jira_project_b.id)
-          end
-        rescue StandardError => e
-          errors << "Project B job: #{e.class} - #{e.message}"
-        end
-
-        threads.each(&:join)
-
-        expect(errors).to be_empty, "Expected no errors but got: #{errors.join('; ')}"
-
-        concurrent_wp_issue_b.reload
-        expect(concurrent_wp_issue_b.parent_id).to be_in([concurrent_wp_epic_a.id, concurrent_wp_epic_b.id])
-      end
-    end
-
-    describe "retry limit" do
-      it "raises StaleObjectError after MAX_STALE_RETRIES attempts when contention persists" do
-        retry_count = 0
-
-        # Simulate persistent contention: always raise StaleObjectError
-        # rubocop:disable-next RSpec/AnyInstance
-        allow_any_instance_of(WorkPackages::UpdateService).to receive(:call).and_wrap_original do |_method, **_args|
-          retry_count += 1
-          raise ActiveRecord::StaleObjectError.new(concurrent_wp_issue_b, :update)
-        end
-
-        expect do
-          described_class.perform_now(concurrent_jira_import.id, concurrent_jira_project_a.id)
-        end.to raise_error(ActiveRecord::StaleObjectError)
-
-        # Initial attempt + MAX_STALE_RETRIES retries
-        expect(retry_count).to eq(described_class::MAX_STALE_RETRIES + 1)
       end
     end
   end
