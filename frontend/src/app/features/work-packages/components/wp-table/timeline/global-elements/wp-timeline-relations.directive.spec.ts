@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { waitFor } from '@testing-library/dom';
 import { RelationResource } from 'core-app/features/hal/resources/relation-resource';
@@ -71,6 +72,19 @@ describe('Timeline relation attachment ownership', () => {
     await nextTask();
     expect(container.innerHTML).toBe(original);
     retiredNodes.forEach((node, index) => expect(container.children[index]).toBe(node));
+  });
+
+  it('draws the relations of a work package again when the row source announces it', async () => {
+    const { container } = await drawRelation();
+    const drawn = Array.from(container.querySelectorAll('.relation-line'));
+
+    m.injector.get(WorkPackageRowSource).put(
+      buildWorkPackage({ id: '1', attributes: { injector: m.injector, startDate: '2026-10-01', dueDate: '2026-10-04' } }),
+    );
+
+    const redrawn = Array.from(container.querySelectorAll('.relation-line'));
+    expect(redrawn.length).toBeGreaterThan(0);
+    redrawn.forEach((line) => expect(drawn).not.toContain(line));
   });
 
   it('draws cached relations again for a fresh attachment', async () => {

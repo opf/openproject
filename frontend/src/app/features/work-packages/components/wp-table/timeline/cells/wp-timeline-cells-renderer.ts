@@ -28,6 +28,8 @@
 import { Injector } from '@angular/core';
 import { runCleanup } from 'core-app/shared/helpers/angular/owned-ui-cleanup';
 import { States } from 'core-app/core/states/states.service';
+import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { HalResourceEditingService } from 'core-app/shared/components/fields/edit/services/hal-resource-editing.service';
 import { lazyInject } from 'core-app/shared/helpers/angular/lazy-inject';
 import { WorkPackageTimelineTableController } from '../container/wp-timeline-container.directive';
@@ -39,6 +41,8 @@ import { WorkPackageTimelineCell } from './wp-timeline-cell';
 export class WorkPackageTimelineCellsRenderer {
   // Injections
   public readonly states = lazyInject(States, { injector: () => this.injector });
+
+  private readonly rowSource = lazyInject(WorkPackageRowSource, { injector: () => this.injector });
 
   public readonly halEditing = lazyInject(HalResourceEditingService, { injector: () => this.injector });
 
@@ -109,8 +113,7 @@ export class WorkPackageTimelineCellsRenderer {
         return;
       }
 
-      const state = this.states().workPackages.get(wpId);
-      if (state.isPristine()) {
+      if (!this.workPackageFor(wpId)) {
         return;
       }
 
@@ -132,6 +135,10 @@ export class WorkPackageTimelineCellsRenderer {
     });
   }
 
+  private workPackageFor(wpId:string):WorkPackageResource|undefined {
+    return this.rowSource().row(wpId) ?? this.states().workPackages.get(wpId).value;
+  }
+
   private buildCell(classIdentifier:string, workPackageId:string) {
     return new WorkPackageTimelineCell(
       this.injector,
@@ -144,7 +151,7 @@ export class WorkPackageTimelineCellsRenderer {
   }
 
   private renderInfoFor(wpId:string, isDuplicatedCell?:boolean, withAlternativeLabels?:boolean):RenderInfo {
-    const wp = this.states().workPackages.get(wpId).value!;
+    const wp = this.workPackageFor(wpId)!;
     return {
       viewParams: this.wpTimeline.viewParameters,
       workPackage: wp,

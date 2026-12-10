@@ -26,7 +26,6 @@
 //++
 
 import moment, { Moment } from 'moment';
-import { InputState, MultiInputState } from '@openproject/reactivestates';
 import { WorkPackageChangeset } from 'core-app/features/work-packages/components/wp-edit/work-package-changeset';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { TimelineZoomLevel } from 'core-app/features/hal/resources/query-resource';
@@ -173,7 +172,7 @@ export function getTimeSlicesForHeader(vp:TimelineViewParameters,
 }
 
 export function calculateDaySpan(visibleWorkPackages:RenderedWorkPackage[],
-  loadedWorkPackages:MultiInputState<WorkPackageResource>,
+  workPackageFor:(id:string) => WorkPackageResource|undefined,
   _viewParameters:TimelineViewParameters):number {
   let earliest:Moment = moment();
   let latest:Moment = moment();
@@ -184,8 +183,7 @@ export function calculateDaySpan(visibleWorkPackages:RenderedWorkPackage[],
     if (!wpId) {
       return;
     }
-    const workPackageState:InputState<WorkPackageResource> = loadedWorkPackages.get(wpId);
-    const workPackage:WorkPackageResource|undefined = workPackageState.value;
+    const workPackage = workPackageFor(wpId);
 
     if (!workPackage) {
       return;

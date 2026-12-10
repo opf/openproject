@@ -35,6 +35,7 @@ import { WorkPackageViewSortByService } from 'core-app/features/work-packages/ro
 import { TableDragActionsRegistryService } from 'core-app/features/work-packages/components/wp-table/drag-and-drop/actions/table-drag-actions-registry.service';
 import { TableDragActionService } from 'core-app/features/work-packages/components/wp-table/drag-and-drop/actions/table-drag-action.service';
 import { States } from 'core-app/core/states/states.service';
+import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { DragAndDropService, DragIntent } from 'core-app/shared/helpers/drag-and-drop/drag-and-drop.service';
 import { WorkPackageViewGroupByService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-group-by.service';
 import { WorkPackageViewHierarchiesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-hierarchy.service';
@@ -139,7 +140,7 @@ export class DragAndDropTransformer implements RowMover {
         const wpId = row.dataset.workPackageId;
         if (!wpId) return false;
 
-        const workPackage = this.states.workPackages.get(wpId).value;
+        const workPackage = this.rowFor(wpId);
         return !!workPackage && this.actionService.canPickup(workPackage);
       },
       // A detached `<tr>` clone loses its column widths and drags the row's
@@ -147,7 +148,7 @@ export class DragAndDropTransformer implements RowMover {
       renderPreview: (row, preview) => {
         if (table.destroyed) return;
         const wpId = row.dataset.workPackageId;
-        const workPackage = wpId ? this.states.workPackages.get(wpId).value : undefined;
+        const workPackage = wpId ? this.rowFor(wpId) : undefined;
         if (!workPackage) {
           return;
         }
@@ -335,7 +336,7 @@ export class DragAndDropTransformer implements RowMover {
 
     const row = locateTableRow(workPackageId, this.table.tbody);
     const label = row?.querySelector<HTMLElement>('th[scope="row"]')?.dataset.rowHeaderName
-      ?? this.states.workPackages.get(workPackageId).value?.subjectWithId()
+      ?? this.rowFor(workPackageId)?.subjectWithId()
       ?? workPackageId;
     void announce(
       I18n.t('js.sortable_lists.announcements.moved', { label, position: index + 1, total: order.length }),
@@ -377,7 +378,7 @@ export class DragAndDropTransformer implements RowMover {
     const sortService = this.wpTableSortBy;
     const originalQuery = querySpace.query.value;
     const wpId = intent.sourceId;
-    let workPackage = this.states.workPackages.get(wpId).value;
+    let workPackage = this.rowFor(wpId);
     const isCurrent = () => !table.destroyed && querySpace.query.value === originalQuery;
     let recoverIfCurrent:() => void = () => undefined;
     let refresh:Promise<boolean>|null = null;
@@ -597,5 +598,9 @@ export class DragAndDropTransformer implements RowMover {
       .filter((row) => row.renderType === 'primary')
       .filter(isSelectableOccurrence)
       .map((row) => row.workPackageId);
+  }
+
+  private rowFor(workPackageId:string):WorkPackageResource|undefined {
+    return this.table.rowSource.row(workPackageId) ?? this.states.workPackages.get(workPackageId).value;
   }
 }

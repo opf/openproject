@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { AfterViewInit, OnDestroy, Component, DestroyRef, ElementRef, Injector, inject } from '@angular/core';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import {
@@ -40,7 +41,6 @@ import {
 } from 'rxjs/operators';
 import {
   input,
-  InputState,
 } from '@openproject/reactivestates';
 import { WorkPackageTable } from 'core-app/features/work-packages/components/wp-fast-table/wp-fast-table';
 import { WorkPackageTimelineCellsRenderer } from 'core-app/features/work-packages/components/wp-table/timeline/cells/wp-timeline-cells-renderer';
@@ -104,6 +104,8 @@ export class WorkPackageTimelineTableController implements AfterViewInit, OnDest
   private releaseAttachment:() => void = () => undefined;
   private elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private states = inject(States);
+
+  private readonly rowSource = inject(WorkPackageRowSource);
   wpTableComponent = inject(WorkPackagesTableComponent);
   private toastService = inject(ToastService);
   private wpTableTimeline = inject(WorkPackageViewTimelineService);
@@ -505,8 +507,7 @@ export class WorkPackageTimelineTableController implements AfterViewInit, OnDest
       if (!wpId) {
         return;
       }
-      const workPackageState:InputState<WorkPackageResource> = this.states.workPackages.get(wpId);
-      const workPackage:WorkPackageResource|undefined = workPackageState.value;
+      const workPackage = this.workPackageFor(wpId);
 
       if (!workPackage) {
         return;
@@ -585,13 +586,17 @@ export class WorkPackageTimelineTableController implements AfterViewInit, OnDest
     return changed;
   }
 
+  private workPackageFor(id:string):WorkPackageResource|undefined {
+    return this.rowSource.row(id) ?? this.states.workPackages.get(id).value;
+  }
+
   private applyAutoZoomLevel() {
     if (this.workPackageIdOrder.length === 0) {
       return;
     }
 
     const workPackagesToCalculateWidthFrom = this.getWorkPackagesToCalculateTimelineWidthFrom();
-    const daysSpan = calculateDaySpan(workPackagesToCalculateWidthFrom, this.states.workPackages, this._viewParameters);
+    const daysSpan = calculateDaySpan(workPackagesToCalculateWidthFrom, (id) => this.workPackageFor(id), this._viewParameters);
     const timelineWidthInPx = this.element.parentElement?.clientWidth! - (2 * requiredPixelMarginLeft);
 
     for (const zoomLevel of zoomLevelOrder) {
