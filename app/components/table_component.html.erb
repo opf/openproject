@@ -38,19 +38,7 @@ See COPYRIGHT and LICENSE files for more details.
         <thead>
           <tr>
             <% headers.each do |name, options| %>
-              <% if sortable_column?(name) %>
-                <%= helpers.sort_header_tag(name, **options) %>
-              <% else %>
-                <th aria-label="<%= options[:caption] %>">
-                  <div class="generic-table--sort-header-outer">
-                    <div class="generic-table--sort-header">
-                      <span>
-                        <%= options[:caption] %>
-                      </span>
-                    </div>
-                  </div>
-                </th>
-              <% end %>
+              <%= helpers.sort_header_tag(name, sortable: sortable_column?(name), **options) %>
             <% end %>
             <th>
               <%# last column for buttons %>

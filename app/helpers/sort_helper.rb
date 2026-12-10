@@ -280,24 +280,11 @@ module SortHelper
     safe_query_params(allowed_params).merge(sort_options)
   end
 
-  # Returns a link which sorts by the named column.
-  #
-  # - column is the name of an attribute in the sorted record collection.
-  # - the optional caption explicitly specifies the displayed link text.
-  # - 2 CSS classes reflect the state of the link: sort and asc or desc
-  #
-  def sort_link(column, caption, default_order, allowed_params: nil, **html_options)
-    caption ||= column.to_s.humanize
-
-    sort_options = sort_by_options(column, nil, default_order, allowed_params:, **html_options)
-    html_options.delete(:param) # remove the `param` as we do not want it on our link-tag
-    link_to_content_update(h(caption), sort_options, html_options.merge(rel: :nofollow))
-  end
-
   # Returns a table header <th> tag with a sort link for the named column
-  # attribute.
+  # attribute, rendered by the OpPrimer::TableHeaderCellComponent.
   #
   # Options:
+  #   :sortable    Whether the header links to sorting by the column (defaults to true).
   #   :caption     The displayed link name (defaults to titleized column name).
   #   :title       The tag's 'title' attribute (defaults to 'Sort by :caption').
   #
@@ -308,20 +295,25 @@ module SortHelper
   #   <%= sort_header_tag('id', title: 'Sort by contact ID') %>
   #
   #   Generates (for the users controller and if the table is sorted by the column)
-  #     <th>
-  #       <div class="generic-table--sort-header-outer">
-  #         <div class="generic-table--sort-header">
-  #           <span class="sort asc">
-  #             <a href="/users?sort=id:desc%3Adesc">Id</a>
-  #           </span>
+  #     <th aria-label="Id" aria-sort="ascending" title="Ascending sorted by &quot;Id&quot;" class="table-header-cell">
+  #       <a rel="nofollow" target="_top" class="table-header-cell--action" href="/users?sort=id:desc%3Adesc">
+  #         <div class="table-header-cell--content table-header-cell--content_no-padding">
+  #           Id <svg class="octicon octicon-sort-asc table-header-cell--sort-indicator">…</svg>
   #         </div>
-  #       </div>
+  #       </a>
   #     </th>
   #
-  def sort_header_tag(column, allowed_params: nil, **)
-    with_sort_header_options(column, with_title: true, allowed_params:, **) do |col, cap, default_order, **opts|
-      sort_link(col, cap, default_order, **opts) + sort_indicator(col)
+  def sort_header_tag(column, sortable: true, allowed_params: nil, **options)
+    header = extract_sort_header_options!(column, options, with_title: sortable)
+    arguments = { caption: header[:caption], **options }
+
+    if sortable
+      arguments[:order] = order_string(column)
+      arguments[:href] = url_for(sort_by_options(column, nil, header[:default_order], allowed_params:, param: header[:param]))
+      arguments[:link_arguments] = { rel: "nofollow", target: "_top", title: options[:title], **header.slice(:lang, :data) }
     end
+
+    render OpPrimer::TableHeaderCellComponent.new(**arguments)
   end
 
   # Returns a clickable column header. When clicked, an action menu with multiple possible actions will
@@ -329,35 +321,30 @@ module SortHelper
   #
   # This is a more specific version of #sort_header_tag.
   # For "filter by" to work properly, you must pass a Hash for `filter_column_mapping`.
-  def sort_header_with_action_menu(column, all_columns, filter_column_mapping = {}, allowed_params: nil, **)
-    with_sort_header_options(column.attribute, with_title: false, allowed_params:, **) do |_col, cap, default_order, **opts|
-      action_menu(column, all_columns, cap, default_order, filter_column_mapping, **opts.except(:title))
+  def sort_header_with_action_menu(column, all_columns, filter_column_mapping = {}, allowed_params: nil, **options)
+    header = extract_sort_header_options!(column.attribute, options)
+
+    render OpPrimer::TableHeaderCellComponent.new(caption: header[:caption], order: order_string(column.attribute),
+                                                  padded: false, **options) do
+      action_menu(column, all_columns, header[:caption], header[:default_order], filter_column_mapping,
+                  allowed_params:, **header.slice(:param, :lang, :data, :sortable))
     end
   end
 
-  # Extracts the given `options` and provides them to a block.
-  # See #sort_header_tag and #sort_header_with_action_menu for usage examples.
-  def with_sort_header_options(column, allowed_params: nil, with_title: false, **options) # rubocop:disable Metrics/AbcSize
+  # Removes the options meant for the links within the header from `options`,
+  # leaving only those for the <th> tag.
+  def extract_sort_header_options!(column, options, with_title: false)
     caption = get_caption(column, options)
-
-    default_order = options.delete(:default_order) || "asc"
-    lang = options.delete(:lang) || nil
-    param = options.delete(:param) || :sort
-    data = options.delete(:data) || {}
-
     options[:title] = sort_header_title(column, caption, options) if with_title
-    options[:icon_only_header] = column == :favorited
 
-    # Give the header cell an explicit accessible name equal to the plain caption.
-    # Without it, the column header's accessible name is derived from its contents,
-    # which can include the action menu trigger text and is uppercased by the
-    # `text-transform` styling, neither of which should be part of the name.
-    options[:"aria-label"] = caption if caption.present?
-
-    within_sort_header_tag_hierarchy(options, sort_class(column)) do
-      yield(column, caption, default_order, allowed_params:, param:, lang:, title: options[:title],
-                                            sortable: options.fetch(:sortable, false), data:)
-    end
+    {
+      caption:,
+      default_order: options.delete(:default_order) || "asc",
+      param: options.delete(:param) || :sort,
+      lang: options.delete(:lang),
+      data: options.delete(:data) || {},
+      sortable: options.delete(:sortable) || false
+    }
   end
 
   def sort_key(key)
@@ -405,7 +392,7 @@ module SortHelper
     # the action menu.
     content_args = html_options.merge(rel: :nofollow, param: nil)
 
-    render Primer::Alpha::ActionMenu.new(menu_id: "menu-#{attribute}") do |menu|
+    render Primer::Alpha::ActionMenu.new(menu_id: "menu-#{attribute}", display: :flex, flex: 1) do |menu|
       action_button(menu, column, caption, favorite: column == :favorited)
 
       # Some columns are not sortable or do not offer a suitable filter. Omit those actions for them.
@@ -418,13 +405,13 @@ module SortHelper
   end
 
   def action_button(menu, column, caption, favorite: false)
-    additional_menu_classes = ["generic-table--action-menu-button",
+    additional_menu_classes = ["generic-table--action-menu-button table-header-cell--action",
                                column.respond_to?(:action_menu_classes) ? column.action_menu_classes : nil]
                                 .compact
                                 .join(" ")
 
     menu.with_show_button(scheme: :link, color: :default, text_transform: :uppercase,
-                          underline: false, display: :inline_flex,
+                          underline: false, align_content: :start,
                           classes: additional_menu_classes) do |button|
       if favorite
         # This column only shows an icon, no text.
@@ -563,16 +550,7 @@ module SortHelper
   end
 
   def sort_indicator(column)
-    order = order_string(column)
-    return "".html_safe if order.nil?
-
-    render Primer::Beta::Octicon.new(icon: :"sort-#{order}", size: :small, classes: "generic-table--sort-indicator")
-  end
-
-  def sort_class(column)
-    order = order_string(column)
-
-    order.nil? ? nil : "sort #{order}"
+    render OpPrimer::TableHeaderCellComponent::SortIndicatorComponent.new(order: order_string(column))
   end
 
   def order_string(column, inverted: false)
@@ -581,21 +559,6 @@ module SortHelper
         inverted ? "desc" : "asc"
       else
         inverted ? "asc" : "desc"
-      end
-    end
-  end
-
-  def within_sort_header_tag_hierarchy(options, classes, &)
-    # A column with all icon and no text requires other styles:
-    icon_header = options.delete(:icon_only_header) { false }
-    outer_classes = icon_header ? " generic-table--header_no-padding" : ""
-    inner_classes = icon_header ? " generic-table--header_centered generic-table--header_no-min-width" : ""
-
-    content_tag "th", options do
-      content_tag "div", class: "generic-table--sort-header-outer#{outer_classes}" do
-        content_tag "div", class: "generic-table--sort-header#{inner_classes}" do
-          content_tag("span", class: classes, &)
-        end
       end
     end
   end

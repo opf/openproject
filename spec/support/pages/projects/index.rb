@@ -410,13 +410,13 @@ module Pages
       end
 
       def click_table_header_to_open_action_menu(column_name)
-        find(".generic-table--sort-header #menu-#{column_name.downcase}-button").click
+        find(".table-header-cell--content #menu-#{column_name.downcase}-button").click
       end
 
       def sort_via_action_menu(column_name, direction:)
         raise ArgumentError, "direction should be :asc or :desc" unless %i[asc desc].include?(direction)
 
-        find(".generic-table--sort-header a[data-test-selector='#{column_name.downcase}-sort-#{direction}']").click
+        find(".table-header-cell--content a[data-test-selector='#{column_name.downcase}-sort-#{direction}']").click
       end
 
       def expect_no_sorting_option_in_action_menu(column_name)
@@ -428,16 +428,16 @@ module Pages
         raise ArgumentError, "direction should be :left or :right" unless %i[left right].include?(direction)
 
         wait_for_turbo_stream do
-          find(".generic-table--sort-header a[data-test-selector='#{column_name.downcase}-move-col-#{direction}']").click
+          find(".table-header-cell--content a[data-test-selector='#{column_name.downcase}-move-col-#{direction}']").click
         end
       end
 
       def remove_column_via_action_menu(column_name)
-        find(".generic-table--sort-header a[data-test-selector='#{column_name.downcase}-remove-column']").click
+        find(".table-header-cell--content a[data-test-selector='#{column_name.downcase}-remove-column']").click
       end
 
       def click_add_column_in_action_menu(column_name)
-        find(".generic-table--sort-header a[data-test-selector='#{column_name.downcase}-add-column']").click
+        find(".table-header-cell--content a[data-test-selector='#{column_name.downcase}-add-column']").click
       end
 
       def expect_filter_option_in_action_menu(column_name)
@@ -455,7 +455,8 @@ module Pages
       def expect_sort_order_via_table_header(column_name, direction:)
         raise ArgumentError, "direction should be :asc or :desc" unless %i[asc desc].include?(direction)
 
-        find(".generic-table--sort-header .#{direction} .Button-label", text: column_name.upcase)
+        expect(page).to have_selector(:columnheader, text: column_name.upcase,
+                                                     aria: { sort: direction == :asc ? "ascending" : "descending" })
       end
 
       def set_page_size(size)

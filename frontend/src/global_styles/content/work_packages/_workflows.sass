@@ -51,6 +51,9 @@ turbo-frame#workflow-table
     thead th:first-child
       box-shadow: none
 
+    thead th.-max
+      --table-header-cell-content-max-inline-size: none
+
     tbody
       span.workflow-table--turned-header
         white-space: nowrap
@@ -63,9 +66,6 @@ turbo-frame#workflow-table
         font-weight: var(--base-text-weight-bold)
         max-width: 220px
         @include text-shortener
-
-    .generic-table--sort-header-outer:hover
-      background: none
 
 #workflow_summary
   td:first-child:not(:has(.workflow-table--turned-header)),

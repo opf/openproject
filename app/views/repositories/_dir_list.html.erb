@@ -39,69 +39,13 @@ See COPYRIGHT and LICENSE files for more details.
       </colgroup>
       <thead>
         <tr id="root">
-          <th>
-            <div class="generic-table--sort-header-outer">
-              <div class="generic-table--sort-header">
-                <span>
-                  <%= Attachment.human_attribute_name(:filename) %>
-                </span>
-              </div>
-            </div>
-          </th>
-          <th class="sr-only">
-            <div class="generic-table--sort-header-outer">
-              <div class="generic-table--sort-header">
-                <span>
-                  <%= I18n.t("js.tl_toolbar.outlines") %>
-                </span>
-              </div>
-            </div>
-          </th>
-          <th>
-            <div class="generic-table--sort-header-outer">
-              <div class="generic-table--sort-header">
-                <span>
-                  <%= Attachment.human_attribute_name(:filesize) %>
-                </span>
-              </div>
-            </div>
-          </th>
-          <th>
-            <div class="generic-table--sort-header-outer">
-              <div class="generic-table--sort-header">
-                <span>
-                  <%= t(:label_revision) %>
-                </span>
-              </div>
-            </div>
-          </th>
-          <th>
-            <div class="generic-table--sort-header-outer">
-              <div class="generic-table--sort-header">
-                <span>
-                  <%= t(:label_age) %>
-                </span>
-              </div>
-            </div>
-          </th>
-          <th>
-            <div class="generic-table--sort-header-outer">
-              <div class="generic-table--sort-header">
-                <span>
-                  <%= Changeset.human_attribute_name(:author) %>
-                </span>
-              </div>
-            </div>
-          </th>
-          <th>
-            <div class="generic-table--sort-header-outer">
-              <div class="generic-table--sort-header">
-                <span>
-                  <%= Changeset.human_attribute_name(:comments) %>
-                </span>
-              </div>
-            </div>
-          </th>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: Attachment.human_attribute_name(:filename)) %>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: I18n.t("js.tl_toolbar.outlines"), class: "sr-only") %>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: Attachment.human_attribute_name(:filesize)) %>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: t(:label_revision)) %>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: t(:label_age)) %>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: Changeset.human_attribute_name(:author)) %>
+          <%= render OpPrimer::TableHeaderCellComponent.new(caption: Changeset.human_attribute_name(:comments)) %>
         </tr>
       </thead>
       <tbody>

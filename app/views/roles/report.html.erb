@@ -89,57 +89,45 @@ See COPYRIGHT and LICENSE files for more details.
               </colgroup>
               <thead>
                 <tr>
-                  <th>
-                    <div class="generic-table--sort-header-outer">
-                      <div class="generic-table--sort-header">
-                        <span>
-                          <%= t(:label_permissions) %>
-                        </span>
-                      </div>
-                    </div>
-                  </th>
+                  <%= render OpPrimer::TableHeaderCellComponent.new(caption: t(:label_permissions)) %>
                   <% @roles.each do |role| %>
-                    <th>
-                      <div class="generic-table--sort-header-outer p-0">
-                        <div class="generic-table--sort-header">
-                          <%=
-                            render(
-                              Primer::BaseComponent.new(
-                                tag: :div,
-                                display: :flex,
-                                align_items: :center,
-                                classes: "gap-1",
-                                ml: 1,
-                                mr: 2
-                              )
-                            ) do
-                          %>
-                            <%=
-                              render(
-                                Primer::Beta::IconButton.new(
-                                  scheme: :invisible,
-                                  size: :small,
-                                  icon: :check,
-                                  tooltip_direction: :sw,
-                                  aria: {
-                                    label: t(".matrix_check_uncheck_all_in_col_label_html", module: module_title, role: role.name)
-                                  },
-                                  data: {
-                                    action: "checkable#toggleSelection",
-                                    checkable_key_param: "role",
-                                    checkable_value_param: role.id
-                                  }
-                                )
-                              )
-                            %>
-                            <%= render(Primer::Beta::Truncate.new(flex: 1)) do %>
-                              <%= role.name %>
-                              <%= render(Primer::Beta::Label.new(scheme: :secondary)) { t(:label_builtin) } if role.builtin? %>
-                            <% end %>
-                          <% end %>
-                        </div>
-                      </div>
-                    </th>
+                    <%= render OpPrimer::TableHeaderCellComponent.new(padded: false) do %>
+                      <%=
+                        render(
+                          Primer::BaseComponent.new(
+                            tag: :div,
+                            display: :flex,
+                            align_items: :center,
+                            classes: "gap-1",
+                            ml: 1,
+                            mr: 2
+                          )
+                        ) do
+                      %>
+                        <%=
+                          render(
+                            Primer::Beta::IconButton.new(
+                              scheme: :invisible,
+                              size: :small,
+                              icon: :check,
+                              tooltip_direction: :sw,
+                              aria: {
+                                label: t(".matrix_check_uncheck_all_in_col_label_html", module: module_title, role: role.name)
+                              },
+                              data: {
+                                action: "checkable#toggleSelection",
+                                checkable_key_param: "role",
+                                checkable_value_param: role.id
+                              }
+                            )
+                          )
+                        %>
+                        <%= render(Primer::Beta::Truncate.new(flex: 1)) do %>
+                          <%= role.name %>
+                          <%= render(Primer::Beta::Label.new(scheme: :secondary)) { t(:label_builtin) } if role.builtin? %>
+                        <% end %>
+                      <% end %>
+                    <% end %>
                   <% end %>
                 </tr>
               </thead>

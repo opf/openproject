@@ -65,13 +65,7 @@ class Widget::Table::EntryTable < Widget::Table
   end
 
   def head_column(label)
-    content_tag(:th) do
-      content_tag(:div, class: "generic-table--sort-header-outer") do
-        content_tag(:div, class: "generic-table--sort-header") do
-          content_tag(:span, label)
-        end
-      end
-    end
+    render OpPrimer::TableHeaderCellComponent.new(caption: label)
   end
 
   # rubocop:disable Metrics/AbcSize
@@ -90,7 +84,7 @@ class Widget::Table::EntryTable < Widget::Table
           next if hit
 
           if entry_for(result).editable_by? User.current
-            concat content_tag(:th, class: "unsortable") {
+            concat content_tag(:th, class: "sorter-false") {
               content_tag(:div, "", class: "generic-table--empty-header")
             }
             hit = true
