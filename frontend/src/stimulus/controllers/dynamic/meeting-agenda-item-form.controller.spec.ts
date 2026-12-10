@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { vi } from 'vitest';
 import { fireEvent } from '@testing-library/dom';
 
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
@@ -113,13 +114,17 @@ describe('Meeting agenda item form controller', () => {
     it('reconnects without error and still reads the CSRF token', async () => {
       await renderForm({ initialPresenterId: '', presenterValue: '' });
       const form = ctx.container.querySelector('[data-controller="meeting-agenda-item-form"]')!;
+      const controller = ctx.getController<MeetingAgendaItemFormControllerType>('meeting-agenda-item-form', form);
+      const connect = vi.spyOn(controller, 'connect');
+      const handleError = vi.spyOn(ctx.application, 'handleError');
       const newParent = document.createElement('div');
       ctx.container.appendChild(newParent);
 
       newParent.appendChild(form);
       await ctx.nextFrame();
 
-      const controller = ctx.getController<MeetingAgendaItemFormControllerType>('meeting-agenda-item-form', form);
+      expect(connect).toHaveBeenCalledTimes(1);
+      expect(handleError).not.toHaveBeenCalled();
       expect(controller.csrfToken).toBe('token-123');
     });
 
