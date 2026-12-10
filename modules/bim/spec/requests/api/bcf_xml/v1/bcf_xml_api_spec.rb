@@ -161,20 +161,39 @@ RSpec.describe "BCF XML API v1 bcf_xml resource" do
         expect(project.work_packages.count).to be(1)
       end
     end
+  end
 
-    context "when bcf_xml_file is a forged file path instead of an upload" do
-      let(:params) do
-        {
-          bcf_xml_file: {
-            tempfile: Rails.root.join("modules/bim/spec/fixtures/files/MaximumInformation.bcf").to_s
-          }
+  describe "POST /api/bcf_xml_api/v1/projects/<project>/bcf_xml with a forged file path instead of an upload" do
+    let(:permissions) { %i(view_work_packages add_work_packages edit_work_packages manage_bcf view_linked_issues) }
+    let(:path) { "/api/bcf_xml_api/v1/projects/#{project.identifier}/bcf_xml" }
+    let(:params) do
+      {
+        bcf_xml_file: {
+          tempfile: Rails.root.join("modules/bim/spec/fixtures/files/MaximumInformation.bcf").to_s
         }
+      }
+    end
+
+    before do
+      work_package
+    end
+
+    it "imports nothing" do
+      begin
+        post path, params, "CONTENT_TYPE" => "multipart/form-data"
+      rescue StandardError
+        # The import happens but a later error when deleting the tempfile raises an ArgumentError,
+        # this would cause the test to fail here and never run the check that no work
+        # packages have been created, so we explicitly allow errors to happen here
       end
 
-      it "rejects the request and imports nothing" do
-        expect(subject.status).to be(400)
-        expect(project.work_packages.count).to be(1)
-      end
+      expect(project.work_packages.count).to be(1)
+    end
+
+    it "responds with 400" do
+      post path, params, "CONTENT_TYPE" => "multipart/form-data"
+
+      expect(subject.status).to be(400)
     end
   end
 
