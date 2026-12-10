@@ -52,6 +52,31 @@ describe('UrlParamsService', () => {
     });
   });
 
+  describe('currentDetailsRouteParams', () => {
+    it.each([
+      ['/projects/demo/work_packages/details/42', { routingId: '42', tab: null }],
+      ['/projects/demo/work_packages/details/42/', { routingId: '42', tab: null }],
+      ['/projects/demo/work_packages/details/42/overview', { routingId: '42', tab: 'overview' }],
+      ['/projects/demo/work_packages/details/42/overview/', { routingId: '42', tab: 'overview' }],
+      ['/projects/demo/work_packages', null],
+    ])('parses %s', (path, expected) => {
+      expect(service.currentDetailsRouteParams(path)).toEqual(expected);
+    });
+  });
+
+  describe('isCreatePaneOpen', () => {
+    it.each([
+      ['/projects/demo/work_packages/create_new', true],
+      ['/projects/demo/work_packages/create_new/', true],
+      ['/projects/demo/calendars/7/details/new', true],
+      ['/projects/demo/calendars/7/details/new/', true],
+      ['/projects/demo/work_packages', false],
+      ['/projects/demo/work_packages/details/42', false],
+    ])('detects the create pane for %s', (path, expected) => {
+      expect(service.isCreatePaneOpen(path)).toBe(expected);
+    });
+  });
+
   describe('splitCreatePath', () => {
     it.each([
       ['/projects/demo/work_packages', '/projects/demo/work_packages/create_new'],
