@@ -56,7 +56,7 @@ RSpec.describe Settings::AuthenticationSettingsForm, type: :forms do
   end
 
   it "renders 'Session expires' checkbox" do
-    expect(page).to have_unchecked_field "Session expires"
+    expect(page).to have_checked_field "Session expires"
   end
 
   it "renders 'Session expiration time after inactivity' number field" do

@@ -389,8 +389,8 @@ For reference, here is an overview of the latest stable version's environment va
 | `OPENPROJECT_SENDMAIL__ARGUMENTS` | `"-i"` | Arguments to call sendmail with in case it is configured as outgoing email setup |
 | `OPENPROJECT_SENDMAIL__LOCATION` | `"/usr/sbin/sendmail"` | Location of sendmail to call if it is configured as outgoing email setup |
 | `OPENPROJECT_SESSION__COOKIE__NAME` | `"_open_project_session"` | Set session cookie name |
-| `OPENPROJECT_SESSION__TTL` | `120` | Session expiration time after inactivity |
-| `OPENPROJECT_SESSION__TTL__ENABLED` | `false` | Session expires |
+| `OPENPROJECT_SESSION__TTL` | `15` | Session expiration time after inactivity |
+| `OPENPROJECT_SESSION__TTL__ENABLED` | `true` | Session expires |
 | `OPENPROJECT_SHOW__COMMUNITY__LINKS` | `true` | Enable or disable links to OpenProject community instances |
 | `OPENPROJECT_SHOW__PENDING__MIGRATIONS__WARNING` | `true` | Enable or disable warning bar in case of pending migrations |
 | `OPENPROJECT_SHOW__PRODUCT__VERSION` | `true` | Show product version information in the administration section |
