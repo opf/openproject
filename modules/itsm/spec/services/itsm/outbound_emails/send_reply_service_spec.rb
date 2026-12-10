@@ -130,7 +130,7 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
     it "sends nothing and marks the queued reply as not sent" do
       expect(result).to be_failure
       expect(result.errors.symbols_for(:base)).to eq([:not_available])
-      expect(queued_reply.reload).to have_attributes(status: "failed", error_message: "not_available")
+      expect(queued_reply.reload).to have_attributes(status: "failed", error_code: "not_available")
       expect(ActionMailer::Base.deliveries).to be_empty
     end
   end
@@ -147,7 +147,7 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
 
     it "marks the reply as not sent" do
       expect(result.errors.symbols_for(:base)).to eq([:unreachable])
-      expect(queued_reply.reload).to have_attributes(status: "failed", error_message: "unreachable")
+      expect(queued_reply.reload).to have_attributes(status: "failed", error_code: "unreachable")
     end
 
     context "when it will be tried again" do
@@ -155,7 +155,7 @@ RSpec.describe ITSM::OutboundEmails::SendReplyService,
 
       it "keeps the reply queued" do
         expect(result.errors.symbols_for(:base)).to eq([:unreachable])
-        expect(queued_reply.reload).to have_attributes(status: "queued")
+        expect(queued_reply.reload).to have_attributes(status: "queued", error_code: "unreachable")
       end
     end
   end

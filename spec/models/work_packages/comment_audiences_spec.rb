@@ -39,8 +39,10 @@ RSpec.describe WorkPackages::CommentAudiences do
                     key: "letter",
                     available?: true,
                     delivery:,
-                    delivery_changed_journal_ids: [1, 2])
+                    delivery_changed_journal_ids: [1, 2],
+                    redeliverable?: redeliverable)
   end
+  let(:redeliverable) { true }
   let(:delivery) { WorkPackages::CommentDelivery.new(state: :delivered, label: "Sent by letter", icon: :mail) }
 
   before do
@@ -117,6 +119,21 @@ RSpec.describe WorkPackages::CommentAudiences do
 
       it "refuses it" do
         expect { described_class.delivery(journal) }.to raise_error(ArgumentError, /Project journals/)
+      end
+    end
+  end
+
+  describe ".redeliverable" do
+    it "returns the audience that can send the comment again for the user" do
+      expect(described_class.redeliverable(journal, user:)).to eq(letter)
+      expect(letter).to have_received(:redeliverable?).with(journal, user:)
+    end
+
+    context "when no audience can send it again" do
+      let(:redeliverable) { false }
+
+      it "returns nothing" do
+        expect(described_class.redeliverable(journal, user:)).to be_nil
       end
     end
   end

@@ -29,7 +29,7 @@
 
 module ITSM
   module OutboundEmails
-    MessageAttributes = Data.define(:direction, :status, :error_message, :message_id, :from_address, :from_name,
+    MessageAttributes = Data.define(:direction, :status, :error_code, :error_message, :message_id, :from_address, :from_name,
                                     :to_addresses, :cc_addresses, :in_reply_to, :referenced_message_ids, :subject) do
       def self.from_thread(thread, mailbox)
         inbound_ids = thread.inbound_message_ids
@@ -37,6 +37,7 @@ module ITSM
 
         new(direction: :outbound,
             status: :queued,
+            error_code: nil,
             error_message: nil,
             message_id: "#{SecureRandom.uuid}@#{mailbox.sender_domain}",
             from_address: mailbox.sender_email,
