@@ -68,15 +68,17 @@ module Design
       existing_colors = DesignColor.where(variable: params[:colors].keys).index_by(&:variable)
 
       params[:colors].each do |variable, hexcode|
-        design_color = existing_colors[variable]
+        apply_color(existing_colors[variable], variable, hexcode)
+      end
+    end
 
-        if design_color.nil?
-          DesignColor.create!(variable:, hexcode:)
-        elsif hexcode.blank?
-          design_color.destroy!
-        elsif design_color.hexcode != hexcode
-          design_color.update!(hexcode:)
-        end
+    def apply_color(design_color, variable, hexcode)
+      if design_color.nil?
+        DesignColor.create!(variable:, hexcode:)
+      elsif hexcode.blank?
+        design_color.destroy!
+      elsif design_color.hexcode != hexcode
+        design_color.update!(hexcode:)
       end
     end
 
