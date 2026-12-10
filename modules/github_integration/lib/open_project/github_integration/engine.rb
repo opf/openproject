@@ -33,8 +33,8 @@ module OpenProject::GithubIntegration
 
     include OpenProject::Plugins::ActsAsOpEngine
 
-    # TODO: webhook_secret should be marked as `secret: true`, but that is only supported
-    # for string settings, not for keys inside this plugin settings hash.
+    # The repositories module's FillFromGithub migration reads these settings (including ENV overrides).
+    # Keep at least this settings registration around until that migration is squashed.
     def self.settings
       {
         default: {
@@ -44,26 +44,9 @@ module OpenProject::GithubIntegration
       }
     end
 
-    register(
-      "openproject-github_integration",
-      author_url: "https://www.openproject.org/",
-      bundled: true,
-      settings:
-    ) do
-      ::Redmine::MenuManager.map(:admin_menu) do |menu|
-        menu.push :admin_github_integration,
-                  { controller: "/github_integration/admin/settings", action: "show" },
-                  parent: :admin_integrations,
-                  if: ->(_) { User.current.admin? },
-                  caption: "GitHub",
-                  icon: "mark-github"
-      end
-
-      project_module(:github, dependencies: :work_package_tracking) do
-        permission(:show_github_content,
-                   {},
-                   permissible_on: %i[work_package project])
-      end
-    end
+    register("openproject-github_integration",
+             author_url: "https://www.openproject.org/",
+             bundled: true,
+             settings:)
   end
 end
