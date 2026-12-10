@@ -157,7 +157,8 @@ export default class extends Controller {
     const provider = this.ownedProvider;
     if (this.refusal || !provider) return false;
 
-    return this.providersWithUnsentEdits.has(provider) && provider.hasUnsyncedChanges;
+    return this.providersWithUnsentEdits.has(provider)
+      && (provider.hasUnsyncedChanges || !this.syncedProviders.has(provider));
   }
 
   /**
@@ -235,6 +236,7 @@ export default class extends Controller {
     const provider = this.createProvider(doc, signal);
     provider.on('synced', () => this.syncedProviders.add(provider));
     this.trackUnsentEdits(provider, doc);
+    if (doc.store.clients.size > 0) this.providersWithUnsentEdits.add(provider);
     const refreshService = this.createTokenRefreshService(provider, signInPath);
 
     this.cache = cache;

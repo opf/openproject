@@ -564,6 +564,31 @@ describe('InitYjsProviderController', () => {
       });
     });
 
+    describe('with edits restored from the offline copy', () => {
+      beforeEach(async () => {
+        vi.spyOn(DocumentCache, 'open').mockImplementation((_name, doc) => {
+          doc.getText('content').insert(0, 'kept offline');
+          return Promise.resolve(cache as unknown as DocumentCache);
+        });
+        const initialize = vi.spyOn(LiveCollaborationManager, 'initializeYjsProvider').mockClear();
+        LiveCollaborationManager.destroyIfOwner(provider);
+        ctx.getController<InitYjsProviderController>('init-yjs-provider').connect();
+        await ctx.nextFrame();
+        provider = initialize.mock.calls[0][0];
+      });
+
+      it('asks before the server has them', () => {
+        expect(unload()).toBe(true);
+      });
+
+      it('lets the user leave once the server acknowledged them', () => {
+        provider.forceSync();
+        provider.decrementUnsyncedChanges();
+
+        expect(unload()).toBe(false);
+      });
+    });
+
     describe('when the offline copy stopped saving', () => {
       beforeEach(() => {
         cache.isSaving = false;

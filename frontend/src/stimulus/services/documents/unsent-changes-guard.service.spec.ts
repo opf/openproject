@@ -45,22 +45,32 @@ describe('UnsentChangesGuard', () => {
     return event;
   };
 
-  const visit = () => {
-    const event = new CustomEvent('turbo:before-visit', { detail: { url: 'http://example.com/home' }, cancelable: true });
+  const visit = (url = 'http://example.com/home') => {
+    const event = new CustomEvent('turbo:before-visit', { detail: { url }, cancelable: true });
     document.dispatchEvent(event);
     return event;
   };
 
-  const clickLink = (link:HTMLAnchorElement) => {
-    link.dispatchEvent(new CustomEvent('turbo:click', { bubbles: true, detail: { url: link.href } }));
-  };
+  type TurboNavigator = typeof navigator & { currentVisit?:{ cancel:() => void } };
 
   const startVisit = () => {
+    (navigator as TurboNavigator).currentVisit = { cancel: vi.fn() };
     document.dispatchEvent(new CustomEvent('turbo:visit', { detail: { url: 'http://example.com/home', action: 'advance' } }));
   };
 
-  const endSubmission = (detail:{ success:boolean; fetchResponse?:{ redirected:boolean } }) => {
-    document.dispatchEvent(new CustomEvent('turbo:submit-end', { detail }));
+  const stopVisit = () => {
+    delete (navigator as TurboNavigator).currentVisit;
+  };
+
+  const endSubmission = (
+    action:string,
+    detail:{ success:boolean; fetchResponse?:{ redirected:boolean } },
+  ) => {
+    const form = document.createElement('form');
+    form.action = action;
+    document.body.append(form);
+    form.dispatchEvent(new CustomEvent('turbo:submit-end', { bubbles: true, detail }));
+    form.remove();
   };
 
   const restoreTo = (restorationIndex:number) => {
@@ -81,6 +91,7 @@ describe('UnsentChangesGuard', () => {
 
   afterEach(() => {
     guard.destroy();
+    stopVisit();
     history.replaceState(originalHistoryState, '');
     window.OpenProject = originalOpenProject;
     vi.unstubAllGlobals();
@@ -99,10 +110,10 @@ describe('UnsentChangesGuard', () => {
       expect(unload().defaultPrevented).toBe(false);
     });
 
-    it('lets the page go when a form was submitted', () => {
+    it('asks even while a form submission is pending', () => {
       window.OpenProject.pageState = 'submitted';
 
-      expect(unload().defaultPrevented).toBe(false);
+      expect(unload().defaultPrevented).toBe(true);
     });
 
     it('does not ask again after the user confirmed leaving through the application', () => {
@@ -152,53 +163,9 @@ describe('UnsentChangesGuard', () => {
     });
   });
 
-  describe('when following a link that only updates the page', () => {
-    let link:HTMLAnchorElement;
-
-    beforeEach(() => {
-      link = document.createElement('a');
-      link.href = '/documents/1/edit_title';
-      link.dataset.turboStream = 'true';
-      document.body.append(link);
-    });
-
-    afterEach(() => link.remove());
-
-    it('does not ask, since the document is not left', () => {
-      clickLink(link);
-
-      expect(visit().defaultPrevented).toBe(false);
-      expect(confirm).not.toHaveBeenCalled();
-    });
-
-    it('asks for a navigation link that is only inside such an element', () => {
-      const container = document.createElement('div');
-      container.dataset.turboStream = 'true';
-      const inner = document.createElement('a');
-      inner.href = '/projects/demo';
-      container.append(inner);
-      document.body.append(container);
-
-      try {
-        clickLink(inner);
-
-        expect(visit().defaultPrevented).toBe(true);
-      } finally {
-        container.remove();
-      }
-    });
-
-    it('asks again for the next navigation', async () => {
-      clickLink(link);
-      await Promise.resolve();
-
-      expect(visit().defaultPrevented).toBe(true);
-    });
-  });
-
   describe('when a form was submitted', () => {
-    it('does not ask for the redirect that follows, nor when it loads a new page', () => {
-      endSubmission({ success: true, fetchResponse: { redirected: true } });
+    it('does not ask for the redirect after a form for this page, nor when it loads a new page', () => {
+      endSubmission(window.location.href, { success: true, fetchResponse: { redirected: true } });
 
       expect(visit().defaultPrevented).toBe(false);
       expect(confirm).not.toHaveBeenCalled();
@@ -209,15 +176,61 @@ describe('UnsentChangesGuard', () => {
     });
 
     it('asks for later navigation when the response stayed on the page', () => {
-      endSubmission({ success: true, fetchResponse: { redirected: false } });
+      endSubmission(window.location.href, { success: true, fetchResponse: { redirected: false } });
+
+      expect(visit().defaultPrevented).toBe(true);
+    });
+
+    it('asks for the redirect after a form for another page', () => {
+      endSubmission('/meetings', { success: true, fetchResponse: { redirected: true } });
 
       expect(visit().defaultPrevented).toBe(true);
     });
 
     it('asks for later navigation when the submission failed', () => {
-      endSubmission({ success: false });
+      endSubmission(window.location.href, { success: false });
 
       expect(visit().defaultPrevented).toBe(true);
+    });
+  });
+
+  describe('when the navigation stays on this page', () => {
+    it('does not ask for a link to an anchor on it', () => {
+      expect(visit(`${window.location.href.split('#')[0]}#content`).defaultPrevented).toBe(false);
+      expect(confirm).not.toHaveBeenCalled();
+    });
+
+    it('does not ask when the page is refreshed', () => {
+      expect(visit(window.location.href).defaultPrevented).toBe(false);
+      expect(confirm).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('when Turbo stops the confirmed visit, as for a stream link that keeps the document open', () => {
+    it('asks again on unload and for the next navigation', () => {
+      confirm.mockReturnValueOnce(true);
+      visit();
+      startVisit();
+      stopVisit();
+
+      expect(unload().defaultPrevented).toBe(true);
+      expect(visit().defaultPrevented).toBe(true);
+      expect(confirm).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe('when another link is followed while the confirmed visit is loading', () => {
+    it('does not ask again', () => {
+      confirm.mockReturnValueOnce(true);
+      visit();
+      startVisit();
+
+      expect(visit().defaultPrevented).toBe(false);
+
+      startVisit();
+
+      expect(unload().defaultPrevented).toBe(false);
+      expect(confirm).toHaveBeenCalledOnce();
     });
   });
 
@@ -236,7 +249,6 @@ describe('UnsentChangesGuard', () => {
   });
 
   describe('when going back or forward in the history', () => {
-    type TurboNavigator = typeof navigator & { currentVisit?:{ cancel:() => void } };
     let cancel:ReturnType<typeof vi.fn<() => void>>;
     let go:ReturnType<typeof vi.spyOn>;
 
@@ -247,7 +259,6 @@ describe('UnsentChangesGuard', () => {
     });
 
     afterEach(() => {
-      delete (navigator as TurboNavigator).currentVisit;
       go.mockRestore();
       document.documentElement.removeAttribute('aria-busy');
     });
@@ -300,12 +311,30 @@ describe('UnsentChangesGuard', () => {
       expect(go).toHaveBeenLastCalledWith(3);
     });
 
+    it('asks for an entry without a history index and restores the document when the user cancels', () => {
+      const documentUrl = window.location.href;
+      const documentState = history.state as unknown;
+      const pushState = vi.spyOn(history, 'pushState').mockImplementation(() => undefined);
+      history.replaceState({ ...(originalHistoryState as object), turbo: { restorationIdentifier: 'calendar' } }, '');
+      document.dispatchEvent(new CustomEvent('turbo:visit', { detail: { url: '/calendar', action: 'restore' } }));
+
+      try {
+        expect(confirm).toHaveBeenCalledWith(MESSAGE);
+        expect(cancel).toHaveBeenCalledOnce();
+        expect(go).not.toHaveBeenCalled();
+        expect(pushState).toHaveBeenCalledWith(documentState, '', documentUrl);
+      } finally {
+        pushState.mockRestore();
+      }
+    });
+
     it('lets the visit go on when the user confirms', () => {
       confirm.mockReturnValue(true);
       restoreTo(2);
 
       expect(cancel).not.toHaveBeenCalled();
       expect(go).not.toHaveBeenCalled();
+      expect(unload().defaultPrevented).toBe(false);
     });
 
     it('does not ask once every change is sent', () => {
