@@ -57,6 +57,11 @@ module WorkPackages
     # How the comment was delivered to this audience, nil if it wasn't sent through it.
     def delivery(_journal) = nil
 
+    def redeliverable?(_journal, user:) = false # rubocop:disable Lint/UnusedMethodArgument
+
+    # Sends a comment again whose delivery failed for good. Returns a ServiceResult.
+    def redeliver(_journal) = raise(SubclassResponsibilityError)
+
     # Comments whose delivery changed after the given time, so the activity can show the new state.
     def delivery_changed_journal_ids(work_package:, since:) = [] # rubocop:disable Lint/UnusedMethodArgument
   end

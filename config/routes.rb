@@ -1338,6 +1338,7 @@ Rails.application.routes.draw do
         get :emoji_actions
         get :item_actions
         put :toggle_reaction
+        post :redeliver
       end
 
       collection do
