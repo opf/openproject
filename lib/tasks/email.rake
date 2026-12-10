@@ -43,7 +43,8 @@ namespace :redmine do
               project=PROJECT          identifier of the target project
               status=STATUS            name of the target status
               type=TYPE                name of the target type
-              category=CATEGORY        name of the target category
+              category=CATEGORY        name of the target category (deprecated, use categories)
+              categories=CATEGORIES    names of the target categories, comma separated
               priority=PRIORITY        name of the target priority
               allow_override=ATTRS     allow email content to override attributes
                                        specified by previous options
@@ -98,7 +99,8 @@ namespace :redmine do
               project=PROJECT          identifier of the target project
               status=STATUS            name of the target status
               type=TYPE                name of the target type
-              category=CATEGORY        name of the target category
+              category=CATEGORY        name of the target category (deprecated, use categories)
+              categories=CATEGORIES    names of the target categories, comma separated
               priority=PRIORITY        name of the target priority
               allow_override=ATTRS     allow email content to override attributes
                                        specified by previous options
@@ -238,7 +240,7 @@ namespace :redmine do
 
     def issue_defaults_from_env
       fields = ENV.fetch("default_fields", "").split
-      fields |= %w[project status type category priority assigned_to version target_versions]
+      fields |= %w[project status type category categories priority assigned_to version target_versions]
       fields.each_with_object({}) do |field, issue|
         issue[field.to_sym] = ENV[field] if ENV[field].present?
       end

@@ -78,7 +78,7 @@ RSpec.describe WorkPackages::Import::CSV::ImportService do
       import(rows)
 
       expect(WorkPackage.find_by(subject: "Write the docs"))
-        .to have_attributes(type:, categories: [category], project:, author: user)
+        .to have_attributes(type:, category:, project:, author: user)
     end
 
     it "assigns the accountable and the version the row names" do
