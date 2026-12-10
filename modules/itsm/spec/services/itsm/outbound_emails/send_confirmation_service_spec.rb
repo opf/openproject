@@ -229,8 +229,26 @@ RSpec.describe ITSM::OutboundEmails::SendConfirmationService do
 
     it "stores the email as failed for good" do
       expect(result).to be_failure
-      expect(result.errors.symbols_for(:base)).to eq([:delivery_rejected])
-      expect(sent_message.reload).to have_attributes(status: "failed", error_message: include("550"))
+      expect(result.errors.symbols_for(:base)).to eq([:message_refused])
+      expect(sent_message.reload)
+        .to have_attributes(status: "failed", error_code: "message_refused", error_message: include("550"))
+    end
+
+    {
+      "550 5.1.1 <colleague@customer.example>: Recipient address rejected" => :recipient_rejected,
+      "553 sorry, that domain isn't in my list of allowed rcpthosts" => :recipient_rejected,
+      "552 5.3.4 Message size exceeds fixed limit" => :message_too_large,
+      "552 Message size exceeds fixed limit" => :message_too_large,
+      "554 5.0.0 Transaction failed" => :delivery_rejected
+    }.each do |answer, code|
+      context "with the answer #{answer}" do
+        let(:smtp_error) { Net::SMTPFatalError.new(Net::SMTP::Response.parse(answer)) }
+
+        it "stores it as #{code}" do
+          expect(result.errors.symbols_for(:base)).to eq([code])
+          expect(sent_message.reload).to have_attributes(status: "failed", error_code: code.to_s, error_message: answer)
+        end
+      end
     end
   end
 
@@ -303,7 +321,7 @@ RSpec.describe ITSM::OutboundEmails::SendConfirmationService do
     it "stores the email as failed and reports the error" do
       expect(result).to be_failure
       expect(result.errors.symbols_for(:base)).to eq([:unexpected_error])
-      expect(sent_message.reload).to have_attributes(status: "failed", error_message: "unexpected_error")
+      expect(sent_message.reload).to have_attributes(status: "failed", error_code: "unexpected_error", error_message: nil)
       expect(OpenProject.logger).to have_received(:error)
         .with(/failed \(ArgumentError\)/, exception: an_instance_of(ArgumentError))
     end

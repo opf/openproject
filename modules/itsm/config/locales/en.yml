@@ -166,13 +166,12 @@ en:
         failed: Could not be sent to the recipients by email
         pending: Sending to the recipients by email
         reasons:
-          address_rejected: The mail server rejected %{address}.
-          address_rejected_unnamed: The mail server rejected a recipient's address.
-          blocked: Emails to the recipients' domains are blocked. Ask an administrator.
           mailbox: The outgoing mailbox isn't working. Ask an administrator to check the help desk settings.
+          message_too_large: The email is too large for the mail server. Reply with fewer files.
           not_available: Replying is no longer possible for this work package.
+          not_delivered: Emails to the recipients' domains are blocked. Ask an administrator.
+          recipient_rejected: The mail server rejected a recipient's address.
           retrying: The mail server can't be reached or is busy. Trying again.
-          too_large: The email is too large for the mail server. Reply with fewer files.
           unexpected: An unexpected error occurred. Ask an administrator.
       label: Reply to recipients
   label_email_without_subject: "(no subject)"

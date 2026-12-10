@@ -41,10 +41,27 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::ItemComponent::Actions, ty
   let(:permissions) { [] }
   let(:user) { create(:user, member_with_permissions: { project => permissions }) }
 
+  let(:redeliverable_channel) { nil }
+
   current_user { user }
 
   before do
+    allow(WorkPackages::CommentChannels).to receive(:redeliverable).with(journal, user:).and_return(redeliverable_channel)
     render_inline(described_class.new(journal))
+  end
+
+  it "does not offer to send the comment again" do
+    expect(page).to have_no_test_selector("op-wp-journal-#{journal.id}-redeliver")
+  end
+
+  context "when a channel can send the comment again" do
+    let(:redeliverable_channel) { instance_double(WorkPackages::CommentChannel) }
+
+    it "offers to send it again first, apart from the other actions" do
+      expect(page).to have_test_selector("op-wp-journal-#{journal.id}-redeliver", text: "Send again")
+      expect(page.first("li")).to have_text("Send again")
+      expect(page.all("li")[1][:role]).to eq("presentation")
+    end
   end
 
   it "copies the sharable activity URL through the clipboard-copy element" do

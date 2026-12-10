@@ -36,6 +36,7 @@ module ITSM
       REJECTIONS = [Net::SMTPFatalError, Net::SMTPSyntaxError, Net::SMTPUnsupportedCommand].freeze
       RETRIED_ERRORS = %i[delivery_failed unreachable].freeze
       DELIVERY_ERRORS = [Net::SMTPError, OpenSSL::SSL::SSLError, SocketError, SystemCallError, IOError, Timeout::Error].freeze
+      SMTP_ANSWER = /\A(?<reply>\d{3})[ -](?:(?<status>\d\.\d{1,3}\.\d{1,3})\b)?/
 
       protected
 
@@ -97,11 +98,23 @@ module ITSM
         email = build_email(message, mailbox, addresses).deliver_now
         email.perform_deliveries ? Success(email) : failure(:not_delivered)
       rescue *REJECTIONS => e
-        failure(:delivery_rejected, e.message)
+        failure(rejection_code(e.message), e.message)
       rescue *DELIVERY_ERRORS => e
         failure(:delivery_failed, e.message)
       rescue StandardError => e
         unexpected_error(e)
+      end
+
+      # Enhanced status codes (RFC 3463) say more than the reply code, so they come first.
+      def rejection_code(answer)
+        reply, status = answer.match(SMTP_ANSWER)&.values_at(:reply, :status)
+
+        case [status, reply]
+        in [/\A\d\.1\./, _] | [nil, "550" | "553"] then :recipient_rejected
+        in [/\A\d\.(2\.3|3\.4)\z/, _] | [nil, "552"] then :message_too_large
+        in [/\A\d\.7\./, _] then :message_refused
+        else :delivery_rejected
+        end
       end
 
       def unexpected_error(error)
@@ -117,7 +130,7 @@ module ITSM
       def failed(error)
         return service_failure(error.code, result: thread) unless thread && message.persisted?
 
-        message.update!(status: retried?(error.code) ? :queued : :failed, error_message: error.payload || error.code.to_s)
+        message.update!(status: retried?(error.code) ? :queued : :failed, error_code: error.code, error_message: error.payload)
         service_failure(error.code, result: message)
       end
 

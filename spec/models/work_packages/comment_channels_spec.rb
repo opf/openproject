@@ -34,11 +34,13 @@ RSpec.describe WorkPackages::CommentChannels do
   let(:user) { build_stubbed(:user) }
   let(:journal) { build_stubbed(:work_package_journal) }
   let(:delivery) { WorkPackages::CommentDelivery.new(state: :delivered, label: "Sent by letter", icon: :mail) }
+  let(:redeliverable) { true }
   let(:channel) do
     instance_double(WorkPackages::CommentChannel,
                     key: "letter",
                     available?: true,
                     delivery:,
+                    redeliverable?: redeliverable,
                     delivery_changed_journal_ids: [1, 2])
   end
   let(:other_channel) do
@@ -46,6 +48,7 @@ RSpec.describe WorkPackages::CommentChannels do
                     key: "fax",
                     available?: false,
                     delivery: nil,
+                    redeliverable?: false,
                     delivery_changed_journal_ids: [2, 3])
   end
 
@@ -94,6 +97,21 @@ RSpec.describe WorkPackages::CommentChannels do
 
       it "returns nothing" do
         expect(described_class.delivery(journal)).to be_nil
+      end
+    end
+  end
+
+  describe ".redeliverable" do
+    it "returns the channel that can send the journal again for the user" do
+      expect(described_class.redeliverable(journal, user:)).to eq(channel)
+      expect(channel).to have_received(:redeliverable?).with(journal, user:)
+    end
+
+    context "when no channel can send it again" do
+      let(:redeliverable) { false }
+
+      it "returns nothing" do
+        expect(described_class.redeliverable(journal, user:)).to be_nil
       end
     end
   end

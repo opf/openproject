@@ -88,6 +88,74 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     end
   end
 
+  describe "#redeliverable?", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+    subject { channel.redeliverable?(journal, user:) }
+
+    let(:status) { "failed" }
+    let(:error_code) { "delivery_failed" }
+    let(:availability) { instance_double(ITSM::OutboundEmails::ReplyAvailability, available?: true) }
+
+    before do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status:, error_code:)
+      allow(ITSM::OutboundEmails::ReplyAvailability).to receive(:new).with(work_package:, user:).and_return(availability)
+    end
+
+    it { is_expected.to be(true) }
+
+    context "when the email is still being sent or retried" do
+      let(:status) { "queued" }
+
+      it { is_expected.to be(false) }
+    end
+
+    context "when the email was sent" do
+      let(:status) { "sent" }
+
+      it { is_expected.to be(false) }
+    end
+
+    context "when the user can't reply" do
+      let(:availability) { instance_double(ITSM::OutboundEmails::ReplyAvailability, available?: false) }
+
+      it { is_expected.to be(false) }
+    end
+
+    %w[recipient_rejected message_too_large not_available].each do |code|
+      context "when it failed with #{code}, which sending the same email again can't fix" do
+        let(:error_code) { code }
+
+        it { is_expected.to be(false) }
+      end
+    end
+  end
+
+  describe "#redeliver", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+    let!(:failed_reply) do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "failed", error_code: "delivery_failed")
+    end
+
+    before { create(:itsm_outgoing_mailbox, project: work_package.project, sender_email: "support@example.com") }
+
+    it "queues the same email again and sends it in the background" do
+      expect(channel.delivery(journal)).to have_attributes(state: :failed)
+
+      expect(channel.redeliver(journal)).to be_success
+
+      expect(failed_reply.reload).to have_attributes(status: "queued", error_code: nil)
+      expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
+      expect(channel.delivery(journal)).to have_attributes(state: :pending)
+    end
+
+    context "when another request already sent it again" do
+      before { failed_reply.update!(status: "queued") }
+
+      it "does nothing" do
+        expect(channel.redeliver(journal)).to be_failure
+        expect(ITSM::OutboundEmails::SendReplyJob).not_to have_been_enqueued
+      end
+    end
+  end
+
   describe "#delivery", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
     subject(:delivery) { channel.delivery(journal) }
 
@@ -112,9 +180,9 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     end
 
     context "with an email for the comment that was not sent yet" do
-      let(:error_message) { nil }
+      let(:error_code) { nil }
 
-      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", error_message:) }
+      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", error_code:) }
 
       it "is pending" do
         expect(delivery).to have_attributes(state: :pending,
@@ -124,7 +192,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
       end
 
       context "when the last attempt failed" do
-        let(:error_message) { "unreachable" }
+        let(:error_code) { "unreachable" }
 
         it "is pending and says it's trying again" do
           expect(delivery).to have_attributes(state: :pending,
@@ -134,9 +202,9 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     end
 
     context "with an email for the comment that could not be sent" do
-      let(:error_message) { "not_available" }
+      let(:error_code) { "not_available" }
 
-      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "failed", error_message:) }
+      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "failed", error_code:) }
 
       it "is failed with the reason" do
         expect(delivery).to have_attributes(state: :failed,
@@ -146,10 +214,18 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
       end
 
       context "when the mail server rejected a recipient" do
-        let(:error_message) { "550 5.1.1 <colleague@customer.example>: Recipient address rejected" }
+        let(:error_code) { "recipient_rejected" }
 
-        it "names the rejected address" do
-          expect(delivery.reason).to eq("The mail server rejected colleague@customer.example.")
+        it "says so" do
+          expect(delivery.reason).to eq("The mail server rejected a recipient's address.")
+        end
+      end
+
+      context "when the outgoing mailbox failed" do
+        let(:error_code) { "delivery_failed" }
+
+        it "asks for an administrator" do
+          expect(delivery.reason).to start_with("The outgoing mailbox isn't working.")
         end
       end
     end
