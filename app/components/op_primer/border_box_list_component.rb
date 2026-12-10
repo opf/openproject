@@ -254,6 +254,7 @@ module OpPrimer
         @system_arguments[:classes],
         "op-border-box-list",
         "op-border-box-list_transparent" => @scheme.transparent?,
+        "op-border-box-list_colored" => @system_arguments[:border_color].present?,
         "op-border-box-list_header-padding-condensed" => @header_padding.condensed?,
         "op-border-box-list_header-padding-default" => @header_padding.default?,
         "op-border-box-list_header-padding-spacious" => @header_padding.spacious?
