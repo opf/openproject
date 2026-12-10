@@ -223,10 +223,9 @@ class MeetingSectionsController < ApplicationController
     render_base_error_in_flash_message_via_turbo_stream(call.errors)
   end
 
-  # Item drops lock their sections in id order too, which keeps both free of deadlocks.
   def move_section_under_lock
     MeetingSection.transaction do
-      next :gone unless @meeting.sections.reorder(:id).lock.ids.include?(@meeting_section.id)
+      next :gone unless @meeting.sections.lock_in_id_order.ids.include?(@meeting_section.id)
 
       moved = @meeting_section.reload.move_after_anchor(drop_params[:prev_id], scope: @meeting.sections)
       moved ? :moved : :invalid_anchor
