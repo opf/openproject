@@ -65,6 +65,13 @@ RSpec.describe WorkPackageTypes::CreationWizardController do
         expect(response).to redirect_to(/started_workflow_id=#{workflow_id}/)
       end
 
+      it "carries the form created with the type as started when there is none to reuse" do
+        post :create, params: { type: { name: "Critical" } }
+
+        form_id = Type.find_by!(name: "Critical").default_variant.form_configuration_id
+        expect(response).to redirect_to(/started_form_configuration_id=#{form_id}/)
+      end
+
       it "persists the description entered in the wizard" do
         post :create, params: { type: { name: "Critical", description: "For urgent work" } }
 

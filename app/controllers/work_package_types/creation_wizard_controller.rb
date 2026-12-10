@@ -131,12 +131,13 @@ module WorkPackageTypes
     # Lacking one to reuse, the type keeps the record created with it, which the wizard then
     # treats as one it started: named on Continue, discarded once abandoned.
     def keep_as_started_workflow(id) = @started_workflow_id = id
+    def keep_as_started_form(id) = @started_form_configuration_id = id
 
     def reuse_existing_form
       variant = @type.default_variant
       started_id = variant.form_configuration_id
       reusable = ::FormConfiguration.where.not(id: started_id).in_display_order.first
-      return if reusable.nil?
+      return keep_as_started_form(started_id) if reusable.nil?
 
       variant.update!(form_configuration: reusable)
       ::FormConfiguration.find(started_id).destroy!
@@ -215,7 +216,7 @@ module WorkPackageTypes
       return name_reference(form, ::FormConfigurations::UpdateService) if params[:form_configuration].present?
       return advance unless form&.used_by_one_variant?
 
-      ask_for_name(form)
+      ask_for_name_if_started(form, @started_form_configuration_id)
     end
 
     def update_workflows
