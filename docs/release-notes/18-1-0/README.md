@@ -21,6 +21,27 @@ In these Release Notes, we will give an overview of important feature changes. A
 
 <!-- Remove this section if empty, add to it in pull requests linking to tickets and provide information -->
 
+### Remapping existing accounts is now an SSO-provider specific flag
+
+The setting to remap allows an identity provider to log in a user who already has an OpenProject account, by matching the login or email that the provider sends. After the first login, that account is linked to that provider. Until now, this was a single global setting that was on by default and applied to all OpenID Connect and SAML providers at once.
+
+With OpenProject 18.1, you set this with the **Allow remapping of existing users** option in the settings of each OpenID Connect and SAML provider:
+
+- New providers start with the setting disabled
+- When you upgrade, every existing provider receives the value of the former global setting. If you never changed that setting, remapping will beturned on for all your existing providers
+- The global setting is no longer shown under _Administration → Authentication → Single Sign-On_. The `OPENPROJECT_OAUTH__ALLOW__REMAPPING__OF__EXISTING__USERS` variable is only read once during the upgrade
+- Locked users and users who are already linked to the same provider are no longer remapped
+
+> [!WARNING]
+> **Remapping takes over existing accounts by design.** While the option is on, anyone who can sign in at that provider with a login or email that matches an OpenProject user is logged in as that user, including administrators. Only turning off the flag will prevent that.
+>
+> We recommend to turn off the setting as soon as you are done migrating existing users to that provider. For all new providers, it will be off by default.
+
+For details, see [Remapping existing users](../../system-admin-guide/authentication/login-registration-settings/#remapping-existing-users).
+
+This was originally reported as a security advisory. Thanks to [GEONWOOHAN](https://github.com/GEONWOOHAN) for reporting this, and to [QwQP0](https://github.com/QwQP0), [minnnjuuu](https://github.com/minnnjuuu) and [love09010224](https://github.com/love09010224) for their analysis.
+
+
 <!-- BEGIN SECURITY FIXES AUTOMATED SECTION -->
 
 <!-- END SECURITY FIXES AUTOMATED SECTION -->
