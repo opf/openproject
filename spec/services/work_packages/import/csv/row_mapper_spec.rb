@@ -95,7 +95,7 @@ RSpec.describe WorkPackages::Import::CSV::RowMapper do
       result = map(type: " task ", status: "NEW", priority: "normal", category: "backend")
 
       expect(result).to be_success
-      expect(result.result.attributes).to eq(type:, status:, priority:, category_ids: [category.id])
+      expect(result.result.attributes).to eq(type:, status:, priority:, category:)
     end
 
     it "resolves the assignee by email, ignoring case" do

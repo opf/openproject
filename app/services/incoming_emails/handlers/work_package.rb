@@ -188,7 +188,18 @@ module IncomingEmails::Handlers
     end
 
     def wp_category_ids_from_keywords(work_package)
-      lookup_case_insensitive_key(work_package.project.categories, :category)
+      plural = get_keyword(:categories)
+      legacy = get_keyword(:category)
+      keyword = plural.presence || legacy
+      return if keyword.blank?
+
+      matching_category_ids(work_package, keyword)
+    end
+
+    def matching_category_ids(work_package, keyword)
+      names = keyword.split(",").map(&:strip).compact_blank
+      categories_by_name = work_package.project.categories.index_by { |category| category.name.downcase }
+      names.filter_map { |name| categories_by_name[name.downcase]&.id }
     end
 
     def wp_accountable_from_keywords(work_package)

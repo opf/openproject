@@ -122,7 +122,7 @@ module WorkPackages
         def mapped(resolved, problems)
           direct, attributes = resolved.partition { |attribute, _| DIRECT.include?(attribute) }
 
-          Mapped.new(attributes: with_category(with_target_version(attributes.to_h)),
+          Mapped.new(attributes: with_target_version(attributes.to_h),
                      columns: with_author_id(direct.to_h),
                      problems:)
         end
@@ -140,13 +140,6 @@ module WorkPackages
           return attributes if version.nil?
 
           attributes.merge(target_version_ids: [version.id])
-        end
-
-        def with_category(attributes)
-          category = attributes.delete(:category)
-          return attributes if category.nil?
-
-          attributes.merge(category_ids: [category.id])
         end
 
         def problem(row, attribute, raw, message)
