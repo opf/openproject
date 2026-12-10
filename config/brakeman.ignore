@@ -18,7 +18,7 @@
       },
       "user_input": "custom_field.order_statement",
       "confidence": "Medium",
-      "note": "order statement and null handling are built from the custom field's id and format; Queries::BaseQuery#results only applies orders on a valid query, which restricts direction to VALID_DIRECTIONS"
+      "note": "The custom field ID and format supply the order statement and the null handling. Queries::BaseQuery#results applies orders only to a valid query. The validation limits the direction to VALID_DIRECTIONS."
     },
     {
       "warning_type": "Remote Code Execution",
@@ -38,7 +38,7 @@
       },
       "user_input": "AttributeHelpText.available_types.find",
       "confidence": "Medium",
-      "note": "const_get only receives a name from AttributeHelpText.available_types (the demodulized subclass names); anything else renders a 404"
+      "note": "const_get gets only a name from AttributeHelpText.available_types. This list contains the subclass names. For all other names, the action shows a 404 page."
     },
     {
       "warning_type": "SQL Injection",
@@ -58,7 +58,7 @@
       },
       "user_input": "scheduling_paths_sql(work_packages, :switching_to_automatic_mode => switching_to_automatic_mode)",
       "confidence": "Medium",
-      "note": "static SQL string: the work package ids in both VALUES lists are bound through OpenProject::SqlSanitization.sanitize"
+      "note": "The SQL string is static. OpenProject::SqlSanitization.sanitize binds the work package IDs in the two VALUES lists."
     },
     {
       "warning_type": "SQL Injection",
@@ -78,7 +78,7 @@
       },
       "user_input": "field",
       "confidence": "Weak",
-      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the values are quoted one by one through collection"
+      "note": "The filter class definitions supply field. Report::Chainable::FIELD_FORMAT validates field. The collection method quotes each value."
     },
     {
       "warning_type": "File Access",
@@ -98,7 +98,7 @@
       },
       "user_input": "CustomStyle.current.send(path_method)",
       "confidence": "Medium",
-      "note": "False positive (confirmed by oliverguenther): No user input in access to file name"
+      "note": "False positive, confirmed by oliverguenther. The file name does not contain user input."
     },
     {
       "warning_type": "SQL Injection",
@@ -118,7 +118,7 @@
       },
       "user_input": "quoted_parent_column_name",
       "confidence": "Medium",
-      "note": "Never called with user input"
+      "note": "No caller gives user input to this method."
     },
     {
       "warning_type": "SQL Injection",
@@ -138,7 +138,7 @@
       },
       "user_input": "reach_sql",
       "confidence": "Weak",
-      "note": "static SQL string: reach_sql is the to_sql of a projects relation or a literal correlated subquery over quoted table names (CustomField::OrderStatements#disclosed_sql, acts_as_searchable); the conditions are built from table name constants"
+      "note": "The SQL string is static. reach_sql is the to_sql of a projects relation, or a literal correlated subquery on quoted table names. CustomField::OrderStatements#disclosed_sql and acts_as_searchable supply this subquery. Table name constants supply the conditions."
     },
     {
       "warning_type": "SQL Injection",
@@ -158,7 +158,7 @@
       },
       "user_input": "field",
       "confidence": "Weak",
-      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the value is bound through ?"
+      "note": "The filter class definitions supply field. Report::Chainable::FIELD_FORMAT validates field. The ? placeholder binds the value."
     },
     {
       "warning_type": "SQL Injection",
@@ -178,7 +178,7 @@
       },
       "user_input": "field",
       "confidence": "Weak",
-      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; no value is interpolated"
+      "note": "The filter class definitions supply field. Report::Chainable::FIELD_FORMAT validates field. The statement contains no value."
     },
     {
       "warning_type": "Mass Assignment",
@@ -198,7 +198,7 @@
       },
       "user_input": null,
       "confidence": "Medium",
-      "note": "the params are only passed to *_path helpers to rebuild the dialog URL, never assigned to a model; path helpers ignore host options"
+      "note": "The params go only to *_path helpers that make the dialog URL. No model gets these params. The path helpers ignore host options."
     },
     {
       "warning_type": "SQL Injection",
@@ -218,7 +218,7 @@
       },
       "user_input": "typed(:text, model.model_name.to_s)",
       "confidence": "Weak",
-      "note": "only called with TimeEntry and CostEntry; the model name is quoted through typed and the table is the model's table_name"
+      "note": "Only calls with TimeEntry and CostEntry occur. The typed method quotes the model name. The table is the table_name of the model."
     },
     {
       "warning_type": "SQL Injection",
@@ -238,7 +238,7 @@
       },
       "user_input": "field",
       "confidence": "Weak",
-      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the date is computed from an integer offset and bound through '%s'"
+      "note": "The filter class definitions supply field. Report::Chainable::FIELD_FORMAT validates field. The method calculates the date from an integer offset. The '%s' placeholder binds the date."
     },
     {
       "warning_type": "SQL Injection",
@@ -258,7 +258,7 @@
       },
       "user_input": "field",
       "confidence": "Weak",
-      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the search value is bound through ?"
+      "note": "The filter class definitions supply field. Report::Chainable::FIELD_FORMAT validates field. The ? placeholder binds the search value."
     },
     {
       "warning_type": "SQL Injection",
@@ -278,7 +278,7 @@
       },
       "user_input": "column_name",
       "confidence": "Weak",
-      "note": "the keyword from the email is bound through ?; all callers use the default column name"
+      "note": "The ? placeholder binds the keyword from the email. All callers use the default column name."
     },
     {
       "warning_type": "HTTP Verb Confusion",
@@ -298,7 +298,7 @@
       },
       "user_input": "request.get?",
       "confidence": "Weak",
-      "note": "both branches only build the back URL; on HEAD it is built from the permitted controller, action and ids, which has no side effects"
+      "note": "The two branches only make the back URL. For HEAD, the method uses the permitted controller, action and IDs. This has no side effects."
     },
     {
       "warning_type": "SQL Injection",
@@ -318,7 +318,7 @@
       },
       "user_input": "value_column",
       "confidence": "Weak",
-      "note": "static SQL string: table name, column and correlated expression are internal constants; the restriction is bound through where"
+      "note": "The SQL string is static. The table name, the column and the correlated expression are internal constants. The where method binds the restriction."
     },
     {
       "warning_type": "HTTP Verb Confusion",
@@ -338,7 +338,7 @@
       },
       "user_input": "request.get?",
       "confidence": "Weak",
-      "note": "HEAD requests skip the GET shortcut and have to pass the stricter same-origin check, so they are never let through more easily than GET"
+      "note": "HEAD requests do not get the GET shortcut. They must pass the same-origin check. Thus the check for HEAD is never less strict than the check for GET."
     },
     {
       "warning_type": "Mass Assignment",
@@ -358,7 +358,7 @@
       },
       "user_input": null,
       "confidence": "Medium",
-      "note": "the params are only passed to *_path helpers to rebuild the dialog URL, never assigned to a model; path helpers ignore host options"
+      "note": "The params go only to *_path helpers that make the dialog URL. No model gets these params. The path helpers ignore host options."
     },
     {
       "warning_type": "SQL Injection",
@@ -378,7 +378,7 @@
       },
       "user_input": "default_sql_by_member",
       "confidence": "Weak",
-      "note": "static SQL string: only interpolates Action.default.to_sql and Role::BUILTIN_* constants"
+      "note": "The SQL string is static. It contains only Action.default.to_sql and Role::BUILTIN_* constants."
     },
     {
       "warning_type": "Denial of Service",
@@ -398,7 +398,7 @@
       },
       "user_input": "Setting.commit_fix_keywords.downcase",
       "confidence": "Weak",
-      "note": "the keywords are admin settings and each one is passed through Regexp.escape; Regexp.timeout is set globally"
+      "note": "The keywords are administrator settings. Regexp.escape escapes each keyword. The application sets a global Regexp.timeout."
     },
     {
       "warning_type": "SQL Injection",
@@ -418,7 +418,7 @@
       },
       "user_input": "quoted_parent_column_name",
       "confidence": "Medium",
-      "note": "column names come from the nested set definition and are quoted with quote_column_name; the node values are bound through ? and OpenProject::SqlSanitization.sanitize"
+      "note": "The nested set definition supplies the column names. quote_column_name quotes them. The ? placeholder and OpenProject::SqlSanitization.sanitize bind the node values."
     },
     {
       "warning_type": "Mass Assignment",
@@ -438,7 +438,7 @@
       },
       "user_input": null,
       "confidence": "Medium",
-      "note": "the params go to API::V3::UpdateQueryFromV3ParamsService, which only reads the known query keys, not to a model"
+      "note": "The params go to API::V3::UpdateQueryFromV3ParamsService, not to a model. This service reads only the known query keys."
     },
     {
       "warning_type": "SQL Injection",
@@ -458,7 +458,7 @@
       },
       "user_input": "form_join",
       "confidence": "Medium",
-      "note": "static SQL string: the projects subquery is a relation's to_sql, and the join and exclusion fragments from TypeVariant are literal column expressions"
+      "note": "The SQL string is static. The projects subquery is the to_sql of a relation. The join and exclusion parts from TypeVariant are literal column expressions."
     },
     {
       "warning_type": "SQL Injection",
@@ -478,7 +478,7 @@
       },
       "user_input": "latest_activity_sql",
       "confidence": "Medium",
-      "note": "static SQL string: built from OpenProject::ProjectLatestActivity registrations, which engine initializers fill with hard-coded classes and columns"
+      "note": "The SQL string is static. OpenProject::ProjectLatestActivity registrations supply it. Engine initializers add these registrations with fixed classes and columns."
     },
     {
       "warning_type": "File Access",
@@ -498,7 +498,7 @@
       },
       "user_input": "User.get_local_avatar(params[:id]).diskfile",
       "confidence": "Medium",
-      "note": "diskfile is the server-generated storage path of the avatar attachment, not a user-writable attribute"
+      "note": "diskfile is the storage path of the avatar attachment. The server makes this path. Users cannot write it."
     },
     {
       "warning_type": "SQL Injection",
@@ -518,7 +518,7 @@
       },
       "user_input": "user_concat_sql",
       "confidence": "Medium",
-      "note": "user_concat_sql returns one of four literals depending on Setting.user_format, or raises"
+      "note": "user_concat_sql returns one of four literals for Setting.user_format. For other values, it raises an error."
     },
     {
       "warning_type": "SQL Injection",
@@ -538,7 +538,7 @@
       },
       "user_input": "unscoped.order_by_date.arel.orders.map(&:to_sql).join(\", \")",
       "confidence": "Medium",
-      "note": "the ORDER BY is the Arel of the order_by_date scope, which only references sprint columns"
+      "note": "The ORDER BY is the Arel of the order_by_date scope. This scope uses only sprint columns."
     },
     {
       "warning_type": "SQL Injection",
@@ -558,7 +558,7 @@
       },
       "user_input": "[bad_identifier_scope.select(\"id AS project_id\"), unsequenced_scope.select(:project_id), non_semantic_scope.select(:project_id)].map(&:to_sql).join(\" UNION \")",
       "confidence": "Medium",
-      "note": "static SQL string: a UNION of the to_sql of three relations without parameters"
+      "note": "The SQL string is static. It is a UNION of the to_sql of three relations without parameters."
     },
     {
       "warning_type": "SQL Injection",
@@ -578,7 +578,7 @@
       },
       "user_input": "action_map",
       "confidence": "Weak",
-      "note": "the VALUES list comes from the OpenProject::AccessControl permission registry and every value is bound through OpenProject::SqlSanitization.sanitize"
+      "note": "The OpenProject::AccessControl permission registry supplies the VALUES list. OpenProject::SqlSanitization.sanitize binds each value."
     },
     {
       "warning_type": "SQL Injection",
@@ -598,7 +598,7 @@
       },
       "user_input": "field",
       "confidence": "Weak",
-      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the values are quoted one by one through collection"
+      "note": "The filter class definitions supply field. Report::Chainable::FIELD_FORMAT validates field. The collection method quotes each value."
     },
     {
       "warning_type": "SQL Injection",
@@ -618,7 +618,7 @@
       },
       "user_input": "custom_field.order_statement",
       "confidence": "Medium",
-      "note": "order statement and null handling are built from the custom field's id and format; the direction is a literal"
+      "note": "The custom field ID and format supply the order statement and the null handling. The direction is a literal."
     },
     {
       "warning_type": "SQL Injection",
@@ -638,7 +638,7 @@
       },
       "user_input": "wiki_storage_sql",
       "confidence": "Medium",
-      "note": "static SQL string: the subqueries only interpolate model table names"
+      "note": "The SQL string is static. The subqueries contain only model table names."
     },
     {
       "warning_type": "Denial of Service",
@@ -658,7 +658,7 @@
       },
       "user_input": "CustomValue.table_name",
       "confidence": "Medium",
-      "note": "only interpolates the model's table name"
+      "note": "The regular expression contains only the table name of the model."
     },
     {
       "warning_type": "Remote Code Execution",
@@ -678,7 +678,7 @@
       },
       "user_input": "WorkPackage.reflect_on_association(association_name).class_name",
       "confidence": "Medium",
-      "note": "the association names come from a fixed list in checksum_associations, and class_name from the WorkPackage association definitions"
+      "note": "The association names come from a fixed list in checksum_associations. The WorkPackage association definitions supply class_name."
     },
     {
       "warning_type": "SQL Injection",
@@ -698,7 +698,7 @@
       },
       "user_input": "(([\"work_packages.group_id\"] or []) + query.summed_up_columns.map(&:summable_select)).join(\", \")",
       "confidence": "Medium",
-      "note": "static SQL string: summed_up_columns are all summable available columns, so select expressions, scopes and join aliases come from column definitions, not from user input"
+      "note": "The SQL string is static. summed_up_columns contains all summable available columns. Thus the column definitions supply the select expressions, scopes and join aliases, not user input."
     },
     {
       "warning_type": "SQL Injection",
@@ -718,7 +718,7 @@
       },
       "user_input": "field",
       "confidence": "Weak",
-      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; from and to are parsed with Date.parse (validate_dates rejects anything else) and formatted by quoted_date"
+      "note": "The filter class definitions supply field. Report::Chainable::FIELD_FORMAT validates field. Date.parse parses from and to, and validate_dates rejects all other values. quoted_date formats the dates."
     },
     {
       "warning_type": "SQL Injection",
@@ -738,7 +738,7 @@
       },
       "user_input": "usable_custom_option_condition(custom_field_ids)",
       "confidence": "Medium",
-      "note": "static SQL string: the condition is built from custom field ids, the quoted table name and CustomField#usable_value_condition, which only uses constants and bound values"
+      "note": "The SQL string is static. The condition contains custom field IDs, the quoted table name and CustomField#usable_value_condition. That method uses only constants and bound values."
     },
     {
       "warning_type": "SQL Injection",
@@ -758,7 +758,7 @@
       },
       "user_input": "alertable_dates",
       "confidence": "Weak",
-      "note": "the current date is quoted through Arel::Nodes.build_quoted and alertable_dates quotes dates derived from UserPreferences::ParamsContract::DATE_ALERT_DURATIONS"
+      "note": "Arel::Nodes.build_quoted quotes the current date. alertable_dates quotes dates from UserPreferences::ParamsContract::DATE_ALERT_DURATIONS."
     },
     {
       "warning_type": "SQL Injection",
@@ -778,7 +778,7 @@
       },
       "user_input": "\"LOWER(login) LIKE :s\\nOR unaccent(LOWER(#{\"((firstname || ' ') || lastname)\"})) LIKE unaccent(:s)\\nOR unaccent(LOWER(#{\"((lastname || ' ') || firstname)\"})) LIKE unaccent(:s)\\n\".squish",
       "confidence": "Medium",
-      "note": "the user query is bound through the :s placeholder; the interpolated name concatenations are string literals"
+      "note": "The :s placeholder binds the user query. The name concatenations in the string are string literals."
     },
     {
       "warning_type": "SQL Injection",
@@ -798,7 +798,7 @@
       },
       "user_input": "field",
       "confidence": "Weak",
-      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the search value is bound through ?"
+      "note": "The filter class definitions supply field. Report::Chainable::FIELD_FORMAT validates field. The ? placeholder binds the search value."
     },
     {
       "warning_type": "Mass Assignment",
@@ -818,7 +818,7 @@
       },
       "user_input": null,
       "confidence": "Medium",
-      "note": "admin-only action; plugin settings are stored as a free-form hash in a setting, not assigned to model attributes"
+      "note": "Only administrators can use this action. The plugin settings go into one setting as a free-form hash, not into model attributes."
     },
     {
       "warning_type": "Redirect",
@@ -838,7 +838,7 @@
       },
       "user_input": "OAuthClient.find_by(:client_id => params.fetch(:oauth_client_id), :integration_id => params.fetch(:integration_id)).integration.oauth_configuration.authorization_uri(:state => SecureRandom.uuid)",
       "confidence": "Weak",
-      "note": "the params only select an existing OAuth client; the target is the authorization URI of its admin-configured integration, and the destination_url carried in the state is restricted to the same origin"
+      "note": "The params only select an existing OAuth client. The redirect target is the authorization URI of the integration. An administrator configures this integration. The destination_url in the state must have the same origin."
     },
     {
       "warning_type": "SQL Injection",
@@ -858,7 +858,7 @@
       },
       "user_input": "Arel.sql(\"WITH\\n  RECURSIVE\\n  #{non_relatable_paths_sql(work_package, relation_type, :ignored_relation => ignored_relation)}\\n\\n  SELECT id\\n  FROM related\\n  WHERE #{blocklist_condition(relation_type)}\\n\".squish)",
       "confidence": "Medium",
-      "note": "static SQL string: fragments are literals chosen by relation type, work package id and relation type are bound through OpenProject::SqlSanitization.sanitize, and the ignored relation is checked to be a Relation before its id is interpolated"
+      "note": "The SQL string is static. The relation type selects literal fragments. OpenProject::SqlSanitization.sanitize binds the work package ID and the relation type. The method makes sure that ignored_relation is a Relation before it uses its ID."
     },
     {
       "warning_type": "SQL Injection",
@@ -878,7 +878,7 @@
       },
       "user_input": "record_classes.map do\n column_name = (clz.timestamp_attributes_for_update_in_model.first or \"updated_at\")\ntable = clz.arel_table\nclz.arel_table.project(clz.arel_table[(clz.timestamp_attributes_for_update_in_model.first or \"updated_at\")].maximum.as(\"max_updated_at\")).to_sql\n end.join(\" UNION \")",
       "confidence": "Medium",
-      "note": "the subqueries are built with Arel from the given model classes' table and timestamp column; callers pass model classes from code"
+      "note": "Arel builds the subqueries from the table and timestamp column of the given model classes. All callers give model classes from the code."
     },
     {
       "warning_type": "Denial of Service",
@@ -898,7 +898,7 @@
       },
       "user_input": "CustomValue.table_name",
       "confidence": "Medium",
-      "note": "only interpolates model table names and the journaled model's class name"
+      "note": "The regular expression contains only model table names and the class name of the journaled model."
     },
     {
       "warning_type": "SQL Injection",
@@ -918,7 +918,7 @@
       },
       "user_input": "field",
       "confidence": "Weak",
-      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the values are quoted one by one through collection"
+      "note": "The filter class definitions supply field. Report::Chainable::FIELD_FORMAT validates field. The collection method quotes each value."
     },
     {
       "warning_type": "SQL Injection",
@@ -938,7 +938,7 @@
       },
       "user_input": "field",
       "confidence": "Weak",
-      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the values are quoted one by one through collection"
+      "note": "The filter class definitions supply field. Report::Chainable::FIELD_FORMAT validates field. The collection method quotes each value."
     },
     {
       "warning_type": "SQL Injection",
@@ -958,7 +958,7 @@
       },
       "user_input": "options.delete(:field)",
       "confidence": "Medium",
-      "note": "private class method; all callers pass literal column names and model table names, and the project id is an integer"
+      "note": "This is a private class method. All callers give literal column names and model table names. The project ID is an integer."
     },
     {
       "warning_type": "SQL Injection",
@@ -978,7 +978,7 @@
       },
       "user_input": "project.descendants.active.map(&:id).join(\",\")",
       "confidence": "Medium",
-      "note": "only interpolates model table names and the integer ids of the project's active descendants"
+      "note": "The SQL string contains only model table names and the integer IDs of the active descendant projects."
     },
     {
       "warning_type": "File Access",
@@ -998,7 +998,7 @@
       },
       "user_input": "Attachment.find_by!(:id => session[:bcf_file_id], :author => current_user).local_path",
       "confidence": "Medium",
-      "note": "local_path is the filepath, not a user-writable attribute"
+      "note": "local_path is the file path. Users cannot write this attribute."
     },
     {
       "warning_type": "SQL Injection",
@@ -1018,7 +1018,7 @@
       },
       "user_input": "field",
       "confidence": "Weak",
-      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the date is computed from an integer offset and bound through '%s'"
+      "note": "The filter class definitions supply field. Report::Chainable::FIELD_FORMAT validates field. The method calculates the date from an integer offset. The '%s' placeholder binds the date."
     },
     {
       "warning_type": "Command Injection",
@@ -1038,7 +1038,7 @@
       },
       "user_input": "target(path)",
       "confidence": "Medium",
-      "note": "Path is properly escaped, arg cannot escape popen3"
+      "note": "The method escapes the path correctly. The argument cannot escape from popen3."
     },
     {
       "warning_type": "SQL Injection",
@@ -1058,9 +1058,9 @@
       },
       "user_input": "column[:join][:table]",
       "confidence": "Weak",
-      "note": "join table, alias and condition come from the class-level link and property declarations; the select parameter only picks among declared names"
+      "note": "The class-level link and property declarations supply the join table, alias and condition. The select parameter can only select declared names."
     }
   ],
-  "updated": "2021-07-13 21:23:46 +0200",
-  "brakeman_version": "5.0.4"
+  "updated": "2026-12-10 13:45:00 +0100",
+  "brakeman_version": "8.1.1"
 }
