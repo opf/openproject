@@ -45,7 +45,6 @@ Rails.application.routes.draw do
           end
         end
       end
-      resource :gitlab_integration, controller: "/repositories/admin/gitlab_integration", only: :show
     end
   end
 
