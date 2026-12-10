@@ -161,6 +161,21 @@ RSpec.describe "BCF XML API v1 bcf_xml resource" do
         expect(project.work_packages.count).to be(1)
       end
     end
+
+    context "when bcf_xml_file is a forged file path instead of an upload" do
+      let(:params) do
+        {
+          bcf_xml_file: {
+            tempfile: Rails.root.join("modules/bim/spec/fixtures/files/MaximumInformation.bcf").to_s
+          }
+        }
+      end
+
+      it "rejects the request and imports nothing" do
+        expect(subject.status).to be(400)
+        expect(project.work_packages.count).to be(1)
+      end
+    end
   end
 
   def zip_has_file?(zip_string, filename)
