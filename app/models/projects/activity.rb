@@ -35,11 +35,11 @@ module Projects::Activity
   module ActivityScopes
     def latest_project_activity
       @latest_project_activity ||=
-        OpenProject::ProjectLatestActivity.registered.map do |params|
-          build_latest_project_activity_for(on: params[:on].constantize,
-                                            chain: Array(params[:chain]).map(&:constantize),
-                                            attribute: params[:attribute],
-                                            project_id_attribute: params[:project_id_attribute])
+        OpenProject::ProjectLatestActivity.registered.map do |activity|
+          build_latest_project_activity_for(on: activity[:on].constantize,
+                                            chain: Array(activity[:chain]).map(&:constantize),
+                                            attribute: activity[:attribute],
+                                            project_id_attribute: activity[:project_id_attribute])
         end
     end
 
