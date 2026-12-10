@@ -119,7 +119,7 @@ jobs:
   notify-failure:
     needs: [prepare, seed]
     if: ${{ always() && contains(needs.*.result, 'failure') }}
-    uses: ./.github/workflows/email-notification.yml
+    uses: $/.github/workflows/email-notification.yml
     secrets:
       OPS_MAIL_SMTP_TOKEN: ${{ secrets.OPS_MAIL_SMTP_TOKEN }}
     with:
