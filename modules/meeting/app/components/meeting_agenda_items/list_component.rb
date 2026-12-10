@@ -47,10 +47,13 @@ module MeetingAgendaItems
 
     private
 
-    def drop_target_config
+    def sections_list_data
+      return {} unless @meeting.agenda_editable?
+
       {
-        meetings__drag_and_drop_target: "container",
-        "target-allowed-drag-type": "section" # the type of dragged items which are allowed to be dropped in this target
+        controller: "sortable-lists--list",
+        sortable_lists__list_type_value: MeetingSection::SORTABLE_LIST_TYPE,
+        sortable_lists__list_accepted_type_value: MeetingSection::SORTABLE_LIST_TYPE
       }
     end
 
@@ -63,7 +66,7 @@ module MeetingAgendaItems
     end
 
     def sections_except_backlog
-      @meeting.sections.reject { |s| s.backlog? || !s.persisted? }
+      @sections_except_backlog ||= @meeting.sections.reject { |s| s.backlog? || !s.persisted? }
     end
 
     def banner

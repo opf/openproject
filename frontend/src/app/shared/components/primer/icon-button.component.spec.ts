@@ -28,6 +28,7 @@
 import '@openproject/primer-view-components/app/components/primer/alpha/tool_tip.js';
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { StarIconComponent } from '@openproject/octicons-angular';
 import { fireEvent, screen, waitFor } from '@testing-library/dom';
 import { PrimerIconButtonComponent, PrimerIconButtonScheme } from './icon-button.component';
 
@@ -36,7 +37,7 @@ import { PrimerIconButtonComponent, PrimerIconButtonScheme } from './icon-button
   template: `
     <button
       primerIconButton
-      icon="star"
+      [icon]="StarIcon"
       class="consumer-class"
       [id]="id()"
       [label]="label()"
@@ -48,6 +49,7 @@ import { PrimerIconButtonComponent, PrimerIconButtonScheme } from './icon-button
   `,
 })
 class HostComponent {
+  readonly StarIcon = StarIconComponent;
   readonly id = signal('star-button');
   readonly label = signal('Star');
   readonly description = signal<string|undefined>(undefined);
@@ -71,7 +73,11 @@ describe('PrimerIconButtonComponent', () => {
     expect(button.parentElement).toBe(fixture.nativeElement);
     expect(button).toHaveClass('Button', 'Button--iconOnly', 'Button--medium', 'Button--secondary', 'consumer-class');
     expect(button).toHaveAttribute('type', 'button');
-    expect(button.querySelector('svg.Button-visual')).not.toBeNull();
+    const icon = button.querySelector<SVGElement>('svg[star-icon].Button-visual');
+
+    expect(icon).not.toBeNull();
+    expect(icon?.style.height).toBe('16px');
+    expect(icon?.querySelector('path')?.getAttribute('d')).toBeTruthy();
   });
 
   it('applies the scheme', async () => {

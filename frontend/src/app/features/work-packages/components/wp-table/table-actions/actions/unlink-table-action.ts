@@ -35,7 +35,7 @@ import {
   rowActionTooltipDirection,
 } from 'core-app/features/work-packages/components/wp-table/table-actions/table-action';
 import { octiconElement } from 'core-app/shared/helpers/op-icon-builder';
-import { ICON_MAP } from 'core-app/shared/components/primer/dynamic-icon-map';
+import { xIconData } from '@openproject/octicons-angular';
 import { Injector } from '@angular/core';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 
@@ -79,7 +79,7 @@ export class OpUnlinkTableAction extends OpTableAction {
     element.classList.add(contextColumnIcon, 'wp-table-action--unlink', ...invisibleIconButtonClasses);
     element.dataset.workPackageId = this.workPackage.id!;
     element.setAttribute(destructiveControlAttribute, '');
-    element.appendChild(octiconElement(ICON_MAP.x, 'small', 'Button-visual'));
+    element.appendChild(octiconElement(xIconData, 'small', 'Button-visual'));
     element.addEventListener('click', () => this.onClick(this.workPackage));
 
     return withTooltip(element, this.title, 'label', rowActionTooltipDirection);

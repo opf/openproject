@@ -30,6 +30,9 @@
 module Import
   class JiraFetchProjectIssuesJob < ProgressableJob
     include JiraJobUtils
+    include JiraJobLogging
+
+    self.jira_object_type = "issue"
 
     def text
       jira_project_name = Import::JiraProject.find(arguments[1]).payload["name"]
@@ -52,10 +55,6 @@ module Import
     # rubocop:disable Metrics/AbcSize
     def build_enumerator(jira_import_id, jira_project_id, cursor:)
       project_key = jira_project_key(jira_project_id)
-      tagged_log("jira_import_id:#{jira_import_id}",
-                 "jira_project_id:#{project_key}", "jira_object_type:issue") do
-        Rails.logger.debug "Fetching issues started"
-      end
       prepare_jira_import_ivars(jira_import_id)
 
       cursor ||= @jira_import.get_job_cursor(self)
@@ -76,13 +75,7 @@ module Import
 
           @jira_import.set_job_cursor(self, new_cursor)
 
-          # This loop body runs later, inside the Enumerator's own Fiber, once build_enumerator has
-          # already returned and the tagged block above has already closed - so it needs its own
-          # full set of tags rather than nesting inside (and inheriting from) that one.
-          tagged_log("jira_import_id:#{jira_import_id}",
-                     "jira_project_id:#{project_key}", "jira_object_type:issue") do
-            Rails.logger.debug { "Fetched #{start_at + issues.size} of #{total} issues" }
-          end
+          Rails.logger.debug { "Fetched #{start_at + issues.size} of #{total} issues" }
 
           yielder.yield(
             issues_and_total,
@@ -96,14 +89,12 @@ module Import
 
     def each_iteration(issues_and_total, jira_import_id, jira_project_id)
       issues = issues_and_total["issues"]
-      tagged_log("jira_import_id:#{jira_import_id}", "jira_project_id:#{jira_project_key(jira_project_id)}",
-                 "jira_object_type:issue") do
-        issues.each do |payload|
-          Rails.logger.tagged("jira_issue_key:#{payload['key']}") do
-            Rails.logger.debug "Fetched issue"
-            fetch_missing_worklogs(payload)
-            fetch_watchers(payload)
-          end
+      issues.each do |payload|
+        with_log_context(jira_issue_key: payload["key"]) do
+          Rails.logger.debug "Fetched issue"
+          fetch_missing_worklogs(payload)
+          fetch_watchers(payload)
+          fetch_remote_links(payload)
         end
       end
       issues_upsert_data = issues.map do |payload|
@@ -138,15 +129,23 @@ module Import
     def fetch_watchers(payload)
       return unless has_watchers?(payload)
 
+      fetch_or_skip_if_not_found(payload, "watchers") { @jira_client.issue_watchers(it).fetch("watchers") }
+    end
+
+    def fetch_remote_links(payload)
+      fetch_or_skip_if_not_found(payload, "remote_links") { @jira_client.issue_remote_links(it) }
+    end
+
+    def fetch_or_skip_if_not_found(payload, key)
       issue_id = payload.fetch("id")
-      watchers = @jira_client.issue_watchers(issue_id).fetch("watchers")
-      Rails.logger.debug { "Fetched #{watchers.size} watchers" }
-      payload["watchers"] = watchers
+      fetched = yield(issue_id)
+      Rails.logger.debug { "Fetched #{fetched.size} #{key.humanize(capitalize: false)}" }
+      payload[key] = fetched
     rescue JiraClient::ApiError => e
       raise unless e.status == 404
 
-      Rails.logger.warn "Watchers for issue ID #{issue_id} not found (#{e.message}), skipping"
-      payload["watchers"] = []
+      Rails.logger.warn "#{key.humanize} for issue ID #{issue_id} not found (#{e.message}), skipping"
+      payload[key] = []
     end
   end
 end

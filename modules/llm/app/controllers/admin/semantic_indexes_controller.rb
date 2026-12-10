@@ -32,22 +32,26 @@ module Admin
     include OpTurbo::ComponentStream
 
     layout "admin"
-    menu_item :llm_connection
+    menu_item :semantic_search
 
     before_action :require_feature
     before_action :require_admin
-    before_action :set_connection
-    before_action :require_enabled_connection
+    before_action :require_available
+
+    guard_enterprise_feature(Llm::WorkPackages::SemanticSearch::ENTERPRISE_FEATURE) do
+      redirect_to semantic_search_path, status: :see_other
+    end
+
     before_action :find_semantic_index,
-                  only: %i[edit_dialog update deletion_dialog destroy start_indexing stop_indexing
-                           activation_dialog activate]
+                  only: %i[edit_dialog update deletion_dialog destroy
+                           toggle_automatic_indexing activation_dialog activate]
 
     def new_dialog
-      respond_with_dialog LlmConnections::SemanticIndexes::DialogComponent.new(SemanticIndex.new, connection: @connection)
+      respond_with_dialog LlmConnections::SemanticIndexes::DialogComponent.new(SemanticIndex.new)
     end
 
     def edit_dialog
-      respond_with_dialog LlmConnections::SemanticIndexes::DialogComponent.new(@semantic_index, connection: @connection)
+      respond_with_dialog LlmConnections::SemanticIndexes::DialogComponent.new(@semantic_index)
     end
 
     def create
@@ -66,6 +70,18 @@ module Admin
       respond_to_save(result, notice: t(:notice_successful_update))
     end
 
+    def refresh_form
+      semantic_index = params[:id] ? SemanticIndex.find(params.expect(:id)) : SemanticIndex.new
+      assign_choice(semantic_index)
+
+      # Turbo moves focus to an autofocus field after a stream replaced the
+      # focused one, which would pull the administrator away from the model select.
+      update_via_turbo_stream(
+        component: LlmConnections::SemanticIndexes::FormComponent.new(semantic_index, autofocus: false, picked_provider_id:)
+      )
+      respond_with_turbo_streams
+    end
+
     def deletion_dialog
       respond_with_dialog LlmConnections::SemanticIndexes::DeleteDialogComponent.new(@semantic_index)
     end
@@ -81,35 +97,22 @@ module Admin
         flash[:error] = result.errors.full_messages
       end
 
-      redirect_to llm_feature_bindings_path, status: :see_other
+      redirect_to semantic_search_path, status: :see_other
     end
 
-    def start_indexing
-      result = ::SemanticIndexes::StartIndexingService
+    def toggle_automatic_indexing
+      result = ::SemanticIndexes::ToggleAutomaticIndexingService
                  .new(user: current_user, model: @semantic_index)
                  .call
 
       if result.success?
-        flash[:notice] = t(".started", title: @semantic_index.title)
+        state = @semantic_index.automatic_updates? ? :enabled : :disabled
+        flash[:notice] = t(".#{state}", title: @semantic_index.title)
       else
         flash[:error] = result.message
       end
 
-      redirect_to llm_feature_bindings_path, status: :see_other
-    end
-
-    def stop_indexing
-      result = ::SemanticIndexes::StopIndexingService
-                 .new(user: current_user, model: @semantic_index)
-                 .call
-
-      if result.success?
-        flash[:notice] = t(".stopped", title: @semantic_index.title)
-      else
-        flash[:error] = result.message
-      end
-
-      redirect_to llm_feature_bindings_path, status: :see_other
+      redirect_to semantic_search_path, status: :see_other
     end
 
     def activation_dialog
@@ -129,7 +132,7 @@ module Admin
         flash[:error] = result.message
       end
 
-      redirect_to llm_feature_bindings_path, status: :see_other
+      redirect_to semantic_search_path, status: :see_other
     end
 
     def status
@@ -142,16 +145,30 @@ module Admin
 
     private
 
+    def detect_dimensions(llm_model)
+      return if llm_model.nil? || dimensions_known?(llm_model)
+
+      LlmConnections::DetectCapabilitiesService.new(llm_model.inference_provider).detect_dimensions(llm_model.external_id)
+    end
+
+    def dimensions_known?(llm_model)
+      case llm_model.custom_dimensions_state
+      when "supported" then true
+      when "unsupported" then llm_model.dimensions.present?
+      else false
+      end
+    end
+
     def respond_to_save(result, notice:)
       result.on_success do
         flash[:notice] = notice
-        redirect_to llm_feature_bindings_path, status: :see_other
+        redirect_to semantic_search_path, status: :see_other
       end
 
       result.on_failure do
         update_via_turbo_stream(
-          component: LlmConnections::SemanticIndexes::FormComponent.new(result.result, connection: @connection),
-          status: :unprocessable_entity
+          component: LlmConnections::SemanticIndexes::FormComponent.new(result.result, picked_provider_id:),
+          status: :unprocessable_content
         )
         respond_with_turbo_streams
       end
@@ -162,12 +179,8 @@ module Admin
                         OpenProject::FeatureDecisions.semantic_search_active?
     end
 
-    def set_connection
-      @connection = LlmConnection.active_connection
-    end
-
-    def require_enabled_connection
-      return if Setting.llm_features_enabled? && @connection.configured?
+    def require_available
+      return if LlmConnection.available?
 
       flash[:notice] = t("admin.llm_connections.disabled_notice")
       redirect_to llm_connection_path, status: :see_other
@@ -177,8 +190,25 @@ module Admin
       @semantic_index = SemanticIndex.find(params.expect(:id))
     end
 
+    def picked_provider_id = params.dig(:semantic_index, :provider_id)
+
+    def assign_choice(semantic_index)
+      semantic_index.assign_attributes(semantic_index_params)
+      semantic_index.llm_model = LlmConnections::ModelChoice.new(semantic_index.llm_model_id, picked_provider_id).model
+      detect_dimensions(semantic_index.llm_model)
+      return if semantic_index.persisted?
+
+      semantic_index.prefill_from_model(previous: LlmModel.find_by(id: params.dig(:semantic_index, :prefilled_from_model_id)))
+    end
+
     def semantic_index_params
-      params.expect(semantic_index: %i[title description model_id embedding_vector_dimensions context_token_length])
+      params.expect(semantic_index: %i[title
+                                       description
+                                       llm_model_id
+                                       embedding_vector_dimensions
+                                       context_token_length
+                                       batch_size
+                                       automatic_updates])
     end
   end
 end

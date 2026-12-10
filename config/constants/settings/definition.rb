@@ -47,6 +47,19 @@ module Settings
         format: :string,
         default: nil
       },
+      ai_text_assistant_temperature: {
+        description: "The temperature the text assistant sends for actions without a temperature of their own. " \
+                     "Blank sends no temperature, so the model uses its own.",
+        format: :string,
+        default: ""
+      },
+      ai_text_assistant_thinking: {
+        description: "How much the text assistant lets the model think before it answers. " \
+                     "\"none\" turns thinking off where the model allows it, " \
+                     "any other value is sent to the model as its thinking effort.",
+        format: :string,
+        default: "none"
+      },
       ai_text_transform_run_retention_seconds: {
         description: "How long AI text transform runs and their events are kept before a cron job removes them. " \
                      "Applies to finished runs from their finish time and to unfinished runs from their creation time.",
@@ -178,7 +191,7 @@ module Settings
       autologin: {
         format: :integer,
         default: 0,
-        allowed: [1, 7, 14, 30, 60, 90, 365]
+        allowed: [0, 1, 7, 14, 30, 60, 90, 365]
       },
       autologin_cookie_name: {
         description: "Cookie name for autologin cookie",
@@ -395,6 +408,9 @@ module Settings
       default_language: {
         default: "en",
         allowed: -> { Redmine::I18n.all_languages }
+      },
+      default_projects_internal_comments: {
+        default: true
       },
       default_projects_modules: {
         default: -> { OpenProject::AccessControl.default_project_modules.map(&:to_s) },
@@ -646,6 +662,23 @@ module Settings
                      "Changing this invalidates all existing hashed tokens.",
         format: :string,
         default: -> { SecureRandom.hex(32) },
+        persist_on_first_read: true,
+        secret: true
+      },
+      web_push_enabled: {
+        format: :boolean,
+        default: false
+      },
+      web_push_vapid_private_key: {
+        description: "The VAPID private key used to sign browser notification pushes, given as the " \
+                     "base64 DER (PKCS#8) encoding of a prime256v1 key. If you leave this unset, OpenProject " \
+                     "generates a key the first time it is needed, stores it in the database and lets " \
+                     "administrators renew it from the administration page. If you set it through this " \
+                     "environment variable, the key is managed by you: the administration page can no longer " \
+                     "renew it, and you rotate it by changing the variable. Whichever way the key changes, " \
+                     "every existing browser notification subscription becomes invalid.",
+        format: :string,
+        default: -> { OpenProject::WebPush.generate_private_key },
         persist_on_first_read: true,
         secret: true
       },
@@ -1479,6 +1512,11 @@ module Settings
         writable: false,
         default: 5_000
       },
+      work_package_multiple_categories: {
+        description: "Enable multiple category assignments on work packages.",
+        format: :boolean,
+        default: false
+      },
       work_package_multiple_versions: {
         description: "Enable multiple version assignments on work packages.",
         format: :boolean,
@@ -1503,7 +1541,7 @@ module Settings
                      "(e.g. 'PROJA-123').",
         format: :string,
         allowed: -> { Setting::WorkPackageIdentifier::ALLOWED_VALUES },
-        default: "classic"
+        default: "semantic"
       },
       work_package_list_default_highlighted_attributes: {
         default: ["status", "priority", "due_date"],

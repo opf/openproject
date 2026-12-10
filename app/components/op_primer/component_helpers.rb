@@ -77,10 +77,10 @@ module OpPrimer
     #       menu.with_item(label: "last in section")
     #     end
     #   end
-    def with_item_group(menu)
+    def with_item_group(menu, divider_arguments: {})
       pending_divider = menu.items.any? && menu.items.last[:type] != :divider
       if pending_divider
-        menu.with_divider
+        menu.with_divider(**divider_arguments)
       end
 
       size_before = menu.items.size

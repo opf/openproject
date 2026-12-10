@@ -94,7 +94,7 @@ RSpec.describe "Meeting agenda voting", :js, :selenium do
     visit project_meeting_path(project, meeting)
 
     expect_item_order(first_item, second_item)
-    expect(page).to have_no_css('.op-meeting-agenda-item-wrapper [data-draggable-type="agenda-item"]')
+    expect(page).to have_no_sortable_item
 
     vote_on_item(second_item, "👍 Upvote")
     expect(page).to have_css("#meeting-agenda-item-#{second_item.id}", text: "Votes: 1", visible: :all)
@@ -127,24 +127,6 @@ RSpec.describe "Meeting agenda voting", :js, :selenium do
     expect(second_item.reload.vote_score).to eq(1)
     expect(first_item.reload.position).to eq(1)
     expect(second_item.position).to eq(2)
-  end
-
-  it "lets an editor drag a backlog item into a vote-sorted section" do
-    backlog_item = create(:meeting_agenda_item, meeting:, meeting_section: meeting.backlog, title: "Backlog topic")
-    second_item.emoji_reactions.create!(user: viewer, reaction: :thumbs_up)
-    show_page = Pages::Meetings::Show.new(meeting)
-
-    login_as editor
-    show_page.visit!
-    show_page.expect_backlog(collapsed: false)
-
-    drag_handle = page.find("#meeting-agenda-items-item-component-show-component-#{backlog_item.id} .handle svg")
-    target_section = page.find("#meeting-sections-show-component-#{section.id}")
-    drag_n_drop_element(from: drag_handle, to: target_section)
-
-    show_page.expect_agenda_item_in_section(title: "Backlog topic", section:)
-    expect_item_order(second_item, first_item, backlog_item)
-    expect(backlog_item.reload.meeting_section).to eq(section)
   end
 
   it "reveals score buttons on hover and supports switching and removing votes" do

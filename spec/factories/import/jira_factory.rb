@@ -29,6 +29,7 @@
 
 FactoryBot.define do
   factory :jira, class: "Import::Jira" do
+    sequence(:name) { "Jira #{it}" }
     url { "https://jira-software.local/" }
     auth_method { "bearer" }
     personal_access_token { "<personal_access_token>" }

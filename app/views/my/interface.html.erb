@@ -57,3 +57,11 @@ See COPYRIGHT and LICENSE files for more details.
     render(My::AlertsForm.new(form))
   end
 %>
+
+<% if Llm::WorkPackages::SemanticSearch.available? %>
+  <%=
+    settings_primer_form_with(model: @user.pref, scope: :pref, url: { action: "update_settings" }, data: { turbo: false }) do |form|
+      render(My::SearchForm.new(form))
+    end
+  %>
+<% end %>

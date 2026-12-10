@@ -59,7 +59,7 @@ module Pages
 
     def reload!
       if using_cuprite?
-        page.driver.browser.refresh
+        page.driver.current_page.refresh
         wait_for_reload
       else
         page.driver.browser.navigate.refresh

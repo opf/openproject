@@ -29,8 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraCreateParentChildRelationsFromSubtasksJob,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateParentChildRelationsFromSubtasksJob do
   include_context "with a jira demo issue"
 
   let(:subtask_issue_payload) { JSON.parse(Rails.root.join("spec/fixtures/import/jira/subtask_issue.json").read) }
@@ -65,8 +64,7 @@ RSpec.describe Import::JiraCreateParentChildRelationsFromSubtasksJob,
   end
 
   before do
-    create_project_role
-    create_project
+    set_up_project_for_work_packages
     create_work_packages
   end
 

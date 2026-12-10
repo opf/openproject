@@ -254,7 +254,10 @@ RSpec.describe CustomField do
         field.min_length = "a"
       end
 
-      it { expect(field).not_to be_valid }
+      it "casts the length to zero" do
+        expect(field).to be_valid
+        expect(field.min_length).to eq(0)
+      end
     end
 
     describe "WITH a text field WITH maximum length not an integer" do
@@ -263,7 +266,10 @@ RSpec.describe CustomField do
         field.max_length = "a"
       end
 
-      it { expect(field).not_to be_valid }
+      it "casts the length to zero" do
+        expect(field).to be_valid
+        expect(field.max_length).to eq(0)
+      end
     end
 
     describe "WITH a text field WITH minimum length greater than maximum length" do
@@ -378,9 +384,9 @@ RSpec.describe CustomField do
             field.min_value = "abc"
           end
 
-          it "is invalid" do
-            expect(field).not_to be_valid
-            expect(field.errors.symbols_for(:min_value)).to include(:not_a_number)
+          it "casts the bound to zero" do
+            expect(field).to be_valid
+            expect(field.min_value).to eq(0.0)
           end
         end
 
@@ -651,7 +657,7 @@ RSpec.describe CustomField do
       before do
         field.field_format = "version"
         allow(shared_versions_scope)
-          .to receive(:references)
+          .to receive(:preload)
           .with(:project)
           .and_return(versions)
       end
@@ -703,6 +709,20 @@ RSpec.describe CustomField do
               .to eql(versions.sort.map { |u| [u.name, u.id.to_s, project.name] })
           end
         end
+      end
+    end
+
+    context "for a version custom field with versions in several projects" do
+      current_user { create(:admin) }
+
+      before do
+        field.field_format = "version"
+        create_list(:project, 3).each { |versions_project| create_list(:version, 2, project: versions_project) }
+      end
+
+      it "loads the projects of all versions in a single query" do
+        expect { field.possible_values_options(options: { scope: :visible }) }
+          .to have_a_query_limit(2)
       end
     end
   end

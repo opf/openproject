@@ -153,12 +153,8 @@ module Components::Autocompleter
     ##
     # Insert the query, typing
     def ng_enter_query(element, query, wait_for_fetched_options: true)
+      clear_input_field_contents(ng_select_input(element))
       input = ng_select_input(element).native
-      if using_cuprite?
-        clear_input_field_contents(input)
-      else
-        input.clear
-      end
 
       query = query.to_s
 
@@ -166,7 +162,7 @@ module Components::Autocompleter
       send_keys(input, query.to_s[0..-2], after_typing_sleep: (0.2 unless using_cuprite?))
       send_keys(input, query.to_s[-1])
 
-      wait_for_network_idle(duration: 0.3) if using_cuprite? && wait_for_fetched_options
+      wait_for_network_idle(interval: 0.3) if using_cuprite? && wait_for_fetched_options
     end
 
     def send_keys(input, text, after_typing_sleep: nil)

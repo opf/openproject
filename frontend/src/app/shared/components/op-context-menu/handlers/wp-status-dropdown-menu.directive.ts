@@ -44,6 +44,7 @@ import {
 } from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
 import isNewResource from 'core-app/features/hal/helpers/is-new-resource';
 import { IOPFieldSchema } from 'core-app/features/hal/interfaces';
+import { LockIconComponent } from '@openproject/octicons-angular';
 
 @Directive({
   // eslint-disable-next-line @angular-eslint/directive-selector
@@ -82,7 +83,7 @@ export class WorkPackageStatusDropdownDirective extends OpActionMenuItems {
       linkText: status.name,
       title: readonly ? this.I18n.t('js.work_packages.message_work_package_read_only') : undefined,
       ...(readonly
-        ? { octicon: 'lock' as const, octiconClass: Highlighting.foregroundClass('status', status.id!) }
+        ? { octicon: LockIconComponent, octiconClass: Highlighting.foregroundClass('status', status.id!) }
         : { dotClass: Highlighting.dotClass('status', status.id!) }),
       onClick: () => {
         this.updateStatus(status);

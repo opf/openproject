@@ -34,7 +34,7 @@ module TabsHelper
       selected = selected_tab(tabs)
       render partial: "common/tabs", locals: { f: form, tabs:, selected_tab: selected }, formats: [:html]
     else
-      content_tag "p", I18n.t(:label_no_data), class: "nodata"
+      no_results_box(custom_title: I18n.t(:label_no_data))
     end
   end
 

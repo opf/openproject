@@ -36,7 +36,7 @@ source "https://rubygems.org", cooldown: 7
 ruby File.read(File.expand_path(".ruby-version", __dir__)).strip
 
 gem "actionpack-xml_parser", "~> 2.0.0"
-gem "activerecord-import", "~> 3.0.0"
+gem "activerecord-import", "~> 3.0.1"
 gem "activerecord-session_store", "~> 2.3.0"
 gem "ox"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
@@ -44,12 +44,12 @@ gem "responders", "~> 3.2"
 
 gem "ffi", "~> 1.17"
 
-gem "connection_pool", "~> 3.0.2"
+gem "connection_pool", "~> 3.0.3"
 
 gem "rdoc", ">= 2.4.2"
 
 gem "doorkeeper", "~> 5.9.9"
-gem "omniauth", "~> 2.1"
+gem "omniauth", "~> 2.2"
 gem "omniauth-rails_csrf_protection", "~> 2.0"
 gem "request_store", "~> 1.7.0"
 
@@ -69,7 +69,7 @@ gem "awesome_nested_set", "~> 3.9.0"
 gem "closure_tree", "~> 9.8.0"
 gem "rubytree", "~> 2.2.2"
 
-gem "addressable", "~> 2.9.0"
+gem "addressable", "~> 2.10.0"
 
 # Remove whitespace from model input
 gem "auto_strip_attributes", "~> 3.0"
@@ -88,15 +88,13 @@ gem "commonmarker", "~> 2.10.0"
 
 # HTML pipeline for transformations on text formatter output
 # such as sanitization or additional features
-gem "html-pipeline", "~> 2.14.0"
-# Tasklist parsing and renderer
-gem "deckar01-task_list", "~> 2.3.1"
+gem "html-pipeline", "~> 3.2.4", require: false
 # Requires escape-utils for faster escaping
 gem "escape_utils", "~> 1.3"
 # Syntax highlighting used in html-pipeline with rouge
 gem "rouge", "~> 5.1.0"
 # HTML sanitization used for html-pipeline
-gem "sanitize", "~> 7.0.2"
+gem "sanitize", "~> 7.0.3"
 # HTML autolinking for mails and urls (replaces autolink)
 gem "rinku", "~> 2.0.4", require: %w[rinku rails_rinku]
 # generates SVG Graphs
@@ -122,7 +120,7 @@ gem "multi_json", "~> 1.21.2"
 
 gem "good_job", "~> 4.19.3" # update should be done manually in sync with saas-openproject version.
 
-gem "rack-protection", "~> 3.2.0"
+gem "rack-protection", "~> 4.2.2"
 
 # Rack::Attack is a rack middleware to protect your web app from bad clients.
 # It allows whitelisting, blacklisting, throttling, and tracking based
@@ -137,7 +135,7 @@ gem "browser", "~> 6.2.0"
 gem "okcomputer", "~> 1.20.0"
 
 # Lograge to provide sane and non-verbose logging
-gem "lograge", "~> 0.15.1"
+gem "lograge", "~> 0.16.0"
 
 # Structured warnings to selectively disable them in production
 gem "structured_warnings", "~> 0.5.0"
@@ -154,7 +152,7 @@ gem "ttfunk", "~> 1.7.0" # remove after https://github.com/prawnpdf/prawn/issues
 # prawn implicitly depends on matrix gem no longer in ruby core with 3.1
 gem "matrix", "~> 0.4.3"
 
-gem "mcp", "~> 1.7.0"
+gem "mcp", "~> 1.11.0"
 
 gem "meta-tags", "~> 2.24.0"
 
@@ -176,20 +174,16 @@ gem "ice_cube", "~> 0.17.0"
 group :production do
   # we use dalli as standard memcache client
   # requires memcached 1.6+
-  gem "dalli", "~> 5.2.2"
-  gem "redis", "~> 6.0.0"
+  gem "dalli", "~> 5.4.0"
+  gem "redis", "~> 6.1.1"
 end
 
 gem "i18n-js", "~> 4.2.4"
 gem "rails-i18n", "~> 8.1.0"
 
-# Binding json to a version below 3 as sprockets does not
-# limit the json version but fails with 3+.
-gem "json", "< 3"
-gem "sprockets", "~> 3.7.2" # lock sprockets below 4.0
-gem "sprockets-rails", "~> 3.5.1"
+gem "propshaft", "~> 1.3.2"
 
-gem "puma", "~> 8.0"
+gem "puma", "~> 8.1"
 gem "puma-plugin-statsd", "~> 2.7"
 gem "rack-timeout", "~> 0.7.0", require: "rack/timeout/base"
 
@@ -199,10 +193,11 @@ gem "carrierwave", "~> 2.2.7"
 gem "carrierwave_direct", "~> 3.0.0"
 gem "fog-aws"
 gem "ssrf_filter", "~> 1.6"
+gem "web-push", "~> 3.1"
 
-gem "aws-sdk-core", "~> 3.254"
+gem "aws-sdk-core", "~> 3.269"
 # File upload via fog + screenshots on travis
-gem "aws-sdk-s3", "~> 1.233"
+gem "aws-sdk-s3", "~> 1.244"
 
 gem "openproject-token", "~> 8.17.0"
 
@@ -232,9 +227,29 @@ gem "yabeda-puma-plugin"
 gem "yabeda-rails"
 
 # opentelemetry
-gem "opentelemetry-exporter-otlp", "~> 0.37.0", require: false
-gem "opentelemetry-instrumentation-all", "~> 0.99.0", require: false
-gem "opentelemetry-sdk", "~> 1.13", require: false
+gem "opentelemetry-exporter-otlp", "~> 0.37.1", require: false
+gem "opentelemetry-sdk", require: false
+# opentelemetry instrumentations, see config/initializers/opentelemetry.rb
+# Available Ruby instrumentations can be found here:
+# https://github.com/open-telemetry/opentelemetry-ruby-contrib/tree/main/instrumentation
+gem "opentelemetry-instrumentation-action_mailer", require: false
+gem "opentelemetry-instrumentation-action_pack", require: false
+gem "opentelemetry-instrumentation-action_view", require: false
+gem "opentelemetry-instrumentation-active_job", require: false
+gem "opentelemetry-instrumentation-active_record", require: false
+gem "opentelemetry-instrumentation-active_support", require: false
+gem "opentelemetry-instrumentation-aws_sdk", require: false
+gem "opentelemetry-instrumentation-dalli", require: false
+gem "opentelemetry-instrumentation-excon", require: false
+gem "opentelemetry-instrumentation-faraday", require: false
+gem "opentelemetry-instrumentation-grape", require: false
+gem "opentelemetry-instrumentation-httpx", require: false
+gem "opentelemetry-instrumentation-net_http", require: false
+gem "opentelemetry-instrumentation-pg", require: false
+gem "opentelemetry-instrumentation-rack", require: false
+gem "opentelemetry-instrumentation-rails", require: false
+gem "opentelemetry-instrumentation-rake", require: false
+gem "opentelemetry-instrumentation-redis", require: false
 
 gem "openproject-octicons", "~>19.38.0"
 gem "openproject-octicons_helper", "~>19.38.0"
@@ -242,7 +257,7 @@ gem "openproject-primer_view_components", "~> 0.97.0"
 gem "view_component", "~> 4.25.0"
 
 # Lookbook
-gem "lookbook", "2.3.15"
+gem "lookbook", "2.3.17"
 
 gem "inline_svg", "~> 1.10.0"
 
@@ -258,18 +273,17 @@ gem "httpx", "~> 1.9.0"
 
 group :test do
   gem "launchy", "~> 3.1.0"
-  gem "rack-test", "~> 2.2.0"
+  gem "rack-test", "~> 2.3.0"
 
   # Test prof provides factories from code
   # and other niceties
   gem "test-prof", "~> 1.6.4"
-  gem "turbo_tests", github: "opf/turbo_tests", ref: "with-patches"
 
   gem "rack_session_access"
   gem "rspec", "~> 3.13.2"
   gem "simplecov", "~> 1.3.2", require: false
   # also add to development group, so 'spec' rake task gets loaded
-  gem "rspec-rails", "~> 8.0.4", group: :development
+  gem "rspec-rails", "~> 8.1.0", group: :development
 
   # Retry failures within the same environment
   gem "retriable", "~> 4.2.0"
@@ -293,10 +307,10 @@ group :test do
   gem "capybara", "~> 3.40.0"
   gem "capybara_accessible_selectors", git: "https://github.com/citizensadvice/capybara_accessible_selectors", tag: "v0.16.0"
   gem "capybara-screenshot", "~> 1.0.17"
-  gem "cuprite", "~> 0.19.0"
+  gem "cuprite", "~> 1.0"
   gem "rspec-wait"
   gem "selenium-devtools"
-  gem "selenium-webdriver", "~> 4.51"
+  gem "selenium-webdriver", "~> 4.53"
 
   gem "fuubar", "~> 2.5.0", require: false
   gem "timecop", "~> 0.9.0"
@@ -314,7 +328,7 @@ group :test do
   gem "json_spec", "~> 1.1.4"
   gem "shoulda-matchers", "~> 8.0", require: nil
 
-  gem "parallel_tests", "~> 4.0"
+  gem "parallel_tests", "~> 5.9"
 end
 
 group :ldap do
@@ -379,34 +393,37 @@ group :development, :test, :brakeman do
   gem "brakeman", "~> 8.1.0"
 end
 
+group :development, :test, :bundle_audit do
+  gem "bundler-audit", "~> 0.9.3", require: false
+end
+
 group :development, :test, :i18n_tasks do
   # i18n-tasks helps find and manage missing and unused translations.
-  gem "i18n-tasks", "~> 1.1.0", require: false
+  gem "i18n-tasks", "~> 1.2.1", require: false
 end
 
 group :danger do
   gem "danger", "~> 9.6.1", require: false
-  gem "git", "~> 5.7.1", require: false
+  gem "git", "~> 6.0.0", require: false
 end
 
 # API gems
-gem "grape", "~> 4.0.1"
+gem "grape", "~> 4.1.0"
 gem "grape_logging", "~> 3.0.1"
 gem "roar", "~> 1.2.0"
 
 # CORS for API
-gem "rack-cors", "~> 2.0.2"
+gem "rack-cors", "~> 3.0.0"
 
 # Gmail API
 gem "google-apis-gmail_v1", require: false
 gem "googleauth", require: false
 
 # Required for contracts
-gem "disposable", "~> 0.6.2"
+gem "disposable", "~> 0.7.0"
 
 # Used for formula evaluation of calculated values
-# Pinned to an unreleased commit that loads MUL. Switch back to a release once there is a new one.
-gem "dentaku", "~> 4.1.0", git: "https://github.com/rubysolo/dentaku", ref: "a43d9e328b800409a7af8f0c5ef072b9a0ae9fee"
+gem "dentaku", "~> 4.2.0"
 
 # Used for more powerful counter caches
 gem "counter_culture", "~> 3.14"
