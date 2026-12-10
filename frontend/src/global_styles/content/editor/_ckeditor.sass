@@ -32,6 +32,10 @@ opce-ckeditor-augmented-textarea .op-ckeditor--attachments
     > :last-child:not(.ck-widget)
       margin-bottom: 0
 
+  // The toolbar sits directly on top of the editable area (OP-20692).
+  &.ck.ck-editor__editable_root:not(.ck-editor__nested-editable)
+    border-radius: 0 0 var(--ck-editor-frame-border-radius) var(--ck-editor-frame-border-radius)
+
   // Code block
   pre
     margin: 10px 0
