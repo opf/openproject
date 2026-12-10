@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { QueryResource } from 'core-app/features/hal/resources/query-resource';
 import { WorkPackageViewRelationColumns } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-table-relation-columns';
@@ -50,6 +51,7 @@ export class WorkPackageViewRelationColumnsService extends WorkPackageViewBaseSe
   halResourceService = inject(HalResourceService);
   apiV3Service = inject(ApiV3Service);
   wpRelations = inject(WorkPackageRelationsService);
+  private readonly rowSource = inject(WorkPackageRowSource);
 
   public valueFromQuery(_query:QueryResource):WorkPackageViewRelationColumns {
     // Take over current expanded values
@@ -113,7 +115,8 @@ workPackage:WorkPackageResource,
 
       return Object.values(relations).filter((relation:RelationResource) => {
         const denormalized = relation.denormalized(workPackage);
-        const target = this.apiV3Service.work_packages.cache.state(denormalized.targetId).value;
+        const target = this.rowSource.row(denormalized.targetId)
+          ?? this.apiV3Service.work_packages.cache.state(denormalized.targetId).value;
 
         return target?.type?.href === typeHref;
       });

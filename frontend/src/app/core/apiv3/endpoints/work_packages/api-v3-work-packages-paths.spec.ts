@@ -40,6 +40,8 @@ describe('ApiV3WorkPackagesPaths', () => {
   let workPackages:ApiV3WorkPackagesPaths;
   let getAllPaginated:Mock;
 
+  let updateWorkPackageList:Mock;
+
   const respondWith = (...responses:Observable<WorkPackageCollectionResource[]>[]) =>
     responses.forEach((response) => getAllPaginated.mockReturnValueOnce(response));
 
@@ -59,7 +61,7 @@ describe('ApiV3WorkPackagesPaths', () => {
 
     workPackages = TestBed.inject(ApiV3Service).work_packages;
     getAllPaginated = vi.spyOn(workPackages.halResourceService, 'getAllPaginated');
-    vi.spyOn(workPackages.cache, 'updateWorkPackageList').mockReturnValue(undefined);
+    updateWorkPackageList = vi.spyOn(workPackages.cache, 'updateWorkPackageList').mockReturnValue(undefined) as Mock;
   });
 
   describe('requireAll', () => {
@@ -158,6 +160,49 @@ describe('ApiV3WorkPackagesPaths', () => {
       await expect(workPackages.requireAll(['1', '2'], ['2026-01-10T00:00:00Z'])).rejects.toThrow('fallback failed');
 
       expect(getAllPaginated).toHaveBeenCalledTimes(2);
+    });
+
+    it('writes what it loaded to the cache, also when the second request fails', async () => {
+      const first = collection(1);
+      respondWith(of([first]), throwError(() => new Error('fallback failed')));
+
+      await workPackages.requireAll(['1', '2'], ['2026-01-10T00:00:00Z']).catch(() => undefined);
+
+      expect(updateWorkPackageList).toHaveBeenCalledExactlyOnceWith(first.elements);
+    });
+  });
+
+  describe('loadAll', () => {
+    it('hands over the loaded work packages without writing them to the cache', async () => {
+      const loaded = collection(1, 2);
+      const onLoaded = vi.fn();
+      respondWith(of([loaded]));
+
+      await workPackages.loadAll(['1', '2'], undefined, onLoaded);
+
+      expect(onLoaded).toHaveBeenCalledExactlyOnceWith(loaded.elements);
+      expect(updateWorkPackageList).not.toHaveBeenCalled();
+    });
+
+    it('hands over work packages missing at the timestamps in their current state', async () => {
+      const atTimestamps = collection(1);
+      const current = collection(2);
+      const onLoaded = vi.fn();
+      respondWith(of([atTimestamps]), of([current]));
+
+      await workPackages.loadAll(['1', '2'], ['2026-01-10T00:00:00Z'], onLoaded);
+
+      expect(onLoaded.mock.calls).toEqual([[atTimestamps.elements], [current.elements]]);
+      expect(paramsOfCall(1)).not.toHaveProperty('timestamps');
+    });
+
+    it('hands over nothing for an empty set of ids', async () => {
+      const onLoaded = vi.fn();
+
+      await workPackages.loadAll([], undefined, onLoaded);
+
+      expect(onLoaded).not.toHaveBeenCalled();
+      expect(getAllPaginated).not.toHaveBeenCalled();
     });
   });
 });

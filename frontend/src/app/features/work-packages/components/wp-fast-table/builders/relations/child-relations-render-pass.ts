@@ -29,15 +29,12 @@ import type { RenderedOccurrence } from 'core-app/features/work-packages/compone
 import {
   RelationsRenderPass,
 } from 'core-app/features/work-packages/components/wp-fast-table/builders/relations/relations-render-pass';
-import { LazyInject } from 'core-app/shared/helpers/angular/lazy-inject.decorator';
-import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 
 export class ChildRelationsRenderPass extends RelationsRenderPass {
   renderType:RenderedOccurrence['renderType'] = 'child_relations';
 
   label = this.I18n.t('js.relation_labels.child');
 
-  @LazyInject() apiV3Service:ApiV3Service;
 
   public render() {
     // If no relation column active, skip this pass
@@ -47,6 +44,7 @@ export class ChildRelationsRenderPass extends RelationsRenderPass {
 
     // Render for each original row, clone it since we're modifying the tablepass
     const rendered = [...this.tablePass.draft.occurrences];
+    const rowSource = this.tablePass.workPackageTable.rowSource;
     const missingChildIds:string[] = [];
 
     rendered.forEach((row) => {
@@ -56,7 +54,7 @@ export class ChildRelationsRenderPass extends RelationsRenderPass {
       }
 
       // Children are column content, so they follow the current work package rather than the query's
-      const workPackage = this.states.workPackages.get(row.workPackage.id!).getValueOr(row.workPackage);
+      const workPackage = rowSource.row(row.workPackage.id!) ?? this.states.workPackages.get(row.workPackage.id!).getValueOr(row.workPackage);
       if (!workPackage.children?.length) {
         return;
       }
@@ -71,7 +69,7 @@ export class ChildRelationsRenderPass extends RelationsRenderPass {
 
       // Render the child relations
       workPackage.children.forEach((child) => {
-        const target = this.states.workPackages.get(child.id!).value;
+        const target = rowSource.row(child.id!) ?? this.states.workPackages.get(child.id!).value;
 
         if (!target) {
           missingChildIds.push(child.id!);
@@ -105,7 +103,7 @@ export class ChildRelationsRenderPass extends RelationsRenderPass {
       return;
     }
 
-    void this.apiV3Service.work_packages.requireAll(pending)
+    void table.rowSource.loadAdditional(pending)
       .then(() => {
         if (table.destroyed) return;
         table.redrawTableAndTimeline();

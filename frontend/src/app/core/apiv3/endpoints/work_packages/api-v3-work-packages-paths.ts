@@ -63,42 +63,49 @@ export class ApiV3WorkPackagesPaths extends ApiV3Collection<WorkPackageResource,
    * @param ids
    * @param timestamps Baseline timestamps to load the work packages at, if any
    */
-  public async requireAll(ids:string[], timestamps?:string[]):Promise<void> {
+  public requireAll(ids:string[], timestamps?:string[]):Promise<void> {
+    return this.loadAll(ids, timestamps, (loaded) => this.cache.updateWorkPackageList(loaded));
+  }
+
+  /**
+   * Loads the given work packages and their schemas without writing the work packages to the cache.
+   * Hands them over as they arrive, so that a failing later request does not discard an earlier one.
+   */
+  public async loadAll(
+    ids:string[],
+    timestamps:string[]|undefined,
+    onLoaded:(workPackages:WorkPackageResource[]) => void,
+  ):Promise<void> {
     if (ids.length === 0) {
       return;
     }
 
     const uniqueIds = Array.from(new Set(ids));
-    const pagedResults = await this.loadCollectionsFor(uniqueIds, timestamps);
-    const loadedIds = this.cacheCollection(pagedResults);
+    const loaded = this.elementsOf(await this.loadCollectionsFor(uniqueIds, timestamps));
+    if (loaded.length > 0) onLoaded(loaded);
 
     // Load current state of WPs that didn't exist at any timestamp
-    if (timestamps?.length && uniqueIds.length !== loadedIds.size) {
-      const missingIds = uniqueIds.filter(id => !loadedIds.has(String(id)));
+    if (timestamps?.length) {
+      const loadedIds = new Set(loaded.map((workPackage) => String(workPackage.id)));
+      const missingIds = uniqueIds.filter((id) => !loadedIds.has(String(id)));
 
       if (missingIds.length > 0) {
-        this.cacheCollection(await this.loadCollectionsFor(missingIds));
+        const current = this.elementsOf(await this.loadCollectionsFor(missingIds));
+        if (current.length > 0) onLoaded(current);
       }
     }
   }
 
-  private cacheCollection(pagedResults:WorkPackageCollectionResource[]):Set<string> {
-    const loadedIds = new Set<string>;
-
-    pagedResults.forEach(results => {
+  private elementsOf(pagedResults:WorkPackageCollectionResource[]):WorkPackageResource[] {
+    return pagedResults.flatMap((results) => {
       if (results.schemas) {
         results.schemas.elements.forEach((schema:SchemaResource) => {
           this.states.schemas.get(schema.href!).putValue(schema);
         });
       }
 
-      if (results.elements) {
-        this.cache.updateWorkPackageList(results.elements);
-        results.elements.forEach(el => loadedIds.add(String(el.id)));
-      }
+      return results.elements ?? [];
     });
-
-    return loadedIds;
   }
 
   /**
