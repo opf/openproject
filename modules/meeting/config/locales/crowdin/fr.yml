@@ -148,6 +148,9 @@ fr:
   caption_meeting_template_select: Sélectionnez un modèle pour copier automatiquement ses points de l'ordre du jour
   caption_template_project_select: Veuillez sélectionner le projet dans lequel créer ce modèle de réunion
   description_attended: ont participé
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Échec de l'envoi de la notification.
   error_notification_with_errors: 'L''envoi de notifications a échoué. Les destinataires suivant n''ont pas pu être notifiés : %{recipients}'
   events:
@@ -724,6 +727,7 @@ fr:
   text_agenda_backlog_clear_description: 'Voulez-vous vraiment supprimer tous les éléments actuellement dans le backlog de l''ordre du jour ? Cette action est irréversible.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} réunions annulées"
   text_agenda_item_dialog_skipping_cancelled_one: réunion annulée le %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} réunions clôturées"
@@ -737,6 +741,7 @@ fr:
   text_agenda_item_no_available_occurrence: Aucune occurrence à venir n'est disponible.
   text_agenda_item_no_notes: Aucune note fournie
   text_agenda_item_not_editable_anymore: Ce point d'ordre du jour n'est plus modifiable.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Point de l'ordre du jour « %{title} »
   text_agenda_work_package_deleted: Point de l'ordre du jour du lot de travaux supprimé
   text_backlog_clear_error: Une ou plusieurs erreurs se sont produites lors de l'effacement du backlog.
@@ -774,6 +779,7 @@ fr:
   text_meeting_template_blank_slate: Vous pouvez créer un nouveau modèle pour des réunions ponctuelles
   text_meeting_template_blank_slate_heading: Il n'y a aucun modèle à afficher
   text_meeting_template_sharing_description: Ce modèle peut être partagé avec des sous-projets ou d'autres projets dans cette instance. Seuls les points de l'ordre du jour et les pièces jointes seront copiés.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Cet e-mail contient une entrée ics pour la réunion ci-dessous :'
   text_onetime_meeting_template_banner: Vous êtes en train de modifier un modèle de réunion. Vous pouvez utiliser ce modèle pour créer des réunions ponctuelles avec un ordre du jour prédéfini. Les modifications n'affecteront pas les réunions déjà créées.
   text_onetime_meeting_template_empty_description: Ajoutez ici les points de l'ordre du jour, les sections et les pièces jointes. Ils seront inclus dans toutes les réunions créées à l'aide de ce modèle.

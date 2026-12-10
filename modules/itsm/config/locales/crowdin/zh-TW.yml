@@ -109,6 +109,13 @@ zh-TW:
         greeting: "%{name} 您好："
         received: 我們已收到您的請求「%{subject}」，並記錄為 %{id}。
         reply: 若要補充請求資訊，請直接回覆此電子郵件。
+    inbound_emails:
+      not_attached: 'Not attached: %{files}'
+      not_attached_reasons:
+        failed: could not be saved
+        file_too_large: larger than %{size}
+        not_allowed: attachments not allowed on this work package
+        not_allowlisted: file type not allowed
     project_settings:
       forms:
         incoming_mail_configuration_form_component:

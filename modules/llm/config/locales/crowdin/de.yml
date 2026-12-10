@@ -25,6 +25,7 @@ de:
         semantic_index: Semantischer Index
       llm_model:
         admin_context_window: Kontextfenster
+        capability_custom_dimensions: Custom dimensions
         capability_function_calling: Tool-Aufrufe
         capability_reasoning: Reasoning
         capability_structured_output: Strukturierte Ausgabe
@@ -35,17 +36,16 @@ de:
         raw_metadata: Metadaten
         external: Modellname
       semantic_index:
+        automatic_updates: Automatic updates
         batch_size: Batch size
         context_token_length: Kontextlänge
         description: Beschreibung
         embedding_vector_dimensions: Dimensionen
         llm_feature_bindings: Funktionskonfiguration
         llm_model: Model
-        state: Status
+        status: Status
         title: Anzeigename
     errors:
-      messages:
-        semantic_search_unavailable: ist derzeit nicht verfügbar.
       models:
         inference_provider:
           attributes:
@@ -91,8 +91,12 @@ de:
         semantic_index:
           attributes:
             base:
+              limit_reached: At most %{count} semantic indexes can exist. Delete one to create another.
               locked_while_indexing: kann während der Indizierung nicht geändert werden.
             llm_model_id:
+              custom_dimensions_unknown: could not be checked for custom dimensions support. Set it in the model's settings.
+              dimensions_too_large: has fixed vectors of %{size} dimensions, more than the %{maximum} that can be stored.
+              dimensions_unknown: has fixed dimensions that are unknown. Set them in the model's settings.
               locked_while_indexing: cannot be changed while the semantic index is being indexed.
               not_offered: is not an embedding model offered by any inference provider.
     models:
@@ -158,6 +162,10 @@ de:
         success: "„%{title}“ ist jetzt der aktive semantische Index."
         title: "„%{title}“ aktivieren?"
       active: Aktiv
+      automatic_indexing:
+        caption: Automatic indexing
+        disabled: Disabled
+        enabled: Enabled
       box:
         empty_description: Erstellen Sie einen neuen semantischen Index, um Arbeitspakete über ihre Bedeutung auffindbar zu machen.
         empty_title: Noch kein semantischer Index
@@ -169,43 +177,44 @@ de:
         title: Semantischen Index löschen
       dialog:
         edit_title: "„%{title}“ bearbeiten"
+        limit_reached: At most %{count} semantic indexes can exist. Delete one to create another.
         new_title: Neuer semantischer Index
       form:
+        automatic_updates_caption: When enabled the index will automatically update in the background without requiring user action.
         batch_size_caption: Number of work packages sent to the embedding API per request.
         context_token_length_caption: Maximale Anzahl an Token, die pro Arbeitspaket in das Embedding einfließen.
+        dimensions_custom_caption: This model supports custom dimensions.
+        dimensions_fixed_caption: Fixed by the model, which does not support custom dimensions.
+        dimensions_unknown_caption: Custom dimensions support could not be checked. Set it in the model's settings.
         embedding_vector_dimensions_caption: Muss zum ausgewählten Modell passen.
         fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
         locked_while_indexing: Model, context length and dimensions can't be changed while the semantic index is being indexed.
         model_caption: Es werden nur Modelle angeboten, von denen bekannt ist, dass sie Embeddings erzeugen.
+        option_too_large: "%{model} (vectors too large)"
         option_unqualified: "%{model} (nicht mehr geeignet)"
       indexing:
         failed_work_packages:
-          one: Indexing of 1 work package failed.
-          other: Indexing of %{count} work packages failed.
+          one: Indexing failed for 1 work package.
+          other: Indexing failed for %{count} work packages.
         not_ready:
           model_missing: The model %{model} is no longer offered by its inference provider.
           no_connection: LLM features are switched off, or no inference provider is configured.
           pgvector_missing: Die Erweiterung pgvector ist nicht installiert. Installieren Sie sie und führen Sie die Migrationen erneut aus, um mit der Indizierung zu beginnen.
         progress: "%{percentage}% erledigt"
+        run_failed: 'Indexing failed: %{error}'
       menu:
         delete: Löschen
+        disable_automatic_indexing: Disable automatic indexing
+        enable_automatic_indexing: Enable automatic indexing
         locked_while_indexing: Kann während der Indizierung nicht gelöscht werden.
-      start_indexing:
-        button:
-          failed: Indizierung wiederholen
-          not_indexed: Indizierung starten
-          ready: Neu indizieren
-        not_indexable: Dieser semantische Index wird bereits indiziert.
-        started: Die Indizierung von „%{title}“ wurde gestartet.
       states:
         failed: Fehlgeschlagen
         indexing: Wird indiziert
         not_indexed: Nicht indiziert
         ready: Bereit
-      stop_indexing:
-        button: Anhalten
-        not_indexing: Dieser semantische Index wird gerade nicht indiziert.
-        stopped: Die Indizierung von „%{title}“ wurde gestoppt.
+      toggle_automatic_indexing:
+        disabled: Automatic indexing of "%{title}" was disabled.
+        enabled: Automatic indexing of "%{title}" was enabled.
     llm_connections:
       disabled_notice: LLM features need to be switched on and connected to an inference provider. Set that up here first.
       form:
@@ -219,7 +228,6 @@ de:
       header_description: Verbinden Sie OpenProject mit einem LLM-Server und überprüfen Sie die angebotenen Modelle.
       tabs:
         connection: Inference providers
-        features: Funktionskonfiguration
         models: Modelle
       update:
         disabled: Gespeichert. Die LLM-Funktionen sind für diese Instanz deaktiviert.
@@ -227,13 +235,32 @@ de:
     llm_feature_bindings:
       dangling: "%{model} wird vom LLM-Server nicht mehr angeboten. Diese Funktion wird erst wieder ausgeführt, wenn ein anderes Modell ausgewählt wird."
       form:
-        model_caption_ruled_out: Modelle, denen bekanntermaßen eine für diese Funktion benötigte Fähigkeit fehlt, werden nicht angeboten.
-      inherit_with_default: Standard verwenden (%{model})
-      inherit_without_default: Standard verwenden (keiner festgelegt)
+        temperature:
+          caption: Higher values give more varied responses. Each action can override it.
+          caption_free_text: Higher values give more varied responses. Each action can override it. Saving tests it with a short request.
+          muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+          unavailable: Save a model the LLM server offers to set the default temperature.
+          unsupported: The selected model does not allow a custom temperature.
+        thinking:
+          caption: Balance answer quality against speed and cost.
+          caption_free_text: The value your model expects, e.g. "low", or "none" for off. Leave empty to send nothing. Saving tests it with a short request.
+          unavailable: Save a model the LLM server offers to set the thinking effort.
+          unsupported: The selected model does not allow a custom thinking effort.
+        thinking_levels:
+          high: High
+          low: Low
+          max: Maximum
+          medium: Medium
+          minimal: Minimal
+          model_default: Model default
+          'off': 'Off'
+          'on': 'On'
+          xhigh: Extra high
+      inherit_with_default: Default model (%{model})
+      inherit_without_default: Default model (none set)
       option_unqualified: "%{model} (für diese Funktion nicht mehr geeignet)"
       update:
-        model_incapable: Das Modell für %{feature} wurde gespeichert, aber der Server hat soeben gemeldet, dass es %{capability} nicht unterstützt. Wählen Sie ein anderes Modell oder legen Sie die Fähigkeit am Modell fest, wenn Sie es besser wissen.
-        success: Das Modell für %{feature} wurde gespeichert.
+        success_text_assistant: The settings of the text assistant have been saved.
     llm_health_status:
       create:
         success: 'Die Überprüfungen wurden ausgeführt: %{passed} bestanden, %{warnings} Warnungen, %{failures} fehlgeschlagen.'
@@ -255,6 +282,7 @@ de:
         success: "%{model} wurde hinzugefügt."
       defaults:
         chat_caption: Embedding-Modelle werden nicht angeboten.
+        chat_caption_with_text_assistant: Embedding models are not offered. The model of the [text assistant](text_assistant_url) is set on its page.
         chat_provider: Chat model provider
         description: Wird von KI-Funktionen verwendet, die nicht selbst ein Modell auswählen.
         embedding_caption: Es werden nur Modelle angeboten, von denen bekannt ist, dass sie Embeddings erzeugen. [Weitere Informationen](docs_url) zu Modelltypen.
@@ -276,6 +304,7 @@ de:
         context_window: Kontextfenster
         context_window_caption: Wie viele Token dieses Modell akzeptiert. Leer lassen, wenn Sie es nicht wissen.
         context_window_known: Leer lassen, um %{value}, %{source} zu verwenden.
+        custom_dimensions_caption: Whether features can request vectors with custom dimensions.
         dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
         dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
         display_name_caption: Ein optionaler, verständlicher Name, der anstelle der Modell-ID angezeigt wird.
@@ -318,8 +347,17 @@ de:
       uses:
         semantic_index: Semantic index "%{title}"
   attributes:
+    hybrid_score: Relevance
     semantic_similarity: Ähnlichkeit
+  ee:
+    features:
+      semantic_search: Semantic search
+    upsell:
+      semantic_search:
+        description: Find work packages by meaning, not just keywords. Describe what you're looking for in your own words.
+        title: Semantic search
   label_search_by_meaning: Suche gemäß Bedeutung
+  label_search_hybrid: Search by text and meaning
   llm:
     api_formats:
       anthropic: Anthropic
@@ -336,6 +374,8 @@ de:
       vertexai: Google Vertex AI
       xai: xAI
     capabilities:
+      custom_dimensions:
+        label: Custom dimensions
       embeddings:
         label: Einbettungen
       function_calling:
@@ -351,8 +391,7 @@ de:
       server: vom Server gemeldet
     features:
       description_assistant:
-        caption: Führt die Textaktionen aus, die Benutzer auf Arbeitspaket-Beschreibungen anwenden, wie zum Beispiel Korrekturlesen, Umschreiben und Strukturieren.
-        caption_with_link: Führt die [Textaktionen](text_actions_url) aus, die Benutzer auf Arbeitspaketbeschreibungen anwenden, wie beispielsweise Korrekturlesen, Überarbeiten und Strukturieren.
+        caption: Runs the text actions on work package descriptions.
         label: Textassistent
       semantic_search:
         caption: Indiziert Arbeitspakete, damit sie nach ihrer Bedeutung statt nach Schlüsselwörtern gefunden werden können.
@@ -390,11 +429,14 @@ de:
         semantic_index_model_missing: Der aktive semantische Index „%{title}“ wurde mit %{model} erstellt, das der Server nicht mehr anbietet. Aktivieren Sie einen anderen semantischen Index, damit die Suche nach Bedeutung weiterhin funktioniert.
         server_error: Der Server hat mit dem Status %{status} geantwortet.
         ssrf_filtered: Der Endpunkt wird zu einer blockierten Adresse aufgelöst.
+        text_assistant_settings_unfit: 'These settings of the text assistant do not fit %{model}, so requests adjust them or leave them out: %{settings}. Change them on the Text assistant page.'
+        text_assistant_temperature_unused: 'The provider of %{model} refuses a temperature together with a thinking effort, so requests leave these out: %{settings}. Turn thinking off on the Text assistant page or clear them.'
         unsupported_api_format: "%{api_format} erfordert Zugangsdaten, die OpenProject nicht speichern kann."
       features:
         active_semantic_index_intact: Das Modell des aktiven semantischen Index ist noch verfügbar
         bindings_resolvable: Jede Funktion hat ein nutzbares Modell
         header: KI-Funktionen
+        text_assistant_settings: The text assistant settings fit its model
       inference:
         chat_round_trip: Der Server beantwortet eine Anfrage
         embedding_round_trip: The server answers an embedding request
@@ -418,6 +460,8 @@ de:
     pgvector:
       admin_check: Datenbankerweiterung pgvector aktiviert (optional)
       unavailable: Die semantische Suche ist nicht verfügbar, da die Erweiterung pgvector in der Datenbank nicht eingerichtet ist. Installieren Sie pgvector für PostgreSQL und führen Sie die Datenbankmigrationen erneut aus. [Weitere Informationen](docs_url)
+    text_assistant_settings:
+      action_temperature: temperature of the action %{action}
     verdict_states:
       supported: unterstützt
       unknown: nicht verifiziert
@@ -425,4 +469,5 @@ de:
   menus:
     admin:
       llm_connection: LLM-Einstellungen
+      semantic_search: Semantic search
   setting_llm_features_enabled: Enable LLMs for this instance

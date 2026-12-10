@@ -28,10 +28,12 @@
 #++
 
 module LlmConnections
-  class FeatureBindingFormComponent < ApplicationComponent
+  class TextAssistantDetailsComponent < ApplicationComponent
     include ApplicationHelper
     include OpPrimer::ComponentHelpers
     include OpTurbo::Streamable
+
+    def self.wrapper_key(_object = nil) = "llm-text-assistant-details"
 
     def initialize(feature:, connection:, binding: nil, picked_provider_id: nil, settings_errors: {}, submitted_settings: {})
       super(feature)
@@ -45,34 +47,23 @@ module LlmConnections
 
     def wrapper_uniq_by = feature.key
 
+    # A model that failed to save is reported on the field, not as one the server stopped offering.
+    def dangling? = binding.present? && !binding.changed? && binding.dangling?
+
+    delegate :thinking_options, :temperature_options, to: :gateway
+
     private
 
     attr_reader :feature, :connection, :binding, :picked_provider_id, :settings_errors, :submitted_settings
 
-    def thinking_options
-      text_assistant_gateway&.thinking_options
-    end
-
-    def temperature_options
-      text_assistant_gateway&.temperature_options
-    end
-
-    def text_assistant_gateway
-      return unless text_assistant?
-
-      @text_assistant_gateway ||= AI::TextTransforms::Gateway.build
-    end
-
-    def text_assistant?
-      feature.key == :description_assistant &&
-        OpenProject::FeatureDecisions.ai_text_actions_active? &&
-        EnterpriseToken.allows_to?(:text_assistant)
+    def gateway
+      @gateway ||= AI::TextTransforms::Gateway.build
     end
 
     def wrapper_data
       {
         controller: "refresh-on-form-changes",
-        "refresh-on-form-changes-turbo-stream-url-value": url_helpers.refresh_form_llm_feature_binding_path(feature.key)
+        "refresh-on-form-changes-turbo-stream-url-value": url_helpers.refresh_form_text_assistant_path
       }
     end
 
@@ -85,15 +76,9 @@ module LlmConnections
     end
 
     def model_options
-      selectable_models&.call.to_a
-    end
+      return [] if choice.provider.nil?
 
-    def models_left_out? = feature.chat? && selectable_models&.models_left_out?
-
-    def selectable_models
-      return if choice.provider.nil?
-
-      @selectable_models ||= SelectableModelsQuery.new(choice.provider, feature, bound_model:)
+      SelectableModelsQuery.new(choice.provider, feature, bound_model:).call
     end
 
     def bound_model
@@ -113,7 +98,7 @@ module LlmConnections
     end
 
     def form_url
-      url_helpers.llm_feature_binding_path(feature.key)
+      url_helpers.text_assistant_path
     end
   end
 end

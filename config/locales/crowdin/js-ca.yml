@@ -348,6 +348,7 @@ ca:
     general_text_no: 'no'
     general_text_yes: sí
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: En tots els projectes
       close_search: Tanca la cerca
       current_project: En aquest projecte
@@ -355,8 +356,6 @@ ca:
       direct_hit_available: S'ha trobat un paquet de treball amb l'ID exacte. Premeu Retorn per obrir-lo.
       items_available: "%{count} elements disponibles"
       recently_viewed: Vist recentment
-      search_by_meaning: Cerca per significat
-      search_mode: Mode de cerca
       search_placeholder_expanded: Cerca paquets de treball per assumpte, projecte, tipus, estat o ID
       title:
         all_projects: tots els projectes

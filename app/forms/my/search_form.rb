@@ -27,25 +27,23 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module MeetingSections
-  class MoveContract < BaseContract
-    attribute :meeting, writable: false
-
-    validate :user_allowed_to_edit
-
-    # We allow an empty title internally via create to mark an untitled/implicit section
-    # Moving/Dragging them needs to be possible as well
-    # this we're not validating the title here in contrast to the UpdateContract
-    # validates :title, presence: true
-
-    # Meeting agenda items can currently be only edited
-    # through the project permission :manage_agendas
-    # When MeetingRole becomes available, agenda items will
-    # be edited through meeting permissions :manage_agendas
-    def user_allowed_to_edit
-      unless user.allowed_in_project?(:manage_agendas, model.project)
-        errors.add :base, :error_unauthorized
+class My::SearchForm < ApplicationForm
+  form do |f|
+    f.fieldset_group(title: helpers.t("activerecord.attributes.user_preference.header_search"), mt: 3) do |fg|
+      fg.select_list(
+        name: :search_mode,
+        label: helpers.t("activerecord.attributes.user_preference.search_mode"),
+        caption: helpers.t("activerecord.attributes.user_preference.search_mode_caption"),
+        required: true,
+        include_blank: false,
+        input_width: :small
+      ) do |select|
+        %w[hybrid keyword].each do |mode|
+          select.option(value: mode, label: helpers.t("activerecord.attributes.user_preference.search_modes.#{mode}"))
+        end
       end
+
+      fg.submit(name: :submit, label: helpers.t("activerecord.attributes.user_preference.button_update_search"), scheme: :default)
     end
   end
 end

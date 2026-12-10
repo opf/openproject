@@ -30,14 +30,12 @@
 require "spec_helper"
 require_module_spec_helper
 
-RSpec.describe "Search page with semantic search", :skip_csrf,
+RSpec.describe "Search mode preference", :skip_csrf,
                type: :rails_request,
                with_ee: %i[semantic_search],
                with_flag: { llm_connection: true, semantic_search: true },
                with_settings: { llm_features_enabled: true } do
-  let(:admin) { create(:admin) }
-  let(:project) { create(:project) }
-
+  let(:user) { create(:user) }
   let(:semantic_index) { create(:semantic_index, :ready) }
 
   before do
@@ -46,59 +44,34 @@ RSpec.describe "Search page with semantic search", :skip_csrf,
            llm_connection: LlmConnection.current,
            feature_key: "semantic_search",
            semantic_index:)
-
-    login_as admin
+    login_as user
   end
 
-  def get_search_page(**params)
-    get search_path(project, { q: "login problems", filter: "work_packages", scope: "all" }.merge(params))
+  it "is offered on the interface page" do
+    get "/my/interface"
+
+    expect(page).to have_select("pref[search_mode]", selected: "Hybrid", options: %w[Hybrid Keyword])
   end
 
-  def component_tag
-    page.find("opce-global-search-work-packages")
-  end
+  it "is stored" do
+    patch "/my/settings", params: { pref: { search_mode: "keyword" } }
 
-  it "marks semantic search as available and maps search_mode=semantic" do
-    get_search_page(search_mode: "semantic")
-
-    expect(component_tag["data-semantic-search-available"]).to eq "true"
-    expect(component_tag["data-search-mode"]).to eq '"semantic"'
-  end
-
-  it "defaults to text search mode without search_mode param" do
-    get_search_page
-
-    expect(component_tag["data-search-mode"]).to eq '"text"'
+    expect(user.pref.reload.search_mode).to eq "keyword"
   end
 
   context "with the feature flag off", with_flag: { semantic_search: false } do
-    it "marks semantic search as unavailable and uses text search" do
-      get_search_page(search_mode: "semantic")
+    it "is not offered on the interface page" do
+      get "/my/interface"
 
-      expect(component_tag["data-semantic-search-available"]).to eq "false"
-      expect(component_tag["data-search-mode"]).to eq '"text"'
+      expect(page).to have_no_field("pref[search_mode]")
     end
   end
 
   context "without an enterprise token", with_ee: false do
-    it "marks semantic search as unavailable and uses text search" do
-      get_search_page(search_mode: "semantic")
+    it "is not offered on the interface page" do
+      get "/my/interface"
 
-      expect(component_tag["data-semantic-search-available"]).to eq "false"
-      expect(component_tag["data-search-mode"]).to eq '"text"'
-    end
-  end
-
-  context "when pgvector is unavailable" do
-    before do
-      allow(OpenProject::Llm::Pgvector).to receive(:available?).and_return(false)
-    end
-
-    it "marks semantic search as unavailable and uses text search" do
-      get_search_page(search_mode: "semantic")
-
-      expect(component_tag["data-semantic-search-available"]).to eq "false"
-      expect(component_tag["data-search-mode"]).to eq '"text"'
+      expect(page).to have_no_field("pref[search_mode]")
     end
   end
 end

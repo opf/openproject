@@ -39,6 +39,70 @@ RSpec.describe "Admin text actions", :skip_csrf,
 
   current_user { admin }
 
+  describe "GET /admin/text_actions with the LLM connection feature",
+           with_flag: { ai_text_actions: true, llm_connection: true } do
+    let(:gateway) { instance_double(AI::TextTransforms::NullGateway) }
+
+    before do
+      allow(AI::TextTransforms::Gateway).to receive(:build).and_return(gateway)
+      allow(gateway).to receive(:readiness).and_return(readiness)
+    end
+
+    context "when the LLM settings are disabled" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :no_connection) }
+
+      it "shows a dismissible warning that links to the LLM settings" do
+        get admin_text_actions_path
+
+        expect(page).to have_test_selector("text-assistant-llm-disabled-banner", text: "are disabled")
+        expect(page).to have_link(I18n.t("admin.text_actions.index.llm_disabled_button"), href: llm_connection_path)
+        expect(page).to have_link("LLM settings", href: llm_connection_path)
+      end
+    end
+
+    context "when the text assistant feature is switched off" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :feature_disabled) }
+
+      it "shows a warning the user can dismiss, with a link that stays in the application" do
+        get admin_text_actions_path
+
+        banner = page.find(:xpath, "//x-banner[.//*[@data-test-selector='text-assistant-llm-disabled-banner']]")
+        expect(banner).to have_css(".Banner-close button[data-action*='dismiss']")
+        expect(banner).to have_no_css("a[target='_blank']")
+      end
+    end
+
+    context "when no model is chosen for the text assistant" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :unbound) }
+
+      it "shows no warning" do
+        get admin_text_actions_path
+
+        expect(page).to have_no_test_selector("text-assistant-llm-disabled-banner")
+      end
+    end
+
+    context "without the LLM connection feature", with_flag: { ai_text_actions: true, llm_connection: false } do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :no_connection) }
+
+      it "shows no warning" do
+        get admin_text_actions_path
+
+        expect(page).to have_no_test_selector("text-assistant-llm-disabled-banner")
+      end
+    end
+
+    context "when the model is ready" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(true, nil) }
+
+      it "shows no warning" do
+        get admin_text_actions_path
+
+        expect(page).to have_no_test_selector("text-assistant-llm-disabled-banner")
+      end
+    end
+  end
+
   describe "GET /admin/text_actions" do
     let!(:action) { create(:ai_text_action, label: "Fix grammar") }
 

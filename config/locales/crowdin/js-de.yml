@@ -348,6 +348,7 @@ de:
     general_text_no: nein
     general_text_yes: ja
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: In allen Projekten
       close_search: Suche schließen
       current_project: In diesem Projekt
@@ -355,8 +356,6 @@ de:
       direct_hit_available: Arbeitspaket mit exakter ID gefunden. Drücken Sie Enter um es zu öffnen.
       items_available: "%{count} Verfügbare Artikel"
       recently_viewed: Vor Kurzem angesehen
-      search_by_meaning: Suche gemäß Bedeutung
-      search_mode: Suchmodus
       search_placeholder_expanded: Suchen Sie Arbeitspakete nach Thema, Projekt, Typ, Status oder ID
       title:
         all_projects: alle Projekte

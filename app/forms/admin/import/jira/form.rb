@@ -41,6 +41,8 @@ module Admin::Import::Jira
         group.text_field(
           name: input_name,
           label: I18n.t("admin.jira.form.fields.#{input_name}"),
+          type: :password,
+          value: nil,
           caption:,
           required: !model.persisted?,
           input_width: :large,
@@ -123,7 +125,9 @@ module Admin::Import::Jira
           name: :basic_auth_username,
           label: I18n.t("admin.jira.form.fields.basic_auth_username"),
           input_width: :large,
-          required: !model.persisted?
+          required: !model.persisted?,
+          autocomplete: "off",
+          data: { "admin--jira-configuration-form-target": "basicAuthUsername" }
         )
         credential_field(basic_group, input_name: :basic_auth_password)
       end

@@ -166,6 +166,9 @@ ru:
   caption_meeting_template_select: Выберите шаблон для автоматического копирования его повестки дня
   caption_template_project_select: Пожалуйста, выберите проект, в котором будет создан этот шаблон совещания
   description_attended: участие
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Не удалось отправить уведомление.
   error_notification_with_errors: 'Не удалось отправить уведомление. Следующие получатели не могут быть уведомлены: %{recipients}'
   events:
@@ -756,6 +759,7 @@ ru:
   text_agenda_backlog_clear_description: 'Вы уверены, что хотите удалить все пункты повестки дня? Это действие необратимо.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} отмененных встреч"
   text_agenda_item_dialog_skipping_cancelled_one: отмененная встреча на %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} отмененных встреч"
@@ -769,6 +773,7 @@ ru:
   text_agenda_item_no_available_occurrence: Предстоящие события отсутствуют.
   text_agenda_item_no_notes: Примечания отсутствуют
   text_agenda_item_not_editable_anymore: Этот пункт повестки больше не редактируется.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Пункт повестки "%{title}"
   text_agenda_work_package_deleted: Пункт повестки для удаленного пакета работ
   text_backlog_clear_error: При попытке очистить бэклог произошла одна или несколько ошибок.
@@ -806,6 +811,7 @@ ru:
   text_meeting_template_blank_slate: Вы можете создать новый шаблон для одноразовых встреч
   text_meeting_template_blank_slate_heading: Нет шаблонов для отображения
   text_meeting_template_sharing_description: Этот шаблон можно использовать совместно с подпроектами или другими проектами. Будут скопированы только пункты повестки дня и вложения.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Это сообщение содержит запись ics для совещания ниже:'
   text_onetime_meeting_template_banner: В данный момент Вы редактируете шаблон совещания. Вы можете использовать этот шаблон для создания одноразовых совещаний с заранее определенной повесткой дня. Изменения не повлияют на уже созданные совещания.
   text_onetime_meeting_template_empty_description: Добавьте сюда пункты повестки дня, разделы и вложения. Они будут включены в каждое совещание, созданное с помощью этого шаблона.

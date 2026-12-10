@@ -141,6 +141,9 @@ zh-TW:
         description_server_unavailable: |-
           由於即時文字協作伺服器無法連線，因此無法開啟文件。
           如果問題仍然存在，請聯絡管理員。
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: 文件標籤
     subheader:
       filter:

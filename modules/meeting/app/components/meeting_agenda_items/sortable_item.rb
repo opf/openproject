@@ -27,36 +27,26 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module LlmConnections
-  # One feature's row on the model assignment page.
-  class FeatureBindingComponent < ApplicationComponent
-    include ApplicationHelper
-    include OpPrimer::ComponentHelpers
-
-    def initialize(feature:, connection:, binding: nil)
-      super(feature)
-      @feature = feature
-      @connection = connection
-      @binding = binding
-    end
-
-    def caption
-      if linkable_caption?
-        helpers.link_translate("#{feature.i18n_scope}.caption_with_link",
-                               links: { text_actions_url: helpers.admin_text_actions_path })
-      else
-        feature.caption
-      end
-    end
-
-    def dangling? = binding&.dangling?
-
+module MeetingAgendaItems
+  module SortableItem
     private
 
-    def linkable_caption?
-      feature.key == :description_assistant && OpenProject::FeatureDecisions.ai_text_actions_active?
+    def sortable_item?
+      return false if @presentation_mode || @meeting_agenda_item.vote_based_ordering?
+
+      @meeting_agenda_item.agenda_editable?
     end
 
-    attr_reader :feature, :connection, :binding
+    def sortable_item_data(mobility: nil)
+      return {} unless sortable_item?
+
+      {
+        controller: "sortable-lists--item",
+        sortable_lists__item_id_value: @meeting_agenda_item.id,
+        sortable_lists__item_type_value: MeetingAgendaItem::SORTABLE_LIST_TYPE,
+        sortable_lists__item_label_value: @meeting_agenda_item.display_title,
+        sortable_lists__item_mobility_value: mobility
+      }.compact
+    end
   end
 end

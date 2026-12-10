@@ -145,6 +145,9 @@ ca:
         description_server_unavailable: |-
           No es pot obrir el document perquè el servidor de col·laboració de text en temps real no és accessible.
           Si el problema persisteix, poseu-vos en contacte amb l'administrador.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Pestanyes del document
     subheader:
       filter:

@@ -35,6 +35,7 @@ class WorkPackageEmbedding < ApplicationRecord
   SEARCH_LIMIT = 40
   # pgvector's default for hnsw.max_scan_tuples
   HNSW_MAX_SCAN_TUPLES = 20_000
+  SEARCH_TIMEOUT = 5.seconds
 
   belongs_to :semantic_index
   belongs_to :work_package
@@ -101,12 +102,14 @@ class WorkPackageEmbedding < ApplicationRecord
     SQL
   end
 
-  def self.distance_to_work_package_sql(vector_literal, slot:)
-    table_name = for_slot(slot).table_name
-
-    sanitize_sql_array([<<~SQL.squish, { vector_literal: }])
-      (SELECT embedding <=> :vector_literal FROM #{table_name}
-       WHERE #{table_name}.work_package_id = #{WorkPackage.table_name}.id)
-    SQL
+  # A savepoint, so that a canceled query leaves the enclosing transaction usable.
+  def self.with_search_timeout(timeout = SEARCH_TIMEOUT)
+    transaction(requires_new: true) do
+      connection.execute("SET LOCAL statement_timeout = #{timeout.in_milliseconds.to_i}")
+      result = yield
+      # SET LOCAL outlasts the savepoint.
+      connection.execute("SET LOCAL statement_timeout TO DEFAULT")
+      result
+    end
   end
 end

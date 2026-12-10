@@ -211,6 +211,10 @@ module Import
       get("/rest/api/2/issue/#{issue_id_or_key}/watchers")
     end
 
+    def issue_remote_links(issue_id_or_key)
+      get("/rest/api/2/issue/#{issue_id_or_key}/remotelink")
+    end
+
     def issues(jql: nil, start_at: 0, max_results: 100, fields: "*all", expand: "changelog")
       get("/rest/api/2/search", params:
         {
@@ -242,6 +246,10 @@ module Import
             startAt: start_at,
             maxResults: max_results
           })
+    end
+
+    def project_components(project_id_or_key:)
+      get("/rest/api/2/project/#{project_id_or_key}/components")
     end
 
     def issue_types

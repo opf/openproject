@@ -89,6 +89,7 @@ zh-CN:
         label: 标签
         prompt: 提示词
         result_mode: Result
+        temperature: Temperature
         types: 工作包类型
         usage_scope: 范围
       ai/text_transform_run:
@@ -477,6 +478,7 @@ zh-CN:
         avatar_type: 头像类型
         button_update_alerts: 更新提醒
         button_update_look_and_feel: 更新外观和风格
+        button_update_search: Update search
         button_update_user_information: 更新配置文件
         comments_sorting: 显示工作包活动排序方式
         daily_reminders: 每日提醒
@@ -489,6 +491,7 @@ zh-CN:
         force_light_theme_contrast_caption: 选择自动色彩模式时，将使用高对比度版本的浅色模式。
         header_alerts: 提醒
         header_look_and_feel: 外观和风格
+        header_search: Search
         impaired: 辅助功能模式
         increase_contrast: 增加对比度
         increase_contrast_caption: 为所选颜色模式启用高对比度模式。
@@ -496,6 +499,11 @@ zh-CN:
         mode_guideline: 某些模式将覆盖自定义主题颜色，以提升无障碍性和可读性。请选择“浅色”模式，以实现对自定义主题的全面支持。
         require_double_click_for_inline_edit: 需要双击才能编辑字段
         require_double_click_for_inline_edit_caption: 启用后，单击将不会再打开字段进行编辑。这样可以更轻松地在工作包描述等位置选择和复制文本。
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: 颜色模式
         time_format: 时间格式
         time_zone: 时区
@@ -552,6 +560,7 @@ zh-CN:
         duration: 持续时间
         end_deletion: 结束删除
         end_insertion: 结束插入
+        external_links: External links
         identifier: 标识符
         ignore_non_working_days: 忽略非工作日
         include_non_working_days:
@@ -693,6 +702,14 @@ zh-CN:
         user_in_ldap_managed_department: 此用户属于通过 LDAP 同步进行管理的部门，无法移动。
         wrong_length: 长度不正确 (应该是 %{count} 个字符)。
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -966,6 +983,16 @@ zh-CN:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: 持续时间必须是正数
               hours_per_day_are_missing: 必须定义每天的小时数
               hours_per_day_is_out_of_bounds: 每天小时数不能超过24
@@ -1674,12 +1701,18 @@ zh-CN:
             title: 创建标签
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: 为 '%{jira_project_name}' 创建父子关系
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: 创建项目 '%{jira_project_name}'
           JiraCreateProjectRoleJob:
             title: 创建 'JiraMember' 项目角色
           JiraCreateProjectTimeEntriesJob:
             title: 为 '%{jira_project_name}' 创建时间条目
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: 为 '%{jira_project_name}' 创建版本
           JiraCreateProjectWorkPackagesJob:
@@ -1688,10 +1721,12 @@ zh-CN:
             title: 为 '%{jira_project_name}' 创建关系
           JiraCreateSprintsJob:
             title: 创建冲刺
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: 创建用户
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: 下载 '%{jira_project_name}' 的工作包附件
           JiraFetchCustomFieldJob:
@@ -1702,6 +1737,8 @@ zh-CN:
             title: 获取优先级
           JiraFetchProjectBoardsJob:
             title: 获取项目 '%{jira_project_name}' 的面板
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: 获取项目 '%{jira_project_name}' 的问题
           JiraFetchProjectVersionsJob:
@@ -1915,8 +1952,8 @@ zh-CN:
               rest_line_text: 正在为其他 %{projects_number} 个项目下载附件
               title: 下载附件
             '2':
-              rest_line_text: 正在为其他 %{projects_number} 个项目获取问题、面板和版本
-              title: 获取项目问题、面板和版本
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: 获取用户、冲刺和自定义字段
@@ -1925,13 +1962,13 @@ zh-CN:
               title: 创建用户、群组和成员资格
             '5':
               rest_line_text: ''
-              title: 创建角色和自定义字段
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: 正在创建其他 %{projects_number} 个项目
               title: 创建项目
             '7':
-              rest_line_text: 正在为其他 %{projects_number} 个项目创建版本和冲刺
-              title: 创建项目版本和冲刺
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: 正在为其他 %{projects_number} 个项目创建工作包
               title: 创建工作包
@@ -2229,12 +2266,19 @@ zh-CN:
         label_caption: 这是用户在编辑器中看到的名称。
         result_mode_caption: Choose what users can do with the generated text.
         select_types: 选择类型
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: 添加可使用此操作的工作包类型。所有可用的变体都将自动包含在内。
         usage_scope_caption: 您可以限制此操作的可见位置：所有位置（包括评论、Wiki 和自定义字段）、所有工作包类型或特定工作包类型。
       index:
+        assistant_details_title: Assistant details
         description: 文本助手为用户提供由大语言模型（LLM）驱动的操作，帮助撰写、整理和审查工作包描述文本。您可以在此处使用自己的提示词和说明创建新操作。
         label_add_action: 操作
         label_aria_add_action: 添加操作
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: 操作
       index_component:
         blank_slate:
@@ -2258,6 +2302,15 @@ zh-CN:
         label_toggle: 切换 %{label} 状态
         scope_specific_work_package_types:
           other: "%{count} 种工作包类型"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: 所有工作包类型
         everywhere: 所有位置
@@ -3533,6 +3586,9 @@ zh-CN:
         gantt_include_without_dates:
           caption: Work packages without start and finish date are listed with empty chart cells.
           label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: 选择图表中显示日期的缩放级别。
           label: 缩放级别
@@ -6436,6 +6492,8 @@ zh-CN:
   setting_after_login_default_redirect_url_example_html: '设置一个默认路径，用于在没有提供返回链接的情况下登录后重定向用户。如果没有设置，则重定向到首页。<br/>示例：%{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: 允许的链接协议
   setting_allowed_link_protocols_text_html: 允许这些协议在工作包描述、长文本字段和评论中显示为链接。例如，%{tel_code} 或 %{element_code}。每行输入一个协议。<br/> 协议 %{http_code}、%{https_code} 和 %{mailto_code} 始终允许。
   setting_antivirus_scan_action: 受感染文件的操作
@@ -6513,6 +6571,8 @@ zh-CN:
     '
   setting_date_format: 日期
   setting_default_language: 默认语言
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: 新项目的默认启用模块
   setting_default_projects_public: 新项目默认公开
   setting_default_projects_wiki: 默认为新项目启用 wiki 功能
@@ -7932,13 +7992,6 @@ zh-CN:
       note_placeholder: 您为什么要设置此提醒？
       success_deletion_message: 提醒已成功删除。
       success_update_message: 提醒更新成功。
-  work_package_watchers_tab:
-    button_add_watcher: Add watcher
-    currently_watching: Currently watching
-    empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: 将关系添加到其他工作包以创建它们之间的链接。
@@ -8015,6 +8068,13 @@ zh-CN:
       relates_to_description: 在两个工作包之间建立一个可见的链接，不产生额外效果
       required_description: 将此工作包标记为相关工作包的需求
       requires_description: 将相关工作包标记为该工作包的需求
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: "%{work_package} 现已指派给您。"

@@ -348,6 +348,7 @@ zh-TW:
     general_text_no: 否
     general_text_yes: 是
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: 在所有的專案
       close_search: 關閉搜尋
       current_project: 目前專案
@@ -355,8 +356,6 @@ zh-TW:
       direct_hit_available: 找到具有精確 ID 的任務。按 Enter 開啟它。
       items_available: 有 %{count} 個項目
       recently_viewed: 最近檢視
-      search_by_meaning: 依語意搜尋
-      search_mode: 搜尋模式
       search_placeholder_expanded: 依主題、專案、類型、狀態或 ID 搜尋任務
       title:
         all_projects: 所有專案

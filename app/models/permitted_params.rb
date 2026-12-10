@@ -255,6 +255,7 @@ class PermittedParams
                                    :comments_sorting,
                                    :disable_keyboard_shortcuts,
                                    :require_double_click_for_inline_edit,
+                                   :search_mode,
                                    :warn_on_leaving_unsaved,
                                    :auto_hide_popups,
                                    immediate_reminders: %i[mentioned personal_reminder],
@@ -620,7 +621,6 @@ class PermittedParams
           scope
           filter
           submit
-          search_mode
         ),
         status: %i(
           name

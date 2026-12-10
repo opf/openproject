@@ -91,11 +91,10 @@ Review the [Jira migration guide](../) and [custom fields migration guide](../cu
 
 ## Which Jira data is not yet migrated automatically?
 
-The Jira Migrator is being expanded iteratively. OpenProject does not yet migrate every Jira configuration object or all ecosystem data. Important areas requiring particular attention include components, project-level workflows, permissions, schemas, boards, filters, dashboards, and data owned by marketplace apps.
+The Jira Migrator is being expanded iteratively. OpenProject does not yet migrate every Jira configuration object or all ecosystem data. Important areas requiring particular attention include project-level workflows, permissions, schemas, boards, filters, dashboards, and data owned by marketplace apps.
 
 Several of these areas are represented by roadmap items, including:
 
-- [Jira components](https://community.openproject.org/projects/JIM/work_packages/JIM-107/activity)
 - [Preserving references after a separate Confluence-to-XWiki migration](https://community.openproject.org/projects/JIM/work_packages/JIM-129/activity). This does not include migrating Confluence content.
 
 Roadmap inclusion does not mean that a capability is available in the version being evaluated. Verify the current status of each required item.

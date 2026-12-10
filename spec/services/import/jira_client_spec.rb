@@ -168,6 +168,19 @@ RSpec.describe Import::JiraClient do
     end
   end
 
+  describe "#issue_remote_links", :webmock do
+    include_context "with ssrf stubs"
+
+    let(:body) { [{ "id" => 10100, "object" => { "url" => "https://example.com", "title" => "Example" } }] }
+
+    it "returns the remote links of the given issue" do
+      stub_request(:get, "#{url}/rest/api/2/issue/OP-10/remotelink")
+        .to_return(status: 200, body: body.to_json, headers: { "Content-Type" => "application/json" })
+
+      expect(client.issue_remote_links("OP-10")).to eq(body)
+    end
+  end
+
   describe "#resolutions", :webmock do
     include_context "with ssrf stubs"
 

@@ -139,6 +139,9 @@ zh-CN:
   caption_meeting_template_select: 选择一个模板，以自动复制其议程条目
   caption_template_project_select: 请选择要在其中创建此会议模板的项目
   description_attended: 已出席
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: 发送通知失败。
   error_notification_with_errors: 发送通知失败。无法通知下列收件人：%{recipients}
   events:
@@ -712,6 +715,7 @@ zh-CN:
   text_agenda_backlog_clear_description: '您确定要删除当前议程中的所有待办吗？此操作不可逆。
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} 取消的会议"
   text_agenda_item_dialog_skipping_cancelled_one: 取消会议 %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} 个关闭的会议"
@@ -725,6 +729,7 @@ zh-CN:
   text_agenda_item_no_available_occurrence: 没有即将发生的事件。
   text_agenda_item_no_notes: 未提供备注
   text_agenda_item_not_editable_anymore: 此议程项目已不可编辑。
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: 议程项目 "%{title}"
   text_agenda_work_package_deleted: 删除工作包的议程项目
   text_backlog_clear_error: 清理待办事项时发生一个或多个错误。
@@ -762,6 +767,7 @@ zh-CN:
   text_meeting_template_blank_slate: 可以为一次性会议创建新模板
   text_meeting_template_blank_slate_heading: 没有可显示的模板
   text_meeting_template_sharing_description: 此模板可以与此实例中的子项目或其他项目共享。仅复制议程条目和附件。
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 此邮件包含以下会议的 ics 条目：
   text_onetime_meeting_template_banner: 您当前正在编辑会议模板。您可以使用此模板创建具有预定义议程的一次性会议。更改不会影响已创建的会议。
   text_onetime_meeting_template_empty_description: 在此处添加议程条目、部分和附件。使用此模板创建的每个会议都将包含这些内容。

@@ -29,6 +29,7 @@ import { waitFor } from '@testing-library/dom';
 import { vi, type Mock } from 'vitest';
 
 import { setupStimulusTest, type StimulusTestContext, stubPendingPluginContext, stubPluginContext } from 'core-stimulus/test-helpers';
+import { hasUnsavedChanges } from '../../../helpers/meetings-helpers';
 import type SubmitControllerType from './submit.controller';
 
 describe('Meetings submit controller', () => {
@@ -106,6 +107,32 @@ describe('Meetings submit controller', () => {
     await ctx.nextFrame();
 
     expect(request).not.toHaveBeenCalled();
+  });
+
+  describe('outcome form submission', () => {
+    async function renderOutcomeForm() {
+      await ctx.mount(`
+        <div data-controller="meetings--submit">
+          <form class="meeting-agenda-item-outcome-form" action="/outcomes/1" method="post"
+                data-action="submit->meetings--submit#interceptOutcomeFormSubmission">
+            <textarea name="meeting_outcome[notes]">Decided</textarea>
+          </form>
+        </div>
+      `);
+      return ctx.container.querySelector('form')!;
+    }
+
+    it('marks the form as an unsaved draft until a successful save replaces it', async () => {
+      const form = await renderOutcomeForm();
+
+      form.requestSubmit();
+
+      await waitFor(() => {
+        expect(request).toHaveBeenCalled();
+      });
+      expect(form.dataset.meetingsUnsavedDraft).toBe('true');
+      expect(hasUnsavedChanges(ctx.container)).toBe(true);
+    });
   });
 
   describe('turbo:before-visit', () => {

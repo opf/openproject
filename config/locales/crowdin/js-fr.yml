@@ -348,6 +348,7 @@ fr:
     general_text_no: non
     general_text_yes: oui
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Dans tous les projets
       close_search: Fermer la recherche
       current_project: Dans ce projet
@@ -355,8 +356,6 @@ fr:
       direct_hit_available: Lot de travaux avec ID exact trouvé. Appuyez sur Entrée pour l'ouvrir.
       items_available: "%{count} éléments disponibles"
       recently_viewed: Consultés récemment
-      search_by_meaning: Rechercher par signification
-      search_mode: Mode de recherche
       search_placeholder_expanded: Rechercher des lots de travaux par objet, projet, type, statut ou ID
       title:
         all_projects: tous les projets

@@ -37,6 +37,10 @@ module DemoData
       end
     end
 
+    def applicable?
+      Project.none?
+    end
+
     private
 
     def find_or_create_label(name)

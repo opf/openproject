@@ -557,7 +557,7 @@ RSpec.describe "Admin LLM models", :llm_server_helpers, :skip_csrf, :webmock,
       it "makes the model bindable straight away" do
         post llm_models_path, params: { llm_model: { external_id: "qwen3.6-35b-a3b" } }
 
-        patch llm_feature_binding_path("description_assistant"),
+        patch text_assistant_path,
               params: { llm_feature_binding: { llm_model_id: provider.models.find_by!(external_id: "qwen3.6-35b-a3b").id } }
 
         expect(connection.feature_bindings.find_by(feature_key: "description_assistant").llm_model&.external_id)
@@ -636,10 +636,9 @@ RSpec.describe "Admin LLM models", :llm_server_helpers, :skip_csrf, :webmock,
          with_flag: { llm_connection: true, semantic_search: true } do
         patch llm_model_path(llm_model), params: { llm_model: { model_type: "embedding" } }
 
-        patch llm_feature_binding_path("semantic_search"),
-              params: { llm_feature_binding: { llm_model_id: provider.models.find_by!(external_id: "hand-typed").id } }
+        options = LlmConnections::SelectableModelsQuery.new(provider, OpenProject::Llm::Features[:semantic_search]).call
 
-        expect(connection.feature_bindings.find_by(feature_key: "semantic_search").llm_model&.external_id).to eq("hand-typed")
+        expect(options.map { it.model.external_id }).to include("hand-typed")
       end
 
       # Clearing an assertion records nothing rather than recording ignorance as
@@ -1428,6 +1427,28 @@ RSpec.describe "Admin LLM models", :llm_server_helpers, :skip_csrf, :webmock,
       refresh_defaults(default_chat_provider_id: provider.id)
 
       expect(response).to have_http_status(:forbidden)
+    end
+  end
+
+  describe "the model of the text assistant" do
+    let(:link) { "[data-test-selector='llm-connection--defaults-form'] a[href='#{admin_text_actions_path}']" }
+
+    before do
+      login_as admin
+      create(:inference_provider, :with_models, base_url:, default_chat_model_identifier: "qwen3.6-27b")
+    end
+
+    it "points to the page it is set on", with_flag: { llm_connection: true, ai_text_actions: true } do
+      get llm_models_path
+
+      expect(page).to have_css(link, text: "text assistant")
+      expect(page).to have_no_css("#{link}[target='_blank']")
+    end
+
+    it "points nowhere while the text actions are off", with_flag: { llm_connection: true, ai_text_actions: false } do
+      get llm_models_path
+
+      expect(page).to have_no_css(link)
     end
   end
 

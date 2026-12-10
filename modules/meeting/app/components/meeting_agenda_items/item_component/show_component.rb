@@ -34,6 +34,8 @@ module MeetingAgendaItems
     include OpTurbo::Streamable
     include OpPrimer::ComponentHelpers
     include Redmine::I18n
+    include SortableLists::MoveMenu
+    include MeetingAgendaItems::SortableItem
 
     def initialize(meeting_agenda_item:,
                    first_and_last: [],
@@ -67,12 +69,6 @@ module MeetingAgendaItems
       return {} unless presentation_mode?
 
       { presentation_mode: true, started_at: @started_at&.iso8601 }
-    end
-
-    def drag_and_drop_enabled?
-      return false if presentation_mode? || @meeting_agenda_item.vote_based_ordering?
-
-      @meeting.agenda_editable?
     end
 
     def add_outcome_action?
@@ -333,7 +329,7 @@ module MeetingAgendaItems
     def has_move_actions?
       return false unless editable?
 
-      return true unless first? && last?
+      return true if move_items?
       return true if many_sections?
       return true if !in_template? || in_backlog?
       return true if has_next_occurrence?
@@ -341,15 +337,12 @@ module MeetingAgendaItems
       false
     end
 
-    def move_actions(menu)
-      return if @meeting_agenda_item.vote_based_ordering?
+    def move_items?
+      sortable_item? && !(first? && last?)
+    end
 
-      return unless editable?
-
-      move_action_item(menu, :highest, t("label_agenda_item_move_to_top"), "move-to-top") unless first?
-      move_action_item(menu, :higher, t("label_agenda_item_move_up"), "chevron-up") unless first?
-      move_action_item(menu, :lower, t("label_agenda_item_move_down"), "chevron-down") unless last?
-      move_action_item(menu, :lowest, t("label_agenda_item_move_to_bottom"), "move-to-bottom") unless last?
+    def move_divider_arguments
+      { data: { sortable_lists__item_target: "moveDivider" } }
     end
 
     def add_item_action?
@@ -410,61 +403,41 @@ module MeetingAgendaItems
       @meeting_agenda_item.in_backlog? ? t(:label_agenda_item_remove_from_backlog) : t(:label_agenda_item_remove_from_agenda)
     end
 
-    def move_action_item(menu, move_to, label_text, icon)
-      menu.with_item(label: label_text,
-                     tag: :button,
-                     content_arguments: { data: {
-                       action: "click->meetings--submit#intercept",
-                       href: move_project_meeting_agenda_item_path(
-                         @meeting.project,
-                         @meeting,
-                         @meeting_agenda_item,
-                         move_to:,
-                         current_occurrence: @current_occurrence
-                       )
-                     } }) do |item|
-        item.with_leading_visual_icon(icon:)
-      end
-    end
-
     def move_to_backlog_action_item(menu)
       return unless editable?
 
-      menu.with_item(label: I18n.t(:label_agenda_item_move_to_backlog),
-                     tag: :button,
-                     content_arguments: { data: {
-                       action: "click->meetings--submit#intercept",
-                       href: drop_project_meeting_agenda_item_path(
-                         @meeting.project,
-                         @meeting,
-                         @meeting_agenda_item,
-                         type: :to_backlog,
-                         current_occurrence: @current_occurrence,
-                         **presentation_params
-                       )
-                     } }) do |item|
-        item.with_leading_visual_icon(icon: "discussion-outdated")
-      end
+      move_to_destination_action_item(
+        menu,
+        label: I18n.t(:label_agenda_item_move_to_backlog),
+        icon: "discussion-outdated",
+        href: move_to_backlog_project_meeting_agenda_item_path(page_meeting.project, page_meeting, @meeting_agenda_item,
+                                                               **presentation_params)
+      )
     end
 
     def move_to_current_meeting_action_item(menu)
       return unless editable?
       return if many_sections?
 
-      menu.with_item(label: I18n.t(:label_agenda_item_move_to_current_meeting),
+      move_to_destination_action_item(
+        menu,
+        label: I18n.t(:label_agenda_item_move_to_current_meeting),
+        icon: "cross-reference",
+        href: move_to_current_meeting_project_meeting_agenda_item_path(page_meeting.project, page_meeting,
+                                                                       @meeting_agenda_item)
+      )
+    end
+
+    def move_to_destination_action_item(menu, label:, icon:, href:)
+      menu.with_item(label:,
                      tag: :button,
-                     content_arguments: { data: {
-                       action: "click->meetings--submit#intercept",
-                       href: drop_project_meeting_agenda_item_path(
-                         @meeting.project,
-                         @meeting,
-                         @meeting_agenda_item,
-                         type: :to_current,
-                         current_occurrence: @current_occurrence
-                       )
-                     } }) do |item|
-        item.with_leading_visual_icon(icon: "cross-reference")
+                     content_arguments: { data: { action: "click->meetings--submit#intercept", href:, method: "PUT" } }) do |item|
+        item.with_leading_visual_icon(icon:)
       end
+    end
+
+    def page_meeting
+      @current_occurrence || @meeting
     end
 
     def move_to_section_action_item(menu)

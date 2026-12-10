@@ -348,6 +348,7 @@
     general_text_no: nei
     general_text_yes: ja
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: I alle prosjekter
       close_search: Lukk søk
       current_project: I dette prosjektet
@@ -355,8 +356,6 @@
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Nylig sett
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: alle prosjekter

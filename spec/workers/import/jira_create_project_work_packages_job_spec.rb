@@ -288,6 +288,55 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
         end
       end
 
+      describe "remote links" do
+        let(:work_package) { WorkPackage.find("DPPP-6") }
+        let(:notes_link) do
+          {
+            "id" => 10100,
+            "application" => {},
+            "relationship" => "links to",
+            "object" => { "url" => "notes://server/database", "title" => "Customer database" }
+          }
+        end
+        let(:confluence_link) do
+          {
+            "id" => 10101,
+            "application" => { "type" => "com.atlassian.confluence", "name" => "Confluence" },
+            "relationship" => "Wiki Page",
+            "object" => {
+              "url" => "https://confluence.example.com/pages/viewpage.action?pageId=1",
+              "title" => "Design notes",
+              "summary" => "Decisions on the wing design"
+            }
+          }
+        end
+        let(:remote_links) { [notes_link, confluence_link] }
+        let(:jira_issue_payload) { super().merge("remote_links" => remote_links) }
+
+        it "imports them as external links" do
+          create_work_packages
+
+          expect(work_package.external_links.pluck(:url, :title, :description, :application_type)).to contain_exactly(
+            ["notes://server/database", "Customer database", nil, nil],
+            ["https://confluence.example.com/pages/viewpage.action?pageId=1", "Design notes",
+             "Decisions on the wing design", "com.atlassian.confluence"]
+          )
+        end
+
+        context "with a remote link without a URL" do
+          let(:remote_links) { [notes_link, confluence_link.deep_merge("object" => { "url" => nil })] }
+
+          before { allow(Rails.logger).to receive(:warn) }
+
+          it "imports the work package without that link and logs a warning" do
+            create_work_packages
+
+            expect(work_package.external_links.pluck(:url)).to eq(["notes://server/database"])
+            expect(Rails.logger).to have_received(:warn).with("Skipping remote link without a URL")
+          end
+        end
+      end
+
       context "when the issue carries no updated timestamp" do
         let(:jira_issue_payload) { super().tap { |payload| payload["fields"].delete("updated") } }
 
@@ -825,6 +874,139 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
 
             expect(WorkPackage.find("DPPP-6").labels).to be_empty
             expect(Rails.logger).to have_received(:warn).with(/backend, urgent/)
+          end
+        end
+      end
+
+      context "with category assignments" do
+        let(:op_project) { Project.find_by!(identifier: jira_project_key) }
+
+        let!(:jira_component_backend) do
+          create(:jira_component,
+                 jira_import:,
+                 jira_project:,
+                 origin_id: "10100",
+                 payload: { "id" => "10100", "name" => "Backend" })
+        end
+
+        let!(:jira_component_frontend) do
+          create(:jira_component,
+                 jira_import:,
+                 jira_project:,
+                 origin_id: "10101",
+                 payload: { "id" => "10101", "name" => "Frontend" })
+        end
+
+        let!(:backend_category) { create(:category, name: "Backend", project: op_project) }
+        let!(:frontend_category) { create(:category, name: "Frontend", project: op_project) }
+
+        let(:jira_issue_payload) do
+          super().deep_merge(
+            "fields" => {
+              "components" => [
+                { "id" => "10100", "name" => "Backend" },
+                { "id" => "10101", "name" => "Frontend" }
+              ]
+            }
+          )
+        end
+
+        before do
+          create(:jira_open_project_reference,
+                 jira_import:,
+                 jira_entity_class: jira_component_backend.class.to_s,
+                 jira_entity_id: jira_component_backend.id.to_s,
+                 op_entity_class: backend_category.class.to_s,
+                 op_entity_id: backend_category.id.to_s)
+
+          create(:jira_open_project_reference,
+                 jira_import:,
+                 jira_entity_class: jira_component_frontend.class.to_s,
+                 jira_entity_id: jira_component_frontend.id.to_s,
+                 op_entity_class: frontend_category.class.to_s,
+                 op_entity_id: frontend_category.id.to_s)
+        end
+
+        it "assigns categories from components" do
+          create_work_packages
+
+          work_package = WorkPackage.find("DPPP-6")
+          expect(work_package.categories).to contain_exactly(backend_category, frontend_category)
+        end
+
+        context "when issue has a single component" do
+          let(:jira_issue_payload) do
+            super().deep_merge(
+              "fields" => {
+                "components" => [{ "id" => "10100", "name" => "Backend" }]
+              }
+            )
+          end
+
+          it "assigns a single category" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to contain_exactly(backend_category)
+          end
+        end
+
+        context "when components array is empty" do
+          let(:jira_issue_payload) do
+            super().deep_merge("fields" => { "components" => [] })
+          end
+
+          it "creates work package without categories" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to be_empty
+          end
+        end
+
+        context "when components field is nil" do
+          let(:jira_issue_payload) do
+            super().deep_merge("fields" => { "components" => nil })
+          end
+
+          it "creates work package without categories" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to be_empty
+          end
+        end
+
+        context "when component reference is not found" do
+          before do
+            Import::JiraOpenProjectReference.where(
+              jira_entity_class: jira_component_frontend.class.to_s,
+              jira_entity_id: jira_component_frontend.id.to_s
+            ).destroy_all
+          end
+
+          it "assigns only the categories that have references" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to contain_exactly(backend_category)
+          end
+        end
+
+        context "when a second issue carries the same component" do
+          let!(:jira_issue2) do
+            payload = jira_issue_payload.deep_dup
+            payload["id"] = "10406"
+            payload["key"] = "DPPP-7"
+            payload["fields"]["components"] = [{ "id" => "10100", "name" => "Backend" }]
+            create(:jira_issue, jira_import:, origin_id: "10406", jira_project:, payload:)
+          end
+
+          it "assigns the same category to both work packages" do
+            create_work_packages
+
+            expect(WorkPackage.find("DPPP-6").categories).to include(backend_category)
+            expect(WorkPackage.find("DPPP-7").categories).to contain_exactly(backend_category)
           end
         end
       end

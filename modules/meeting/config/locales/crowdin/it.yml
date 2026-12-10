@@ -148,6 +148,9 @@ it:
   caption_meeting_template_select: Seleziona un modello per copiare automaticamente i suoi elementi dell'ordine del giorno
   caption_template_project_select: Seleziona il progetto in cui creare questo modello di riunione
   description_attended: ha partecipato
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Impossibile inviare la notifica.
   error_notification_with_errors: 'Impossibile inviare notifica. Non è possibile notificare i seguenti destinatari: %{recipients}'
   events:
@@ -724,6 +727,7 @@ it:
   text_agenda_backlog_clear_description: 'Vuoi davvero rimuovere tutti gli elementi attualmente presenti nel backlog dell''ordine del giorno? Questa azione non è reversibile.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} riunioni annullate"
   text_agenda_item_dialog_skipping_cancelled_one: riunione annullata il %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} riunioni chiuse"
@@ -737,6 +741,7 @@ it:
   text_agenda_item_no_available_occurrence: Non sono disponibili occorrenze imminenti.
   text_agenda_item_no_notes: Nessuna nota fornita
   text_agenda_item_not_editable_anymore: Questo punto dell'ordine del giorno non è più modificabile.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Punto all'ordine del giorno "%{title}"
   text_agenda_work_package_deleted: Punto all'ordine del giorno per la macro-attività cancellata
   text_backlog_clear_error: Si sono verificati uno o più errori durante il tentativo di ripulire il backlog.
@@ -774,6 +779,7 @@ it:
   text_meeting_template_blank_slate: È possibile creare un nuovo modello per riunioni una tantum
   text_meeting_template_blank_slate_heading: Non ci sono modelli da visualizzare
   text_meeting_template_sharing_description: In questa istanza, questo modello può essere condiviso con sottoprogetti o altri progetti. Verranno copiati solo gli elementi dell'ordine del giorno e gli allegati.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Questa mail contiene un elemento di riunione ics qui in seguito:'
   text_onetime_meeting_template_banner: Stai modificando un modello di riunione. Puoi utilizzare questo modello per creare riunioni singole con un ordine del giorno predefinito. Le modifiche non influiranno sulle riunioni già create.
   text_onetime_meeting_template_empty_description: Aggiungi a questo modello i punti all'ordine del giorno, le sezioni e gli allegati. Saranno inclusi in ogni riunione creata usando questo modello.

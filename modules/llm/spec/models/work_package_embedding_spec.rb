@@ -139,12 +139,6 @@ RSpec.describe WorkPackageEmbedding do
     end
   end
 
-  describe ".distance_to_work_package_sql" do
-    it "looks up the distance in the table of the slot" do
-      expect(described_class.distance_to_work_package_sql("[1]", slot: 3)).to include("FROM work_package_embeddings_3")
-    end
-  end
-
   describe ".with_iterative_index_scan" do
     it "scans the HNSW index iteratively within the block" do
       setting = described_class.with_iterative_index_scan do
@@ -152,6 +146,33 @@ RSpec.describe WorkPackageEmbedding do
       end
 
       expect(setting).to eq("relaxed_order")
+    end
+  end
+
+  describe ".with_search_timeout" do
+    def statement_timeout
+      described_class.connection.select_value("SHOW statement_timeout")
+    end
+
+    it "cancels queries running longer than the search timeout" do
+      stub_const("#{described_class}::SEARCH_TIMEOUT", 0.05.seconds)
+
+      expect do
+        described_class.with_search_timeout { described_class.connection.execute("SELECT pg_sleep(1)") }
+      end.to raise_error(ActiveRecord::QueryCanceled)
+    end
+
+    it "leaves the enclosing transaction and its statement timeout as they were" do
+      stub_const("#{described_class}::SEARCH_TIMEOUT", 0.05.seconds)
+      timeout_before = statement_timeout
+
+      expect(described_class.with_search_timeout { statement_timeout }).to eq("50ms")
+      expect(statement_timeout).to eq(timeout_before)
+
+      expect do
+        described_class.with_search_timeout { described_class.connection.execute("SELECT pg_sleep(1)") }
+      end.to raise_error(ActiveRecord::QueryCanceled)
+      expect(statement_timeout).to eq(timeout_before)
     end
   end
 end

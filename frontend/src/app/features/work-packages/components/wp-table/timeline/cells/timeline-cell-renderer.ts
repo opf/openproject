@@ -768,6 +768,10 @@ export class TimelineCellRenderer {
     if (!connector) {
       connector = document.createElement('div');
       connector.classList.add('baseline-connector');
+      if (this.type === 'milestone') {
+        connector.classList.add('milestone');
+      }
+
       connector.dataset.workPackageId = renderInfo.workPackage.id!;
       row.appendChild(connector);
     }
