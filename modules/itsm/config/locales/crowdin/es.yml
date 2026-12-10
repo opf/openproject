@@ -115,6 +115,13 @@ es:
         greeting: 'Hola, %{name}:'
         received: hemos recibido su solicitud «%{subject}» y la hemos registrado como %{id}.
         reply: Para añadir información a su solicitud, responda a este correo electrónico.
+    inbound_emails:
+      not_attached: 'Not attached: %{files}'
+      not_attached_reasons:
+        failed: could not be saved
+        file_too_large: larger than %{size}
+        not_allowed: attachments not allowed on this work package
+        not_allowlisted: file type not allowed
     project_settings:
       forms:
         incoming_mail_configuration_form_component:

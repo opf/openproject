@@ -89,6 +89,7 @@ tr:
         label: Label
         prompt: Prompt
         result_mode: Result
+        temperature: Temperature
         types: Work package types
         usage_scope: Scope
       ai/text_transform_run:
@@ -477,6 +478,7 @@ tr:
         avatar_type: Avatar type
         button_update_alerts: Uyarıları güncelle
         button_update_look_and_feel: Görünümü ve hissi güncelle
+        button_update_search: Update search
         button_update_user_information: Profili güncelle
         comments_sorting: İş paketi faaliyetini aşağıdakilere göre sıralanmış olarak görüntüle
         daily_reminders: Günlük hatırlatmalar
@@ -489,6 +491,7 @@ tr:
         force_light_theme_contrast_caption: Otomatik renk modu seçildiğinde Aydınlık modun yüksek kontrastlı versiyonunu kullanır.
         header_alerts: Uyarılar
         header_look_and_feel: Görünüm ve his
+        header_search: Search
         impaired: Erişilebilirlik modu
         increase_contrast: Kontrastı artır
         increase_contrast_caption: Enables high-contrast mode for the chosen color mode.
@@ -496,6 +499,11 @@ tr:
         mode_guideline: Bazı modlar, erişilebilirlik ve okunabilirlik için özel tema renklerinin üzerine yazacaktır. Tam özel tema desteği için lütfen Aydınlık modunu seçin.
         require_double_click_for_inline_edit: Require double click to edit fields
         require_double_click_for_inline_edit_caption: When enabled, a single click no longer opens a field for editing. This makes it easier to select and copy text, e.g. in a work package description.
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: Renk modu
         time_format: Time format
         time_zone: Zaman dilimi
@@ -552,6 +560,7 @@ tr:
         duration: Süre
         end_deletion: Silme işlemi bitti
         end_insertion: Ekleme işlemi bitti
+        external_links: External links
         identifier: Tanımlayıcı
         ignore_non_working_days: Çalışma dışı günleri yoksay
         include_non_working_days:
@@ -697,6 +706,14 @@ tr:
         user_in_ldap_managed_department: This user belongs to a department managed by LDAP synchronization and cannot be moved.
         wrong_length: uzunluğu yanlıştır (%{count} karakter olmalıdır).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -971,6 +988,16 @@ tr:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: Süreler pozitif sayı olmalıdır.
               hours_per_day_are_missing: Günlük saat sayısı tanımlanmalıdır.
               hours_per_day_is_out_of_bounds: Günlük saat 24'ten fazla olamaz
@@ -1788,12 +1815,18 @@ tr:
             title: Create labels
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: Create parent-child relations for '%{jira_project_name}'
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: Create project '%{jira_project_name}'
           JiraCreateProjectRoleJob:
             title: Create 'JiraMember' project role
           JiraCreateProjectTimeEntriesJob:
             title: Create time entries for '%{jira_project_name}'
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: Create versions for '%{jira_project_name}'
           JiraCreateProjectWorkPackagesJob:
@@ -1802,10 +1835,12 @@ tr:
             title: Create relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Create sprints
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: Create users
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
@@ -1816,6 +1851,8 @@ tr:
             title: Fetch priorities
           JiraFetchProjectBoardsJob:
             title: Fetch boards for project '%{jira_project_name}'
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: Fetch issues for project '%{jira_project_name}'
           JiraFetchProjectVersionsJob:
@@ -2038,8 +2075,8 @@ tr:
               rest_line_text: Downloading attachments for %{projects_number} more projects
               title: Download attachments
             '2':
-              rest_line_text: Fetching issues, boards and versions for %{projects_number} more projects
-              title: Fetch project issues, boards and versions
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: Fetch users, sprints and custom fields
@@ -2048,13 +2085,13 @@ tr:
               title: Create users, groups and memberships
             '5':
               rest_line_text: ''
-              title: Create roles and custom fields
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: Creating %{projects_number} more projects
               title: Create projects
             '7':
-              rest_line_text: Creating versions and sprints for %{projects_number} more projects
-              title: Create project versions and sprints
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: Creating work packages for %{projects_number} more projects
               title: Create work packages
@@ -2353,12 +2390,19 @@ tr:
         label_caption: This is the name that will be visible to users in the editor.
         result_mode_caption: Choose what users can do with the generated text.
         select_types: Select types
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
         usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
       index:
+        assistant_details_title: Assistant details
         description: The text assistant gives users LLM-powered actions to help them write, organize and review their work package description text. Here, you can create new actions using your own prompts and instructions.
         label_add_action: Action
         label_aria_add_action: Add action
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: Actions
       index_component:
         blank_slate:
@@ -2383,6 +2427,15 @@ tr:
         scope_specific_work_package_types:
           one: "%{count} work package type"
           other: "%{count} work package types"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: All work package types
         everywhere: Everywhere
@@ -3685,6 +3738,9 @@ tr:
         gantt_include_without_dates:
           caption: Work packages without start and finish date are listed with empty chart cells.
           label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: Grafikte görüntülenen tarihler için yakınlaştırma düzeyinin ne olduğunu seçin.
           label: Yakınlaştırma düzeyi
@@ -6644,6 +6700,8 @@ tr:
   setting_after_login_default_redirect_url_example_html: 'Set a default path to redirect users after login, if no back link was provided. Redirects to home page if not set. <br/> Example: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: İzin verilen bağlantı protokolleri
   setting_allowed_link_protocols_text_html: Bu protokollerin iş paketi açıklamalarında, uzun metin alanlarında ve yorumlarda bağlantı olarak gösterilmesine izin verin. Örneğin, %{tel_code} veya %{element_code}. Her satıra bir protokol girin. <br/> %{http_code}, %{https_code} ve %{mailto_code} protokollerine her zaman izin verilir.
   setting_antivirus_scan_action: Etkilenen dosya eylemi
@@ -6721,6 +6779,8 @@ tr:
     '
   setting_date_format: Tarih
   setting_default_language: Varsayılan dil
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: Yeni projeler için varsayılan etkin modüller
   setting_default_projects_public: Yeni projeler varsayılan olarak herkese açık
   setting_default_projects_wiki: Enable wiki functionality for new projects by default
@@ -8144,13 +8204,6 @@ tr:
       note_placeholder: Bu hatırlatmayı neden yapıyorsunuz?
       success_deletion_message: Hatırlatma başarıyla silindi.
       success_update_message: Hatırlatma başarıyla güncellendi.
-  work_package_watchers_tab:
-    button_add_watcher: Add watcher
-    currently_watching: Currently watching
-    empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Aralarında bir bağlantı oluşturmak için diğer iş paketlerine ilişkiler ekleyin.
@@ -8227,6 +8280,13 @@ tr:
       relates_to_description: Ek bir etkisi olmadan iki iş paketi arasında görünür bir bağlantı oluşturur
       required_description: Marks this work package as being a requirement to the related one
       requires_description: Marks the related work package as a requirement to this one
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: "%{work_package} is now assigned to you."

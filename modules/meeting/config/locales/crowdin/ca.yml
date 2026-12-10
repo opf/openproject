@@ -148,6 +148,9 @@ ca:
   caption_meeting_template_select: Seleccioneu una plantilla per copiar-ne automàticament els punts de l'ordre del dia
   caption_template_project_select: Seleccioneu el projecte on voleu crear aquesta plantilla de reunió
   description_attended: hi vaig assistir
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: No s'ha pogut enviar la notificació.
   error_notification_with_errors: 'Error en enviar la notificació. Els següents recipients no han pogut ser notificats: %{recipients}'
   events:
@@ -724,6 +727,7 @@ ca:
   text_agenda_backlog_clear_description: 'Segur que voleu eliminar tots els elements que hi ha ara al backlog de l''ordre del dia? Aquesta acció no es pot desfer.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} reunions cancel·lades"
   text_agenda_item_dialog_skipping_cancelled_one: la reunió cancel·lada del %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} reunions tancades"
@@ -737,6 +741,7 @@ ca:
   text_agenda_item_no_available_occurrence: No hi ha cap sessió propera disponible.
   text_agenda_item_no_notes: Notes no proporcionades
   text_agenda_item_not_editable_anymore: Aquesta agenda ja no es pot editar.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Punt de l'ordre del dia «%{title}»
   text_agenda_work_package_deleted: Punt de l'ordre del dia per al paquet de treball suprimit
   text_backlog_clear_error: S'han produït un o més errors en intentar buidar el backlog.
@@ -774,6 +779,7 @@ ca:
   text_meeting_template_blank_slate: Podeu crear una plantilla nova per a reunions úniques
   text_meeting_template_blank_slate_heading: No hi ha cap plantilla per mostrar
   text_meeting_template_sharing_description: Aquesta plantilla es pot compartir amb subprojectes o amb altres projectes d'aquesta instància. Només se'n copiaran els punts de l'ordre del dia i els fitxers adjunts.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Aquest correu compte una entrada ICS per a reunió següent:'
   text_onetime_meeting_template_banner: Esteu editant una plantilla de reunió. Podeu fer servir aquesta plantilla per crear reunions úniques amb un ordre del dia predefinit. Els canvis no afectaran les reunions que ja s'hagin creat.
   text_onetime_meeting_template_empty_description: Afegiu aquí punts de l'ordre del dia, seccions i fitxers adjunts. S'inclouran a totes les reunions creades amb aquesta plantilla.

@@ -348,6 +348,7 @@ nl:
     general_text_no: Nee
     general_text_yes: Ja
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Voor alle projecten
       close_search: Sluit zoekopdracht
       current_project: In dit project
@@ -355,8 +356,6 @@ nl:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recent bekeken
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: alle projecten

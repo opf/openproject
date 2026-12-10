@@ -127,6 +127,13 @@ pl:
         greeting: Dzień dobry, %{name},
         received: otrzymaliśmy Twoje zgłoszenie „%{subject}” i zarejestrowaliśmy je pod numerem %{id}.
         reply: Aby dodać informacje do zgłoszenia, odpowiedz na tę wiadomość e-mail.
+    inbound_emails:
+      not_attached: 'Not attached: %{files}'
+      not_attached_reasons:
+        failed: could not be saved
+        file_too_large: larger than %{size}
+        not_allowed: attachments not allowed on this work package
+        not_allowlisted: file type not allowed
     project_settings:
       forms:
         incoming_mail_configuration_form_component:

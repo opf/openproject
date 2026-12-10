@@ -89,6 +89,7 @@ fr:
         label: Libellé
         prompt: Invite
         result_mode: Result
+        temperature: Temperature
         types: Types de lot de travaux
         usage_scope: Portée
       ai/text_transform_run:
@@ -477,6 +478,7 @@ fr:
         avatar_type: Type d'avatar
         button_update_alerts: Mettre à jour les alertes
         button_update_look_and_feel: Mettre à jour l'apparence
+        button_update_search: Update search
         button_update_user_information: Mettre à jour le profil
         comments_sorting: Afficher l'activité du lot de travaux triée par
         daily_reminders: Rappels quotidiens
@@ -489,6 +491,7 @@ fr:
         force_light_theme_contrast_caption: Utilise la version à contraste élevé du mode clair lorsque le mode de couleur automatique est sélectionné.
         header_alerts: Alertes
         header_look_and_feel: Apparence et ergonomie
+        header_search: Search
         impaired: Mode d'accessibilité
         increase_contrast: Augmenter le contraste
         increase_contrast_caption: Active le mode de contraste élevé pour le mode des couleurs choisi.
@@ -496,6 +499,11 @@ fr:
         mode_guideline: Certains modes écrasent les couleurs des thèmes personnalisés pour des raisons d'accessibilité et de lisibilité. Veuillez sélectionner le mode Clair pour une prise en charge complète des thèmes personnalisés.
         require_double_click_for_inline_edit: Exiger un double-clic pour modifier les champs
         require_double_click_for_inline_edit_caption: Lorsque cette option est activée, un simple clic n'ouvre plus le champ en mode édition. Cela facilite la sélection et la copie de texte, par exemple dans la description d'un lot de travaux.
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: Mode de couleur
         time_format: Format d'heure
         time_zone: Fuseau horaire
@@ -552,6 +560,7 @@ fr:
         duration: Durée
         end_deletion: Fin de la suppression
         end_insertion: Fin de l'insertion
+        external_links: External links
         identifier: Identifiant
         ignore_non_working_days: Ignorer les jours non ouvrables
         include_non_working_days:
@@ -693,6 +702,14 @@ fr:
         user_in_ldap_managed_department: Cet utilisateur appartient à un service géré par synchronisation LDAP et ne peut pas être déplacé.
         wrong_length: est de mauvaise longueur (devrait être %{count} caractères).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -967,6 +984,16 @@ fr:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: Les durées doivent être des nombres positifs.
               hours_per_day_are_missing: Le nombre d'heures par jour doit être défini.
               hours_per_day_is_out_of_bounds: Le nombre d'heures par jour ne peut être supérieur à 24.
@@ -1784,12 +1811,18 @@ fr:
             title: Créer les étiquettes
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: Créer les relations parent-enfant pour « %{jira_project_name} »
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: Créer le projet « %{jira_project_name} »
           JiraCreateProjectRoleJob:
             title: Créer un rôle de projet « JiraMember »
           JiraCreateProjectTimeEntriesJob:
             title: Créer les saisies de temps pour « %{jira_project_name} »
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: Créer les versions pour « %{jira_project_name} »
           JiraCreateProjectWorkPackagesJob:
@@ -1798,10 +1831,12 @@ fr:
             title: Créer les relations pour « %{jira_project_name} »
           JiraCreateSprintsJob:
             title: Créer les sprints
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: Créer les utilisateurs
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Télécharger les pièces jointes des lots de travaux pour « %{jira_project_name} »
           JiraFetchCustomFieldJob:
@@ -1812,6 +1847,8 @@ fr:
             title: Récupérer les priorités
           JiraFetchProjectBoardsJob:
             title: Récupérer les tableaux du projet « %{jira_project_name} »
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: Récupérer les tickets du projet « %{jira_project_name} »
           JiraFetchProjectVersionsJob:
@@ -2034,8 +2071,8 @@ fr:
               rest_line_text: Téléchargement des pièces jointes pour %{projects_number} autres projets
               title: Télécharger les pièces jointes
             '2':
-              rest_line_text: Récupération des tickets, des tableaux et des versions pour %{projects_number} autres projets
-              title: Récupérer les tickets, les tableaux et les versions des projets
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: Récupérer les utilisateurs, les sprints et les champs personnalisés
@@ -2044,13 +2081,13 @@ fr:
               title: Créer les utilisateurs, les groupes et les appartenances
             '5':
               rest_line_text: ''
-              title: Créer les rôles et les champs personnalisés
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: Création de %{projects_number} autres projets
               title: Créer les projets
             '7':
-              rest_line_text: Création des versions et des sprints pour %{projects_number} autres projets
-              title: Créer les versions et les sprints des projets
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: Création des lots de travaux pour %{projects_number} autres projets
               title: Créer les lots de travaux
@@ -2349,12 +2386,19 @@ fr:
         label_caption: Il s'agit du nom qui sera visible dans l'éditeur.
         result_mode_caption: Choose what users can do with the generated text.
         select_types: Sélectionner des types
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: Ajoutez les types de lot de travaux pour lesquels cette action doit être disponible. Toutes les variantes disponibles seront automatiquement incluses.
         usage_scope_caption: 'Vous pouvez limiter l''endroit où cette action est visible : partout (y compris dans les commentaires, les wikis et les champs personnalisés), pour tous les types de lot de travaux ou pour certains types de lot de travaux.'
       index:
+        assistant_details_title: Assistant details
         description: L'assistant de texte propose des actions basées sur un LLM pour aider à rédiger, organiser et relire le texte de description des lots de travaux. Vous pouvez ici créer de nouvelles actions avec vos propres prompts et instructions.
         label_add_action: Action
         label_aria_add_action: Ajouter une action
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: Actions
       index_component:
         blank_slate:
@@ -2379,6 +2423,15 @@ fr:
         scope_specific_work_package_types:
           one: "%{count} type de lot de travaux"
           other: "%{count} types de lot de travaux"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: Tous les types de lot de travaux
         everywhere: Partout
@@ -3677,6 +3730,9 @@ fr:
         gantt_include_without_dates:
           caption: Work packages without start and finish date are listed with empty chart cells.
           label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: Sélectionnez le niveau de zoom pour les dates affichées dans le graphique.
           label: Niveaux de zoom
@@ -6634,6 +6690,8 @@ fr:
   setting_after_login_default_redirect_url_example_html: 'Définissez un chemin par défaut pour rediriger les utilisateurs après leur connexion, si aucun lien de retour n''est fourni. Les utilisateurs sont redirigés vers la page d''accueil si ce champ n''est pas défini. <br/> Exemple : %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: Protocoles de lien autorisés
   setting_allowed_link_protocols_text_html: Permettre que ces protocoles soient affichés sous forme de liens dans les descriptions des lots de travaux, les champs de texte long et les commentaires. Par exemple, %{tel_code} ou %{element_code}. Saisissez un protocole par ligne. <br/>Les protocoles %{http_code}, %{https_code} et %{mailto_code} sont toujours autorisés.
   setting_antivirus_scan_action: Action sur le fichier infecté
@@ -6711,6 +6769,8 @@ fr:
     '
   setting_date_format: Date
   setting_default_language: Langue par défaut
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: Modules activés par défaut pour les nouveaux projets
   setting_default_projects_public: Les nouveaux projets sont publics par défaut
   setting_default_projects_wiki: Activer par défaut la fonctionnalité wiki pour les nouveaux projets
@@ -8137,13 +8197,6 @@ fr:
       note_placeholder: Pourquoi définissez-vous ce rappel ?
       success_deletion_message: Rappel supprimé avec succès.
       success_update_message: Rappel mis à jour avec succès.
-  work_package_watchers_tab:
-    button_add_watcher: Add watcher
-    currently_watching: Currently watching
-    empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Ajoutez des relations à d'autres lots de travaux pour créer un lien entre eux.
@@ -8220,6 +8273,13 @@ fr:
       relates_to_description: Crée un lien visible entre les deux lots de travaux sans effet supplémentaire
       required_description: Marque ce lot de travaux comme étant une exigence pour le lot de travaux correspondant
       requires_description: Marque le lot de travaux lié comme obligatoire pour celui-ci
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: Le lot de travaux %{work_package} vous est désormais assigné.
