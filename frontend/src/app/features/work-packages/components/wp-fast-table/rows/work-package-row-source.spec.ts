@@ -29,6 +29,7 @@ import { createEnvironmentInjector, EnvironmentInjector } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { QueryClient } from '@tanstack/angular-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { States } from 'core-app/core/states/states.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { WorkPackageListPopulation } from './work-package-list-population';
@@ -40,6 +41,8 @@ function row(id:string, subject = `Subject ${id}`):WorkPackageResource {
 
 describe('WorkPackageRowSource', () => {
   let scopes:EnvironmentInjector[];
+  let loadAll:ReturnType<typeof vi.fn>;
+  let updateWorkPackageList:ReturnType<typeof vi.fn>;
 
   function buildSource():{ source:WorkPackageRowSource, scope:EnvironmentInjector, changes:WorkPackageResource[] } {
     const scope = createEnvironmentInjector([WorkPackageRowSource], TestBed.inject(EnvironmentInjector));
@@ -51,7 +54,14 @@ describe('WorkPackageRowSource', () => {
   }
 
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [States] });
+    loadAll = vi.fn();
+    updateWorkPackageList = vi.fn();
+    TestBed.configureTestingModule({
+      providers: [
+        States,
+        { provide: ApiV3Service, useValue: { work_packages: { loadAll, cache: { updateWorkPackageList } } } },
+      ],
+    });
     scopes = [];
   });
 
@@ -270,5 +280,121 @@ describe('WorkPackageRowSource', () => {
       .getQueryCache()
       .findAll({ queryKey: ['work-packages', 'table-row'] });
     expect(remaining.map((query) => query.state.data)).toEqual([other.source.row('1')]);
+  });
+
+  describe('work packages outside the list', () => {
+    type Loaded = (rows:WorkPackageResource[]) => void;
+    const loading = (...batches:WorkPackageResource[][]) => {
+      loadAll.mockImplementation((_ids:string[], _timestamps:string[]|undefined, onLoaded:Loaded) => {
+        batches.forEach(onLoaded);
+        return Promise.resolve();
+      });
+    };
+
+    it('loads them, holds them and announces them without listing them', async () => {
+      const { source, changes } = buildSource();
+      const listed = [row('1')];
+      const ancestor = row('7');
+      source.replace(listed);
+      loading([ancestor]);
+
+      await source.loadAdditional(['7'], ['PT0S']);
+
+      expect(loadAll).toHaveBeenCalledExactlyOnceWith(['7'], ['PT0S'], expect.any(Function));
+      expect(source.row('7')).toBe(ancestor);
+      expect(source.ordered()).toEqual(listed);
+      expect(changes).toEqual([ancestor]);
+    });
+
+    it('passes every batch on to the shared cache', async () => {
+      const { source } = buildSource();
+      const ancestor = row('7');
+      const current = row('8');
+      loading([ancestor], [current]);
+
+      await source.loadAdditional(['7', '8']);
+
+      expect(updateWorkPackageList.mock.calls).toEqual([[[ancestor]], [[current]]]);
+      expect(source.row('8')).toBe(current);
+    });
+
+    it('keeps the row of the list when a listed work package is loaded again', async () => {
+      const { source, changes } = buildSource();
+      const listed = row('1');
+      const reloaded = row('1');
+      source.replace([listed]);
+      loading([reloaded]);
+
+      await source.loadAdditional(['1']);
+
+      expect(source.row('1')).toBe(listed);
+      expect(changes).toEqual([]);
+      expect(updateWorkPackageList).toHaveBeenCalledExactlyOnceWith([reloaded]);
+    });
+
+    it('holds nothing that arrives for an earlier list', async () => {
+      const { source, changes } = buildSource();
+      let arrive!:Loaded;
+      loadAll.mockImplementation((_ids:string[], _timestamps:string[]|undefined, onLoaded:Loaded) => {
+        arrive = onLoaded;
+        return Promise.resolve();
+      });
+      source.replace([row('1')]);
+      await source.loadAdditional(['7']);
+      const next = row('2');
+      source.replace([next]);
+
+      arrive([row('7'), row('2')]);
+
+      expect(source.row('7')).toBeUndefined();
+      expect(source.row('2')).toBe(next);
+      expect(changes).toEqual([]);
+      expect(updateWorkPackageList).toHaveBeenCalledOnce();
+    });
+
+    it('follows a newer instance of one of them from the shared cache', async () => {
+      const { source, changes } = buildSource();
+      loading([row('7')]);
+      await source.loadAdditional(['7']);
+      const newer = row('7', 'Edited');
+
+      TestBed.inject(States).workPackages.get('7').putValue(newer);
+
+      expect(source.row('7')).toBe(newer);
+      expect(changes.at(-1)).toBe(newer);
+    });
+
+    it('drops them with the next list', async () => {
+      const { source } = buildSource();
+      loading([row('7')]);
+      await source.loadAdditional(['7']);
+
+      source.replace([row('1')]);
+
+      expect(source.row('7')).toBeUndefined();
+    });
+
+    it('stores nothing when they arrive after its table is gone', async () => {
+      const { source, scope } = buildSource();
+      let arrive!:Loaded;
+      loadAll.mockImplementation((_ids:string[], _timestamps:string[]|undefined, onLoaded:Loaded) => {
+        arrive = onLoaded;
+        return Promise.resolve();
+      });
+      await source.loadAdditional(['7']);
+
+      scope.destroy();
+      arrive([row('7')]);
+
+      expect(source.row('7')).toBeUndefined();
+      expect(updateWorkPackageList).not.toHaveBeenCalled();
+    });
+
+    it('fails when they cannot be loaded', async () => {
+      const { source } = buildSource();
+      loadAll.mockRejectedValue(new Error('unavailable'));
+
+      await expect(source.loadAdditional(['7'])).rejects.toThrow('unavailable');
+    });
   });
 });

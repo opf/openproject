@@ -133,7 +133,7 @@ export class SingleHierarchyRowBuilder extends SingleRowBuilder {
   public buildAncestorRow(ancestor:WorkPackageResource,
     _ancestorGroups:string[],
     _index:number):[HTMLTableRowElement, boolean] {
-    const workPackage = this.states.workPackages.get(ancestor.id!).value!;
+    const workPackage = this.workPackageTable.rowSource.row(ancestor.id!) ?? this.states.workPackages.get(ancestor.id!).value!;
     const [tr, hidden] = this.buildEmpty(workPackage);
     const identifier = ancestorClassIdentifier(ancestor.id!);
     tr.classList.add(additionalHierarchyRowClassName, identifier, `${identifier}-table`);

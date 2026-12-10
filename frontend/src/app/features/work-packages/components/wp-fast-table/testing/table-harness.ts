@@ -683,11 +683,12 @@ export function harnessProviders(dragService:FakeDragAndDropService, options:Tab
       provide: ApiV3Service,
       useFactory: (states:States) => ({
         work_packages: {
-          requireAll: options.requireAll ?? ((ids:string[]) => Promise.resolve(
-            ids.map((id) => states.workPackages.get(id).value!).filter(Boolean),
-          )),
+          loadAll: (ids:string[], _timestamps:string[]|undefined, onLoaded:(loaded:WorkPackageResource[]) => void) => (
+            options.requireAll?.(ids) ?? Promise.resolve(ids.map((id) => states.workPackages.get(id).value!).filter(Boolean))
+          ).then(onLoaded),
           cache: {
             state: (id:string) => states.workPackages.get(id),
+            updateWorkPackageList: () => undefined,
           },
           id: (id:string) => ({
             get: () => of(states.workPackages.get(id).value),

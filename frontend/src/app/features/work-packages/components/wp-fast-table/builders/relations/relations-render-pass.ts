@@ -100,7 +100,8 @@ export class RelationsRenderPass {
         state.value,
         (relation:RelationResource, column:QueryColumn, type:RelationColumnType) => {
           const denormalized = relation.denormalized(workPackage);
-          const to = this.states.workPackages.get(denormalized.targetId).value!;
+          const to = this.tablePass.workPackageTable.rowSource.row(denormalized.targetId)
+            ?? this.states.workPackages.get(denormalized.targetId).value!;
 
           // Build each relation row (currently sorted by order defined in API)
           const [relationRow, target] = this.relationRowBuilder.buildEmptyRelationRow(

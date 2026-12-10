@@ -27,6 +27,7 @@
 
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { Injectable, inject } from '@angular/core';
 import {
   RelationsStateValue,
@@ -59,6 +60,7 @@ export class WorkPackageViewAdditionalElementsService {
   readonly apiV3Service = inject(ApiV3Service);
   readonly schemaCache = inject(SchemaCacheService);
   readonly wpRelations = inject(WorkPackageRelationsService);
+  private readonly rowSource = inject(WorkPackageRowSource);
 
   public initialize(query:QueryResource, results:WorkPackageCollectionResource):void {
     const rows = results.elements;
@@ -83,9 +85,8 @@ export class WorkPackageViewAdditionalElementsService {
 
   private loadAdditional(wpIds:string[], timestamps?:string[]) {
     this
-      .apiV3Service
-      .work_packages
-      .requireAll(wpIds, timestamps)
+      .rowSource
+      .loadAdditional(wpIds, timestamps)
       .then(() => {
         this.querySpace.additionalRequiredWorkPackages.putValue(null, 'All required work packages are loaded');
       })

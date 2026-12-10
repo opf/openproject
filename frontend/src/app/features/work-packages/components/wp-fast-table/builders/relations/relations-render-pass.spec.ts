@@ -26,7 +26,6 @@
 //++
 
 import { WorkPackageViewHierarchiesService } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-hierarchy.service';
-import { States } from 'core-app/core/states/states.service';
 import { within } from '@testing-library/dom';
 import { buildTable, TableHarness } from '../../testing/table-harness';
 import { buildWorkPackage } from '../../testing/work-package-fixture';
@@ -228,7 +227,7 @@ describe('RelationsRenderPass', () => {
       expect(requireAll).toHaveBeenNthCalledWith(2, ['3']);
     });
 
-    it('redraws the expanded state once asynchronous child loading completes', async () => {
+    it('redraws with the children once they are loaded into the row source', async () => {
       let resolveLoad!:() => void;
       const loaded = new Promise<void>((resolve) => { resolveLoad = resolve; });
       harness = buildTable({
@@ -238,11 +237,7 @@ describe('RelationsRenderPass', () => {
         translations,
         requireAll: async (ids) => {
           await loaded;
-          return ids.map((id) => {
-            const child = buildWorkPackage({ id });
-            harness.injector.get(States).workPackages.get(id).putValue(child);
-            return child;
-          });
+          return ids.map((id) => buildWorkPackage({ id }));
         },
       });
       harness.expand('1', 'children');

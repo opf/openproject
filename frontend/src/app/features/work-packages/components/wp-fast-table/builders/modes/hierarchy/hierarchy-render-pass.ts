@@ -202,6 +202,7 @@ export class HierarchyRenderPass extends PrimaryRenderPass {
   /** A row the query returned keeps the query's resource, whose ancestors placed it; an ancestor outside the results comes from the cache. */
   private queriedOrCached(workPackage:WorkPackageResource):WorkPackageResource {
     return this.workPackageTable.originalRowIndex[workPackage.id!]?.object
+      ?? this.workPackageTable.rowSource.row(workPackage.id!)
       ?? this.apiV3Service.work_packages.cache.state(workPackage.id!).getValueOr(workPackage);
   }
 
@@ -212,7 +213,7 @@ export class HierarchyRenderPass extends PrimaryRenderPass {
 
     // Iterate ancestors
     ancestors.forEach((el:WorkPackageResource, index:number) => {
-      const ancestor = this.states.workPackages.get(el.id!).getValueOr(el);
+      const ancestor = this.workPackageTable.rowSource.row(el.id!) ?? this.states.workPackages.get(el.id!).getValueOr(el);
 
       // If we see the parent the first time,
       // build it as an additional row and insert it into the ancestry
