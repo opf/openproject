@@ -262,6 +262,76 @@ RSpec.describe "Work package table keyboard navigation", :js do
     end
   end
 
+  context "with more rows than fit the table" do
+    let!(:tasks) do
+      Array.new(17) { |index| create(:work_package, project:, subject: format("Task %02d", index + 1)) }
+    end
+    let!(:query) do
+      create(:query, user:, project:, column_names: %w[id subject],
+                     sort_criteria: [%w[subject asc]], show_hierarchies: false)
+    end
+    let(:original_window_size) { page.current_window.size }
+
+    def fully_visible_row_ids
+      page.evaluate_script(<<~JS)
+        (() => {
+          const container = document.querySelector('#content .work-package-table--container');
+          const top = container.querySelector('thead tr').getBoundingClientRect().bottom;
+          const bottom = container.getBoundingClientRect().top + container.clientTop + container.clientHeight;
+          return Array.from(container.querySelectorAll('tbody tr[data-work-package-id]'))
+            .filter((row) => {
+              const rect = row.getBoundingClientRect();
+              return rect.top >= top - 1 && rect.bottom <= bottom + 1;
+            })
+            .map((row) => row.dataset.workPackageId);
+        })()
+      JS
+    end
+
+    def table_order_ids
+      [child, sibling, parent, *tasks].map { |work_package| work_package.id.to_s }
+    end
+
+    def focused_row_id
+      page.evaluate_script("document.activeElement.closest('tr')?.dataset.workPackageId")
+    end
+
+    def page_down_keeping_last_row_in_view
+      last_visible = fully_visible_row_ids.last
+      wp_table.press_keys(:page_down)
+      focused = focused_row_id
+
+      aggregate_failures do
+        expect(table_order_ids.index(focused)).to be >= table_order_ids.index(last_visible)
+        expect(fully_visible_row_ids).to include(last_visible, focused)
+      end
+      focused
+    end
+
+    before do
+      page.current_window.resize_to(original_window_size.first, 600)
+      wp_table.visit_query(query)
+      wp_table.expect_work_package_listed(tasks.last)
+    end
+
+    after do
+      page.current_window.resize_to(*original_window_size)
+    end
+
+    it "pages without skipping rows and keeps the focused row clear of the sticky header" do
+      wp_table.focus_row_by_keyboard(child)
+      expect(fully_visible_row_ids.size).to be_between(3, table_order_ids.size - 1)
+
+      first_landing = page_down_keeping_last_row_in_view
+      second_landing = page_down_keeping_last_row_in_view
+      expect(table_order_ids.index(second_landing)).to be > table_order_ids.index(first_landing)
+
+      wp_table.press_keys(:page_up, :page_up)
+      wp_table.expect_focus_on_row(child)
+      expect(fully_visible_row_ids).to include(child.id.to_s)
+    end
+  end
+
   context "with a read-only column" do
     let!(:query) { create(:query, user:, project:, column_names: %w[id subject created_at]) }
 

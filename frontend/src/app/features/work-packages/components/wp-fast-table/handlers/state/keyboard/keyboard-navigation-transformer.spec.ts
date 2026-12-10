@@ -798,6 +798,22 @@ describe('KeyboardNavigationTransformer', () => {
     }
   });
 
+  it('PageDown and PageUp move at least one row when no more than one fits below the sticky header', async () => {
+    const table = await mount({ workPackages: ['1', '2', '3'].map((id) => ({ id })) });
+    const rowHeight = vi.spyOn(HTMLTableRowElement.prototype, 'getBoundingClientRect').mockReturnValue({ height: 20 } as DOMRect);
+    Object.defineProperty(table.table.scrollContainer, 'clientHeight', { configurable: true, value: 30 });
+    try {
+      table.row('1').focus();
+
+      pressActive('PageDown');
+      expect(table.row('2')).toHaveFocus();
+      pressActive('PageUp');
+      expect(table.row('1')).toHaveFocus();
+    } finally {
+      rowHeight.mockRestore();
+    }
+  });
+
   it('keeps a row focused by PageDown clear of the sticky header', async () => {
     const table = await mount({ workPackages: ['1', '2', '3', '4', '5', '6'].map((id) => ({ id })) });
     const header = table.headerRow();
