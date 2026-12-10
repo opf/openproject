@@ -47,6 +47,7 @@ en:
         itsm/email_thread:
           address_not_allowed: The SMTP server address is not allowed.
           no_outgoing_mailbox: The project has no outgoing mailbox.
+          not_available: Replying to the recipients is no longer possible for this work package.
           too_many_confirmations: Too many confirmations were sent to the requester recently.
           unreachable: The SMTP server could not be reached.
         itsm/incoming_mailbox:
@@ -160,7 +161,18 @@ en:
         Your comment will be visible to anyone who can access this work package
         and will be emailed to the requester and the recipients. Are you sure you want to do this?
       confirmation_title: Email this comment to the recipients?
-      delivered_label: Sent to the recipients by email
+      delivery:
+        delivered: Sent to the recipients by email
+        failed: Could not be sent to the recipients by email
+        pending: Sending to the recipients by email
+        reasons:
+          mailbox: The outgoing mailbox isn't working. Ask an administrator to check the help desk settings.
+          message_too_large: The email is too large for the mail server. Reply with fewer files.
+          not_available: Replying is no longer possible for this work package.
+          not_delivered: Emails to the recipients' domains are blocked. Ask an administrator.
+          recipient_rejected: The mail server rejected a recipient's address.
+          retrying: The mail server can't be reached or is busy. Trying again.
+          unexpected: An unexpected error occurred. Ask an administrator.
       label: Reply to recipients
   label_email_without_subject: "(no subject)"
   label_email_without_text: "(no text)"

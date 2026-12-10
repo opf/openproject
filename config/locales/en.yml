@@ -1481,6 +1481,7 @@ en:
       activity_tab:
         changed: "changed"
         changed_on: "changed on"
+        comment_audience_unavailable: "%{audience} is not available for this work package."
         commented: "commented"
         created: "created"
         created_on: "created this on"
@@ -1502,6 +1503,8 @@ en:
         label_who: Who?
         no_results_description_text: 'Choose "Show everything" to show all activity and comments'
         no_results_title_text: No activity to display
+        redeliver: Send again
+        redeliver_failed: "The comment could not be sent again."
         regular_comment: Regular comment
         unsaved_changes_confirmation_message: "Are you sure you want to dismiss your comment? The content that you have written will be lost."
 

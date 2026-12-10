@@ -49,8 +49,16 @@ module WorkPackages
         registry.values.select { it.available?(work_package:, user:) }
       end
 
-      def delivering(journal)
-        registry.values.find { it.delivered?(journal) }
+      def delivery(journal)
+        registry.values.lazy.filter_map { it.delivery(journal) }.first
+      end
+
+      def redeliverable(journal, user:)
+        registry.values.find { it.redeliverable?(journal, user:) }
+      end
+
+      def delivery_changed_journal_ids(work_package:, since:)
+        registry.values.flat_map { it.delivery_changed_journal_ids(work_package:, since:) }.uniq
       end
 
       private

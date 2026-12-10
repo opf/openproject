@@ -56,6 +56,10 @@ module WorkPackages
           journal.editable_by?(User.current)
         end
 
+        def redeliverable?
+          WorkPackages::CommentChannels.redeliverable(journal, user: User.current).present?
+        end
+
         def quotable?
           journal.notes.present? && allowed_to_quote?
         end

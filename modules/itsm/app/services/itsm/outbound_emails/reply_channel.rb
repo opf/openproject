@@ -30,11 +30,20 @@
 module ITSM
   module OutboundEmails
     class ReplyChannel < WorkPackages::CommentChannel
+      FAILURE_REASONS = {
+        "recipient_rejected" => :recipient_rejected,
+        "message_too_large" => :message_too_large,
+        "not_available" => :not_available,
+        "not_delivered" => :not_delivered,
+        "delivery_rejected" => :unexpected,
+        "invalid" => :unexpected,
+        "unexpected_error" => :unexpected
+      }.freeze
+      UNRESENDABLE_ERRORS = %w[recipient_rejected message_too_large not_available].freeze
+
       def key = "email_reply"
 
       def label = I18n.t("itsm.reply_channel.label")
-
-      def delivered_label = I18n.t("itsm.reply_channel.delivered_label")
 
       def icon = :"op-mail-sent"
 
@@ -49,30 +58,63 @@ module ITSM
       end
 
       def deliver(journal)
-        return unless available?(work_package: journal.journable, user: journal.user)
-
-        SendReplyService.new.call(journal:)
+        QueueReplyService.new.call(journal:).on_success { SendReplyJob.perform_later(journal) }
       end
 
-      def delivered?(journal)
+      def delivery(journal)
+        return unless ITSM.helpdesk_available?
+
+        status, error_code = reply_statuses(journal.journable_id)[journal.id]
+
+        case status
+        in "queued" then delivery_in(:pending, :clock, (reason(:retrying) if error_code))
+        in "sent" then delivery_in(:delivered, icon)
+        in "failed" then delivery_in(:failed, :alert, (reason(FAILURE_REASONS.fetch(error_code, :mailbox)) if error_code))
+        in nil then nil
+        end
+      end
+
+      def redeliverable?(journal, user:)
         return false unless ITSM.helpdesk_available?
 
-        replied_journal_ids(journal.journable_id).include?(journal.id)
+        status, error_code = reply_statuses(journal.journable_id)[journal.id]
+
+        status == "failed" && UNRESENDABLE_ERRORS.exclude?(error_code) && available?(work_package: journal.journable, user:)
+      end
+
+      def redeliver(journal)
+        RequestStore.delete(reply_statuses_key(journal.journable_id))
+
+        EmailMessage.transaction do
+          next ServiceResult.failure unless EmailMessage.replies_to(journal).failed.lock.exists?
+
+          deliver(journal)
+        end
+      end
+
+      def delivery_changed_journal_ids(work_package:, since:)
+        return [] unless ITSM.helpdesk_available?
+
+        replies(work_package.id).updated_after(since).pluck(:journal_id)
       end
 
       private
 
-      def replied_journal_ids(work_package_id)
-        RequestStore.fetch(:"itsm_replied_journal_ids_#{work_package_id}") do
-          EmailMessage
-            .outbound
-            .joins(:thread)
-            .where(itsm_email_threads: { work_package_id: })
-            .where.not(journal_id: nil)
-            .pluck(:journal_id)
-            .to_set
+      def delivery_in(state, icon, reason = nil)
+        WorkPackages::CommentDelivery.new(state:, icon:, reason:, label: I18n.t("itsm.reply_channel.delivery.#{state}"))
+      end
+
+      def reason(key) = I18n.t(key, scope: "itsm.reply_channel.delivery.reasons")
+
+      def reply_statuses(work_package_id)
+        RequestStore.fetch(reply_statuses_key(work_package_id)) do
+          replies(work_package_id).pluck(:journal_id, :status, :error_code).to_h { |id, *rest| [id, rest] }
         end
       end
+
+      def reply_statuses_key(work_package_id) = :"itsm_reply_statuses_#{work_package_id}"
+
+      def replies(work_package_id) = EmailMessage.replies.of_work_package(work_package_id)
     end
   end
 end

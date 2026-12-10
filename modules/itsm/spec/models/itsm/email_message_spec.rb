@@ -67,12 +67,46 @@ RSpec.describe ITSM::EmailMessage do
     end
   end
 
+  describe ".confirmations, .replies and .replies_to" do
+    let(:journal) { create(:work_package_journal, journable: thread.work_package, version: 2) }
+    let(:other_journal) { create(:work_package_journal, journable: thread.work_package, version: 3) }
+    let!(:confirmation) { create(:itsm_email_message, thread:, direction: "outbound", status: "sent") }
+    let!(:reply) { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "sent") }
+    let!(:other_reply) { create(:itsm_email_message, thread:, journal: other_journal, direction: "outbound", status: "sent") }
+    let!(:received) { create(:itsm_email_message, thread:, journal:) }
+
+    it "tell the confirmations from the replies to a comment" do
+      expect(described_class.confirmations).to contain_exactly(confirmation)
+      expect(described_class.replies).to contain_exactly(reply, other_reply)
+      expect(described_class.replies_to(journal)).to contain_exactly(reply)
+    end
+  end
+
+  describe ".of_work_package" do
+    let!(:own) { create(:itsm_email_message, thread:) }
+    let!(:other) { create(:itsm_email_message) }
+
+    it "lists the emails of the work package's thread" do
+      expect(described_class.of_work_package(thread.work_package_id)).to contain_exactly(own)
+    end
+  end
+
   describe ".created_since" do
     let!(:recent) { create(:itsm_email_message, thread:, created_at: 1.hour.ago) }
     let!(:old) { create(:itsm_email_message, thread:, created_at: 2.days.ago) }
 
     it "lists the emails created from that time on" do
       expect(described_class.created_since(1.day.ago)).to contain_exactly(recent)
+    end
+  end
+
+  describe ".updated_after" do
+    let(:time) { 1.hour.ago }
+    let!(:recent) { create(:itsm_email_message, thread:, updated_at: time + 1.second) }
+    let!(:at_that_time) { create(:itsm_email_message, thread:, updated_at: time) }
+
+    it "lists the emails updated after that time, even when joined with their thread" do
+      expect(described_class.joins(:thread).updated_after(time)).to contain_exactly(recent)
     end
   end
 

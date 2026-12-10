@@ -36,8 +36,6 @@ module WorkPackages
 
     def label = raise(SubclassResponsibilityError)
 
-    def delivered_label = raise(SubclassResponsibilityError)
-
     def icon = raise(SubclassResponsibilityError)
 
     def confirmation_title = raise(SubclassResponsibilityError)
@@ -48,10 +46,19 @@ module WorkPackages
 
     def available?(work_package:, user:) = false # rubocop:disable Lint/UnusedMethodArgument
 
-    # Called after the comment was saved, without asking available? first.
+    # Called after the comment was saved, once available? allowed it.
     # Errors are logged, the comment stays in any case.
     def deliver(_journal) = raise(SubclassResponsibilityError)
 
-    def delivered?(_journal) = false
+    # How the comment was delivered through this channel, nil if it wasn't sent through it.
+    def delivery(_journal) = nil
+
+    def redeliverable?(_journal, user:) = false # rubocop:disable Lint/UnusedMethodArgument
+
+    # Sends a comment again whose delivery failed for good. Returns a ServiceResult.
+    def redeliver(_journal) = raise(SubclassResponsibilityError)
+
+    # Comments whose delivery changed after the given time, so the activity can show the new state.
+    def delivery_changed_journal_ids(work_package:, since:) = [] # rubocop:disable Lint/UnusedMethodArgument
   end
 end

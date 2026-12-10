@@ -45,7 +45,6 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     expect(channel).to have_attributes(
       key: "email_reply",
       label: "Reply to recipients",
-      delivered_label: "Sent to the recipients by email",
       confirmation_title: "Email this comment to the recipients?",
       confirmation_description: a_string_including("emailed to the requester and the recipients"),
       confirmation_button_text: "Reply to recipients",
@@ -66,48 +65,167 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
   end
 
   describe "#deliver" do
-    let(:send_service) { instance_double(ITSM::OutboundEmails::SendReplyService, call: ServiceResult.success) }
-    let(:availability) { instance_double(ITSM::OutboundEmails::ReplyAvailability, available?: available) }
-    let(:available) { true }
+    let(:service) { instance_double(ITSM::OutboundEmails::QueueReplyService, call: ServiceResult.new(success: queued)) }
+    let(:queued) { true }
 
-    before do
-      allow(ITSM::OutboundEmails::SendReplyService).to receive(:new).and_return(send_service)
-      allow(ITSM::OutboundEmails::ReplyAvailability)
-        .to receive(:new).with(work_package:, user: journal.user).and_return(availability)
-    end
+    before { allow(ITSM::OutboundEmails::QueueReplyService).to receive(:new).and_return(service) }
 
-    it "sends the comment as a reply" do
+    it "stores the reply as queued and sends it in the background" do
       channel.deliver(journal)
 
-      expect(send_service).to have_received(:call).with(journal:)
+      expect(service).to have_received(:call).with(journal:)
+      expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
     end
 
-    context "when replying is not available for the work package and the author" do
-      let(:available) { false }
+    context "when the reply could not be stored" do
+      let(:queued) { false }
 
       it "sends nothing" do
         channel.deliver(journal)
 
-        expect(send_service).not_to have_received(:call)
+        expect(ITSM::OutboundEmails::SendReplyJob).not_to have_been_enqueued
       end
     end
   end
 
-  describe "#delivered?", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
-    subject { channel.delivered?(journal) }
+  describe "#redeliverable?", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+    subject { channel.redeliverable?(journal, user:) }
 
-    it { is_expected.to be(false) }
+    let(:status) { "failed" }
+    let(:error_code) { "delivery_failed" }
+    let(:availability) { instance_double(ITSM::OutboundEmails::ReplyAvailability, available?: true) }
 
-    context "with an outbound email for the comment" do
-      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued") }
+    before do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status:, error_code:)
+      allow(ITSM::OutboundEmails::ReplyAvailability).to receive(:new).with(work_package:, user:).and_return(availability)
+    end
 
-      it { is_expected.to be(true) }
+    it { is_expected.to be(true) }
+
+    context "when the email is still being sent or retried" do
+      let(:status) { "queued" }
+
+      it { is_expected.to be(false) }
+    end
+
+    context "when the email was sent" do
+      let(:status) { "sent" }
+
+      it { is_expected.to be(false) }
+    end
+
+    context "when the user can't reply" do
+      let(:availability) { instance_double(ITSM::OutboundEmails::ReplyAvailability, available?: false) }
+
+      it { is_expected.to be(false) }
+    end
+
+    %w[recipient_rejected message_too_large not_available].each do |code|
+      context "when it failed with #{code}, which sending the same email again can't fix" do
+        let(:error_code) { code }
+
+        it { is_expected.to be(false) }
+      end
+    end
+  end
+
+  describe "#redeliver", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+    let!(:failed_reply) do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "failed", error_code: "delivery_failed")
+    end
+
+    before { create(:itsm_outgoing_mailbox, project: work_package.project, sender_email: "support@example.com") }
+
+    it "queues the same email again and sends it in the background" do
+      expect(channel.delivery(journal)).to have_attributes(state: :failed)
+
+      expect(channel.redeliver(journal)).to be_success
+
+      expect(failed_reply.reload).to have_attributes(status: "queued", error_code: nil)
+      expect(ITSM::OutboundEmails::SendReplyJob).to have_been_enqueued.with(journal)
+      expect(channel.delivery(journal)).to have_attributes(state: :pending)
+    end
+
+    context "when another request already sent it again" do
+      before { failed_reply.update!(status: "queued") }
+
+      it "does nothing" do
+        expect(channel.redeliver(journal)).to be_failure
+        expect(ITSM::OutboundEmails::SendReplyJob).not_to have_been_enqueued
+      end
+    end
+  end
+
+  describe "#delivery", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+    subject(:delivery) { channel.delivery(journal) }
+
+    it { is_expected.to be_nil }
+
+    context "with a sent email for the comment" do
+      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "sent") }
+
+      it "is delivered" do
+        expect(delivery).to have_attributes(state: :delivered,
+                                            label: "Sent to the recipients by email",
+                                            icon: :"op-mail-sent")
+      end
 
       context "when the help desk is turned off in the administration", with_settings: { helpdesk_enabled: false } do
-        it { is_expected.to be(false) }
+        it { is_expected.to be_nil }
 
         it "looks nothing up" do
-          expect { channel.delivered?(journal) }.to have_a_query_limit(0)
+          expect { channel.delivery(journal) }.to have_a_query_limit(0)
+        end
+      end
+    end
+
+    context "with an email for the comment that was not sent yet" do
+      let(:error_code) { nil }
+
+      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "queued", error_code:) }
+
+      it "is pending" do
+        expect(delivery).to have_attributes(state: :pending,
+                                            label: "Sending to the recipients by email",
+                                            icon: :clock,
+                                            reason: nil)
+      end
+
+      context "when the last attempt failed" do
+        let(:error_code) { "unreachable" }
+
+        it "is pending and says it's trying again" do
+          expect(delivery).to have_attributes(state: :pending,
+                                              reason: "The mail server can't be reached or is busy. Trying again.")
+        end
+      end
+    end
+
+    context "with an email for the comment that could not be sent" do
+      let(:error_code) { "not_available" }
+
+      before { create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "failed", error_code:) }
+
+      it "is failed with the reason" do
+        expect(delivery).to have_attributes(state: :failed,
+                                            label: "Could not be sent to the recipients by email",
+                                            icon: :alert,
+                                            reason: "Replying is no longer possible for this work package.")
+      end
+
+      context "when the mail server rejected a recipient" do
+        let(:error_code) { "recipient_rejected" }
+
+        it "says so" do
+          expect(delivery.reason).to eq("The mail server rejected a recipient's address.")
+        end
+      end
+
+      context "when the outgoing mailbox failed" do
+        let(:error_code) { "delivery_failed" }
+
+        it "asks for an administrator" do
+          expect(delivery.reason).to start_with("The outgoing mailbox isn't working.")
         end
       end
     end
@@ -115,21 +233,42 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     context "with an inbound email for the comment" do
       before { create(:itsm_email_message, thread:, journal:) }
 
-      it { is_expected.to be(false) }
+      it { is_expected.to be_nil }
     end
 
     context "with an outbound email for another comment of the work package" do
       let(:other_journal) { work_package.journals.first }
 
-      before { create(:itsm_email_message, thread:, journal: other_journal, direction: "outbound", status: "queued") }
+      before { create(:itsm_email_message, thread:, journal: other_journal, direction: "outbound", status: "sent") }
 
-      it { is_expected.to be(false) }
+      it { is_expected.to be_nil }
 
-      it "looks up the sent comments of the work package once per request" do
+      it "looks up the replies of the work package once per request" do
         journals = [journal, other_journal]
 
-        expect { journals.each { channel.delivered?(it) } }.to have_a_query_limit(1)
+        expect { journals.each { channel.delivery(it) } }.to have_a_query_limit(1)
       end
+    end
+  end
+
+  describe "#delivery_changed_journal_ids", with_flag: { helpdesk: true }, with_settings: { helpdesk_enabled: true } do
+    subject { channel.delivery_changed_journal_ids(work_package:, since: 1.minute.ago) }
+
+    let(:other_journal) { work_package.journals.first }
+
+    before do
+      create(:itsm_email_message, thread:, journal:, direction: "outbound", status: "sent")
+      create(:itsm_email_message, thread:, journal: other_journal, direction: "outbound", status: "failed",
+                                  updated_at: 1.hour.ago)
+      create(:itsm_email_message, thread:, direction: "outbound", status: "sent")
+    end
+
+    it "returns the comments whose reply changed since then" do
+      expect(subject).to contain_exactly(journal.id)
+    end
+
+    context "when the help desk is turned off in the administration", with_settings: { helpdesk_enabled: false } do
+      it { is_expected.to be_empty }
     end
   end
 end

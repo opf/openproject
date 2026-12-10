@@ -31,19 +31,52 @@ module ITSM
   class HelpdeskMailer < ActionMailer::Base # rubocop:disable Rails/ApplicationMailer -- ApplicationMailer only sends to users
     class_attribute :mailbox_delivery_method, default: SmtpDelivery
 
+    helper OpenProject::TextFormatting, :mail_formatting
+
     def confirmation(email_message, mailbox, addresses)
       @thread = email_message.thread
       @work_package = @thread.work_package
 
-      message = I18n.with_locale(Setting.default_language) { mail(email_attributes(email_message)) }
+      send_message(email_message, mailbox, addresses)
+    end
+
+    def reply(email_message, mailbox, addresses)
+      @journal = email_message.journal
+      @work_package = email_message.thread.work_package
+      attach_referenced_files
+
+      send_message(email_message, mailbox, addresses, SmtpDelivery::AUTO_SUBMITTED => "no")
+    end
+
+    private
+
+    # The recipients can't open the links to the attachments, so the files the comment refers to are sent along.
+    def attach_referenced_files
+      ids = @journal.notes.to_s.scan(Attachments::ClaimableIdsFromText::REFERENCE_REGEX).flatten.map(&:to_i)
+
+      @work_package.attachments.where(id: ids).find_each do |attachment|
+        file = sendable?(attachment) && attachment.diskfile
+        next unless file
+
+        attachments[attachment.filename] = {
+          mime_type: attachment.content_type,
+          content: File.binread(file.path)
+        }
+      end
+    end
+
+    def sendable?(attachment)
+      attachment.status_scanned? || (attachment.status_uploaded? && !attachment.pending_virus_scan?)
+    end
+
+    def send_message(email_message, mailbox, addresses, headers = {})
+      message = I18n.with_locale(Setting.default_language) { mail(email_attributes(email_message).merge(headers)) }
 
       # ActionMailer would merge the instance's SMTP settings (TLS flags, certificate verification) into the mailbox's.
       # Delivery errors are disabled globally in development, but the sender has to know whether the email was sent.
       message.delivery_method(mailbox_delivery_method, mailbox.smtp_settings(addresses))
       message.raise_delivery_errors = true
     end
-
-    private
 
     def email_attributes(email_message)
       {

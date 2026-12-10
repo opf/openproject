@@ -39,7 +39,7 @@ class WorkPackages::ActivitiesTabController < ApplicationController
   Filters = WorkPackages::ActivitiesTab::Filters
 
   before_action :find_work_package
-  before_action :find_journal, only: %i[emoji_actions item_actions edit cancel_edit update toggle_reaction]
+  before_action :find_journal, only: %i[emoji_actions item_actions edit cancel_edit update toggle_reaction redeliver]
   before_action :set_filter
   before_action :authorize
   before_action :initialize_pagination, only: %i[index page_streams]
@@ -187,6 +187,22 @@ class WorkPackages::ActivitiesTabController < ApplicationController
     emoji_reaction_service.on_failure do
       render_error_flash_message_via_turbo_stream(
         message: join_flash_messages(emoji_reaction_service.errors.full_messages)
+      )
+    end
+
+    respond_with_turbo_streams
+  end
+
+  def redeliver
+    channel = WorkPackages::CommentChannels.redeliverable(@journal, user: User.current)
+    call = channel&.redeliver(@journal)
+
+    if call&.success?
+      update_item_show_component(journal: @journal, grouped_emoji_reactions: grouped_emoji_reactions_for_journal)
+    else
+      @turbo_status = :unprocessable_content
+      render_error_flash_message_via_turbo_stream(
+        message: I18n.t("activities.work_packages.activity_tab.redeliver_failed")
       )
     end
 

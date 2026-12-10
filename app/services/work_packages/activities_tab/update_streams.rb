@@ -46,6 +46,7 @@ module WorkPackages
       def emit_into(sink)
         rerender_changed(sink)
         rerender_renotified(sink)
+        rerender_redelivered(sink)
         insert_latest(sink)
 
         if journals.present?
@@ -97,6 +98,14 @@ module WorkPackages
           .where.not(journal_id: editing_journal_ids)
           .distinct
           .pluck(:journal_id)
+      end
+
+      def rerender_redelivered(sink)
+        journals
+          .where(id: WorkPackages::CommentChannels.delivery_changed_journal_ids(work_package:, since:))
+          .where(updated_at: ..since)
+          .where.not(id: editing_journal_ids)
+          .find_each { emit_item_show(sink, it) }
       end
 
       def insert_latest(sink)

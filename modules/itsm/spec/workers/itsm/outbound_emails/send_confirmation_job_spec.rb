@@ -42,7 +42,7 @@ RSpec.describe ITSM::OutboundEmails::SendConfirmationJob, type: :job do
   it "sends the confirmation without trying again" do
     perform
 
-    expect(service).to have_received(:call).with(thread:)
+    expect(service).to have_received(:call).with(thread:, retry_later: true)
     expect(described_class).not_to have_been_enqueued
   end
 
@@ -86,6 +86,7 @@ RSpec.describe ITSM::OutboundEmails::SendConfirmationJob, type: :job do
       perform_enqueued_jobs { described_class.perform_later(thread) }
 
       expect(service).to have_received(:call).exactly(10).times
+      expect(service).to have_received(:call).with(thread:, retry_later: false).once
       expect(Rails.logger).to have_received(:warn) do |&message|
         expect(message.call).to eq("Confirmation for email thread #{thread.id} not sent after 10 attempts")
       end
