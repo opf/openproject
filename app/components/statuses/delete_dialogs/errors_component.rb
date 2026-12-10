@@ -38,25 +38,15 @@ module Statuses
 
       def dialog_id = "cannot-delete-status-dialog"
 
-      def reasons
-        errors.flat_map do |error|
-          [error.message, (archived_projects_reason if error.type == :in_use_by_work_packages)].compact
-        end
-      end
+      def reasons = errors.map(&:message)
 
       def show_work_packages? = errors.of_kind?(:base, :in_use_by_work_packages)
 
+      def show_archived_projects? = errors.of_kind?(:base, :in_archived_projects)
+
+      def archived_project_ids = errors.where(:base, :in_archived_projects).sole.options[:project_ids]
+
       def show_workflows? = errors.of_kind?(:base, :default_of_workflows)
-
-      private
-
-      # Work packages of archived projects are missing from the work package list.
-      def archived_projects_reason
-        projects = Project.archived.where(id: WorkPackage.where(status:).select(:project_id)).to_a
-        return if projects.empty?
-
-        t("statuses.delete_dialog.errors.archived_projects_html", projects: helpers.archived_projects_urls_for(projects))
-      end
     end
   end
 end

@@ -34,6 +34,7 @@ module Statuses
     validate :not_the_default_status
     validate :not_the_default_of_workflows
     validate :not_used_by_work_packages
+    validate :no_work_packages_in_archived_projects
 
     private
 
@@ -47,8 +48,16 @@ module Statuses
     end
 
     def not_used_by_work_packages
-      count = WorkPackage.where(status: model).count
+      count = work_packages.count
       errors.add(:base, :in_use_by_work_packages, count:) if count.positive?
     end
+
+    # Work packages of archived projects are missing from the work package list.
+    def no_work_packages_in_archived_projects
+      project_ids = Project.archived.where(id: work_packages.select(:project_id)).pluck(:id)
+      errors.add(:base, :in_archived_projects, count: project_ids.size, project_ids:) if project_ids.any?
+    end
+
+    def work_packages = WorkPackage.where(status: model)
   end
 end

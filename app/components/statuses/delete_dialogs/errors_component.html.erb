@@ -46,6 +46,11 @@ See COPYRIGHT and LICENSE files for more details.
         <%= t("statuses.delete_dialog.errors.show_work_packages") %>
       <% end %>
     <% end %>
+    <% if show_archived_projects? %>
+      <%= render(Primer::Beta::Button.new(tag: :a, href: helpers.archived_projects_list_path(archived_project_ids), target: "_blank", rel: "noopener")) do %>
+        <%= t("statuses.delete_dialog.errors.show_archived_projects") %>
+      <% end %>
+    <% end %>
     <%= render(Primer::Beta::Button.new(scheme: :primary, data: { close_dialog_id: dialog_id })) { t(:button_close) } %>
   <% end %>
 <% end %>
