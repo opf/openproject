@@ -192,4 +192,48 @@ RSpec.describe Backlogs::Sprints::ResolveLeftoverService do
       expect(regular_work_package.reload.sprint).to eq(target_sprint)
     end
   end
+
+  context "when a work package moves to another project before the locks are taken" do
+    let(:other_project) { create(:project, enabled_module_names: %w[backlogs work_package_tracking]) }
+
+    before do
+      allow(Backlogs::WorkPackages::BatchMoveLocks).to receive(:new).and_wrap_original do |new_locks, **arguments|
+        new_locks.call(**arguments).tap do |locks|
+          allow(locks).to receive(:acquire_members).and_wrap_original do |acquire_members, **member_arguments|
+            first_work_package.update_columns(project_id: other_project.id)
+            acquire_members.call(**member_arguments)
+          end
+        end
+      end
+    end
+
+    subject(:result) { instance.call(action: "move_to_top_of_backlog") }
+
+    it "skips that work package and moves the others", :aggregate_failures do
+      expect(result).to be_success
+      expect(first_work_package.reload).to have_attributes(project: other_project, sprint: leftover_sprint)
+      expect(closed_work_package.reload.sprint).to be_nil
+    end
+  end
+
+  context "when the sprint is completed before the locks are taken" do
+    before do
+      allow(Backlogs::WorkPackages::BatchMoveLocks).to receive(:new).and_wrap_original do |new_locks, **arguments|
+        new_locks.call(**arguments).tap do |locks|
+          allow(locks).to receive(:acquire_before_placement).and_wrap_original do |acquire, **lock_arguments|
+            leftover_sprint.update_columns(status: "completed", completed_at: Time.current)
+            acquire.call(**lock_arguments)
+          end
+        end
+      end
+    end
+
+    subject(:result) { instance.call(action: "move_to_top_of_backlog") }
+
+    it "fails without moving anything", :aggregate_failures do
+      expect(result).to be_failure
+      expect(result.message).to eq(I18n.t("backlogs.resolve_leftover_sprint_dialog_component.not_leftover"))
+      expect(project_work_packages.map(&:sprint)).to all(eq(leftover_sprint))
+    end
+  end
 end
