@@ -45,7 +45,12 @@ import InitYjsProviderController from './init-yjs-provider.controller';
 
 describe('InitYjsProviderController', () => {
   let ctx:StimulusTestContext;
-  let cache:{ evict:ReturnType<typeof vi.fn>; evictNow:ReturnType<typeof vi.fn>; close:ReturnType<typeof vi.fn> };
+  let cache:{
+    evict:ReturnType<typeof vi.fn>;
+    evictNow:ReturnType<typeof vi.fn>;
+    close:ReturnType<typeof vi.fn>;
+    isSaving:boolean;
+  };
   let provider:HocuspocusProvider;
   let authErrors:CustomEvent<{ kind:string }>[];
 
@@ -99,7 +104,7 @@ describe('InitYjsProviderController', () => {
 
   beforeEach(async () => {
     authErrors = [];
-    cache = { evict: vi.fn().mockResolvedValue(undefined), evictNow: vi.fn(), close: vi.fn() };
+    cache = { evict: vi.fn().mockResolvedValue(undefined), evictNow: vi.fn(), close: vi.fn(), isSaving: true };
     document.addEventListener(PROVIDER_AUTH_ERROR_EVENT, recordAuthError);
 
     stubPluginContext({ services: { pathHelperService: { loginPath: () => '/op/login' } } });
@@ -554,6 +559,32 @@ describe('InitYjsProviderController', () => {
       });
 
       it('says that the edits are lost', () => {
+        expect(navigate()).toBe(true);
+        expect(confirm).toHaveBeenCalledWith('Unsent changes are lost');
+      });
+    });
+
+    describe('when the offline copy stopped saving', () => {
+      beforeEach(() => {
+        cache.isSaving = false;
+        withUnsentEdit();
+      });
+
+      it('says that the edits are lost', () => {
+        expect(navigate()).toBe(true);
+        expect(confirm).toHaveBeenCalledWith('Unsent changes are lost');
+      });
+    });
+
+    describe('after the page came back from the back/forward cache with every edit sent', () => {
+      beforeEach(() => {
+        markSynced();
+        window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+        edit();
+      });
+
+      it('still asks, saying that the edits are lost', () => {
+        expect(unload()).toBe(true);
         expect(navigate()).toBe(true);
         expect(confirm).toHaveBeenCalledWith('Unsent changes are lost');
       });

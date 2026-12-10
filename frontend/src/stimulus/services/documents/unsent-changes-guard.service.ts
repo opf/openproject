@@ -25,13 +25,15 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { navigator, type TurboVisitEvent, type Visit } from '@hotwired/turbo';
+import { navigator, type TurboSubmitEndEvent, type TurboVisitEvent, type Visit } from '@hotwired/turbo';
 
 export class UnsentChangesGuard {
   private readonly abortController = new AbortController();
   private leaveConfirmed = false;
+  private visitConfirmed = false;
   private followingStreamLink = false;
-  private restoringHistory = false;
+  private followingSubmission = false;
+  private restoringTo:number|null = null;
   private historyIndex = UnsentChangesGuard.restorationIndex() ?? 0;
 
   constructor(
@@ -42,6 +44,7 @@ export class UnsentChangesGuard {
 
     window.addEventListener('beforeunload', this.onBeforeUnload, { signal });
     document.addEventListener('turbo:click', this.onClick, { signal });
+    document.addEventListener('turbo:submit-end', this.onSubmitEnd, { signal });
     document.addEventListener('turbo:before-visit', this.onBeforeVisit, { signal });
     document.addEventListener('turbo:visit', this.onVisit, { signal });
     document.addEventListener('turbo:load', this.onLoad, { signal });
@@ -59,53 +62,70 @@ export class UnsentChangesGuard {
   };
 
   private readonly onClick = (event:Event):void => {
-    if (!(event.target instanceof Element) || !event.target.closest('[data-turbo-stream]')) return;
+    if (!(event.target instanceof Element) || !event.target.hasAttribute('data-turbo-stream')) return;
 
     this.followingStreamLink = true;
     queueMicrotask(() => { this.followingStreamLink = false; });
   };
 
-  private readonly onBeforeVisit = (event:Event):void => {
-    if (event.defaultPrevented || this.followingStreamLink || this.confirmLeave()) return;
+  private readonly onSubmitEnd = (event:Event):void => {
+    const { success, fetchResponse } = (event as TurboSubmitEndEvent).detail;
+    this.followingSubmission = success && !!fetchResponse?.redirected;
+  };
 
-    event.preventDefault();
+  private readonly onBeforeVisit = (event:Event):void => {
+    if (event.defaultPrevented || this.followingStreamLink) return;
+
+    if (this.followingSubmission) {
+      this.followingSubmission = false;
+      this.visitConfirmed = true;
+      return;
+    }
+
+    if (this.leaveConfirmed || !this.hasUnsentChanges()) return;
+
+    this.visitConfirmed = window.confirm(this.message());
+    if (!this.visitConfirmed) event.preventDefault();
   };
 
   /**
    * Back and forward start a restore visit without `turbo:before-visit`, after the browser has
-   * already moved through the history. The visit renders on the next frame at the earliest, so
-   * cancelling it here keeps the document; the history is then moved back to the document, and
-   * the restore visit that this move starts is cancelled as well.
+   * already moved through the history. It renders on the next frame at the earliest, so it can
+   * still be cancelled here.
    */
   private readonly onVisit = (event:Event):void => {
-    if ((event as TurboVisitEvent).detail.action !== 'restore') return;
+    if ((event as TurboVisitEvent).detail.action !== 'restore') {
+      this.leaveConfirmed ||= this.visitConfirmed;
+      this.visitConfirmed = false;
+      return;
+    }
 
     const index = UnsentChangesGuard.restorationIndex();
+    const restoring = this.restoringTo;
+    this.restoringTo = null;
 
-    if (this.restoringHistory) {
-      this.restoringHistory = false;
+    if (index !== null && index === restoring) {
       UnsentChangesGuard.cancelVisit();
       return;
     }
 
-    if (index === null || this.confirmLeave()) return;
+    if (index === null || index === this.historyIndex || this.leaveConfirmed || !this.hasUnsentChanges()) return;
+
+    this.leaveConfirmed = window.confirm(this.message());
+    if (this.leaveConfirmed) return;
 
     UnsentChangesGuard.cancelVisit();
-    this.restoringHistory = true;
+    this.restoringTo = this.historyIndex;
     history.go(this.historyIndex - index);
   };
 
   private readonly onLoad = ():void => {
     this.leaveConfirmed = false;
+    this.visitConfirmed = false;
+    this.followingSubmission = false;
+    this.restoringTo = null;
     this.historyIndex = UnsentChangesGuard.restorationIndex() ?? 0;
   };
-
-  private confirmLeave():boolean {
-    if (this.leaveConfirmed || !this.hasUnsentChanges()) return true;
-
-    this.leaveConfirmed = window.confirm(this.message());
-    return this.leaveConfirmed;
-  }
 
   private static restorationIndex():number|null {
     const index = (history.state as { turbo?:{ restorationIndex?:unknown } } | null)?.turbo?.restorationIndex;

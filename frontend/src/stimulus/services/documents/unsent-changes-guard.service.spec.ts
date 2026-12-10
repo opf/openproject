@@ -55,6 +55,14 @@ describe('UnsentChangesGuard', () => {
     link.dispatchEvent(new CustomEvent('turbo:click', { bubbles: true, detail: { url: link.href } }));
   };
 
+  const startVisit = () => {
+    document.dispatchEvent(new CustomEvent('turbo:visit', { detail: { url: 'http://example.com/home', action: 'advance' } }));
+  };
+
+  const endSubmission = (detail:{ success:boolean; fetchResponse?:{ redirected:boolean } }) => {
+    document.dispatchEvent(new CustomEvent('turbo:submit-end', { detail }));
+  };
+
   const restoreTo = (restorationIndex:number) => {
     history.replaceState({ ...(originalHistoryState as object), turbo: { restorationIndex } }, '');
     document.dispatchEvent(new CustomEvent('turbo:visit', { detail: { url: 'http://example.com/list', action: 'restore' } }));
@@ -100,13 +108,22 @@ describe('UnsentChangesGuard', () => {
     it('does not ask again after the user confirmed leaving through the application', () => {
       confirm.mockReturnValue(true);
       visit();
+      startVisit();
 
       expect(unload().defaultPrevented).toBe(false);
+    });
+
+    it('asks again when the confirmed visit never started', () => {
+      confirm.mockReturnValue(true);
+      visit();
+
+      expect(unload().defaultPrevented).toBe(true);
     });
 
     it('asks again when the confirmed navigation stayed on the page', () => {
       confirm.mockReturnValue(true);
       visit();
+      startVisit();
       document.dispatchEvent(new Event('turbo:load'));
 
       expect(unload().defaultPrevented).toBe(true);
@@ -154,9 +171,51 @@ describe('UnsentChangesGuard', () => {
       expect(confirm).not.toHaveBeenCalled();
     });
 
+    it('asks for a navigation link that is only inside such an element', () => {
+      const container = document.createElement('div');
+      container.dataset.turboStream = 'true';
+      const inner = document.createElement('a');
+      inner.href = '/projects/demo';
+      container.append(inner);
+      document.body.append(container);
+
+      try {
+        clickLink(inner);
+
+        expect(visit().defaultPrevented).toBe(true);
+      } finally {
+        container.remove();
+      }
+    });
+
     it('asks again for the next navigation', async () => {
       clickLink(link);
       await Promise.resolve();
+
+      expect(visit().defaultPrevented).toBe(true);
+    });
+  });
+
+  describe('when a form was submitted', () => {
+    it('does not ask for the redirect that follows, nor when it loads a new page', () => {
+      endSubmission({ success: true, fetchResponse: { redirected: true } });
+
+      expect(visit().defaultPrevented).toBe(false);
+      expect(confirm).not.toHaveBeenCalled();
+
+      startVisit();
+
+      expect(unload().defaultPrevented).toBe(false);
+    });
+
+    it('asks for later navigation when the response stayed on the page', () => {
+      endSubmission({ success: true, fetchResponse: { redirected: false } });
+
+      expect(visit().defaultPrevented).toBe(true);
+    });
+
+    it('asks for later navigation when the submission failed', () => {
+      endSubmission({ success: false });
 
       expect(visit().defaultPrevented).toBe(true);
     });
@@ -223,6 +282,22 @@ describe('UnsentChangesGuard', () => {
       restoreTo(2);
 
       expect(confirm).toHaveBeenCalledTimes(2);
+    });
+
+    it('does not ask when the history only moves within the document', () => {
+      restoreTo(3);
+
+      expect(confirm).not.toHaveBeenCalled();
+      expect(cancel).not.toHaveBeenCalled();
+      expect(go).not.toHaveBeenCalled();
+    });
+
+    it('asks again when the move back to the document did not happen', () => {
+      restoreTo(2);
+      restoreTo(0);
+
+      expect(confirm).toHaveBeenCalledTimes(2);
+      expect(go).toHaveBeenLastCalledWith(3);
     });
 
     it('lets the visit go on when the user confirms', () => {

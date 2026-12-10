@@ -149,7 +149,7 @@ export default class extends Controller {
 
     this.unsentChangesGuard = new UnsentChangesGuard(
       () => this.hasUnsentEdits(),
-      () => (this.cache ? this.unsentChangesKeptMessageValue : this.unsentChangesLostMessageValue),
+      () => (this.cache?.isSaving ? this.unsentChangesKeptMessageValue : this.unsentChangesLostMessageValue),
     );
   }
 
@@ -158,8 +158,8 @@ export default class extends Controller {
    * local edits are tracked until the server has acknowledged everything.
    */
   private hasUnsentEdits():boolean {
-    const provider = this.cacheProvider;
-    if (this.refusal || !provider || provider !== this.ownedProvider) return false;
+    const provider = this.ownedProvider;
+    if (this.refusal || !provider) return false;
 
     return this.providersWithUnsentEdits.has(provider) && provider.hasUnsyncedChanges;
   }

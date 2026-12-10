@@ -164,14 +164,16 @@ describe('document cache', () => {
       it('keeps other update listeners running', async () => {
         const evictingCache = await track(new Y.Doc());
         const second = new Y.Doc();
-        await track(second);
+        const secondCache = await track(second);
         const listener = vi.fn();
         second.on('update', listener);
+        expect(secondCache.isSaving).toBe(true);
 
         await evictingCache.evict();
 
         expect(() => second.getText('t').insert(0, 'after eviction')).not.toThrow();
         expect(listener).toHaveBeenCalledTimes(1);
+        expect(secondCache.isSaving).toBe(false);
       });
     });
 
@@ -187,6 +189,7 @@ describe('document cache', () => {
         expect(() => doc.getText('t').insert(0, 'first')).not.toThrow();
         expect(() => doc.getText('t').insert(0, 'second')).not.toThrow();
         expect(listener).toHaveBeenCalledTimes(2);
+        expect(cache.isSaving).toBe(false);
       });
     });
 
@@ -208,6 +211,7 @@ describe('document cache', () => {
 
         expect(listener).toHaveBeenCalledTimes(2);
         expect(await storedUpdateCount(`${dbPrefix}7:${documentName}`)).toBe(storedBefore);
+        expect(cache.isSaving).toBe(false);
       });
     });
   });
