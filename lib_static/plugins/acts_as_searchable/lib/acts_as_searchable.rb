@@ -192,7 +192,7 @@ module Redmine
             CustomValue.select("1")
               .joins(<<~SQL.squish)
                 LEFT JOIN hierarchical_items
-                ON custom_values.custom_field_id IN (#{list_field_ids.presence&.join(', ') || 'NULL'})
+                ON #{sanitize_sql_array(['custom_values.custom_field_id IN (?)', list_field_ids])}
                 AND hierarchical_items.id::VARCHAR = custom_values.value
                 AND #{usable_item_condition(custom_field_ids)}
               SQL
