@@ -132,7 +132,10 @@ export class UnsentChangesGuard {
     return typeof index === 'number' ? index : null;
   }
 
-  /** Turbo exposes the current visit only on its navigator, outside its typings. */
+  /**
+   * A cancelled visit never completes, and Turbo clears the busy and direction markers it set at
+   * the start only on completion. `currentVisit` is missing from Turbo's typings.
+   */
   private static cancelVisit():void {
     (navigator as typeof navigator & { currentVisit?:Visit }).currentVisit?.cancel();
     document.documentElement.removeAttribute('aria-busy');

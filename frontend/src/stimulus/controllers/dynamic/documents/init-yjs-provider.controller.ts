@@ -153,10 +153,6 @@ export default class extends Controller {
     );
   }
 
-  /**
-   * The provider's unsynced count also covers its own sync handshake, which is not an edit, so
-   * local edits are tracked until the server has acknowledged everything.
-   */
   private hasUnsentEdits():boolean {
     const provider = this.ownedProvider;
     if (this.refusal || !provider) return false;
@@ -164,6 +160,10 @@ export default class extends Controller {
     return this.providersWithUnsentEdits.has(provider) && provider.hasUnsyncedChanges;
   }
 
+  /**
+   * The provider sets its unsynced count to 1 at every sync handshake, also when nothing was
+   * edited, so the count alone does not tell whether the user has unsent edits.
+   */
   private trackUnsentEdits(provider:HocuspocusProvider, doc:Y.Doc):void {
     doc.on('update', (_update:Uint8Array, origin:unknown) => {
       if (origin !== provider) this.providersWithUnsentEdits.add(provider);
