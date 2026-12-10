@@ -216,7 +216,7 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
     end
 
     context "when the user leaves the document with unsent edits" do
-      let(:warning) { /have not reached the server yet\. If you leave now, they will be sent the next time/ }
+      let(:warning) { /Your offline changes to this document are stored in this browser\. They'll be saved next time/ }
 
       before { login_as(user) }
 
