@@ -38,8 +38,10 @@ RSpec.describe "SquashTM server administration", :js do
   it "lists SquashTM under the integrations in the administration" do
     visit admin_index_path
 
-    click_link "Integrations", match: :first
-    click_link "SquashTM"
+    within "#main-menu" do
+      click_link "Integrations"
+      click_link "SquashTM"
+    end
 
     expect(page).to have_current_path("/squashtm_integration/admin/server")
     expect(page).to have_no_test_selector("squashtm--test-server-connection")

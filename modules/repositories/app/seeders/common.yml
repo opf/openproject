@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 #-- copyright
 # OpenProject is an open source project management software.
 # Copyright (C) the OpenProject GmbH
@@ -22,39 +20,29 @@
 # GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program. If not, see <https://www.gnu.org/licenses/>.
+# along with this program; if not, write to the Free Software
+# Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "spec_helper"
-
-RSpec.describe Repositories::Admin::GitlabIntegrationController do
-  render_views
-
-  before { login_as user }
-
-  describe "GET #show" do
-    context "as an admin" do
-      let(:user) { create(:admin) }
-
-      it "points to the repositories administration" do
-        get :show
-
-        expect(response).to be_successful
-        expect(response.body).to include(I18n.t("repositories.admin.gitlab_integration.moved_notice"))
-        expect(response.body).to include(admin_settings_repository_providers_path)
-      end
-    end
-
-    context "when not an admin" do
-      let(:user) { create(:user) }
-
-      it "is forbidden" do
-        get :show
-
-        expect(response).to have_http_status(:forbidden)
-      end
-    end
-  end
-end
+modules_permissions:
+  repositories:
+    - role: :default_role_work_package_editor
+      add:
+        - :show_repository_content
+    - role: :default_role_work_package_commenter
+      add:
+        - :show_repository_content
+    - role: :default_role_work_package_viewer
+      add:
+        - :show_repository_content
+    - role: :default_role_member
+      add:
+        - :show_repository_content
+    - role: :default_role_reader
+      add:
+        - :show_repository_content
+    - role: :default_role_non_member
+      add:
+        - :show_repository_content

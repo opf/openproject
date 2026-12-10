@@ -27,16 +27,19 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module Repositories
-  module Admin
-    class GitlabIntegrationController < ApplicationController
-      layout "admin"
+require Rails.root.join("db/migrate/migration_utils/module_renamer")
 
-      before_action :require_admin
+# CopyGithubPermission and AddRepositoriesModuleFromGithub already granted the repositories equivalents.
+class RemoveGithubModule < ActiveRecord::Migration[8.1]
+  def up
+    RolePermission.delete_by(permission: "show_github_content")
+    ::Migration::MigrationUtils::ModuleRenamer.remove_from_enabled("github")
+    ::Migration::MigrationUtils::ModuleRenamer.remove_from_default("github")
+  end
 
-      menu_item :admin_gitlab_integration
-
-      def show; end
-    end
+  def down
+    # not reversing migration, since we can't know whether the repositories permission and module were granted
+    # through GitHub or for another reason (e.g. via GitLab). Restoring them only matters for the removed
+    # github_integration code anyway, so blocking rollbacks would be too restrictive.
   end
 end
