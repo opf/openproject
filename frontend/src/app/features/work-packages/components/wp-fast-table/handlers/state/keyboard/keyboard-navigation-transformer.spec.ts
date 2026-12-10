@@ -798,6 +798,25 @@ describe('KeyboardNavigationTransformer', () => {
     }
   });
 
+  it('keeps a row focused by PageDown clear of the sticky header', async () => {
+    const table = await mount({ workPackages: ['1', '2', '3', '4', '5', '6'].map((id) => ({ id })) });
+    const header = table.headerRow();
+    const rowHeight = vi.spyOn(HTMLTableRowElement.prototype, 'getBoundingClientRect').mockImplementation(function (this:HTMLTableRowElement) {
+      return { height: this === header ? 30 : 20 } as DOMRect;
+    });
+    Object.defineProperty(table.table.scrollContainer, 'clientHeight', { configurable: true, value: 90 });
+    try {
+      table.row('1').focus();
+
+      pressActive('PageDown');
+
+      expect(table.row('3')).toHaveFocus();
+      expect(table.row('3').style.scrollMarginTop).toBe('30px');
+    } finally {
+      rowHeight.mockRestore();
+    }
+  });
+
   it('PageDown with every group collapsed moves one group header', async () => {
     const table = await mount(grouped);
     const collapsedGroups = table.injector.get(WorkPackageViewCollapsedGroupsService);
