@@ -161,6 +161,7 @@ en:
         and will be emailed to the requester and the recipients. Are you sure you want to do this?
       confirmation_title: Email this comment to the recipients?
       delivered_label: Sent to the recipients by email
+      description: Visible here and emailed to the requester and recipients.
       label: Reply to recipients
   label_email_without_subject: "(no subject)"
   label_email_without_text: "(no text)"

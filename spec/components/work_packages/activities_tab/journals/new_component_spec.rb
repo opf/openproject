@@ -43,6 +43,7 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
     instance_double(WorkPackages::CommentChannel,
                     key: "letter",
                     label: "Send by letter",
+                    description: "Visible here and posted to the requester.",
                     icon: :mail,
                     confirmation_title: "Send this comment by letter?",
                     confirmation_description: "Everyone gets a letter.",
@@ -59,6 +60,16 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
 
     expect(page).to have_test_selector("op-work-package-journal-comment-audience-button", text: "Regular comment")
     expect(page).to have_no_css("[data-test-selector='op-work-package-journal-comment-audience-button'][aria-label]")
+  end
+
+  it "explains each audience in the menu" do
+    rendered_component
+
+    expect(page).to have_css(".ActionListItem-description", text: "Visible to everyone who can see this work package.",
+                                                            visible: :all)
+    expect(page).to have_css(".ActionListItem-description", text: "Visible only to roles that can see internal comments.",
+                                                            visible: :all)
+    expect(page).to have_css(".ActionListItem-description", text: "Visible here and posted to the requester.", visible: :all)
   end
 
   it "marks the icons the menu button shows" do

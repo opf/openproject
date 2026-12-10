@@ -34,6 +34,8 @@ module ITSM
 
       def label = I18n.t("itsm.reply_channel.label")
 
+      def description = I18n.t("itsm.reply_channel.description")
+
       def delivered_label = I18n.t("itsm.reply_channel.delivered_label")
 
       def icon = :"op-mail-sent"

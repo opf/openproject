@@ -36,6 +36,8 @@ module WorkPackages
 
     def label = raise(SubclassResponsibilityError)
 
+    def description = raise(SubclassResponsibilityError)
+
     def delivered_label = raise(SubclassResponsibilityError)
 
     def icon = raise(SubclassResponsibilityError)

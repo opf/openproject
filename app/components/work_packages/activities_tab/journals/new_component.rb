@@ -36,7 +36,7 @@ module WorkPackages
         include OpTurbo::Streamable
         include WorkPackages::ActivitiesTab::StimulusControllers
 
-        Audience = Data.define(:key, :label, :icon, :highlight_class, :internal, :confirmation)
+        Audience = Data.define(:key, :label, :description, :icon, :highlight_class, :internal, :confirmation)
         Confirmation = Data.define(:title, :description, :button_text)
 
         def initialize(work_package:, filter:, last_server_timestamp:, journal: nil, form_hidden_initially: true)
@@ -90,6 +90,7 @@ module WorkPackages
           Audience.new(
             key: WorkPackages::CommentChannels::REGULAR_AUDIENCE,
             label: t("activities.work_packages.activity_tab.regular_comment"),
+            description: t("activities.work_packages.activity_tab.regular_comment_description"),
             icon: :comment,
             highlight_class: nil,
             internal: false,
@@ -105,6 +106,7 @@ module WorkPackages
           Audience.new(
             key: WorkPackages::CommentChannels::INTERNAL_AUDIENCE,
             label: t("activities.work_packages.activity_tab.internal_comment"),
+            description: t("activities.work_packages.activity_tab.internal_comment_description"),
             icon: :lock,
             highlight_class: "work-packages-activities-tab-journals-new-component--journal-notes-body__internal-comment",
             internal: true,
@@ -117,6 +119,7 @@ module WorkPackages
             Audience.new(
               key: channel.key,
               label: channel.label,
+              description: channel.description,
               icon: channel.icon,
               highlight_class: "work-packages-activities-tab-journals-new-component--journal-notes-body__delivered-comment",
               internal: false,

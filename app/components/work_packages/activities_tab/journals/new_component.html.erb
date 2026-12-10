@@ -93,6 +93,7 @@
                           content_arguments: { data: comment_audience_item_data(audience) }
                         ) do |item|
                           item.with_leading_visual_icon(icon: audience.icon, data: comment_audience_icon_data("audienceIcon"))
+                          item.with_description { audience.description }
                         end
                       end
                     end
