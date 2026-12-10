@@ -60,7 +60,9 @@ RSpec.describe WorkPackages::SplitViewComponent, type: :component do
   it "renders as a section labeled as the work package details" do
     subject
 
-    expect(page).to have_css("section.op-work-package-split-view[aria-label='Work package details']")
+    expect(page).to have_element(:section,
+                                 class: "op-work-package-split-view",
+                                 "aria-label": I18n.t("work_packages.split_view.work_package_details"))
   end
 
   context "with a custom aria label" do
@@ -69,7 +71,7 @@ RSpec.describe WorkPackages::SplitViewComponent, type: :component do
     it "uses the given label" do
       subject
 
-      expect(page).to have_css("section.op-work-package-split-view[aria-label='Notification details']")
+      expect(page).to have_element(:section, class: "op-work-package-split-view", "aria-label": "Notification details")
     end
   end
 end

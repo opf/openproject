@@ -30,11 +30,13 @@
 class WorkPackages::SplitCreateComponent < ApplicationComponent
   include OpTurbo::Streamable
 
-  def initialize(project_identifier:, type: nil, parent_id: nil)
+  def initialize(project_identifier:, type: nil, parent_id: nil,
+                 aria_label: I18n.t("work_packages.split_view.new_work_package"))
     super
 
     @project_identifier = project_identifier
     @type = type
     @parent_id = parent_id
+    @aria_label = aria_label
   end
 end

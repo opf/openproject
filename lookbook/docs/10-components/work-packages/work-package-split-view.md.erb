@@ -28,7 +28,7 @@ The helper methods `render_work_package_split_view?`, `split_view_instance`, `re
 Include `WorkPackages::WithSplitView` and add the `split_view` and `split_create` actions. Both actions render their respective shared partial when handling a Turbo Frame request, and fall back to the main page otherwise:
 
 ```ruby
-class FooController < ApplicationController
+class FooController <%== "<" %> ApplicationController
   include WorkPackages::WithSplitView
 
   def split_view
@@ -104,6 +104,20 @@ The `work_package_split_view: true` and `work_package_split_create: true` defaul
 When a user clicks on a work package row, the frontend navigates to the `details/:work_package_id` URL. Because the split view link targets a Turbo Frame, only the panel is loaded. The `split_view_base_route` is used by the component to construct navigation links (e.g. next/previous work package, closing the panel) that keep the correct base URL.
 
 The split create panel works the same way: navigating to `details/new` opens a work package creation form in the right panel, submitting it navigates back to the base route.
+
+## Accessibility
+
+Both panels render as a `<section>` with an `aria-label`, which exposes them to assistive technology as a named `region` landmark. Screen reader users can jump straight to the panel from their landmark list.
+
+Pass `aria_label:` to either component when a page needs a more specific name, for example:
+
+```ruby
+WorkPackages::SplitViewComponent.new(id:, base_route:, aria_label: I18n.t("your_feature.split_view.label"))
+```
+
+Keep the name short and stable. Do not include the work package subject: it changes with every selection and is already shown inside the panel.
+
+Each page should render at most one split panel, so there is only one region with a given name inside `<main>`.
 
 ## Real-world examples
 

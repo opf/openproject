@@ -8869,6 +8869,7 @@ en:
         title: "Workflow missing for work package sharing"
 
     split_view:
+      new_work_package: "New work package"
       work_package_details: "Work package details"
 
     summary:
