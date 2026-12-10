@@ -39,7 +39,7 @@ Jira and OpenProject use different permission models, so there is no one-to-one 
 - **Only involved users are imported.** A Jira user is imported if they appear in an imported issue, for example as creator, reporter, assignee, watcher, author of a comment, attachment or worklog, in the change history, or as an @mention. The migrator does not import your whole Jira user directory, and users who hold a project role but never appear in an imported issue are not imported.
 - **Existing accounts are reused.** A Jira user is matched to an existing OpenProject user by email address. Users are not matched by login, even if Jira and OpenProject use the same usernames. If no account matches, a new local account is created.
 - **New accounts are locked until you approve the import.** On approval, only accounts that are active in Jira are unlocked. Users who are disabled in Jira stay locked, so they keep their name on their work but don't count towards your Enterprise license. Reused accounts keep their data and account status.
-- **Users that Jira cannot return** (for example accounts deleted from Jira) are replaced by OpenProject's **Deleted user** in the imported data.
+- **Users that Jira cannot return** (for example accounts deleted from Jira) are replaced by OpenProject's **Deleted user** in the imported data. Watchers that are not found are dropped.
 - **Passwords are not migrated.** New accounts get a random password and need a password reset or invitation after the import.
 
 For how names, email addresses and usernames are mapped, and how email and username collisions are resolved, see [Users & groups in the field mapping reference](../field-mapping/#users--groups).
@@ -53,7 +53,7 @@ For how names, email addresses and usernames are mapped, and how email and usern
 ### Project memberships and roles
 
 - The import creates one role, **JiraMember**, with a default permission set. If a role with that name already exists, it is reused unchanged.
-- **Every imported user who appears in a project's issues** becomes a member of the imported project with the **JiraMember** role. This does not depend on their Jira project role or on whether they can still see the project in Jira.
+- Every imported user who is creator, reporter, assignee, watcher, or author of a comment, attachment or worklog becomes a member of the imported project with the **JiraMember** role. This does not depend on their Jira project role or on whether they can still see the project in Jira. Users who only appear in the change history or in @mentions are imported but don't become members.
 - Users who hold a Jira project role but never appear in an imported issue don't become members.
 - Jira project roles, permission schemes, the project lead and all other grantees are not migrated.
 - Jira's global permissions (for example *Jira Administrators*) can't be read through Jira's REST API and are not migrated.
@@ -67,7 +67,7 @@ The Jira Migrator does not connect to LDAP, an identity provider or any other di
 Jira can get its users and groups from one or more directories (for example the internal directory, LDAP, Active Directory or Crowd). Jira's REST API returns one combined view of all of them, so the migrator treats directory users and groups like Jira's internal ones.
 
 - If the same username exists in several Jira directories, Jira only uses the account from the directory with the highest priority. The migrator imports that account.
-- A user's Jira group list includes groups the user belongs to through **nested groups**. The user is added to all of these groups in OpenProject, so nested memberships are flattened. OpenProject groups cannot contain other groups.
+- A user's Jira group list includes groups the user belongs to through **nested groups**. The user is added to all of these groups in OpenProject, so nested memberships are flattened. The migrator doesn't create a group hierarchy in OpenProject, since Jira's REST API doesn't say which groups are nested inside which. You can set up subgroups manually after the import.
 - Sync your Jira user directories before migrating so that the migrator reads current names and email addresses. See the [Pre-Migration checklist](../pre-migration-checklist/).
 
 ### Users and groups from a directory in OpenProject
