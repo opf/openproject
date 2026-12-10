@@ -39,6 +39,14 @@ module ArchivedProjectsHelper
     safe_join(urls, ", ")
   end
 
+  def archived_projects_list_path(project_ids)
+    filters = [
+      { active: { operator: "=", values: ["f"] } },
+      { id: { operator: "=", values: project_ids.map(&:to_s) } }
+    ]
+    projects_path(filters: filters.to_json)
+  end
+
   private
 
   def archived_project_filters_for(project)
