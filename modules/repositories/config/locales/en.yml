@@ -150,6 +150,8 @@ en:
       copy_create_branch_command: Copy command to create a branch with empty commit
       create_branch_with_empty_commit: Create branch with empty commit
       title: Git quick snippets
+    deploy_targets:
+      deployed_comment: "[%{repository}#%{merge_request}](%{merge_request_url}) deployed to [%{deploy_target}](%{deploy_target_url})"
     github:
       legacy_pull_request_macro: This comment referred to a GitHub pull request whose details are no longer available.
       pull_request_comment:
