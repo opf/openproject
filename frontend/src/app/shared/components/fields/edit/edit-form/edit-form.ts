@@ -101,6 +101,12 @@ export abstract class EditForm<T extends HalResource = HalResource> {
 
   protected abstract focusOnFirstError():void;
 
+  protected prepareSave():(change:ResourceChangeset<T>) => Promise<ResourceChangesetCommit<T>> {
+    const editing = this.halEditing;
+
+    return (change) => editing.save<T, ResourceChangeset<T>>(change);
+  }
+
   /** Runs after a user submit has saved or closed its fields. */
   public onSubmitComplete():void {
     // Forms override this hook.
@@ -204,7 +210,7 @@ export abstract class EditForm<T extends HalResource = HalResource> {
     }
 
     // Retain request dependencies before any field or submission await.
-    const editing = this.halEditing;
+    const save = this.prepareSave();
     const notification = this.halNotification;
     const application = this.injector.get(ApplicationRef);
 
@@ -216,7 +222,7 @@ export abstract class EditForm<T extends HalResource = HalResource> {
     await Promise.all(Object.values(this.activeFields).map((handler:EditFieldHandler) => handler.onSubmit()));
 
     return new Promise<T>((resolve, reject) => {
-      editing.save<T, ResourceChangeset<T>>(change)
+      save(change)
         .then((result) => {
           if (!this.activationCancelled) this.closeEditFields(openFields);
           resolve(result.resource);

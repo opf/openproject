@@ -40,6 +40,11 @@ export function createOpQueryClient():QueryClient {
         structuralSharing: false,
         networkMode: 'always',
       },
+      mutations: {
+        gcTime: 30_000,
+        retry: false,
+        networkMode: 'always',
+      },
     },
   });
 }

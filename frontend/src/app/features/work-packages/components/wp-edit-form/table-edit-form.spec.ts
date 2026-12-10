@@ -25,6 +25,9 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { isPartialResource } from 'core-app/features/hal/helpers/excluded-properties';
+import { QueryClient } from '@tanstack/angular-query';
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { page } from 'vitest/browser';
 import { HttpErrorResponse } from '@angular/common/http';
 import { HalError } from 'core-app/features/hal/services/hal-error';
@@ -1014,5 +1017,147 @@ describe('TableEditForm focus return', () => {
     harness.table.editing.forms['1'].closeEditFields();
 
     expect(document.body).toHaveFocus();
+  });
+});
+
+describe('TableEditForm and the row source', () => {
+  let harness:TableHarness;
+
+  const mount = async (options:Partial<TableHarnessOptions> = {}) => {
+    harness = buildTable({ workPackages: [{ id: '1' }, { id: '2' }], editing: {}, productionMarkup: true, ...options });
+    await harness.render();
+  };
+  const rowSource = () => harness.injector.get(WorkPackageRowSource);
+  const openEditor = async () => {
+    const display = harness.row('1').querySelector<HTMLElement>(':scope > .wp-table--cell-td.subject .inline-edit--display-field')!;
+    fireEvent.mouseDown(display, { button: 0 });
+    fireEvent.click(display);
+    await waitFor(() => expect(within(harness.row('1')).getByRole('textbox')).toHaveFocus());
+    return harness.table.editing.forms['1'].activeFields.subject;
+  };
+
+  afterEach(async () => {
+    await harness.destroy();
+    vi.restoreAllMocks();
+  });
+
+  it('edits the row the row source holds', async () => {
+    await mount();
+    rowSource().put(buildWorkPackage({ id: '1', subject: 'Held' }));
+    await openEditor();
+
+    expect(harness.table.editing.forms['1'].resource).not.toBe(harness.injector.get(States).workPackages.get('1').value);
+
+    expect(harness.table.editing.forms['1'].resource).toBe(rowSource().row('1'));
+  });
+
+  it('follows the row when the row source replaces it', async () => {
+    await mount();
+    await openEditor();
+    const newer = buildWorkPackage({ id: '1', subject: 'Newer' });
+
+    rowSource().put(newer);
+
+    expect(harness.table.editing.forms['1'].resource).toBe(newer);
+  });
+
+  it('leaves the row of another work package alone', async () => {
+    await mount();
+    await openEditor();
+    const edited = harness.table.editing.forms['1'].resource;
+
+    rowSource().put(buildWorkPackage({ id: '2', subject: 'Other' }));
+
+    expect(harness.table.editing.forms['1'].resource).toBe(edited);
+  });
+
+  it('writes the saved work package into the row source itself', async () => {
+    const saved = buildWorkPackage({ id: '1', subject: 'Changed' });
+    await mount({ editing: { save: () => Promise.resolve({ resource: saved, wasNew: false }) } });
+    const handler = await openEditor();
+    const form = harness.table.editing.forms['1'];
+
+    await handler.handleUserSubmit();
+
+    expect(rowSource().row('1')).toBe(saved);
+    expect(form.resource).toBe(saved);
+    expect(within(harness.row('1')).getByRole('rowheader')).toHaveAccessibleName('Changed');
+  });
+
+  it('leaves a saved work package it does not hold to the shared cache', async () => {
+    const created = buildWorkPackage({ id: '99', subject: 'Created' });
+    await mount({ editing: { save: () => Promise.resolve({ resource: created, wasNew: true }) } });
+    const handler = await openEditor();
+
+    await handler.handleUserSubmit();
+
+    expect(rowSource().row('99')).toBeUndefined();
+  });
+
+  it('lets a settled save be collected', async () => {
+    const saved = buildWorkPackage({ id: '1', subject: 'Changed' });
+    await mount({ editing: { save: () => Promise.resolve({ resource: saved, wasNew: false }) } });
+    const queryClient = harness.injector.get(QueryClient);
+    queryClient.setDefaultOptions({ mutations: { gcTime: 0 } });
+    const handler = await openEditor();
+
+    await handler.handleUserSubmit();
+
+    await waitFor(() => expect(queryClient.getMutationCache().getAll()).toHaveLength(0));
+  });
+
+  it('builds the changeset of a slim row on that row and saves only what was changed', async () => {
+    await mount({ providers: [HalResourceEditingService, HalEventsService, HookService] });
+    const states = harness.injector.get(States);
+    const resourceInjector = Injector.create({
+      parent: TestBed.inject(Injector),
+      providers: [
+        { provide: States, useValue: states },
+        { provide: SchemaCacheService, useValue: Object.assign(harness.injector.get(SchemaCacheService), { ensureLoaded: () => Promise.resolve() }) },
+        { provide: ConfigurationService, useValue: {} },
+        { provide: TimezoneService, useValue: {} },
+        WorkPackagesActivityService,
+        { provide: ApiV3Service, useFactory: (injector:Injector) => ({ work_packages: { cache: new WorkPackageCache(injector, states.workPackages) } }), deps: [Injector] },
+      ],
+    });
+    const source = {
+      id: '1',
+      subject: 'Original',
+      lockVersion: 3,
+      _type: 'WorkPackage',
+      _meta: { excluded: ['description'] },
+      _links: { self: { href: '/api/v3/work_packages/1' } },
+    };
+    const slim = new WorkPackageResource(resourceInjector, source, true, (resource:WorkPackageResource) => {
+      resource.subject = source.subject;
+      resource.lockVersion = source.lockVersion;
+      resource._type = 'WorkPackage';
+      Object.assign(resource.$links, { self: Object.assign(() => Promise.resolve(resource), { $link: { href: source._links.self.href } }) });
+    }, 'WorkPackage') as unknown as WorkPackageResource;
+    states.workPackages.get('1').putValue(slim);
+    harness.table.editing.startEditing(slim, harness.row('1').dataset.classIdentifier!);
+    const form = harness.table.editing.forms['1'];
+
+    const change = form.change;
+    change.setValue('subject', 'Changed');
+    vi.spyOn(change, 'getForm').mockResolvedValue(undefined as never);
+    const payload = await change.buildRequestPayload();
+
+    expect(form.resource).toBe(slim);
+    expect(change.pristineResource).toBe(slim);
+    expect(isPartialResource(change.pristineResource)).toBe(true);
+    expect(payload).toEqual({ lockVersion: 3, subject: 'Changed', _links: {} });
+    resourceInjector.destroy();
+  });
+
+  it('passes a failed save on unchanged and keeps the row', async () => {
+    const error = new Error('save rejected');
+    await mount({ editing: { save: () => Promise.reject(error) } });
+    const before = rowSource().row('1');
+    await openEditor();
+
+    await expect(harness.table.editing.forms['1'].submit()).rejects.toBe(error);
+
+    expect(rowSource().row('1')).toBe(before);
   });
 });
