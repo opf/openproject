@@ -47,7 +47,7 @@ For how names, email addresses and usernames are mapped, and how email and usern
 ### Groups
 
 - For every imported user, the migrator takes **all Jira groups the user belongs to**, not only groups that are relevant to the imported projects. Each group is matched to an existing OpenProject group with the same name, or created if none exists.
-- The imported user is added to each of these groups. This includes **existing OpenProject groups** with the same name. Check for such name collisions before migrating. See the [Pre-Migration checklist](../pre-migration-checklist/).
+- The imported user is added to each of these groups. This includes **existing OpenProject groups** with the same name. Check for such name collisions before migrating. See the [Pre-Migration checklist](../pre-migration-checklist/) for more details.
 - Groups don't get project memberships. They don't give anyone access to the imported projects.
 
 ### Project memberships and roles
@@ -88,4 +88,4 @@ The handling of users, groups, roles and permissions is being reworked. See [JIM
 - **Mapping Jira project roles to OpenProject roles**, so that each person gets the OpenProject role mapped from their Jira project role instead of JiraMember, and only if they can see the project in Jira ([JIM-97](https://community.openproject.org/projects/JIM/work_packages/JIM-97)).
 - **Importing only groups that hold a role in an imported project**, giving groups project memberships, and mapping Jira groups to existing OpenProject groups ([JIM-369](https://community.openproject.org/projects/JIM/work_packages/JIM-369)).
 - **A configurable suffix for the logins of users created by the migrator**, to make them easy to identify ([JIM-374](https://community.openproject.org/projects/JIM/work_packages/JIM-374)).
-- **Options for issues with a security level and for restricted comments and worklogs** ([JIM-219](https://community.openproject.org/projects/JIM/work_packages/JIM-219), [JIM-335](https://community.openproject.org/projects/JIM/work_packages/JIM-335), [JIM-354](https://community.openproject.org/projects/JIM/work_packages/JIM-354)). These are currently imported without restriction. See the [Pre-Migration checklist](../pre-migration-checklist/).
+- **Options for issues with a security level and for restricted comments and worklogs** ([JIM-219](https://community.openproject.org/projects/JIM/work_packages/JIM-219), [JIM-335](https://community.openproject.org/projects/JIM/work_packages/JIM-335), [JIM-354](https://community.openproject.org/projects/JIM/work_packages/JIM-354)). These are currently imported without restriction. See the [Pre-Migration checklist](../pre-migration-checklist/) for more details.
