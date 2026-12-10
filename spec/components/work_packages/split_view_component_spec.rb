@@ -34,11 +34,12 @@ RSpec.describe WorkPackages::SplitViewComponent, type: :component do
 
   let(:project)      { create(:project) }
   let(:work_package) { create(:work_package, project:) }
+  let(:component_options) { {} }
 
   subject do
     with_controller_class(NotificationsController) do
       with_request_url("/notifications/details/:work_package_id") do
-        render_inline(described_class.new(id: work_package.id, base_route: notifications_path))
+        render_inline(described_class.new(id: work_package.id, base_route: notifications_path, **component_options))
       end
     end
   end
@@ -54,5 +55,21 @@ RSpec.describe WorkPackages::SplitViewComponent, type: :component do
     expect(page).to have_test_selector("wp-details-tab-component--tabs")
     expect(page).to have_test_selector("wp-details-tab-component--close")
     expect(page).to have_test_selector("wp-details-tab-component--full-screen")
+  end
+
+  it "renders as a section labeled as the work package details" do
+    subject
+
+    expect(page).to have_css("section.op-work-package-split-view[aria-label='Work package details']")
+  end
+
+  context "with a custom aria label" do
+    let(:component_options) { { aria_label: "Notification details" } }
+
+    it "uses the given label" do
+      subject
+
+      expect(page).to have_css("section.op-work-package-split-view[aria-label='Notification details']")
+    end
   end
 end
