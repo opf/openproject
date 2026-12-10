@@ -58,9 +58,11 @@ RSpec.describe Admin::Departments::DetailComponent, type: :component do
                     heading: I18n.t("departments.detail_blankslate.heading"), icon: :people
 
     it "renders the hierarchy breadcrumbs inside the list header" do
-      expect(rendered_component).to have_css(
-        ".Box-header nav[aria-label='Breadcrumb'] li.breadcrumb-item", text: group.name
-      )
+      expect(rendered_component).to have_css(".Box-header") do |header|
+        expect(header).to have_navigation(I18n.t("departments.hierarchy")) do |nav|
+          expect(nav).to have_css("li.breadcrumb-item", text: group.name)
+        end
+      end
     end
 
     it "renders the department title as a visually hidden heading in the header" do
