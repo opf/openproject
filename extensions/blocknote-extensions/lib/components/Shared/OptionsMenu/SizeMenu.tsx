@@ -46,10 +46,7 @@ const SizeButton = styled.button.attrs({ role: 'menuitemradio', tabIndex: -1 })<
   align-items: center;
   gap: var(--spacer-m);
   width: 100%;
-  background: ${({ $active }) =>
-    $active
-      ? 'var(--bn-colors-highlights-gray-background, #f0f0f0)'
-      : 'none'};
+  background: ${({ $active }) => ($active ? 'var(--op-item-hover-bg)' : 'none')};
   border: none;
   border-radius: var(--bn-border-radius-small);
   padding: var(--spacer-s) var(--spacer-m);
@@ -58,7 +55,7 @@ const SizeButton = styled.button.attrs({ role: 'menuitemradio', tabIndex: -1 })<
   color: var(--bn-colors-editor-text, #333);
   text-align: left;
   &:hover,
-  &:focus-visible { background: var(--bn-colors-highlights-gray-background, #f0f0f0); }
+  &:focus-visible { background: var(--op-item-hover-bg); }
   ${menuItemFocusStyles}
 `;
 
