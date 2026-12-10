@@ -2553,6 +2553,7 @@ en:
         title: "AI result"
         try_again: "Try again"
   announcements:
+    caption: "This will also be visible to all users, including those who are not logged in."
     content: "Content"
     is_active: currently displayed
     is_inactive: currently not displayed
