@@ -590,6 +590,12 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
         expect(rendered_component).to have_css("h4", text: "Sprint 1")
         expect(rendered_component).to have_no_text("Resolve conflict")
       end
+
+      it "offers its empty state as a drop zone" do
+        render_inline(described_class.new(sprint:, project:, current_user: user, work_packages: []))
+
+        expect(page).to have_css(".op-border-box-list-empty-state--drop-overlay", visible: :all)
+      end
     end
 
     context "when the sprint is a leftover in the project" do
@@ -615,6 +621,13 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
       it "does not offer to start the sprint" do
         expect(rendered_component).to have_no_text("Start sprint")
+      end
+
+      it "does not offer its empty state as a drop zone", :aggregate_failures do
+        render_inline(described_class.new(sprint:, project:, current_user: user, work_packages: []))
+
+        expect(page).to have_css(".op-border-box-list-empty-state", visible: :all)
+        expect(page).to have_no_css(".op-border-box-list-empty-state--drop-overlay", visible: :all)
       end
 
       it "offers to resolve the conflict in a dialog" do
