@@ -117,7 +117,6 @@ sk:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Pridať
-    button_add_watcher: Pridať pozorovateľa
     button_advanced_filter: Rozšírený filter
     button_back: Späť
     button_back_to_list_view: Späť na zobrazenie zoznamu
@@ -177,6 +176,10 @@ sk:
       remove_from_list: Odstrániť kartu zo zoznamu
     chart:
       axis_criteria: Axis criteria
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: The data to display the graph could not be loaded. The necessary permissions may be lacking.
       modal_title: Work package graph configuration
@@ -304,6 +307,7 @@ sk:
         only_start: Od %{from} v miestnom čase.
         two_values: "%{from} - %{to} vo vašom miestnom čase."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Rozšírené nastavenia
       load_error_message: There was an error loading the form
@@ -344,6 +348,7 @@ sk:
     general_text_no: nie
     general_text_yes: áno
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Pre všetky projekty
       close_search: Zavrieť vyhľadávanie
       current_project: V tomto projekte
@@ -351,8 +356,6 @@ sk:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: všetky projekty
@@ -909,6 +912,29 @@ sk:
       unselected_title: Pracovný balíček
     two_factor_authentication:
       label_two_factor_authentication: Dvojfaktorové overenie (2FA)
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Project actions
+            few: Actions for %{count} selected projects
+            many: Actions for %{count} selected projects
+            other: Actions for %{count} selected projects
+        selection:
+          cleared: Selection cleared.
+          not_selectable: Selection unchanged. This project cannot be selected.
+          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          range_restarted:
+            one: Could not extend the range. %{count} project selected.
+            few: Could not extend the range. %{count} projects selected.
+            many: Could not extend the range. %{count} projects selected.
+            other: Could not extend the range. %{count} projects selected.
+          range_unavailable: Selection unchanged. Expand this list to select that range.
+          selected:
+            one: "%{count} project selected."
+            few: "%{count} projects selected."
+            many: "%{count} projects selected."
+            other: "%{count} projects selected."
     units:
       child_work_packages:
         one: "%{count} child work package"
@@ -941,11 +967,6 @@ sk:
       list: Table
       timeline: Ganttov graf
     watchers:
-      label_add: Pridať pozorovateľov
-      label_discard: Zrušiť výber
-      label_error_loading: Vyskytla sa chyba pri načítavaní pozorovateľov
-      label_loading: načítanie pozorovateľov...
-      label_search_watchers: Hľadať pozorovateľov
       typeahead_placeholder: Vyhľadajte možných pozorovateľov
     wiki_formatting:
       code: Zdrojový kód
@@ -968,6 +989,8 @@ sk:
         addition_label: Added to view within the comparison time period
         column_incompatible: This column does not show changes in Baseline mode.
         modification_label: Modified within the comparison time period
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removed from view within the comparison time period
       bulk_actions:
         delete: Hromadne zmazať

@@ -166,6 +166,9 @@ cs:
   caption_meeting_template_select: Vyberte šablonu pro automatické zkopírování bodů programu schůzky
   caption_template_project_select: Please select the project in which to create this meeting template
   description_attended: zúčastněn
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Nepodařilo se odeslat oznámení.
   error_notification_with_errors: 'Odeslání oznámení se nezdařilo. Následující příjemci nelze upozornit: %{recipients}'
   events:
@@ -607,7 +610,7 @@ cs:
   permission_create_meetings: 'Vytvořit schůzku
 
     '
-  permission_delete_meetings: Odstranit schůzky
+  permission_delete_meetings: Smazat schůzku
   permission_edit_meetings: Upravit schůzku
   permission_manage_agendas: Správa zápisů
   permission_manage_agendas_explanation: Umožňuje vytvářet, upravovat a odebírat položky agendy
@@ -762,6 +765,7 @@ cs:
   text_agenda_backlog_clear_description: 'Jste si jisti, že chcete odstranit všechny položky v backlogu programu? Tato akce není vratná.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} cancelled meetings"
   text_agenda_item_dialog_skipping_cancelled_one: cancelled meeting on %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} closed meetings"
@@ -775,6 +779,7 @@ cs:
   text_agenda_item_no_available_occurrence: Nejsou k dispozici žádné nadcházející výskyty událostí.
   text_agenda_item_no_notes: Nebyly poskytnuty žádné poznámky
   text_agenda_item_not_editable_anymore: Tento bod pořadu jednání již není upravitelný.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Bod programu "%{title}"
   text_agenda_work_package_deleted: Položka agendy pro odstraněný pracovní balíček
   text_backlog_clear_error: Při pokusu o vyčistění backlogu došlo k jedné nebo více chybám.
@@ -812,6 +817,7 @@ cs:
   text_meeting_template_blank_slate: Můžete vytvořit novou šablonu pro jednorázové schůzky
   text_meeting_template_blank_slate_heading: Nejsou k dispozici žádné šablony pro zobrazení
   text_meeting_template_sharing_description: Tuto šablonu lze sdílet s podprojekty nebo jinými projekty v této instanci. Budou zkopírovány pouze body a přílohy pořadu jednání.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Tento e-mail obsahuje ics záznam pro následující setkání:'
   text_onetime_meeting_template_banner: Právě upravujete šablonu schůzky. Tuto šablonu můžete použít k vytvoření jednorázových schůzek s předdefinovaným programem. Změny neovlivní již vytvořené schůzky.
   text_onetime_meeting_template_empty_description: Add agenda items, sections and attachments here. They will be included in every meeting created using this template.

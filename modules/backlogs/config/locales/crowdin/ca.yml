@@ -339,6 +339,9 @@ ca:
               one: Gràfica de barres del temps estimat compromès i completat de l'últim sprint.
               other: Gràfica de barres del temps estimat compromès i completat dels últims %{count} sprints.
           summary_average: 'Velocitat mitjana: %{average}.'
+          summary_story_points:
+            one: "%{value} punt d'història"
+            other: "%{value} punts d'història"
           title: Gràfica de velocitat
           velocity: "%{sprint}:"
           y_axis_title:

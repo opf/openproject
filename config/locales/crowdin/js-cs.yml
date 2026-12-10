@@ -117,7 +117,6 @@ cs:
       toggle_title: Směrný plán
     breadcrumb: Navigační lišta
     button_add: Přidat
-    button_add_watcher: Přidat sledující
     button_advanced_filter: Pokročilý filtr
     button_back: Zpět
     button_back_to_list_view: Zpět na seznam
@@ -177,6 +176,10 @@ cs:
       remove_from_list: Odstranit kartu ze seznamu
     chart:
       axis_criteria: Kritéria osy
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Data k zobrazení grafu nelze načíst. Možná chybí potřebná oprávnění.
       modal_title: Konfigurace grafu pracovních balíčků
@@ -304,6 +307,7 @@ cs:
         only_start: Od %{from} ve vašem místním čase.
         two_values: "%{from} - %{to} ve vašem místním čase."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Pokročilá nastavení
       load_error_message: Při načítání formuláře došlo k chybě
@@ -344,6 +348,7 @@ cs:
     general_text_no: ne
     general_text_yes: ano
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Ve všech projektech
       close_search: Zavřít hledání
       current_project: V tomto projektu
@@ -351,8 +356,6 @@ cs:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} položek je k dispozici"
       recently_viewed: Nedávno zobrazené
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: všechny projekty
@@ -913,6 +916,29 @@ cs:
       unselected_title: Pracovní balíček
     two_factor_authentication:
       label_two_factor_authentication: Dvoufázové ověření
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Project actions
+            few: Actions for %{count} selected projects
+            many: Actions for %{count} selected projects
+            other: Actions for %{count} selected projects
+        selection:
+          cleared: Selection cleared.
+          not_selectable: Selection unchanged. This project cannot be selected.
+          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          range_restarted:
+            one: Could not extend the range. %{count} project selected.
+            few: Could not extend the range. %{count} projects selected.
+            many: Could not extend the range. %{count} projects selected.
+            other: Could not extend the range. %{count} projects selected.
+          range_unavailable: Selection unchanged. Expand this list to select that range.
+          selected:
+            one: "%{count} project selected."
+            few: "%{count} projects selected."
+            many: "%{count} projects selected."
+            other: "%{count} projects selected."
     units:
       child_work_packages:
         one: "%{count} child work package"
@@ -945,11 +971,6 @@ cs:
       list: Tabulka
       timeline: Ganttův diagram
     watchers:
-      label_add: Přidat sledující
-      label_discard: Zrušit výběr
-      label_error_loading: Při načítání pozorovatelů došlo k chybě
-      label_loading: načítám sledující...
-      label_search_watchers: Hledat sledující
       typeahead_placeholder: Hledání možných přihlížejících
     wiki_formatting:
       code: Vložený kód
@@ -972,6 +993,8 @@ cs:
         addition_label: Přidáno k zobrazení ve srovnávacím období
         column_incompatible: Tento sloupec nezobrazuje změny v režimu Baseline.
         modification_label: Upraveno ve srovnávacím období
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: 'Odstraněno ze zobrazení ve srovnávacím období '
       bulk_actions:
         delete: Hromadné odstranění

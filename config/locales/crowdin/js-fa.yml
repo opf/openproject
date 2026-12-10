@@ -117,7 +117,6 @@ fa:
       toggle_title: خط مبنا
     breadcrumb: مسیر راهنما
     button_add: افزودن
-    button_add_watcher: افزودن دنبال‌کننده
     button_advanced_filter: فیلتر پیشرفته
     button_back: بازگشت
     button_back_to_list_view: بازگشت به نمای فهرست
@@ -177,6 +176,10 @@ fa:
       remove_from_list: حذف کارت از فهرست
     chart:
       axis_criteria: معیار محور
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: داده‌های لازم برای نمایش نمودار بارگذاری نشدند. ممکن است مجوزهای لازم وجود نداشته باشند.
       modal_title: پیکربندی نمودار بسته کاری
@@ -304,6 +307,7 @@ fa:
         only_start: از %{from} به وقت محلی شما.
         two_values: "%{from} - %{to} به وقت محلی شما."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: تنظیمات پیشرفته
       load_error_message: هنگام بارگذاری فرم خطایی رخ داد
@@ -344,6 +348,7 @@ fa:
     general_text_no: خیر
     general_text_yes: بله
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: در همه پروژه‌ها
       close_search: بستن جستجو
       current_project: در این پروژه
@@ -351,8 +356,6 @@ fa:
       direct_hit_available: بسته کاری با شناسه دقیق یافت شد. برای بازکردن آن Enter را فشار دهید.
       items_available: "%{count} مورد در دسترس"
       recently_viewed: اخیراً مشاهده‌شده
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: جستجوی بسته‌های کاری بر اساس موضوع، پروژه، نوع، وضعیت یا شناسه
       title:
         all_projects: همه پروژه‌ها
@@ -903,6 +906,23 @@ fa:
       unselected_title: کاربسته
     two_factor_authentication:
       label_two_factor_authentication: احراز هویت دومرحله‌ای
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Project actions
+            other: Actions for %{count} selected projects
+        selection:
+          cleared: Selection cleared.
+          not_selectable: Selection unchanged. This project cannot be selected.
+          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          range_restarted:
+            one: Could not extend the range. %{count} project selected.
+            other: Could not extend the range. %{count} projects selected.
+          range_unavailable: Selection unchanged. Expand this list to select that range.
+          selected:
+            one: "%{count} project selected."
+            other: "%{count} projects selected."
     units:
       child_work_packages:
         one: "%{count} بسته کاری فرزند"
@@ -929,11 +949,6 @@ fa:
       list: جدول
       timeline: گانت
     watchers:
-      label_add: افزودن دنبال‌کنندگان
-      label_discard: لغو انتخاب
-      label_error_loading: هنگام بارگذاری دنبال‌کنندگان خطایی رخ داد
-      label_loading: در حال بارگذاری دنبال‌کنندگان...
-      label_search_watchers: جستجوی دنبال‌کنندگان
       typeahead_placeholder: جستجوی دنبال‌کنندگان ممکن
     wiki_formatting:
       code: کد درون‌خطی
@@ -956,6 +971,8 @@ fa:
         addition_label: در بازه زمانی مقایسه به نما اضافه شده
         column_incompatible: این ستون تغییرات را در حالت خط مبنا نشان نمی‌دهد.
         modification_label: تغییرکرده در بازه زمانی مقایسه
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: در بازه زمانی مقایسه از نما حذف شده
       bulk_actions:
         delete: حذف گروهی

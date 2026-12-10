@@ -117,7 +117,6 @@ fr:
       toggle_title: Référence
     breadcrumb: Fil d'Ariane
     button_add: Ajouter
-    button_add_watcher: Ajouter observateur
     button_advanced_filter: Filtre avancé
     button_back: Retour
     button_back_to_list_view: Retour à la liste
@@ -177,6 +176,10 @@ fr:
       remove_from_list: Supprimer la carte de la liste
     chart:
       axis_criteria: Critères de l'axe
+      description:
+        caption: "%{label} : données"
+        date: Date
+        week: Semaine du
       errors:
         could_not_load: Les données pour afficher le graphique n'ont pas pu être chargées. Les permissions nécessaires peuvent être manquantes.
       modal_title: Configuration du graphique des lots de travaux
@@ -304,6 +307,7 @@ fr:
         only_start: À partir de %{from} dans votre heure locale.
         two_values: "%{from} - %{to} dans votre heure locale."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Paramètres avancés
       load_error_message: Une erreur s'est produite lors du chargement du formulaire
@@ -344,6 +348,7 @@ fr:
     general_text_no: non
     general_text_yes: oui
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Dans tous les projets
       close_search: Fermer la recherche
       current_project: Dans ce projet
@@ -351,8 +356,6 @@ fr:
       direct_hit_available: Lot de travaux avec ID exact trouvé. Appuyez sur Entrée pour l'ouvrir.
       items_available: "%{count} éléments disponibles"
       recently_viewed: Consultés récemment
-      search_by_meaning: Rechercher par signification
-      search_mode: Mode de recherche
       search_placeholder_expanded: Rechercher des lots de travaux par objet, projet, type, statut ou ID
       title:
         all_projects: tous les projets
@@ -903,6 +906,23 @@ fr:
       unselected_title: Lot de travaux
     two_factor_authentication:
       label_two_factor_authentication: Authentification à deux facteurs
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Actions du projet
+            other: Actions pour les %{count} projets sélectionnés
+        selection:
+          cleared: Sélection effacée.
+          not_selectable: Sélection inchangée. Ce projet ne peut pas être sélectionné.
+          range_blocked: Sélection inchangée. Cette plage contient un projet qui ne peut pas être sélectionné.
+          range_restarted:
+            one: Impossible d'étendre la plage. %{count} projet sélectionné.
+            other: Impossible d'étendre la plage. %{count} projets sélectionnés.
+          range_unavailable: Sélection inchangée. Dépliez cette liste pour sélectionner cette plage.
+          selected:
+            one: "%{count} projet sélectionné."
+            other: "%{count} projets sélectionnés."
     units:
       child_work_packages:
         one: "%{count} lot de travaux enfant"
@@ -929,11 +949,6 @@ fr:
       list: Tableau
       timeline: Gantt
     watchers:
-      label_add: Ajouter des observateurs
-      label_discard: Annuler la sélection
-      label_error_loading: Une erreur s'est produite lors du chargement des observateurs
-      label_loading: chargement des observateurs...
-      label_search_watchers: Rechercher des observateurs
       typeahead_placeholder: Rechercher les observateurs potentiels
     wiki_formatting:
       code: Code en ligne
@@ -956,6 +971,8 @@ fr:
         addition_label: Ajouté à la vue dans la période de temps de comparaison
         column_incompatible: Cette colonne n'affiche pas les changements en mode Référence.
         modification_label: Modifié dans la période de temps de comparaison
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Retiré de la vue pendant la période de temps de comparaison
       bulk_actions:
         delete: Supprimer en bloc

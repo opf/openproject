@@ -148,6 +148,9 @@ pt-PT:
   caption_meeting_template_select: Selecione um modelo para copiar automaticamente os seus pontos da agenda
   caption_template_project_select: Selecione o projeto em que quer criar este modelo de reunião
   description_attended: participantes
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Falha no envio da notificação.
   error_notification_with_errors: 'Falha ao enviar a notificação. Os seguintes destinatários não podem ser notificados: %{recipients}'
   events:
@@ -724,6 +727,7 @@ pt-PT:
   text_agenda_backlog_clear_description: 'Tem a certeza de que quer remover todos os elementos que estão no backlog da ordem de trabalhos? Esta ação não é reversível.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} reuniões canceladas"
   text_agenda_item_dialog_skipping_cancelled_one: reunião cancelada em %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} reuniões fechadas"
@@ -737,6 +741,7 @@ pt-PT:
   text_agenda_item_no_available_occurrence: Não estão disponíveis ocorrências futuras.
   text_agenda_item_no_notes: Nenhuma nota fornecida.
   text_agenda_item_not_editable_anymore: Este ponto da ordem de trabalhos já não é editável.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Ponto da ordem de trabalhos "%{title}"
   text_agenda_work_package_deleted: Ponto da ordem de trabalhos para pacote de trabalho eliminado
   text_backlog_clear_error: Ocorreram um ou mais erros quando se tentava limpar o backlog.
@@ -774,6 +779,7 @@ pt-PT:
   text_meeting_template_blank_slate: Pode criar um novo modelo para reuniões únicas
   text_meeting_template_blank_slate_heading: Não há modelos para apresentar
   text_meeting_template_sharing_description: Este modelo pode ser partilhado com sub-projetos ou outros projetos nesta instância. Só os elementos da agenda e os anexos serão copiados.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Este e-mail contém uma entrada de ics para a reunião abaixo:'
   text_onetime_meeting_template_banner: Está a editar um modelo de reunião. Pode utilizar este modelo para criar reuniões únicas com uma agenda predefinida. As alterações não afetarão as reuniões já criadas.
   text_onetime_meeting_template_empty_description: Adicione elementos da agenda, secções e anexos aqui. Serão incluídos em todas as reuniões criadas com este modelo.

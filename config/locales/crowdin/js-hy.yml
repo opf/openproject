@@ -117,7 +117,6 @@ hy:
       toggle_title: Ելակետ
     breadcrumb: Նավիգացիոն շղթա
     button_add: Ավելացնել
-    button_add_watcher: Ավելացնել հետևող
     button_advanced_filter: Ընդլայնված զտիչ
     button_back: Հետ
     button_back_to_list_view: Վերադառնալ ցուցակի տեսքին
@@ -177,6 +176,10 @@ hy:
       remove_from_list: Հեռացնել քարտը ցանկից
     chart:
       axis_criteria: Առանցքի չափանիշներ
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Գծապատկերը ցուցադրելու համար անհրաժեշտ տվյալները չհաջողվեց բեռնել։ Հնարավոր է՝ բացակայում են անհրաժեշտ թույլտվությունները։
       modal_title: Աշխատանքային փաթեթների գծապատկերի կազմաձևում
@@ -304,6 +307,7 @@ hy:
         only_start: "%{from}-ից Ձեր տեղական ժամանակով։"
         two_values: "%{from} - %{to} Ձեր տեղական ժամանակով։"
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Ընդլայնված կարգավորումներ
       load_error_message: Ձևը բեռնելիս սխալ առաջացավ
@@ -344,6 +348,7 @@ hy:
     general_text_no: ոչ
     general_text_yes: այո
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Բոլոր նախագծերում
       close_search: Փակել որոնումը
       current_project: Այս նախագծում
@@ -351,8 +356,6 @@ hy:
       direct_hit_available: Գտնվել է ճշգրիտ ID-ով աշխատանքային փաթեթ։ Այն բացելու համար սեղմեք Enter։
       items_available: Հասանելի է %{count} տարր
       recently_viewed: Վերջերս դիտված
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Որոնեք աշխատանքային փաթեթներ ըստ վերնագրի, նախագծի, տեսակի, կարգավիճակի կամ ID-ի
       title:
         all_projects: բոլոր նախագծերում
@@ -903,6 +906,23 @@ hy:
       unselected_title: Աշխատանքային փաթեթ
     two_factor_authentication:
       label_two_factor_authentication: Երկգործոն նույնականացում
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Project actions
+            other: Actions for %{count} selected projects
+        selection:
+          cleared: Selection cleared.
+          not_selectable: Selection unchanged. This project cannot be selected.
+          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          range_restarted:
+            one: Could not extend the range. %{count} project selected.
+            other: Could not extend the range. %{count} projects selected.
+          range_unavailable: Selection unchanged. Expand this list to select that range.
+          selected:
+            one: "%{count} project selected."
+            other: "%{count} projects selected."
     units:
       child_work_packages:
         one: "%{count} child work package"
@@ -929,11 +949,6 @@ hy:
       list: Աղյուսակ
       timeline: Գանտ
     watchers:
-      label_add: Ավելացնել հետևողներ
-      label_discard: Հրաժարվել ընտրությունից
-      label_error_loading: Հետևողներին բեռնելիս սխալ առաջացավ
-      label_loading: հետևողները բեռնվում են...
-      label_search_watchers: Որոնել հետևողներ
       typeahead_placeholder: Որոնել հնարավոր հետևողներ
     wiki_formatting:
       code: Ներտողային կոդ
@@ -956,6 +971,8 @@ hy:
         addition_label: Ավելացվել է տեսքին համեմատության ժամանակահատվածում
         column_incompatible: Այս սյունակը Ելակետի ռեժիմում փոփոխությունները չի ցուցադրում։
         modification_label: Փոփոխվել է համեմատության ժամանակահատվածում
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Հեռացվել է տեսքից համեմատության ժամանակահատվածում
       bulk_actions:
         delete: Զանգվածային ջնջում

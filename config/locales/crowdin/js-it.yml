@@ -117,7 +117,6 @@ it:
       toggle_title: Base di riferimento
     breadcrumb: Percorso di navigazione
     button_add: Aggiungi
-    button_add_watcher: Aggiungi osservatore
     button_advanced_filter: Filtro avanzato
     button_back: Indietro
     button_back_to_list_view: Torna alla visualizzazione in lista
@@ -177,6 +176,10 @@ it:
       remove_from_list: Rimuovi la carta dall'elenco
     chart:
       axis_criteria: Criteri dell'asse
+      description:
+        caption: "%{label}: dati"
+        date: Data
+        week: Settimana del
       errors:
         could_not_load: I dati per visualizzare il grafico non possono essere caricati. Potrebbero mancare i permessi necessari.
       modal_title: Configurazione grafico macro-attività
@@ -304,6 +307,7 @@ it:
         only_start: Dalle %{from} sul tuo fuso orario.
         two_values: "%{from} - %{to} sul tuo fuso orario."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Impostazioni avanzate
       load_error_message: Si è verificato un errore caricando il modulo
@@ -344,6 +348,7 @@ it:
     general_text_no: 'no'
     general_text_yes: si
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: In tutti progetti
       close_search: Chiudi ricerca
       current_project: In questo progetto
@@ -351,8 +356,6 @@ it:
       direct_hit_available: Macro-attività con ID esatto trovata. Premi Invio per aprirla.
       items_available: "%{count} elementi disponibili"
       recently_viewed: Visualizzati di recente
-      search_by_meaning: Cerca per significato
-      search_mode: Modalità di ricerca
       search_placeholder_expanded: Cerca macro-attività per oggetto, progetto, tipo, stato o ID
       title:
         all_projects: tutti i progetti
@@ -903,6 +906,23 @@ it:
       unselected_title: Macro-attività
     two_factor_authentication:
       label_two_factor_authentication: Autenticazione a due fattori
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Azioni del progetto
+            other: Azioni per i %{count} progetti selezionati
+        selection:
+          cleared: Selezione rimossa.
+          not_selectable: Selezione invariata. Non puoi selezionare questo progetto.
+          range_blocked: Selezione invariata. L'intervallo contiene un progetto che non puoi selezionare.
+          range_restarted:
+            one: Impossibile estendere l'intervallo. %{count} progetto selezionato.
+            other: Impossibile estendere l'intervallo. %{count} progetti selezionati.
+          range_unavailable: Selezione invariata. Espandi questo elenco per selezionare l'intervallo.
+          selected:
+            one: "%{count} progetto selezionato."
+            other: "%{count} progetti selezionati."
     units:
       child_work_packages:
         one: "%{count} macro-attività figlia"
@@ -929,11 +949,6 @@ it:
       list: Tabella
       timeline: Gantt
     watchers:
-      label_add: Aggiungere osservatori
-      label_discard: Annulla la selezione
-      label_error_loading: Si è verificato un errore nel caricamento degli osservatori
-      label_loading: caricamento osservatori in corso...
-      label_search_watchers: Ricerca osservatori
       typeahead_placeholder: Ricerca possibili osservatori
     wiki_formatting:
       code: Codice inline
@@ -956,6 +971,8 @@ it:
         addition_label: Aggiunto alla visualizzazione entro il periodo di confronto
         column_incompatible: Questa colonna non mostra le modifiche nella modalità Base di riferimento.
         modification_label: Modificato entro il periodo di confronto
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Rimosso dalla visualizzazione entro il periodo di confronto
       bulk_actions:
         delete: Eliminazione di massa

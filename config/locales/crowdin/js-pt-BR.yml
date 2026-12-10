@@ -117,7 +117,6 @@ pt-BR:
       toggle_title: Linha base
     breadcrumb: Trilha de navegação
     button_add: Adicionar
-    button_add_watcher: Adicionar observador
     button_advanced_filter: Filtro avançado
     button_back: Voltar
     button_back_to_list_view: Voltar à lista
@@ -177,6 +176,10 @@ pt-BR:
       remove_from_list: Remover cartão da lista
     chart:
       axis_criteria: Critérios do eixo
+      description:
+        caption: "%{label}: dados"
+        date: Data
+        week: Semana de
       errors:
         could_not_load: Os dados para exibir o gráfico não puderam ser carregados. As permissões necessárias podem estar faltando.
       modal_title: Configuração do gráfico do pacote de trabalho
@@ -304,6 +307,7 @@ pt-BR:
         only_start: Desde %{from} no seu horário local.
         two_values: "%{from} - %{to} no seu horário local."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Configurações avançadas
       load_error_message: Ocorreu um erro ao carregar o formulário
@@ -344,6 +348,7 @@ pt-BR:
     general_text_no: não
     general_text_yes: sim
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Em todos os projetos
       close_search: Fechar pesquisa
       current_project: Neste projeto
@@ -351,8 +356,6 @@ pt-BR:
       direct_hit_available: Pacote de trabalho com ID exato encontrado. Pressione Enter para abri-lo.
       items_available: "%{count} itens disponíveis"
       recently_viewed: Visualizado recentemente
-      search_by_meaning: Pesquisar por significado
-      search_mode: Modo de pesquisa
       search_placeholder_expanded: Pesquisar pacotes de trabalho por assunto, projeto, tipo, status ou ID
       title:
         all_projects: todos os projetos
@@ -903,6 +906,23 @@ pt-BR:
       unselected_title: Pacote de trabalho
     two_factor_authentication:
       label_two_factor_authentication: Autenticação de dois fatores
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Ações do projeto
+            other: Ações para %{count} projetos selecionados
+        selection:
+          cleared: Seleção desmarcada.
+          not_selectable: Seleção inalterada. Este projeto não pode ser selecionado.
+          range_blocked: Seleção inalterada. Esse intervalo contém um projeto que não pode ser selecionado.
+          range_restarted:
+            one: Não foi possível estender o intervalo. %{count} projeto selecionado.
+            other: Não foi possível estender o intervalo. %{count} projetos selecionados.
+          range_unavailable: Seleção inalterada. Expanda esta lista para selecionar esse intervalo.
+          selected:
+            one: "%{count} projeto selecionado."
+            other: "%{count} projetos selecionados."
     units:
       child_work_packages:
         one: "%{count} pacote de trabalho filho"
@@ -929,11 +949,6 @@ pt-BR:
       list: Tabela
       timeline: Gantt
     watchers:
-      label_add: Adicionar observadores
-      label_discard: Descartar seleção
-      label_error_loading: Ocorreu um erro ao carregar os observadores
-      label_loading: carregando observadores...
-      label_search_watchers: Procurar observadores
       typeahead_placeholder: Procurar possíveis observadores
     wiki_formatting:
       code: Código embutido
@@ -956,6 +971,8 @@ pt-BR:
         addition_label: Adicionado à exibição dentro do período de comparação
         column_incompatible: Esta coluna não exibe alterações no modo de linha base.
         modification_label: Modificado dentro do período de comparação
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removido da exibição dentro do período de comparação
       bulk_actions:
         delete: Exclusão em massa

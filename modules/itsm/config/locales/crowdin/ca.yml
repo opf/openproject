@@ -57,6 +57,7 @@ ca:
               fetch_in_progress: Ja s'està comprovant la bústia.
               inactive: La bústia està en pausa.
               processing_failed: No s'han pogut processar els correus electrònics. Es queden a la bústia i es tornarà a intentar. Consulteu els registres del worker d'OpenProject per a més detalls.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: 'El servidor de correu ha retornat un error: %{server_message}'
               timeout: El servidor de correu ha deixat de respondre.
               tls_failed: No s'ha pogut establir una connexió segura amb el servidor de correu. Comproveu-ne el certificat.
@@ -114,6 +115,13 @@ ca:
         greeting: Hola, %{name},
         received: hem rebut la vostra sol·licitud «%{subject}» i l'hem registrada amb el número %{id}.
         reply: Per afegir informació a la vostra sol·licitud, responeu a aquest correu electrònic.
+    inbound_emails:
+      not_attached: 'Not attached: %{files}'
+      not_attached_reasons:
+        failed: could not be saved
+        file_too_large: larger than %{size}
+        not_allowed: attachments not allowed on this work package
+        not_allowlisted: file type not allowed
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
@@ -147,6 +155,7 @@ ca:
         edit: Edita la configuració del correu sortint
         title: Correu sortint
   label_email_without_subject: "(sense assumpte)"
+  label_email_without_text: "(no text)"
   label_helpdesk: Servei d'assistència
   label_helpdesk_role: Servei d'assistència
   label_helpdesk_user: Servei d'assistència

@@ -117,7 +117,6 @@ ca:
       toggle_title: Base de referència
     breadcrumb: Ruta de navegació
     button_add: Afegir
-    button_add_watcher: Afegir observador
     button_advanced_filter: Filtres avançats
     button_back: Endarrere
     button_back_to_list_view: Tornar a la vista de llista
@@ -166,7 +165,7 @@ ca:
     button_start_timer: Inicia el temporitzador
     button_stop_timer: Atura el temporitzador
     button_uncheck_all: Desmarca-ho tot
-    button_update: Actualitzar
+    button_update: Actualitza
     button_view_markdown: Mostra el Markdown
     caption_rate_history: Història d'índex
     card:
@@ -177,6 +176,10 @@ ca:
       remove_from_list: Suprimeix la targeta de la llista
     chart:
       axis_criteria: Criteri d'eix
+      description:
+        caption: "%{label}: dades"
+        date: Data
+        week: Setmana del
       errors:
         could_not_load: Les dades mostrades al gràfic no es poden carregar. Pot ser que faltin els permisos necessaris.
       modal_title: Configuració gràfica de paquet de treball
@@ -304,6 +307,7 @@ ca:
         only_start: Des de %{from} en el teu temps local.
         two_values: "%{from} - %{to} en el teu temps local."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Configuració avançada
       load_error_message: S'ha produït un error en carregar el formulari
@@ -344,6 +348,7 @@ ca:
     general_text_no: 'no'
     general_text_yes: sí
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: En tots els projectes
       close_search: Tanca la cerca
       current_project: En aquest projecte
@@ -351,8 +356,6 @@ ca:
       direct_hit_available: S'ha trobat un paquet de treball amb l'ID exacte. Premeu Retorn per obrir-lo.
       items_available: "%{count} elements disponibles"
       recently_viewed: Vist recentment
-      search_by_meaning: Cerca per significat
-      search_mode: Mode de cerca
       search_placeholder_expanded: Cerca paquets de treball per assumpte, projecte, tipus, estat o ID
       title:
         all_projects: tots els projectes
@@ -903,6 +906,23 @@ ca:
       unselected_title: Paquet de treball
     two_factor_authentication:
       label_two_factor_authentication: Autentificació en dos passos
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Accions del projecte
+            other: Accions per als %{count} projectes seleccionats
+        selection:
+          cleared: S'ha esborrat la selecció.
+          not_selectable: La selecció no ha canviat. Aquest projecte no es pot seleccionar.
+          range_blocked: La selecció no ha canviat. Aquest interval conté un projecte que no es pot seleccionar.
+          range_restarted:
+            one: No s'ha pogut ampliar l'interval. %{count} projecte seleccionat.
+            other: No s'ha pogut ampliar l'interval. %{count} projectes seleccionats.
+          range_unavailable: La selecció no ha canviat. Amplieu aquesta llista per seleccionar aquest interval.
+          selected:
+            one: "%{count} projecte seleccionat."
+            other: "%{count} projectes seleccionats."
     units:
       child_work_packages:
         one: "%{count} paquet de treball fill"
@@ -929,11 +949,6 @@ ca:
       list: Taula
       timeline: Gantt
     watchers:
-      label_add: Afegir observadors
-      label_discard: Descartar la selecció
-      label_error_loading: S'ha produït un error carregant dels observadors
-      label_loading: carregant observadors...
-      label_search_watchers: Cercar observadors
       typeahead_placeholder: Cercar possibles observadors
     wiki_formatting:
       code: Codi entre línies
@@ -956,6 +971,8 @@ ca:
         addition_label: Afegit a la vista en el període de temps de la comparació
         column_incompatible: Aquesta columna no mostra els canvis en el mode de línia de base.
         modification_label: Modificat dins del període de temps de la comparació
+        previous_date_tooltip: 'Data anterior: %{date}'
+        previous_dates_tooltip: 'Dates anteriors: %{start_date} - %{finish_date}'
         removal_label: Eliminat de la vista en el període de temps de la comparació
       bulk_actions:
         delete: Eliminació massiva

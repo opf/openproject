@@ -117,7 +117,6 @@ uk:
       toggle_title: Вихідний рівень
     breadcrumb: Ланцюжок навігації
     button_add: Додати
-    button_add_watcher: Додати спостерігача
     button_advanced_filter: Розширений фільтр
     button_back: Назад
     button_back_to_list_view: Повернутися до списку
@@ -177,6 +176,10 @@ uk:
       remove_from_list: Вилучити зі списку
     chart:
       axis_criteria: Умови осі
+      description:
+        caption: "%{label}: дані"
+        date: Дата
+        week: Тиждень від
       errors:
         could_not_load: Не вдалося завантажити дані для діаграми. Необхідні дозволи можуть бути відсутні.
       modal_title: Конфігурація діаграми пакетів робіт
@@ -304,6 +307,7 @@ uk:
         only_start: From %{from} у місцевий час.
         two_values: "%{from} - %{to} у місцевий час."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Розширені налаштування
       load_error_message: Сталася помилка під час завантаження форми
@@ -344,6 +348,7 @@ uk:
     general_text_no: ні
     general_text_yes: так
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: У всіх проектах
       close_search: Закрити пошук
       current_project: У цьому проекті
@@ -351,8 +356,6 @@ uk:
       direct_hit_available: Знайдено пакет робіт із точним ідентифікатором. Натисніть Enter, щоб відкрити його.
       items_available: 'Доступно стільки елементів: %{count}'
       recently_viewed: Нещодавно переглянуті
-      search_by_meaning: Шукати за змістом
-      search_mode: Режим пошуку
       search_placeholder_expanded: Шукайте пакети робіт за темою, проєктом, типом, статусом або ідентифікатором
       title:
         all_projects: всі проекти
@@ -909,6 +912,29 @@ uk:
       unselected_title: Робочий пакет
     two_factor_authentication:
       label_two_factor_authentication: Двофакторна аутентифікація
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Дії з проєктом
+            few: Дії для %{count} вибраних проєктів
+            many: Дії для %{count} вибраних проєктів
+            other: Дії для %{count} вибраного проєкту
+        selection:
+          cleared: Вибір скасовано.
+          not_selectable: Вибір не змінився. Цей проєкт не можна вибрати.
+          range_blocked: Вибір не змінився. У цьому діапазоні є проєкт, який не можна вибрати.
+          range_restarted:
+            one: Не вдалося розширити діапазон. Вибрано %{count} проєкт.
+            few: Не вдалося розширити діапазон. Вибрано %{count} проєкти.
+            many: Не вдалося розширити діапазон. Вибрано %{count} проєктів.
+            other: Не вдалося розширити діапазон. Вибрано %{count} проєкту.
+          range_unavailable: Вибір не змінився. Розгорніть цей список, щоб вибрати цей діапазон.
+          selected:
+            one: Вибрано %{count} проєкт.
+            few: Вибрано %{count} проєкти.
+            many: Вибрано %{count} проєктів.
+            other: Вибрано %{count} проєкту.
     units:
       child_work_packages:
         one: "%{count} дочірній пакет робіт"
@@ -941,11 +967,6 @@ uk:
       list: Таблиця
       timeline: Таблиця
     watchers:
-      label_add: Додати спостерігачів
-      label_discard: Скасувати вибір
-      label_error_loading: Під час завантаження спостерігачів сталася помилка
-      label_loading: завантаження спостерігачів...
-      label_search_watchers: Пошук спостерігачів
       typeahead_placeholder: Пошук можливих спостерігачів
     wiki_formatting:
       code: Інлайн-код
@@ -968,6 +989,8 @@ uk:
         addition_label: Додано до подання з періодом для порівняння
         column_incompatible: Цей стовпець не відображає зміни в режимі перегляду вихідного рівня.
         modification_label: Змінено в межах періоду для порівняння
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Вилучено з подання з періодом для порівняння
       bulk_actions:
         delete: Масове видалення
