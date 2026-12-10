@@ -45,7 +45,7 @@ RSpec.describe ParseSchemaFilterParamsService do
     let(:found_types) { [type] }
 
     before do
-      visible_projects = double("visible_projects")
+      visible_projects = instance_double(ActiveRecord::Relation)
 
       allow(Project)
         .to receive(:visible)
@@ -63,7 +63,7 @@ RSpec.describe ParseSchemaFilterParamsService do
         .and_return(found_types)
     end
 
-    context "valid" do
+    context "with a valid filter" do
       it "is a success" do
         expect(result).to be_success
       end
