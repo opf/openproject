@@ -21,6 +21,26 @@
       "note": "order statement and null handling are built from the custom field's id and format; Queries::BaseQuery#results only applies orders on a valid query, which restricts direction to VALID_DIRECTIONS"
     },
     {
+      "warning_type": "Remote Code Execution",
+      "warning_code": 24,
+      "fingerprint": "0cf34454e54f0066f902faa069886e2f00815042372ea67c859a2c1ee8e11917",
+      "check_name": "UnsafeReflection",
+      "message": "Unsafe reflection method `const_get` called with model attribute",
+      "file": "app/controllers/attribute_help_texts_controller.rb",
+      "line": 135,
+      "link": "https://brakemanscanner.org/docs/warning_types/remote_code_execution/",
+      "code": "AttributeHelpText.const_get(AttributeHelpText.available_types.find do\n (mod == (params[:tab] or (params[:name] or \"WorkPackage\")))\n end)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "AttributeHelpTextsController",
+        "method": "find_type_scope"
+      },
+      "user_input": "AttributeHelpText.available_types.find",
+      "confidence": "Medium",
+      "note": "const_get only receives a name from AttributeHelpText.available_types (the demodulized subclass names); anything else renders a 404"
+    },
+    {
       "warning_type": "SQL Injection",
       "warning_code": 0,
       "fingerprint": "121250d91b13ef0d31b78a6dddc0228d856bb0a332924d449c55bd9928a17118",
@@ -161,6 +181,26 @@
       "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; no value is interpolated"
     },
     {
+      "warning_type": "Mass Assignment",
+      "warning_code": 70,
+      "fingerprint": "20cf66d3b0e3f002fb179b10fa14fe9524d951ff21970de4d8c29328779111cf",
+      "check_name": "MassAssignment",
+      "message": "Specify exact keys allowed for mass assignment instead of using `permit!` which allows any keys",
+      "file": "app/components/work_packages/date_picker/form_component.rb",
+      "line": 72,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.without(:on, :controller, :action).merge(:schedule_manually => schedule_manually).permit!",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "WorkPackages::DatePicker::FormComponent",
+        "method": "dialog_content_with"
+      },
+      "user_input": null,
+      "confidence": "Medium",
+      "note": "the params are only passed to *_path helpers to rebuild the dialog URL, never assigned to a model; path helpers ignore host options"
+    },
+    {
       "warning_type": "SQL Injection",
       "warning_code": 0,
       "fingerprint": "21352376b6ab648aaec780cb64bb7bee6ee30fc218aeb7fa61a7076f66a8eed3",
@@ -241,6 +281,26 @@
       "note": "the keyword from the email is bound through ?; all callers use the default column name"
     },
     {
+      "warning_type": "HTTP Verb Confusion",
+      "warning_code": 118,
+      "fingerprint": "39fb6bfd503da70f7c242b0a89ec639d685db4b895866fbf53f9f49b49493ddf",
+      "check_name": "VerbConfusion",
+      "message": "Potential HTTP verb confusion. `HEAD` is routed like `GET` but `request.get?` will return `false`",
+      "file": "app/controllers/application_controller.rb",
+      "line": 445,
+      "link": "https://brakemanscanner.org/docs/warning_types/http_verb_confusion/",
+      "code": "if request.get? then\n  url_for(login_back_url_params)\nelse\n  url_params = params.permit(:action, :id, :project_id, :controller)\n  unless params.permit(:action, :id, :project_id, :controller)[:controller].to_s.starts_with?(\"/\") then\n    params.permit(:action, :id, :project_id, :controller)[:controller] = \"/#{params.permit(:action, :id, :project_id, :controller)[:controller]}\"\n  end\n  url_for(params.permit(:action, :id, :project_id, :controller))\nend",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "ApplicationController",
+        "method": "login_back_url"
+      },
+      "user_input": "request.get?",
+      "confidence": "Weak",
+      "note": "both branches only build the back URL; on HEAD it is built from the permitted controller, action and ids, which has no side effects"
+    },
+    {
       "warning_type": "SQL Injection",
       "warning_code": 0,
       "fingerprint": "3ab049e778792fe078e5e6405a5a8f561823ddc421d7486229891f128e2f16ac",
@@ -259,6 +319,46 @@
       "user_input": "value_column",
       "confidence": "Weak",
       "note": "static SQL string: table name, column and correlated expression are internal constants; the restriction is bound through where"
+    },
+    {
+      "warning_type": "HTTP Verb Confusion",
+      "warning_code": 118,
+      "fingerprint": "3d90cec19964c76672a8ddbe3742fbe572a1ee8848f5df20aaef9a3d605cb4c2",
+      "check_name": "VerbConfusion",
+      "message": "Potential HTTP verb confusion. `HEAD` is routed like `GET` but `request.get?` will return `false`",
+      "file": "lib_static/open_project/authentication/strategies/warden/session.rb",
+      "line": 51,
+      "link": "https://brakemanscanner.org/docs/warning_types/http_verb_confusion/",
+      "code": "return true if request.get?",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "OpenProject::Authentication::Strategies::Warden::Session",
+        "method": "valid?"
+      },
+      "user_input": "request.get?",
+      "confidence": "Weak",
+      "note": "HEAD requests skip the GET shortcut and have to pass the stricter same-origin check, so they are never let through more easily than GET"
+    },
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 70,
+      "fingerprint": "3e5982511489aadcf3fda408423600654fd84c4257417ed6091243f43099f6f5",
+      "check_name": "MassAssignment",
+      "message": "Specify exact keys allowed for mass assignment instead of using `permit!` which allows any keys",
+      "file": "app/components/work_packages/date_picker/date_form_component.rb",
+      "line": 214,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.permit!",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "WorkPackages::DatePicker::DateFormComponent",
+        "method": "single_date_field_button_link"
+      },
+      "user_input": null,
+      "confidence": "Medium",
+      "note": "the params are only passed to *_path helpers to rebuild the dialog URL, never assigned to a model; path helpers ignore host options"
     },
     {
       "warning_type": "SQL Injection",
@@ -281,6 +381,26 @@
       "note": "static SQL string: only interpolates Action.default.to_sql and Role::BUILTIN_* constants"
     },
     {
+      "warning_type": "Denial of Service",
+      "warning_code": 76,
+      "fingerprint": "441f07ea12e2ded413cd5be1c79b7b464c534b8eba4599dae102c6106388b9c2",
+      "check_name": "RegexDoS",
+      "message": "Model attribute used in regular expression",
+      "file": "app/models/changeset.rb",
+      "line": 145,
+      "link": "https://brakemanscanner.org/docs/warning_types/denial_of_service/",
+      "code": "/([\\s(\\[,-]|^)((#{(Setting.commit_ref_keywords.downcase.split(\",\").map(&:strip) + Setting.commit_fix_keywords.downcase.split(\",\").map(&:strip)).map do\n Regexp.escape(kw)\n end.join(\"|\")})[\\s:]+)?(#\\d+(\\s+@#{/\n    (\n    ((\\d+)(h|hours?))((\\d+)(m|min)?)?\n    |\n    ((\\d+)(h|hours?|m|min))\n    |\n    (\\d+):(\\d+)\n    |\n    (\\d+([.,]\\d+)?)h?\n    )\n    /x})?([\\s,;&]+#\\d+(\\s+@#{/\n    (\n    ((\\d+)(h|hours?))((\\d+)(m|min)?)?\n    |\n    ((\\d+)(h|hours?|m|min))\n    |\n    (\\d+):(\\d+)\n    |\n    (\\d+([.,]\\d+)?)h?\n    )\n    /x})?)*)(?=[[:punct:]]|\\s|<|$)/i",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Changeset",
+        "method": "scan_comment_for_work_package_ids"
+      },
+      "user_input": "Setting.commit_fix_keywords.downcase",
+      "confidence": "Weak",
+      "note": "the keywords are admin settings and each one is passed through Regexp.escape; Regexp.timeout is set globally"
+    },
+    {
       "warning_type": "SQL Injection",
       "warning_code": 0,
       "fingerprint": "4eae6e3cd23c5aabdc04daabdad81ea02310f9840324956cc60ddb66de826221",
@@ -299,6 +419,26 @@
       "user_input": "quoted_parent_column_name",
       "confidence": "Medium",
       "note": "column names come from the nested set definition and are quoted with quote_column_name; the node values are bound through ? and OpenProject::SqlSanitization.sanitize"
+    },
+    {
+      "warning_type": "Mass Assignment",
+      "warning_code": 70,
+      "fingerprint": "50b49d839d22edf5b7e0e66d5ceedfc4232d5d694407987874111765b4cddbb1",
+      "check_name": "MassAssignment",
+      "message": "Specify exact keys allowed for mass assignment instead of using `permit!` which allows any keys",
+      "file": "app/helpers/queries_helper.rb",
+      "line": 40,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params.permit!",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "QueriesHelper",
+        "method": "retrieve_query"
+      },
+      "user_input": null,
+      "confidence": "Medium",
+      "note": "the params go to API::V3::UpdateQueryFromV3ParamsService, which only reads the known query keys, not to a model"
     },
     {
       "warning_type": "SQL Injection",
@@ -339,6 +479,26 @@
       "user_input": "latest_activity_sql",
       "confidence": "Medium",
       "note": "static SQL string: built from OpenProject::ProjectLatestActivity registrations, which engine initializers fill with hard-coded classes and columns"
+    },
+    {
+      "warning_type": "File Access",
+      "warning_code": 16,
+      "fingerprint": "593275de8fb440f1e9b46a13f8ae12b37abf21f375ba8fdd85a5d0664b94e453",
+      "check_name": "SendFile",
+      "message": "Model attribute used in file name",
+      "file": "modules/avatars/app/controllers/avatars/avatar_controller.rb",
+      "line": 38,
+      "link": "https://brakemanscanner.org/docs/warning_types/file_access/",
+      "code": "send_file(User.get_local_avatar(params[:id]).diskfile, :filename => filename_for_content_disposition(User.get_local_avatar(params[:id]).filename), :type => User.get_local_avatar(params[:id]).content_type, :disposition => \"inline\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Avatars::AvatarController",
+        "method": "show"
+      },
+      "user_input": "User.get_local_avatar(params[:id]).diskfile",
+      "confidence": "Medium",
+      "note": "diskfile is the server-generated storage path of the avatar attachment, not a user-writable attribute"
     },
     {
       "warning_type": "SQL Injection",
@@ -481,6 +641,46 @@
       "note": "static SQL string: the subqueries only interpolate model table names"
     },
     {
+      "warning_type": "Denial of Service",
+      "warning_code": 76,
+      "fingerprint": "7e950728f5b8815bb82e82ef79ed17488f31fafe0a6dc08b99d594d87543f500",
+      "check_name": "RegexDoS",
+      "message": "Model attribute used in regular expression",
+      "file": "app/models/journable/historic_active_record_relation.rb",
+      "line": 204,
+      "link": "https://brakemanscanner.org/docs/warning_types/denial_of_service/",
+      "code": "/JOIN (?<!_)#{CustomValue.table_name}/",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Journable::HistoricActiveRecordRelation",
+        "method": "substitute_custom_values_join_in_predicate"
+      },
+      "user_input": "CustomValue.table_name",
+      "confidence": "Medium",
+      "note": "only interpolates the model's table name"
+    },
+    {
+      "warning_type": "Remote Code Execution",
+      "warning_code": 24,
+      "fingerprint": "81cde99d9e0e0b57a1b62834a985a87e110c1dda1bcbf40b4a8788d61d7ed9ab",
+      "check_name": "UnsafeReflection",
+      "message": "Unsafe reflection method `constantize` called on model attribute",
+      "file": "lib/api/v3/work_packages/eager_loading/checksum.rb",
+      "line": 122,
+      "link": "https://brakemanscanner.org/docs/warning_types/remote_code_execution/",
+      "code": "WorkPackage.reflect_on_association(association_name).class_name.constantize",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "API::V3::WorkPackages::EagerLoading::Checksum",
+        "method": "self.association_class"
+      },
+      "user_input": "WorkPackage.reflect_on_association(association_name).class_name",
+      "confidence": "Medium",
+      "note": "the association names come from a fixed list in checksum_associations, and class_name from the WorkPackage association definitions"
+    },
+    {
       "warning_type": "SQL Injection",
       "warning_code": 0,
       "fingerprint": "8314057966bd5aedbe09cbb9dd2daf44a843df1c91d4727c892202ba04e82049",
@@ -601,6 +801,46 @@
       "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the search value is bound through ?"
     },
     {
+      "warning_type": "Mass Assignment",
+      "warning_code": 70,
+      "fingerprint": "97a38ba17fe7b9e41d54d5b484d6e1204e0f994f9a5a70237bece7aaba8f6f4c",
+      "check_name": "MassAssignment",
+      "message": "Specify exact keys allowed for mass assignment instead of using `permit!` which allows any keys",
+      "file": "app/controllers/admin/settings_controller.rb",
+      "line": 80,
+      "link": "https://brakemanscanner.org/docs/warning_types/mass_assignment/",
+      "code": "params[:settings].permit!",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Admin::SettingsController",
+        "method": "update_plugin"
+      },
+      "user_input": null,
+      "confidence": "Medium",
+      "note": "admin-only action; plugin settings are stored as a free-form hash in a setting, not assigned to model attributes"
+    },
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "97f017a5a07e1f9b9ab62539a5743aefa040f7c07cb85a2eeba5411dba930980",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/oauth_clients_controller.rb",
+      "line": 95,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(OAuthClient.find_by(:client_id => params.fetch(:oauth_client_id), :integration_id => params.fetch(:integration_id)).integration.oauth_configuration.authorization_uri(:state => SecureRandom.uuid), :allow_other_host => true)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "OAuthClientsController",
+        "method": "ensure_connection"
+      },
+      "user_input": "OAuthClient.find_by(:client_id => params.fetch(:oauth_client_id), :integration_id => params.fetch(:integration_id)).integration.oauth_configuration.authorization_uri(:state => SecureRandom.uuid)",
+      "confidence": "Weak",
+      "note": "the params only select an existing OAuth client; the target is the authorization URI of its admin-configured integration, and the destination_url carried in the state is restricted to the same origin"
+    },
+    {
       "warning_type": "SQL Injection",
       "warning_code": 0,
       "fingerprint": "a369b9bd171729b4e0b8f06a7bae9165034d1d39c66fe1a79889f2079c762e03",
@@ -639,6 +879,26 @@
       "user_input": "record_classes.map do\n column_name = (clz.timestamp_attributes_for_update_in_model.first or \"updated_at\")\ntable = clz.arel_table\nclz.arel_table.project(clz.arel_table[(clz.timestamp_attributes_for_update_in_model.first or \"updated_at\")].maximum.as(\"max_updated_at\")).to_sql\n end.join(\" UNION \")",
       "confidence": "Medium",
       "note": "the subqueries are built with Arel from the given model classes' table and timestamp column; callers pass model classes from code"
+    },
+    {
+      "warning_type": "Denial of Service",
+      "warning_code": 76,
+      "fingerprint": "b35f99b8a191127a32d62621c85a7f488b76c28fae3f240cdde87e4182978276",
+      "check_name": "RegexDoS",
+      "message": "Model attribute used in regular expression",
+      "file": "app/models/journable/historic_active_record_relation.rb",
+      "line": 211,
+      "link": "https://brakemanscanner.org/docs/warning_types/denial_of_service/",
+      "code": "/#{CustomValue.table_name}.customized_type = '#{model.name}'\\s*AND #{CustomValue.table_name}.customized_id = #{model.table_name}.id/m",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Journable::HistoricActiveRecordRelation",
+        "method": "substitute_custom_values_join_in_predicate"
+      },
+      "user_input": "CustomValue.table_name",
+      "confidence": "Medium",
+      "note": "only interpolates model table names and the journaled model's class name"
     },
     {
       "warning_type": "SQL Injection",
