@@ -49,7 +49,17 @@ module Projects::Exports
       def available_for?(project)
         custom_field.present? &&
           project.enabled_custom_field_ids.include?(custom_field.id) &&
-          custom_field.visible?(project:)
+          visible_in?(project)
+      end
+
+      # The same rule as ProjectCustomField#visible?, answered for all projects with one query
+      # instead of one permission lookup per project.
+      def visible_in?(project)
+        User.current.admin? || (!custom_field.admin_only? && viewable_project_ids.include?(project.id))
+      end
+
+      def viewable_project_ids
+        @viewable_project_ids ||= Project.allowed_to(User.current, :view_project_attributes).pluck(:id).to_set
       end
     end
   end

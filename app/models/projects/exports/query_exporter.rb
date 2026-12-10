@@ -52,7 +52,7 @@ module Projects::Exports
         .results
         .with_required_storage
         .with_latest_activity
-        .includes(:custom_values, :enabled_modules, :project_custom_field_project_mappings, custom_comments: :custom_field)
+        .includes(:custom_values, :project_custom_field_project_mappings, custom_comments: :custom_field)
 
       # Mirror ProjectQuery#default_scope: admins see (and may export) archived
       # projects, which Project.allowed_to would otherwise filter out since

@@ -53,7 +53,10 @@ RSpec.describe Projects::Exports::CSV, "queries for custom comment columns" do
     end
   end
 
+  # Counts the queries of one export the way a request sees it: with a freshly loaded user, so that
+  # permissions cached on the user by an earlier export do not hide queries.
   def export_query_count
+    login_as User.find(user.id)
     RequestStore.clear!
     ActiveRecord::QueryRecorder.new { described_class.new(query).export! }.count
   end
@@ -69,10 +72,11 @@ RSpec.describe Projects::Exports::CSV, "queries for custom comment columns" do
 
   it "does not run more queries when more projects are exported" do
     create_projects(2)
+    export_query_count # warms caches that outlive a single export, e.g. the settings
     queries_for_two_projects = export_query_count
 
     create_projects(4)
 
-    expect(export_query_count).to be <= queries_for_two_projects
+    expect(export_query_count).to eq queries_for_two_projects
   end
 end
