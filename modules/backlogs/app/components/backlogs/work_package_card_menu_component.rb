@@ -112,8 +112,7 @@ module Backlogs
     # Positional moves reorder within the cards' own list, which the server
     # allows even for a read-only work package, so they gate on the page-level
     # permission and on every member sharing one list, not on whether any
-    # cross-container destination is offered. A leftover sprint takes no
-    # reordering, the same as it takes no drops.
+    # cross-container destination is offered.
     def show_move_items?
       destinations.manage_permission? && one_list? && !in_leftover_sprint?
     end
