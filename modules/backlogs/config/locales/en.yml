@@ -529,6 +529,7 @@ en:
         no_available_destinations: "There are no available sprints for these work packages."
       update_service:
         invalid_target_type: "list_type must be one of: backlog_bucket with a list_id, sprint with a list_id, or inbox without a list_id."
+        leftover_target: "This sprint is in conflict with the sprint sharing settings and does not accept work packages."
         missing_target: "list_type or list_id must be present."
 
   ee:
