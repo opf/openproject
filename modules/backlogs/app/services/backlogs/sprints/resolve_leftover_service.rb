@@ -39,7 +39,9 @@ class Backlogs::Sprints::ResolveLeftoverService
   end
 
   def call(action:, move_to_sprint_id: nil)
-    target_result = resolve_target(action.to_s, move_to_sprint_id)
+    return unauthorized unless user.allowed_in_project?(:manage_sprint_items, project)
+
+    target_result = resolve_target_sprint(action.to_s, move_to_sprint_id)
     return target_result if target_result.failure?
 
     move_work_packages(action.to_s, target_result.result)
@@ -47,32 +49,31 @@ class Backlogs::Sprints::ResolveLeftoverService
 
   private
 
-  def resolve_target(action, move_to_sprint_id)
+  def resolve_target_sprint(action, move_to_sprint_id)
     if action == "move_to_sprint"
       target_sprint = Sprint.assignable(project:, user:).find_by(id: move_to_sprint_id)
-      return invalid_target unless target_sprint
-
-      ServiceResult.success(result: Backlogs::Target.for(target_sprint))
+      target_sprint ? ServiceResult.success(result: target_sprint) : invalid_target
     elsif BACKLOG_ACTIONS.include?(action)
-      ServiceResult.success(result: Backlogs::Target::InboxId)
+      ServiceResult.success(result: nil)
     else
       invalid_target
     end
   end
 
-  def move_work_packages(action, target)
+  def move_work_packages(action, target_sprint)
     result = ServiceResult.success(result: sprint)
 
     WorkPackage.transaction do
       work_packages_in_move_order(action).each do |work_package|
         # Each move shifts the positions of the remaining work packages, leaving loaded records stale.
         work_package.reload
-        result.add_dependent!(move(work_package, target, action))
+        result.add_dependent!(move(work_package, target_sprint, action))
       end
 
       raise ActiveRecord::Rollback if result.failure?
     end
 
+    result.message = result.dependent_results.find(&:failure?)&.message if result.failure?
     result
   end
 
@@ -84,15 +85,20 @@ class Backlogs::Sprints::ResolveLeftoverService
     sprint.work_packages.where(project:).reorder(position: direction).to_a
   end
 
-  def move(work_package, target, action)
-    position = action == "move_to_bottom_of_backlog" ? nil : 1
+  def move(work_package, target_sprint, action)
+    attributes = { sprint: target_sprint }
+    attributes[:position] = 1 unless action == "move_to_bottom_of_backlog"
 
-    Backlogs::WorkPackages::UpdateService
-      .new(user:, work_package:)
-      .call(**target.to_list_params, position:)
+    ::WorkPackages::UpdateService
+      .new(user:, model: work_package, contract_class: Backlogs::WorkPackages::ResolveLeftoverMoveContract)
+      .call(**attributes)
   end
 
   def invalid_target
     ServiceResult.failure(message: I18n.t("backlogs.resolve_leftover_sprint_dialog_component.invalid_target"))
+  end
+
+  def unauthorized
+    ServiceResult.failure(message: I18n.t(:notice_not_authorized))
   end
 end

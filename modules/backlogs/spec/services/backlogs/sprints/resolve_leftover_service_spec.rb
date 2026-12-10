@@ -135,4 +135,33 @@ RSpec.describe Backlogs::Sprints::ResolveLeftoverService do
       expect(project_work_packages.map(&:sprint)).to all(eq(leftover_sprint))
     end
   end
+
+  context "with a read-only work package in the leftover sprint", with_ee: %i[readonly_work_packages] do
+    let!(:readonly_work_package) do
+      create(:work_package, project:, sprint: leftover_sprint, status: create(:status, :readonly), position: 3)
+    end
+
+    subject(:result) { instance.call(action: "move_to_sprint", move_to_sprint_id: target_sprint.id) }
+
+    it "moves it along with the others", :aggregate_failures do
+      expect(result).to be_success
+      expect(readonly_work_package.reload.sprint).to eq(target_sprint)
+      expect(project_work_packages.map(&:sprint)).to all(eq(target_sprint))
+    end
+  end
+
+  context "when a move fails" do
+    before do
+      failing_service = instance_double(WorkPackages::UpdateService,
+                                        call: ServiceResult.failure(message: "Work package could not be moved."))
+      allow(WorkPackages::UpdateService).to receive(:new).and_return(failing_service)
+    end
+
+    subject(:result) { instance.call(action: "move_to_top_of_backlog") }
+
+    it "fails with the message of the failed move", :aggregate_failures do
+      expect(result).to be_failure
+      expect(result.message).to eq("Work package could not be moved.")
+    end
+  end
 end
