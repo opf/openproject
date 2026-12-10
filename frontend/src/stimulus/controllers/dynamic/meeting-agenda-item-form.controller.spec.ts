@@ -122,5 +122,24 @@ describe('Meeting agenda item form controller', () => {
       const controller = ctx.getController<MeetingAgendaItemFormControllerType>('meeting-agenda-item-form', form);
       expect(controller.csrfToken).toBe('token-123');
     });
+
+    it('keeps the values from the first connect as initial values', async () => {
+      await ctx.mount(`
+        <div data-controller="meeting-agenda-item-form" data-meeting-agenda-item-form-cancel-url-value="/cancel">
+          <input type="text" name="meeting_agenda_item[title]" value="Budget">
+          <div class="d-none" data-meeting-agenda-item-form-target="notesInput"></div>
+        </div>
+      `);
+      const form = ctx.container.querySelector('[data-controller="meeting-agenda-item-form"]')!;
+      const title = ctx.container.querySelector<HTMLInputElement>('input[name="meeting_agenda_item[title]"]')!;
+      const newParent = document.createElement('div');
+      ctx.container.appendChild(newParent);
+
+      title.value = 'Budget Q3';
+      newParent.appendChild(form);
+      await ctx.nextFrame();
+
+      expect(title).toHaveAttribute('data-initial-value', 'Budget');
+    });
   });
 });

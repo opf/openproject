@@ -57,8 +57,8 @@ export default class extends Controller {
   }
 
   storeInitialValues():void {
-    this.element.querySelectorAll('input[type="text"], input[type="number"]').forEach((input) => {
-      (input as HTMLInputElement).dataset.initialValue = (input as HTMLInputElement).value;
+    this.element.querySelectorAll<HTMLInputElement>('input[type="text"], input[type="number"]').forEach((input) => {
+      input.dataset.initialValue ??= input.value;
     });
   }
 
