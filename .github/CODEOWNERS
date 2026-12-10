@@ -59,3 +59,17 @@
 /app/components/row_component.rb @opf/dream-team
 /lookbook/docs @opf/dream-team
 /modules/grids/app/components/grids @opf/dream-team
+
+/modules/meeting @opf/sirius
+/app/models/type_variant.rb @opf/sirius
+/app/models/type_variant/ @opf/sirius
+/app/models/type_variants/ @opf/sirius
+/app/**/work_package_types/ @opf/sirius
+/spec/**/work_package_types/ @opf/sirius
+/app/models/workflow.rb @opf/sirius
+/app/models/workflows.rb @opf/sirius
+/app/**/workflows/ @opf/sirius
+/spec/**/workflows/ @opf/sirius
+/app/models/automation.rb @opf/sirius
+/app/**/automations/ @opf/sirius
+/spec/**/automations/ @opf/sirius
