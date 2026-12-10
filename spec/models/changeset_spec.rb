@@ -254,7 +254,6 @@ RSpec.describe Changeset, with_config: { scm: { subversion: { allowed_local_path
 
           expect(c.work_package_ids).to eq [work_package.id]
 
-          # codeql[rb/database-query-in-loop]
           time = TimeEntry.order(Arel.sql("id DESC")).first
           expect(work_package.id).to eq(time.entity_id)
           expect(work_package.project_id).to eq(time.project_id)

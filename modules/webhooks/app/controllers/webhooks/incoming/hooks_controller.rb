@@ -34,7 +34,7 @@ module Webhooks
     class HooksController < ApplicationController
       accept_api_key_auth :handle_hook
 
-      # codeql[rb/csrf-protection-disabled] Disable CSRF detection since we openly welcome POSTs here!
+      # Disable CSRF detection since we openly welcome POSTs here!
       skip_before_action :verify_authenticity_token
       # Authorization cannot be applied since authentication is skipped.
       # It is then to be ensured when handling the hook.

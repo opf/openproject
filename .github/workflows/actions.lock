@@ -26,7 +26,6 @@ workflows:
         - 'contributor-assistant/github-action@v2.6.1'
     '.github/workflows/codeql-scan-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'advanced-security/dismiss-alerts@v2.0.3'
         - 'github/codeql-action@v4.39.5'
     '.github/workflows/continuous-delivery.yml': []
     '.github/workflows/core-docker-release.yml': []
@@ -151,11 +150,6 @@ dependencies:
         commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
         owner_id: 44036562
         repo_id: 189476904
-    'advanced-security/dismiss-alerts@v2.0.3':
-        ref: 'v2.0.3'
-        commit: 'sha1-a18f986bdb40edba0dd7a74382c15d4a3d50a1c8'
-        owner_id: 71494179
-        repo_id: 577956323
     'contributor-assistant/github-action@v2.6.1':
         ref: 'v2.6.1'
         commit: 'sha1-ca4a40a7d1004f18d9960b404b97e5f30a505a08'
