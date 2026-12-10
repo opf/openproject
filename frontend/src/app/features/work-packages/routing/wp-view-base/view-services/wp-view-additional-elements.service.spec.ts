@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { TestBed } from '@angular/core/testing';
 import { throwError, of } from 'rxjs';
 import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
@@ -45,14 +46,14 @@ describe('WorkPackageViewAdditionalElementsService', () => {
   let querySpace:IsolatedQuerySpace;
   let shareRequest:ReturnType<typeof vi.fn>;
   const notifications = { handleRawError: vi.fn() };
-  const requireAll = vi.fn();
+  const loadAdditional = vi.fn();
 
   const query = { timestamps: [DEFAULT_TIMESTAMP] } as unknown as QueryResource;
   const results = { elements: [{ id: '1' }] } as unknown as WorkPackageCollectionResource;
 
   beforeEach(async () => {
     vi.clearAllMocks();
-    requireAll.mockResolvedValue(undefined);
+    loadAdditional.mockResolvedValue(undefined);
     shareRequest = vi.fn().mockReturnValue(of([]));
 
     await TestBed.configureTestingModule({
@@ -73,10 +74,10 @@ describe('WorkPackageViewAdditionalElementsService', () => {
         {
           provide: ApiV3Service,
           useValue: {
-            work_packages: { requireAll },
             shares: { filtered: () => ({ getPaginatedResults: shareRequest }) },
           },
         },
+        { provide: WorkPackageRowSource, useValue: { loadAdditional } },
         { provide: SchemaCacheService, useValue: {} },
         { provide: WorkPackageRelationsService, useValue: {} },
       ],
@@ -90,7 +91,7 @@ describe('WorkPackageViewAdditionalElementsService', () => {
     service.initialize(query, results);
 
     await vi.waitFor(() => expect(querySpace.additionalRequiredWorkPackages.hasValue()).toBe(true));
-    expect(requireAll).toHaveBeenCalled();
+    expect(loadAdditional).toHaveBeenCalledExactlyOnceWith([], undefined);
     expect(notifications.handleRawError).not.toHaveBeenCalled();
   });
 
@@ -102,6 +103,24 @@ describe('WorkPackageViewAdditionalElementsService', () => {
 
     await vi.waitFor(() => expect(querySpace.additionalRequiredWorkPackages.hasValue()).toBe(true));
     expect(notifications.handleRawError).toHaveBeenCalledWith(error);
-    expect(requireAll).not.toHaveBeenCalled();
+    expect(loadAdditional).not.toHaveBeenCalled();
+  });
+
+  it('loads the required work packages at the timestamps of the query', async () => {
+    const timestamps = ['P-1D', 'PT0S'];
+
+    service.initialize({ timestamps } as unknown as QueryResource, results);
+
+    await vi.waitFor(() => expect(loadAdditional).toHaveBeenCalledExactlyOnceWith([], timestamps));
+  });
+
+  it('reports required work packages that fail to load and still marks the table as loaded', async () => {
+    const error = new Error('unavailable');
+    loadAdditional.mockRejectedValue(error);
+
+    service.initialize(query, results);
+
+    await vi.waitFor(() => expect(notifications.handleRawError).toHaveBeenCalledWith(error));
+    expect(querySpace.additionalRequiredWorkPackages.hasValue()).toBe(true);
   });
 });

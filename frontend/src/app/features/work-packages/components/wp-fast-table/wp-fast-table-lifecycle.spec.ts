@@ -667,21 +667,21 @@ describe('WorkPackageTable lifecycle', () => {
   it('allows a loaded child into shared cache without redrawing a disposed table', async () => {
     const harness = await mount({ workPackages: [{ id: '1', attributes: { children: [{ id: '2' }] } }], columns: ['id', 'subject', 'children'] });
     const api = harness.injector.get(ApiV3Service);
-    const loaded = deferred<void>();
-    const requireAll = vi.spyOn(api.work_packages, 'requireAll').mockImplementation(() => loaded.promise);
+    const loaded = deferred<WorkPackageResource[]>();
+    const requireAll = vi.spyOn(api.work_packages, 'loadAll').mockImplementation((_ids, _timestamps, onLoaded) => loaded.promise.then(onLoaded));
     const columns = harness.injector.get(WorkPackageViewColumnsService);
     columns.findById('children')!._type = queryColumnTypes.RELATION_CHILD;
     harness.injector.get(WorkPackageViewRelationColumnsService).setExpandFor('1', 'children');
     harness.table.redrawTable();
     await nextFrame();
-    expect(requireAll).toHaveBeenCalledWith(['2']);
+    expect(requireAll).toHaveBeenCalledWith(['2'], undefined, expect.any(Function));
     const before = harness.tbody.innerHTML;
     harness.table.destroy();
     const cards = [{ classIdentifier: 'wp-card-2', workPackageId: '2', hidden: false }];
     harness.querySpace.tableRendered.putValue(cards);
     const child = buildWorkPackage({ id: '2' });
     harness.injector.get(States).workPackages.get('2').putValue(child);
-    loaded.resolve();
+    loaded.resolve([child]);
     await loaded.promise;
     await nextFrame();
     expect(harness.injector.get(States).workPackages.get('2').value).toBe(child);

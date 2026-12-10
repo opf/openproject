@@ -25,9 +25,10 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { computed, DestroyRef, inject, Injectable, Signal, signal } from '@angular/core';
+import { computed, DestroyRef, inject, Injectable, Injector, Signal, signal } from '@angular/core';
 import { QueryClient } from '@tanstack/angular-query';
 import { Observable, Subject } from 'rxjs';
+import { ApiV3Service } from 'core-app/core/apiv3/api-v3.service';
 import { States } from 'core-app/core/states/states.service';
 import { WorkPackageResource } from 'core-app/features/hal/resources/work-package-resource';
 import { WorkPackageListPopulation } from './work-package-list-population';
@@ -47,6 +48,7 @@ export class WorkPackageRowSource {
   private readonly queryClient = inject(QueryClient);
 
   private readonly states = inject(States);
+  private readonly injector = inject(Injector);
 
   private readonly listPopulation = inject(WorkPackageListPopulation);
 
@@ -63,6 +65,7 @@ export class WorkPackageRowSource {
   private replacing = false;
 
   private destroyed = false;
+  private generation = 0;
 
   /** The rows of the current list response, in the order given. */
   readonly ordered:Signal<readonly WorkPackageResource[]> = computed(() => {
@@ -91,7 +94,9 @@ export class WorkPackageRowSource {
     const followed = this.states.workPackages.observeChange().subscribe(([id, workPackage]) => {
       if (!workPackage || this.listPopulation.active) return;
 
-      if (this.listedIds.has(id) && this.row(id) !== workPackage) {
+      const held = this.row(id);
+
+      if (held && held !== workPackage) {
         this.put(workPackage);
       } else {
         this.changed.next(workPackage);
@@ -122,6 +127,7 @@ export class WorkPackageRowSource {
     } finally {
       this.replacing = false;
     }
+    this.generation += 1;
     this.listedIds = new Set(ids);
     this.order.set(ids);
   }
@@ -133,6 +139,24 @@ export class WorkPackageRowSource {
 
     if (this.listedIds.has(id)) this.swaps.update((count) => count + 1);
     this.queryClient.setQueryData(this.keyOf(id), row);
+  }
+
+  /**
+   * Loads work packages the list response does not contain, such as ancestors and relation targets,
+   * and holds them until the next list response.
+   */
+  async loadAdditional(ids:string[], timestamps?:string[]):Promise<void> {
+    const workPackages = this.injector.get(ApiV3Service).work_packages;
+    const generation = this.generation;
+
+    await workPackages.loadAll(ids, timestamps, (loaded) => {
+      if (this.destroyed) return;
+
+      if (generation === this.generation) {
+        loaded.filter((row) => !this.listedIds.has(row.id!)).forEach((row) => this.put(row));
+      }
+      workPackages.cache.updateWorkPackageList(loaded);
+    });
   }
 
   row(id:string):WorkPackageResource|undefined {
