@@ -116,7 +116,7 @@ module WorkPackageTypes
       variant = @type.default_variant
       started_id = variant.workflow_id
       reusable = reusable_workflow(started_id)
-      return if reusable.nil?
+      return keep_as_started_workflow(started_id) if reusable.nil?
 
       variant.update!(workflow: reusable)
       # Read back rather than reusing the built instance, whose type_variants are still in memory.
@@ -127,6 +127,10 @@ module WorkPackageTypes
       candidates = Workflow.where.not(id: started_id).in_display_order
       candidates.where(id: TypeVariant.select(:workflow_id)).first || candidates.first
     end
+
+    # Lacking one to reuse, the type keeps the record created with it, which the wizard then
+    # treats as one it started: named on Continue, discarded once abandoned.
+    def keep_as_started_workflow(id) = @started_workflow_id = id
 
     def reuse_existing_form
       variant = @type.default_variant
@@ -223,11 +227,15 @@ module WorkPackageTypes
       return advance unless workflow&.used_by_one_variant?
       return render :show, status: :unprocessable_content unless update_matrix.success?
 
-      ask_for_name(workflow)
+      ask_for_name_if_started(workflow, @started_workflow_id)
     end
 
     def discard_abandoned(model_class, started_id)
       NamedReferences::DiscardStartedService.new(model_class:).call(started_id)
+    end
+
+    def ask_for_name_if_started(record, started_id)
+      record.id == started_id ? ask_for_name(record) : advance
     end
 
     def ask_for_name(record)
