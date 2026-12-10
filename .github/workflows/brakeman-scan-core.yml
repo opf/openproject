@@ -44,7 +44,6 @@ jobs:
             --ensure-no-obsolete-ignore-entries \
             --ensure-ignore-notes \
             --no-exit-on-warn \
-            --no-exit-on-error \
             --format sarif \
             --output output.sarif.json
 
