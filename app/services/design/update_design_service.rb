@@ -65,19 +65,20 @@ module Design
         DesignColor.delete_all
       end
 
-      params[:colors].each do |param_variable, param_hexcode|
-        if design_color = DesignColor.find_by(variable: param_variable)
-          if param_hexcode.blank?
-            design_color.destroy
-          elsif design_color.hexcode != param_hexcode
-            design_color.hexcode = param_hexcode
-            design_color.save
-          end
-        else
-          # create that design_color
-          design_color = DesignColor.new variable: param_variable, hexcode: param_hexcode
-          design_color.save
-        end
+      existing_colors = DesignColor.where(variable: params[:colors].keys).index_by(&:variable)
+
+      params[:colors].each do |variable, hexcode|
+        apply_color(existing_colors[variable], variable, hexcode)
+      end
+    end
+
+    def apply_color(design_color, variable, hexcode)
+      if design_color.nil?
+        DesignColor.create!(variable:, hexcode:)
+      elsif hexcode.blank?
+        design_color.destroy!
+      elsif design_color.hexcode != hexcode
+        design_color.update!(hexcode:)
       end
     end
 

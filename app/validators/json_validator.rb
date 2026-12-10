@@ -61,20 +61,17 @@ class JsonValidator < ActiveModel::EachValidator
   # catch JSON parsing errors.
   def inject_setter_method(klass, attributes)
     attributes.each do |attribute|
-      # rubocop:disable-next Style/DocumentDynamicEvalDefinition
-      klass.class_eval <<-RUBY, __FILE__, __LINE__ + 1
-        attr_reader :"#{attribute}_invalid_json"
-        define_method "#{attribute}=" do |args|
-          begin
-            @#{attribute}_invalid_json = nil
-            args = ::ActiveSupport::JSON.decode(args) if args.is_a?(::String)
-            super(args)
-          rescue ActiveSupport::JSON.parse_error
-            @#{attribute}_invalid_json = args
-            super({})
-          end
-        end
-      RUBY
+      invalid_json_variable = :"@#{attribute}_invalid_json"
+
+      klass.attr_reader :"#{attribute}_invalid_json"
+      klass.define_method(:"#{attribute}=") do |args|
+        instance_variable_set(invalid_json_variable, nil)
+        args = ::ActiveSupport::JSON.decode(args) if args.is_a?(::String)
+        super(args)
+      rescue ::ActiveSupport::JSON.parse_error
+        instance_variable_set(invalid_json_variable, args)
+        super({})
+      end
     end
   end
 

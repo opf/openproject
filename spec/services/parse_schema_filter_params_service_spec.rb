@@ -45,7 +45,7 @@ RSpec.describe ParseSchemaFilterParamsService do
     let(:found_types) { [type] }
 
     before do
-      visible_projects = double("visible_projects")
+      visible_projects = instance_double(ActiveRecord::Relation)
 
       allow(Project)
         .to receive(:visible)
@@ -63,7 +63,7 @@ RSpec.describe ParseSchemaFilterParamsService do
         .and_return(found_types)
     end
 
-    context "valid" do
+    context "with a valid filter" do
       it "is a success" do
         expect(result).to be_success
       end
@@ -130,6 +130,48 @@ RSpec.describe ParseSchemaFilterParamsService do
 
       it "returns an error message" do
         expect(result.errors.messages[:base]).to contain_exactly("A value is invalid.")
+      end
+    end
+
+    context "with a value that only contains a valid id" do
+      context "with a third segment" do
+        let(:filter) do
+          [{ "id" => { "values" => ["#{project.id}-#{type.id}-3"], "operator" => "=" } }]
+        end
+
+        it "returns an error message" do
+          expect(result.errors.messages[:base]).to contain_exactly("A value is invalid.")
+        end
+      end
+
+      context "with leading garbage" do
+        let(:filter) do
+          [{ "id" => { "values" => ["bogus#{project.id}-#{type.id}"], "operator" => "=" } }]
+        end
+
+        it "returns an error message" do
+          expect(result.errors.messages[:base]).to contain_exactly("A value is invalid.")
+        end
+      end
+
+      context "with trailing garbage" do
+        let(:filter) do
+          [{ "id" => { "values" => ["#{project.id}-#{type.id}bogus"], "operator" => "=" } }]
+        end
+
+        it "returns an error message" do
+          expect(result.errors.messages[:base]).to contain_exactly("A value is invalid.")
+        end
+      end
+
+      context "with a newline before a valid id" do
+        let(:filter) do
+          [{ "id" => { "values" => ["bogus\n#{project.id}-#{type.id}"], "operator" => "=" } }]
+        end
+
+        it "returns an error message" do
+          expect(result.errors.messages[:base]).to contain_exactly("A value is invalid.")
+        end
       end
     end
 

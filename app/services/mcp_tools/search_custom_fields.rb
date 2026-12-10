@@ -37,7 +37,7 @@ module McpTools
     enable_pagination
 
     filter :id
-    filter :name, filter_proc: ->(cfs, v) { cfs.where("name ILIKE '%#{OpenProject::SqlSanitization.quoted_sanitized_sql_like(v)}%'") }
+    filter :name, filter_proc: ->(cfs, v) { cfs.where("name ILIKE ?", "%#{CustomField.sanitize_sql_like(v)}%") }
 
     input_schema(
       additionalProperties: false,
