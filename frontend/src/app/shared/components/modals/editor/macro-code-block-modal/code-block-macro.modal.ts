@@ -69,7 +69,6 @@ export class CodeBlockMacroModalComponent extends OpModalComponent implements Af
     language_hint: this.I18n.t('js.editor.macro.code_block.language_hint'),
     button_save: this.I18n.t('js.button_save'),
     button_cancel: this.I18n.t('js.button_cancel'),
-    close_popup: this.I18n.t('js.close_popup_title'),
   };
 
   constructor() {

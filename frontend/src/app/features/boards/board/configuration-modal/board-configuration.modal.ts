@@ -55,7 +55,6 @@ export class BoardConfigurationModalComponent extends OpModalComponent implement
 
   public text = {
     title: this.I18n.t('js.boards.configuration_modal.title'),
-    closePopup: this.I18n.t('js.close_popup_title'),
 
     applyButton: this.I18n.t('js.modals.button_apply'),
     cancelButton: this.I18n.t('js.modals.button_cancel'),

@@ -70,7 +70,6 @@ export class SaveQueryModalComponent extends OpModalComponent {
     label_visibility_settings: this.I18n.t('js.label_visibility_settings'),
     button_save: this.I18n.t('js.modals.button_save'),
     button_cancel: this.I18n.t('js.button_cancel'),
-    close_popup: this.I18n.t('js.close_popup_title'),
   };
 
   public setValues(change:QuerySharingChange):void {

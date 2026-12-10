@@ -73,7 +73,6 @@ export class WpTableConfigurationModalComponent extends OpModalComponent impleme
 
   public text = {
     title: this.I18n.t('js.work_packages.table_configuration.modal_title'),
-    closePopup: this.I18n.t('js.close_popup_title'),
 
     columnsLabel: this.I18n.t('js.label_columns'),
     selectedColumns: this.I18n.t('js.description_selected_columns'),

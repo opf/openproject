@@ -57,7 +57,6 @@ export class ChildPagesMacroModalComponent extends OpModalComponent implements A
     include_parent: this.I18n.t('js.editor.macro.child_pages.include_parent'),
     button_save: this.I18n.t('js.button_save'),
     button_cancel: this.I18n.t('js.button_cancel'),
-    close_popup: this.I18n.t('js.close_popup_title'),
   };
 
   constructor() {
