@@ -370,7 +370,7 @@ When this flag is true, the seeder runs only if no custom design (`CustomStyle`)
 - `drop_old_sessions_on_login` (default: false)
 - [`auth_source_sso`](#auth-source-sso) (default: nil)
 - [`omniauth_direct_login_provider`](#omniauth-direct-login-provider) (default: nil)
-- [`oauth_allow_remapping_of_existing_users`](#prevent-omniauth-remapping-of-existing-users) (default: true)
+- [`oauth_allow_remapping_of_existing_users`](#prevent-omniauth-remapping-of-existing-users) (default: true, deprecated)
 - [`password_login`](#password-login) (default: all)
 - [`password_login_bypass_logins`](#password-login) (default: [])
 - [`password_login_bypass_principal_ids`](#password-login) (default: [])
@@ -590,12 +590,13 @@ OPENPROJECT_OMNIAUTH__DIRECT__LOGIN__PROVIDER="google"
 
 ### Prevent omniauth remapping of existing users
 
-Per default external authentication providers through OmniAuth (such as SAML or OpenID connect providers) are allowed to take over existing
-accounts if the mapped login is already taken. This is usually desirable, if you have e.g., accounts created through LDAP and want these
-accounts to be accessible through a SSO provider as well
+This variable is deprecated. Remapping of existing users is now an option of each identity provider. See
+[Remapping existing users](../../system-admin-guide/authentication/login-registration-settings/#remapping-existing-users), including its
+security implications.
 
-If you want to prevent this from happening, you can set this variable to false. In this case, accounts with matching logins will need
-to create a new account.
+OpenProject reads this variable only once, during the upgrade that introduced the option for each identity provider. Its value is copied
+to every identity provider that exists at that time. Identity providers created afterwards start with remapping turned off. Changing this
+variable after the upgrade has no effect.
 
 _default: true_
 

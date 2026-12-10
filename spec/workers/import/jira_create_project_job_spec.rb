@@ -29,10 +29,7 @@
 
 require "spec_helper"
 
-# The import only produces valid data with semantic identifiers enabled: Jira project keys are
-# uppercase, which Projects::Identifier rejects in classic mode.
-RSpec.describe Import::JiraCreateProjectJob,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateProjectJob do
   include_context "with jira project import data"
 
   describe "#perform" do

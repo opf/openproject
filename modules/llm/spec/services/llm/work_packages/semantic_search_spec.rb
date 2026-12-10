@@ -31,6 +31,7 @@ require "spec_helper"
 require_module_spec_helper
 
 RSpec.describe Llm::WorkPackages::SemanticSearch,
+               with_ee: %i[semantic_search],
                with_flag: { llm_connection: true, semantic_search: true },
                with_settings: { llm_features_enabled: true } do
   let!(:provider) { create(:inference_provider, :with_models) }
@@ -40,16 +41,16 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
 
   # A binding may only point at a ready index, so later state changes have to
   # happen behind the model's back.
-  def activate_semantic_index
-    semantic_index = create(:semantic_index, state: "ready", model_identifier: "bge-m3",
-                                             embedding_vector_dimensions: 3)
+  def activate_semantic_index(*traits)
+    semantic_index = create(:semantic_index, :ready, *traits, model_identifier: "bge-m3",
+                                                              embedding_vector_dimensions: 3)
     create(:llm_feature_binding, llm_connection: connection, feature_key: "semantic_search",
                                  semantic_index:)
     semantic_index
   end
 
   describe ".available?" do
-    it "is false without an active Semantic Index" do
+    it "is false without an active semantic index" do
       expect(described_class).not_to be_available
     end
 
@@ -61,21 +62,24 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
       end
     end
 
-    it "is false while the active semantic index has never been indexed" do
+    it "is false while the active semantic index has no embeddings yet" do
       semantic_index = activate_semantic_index
-      semantic_index.update_columns(state: "not_indexed")
+      WorkPackageEmbedding.for_semantic_index(semantic_index).delete_all
 
       expect(described_class).not_to be_available
     end
 
-    it "is true while the active semantic index is indexing, ready or has failed" do
+    it "stays true while the active semantic index is indexed" do
+      activate_semantic_index(:indexing)
+
+      expect(described_class).to be_available
+    end
+
+    it "stays true when the active index has a recorded error" do
       semantic_index = activate_semantic_index
+      semantic_index.update_columns(error_message: "Some WPs failed")
 
-      %w[indexing ready failed].each do |state|
-        semantic_index.update_columns(state:)
-
-        expect(described_class).to be_available, "expected to be available while #{state}"
-      end
+      expect(described_class).to be_available
     end
 
     it "is false when the index model is no longer offered by the server" do
@@ -91,6 +95,12 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
       expect(described_class).not_to be_available
     end
 
+    it "is false without an enterprise token", with_ee: false do
+      activate_semantic_index
+
+      expect(described_class).not_to be_available
+    end
+
     it "is false when pgvector is unavailable" do
       allow(OpenProject::Llm::Pgvector).to receive(:available?).and_return(false)
       activate_semantic_index
@@ -101,18 +111,18 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
 
   describe ".query_vector" do
     before do
-      allow(Llm::Session).to receive(:for).with(provider).and_return(session_double)
+      allow(Llm::Session).to receive(:for).and_return(session_double)
       allow(session_double).to receive(:embed).and_return(embedding_double)
     end
 
-    it "returns nothing without an active Semantic Index" do
+    it "returns nothing without an active semantic index" do
       expect(described_class.query_vector("some query")).to be_nil
       expect(session_double).not_to have_received(:embed)
     end
 
-    it "returns nothing while the active semantic index has never been indexed" do
+    it "returns nothing while the active semantic index has no embeddings yet" do
       semantic_index = activate_semantic_index
-      semantic_index.update_columns(state: "not_indexed")
+      WorkPackageEmbedding.for_semantic_index(semantic_index).delete_all
 
       expect(described_class.query_vector("some query")).to be_nil
       expect(session_double).not_to have_received(:embed)
@@ -124,6 +134,27 @@ RSpec.describe Llm::WorkPackages::SemanticSearch,
       it "embeds the query with the index's model and dimensions" do
         expect(described_class.query_vector("some query")).to eq(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
         expect(session_double).to have_received(:embed).with("some query", model: "bge-m3", dimensions: 3)
+      end
+
+      it "leaves the dimensions out for an index that does not send them" do
+        SemanticIndex.active.update_columns(send_dimensions: false)
+
+        described_class.query_vector("some query")
+
+        expect(session_double).to have_received(:embed).with("some query", model: "bge-m3", dimensions: nil)
+      end
+
+      it "gives up on a slow LLM server quickly and without retrying" do
+        described_class.query_vector("some query")
+
+        expect(Llm::Session).to have_received(:for)
+          .with(provider, timeout: described_class::QUERY_EMBEDDING_TIMEOUT.to_f, max_retries: 0)
+      end
+
+      it "gives up after the given timeout" do
+        described_class.query_vector("some query", timeout: 0.5.seconds)
+
+        expect(Llm::Session).to have_received(:for).with(provider, timeout: 0.5, max_retries: 0)
       end
 
       it "embeds the same query only once per request" do

@@ -89,6 +89,7 @@ pt-PT:
         label: Etiqueta
         prompt: Prompt
         result_mode: Result
+        temperature: Temperature
         types: Tipos de pacote de trabalho
         usage_scope: Âmbito
       ai/text_transform_run:
@@ -477,6 +478,7 @@ pt-PT:
         avatar_type: Tipo de avatar
         button_update_alerts: Atualizar alertas
         button_update_look_and_feel: Atualizar o aspeto e a sensação
+        button_update_search: Update search
         button_update_user_information: Atualizar perfil
         comments_sorting: Apresentar as atividades dos pacotes de trabalho ordenadas por
         daily_reminders: Lembretes diários
@@ -489,6 +491,7 @@ pt-PT:
         force_light_theme_contrast_caption: Utiliza a versão de alto contraste do modo Claro quando o modo de cor automático está selecionado.
         header_alerts: Alertas
         header_look_and_feel: Aspeto e sensação
+        header_search: Search
         impaired: Modo de acessibilidade
         increase_contrast: Aumentar contraste
         increase_contrast_caption: Ativa o modo de alto contraste para o modo de cor escolhido.
@@ -496,6 +499,11 @@ pt-PT:
         mode_guideline: Alguns modos substituirão as cores personalizadas do tema para acessibilidade e legibilidade. Selecione o modo Ligeiro para ter suporte total para temas personalizados.
         require_double_click_for_inline_edit: Exigir duplo clique para editar campos
         require_double_click_for_inline_edit_caption: Quando ativado, um único clique deixa de abrir um campo para edição. Isto facilita a seleção e a cópia de texto, por exemplo, na descrição de um pacote de trabalho.
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: Modo de cor
         time_format: Formato da hora
         time_zone: Fuso horário
@@ -552,6 +560,7 @@ pt-PT:
         duration: Duração
         end_deletion: Final da exclusão
         end_insertion: Final da inserção
+        external_links: External links
         identifier: Identificador
         ignore_non_working_days: Ignorar dias não úteis
         include_non_working_days:
@@ -693,6 +702,14 @@ pt-PT:
         user_in_ldap_managed_department: Este utilizador pertence a um departamento gerido por sincronização LDAP, e não pode ser transferido.
         wrong_length: tamanho errado (deve ser %{count} caracteres).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -967,6 +984,16 @@ pt-PT:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: As durações têm de ser números positivos.
               hours_per_day_are_missing: O número de horas por dia tem de ser definido.
               hours_per_day_is_out_of_bounds: O número de horas por dia não pode ser superior a 24
@@ -1784,12 +1811,18 @@ pt-PT:
             title: Criar etiquetas
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: Criar relações pai-filho para '%{jira_project_name}'
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: Criar projeto '%{jira_project_name}'
           JiraCreateProjectRoleJob:
             title: Criar cargo de projeto 'JiraMember'
           JiraCreateProjectTimeEntriesJob:
             title: Criar registos de tempo para '%{jira_project_name}'
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: Criar versões para '%{jira_project_name}'
           JiraCreateProjectWorkPackagesJob:
@@ -1798,10 +1831,12 @@ pt-PT:
             title: Criar relações para '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Criar sprints
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: Criar utilizadores
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Transferir anexos de pacotes de trabalho para '%{jira_project_name}'
           JiraFetchCustomFieldJob:
@@ -1812,6 +1847,8 @@ pt-PT:
             title: Obter prioridades
           JiraFetchProjectBoardsJob:
             title: Obter quadros do projeto '%{jira_project_name}'
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: Obter ocorrências do projeto '%{jira_project_name}'
           JiraFetchProjectVersionsJob:
@@ -2034,8 +2071,8 @@ pt-PT:
               rest_line_text: A transferir anexos para mais %{projects_number} projetos
               title: Transferir anexos
             '2':
-              rest_line_text: A obter ocorrências, quadros e versões para mais %{projects_number} projetos
-              title: Obter ocorrências, quadros e versões do projeto
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: Obter utilizadores, sprints e campos personalizados
@@ -2044,13 +2081,13 @@ pt-PT:
               title: Criar utilizadores, grupos e participações
             '5':
               rest_line_text: ''
-              title: Criar cargos e campos personalizados
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: A criar mais %{projects_number} projetos
               title: Criar projetos
             '7':
-              rest_line_text: A criar versões e sprints para mais %{projects_number} projetos
-              title: Criar versões e sprints do projeto
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: A criar pacotes de trabalho para mais %{projects_number} projetos
               title: Criar pacotes de trabalho
@@ -2349,12 +2386,19 @@ pt-PT:
         label_caption: Este é o nome que será visível para os utilizadores no editor.
         result_mode_caption: Choose what users can do with the generated text.
         select_types: Selecionar tipos
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: Adicione tipos de pacote de trabalho para os quais esta ação deve estar disponível. Todas as variantes disponíveis serão incluídas automaticamente.
         usage_scope_caption: 'Pode limitar onde esta ação está visível: em todo o lado (incluindo comentários, wikis e campos personalizados), para todos os tipos de pacote de trabalho ou para determinados tipos de pacote de trabalho.'
       index:
+        assistant_details_title: Assistant details
         description: O assistente de texto dá aos utilizadores ações com tecnologia LLM para os ajudar a escrever, organizar e rever o texto da descrição dos pacotes de trabalho. Aqui, pode criar novas ações com os seus próprios prompts e instruções.
         label_add_action: Ação
         label_aria_add_action: Adicionar ação
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: Ações
       index_component:
         blank_slate:
@@ -2379,6 +2423,15 @@ pt-PT:
         scope_specific_work_package_types:
           one: "%{count} tipo de pacote de trabalho"
           other: "%{count} tipos de pacote de trabalho"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: Todos os tipos de pacote de trabalho
         everywhere: Em todo o lado
@@ -3679,6 +3732,9 @@ pt-PT:
         gantt_include_without_dates:
           caption: Work packages without start and finish date are listed with empty chart cells.
           label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: Selecione o nível de amplicação para as datas apresentadas no gráfico.
           label: Níveis de ampliação
@@ -6622,6 +6678,8 @@ pt-PT:
   setting_after_login_default_redirect_url_example_html: 'Defina um caminho predefinido para redirecionar os utilizadores após o início de sessão, caso não tenha sido fornecido um link de retorno. Redireciona para a página inicial se não estiver definido. <br/> Exemplo: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: Protocolos de ligação permitidos
   setting_allowed_link_protocols_text_html: Permitir que estes protocolos sejam apresentados como ligações nas descrições do pacote de trabalho, campos de texto longos e comentários. Por exemplo, %{tel_code} ou %{element_code}. Introduza um protocolo por linha. <br/> Protocolos %{http_code}, %{https_code} e %{mailto_code} são sempre permitidos.
   setting_antivirus_scan_action: Ação para ficheiro infetado
@@ -6699,6 +6757,8 @@ pt-PT:
     '
   setting_date_format: Data
   setting_default_language: Idioma predefinido
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: Módulos ativos por predefinição para novos projetos
   setting_default_projects_public: Projetos novos são públicos por omissão
   setting_default_projects_wiki: Permite a funcionalidade de wiki para novos projetos por padrão
@@ -8129,13 +8189,6 @@ pt-PT:
       note_placeholder: Porque está a definir este lembrete?
       success_deletion_message: Lembrete eliminado com sucesso.
       success_update_message: Lembrete atualizado com sucesso.
-  work_package_watchers_tab:
-    button_add_watcher: Add watcher
-    currently_watching: Currently watching
-    empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: Adicione relações a outros pacotes de trabalho para criar uma ligação entre eles.
@@ -8212,6 +8265,13 @@ pt-PT:
       relates_to_description: Cria uma ligação visível entre os dois pacotes de trabalho sem qualquer efeito adicional
       required_description: Assinala este pacote de trabalho como sendo um requisito para o pacote relacionado
       requires_description: Marca o pacote de trabalho relacionado como um requisito para este
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: "%{work_package} agora atribuído a si."

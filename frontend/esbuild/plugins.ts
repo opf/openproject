@@ -38,6 +38,8 @@ const customConfigPlugin:Plugin = {
     // frimousse emoji-picker locale data alone loses ~3.5 MB of escaping.
     // Byte content decodes to the identical string at runtime.
     options.charset = 'utf8';
+    // i18n-js imports bare lodash submodules; alias them so lodash is bundled once.
+    options.alias = { ...(options.alias ?? {}), lodash: 'lodash-es' };
     if (options.minifySyntax) {
       // Primer elements use Catalyst which gets their tag names from their class names.
       // Minification changes the class names and will break those imports.

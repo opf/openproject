@@ -32,8 +32,10 @@ module SemanticIndexes
     protected
 
     def after_persist(service_result)
-      activate_if_first_created(service_result.result)
-      service_result
+      semantic_index = service_result.result
+      schedule_indexing(semantic_index) if semantic_index.automatic_updates?
+      activate_if_first_created(semantic_index)
+      super
     end
 
     private
@@ -44,6 +46,10 @@ module SemanticIndexes
       binding = SemanticIndex.semantic_search_binding
       binding.semantic_index = semantic_index
       binding.save
+    end
+
+    def schedule_indexing(semantic_index)
+      Llm::IndexWorkPackagesJob.perform_later(semantic_index.id)
     end
   end
 end

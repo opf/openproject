@@ -39,6 +39,70 @@ RSpec.describe "Admin text actions", :skip_csrf,
 
   current_user { admin }
 
+  describe "GET /admin/text_actions with the LLM connection feature",
+           with_flag: { ai_text_actions: true, llm_connection: true } do
+    let(:gateway) { instance_double(AI::TextTransforms::NullGateway) }
+
+    before do
+      allow(AI::TextTransforms::Gateway).to receive(:build).and_return(gateway)
+      allow(gateway).to receive(:readiness).and_return(readiness)
+    end
+
+    context "when the LLM settings are disabled" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :no_connection) }
+
+      it "shows a dismissible warning that links to the LLM settings" do
+        get admin_text_actions_path
+
+        expect(page).to have_test_selector("text-assistant-llm-disabled-banner", text: "are disabled")
+        expect(page).to have_link(I18n.t("admin.text_actions.index.llm_disabled_button"), href: llm_connection_path)
+        expect(page).to have_link("LLM settings", href: llm_connection_path)
+      end
+    end
+
+    context "when the text assistant feature is switched off" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :feature_disabled) }
+
+      it "shows a warning the user can dismiss, with a link that stays in the application" do
+        get admin_text_actions_path
+
+        banner = page.find(:xpath, "//x-banner[.//*[@data-test-selector='text-assistant-llm-disabled-banner']]")
+        expect(banner).to have_css(".Banner-close button[data-action*='dismiss']")
+        expect(banner).to have_no_css("a[target='_blank']")
+      end
+    end
+
+    context "when no model is chosen for the text assistant" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :unbound) }
+
+      it "shows no warning" do
+        get admin_text_actions_path
+
+        expect(page).to have_no_test_selector("text-assistant-llm-disabled-banner")
+      end
+    end
+
+    context "without the LLM connection feature", with_flag: { ai_text_actions: true, llm_connection: false } do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(false, :no_connection) }
+
+      it "shows no warning" do
+        get admin_text_actions_path
+
+        expect(page).to have_no_test_selector("text-assistant-llm-disabled-banner")
+      end
+    end
+
+    context "when the model is ready" do
+      let(:readiness) { AI::TextTransforms::Gateway::Readiness.new(true, nil) }
+
+      it "shows no warning" do
+        get admin_text_actions_path
+
+        expect(page).to have_no_test_selector("text-assistant-llm-disabled-banner")
+      end
+    end
+  end
+
   describe "GET /admin/text_actions" do
     let!(:action) { create(:ai_text_action, label: "Fix grammar") }
 
@@ -180,6 +244,89 @@ RSpec.describe "Admin text actions", :skip_csrf,
 
       expect(response).to redirect_to(admin_text_actions_path)
       expect(AI::TextAction.find_by!(label: "Suggest subject")).to be_result_mode_copy
+    end
+
+    describe "temperature" do
+      let(:gateway) { instance_double(AI::TextTransforms::Gateway) }
+      let(:options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :range, min: 0.0, max: 1.0) }
+
+      before do
+        allow(AI::TextTransforms::Gateway).to receive(:build).and_return(gateway)
+        allow(gateway).to receive_messages(temperature_options: options, thinking_options: AI::TextTransforms::Gateway.new.thinking_options)
+      end
+
+      it "stores a temperature within the range of the model" do
+        post admin_text_actions_path,
+             params: { ai_text_action: { label: "Translate", prompt: "Translate the text.", temperature: "0.4" } }
+
+        expect(AI::TextAction.find_by!(label: "Translate").temperature).to eq(0.4)
+      end
+
+      it "stores none for a blank field" do
+        post admin_text_actions_path,
+             params: { ai_text_action: { label: "Translate", prompt: "Translate the text.", temperature: "" } }
+
+        expect(AI::TextAction.find_by!(label: "Translate").temperature).to be_nil
+      end
+
+      it "keeps a stored temperature above the range editable in the form" do
+        action = create(:ai_text_action, temperature: 1.5)
+
+        get edit_admin_text_action_path(action)
+
+        expect(page).to have_css("input[name='ai_text_action[temperature]'][max='1.5']")
+      end
+
+      context "when the model is unknown to the registry" do
+        let(:options) { AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :free_text, min: 0.0, max: nil) }
+
+        it "sets no upper bound for a stored temperature" do
+          action = create(:ai_text_action, temperature: 0.3)
+
+          get edit_admin_text_action_path(action)
+
+          expect(page.find_field("ai_text_action[temperature]")[:max]).to be_nil
+        end
+      end
+
+      it "keeps the stored bound when a rejected temperature is shown again" do
+        action = create(:ai_text_action, temperature: 0.5)
+
+        patch admin_text_action_path(action), params: { ai_text_action: { temperature: "1.7" } }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(page).to have_css("input[name='ai_text_action[temperature]'][max='1.0']")
+      end
+
+      it "rejects a temperature that is not a number" do
+        post admin_text_actions_path,
+             params: { ai_text_action: { label: "Translate", prompt: "Translate the text.", temperature: "NaN" } }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(AI::TextAction.count).to eq(0)
+      end
+
+      context "when the provider refuses a temperature while the model thinks" do
+        let(:options) do
+          AI::TextTransforms::Gateway::TemperatureOptions.new(kind: :range, min: 0.0, max: 1.0, muted_by_thinking: true)
+        end
+
+        it "says that the temperature is not sent" do
+          get new_admin_text_action_path
+
+          expect(page).to have_text(I18n.t("admin.text_actions.form.temperature_muted_by_thinking"))
+        end
+      end
+
+      it "rejects a temperature outside the range of the model" do
+        expect do
+          post admin_text_actions_path,
+               params: { ai_text_action: { label: "Translate", prompt: "Translate the text.", temperature: "1.5" } }
+        end.not_to change(AI::TextAction, :count)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).to include("must be between 0.0 and 1.0")
+      end
     end
 
     it "drops stale type ids and template injection for the everywhere scope" do

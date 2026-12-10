@@ -36,6 +36,35 @@ RSpec.describe AI::TextAction do
   it { is_expected.to validate_length_of(:label).is_at_most(255) }
   it { is_expected.to validate_presence_of(:prompt) }
 
+  describe "temperature" do
+    it "is optional" do
+      action.temperature = nil
+
+      expect(action).to be_valid
+    end
+
+    it "allows zero and positive numbers" do
+      [0, 0.7, 2].each do |value|
+        action.temperature = value
+
+        expect(action).to be_valid
+      end
+    end
+
+    it "rejects a number that is not finite" do
+      action.temperature = Float::INFINITY
+
+      expect(action).not_to be_valid
+    end
+
+    it "rejects a negative number" do
+      action.temperature = -0.1
+
+      expect(action).not_to be_valid
+      expect(action.errors[:temperature]).to be_present
+    end
+  end
+
   describe "usage_scope" do
     it "defaults to everywhere" do
       expect(described_class.new.usage_scope).to eq("everywhere")

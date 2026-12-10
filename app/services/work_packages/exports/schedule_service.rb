@@ -38,6 +38,7 @@ class WorkPackages::Exports::ScheduleService
     format
     gantt_include_without_dates
     gantt_mode
+    gantt_repeat_id
     gantt_width
     header_text_right
     hyphenation

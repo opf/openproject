@@ -60,6 +60,31 @@ RSpec.describe AI::TextTransforms::Execution,
                          ])
   end
 
+  describe "temperature" do
+    let(:gateway) { AI::TextTransforms::FakeGateway.new(deltas: %w[a]) }
+
+    it "sends none when neither the action nor the settings name one" do
+      execute(gateway)
+
+      expect(gateway.calls.last[:temperature]).to be_nil
+    end
+
+    it "sends the default temperature of the settings", with_settings: { ai_text_assistant_temperature: "0.3" } do
+      execute(gateway)
+
+      expect(gateway.calls.last[:temperature]).to eq(0.3)
+    end
+
+    it "sends the temperature of the action over the default",
+       with_settings: { ai_text_assistant_temperature: "0.3" } do
+      run.action.update!(temperature: 1.2)
+
+      execute(gateway)
+
+      expect(gateway.calls.last[:temperature]).to eq(1.2)
+    end
+  end
+
   it "builds the completed text from the deltas, not from the gateway's return value" do
     gateway = AI::TextTransforms::FakeGateway.new(deltas: %w[a b])
     allow(gateway).to receive(:stream).and_wrap_original do |original, **args, &block|
@@ -78,7 +103,8 @@ RSpec.describe AI::TextTransforms::Execution,
 
     execute(gateway)
 
-    expect(gateway.calls).to eq([{ system: run.system_prompt, user: run.input, timeout: described_class::BUDGET }])
+    expect(gateway.calls)
+      .to eq([{ system: run.system_prompt, user: run.input, timeout: described_class::BUDGET, temperature: nil }])
   end
 
   it "ends cancelled with only the status event when cancellation is requested between flushes" do

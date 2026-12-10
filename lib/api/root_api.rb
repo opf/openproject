@@ -70,6 +70,7 @@ module API
 
       def authenticate
         User.current = warden.authenticate! scope: authentication_scope
+        invalidate_stale_session if env[OpenProject::Authentication::Strategies::Warden::Session::STALE_SESSION_KEY]
 
         if Setting.login_required? && !logged_in? && !allowed_unauthenticated_route?
           raise ::API::Errors::Unauthenticated
@@ -78,6 +79,14 @@ module API
 
       def allowed_unauthenticated_route?
         false
+      end
+
+      def invalidate_stale_session
+        ActionDispatch::Request.new(env).reset_session
+        # The API usually suppresses session writes but in this case it's needed so
+        # the browser doesn't keep the cookie that belongs to a deleted session
+        request.session_options[:skip] = false
+        header.merge!(OpenProject::Authentication::ClearSiteData.response_headers)
       end
 
       def set_localization

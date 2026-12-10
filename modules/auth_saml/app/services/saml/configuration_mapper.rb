@@ -41,6 +41,8 @@ module Saml
         "options" => options,
         "slug" => options.delete("name"),
         "limit_self_registration" => ActiveModel::Type::Boolean.new.cast(options.delete("limit_self_registration")),
+        "allow_remapping_of_existing_users" =>
+          ActiveModel::Type::Boolean.new.cast(options.delete("allow_remapping_of_existing_users")),
         "display_name" => options.delete("display_name") || "SAML"
       }.compact
     end

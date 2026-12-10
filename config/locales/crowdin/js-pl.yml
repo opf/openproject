@@ -348,6 +348,7 @@ pl:
     general_text_no: nie
     general_text_yes: tak
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: We wszystkich projektach
       close_search: Zakończ wyszukiwanie
       current_project: W tym projekcie
@@ -355,8 +356,6 @@ pl:
       direct_hit_available: Znaleziono pakiet roboczy o dokładnym identyfikatorze. Aby go otworzyć, naciśnij klawisz Enter.
       items_available: 'Dostępne elementy: %{count}'
       recently_viewed: Ostatnio wyświetlane
-      search_by_meaning: Wyszukaj według znaczenia
-      search_mode: Tryb wyszukiwania
       search_placeholder_expanded: Wyszukuj pakiety robocze według tematu, projektu, typu, statusu lub identyfikatora
       title:
         all_projects: Wszystkie projekty

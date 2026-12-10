@@ -139,6 +139,9 @@ id:
   caption_meeting_template_select: Select a template to automatically copy its agenda items
   caption_template_project_select: Please select the project in which to create this meeting template
   description_attended: hadir
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Gagal mengirim notifikasi.
   error_notification_with_errors: 'Gagal mengirim notifikasi. Berikut penerima yang tidak terkirim: %{recipients}'
   events:
@@ -708,6 +711,7 @@ id:
   text_agenda_backlog_clear_description: 'Are you sure you want to remove all items currently in the agenda backlog? This action is not reversible.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} cancelled meetings"
   text_agenda_item_dialog_skipping_cancelled_one: cancelled meeting on %{date}
   text_agenda_item_dialog_skipping_closed_many: "%{count} closed meetings"
@@ -721,6 +725,7 @@ id:
   text_agenda_item_no_available_occurrence: No upcoming occurrences are available.
   text_agenda_item_no_notes: Tidak ada catatan yang diberikan
   text_agenda_item_not_editable_anymore: Item agenda ini tidak dapat disunting kembali.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Item agenda "%{title}"
   text_agenda_work_package_deleted: Agenda item untuk paket kerja yang dihapus
   text_backlog_clear_error: Terjadi satu atau beberapa kesalahan saat mencoba menghapus backlog.
@@ -758,6 +763,7 @@ id:
   text_meeting_template_blank_slate: You can create a new template for one-time meetings
   text_meeting_template_blank_slate_heading: There are no templates to display
   text_meeting_template_sharing_description: This template can be shared with subprojects or other projects in this instance. Only the agenda items and attachments will be copied.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'Surel ini berisi entri ics untuk rapat di bawah:'
   text_onetime_meeting_template_banner: You are currently editing a meeting template. You can use this template to create one-time meetings with a predefined agenda. Changes will not affect already-created meetings.
   text_onetime_meeting_template_empty_description: Add agenda items, sections and attachments here. They will be included in every meeting created using this template.

@@ -39,7 +39,8 @@ RSpec.describe Llm::DetectCapabilitiesJob, :llm_server_helpers, :webmock do
 
     described_class.perform_now(provider.id)
 
-    expect(provider.capability_verdicts.pluck(:model_id, :source)).to eq([["bge-m3", "probe"]])
+    expect(provider.capability_verdicts.pluck(:model_id, :capability, :source))
+      .to contain_exactly(%w[bge-m3 embeddings probe], %w[bge-m3 custom_dimensions probe])
   end
 
   it "leaves another provider alone" do

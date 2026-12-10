@@ -3,9 +3,7 @@
     if @state == :show
       grid_layout("op-meeting-section", tag: :div) do |grid|
         grid.with_area(:"drag-handle", tag: :div, classes: "hide-when-print") do
-          if editable?
-            render(Primer::OpenProject::DragHandle.new(classes: "handle"))
-          end
+          drag_handle if editable?
         end
 
         grid.with_area(:content, tag: :span) do
@@ -37,7 +35,10 @@
                 add_work_package_action(menu)
               end
 
-              with_item_group(menu) { move_actions(menu) } unless first? && last?
+              if movable?
+                menu.with_divider(data: { sortable_lists__item_target: "moveDivider" })
+                with_move_submenu(menu, data: { test_selector: "meeting-section-move-menu" })
+              end
               with_item_group(menu) { delete_action_item(menu) }
             end
           end
@@ -48,16 +49,13 @@
         model: @meeting_section,
         method: :put,
         url: project_meeting_section_path(@meeting_section.meeting.project, @meeting_section.meeting, @meeting_section),
-        data: {
-          controller: "meetings--section-form scroll-into-view",
-          "meetings--section-form-cancel-url-value": cancel_edit_project_meeting_section_path(
-            @meeting_section.meeting.project,
-            @meeting_section.meeting,
-            @meeting_section
-          )
-        }
+        data: edit_form_data
       ) do |f|
-        flex_layout do |editable_title_form|
+        flex_layout(align_items: :center) do |editable_title_form|
+          editable_title_form.with_column(classes: "hide-when-print") do
+            drag_handle
+          end
+
           editable_title_form.with_column(flex: 1, mr: 2, pl: 2) do
             render(MeetingSection::Title.new(f))
           end

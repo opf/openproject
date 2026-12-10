@@ -142,6 +142,9 @@ fr:
         description_server_unavailable: |-
           Impossible d'ouvrir le document, car le serveur de collaboration textuelle en temps réel est inaccessible.
           Veuillez contacter l'administrateur si le problème persiste.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Onglets du document
     subheader:
       filter:

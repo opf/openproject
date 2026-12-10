@@ -53,6 +53,8 @@ module Design
 
     def set_logo
       custom_style.theme_logo = params[:logo].presence
+      custom_style.theme_logo_dark = params[:logo_dark].presence
+      custom_style.theme_logo_light_high_contrast = params[:logo_light_high_contrast].presence
     end
 
     def set_colors

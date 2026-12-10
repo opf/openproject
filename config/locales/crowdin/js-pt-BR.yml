@@ -348,6 +348,7 @@ pt-BR:
     general_text_no: não
     general_text_yes: sim
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Em todos os projetos
       close_search: Fechar pesquisa
       current_project: Neste projeto
@@ -355,8 +356,6 @@ pt-BR:
       direct_hit_available: Pacote de trabalho com ID exato encontrado. Pressione Enter para abri-lo.
       items_available: "%{count} itens disponíveis"
       recently_viewed: Visualizado recentemente
-      search_by_meaning: Pesquisar por significado
-      search_mode: Modo de pesquisa
       search_placeholder_expanded: Pesquisar pacotes de trabalho por assunto, projeto, tipo, status ou ID
       title:
         all_projects: todos os projetos

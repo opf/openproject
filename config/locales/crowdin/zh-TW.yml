@@ -89,6 +89,7 @@ zh-TW:
         label: 標籤
         prompt: 提示詞
         result_mode: Result
+        temperature: Temperature
         types: 任務類型
         usage_scope: 範圍
       ai/text_transform_run:
@@ -477,6 +478,7 @@ zh-TW:
         avatar_type: 頭像類型
         button_update_alerts: 更新提醒設定
         button_update_look_and_feel: 更新介面與外觀
+        button_update_search: Update search
         button_update_user_information: 更新個人資料
         comments_sorting: 顯示任務活動，排序方式為
         daily_reminders: 每日提醒
@@ -489,6 +491,7 @@ zh-TW:
         force_light_theme_contrast_caption: 選取自動色彩模式時，使用高對比度版本的「明亮」模式。
         header_alerts: 提醒
         header_look_and_feel: 介面與外觀
+        header_search: Search
         impaired: 協助工具模式
         increase_contrast: 增加對比度
         increase_contrast_caption: 為所選的色彩模式啟用高對比模式。
@@ -496,6 +499,11 @@ zh-TW:
         mode_guideline: 某些模式會覆蓋自訂主題的顏色，以提高可訪問性和可存取性。請選擇「Light」模式，以獲得完整的自訂主題支援。
         require_double_click_for_inline_edit: 需按兩下才能編輯欄位
         require_double_click_for_inline_edit_caption: 啟用後，按一下將不再開啟欄位進行編輯。這可讓您更輕鬆地選取和複製文字，例如任務描述中的文字。
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: 色彩模式
         time_format: 時間格式
         time_zone: 時區
@@ -552,6 +560,7 @@ zh-TW:
         duration: 時長
         end_deletion: 結束刪除
         end_insertion: 結束插入
+        external_links: External links
         identifier: 識別碼
         ignore_non_working_days: 忽略非工作日
         include_non_working_days:
@@ -693,6 +702,14 @@ zh-TW:
         user_in_ldap_managed_department: 此使用者所屬的部門由 LDAP 同步管理，無法移動。
         wrong_length: 長度錯誤 (應該要有 %{count} 個字元)
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -966,6 +983,16 @@ zh-TW:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: 持續時間必須是正數
               hours_per_day_are_missing: 必須定義每天的時數。
               hours_per_day_is_out_of_bounds: 每天小時數不能超過24
@@ -1674,12 +1701,18 @@ zh-TW:
             title: 建立標籤
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: 為「%{jira_project_name}」建立父子關聯
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: 建立專案「%{jira_project_name}」
           JiraCreateProjectRoleJob:
             title: 建立「JiraMember」專案角色
           JiraCreateProjectTimeEntriesJob:
             title: 為「%{jira_project_name}」建立工時紀錄
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: 為「%{jira_project_name}」建立版本
           JiraCreateProjectWorkPackagesJob:
@@ -1688,10 +1721,12 @@ zh-TW:
             title: 為「%{jira_project_name}」建立關聯
           JiraCreateSprintsJob:
             title: 建立衝刺
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: 建立使用者
-          JiraCreateWorkflowTransitionsJob:
-            title: 建立「JiraMember」工作流程轉換
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: 下載「%{jira_project_name}」的任務附件
           JiraFetchCustomFieldJob:
@@ -1702,6 +1737,8 @@ zh-TW:
             title: 擷取優先順序
           JiraFetchProjectBoardsJob:
             title: 擷取專案「%{jira_project_name}」的看板
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: 擷取專案「%{jira_project_name}」的議題
           JiraFetchProjectVersionsJob:
@@ -1915,8 +1952,8 @@ zh-TW:
               rest_line_text: 正在為另外 %{projects_number} 個專案下載附件
               title: 下載附件
             '2':
-              rest_line_text: 正在為另外 %{projects_number} 個專案擷取議題、看板與版本
-              title: 擷取專案議題、看板與版本
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: 擷取使用者、衝刺與自訂欄位
@@ -1925,13 +1962,13 @@ zh-TW:
               title: 建立使用者、群組與成員資格
             '5':
               rest_line_text: ''
-              title: 建立角色與自訂欄位
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: 正在建立另外 %{projects_number} 個專案
               title: 建立專案
             '7':
-              rest_line_text: 正在為另外 %{projects_number} 個專案建立版本與衝刺
-              title: 建立專案版本與衝刺
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: 正在為另外 %{projects_number} 個專案建立任務
               title: 建立任務
@@ -2224,12 +2261,19 @@ zh-TW:
         label_caption: 這是使用者在編輯器中看到的名稱。
         result_mode_caption: Choose what users can do with the generated text.
         select_types: 選擇類型
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: 新增可使用此動作的任務類型。所有可用的變體都會自動包含在內。
         usage_scope_caption: 您可以限制此動作的顯示位置：所有地方（包括留言、Wiki 和自訂欄位）、所有任務類型，或特定任務類型。
       index:
+        assistant_details_title: Assistant details
         description: 文字助理為使用者提供由大型語言模型驅動的動作，協助撰寫、整理和審閱任務描述文字。您可以在此使用自己的提示詞與指示建立新動作。
         label_add_action: 動作
         label_aria_add_action: 新增動作
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: 動作
       index_component:
         blank_slate:
@@ -2253,6 +2297,15 @@ zh-TW:
         label_toggle: 切換 %{label}
         scope_specific_work_package_types:
           other: "%{count} 個任務類型"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: 所有任務類型
         everywhere: 所有地方
@@ -3526,6 +3579,9 @@ zh-TW:
         gantt_include_without_dates:
           caption: Work packages without start and finish date are listed with empty chart cells.
           label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: 選擇圖表中顯示日期的縮放程度。
           label: 縮放等級
@@ -6435,6 +6491,8 @@ zh-TW:
   setting_after_login_default_redirect_url_example_html: '設定使用者登入後的預設重新導向路徑（若未提供返回連結）。若未設定，將重新導向至首頁。<br/> 範例：%{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: 允許連結
   setting_allowed_link_protocols_text_html: 允許在任務描述、長文字欄位與留言中，將這些協定顯示為連結。例如：%{tel_code} 或 %{element_code}。每行輸入一個協定。<br/>協定 %{http_code}、%{https_code} 與 %{mailto_code} 一律允許使用。
   setting_antivirus_scan_action: 受感染文件的操作
@@ -6512,6 +6570,8 @@ zh-TW:
     '
   setting_date_format: 日期
   setting_default_language: 預設語言
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: 新專案預設啟用的模組
   setting_default_projects_public: 新專案預設為公開
   setting_default_projects_wiki: 預設為新專案啟用 Wiki 功能
@@ -7929,13 +7989,6 @@ zh-TW:
       note_placeholder: 為什麼要設定這個提醒？
       success_deletion_message: 提醒已成功刪除。
       success_update_message: 提醒成功更新
-  work_package_watchers_tab:
-    button_add_watcher: Add watcher
-    currently_watching: Currently watching
-    empty_state:
-      description: No one is currently watching this work package.
-      not_allowed: You are not allowed to see the list of watchers.
-      title: No watchers
   work_package_relations_tab:
     index:
       action_bar_title: 新增關係至其他任務，以建立它們之間的連結。
@@ -8010,6 +8063,13 @@ zh-TW:
       relates_to_description: 在兩個任務之間建立可見的連結，沒有額外影響
       required_description: 將此任務標示為相關工作的需求
       requires_description: 將關聯任務標示為此任務的需求
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: "%{work_package} 現在已指派給您。"

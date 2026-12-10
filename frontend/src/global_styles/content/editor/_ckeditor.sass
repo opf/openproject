@@ -182,9 +182,14 @@ $ck-dropdown-list-item-max-width: calc(var(--ck-dropdown-max-width, 75vw) - 1rem
   z-index: var(--ck-z-default) !important
 
 @media (max-width: $breakpoint-sm)
-  .ck-balloon-panel.ck-balloon-panel_visible
+  // A stretched "Powered by" badge covers the inline edit save/cancel controls (COMMS-1159).
+  .ck-balloon-panel.ck-balloon-panel_visible:not(.ck-powered-by-balloon)
     left: 5vw !important
     right: 5vw !important
 
   .ck-list__item .mention-list-item
     max-width: none !important
+
+  // CKEditor fits the list into window.innerHeight, which the iOS keyboard does not shrink (OP-20912).
+  .ck.ck-list.ck-mentions
+    --ck-mention-list-max-height: min(300px, 20svh)

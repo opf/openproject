@@ -29,10 +29,7 @@
 
 require "spec_helper"
 
-# The import only produces valid data with semantic identifiers enabled: Jira project keys are
-# uppercase, which Projects::Identifier rejects in classic mode.
-RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock do
   include_context "with a jira demo issue"
 
   let(:resolution_date_cf) { create(:wp_custom_field, name: "Resolution Date (2)", field_format: "datetime") }
@@ -48,8 +45,7 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
   describe "#perform" do
     context "when importing a full project with issues and comments" do
       before do
-        create_project_role
-        create_project
+        set_up_project_for_work_packages
         stage_5_system_field_cfs
       end
 
@@ -150,9 +146,11 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
       end
       # rubocop:enable Layout/LineLength
 
-      it "creates references for imported entities" do
-        expect { create_work_packages }
-          .to change(Import::JiraOpenProjectReference, :count).by_at_least(4)
+      it "references the work package with its jira issue" do
+        create_work_packages
+
+        reference = Import::JiraOpenProjectReference.find_by!(jira_import:, op_entity_class: "WorkPackage")
+        expect([reference.op_leg, reference.jira_leg]).to eq([WorkPackage.find("DPPP-6"), jira_issue])
       end
 
       it "closes the activity with a migration entry" do
@@ -290,125 +288,52 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
         end
       end
 
-      context "when another issue of the import shares the type, status and priority" do
-        before do
-          create(:jira_issue,
-                 jira_import:,
-                 origin_id: "10406",
-                 jira_project:,
-                 payload: jira_issue_payload.deep_dup.merge("id" => "10406", "key" => "#{jira_project_key}-1124"))
+      describe "remote links" do
+        let(:work_package) { WorkPackage.find("DPPP-6") }
+        let(:notes_link) do
+          {
+            "id" => 10100,
+            "application" => {},
+            "relationship" => "links to",
+            "object" => { "url" => "notes://server/database", "title" => "Customer database" }
+          }
         end
+        let(:confluence_link) do
+          {
+            "id" => 10101,
+            "application" => { "type" => "com.atlassian.confluence", "name" => "Confluence" },
+            "relationship" => "Wiki Page",
+            "object" => {
+              "url" => "https://confluence.example.com/pages/viewpage.action?pageId=1",
+              "title" => "Design notes",
+              "summary" => "Decisions on the wing design"
+            }
+          }
+        end
+        let(:remote_links) { [notes_link, confluence_link] }
+        let(:jira_issue_payload) { super().merge("remote_links" => remote_links) }
 
-        it "keeps them marked as created by the import" do
+        it "imports them as external links" do
           create_work_packages
 
-          references = Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: %w[Type Status IssuePriority])
-          expect(references.pluck(:op_entity_class, :uses_existing))
-            .to contain_exactly(["Type", false], ["Status", false], ["IssuePriority", false])
+          expect(work_package.external_links.pluck(:url, :title, :description, :application_type)).to contain_exactly(
+            ["notes://server/database", "Customer database", nil, nil],
+            ["https://confluence.example.com/pages/viewpage.action?pageId=1", "Design notes",
+             "Decisions on the wing design", "com.atlassian.confluence"]
+          )
         end
 
-        it "writes the type's workflow only for the first issue" do
-          allow(OpenProject::Mutex).to receive(:with_advisory_lock_transaction).and_call_original
+        context "with a remote link without a URL" do
+          let(:remote_links) { [notes_link, confluence_link.deep_merge("object" => { "url" => nil })] }
 
-          create_work_packages
+          before { allow(Rails.logger).to receive(:warn) }
 
-          expect(OpenProject::Mutex).to have_received(:with_advisory_lock_transaction)
-            .with(an_instance_of(Workflow)).once
-        end
-      end
+          it "imports the work package without that link and logs a warning" do
+            create_work_packages
 
-      context "when finding or creating a status" do
-        it "takes a transaction scoped lock when creating a status" do
-          allow(OpenProject::Mutex).to receive(:with_advisory_lock).and_call_original
-          expect { create_work_packages }.to change(Status, :count).by(1)
-          expect(OpenProject::Mutex).to have_received(:with_advisory_lock)
-            .with(Status, "jira_import_create_status_in_progress", transaction: true)
-            .once
-        end
-
-        it "does not lock when the status already exists" do
-          create(:status, name: "IN PROGRESS")
-          allow(OpenProject::Mutex).to receive(:with_advisory_lock).and_call_original
-
-          expect { create_work_packages }.to not_change(Status, :count)
-          expect(OpenProject::Mutex).not_to have_received(:with_advisory_lock).with(Status, any_args)
-        end
-
-        context "when another job creates the status while this one waits for the lock" do
-          before { as_concurrent_job(Status) { create(:status, name: "In Progress") } }
-
-          it "uses the status the other job created" do
-            expect { with_query_cache { create_work_packages } }.to change(Status, :count).by(1)
-            expect(WorkPackage.last.status.name).to eq("In Progress")
+            expect(work_package.external_links.pluck(:url)).to eq(["notes://server/database"])
+            expect(Rails.logger).to have_received(:warn).with("Skipping remote link without a URL")
           end
-        end
-      end
-
-      context "when another job adds the status to the type's workflow first" do
-        let(:project) { Project.find_by!(identifier: jira_project_key) }
-        let(:type) { create(:type, name: "Bug") }
-        let(:workflow) { create(:named_workflow) }
-        let!(:status) { create(:status, name: "In Progress") }
-        let(:variant) { create(:project_owned_type_variant, project:, type:, workflow:) }
-
-        before { create(:project_type, project:, type:, variant:) }
-
-        def add_status
-          create(:status_transition, type_variant: variant, role: Role.find_by!(name: "JiraMember"), old_status: status,
-                                     new_status: status)
-        end
-
-        def transitions
-          workflow.status_transitions.pluck(:role_id, :old_status_id, :new_status_id)
-        end
-
-        it "keeps the issue's status and leaves the workflow unchanged" do
-          transitions_from_other_job = nil
-          as_concurrent_job(Workflow) do
-            add_status
-            transitions_from_other_job = transitions
-          end
-
-          with_query_cache { create_work_packages }
-
-          expect(WorkPackage.last.status.name).to eq("In Progress")
-          expect(transitions).to eq(transitions_from_other_job)
-        end
-      end
-
-      context "when finding or creating a type" do
-        it "takes a transaction scoped lock when creating a type" do
-          allow(OpenProject::Mutex).to receive(:with_advisory_lock).and_call_original
-          expect { create_work_packages }.to change(Type, :count).by(1)
-          expect(OpenProject::Mutex).to have_received(:with_advisory_lock)
-            .with(Type, "jira_import_create_type_bug", transaction: true)
-            .once
-        end
-
-        it "does not lock when the type already exists" do
-          create(:type, name: "BUG")
-          allow(OpenProject::Mutex).to receive(:with_advisory_lock).and_call_original
-
-          expect { create_work_packages }.to not_change(Type, :count)
-          expect(OpenProject::Mutex).not_to have_received(:with_advisory_lock).with(Type, any_args)
-        end
-      end
-
-      context "when finding or creating a priority" do
-        it "takes a transaction scoped lock when creating a priority" do
-          allow(OpenProject::Mutex).to receive(:with_advisory_lock).and_call_original
-          expect { create_work_packages }.to change(IssuePriority, :count).by(1)
-          expect(OpenProject::Mutex).to have_received(:with_advisory_lock)
-            .with(IssuePriority, "jira_import_create_issue_priority_highest", transaction: true)
-            .once
-        end
-
-        it "does not lock when the priority already exists" do
-          create(:issue_priority, name: "HIGHEST")
-          allow(OpenProject::Mutex).to receive(:with_advisory_lock).and_call_original
-
-          expect { create_work_packages }.to not_change(IssuePriority, :count)
-          expect(OpenProject::Mutex).not_to have_received(:with_advisory_lock).with(IssuePriority, any_args)
         end
       end
 
@@ -424,56 +349,20 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
         end
       end
 
-      context "when Jira status category is 'indeterminate'" do
-        let(:jira_issue_payload) do
-          super().tap { |payload| payload["fields"]["status"]["statusCategory"]["key"] = "indeterminate" }
+      context "when an issue's type was not created before the work package stage" do
+        before do
+          payload = jira_issue_payload.deep_dup.tap do |p|
+            p["id"] = "10406"
+            p["key"] = "DPPP-7"
+            p["fields"]["issuetype"] = { "id" => "10005", "name" => "Epic" }
+          end
+          create(:jira_issue, jira_import:, origin_id: "10406", jira_project:, payload:)
         end
 
-        it "creates status with in_progress category" do
-          create_work_packages
-
-          work_package = WorkPackage.find("DPPP-6")
-          expect(work_package.status.category).to eq("in_progress")
-        end
-      end
-
-      context "when Jira status category is 'new'" do
-        let(:jira_issue_payload) do
-          super().tap { |payload| payload["fields"]["status"]["statusCategory"]["key"] = "new" }
-        end
-
-        it "creates status with to_do category" do
-          create_work_packages
-
-          work_package = WorkPackage.find("DPPP-6")
-          expect(work_package.status.category).to eq("to_do")
-        end
-      end
-
-      context "when Jira status category is 'done'" do
-        let(:jira_issue_payload) do
-          super().tap { |payload| payload["fields"]["status"]["statusCategory"]["key"] = "done" }
-        end
-
-        it "creates status with closed category" do
-          create_work_packages
-
-          work_package = WorkPackage.find("DPPP-6")
-          expect(work_package.status.category).to eq("closed")
-          expect(work_package.status).to be_closed
-        end
-      end
-
-      context "when Jira status category is 'undefined'" do
-        let(:jira_issue_payload) do
-          super().tap { |payload| payload["fields"]["status"]["statusCategory"]["key"] = "undefined" }
-        end
-
-        it "creates status with nil category" do
-          create_work_packages
-
-          work_package = WorkPackage.find("DPPP-6")
-          expect(work_package.status.category).to be_nil
+        it "fails instead of creating it" do
+          expect { create_work_packages }
+            .to raise_error(ActiveRecord::RecordNotFound)
+            .and not_change(Type, :count)
         end
       end
 
@@ -989,6 +878,139 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
         end
       end
 
+      context "with category assignments" do
+        let(:op_project) { Project.find_by!(identifier: jira_project_key) }
+
+        let!(:jira_component_backend) do
+          create(:jira_component,
+                 jira_import:,
+                 jira_project:,
+                 origin_id: "10100",
+                 payload: { "id" => "10100", "name" => "Backend" })
+        end
+
+        let!(:jira_component_frontend) do
+          create(:jira_component,
+                 jira_import:,
+                 jira_project:,
+                 origin_id: "10101",
+                 payload: { "id" => "10101", "name" => "Frontend" })
+        end
+
+        let!(:backend_category) { create(:category, name: "Backend", project: op_project) }
+        let!(:frontend_category) { create(:category, name: "Frontend", project: op_project) }
+
+        let(:jira_issue_payload) do
+          super().deep_merge(
+            "fields" => {
+              "components" => [
+                { "id" => "10100", "name" => "Backend" },
+                { "id" => "10101", "name" => "Frontend" }
+              ]
+            }
+          )
+        end
+
+        before do
+          create(:jira_open_project_reference,
+                 jira_import:,
+                 jira_entity_class: jira_component_backend.class.to_s,
+                 jira_entity_id: jira_component_backend.id.to_s,
+                 op_entity_class: backend_category.class.to_s,
+                 op_entity_id: backend_category.id.to_s)
+
+          create(:jira_open_project_reference,
+                 jira_import:,
+                 jira_entity_class: jira_component_frontend.class.to_s,
+                 jira_entity_id: jira_component_frontend.id.to_s,
+                 op_entity_class: frontend_category.class.to_s,
+                 op_entity_id: frontend_category.id.to_s)
+        end
+
+        it "assigns categories from components" do
+          create_work_packages
+
+          work_package = WorkPackage.find("DPPP-6")
+          expect(work_package.categories).to contain_exactly(backend_category, frontend_category)
+        end
+
+        context "when issue has a single component" do
+          let(:jira_issue_payload) do
+            super().deep_merge(
+              "fields" => {
+                "components" => [{ "id" => "10100", "name" => "Backend" }]
+              }
+            )
+          end
+
+          it "assigns a single category" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to contain_exactly(backend_category)
+          end
+        end
+
+        context "when components array is empty" do
+          let(:jira_issue_payload) do
+            super().deep_merge("fields" => { "components" => [] })
+          end
+
+          it "creates work package without categories" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to be_empty
+          end
+        end
+
+        context "when components field is nil" do
+          let(:jira_issue_payload) do
+            super().deep_merge("fields" => { "components" => nil })
+          end
+
+          it "creates work package without categories" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to be_empty
+          end
+        end
+
+        context "when component reference is not found" do
+          before do
+            Import::JiraOpenProjectReference.where(
+              jira_entity_class: jira_component_frontend.class.to_s,
+              jira_entity_id: jira_component_frontend.id.to_s
+            ).destroy_all
+          end
+
+          it "assigns only the categories that have references" do
+            create_work_packages
+
+            work_package = WorkPackage.find("DPPP-6")
+            expect(work_package.categories).to contain_exactly(backend_category)
+          end
+        end
+
+        context "when a second issue carries the same component" do
+          let!(:jira_issue2) do
+            payload = jira_issue_payload.deep_dup
+            payload["id"] = "10406"
+            payload["key"] = "DPPP-7"
+            payload["fields"]["components"] = [{ "id" => "10100", "name" => "Backend" }]
+            create(:jira_issue, jira_import:, origin_id: "10406", jira_project:, payload:)
+          end
+
+          it "assigns the same category to both work packages" do
+            create_work_packages
+
+            expect(WorkPackage.find("DPPP-6").categories).to include(backend_category)
+            expect(WorkPackage.find("DPPP-7").categories).to contain_exactly(backend_category)
+          end
+        end
+      end
+
       context "with resolution fields" do
         context "when an issue's resolution is set" do
           let(:jira_issue_payload) do
@@ -998,8 +1020,8 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
             end
           end
 
-          it "appends the resolution value to the status" do
-            expect { create_work_packages }.to change(Status, :count).by(1)
+          it "gives the work package the status with the resolution appended" do
+            create_work_packages
             work_package = WorkPackage.find("DPPP-6")
             expect(work_package.status.name).to eq("Done - Fixed")
           end
@@ -1010,22 +1032,11 @@ RSpec.describe Import::JiraCreateProjectWorkPackagesJob, :webmock,
             expect(work_package.type_variant.custom_field_ids).not_to include(resolution_date_cf.id)
           end
 
-          context "when the status with resolution already exists" do
-            let!(:existing_status) { create(:status, name: "Done - Fixed") }
-
-            it "does not create a new status" do
-              expect { create_work_packages }.not_to change(Status, :count)
-
-              work_package = WorkPackage.find("DPPP-6")
-              expect(work_package.status.name).to eq("Done - Fixed")
-            end
-          end
-
           context "when the import is configured to exclude resolution fields" do
             let(:jira) { create(:jira, exclude_resolution_fields: true) }
 
             it "ignores the resolution for the status" do
-              expect { create_work_packages }.to change(Status, :count).by(1)
+              create_work_packages
               work_package = WorkPackage.find("DPPP-6")
               expect(work_package.status.name).to eq("Done")
             end

@@ -29,8 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Import::JiraCreateRelationsJob, "for a link between two projects whose jobs run in parallel",
-               with_settings: { work_packages_identifier: Setting::WorkPackageIdentifier::SEMANTIC } do
+RSpec.describe Import::JiraCreateRelationsJob, "for a link between two projects whose jobs run in parallel" do
   include_context "with real database commits"
   include_context "with a jira demo issue"
 
@@ -49,11 +48,11 @@ RSpec.describe Import::JiraCreateRelationsJob, "for a link between two projects 
   end
 
   before do
-    create_project_role
-    [jira_project, other_jira_project].each do |project|
-      Import::JiraCreateProjectJob.perform_now(jira_import.id, project.id)
-      Import::JiraCreateProjectWorkPackagesJob.perform_now(jira_import.id, project.id)
-    end
+    set_up_project_for_work_packages
+    create_work_packages
+    Import::JiraCreateProjectJob.perform_now(jira_import.id, other_jira_project.id)
+    Import::JiraCreateProjectTypeVariantsJob.perform_now(jira_import.id, other_jira_project.id)
+    Import::JiraCreateProjectWorkPackagesJob.perform_now(jira_import.id, other_jira_project.id)
   end
 
   # Keeps the first job's relations uncommitted until the second job has finished or waits on them.

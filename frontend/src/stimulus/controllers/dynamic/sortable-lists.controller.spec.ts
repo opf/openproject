@@ -1266,6 +1266,33 @@ describe('Sortable lists controller', () => {
       expect(itemIds(sourceList)).toEqual(['2', '1', '3']);
     });
 
+    it('is not dispatched for a drop that leaves the item where it is', async () => {
+      const { root, sourceList } = renderFixture();
+      await ctx.nextFrame();
+      const listener = vi.fn();
+      root.addEventListener('sortable-lists:before-move', listener);
+      const lastSourceItem = sourceList.querySelector<HTMLElement>('[data-sortable-lists--item-id-value="3"]')!;
+
+      await dropCurrentItemOnList(lastSourceItem, sourceList);
+
+      expect(listener).not.toHaveBeenCalled();
+      expect(itemIds(sourceList)).toEqual(['1', '2', '3']);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('leaves the DOM unchanged while listeners decide', async () => {
+      const { root, sourceList, firstSourceItem } = renderFixture();
+      await ctx.nextFrame();
+      const orderSeenByListener:string[][] = [];
+      root.addEventListener('sortable-lists:before-move', () => orderSeenByListener.push(itemIds(sourceList)));
+
+      rootController(root).moveInDirection(firstSourceItem, 'down');
+
+      await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+      expect(orderSeenByListener).toEqual([['1', '2', '3']]);
+      expect(itemIds(sourceList)).toEqual(['2', '1', '3']);
+    });
+
     it('describes a drop on another list and proceeds when nobody cancels', async () => {
       const { root, sourceList, targetList, firstSourceItem } = renderFixture();
       await ctx.nextFrame();
