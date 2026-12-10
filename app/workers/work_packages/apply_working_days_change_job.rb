@@ -78,6 +78,7 @@ class WorkPackages::ApplyWorkingDaysChangeJob < ApplyWorkingDaysChangeJobBase
     scope.pluck(:id).each do |id|
       next if already_processed_work_package_ids.include?(id)
 
+      # codeql[rb/database-query-in-loop] Reload per id: each update reschedules other work packages
       processed_work_packages = yield(WorkPackage.find(id))
       already_processed_work_package_ids.merge(processed_work_packages.pluck(:id))
     end
