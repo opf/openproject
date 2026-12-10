@@ -221,6 +221,7 @@ en:
       body: "The sprint does not match the configured sharing scenario, but it still contains work packages. What would you like to do with these?"
       button_resolve: "Resolve"
       invalid_target: "The selected destination is not available."
+      not_leftover: "This sprint is no longer in conflict with the sprint sharing settings."
       title: "Resolve sprint sharing conflict"
 
     selected_work_packages_component:

@@ -40,6 +40,7 @@ class Backlogs::Sprints::ResolveLeftoverService
 
   def call(action:, move_to_sprint_id: nil)
     return unauthorized unless user.allowed_in_project?(:manage_sprint_items, project)
+    return not_leftover unless sprint.leftover_in?(project)
 
     target_result = resolve_target_sprint(action.to_s, move_to_sprint_id)
     return target_result if target_result.failure?
@@ -91,7 +92,7 @@ class Backlogs::Sprints::ResolveLeftoverService
 
     ::WorkPackages::UpdateService
       .new(user:, model: work_package, contract_class: Backlogs::WorkPackages::ResolveLeftoverMoveContract)
-      .call(**attributes)
+      .call(**attributes, journal_skip_aggregation: true)
   end
 
   def invalid_target
@@ -100,5 +101,9 @@ class Backlogs::Sprints::ResolveLeftoverService
 
   def unauthorized
     ServiceResult.failure(message: I18n.t(:notice_not_authorized))
+  end
+
+  def not_leftover
+    ServiceResult.failure(message: I18n.t("backlogs.resolve_leftover_sprint_dialog_component.not_leftover"))
   end
 end

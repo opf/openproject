@@ -164,4 +164,32 @@ RSpec.describe Backlogs::Sprints::ResolveLeftoverService do
       expect(result.message).to eq("Work package could not be moved.")
     end
   end
+
+  context "when the work package was last changed by the resolving user within the aggregation time",
+          with_settings: { journal_aggregation_time_minutes: 5 } do
+    let!(:recently_changed_work_package) do
+      User.execute_as(user) { create(:work_package, project:, sprint: leftover_sprint, position: 3) }
+    end
+
+    subject(:result) { instance.call(action: "move_to_top_of_backlog") }
+
+    it "keeps the journal showing the work package in the leftover sprint", :aggregate_failures do
+      expect(result).to be_success
+
+      expect(recently_changed_work_package.journals.reload.order(:version).map { it.data.sprint_id })
+        .to eq([leftover_sprint.id, nil])
+    end
+  end
+
+  context "when the sprint is not a leftover in the project" do
+    let(:instance) { described_class.new(user:, sprint: target_sprint, project:) }
+    let!(:regular_work_package) { create(:work_package, project:, sprint: target_sprint) }
+
+    subject(:result) { instance.call(action: "move_to_top_of_backlog") }
+
+    it "fails without moving anything", :aggregate_failures do
+      expect(result).to be_failure
+      expect(regular_work_package.reload.sprint).to eq(target_sprint)
+    end
+  end
 end
