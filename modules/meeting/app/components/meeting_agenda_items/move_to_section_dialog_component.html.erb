@@ -30,7 +30,7 @@ See COPYRIGHT and LICENSE files for more details.
   render(
     Primer::Alpha::Dialog.new(
       title: "Move to section",
-      id: "move-to-section-dialog",
+      id: DIALOG_ID,
       size: :large
     )
   ) do |dialog|
@@ -49,7 +49,7 @@ See COPYRIGHT and LICENSE files for more details.
         buttons.with_component(
           Primer::Beta::Button.new(
             data: {
-              "close-dialog-id": "move-to-section-dialog"
+              "close-dialog-id": DIALOG_ID
             }
           )
         ) do

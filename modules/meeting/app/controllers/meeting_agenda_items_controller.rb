@@ -49,8 +49,9 @@ class MeetingAgendaItemsController < ApplicationController
                 only: %i[new cancel_new edit cancel_edit create update destroy move_to_backlog move_to_section_dialog
                          convert_to_work_package move_to_next_meeting move_to_next_meeting_dialog]
   before_action :set_meeting_agenda_item,
-                except: %i[new cancel_new create drop move_to_backlog move_to_current_meeting]
+                except: %i[new cancel_new create drop move_to_backlog move_to_current_meeting move_to_section]
   before_action :set_agenda_item_to_move, only: %i[drop move_to_backlog move_to_current_meeting]
+  before_action :set_agenda_item_to_move_in_dialog, only: %i[move_to_section]
   before_action :set_current_occurrence,
                 only: %i[new cancel_new edit cancel_edit create update destroy move_to_section_dialog
                          convert_to_work_package]
@@ -351,15 +352,13 @@ class MeetingAgendaItemsController < ApplicationController
   end
 
   def move_to_section
-    section_scope = if @meeting.recurring_meeting_id.present?
-                      MeetingSection.joins(:meeting).where(meetings: { recurring_meeting_id: @meeting.recurring_meeting_id })
-                    else
-                      @meeting.sections
-                    end
-    meeting_section = section_scope.find_by(id: params[:meeting_agenda_item][:meeting_section_id])
-    @meeting = meeting_section.meeting unless meeting_section.backlog?
+    section = move_to_section_target
+    return refuse_move_in_section_dialog(I18n.t(:error_meeting_section_not_found)) if section.nil?
 
-    respond_to_section_move(update_agenda_item(meeting_section:))
+    call = append_agenda_item(section)
+    return refuse_move_in_section_dialog(call.message) if call.failure?
+
+    respond_to_agenda_move(call)
   end
 
   private
@@ -583,14 +582,25 @@ class MeetingAgendaItemsController < ApplicationController
     respond_with_turbo_streams(status: :unprocessable_content)
   end
 
-  def respond_to_section_move(call)
-    if call.success?
-      update_agenda_after_move_via_turbo_stream
-    else
-      generic_call_failure_response(call)
-    end
+  def move_to_section_target
+    id = params.dig(:meeting_agenda_item, :meeting_section_id).to_s
+    backlog = @meeting.backlog
 
-    respond_with_turbo_streams
+    @meeting.sections.find_by(id:) || (backlog if backlog&.id.to_s == id)
+  end
+
+  def refuse_move_in_section_dialog(message)
+    update_agenda_after_move_via_turbo_stream
+    update_sidebar_state_component_via_turbo_stream
+    update_via_turbo_stream(
+      component: MeetingAgendaItems::MoveToSectionFormComponent.new(
+        meeting: @meeting,
+        agenda_item: @meeting_agenda_item.reload,
+        collapsed: params[:collapsed],
+        base_errors: [message]
+      )
+    )
+    respond_with_turbo_streams(status: :unprocessable_content)
   end
 
   def respond_to_agenda_move(call)
@@ -601,10 +611,20 @@ class MeetingAgendaItemsController < ApplicationController
   end
 
   def set_agenda_item_to_move
+    refuse_move(I18n.t(:error_agenda_item_not_found)) unless find_agenda_item_to_move
+  end
+
+  def set_agenda_item_to_move_in_dialog
+    return if find_agenda_item_to_move
+
+    close_dialog_via_turbo_stream(MeetingAgendaItems::MoveToSectionDialogComponent::DIALOG_ID)
+    refuse_move(I18n.t(:error_agenda_item_not_found))
+  end
+
+  def find_agenda_item_to_move
     scope = MeetingAgendaItem.where(meeting_id: @meeting.id)
     backlog = @meeting.backlog
     scope = scope.or(MeetingAgendaItem.where(meeting_section_id: backlog.id)) if backlog
     @meeting_agenda_item = scope.find_by(id: params.expect(:id))
-    refuse_move(I18n.t(:error_agenda_item_not_found)) unless @meeting_agenda_item
   end
 end
