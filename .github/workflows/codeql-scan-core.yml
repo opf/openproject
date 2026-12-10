@@ -27,7 +27,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: ["javascript-typescript", "ruby"]
+        include:
+          - language: javascript-typescript
+            suppression_pack: codeql/javascript-queries:AlertSuppression.ql
+          - language: ruby
+            suppression_pack: codeql/ruby-queries:AlertSuppression.ql
 
     steps:
       - name: Checkout repository
@@ -42,8 +46,20 @@ jobs:
           languages: ${{ matrix.language }}
           # For more details on CodeQL's query packs, refer to: https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning#using-queries-in-ql-packs
           queries: security-extended,security-and-quality
+          packs: ${{ matrix.suppression_pack }}
 
       - name: Perform CodeQL Analysis
+        id: analyze
         uses: github/codeql-action/analyze@v4.39.5
         with:
           category: "/language:${{matrix.language}}"
+          output: sarif-results
+
+      - name: Dismiss alerts suppressed in code
+        if: github.ref == 'refs/heads/dev'
+        uses: advanced-security/dismiss-alerts@v2.0.3
+        with:
+          sarif-id: ${{ steps.analyze.outputs.sarif-id }}
+          sarif-file: sarif-results
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
