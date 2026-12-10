@@ -63,7 +63,6 @@ RSpec.describe "Lost password" do
     expect(mail.subject).to eq I18n.t("mail_subject_lost_password", value: Setting.app_title)
 
     # mimic the user clicking on the link in the mail
-    token = Token::Recovery.first
     mail_body = mail.body.parts.find { |p| p.mime_type == "text/html" }.body.to_s
     mail_document = Capybara::Node::Simple.new(mail_body)
     visit mail_document.find("a")["href"]
