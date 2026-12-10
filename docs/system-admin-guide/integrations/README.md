@@ -17,7 +17,7 @@ OpenProject offers integrations with a variety of tools to streamline your workf
 
 ### GitHub
 
-OpenProject offers a basic GitHub integration. You will find more information about the GitHub integration in our [GitHub integration guideline](./github-integration/).
+OpenProject offers a GitHub integration, which is configured as a repository provider under *Administration → Repositories*. You will find more information about the GitHub integration in our [GitHub integration guideline](./github-integration/).
 
 ### GitLab
 

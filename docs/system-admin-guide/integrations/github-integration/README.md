@@ -3,7 +3,7 @@ sidebar_navigation:
   title: GitHub integration - Documentation
   priority: 900
 description: Integrate the GitHub pull request workflow into OpenProject.
-keywords: github integration
+keywords: GitHub, GitHub integration, pull request, repository provider
 ---
 # GitHub integration
 
@@ -11,11 +11,11 @@ OpenProject offers an integration with GitHub pull requests (PRs) to link softwa
 
 ## Overview
 
-OpenProject work packages will directly display information from GitHub in a separate tab.
+OpenProject work packages will directly display information from GitHub in the **Code** tab.
 
 ![GitHub tab in an OpenProject work package](openproject-system-guide-github-integation-github-tab-in-wp.png)
 
-The GitHub tab shows all PRs linked to a work package with their corresponding statuses (e.g. 'Open' or 'Merged') as well as the state (e.g. 'success' or 'queued') of the GitHub actions configured to run for a PR. PRs and work packages are in an n:m relationship, so a work package can be linked to multiple PRs and a PR can be linked to multiple work packages.
+The tab shows all PRs linked to a work package with their corresponding statuses (e.g. 'Open' or 'Merged') as well as the state (e.g. 'success' or 'queued') of the GitHub actions configured to run for a PR. PRs and work packages are in an n:m relationship, so a work package can be linked to multiple PRs and a PR can be linked to multiple work packages.
 
 Additionally, in your OpenProject work package, the GitHub integration supports you in creating a branch straight from the work package and the corresponding pull request.
 
@@ -36,11 +36,13 @@ To enable the integration, you must configure both OpenProject and GitHub.
 
 ### OpenProject
 
-First, create a user in OpenProject to make the comments. Add this user to each project with a role that grants permission to view and comment on work packages. 
+#### Create a webhook user
 
-First you will need to create a user in OpenProject that has the permission to make comments. We recommend creating a dedicated role and assigning this role to the user. This role only requires two permissions, _View work packages_ and _Add notes_, which you will find in the Work packages and Gantt charts section under [Roles and Permissions](../../users-permissions/roles-permissions/).
+First you will need to create a user in OpenProject that has the permission to make comments. This user authenticates the webhook requests sent by GitHub and posts comments about GitHub activity on work packages. We recommend creating a dedicated role and assigning this role to the user. This role only requires two permissions, _View work packages_ and _Add comments_, which you will find in the **Work packages and Gantt charts** section under [**Roles and Permissions**](../../users-permissions/roles-permissions/).
 
 ![GitHub role with necessary permissions in OpenProject administration](openproject-system-guide-github-integation-github-new-role.png)
+
+This user will then have to be **added to each project** with a role that allows them to see work packages and comment on them.
 
 ![GitHub user added as member to project with respective role](openproject-system-guide-github-integation-github-new-user.png)
 
@@ -54,64 +56,62 @@ Once the user is created you need to generate an OpenProject API token for this 
 > [!IMPORTANT]
 > Make sure you copy the generated key and securely save it, as you will not be able to retrieve it later.
 
-You can then configure the necessary webhook in GitHub. 
+#### Add GitHub as a repository provider
 
-### Configure GitHub integration settings
+Go to **Administration → Repositories**, click **+ Repository provider** and select **GitHub**. A setup wizard guides you through the following steps. You can add several GitHub providers, for example one for GitHub.com and one for a GitHub Enterprise Server.
 
-Go to **Administration → Integrations → GitHub** and configure the GitHub integration settings.
-
-You can optionally define which OpenProject user is used to authenticate incoming webhook requests. When configured, only requests authenticated with that user’s API token are accepted. This user is also used for automated deploy-status comments on work packages. If no user is selected, OpenProject falls back to the system user.
-
-You can also define a webhook secret shared between GitHub and OpenProject. When a secret is configured, OpenProject validates the `X-Hub-Signature-256` header for every incoming webhook request and rejects requests with invalid signatures.
-
-> [!IMPORTANT]
-> If no webhook secret is configured, webhook requests are accepted without signature verification. This may allow unauthorized actors to forge events. We strongly recommend configuring a webhook secret.
-
-Click **Save**.
+1. **Provider configuration**: Enter a **Name** that lets users tell multiple providers apart, and the **GitHub URL**, which is `https://github.com` or the address of your GitHub Enterprise Server including `https://`. OpenProject accepts webhooks for all repositories below this address.
+2. **Webhook user**: Optionally select the user you created above. When a webhook user is selected, only webhook requests authenticated with an API token of that user are accepted. If you leave this field empty, webhook requests authenticated with the API token of any user are accepted, and comments are posted as that user.
+3. **Webhook configuration**: OpenProject shows the **URL** and the **Secret** you need to [create the webhook in GitHub](#github). The secret is generated by OpenProject. OpenProject validates the `X-Hub-Signature-256` header of every incoming webhook request against it and rejects requests with an invalid signature.
 
 ![Administration settings to specify webhook secret for GitHub integration in OpenProject](openproject-system-guide-github-webhook-secret.png)
 
-Finally you will need to activate the GitHub module under [Project settings](../../../user-guide/projects/project-settings/modules/) so that all information pulling through from GitHub will be shown in the work packages.
+Click **Finish setup** to complete the wizard. You can change the configuration of a provider at any time by opening it under **Administration → Repositories**. If you think the secret has been exposed, click **Regenerate secret** in the webhook configuration of the provider. The previous secret stops working immediately, so you have to enter the new one in all webhooks of this provider.
+
+#### Enable the Repositories module
+
+Finally you will need to activate the **Repositories** module for each project under its [Project settings](../../../user-guide/projects/project-settings/modules/) so that all information retrieved from GitHub will be shown in the work packages.
 
 ![GitHub module is activated under Project settings -> Modules in OpenProject project](openproject-system-guide-github-integation-github-module.png)
 
-To see the 'GitHub' tab, users need the **Show GitHub content** permission. Ensure this is granted to all roles that require access
+Seeing the **Code** tab requires the **Show repository content** permission, so this permission needs to be granted to all roles in a project allowed to see the tab. This can be added in the [**Roles and Permissions**](../../users-permissions/roles-permissions/) settings.
 
 ### GitHub
 
-In GitHub you have to set up a webhook in each repository to be integrated with OpenProject.
+In GitHub you have to set up a webhook in each repository or organization to be integrated with OpenProject.
 
 ![Create the webhook in GitHub](openproject-system-guide-github-integation-github-webhook.png)
 
-Only two settings need to be configured in the webhook.
-The **Content Type** has to be `application/json`.
-The **Payload URL** must point to your OpenProject server's GitHub webhook endpoint (`/webhooks/github`).
+Copy the **URL** shown in the webhook configuration of the repository provider in OpenProject into the **Payload URL** field and replace `API_KEY` with the API key you copied earlier. The resulting URL should look something like this:
 
-> [!NOTE]
-> For the events that should be triggered by the webhook, please select "Send me everything".
+`https://openproject.example.com/webhooks/github?key=opapi-4221687468163843`
+
+Set the **Content type** to `application/json` and copy the **Secret** shown in OpenProject into the **Secret** field of the GitHub webhook.
+
+For the events that should be triggered by the webhook, choose **Let me select individual events** and select the following:
+
+- Check runs
+- Issue comments
+- Pull requests
 
 > [!IMPORTANT]
-> OpenProject only supports the following GitHub events:
->
-> - check_run
-> - issue_comment
-> - ping
-> - pull_request
-> If the GitHub webhook sends an event that OpenProject does not support, a 404 error is returned by OpenProject.
-
-You will need the API key you copied earlier in OpenProject. Append it to the _Payload URL_ as a simple GET parameter named `key`. In the end the URL should look something like this:
-
-`https://myopenproject.com/webhooks/github?key=42`
-
-_Earlier version may have used the `api_key` parameter. In OpenProject 10.4, it is `key`._
+> OpenProject only supports the events listed above. If the GitHub webhook sends an event that OpenProject does not support, a 404 error is returned by OpenProject.
 
 Now the integration is set up on both sides and you can use it.
+
+### Updating from the previous GitHub integration settings
+
+Before OpenProject 18.2, GitHub used to be configured under **Administration → Integrations → GitHub**. When upgrading, OpenProject automatically creates a repository provider named _GitHub_ from these settings, including the webhook user and the webhook secret, and keeps all linked pull requests and their check runs. The GitHub URL of this provider is derived from the pull requests received so far. Projects that had the _GitHub_ module enabled now have the _Repositories_ module enabled, and roles with the _Show GitHub content_ permission now have the _Show repository content_ permission.
+
+Existing webhooks keep working, because the webhook URL is unchanged. After upgrading, open the provider under **Administration → Repositories** and check that its GitHub URL is correct. If no webhook secret was configured before, the provider keeps accepting webhook requests without verification. We strongly recommend opening its webhook configuration, clicking **Regenerate secret** and entering the new secret in the **Secret** field of your GitHub webhooks.
+
+Comments that GitHub activity added to work packages before the upgrade are converted to regular comment text, so they keep describing the pull request activity. If the details of a pull request are no longer available, a placeholder is shown instead.
 
 ## Using GitHub integration
 
 ### Using a Git Desktop Client
 
-As pull requests are based on branches, a new branch needs to be created first. For that, open the GitHub tab in your OpenProject work package detail view. Click on 'Git snippets' to extend the menu. First, copy the branch name by clicking the corresponding button.
+As pull requests are based on branches, a new branch needs to be created first. For that, open the **Code** tab in your OpenProject work package detail view. Click on **Git snippets** to open the **Git quick snippets** dialog. First, copy the branch name by clicking the copy icon next to it.
 
 ![Copy branch name Git snippet from OpenProject Github tab Git snippets menu](openproject-system-guide-github-integation-github-tab-branch-name-snippet.png)
 
@@ -127,7 +127,7 @@ With the branch opened, you can start the actual development work using whatever
 
 ![GitHub changes](openproject-system-guide-github-integation-github-changes.png)
 
-Once your changes are complete, create a commit. To do that, copy the suggested _Commit message_ from the _Git snippets_ dropdown menu. It is based on the title and the URL of the work package.
+Once your changes are complete, create a commit. To do that, copy the suggested _Commit message_ from the _Git snippets_ dialog. It is based on the title and the URL of the work package.
 
 ![Commit message in the Git snippets dropdown menu under Github dropdown menu in OpenProject work package](openproject-system-guide-github-integation-github-tab-in-wp-commit-message.png)
 
@@ -147,23 +147,23 @@ Click on **Create pull request** and your pull request will be opened. You can t
 
 ![Merge an opened GitHub pull request](openproject-system-guide-github-integation-merge-pr.png)
 
-In OpenProject you will see the changes of the PR status under Activity tab. Under GitHub tab you will also see the status change of all the configured GitHub Actions.
+In OpenProject you will see the changes of the PR status under Activity tab. Under the **Code** tab you will also see the status change of all the configured GitHub Actions.
 
 ![PR changes displayed under OpenProject work package Activity tab](openproject-system-guide-github-integation-github-pr-merged.png)
 
 ### Using the Command Line Interface
 
-If you prefer to work with Git via the Command Line Interface (CLI), you can follow a similar process to create and manage pull requests, by following same steps as you would if using a Git Desktop Client. 
+If you prefer to work with Git via the Command Line Interface (CLI), you can follow a similar process to create and manage pull requests, by following same steps as you would if using a Git Desktop Client.
 
 You can copy the branch name from the OpenProject work package as described in the Git snippets section above. Then, create and switch to a new branch in your local repository. Modify the necessary files in your repository. Once you are satisfied with the changes, stage and commit them, using the suggested commit message from OpenProject.
 
 ![Git snippet to create a new branch in GitHub entered into command line interface](openproject-system-guide-github-integration-branch-git-snippet-cli.png)
 
-When using a CLI you can also use the **Create branch with empty commit** Git snippet. 
+When using a CLI you can also use the **Create branch with empty commit** Git snippet.
 
 ![Git snippet to create a branch with empty commit under GitHub tab in a work package in OpenProject](openproject-system-guide-github-integration-git_snippet_empty_commit.png)
 
-The advantage of using this snippet is that there is no need to first create a branch and then copy a separate Git snippet for the commit. A new branch will be created from your current branch along with an empty commit, which when pushed to GitHub will link back to the work package. 
+The advantage of using this snippet is that there is no need to first create a branch and then copy a separate Git snippet for the commit. A new branch will be created from your current branch along with an empty commit, which when pushed to GitHub will link back to the work package.
 
 ![Git snippet to create a new branch with empty commit in GitHub entered into command line interface](openproject-system-guide-github-integration-branch-and-commit-git-snippet-cli.png)
 
@@ -171,6 +171,6 @@ Continue your work as you normally would, push the branch to GitHub and create a
 
 ![New GitHub pull request created by git snippet entered into CLI](openproject-system-guide-github-new_pull_request_in_github.png)
 
-Changes to the pull request will be tracked under GitHub tab of OpenProject work package, from which git snippets were copied. 
+Changes to the pull request will be tracked under the **Code** tab of the OpenProject work package, from which git snippets were copied.
 
 ![Pull request changes displayed in an OpenProject work package](openproject-system-guide-github-cli-snippet-work-package.png)

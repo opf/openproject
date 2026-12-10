@@ -168,10 +168,6 @@ Most permissions are self-explanatory. This guide explains the purpose of each p
 - **Delete messages** – Allows users to delete any forum message.
 - **Delete own messages** – Allows users to delete their own forum messages.
 
-## GitHub permissions
-
-- **Show GitHub content** – Allows users to view GitHub integration content.
-
 ## Meetings permissions
 
 - **View meetings** – Allows users to view meetings.
@@ -189,7 +185,7 @@ Most permissions are self-explanatory. This guide explains the purpose of each p
 
 ## Repositories permissions
 
-- **Show repository content** – Allows users to view the issues, merge requests, branches and commits shown in the **Code** tab of work packages, for example from the [GitLab integration](../../integrations/gitlab-integration/).
+- **Show repository content** – Allows users to view the issues, merge requests, branches and commits shown in the **Code** tab of work packages, for example from the [GitHub integration](../../integrations/github-integration/) or the [GitLab integration](../../integrations/gitlab-integration/).
 
 ## Team planner permissions
 
