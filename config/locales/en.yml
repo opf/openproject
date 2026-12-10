@@ -1490,7 +1490,7 @@ en:
           description: "Your comment will be visible to anyone who can access this work package. Are you sure you want to do this?"
           heading: "Make this comment public?"
           title: "Make this comment public?"
-        internal_comment_description: Visible only to roles that can see internal comments.
+        internal_comment_description: Add a comment visible only to the roles with the "View internal comments" permission.
         label_activity_hide_meetings: "Hide meetings updates"
         label_activity_show_all: "Show everything"
         label_activity_show_only_changes: "Show changes only"
@@ -1504,7 +1504,7 @@ en:
         no_results_description_text: 'Choose "Show everything" to show all activity and comments'
         no_results_title_text: No activity to display
         regular_comment: Regular comment
-        regular_comment_description: Visible to everyone who can see this work package.
+        regular_comment_description: Add a comment visible to everyone who can see this work package.
         unsaved_changes_confirmation_message: "Are you sure you want to dismiss your comment? The content that you have written will be lost."
 
   activity:

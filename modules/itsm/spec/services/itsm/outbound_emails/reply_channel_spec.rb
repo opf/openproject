@@ -45,7 +45,7 @@ RSpec.describe ITSM::OutboundEmails::ReplyChannel do
     expect(channel).to have_attributes(
       key: "email_reply",
       label: "Reply to recipients",
-      description: "Visible here and emailed to the requester and recipients.",
+      description: "Add a regular comment that will also trigger an email to the requester and recipients of this work package.",
       delivered_label: "Sent to the recipients by email",
       confirmation_title: "Email this comment to the recipients?",
       confirmation_description: a_string_including("emailed to the requester and the recipients"),

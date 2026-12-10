@@ -65,10 +65,11 @@ RSpec.describe WorkPackages::ActivitiesTab::Journals::NewComponent, type: :compo
   it "explains each audience in the menu" do
     rendered_component
 
-    expect(page).to have_css(".ActionListItem-description", text: "Visible to everyone who can see this work package.",
-                                                            visible: :all)
-    expect(page).to have_css(".ActionListItem-description", text: "Visible only to roles that can see internal comments.",
-                                                            visible: :all)
+    expect(page).to have_css(".ActionListItem-description",
+                             text: "Add a comment visible to everyone who can see this work package.", visible: :all)
+    expect(page).to have_css(".ActionListItem-description",
+                             text: 'Add a comment visible only to the roles with the "View internal comments" permission.',
+                             visible: :all)
     expect(page).to have_css(".ActionListItem-description", text: "Visible here and posted to the requester.", visible: :all)
   end
 
