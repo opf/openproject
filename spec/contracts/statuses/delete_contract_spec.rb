@@ -67,6 +67,19 @@ RSpec.describe Statuses::DeleteContract do
     end
   end
 
+  context "when work packages use it in active and archived projects" do
+    before do
+      create(:work_package, status:)
+      create(:work_package, status:, project: create(:project, active: false))
+    end
+
+    it "points out the archived project to reactivate first" do
+      expect_contract_invalid(base: %i[in_use_by_work_packages in_archived_projects])
+      expect(contract.errors.full_messages)
+        .to include("1 archived project has to be reactivated.")
+    end
+  end
+
   context "when workflows use it as their default" do
     before { create_list(:named_workflow, 2, default_status: status) }
 

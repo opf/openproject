@@ -52,25 +52,26 @@ RSpec.describe Statuses::DeleteDialogs::ErrorsComponent, type: :component do
     end
   end
 
-  context "for the global default status that workflows and work packages still use" do
+  context "for the global default status that workflows and work packages, some archived, still use" do
     let(:status) do
       create(:default_status, name: "New").tap do |default|
         create(:named_workflow, default_status: default)
         create_list(:work_package, 2, status: default)
+        create(:work_package, status: default, project: create(:project, active: false))
       end
     end
 
     # The work packages' types bring workflows of their own defaulting to the global default.
     it "gives every reason in one description, the defaults first" do
       first = Regexp.escape("It is the default status. Make another status the default first.")
+      last = Regexp.escape("3 work packages still use it. 1 archived project has to be reactivated.")
 
       expect(page)
-        .to have_css("p", text: /\A#{first} \d+ workflows use it as their default status\. 2 work packages still use it\.\z/,
-                          normalize_ws: true)
+        .to have_css("p", text: /\A#{first} \d+ workflows use it as their default status\. #{last}\z/, normalize_ws: true)
     end
 
-    it "shows the workflows and the work packages, in the order of the reasons" do
-      expect(page.all(:link).map { it.text.strip }).to eq(["Show workflows", "Show work packages"])
+    it "shows the workflows, the work packages and the archived projects, in the order of the reasons" do
+      expect(page.all(:link).map { it.text.strip }).to eq(["Show workflows", "Show work packages", "Show archived projects"])
     end
   end
 
@@ -94,14 +95,33 @@ RSpec.describe Statuses::DeleteDialogs::ErrorsComponent, type: :component do
     end
   end
 
-  context "when a work package uses it in an archived project" do
+  context "when work packages use it in archived projects" do
+    let(:archived_projects) { create_list(:project, 2, active: false) }
     let(:status) do
-      create(:status).tap { create(:work_package, status: it, project: create(:project, name: "Mothballed", active: false)) }
+      create(:status).tap do |status|
+        archived_projects.each { |project| create(:work_package, status:, project:) }
+      end
     end
 
-    it "names the project to reactivate" do
-      expect(page).to have_text("Some of them are in archived projects, which have to be reactivated first: Mothballed.")
-      expect(page).to have_link("Mothballed")
+    it "asks to reactivate those projects first" do
+      expect(page).to have_text("2 archived projects have to be reactivated.")
+    end
+
+    it "shows them in a new tab" do
+      link = page.find_link("Show archived projects")
+
+      expect(link[:target]).to eq("_blank")
+      expect(filters_of(link))
+        .to match([{ "active" => { "operator" => "=", "values" => ["f"] } },
+                   { "id" => { "operator" => "=", "values" => match_array(archived_projects.map { it.id.to_s }) } }])
+    end
+  end
+
+  context "when work packages use it in active projects only" do
+    let(:status) { create(:status).tap { create(:work_package, status: it) } }
+
+    it "offers no archived projects to show" do
+      expect(page).to have_no_link("Show archived projects")
     end
   end
 
