@@ -34,6 +34,7 @@ module Repositories
 
     has_many :branches, dependent: :destroy
     has_many :commits, dependent: :destroy
+    has_many :deploy_targets, dependent: :destroy
     has_many :issues, dependent: :destroy
     has_many :merge_requests, dependent: :destroy
     has_many :pipelines, dependent: :destroy
@@ -47,6 +48,7 @@ module Repositories
     class << self
       def registry_prefix = raise SubclassResponsibilityError
       def icon = nil
+      def supports_deploy_targets? = false
 
       def for_web_url(url)
         all.find { UrlTools.same_base_path?(base: it.url, url: url) }
@@ -66,9 +68,11 @@ module Repositories
       ::User.find_by(id: webhook_user_id) if webhook_user_id
     end
 
-    def to_s = self.class.registry_prefix
+    delegate :registry_prefix, :supports_deploy_targets?, to: :class
 
-    def registry_entry(registry_path) = Adapters::Registry["#{self.class.registry_prefix}.#{registry_path}"]
+    def to_s = registry_prefix
+
+    def registry_entry(registry_path) = Adapters::Registry.resolve("#{registry_prefix}.#{registry_path}")
 
     def resolve(registry_path, **init_options) = registry_entry(registry_path).new(model: self, **init_options)
   end

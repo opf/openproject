@@ -38,7 +38,7 @@ FactoryBot.define do
     permissions do
       %i(view_work_packages
          export_work_packages
-         show_github_content)
+         show_repository_content)
     end
   end
 
@@ -55,7 +55,7 @@ FactoryBot.define do
          view_own_time_entries
          log_own_time
          edit_own_time_entries
-         show_github_content
+         show_repository_content
          view_file_links)
     end
   end
@@ -75,7 +75,7 @@ FactoryBot.define do
          view_own_time_entries
          log_own_time
          edit_own_time_entries
-         show_github_content
+         show_repository_content
          view_file_links)
     end
   end

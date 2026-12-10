@@ -33,7 +33,7 @@ module Repositories::Admin::Forms
     def self.step_name = :webhook
 
     def webhook_url
-      "#{URI.join(helpers.root_url, "webhooks/#{provider}")}?key=#{API_KEY_PLACEHOLDER}"
+      "#{URI.join(helpers.root_url, "webhooks/#{provider.registry_prefix}")}?key=#{API_KEY_PLACEHOLDER}"
     end
 
     def regenerate_path
@@ -41,7 +41,13 @@ module Repositories::Admin::Forms
     end
 
     def done_path
-      url_helpers.edit_admin_settings_repository_provider_path(provider)
+      if in_wizard && !finishes_wizard?
+        url_helpers.new_admin_settings_repository_provider_path(continue_wizard: provider.id)
+      else
+        url_helpers.edit_admin_settings_repository_provider_path(provider)
+      end
     end
+
+    def done_label = in_wizard && !finishes_wizard? ? t(:button_continue) : t(:button_finish_setup)
   end
 end

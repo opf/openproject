@@ -5,6 +5,7 @@ en:
       bim/bcf/issue:
         bcf_comment: "BCF comment"
         bim_snippet: "BIM snippet"
+        labels: "Labels"
         reference_links: "Reference links"
         stage: "Stage"
         status_id: "Status"

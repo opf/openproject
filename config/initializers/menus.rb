@@ -757,7 +757,7 @@ Redmine::MenuManager.map :admin_menu do |menu|
             icon: "megaphone"
 
   menu.push :admin_integrations,
-            { controller: "/github_integration/admin/settings", action: "show" },
+            { controller: "/squashtm_integration/admin/servers", action: "show" },
             if: ->(_) { User.current.admin? },
             icon: :"git-compare",
             caption: :label_integrations

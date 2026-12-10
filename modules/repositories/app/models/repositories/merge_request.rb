@@ -44,6 +44,8 @@ module Repositories
             dependent: nil
     has_one :latest_pipeline, through: :latest_merge_request_pipeline, source: :pipeline
 
+    has_many :deploy_status_checks, dependent: :destroy
+
     has_many :merge_request_work_packages, dependent: :destroy
     has_many :work_packages, through: :merge_request_work_packages
 

@@ -2,16 +2,27 @@
 en:
   activerecord:
     attributes:
+      repositories/deploy_target:
+        api_key: API key
+        name: Name
+        repository: Repository
+        url: URL
+      repositories/github_provider:
+        api_token: API token
+        url: GitHub URL
       repositories/gitlab_provider:
         url: GitLab URL
-        webhook_secret: Webhook secret
       repositories/provider:
         created_at: Created
         name: Name
+        webhook_secret: Webhook secret
         webhook_user: Webhook user
     errors:
       models: {}
     models:
+      repositories/github_provider:
+        one: GitHub provider
+        other: GitHub providers
       repositories/gitlab_provider:
         one: GitLab provider
         other: GitLab providers
@@ -25,6 +36,29 @@ en:
     admin:
       buttons:
         save_and_continue: Save and continue
+      deploy_targets:
+        add: Add deploy target
+        api_key_caption: >-
+          An API key of a user on the target who is allowed to read the running OpenProject core version and build
+          SHA.
+        create_dialog_component:
+          title: Add deploy target
+        destroy_confirmation_dialog_component:
+          description: >-
+            Merge requests are no longer checked against this deploy target. The deployments detected so far are
+            deleted as well.
+          heading: Delete the deploy target %{name}?
+          title: Delete deploy target
+        repository_caption: The repository whose merged merge requests are checked against the deploy target.
+        row_component:
+          never_deployed: None yet
+        tab: Deploy targets
+        table_component:
+          blank_description: >-
+            Add an OpenProject instance to comment on work packages once their merge requests are deployed to it.
+          blank_title: No deploy targets yet
+          last_deployed_at: Last deployment detected
+        url_caption: The URL of the OpenProject instance that the repository is deployed to.
       destroy_confirmation_dialog_component:
         delete_result:
           branches_and_commits: All branches and commits received from this provider and their links to work packages.
@@ -35,9 +69,6 @@ en:
           This includes:
         heading: Permanently delete this repository provider?
         title: Delete repository provider
-      gitlab_integration:
-        go_to_repositories: Go to Repositories
-        moved_notice: GitLab is now configured as a repository provider in the new Repositories section of the administration.
       index_description: >-
         Connect repository providers to show issues, merge requests, branches and commits in the work packages
         they reference.
@@ -54,27 +85,33 @@ en:
         heading: Regenerate the webhook secret?
         title: Regenerate webhook secret
       sections:
+        api: API access
         general_information: General information
         webhook: Webhook
       steps:
+        api_token:
+          caption: Leave empty to send requests without authentication.
+          description_no_token: >-
+            Requests to the API of the provider are sent without authentication, so private repositories
+            cannot be accessed.
+          description_pending: No API token has been chosen yet.
+          description_token: An API token is configured.
+          edit: Edit API token
+          form_description: >-
+            The token authenticates requests to the API of the provider, for example to check whether a merge
+            request was deployed. It needs read access to the contents of the repositories.
+          title: API token
         general_information:
           edit: Edit provider configuration
           name_caption: Give the provider a name so that users can tell multiple providers apart.
           title: Provider configuration
-          url_caption: >-
-            The address of your GitLab instance, including the https://. Webhooks are accepted for all projects
-            below this address.
         webhook:
           description_configured: The webhook secret is configured.
           description_pending: >-
             No webhook secret is configured. Requests to the webhook are accepted without verification, which may
             allow unauthorized actors to forge events.
           edit: Show webhook configuration
-          form_description: >-
-            Create a webhook in your GitLab projects or groups with the following URL and secret token.
           regenerate_secret: Regenerate secret
-          secret: Secret token
-          secret_caption: Copy this value into the "Secret token" field of the GitLab webhook.
           title: Webhook configuration
           url: URL
           url_caption: Replace %{placeholder} with an API key of the webhook user.
@@ -103,6 +140,8 @@ en:
       copy_sha: Copy SHA to clipboard
       created_by: Created by %{name}.
       empty_message: <empty commit message>
+    deploy_targets:
+      deployed_comment: "[%{repository}#%{merge_request}](%{merge_request_url}) deployed to [%{deploy_target}](%{deploy_target_url})"
     git_snippets_dialog_component:
       branch_name: Branch name
       commit_message: Commit message
@@ -111,6 +150,27 @@ en:
       copy_create_branch_command: Copy command to create a branch with empty commit
       create_branch_with_empty_commit: Create branch with empty commit
       title: Git quick snippets
+    github:
+      legacy_pull_request_macro: This comment referred to a GitHub pull request whose details are no longer available.
+      pull_request_comment:
+        closed: >-
+          **PR Closed:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) has been closed.
+        merged: >-
+          **PR Merged:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          has been merged by [%{merged_by}](%{merged_by_url}).
+        opened: >-
+          **PR Opened:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) has been opened.
+        ready_for_review: >-
+          **PR Ready for Review:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for
+          [%{repository}](%{repository_url}) authored by [%{author}](%{author_url}) has been marked as ready for review.
+        referenced: >-
+          **Referenced in PR:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) referenced this work package.
+        reopened: >-
+          **PR Reopened:** Pull request #%{pr_number} [%{pr_title}](%{pr_url}) for [%{repository}](%{repository_url})
+          authored by [%{author}](%{author_url}) has been reopened.
     gitlab:
       issue_closed_referenced_comment: >
         **Issue Closed:** Issue %{issue_number} [%{issue_title}](%{issue_url}) for [%{repository}](%{repository_url})
@@ -199,8 +259,23 @@ en:
       updated_at: Updated on %{date_time}.
       updated_by: Last updated by %{name}.
     provider_types:
+      github:
+        name: GitHub
+        url_caption: >-
+          The address of GitHub or of your GitHub Enterprise Server, including the https://. Webhooks are accepted
+          for all repositories below this address.
+        webhook_description: >-
+          Create a webhook in your GitHub repositories or organizations with the following payload URL and secret.
+          Choose "application/json" as content type and send the check run, issue comment and pull request events.
+        webhook_secret_caption: Copy this value into the "Secret" field of the GitHub webhook.
       gitlab:
         name: GitLab
+        url_caption: >-
+          The address of your GitLab instance, including the https://. Webhooks are accepted for all projects
+          below this address.
+        webhook_description: >-
+          Create a webhook in your GitLab projects or groups with the following URL and secret token.
+        webhook_secret_caption: Copy this value into the "Secret token" field of the GitLab webhook.
     work_package_tab_component:
       blank_slates:
         branches:

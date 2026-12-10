@@ -43,16 +43,19 @@ module Repositories::Admin
       end
     end
 
-    def initialize(provider:, in_wizard:)
+    def initialize(provider:, in_wizard:, finishes_wizard: false)
       super()
       @provider = provider
       @in_wizard = in_wizard
+      @finishes_wizard = finishes_wizard
     end
 
     private
 
     def submit_label
-      if @in_wizard || @provider.new_record?
+      if @finishes_wizard
+        I18n.t(:button_finish_setup)
+      elsif @in_wizard || @provider.new_record?
         I18n.t("repositories.admin.buttons.save_and_continue")
       else
         I18n.t(:button_save)
