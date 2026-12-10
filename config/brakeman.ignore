@@ -1,6 +1,66 @@
 {
   "ignored_warnings": [
     {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "086a45a7e28ab1414412f8e012b7b8f6ee8ec849134a09fcf628ece64d679312",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/queries/projects/orders/custom_field_order.rb",
+      "line": 73,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Arel.sql((\"#{custom_field.order_statement} #{direction}\" or \"#{\"#{custom_field.order_statement} #{direction}\"} #{custom_field.order_null_handling((direction == :asc))}\"))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Queries::Projects::Orders::CustomFieldOrder",
+        "method": "order"
+      },
+      "user_input": "custom_field.order_statement",
+      "confidence": "Medium",
+      "note": "order statement and null handling are built from the custom field's id and format; Queries::BaseQuery#results only applies orders on a valid query, which restricts direction to VALID_DIRECTIONS"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "121250d91b13ef0d31b78a6dddc0228d856bb0a332924d449c55bd9928a17118",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/work_packages/scopes/for_scheduling.rb",
+      "line": 126,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "where(\"id IN (#{\"WITH\\n  RECURSIVE\\n  #{scheduling_paths_sql(work_packages, :switching_to_automatic_mode => switching_to_automatic_mode)}\\n\\n  SELECT id\\n  FROM to_schedule\\n  WHERE\\n    NOT to_schedule.manually\\n\".squish})\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "WorkPackages::Scopes::ForScheduling",
+        "method": "for_scheduling"
+      },
+      "user_input": "scheduling_paths_sql(work_packages, :switching_to_automatic_mode => switching_to_automatic_mode)",
+      "confidence": "Medium",
+      "note": "static SQL string: the work package ids in both VALUES lists are bound through OpenProject::SqlSanitization.sanitize"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "15a75e77638ecc7d44f0b7e7b4fbff9f1a38925cff4dfeb6a19afc4be32b5e84",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/lib/report/operator.rb",
+      "line": 124,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.where(\"#{field} IN #{collection(*values)}\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Report::Operator",
+        "method": "self.define_operators"
+      },
+      "user_input": "field",
+      "confidence": "Weak",
+      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the values are quoted one by one through collection"
+    },
+    {
       "warning_type": "File Access",
       "warning_code": 16,
       "fingerprint": "17b434f459d32ad7cb67e8623cb0bb8a220368cfded118582167787985739fcd",
@@ -43,6 +103,146 @@
     {
       "warning_type": "SQL Injection",
       "warning_code": 0,
+      "fingerprint": "1cbb33f37669cc1e8615d3af227eb375f86d68952483773d1e1188c226668b33",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/custom_field/project_specific_values.rb",
+      "line": 132,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "restrictable_values.where(\"EXISTS (\\n  SELECT 1 FROM (#{reach_sql}) reach\\n  WHERE #{values_table}.project_id = reach.id\\n    OR (#{values_table}.project_id IS NULL AND #{list? ? (usable_option_condition) : (usable_item_condition)})\\n)\\n\".squish)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "CustomField::ProjectSpecificValues",
+        "method": "usable_values_in_reach"
+      },
+      "user_input": "reach_sql",
+      "confidence": "Weak",
+      "note": "static SQL string: reach_sql is the to_sql of a projects relation or a literal correlated subquery over quoted table names (CustomField::OrderStatements#disclosed_sql, acts_as_searchable); the conditions are built from table name constants"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "1effa70ad2028c932382bd81e502ce883ae52525ee4ea97a89334a616ba95b9d",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/lib/report/operator.rb",
+      "line": 178,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.where([\"#{field} = ?\", parse_number_string_to_number(value)])",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Report::Operator",
+        "method": "self.define_operators"
+      },
+      "user_input": "field",
+      "confidence": "Weak",
+      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the value is bound through ?"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "1f6b3091eb80f16341c629394def13aef629f56a760e75674c088f44626e1d3a",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/lib/report/operator.rb",
+      "line": 120,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.where(\"#{field} IS NULL\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Report::Operator",
+        "method": "self.define_operators"
+      },
+      "user_input": "field",
+      "confidence": "Weak",
+      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; no value is interpolated"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "21352376b6ab648aaec780cb64bb7bee6ee30fc218aeb7fa61a7076f66a8eed3",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/app/models/cost_query/sql_statement.rb",
+      "line": 100,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.from(\"(SELECT *, #{typed(:text, model.model_name.to_s)} AS type FROM #{table_name_for(model)}) AS #{table_name_for(model)}\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "CostQuery::SqlStatement",
+        "method": "CostQuery::SqlStatement.unified_entry"
+      },
+      "user_input": "typed(:text, model.model_name.to_s)",
+      "confidence": "Weak",
+      "note": "only called with TimeEntry and CostEntry; the model name is quoted through typed and the table is the model's table_name"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "26911fc606fe4c5bd346a15bbc1a92766d28029d340c283f173bd40ca65924b2",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/lib/report/operator.rb",
+      "line": 381,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.where([\"#{field} <= '%s'\", quoted_date((Date.today + to).to_time.end_of_day)])",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Report::Operator",
+        "method": "modify"
+      },
+      "user_input": "field",
+      "confidence": "Weak",
+      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the date is computed from an integer offset and bound through '%s'"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "2bb9ece25d18427c823e11684324d10b0688f5c493659c48d5105470d8595efb",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/lib/report/operator.rb",
+      "line": 112,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.where([\"LOWER(#{field}) NOT LIKE ?\", \"%#{(values.first or \"\").to_s.downcase}%\"])",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Report::Operator",
+        "method": "self.define_operators"
+      },
+      "user_input": "field",
+      "confidence": "Weak",
+      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the search value is bound through ?"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "36318b272bcd9399b4286024dcf5d8b08aeb2cfa55339054ad039d50a2cd1f73",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/services/incoming_emails/handlers/base.rb",
+      "line": 212,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "scope.find_by(\"lower(#{column_name}) = ?\", get_keyword(attribute).downcase)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "IncomingEmails::Handlers::Base",
+        "method": "lookup_case_insensitive_key"
+      },
+      "user_input": "column_name",
+      "confidence": "Weak",
+      "note": "the keyword from the email is bound through ?; all callers use the default column name"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
       "fingerprint": "3ab049e778792fe078e5e6405a5a8f561823ddc421d7486229891f128e2f16ac",
       "check_name": "SQL",
       "message": "Possible SQL injection",
@@ -59,6 +259,266 @@
       "user_input": "value_column",
       "confidence": "Weak",
       "note": "static SQL string: table name, column and correlated expression are internal constants; the restriction is bound through where"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "3fc9137579691ae677c860465d6613c8ad07634d8a972e7a3a6aa3438259c8a3",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/capabilities/scopes/default.rb",
+      "line": 52,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "unscoped.select(\"capabilities.*\").from(\"(\\n  #{default_sql_by_member}\\n  UNION\\n  #{default_sql_by_non_member}\\n  UNION\\n  #{default_sql_by_non_member_with_anonymous}\\n  UNION\\n  #{default_sql_by_admin}\\n) capabilities\\n\".squish)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Capabilities::Scopes::Default",
+        "method": "default"
+      },
+      "user_input": "default_sql_by_member",
+      "confidence": "Weak",
+      "note": "static SQL string: only interpolates Action.default.to_sql and Role::BUILTIN_* constants"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "4eae6e3cd23c5aabdc04daabdad81ea02310f9840324956cc60ddb66de826221",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "lib/open_project/nested_set/rebuild_patch.rb",
+      "line": 74,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "where([\"#{quoted_parent_column_name} = ? #{(lambda do\n \n end or lambda do\n scope_column_names.inject(\"\") do\n (str << OpenProject::SqlSanitization.sanitize(\"AND #{connection.quote_column_name(column_name)} = ? \", node.send(column_name.to_sym)))\n end\n end).call(node)}\", node])",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "OpenProject::NestedSet::RebuildPatch::ClassMethods",
+        "method": "rebuild_silently!"
+      },
+      "user_input": "quoted_parent_column_name",
+      "confidence": "Medium",
+      "note": "column names come from the nested set definition and are quoted with quote_column_name; the node values are bound through ? and OpenProject::SqlSanitization.sanitize"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "51e5d7a3d4efead59d6831cb29cebf3628f5f2e9b177340f556e0d12ad98db61",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/work_package_custom_fields/scopes/on_visible_type_and_project.rb",
+      "line": 62,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "where(\"EXISTS (\\n  SELECT 1\\n  FROM (#{reach(projects, user).where(:id => project.id).select(:id).to_sql}) vp\\n  JOIN project_types pt\\n    ON pt.project_id = vp.id\\n  #{form_join}\\n  JOIN form_configuration_attributes fca\\n    ON fca.form_configuration_id = #{form_configuration_id}\\n WHERE fca.custom_field_id = custom_fields.id\\n   AND fca.form_configuration_group_id IS NOT NULL\\n   AND #{TypeVariant.excluded_custom_field_condition(\"fca.custom_field_id\", excluded)}\\n)\\n\".squish)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "WorkPackageCustomFields::Scopes::OnVisibleTypeAndProject",
+        "method": "on_visible_type_and_project"
+      },
+      "user_input": "form_join",
+      "confidence": "Medium",
+      "note": "static SQL string: the projects subquery is a relation's to_sql, and the join and exclusion fragments from TypeVariant are literal column expressions"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "53f149cfd803a5bd195c067a5fbdfbe4f511c72aaf5f248601d756e2b6995ea0",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/projects/activity.rb",
+      "line": 50,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Project.select(\"projects.*\").select(\"activity.latest_activity_at\").joins(\"LEFT JOIN (#{latest_activity_sql}) activity ON projects.id = activity.project_id\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Projects::Activity::ActivityScopes",
+        "method": "with_latest_activity"
+      },
+      "user_input": "latest_activity_sql",
+      "confidence": "Medium",
+      "note": "static SQL string: built from OpenProject::ProjectLatestActivity registrations, which engine initializers fill with hard-coded classes and columns"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "5d13f14ef99c4d4b75c9caa9754ad37ac25d822dff8ff56a369f38539db2c1e2",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/principals/scopes/ordered_by_name.rb",
+      "line": 45,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Arel.sql(\"CASE\\nWHEN users.type = 'User' THEN LOWER(#{user_concat_sql})\\nWHEN users.type != 'User' THEN LOWER(users.lastname)\\nEND #{(\"DESC\" or \"ASC\")}\\n\".squish)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Principals::Scopes::OrderedByName",
+        "method": "ordered_by_name"
+      },
+      "user_input": "user_concat_sql",
+      "confidence": "Medium",
+      "note": "user_concat_sql returns one of four literals depending on Setting.user_format, or raises"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "63c25b12481367784e66d367aa12c26353b60a1efccd14e5ecb5ed8370a918e6",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/backlogs/app/models/sprints/scopes/preceding.rb",
+      "line": 53,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Arel.sql(\"ROW_NUMBER() OVER (ORDER BY #{unscoped.order_by_date.arel.orders.map(&:to_sql).join(\", \")}) AS position\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Sprints::Scopes::Preceding",
+        "method": "numbered_by_date"
+      },
+      "user_input": "unscoped.order_by_date.arel.orders.map(&:to_sql).join(\", \")",
+      "confidence": "Medium",
+      "note": "the ORDER BY is the Arel of the order_by_date scope, which only references sprint columns"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "63cd2007382471cd92fc6512585e44cdc370f9e0248d1ac0914d52a7cd4efc66",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/services/project_identifiers/pending_projects_finder.rb",
+      "line": 51,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Project.unscoped.from(\"(#{[bad_identifier_scope.select(\"id AS project_id\"), unsequenced_scope.select(:project_id), non_semantic_scope.select(:project_id)].map(&:to_sql).join(\" UNION \")}) AS pending_projects\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "ProjectIdentifiers::PendingProjectsFinder",
+        "method": "self.count"
+      },
+      "user_input": "[bad_identifier_scope.select(\"id AS project_id\"), unsequenced_scope.select(:project_id), non_semantic_scope.select(:project_id)].map(&:to_sql).join(\" UNION \")",
+      "confidence": "Medium",
+      "note": "static SQL string: a UNION of the to_sql of three relations without parameters"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "644da9e66289d8febd2444f4ea5b10c3b6cd3f777fba91949b2d1e9a9eb10747",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/actions/scopes/default.rb",
+      "line": 44,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "unscoped.select(\"actions.*\").from(\"(SELECT id, permission, global, module, grant_to_admin, public\\n FROM (VALUES #{action_map}) AS t(id, permission, global, module, grant_to_admin, public)) actions\\n\".squish)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Actions::Scopes::Default",
+        "method": "default"
+      },
+      "user_input": "action_map",
+      "confidence": "Weak",
+      "note": "the VALUES list comes from the OpenProject::AccessControl permission registry and every value is bound through OpenProject::SqlSanitization.sanitize"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "6b6da99aedff1e700f76db42bc1f585ccfa6502b7353c3c7cf18adc8224ca268",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/lib/report/operator.rb",
+      "line": 97,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.where(((\"(#{field} IS NULL\" + \" OR #{field} NOT IN #{collection(*values)}\") + \")\"))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Report::Operator",
+        "method": "self.define_operators"
+      },
+      "user_input": "field",
+      "confidence": "Weak",
+      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the values are quoted one by one through collection"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "79f5a7620cce5a6994d800b89f2b61f6dca258ed636b48e7040179b6b3d0afa6",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/queries/users/orders/custom_field_order.rb",
+      "line": 78,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Arel.sql((\"#{custom_field.order_statement} #{(\"DESC\" or \"ASC\")}\" or \"#{\"#{custom_field.order_statement} #{(\"DESC\" or \"ASC\")}\"} #{custom_field.order_null_handling((direction == :asc))}\"))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Queries::Users::Orders::CustomFieldOrder",
+        "method": "order"
+      },
+      "user_input": "custom_field.order_statement",
+      "confidence": "Medium",
+      "note": "order statement and null handling are built from the custom field's id and format; the direction is a literal"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "7a0136084127e2801d0ca857297fbf7af5273839a85e4b0eaee58deea937ec7a",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/projects/storage.rb",
+      "line": 68,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Project.from(\"#{Project.table_name} projects\").joins(\"LEFT JOIN (#{wiki_storage_sql}) wiki ON projects.id = wiki.project_id\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Projects::Storage::StorageMethods",
+        "method": "with_required_storage"
+      },
+      "user_input": "wiki_storage_sql",
+      "confidence": "Medium",
+      "note": "static SQL string: the subqueries only interpolate model table names"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "8314057966bd5aedbe09cbb9dd2daf44a843df1c91d4727c892202ba04e82049",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/query/results/sums.rb",
+      "line": 81,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "ActiveRecord::Base.connection.select_all(\"SELECT #{(([\"work_packages.group_id\"] or []) + query.summed_up_columns.map(&:summable_select)).join(\", \")}\\nFROM (#{sums_work_package_scope(grouped).to_sql}) work_packages\\n#{sums_callable_joins(grouped)}\\n\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Query::Results::Sums",
+        "method": "sums_select"
+      },
+      "user_input": "(([\"work_packages.group_id\"] or []) + query.summed_up_columns.map(&:summable_select)).join(\", \")",
+      "confidence": "Medium",
+      "note": "static SQL string: summed_up_columns are all summable available columns, so select expressions, scopes and join aliases come from column definitions, not from user input"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "852406b18c0744ef9479e9a3e175439e457183edce2bdf66570a6dab961d1527",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/lib/report/operator.rb",
+      "line": 207,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.where(\"#{field} BETWEEN '#{quoted_date(from)}' AND '#{quoted_date(to)}'\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Report::Operator",
+        "method": "self.define_operators"
+      },
+      "user_input": "field",
+      "confidence": "Weak",
+      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; from and to are parsed with Date.parse (validate_dates rejects anything else) and formatted by quoted_date"
     },
     {
       "warning_type": "SQL Injection",
@@ -81,6 +541,186 @@
       "note": "static SQL string: the condition is built from custom field ids, the quoted table name and CustomField#usable_value_condition, which only uses constants and bound values"
     },
     {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "8e10e642b8768fcefe3b76f312926a475e9a39696f4c6ba2009ddd9d37886694",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/workers/notifications/create_date_alerts_notifications_job/alertable_work_packages.rb",
+      "line": 66,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "alertable_work_packages.select(:id, :project_id, \"work_packages.start_date - #{Arel::Nodes.build_quoted(Date.current).to_sql} AS start_delta\", \"work_packages.due_date - #{Arel::Nodes.build_quoted(Date.current).to_sql} AS due_delta\", \"#{Arel::Nodes.build_quoted(Date.current).to_sql} - work_packages.due_date AS overdue_delta\").where(\"work_packages.start_date IN #{alertable_dates} OR work_packages.due_date IN #{alertable_dates} OR work_packages.due_date < #{Arel::Nodes.build_quoted(Date.current).to_sql}\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Notifications::CreateDateAlertsNotificationsJob::AlertableWorkPackages",
+        "method": "query"
+      },
+      "user_input": "alertable_dates",
+      "confidence": "Weak",
+      "note": "the current date is quoted through Arel::Nodes.build_quoted and alertable_dates quotes dates derived from UserPreferences::ParamsContract::DATE_ALERT_DURATIONS"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "943eb67ea73653580782b30a1a77a9f9896ef34b3bb6fab6711a92a8b9da2d0a",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/principals/scopes/like.rb",
+      "line": 59,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "where([(\"LOWER(login) LIKE :s\\nOR unaccent(LOWER(#{\"((firstname || ' ') || lastname)\"})) LIKE unaccent(:s)\\nOR unaccent(LOWER(#{\"((lastname || ' ') || firstname)\"})) LIKE unaccent(:s)\\n\".squish + \" OR LOWER(mail) LIKE :s\"), { :s => (\"%#{query.to_s.downcase.strip.tr(\",\", \"\")}%\") }])",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Principals::Scopes::Like",
+        "method": "like"
+      },
+      "user_input": "\"LOWER(login) LIKE :s\\nOR unaccent(LOWER(#{\"((firstname || ' ') || lastname)\"})) LIKE unaccent(:s)\\nOR unaccent(LOWER(#{\"((lastname || ' ') || firstname)\"})) LIKE unaccent(:s)\\n\".squish",
+      "confidence": "Medium",
+      "note": "the user query is bound through the :s placeholder; the interpolated name concatenations are string literals"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "9503a85e13d0d2240ee9b4eb75cfdfc975bf190214179879b8d217485347988c",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/lib/report/operator.rb",
+      "line": 133,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.where([\"LOWER(#{field}) LIKE ?\", \"%#{(values.first or \"\").to_s.downcase}%\"])",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Report::Operator",
+        "method": "self.define_operators"
+      },
+      "user_input": "field",
+      "confidence": "Weak",
+      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the search value is bound through ?"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "a369b9bd171729b4e0b8f06a7bae9165034d1d39c66fe1a79889f2079c762e03",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/work_packages/scopes/relatable.rb",
+      "line": 224,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "where(\"work_packages.id NOT IN (#{Arel.sql(\"WITH\\n  RECURSIVE\\n  #{non_relatable_paths_sql(work_package, relation_type, :ignored_relation => ignored_relation)}\\n\\n  SELECT id\\n  FROM related\\n  WHERE #{blocklist_condition(relation_type)}\\n\".squish)})\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "WorkPackages::Scopes::Relatable",
+        "method": "not_having_transitive_relation"
+      },
+      "user_input": "Arel.sql(\"WITH\\n  RECURSIVE\\n  #{non_relatable_paths_sql(work_package, relation_type, :ignored_relation => ignored_relation)}\\n\\n  SELECT id\\n  FROM related\\n  WHERE #{blocklist_condition(relation_type)}\\n\".squish)",
+      "confidence": "Medium",
+      "note": "static SQL string: fragments are literals chosen by relation type, work package id and relation type are bound through OpenProject::SqlSanitization.sanitize, and the ignored relation is checked to be a Relation before its id is interpolated"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "b180d8b520ef62a002a0f05817f61387936eee3ed3d23292ef9fada9d49bf03e",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/application_record.rb",
+      "line": 82,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "ActiveRecord::Base.connection.select_value(\"SELECT MAX(max_updated_at)\\nFROM (#{record_classes.map do\n column_name = (clz.timestamp_attributes_for_update_in_model.first or \"updated_at\")\ntable = clz.arel_table\nclz.arel_table.project(clz.arel_table[(clz.timestamp_attributes_for_update_in_model.first or \"updated_at\")].maximum.as(\"max_updated_at\")).to_sql\n end.join(\" UNION \")})\\nAS union_query\\n\".squish)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "ApplicationRecord",
+        "method": "ApplicationRecord.most_recently_changed"
+      },
+      "user_input": "record_classes.map do\n column_name = (clz.timestamp_attributes_for_update_in_model.first or \"updated_at\")\ntable = clz.arel_table\nclz.arel_table.project(clz.arel_table[(clz.timestamp_attributes_for_update_in_model.first or \"updated_at\")].maximum.as(\"max_updated_at\")).to_sql\n end.join(\" UNION \")",
+      "confidence": "Medium",
+      "note": "the subqueries are built with Arel from the given model classes' table and timestamp column; callers pass model classes from code"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "bfb15ae41e74d94816e50e0898c90f805bd065faba64d90faef970ea83b1b5d4",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/lib/report/operator.rb",
+      "line": 245,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.where(((\"(#{field} IS NOT NULL\" + \" AND #{field} NOT IN #{collection(*values)}\") + \")\"))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Report::Operator",
+        "method": "self.define_operators"
+      },
+      "user_input": "field",
+      "confidence": "Weak",
+      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the values are quoted one by one through collection"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "c2f9bd96c27c2a268bcbc379090e66079af76b73e753ce77cefa51dda9cc456c",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/lib/report/operator.rb",
+      "line": 235,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.where(((\"(#{field} IS NULL\" + \" OR #{field} IN #{collection(*values)}\") + \")\"))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Report::Operator",
+        "method": "self.define_operators"
+      },
+      "user_input": "field",
+      "confidence": "Weak",
+      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the values are quoted one by one through collection"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "dc80d22ba640edacd312465ca32b42a7a023d7a1d130a2a2b79406237e2fd46e",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/work_package.rb",
+      "line": 728,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "ActiveRecord::Base.connection.select_all(\"SELECT s.id AS status_id,\\n        COALESCE(s.category = 'closed', false) AS closed,\\n        j.id AS #{options.delete(:field)},\\n        count(i.id) AS total\\n      FROM\\n          #{WorkPackage.table_name} i, #{Status.table_name} s, #{options.delete(:joins)} j\\n      WHERE\\n        i.status_id=s.id\\n        AND #{\"i.#{options.delete(:field)}=j.id\"}\\n        AND i.project_id=#{options.delete(:project).id}\\n      GROUP BY s.id, s.category, j.id\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "WorkPackage",
+        "method": "WorkPackage.count_and_group_by"
+      },
+      "user_input": "options.delete(:field)",
+      "confidence": "Medium",
+      "note": "private class method; all callers pass literal column names and model table names, and the project id is an integer"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "df2fac0c6fa3e85b1517062a627735568ee282be42ecf2fdfd1adadeae7f4f51",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/work_package.rb",
+      "line": 496,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "ActiveRecord::Base.connection.select_all(\"select    s.id as status_id,\\n        COALESCE(s.category = 'closed', false) as closed,\\n        i.project_id as project_id,\\n        count(i.id) as total\\n      from\\n        #{WorkPackage.table_name} i, #{Status.table_name} s\\n      where\\n        i.status_id=s.id\\n        and i.project_id IN (#{project.descendants.active.map(&:id).join(\",\")})\\n      group by s.id, s.category, i.project_id\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "WorkPackage",
+        "method": "WorkPackage.by_subproject"
+      },
+      "user_input": "project.descendants.active.map(&:id).join(\",\")",
+      "confidence": "Medium",
+      "note": "only interpolates model table names and the integer ids of the project's active descendants"
+    },
+    {
       "warning_type": "File Access",
       "warning_code": 16,
       "fingerprint": "e500e6e18abe0a541b6e4969e3c3a65f9024604665fa8cd139e9c5e91f2d61ff",
@@ -101,6 +741,26 @@
       "note": "local_path is the filepath, not a user-writable attribute"
     },
     {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "e76f4aba83d764ff008e505a9bfeb1b33283a682995954c871376fd1d7a8ca1f",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "modules/reporting/lib/report/operator.rb",
+      "line": 380,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "query.where([\"#{field} > '%s'\", quoted_date((Date.yesterday + from).to_time.end_of_day)])",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Report::Operator",
+        "method": "modify"
+      },
+      "user_input": "field",
+      "confidence": "Weak",
+      "note": "field comes from the filter class definitions and is checked against Report::Chainable::FIELD_FORMAT; the date is computed from an integer offset and bound through '%s'"
+    },
+    {
       "warning_type": "Command Injection",
       "warning_code": 14,
       "fingerprint": "e8ab6f7a78ab26980f0bd0e4e9cc22713c310466ef1e744d9d2999e895686a38",
@@ -119,6 +779,26 @@
       "user_input": "target(path)",
       "confidence": "Medium",
       "note": "Path is properly escaped, arg cannot escape popen3"
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "fdcb591d4528d5309cf80e06c876c4092f27aa821501e409907b526dc5dae319",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "lib/api/decorators/sql/hal.rb",
+      "line": 87,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "scope.joins(\"LEFT OUTER JOIN\\n  #{column[:join][:table]} #{(column[:join][:alias] or name.to_s.pluralize)}\\nON #{column[:join][:condition]}\\n\".squish)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "API::Decorators::Sql::Hal",
+        "method": "joins"
+      },
+      "user_input": "column[:join][:table]",
+      "confidence": "Weak",
+      "note": "join table, alias and condition come from the class-level link and property declarations; the select parameter only picks among declared names"
     }
   ],
   "updated": "2021-07-13 21:23:46 +0200",
