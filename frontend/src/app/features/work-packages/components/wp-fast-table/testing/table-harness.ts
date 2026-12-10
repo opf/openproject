@@ -809,7 +809,7 @@ function fillProductionMarkup(wrapper:HTMLElement, query:QueryResource, configur
   const hasConfigurationCell = configuration.columnMenuEnabled || configuration.actionsColumnEnabled;
   const configurationCell = !hasConfigurationCell ? '' : `
     <th class="wp-table--configuration-modal--trigger wp-table--context-menu-th${navigable}">
-      ${configuration.columnMenuEnabled ? `<button type="button" class="wp-table--columns-selection"${tabindex}></button>` : ''}
+      ${configuration.columnMenuEnabled ? `<button type="button" aria-label="Configure view"${tabindex}></button>` : ''}
     </th>`;
 
   productionMarkupElement(wrapper, 'thead tr').innerHTML = headerCells + configurationCell;
