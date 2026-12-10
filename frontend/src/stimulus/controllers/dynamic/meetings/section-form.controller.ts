@@ -42,9 +42,6 @@ export default class extends Controller {
 
   initialize():void {
     useMeta(this, { suffix: false });
-  }
-
-  connect():void {
     this.focusInput();
   }
 

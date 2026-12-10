@@ -48,10 +48,10 @@ export default class extends Controller {
 
   initialize():void {
     useMeta(this, { suffix: false });
+    this.focusInput();
   }
 
   connect():void {
-    this.focusInput();
     this.addNotes();
     this.storeInitialValues();
   }
