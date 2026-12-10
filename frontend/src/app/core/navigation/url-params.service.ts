@@ -67,6 +67,7 @@ export class UrlParamsService {
    */
   public basePathWithoutDetails(url = window.location.pathname):string {
     return url
+      .replace(/(.)\/+$/, '$1')
       .replace(/\/details\/.*$/, '')
       .replace(/\/create_new$/, '')
       .replace(/\/(work_packages|gantt)\/[^/]+(\/[^/]+)?$/, '/$1');
