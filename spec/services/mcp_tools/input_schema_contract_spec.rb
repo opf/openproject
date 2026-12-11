@@ -78,29 +78,6 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
     }
   end
 
-  # Known contract violations with the work package that owns the fix. A listed gap that stops
-  # failing fails this spec too, so the list can only shrink.
-  let(:known_gaps) do
-    {
-      "create_work_package" => { payload_points_at_field_source: "OP-20316" },
-      "update_work_package" => { payload_points_at_field_source: "OP-20316" },
-      "list_work_package_comments" => { page_is_bounded: "OP-20900",
-                                        shared_search_arguments_are_advertised: "OP-21014" },
-      "list_work_package_relations" => { shared_search_arguments_are_advertised: "OP-21014" },
-      "search_custom_fields" => { page_is_bounded: "OP-20900",
-                                  shared_search_arguments_are_advertised: "OP-21014" },
-      "search_labels" => { page_is_bounded: "OP-20900", shared_search_arguments_are_advertised: "OP-21014" },
-      "search_portfolios" => { page_is_bounded: "OP-20900", shared_search_arguments_are_advertised: "OP-21014" },
-      "search_programs" => { page_is_bounded: "OP-20900", shared_search_arguments_are_advertised: "OP-21014" },
-      "search_projects" => { page_is_bounded: "OP-20900", shared_search_arguments_are_advertised: "OP-21014" },
-      "search_time_entries" => { page_is_bounded: "OP-20900",
-                                 shared_search_arguments_are_advertised: "OP-21014" },
-      "search_users" => { page_is_bounded: "OP-20900", shared_search_arguments_are_advertised: "OP-21014" },
-      "search_versions" => { page_is_bounded: "OP-20900", shared_search_arguments_are_advertised: "OP-21014" },
-      "search_work_packages" => { page_is_bounded: "OP-20900" }
-    }
-  end
-
   let(:tool_names) { McpTools.all.map(&:name) }
   # Every APIv3 component schema the binding table refers to, resolved once per run. `nil` for a
   # name that no longer exists, which is a binding error rather than a load error.
@@ -192,16 +169,8 @@ RSpec.describe "MCP tool input schema contract" do # rubocop:disable RSpec/Descr
     end
   end
 
-  it "lets the list of known gaps only shrink" do
-    obsolete = known_gaps.flat_map do |name, checks|
-      checks.filter_map { |check, ticket| "#{name}##{check} (#{ticket})" if problems_for(check).exclude?(name) }
-    end
-
-    expect(obsolete).to be_empty, "no longer failing, remove them from known_gaps: #{obsolete.inspect}"
-  end
-
   def expect_check(check)
-    offenders = problems_for(check).reject { |name, _| known_gaps.dig(name, check) }
+    offenders = problems_for(check)
 
     expect(offenders).to be_empty, offenders.map { |name, problem| "#{name}: #{problem}" }.join("\n")
   end
