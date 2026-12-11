@@ -42,8 +42,8 @@ import {
 import { PathHelperService } from 'core-app/core/path-helper/path-helper.service';
 import { OpenprojectContentLoaderModule } from 'core-app/shared/components/op-content-loader/openproject-content-loader.module';
 import { DataSet } from 'vis-data';
-import { Timeline } from 'vis-timeline/standalone';
-import type { DataItem } from 'vis-timeline/standalone';
+import { Timeline } from 'vis-timeline';
+import type { DataItem } from 'vis-timeline';
 import {
   GROUP_GATES,
   ProjectTimelineItemBuilder,
