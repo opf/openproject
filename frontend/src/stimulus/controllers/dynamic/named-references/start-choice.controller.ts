@@ -28,20 +28,24 @@
 import { Controller } from '@hotwired/stimulus';
 
 export default class StartChoiceController extends Controller {
-  static targets = ['copyRadio', 'copySource'];
+  static targets = ['copyRadio', 'copySource', 'scratchDetails'];
 
   declare readonly copyRadioTarget:HTMLInputElement;
   declare readonly hasCopyRadioTarget:boolean;
   declare readonly copySourceTarget:HTMLElement;
   declare readonly hasCopySourceTarget:boolean;
+  declare readonly scratchDetailsTarget:HTMLElement;
+  declare readonly hasScratchDetailsTarget:boolean;
 
   connect() {
     this.toggle();
   }
 
   toggle():void {
-    if (!this.hasCopyRadioTarget || !this.hasCopySourceTarget) return;
+    if (!this.hasCopyRadioTarget) return;
 
-    this.copySourceTarget.hidden = !this.copyRadioTarget.checked;
+    const copying = this.copyRadioTarget.checked;
+    if (this.hasCopySourceTarget) this.copySourceTarget.hidden = !copying;
+    if (this.hasScratchDetailsTarget) this.scratchDetailsTarget.hidden = copying;
   }
 }

@@ -105,7 +105,7 @@ RSpec.describe "Forms and workflows started in the creation wizard", :skip_csrf,
 
     def start_again(previous_id = previous.id)
       post public_send(:"start_type_#{route_key}_path", **wizard_params(previous_id)),
-           params: { start: "scratch", confirmed: "true" }
+           params: { start: "scratch", default_status_id: create(:status).id, confirmed: "true" }
     end
 
     def started_now = variant.reload.public_send(foreign_key.to_s.delete_suffix("_id"))

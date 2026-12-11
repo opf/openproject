@@ -9043,6 +9043,7 @@ en:
       scratch:
         caption: "Start with a blank workflow and build it manually."
         label: "Start from scratch"
+        missing_default_status: "Select the status new work packages start in."
       title: "New workflow"
     usage:
       dialog:
