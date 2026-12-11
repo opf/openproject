@@ -221,13 +221,13 @@ RSpec.describe Import::JiraStagedImportJob, with_good_job_batches: [Import::Jira
     describe "stage 4" do
       let(:stage) { 4 }
 
-      it "enqueues the project role, custom fields, labels, types, statuses and priorities creation jobs" do
+      it "enqueues the project role, custom fields, labels, statuses and priorities creation jobs" do
         run_callback
 
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectRoleJob").count).to eq(1)
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateCustomFieldsJob").count).to eq(1)
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateLabelsJob").count).to eq(1)
-        expect(GoodJob::Job.where(job_class: "Import::JiraCreateTypesJob").count).to eq(1)
+        expect(GoodJob::Job.where(job_class: "Import::JiraCreateTypesJob")).to be_empty
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateStatusesJob").count).to eq(1)
         expect(GoodJob::Job.where(job_class: "Import::JiraCreatePrioritiesJob").count).to eq(1)
       end
@@ -238,7 +238,6 @@ RSpec.describe Import::JiraStagedImportJob, with_good_job_batches: [Import::Jira
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectRoleJob").last.labels).to include("stage_5")
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateCustomFieldsJob").last.labels).to include("stage_5")
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateLabelsJob").last.labels).to include("stage_5")
-        expect(GoodJob::Job.where(job_class: "Import::JiraCreateTypesJob").last.labels).to include("stage_5")
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateStatusesJob").last.labels).to include("stage_5")
         expect(GoodJob::Job.where(job_class: "Import::JiraCreatePrioritiesJob").last.labels).to include("stage_5")
       end
@@ -257,10 +256,18 @@ RSpec.describe Import::JiraStagedImportJob, with_good_job_batches: [Import::Jira
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectJob").count).to eq(1)
       end
 
+      # Types take their default status from the statuses stage 5 imported.
+      it "enqueues the types creation job" do
+        run_callback
+
+        expect(GoodJob::Job.where(job_class: "Import::JiraCreateTypesJob").count).to eq(1)
+      end
+
       it "labels enqueued jobs with stage_6" do
         run_callback
 
         expect(GoodJob::Job.where(job_class: "Import::JiraCreateProjectJob").last.labels).to include("stage_6")
+        expect(GoodJob::Job.where(job_class: "Import::JiraCreateTypesJob").last.labels).to include("stage_6")
       end
     end
 

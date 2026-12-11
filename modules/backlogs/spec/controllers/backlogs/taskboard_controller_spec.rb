@@ -35,7 +35,7 @@ RSpec.describe Backlogs::TaskboardController do
   let(:user) { create(:user) }
   let(:permissions) { [] }
   let(:project) { create(:project, member_with_permissions: { user => permissions }) }
-  let(:status) { create(:status, name: "status 1", is_default: true) }
+  let(:status) { create(:status, name: "status 1") }
   let(:board) { create(:board_grid_with_query, project:) }
 
   current_user { user }

@@ -32,15 +32,15 @@ require "spec_helper"
 RSpec.describe Queries::Statuses::StatusQuery do
   shared_let(:user) { create(:admin) }
 
-  shared_let(:task) { create(:type, name: "Task") }
-  shared_let(:bug) { create(:type, name: "Bug") }
-  shared_let(:manager) { create(:project_role, name: "Manager") }
-  shared_let(:member) { create(:project_role, name: "Member") }
-
   shared_let(:new_status) { create(:status, name: "New") }
   shared_let(:in_progress) { create(:status, name: "In progress") }
   shared_let(:rejected) { create(:status, name: "Rejected") }
   shared_let(:unused) { create(:status, name: "Unused") }
+
+  shared_let(:task) { create(:type, name: "Task", default_status_id: new_status.id) }
+  shared_let(:bug) { create(:type, name: "Bug", default_status_id: new_status.id) }
+  shared_let(:manager) { create(:project_role, name: "Manager") }
+  shared_let(:member) { create(:project_role, name: "Member") }
 
   shared_let(:task_manager_transition) do
     create(:workflow, type: task, role: manager, old_status: new_status, new_status: in_progress)

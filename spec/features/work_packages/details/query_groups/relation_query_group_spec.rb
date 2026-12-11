@@ -68,8 +68,7 @@ RSpec.describe "Work package with relation query group", :js, :selenium do
 
   before do
     # inline create needs defaults
-    status = work_package.status
-    status.update_attribute :is_default, true
+    work_package.type_variant.workflow.update!(default_status: work_package.status)
     priority = work_package.priority
     priority.update_attribute :is_default, true
 

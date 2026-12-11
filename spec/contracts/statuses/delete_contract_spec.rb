@@ -36,6 +36,8 @@ RSpec.describe Statuses::DeleteContract do
   subject(:contract) { described_class.new(status, current_user) }
 
   let(:current_user) { build_stubbed(:admin) }
+  # Created first, so the workflows factories create start in it rather than in the status deleted.
+  let!(:workflow_default) { create(:status) }
   let(:status) { create(:status) }
 
   it_behaves_like "contract is valid for active admins and invalid for regular users"
@@ -48,13 +50,11 @@ RSpec.describe Statuses::DeleteContract do
     end
   end
 
-  context "for the global default status" do
-    let(:status) { create(:default_status) }
+  context "for a status created as the default one" do
+    let(:status) { create(:status) }
 
-    it "asks to make another status the default first" do
-      expect_contract_invalid(base: :is_default)
-      expect(contract.errors.full_messages)
-        .to contain_exactly("It is the default status. Make another status the default first.")
+    it "is valid, since only workflows name a default status" do
+      expect_contract_valid
     end
   end
 

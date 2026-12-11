@@ -30,6 +30,9 @@
 require "spec_helper"
 
 RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
+  # Created first, so the workflows of the types below start in it.
+  shared_let(:default_status) { create(:status, name: "default_status") }
+  shared_let(:non_default_status) { create(:status, name: "non_default_status") }
   shared_let(:type) { create(:type_task) }
   shared_let(:milestone_type) { create(:type_milestone) }
   shared_let(:autosubject_type) do
@@ -40,8 +43,6 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
   shared_let(:project) do
     create(:project, types: project_types)
   end
-  shared_let(:default_status) { create(:default_status, name: "default_status") }
-  shared_let(:non_default_status) { create(:status, name: "non_default_status") }
 
   shared_let(:role) do
     create(:project_role,
@@ -2340,10 +2341,10 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
         work_package.update(status: non_default_status)
       end
 
-      it "assigns the default status" do
+      it "assigns the status the new type's workflow starts in" do
         expect(subject).to be_success
 
-        expect(work_package.status).to eq(Status.default)
+        expect(work_package.status).to eq(new_type.default_variant.default_status)
       end
     end
 

@@ -63,31 +63,6 @@ RSpec.describe Statuses::RowComponent, type: :component do
     expect(rendered_component).to have_css(".op-border-box-grid__row-item--main-column .color--preview")
   end
 
-  describe "the default status" do
-    context "when the status is the default one" do
-      let(:status) { create(:status, name: "New", is_default: true) }
-
-      it "labels it beside the name" do
-        expect(rendered_component).to have_test_selector("label-is-default", text: "Default")
-      end
-
-      it "explains the label on hover or keyboard focus" do
-        text = "Preselected as the default status of new workflows. Work packages without a workflow start in this status."
-        tooltip = rendered_component.css("tool-tip").find { it.text.strip == text }
-        anchor = rendered_component.at_css("##{tooltip['for']}")
-
-        expect(anchor["tabindex"]).to eq("0")
-        expect(anchor.at_css("[data-test-selector='label-is-default']")).to be_present
-      end
-    end
-
-    context "when the status is not the default one" do
-      it "carries no label" do
-        expect(rendered_component).to have_no_test_selector("label-is-default")
-      end
-    end
-  end
-
   describe "flag columns" do
     context "when the status is closed" do
       let(:status) { create(:status, name: "Closed", category: "closed") }

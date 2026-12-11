@@ -42,7 +42,7 @@ RSpec.describe "Work Package boards spec",
   let(:role) { create(:project_role, permissions:) }
   let(:admin) { create(:admin) }
   let!(:priority) { create(:default_priority) }
-  let!(:status) { create(:default_status) }
+  let!(:status) { create(:status) }
   let(:board_index) { Pages::BoardIndex.new(project) }
   let!(:board_view) { create(:board_grid_with_query, name: "My board", project:) }
   let(:project_html_title) { Components::HtmlTitle.new project }

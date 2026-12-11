@@ -34,7 +34,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::BurndownChart, type: :component
 
   shared_let(:project) { create(:project) }
   shared_let(:role) { create(:project_role, permissions: %i[view_work_packages]) }
-  shared_let(:open_status) { create(:status, name: "Open", is_default: true) }
+  shared_let(:open_status) { create(:status, name: "Open") }
   shared_let(:closed_status) { create(:closed_status, name: "Closed") }
 
   let(:monday) { Date.new(2026, 10, 12) }

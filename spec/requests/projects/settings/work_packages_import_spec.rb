@@ -32,7 +32,7 @@ require "rails_helper"
 RSpec.describe "Work package CSV import", :skip_csrf, type: :rails_request do
   shared_let(:type) { create(:type_task, name: "Task") }
   shared_let(:project) { create(:project, types: [type]) }
-  shared_let(:default_status) { create(:default_status, name: "New") }
+  shared_let(:default_status) { create(:status, name: "New") }
   shared_let(:default_priority) { create(:default_priority, name: "Normal") }
   shared_let(:importer_role) do
     create(:project_role,

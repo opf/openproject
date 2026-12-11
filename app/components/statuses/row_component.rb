@@ -54,7 +54,6 @@ module Statuses
         flex.with_column(mr: 2) { drag_handle } if reorderable?
         flex.with_column(mr: 2) { helpers.icon_for_color(status.color) }
         flex.with_column(classes: "ellipsis") { name_link }
-        flex.with_column(ml: 2) { default_label } if status.is_default?
       end
     end
 
@@ -133,22 +132,6 @@ module Statuses
       render(Primer::Beta::Link.new(href: edit_status_path(status), underline: false)) do
         render(Primer::Beta::Text.new(font_weight: :bold)) { status.name }
       end
-    end
-
-    # A label can be neither focused nor hovered from the keyboard, so the tooltip hangs on a
-    # focusable wrapper.
-    def default_label
-      anchor_id = "status-#{status.id}-default"
-
-      safe_join(
-        [
-          render(Primer::BaseComponent.new(tag: :span, id: anchor_id, tabindex: 0, display: :inline_flex)) do
-            render(Primer::Beta::Label.new(scheme: :primary, test_selector: "label-is-default")) { t(:label_default) }
-          end,
-          render(Primer::Alpha::Tooltip.new(for_id: anchor_id, type: :description,
-                                            text: t("statuses.index.default_tooltip"), direction: :s))
-        ]
-      )
     end
 
     def first_item? = status.position == 1

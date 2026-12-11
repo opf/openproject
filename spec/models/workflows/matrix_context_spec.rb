@@ -30,13 +30,13 @@
 require "spec_helper"
 
 RSpec.describe Workflows::MatrixContext do
-  shared_let(:variant) { create(:type).default_variant }
-  shared_let(:workflow) { variant.workflow }
-  shared_let(:role) { create(:project_role) }
-  shared_let(:other_role) { create(:project_role) }
   shared_let(:status_a) { create(:status) }
   shared_let(:status_b) { create(:status) }
   shared_let(:status_c) { create(:status) }
+  shared_let(:variant) { create(:type, default_status_id: status_a.id).default_variant }
+  shared_let(:workflow) { variant.workflow }
+  shared_let(:role) { create(:project_role) }
+  shared_let(:other_role) { create(:project_role) }
 
   subject(:context) { described_class.new(workflow:, **options) }
 
@@ -45,21 +45,6 @@ RSpec.describe Workflows::MatrixContext do
   def create_transition(old_status:, new_status:, for_role: role, **flags)
     create(:status_transition, role_id: for_role.id, workflow_id: workflow.id,
                                old_status_id: old_status.id, new_status_id: new_status.id, **flags)
-  end
-
-  describe "#default_status" do
-    subject(:context) { described_class.new(workflow: Workflow.find(workflow.id), **options) }
-
-    before do
-      Workflow.where(id: workflow.id).update_all(default_status_id: nil)
-      allow(Status).to receive(:default).and_call_original
-    end
-
-    it "is looked up once, however many cells ask for it, while the workflow stores none" do
-      3.times { context.default_status }
-
-      expect(Status).to have_received(:default).once
-    end
   end
 
   describe "the workflow's default status" do
@@ -231,10 +216,10 @@ RSpec.describe Workflows::MatrixContext do
       expect(context.statuses).to contain_exactly(status_a, status_b)
     end
 
-    it "is narrowed to the tab on screen" do
+    it "is narrowed to the tab on screen, which keeps only the default status" do
       author_context = described_class.new(workflow:, tab: "author", role_ids: [role.id])
 
-      expect(author_context.statuses).to be_empty
+      expect(author_context.statuses).to contain_exactly(status_a)
     end
 
     context "when the status dialog submitted a selection" do

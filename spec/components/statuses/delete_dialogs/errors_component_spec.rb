@@ -42,32 +42,21 @@ RSpec.describe Statuses::DeleteDialogs::ErrorsComponent, type: :component do
     JSON.parse(query["query_props"] || query["filters"])
   end
 
-  context "for the global default status" do
-    let(:status) { create(:default_status, name: "New") }
-
-    it "asks to make another status the default first" do
-      expect(page).to have_css("h2", text: "“New” cannot be deleted")
-      expect(page).to have_text("It is the default status. Make another status the default first.")
-      expect(page).to have_no_link
-    end
-  end
-
-  context "for the global default status that workflows and work packages, some archived, still use" do
+  context "for a status that workflows and work packages, some archived, still use" do
     let(:status) do
-      create(:default_status, name: "New").tap do |default|
+      create(:status, name: "New").tap do |default|
         create(:named_workflow, default_status: default)
         create_list(:work_package, 2, status: default)
         create(:work_package, status: default, project: create(:project, active: false))
       end
     end
 
-    # The work packages' types bring workflows of their own defaulting to the global default.
-    it "gives every reason in one description, the defaults first" do
-      first = Regexp.escape("It is the default status. Make another status the default first.")
+    # The work packages' types bring workflows of their own, which start in the first status.
+    it "gives every reason in one description, the workflows first" do
       last = Regexp.escape("3 work packages still use it. 1 archived project has to be reactivated.")
 
       expect(page)
-        .to have_css("p", text: /\A#{first} \d+ workflows use it as their default status\. #{last}\z/, normalize_ws: true)
+        .to have_css("p", text: /\A\d+ workflows use it as their default status\. #{last}\z/, normalize_ws: true)
     end
 
     it "shows the workflows, the work packages and the archived projects, in the order of the reasons" do
@@ -76,7 +65,11 @@ RSpec.describe Statuses::DeleteDialogs::ErrorsComponent, type: :component do
   end
 
   context "when work packages use it" do
-    let(:status) { create(:status, name: "In review").tap { create_list(:work_package, 2, status: it) } }
+    let(:status) do
+      # Created first, so the work packages' workflows start in it rather than in the status deleted.
+      create(:status, name: "To do")
+      create(:status, name: "In review").tap { create_list(:work_package, 2, status: it) }
+    end
 
     it "counts them" do
       expect(page).to have_css("h2", text: "“In review” cannot be deleted")

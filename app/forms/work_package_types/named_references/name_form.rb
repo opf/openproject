@@ -91,9 +91,9 @@ module WorkPackageTypes
                               label_arguments: { class: "d-inline-flex flex-items-center gap-1" },
                               caption: reference_translate("form.default_status.caption"),
                               required: true,
-                              include_blank: false) do |list|
+                              include_blank: model.new_record? && I18n.t(:actionview_instancetag_blank_option)) do |list|
           Status.all.reject(&:is_readonly?).each do |status|
-            list.option(label: status.name, value: status.id, selected: status == model.effective_default_status)
+            list.option(label: status.name, value: status.id, selected: status.id == model.default_status_id)
           end
         end
       end

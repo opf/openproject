@@ -35,7 +35,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
   shared_let(:anno_user) { User.anonymous }
   shared_let(:system_user) { User.system }
   shared_let(:priority_low) { create(:priority_low, name: "Low", is_default: true) }
-  shared_let(:default_status) { create(:default_status) }
+  shared_let(:default_status) { create(:status) }
 
   shared_let(:project) { create(:valid_project, name: "OnlineStore", public: false) }
 
@@ -190,7 +190,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
       end
     end
     let!(:original_status) do
-      create(:default_status)
+      create(:status)
     end
     let!(:resolved_status) do
       create(:status,
@@ -300,7 +300,7 @@ RSpec.describe IncomingEmails::MailHandler do # rubocop:disable RSpec/SpecFilePa
     end
     let!(:version) { create(:version, name: "alpha", project:) }
     let!(:original_status) do
-      create(:default_status)
+      create(:status)
     end
     let!(:resolved_status) do
       create(:status,

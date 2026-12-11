@@ -39,7 +39,7 @@ RSpec.describe "Relations children tab", :js, :with_cuprite do
   shared_let(:type_milestone) { create(:type_milestone) }
   shared_let(:type_task) { create(:type, name: "Task", custom_fields: [normal_cf]) }
   shared_let(:type_risk) { create(:type, name: "Risk", custom_fields: [required_cf]) }
-  shared_let(:default_status) { create(:default_status) }
+  shared_let(:default_status) { create(:status) }
   shared_let(:default_priority) { create(:default_priority) }
 
   shared_let(:project) do

@@ -39,7 +39,7 @@ RSpec.describe "Backlog quick search and advanced filters", :js do
 
   shared_let(:user) { create(:admin) }
 
-  shared_let(:status_a) { create(:status, name: "Status A", is_default: true) }
+  shared_let(:status_a) { create(:status, name: "Status A") }
   shared_let(:status_b) { create(:status, name: "Status B") }
   shared_let(:bucket) { create(:backlog_bucket, project:) }
   shared_let(:sprint) { create(:sprint, project:) }

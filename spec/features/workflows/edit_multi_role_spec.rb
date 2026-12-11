@@ -35,7 +35,8 @@ RSpec.describe "Workflow edit with multiple roles", :js do
 
   let(:role)  { create(:project_role) }
   let(:role2) { create(:project_role) }
-  let(:type)  { create(:type) }
+  let(:default_status) { create(:status, name: "Default") }
+  let(:type)  { create(:type, default_status_id: default_status.id) }
   let(:admin) { create(:admin) }
   let(:statuses) { (1..3).map { create(:status) } }
 
@@ -398,28 +399,14 @@ RSpec.describe "Workflow edit with multiple roles", :js do
       end
     end
 
-    context "when no statuses are configured" do
+    context "when the roles have no transitions" do
       let(:empty_role1) { create(:project_role) }
       let(:empty_role2) { create(:project_role) }
 
       before { visit_workflow_page(roles: [empty_role1, empty_role2]) }
 
-      it "shows a blankslate" do
-        expect(page).to have_text("No status transitions configured")
-      end
-
-      it "preserves all selected roles when adding statuses from the blankslate" do
-        within "#workflow-table" do
-          all(:link, "Status").last.click
-        end
-        within_dialog "Statuses" do
-          select_autocomplete(
-            find("ng-select"),
-            query: statuses[0].name,
-            wait_for_fetched_options: false
-          )
-          click_button "Apply"
-        end
+      it "preserves all selected roles when adding a status" do
+        add_status_via_dialog(statuses[1])
 
         expect(page).to have_text("2 roles selected")
       end

@@ -30,11 +30,11 @@
 require "rails_helper"
 
 RSpec.describe Backlogs::BacklogController do
+  shared_let(:status) { create(:status, name: "status 1") }
   shared_let(:type_feature) { create(:type_feature) }
   shared_let(:type_task) { create(:type_task) }
   shared_let(:user) { create(:admin) }
   shared_let(:project) { create(:project) }
-  shared_let(:status) { create(:status, name: "status 1", is_default: true) }
   shared_let(:sprint) { create(:sprint, project:) }
   shared_let(:backlog_bucket) { create(:backlog_bucket, project:) }
   shared_let(:inbox_work_package) { create(:work_package, project:, status:) }

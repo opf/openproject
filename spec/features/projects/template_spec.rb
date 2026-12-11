@@ -69,7 +69,9 @@ RSpec.describe "Project templates", :js, with_good_job_batches: [CopyProjectJob,
              enabled_module_names: %w[work_package_tracking])
     end
     let!(:other_project) { create(:project, name: "Some other project") }
-    let!(:work_package) { create(:work_package, project: template) }
+    let!(:work_package) do
+      create(:work_package, project: template, status: template.type_variant(template.enabled_types.first).default_status)
+    end
     let!(:wiki_page) { create(:wiki_page, wiki: template.wiki) }
 
     let!(:role) do

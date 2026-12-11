@@ -35,7 +35,7 @@ RSpec.describe "Accountable widget on my page",
   let!(:priority) { create(:default_priority) }
   let!(:project) { create(:project, types: [type]) }
   let!(:other_project) { create(:project, types: [type]) }
-  let!(:open_status) { create(:default_status) }
+  let!(:open_status) { create(:status) }
   let!(:accountable_work_package) do
     create(:work_package,
            project:,

@@ -33,7 +33,7 @@ In the **New workflow** dialog, choose how you want to start:
 
 ![New workflow dialog with options to copy an existing workflow or start from scratch](openproject_system_guide_workflows_new.png)
 
-Click **Continue**, enter a **Workflow name** and, optionally, a **Description** explaining where and how the workflow will be used. Click **Create** to create the new workflow.
+Click **Continue**, enter a **Workflow name** and, optionally, a **Description** explaining where and how the workflow will be used. Choose the **Default status**, which a copy takes from the workflow it copies. Click **Create** to create the new workflow.
 
 ![Workflow creation form with workflow name and description fields](openproject_system_guide_workflows_create.png)
 
@@ -68,7 +68,7 @@ Click **+ Status** to select which work package statuses should be available in 
 Removing a status from the workflow also removes its configured transitions within that workflow.
 
 > [!NOTE]
-> If a status has no transitions configured, it is automatically removed from the workflow when saving.
+> If a status has no transitions configured, it is automatically removed from the workflow when saving. The default status always stays.
 
 For more information on creating and managing statuses, see [Work package statuses](../work-package-statuses/).
 
@@ -79,6 +79,10 @@ The transition matrix shows the **Current status** in the rows and the **New sta
 Select the checkbox at the intersection of a row and column to allow a transition between the corresponding statuses. For example, selecting the checkbox in the **New** row and **In progress** column allows a work package to change from *New* to *In progress*. To allow transitions in both directions, select both corresponding checkboxes.
 
 Review the transitions for each relevant project role and transition rule, then click **Save** to apply your changes.
+
+### Set the default status
+
+Every workflow has a default status: new work packages of the types and variants using the workflow start in it. It is asked for when creating the workflow, and you can change it with **Edit name and description**. It always appears in the transition matrix, and it cannot be a read-only status.
 
 ## Copy transitions to other roles
 
@@ -110,7 +114,7 @@ To manage an existing workflow, open its **More (three dots)** menu in the workf
 The menu provides the following actions:
 
 - **Edit transitions:** Change the allowed status transitions.
-- **Edit name and description:** Update the workflow's name or description.
+- **Edit name and description:** Update the workflow's name, description or default status.
 - **Delete:** Remove the workflow.
 
 When editing transitions, the workflow detail view indicates whether the workflow is used by any work package types or variants. If it has not been assigned, the message *No type or variant uses this workflow yet* is displayed.

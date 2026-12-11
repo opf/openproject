@@ -32,7 +32,7 @@ require "spec_helper"
 RSpec.describe "Convert agenda item to work package permissions",
                :skip_csrf,
                type: :rails_request do
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:default_priority) }
   shared_let(:type) { create(:type_task) }
   shared_let(:project) do

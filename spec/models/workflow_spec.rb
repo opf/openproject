@@ -56,22 +56,12 @@ RSpec.describe Workflow do
   end
 
   describe "#default_status" do
-    subject(:default_status) { create(:named_workflow, **attributes).reload.default_status }
+    it "is required, even with a global default status" do
+      create(:status)
+      workflow = described_class.new(name: "Release flow")
 
-    shared_let(:global_default) { create(:default_status) }
-
-    let(:attributes) { {} }
-
-    it "starts out as the global default status" do
-      expect(default_status).to eq(global_default)
-    end
-
-    context "when given one" do
-      let(:attributes) { { default_status: status_a } }
-
-      it "keeps it" do
-        expect(default_status).to eq(status_a)
-      end
+      expect(workflow).not_to be_valid
+      expect(workflow.errors).to be_of_kind(:default_status, :blank)
     end
   end
 
@@ -81,20 +71,6 @@ RSpec.describe Workflow do
     it "refuses a read-only status" do
       expect(workflow).not_to be_valid
       expect(workflow.errors).to be_of_kind(:default_status, :readonly)
-    end
-  end
-
-  describe "#effective_default_status" do
-    subject(:effective_default_status) { workflow.reload.effective_default_status }
-
-    shared_let(:global_default) { create(:default_status) }
-
-    let(:workflow) { create(:named_workflow, default_status: status_a) }
-
-    before { workflow.update_column(:default_status_id, nil) }
-
-    it "falls back to the global default status while none is stored" do
-      expect(effective_default_status).to eq(global_default)
     end
   end
 

@@ -107,7 +107,7 @@ RSpec.describe "BIM Revit Add-in navigation spec", :js,
     end
 
     context "Creating BCFs" do
-      let!(:status) { create(:default_status) }
+      let!(:status) { create(:status) }
       let!(:priority) { create(:priority, is_default: true) }
 
       it "redirects correctly" do

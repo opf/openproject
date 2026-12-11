@@ -38,6 +38,7 @@ RSpec.describe Backlogs::WorkPackagesController do
     assert_select("turbo-stream[action=#{action}] template").first.inner_html
   end
 
+  shared_let(:status) { create(:status, name: "status 1") }
   shared_let(:type_feature) { create(:type_feature) }
   shared_let(:type_task) { create(:type_task) }
 
@@ -45,7 +46,6 @@ RSpec.describe Backlogs::WorkPackagesController do
 
   shared_let(:user) { create(:admin) }
   shared_let(:project) { create(:project, types: [type_feature, type_task]) }
-  shared_let(:status) { create(:status, name: "status 1", is_default: true) }
 
   let(:sprint) { create(:sprint, name: "Agile Sprint 1", project:) }
   let(:work_package) { create(:work_package, status:, sprint:, project:, type: type_feature) }

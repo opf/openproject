@@ -31,7 +31,7 @@ require "spec_helper"
 
 RSpec.describe "Statuses admin page", :js do
   shared_let(:admin) { create(:admin) }
-  shared_let(:status_new) { create(:status, name: "New", default_done_ratio: 0, is_default: true) }
+  shared_let(:status_new) { create(:status, name: "New", default_done_ratio: 0) }
   shared_let(:status_in_progress) { create(:status, name: "In Progress", default_done_ratio: 40) }
   shared_let(:status_done) { create(:status, name: "Done", default_done_ratio: 100, category: "closed", is_readonly: true) }
 
@@ -226,23 +226,19 @@ RSpec.describe "Statuses admin page", :js do
   end
 
   describe "create page" do
+    it "offers no default checkbox, as each workflow names its own default status" do
+      visit new_status_path
+
+      expect(page).to have_field("Work package read-only", disabled: :all)
+      expect(page).to have_no_field("Default", exact: true)
+    end
+
     context "with enterprise edition", with_ee: %i[readonly_work_packages] do
-      it "has 'is read-only' checkbox unchecked and disabled only when 'is default' is checked (mutually exclusive)" do
+      it "has 'is read-only' checkbox unchecked and enabled" do
         visit new_status_path
 
         expect(page).not_to have_enterprise_banner
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_readonly))
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_default))
-
-        # given read-only is checked, when is_default is checked then read-only should become unchecked and disabled
-        page.check(Status.human_attribute_name(:is_readonly))
-        expect(page).to have_checked_field(Status.human_attribute_name(:is_readonly))
-        page.check(Status.human_attribute_name(:is_default))
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_readonly), disabled: true)
-
-        # given read-only is disabled, when is_default is unchecked then read-only should become enabled
-        page.uncheck(Status.human_attribute_name(:is_default))
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_readonly), disabled: false)
+        expect(page).to have_unchecked_field("Work package read-only", disabled: false)
       end
     end
 
@@ -251,50 +247,25 @@ RSpec.describe "Statuses admin page", :js do
         visit new_status_path
 
         expect(page).to have_enterprise_banner
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_readonly), disabled: true)
-
-        # check that it remains unchecked
-        page.check(Status.human_attribute_name(:is_default))
-        page.uncheck(Status.human_attribute_name(:is_default))
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_readonly), disabled: true)
+        expect(page).to have_unchecked_field("Work package read-only", disabled: true)
       end
     end
   end
 
   describe "edit page" do
-    it "has 'is default' checkbox disabled for the default status (cannot be unchecked)" do
-      visit statuses_path
-
-      click_on "New"
-      expect(page).to have_checked_field(Status.human_attribute_name(:is_default), disabled: true)
-
-      page.go_back
-      click_on "In Progress"
-      expect(page).to have_unchecked_field(Status.human_attribute_name(:is_default), disabled: false)
-    end
-
     context "with enterprise edition", with_ee: %i[readonly_work_packages] do
-      it "has 'is read-only' checkbox unchecked and disabled only when 'is default' is checked (mutually exclusive)" do
+      before { create(:named_workflow, default_status: status_new) }
+
+      it "has 'is read-only' checkbox disabled only for a status a workflow starts in" do
         visit statuses_path
 
         click_on "New"
         expect(page).not_to have_enterprise_banner
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_readonly), disabled: true)
+        expect(page).to have_unchecked_field("Work package read-only", disabled: true)
 
         page.go_back
         click_on "In Progress"
-        expect(page).not_to have_enterprise_banner
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_default))
-
-        # given read-only is checked, when is_default is checked then read-only should become unchecked and disabled
-        page.check(Status.human_attribute_name(:is_readonly))
-        expect(page).to have_checked_field(Status.human_attribute_name(:is_readonly))
-        page.check(Status.human_attribute_name(:is_default))
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_readonly), disabled: true)
-
-        # given read-only is disabled, when is_default is unchecked then read-only should become enabled
-        page.uncheck(Status.human_attribute_name(:is_default))
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_readonly), disabled: false)
+        expect(page).to have_unchecked_field("Work package read-only", disabled: false)
       end
     end
 
@@ -304,18 +275,13 @@ RSpec.describe "Statuses admin page", :js do
 
         click_on "In Progress"
         expect(page).to have_enterprise_banner
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_readonly), disabled: true)
-
-        # check that it remains unchecked
-        page.check(Status.human_attribute_name(:is_default))
-        page.uncheck(Status.human_attribute_name(:is_default))
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_readonly), disabled: true)
+        expect(page).to have_unchecked_field("Work package read-only", disabled: true)
 
         # readonly statuses are no longer readonly if enterprise edition is not enabled
         page.go_back
         click_on "Done"
         expect(page).to have_enterprise_banner
-        expect(page).to have_unchecked_field(Status.human_attribute_name(:is_readonly), disabled: true)
+        expect(page).to have_unchecked_field("Work package read-only", disabled: true)
       end
     end
   end

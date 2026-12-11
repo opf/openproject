@@ -59,7 +59,7 @@ RSpec.describe "Work Package boards spec", :js do
   let!(:priority2) { create(:priority, color: color2) }
   let!(:type) { create(:type, color:) }
   let!(:type2) { create(:type, color: color2) }
-  let!(:open_status) { create(:default_status, name: "Open") }
+  let!(:open_status) { create(:status, name: "Open") }
 
   let(:board_index) { Pages::BoardIndex.new(project) }
 
@@ -74,7 +74,8 @@ RSpec.describe "Work Package boards spec", :js do
   it "navigates from boards to the WP full view and back" do
     board_index.visit!
 
-    board_page = board_index.create_board action: "Kanban"
+    board_page = board_index.create_board action: "Kanban", expect_empty: true
+    board_page.add_list option: "Open"
 
     # See the work packages
     board_page.expect_query "Open", editable: false

@@ -42,7 +42,7 @@ RSpec.describe "Subtasks action board", :js, :selenium do
   let(:board_index) { Pages::BoardIndex.new(project) }
 
   let!(:priority) { create(:default_priority) }
-  let!(:open_status) { create(:default_status, name: "Open") }
+  let!(:open_status) { create(:status, name: "Open") }
   let!(:parent) { create(:work_package, project:, subject: "Parent WP", status: open_status) }
   let!(:child) { create(:work_package, project:, subject: "Child WP", parent:, status: open_status) }
 

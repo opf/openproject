@@ -32,6 +32,7 @@ require "spec_helper"
 RSpec.describe "Type creation wizard", :js do
   shared_let(:admin) { create(:admin) }
   shared_let(:project_role) { create(:project_role) }
+  shared_let(:backlog) { create(:status, name: "Backlog") }
 
   before { login_as(admin) }
 
@@ -50,8 +51,9 @@ RSpec.describe "Type creation wizard", :js do
     click_on I18n.t("types.creation_wizard.start.submit")
   end
 
-  def complete_details_step(name)
+  def complete_details_step(name, default_status: "Backlog")
     fill_in Type.human_attribute_name(:name), with: name
+    select default_status, from: "Default status" if default_status
     click_on I18n.t(:button_continue)
 
     expect_step_saved(:details)
@@ -64,7 +66,8 @@ RSpec.describe "Type creation wizard", :js do
     existing.update!(name: "Standard flow")
 
     start_wizard
-    type = complete_details_step("Incident")
+    expect(page).to have_no_field("Default status")
+    type = complete_details_step("Incident", default_status: nil)
 
     expect(type.default_variant.workflow).to eq(existing)
     expect(Workflow.where(name: "Incident workflow")).to be_empty
@@ -77,7 +80,7 @@ RSpec.describe "Type creation wizard", :js do
     create(:type, name: "Task").default_variant.update!(workflow: shared)
 
     start_wizard
-    type = complete_details_step("Incident")
+    type = complete_details_step("Incident", default_status: nil)
 
     expect(type.default_variant.workflow).to eq(shared)
     expect(Workflow.where(name: "Incident workflow")).to be_empty
@@ -144,11 +147,25 @@ RSpec.describe "Type creation wizard", :js do
     expect(page).to have_field(Type.human_attribute_name(:is_milestone), disabled: false)
 
     fill_in Type.human_attribute_name(:name), with: "Incident"
+    select "Backlog", from: "Default status"
     check Type.human_attribute_name(:is_milestone)
     click_on I18n.t(:button_continue)
 
     expect_step_saved(:details)
     expect(Type.find_by(name: "Incident")).to have_attributes(is_milestone: true)
+  end
+
+  it "asks for the default status of the new type's workflow when there is none to reuse" do
+    start_wizard
+
+    expect(page).to have_select("Default status", selected: "Please select", required: true)
+
+    fill_in Type.human_attribute_name(:name), with: "Incident"
+    select "Backlog", from: "Default status"
+    click_on I18n.t(:button_continue)
+
+    expect_step_saved(:details)
+    expect(Type.find_by!(name: "Incident").default_variant.workflow.default_status).to eq(backlog)
   end
 
   it "persists the defaults step through the wizard footer" do
@@ -172,7 +189,7 @@ RSpec.describe "Type creation wizard", :js do
 
     def visit_projects_step
       start_wizard
-      complete_details_step("Incident")
+      complete_details_step("Incident", default_status: nil)
       visit type_creation_wizard_path(type, step: :projects)
     end
 

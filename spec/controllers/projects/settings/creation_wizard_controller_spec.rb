@@ -49,21 +49,6 @@ RSpec.describe Projects::Settings::CreationWizardController do
       end
     end
 
-    context "when the default work package type has no statuses" do
-      let(:project) { create(:project_with_types, project_creation_wizard_enabled: false) }
-
-      it "does not enable the wizard and shows a flash error" do
-        post :toggle, params: { project_id: project.id }
-
-        expect(response).to have_http_status(:redirect)
-        expect(flash[:error]).to eq(
-          I18n.t("projects.settings.creation_wizard.errors.no_status_when_submitted",
-                 type: project.project_creation_wizard_default_work_package_type.name)
-        )
-        expect(project.reload.project_creation_wizard_enabled).to be false
-      end
-    end
-
     context "when activation conditions are met" do
       let(:type) { create(:type_with_workflow) }
       let(:project) { create(:project, types: [type], project_creation_wizard_enabled: false) }

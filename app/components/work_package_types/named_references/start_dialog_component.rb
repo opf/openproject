@@ -36,7 +36,7 @@ module WorkPackageTypes
 
       def self.form_id(model_class) = "#{ActionView::RecordIdentifier.dom_class(model_class)}-start-form"
 
-      def initialize(model_class:, url:, candidates:, error: nil, type_record_id: nil)
+      def initialize(model_class:, url:, candidates:, error: nil, type_record_id: nil, ask_default_status: false)
         super()
 
         @model_class = model_class
@@ -44,11 +44,12 @@ module WorkPackageTypes
         @candidates = candidates
         @error = error
         @type_record_id = type_record_id
+        @ask_default_status = ask_default_status
       end
 
       private
 
-      attr_reader :model_class, :url, :candidates, :error, :type_record_id
+      attr_reader :model_class, :url, :candidates, :error, :type_record_id, :ask_default_status
 
       def dialog_id = NameFormComponent.dialog_id(model_class)
 

@@ -61,7 +61,7 @@ RSpec.describe DevelopmentData::ForumsSeeder do
              enabled_module_names: %w[work_package_tracking])
     end
     shared_let(:task) { create(:type, name: "Tâche") }
-    shared_let(:status) { create(:default_status) }
+    shared_let(:status) { create(:status) }
     shared_let(:priority) { create(:default_priority) }
     shared_let(:authors) do
       [create(:admin, login: "admin"), *%w[reader member work_packager project_admin admin_de].map { create(:user, login: it) }]

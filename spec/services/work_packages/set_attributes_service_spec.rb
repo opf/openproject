@@ -360,17 +360,13 @@ RSpec.describe WorkPackages::SetAttributesService,
   end
 
   context "for status" do
-    let(:default_status) { build_stubbed(:default_status) }
+    let(:default_status) { build_stubbed(:status) }
     let(:other_status) { build_stubbed(:status) }
     let(:new_statuses) { [other_status, default_status] }
 
-    before do
-      allow(Status).to receive(:default).and_return(default_status)
-    end
-
-    context "with no value set before for a new work package" do
+    context "with no value set before for a new work package without a type" do
       let(:call_attributes) { {} }
-      let(:expected_attributes) { { status: default_status } }
+      let(:expected_attributes) { { status: nil } }
       let(:work_package) { new_work_package }
 
       before { work_package.status = nil }
@@ -379,11 +375,10 @@ RSpec.describe WorkPackages::SetAttributesService,
     end
 
     context "with an invalid value that is not part of the type.statuses for a new work package" do
-      let(:default_status) { create(:default_status) }
       let(:invalid_status) { create(:status) }
       let(:type) { create(:type) }
       let(:call_attributes) { { status: invalid_status, type: } }
-      let(:expected_attributes) { { status: default_status, type: } }
+      let(:expected_attributes) { { status: type.default_variant.default_status, type: } }
       let(:work_package) { new_work_package }
 
       it_behaves_like "service call"
@@ -399,7 +394,7 @@ RSpec.describe WorkPackages::SetAttributesService,
     end
 
     context "with a valid value that is part of the type.statuses for a new work package" do
-      let(:default_status) { create(:default_status) }
+      let(:default_status) { create(:status) }
       let(:type) { create(:type) }
       let(:status) { create(:status, workflow_for_type: type) }
       let(:call_attributes) { { status:, type: } }
@@ -1974,13 +1969,10 @@ RSpec.describe WorkPackages::SetAttributesService,
           end
 
           let(:new_types) { [] }
-          let(:global_default) { build_stubbed(:default_status) }
-          let(:statuses) { [build_stubbed(:status), global_default] }
+          let(:statuses) { build_stubbed_list(:status, 2) }
 
-          before { allow(Status).to receive(:default).and_return(global_default) }
-
-          it "moves it to the default status rather than the first assignable one" do
-            expect { subject }.to change(work_package, :status).to(global_default)
+          it "moves it to the first assignable status, as no type gives it a default" do
+            expect { subject }.to change(work_package, :status).to(statuses.first)
           end
         end
 

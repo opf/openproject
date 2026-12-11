@@ -48,7 +48,7 @@ RSpec.describe "Board remote changes resolution", :js do
   end
 
   let!(:priority) { create(:default_priority) }
-  let!(:open_status) { create(:default_status, name: "Open") }
+  let!(:open_status) { create(:status, name: "Open") }
   let!(:work_package1) { create(:work_package, project:, subject: "Work package A", status: open_status) }
   let!(:work_package2) { create(:work_package, project:, subject: "Work package B", status: open_status) }
 
@@ -61,9 +61,9 @@ RSpec.describe "Board remote changes resolution", :js do
     board_index.visit!
 
     # Create new board
-    board_page = board_index.create_board action: "Kanban"
+    board_page = board_index.create_board action: "Kanban", expect_empty: true
+    board_page.add_list option: "Open"
 
-    # expect lists of default status
     board_page.expect_list "Open"
 
     board_page.expect_card("Open", work_package1.subject)

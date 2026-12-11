@@ -41,7 +41,7 @@ RSpec.describe "Version action board",
   end
   let(:type) { create(:type_task) }
   let!(:priority) { create(:default_priority) }
-  let!(:status) { create(:default_status) }
+  let!(:status) { create(:status) }
   let(:role) { create(:project_role, permissions:) }
   let(:role_board_manager) { create(:project_role, permissions: permissions_board_manager) }
 

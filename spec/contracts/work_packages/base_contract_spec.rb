@@ -1705,16 +1705,6 @@ RSpec.describe WorkPackages::BaseContract do
                     version:,
                     type:)
     end
-    let!(:default_status) do
-      status = build_stubbed(:status)
-
-      allow(Status)
-        .to receive(:default)
-        .and_return(status)
-
-      status
-    end
-
     let(:roles) { [role] }
 
     before do
@@ -1826,7 +1816,7 @@ RSpec.describe WorkPackages::BaseContract do
     end
 
     context "when the variant is linked to a source" do
-      let!(:default_status) { create(:default_status) }
+      let!(:default_status) { create(:status) }
       let(:role) { create(:project_role) }
       let(:source) { create(:type) }
       let(:type) { create(:type) }

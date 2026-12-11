@@ -64,7 +64,7 @@ FactoryBot.define do
     end
 
     factory :workflow_with_default_status do
-      old_status factory: :default_status
+      old_status factory: :status
     end
   end
 end

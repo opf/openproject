@@ -43,12 +43,7 @@ See COPYRIGHT and LICENSE files for more details.
 <%= error_messages_for :status %>
 
 <%=
-primer_form_with(
-  model: @status,
-  data: {
-    controller: "admin--statuses"
-  }
-) do |f|
+primer_form_with(model: @status) do |f|
   render Statuses::Form.new(f, submit_label: I18n.t(:button_create))
 end
 %>

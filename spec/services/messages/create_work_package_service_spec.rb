@@ -32,7 +32,7 @@ require "spec_helper"
 RSpec.describe Messages::CreateWorkPackageService do
   shared_let(:type) { create(:type_task) }
   shared_let(:project) { create(:project, types: [type]) }
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:default_priority) }
   shared_let(:forum) { create(:forum, project:) }
   shared_let(:topic) { create(:message, forum:, subject: "Release planning", content: "Opening post") }

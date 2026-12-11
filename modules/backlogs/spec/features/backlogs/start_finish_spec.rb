@@ -32,10 +32,10 @@ require_relative "../../support/pages/backlog"
 require_relative "../../../../boards/spec/features/support/board_page"
 
 RSpec.describe "Start and finish sprints", :js do
+  shared_let(:default_status) { create(:status) }
   shared_let(:project) do
     create(:project, enabled_module_names: %i[backlogs work_package_tracking board_view])
   end
-  shared_let(:default_status) { create(:default_status) }
 
   let(:permissions) do
     %i[view_sprints add_work_packages view_work_packages create_sprints manage_sprint_items

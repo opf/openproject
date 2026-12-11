@@ -30,7 +30,7 @@ require_relative "../../support/pages/ifc_models/show_default"
 
 RSpec.describe "bcf export", :js,
                with_config: { edition: "bim" } do
-  let(:status) { create(:status, name: "New", is_default: true) }
+  let(:status) { create(:status, name: "New") }
   let(:closed_status) { create(:closed_status, name: "Closed") }
   let(:project) { create(:project, enabled_module_names: %i[bim work_package_tracking]) }
 

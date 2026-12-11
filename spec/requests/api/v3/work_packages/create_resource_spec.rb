@@ -50,7 +50,7 @@ RSpec.describe "API v3 Work package resource",
   describe "POST /api/v3/work_packages" do
     let(:path) { api_v3_paths.work_packages }
     let(:other_user) { nil }
-    let(:status) { build(:status, is_default: true) }
+    let(:status) { build(:status) }
     let(:priority) { build(:priority, is_default: true) }
     let(:parameters) do
       {

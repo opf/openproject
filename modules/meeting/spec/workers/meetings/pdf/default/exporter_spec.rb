@@ -125,7 +125,7 @@ RSpec.describe Meetings::PDF::Default::Exporter do
       create(:meeting, author: user, project:, title: "Awesome closed meeting!", location: "Mars Base", state: :closed)
     end
     let(:type_task) { create(:type_task) }
-    let(:status) { create(:status, is_default: true, name: "Workin' on it") }
+    let(:status) { create(:status, name: "Workin' on it") }
     let(:work_package) { create(:work_package, project:, status:, subject: "Important task", type: type_task) }
     let(:meeting_section) { create(:meeting_section, meeting:, title: nil) }
     let(:meeting_section_second) { create(:meeting_section, meeting:, title: "Second section") }
@@ -364,7 +364,7 @@ RSpec.describe Meetings::PDF::Default::Exporter do
       create(:meeting, author: user, project:, title: "Meeting with WP outcomes", location: "Somewhere", state: :closed)
     end
     let(:type_task) { create(:type_task) }
-    let(:status) { create(:status, is_default: true, name: "In Progress") }
+    let(:status) { create(:status, name: "In Progress") }
     let(:outcome_work_package) { create(:work_package, project:, status:, subject: "Outcome WP", type: type_task) }
     let(:meeting_section) { create(:meeting_section, meeting:, title: "Section with outcomes") }
     let(:meeting_agenda_item) do

@@ -260,7 +260,7 @@ RSpec.describe WorkPackage do
     subject(:default_status) { work_package.default_status }
 
     let(:work_package) { described_class.new }
-    let!(:global_default) { create(:default_status) }
+    let!(:global_default) { create(:status) }
 
     context "with a type variant" do
       let(:in_progress) { build_stubbed(:status, name: "In progress") }
@@ -275,8 +275,8 @@ RSpec.describe WorkPackage do
     end
 
     context "without a type variant" do
-      it "is the global default" do
-        expect(default_status).to eq(global_default)
+      it "has none, even with a global default" do
+        expect(default_status).to be_nil
       end
     end
 
@@ -286,8 +286,8 @@ RSpec.describe WorkPackage do
 
       before { type.default_variant.workflow = nil }
 
-      it "is the global default" do
-        expect(default_status).to eq(global_default)
+      it "has none, even with a global default" do
+        expect(default_status).to be_nil
       end
     end
   end
@@ -430,14 +430,12 @@ RSpec.describe WorkPackage do
     shared_let(:status_new) do
       create(:status,
              name: "New",
-             is_default: true,
              category: "to_do",
              default_done_ratio: 50)
     end
     shared_let(:status_assigned) do
       create(:status,
              name: "Assigned",
-             is_default: true,
              category: "to_do",
              default_done_ratio: 0)
     end

@@ -33,7 +33,7 @@ require "features/work_packages/work_packages_page"
 require "features/page_objects/notification"
 
 RSpec.describe "new work package", :js do
-  shared_let(:status) { create(:status, is_default: true) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:priority, is_default: true) }
   shared_let(:type_task) { create(:type_task) }
   shared_let(:type_milestone) { create(:type_milestone, position: type_task.position + 1) }

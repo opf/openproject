@@ -33,7 +33,7 @@ RSpec.describe Bim::Bcf::Issues::DefaultWorkPackageAttributes do
   describe ".default_status" do
     subject(:default_status) { described_class.default_status(project, type: given_type) }
 
-    shared_let(:global_default) { create(:default_status) }
+    shared_let(:global_default) { create(:status) }
     shared_let(:type) { create(:type) }
     shared_let(:project) { create(:project, types: [type]) }
 
@@ -51,8 +51,8 @@ RSpec.describe Bim::Bcf::Issues::DefaultWorkPackageAttributes do
     context "without a type" do
       let(:given_type) { nil }
 
-      it "is the global default status" do
-        expect(default_status).to eq(global_default)
+      it "has none, even with a global default" do
+        expect(default_status).to be_nil
       end
     end
   end

@@ -55,7 +55,8 @@ module WorkPackageTypes
     end
 
     def start_dialog
-      respond_with_dialog start_dialog_component(url: start_variant_workflow_path(@variant, **dialog_params))
+      respond_with_dialog start_dialog_component(url: start_variant_workflow_path(@variant, **dialog_params),
+                                                 ask_default_status: true)
     end
 
     def configure_dialog
@@ -81,10 +82,11 @@ module WorkPackageTypes
       redirect_to edit_workflow_path(service_call.result), status: :see_other
     end
 
-    def start
+    def start # rubocop:disable Metrics/AbcSize
       if copying_without_a_source?
         return reject_missing_copy_source(start_variant_workflow_path(@variant, **dialog_params))
       end
+      return reject_missing_default_status if starting_without_a_default_status?
       return confirm_new_workflow if new_workflow_needs_confirmation?
 
       discard_previously_started
@@ -125,7 +127,9 @@ module WorkPackageTypes
       respond_with_dialog confirm_dialog(
         workflow: copy_source,
         missing_statuses: statuses_lost_by_new_workflow,
-        hidden_fields: { start: params[:start], copy_from_id: chosen_copy_from_id, confirmed: true }.compact,
+        hidden_fields: {
+          start: params[:start], copy_from_id: chosen_copy_from_id, default_status_id: chosen_default_status_id, confirmed: true
+        }.compact,
         form_arguments: {
           action: new_workflow_resume_path,
           method: :post,
@@ -141,7 +145,7 @@ module WorkPackageTypes
         if source
           statuses_lost_by_switching_to(source)
         elsif params[:start] == NamedReferences::StartForm::SCRATCH
-          @variant.workflow.statuses_used_by(eligible_roles).order(:position)
+          @variant.workflow.statuses_used_by(eligible_roles).where.not(id: chosen_default_status_id).order(:position)
         else
           Status.none
         end
@@ -194,7 +198,8 @@ module WorkPackageTypes
 
     def start_workflow
       ::Workflows::CreateService.new(user: current_user)
-                                  .call(name: provisional_name, copy_from_id: chosen_copy_from_id)
+                                  .call(name: provisional_name, copy_from_id: chosen_copy_from_id,
+                                        default_status_id: chosen_default_status_id)
     end
 
     def assign(workflow)
@@ -222,13 +227,25 @@ module WorkPackageTypes
                           status: :unprocessable_content
     end
 
-    def start_dialog_component(url:, error: nil)
+    def starting_without_a_default_status?
+      params[:start] == NamedReferences::StartForm::SCRATCH && chosen_default_status_id.nil?
+    end
+
+    def reject_missing_default_status
+      respond_with_dialog start_dialog_component(url: start_variant_workflow_path(@variant, **dialog_params),
+                                                 error: t("workflows.start.scratch.missing_default_status"),
+                                                 ask_default_status: true),
+                          status: :unprocessable_content
+    end
+
+    def start_dialog_component(url:, error: nil, ask_default_status: false)
       NamedReferences::StartDialogComponent.new(
         model_class: ::Workflow,
         url:,
         candidates: Workflow.in_display_order.where.not(id: started_id).to_a,
         error:,
-        type_record_id: @variant.type_reference_id(Workflow.variant_reflection)
+        type_record_id: @variant.type_reference_id(Workflow.variant_reflection),
+        ask_default_status:
       )
     end
 
@@ -245,6 +262,12 @@ module WorkPackageTypes
       return unless params[:start] == NamedReferences::StartForm::COPY
 
       params[:copy_from_id].presence
+    end
+
+    def chosen_default_status_id
+      return unless params[:start] == NamedReferences::StartForm::SCRATCH
+
+      params[:default_status_id].presence
     end
 
     def naming_dialog(workflow, copy_from_id:)

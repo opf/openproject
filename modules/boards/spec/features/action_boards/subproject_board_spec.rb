@@ -56,7 +56,7 @@ RSpec.describe "Subproject action board",
   end
 
   let!(:priority) { create(:default_priority) }
-  let!(:open_status) { create(:default_status, name: "Open") }
+  let!(:open_status) { create(:status, name: "Open") }
   let!(:work_package) { create(:work_package, project: subproject1, subject: "Foo", status: open_status) }
 
   before do

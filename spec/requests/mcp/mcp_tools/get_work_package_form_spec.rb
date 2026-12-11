@@ -68,7 +68,7 @@ RSpec.describe McpTools::GetWorkPackageForm do
   end
   let(:project) { create(:project).tap { |p| p.project_types.create!(type:) } }
 
-  let!(:default_status) { create(:default_status) }
+  let!(:default_status) { create(:status) }
   let!(:next_status) { create(:status) }
   let!(:unreachable_status) { create(:status) }
   let!(:priority) { create(:default_priority) }

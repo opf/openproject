@@ -54,7 +54,7 @@ RSpec.shared_context "with jira project import data" do
            payload: jira_project_payload)
   end
 
-  let!(:default_status) { create(:default_status) }
+  let!(:default_status) { create(:status) }
 
   def create_project_role
     Import::JiraCreateProjectRoleJob.perform_now(jira_import.id)
@@ -107,9 +107,9 @@ RSpec.shared_context "with jira project import data" do
   # Runs the stages the work package stage builds on, in the order Import::JiraStagedImportJob enqueues them.
   def set_up_project_for_work_packages
     create_project_role
-    create_types
     create_statuses
     create_priorities
+    create_types
     create_project
     create_project_type_variants
   end

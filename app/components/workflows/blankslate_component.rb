@@ -30,16 +30,5 @@
 module Workflows
   class BlankslateComponent < ApplicationComponent
     include OpPrimer::ComponentHelpers
-
-    def initialize(context:)
-      super
-      @context = context
-    end
-
-    private
-
-    attr_reader :context
-
-    delegate :variant, :workflow, :tab, :roles, :readonly?, to: :context
   end
 end

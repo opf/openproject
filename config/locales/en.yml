@@ -440,6 +440,7 @@ en:
       type:
         allow_project_variants: "Allow project-specific variants"
         color: "Color"
+        default_status: "Default status"
         description: "Description"
         is_in_roadmap: "Displayed in roadmap by default"
         is_milestone: "Is milestone"
@@ -1024,14 +1025,12 @@ en:
               in_use_by_work_packages:
                 one: "%{count} work package still uses it."
                 other: "%{count} work packages still use it."
-              is_default: "It is the default status. Make another status the default first."
               restrict_dependent_destroy:
                 has_many: "Unable to delete a status that is the default of a workflow. Choose another default for those workflows first."
             default_done_ratio:
               inclusion: "must be between 0 and 100."
             is_readonly:
               readonly_workflow_default: "cannot be set while the status is the default of a workflow."
-          readonly_default_exlusive: "can not be activated for statuses that are marked default."
         time_entry:
           attributes:
             hours:
@@ -2131,10 +2130,10 @@ en:
               title: "Create users, groups and memberships"
             "5":
               rest_line_text: ""
-              title: "Create roles, custom fields, types, statuses and priorities"
+              title: "Create roles, custom fields, statuses and priorities"
             "6":
               rest_line_text: "Creating %{projects_number} more projects"
-              title: "Create projects"
+              title: "Create types and projects"
             "7":
               rest_line_text: "Creating categories, versions, sprints and type variants for %{projects_number} more projects"
               title: "Create categories, project versions, sprints and type variants"
@@ -2494,11 +2493,9 @@ en:
         specific_work_package_types: "Specific work package types"
     workflows:
       blankslate:
-        description: "Add statuses to start configuring workflows for this role"
         linked_description: "This type reuses the workflows of its linked source type, which has no status transitions configured"
         readonly_description: "Select other roles to view configured transitions"
         readonly_title: "No status transitions configured for the selected roles"
-        title: "No status transitions configured"
       leave_confirmation:
         description: "You are about to leave this page but you have unsaved changes. Would you like to save them before continuing?"
         ignore: "Ignore changes"
@@ -6423,7 +6420,6 @@ en:
       creation_wizard:
         enabled_because_required_html: This project attribute cannot be disabled for this project initiation request since it is defined as required. This can be changed in the <a href=%{admin_settings_url} target="_blank">administration settings</a> by the administrator of the instance.
         errors:
-          no_status_when_submitted: "Failed to enable project initiation request because work package type %{type} requires at least one status associated with it. Please enable at least one status workflow for this work package type."
           no_work_package_type: "Failed to enable project initiation request because it requires at least one active work package type and this project has none. Please add at least one work package type to this project."
         export:
           description_attachment_export: "The generated artefact will be saved as a PDF attachment to the artefact work package."
@@ -7508,8 +7504,6 @@ en:
       status_color_text: |
         Click to assign or change the color of this status.
         It is shown in the status button and can be used for highlighting work packages in the table.
-      status_default_text: |-
-        Preselected as the default status of new workflows, and used for work packages without a workflow. It cannot be read-only.
       status_excluded_from_totals_text: |-
         Check this option to exclude work packages with this status from totals of Work,
         Remaining work, and % Complete in a hierarchy.
@@ -7528,7 +7522,6 @@ en:
       view_workflows_button: "View workflows"
     index:
       could_not_be_moved: "Status could not be moved."
-      default_tooltip: "Preselected as the default status of new workflows. Work packages without a workflow start in this status."
       default_workflows_count:
         one: "Default status of %{count} workflow"
         other: "Default status of %{count} workflows"
@@ -7896,6 +7889,7 @@ en:
           label_with_context: "%{attribute_context}: %{attribute_label}"
       details:
         allow_project_variants_caption: "For project administrators with the permission to manage variants, this type can be extended or modified within a project."
+        default_status_caption: "New work packages of this type start in this status. You can change it later in the type's workflow."
         description_caption: "Add context or hints. Shown to administrators in the types and variants list."
         inherited_from_type_html: "Inherited from type <b>%{type}</b>."
         tab: "Details"
@@ -9041,6 +9035,7 @@ en:
       scratch:
         caption: "Start with a blank workflow and build it manually."
         label: "Start from scratch"
+        missing_default_status: "Select the status new work packages start in."
       title: "New workflow"
     usage:
       dialog:

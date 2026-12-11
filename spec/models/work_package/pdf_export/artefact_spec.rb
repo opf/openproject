@@ -34,7 +34,7 @@ RSpec.describe WorkPackage::PDFExport::Artefact do
   include PDFExportSpecUtils
 
   let(:type) { create(:type_bug) }
-  let(:status) { create(:status, name: "In progress", is_default: true) }
+  let(:status) { create(:status, name: "In progress") }
   let(:project) do
     create(:project,
            name: "Artefact project",

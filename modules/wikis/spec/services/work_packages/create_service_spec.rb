@@ -33,7 +33,7 @@ RSpec.describe WorkPackages::CreateService do
   let(:instance) { described_class.new(user:) }
   let(:user) { create(:admin) }
   let(:project) { create(:project) }
-  let(:default_status) { create(:default_status) }
+  let(:default_status) { create(:status) }
   let(:priority) { create(:priority) }
   let(:provider) { create(:xwiki_provider) }
   let(:attributes) do

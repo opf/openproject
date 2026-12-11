@@ -399,7 +399,7 @@ RSpec.describe "Primerized work package relations tab",
   end
 
   describe "creating a child" do
-    shared_let(:default_status) { create(:default_status) }
+    shared_let(:default_status) { create(:status) }
     shared_let(:default_priority) { create(:default_priority) }
 
     it "shows the new child among the relations" do

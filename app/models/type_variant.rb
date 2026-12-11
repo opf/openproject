@@ -172,13 +172,10 @@ class TypeVariant < ApplicationRecord
   end
 
   def status_after_change_from(status)
-    available_statuses = statuses
-    return status if available_statuses.include?(status)
-
-    default_status || available_statuses.first
+    statuses.include?(status) ? status : default_status
   end
 
-  def default_status = workflow&.effective_default_status
+  def default_status = workflow&.default_status
 
   def uses_status?(status) = statuses.exists?(status.id)
 

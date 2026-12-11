@@ -31,7 +31,7 @@ require "spec_helper"
 
 RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request do
   shared_let(:admin) { create(:admin) }
-  shared_let(:global_default) { create(:default_status, name: "New") }
+  shared_let(:global_default) { create(:status, name: "New") }
   shared_let(:in_progress) { create(:status, name: "In progress") }
 
   before { login_as admin }
@@ -92,6 +92,14 @@ RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request d
         expect { update_workflow }.not_to change { workflow.reload.default_status }.from(global_default)
         expect(response).to have_http_status(:unprocessable_content)
       end
+    end
+  end
+
+  describe "GET /workflows/new" do
+    it "preselects no default status" do
+      get new_workflow_path, as: :turbo_stream
+
+      expect(streamed).to have_select("Default status", selected: [], with_options: ["Please select"])
     end
   end
 

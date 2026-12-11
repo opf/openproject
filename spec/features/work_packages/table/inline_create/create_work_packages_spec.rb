@@ -38,7 +38,7 @@ RSpec.describe "inline create work package", :js do
   let(:user) do
     create(:user, member_with_roles: { project => role })
   end
-  let(:status) { create(:default_status) }
+  let(:status) { create(:status) }
   let(:workflow) do
     create(:workflow,
            type_id: type.id,

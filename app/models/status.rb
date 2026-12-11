@@ -61,23 +61,11 @@ class Status < ApplicationRecord
 
   validates :default_done_ratio, inclusion: { in: 0..100, allow_nil: false }
 
-  validate :default_status_must_not_be_readonly
   validate :workflow_default_must_not_be_readonly
-
-  after_save :unmark_old_default_value, if: :is_default?
 
   scope :visible, ->(user = User.current) { user.allowed_in_any_project?(:view_work_packages) ? all : none }
 
-  def unmark_old_default_value
-    Status.where.not(id:).update_all(is_default: false)
-  end
-
   def workflow_default? = defaulting_workflows.exists?
-
-  # Returns the default status for new issues
-  def self.default
-    find_by(is_default: true)
-  end
 
   def self.order_by_position
     order(:position)
@@ -141,12 +129,6 @@ class Status < ApplicationRecord
 
     errors.add(:base, :in_use_by_work_packages, count:)
     throw :abort
-  end
-
-  def default_status_must_not_be_readonly
-    if is_readonly? && is_default?
-      errors.add(:is_readonly, :readonly_default_exlusive)
-    end
   end
 
   def workflow_default_must_not_be_readonly

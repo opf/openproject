@@ -40,6 +40,7 @@ RSpec.describe WorkPackages::CreateService, "integration", type: :model do
 
   let(:type) do
     create(:type,
+           default_status_id: default_status.id,
            custom_fields: [custom_field])
   end
   # Ordered after `type` so the assertion below shows the work package takes the project's
@@ -58,7 +59,7 @@ RSpec.describe WorkPackages::CreateService, "integration", type: :model do
   let(:instance) { described_class.new(user:) }
   let(:custom_field) { create(:work_package_custom_field) }
   let(:other_status) { create(:status) }
-  let(:default_status) { create(:default_status) }
+  let(:default_status) { create(:status) }
   let(:priority) { create(:priority) }
   let(:default_priority) { create(:default_priority) }
   let(:attributes) { {} }
@@ -324,6 +325,14 @@ RSpec.describe WorkPackages::CreateService, "integration", type: :model do
       it "is the default status of the first type's workflow" do
         expect(work_package.type).to eq(type)
         expect(work_package.status).to eq(workflow_default)
+      end
+
+      context "when progress is derived from the status", with_settings: { work_package_done_ratio: "status" } do
+        let(:workflow_default) { create(:status, default_done_ratio: 30) }
+
+        it "takes % complete from that status" do
+          expect(work_package.done_ratio).to eq(30)
+        end
       end
     end
   end

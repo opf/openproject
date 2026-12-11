@@ -49,7 +49,7 @@ RSpec.describe ITSM::InboundEmails::CreateWorkPackageService do
       .to_s
   end
   let(:work_package) { result.result.work_package }
-  let!(:status) { create(:default_status) }
+  let!(:status) { create(:status) }
   let!(:priority) { create(:default_priority) }
 
   it "creates a work package in the mailbox's project" do

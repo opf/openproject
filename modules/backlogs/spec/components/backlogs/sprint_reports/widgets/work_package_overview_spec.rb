@@ -323,7 +323,7 @@ RSpec.describe Backlogs::SprintReports::Widgets::WorkPackageOverview, type: :com
   describe "visibility" do
     let(:project) { create(:project) }
     let(:type_feature) { create(:type_feature) }
-    let(:issue_open) { create(:status, name: "Open", is_default: true) }
+    let(:issue_open) { create(:status, name: "Open") }
     let(:sprint) do
       create(:sprint, :active, project:,
                                start_date: Time.zone.today - 5.days,

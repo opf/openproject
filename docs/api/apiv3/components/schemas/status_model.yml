@@ -39,7 +39,11 @@ properties:
     description: The color of the status
   isDefault:
     type: boolean
-    description: True, if this status is the default status for new work packages
+    deprecated: true
+    description: |-
+      Always `false`: each workflow names the status its new work packages start in.
+
+      **Deprecated:** It will be removed in the near future.
   isReadonly:
     type: boolean
     description: Indicates, whether work package of this status are readonly

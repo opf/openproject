@@ -36,12 +36,13 @@ module WorkPackageTypes
       COPY = "copy"
       SCRATCH = "scratch"
 
-      def initialize(model_class:, candidates:, type_record_id: nil)
+      def initialize(model_class:, candidates:, type_record_id: nil, ask_default_status: false)
         super()
 
         @model_class = model_class
         @candidates = candidates
         @type_record_id = type_record_id
+        @ask_default_status = ask_default_status
       end
 
       form do |start_form|
@@ -75,13 +76,20 @@ module WorkPackageTypes
             label: reference_translate("start.scratch.label"),
             caption: reference_translate("start.scratch.caption"),
             data: { test_selector: "#{dom_class(model_class)}-start-scratch" }
-          )
+          ) do |radio|
+            next unless ask_default_status
+
+            radio.nested_form(
+              classes: "mt-1",
+              data: { "named-references--start-choice-target": "scratchDetails" }
+            ) { |builder| DefaultStatusForm.new(builder) }
+          end
         end
       end
 
       private
 
-      attr_reader :model_class, :candidates, :type_record_id
+      attr_reader :model_class, :candidates, :type_record_id, :ask_default_status
 
       def group_data
         {

@@ -45,7 +45,7 @@ RSpec.describe "Board 'Add existing work package' ranks exact matches first",
   let(:board_page) { Pages::Board.new(board_view) }
 
   let!(:priority) { create(:default_priority) }
-  let!(:status) { create(:default_status) }
+  let!(:status) { create(:status) }
 
   let!(:prefix_match) do
     create(:work_package, project:, updated_at: 1.minute.ago, skip_semantic_id_allocation: true)

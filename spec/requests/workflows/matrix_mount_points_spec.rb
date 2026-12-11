@@ -95,7 +95,7 @@ RSpec.describe "Workflow matrix on the type tab", type: :rails_request do
         headers: { "Turbo-Frame" => "workflow-table" }
 
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include(I18n.t("admin.workflows.blankslate.title"))
+    expect(response.body).to include(type.default_variant.workflow.default_status.name)
     expect(response.body).to have_field("tab", type: :hidden, with: "author")
     expect(response.body).to have_field("role_ids[]", type: :hidden, with: role.id.to_s)
   end

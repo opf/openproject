@@ -36,7 +36,7 @@ RSpec.describe "Team planner create new work package",
   include_context "with team planner full access"
 
   let(:type_task) { create(:type_task) }
-  let!(:status) { create(:default_status) }
+  let!(:status) { create(:status) }
   let!(:priority) { create(:default_priority) }
 
   before do

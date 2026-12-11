@@ -38,7 +38,9 @@ RSpec.describe "Creating a named workflow", :js do
   shared_let(:status_a) { create(:status, name: "New") }
   shared_let(:status_b) { create(:status, name: "In progress") }
 
-  shared_let(:existing) { create(:named_workflow, name: "Standard flow", description: "The agreed one") }
+  shared_let(:existing) do
+    create(:named_workflow, name: "Standard flow", description: "The agreed one", default_status: status_a)
+  end
 
   before_all do
     create(:workflow, workflow: existing, role:, old_status: status_a, new_status: status_b)
@@ -52,6 +54,7 @@ RSpec.describe "Creating a named workflow", :js do
     run_workflow_start_dialog(start:, &)
 
     expect(page).to have_field("Workflow name")
+    select "New", from: "Default status" if start == "scratch"
   end
 
   it "creates a workflow and lands on its own page" do
@@ -100,7 +103,6 @@ RSpec.describe "Creating a named workflow", :js do
     open_create_dialog
 
     fill_in "Workflow name", with: "Release flow"
-    select "New", from: "Default status"
     click_on "Create"
     expect(page).to have_text("No type or variant uses this workflow yet.")
 

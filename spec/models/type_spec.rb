@@ -132,6 +132,16 @@ RSpec.describe Type do
     end
   end
 
+  describe "base workflow" do
+    let(:status) { create(:status, name: "Backlog") }
+
+    it "defaults to the status the type was created with" do
+      type = create(:type, default_status_id: status.id)
+
+      expect(type.default_variant.workflow.default_status).to eq(status)
+    end
+  end
+
   describe "#statuses" do
     subject { type.default_variant.statuses }
 
@@ -143,11 +153,11 @@ RSpec.describe Type do
       end
     end
 
-    context "when existing but no statuses" do
+    context "when existing without transitions" do
       let(:type) { create(:type) }
 
-      it "returns an empty relation" do
-        expect(subject).to be_empty
+      it "returns its workflow's default status" do
+        expect(subject).to contain_exactly(type.default_variant.workflow.default_status)
       end
     end
 
@@ -155,7 +165,7 @@ RSpec.describe Type do
       let(:role) { create(:project_role) }
       let(:statuses) { (1..2).map { |_i| create(:status) } }
 
-      let!(:type) { create(:type) }
+      let!(:type) { create(:type, default_status_id: statuses[0].id) }
       let!(:workflow_a) do
         create(:workflow, role_id: role.id,
                           type_variant: type.default_variant,
@@ -169,10 +179,9 @@ RSpec.describe Type do
         expect(subject.pluck(:id)).to contain_exactly(statuses[0].id, statuses[1].id)
       end
 
-      context "with default status" do
-        let!(:default_status) { create(:default_status) }
-
-        subject { type.default_variant.statuses }
+      context "with a default status no transition reaches" do
+        let(:default_status) { create(:status) }
+        let!(:type) { create(:type, default_status_id: default_status.id) }
 
         it "returns the workflow and the default status" do
           expect(subject.pluck(:id)).to contain_exactly(default_status.id, statuses[0].id, statuses[1].id)
@@ -220,14 +229,15 @@ RSpec.describe Type do
           expect(type.default_variant.statuses(tab: "always").pluck(:id)).to contain_exactly(statuses[0].id, statuses[1].id)
         end
 
+        # The default status belongs to the workflow whatever the tab.
         it "returns only author statuses for the author tab" do
-          expect(type.default_variant.statuses(tab: "author").pluck(:id)).to contain_exactly(author_statuses[0].id,
-                                                                                             author_statuses[1].id)
+          expect(type.default_variant.statuses(tab: "author").pluck(:id))
+            .to contain_exactly(statuses[0].id, author_statuses[0].id, author_statuses[1].id)
         end
 
         it "returns only assignee statuses for the assignee tab" do
-          expect(type.default_variant.statuses(tab: "assignee").pluck(:id)).to contain_exactly(assignee_statuses[0].id,
-                                                                                               assignee_statuses[1].id)
+          expect(type.default_variant.statuses(tab: "assignee").pluck(:id))
+            .to contain_exactly(statuses[0].id, assignee_statuses[0].id, assignee_statuses[1].id)
         end
       end
     end
@@ -235,7 +245,7 @@ RSpec.describe Type do
     context "when sharing a workflow with another type" do
       let(:role) { create(:project_role) }
       let(:statuses) { create_list(:status, 2) }
-      let!(:source) { create(:type) }
+      let!(:source) { create(:type, default_status_id: statuses[0].id) }
       let!(:type) { create(:type) }
       let!(:workflow) do
         create(:workflow, role_id: role.id,

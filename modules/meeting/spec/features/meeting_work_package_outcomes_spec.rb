@@ -34,7 +34,7 @@ require_relative "../support/pages/meetings/show"
 RSpec.describe "Work package meeting outcomes", :js do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
-  shared_let(:status) { create(:status, is_default: true) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:priority, is_default: true) }
   shared_let(:project) { create(:project_with_types, enabled_module_names: %w[meetings work_package_tracking]) }
   shared_let(:user) do

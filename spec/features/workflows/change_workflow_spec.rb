@@ -157,6 +157,7 @@ RSpec.describe "Choosing the workflow a type uses", :js do
 
       within_dialog I18n.t("workflows.form.save_title") do
         fill_in "Workflow name", with: "Bug specific flow"
+        select "New", from: "Default status"
         click_on I18n.t(:button_create)
       end
 
@@ -202,6 +203,7 @@ RSpec.describe "Choosing the workflow a type uses", :js do
       expect(page).to have_field("Workflow name", with: "Bug workflow (2)")
 
       fill_in "Workflow name", with: "Bug specific flow"
+      select "New", from: "Default status"
       click_on I18n.t(:button_create)
     end
 

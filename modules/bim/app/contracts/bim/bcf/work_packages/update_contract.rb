@@ -37,7 +37,7 @@ module Bim::Bcf::WorkPackages
     private
 
     def validate_status_transition
-      super if status_changed? && !model.status.is_default?
+      super if status_changed? && model.status != model.default_status
     end
   end
 end
