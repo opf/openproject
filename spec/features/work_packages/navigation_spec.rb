@@ -277,7 +277,7 @@ RSpec.describe "Work package navigation", :js do
 
     # Navigate to the administration
     page.find(".op-top-menu-user-avatar").click
-    page.find_test_selector("op-menu--item-action", text: "Administration").click
+    click_on "Administration"
 
     # Expect classes to be gone
     expect(page).to have_no_css("body.router--work-packages-base")
