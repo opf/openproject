@@ -758,8 +758,6 @@ RSpec.shared_examples_for "filter for relation" do
 end
 
 RSpec.shared_examples_for "filter by project identifiers" do
-  let(:project) { raise "needs to be defined" }
-  let(:other_project) { raise "needs to be defined" }
   let(:project_records) { raise "needs to be defined" }
   let(:other_project_records) { raise "needs to be defined" }
 
@@ -772,7 +770,7 @@ RSpec.shared_examples_for "filter by project identifiers" do
   context "with an identifier and an id" do
     let(:values) { [project.identifier, other_project.id.to_s] }
 
-    it { is_expected.to match_array(project_records + other_project_records) }
+    it { is_expected.to match_array((project_records + other_project_records).uniq) }
 
     it "is valid" do
       expect(instance).to be_valid

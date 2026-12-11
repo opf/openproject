@@ -31,6 +31,8 @@
 # Placeholder users describe criteria rather than membership, so they are
 # offered in every project and pass this filter untouched.
 class Queries::Principals::Filters::AllocatableInProjectFilter < Queries::Principals::Filters::PrincipalFilter
+  include Queries::Filters::Shared::ProjectIds
+
   def allowed_values
     Project.visible(User.current).active.pluck(:name, :id)
   end
@@ -49,7 +51,13 @@ class Queries::Principals::Filters::AllocatableInProjectFilter < Queries::Princi
 
   def apply_to(query_scope)
     query_scope
-      .in_project(values)
+      .in_project(project_ids)
       .or(query_scope.where(type: PlaceholderUser.name))
+  end
+
+  private
+
+  def type_strategy
+    @type_strategy ||= ::Queries::Filters::Strategies::ProjectList.new(self)
   end
 end

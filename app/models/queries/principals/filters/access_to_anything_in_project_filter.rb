@@ -28,6 +28,8 @@
 #++
 
 class Queries::Principals::Filters::AccessToAnythingInProjectFilter < Queries::Principals::Filters::PrincipalFilter
+  include Queries::Filters::Shared::ProjectIds
+
   def allowed_values
     Project
     .visible(User.current)
@@ -46,9 +48,9 @@ class Queries::Principals::Filters::AccessToAnythingInProjectFilter < Queries::P
   def apply_to(query_scope)
     case operator
     when "="
-      query_scope.visible.in_anything_in_project(values)
+      query_scope.visible.in_anything_in_project(project_ids)
     when "!"
-      query_scope.visible.not_in_anything_in_project(values)
+      query_scope.visible.not_in_anything_in_project(project_ids)
     when "*"
       member_included_scope(query_scope).where.not(members: { id: nil })
     when "!*"
@@ -57,6 +59,10 @@ class Queries::Principals::Filters::AccessToAnythingInProjectFilter < Queries::P
   end
 
   private
+
+  def type_strategy
+    @type_strategy ||= ::Queries::Filters::Strategies::StrictProjectListOptional.new(self)
+  end
 
   def member_included_scope(scope)
     scope

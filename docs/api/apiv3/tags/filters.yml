@@ -93,14 +93,18 @@ description: |-
 
   A project that does not exist or that you cannot see either matches nothing or makes the query invalid. This depends on the filter, not on whether you give an ID or an identifier. When it matches nothing, it adds no results with the `=` operator and excludes nothing with the `!` operator.
 
-  | Filter                                   | Endpoints                                                                                               | Unknown or invisible project |
-  | ---------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------- |
-  | `project`                                | documents, news, time entries, meetings, recurring meetings, memberships, views, notifications, queries | matches nothing              |
-  | `member`                                 | users, principals                                                                                       | matches nothing              |
-  | `id`, `ancestor`, `portfolio`, `program` | projects, workspaces, portfolios, programs                                                              | matches nothing              |
-  | `definingWorkspace`                      | sprints                                                                                                 | matches nothing              |
-  | `project`                                | work packages                                                                                           | makes the query invalid      |
-  | `parent_id`                              | projects, workspaces, portfolios, programs                                                              | makes the query invalid      |
+  | Filter                                                             | Endpoints                                                                                               | Unknown or invisible project |
+  | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- | ---------------------------- |
+  | `project`                                                          | documents, news, time entries, meetings, recurring meetings, memberships, views, notifications, queries | matches nothing              |
+  | `member`                                                           | users, principals                                                                                       | matches nothing              |
+  | `id`, `ancestor`, `portfolio`, `program`                           | projects, workspaces, portfolios, programs                                                              | matches nothing              |
+  | `definingWorkspace`                                                | sprints                                                                                                 | matches nothing              |
+  | `project`                                                          | work packages                                                                                           | makes the query invalid      |
+  | `parent_id`                                                        | projects, workspaces, portfolios, programs                                                              | makes the query invalid      |
+  | `subproject_id`, `only_subproject_id`                              | work packages                                                                                           | makes the query invalid      |
+  | `access_to_anything_in_project`, `invitable_to_meeting_in_project` | principals                                                                                              | makes the query invalid      |
+  | `allocatable_in_project`                                           | allocatable principals                                                                                  | makes the query invalid      |
+  | `projectId`                                                        | project storages                                                                                        | makes the query invalid      |
 
   ## Available operators
 

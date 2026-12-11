@@ -55,8 +55,6 @@ RSpec.describe Queries::Sprints::Filters::ProjectFilter do
     end
 
     it_behaves_like "filter by project identifiers" do
-      let(:project) { sprint.project }
-      let(:other_project) { other_sprint.project }
       let(:project_records) { [sprint] }
       let(:other_project_records) { [other_sprint] }
     end
