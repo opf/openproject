@@ -2523,6 +2523,10 @@ en:
         menu_label: "Transitions shown"
       workflow_button: "Workflow"
   ai:
+    subject_suggestion:
+      errors:
+        no_content: "Fill in the description or a long text field first, so the subject can be based on it."
+        too_long: "The description and long text fields are too long to suggest a subject. Shorten them and try again."
     text_transform:
       errors:
         connection_failed: "The AI service could not be reached."

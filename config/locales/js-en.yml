@@ -1210,6 +1210,9 @@ en:
       sharing:
         show_all_users: "Show all users with whom the work package has been shared with"
         title: "Share work package"
+      subject_suggestion:
+        button: "Suggest a subject"
+        failed: "The subject could not be generated. Please try again."
       table:
         configure_button: "Configure work package table"
         grid_actions_header: "Actions"
