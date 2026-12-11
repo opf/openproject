@@ -8,10 +8,10 @@ workflows:
         - 'marocchino/sticky-pull-request-comment@v3.0.5'
     '.github/workflows/blocknote-extensions-publish.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/blocknote-extensions-test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/brakeman-scan-core.yml':
         - 'actions/checkout@v7.0.1'
         - 'github/codeql-action@v4.39.5'
@@ -53,17 +53,17 @@ workflows:
         - 'dawidd6/action-send-mail@v24'
     '.github/workflows/erb-lint-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'opf/action-erblint@main'
         - 'ruby/setup-ruby@v1.347.0'
     '.github/workflows/eslint-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'reviewdog/action-eslint@v1.37.0'
     '.github/workflows/hocuspocus-docker.yml': []
     '.github/workflows/hocuspocus-test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/hocuspocus-version-skew.yml':
         - 'actions/checkout@v7.0.1'
         - 'marocchino/sticky-pull-request-comment@v3.0.5'
@@ -76,14 +76,14 @@ workflows:
         - 'ruby/setup-ruby@v1.347.0'
     '.github/workflows/npm-audit.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/openapi.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'ruby/setup-ruby@v1.347.0'
     '.github/workflows/packager.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'pkgr/action@v1'
     '.github/workflows/pullpreview.yml':
         - 'actions/checkout@v7.0.1'
@@ -101,7 +101,7 @@ workflows:
         - 'github/codeql-action@v4.39.5'
     '.github/workflows/service-worker-test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/sync-internal-fork.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/test-core.yml':
@@ -110,7 +110,7 @@ workflows:
         - 'runs-on/action@v2.7.1'
     '.github/workflows/test-frontend-unit.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
     '.github/workflows/typos-core.yml':
         - 'actions/checkout@v7.0.1'
         - 'reviewdog/action-setup@v1.5.0'
@@ -145,9 +145,9 @@ dependencies:
         commit: 'sha1-bbc44d14a204704ccc493733616cd1e93a0321ec'
         owner_id: 44036562
         repo_id: 476372928
-    'actions/setup-node@v7.1.0':
-        ref: 'v7.1.0'
-        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
+    'actions/setup-node@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
     'contributor-assistant/github-action@v2.6.1':
