@@ -154,7 +154,7 @@ RSpec.describe Type do
     end
 
     context "when existing but no statuses" do
-      let(:type) { create(:type) }
+      let(:type) { create(:type, default_status_id: nil) }
 
       it "returns an empty relation" do
         expect(subject).to be_empty
@@ -165,7 +165,7 @@ RSpec.describe Type do
       let(:role) { create(:project_role) }
       let(:statuses) { (1..2).map { |_i| create(:status) } }
 
-      let!(:type) { create(:type) }
+      let!(:type) { create(:type, default_status_id: nil) }
       let!(:workflow_a) do
         create(:workflow, role_id: role.id,
                           type_variant: type.default_variant,
@@ -245,7 +245,7 @@ RSpec.describe Type do
     context "when sharing a workflow with another type" do
       let(:role) { create(:project_role) }
       let(:statuses) { create_list(:status, 2) }
-      let!(:source) { create(:type) }
+      let!(:source) { create(:type, default_status_id: nil) }
       let!(:type) { create(:type) }
       let!(:workflow) do
         create(:workflow, role_id: role.id,

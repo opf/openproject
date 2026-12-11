@@ -440,6 +440,7 @@ en:
       type:
         allow_project_variants: "Allow project-specific variants"
         color: "Color"
+        default_status: "Default status"
         description: "Description"
         is_in_roadmap: "Displayed in roadmap by default"
         is_milestone: "Is milestone"
@@ -7896,6 +7897,7 @@ en:
           label_with_context: "%{attribute_context}: %{attribute_label}"
       details:
         allow_project_variants_caption: "For project administrators with the permission to manage variants, this type can be extended or modified within a project."
+        default_status_caption: "New work packages of this type start in this status. You can change it later in the type's workflow."
         description_caption: "Add context or hints. Shown to administrators in the types and variants list."
         inherited_from_type_html: "Inherited from type <b>%{type}</b>."
         tab: "Details"

@@ -38,5 +38,6 @@ module WorkPackageTypes
     attribute :name
 
     validates :is_milestone, :is_in_roadmap, :allow_project_variants, inclusion: { in: [true, false] }
+    validates :default_status_id, presence: true, if: -> { model.new_record? }
   end
 end

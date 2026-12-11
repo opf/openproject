@@ -33,7 +33,7 @@ module WorkPackageTypes
   RSpec.describe CreateContract do
     let(:user) { create(:admin) }
     let(:base_attributes) do
-      { name: "O-Negative", is_milestone: true, is_in_roadmap: true }
+      { name: "O-Negative", is_milestone: true, is_in_roadmap: true, default_status_id: create(:status).id }
     end
     let(:attributes) { base_attributes }
     let(:model) { Type.new(attributes) }
@@ -50,6 +50,15 @@ module WorkPackageTypes
       it "adds and error to the contract" do
         contract.validate
         expect(contract.errors.details).to eq(base: [{ error: :error_unauthorized }])
+      end
+    end
+
+    context "without a default status for the base workflow" do
+      let(:attributes) { base_attributes.except(:default_status_id) }
+
+      it "is invalid" do
+        contract.validate
+        expect(contract.errors.details[:default_status_id]).to eq([{ error: :blank }])
       end
     end
 

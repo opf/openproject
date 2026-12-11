@@ -35,7 +35,7 @@ RSpec.describe "Workflow edit with multiple roles", :js do
 
   let(:role)  { create(:project_role) }
   let(:role2) { create(:project_role) }
-  let(:type)  { create(:type) }
+  let(:type)  { create(:type, default_status_id: nil) }
   let(:admin) { create(:admin) }
   let(:statuses) { (1..3).map { create(:status) } }
 

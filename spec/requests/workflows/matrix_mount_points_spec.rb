@@ -36,7 +36,7 @@ require "spec_helper"
 RSpec.describe "Workflow matrix on the type tab", type: :rails_request do
   shared_let(:admin) { create(:admin) }
   shared_let(:role) { create(:project_role) }
-  shared_let(:type) { create(:type) }
+  shared_let(:type) { create(:type, default_status_id: nil) }
   shared_let(:status_a) { create(:status) }
   shared_let(:status_b) { create(:status) }
   shared_let(:workflow) do

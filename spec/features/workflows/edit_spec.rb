@@ -34,7 +34,7 @@ RSpec.describe "Workflow edit", :js do
   include Workflows::EditHelpers
 
   let(:role) { create(:project_role) }
-  let(:type) { create(:type) }
+  let(:type) { create(:type, default_status_id: nil) }
   let(:admin)  { create(:admin) }
   let(:statuses) { (1..3).map { create(:status) } }
   let!(:workflow) do

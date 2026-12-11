@@ -99,7 +99,7 @@ module WorkPackageTypes
     private
 
     def create_type
-      service_call = WorkPackageTypes::CreateService.new(user: current_user).call(details_params)
+      service_call = WorkPackageTypes::CreateService.new(user: current_user).call(type_params)
       @type = @variant = service_call.result
 
       if service_call.success?
@@ -332,6 +332,12 @@ module WorkPackageTypes
 
     def details_params
       params.expect(type: %i[name description color_id is_milestone is_in_roadmap allow_project_variants])
+    end
+
+    # The blank base workflow is swapped for the reused one right after creation, yet must be valid until then.
+    def type_params
+      default_status_id = reusable_workflow(nil)&.default_status_id || params.dig(:type, :default_status_id)
+      details_params.merge(default_status_id:)
     end
 
     def variant_details_params
