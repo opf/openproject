@@ -275,8 +275,37 @@ RSpec.describe Query::Results,
         move_work_package_to_project(work_package, project_without_member, 3.minutes.ago)
       end
 
-      it "includes the work package (since the user was able to see it)" do
-        expect(subject).to include work_package
+      it "does not include the work package (since the user can no longer see it)" do
+        expect(subject).not_to include work_package
+      end
+
+      it "includes the work package id in the ids matching at the timestamps" do
+        expect(results.work_package_ids_matching_at_timestamps.pluck(:id)).to include work_package.id
+      end
+
+      it "includes the work package in the work packages including formerly visible ones" do
+        expect(results.work_packages_including_formerly_visible).to include work_package
+      end
+
+      describe "sums" do
+        before do
+          work_package.update_columns(estimated_hours: 100)
+          work_package2.update_columns(estimated_hours: 5)
+          query.group_by = "project"
+        end
+
+        def estimated_hours(sums)
+          sums.find { |column, _| column.name == :estimated_hours }&.last
+        end
+
+        it "does not count the work package in the total sums" do
+          expect(estimated_hours(results.all_total_sums)).to eq 5
+        end
+
+        it "does not count the work package in the group sums" do
+          expect(results.all_group_sums.keys).to contain_exactly(project_with_member)
+          expect(estimated_hours(results.all_group_sums[project_with_member])).to eq 5
+        end
       end
     end
 

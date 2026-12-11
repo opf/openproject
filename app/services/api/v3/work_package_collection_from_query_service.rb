@@ -56,7 +56,11 @@ module API
       private
 
       def results_to_representer(params)
-        results_scope = query.results.work_packages
+        results_scope = if params["select"]
+                          query.results.work_packages
+                        else
+                          query.results.work_packages_including_formerly_visible
+                        end
 
         if scope
           results_scope = results_scope.where(id: scope.select(:id))

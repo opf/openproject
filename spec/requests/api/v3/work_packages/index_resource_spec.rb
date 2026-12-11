@@ -1181,6 +1181,17 @@ RSpec.describe "API v3 Work package resource",
             .not_to have_json_path("_embedded/elements/0/_links/project")
         end
 
+        context "when selecting properties" do
+          let(:path) do
+            "#{api_v3_paths.work_packages}?timestamps=#{timestamps_param}&select=total,elements/id,elements/subject"
+          end
+
+          it "does not return the work package" do
+            expect(subject.body).to be_json_eql(0.to_json).at_path("total")
+            expect(subject.body).not_to include(work_package.subject)
+          end
+        end
+
         describe "_meta" do
           it "marks the work package as not matching the filters" do
             expect(subject.body)
