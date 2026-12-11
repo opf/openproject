@@ -353,6 +353,7 @@ Rails.application.routes.draw do
     member do
       put :move
     end
+    resource :delete_dialog, only: :show, controller: "statuses/delete_dialogs"
   end
 
   resources :workflows, only: %i[index], controller: "workflows/index" do

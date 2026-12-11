@@ -36,6 +36,11 @@ turbo-frame#workflow-table
       text-transform: uppercase
       font-size: 0.875rem
 
+    // Long names truncate instead of pushing the default status icon out of the cell.
+    .workflow-table--status-name,
+    .workflow-table--status-name > :first-child
+      min-width: 0
+
     td:first-child:not(:has(.workflow-table--turned-header)),
     th:first-child
       position: sticky

@@ -38,7 +38,8 @@ RSpec.describe Statuses::RowComponent, type: :component do
 
   let(:table) do
     Statuses::TableComponent.new(rows: Status.page(1).per_page(20), query:,
-                                 workflow_counts: Status.workflow_counts(Status.all))
+                                 workflow_counts: Status.workflow_counts(Status.all),
+                                 default_workflow_counts: Status.default_workflow_counts(Status.all))
   end
   let(:query) { Queries::Statuses::StatusQuery.new(user: User.current) }
   let(:status) { create(:status, name: "In progress", default_done_ratio: 40) }
@@ -68,6 +69,15 @@ RSpec.describe Statuses::RowComponent, type: :component do
 
       it "labels it beside the name" do
         expect(rendered_component).to have_test_selector("label-is-default", text: "Default")
+      end
+
+      it "explains the label on hover or keyboard focus" do
+        text = "Preselected as the default status of new workflows. Work packages without a workflow start in this status."
+        tooltip = rendered_component.css("tool-tip").find { it.text.strip == text }
+        anchor = rendered_component.at_css("##{tooltip['for']}")
+
+        expect(anchor["tabindex"]).to eq("0")
+        expect(anchor.at_css("[data-test-selector='label-is-default']")).to be_present
       end
     end
 
@@ -169,7 +179,48 @@ RSpec.describe Statuses::RowComponent, type: :component do
         expect(rendered_component).to have_no_button("Move down")
         expect(rendered_component).to have_no_button("Move to bottom")
         expect(rendered_component).to have_link("Edit")
-        expect(rendered_component).to have_button("Delete")
+        expect(rendered_component).to have_link("Delete")
+      end
+    end
+  end
+
+  describe "workflows column" do
+    context "when workflows use the status as their default" do
+      before do
+        create(:status_transition, new_status: status)
+        create_list(:named_workflow, 2, default_status: status)
+      end
+
+      it "links the count of workflows using it to the workflows filtered by status" do
+        expect(rendered_component)
+          .to have_link("3 workflows", href: ApplicationController.helpers.status_workflows_filter_path(status))
+      end
+
+      def default_link
+        rendered_component
+        page.find_link(href: ApplicationController.helpers.status_default_workflows_filter_path(status))
+      end
+
+      it "links the count of workflows defaulting to it to the workflows filtered by default status" do
+        link = default_link
+
+        expect(link).to have_text("2")
+        expect(link).to have_css("svg.octicon-home")
+      end
+
+      it "explains the default count on hover or keyboard focus" do
+        link_id = default_link[:id]
+
+        expect(page).to have_css("tool-tip[for='#{link_id}']", text: "Default status of 2 workflows")
+      end
+    end
+
+    context "when no workflow defaults to the status" do
+      before { create(:status_transition, new_status: status) }
+
+      it "shows the count without the default marker" do
+        expect(rendered_component).to have_link("1 workflow")
+        expect(rendered_component).to have_no_css("svg.octicon-home")
       end
     end
   end

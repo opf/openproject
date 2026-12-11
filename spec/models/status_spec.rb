@@ -38,7 +38,6 @@ RSpec.describe Status do
 
       it "returns that one" do
         expect(described_class.default).to eq(status)
-        expect(described_class.where_default.pluck(:id)).to eq([status.id])
       end
 
       it "can not be set read only (Regression #33750)", with_ee: %i[readonly_work_packages] do
@@ -55,6 +54,30 @@ RSpec.describe Status do
         expect(status.reload)
           .not_to be_is_default
       end
+    end
+
+    context "when it is the default status of a workflow", with_ee: %i[readonly_work_packages] do
+      subject(:save) { status.save }
+
+      let!(:status) { create(:status) }
+
+      before do
+        create(:named_workflow, default_status: status)
+        status.is_readonly = true
+      end
+
+      it "can not be set read only" do
+        expect(save).to be false
+        expect(status.errors[:is_readonly]).to include("cannot be set while the status is the default of a workflow.")
+      end
+    end
+
+    context "for a new read-only status while a workflow stores no default", with_ee: %i[readonly_work_packages] do
+      subject(:status) { described_class.new(name: "Locked", is_readonly: true) }
+
+      before { create(:named_workflow).update_column(:default_status_id, nil) }
+
+      it { is_expected.to be_valid }
     end
 
     it "is not true by default" do
@@ -123,11 +146,40 @@ RSpec.describe Status do
   end
 
   describe "#destroy" do
-    it "cannot be destroyed if the status is in use" do
-      work_package = create(:work_package)
+    it "is refused while work packages use the status" do
+      status = create(:work_package).status
 
-      expect { work_package.status.destroy }
-        .to raise_error(RuntimeError, "Can't delete status")
+      expect(status.destroy).to be(false)
+      expect(status.errors.full_messages).to contain_exactly("1 work package still uses it.")
+      expect(described_class).to exist(status.id)
+    end
+
+    context "when it is the default status of a workflow" do
+      subject(:destroy) { status.destroy }
+
+      let!(:status) { create(:status) }
+
+      before { create(:named_workflow, default_status: status) }
+
+      it "is refused" do
+        expect(destroy).to be(false)
+        expect(status.errors.full_messages)
+          .to contain_exactly("Unable to delete a status that is the default of a workflow. " \
+                              "Choose another default for those workflows first.")
+        expect(described_class.exists?(status.id)).to be(true)
+      end
+    end
+
+    context "when it is the default status of a workflow and skipping callbacks" do
+      subject(:delete) { status.delete }
+
+      let!(:status) { create(:status) }
+
+      before { create(:named_workflow, default_status: status) }
+
+      it "is refused by the database" do
+        expect { delete }.to raise_error(ActiveRecord::StatementInvalid, /violates RESTRICT/)
+      end
     end
 
     it "cleans up the workflows" do
@@ -185,6 +237,50 @@ RSpec.describe Status do
       expect(described_class.workflow_counts([status])).to eq(status.id => 1)
       expect(described_class.workflow_counts([status, other_status]))
         .to eq(status.id => 1, other_status.id => 1)
+    end
+
+    it "counts a workflow whose default the status is, without transitions" do
+      create(:named_workflow, default_status: status)
+
+      expect(described_class.workflow_counts([status])).to eq(status.id => 1)
+    end
+
+    it "counts a workflow once when the status is both its default and in its transitions" do
+      workflow = create(:named_workflow, default_status: status)
+      create(:status_transition, workflow:, old_status: status, new_status: other_status)
+
+      expect(described_class.workflow_counts([status])).to eq(status.id => 1)
+    end
+  end
+
+  describe ".default_workflow_counts" do
+    let(:status) { create(:status) }
+
+    it "returns an empty hash when given no statuses" do
+      expect(described_class.default_workflow_counts([])).to eq({})
+    end
+
+    it "counts the workflows whose default the status is" do
+      create_list(:named_workflow, 2, default_status: status)
+
+      expect(described_class.default_workflow_counts([status])).to eq(status.id => 2)
+    end
+
+    it "ignores workflows whose transitions merely reference the status" do
+      create(:status_transition, old_status: status)
+
+      expect(described_class.default_workflow_counts([status])).to eq({})
+    end
+  end
+
+  describe "#workflow_count" do
+    let(:status) { create(:status) }
+
+    it "counts a workflow whose default the status is" do
+      create(:named_workflow, default_status: status)
+      create(:status_transition, new_status: status)
+
+      expect(status.workflow_count).to eq(2)
     end
   end
 end

@@ -43,6 +43,11 @@ class Status < ApplicationRecord
            foreign_key: "old_status_id",
            inverse_of: :old_status,
            dependent: :delete_all
+  has_many :defaulting_workflows,
+           class_name: "Workflow",
+           foreign_key: "default_status_id",
+           inverse_of: :default_status,
+           dependent: :restrict_with_error
   acts_as_list
 
   belongs_to :color, class_name: "Color"
@@ -57,6 +62,7 @@ class Status < ApplicationRecord
   validates :default_done_ratio, inclusion: { in: 0..100, allow_nil: false }
 
   validate :default_status_must_not_be_readonly
+  validate :workflow_default_must_not_be_readonly
 
   after_save :unmark_old_default_value, if: :is_default?
 
@@ -66,38 +72,42 @@ class Status < ApplicationRecord
     Status.where.not(id:).update_all(is_default: false)
   end
 
+  def workflow_default? = defaulting_workflows.exists?
+
   # Returns the default status for new issues
   def self.default
-    where_default.first
-  end
-
-  def self.where_default
-    where(is_default: true)
+    find_by(is_default: true)
   end
 
   def self.order_by_position
     order(:position)
   end
 
-  # Maps each given status to the number of distinct workflows whose transitions reference it
+  # Maps each given status to the number of distinct workflows that use it: in their
+  # transitions, or as their default, which needs no transition to be part of them.
   def self.workflow_counts(statuses)
     ids = statuses.map(&:id)
     return {} if ids.empty?
 
     workflow_ids = Hash.new { |hash, key| hash[key] = Set.new }
-    Workflows::StatusTransition.touching_statuses(ids)
-      .pluck(:workflow_id, :old_status_id, :new_status_id)
-      .each do |workflow_id, old_id, new_id|
-        workflow_ids[old_id] << workflow_id
-        workflow_ids[new_id] << workflow_id
-      end
+    workflow_status_pairs(ids).each { |workflow_id, status_id| workflow_ids[status_id] << workflow_id }
 
     workflow_ids.slice(*ids).transform_values(&:size)
   end
 
-  def workflow_count
-    Workflows::StatusTransition.touching_statuses(id).distinct.count(:workflow_id)
+  def self.default_workflow_counts(statuses)
+    Workflow.where(default_status_id: statuses.map(&:id)).group(:default_status_id).count
   end
+
+  def self.workflow_status_pairs(ids)
+    transitions = Workflows::StatusTransition.touching_statuses(ids).pluck(:workflow_id, :old_status_id, :new_status_id)
+    defaults = Workflow.where(default_status_id: ids).pluck(:id, :default_status_id)
+
+    transitions.flat_map { |workflow_id, old_id, new_id| [[workflow_id, old_id], [workflow_id, new_id]] } + defaults
+  end
+  private_class_method :workflow_status_pairs
+
+  def workflow_count = self.class.workflow_counts([self]).fetch(id, 0)
 
   def self.can_readonly?
     EnterpriseToken.allows_to?(:readonly_work_packages)
@@ -126,13 +136,21 @@ class Status < ApplicationRecord
   private
 
   def check_integrity
-    raise "Can't delete status" if WorkPackage.exists?(status_id: id)
+    count = WorkPackage.where(status_id: id).count
+    return if count.zero?
+
+    errors.add(:base, :in_use_by_work_packages, count:)
+    throw :abort
   end
 
   def default_status_must_not_be_readonly
     if is_readonly? && is_default?
       errors.add(:is_readonly, :readonly_default_exlusive)
     end
+  end
+
+  def workflow_default_must_not_be_readonly
+    errors.add(:is_readonly, :readonly_workflow_default) if is_readonly? && workflow_default?
   end
 
   # Deletes associated workflows

@@ -415,6 +415,7 @@ en:
       status:
         category: "Category"
         default_done_ratio: "% Complete"
+        defaulting_workflows: "Workflows"
         excluded_from_totals: "Exclude from calculation of totals in hierarchy"
         is_readonly: "Work package read-only"
       status/category:
@@ -613,6 +614,7 @@ en:
       work_package_version:
         kind: "Kind"
       workflow:
+        default_status: "Default status"
         description: "Description"
         name: "Name"
         type_variants: "Types and variants using this workflow"
@@ -1012,8 +1014,23 @@ en:
               working_days_are_missing: "At least one day of the week must be defined as a working day."
         status:
           attributes:
+            base:
+              default_of_workflows:
+                one: "%{count} workflow uses it as its default status."
+                other: "%{count} workflows use it as their default status."
+              in_archived_projects:
+                one: "%{count} archived project has to be reactivated."
+                other: "%{count} archived projects have to be reactivated."
+              in_use_by_work_packages:
+                one: "%{count} work package still uses it."
+                other: "%{count} work packages still use it."
+              is_default: "It is the default status. Make another status the default first."
+              restrict_dependent_destroy:
+                has_many: "Unable to delete a status that is the default of a workflow. Choose another default for those workflows first."
             default_done_ratio:
               inclusion: "must be between 0 and 100."
+            is_readonly:
+              readonly_workflow_default: "cannot be set while the status is the default of a workflow."
           readonly_default_exlusive: "can not be activated for statuses that are marked default."
         time_entry:
           attributes:
@@ -1173,6 +1190,10 @@ en:
           is_not_a_valid_target_for_time_entries: "Work package #%{id} is not a valid target for reassigning the time entries."
           readonly_status: "The work package is in a readonly status so its attributes cannot be changed."
           target_versions_only_allow_single_value: "Target Versions can only hold a single value."
+        workflow:
+          attributes:
+            default_status:
+              readonly: "cannot be a read-only status."
       template:
         body: "Please check the following fields:"
         header:
@@ -2502,6 +2523,7 @@ en:
       status_button: "Status"
       statuses_dialog:
         caption: "Add or remove statuses you would like to associate with this type. Removing a status will also delete the workflow associated with it."
+        default_included: "The default status '%{name}' is always included."
         label: "Statuses enabled for this type"
         title: "Statuses"
       statuses_removal_dialog:
@@ -3733,8 +3755,6 @@ en:
   error_scm_not_found: "The entry or revision was not found in the repository."
   error_token_authenticity: "Unable to verify Cross-Site Request Forgery token. Did you try to submit data on multiple browsers or tabs? Please close all tabs and try again."
   error_type_could_not_be_saved: "Type could not be saved"
-  error_unable_delete_default_status: "Unable to delete the default work package status. Please select another default work package status before deleting the current one."
-  error_unable_delete_status: "The work package status cannot be deleted since it is used by at least one work package."
   error_unable_delete_wiki: "Unable to delete the wiki page."
   error_unable_to_connect: "Unable to connect (%{value})"
   error_unable_update_wiki: "Unable to update the wiki page."
@@ -7463,6 +7483,22 @@ en:
   status_registered: registered
 
   statuses:
+    delete_dialog:
+      confirm:
+        description: "This cannot be undone."
+        heading: "Permanently delete “%{name}”?"
+        title: "Delete status"
+        workflows:
+          one: "It will be removed from %{count} workflow."
+          other: "It will be removed from %{count} workflows."
+      errors:
+        heading: "“%{name}” cannot be deleted"
+        show_archived_projects: "Show archived projects"
+        show_work_packages: "Show work packages"
+        show_workflows: "Show workflows"
+        title: "Status cannot be deleted"
+    destroy:
+      missing: "This status no longer exists."
     edit:
       captions:
         category:
@@ -7473,7 +7509,7 @@ en:
         Click to assign or change the color of this status.
         It is shown in the status button and can be used for highlighting work packages in the table.
       status_default_text: |-
-        New work packages are by default set to this status. They cannot be read-only.
+        Preselected as the default status of new workflows, and used for work packages without a workflow. It cannot be read-only.
       status_excluded_from_totals_text: |-
         Check this option to exclude work packages with this status from totals of Work,
         Remaining work, and % Complete in a hierarchy.
@@ -7492,6 +7528,10 @@ en:
       view_workflows_button: "View workflows"
     index:
       could_not_be_moved: "Status could not be moved."
+      default_tooltip: "Preselected as the default status of new workflows. Work packages without a workflow start in this status."
+      default_workflows_count:
+        one: "Default status of %{count} workflow"
+        other: "Default status of %{count} workflows"
       headers:
         is_closed: "Closed"
         is_readonly: "Read-only"
@@ -8925,6 +8965,11 @@ en:
         label: "Copy from"
         placeholder: "Select a workflow…"
       copy_title: "Copy workflow %{name}"
+      default_status:
+        caption: "New work packages start in this status. It is always part of the workflow."
+        icon_label: "Default status"
+        icon_tooltip: "Default status: new work packages start here"
+        label: "Default status"
       description:
         caption: "Add a short description about where and how will this workflow be used."
         label: "Description"

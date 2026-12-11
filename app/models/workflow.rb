@@ -30,6 +30,9 @@
 class Workflow < ApplicationRecord
   include WorkPackageTypes::NamedReference
 
+  DEFAULT_STATUS_ICON = :home
+
+  belongs_to :default_status, class_name: "Status", optional: true
   has_many :type_variants, dependent: :restrict_with_error, inverse_of: :workflow
   has_many :status_transitions,
            class_name: "Workflows::StatusTransition",
@@ -37,6 +40,9 @@ class Workflow < ApplicationRecord
            dependent: :delete_all
 
   validates :name, uniqueness: { case_sensitive: false }
+  validate :default_status_must_not_be_readonly
+
+  before_validation :assign_global_default_status, on: :create
 
   def self.statuses(workflows, role: nil, tab: nil) # rubocop:disable Metrics/AbcSize
     transition_table, status_table = [Workflows::StatusTransition, Status].map(&:arel_table)
@@ -77,7 +83,19 @@ class Workflow < ApplicationRecord
     Status.where(id: transitions.select(:old_status_id)).or(Status.where(id: transitions.select(:new_status_id)))
   end
 
+  def effective_default_status = default_status || Status.default
+
   def in_use? = type_variants.exists?
 
   def replacement_targets = self.class.in_display_order.where.not(id:)
+
+  private
+
+  def assign_global_default_status
+    self.default_status_id ||= Status.default&.id
+  end
+
+  def default_status_must_not_be_readonly
+    errors.add(:default_status, :readonly) if default_status&.is_readonly?
+  end
 end

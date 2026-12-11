@@ -89,7 +89,10 @@ module WorkPackageTypes
     end
 
     def copy_workflows(copy)
-      Workflows::StatusTransition.copy(source.default_variant.workflow, nil, copy.default_variant.workflow, nil)
+      source_workflow = source.default_variant.workflow
+      copy_workflow = copy.default_variant.workflow
+      copy_workflow.update!(default_status: source_workflow.default_status) if source_workflow.default_status
+      Workflows::StatusTransition.copy(source_workflow, nil, copy_workflow, nil)
 
       nil
     end

@@ -642,6 +642,15 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
       expect(work_package.reload.type).to eq(family_root)
       expect(work_package.status).to eq(default_status)
     end
+
+    context "with a default status on the variant's workflow" do
+      before { variant.workflow.update!(default_status: non_default_status) }
+
+      it "reassigns the status to it" do
+        expect(subject).to be_success
+        expect(work_package.reload.status).to eq(non_default_status)
+      end
+    end
   end
 
   describe "changing the type and the status together" do
@@ -724,6 +733,49 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
             .to include("status_id" => [default_status.id, closed_status.id])
           expect(status_change_journal.details).not_to include("type_id")
         end
+      end
+    end
+  end
+
+  describe "changing the status in a project whose variant's workflow lacks it" do
+    shared_let(:target_project) { create(:project, types: project_types) }
+    shared_let(:target_variant) { create(:type_variant, type:, project: target_project, variant_name: "Target") }
+    shared_let(:target_default) { create(:status, name: "target_default") }
+
+    before do
+      target_variant.update!(workflow: create(:named_workflow, default_status: target_default))
+      create(:workflow, type: target_variant, role:, old_status_id: target_default.id, new_status_id: default_status.id)
+      target_project.project_types.find_by(type:).update!(variant: target_variant)
+      create(:member, user:, project: target_project, roles: [role])
+    end
+
+    context "when the work package is already there" do
+      let(:work_package) { create(:work_package, project: target_project, status: non_default_status) }
+      let(:attributes) { { status_id: target_default.id } }
+
+      it "lets it move to the workflow's default status" do
+        expect(subject).to be_success
+        expect(work_package.reload.status).to eq(target_default)
+      end
+    end
+
+    context "when moving it there along with the status" do
+      let(:work_package) { create(:work_package, status: non_default_status) }
+      let(:attributes) { { project_id: target_project.id, status_id: target_default.id } }
+
+      it "lets it move to the workflow's default status" do
+        expect(subject).to be_success
+        expect(work_package.reload.status).to eq(target_default)
+      end
+    end
+
+    context "when its status is part of that workflow without a way to the default" do
+      let(:work_package) { create(:work_package, project: target_project, status: default_status) }
+      let(:attributes) { { status_id: target_default.id } }
+
+      it "keeps the workflow's rule" do
+        expect(subject).to be_failure
+        expect(subject.errors.symbols_for(:status)).to include(:status_transition_invalid)
       end
     end
   end

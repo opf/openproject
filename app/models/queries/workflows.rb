@@ -33,5 +33,6 @@ module Queries::Workflows
     filter Filters::TypeFilter
     filter Filters::ProjectFilter
     filter Filters::StatusFilter
+    filter Filters::DefaultStatusFilter
   end
 end

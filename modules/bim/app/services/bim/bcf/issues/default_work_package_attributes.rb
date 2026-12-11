@@ -59,11 +59,7 @@ module Bim::Bcf
       end
 
       def default_status(project, type:)
-        return Status.default unless type
-
-        statuses = project.type_variant(type)&.statuses(include_default: true) || Status.none
-
-        statuses.detect(&:is_default) || statuses.first || Status.default
+        project.type_variant(type)&.default_status || Status.default
       end
 
       def default_priority

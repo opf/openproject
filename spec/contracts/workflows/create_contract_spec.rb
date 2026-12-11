@@ -45,6 +45,23 @@ RSpec.describe Workflows::CreateContract do
     it "is valid" do
       expect(base_errors).to be_empty
     end
+
+    context "with a default status" do
+      before { contract.model.default_status = create(:status) }
+
+      it "accepts it" do
+        expect(contract.validate).to be(true)
+      end
+    end
+
+    context "with a default status that does not exist" do
+      before { contract.model.default_status_id = 0 }
+
+      it "refuses it" do
+        expect(contract.validate).to be(false)
+        expect(contract.errors.symbols_for(:default_status_id)).to include(:does_not_exist)
+      end
+    end
   end
 
   context "for a member who manages the project's variants" do

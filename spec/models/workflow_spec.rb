@@ -55,6 +55,49 @@ RSpec.describe Workflow do
     end
   end
 
+  describe "#default_status" do
+    subject(:default_status) { create(:named_workflow, **attributes).reload.default_status }
+
+    shared_let(:global_default) { create(:default_status) }
+
+    let(:attributes) { {} }
+
+    it "starts out as the global default status" do
+      expect(default_status).to eq(global_default)
+    end
+
+    context "when given one" do
+      let(:attributes) { { default_status: status_a } }
+
+      it "keeps it" do
+        expect(default_status).to eq(status_a)
+      end
+    end
+  end
+
+  describe "validation of the default status", with_ee: %i[readonly_work_packages] do
+    subject(:workflow) { build(:named_workflow, default_status: create(:status, is_readonly: true)) }
+
+    it "refuses a read-only status" do
+      expect(workflow).not_to be_valid
+      expect(workflow.errors).to be_of_kind(:default_status, :readonly)
+    end
+  end
+
+  describe "#effective_default_status" do
+    subject(:effective_default_status) { workflow.reload.effective_default_status }
+
+    shared_let(:global_default) { create(:default_status) }
+
+    let(:workflow) { create(:named_workflow, default_status: status_a) }
+
+    before { workflow.update_column(:default_status_id, nil) }
+
+    it "falls back to the global default status while none is stored" do
+      expect(effective_default_status).to eq(global_default)
+    end
+  end
+
   describe ".available_name" do
     it "keeps the name it is given while it is free" do
       expect(described_class.available_name("Bug")).to eq("Bug")

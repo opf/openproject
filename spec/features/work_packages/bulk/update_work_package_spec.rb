@@ -131,7 +131,12 @@ RSpec.describe "Bulk update work packages through Rails view", :js do
     end
 
     context "when making an error in the form" do
-      let(:work_package2_status) { create(:status) } # without creating a workflow
+      # A status outside the workflow could still move to the default status2.
+      let(:work_package2_status) do
+        create(:status).tap do |dead_end|
+          create(:workflow, type_id: type.id, old_status: status, new_status: dead_end, role: mover_role)
+        end
+      end
 
       it "does not update the work packages" do
         select status2.name, from: "work_package_status_id"

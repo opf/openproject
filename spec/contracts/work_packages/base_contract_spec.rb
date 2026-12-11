@@ -1727,6 +1727,8 @@ RSpec.describe WorkPackages::BaseContract do
     end
 
     shared_examples_for "new_statuses_allowed_to" do
+      before { allow(variant).to receive(:uses_status?).with(current_status).and_return(true) }
+
       let(:base_scope) do
         from_workflows = variant.workflows
                         .from_status(current_status.id, [role.id], author:, assignee:)
@@ -1824,6 +1826,7 @@ RSpec.describe WorkPackages::BaseContract do
     end
 
     context "when the variant is linked to a source" do
+      let!(:default_status) { create(:default_status) }
       let(:role) { create(:project_role) }
       let(:source) { create(:type) }
       let(:type) { create(:type) }
