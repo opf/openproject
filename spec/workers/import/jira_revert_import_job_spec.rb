@@ -195,6 +195,63 @@ RSpec.describe Import::JiraRevertImportJob do
       end
     end
 
+    context "when the type's workflow starts in the imported status, as the import sets it up" do
+      let!(:status) { create(:status) }
+      let!(:type) { create(:type, default_status_id: status.id) }
+
+      it "deletes the type, its workflow and the status" do
+        workflow = type.default_variant.workflow
+
+        job.send(:delete_types_statuses_and_issue_priorities)
+
+        expect(Type).not_to exist(type.id)
+        expect(Workflow).not_to exist(workflow.id)
+        expect(Status).not_to exist(status.id)
+      end
+
+      context "when the type was moved to a workflow older than the import" do
+        let(:older_workflow) { create(:named_workflow, default_status: status) }
+
+        before do
+          older_workflow.update_column(:created_at, jira_import.created_at - 1.day)
+          type.default_variant.update!(workflow: older_workflow)
+        end
+
+        it "keeps that workflow and the status it starts in" do
+          job.send(:delete_types_statuses_and_issue_priorities)
+
+          expect(Type).not_to exist(type.id)
+          expect(Workflow).to exist(older_workflow.id)
+          expect(Status).to exist(status.id)
+        end
+      end
+
+      context "when another type uses the workflow too" do
+        let!(:other_type) { create(:type) }
+
+        before { other_type.default_variant.update!(workflow: type.default_variant.workflow) }
+
+        it "keeps the workflow and the status it starts in" do
+          job.send(:delete_types_statuses_and_issue_priorities)
+
+          expect(Type).not_to exist(type.id)
+          expect(other_type.default_variant.reload.workflow.default_status).to eq(status)
+        end
+      end
+    end
+
+    context "when a workflow outside the import starts in the imported status" do
+      before { create(:named_workflow, default_status: status) }
+
+      it "keeps the status and deletes the rest" do
+        job.send(:delete_types_statuses_and_issue_priorities)
+
+        expect(Status).to exist(status.id)
+        expect(Type).not_to exist(type.id)
+        expect(IssuePriority).not_to exist(priority.id)
+      end
+    end
+
     context "when a type existed before the import" do
       let!(:pre_existing_type) { create(:type) }
 

@@ -67,10 +67,17 @@ module Import
     end
 
     def create_type(name)
-      service_call = WorkPackageTypes::CreateService.new(user: User.system).call(name:)
+      service_call = WorkPackageTypes::CreateService.new(user: User.system).call(name:, default_status_id:)
       raise service_call.message unless service_call.success?
 
       service_call.result
+    end
+
+    def default_status_id
+      @default_status_id ||= begin
+        imported = @jira_import.op_legs(Status)
+        (imported.to_do.first || imported.first)&.id
+      end
     end
 
     def ensure_project_variants_allowed(type)

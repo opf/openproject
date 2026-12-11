@@ -2131,10 +2131,10 @@ en:
               title: "Create users, groups and memberships"
             "5":
               rest_line_text: ""
-              title: "Create roles, custom fields, types, statuses and priorities"
+              title: "Create roles, custom fields, statuses and priorities"
             "6":
               rest_line_text: "Creating %{projects_number} more projects"
-              title: "Create projects"
+              title: "Create types and projects"
             "7":
               rest_line_text: "Creating categories, versions, sprints and type variants for %{projects_number} more projects"
               title: "Create categories, project versions, sprints and type variants"

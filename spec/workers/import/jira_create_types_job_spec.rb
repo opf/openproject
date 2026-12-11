@@ -34,7 +34,32 @@ RSpec.describe Import::JiraCreateTypesJob do
 
   let(:references) { Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "Type") }
 
+  def import_status(name, category)
+    jira_leg = create(:jira_status, jira_import:, origin_id: name.hash.abs.to_s, payload: { "name" => name })
+    jira_import.find_or_create_op_leg_by_name(Status, name, jira_leg:) { create(:status, name:, category:) }
+  end
+
+  def created_default_status = Type.find_by!(name: "Bug").default_variant.workflow.default_status
+
   describe "#perform" do
+    before { import_status("Doing", :in_progress) }
+
+    it "gives the type's workflow the first imported status of Jira's To Do category" do
+      import_status("Backlog", :to_do)
+
+      described_class.perform_now(jira_import.id)
+
+      expect(created_default_status).to have_attributes(name: "Backlog")
+    end
+
+    it "falls back to the first imported status without one of Jira's To Do category" do
+      import_status("Done", :closed)
+
+      described_class.perform_now(jira_import.id)
+
+      expect(created_default_status).to have_attributes(name: "Doing")
+    end
+
     it "creates a type per jira issue type the issues use and references it with its jira issue type" do
       expect { described_class.perform_now(jira_import.id) }.to change(Type, :count).by(1)
 

@@ -228,25 +228,35 @@ module Import
                           "jira_object_id_or_name:#{ref.op_entity_id}", &)
     end
 
-    # rubocop:disable-next Metrics/AbcSize
+    # Types go first, since their workflows start in imported statuses.
     def delete_types_statuses_and_issue_priorities
-      Import::JiraOpenProjectReference
-        .where(jira_import_id: @jira_import.id, uses_existing: false)
-        .where(op_entity_class: ["Type", "IssuePriority", "Status"])
-        .find_each do |ref|
-          with_log_context(jira_object_type: REF_OBJECT_TYPES.fetch(ref.op_entity_class),
+      %w[Type IssuePriority Status].each do |op_entity_class|
+        created_references(op_entity_class).find_each do |ref|
+          with_log_context(jira_object_type: REF_OBJECT_TYPES.fetch(op_entity_class),
                            jira_object_id_or_name: ref.op_entity_id) do
             op_leg = ref.op_leg
+            next if still_used?(op_leg, op_entity_class)
 
-            # delete_projects runs first, so any work package left is from outside this import
-            next if WorkPackage.exists?(WORK_PACKAGE_ASSOCIATIONS.fetch(ref.op_entity_class) => op_leg)
-
-            Rails.logger.debug { "Deleting #{ref.op_entity_class}" }
-            op_leg.destroy!
+            Rails.logger.debug { "Deleting #{op_entity_class}" }
+            destroy_with_own_workflows(op_leg)
           rescue Import::JiraOpenProjectReference::LegNotFoundError
-            Rails.logger.warn "OpenProject #{ref.op_entity_class} no longer exists, skipping its deletion"
+            Rails.logger.warn "OpenProject #{op_entity_class} no longer exists, skipping its deletion"
           end
         end
+      end
+    end
+
+    # delete_projects runs first, so any work package left is from outside this import
+    def still_used?(op_leg, op_entity_class)
+      WorkPackage.exists?(WORK_PACKAGE_ASSOCIATIONS.fetch(op_entity_class) => op_leg) ||
+        (op_leg.is_a?(Status) && op_leg.defaulting_workflows.exists?)
+    end
+
+    # The import creates every type with a workflow of its own, which no reference records.
+    def destroy_with_own_workflows(op_leg)
+      workflow_ids = op_leg.is_a?(Type) ? op_leg.variants.pluck(:workflow_id) : []
+      op_leg.destroy!
+      Workflow.where(id: workflow_ids, created_at: @jira_import.created_at..).where.missing(:type_variants).destroy_all
     end
 
     def delete_users
