@@ -62,7 +62,7 @@ module OAuth
       def validate_internal_scopes
         return if user.is_a?(SystemUser) || !model.will_save_change_to_scopes?
 
-        if model.scopes.to_a.intersect?(OpenProject::Authentication.internal_oauth_scopes)
+        if model.scopes.to_a.intersect?(OpenProject::Authentication::OAuthScopes.internal)
           errors.add :scopes, :inclusion
         end
       end

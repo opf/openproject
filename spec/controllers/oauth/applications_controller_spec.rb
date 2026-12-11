@@ -73,7 +73,7 @@ RSpec.describe OAuth::ApplicationsController do
       render_views
 
       before do
-        allow(OpenProject::Authentication).to receive(:internal_oauth_scopes).and_return(["mcp"])
+        allow(OpenProject::Authentication::OAuthScopes).to receive(:internal).and_return(["mcp"])
       end
 
       it "does not offer the internal scope" do

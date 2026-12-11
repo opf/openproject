@@ -67,7 +67,7 @@ module OpenProject
           private
 
           def accepted_scopes
-            [scope.to_s, *OpenProject::Authentication.restricted_oauth_scopes(scope)]
+            [scope.to_s, *OAuthScopes.restricted_for(scope)]
           end
 
           def access_token_invalid?(access_token)

@@ -58,7 +58,7 @@ RSpec.describe "OAuth 2.0 Authorization Server Metadata", content_type: :json do
   end
 
   it "does not advertise internal scopes" do
-    allow(OpenProject::Authentication).to receive(:internal_oauth_scopes).and_return(["internal"])
+    allow(OpenProject::Authentication::OAuthScopes).to receive(:internal).and_return(["internal"])
 
     get "/.well-known/oauth-authorization-server"
 

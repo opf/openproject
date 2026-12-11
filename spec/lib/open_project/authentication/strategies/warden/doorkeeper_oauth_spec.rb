@@ -42,9 +42,9 @@ RSpec.describe OpenProject::Authentication::Strategies::Warden::DoorkeeperOAuth 
   end
 
   before do
-    allow(OpenProject::Authentication).to receive(:restricted_oauth_scopes).and_call_original
-    allow(OpenProject::Authentication)
-      .to receive(:restricted_oauth_scopes)
+    allow(OpenProject::Authentication::OAuthScopes).to receive(:restricted_for).and_call_original
+    allow(OpenProject::Authentication::OAuthScopes)
+      .to receive(:restricted_for)
       .with(:api_v3)
       .and_return(["restricted_scope"])
   end

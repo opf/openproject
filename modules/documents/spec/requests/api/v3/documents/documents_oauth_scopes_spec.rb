@@ -191,9 +191,9 @@ RSpec.describe "API v3 access with the documents OAuth scopes" do
     end
 
     before do
-      allow(OpenProject::Authentication).to receive(:restricted_oauth_scopes).and_call_original
-      allow(OpenProject::Authentication)
-        .to receive(:restricted_oauth_scopes)
+      allow(OpenProject::Authentication::OAuthScopes).to receive(:restricted_for).and_call_original
+      allow(OpenProject::Authentication::OAuthScopes)
+        .to receive(:restricted_for)
         .with(:api_v3)
         .and_return([read_scope, write_scope, "other_scope"])
     end

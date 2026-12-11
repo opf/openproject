@@ -97,7 +97,7 @@ RSpec.describe OAuth::Applications::BaseContract, type: :model do # rubocop:disa
     let(:application) { build(:oauth_application, scopes: "api_v3 mcp") }
 
     before do
-      allow(OpenProject::Authentication).to receive(:internal_oauth_scopes).and_return(["mcp"])
+      allow(OpenProject::Authentication::OAuthScopes).to receive(:internal).and_return(["mcp"])
     end
 
     context "if an internal scope is assigned by an admin" do

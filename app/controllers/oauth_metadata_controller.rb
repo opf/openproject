@@ -61,7 +61,7 @@ class OAuthMetadataController < ApplicationController
   private
 
   def supported_scopes
-    Doorkeeper.configuration.scopes.to_a - OpenProject::Authentication.internal_oauth_scopes
+    Doorkeeper.configuration.scopes.to_a - OpenProject::Authentication::OAuthScopes.internal
   end
 
   def response_types(grant_types)

@@ -28,7 +28,8 @@
 #++
 
 require "open_project/authentication/manager"
-require "open_project/authentication/oauth_scope_format"
+require_relative "authentication/oauth_scope_format"
+require_relative "authentication/oauth_scopes"
 
 module OpenProject
   ##
@@ -100,33 +101,7 @@ module OpenProject
       # @param [String] oauth_scope The OAuth scope, formatted as `op:<kind>:<resource>:<action>`.
       # @param [Symbol] restricted_to The Warden scope (see `OpenProject::Authentication::Scope`).
       def register_restricted_oauth_scope(oauth_scope, restricted_to:)
-        oauth_scope = oauth_scope.to_s
-        OAuthScopeFormat.validate_scope_format!(oauth_scope)
-        unless Scope.values.include?(restricted_to) # rubocop:disable Performance/InefficientHashSearch
-          raise ArgumentError, "unknown Warden scope: #{restricted_to}"
-        end
-
-        Doorkeeper.configuration.scopes.add(oauth_scope)
-        internal_oauth_scope_registry << oauth_scope
-        restricted_oauth_scope_registry[restricted_to] << oauth_scope
-      end
-
-      def restricted_oauth_scopes(warden_scope)
-        restricted_oauth_scope_registry.fetch(warden_scope, []).to_a
-      end
-
-      def internal_oauth_scopes
-        internal_oauth_scope_registry.to_a
-      end
-
-      private
-
-      def restricted_oauth_scope_registry
-        @restricted_oauth_scope_registry ||= Hash.new { |hash, key| hash[key] = Set.new }
-      end
-
-      def internal_oauth_scope_registry
-        @internal_oauth_scope_registry ||= Set.new
+        OAuthScopes.register_restricted(oauth_scope, restricted_to:)
       end
     end
 
