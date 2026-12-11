@@ -515,6 +515,59 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
       end
     end
 
+    describe "grouped by a user custom field with sums" do
+      let!(:user_custom_field) { create(:user_wp_custom_field, name: "Reviewer", types: [type_task, type_bug]) }
+
+      let(:query_attributes) { { group_by: user_custom_field.column_name, display_sums: true } }
+
+      before do
+        create(:work_package_custom_value, custom_field: user_custom_field, customized: work_package_parent, value: user.id)
+      end
+
+      it "contains correct data" do
+        strings = pdf_strings_without_footers(1)
+        expect(strings).to eq [
+          query.name,
+          user.name,
+          *column_titles,
+          *work_package_columns(work_package_parent),
+          I18n.t("js.label_sum"), work_package_parent.story_points.to_s, "25%",
+          I18n.t(:label_none_parentheses),
+          *column_titles,
+          *work_package_columns(work_package_child),
+          I18n.t("js.label_sum"), work_package_child.story_points.to_s, "50%"
+        ].join(" ")
+      end
+    end
+
+    describe "grouped by a multi version custom field with sums" do
+      let!(:version) { create(:version, project:, name: "Release 1") }
+      let!(:multi_version_custom_field) do
+        create(:multi_version_wp_custom_field, name: "Releases", types: [type_task, type_bug])
+      end
+
+      let(:query_attributes) { { group_by: multi_version_custom_field.column_name, display_sums: true } }
+
+      before do
+        create(:work_package_custom_value, custom_field: multi_version_custom_field, customized: work_package_parent,
+                                           value: version.id)
+      end
+
+      it "contains correct data" do
+        strings = pdf_strings_without_footers(1)
+        expect(strings).to eq [
+          query.name,
+          "Release 1",
+          *column_titles,
+          *work_package_columns(work_package_parent),
+          I18n.t("js.label_sum"), work_package_parent.story_points.to_s, "25%",
+          *column_titles,
+          *work_package_columns(work_package_child),
+          I18n.t("js.label_sum"), work_package_child.story_points.to_s, "50%"
+        ].join(" ")
+      end
+    end
+
     describe "grouped by a multi value hierarchy custom field with sums", with_ee: %i[custom_field_hierarchies] do
       let!(:multi_hierarchy_custom_field) do
         create(:multi_hierarchy_wp_custom_field, name: "Locations", types: [type_task, type_bug])

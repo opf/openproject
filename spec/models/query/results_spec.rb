@@ -238,24 +238,6 @@ RSpec.describe Query::Results do
       end
     end
 
-    context "when grouping by user custom field" do
-      let!(:custom_field) do
-        create(:user_wp_custom_field, is_for_all: true, is_filter: true)
-      end
-
-      let(:group_by) { custom_field.column_name }
-
-      before do
-        login_as(user1)
-
-        wp_p1[0].type.default_variant.custom_field_ids |= [custom_field.id]
-      end
-
-      it "returns nil as user custom fields are not groupable" do
-        expect(query_results.work_package_count_by_group).to be_nil
-      end
-    end
-
     context "when grouping by bool custom field" do
       let!(:custom_field) do
         create(:boolean_wp_custom_field,

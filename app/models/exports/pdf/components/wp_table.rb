@@ -61,7 +61,11 @@ module Exports::PDF::Components::WpTable
   end
 
   def group_sums_key(group)
-    group.is_a?(Array) ? group.map(&:to_s).sort : group
+    case group
+    when Array then group.map(&:to_s).compact_blank.sort.presence
+    when "" then nil
+    else group
+    end
   end
 
   # -- start workaround
@@ -118,7 +122,10 @@ module Exports::PDF::Components::WpTable
   end
 
   def transform_single_custom_field_keys(custom_field, groups)
-    groups.transform_keys { |key| custom_field.cast_value(key) }
+    case custom_field.field_format
+    when *CustomField::RECORD_FIELD_FORMATS then groups.transform_keys { |key| key.is_a?(Array) ? key : key&.to_s }
+    else groups.transform_keys { |key| custom_field.cast_value(key) }
+    end
   end
 
   def transform_list_custom_field_keys(custom_field, groups)

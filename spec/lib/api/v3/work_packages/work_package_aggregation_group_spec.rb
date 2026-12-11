@@ -76,6 +76,32 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAggregationGroup do
     end
   end
 
+  context "with a user custom field group of a group principal" do
+    let(:group) { build_stubbed(:group, lastname: "Reviewers") }
+    let(:group_key) { group }
+
+    it "links to the group", :aggregate_failures do
+      expect(represented).to be_json_eql("Reviewers".to_json).at_path("value")
+      expect(represented).to be_json_eql([{ href: api_v3_paths.group(group.id) }].to_json).at_path("_links/valueLink")
+    end
+  end
+
+  context "with a multi version custom field group" do
+    let(:version_one) { build_stubbed(:version, name: "1.0") }
+    let(:version_two) { build_stubbed(:version, name: "2.0") }
+    let(:group_key) { [version_two, version_one] }
+
+    it "represents all versions", :aggregate_failures do
+      expect(represented).to be_json_eql("1.0, 2.0".to_json).at_path("value")
+      expect(represented).to be_json_eql(
+        [
+          { href: api_v3_paths.version(version_two.id), title: "2.0" },
+          { href: api_v3_paths.version(version_one.id), title: "1.0" }
+        ].to_json
+      ).at_path("_links/valueLink")
+    end
+  end
+
   context "with an unassigned group" do
     let(:group_key) { nil }
 
