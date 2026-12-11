@@ -92,6 +92,8 @@ module Import
       raise ActiveRecord::RecordNotFound, message
     end
 
+    def op_legs(klass) = klass.where(id: op_leg_ids(klass))
+
     def find_op_leg_by_name!(klass, name)
       named(klass, name).where(id: op_leg_ids(klass)).first!
     end
