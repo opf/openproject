@@ -766,7 +766,8 @@ module WorkPackages
       return current_status if closed_version_and_status?(status)
 
       statuses = new_statuses_by_workflow(status).or(current_status)
-      statuses = statuses.not_closed if model.blocked?
+      # Judge by the status the work package is coming from: the assigned one is already the new status.
+      statuses = statuses.not_closed if model.blocked?(status)
 
       statuses
     end
