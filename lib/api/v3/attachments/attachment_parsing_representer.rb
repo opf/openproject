@@ -58,6 +58,8 @@ module API
 
         property :file,
                  setter: ->(fragment:, represented:, doc:, **) {
+                   next unless Grape::Validations::Types::File.parsed?(fragment)
+
                    filename = represented.filename || doc.dig("metadata", "fileName")
                    self.file = OpenProject::Files.build_uploaded_file fragment[:tempfile],
                                                                       fragment[:type],
