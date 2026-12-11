@@ -26,9 +26,9 @@
 //++
 
 import {
-  ChangeDetectionStrategy, ChangeDetectorRef, Component, InputSignal, OnInit, ViewChild, inject, input,
-  booleanAttribute, model,
+  ChangeDetectorRef, Component, DestroyRef, InputSignal, ViewChild, effect, inject, input, model, untracked,
 } from '@angular/core';
+import { booleanAttributeOr, jsonAttribute } from 'core-app/shared/helpers/angular/attribute-inputs';
 import {
   WorkPackageEmbeddedGraphComponent,
   WorkPackageEmbeddedGraphDataset,
@@ -49,23 +49,21 @@ type GraphFilter = Record<string, { operator:string; values:unknown[] }>;
   selector: 'opce-wp-overview-graph',
   templateUrl: './wp-overview-graph.template.html',
   styleUrls: ['./wp-overview-graph.component.sass'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     WpGraphConfigurationService,
   ],
   standalone: false,
 })
-export class WorkPackageOverviewGraphComponent implements OnInit {
+export class WorkPackageOverviewGraphComponent {
   readonly I18n = inject(I18nService);
   readonly graphConfigurationService = inject(WpGraphConfigurationService);
   protected readonly cdr = inject(ChangeDetectorRef);
 
-  // Rendered as a custom element, so inputs may arrive as attribute strings.
-  readonly initialFilters = input<GraphFilter[]|null, string|GraphFilter[]|null>(null, {
-    transform: (value) => (typeof value === 'string' ? JSON.parse(value) as GraphFilter[] : value),
+  readonly initialFilters = input<GraphFilter[]|null, GraphFilter[]|string|null|undefined>(null, {
+    transform: jsonAttribute<GraphFilter[]|null>(null),
   });
 
-  readonly globalScope = input(false, { transform: booleanAttribute });
+  readonly globalScope = input(false, { transform: booleanAttributeOr(false) });
 
   @ViewChild('wpEmbeddedGraphMulti') private embeddedGraphMulti:WorkPackageEmbeddedGraphComponent;
 
@@ -83,6 +81,8 @@ export class WorkPackageOverviewGraphComponent implements OnInit {
 
   public error:string|null = null;
 
+  private latestRequest = 0;
+
   constructor() {
     const I18n = this.I18n;
 
@@ -92,15 +92,22 @@ export class WorkPackageOverviewGraphComponent implements OnInit {
       { label: I18n.t('js.work_packages.properties.priority'), key: 'priority' },
       { label: I18n.t('js.work_packages.properties.author'), key: 'author' },
       { label: I18n.t('js.work_packages.properties.assignee'), key: 'assignee' }];
-  }
 
-  ngOnInit() {
-    this.setQueryProps();
+    effect(() => {
+      this.initialFilters();
+      this.globalScope();
+      untracked(() => this.setQueryProps());
+    });
+
+    inject(DestroyRef).onDestroy(() => { this.latestRequest += 1; });
   }
 
   public setQueryProps() {
     this.datasets = [];
+    this.error = null;
+    this.latestRequest += 1;
 
+    const request = this.latestRequest;
     const params = this.graphParams;
 
     this.graphConfigurationService.configuration = new WpGraphConfiguration(params, {}, 'horizontalBar');
@@ -111,11 +118,19 @@ export class WorkPackageOverviewGraphComponent implements OnInit {
       .graphConfigurationService
       .reloadQueries()
       .then(() => {
+        if (request !== this.latestRequest) {
+          return;
+        }
+
         this.datasets = this.sortedDatasets(this.graphConfigurationService.datasets, params);
 
         this.cdr.detectChanges();
       })
       .catch(() => {
+        if (request !== this.latestRequest) {
+          return;
+        }
+
         this.error = this.I18n.t('js.chart.errors.could_not_load');
 
         this.cdr.detectChanges();
