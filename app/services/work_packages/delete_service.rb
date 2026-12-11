@@ -29,25 +29,23 @@
 
 class WorkPackages::DeleteService < BaseServices::Delete
   include ::WorkPackages::Shared::UpdateAncestors
-  include ::WorkPackages::Shared::DeletionPlanning
 
   private
 
-  def deletion_roots = [model]
-
-  def deletion_user = user
-
-  # Cascade deletions by default when no parameter is explicitly passed.
-  def include_descendants? = params.fetch(:delete_descendants, true)
-
-  def deletable?(descendant)
-    validate(descendant, user, options: contract_options).first
+  def deletion_plan
+    @deletion_plan ||= WorkPackages::DeletionPlan.new(
+      roots: [model],
+      user:,
+      # Cascade deletions by default when no parameter is explicitly passed.
+      include_descendants: params.fetch(:delete_descendants, true),
+      contract_class:
+    )
   end
 
   def persist(service_result)
     # Read before the work package is gone, or the hierarchy comes back empty.
-    detachable = unlinked_descendants
-    deletable = deleted_descendants
+    detachable = deletion_plan.unlinked_descendants
+    deletable = deletion_plan.deleted_descendants
 
     detachment_result = detach(detachable)
     return detachment_result if detachment_result.failure?

@@ -83,7 +83,8 @@ class WorkPackages::BulkController < ApplicationController
     respond_to do |format|
       format.html do
         render locals: { work_packages: @work_packages,
-                         associated: WorkPackage.associated_classes_to_address_before_destruction_of(@work_packages) }
+                         associated: WorkPackage.associated_classes_to_address_before_destruction_of(work_packages_to_delete),
+                         excluded_ids: work_packages_to_delete.map(&:id) }
       end
       format.json do
         render json: { error_message: "Clean up of associated objects required" }, status: 420
@@ -98,7 +99,7 @@ class WorkPackages::BulkController < ApplicationController
   private
 
   def perform_deletion # rubocop:disable Metrics/AbcSize
-    unless WorkPackage.cleanup_associated_before_destructing_if_required(@work_packages, current_user, params[:to_do])
+    unless WorkPackage.cleanup_associated_before_destructing_if_required(work_packages_to_delete, current_user, params[:to_do])
       return redirect_to(action: :reassign,
                          ids: @work_packages.map(&:id),
                          delete_descendants: delete_descendants?,
@@ -168,6 +169,12 @@ class WorkPackages::BulkController < ApplicationController
   # Absent means cascade, consistent with WorkPackages::DeleteService's default.
   def delete_descendants?
     ActiveModel::Type::Boolean.new.cast(params.fetch(:delete_descendants, true))
+  end
+
+  def work_packages_to_delete
+    @work_packages_to_delete ||= WorkPackages::DeletionPlan
+      .new(roots: @work_packages.to_a, user: current_user, include_descendants: delete_descendants?)
+      .work_packages
   end
 
   # A call also carries the descendants it deleted, next to work packages it only

@@ -29,23 +29,9 @@
 
 require "spec_helper"
 
-RSpec.describe WorkPackages::Shared::DeletionPlanning do
-  # A bare host, so the walk can be checked without a service or a dialog around it.
-  let(:host_class) do
-    Class.new do
-      include WorkPackages::Shared::DeletionPlanning
-
-      attr_reader :deletion_roots, :deletion_user
-
-      def initialize(roots, user)
-        @deletion_roots = Array(roots)
-        @deletion_user = user
-      end
-
-      def include_descendants? = true
-    end
-  end
-
+RSpec.describe WorkPackages::DeletionPlan do
+  let(:include_descendants) { true }
+  let(:contract_class) { WorkPackages::DeleteContract }
   let(:home_permissions) { %i[view_work_packages delete_work_packages] }
   let(:user) do
     create(:user,
@@ -59,7 +45,7 @@ RSpec.describe WorkPackages::Shared::DeletionPlanning do
   shared_let(:view_only_project) { create(:project) }
   shared_let(:invisible_project) { create(:project) }
 
-  subject(:plan) { host_class.new(roots, user) }
+  subject(:plan) { described_class.new(roots: Array(roots), user:, include_descendants:, contract_class:) }
 
   describe "a chain of deletable descendants" do
     let!(:root) { create(:work_package, project: home_project) }
@@ -151,48 +137,23 @@ RSpec.describe WorkPackages::Shared::DeletionPlanning do
     end
   end
 
-  describe "with an overridden deletability check" do
-    let(:host_class) do
-      Class.new do
-        include WorkPackages::Shared::DeletionPlanning
-
-        attr_reader :deletion_roots, :deletion_user
-
-        def initialize(roots, user)
-          @deletion_roots = Array(roots)
-          @deletion_user = user
-        end
-
-        def include_descendants? = true
-        def deletable?(_descendant) = false
-      end
+  describe "with a contract refusing the descendants" do
+    let(:contract_class) do
+      class_double(WorkPackages::DeleteContract, new: instance_double(WorkPackages::DeleteContract, validate: false))
     end
 
     let!(:root) { create(:work_package, project: home_project) }
     let!(:child) { create(:work_package, project: home_project, parent: root) }
     let(:roots) { root }
 
-    it "uses the override instead of the delete permission" do
+    it "uses the given contract instead of the delete permission" do
       expect(plan.deleted_descendants).to be_empty
       expect(plan.unlinked_descendants).to eq([child])
     end
   end
 
-  describe "when the includer opts out of deleting descendants" do
-    let(:host_class) do
-      Class.new do
-        include WorkPackages::Shared::DeletionPlanning
-
-        attr_reader :deletion_roots, :deletion_user
-
-        def initialize(roots, user)
-          @deletion_roots = Array(roots)
-          @deletion_user = user
-        end
-
-        def include_descendants? = false
-      end
-    end
+  describe "when descendants are not to be deleted" do
+    let(:include_descendants) { false }
 
     let!(:root) { create(:work_package, project: home_project) }
     let!(:child) { create(:work_package, project: home_project, parent: root) }
