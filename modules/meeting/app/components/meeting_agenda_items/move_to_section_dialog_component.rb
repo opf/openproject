@@ -33,6 +33,8 @@ module MeetingAgendaItems
     include OpTurbo::Streamable
     include OpPrimer::ComponentHelpers
 
+    DIALOG_ID = "move-to-section-dialog"
+
     def initialize(meeting:, agenda_item:, collapsed:)
       super
 
