@@ -29,7 +29,7 @@
 
 module Redmine::MenuManager::TopMenu::ModuleMenu
   def render_module_top_menu_node(item_groups = module_top_menu_item_groups)
-    unless item_groups.empty?
+    unless item_groups.empty? && module_top_menu_partial_entries.empty?
       render Primer::Alpha::Dialog.new(classes: "op-app-menu--item",
                                        title: I18n.t("label_global_modules"),
                                        visually_hide_title: true,
@@ -55,22 +55,16 @@ module Redmine::MenuManager::TopMenu::ModuleMenu
   def render_module_menu_body(item_groups)
     concat call_hook(:module_menu_dialog_content_before)
 
-    module_top_menu_partial_entries.each do |entry|
-      concat render(partial: entry.partial)
-    end
-
-    item_groups.each do |item_group|
-      concat render_dialog_item_group(item_group)
-    end
+    concat(render(Primer::BaseComponent.new(tag: :div, id: "op-app-header--modules-menu-list")) do
+      module_top_menu_partial_entries.each { concat render(partial: it.partial) }
+      item_groups.each { concat render_dialog_item_group(it) }
+    end)
 
     concat call_hook(:module_menu_dialog_content_after)
   end
 
   def render_dialog_item_group(item_group)
-    render Primer::Alpha::ActionList.new(
-      classes: "op-app-menu--items",
-      id: "op-app-header--modules-menu-list"
-    ) do |list|
+    render Primer::Alpha::ActionList.new(classes: "op-app-menu--items") do |list|
       list.with_heading(title: item_group[:title], align_items: :flex_start) if item_group[:title]
 
       my_items, remaining_items = item_group[:items].partition { |entry| entry.node.context == :my }
