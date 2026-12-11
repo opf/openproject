@@ -75,7 +75,7 @@ export class WorkPackageCopyController extends WorkPackageCreateComponent implem
         .apiV3Service
         .work_packages
         .id(this.copiedWorkPackageId)
-        .get()
+        .requireCompleteAndStream()
         .pipe(
           take(1),
         )

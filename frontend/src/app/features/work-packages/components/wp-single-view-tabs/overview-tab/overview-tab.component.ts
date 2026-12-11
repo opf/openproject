@@ -59,7 +59,7 @@ export class WorkPackageOverviewTabComponent extends UntilDestroyedMixin impleme
       .apiV3Service
       .work_packages
       .id(this.workPackageId)
-      .requireAndStream()
+      .requireCompleteAndStream()
       .pipe(
         this.untilDestroyed(),
       )
