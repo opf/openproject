@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: "CLA Assistant"
         if: (github.event.comment.body == 'recheck' || github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA') || github.event_name == 'pull_request_target'
-        uses: contributor-assistant/github-action@v2.6.1
+        uses: contributor-assistant/github-action@v2.6.1 # zizmor: ignore[archived-uses] The repository is archived. We keep this version until we select a replacement.
         env:
           # https://github.com/contributor-assistant/github-action?tab=readme-ov-file#environmental-variables
           # Built-in GitHub token to make the API calls for interacting with GitHub. Does not need to be specified the secrets store.
