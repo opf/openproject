@@ -64,7 +64,7 @@ get:
 
         + id: Filter by primary key
 
-        + project: Filter by the project the notification was created in
+        + project: Filter by the project the notification was created in. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
 
         + readIAN: Filter by read status
 

@@ -34,7 +34,7 @@ get:
         JSON specifying filter conditions.
         Accepts the same format as returned by the [queries](https://www.openproject.org/docs/api/endpoints/queries/) endpoint. Currently supported filters are:
 
-        + project_id: Filter news by project
+        + project_id: Filter news by project. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
       example: '[{ "project_id": { "operator": "=", "values": ["1", "2"] } }]'
       in: query
       name: filters

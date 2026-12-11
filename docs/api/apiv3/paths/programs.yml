@@ -25,7 +25,7 @@ get:
         + available_project_attributes: filters programs based on the activated project attributes.
         + created_at: based on the time the program was created
         + favorited: based on the favorited property of the program
-        + id: based on programs' id.
+        + id: based on programs' id. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
         + latest_activity_at: based on the time the last activity was registered on a program.
         + name_and_identifier: based on both the name and the identifier.
         + parent_id: filters programs by their parent.
