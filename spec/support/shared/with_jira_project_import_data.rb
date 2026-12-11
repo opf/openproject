@@ -93,7 +93,7 @@ RSpec.shared_context "with jira project import data" do
   end
 
   def create_parent_child_relations
-    Import::JiraCreateParentChildRelationsFromSubtasksJob.perform_now(jira_import.id, jira_project.id)
+    Import::JiraCreateParentChildRelationsJob.perform_now(jira_import.id, jira_project.id)
   end
 
   def create_time_entries

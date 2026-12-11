@@ -1837,7 +1837,7 @@ en:
             title: "Create custom fields"
           JiraCreateLabelsJob:
             title: "Create labels"
-          JiraCreateParentChildRelationsFromSubtasksJob:
+          JiraCreateParentChildRelationsJob:
             title: "Create parent-child relations for '%{jira_project_name}'"
           JiraCreatePrioritiesJob:
             title: "Create priorities"
@@ -1856,7 +1856,7 @@ en:
           JiraCreateProjectWorkPackagesJob:
             title: "Create work packages for '%{jira_project_name}'"
           JiraCreateRelationsJob:
-            title: "Create relations for '%{jira_project_name}'"
+            title: "Create other relations for '%{jira_project_name}'"
           JiraCreateSprintsJob:
             title: "Create sprints"
           JiraCreateStatusesJob:
@@ -1869,6 +1869,8 @@ en:
             title: "Download work package attachments for '%{jira_project_name}'"
           JiraFetchCustomFieldJob:
             title: "Fetch custom fields"
+          JiraFetchEpicChildrenJob:
+            title: "Fetch epic children"
           JiraFetchIssueTypesJob:
             title: "Fetch issue types"
           JiraFetchPrioritiesJob:
@@ -2091,8 +2093,8 @@ en:
               rest_line_text: ""
               title: "Fetch Jira configuration"
             "10":
-              rest_line_text: "Creating relations for %{projects_number} more projects"
-              title: "Create relations"
+              rest_line_text: "Creating other relations for %{projects_number} more projects"
+              title: "Create other relations"
             "11":
               rest_line_text: "Creating time entries for %{projects_number} more projects"
               title: "Create time entries"
@@ -2121,8 +2123,8 @@ en:
               rest_line_text: "Creating work packages for %{projects_number} more projects"
               title: "Create work packages"
             "9":
-              rest_line_text: "Creating parent-child relations from subtasks for %{projects_number} more projects"
-              title: "Create parent-child relations from subtasks"
+              rest_line_text: "Creating parent-child relations for %{projects_number} more projects"
+              title: "Create parent-child relations"
       test:
         basic_auth_password_invalid: "Invalid basic auth password. Please check your credentials in the configuration."
         basic_auth_username_invalid: "Invalid basic auth username. Please check your credentials in the configuration."
