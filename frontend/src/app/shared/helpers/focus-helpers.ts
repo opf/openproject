@@ -50,6 +50,11 @@ export function findAllFocusableElementsWithin(container:HTMLElement):NodeListOf
   return container.querySelectorAll(FOCUSABLE_ELEMENT_SELECTORS.toString());
 }
 
+/**
+ * Whether no element holds focus: the document reports none, the body, or an
+ * element that has since been removed.
+ */
 export function focusIsLost():boolean {
-  return document.activeElement === null || document.activeElement === document.body;
+  const active = document.activeElement;
+  return !active || active === document.body || !active.isConnected;
 }
