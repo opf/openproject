@@ -35,7 +35,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/crowdin.yml':
         - 'actions/checkout@v7.0.1'
-        - 'crowdin/github-action@v3.6.0'
+        - 'crowdin/github-action@v3.6.1'
         - 'ruby/setup-ruby@v1.347.0'
     '.github/workflows/danger.yml':
         - 'actions/checkout@v7.0.1'
@@ -155,9 +155,9 @@ dependencies:
         commit: 'sha1-ca4a40a7d1004f18d9960b404b97e5f30a505a08'
         owner_id: 83762583
         repo_id: 233005322
-    'crowdin/github-action@v3.6.0':
-        ref: 'v3.6.0'
-        commit: 'sha1-d651c77756acbe11a31d77a6fb79d8a239e1e05a'
+    'crowdin/github-action@v3.6.1':
+        ref: 'v3.6.1'
+        commit: 'sha1-c056ce8775da27bb0648edc1b2164349b2a25cc0'
         owner_id: 861398
         repo_id: 258521306
     'dawidd6/action-send-mail@v24':
