@@ -63,7 +63,12 @@ const jqueryInjectionPlugin:Plugin = {
       const modulePath = args.path === 'tablesorter'
         ? path.join(workingDir, 'node_modules', 'tablesorter', 'dist', 'js', 'jquery.tablesorter.combined.js')
         : path.join(workingDir, 'src', 'vendor', 'enjoyhint.js');
-      const contents = await fs.promises.readFile(modulePath, 'utf8');
+      // The vendored UMD builds reference the jQuery global at runtime (see the
+      // wrapped globals below). Rewriting their dead `require('jquery')` branch to
+      // the window global stops esbuild from statically bundling a second (CJS)
+      // copy of jQuery next to the ESM one.
+      const contents = (await fs.promises.readFile(modulePath, 'utf8'))
+        .replace(/require\(\s*(['"])jquery\1\s*\)/g, 'window.jQuery');
 
       // Wrap with jQuery import
       const wrappedCode = `
