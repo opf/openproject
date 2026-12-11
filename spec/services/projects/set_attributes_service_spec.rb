@@ -192,35 +192,100 @@ RSpec.describe Projects::SetAttributesService, type: :model do
         end
       end
 
-      describe "enabled_module_names default value", with_settings: { default_projects_modules: ["lorem", "ipsum"] } do
+      describe "enabled_module_names default value", with_settings: { default_projects_modules: ["news", "forums"] } do
         context "with a value for enabled_module_names provided" do
           let(:call_attributes) do
             {
-              enabled_module_names: %w(some other)
+              enabled_module_names: %w(activity costs)
             }
           end
 
           it "does not alter the enabled modules" do
             expect(subject.result.enabled_module_names)
-              .to match_array %w(some other)
+              .to match_array %w(activity costs)
           end
         end
 
         context "with no value for enabled_module_names provided" do
           it "sets a default enabled modules" do
             expect(subject.result.enabled_module_names)
-              .to match_array %w(lorem ipsum)
+              .to match_array %w(news forums)
           end
         end
 
         context "with the enabled modules being set before" do
           before do
-            project.enabled_module_names = %w(some other)
+            project.enabled_module_names = %w(activity costs)
           end
 
           it "does not alter the enabled modules" do
             expect(subject.result.enabled_module_names)
-              .to match_array %w(some other)
+              .to match_array %w(activity costs)
+          end
+        end
+      end
+
+      describe "enabled_module_names dependencies" do
+        context "with a provided module depending on others" do
+          let(:call_attributes) do
+            {
+              enabled_module_names: %w(backlogs)
+            }
+          end
+
+          it "appends the dependencies" do
+            expect(subject.result.enabled_module_names)
+              .to contain_exactly("backlogs", "board_view", "work_package_tracking")
+          end
+        end
+
+        context "with the dependencies already provided" do
+          let(:call_attributes) do
+            {
+              enabled_module_names: %w(backlogs board_view work_package_tracking)
+            }
+          end
+
+          it "does not duplicate them" do
+            expect(subject.result.enabled_module_names)
+              .to contain_exactly("backlogs", "board_view", "work_package_tracking")
+          end
+        end
+
+        context "with a provided module whose dependency is not available" do
+          let(:call_attributes) do
+            {
+              enabled_module_names: %w(backlogs activity)
+            }
+          end
+
+          before do
+            allow(OpenProject::AccessControl).to receive(:disabled_project_modules).and_return(%i[board_view])
+          end
+
+          it "drops the module that is not available" do
+            expect(subject.result.enabled_module_names)
+              .to contain_exactly("activity")
+          end
+        end
+
+        context "with default modules whose dependency is not available",
+                with_settings: { default_projects_modules: %w[backlogs activity] } do
+          before do
+            allow(OpenProject::AccessControl).to receive(:disabled_project_modules).and_return(%i[board_view])
+          end
+
+          it "drops the module that is not available" do
+            expect(subject.result.enabled_module_names)
+              .to contain_exactly("activity")
+          end
+        end
+
+        context "with the default modules depending on others",
+                with_settings: { default_projects_modules: ["backlogs"] } do
+          it "appends the dependencies" do
+            expect(subject.result.enabled_module_names)
+              .to contain_exactly("backlogs", "board_view", "work_package_tracking")
           end
         end
       end

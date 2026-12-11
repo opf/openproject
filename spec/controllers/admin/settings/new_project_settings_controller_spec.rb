@@ -40,45 +40,12 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
   describe "GET #show" do
     render_views
 
-    describe "default project modules" do
-      it "contains a check box for the activity module on the settings tab" do
-        get "show", params: { tab: "settings" }
+    it "renders the default project modules on the settings tab" do
+      get "show", params: { tab: "settings" }
 
-        expect(response).to be_successful
-        expect(response).to render_template "admin/settings/new_project_settings/show"
-        expect(response.body).to have_css "input[@name='settings[default_projects_modules][]'][@value='activity']"
-      end
-
-      context "without activated activity module" do
-        before do
-          Setting.default_projects_modules = %w[wiki]
-        end
-
-        it "contains an unchecked checkbox for activity" do
-          get "show", params: { tab: "settings" }
-
-          expect(response).to be_successful
-          expect(response).to render_template "admin/settings/new_project_settings/show"
-
-          expect(response.body)
-            .to have_no_css "input[@name='settings[default_projects_modules][]'][@value='activity'][@checked='checked']"
-        end
-      end
-
-      context "with activity in Setting.default_projects_modules" do
-        before do
-          Setting.default_projects_modules = %w[activity]
-        end
-
-        it "contains a checked checkbox for activity" do
-          get "show", params: { tab: "settings" }
-
-          expect(response).to be_successful
-          expect(response).to render_template "admin/settings/new_project_settings/show"
-          expect(response.body)
-            .to have_css "input[@name='settings[default_projects_modules][]'][@value='activity'][@checked='checked']"
-        end
-      end
+      expect(response).to be_successful
+      expect(response).to render_template "admin/settings/new_project_settings/show"
+      expect(response.body).to have_field "Activity", type: :checkbox
     end
 
     describe "default role for new projects" do
@@ -134,14 +101,14 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
               params: {
                 tab: "settings",
                 settings: {
-                  default_projects_modules: ["wiki"]
+                  default_projects_modules: ["news"]
                 }
               }
 
         expect(response).to be_redirect
         expect(response).to redirect_to action: "show", tab: "settings"
 
-        expect(Setting.default_projects_modules).to eq(["wiki"])
+        expect(Setting.default_projects_modules).to eq(["news"])
       end
 
       it "stores the activity in the default_projects_modules if checked" do
@@ -149,14 +116,85 @@ RSpec.describe Admin::Settings::NewProjectSettingsController do
               params: {
                 tab: "settings",
                 settings: {
-                  default_projects_modules: ["activity", "wiki"]
+                  default_projects_modules: ["activity", "news"]
                 }
               }
 
         expect(response).to be_redirect
         expect(response).to redirect_to action: "show", tab: "settings"
 
-        expect(Setting.default_projects_modules).to eq(["activity", "wiki"])
+        expect(Setting.default_projects_modules).to eq(["activity", "news"])
+      end
+
+      it "keeps a required module when the module requiring it is unchecked" do
+        Setting.default_projects_modules = %w[activity gantt work_package_tracking]
+
+        patch "update",
+              params: {
+                tab: "settings",
+                settings: {
+                  default_projects_modules: %w[activity work_package_tracking]
+                }
+              }
+
+        expect(Setting.default_projects_modules).to contain_exactly("activity", "work_package_tracking")
+      end
+
+      it "restores a required module that was unchecked" do
+        patch "update",
+              params: {
+                tab: "settings",
+                settings: {
+                  default_projects_modules: %w[gantt]
+                }
+              }
+
+        expect(Setting.default_projects_modules).to contain_exactly("gantt", "work_package_tracking")
+      end
+
+      it "adds the dependencies of the selected modules" do
+        patch "update",
+              params: {
+                tab: "settings",
+                settings: {
+                  default_projects_modules: ["backlogs"]
+                }
+              }
+
+        expect(response).to be_redirect
+
+        expect(Setting.default_projects_modules)
+          .to contain_exactly("backlogs", "board_view", "work_package_tracking")
+      end
+
+      context "when a module is not available" do
+        before do
+          allow(OpenProject::AccessControl).to receive(:disabled_project_modules).and_return(%i[board_view])
+        end
+
+        it "does not store a module whose dependency is not available" do
+          patch "update",
+                params: {
+                  tab: "settings",
+                  settings: {
+                    default_projects_modules: %w[backlogs activity]
+                  }
+                }
+
+          expect(Setting.default_projects_modules).to eq(%w[activity])
+        end
+
+        it "does not store the module itself" do
+          patch "update",
+                params: {
+                  tab: "settings",
+                  settings: {
+                    default_projects_modules: %w[board_view activity]
+                  }
+                }
+
+          expect(Setting.default_projects_modules).to eq(%w[activity])
+        end
       end
     end
 

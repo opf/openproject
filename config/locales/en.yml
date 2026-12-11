@@ -890,7 +890,6 @@ en:
               archive_permission_missing_on_subprojects: "You do not have the permissions required to archive all sub-projects. Please contact an administrator."
               project_initiation_request_disabled: "Project initiation request is disabled. It must be enabled to create the artefact work package."
             enabled_modules:
-              dependency_missing: "The module '%{dependency}' needs to be enabled as well since the module '%{module}' depends on it."
               format: "%{message}"
             identifier:
               must_start_with_letter: "must start with a letter"
@@ -6455,6 +6454,20 @@ en:
         section_header: "Phases"
         step:
           use_in_project: "Use %{step} in this project"
+      modules:
+        dependencies_enabled:
+          one: "%{dependencies} was enabled as well because %{module} requires it."
+          other: "%{dependencies} were enabled as well because %{module} requires them."
+        row_component:
+          required_by:
+            one: "The module is active. It cannot be disabled because %{modules} requires it."
+            other: "The module is active. It cannot be disabled because %{modules} require it."
+          unavailable_dependencies:
+            one: "It requires %{modules}, which is not available. It can be disabled but not enabled again."
+            other: "It requires %{modules}, which are not available. It can be disabled but not enabled again."
+        show:
+          description: "Enabling a module allows using its functionality in this project."
+          heading: "Active modules"
       private_confirmation:
         checkbox: "I understand that this will make the previously public content private."
         description: >
@@ -7324,7 +7337,12 @@ en:
       start_gate: "Start gate"
       start_gate_caption: "Add a gate with the start date of the phase"
     projects:
-      missing_dependencies: "Project module %{module} was checked which depends on %{dependencies}. You need to check these dependencies as well."
+      module_required_by:
+        one: "The module is active. It cannot be disabled because %{modules} requires it."
+        other: "The module is active. It cannot be disabled because %{modules} require it."
+      module_required_by_unchecked:
+        one: "%{modules} requires this module. It will be enabled when saving."
+        other: "%{modules} require this module. It will be enabled when saving."
       section_new_projects: "Settings for new projects"
       section_project_overview: "Settings for project lists"
     session: "Session"

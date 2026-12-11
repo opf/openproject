@@ -198,6 +198,26 @@ RSpec.describe Settings::Definition, :settings_reset do
         expect(all[:user_default_timezone].value).to eq "Europe/Berlin"
       end
 
+      context "when a module the configured default modules depend on is disabled by configuration" do
+        include_context "with blank access control state"
+
+        before do
+          OpenProject::AccessControl.map do |map|
+            map.project_module(:dependency_module) do |mod|
+              mod.permission :dependency_permission, { dont: :care }, permissible_on: :project
+            end
+            map.project_module :dependent_module, dependencies: :dependency_module
+          end
+          OpenProject::AccessControl.disable_modules_permissions(:dependency_module)
+        end
+
+        it "accepts the dependent module",
+           with_env: { "OPENPROJECT_DEFAULT__PROJECTS__MODULES" => "dependent_module" } do
+          reset(:default_projects_modules)
+          expect(all[:default_projects_modules].value).to eq ["dependent_module"]
+        end
+      end
+
       it "overriding timezone configuration from ENV with a bogus value",
          with_env: { "OPENPROJECT_USER__DEFAULT__TIMEZONE" => "foobar" } do
         expect { reset(:user_default_timezone) }.to raise_error(ArgumentError)

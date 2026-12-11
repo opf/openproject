@@ -34,10 +34,9 @@ RSpec.describe Projects::EnabledModulesContract do
   include_context "ModelContract shared context"
 
   let(:project) { build_stubbed(:project, enabled_module_names: enabled_modules) }
-  let(:enabled_modules) { %i[a_module b_module] }
+  let(:enabled_modules) { %w[work_package_tracking activity] }
   let(:permissions) { %i[select_project_modules] }
   let(:contract) { described_class.new(project, current_user) }
-  let(:ac_modules) { [{ name: :a_module, dependencies: %i[b_module] }] }
 
   let(:current_user) { build_stubbed(:user) }
 
@@ -45,19 +44,42 @@ RSpec.describe Projects::EnabledModulesContract do
     mock_permissions_for(current_user) do |mock|
       mock.allow_in_project *permissions, project:
     end
-
-    allow(OpenProject::AccessControl).to receive(:modules).and_return(ac_modules)
-    allow(I18n).to receive(:t).with("project_module_a_module").and_return("A Module")
-    allow(I18n).to receive(:t).with("project_module_b_module").and_return("B Module")
   end
 
   describe "#valid?" do
     it_behaves_like "contract is valid"
 
-    context "when the dependencies are not met" do
-      let(:enabled_modules) { %i[a_module] }
+    context "when an unregistered module is added" do
+      let(:project) { create(:project, enabled_module_names: %w[work_package_tracking]) }
 
-      it_behaves_like "contract is invalid", enabled_modules: :dependency_missing
+      before { project.enabled_module_names = %w[work_package_tracking no_such_module] }
+
+      it_behaves_like "contract is invalid", enabled_modules: :inclusion
+    end
+
+    context "when a registered module that is not available is added" do
+      let(:project) { create(:project, enabled_module_names: %w[work_package_tracking]) }
+
+      before do
+        allow(OpenProject::AccessControl).to receive(:disabled_project_modules).and_return(%i[activity])
+
+        project.enabled_module_names = %w[work_package_tracking activity]
+      end
+
+      it_behaves_like "contract is invalid", enabled_modules: :inclusion
+    end
+
+    context "when the project already holds an unregistered module" do
+      let(:project) { create(:project, enabled_module_names: %w[work_package_tracking]) }
+
+      before do
+        EnabledModule.create!(project:, name: "module_removed_long_ago")
+        project.reload
+
+        project.enabled_module_names = project.enabled_module_names + %w[activity]
+      end
+
+      it_behaves_like "contract is valid"
     end
 
     context "when the user lacks the select_project_modules permission" do

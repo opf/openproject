@@ -414,7 +414,11 @@ module Settings
       },
       default_projects_modules: {
         default: -> { OpenProject::AccessControl.default_project_modules.map(&:to_s) },
-        allowed: -> { OpenProject::AccessControl.available_project_modules.map(&:to_s) }
+        # Not limited to available modules: a module made unavailable by configuration or a missing
+        # dependency must not prevent startup. Unavailable modules are skipped when creating projects.
+        allowed: -> {
+          (OpenProject::AccessControl.project_modules - OpenProject::AccessControl.disabled_project_modules).map(&:to_s)
+        }
       },
       default_projects_public: {
         default: false
