@@ -47,11 +47,11 @@ module LlmConnections
       end
 
       def wrapper_data_attrs
-        data = { test_selector: "llm-semantic-index--box" }
+        data = { test_selector: "llm-semantic-index--box", controller: "llm--semantic-index-box" }
         return { data: } unless semantic_indexes.any?(&:indexing?)
 
         data.merge!(
-          controller: "poll-for-changes",
+          controller: "llm--semantic-index-box poll-for-changes",
           poll_for_changes_url_value: status_semantic_indexes_path,
           poll_for_changes_interval_value: POLL_INTERVAL_MS,
           poll_for_changes_continuous_value: true

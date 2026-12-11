@@ -173,8 +173,11 @@ module LlmConnections
         render(Primer::Beta::Text.new(tag: :div, color: :danger, font_size: :small, mt: 1)) { text }
       end
 
+      def menu_id = "llm-semantic-index-menu-#{semantic_index.id}"
+
       def action_menu
         render(Primer::Alpha::ActionMenu.new(anchor_align: :end,
+                                             menu_id:,
                                              test_selector: "llm-semantic-index--menu-#{semantic_index.id}")) do |menu|
           menu.with_show_button(icon: "kebab-horizontal", "aria-label": I18n.t(:label_more), scheme: :invisible, size: :small)
 
@@ -186,31 +189,23 @@ module LlmConnections
       end
 
       def toggle_automatic_indexing_item(menu)
-        if semantic_index.automatic_updates?
-          menu.with_item(
-            label: I18n.t("admin.semantic_indexes.menu.disable_automatic_indexing"),
-            tag: :a,
-            href: toggle_automatic_indexing_semantic_index_path(semantic_index),
-            content_arguments: { data: { turbo_method: :post,
-                                         test_selector: "llm-semantic-index--disable-automatic-indexing-#{semantic_index.id}" } }
-          ) do |item|
-            item.with_leading_visual_icon(icon: :"circle-slash")
-          end
-        else
-          menu.with_item(
-            label: I18n.t("admin.semantic_indexes.menu.enable_automatic_indexing"),
-            tag: :a,
-            href: toggle_automatic_indexing_semantic_index_path(semantic_index),
-            content_arguments: { data: { turbo_method: :post,
-                                         test_selector: "llm-semantic-index--enable-automatic-indexing-#{semantic_index.id}" } }
-          ) do |item|
-            item.with_leading_visual_icon(icon: :"check-circle")
-          end
+        action, icon = semantic_index.automatic_updates? ? ["disable", :"circle-slash"] : ["enable", :"check-circle"]
+
+        menu.with_item(
+          id: "#{menu_id}-toggle-automatic-indexing",
+          label: I18n.t("admin.semantic_indexes.menu.#{action}_automatic_indexing"),
+          tag: :a,
+          href: toggle_automatic_indexing_semantic_index_path(semantic_index),
+          content_arguments: { data: { turbo_method: :post,
+                                       test_selector: "llm-semantic-index--#{action}-automatic-indexing-#{semantic_index.id}" } }
+        ) do |item|
+          item.with_leading_visual_icon(icon:)
         end
       end
 
       def edit_item(menu)
         menu.with_item(
+          id: "#{menu_id}-edit",
           label: I18n.t(:button_edit),
           tag: :a,
           href: edit_dialog_semantic_index_path(semantic_index),
@@ -226,6 +221,7 @@ module LlmConnections
         return locked_delete_item(menu) if delete_locked?
 
         menu.with_item(
+          id: "#{menu_id}-delete",
           label: I18n.t("admin.semantic_indexes.menu.delete"),
           tag: :a,
           href: deletion_dialog_semantic_index_path(semantic_index),
@@ -238,6 +234,7 @@ module LlmConnections
 
       def locked_delete_item(menu)
         menu.with_item(
+          id: "#{menu_id}-delete",
           label: I18n.t("admin.semantic_indexes.menu.delete"),
           tag: :a,
           href: deletion_dialog_semantic_index_path(semantic_index),
