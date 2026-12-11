@@ -35,7 +35,7 @@ See COPYRIGHT and LICENSE files for more details.
 </p>
 
 <% if Token::Backup.count > 0 %>
-  <span><%= I18n.t("backup.label_token_users") %></span>:
+  <%= render(Primer::OpenProject::Heading.new(tag: :h3, font_size: 5, mb: 2)) { I18n.t("backup.label_token_users") } %>
 
   <%=
     render(Primer::Alpha::ActionList.new(classes: "admin--backup-token-users-list")) do |list|
