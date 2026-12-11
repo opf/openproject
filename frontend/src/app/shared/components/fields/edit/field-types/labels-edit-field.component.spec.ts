@@ -347,5 +347,19 @@ describe('LabelsEditFieldComponent', () => {
       expect(screen.queryByText('Rejected')).toBeNull();
       expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
     });
+
+    it('keeps the stored labels when a valid label is picked', async () => {
+      const stored = [{ id: '5', name: 5 }];
+      await configure(stored);
+
+      await openWithBug();
+      screen.getByRole('option', { name: /Bug/ }).click();
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(resource.labels).toBe(stored);
+      expect(fixture.componentInstance.selection.state().kind).toBe('invalid');
+      expect(autocompleter().model).toEqual([]);
+    });
   });
 });

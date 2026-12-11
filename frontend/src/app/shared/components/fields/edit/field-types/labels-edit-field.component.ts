@@ -87,6 +87,8 @@ export class LabelsEditFieldComponent extends AutocompleterEditFieldComponent {
 
   private loadedValue:unknown = unloaded;
 
+  private loadRejected = false;
+
   public text = {
     save: this.I18n.t('js.inplace.button_save', { attribute: this.schema.name }),
     cancel: this.I18n.t('js.inplace.button_cancel', { attribute: this.schema.name }),
@@ -103,10 +105,16 @@ export class LabelsEditFieldComponent extends AutocompleterEditFieldComponent {
     if (this.value !== this.loadedValue) {
       this.loadedValue = this.value;
       this.selection.bridge.load(this.value);
+      this.loadRejected = this.selection.state().kind === 'invalid';
     }
   }
 
   onChange(raw:unknown, control?:SelectionControl):void {
+    if (this.loadRejected) {
+      control?.restoreSelection(this.selection.model());
+      return;
+    }
+
     const result = this.selection.bridge.accept(raw, control);
     if (result.ok) {
       this.onSelectionChange(result.value);
