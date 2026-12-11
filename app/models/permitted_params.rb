@@ -630,7 +630,6 @@ class PermittedParams
           default_done_ratio
           excluded_from_totals
           category
-          is_default
           is_readonly
           move_to
         ),

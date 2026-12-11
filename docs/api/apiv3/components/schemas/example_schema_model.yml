@@ -35,7 +35,7 @@ examples:
             id: 1
             name: New
             position: 1
-            isDefault: true
+            isDefault: false
             isClosed: false
             defaultDoneRatio: 0
             createdAt: '2014-05-21T08:51:20.991Z'

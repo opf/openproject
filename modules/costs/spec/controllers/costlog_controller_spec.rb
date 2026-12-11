@@ -51,7 +51,7 @@ RSpec.describe CostlogController do
                        user:,
                        comments: "")
   end
-  let(:work_package_status) { create(:work_package_status, is_default: true) }
+  let(:work_package_status) { create(:work_package_status) }
 
   def grant_current_user_permissions(user, permissions)
     member = build(:member, project:,

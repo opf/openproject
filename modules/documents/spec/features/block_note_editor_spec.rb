@@ -453,7 +453,7 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
       let!(:release_note) do
         create(:string_wp_custom_field, name: "Release note", is_required: true, types: [type])
       end
-      let!(:default_status) { create(:status, is_default: true) }
+      let!(:default_status) { create(:status) }
       let!(:default_priority) { create(:priority, is_default: true) }
       let!(:other_project) { create(:project, name: "Another project", types: [type]) }
 
@@ -489,7 +489,7 @@ RSpec.describe "BlockNote editor rendering", :js, :selenium, with_settings: { re
       let(:type) { create(:type_task) }
       let(:project) { create(:project, name: "Documented project", types: [type]) }
       let(:document) { create(:document, :collaborative, project:, description: "") }
-      let!(:default_status) { create(:status, is_default: true) }
+      let!(:default_status) { create(:status) }
       let!(:default_priority) { create(:priority, is_default: true) }
 
       it "names the work package after the selected text and links it in its place" do

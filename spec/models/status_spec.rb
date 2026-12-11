@@ -32,30 +32,7 @@ require "spec_helper"
 RSpec.describe Status do
   let(:stubbed_status) { build_stubbed(:status) }
 
-  describe "default status" do
-    context "when default exists" do
-      let!(:status) { create(:default_status) }
-
-      it "returns that one" do
-        expect(described_class.default).to eq(status)
-      end
-
-      it "can not be set read only (Regression #33750)", with_ee: %i[readonly_work_packages] do
-        status.is_readonly = true
-        expect(status.save).to be false
-        expect(status.errors[:is_readonly]).to include(I18n.t("activerecord.errors.models.status.readonly_default_exlusive"))
-      end
-
-      it "is removed from the existing default status upon creation of a new one" do
-        new_default = create(:status)
-        new_default.is_default = true
-        new_default.save
-
-        expect(status.reload)
-          .not_to be_is_default
-      end
-    end
-
+  describe "read only" do
     context "when it is the default status of a workflow", with_ee: %i[readonly_work_packages] do
       subject(:save) { status.save }
 
@@ -70,13 +47,6 @@ RSpec.describe Status do
         expect(save).to be false
         expect(status.errors[:is_readonly]).to include("cannot be set while the status is the default of a workflow.")
       end
-    end
-
-    it "is not true by default" do
-      status = described_class.new name: "Status"
-
-      expect(status)
-        .not_to be_is_default
     end
   end
 
@@ -175,10 +145,12 @@ RSpec.describe Status do
     end
 
     it "cleans up the workflows" do
-      workflow = create(:workflow, workflow: create(:named_workflow, default_status: create(:status)))
+      # A workflow's default status cannot be destroyed, so this one starts elsewhere.
+      workflow = create(:named_workflow, default_status: create(:status))
+      transition = create(:status_transition, workflow:)
 
-      expect { workflow.old_status.destroy }
-        .to change { Workflows::StatusTransition.exists?(id: workflow.id) }
+      expect { transition.old_status.destroy }
+        .to change { Workflows::StatusTransition.exists?(id: transition.id) }
               .from(true)
               .to(false)
     end

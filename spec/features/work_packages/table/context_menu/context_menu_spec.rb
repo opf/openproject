@@ -33,8 +33,10 @@ require_relative "context_menu_shared_examples"
 RSpec.describe "Work package table context menu",
                :js do
   shared_let(:user) { create(:admin) }
-  shared_let(:project) { create(:project, enabled_module_names: %i[work_package_tracking gantt costs]) }
-  shared_let(:work_package) { create(:work_package, project:) }
+  shared_let(:default_status) { create(:status) }
+  shared_let(:type) { create(:type, default_status:) }
+  shared_let(:project) { create(:project, types: [type], enabled_module_names: %i[work_package_tracking gantt costs]) }
+  shared_let(:work_package) { create(:work_package, project:, type:, status: default_status) }
 
   shared_let(:wp_table) { Pages::WorkPackagesTable.new(project) }
   shared_let(:menu) { Components::WorkPackages::ContextMenu.new }

@@ -30,7 +30,7 @@
 require "spec_helper"
 
 RSpec.describe WorkPackage, "required custom fields" do
-  shared_let(:status) { create(:status, is_default: true) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:priority, is_default: true) }
   shared_let(:author) { create(:user) }
 

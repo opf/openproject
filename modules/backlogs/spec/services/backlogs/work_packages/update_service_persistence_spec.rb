@@ -31,7 +31,7 @@ require "spec_helper"
 
 RSpec.describe Backlogs::WorkPackages::UpdateService, "persistence", type: :model do
   shared_let(:admin) { create(:admin) }
-  shared_let(:status) { create(:status, is_default: true) }
+  shared_let(:status) { create(:status) }
   shared_let(:project) { create(:project) }
   shared_let(:sprint) { create(:sprint, project:) }
   shared_let(:other_sprint) { create(:sprint, project:) }

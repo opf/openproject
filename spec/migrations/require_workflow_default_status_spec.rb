@@ -29,6 +29,7 @@
 
 require "spec_helper"
 require Rails.root.join("db/migrate/20261211100000_require_workflow_default_status.rb")
+require Rails.root.join("db/migrate/20261211110000_remove_is_default_from_statuses.rb")
 
 RSpec.describe RequireWorkflowDefaultStatus, type: :model do
   subject(:migrate) do
@@ -43,12 +44,20 @@ RSpec.describe RequireWorkflowDefaultStatus, type: :model do
   shared_let(:unset) { create(:named_workflow, default_status: in_progress) }
 
   before do
-    ActiveRecord::Migration.suppress_messages { described_class.new.down }
+    ActiveRecord::Migration.suppress_messages do
+      # It reads the global default flag, which a later migration drops.
+      RemoveIsDefaultFromStatuses.new.down
+      described_class.new.down
+    end
+    ActiveRecord::Base.connection.execute("UPDATE statuses SET is_default = FALSE")
     Workflow.reset_column_information
     unset.update_column(:default_status_id, nil)
   end
 
-  after { Workflow.reset_column_information }
+  after do
+    Workflow.reset_column_information
+    Status.reset_column_information
+  end
 
   def default_of(workflow) = workflow.reload.default_status
 
@@ -57,7 +66,7 @@ RSpec.describe RequireWorkflowDefaultStatus, type: :model do
   end
 
   context "with a global default status" do
-    before { Status.where(id: in_progress).update_all(is_default: true) }
+    before { ActiveRecord::Base.connection.execute("UPDATE statuses SET is_default = TRUE WHERE id = #{in_progress.id}") }
 
     it "gives it to the workflows without one" do
       expect { migrate }.to change { default_of(unset) }.from(nil).to(in_progress)

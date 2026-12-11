@@ -1705,16 +1705,6 @@ RSpec.describe WorkPackages::BaseContract do
                     version:,
                     type:)
     end
-    let!(:default_status) do
-      status = build_stubbed(:status)
-
-      allow(Status)
-        .to receive(:default)
-        .and_return(status)
-
-      status
-    end
-
     let(:roles) { [role] }
 
     before do

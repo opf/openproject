@@ -326,6 +326,14 @@ RSpec.describe WorkPackages::CreateService, "integration", type: :model do
         expect(work_package.type).to eq(type)
         expect(work_package.status).to eq(workflow_default)
       end
+
+      context "when progress is derived from the status", with_settings: { work_package_done_ratio: "status" } do
+        let(:workflow_default) { create(:status, default_done_ratio: 30) }
+
+        it "takes % complete from that status" do
+          expect(work_package.done_ratio).to eq(30)
+        end
+      end
     end
   end
 
