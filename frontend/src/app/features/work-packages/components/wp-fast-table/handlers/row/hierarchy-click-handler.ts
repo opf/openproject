@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { announceRowExpansion } from '../../helpers/row-expansion';
 import { Injector } from '@angular/core';
 import { States } from 'core-app/core/states/states.service';
 import { TableEventComponent, TableEventHandler } from 'core-app/features/work-packages/components/wp-fast-table/handlers/table-handler-registry';
@@ -45,13 +46,9 @@ export class HierarchyClickHandler extends ClickOrEnterHandler implements TableE
     super();
   }
 
-  public get EVENT():EventType {
-    return 'click';
-  }
+  public readonly EVENT:EventType = 'click';
 
-  public get SELECTOR() {
-    return '.wp-table--hierarchy-indicator';
-  }
+  public readonly SELECTOR = '.wp-table--hierarchy-indicator';
 
   public eventScope(view:TableEventComponent) {
     return view.workPackageTable.tbody;
@@ -65,6 +62,7 @@ export class HierarchyClickHandler extends ClickOrEnterHandler implements TableE
     const wpId = element?.dataset.workPackageId ?? '';
 
     this.wpTableHierarchies.toggle(wpId);
+    if (element) announceRowExpansion(table, element);
 
     evt.stopImmediatePropagation();
     evt.preventDefault();
