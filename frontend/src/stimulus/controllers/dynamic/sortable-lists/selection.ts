@@ -72,7 +72,7 @@ function focusHostOf(itemElement:HTMLElement):HTMLElement {
 
 // A child belongs to the nearest root, not to any root containing it: an
 // independently nested root is an ownership boundary.
-function ownsElement(root:HTMLElement, element:Element):boolean {
+export function ownsElement(root:HTMLElement, element:Element):boolean {
   return element.closest(sortableListsRootSelector) === root;
 }
 
