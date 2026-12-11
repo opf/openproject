@@ -64,7 +64,7 @@ module WorkPackageTypes
 
       def start_next_href
         if record_persisted?
-          step_path(Steps::FIRST_EDITABLE, **back_url_params)
+          step_path(Steps::FIRST_EDITABLE, **carried_params)
         else
           new_wizard_path(step: Steps::FIRST_EDITABLE)
         end
