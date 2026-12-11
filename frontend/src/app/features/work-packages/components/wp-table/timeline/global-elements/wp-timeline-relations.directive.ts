@@ -25,6 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
+import { WorkPackageRowSource } from 'core-app/features/work-packages/components/wp-fast-table/rows/work-package-row-source';
 import { Component, DestroyRef, ElementRef, Injector, OnInit, inject } from '@angular/core';
 import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/query-space/isolated-query-space';
 import { combineLatest, Observable } from 'rxjs';
@@ -33,7 +34,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { WorkPackageTable } from 'core-app/features/work-packages/components/wp-fast-table/wp-fast-table';
 import { WorkPackageNotificationService } from 'core-app/features/work-packages/services/notifications/work-package-notification.service';
 import { onDestroySafely } from 'core-app/shared/helpers/angular/owned-ui-cleanup';
-import { States } from 'core-app/core/states/states.service';
 import {
   WorkPackageViewTimelineService,
 } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-timeline.service';
@@ -87,7 +87,7 @@ export class WorkPackageTableTimelineRelations implements OnInit {
   readonly destroyRef = inject(DestroyRef);
   private readonly notificationService = inject(WorkPackageNotificationService);
   elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
-  states = inject(States);
+  private readonly rowSource = inject(WorkPackageRowSource);
   workPackageTimelineTableController = inject(WorkPackageTimelineTableController);
   wpTableTimeline = inject(WorkPackageViewTimelineService);
   wpRelations = inject(WorkPackageRelationsService);
@@ -170,14 +170,14 @@ export class WorkPackageTableTimelineRelations implements OnInit {
 
 
     // When a WorkPackage changes, redraw the corresponding relations
-    this.states.workPackages.observeChange()
+    this.rowSource.changes$
       .pipe(
         filter(() => this.wpTableTimeline.isVisible),
         (source) => this.whileAttached(source),
       )
-      .subscribe(({ table, value: [workPackageId] }) => {
+      .subscribe(({ table, value: workPackage }) => {
         if (!this.attachedTo(table)) return;
-        this.renderWorkPackagesRelations([workPackageId]);
+        this.renderWorkPackagesRelations([workPackage.id!]);
       });
   }
 

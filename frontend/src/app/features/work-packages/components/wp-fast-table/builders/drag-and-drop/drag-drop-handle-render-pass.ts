@@ -72,7 +72,7 @@ public readonly injector:Injector,
           return;
         }
 
-        const latestWorkPackage = this.states.workPackages.get(workPackage.id!).getValueOr(workPackage);
+        const latestWorkPackage = this.table.rowSource.row(workPackage.id!) ?? this.states.workPackages.get(workPackage.id!).getValueOr(workPackage);
         const handle = this.dragDropHandleBuilder.build(latestWorkPackage, positions[workPackage.id!]);
 
         if (handle && element) {
