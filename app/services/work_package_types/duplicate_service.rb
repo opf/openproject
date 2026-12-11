@@ -65,14 +65,13 @@ module WorkPackageTypes
     def create_copy
       WorkPackageTypes::CreateService
         .new(user:)
-        .call(
-          name: duplicated_name,
-          description: source.description,
-          color_id: source.color_id,
-          is_milestone: source.is_milestone,
-          is_in_roadmap: source.is_in_roadmap,
-          allow_project_variants: source.allow_project_variants
-        )
+        .call(name: duplicated_name, **copied_attributes)
+    end
+
+    def copied_attributes
+      source.slice(:description, :color_id, :is_milestone, :is_in_roadmap, :allow_project_variants)
+            .symbolize_keys
+            .merge(default_status_id: source.default_variant.workflow.default_status_id)
     end
 
     # The copy has only a base variant — #copy_configuration writes that one — so that is what
@@ -91,7 +90,6 @@ module WorkPackageTypes
     def copy_workflows(copy)
       source_workflow = source.default_variant.workflow
       copy_workflow = copy.default_variant.workflow
-      copy_workflow.update!(default_status: source_workflow.default_status) if source_workflow.default_status
       Workflows::StatusTransition.copy(source_workflow, nil, copy_workflow, nil)
 
       nil

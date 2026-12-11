@@ -46,18 +46,21 @@ RSpec.describe BasicData::TypeSeeder do
         types:
         - reference: :type_task
           name: Task
+          default_status: :default_status_new
           color_name: cyan-7
           enabled_in_new_projects: true
           is_in_roadmap: true
           position: 1
         - reference: :type_milestone
           name: Milestone
+          default_status: :default_status_new
           color_name: grape-5
           enabled_in_new_projects: true
           is_milestone: true
           position: 2
         - reference: :type_bug
           name: Bug
+          default_status: :default_status_new
           color_name: red-7
           position: 3
       SEEDING_DATA_YAML
@@ -84,6 +87,11 @@ RSpec.describe BasicData::TypeSeeder do
 
     it "leaves the base variant of unflagged types disabled in new projects" do
       expect(Type.find_by(name: "Bug").default_variant).not_to be_enabled_in_new_projects
+    end
+
+    it "gives each type's base workflow its default status" do
+      expect(Type.find_by(name: "Bug").default_variant.workflow.default_status)
+        .to eq(seed_data.find_reference(:default_status_new))
     end
 
     it "references the created types" do
