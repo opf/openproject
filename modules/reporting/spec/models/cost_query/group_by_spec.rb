@@ -366,6 +366,27 @@ RSpec.describe CostQuery, :reporting_query_helper do
       expect(sub_sql_sizes.sort).to eq([1, 1, 1, 1])
     end
 
+    describe "category" do
+      let(:category1) { create(:category, project: project1) }
+      let(:category2) { create(:category, project: project1) }
+      let!(:work_package) do
+        create(:work_package, project: project1, type:, category_ids_replacements: [category1.id, category2.id])
+      end
+      let!(:time_entry) { create(:time_entry, entity: work_package, project: project1) }
+
+      it "lists a work package under each of its categories" do
+        query.group_by :category_id
+        # work_package1 / work_package2 entries have no category (one group).
+        expect(query.result.size).to eq(3)
+      end
+
+      it "combines the category filter and group-by on a single join" do
+        query.filter :category_id, operator: "=", value: [category1.id, category2.id]
+        query.group_by :category_id
+        expect(query.result.size).to eq(2)
+      end
+    end
+
     describe CostQuery::GroupBy::CustomFieldEntries do
       let!(:project) { create(:project_with_types) }
       let!(:custom_field) do
