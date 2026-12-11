@@ -32,6 +32,9 @@ class Type < ApplicationRecord
 
   include ::Scopes::Scoped
 
+  # Not a column: a type has no default status of its own, this only seeds the base workflow on creation.
+  attribute :default_status_id, :integer
+
   before_validation :ensure_base_variant, on: :create
   before_destroy :check_integrity
 
@@ -109,7 +112,7 @@ class Type < ApplicationRecord
 
     variants.build(is_default_variant: true,
                    variant_name: nil,
-                   workflow: Workflow.new(name: Workflow.implicit_name(name)),
+                   workflow: Workflow.new(name: Workflow.implicit_name(name), default_status_id:),
                    form_configuration: FormConfiguration.new(name: FormConfiguration.implicit_name(name)))
   end
 

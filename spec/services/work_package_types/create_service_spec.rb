@@ -35,4 +35,15 @@ RSpec.describe WorkPackageTypes::CreateService, type: :model do
     let(:factory) { :type }
     let(:model_class) { Type }
   end
+
+  describe "the base workflow" do
+    let(:status) { create(:status, name: "Backlog") }
+
+    it "defaults to the given status" do
+      service_call = described_class.new(user: create(:admin)).call(name: "Epic", default_status_id: status.id)
+
+      expect(service_call).to be_success
+      expect(service_call.result.default_variant.workflow.default_status).to eq(status)
+    end
+  end
 end

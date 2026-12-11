@@ -132,6 +132,16 @@ RSpec.describe Type do
     end
   end
 
+  describe "base workflow" do
+    let(:status) { create(:status, name: "Backlog") }
+
+    it "defaults to the status the type was created with" do
+      type = create(:type, default_status_id: status.id)
+
+      expect(type.default_variant.workflow.default_status).to eq(status)
+    end
+  end
+
   describe "#statuses" do
     subject { type.default_variant.statuses }
 
