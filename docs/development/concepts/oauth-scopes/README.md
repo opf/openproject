@@ -7,7 +7,7 @@ keywords: OAuth, scopes, access tokens, authentication
 
 # Development concept: OAuth scopes
 
-The naming and meaning of OpenProject's OAuth scopes are decided in [ADR-0003: OAuth scope semantics](../../../decisions/adr-0003-oauth-scope-semantics). This page summarizes the goal and what is implemented so far. Please follow the ADR when adding new scopes.
+The naming and meaning of OpenProject's OAuth scopes are decided in [ADR-0003: OAuth scope semantics](https://github.com/opf/openproject/blob/dev/docs/decisions/adr-0003-oauth-scope-semantics.md). This page summarizes the goal and what is implemented so far. Please follow the ADR when adding new scopes.
 
 ## Goal
 
