@@ -27,11 +27,15 @@
 
 class CostQuery::Filter::CategoryId < Report::Filter::Base
   use :null_operators
-  join_table WorkPackage => [Entry, :entity]
+  db_field "work_package_categories.category_id"
   applies_for :label_work_package_attributes
 
+  def self.table_joins
+    [[CostQuery::WorkPackageCategoryJoin::SQL]]
+  end
+
   def self.label
-    WorkPackage.human_attribute_name(:category)
+    WorkPackage.human_attribute_name(Setting::WorkPackageMultipleCategories.active? ? :categories : :category)
   end
 
   def self.available_values(**)
@@ -39,5 +43,28 @@ class CostQuery::Filter::CategoryId < Report::Filter::Base
       .where(project_id: Project.visible.map(&:id))
       .map { |c| ["#{c.project.name} - #{c.name} ", c.id] }
       .sort_by { |a| a.first.to_s + a.second.to_s }
+  end
+
+  def apply_operator_to(query)
+    return super unless operator.to_s == "!"
+
+    category_ids = sql_query_values(operator.arity).compact
+    return super if category_ids.empty?
+
+    query.where(sql_excluding_categories(category_ids))
+  end
+
+  private
+
+  # Excluding a category has to hide the work package entirely, even when it has other categories.
+  def sql_excluding_categories(category_ids)
+    <<~SQL.squish
+      NOT EXISTS (
+        SELECT 1 FROM work_package_categories excluded
+        WHERE excluded.work_package_id = entries.entity_id
+          AND entries.entity_type = 'WorkPackage'
+          AND excluded.category_id IN #{collection(*category_ids)}
+      )
+    SQL
   end
 end

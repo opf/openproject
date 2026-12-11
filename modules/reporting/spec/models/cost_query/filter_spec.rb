@@ -293,13 +293,6 @@ RSpec.describe CostQuery, :reporting_query_helper do
         expect(query.result.count).to eq(3)
       end
 
-      it "filters category" do
-        category = create(:category, project:)
-        create_work_packages_and_time_entries(3, category:)
-        query.filter :category_id, operator: "=", value: category.id
-        expect(query.result.count).to eq(3)
-      end
-
       it "filters target version" do
         matching_version = create(:version, project:)
         create_work_packages_and_time_entries(3, version: matching_version)
@@ -433,6 +426,54 @@ RSpec.describe CostQuery, :reporting_query_helper do
 
       it "raises an error if operator is not supported" do
         expect { query.filter :spent_on, operator: "c" }.to raise_error(ArgumentError)
+      end
+
+      describe "category" do
+        let(:category1) { create(:category, project:) }
+        let(:category2) { create(:category, project:) }
+
+        it "filters category" do
+          create_work_packages_and_time_entries(3, category_ids_replacements: [category1.id])
+          query.filter :category_id, operator: "=", value: category1.id
+          expect(query.result.count).to eq(3)
+        end
+
+        it "labels the filter 'Category' while multiple categories is off" do
+          expect(CostQuery::Filter::CategoryId.label).to eq("Category")
+        end
+
+        it "labels the filter 'Categories' while multiple categories is on",
+           with_flag: { work_package_multiple_categories: true },
+           with_settings: { work_package_multiple_categories: true } do
+          expect(CostQuery::Filter::CategoryId.label).to eq("Categories")
+        end
+
+        context "with a work package in several categories" do
+          let!(:work_package) do
+            create_work_package_with_time_entry(category_ids_replacements: [category1.id, category2.id])
+          end
+          let!(:other_work_package) { create_work_package_with_time_entry }
+
+          it "matches the work package through any of its categories" do
+            query.filter :category_id, operator: "=", value: category2.id
+            expect(query.result.count).to eq(1)
+          end
+
+          it "counts the work package once per matching category" do
+            query.filter :category_id, operator: "=", value: [category1.id, category2.id]
+            expect(query.result.count).to eq(2)
+          end
+
+          it "excludes the work package when filtering 'is not' one of its categories" do
+            query.filter :category_id, operator: "!", value: [category2.id]
+            expect(query.result.count).to eq(1)
+          end
+
+          it "matches work packages without a category" do
+            query.filter :category_id, operator: "!*"
+            expect(query.result.count).to eq(1)
+          end
+        end
       end
     end
 
