@@ -42,7 +42,7 @@
     "@types/resize-observer-browser": "^0.1.4",
     "@types/urijs": "^1.19.26",
     "@typescript-eslint/eslint-plugin": "8.74.0",
-    "@typescript-eslint/parser": "8.72.2",
+    "@typescript-eslint/parser": "8.74.0",
     "@vitest/browser-playwright": "^5.1.1",
     "@vitest/coverage-v8": "^5.1.1",
     "@vitest/eslint-plugin": "^1.6.28",

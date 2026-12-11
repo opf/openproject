@@ -44,7 +44,7 @@
     "globals": "^17.14.0",
     "msw": "^3.0.7",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.71.2",
+    "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.1"
   },
   "overrides": {
