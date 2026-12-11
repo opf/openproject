@@ -31,6 +31,9 @@ module OpenProject
   module OpenTelemetry
     module_function
 
+    # NOTE: TRACER will be a no-op tracer, unless opentelemetry_enabled?
+    TRACER = ::OpenTelemetry.tracer_provider.tracer(name: "openproject", version: OpenProject::VERSION.to_s)
+
     def enabled?
       OpenProject::Configuration.opentelemetry_enabled?
     end
@@ -52,8 +55,7 @@ module OpenProject
         set_span_attributes(current_span, tags(context))
       else
         # Create a new span for the exception if no current span
-        tracer = ::OpenTelemetry.tracer_provider.tracer("openproject")
-        tracer.in_span("exception") do |span|
+        TRACER.in_span("exception") do |span|
           span.record_exception(exception)
           set_span_attributes(span, tags(context))
         end
@@ -145,3 +147,5 @@ module OpenProject
     end
   end
 end
+
+TRACER = OpenProject::OpenTelemetry::TRACER

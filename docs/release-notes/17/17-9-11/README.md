@@ -16,9 +16,12 @@ Below you will find a complete list of all changes and bug fixes.
 <!-- BEGIN SECURITY FIXES AUTOMATED SECTION -->
 ## Security fixes
 
-This release contains 3 security fixes (1 high, 2 medium). We strongly recommend that you update immediately.
-To give you time to update, we will publish the details 24 hours after this release.
-For more information, please see our [statement on security](https://www.openproject.org/docs/security-and-privacy/statement-on-security/).
+### GHSA-2292-2q7f-ghgj - Historical CSV export reveals current private work-package fields after cross-project move
+In OpenProject v18.0.1, a member of project A can export a historical work-package view from when a package belonged to A and receive the current subject and description added after that package moved to private project B. The member has no access to B. A fresh direct GET for the package returns 404, and a current-time query/CSV control run under that user excludes it. The historical CSV nevertheless contains B-only text.
+
+This report has been responsibly disclosed by GitHub user [jakebg321](https://github.com/jakebg321) through GitHub advisories.
+
+For more information, please see the [GitHub advisory #GHSA-2292-2q7f-ghgj](https://github.com/opf/openproject/security/advisories/GHSA-2292-2q7f-ghgj)
 
 <!-- END SECURITY FIXES AUTOMATED SECTION -->
 <!--more-->

@@ -15,7 +15,6 @@
     [id]="handler.htmlId"
     (change)="onChange($event, labelsAutocompleter)"
     (keydown)="handler.handleUserKeydown($event, true)"
-    (cancel)="handler.handleUserCancel()"
     (remove)="labelsAutocompleter.repositionDropdown()"
    />
 

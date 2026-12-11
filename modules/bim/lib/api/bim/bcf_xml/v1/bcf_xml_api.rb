@@ -75,6 +75,10 @@ module API
                   exporter.export!.content.read
                 end
 
+                params do
+                  requires :bcf_xml_file, type: File
+                end
+
                 post do
                   project = find_project
 

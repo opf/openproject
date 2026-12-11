@@ -114,6 +114,7 @@ RSpec.describe McpTools::CreateWorkPackage do
     it "responds with an error" do
       mcp_request
       expect(result_item.fetch("error")).to eq("Type is not set to one of the allowed values.")
+      expect(parsed_results.fetch("isError")).to be(true)
     end
 
     it "does not create a work package" do

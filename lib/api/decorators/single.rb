@@ -110,6 +110,15 @@ module API
       def model_required?
         true
       end
+
+      def to_json(*)
+        # In case of dynamically created classes like custom field injected subclasses.
+        class_name = self.class.name.presence || self.class.superclass.name
+
+        TRACER.in_span("#{class_name} to_json") do
+          super
+        end
+      end
     end
   end
 end

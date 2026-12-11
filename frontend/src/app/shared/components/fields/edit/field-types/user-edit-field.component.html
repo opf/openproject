@@ -10,7 +10,7 @@
     [trackByFn]="selection.bridge.trackBy"
     [id]="handler.htmlId"
     (change)="onChange($event, userAutocompleter)"
-    (cancel)="handler.handleUserCancel()"
+    (keydown)="handler.handleUserKeydown($event, true)"
     (userInvited)="onChange($event, userAutocompleter)"
    />
 }
