@@ -772,7 +772,7 @@ RSpec.describe "BCF 2.1 topics resource", content_type: :json do
       create(:default_status)
     end
     let!(:default_type) do
-      create(:type, default_variant_enabled_in_all_projects: true)
+      create(:type, default_variant_enabled_in_all_projects: true, default_status_id: default_status.id)
     end
     let!(:priority) do
       create(:priority)

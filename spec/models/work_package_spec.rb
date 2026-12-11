@@ -275,8 +275,8 @@ RSpec.describe WorkPackage do
     end
 
     context "without a type variant" do
-      it "is the global default" do
-        expect(default_status).to eq(global_default)
+      it "has none, even with a global default" do
+        expect(default_status).to be_nil
       end
     end
 
@@ -286,8 +286,8 @@ RSpec.describe WorkPackage do
 
       before { type.default_variant.workflow = nil }
 
-      it "is the global default" do
-        expect(default_status).to eq(global_default)
+      it "has none, even with a global default" do
+        expect(default_status).to be_nil
       end
     end
   end

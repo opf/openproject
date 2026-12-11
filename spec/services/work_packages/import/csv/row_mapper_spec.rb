@@ -32,10 +32,10 @@ require "spec_helper"
 RSpec.describe WorkPackages::Import::CSV::RowMapper do
   subject(:mapper) { described_class.new(project:) }
 
+  shared_let(:status) { create(:status, name: "New") }
   shared_let(:type) { create(:type, name: "Task") }
   shared_let(:other_type) { create(:type, name: "Bug") }
   shared_let(:project) { create(:project, types: [type, other_type]) }
-  shared_let(:status) { create(:status, name: "New") }
   shared_let(:priority) { create(:issue_priority, name: "Normal") }
   shared_let(:category) { create(:category, project:, name: "Backend") }
   shared_let(:assignee) { create(:user, mail: "alice@example.com") }

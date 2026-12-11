@@ -122,7 +122,7 @@ module WorkPackages
 
         def type_name = @type_name ||= Type.enabled_in(project).pick(:name)
 
-        def status_name = @status_name ||= (Status.default || Status.order_by_position.first)&.name
+        def status_name = @status_name ||= Status.order_by_position.first&.name
 
         def priority_name = @priority_name ||= (IssuePriority.default || IssuePriority.active.first)&.name
 

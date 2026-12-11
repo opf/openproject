@@ -59,7 +59,7 @@ module Bim::Bcf
       end
 
       def default_status(project, type:)
-        project.type_variant(type)&.default_status || Status.default
+        project.type_variant(type)&.default_status
       end
 
       def default_priority

@@ -65,8 +65,12 @@ RSpec.describe "POST api/v3/workspaces/:id/work_packages/form" do
   end
 
   describe "with empty parameters" do
-    it "has 3 validation errors" do
-      expect(subject.body).to have_json_size(3).at_path("_embedded/validationErrors")
+    it "has 4 validation errors" do
+      expect(subject.body).to have_json_size(4).at_path("_embedded/validationErrors")
+    end
+
+    it "has a validation error on status, which the type's workflow decides" do
+      expect(subject.body).to have_json_path("_embedded/validationErrors/status")
     end
 
     it "has a validation error on subject" do

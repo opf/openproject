@@ -32,10 +32,10 @@ require "spec_helper"
 RSpec.describe WorkPackages::Import::CSV::ImportService do
   subject(:service) { described_class.new(user:, project:) }
 
+  shared_let(:status) { create(:default_status, name: "New") }
   shared_let(:type) { create(:type_task, name: "Task") }
   shared_let(:bug) { create(:type_bug, name: "Bug") }
   shared_let(:project) { create(:project, types: [type, bug]) }
-  shared_let(:status) { create(:default_status, name: "New") }
   shared_let(:priority) { create(:default_priority, name: "Normal") }
   shared_let(:category) { create(:category, project:, name: "Backend") }
   shared_let(:version) { create(:version, project:, name: "Sprint 12") }

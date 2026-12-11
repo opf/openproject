@@ -74,7 +74,8 @@ RSpec.describe "Work Package boards spec", :js do
   it "navigates from boards to the WP full view and back" do
     board_index.visit!
 
-    board_page = board_index.create_board action: "Kanban"
+    board_page = board_index.create_board action: "Kanban", expect_empty: true
+    board_page.add_list option: "Open"
 
     # See the work packages
     board_page.expect_query "Open", editable: false
