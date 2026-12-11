@@ -12,19 +12,34 @@ jobs:
       contents: read
     uses: $/.github/workflows/release-branches.yml
     with:
-      count: 2
+      count: 100
+  next-release-branch:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      branch: ${{ steps.find.outputs.branch }}
+    steps:
+      - id: find
+        env:
+          BRANCHES: ${{ needs.setup.outputs.branches }}
+          SOURCE_BRANCH: ${{ github.ref_name }}
+        run: |
+          NEXT_BRANCH=$(jq -r --arg source "$SOURCE_BRANCH" '.[(index($source) // empty) + 1] // empty' <<< "$BRANCHES")
+          echo "Next release branch after $SOURCE_BRANCH: ${NEXT_BRANCH:-none}"
+          echo "branch=$NEXT_BRANCH" >> "$GITHUB_OUTPUT"
   merge-or-create-pr:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == needs.setup.outputs.previous)
+    if: needs.next-release-branch.outputs.branch != ''
     env:
-      RELEASE_BRANCH: ${{ needs.setup.outputs.latest }}
-      PREVIOUS_RELEASE_BRANCH: ${{ needs.setup.outputs.previous }}
+      RELEASE_BRANCH: ${{ needs.next-release-branch.outputs.branch }}
+      PREVIOUS_RELEASE_BRANCH: ${{ github.ref_name }}
 
     permissions:
       contents: write # for git push
       pull-requests: write # for creating pull request
 
     runs-on: ubuntu-latest
-    needs: setup
+    needs: next-release-branch
     timeout-minutes: 5
     steps:
       - name: Checkout repository
@@ -94,8 +109,7 @@ jobs:
             if git merge --no-edit --no-ff "$PREVIOUS_RELEASE_BRANCH" && git push origin "$RELEASE_BRANCH"; then
               echo "Successfully merged $PREVIOUS_RELEASE_BRANCH into $RELEASE_BRANCH and pushed"
             else
-              # Close all previous PRs with label
-              pr_numbers=$(gh pr list --label merge-previous-release-branch --json number --jq='.[].number')
+              pr_numbers=$(gh pr list --label merge-previous-release-branch --base "$RELEASE_BRANCH" --json number --jq='.[].number')
               for pr_number in $pr_numbers; do
                 gh pr close "$pr_number" --delete-branch
               done
