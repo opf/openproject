@@ -72,6 +72,21 @@ RSpec.describe Queries::WorkPackages::Filter::HybridSearchFilter do
       expect(WorkPackage.where(instance.where)).to contain_exactly(both, text_only, semantic_only)
     end
 
+    it "matches work packages too short to search semantically only by their text" do
+      instance.values = ["login"]
+      allow(Llm::WorkPackages::SemanticSearch).to receive(:query_vector)
+        .with("login")
+        .and_return(WorkPackageEmbedding.vector_literal([0.1, 0.2, 0.3]))
+      short_text_match = create(:work_package, subject: "Login", description: nil)
+      short_semantic_match = create(:work_package, subject: "Sign-in", description: nil)
+      create(:work_package_embedding, work_package: short_text_match, semantic_index:, embedding: [0.1, 0.2, 0.3])
+      create(:work_package_embedding, work_package: short_semantic_match, semantic_index:, embedding: [0.1, 0.2, 0.3])
+
+      # results don't include short_semantic_match
+      expect(WorkPackage.where(instance.where))
+        .to contain_exactly(both, text_only, semantic_only, short_text_match)
+    end
+
     it "degrades to text-based results when the query cannot be embedded" do
       allow(Llm::WorkPackages::SemanticSearch).to receive(:query_vector).and_return(nil)
 
