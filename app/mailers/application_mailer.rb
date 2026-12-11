@@ -44,6 +44,8 @@ class ApplicationMailer < ActionMailer::Base
   # wrap in a lambda to allow changing at run-time
   default from: Proc.new { Setting.mail_from }
 
+  after_action :cleanup_text_part_newlines
+
   class << self
     ##
     # Provide an easy way to get the default from address
@@ -132,6 +134,13 @@ class ApplicationMailer < ActionMailer::Base
   end
 
   private
+
+  def cleanup_text_part_newlines
+    part = message.multipart? ? message.text_part : message
+    return unless part&.mime_type == "text/plain"
+
+    part.body = part.decoded.sub(/\A\R+/, "").sub(/\R+(?=\R\z)/, "")
+  end
 
   def default_formats_for_setting(format)
     format.html unless Setting.plain_text_mail?
