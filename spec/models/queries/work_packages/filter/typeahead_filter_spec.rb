@@ -190,6 +190,51 @@ RSpec.describe Queries::WorkPackages::Filter::TypeaheadFilter do
       end
     end
 
+    context "with terms matching every work package" do
+      let(:terms_matching_every_work_package) do
+        %w[work package phoenix new].flat_map do |word|
+          (2..word.length).flat_map { |length| [word[0, length], word[-length..]] }
+        end.uniq
+      end
+
+      context "when a term beyond the limit matches nothing" do
+        let(:values) do
+          [(terms_matching_every_work_package.first(described_class::MAX_TERMS) + ["nonexistent"]).join(" ")]
+        end
+
+        it "ignores that term" do
+          expect(subject).to include(epic_work_package, bug_work_package, task_work_package)
+        end
+      end
+
+      context "when the last term within the limit matches nothing" do
+        let(:values) do
+          [(terms_matching_every_work_package.first(described_class::MAX_TERMS - 1) + ["nonexistent"]).join(" ")]
+        end
+
+        it "still applies that term" do
+          expect(subject).to be_empty
+        end
+      end
+    end
+
+    context "when searching for a long text" do
+      let(:values) { [(%w[gorilla epic] + Array.new(60) { |i| "word#{i}" }).join(" ")] }
+
+      it "builds conditions for no more than the limit of terms" do
+        expect(instance.where.scan(") AND (").size + 1).to eq(described_class::MAX_TERMS)
+      end
+    end
+
+    context "when searching for repeated terms in differing case" do
+      let(:values) { [(Array.new(10) { |i| i.even? ? "Gorilla" : "gORILLA" } + ["epic"]).join(" ")] }
+
+      it "counts each term once towards the limit" do
+        expect(subject).to include(epic_work_package)
+        expect(subject).not_to include(bug_work_package, task_work_package)
+      end
+    end
+
     context "when searching for uppercase type name" do
       let(:values) { ["EPIC"] }
 
