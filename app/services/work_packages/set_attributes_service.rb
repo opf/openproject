@@ -464,9 +464,10 @@ class WorkPackages::SetAttributesService < BaseServices::SetAttributes
 
   def current_category_ids
     return work_package.category_ids_replacements if work_package.override_categories?
-    return work_package.category_ids if Setting::WorkPackageMultipleCategories.active? && !work_package.category_id_changed?
+    # TODO: remove on FND-288
+    return Array(work_package.category_id) if work_package.category_id_changed?
 
-    Array(work_package.category_id)
+    work_package.category_ids
   end
 
   def assign_default_type
