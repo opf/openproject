@@ -131,6 +131,37 @@ RSpec.describe OpenProject::TextFormatting::Formats::Markdown::Formatter do
     expect(document.css("figure")).to be_empty
   end
 
+  it "names a loose task holding only a table of contents by its state" do
+    html = to_html(%(- [ ] <macro class="toc"></macro>\n\n- [ ] b\n\n# Heading))
+    page = Capybara.string(Nokogiri::HTML5.fragment(html).to_html)
+
+    expect(page).to have_unchecked_field("Incomplete task", exact: true, disabled: true, enable_aria_label: true)
+    expect(page).to have_unchecked_field("b", exact: true, disabled: true)
+    expect(page).to have_css("nav", text: "Heading")
+  end
+
+  it "names a loose task holding only a bold table of contents by its state" do
+    html = to_html(%(- [ ] **<macro class="toc"></macro>**\n\n- [ ] b\n\n# Heading))
+    page = Capybara.string(Nokogiri::HTML5.fragment(html).to_html)
+
+    expect(page).to have_unchecked_field("Incomplete task", exact: true, disabled: true, enable_aria_label: true)
+  end
+
+  it "keeps an embedded table out of the task label" do
+    html = to_html(%(- [ ] <macro class="embedded-table" data-query-props="{}"></macro>))
+    page = Capybara.string(html)
+
+    expect(page).to have_unchecked_field("Incomplete task", exact: true, disabled: true, enable_aria_label: true)
+    expect(page).to have_no_css("label opce-macro-embedded-table")
+  end
+
+  it "names a bold task by its text when a table of contents follows it" do
+    html = to_html(%(- [x] **Publish release notes <macro class="toc"></macro>**\n\n- [ ] b\n\n# Heading))
+    page = Capybara.string(Nokogiri::HTML5.fragment(html).to_html)
+
+    expect(page).to have_checked_field("Publish release notes", exact: true, disabled: true)
+  end
+
   it "keeps an editor checkbox when a later paragraph starts with a marker" do
     html = <<~HTML.squish
       <table><tr><td><ul class="todo-list"><li><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description">Review invoice</span></label><p>[x] receipt attached</p></li></ul></td></tr></table>

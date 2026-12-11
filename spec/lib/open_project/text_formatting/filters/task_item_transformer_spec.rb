@@ -159,6 +159,26 @@ RSpec.describe OpenProject::TextFormatting::Filters::TaskItemTransformer do
     expect(span.next_element.text).to eq("block")
   end
 
+  it "keeps the text of elements the sanitizer unwraps in the label" do
+    doc = sanitize(%(<ul><li><input type="checkbox" disabled="" /> foo <u>bar</u> baz</li></ul>))
+
+    expect(doc.at_css("li > span[data-task]").text).to eq("foo bar baz")
+  end
+
+  it "keeps the text of unwrapped elements in an editor label" do
+    doc = sanitize(<<~HTML.squish)
+      <ul class="todo-list"><li><label class="todo-list__label"><input type="checkbox" disabled="disabled"><span class="todo-list__label__description">a <u>b</u> c</span></label></li></ul>
+    HTML
+
+    expect(doc.at_css("li > span[data-task]").text).to eq("a b c")
+  end
+
+  it "keeps phrasing content in the label" do
+    doc = sanitize(%(<ul><li><input type="checkbox" disabled="" /> a <sub>b</sub><br><mark>c</mark></li></ul>))
+
+    expect(doc.at_css("li > span[data-task]").inner_html).to eq("a <sub>b</sub><br><mark>c</mark>")
+  end
+
   %w[details dl hr].each do |block|
     it "keeps a #{block} out of the label" do
       inner = block == "hr" ? "<hr>" : "<#{block}><ul><li>x</li></ul></#{block}>"

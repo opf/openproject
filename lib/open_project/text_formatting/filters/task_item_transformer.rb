@@ -30,11 +30,15 @@
 module OpenProject::TextFormatting
   module Filters
     class TaskItemTransformer
-      BLOCK_ELEMENTS = %w[ul ol p div table blockquote pre figure details dl hr h1 h2 h3 h4 h5 h6].freeze
       EDITOR_LIST_CLASS = "op-uc-list_task-list"
       EDITOR_LABEL_CLASS = "todo-list__label"
       HIDDEN_ELEMENTS = %w[script style svg].freeze
       LIST_ELEMENTS = %w[ul ol].freeze
+      PHRASING_ELEMENTS = %w[
+        a abbr b bdo br cite code del dfn em i img ins kbd mark q ruby rp rt s samp small span strike strong
+        sub sup time tt var wbr
+      ].freeze
+      LABEL_BOUNDARIES = (SanitizationFilter::BASE_ALLOWLIST[:elements] - PHRASING_ELEMENTS).to_set.freeze
       TEXT_MARKER = /\A[[:space:]]*(?:[-+*]|\d+\.)?[[:space:]]*\[([xX[:space:]])\](?=[[:space:]])/
 
       def self.visible_text?(node)
@@ -44,6 +48,10 @@ module OpenProject::TextFormatting
         return true if client_rendered?(node)
 
         node.children.any? { visible_text?(it) }
+      end
+
+      def self.phrasing?(node)
+        !node.element? || PHRASING_ELEMENTS.include?(node.name) || node.name == "mention"
       end
 
       def self.exposed_element?(node)
@@ -187,7 +195,7 @@ module OpenProject::TextFormatting
       def inline_siblings(checkbox)
         nodes = []
         node = checkbox.next_sibling
-        while node && !block?(node)
+        while node && !label_boundary?(node)
           nodes << node
           node = node.next_sibling
         end
@@ -219,8 +227,8 @@ module OpenProject::TextFormatting
         @generated << list
       end
 
-      def block?(node)
-        node.element? && BLOCK_ELEMENTS.include?(node.name)
+      def label_boundary?(node)
+        node.element? && LABEL_BOUNDARIES.include?(node.name)
       end
 
       def visible_text?(node)
