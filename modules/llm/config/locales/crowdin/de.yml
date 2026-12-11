@@ -3,11 +3,11 @@ de:
   activerecord:
     attributes:
       inference_provider:
-        api_format: API format
-        api_key: API key
-        base_url: Host URL
+        api_format: API-Format
+        api_key: API-Schlüssel
+        base_url: Host-URL
         custom_headers: Custom headers
-        title: Display name
+        title: Anzeigename
       llm_capability_verdict:
         capability: Fähigkeit
         model_id: Modell
@@ -17,11 +17,11 @@ de:
         default_embedding_model: Standard-Embedding-Modell
         env_fingerprint: Übernommene Umgebungskonfiguration
         env_provisioned_at: Aus der Umgebung übernommen
-        identifier: Identifier
+        identifier: Kennung
         llm_features_enabled: LLMs für diese Instanz aktivieren
       llm_feature_binding:
         feature_key: Feature
-        llm_model: Model
+        llm_model: Modell
         semantic_index: Semantischer Index
       llm_model:
         admin_context_window: Kontextfenster
@@ -31,18 +31,18 @@ de:
         capability_structured_output: Strukturierte Ausgabe
         capability_vision: Vision
         display_name: Anzeigename
-        embedding_vector_dimensions: Dimensions
+        embedding_vector_dimensions: Dimensionen
         manual: Manuell eingegeben
         raw_metadata: Metadaten
         external: Modellname
       semantic_index:
-        automatic_updates: Automatic updates
+        automatic_updates: Automatische Aktualisierungen
         batch_size: Batch size
         context_token_length: Kontextlänge
         description: Beschreibung
         embedding_vector_dimensions: Dimensionen
         llm_feature_bindings: Funktionskonfiguration
-        llm_model: Model
+        llm_model: Modell
         status: Status
         title: Anzeigename
     errors:
@@ -50,20 +50,20 @@ de:
         inference_provider:
           attributes:
             api_format:
-              not_supported: needs credentials that OpenProject cannot store, such as a separate secret key or region.
+              not_supported: erfordert Zugangsdaten, die OpenProject nicht speichern kann, etwa einen separaten geheimen Schlüssel oder eine Region.
             api_key:
-              invalid_api_key: was rejected by the LLM server.
+              invalid_api_key: wurde vom LLM-Server abgelehnt.
             base:
               in_use: 'This provider can''t be deleted while its models are in use. Delete or move these indexes and choose other models for the rest: %{uses}'
             base_url:
-              cannot_be_connected_to: could not be reached. Please ensure the LLM server is running and reachable from OpenProject.
-              models_endpoint_missing: has no model list at this address, so the API key could not be verified either. Please check the URL, in particular that it includes the API version segment (for example https://example.com/v1).
-              not_openai_compatible: did not return a valid model list. Please ensure the URL points at an OpenAI-API-compatible endpoint, including the API version segment (for example https://example.com/v1).
-              request_timed_out: did not respond in time. Please ensure the LLM server is reachable and not overloaded.
-              ssl_error: could not be reached over a secure connection. Please check the LLM server's TLS certificate, or use an http:// URL if the server does not offer TLS.
-              ssrf_filtered: resolves to a blocked address. If the LLM server runs on an internal network, allow its IP via the %{env_name} environment variable.
+              cannot_be_connected_to: konnte nicht erreicht werden. Bitte stellen Sie sicher, dass der LLM-Server läuft und von OpenProject aus erreichbar ist.
+              models_endpoint_missing: stellt unter dieser Adresse keine Modellliste bereit, daher konnte auch der API-Schlüssel nicht überprüft werden. Bitte überprüfen Sie die URL, insbesondere ob sie das API-Versionssegment enthält (zum Beispiel https://example.com/v1).
+              not_openai_compatible: hat keine gültige Modellliste zurückgegeben. Bitte stellen Sie sicher, dass die URL auf einen OpenAI-API-kompatiblen Endpunkt verweist, einschließlich des API-Versionssegments (zum Beispiel https://example.com/v1).
+              request_timed_out: hat nicht rechtzeitig geantwortet. Bitte stellen Sie sicher, dass der LLM-Server erreichbar und nicht überlastet ist.
+              ssl_error: konnte nicht über eine sichere Verbindung erreicht werden. Bitte überprüfen Sie das TLS-Zertifikat des LLM-Servers oder verwenden Sie eine http://-URL, wenn der Server kein TLS anbietet.
+              ssrf_filtered: wird zu einer blockierten Adresse aufgelöst. Wenn der LLM-Server in einem internen Netzwerk läuft, erlauben Sie seine IP über die Umgebungsvariable %{env_name}.
             custom_headers:
-              invalid: must map header names to plain text values.
+              invalid: muss Header-Namen auf reine Textwerte abbilden.
         llm_connection:
           attributes:
             default_chat_model_id:
@@ -106,7 +106,7 @@ de:
   admin:
     inference_providers:
       api_key:
-        none: None
+        none: Keine
         stored: Stored
       box:
         empty_description: Add an inference provider to connect OpenProject to an LLM server.
@@ -115,27 +115,27 @@ de:
         title: Inference providers
       delete_api_key:
         description: OpenProject will stop sending an API key to this server. Features will keep working only if the server requires no authentication. You can enter a new key at any time.
-        heading: Remove the stored API key?
-        menu_label: Remove API key
-        success: The API key has been removed.
-        title: Remove API key
+        heading: Gespeicherten API-Schlüssel löschen?
+        menu_label: API-Schlüssel entfernen
+        success: Der API-Schlüssel wurde entfernt.
+        title: API-Schlüssel entfernen
       destroy:
         description: Its stored settings, including the API key, and its model list will be removed. This cannot be undone.
-        heading: Delete %{title}?
+        heading: "%{title} löschen?"
         title: Delete inference provider
         use: "%{use} (%{model})"
       dialog:
-        edit_title: Edit "%{title}"
+        edit_title: "„%{title}“ bearbeiten"
         new_title: New inference provider
       form:
-        api_format_caption: Which API the server speaks. Choose OpenAI for most gateways and self-hosted servers.
+        api_format_caption: Die API, die der Server unterstützt. Wählen Sie „OpenAI“ für die meisten Gateways und selbst gehosteten Server.
         api_format_caption_stored: Which API the server speaks. After changing it, refresh the model list on the Models tab.
-        api_key_caption: The key OpenProject authenticates with. Leave blank if the server requires no authentication.
+        api_key_caption: Der Schlüssel, mit dem sich OpenProject beim Server authentifiziert. Lassen Sie das Feld leer, wenn der Server keine Authentifizierung erfordert.
         api_key_caption_discarded: The key you entered was not saved and is not shown again. Enter it once more to save it.
-        api_key_remove: Remove key
-        base_url_caption: The base URL of the server, for example https://example.com/v1.
+        api_key_remove: Schlüssel entfernen
+        base_url_caption: Die Basis-URL des Servers, zum Beispiel https://example.com/v1.
         base_url_caption_locked: To use another server, create a new provider.
-        server_description: Connect OpenProject to a server that speaks the %{api_format} API, so AI features can use it. The host URL below decides which server that is.
+        server_description: Verbinden Sie OpenProject mit einem Server, der das API-Format „%{api_format}“ unterstützt, damit KI-Funktionen ihn nutzen können. Welcher Server das ist, legt die folgende Host-URL fest.
         title_caption: Leave blank to use a default for the server.
       health:
         caption: Health
@@ -143,15 +143,15 @@ de:
         failures:
           one: 1 failure
           other: "%{count} failures"
-        healthy: Healthy
+        healthy: Fehlerfrei
         never: Not checked yet
         running_checks: Running checks…
         warnings:
           one: 1 warning
           other: "%{count} warnings"
       menu:
-        delete: Delete
-        results: Results
+        delete: Löschen
+        results: Ergebnisse
         run_health_check: Run health check
     semantic_indexes:
       activate:
@@ -164,8 +164,8 @@ de:
       active: Aktiv
       automatic_indexing:
         caption: Automatic indexing
-        disabled: Disabled
-        enabled: Enabled
+        disabled: Deaktiviert
+        enabled: Aktiviert
       box:
         empty_description: Erstellen Sie einen neuen semantischen Index, um Arbeitspakete über ihre Bedeutung auffindbar zu machen.
         empty_title: Noch kein semantischer Index
@@ -247,14 +247,14 @@ de:
           unavailable: Save a model the LLM server offers to set the thinking effort.
           unsupported: The selected model does not allow a custom thinking effort.
         thinking_levels:
-          high: High
-          low: Low
+          high: Hoch
+          low: Niedrig
           max: Maximum
-          medium: Medium
+          medium: Mittel
           minimal: Minimal
           model_default: Model default
-          'off': 'Off'
-          'on': 'On'
+          'off': Aus
+          'on': Ein
           xhigh: Extra high
       inherit_with_default: Default model (%{model})
       inherit_without_default: Default model (none set)
@@ -323,7 +323,7 @@ de:
         blank_description_unfetched: This provider has no model list yet. It's fetched in the background after a provider is added. If it doesn't appear, use "Refresh models".
         blank_title: Keine Modelle verfügbar
         context_window: Kontextfenster
-        dimensions: Dimensions
+        dimensions: Dimensionen
         filter_label: Modelle filtern
         identifier: Modell
         kind: Typ
@@ -351,11 +351,11 @@ de:
     semantic_similarity: Ähnlichkeit
   ee:
     features:
-      semantic_search: Semantic search
+      semantic_search: Semantische Suche
     upsell:
       semantic_search:
         description: Find work packages by meaning, not just keywords. Describe what you're looking for in your own words.
-        title: Semantic search
+        title: Semantische Suche
   label_search_by_meaning: Suche gemäß Bedeutung
   label_search_hybrid: Search by text and meaning
   llm:
@@ -469,5 +469,5 @@ de:
   menus:
     admin:
       llm_connection: LLM-Einstellungen
-      semantic_search: Semantic search
-  setting_llm_features_enabled: Enable LLMs for this instance
+      semantic_search: Semantische Suche
+  setting_llm_features_enabled: LLMs für diese Instanz aktivieren

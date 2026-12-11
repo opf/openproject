@@ -348,7 +348,7 @@ de:
     general_text_no: nein
     general_text_yes: ja
     global_search:
-      all_keywords_must_be_included: All keywords must be included
+      all_keywords_must_be_included: Alle Suchbegriffe müssen enthalten sein
       all_projects: In allen Projekten
       close_search: Suche schließen
       current_project: In diesem Projekt
@@ -973,8 +973,8 @@ de:
         addition_label: Innerhalb des Vergleichszeitraums zur Ansicht hinzugefügt
         column_incompatible: Diese Spalte zeigt keine Änderungen im Basislinien-Modus.
         modification_label: Innerhalb des Vergleichszeitraums geändert
-        previous_date_tooltip: 'Previous date: %{date}'
-        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
+        previous_date_tooltip: 'Vorheriges Datum: %{date}'
+        previous_dates_tooltip: 'Vorherige Daten: %{start_date} - %{finish_date}'
         removal_label: Innerhalb des Vergleichszeitraums aus der Ansicht entfernt
       bulk_actions:
         delete: Arbeitspakete löschen

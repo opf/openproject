@@ -73,18 +73,18 @@ de:
       welcome:
         title: Willkommen zur OpenProject BIM Edition!
         text: |
-          Checkout the demo projects to get started with some examples.
+          Schauen Sie sich die Demo-Projekte an, um mit ein paar Beispielen zu beginnen.
 
-          * [(Demo) Construction project]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project): Planning, BIM process, BCF management, and constructing, all at a glance.
-              * [(Demo) Planning & constructing]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): Classical planning and construction management.
-              * [(Demo) Bim project]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): BIM process and coordination.
-                  * [(Demo) BCF management]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project): BCF management.
+          * [(Demo)Bauprojekt]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project): Planung, BIM Prozess, BCF Management und Konstruktion, alles auf einen Blick.
+              * [(Demo) Planung & Konstruktion]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): Klassische Planung und Bauleitung.
+              * [(Demo) Bim Projekt]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): BIM Prozess und Koordination.
+                  * [(Demo) BCF Management]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project): BCF Management.
 
-          Also, you can create a blank [new project]({{opSetting:base_url}}/projects/new).
+          Sie können auch ein leeres [neues Projekt]({{opSetting:base_url}}/projects/new) erstellen.
 
-          Never stop collaborating. With open source and open mind.
+          Seien Sie Teil einer globalen Gemeinschaft - mit Open Source und offenem Verstand.
 
-          You can change this welcome text [here]({{opSetting:base_url}}/admin/settings/general).
+          Sie können diesen Willkommenstext [hier]({{opSetting:base_url}}/admin/settings/general) ändern.
       projects:
         demo-construction-project:
           name: "(Demo) Bauprojekt"
@@ -120,25 +120,25 @@ de:
                 options:
                   name: Erste Schritte
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    Wir freuen uns, dass Sie sich angemeldet haben! Wir empfehlen Ihnen, zunächst einige Schritte zu unternehmen, um den Einstieg in OpenProject zu finden.
 
-                    But before you jump right into it, you should know that this exemplary project is split up into two different projects:
+                    Bevor Sie jedoch loslegen, sollten Sie wissen, dass dieses Beispielprojekt in zwei verschiedene Projekte unterteilt ist:
 
-                    1.  [Construction project]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): Here you will find the classical roles, some workflows and work packages for your construction project.
-                    2.  [Creating BIM Model]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): This project also offers roles, workflows and work packages but especially in the BIM context.
+                    1.  [Bauprojekt]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project): Hier finden Sie die klassischen Rollen, einige Arbeitsabläufe und Arbeitspakete für Ihr Bauprojekt.
+                    2.  [Erstellung eines BIM-Modells]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project): Auch dieses Projekt bietet Rollen, Arbeitsabläufe und Arbeitspakete, jedoch speziell im BIM-Kontext.
 
-                    _Try the following steps:_
+                    _Probieren Sie die folgenden Schritte aus:_
 
-                    1.  _Invite new members to your project_: → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/members) in the project navigation.
-                    2.  _View the work in your projects_: → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    3.  _Create a new work package_: → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    4.  _Create and update a Gantt chart_: → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    5.  _Activate further modules_: → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/settings/modules).
-                    6.  _Check out the tile view to get an overview of your BCF issues:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    7.  _Agile working? Check out our brand new boards:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/boards)
+                    1.  _Laden Sie neue Mitglieder zu Ihrem Projekt ein_: → Gehen Sie zu [Mitglieder]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/members).
+                    2.  _Sehen Sie sich die Arbeit in Ihren Projekten an_: → Gehen Sie zu [Arbeitspakete]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D).
+                    3.  _Erstellen Sie ein neues Arbeitspaket_: → Gehen Sie zu [Arbeitspakete → Erstellen]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _Ein Gantt-Diagramm erstellen und aktualisieren_: → Gehen Sie zu [Gantt-Diagramm]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D).
+                    5.  _Weitere Module aktivieren_: → Gehen Sie zu [Projekteinstellungen → Module]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/settings/modules).
+                    6.  _Sehen Sie sich die Kachelansicht an, um einen Überblick über Ihre BCF-Issues zu erhalten:_ → Gehen Sie zu [Arbeitspakete]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    7.  _Arbeiten Sie agil? Sehen Sie sich unsere brandneuen Boards an:_ → Gehen Sie zu [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/boards)
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Hier finden Sie unsere [Benutzerhandbücher](https://www.openproject.org/docs/user-guide/).
+                    Bitte teilen Sie uns mit, wenn Sie Fragen haben oder Unterstützung benötigen. Kontaktieren Sie uns: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Mitglieder
@@ -179,21 +179,21 @@ de:
                 options:
                   name: Erste Schritte
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    Wir freuen uns, dass Sie dabei sind. Wir empfehlen die folgenden Punkte auszuprobieren, um in OpenProject loszulegen.
 
-                    Here you will find the classical roles, some workflows and work packages for your construction project.
+                    Hier finden Sie die klassischen Rollen, Workflows und Arbeitspakete für ein beispielhaftes Bauprojekt.
 
-                    _Try the following steps:_
+                    _Probieren Sie die folgenden Schritte: _
 
-                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/members) in the project navigation.
-                    2.  _View the work in your projects:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    3.  _Create a new work package:_ → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    4.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    5.  _Activate further modules:_ → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/settings/modules).
-                    6.  _Working agile? Create a new board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/boards)
+                    1.  _Neue Mitglieder ins Projekt hinzufügen:_ → Gehen Sie zu [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/members) in der Projektnavigation.
+                    2.  _Die Aufgaben im Projekt betrachten:_ → Gehen Sie zu [Arbeitspakete]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in der Projektnavigation.
+                    3.  _Ein Arbeitspaket anlegen:_ → Gehen Sie zu [Arbeitspakete → Erstellen]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    4.  _Ein Gantt-Diagramm anlegen und bearbeiten:_ → Gehen Sie zu [Gantt]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in der Projektnavigation.
+                    5.  _Weitere Module aktivieren:_ → Gehen Sie zu [Projekteinstellungen → Module]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/settings/modules).
+                    6.  _Agile Arbeitsweise? Testen Sie unsere agilen Boards:_ → Gehen Sie zu [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_planning_constructing_project/boards)
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Hier finden Sie unsere [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Bitte kontaktieren Sie uns gerne bei offenen Fragen haben wenn Sie Unterstützung benötigen: [Support[at]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Mitglieder
@@ -207,9 +207,9 @@ de:
             item_0:
               subject: Projektstart Bauprojekt
               description: |-
-                The project kick off initializes the start of the project in your company. Everybody being part of this project should be invited to the kick off for a first briefing.
+                Der Projektstart initialisiert das Projekt in Ihrem Unternehmen. Alle Teilnehmenden des Projekts sollten für ein erste Einführung eingeladen werden.
 
-                The next step could be checking out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
+                Der nächste Schritt könnte das Prüfen der Verfügbarkeiten sein, hierfür können sie den [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_construction_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) verwenden.
             item_1:
               subject: Grundlegende Bewertung
               description: Dieser Typ ist hierarchisch ein Elternteil der Typen &quot;Konflikt&quot; und &quot;Anfrage&quot;, stellt also eine allgemeine Notiz dar.
@@ -433,24 +433,24 @@ de:
                 options:
                   name: Erste Schritte
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    Wir freuen uns, dass Sie sich angemeldet haben! Wir empfehlen Ihnen, zunächst einige Schritte zu unternehmen, um den Einstieg in OpenProject zu finden.
 
-                    This demo project offers roles, workflows and work packages that are specialized for BIM.
+                    Dieses Demoprojekt bietet Rollen, Arbeitsabläufe und Arbeitspakete, die speziell auf BIM zugeschnitten sind.
 
-                    _Try the following steps:_
+                    _Probieren Sie die folgenden Schritte aus:_
 
-                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/members) in the project navigation.
-                    2.  _Upload and view 3D-models in IFC format:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) in the project navigation.
-                    3.  _Create and manage BCF issues linked directly in the IFC model:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Create.
-                    4.  _View the work in your projects:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    5.  _Create a new work package:_ → Go to [Work packages → Create]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
-                    6.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D) in the project navigation.
-                    7.  _Activate further modules:_ → Go to [Project settings → Modules]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/settings/modules).
-                    8.  _Check out the tile view to get an overview of your BCF issues:_ → Go to [Work packages]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
-                    9.  _Working agile? Create a new board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/boards)
+                    1.  _Laden Sie neue Mitglieder zu Ihrem Projekt ein:_ → Gehen Sie zu [Mitglieder]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/members).
+                    2.  _3D-Modelle im IFC-Format hochladen und anzeigen:_ → Gehen Sie zu [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf).
+                    3.  _BCF-Meldungen erstellen und verwalten, die direkt mit dem IFC-Modell verknüpft sind:_ → Gehen Sie zu [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Erstellen.
+                    4.  _Die Arbeiten in Ihren Projekten anzeigen:_ → Gehen Sie zu [Arbeitspakete]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D).
+                    5.  _Ein neues Arbeitspaket erstellen:_ → Gehen Sie zu [Arbeitspakete → Erstellen]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages/new?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22bcfIssueAssociated%22%2C%22o%22%3A%22%3D%22%2C%22v%22%3A%5B%22f%22%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D&type=11).
+                    6.  _Erstellen und Aktualisieren eines Gantt-Diagramms:_ → Gehen Sie zu [Gantt-Diagramm]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22assignee%22%2C%22responsible%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22list%22%7D).
+                    7.  _Weitere Module aktivieren:_ → Gehen Sie zu [Projekteinstellungen → Module]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/settings/modules).
+                    8.  _Sehen Sie sich die Kachelansicht an, um einen Überblick über Ihre BCF-Issues zu erhalten:_ → Gehen Sie zu [Arbeitspakete]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22priority%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D)
+                    9.  _Arbeiten Sie agil? Erstellen Sie ein neues Board:_ → Gehen Sie zu [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/boards)
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Hier finden Sie unsere [Benutzerhandbücher](https://www.openproject.org/docs/user-guide/).
+                    Bitte teilen Sie uns mit, falls Sie Fragen haben oder Unterstützung benötigen. Kontaktieren Sie uns: [support\[at\]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Mitglieder
@@ -464,9 +464,9 @@ de:
             item_0:
               subject: Projekt starten die Erstellung des BIM-Modells
               description: |-
-                The project Kickoff initializes the start of the project in your company. The whole project team should be invited to the Kickoff for a first briefing.
+                Der Projektstart initialisiert das Projekt in Ihrem Unternehmen. Alle Teilnehmenden des Projekts sollten für ein erste Einführung eingeladen werden.
 
-                The next step could be to check out the timetable and adjusting the appointments, by looking at the [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D).
+                Der nächste Schritt könnte das Prüfen der Verfügbarkeiten sein, hierfür können sie den [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22weeks%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) verwenden.
             item_1:
               subject: Projektvorbereitung
               description: Dieser Typ ist hierarchisch ein Elternteil der Typen &quot;Konflikt&quot; und &quot;Anfrage&quot;, stellt also eine allgemeine Notiz dar.
@@ -723,23 +723,23 @@ de:
                 options:
                   name: Erste Schritte
                   text: |
-                    We are glad you joined! We suggest to try a few things to get started in OpenProject.
+                    Wir freuen uns, dass Sie dabei sind. Wir empfehlen die folgenden Punkte auszuprobieren, um in OpenProject loszulegen.
 
-                    This demo project shows BCF management functionalities.
+                    Dieses beispielhafte Projekt zeigt BCF-Management Funktionalität.
 
-                    _Try the following steps:_
+                    _Probieren Sie die folgenden Schritte: _
 
-                    1.  _Invite new members to your project:_ → Go to [Members]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/members?show_add_members=true) in the project navigation.
-                    2.  _Upload and view 3D-models in IFC format:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) in the project navigation.
-                    3.  _Create and manage BCF issues linked directly in the IFC model:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Create.
-                    4.  _View the BCF files in your project:_ → Go to [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) in the project navigation.
-                    5.  _Load your BCF files:_ → Go to [BCF → Import.]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/issues/upload)
-                    6.  _Create and update a Gantt chart:_ → Go to [Gantt chart]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) in the project navigation.
-                    7.  _Activate further modules:_ → Go to [Project settings → Modules.]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/settings/modules)
-                    8.  _You love the agile approach? Create a board:_ → Go to [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/boards).
+                    1.  _Neue Mitglieder ins Projekt hinzufügen:_ → Gehen Sie zu [Mitglieder]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/members?show_add_members=true) in der Projektnavigation.
+                    2.  _3D-Modelle im IFC Format hochladen und ansehen:_ → Gehen Sie zu [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) in der Projektnavigation.
+                    3.  _BCF-Fälle anlegen und mit dem IFC-Modell verknüpfen:_ → Gehen Sie zu [BCF]({{opSetting:base_url}}/projects/##project.identifier:demo_bim_project/bcf) → Erstellen.
+                    4.  _Die BCF-Dateien im Projekt betrachten:_ → Gehen Sie zu [Arbeitspakete]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22type%22%2C%22id%22%2C%22subject%22%2C%22status%22%2C%22assignee%22%2C%22priority%22%5D%2C%22hl%22%3A%22status%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22id%3Aasc%22%2C%22f%22%3A%5B%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%2C%22dr%22%3A%22card%22%7D) in der Projektnavigation.
+                    5.  _BCF-Dateien importieren:_ → Gehen Sie zu [BCF → Importieren]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/issues/upload)
+                    6.  _Ein Gantt-Diagramm anlegen und bearbeiten:_ → Gehen Sie zu [Gantt]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/work_packages?query_props=%7B%22c%22%3A%5B%22id%22%2C%22subject%22%2C%22startDate%22%2C%22dueDate%22%5D%2C%22tv%22%3Atrue%2C%22tzl%22%3A%22days%22%2C%22hi%22%3Atrue%2C%22g%22%3A%22%22%2C%22t%22%3A%22startDate%3Aasc%22%2C%22f%22%3A%5B%7B%22n%22%3A%22status%22%2C%22o%22%3A%22o%22%2C%22v%22%3A%5B%5D%7D%5D%2C%22pa%22%3A1%2C%22pp%22%3A100%7D) in der Projektnavigation.
+                    7.  _Weitere Module aktivieren:_ → Gehen Sie zu [Projekteinstellungen → Module]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/settings/modules).
+                    8.  _Agile Arbeitsweise? Testen Sie unsere agilen Boards:_ → Gehen Sie zu [Boards]({{opSetting:base_url}}/projects/##project.identifier:demo_bcf_management_project/boards)
 
-                    Here you will find our [User Guides](https://www.openproject.org/docs/user-guide/).
-                    Please let us know if you have any questions or need support. Contact us: [support\[at\]openproject.com](mailto:support@openproject.com).
+                    Hier finden Sie unsere [User Guides](https://www.openproject.org/docs/user-guide/).
+                    Bitte kontaktieren Sie uns gerne bei offenen Fragen haben wenn Sie Unterstützung benötigen: [Support[at]openproject.com](mailto:support@openproject.com).
               item_4:
                 options:
                   name: Mitglieder

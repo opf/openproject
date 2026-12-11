@@ -6,6 +6,7 @@ sv:
         oidc_group_name: OpenID-gruppidentifierare
       openid_connect/provider:
         acr_values: ACR-värden
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: Auktoriseringsslutpunkt
         claims: Anspråk
         client_id: Klient-ID
@@ -69,6 +70,9 @@ sv:
         title: Testa reguljära uttryck
     instructions:
       acr_values: 'Begär icke-nödvändiga anspråk i ett enklare format. Mer information finns i [vår dokumentation om acr_values](docs_url).
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: 'Du kan begära ytterligare anspråk för slutpunkterna userinfo och id token. Mer information finns i [vår OpenID Connect-dokumentation](docs_url).
