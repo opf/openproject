@@ -138,6 +138,25 @@ RSpec.describe Category do
         expect(work_package.reload.category_id).to eq target.id
         expect(work_package.categories).to contain_exactly(created_category, target)
       end
+
+      it "keeps the category id when a further category is deleted" do
+        remaining_category.destroy
+
+        expect(work_package.reload.category_id).to eq created_category.id
+        expect(work_package.categories).to contain_exactly(created_category)
+      end
+
+      it "sets each work package's own first category after reassigning" do
+        other_work_package = create(:work_package, project:)
+        other_work_package.category_ids_replacements = [remaining_category.id]
+        other_work_package.save!
+        target = create(:category, project:, name: "Zzz")
+
+        remaining_category.destroy(target)
+
+        expect(work_package.reload.category_id).to eq created_category.id
+        expect(other_work_package.reload.category_id).to eq target.id
+      end
     end
   end
 end
