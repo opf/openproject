@@ -38,13 +38,6 @@ module LlmConnections
 
       def llm_model = semantic_index.llm_model.external_id
 
-      STATE_LABEL_SCHEMES = {
-        "not_indexed" => :secondary,
-        "indexing" => :attention,
-        "ready" => :success,
-        "failed" => :danger
-      }.freeze
-
       def row_css_id
         "llm-semantic-index-row-#{semantic_index.id}"
       end
@@ -70,7 +63,7 @@ module LlmConnections
       end
 
       def status
-        safe_join([status_line, progress_percentage, failed_work_packages, error_message].compact)
+        render(LlmConnections::SemanticIndexes::StatusComponent.new(semantic_index))
       end
 
       def automatic_indexing
@@ -117,60 +110,6 @@ module LlmConnections
         render(Primer::Beta::Text.new(tag: :div, color: :muted, font_size: :small, classes: "ellipsis")) do
           semantic_index.description
         end
-      end
-
-      def status_line
-        render(Primer::Box.new(display: :flex, align_items: :center, flex_wrap: :wrap, classes: "gap-2")) do
-          safe_join([status_label, progress_bar].compact)
-        end
-      end
-
-      def status_label
-        render(Primer::Beta::Label.new(scheme: STATE_LABEL_SCHEMES.fetch(semantic_index.status))) do
-          I18n.t("admin.semantic_indexes.states.#{semantic_index.status}")
-        end
-      end
-
-      def indexing_progress
-        return unless OpenProject::Llm::Pgvector.available?
-
-        @indexing_progress ||= Llm::IndexingProgress.new(semantic_index)
-      end
-
-      def progress_bar
-        return unless indexing_progress
-
-        render(Primer::Beta::ProgressBar.new(size: :small, flex: 1, style: "min-width: 10rem",
-                                             test_selector: "llm-semantic-index--progress-#{semantic_index.id}")) do |bar|
-          bar.with_item(percentage: indexing_progress.percentage(indexing_progress.indexed_count), bg: :success_emphasis)
-          bar.with_item(percentage: indexing_progress.percentage(indexing_progress.failed_count), bg: :danger_emphasis)
-        end
-      end
-
-      def progress_percentage
-        return unless indexing_progress
-
-        render(Primer::Beta::Text.new(tag: :div, color: :subtle, font_size: :small, mt: 1)) do
-          percentage = indexing_progress.percentage(indexing_progress.done_count)
-          I18n.t("admin.semantic_indexes.indexing.progress", percentage:)
-        end
-      end
-
-      def failed_work_packages
-        count = indexing_progress&.failed_count.to_i
-        return if count.zero?
-
-        failure_message(I18n.t("admin.semantic_indexes.indexing.failed_work_packages", count:))
-      end
-
-      def error_message
-        return if semantic_index.error_message.blank?
-
-        failure_message(semantic_index.error_message)
-      end
-
-      def failure_message(text)
-        render(Primer::Beta::Text.new(tag: :div, color: :danger, font_size: :small, mt: 1)) { text }
       end
 
       def menu_id = "llm-semantic-index-menu-#{semantic_index.id}"
