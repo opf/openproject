@@ -70,6 +70,12 @@ RSpec.describe AccessibilityHelper do
       end
     end
 
+    it "uses the current locale for a caption built by a proc" do
+      I18n.with_locale(:de) do
+        expect(helper.menu_item_locale(menu_item(:new_document, caption: ->(_) { "Translated caption" }))).to be_nil
+      end
+    end
+
     it "marks a missing translation as English" do
       I18n.with_locale(:de) do
         expect(helper.menu_item_locale(menu_item(:missing_caption, caption: :label_missing_caption))).to eq(:en)
