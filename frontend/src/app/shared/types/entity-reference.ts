@@ -31,8 +31,17 @@ export type EntityReference =
   | { id:EntityId; href?:string|null; name?:string }
   | { id?:EntityId|null; href:string; name?:string };
 
+const numeric = /^[+-]?\d*\.?\d+$/;
+
+function isEntityIdString(value:string):boolean {
+  if (value.trim() !== value || value.length === 0) {
+    return false;
+  }
+  return !numeric.test(value) || /^[1-9]\d*$/.test(value);
+}
+
 export function isEntityId(value:unknown):value is EntityId {
-  return (typeof value === 'string' && value.length > 0)
+  return (typeof value === 'string' && isEntityIdString(value))
     || (Number.isSafeInteger(value) && (value as number) > 0);
 }
 

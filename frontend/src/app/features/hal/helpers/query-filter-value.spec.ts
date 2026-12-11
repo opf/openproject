@@ -138,7 +138,8 @@ describe('serializeQueryFilterValue', () => {
 describe('decodeEntityReference', () => {
   it.each([
     ['a numeric ID', { id: 7 }],
-    ['a string ID', { id: 'DREAM-1061' }],
+    ['a numeric string ID', { id: '7' }],
+    ['a semantic string ID', { id: 'DREAM-1061' }],
     ['a link reference', { href: '/api/v3/work_packages/{id}' }],
   ])('accepts %s', (_label, value) => {
     expect(decodeEntityReference(value)).toEqual(value);
@@ -154,6 +155,12 @@ describe('decodeEntityReference', () => {
     ['a negative ID', { id: -1 }],
     ['a fractional ID', { id: 1.5 }],
     ['an empty string ID', { id: '' }],
+    ['a blank string ID', { id: ' ' }],
+    ['a padded string ID', { id: ' 7' }],
+    ['a zero string ID', { id: '0' }],
+    ['a negative string ID', { id: '-1' }],
+    ['a fractional string ID', { id: '1.5' }],
+    ['a zero-padded string ID', { id: '07' }],
     ['a non-string name', { id: 1, name: 1 }],
     ['an array', []],
     ['a date', new Date()],
