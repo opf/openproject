@@ -53,7 +53,7 @@ get:
 
         + entity_id: Filter time entries for the specified entity IDs.
 
-        + project_id: Filter time entries by project. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
+        + project_id: Filter time entries by project. Accepts project IDs and project identifiers, see [project filters](https://www.openproject.org/docs/api/filters/#project-filters).
 
         + user_id: Filter time entries by users
 
