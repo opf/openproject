@@ -48,7 +48,7 @@ RSpec.describe "Board remote changes resolution", :js do
   end
 
   let!(:priority) { create(:default_priority) }
-  let!(:open_status) { create(:default_status, name: "Open") }
+  let!(:open_status) { create(:status, name: "Open") }
   let!(:work_package1) { create(:work_package, project:, subject: "Work package A", status: open_status) }
   let!(:work_package2) { create(:work_package, project:, subject: "Work package B", status: open_status) }
 

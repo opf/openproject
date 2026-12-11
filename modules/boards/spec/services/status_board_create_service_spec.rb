@@ -31,7 +31,6 @@ require "spec_helper"
 
 RSpec.describe Boards::StatusBoardCreateService do
   shared_let(:project) { create(:project) }
-  shared_let(:global_default) { create(:default_status) }
   shared_let(:user) { build_stubbed(:admin) }
   shared_let(:instance) { described_class.new(user:) }
 
@@ -58,7 +57,9 @@ RSpec.describe Boards::StatusBoardCreateService do
       expect(board.options[:type]).to eq("action")
     end
 
-    it "starts without columns, even with a global default status" do
+    it "starts without columns, even when statuses exist" do
+      create(:status)
+
       expect(subject.result.widgets).to be_empty
       expect(Query.count).to eq 0
     end

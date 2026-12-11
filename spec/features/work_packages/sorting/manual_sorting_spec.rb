@@ -257,7 +257,7 @@ RSpec.describe "Manual sorting of WP table", :js, :selenium do
         q.save!
       end
     end
-    let!(:status) { create(:default_status) }
+    let!(:status) { create(:status) }
     let!(:priority) { create(:default_priority) }
 
     before do

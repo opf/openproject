@@ -32,7 +32,7 @@ require_relative "../../support/pages/backlog"
 
 RSpec.describe "A read-only work package card in Backlogs",
                :js, :selenium, with_ee: %i[readonly_work_packages] do
-  let!(:default_status) { create(:default_status) }
+  let!(:status) { create(:status) }
   let!(:rejected_status) { create(:status, :readonly, name: "Rejected") }
 
   let(:type) { create(:type) }
@@ -53,7 +53,7 @@ RSpec.describe "A read-only work package card in Backlogs",
   let!(:sprint) { create(:sprint, project:) }
   let!(:other_sprint) { create(:sprint, project:) }
 
-  let!(:movable_wp) { create(:work_package, sprint:, type:, project:, status: default_status) }
+  let!(:movable_wp) { create(:work_package, sprint:, type:, project:, status:) }
   let!(:rejected_wp) { create(:work_package, sprint:, type:, project:, status: rejected_status) }
 
   let(:backlogs_page) { Pages::Backlog.new(project) }

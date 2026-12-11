@@ -37,7 +37,6 @@ RSpec.describe "Query selection" do
     create(:user, member_with_roles: { project => role })
   end
 
-  let(:default_status) { create(:default_status) }
   let(:wp_page) { Pages::WorkPackagesTable.new project }
   let(:filters) { Components::WorkPackages::Filters.new }
 
@@ -57,8 +56,6 @@ RSpec.describe "Query selection" do
   let(:work_packages_page) { WorkPackagesPage.new(project) }
 
   before do
-    default_status
-
     login_as(current_user)
   end
 

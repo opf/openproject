@@ -35,7 +35,7 @@ RSpec.describe "Start and finish sprints", :js do
   shared_let(:project) do
     create(:project, enabled_module_names: %i[backlogs work_package_tracking board_view])
   end
-  shared_let(:default_status) { create(:default_status) }
+  shared_let(:default_status) { create(:status) }
 
   let(:permissions) do
     %i[view_sprints add_work_packages view_work_packages create_sprints manage_sprint_items
@@ -48,7 +48,7 @@ RSpec.describe "Start and finish sprints", :js do
   let(:planning_page) { Pages::Backlog.new(project) }
   let(:story_type) { create(:type_feature) }
   let(:task_type) do
-    type = create(:type_task)
+    type = create(:type_task, default_status:)
     project.project_types.create!(type:)
 
     type

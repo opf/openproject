@@ -59,15 +59,15 @@ RSpec.describe TypeVariant do
   describe "#statuses" do
     subject(:statuses) { variant.statuses }
 
-    let!(:global_default) { create(:default_status) }
+    let!(:other_status) { create(:status) }
     let(:workflow_default) { create(:status) }
     let(:variant) { bug.default_variant }
 
     before { variant.workflow.update!(default_status: workflow_default) }
 
-    it "includes the workflow's default status rather than the global one" do
+    it "includes its workflow's default status and no other" do
       expect(statuses).to include(workflow_default)
-      expect(statuses).not_to include(global_default)
+      expect(statuses).not_to include(other_status)
     end
   end
 
@@ -105,7 +105,7 @@ RSpec.describe TypeVariant do
 
     let(:variant) { bug.default_variant }
 
-    before { create(:default_status) }
+    before { create(:status) }
 
     context "with a workflow" do
       let(:workflow_default) { create(:status) }

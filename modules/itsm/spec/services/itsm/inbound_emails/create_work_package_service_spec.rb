@@ -33,7 +33,9 @@ require_module_spec_helper
 RSpec.describe ITSM::InboundEmails::CreateWorkPackageService do
   subject(:result) { described_class.new(user:).call(mailbox:, email: ITSM::InboundEmail.new(raw)) }
 
-  let(:project) { create(:project_with_types) }
+  let(:status) { create(:status) }
+  let(:type) { create(:type, default_status: status) }
+  let(:project) { create(:project, types: [type]) }
   let(:permissions) { %i[view_work_packages add_work_packages add_work_package_comments] }
   let(:user) { create(:user, member_with_permissions: { project => permissions }) }
   let(:mailbox) { create(:itsm_incoming_mailbox, project:, email: "support@example.com", aliases: ["help@example.com"]) }
@@ -49,13 +51,12 @@ RSpec.describe ITSM::InboundEmails::CreateWorkPackageService do
       .to_s
   end
   let(:work_package) { result.result.work_package }
-  let!(:status) { create(:default_status) }
   let!(:priority) { create(:default_priority) }
 
   it "creates a work package in the mailbox's project" do
     expect(result).to be_success
     expect(work_package).to have_attributes(project:, author: user, subject: "Printer broken",
-                                            type: project.enabled_types.first, status:, priority:)
+                                            type:, status:, priority:)
   end
 
   it "puts the email text in a code block" do

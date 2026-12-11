@@ -42,7 +42,7 @@ RSpec.describe OpenProject::Bim::BcfXml::IssueReader do
   end
   let(:bcf_manager) { create(:user) }
   let(:workflow) do
-    create(:workflow_with_default_status,
+    create(:status_transition,
            role: manage_bcf_role,
            type:)
   end

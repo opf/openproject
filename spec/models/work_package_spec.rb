@@ -260,7 +260,6 @@ RSpec.describe WorkPackage do
     subject(:default_status) { work_package.default_status }
 
     let(:work_package) { described_class.new }
-    let!(:global_default) { create(:default_status) }
 
     context "with a type variant" do
       let(:in_progress) { build_stubbed(:status) }
@@ -275,7 +274,9 @@ RSpec.describe WorkPackage do
     end
 
     context "without a type variant" do
-      it "has none, even with a global default" do
+      it "has none, even when statuses exist" do
+        create(:status)
+
         expect(default_status).to be_nil
       end
     end

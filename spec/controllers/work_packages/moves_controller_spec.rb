@@ -44,7 +44,7 @@ RSpec.describe WorkPackages::MovesController, with_settings: { journal_aggregati
   end
   shared_let(:type) { create(:type) }
   shared_let(:type2) { create(:type) }
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:priority) }
   shared_let(:target_priority) { create(:priority) }
   shared_let(:project) do

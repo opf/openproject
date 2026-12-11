@@ -42,7 +42,7 @@ RSpec.describe "Board management spec", :js, :selenium do
   let(:filters) { Components::WorkPackages::Filters.new }
 
   let!(:priority) { create(:default_priority) }
-  let!(:status) { create(:default_status) }
+  let!(:status) { create(:status) }
 
   before do
     project

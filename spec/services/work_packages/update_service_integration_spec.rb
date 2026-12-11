@@ -30,9 +30,6 @@
 require "spec_helper"
 
 RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
-  # Created first, so the workflows of the types below start in it.
-  shared_let(:default_status) { create(:default_status, name: "default_status") }
-  shared_let(:non_default_status) { create(:status, name: "non_default_status") }
   shared_let(:type) { create(:type_task) }
   shared_let(:milestone_type) { create(:type_milestone) }
   shared_let(:autosubject_type) do
@@ -43,6 +40,8 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
   shared_let(:project) do
     create(:project, types: project_types)
   end
+  shared_let(:default_status) { create(:status, name: "default_status") }
+  shared_let(:non_default_status) { create(:status, name: "non_default_status") }
 
   shared_let(:role) do
     create(:project_role,
@@ -626,7 +625,7 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     let(:attributes) { { type: family_root } }
 
     before do
-      variant.update!(workflow: create(:named_workflow))
+      variant.update!(workflow: create(:named_workflow, default_status:))
 
       create(:workflow, type: family_root, role:,
                         old_status_id: root_only_status.id, new_status_id: root_only_status.id)
@@ -687,7 +686,7 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     end
 
     context "when changing only the type to one the status is not valid for" do
-      let(:work_package) { create(:work_package, subject: "work_package", status: non_default_status) }
+      let(:work_package) { create(:work_package, status: non_default_status) }
       let(:attributes) { { type: other_type } }
 
       it "updates the status and records the type change as the cause on the journal" do

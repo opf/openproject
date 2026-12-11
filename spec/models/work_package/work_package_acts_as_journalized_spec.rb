@@ -34,7 +34,7 @@ RSpec.describe WorkPackage do
     shared_let(:user) { create(:user) }
     shared_let(:type) { create(:type) }
     shared_let(:other_type) { create(:type) }
-    shared_let(:status) { create(:default_status) }
+    shared_let(:status) { create(:status) }
     shared_let(:priority) { create(:priority) }
     shared_let(:project) { create(:project, types: [type, other_type]) }
     shared_let(:parent_work_package) { create(:work_package) }

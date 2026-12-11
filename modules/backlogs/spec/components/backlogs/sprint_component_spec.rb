@@ -34,7 +34,7 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
   shared_let(:type_feature) { create(:type_feature) }
   shared_let(:type_task) { create(:type_task) }
-  shared_let(:default_status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:default_priority) { create(:default_priority) }
   shared_let(:user) { create(:admin) }
   current_user { user }
@@ -56,11 +56,11 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
   describe "rendering" do
     context "with work packages" do
       let!(:work_package1) do
-        create(:work_package, project:, type: type_feature, status: default_status,
+        create(:work_package, project:, type: type_feature, status:,
                               priority: default_priority, story_points: 5, position: 1, sprint:)
       end
       let!(:work_package2) do
-        create(:work_package, project:, type: type_feature, status: default_status,
+        create(:work_package, project:, type: type_feature, status:,
                               priority: default_priority, story_points: 3, position: 2, sprint:)
       end
 
@@ -190,7 +190,7 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
       let(:role) { create(:project_role, permissions: %i[view_sprints view_work_packages]) }
       let(:user) { create(:user, member_with_roles: { project => role }) }
       let!(:work_package1) do
-        create(:work_package, project:, type: type_feature, status: default_status,
+        create(:work_package, project:, type: type_feature, status:,
                               priority: default_priority, story_points: 5, position: 1, sprint:)
       end
 
@@ -504,7 +504,7 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
           let(:project) { create(:project, sprint_sharing: "no_sharing", types: [type_feature, type_task]) }
           let(:sprint_owner) { create(:project, sprint_sharing: "no_sharing", types: [type_feature, type_task]) }
           let!(:work_package) do
-            create(:work_package, project:, type: type_feature, status: default_status,
+            create(:work_package, project:, type: type_feature, status:,
                                   priority: default_priority, sprint:)
           end
 
@@ -574,7 +574,7 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
                                      start_date: Date.yesterday, finish_date: Date.tomorrow)
           end
           let!(:work_package_for_active_shared_sprint) do
-            create(:work_package, project:, type: type_feature, status: default_status,
+            create(:work_package, project:, type: type_feature, status:,
                                   priority: default_priority, sprint: active_shared_sprint)
           end
 
@@ -602,7 +602,7 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
                                             start_date: Date.tomorrow, finish_date: Date.tomorrow + 7)
             end
             let!(:work_package) do
-              create(:work_package, project:, type: type_feature, status: default_status,
+              create(:work_package, project:, type: type_feature, status:,
                                     priority: default_priority, sprint:)
             end
 

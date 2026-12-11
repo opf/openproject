@@ -32,7 +32,7 @@ RSpec.describe "Calendar create new work package", :js, :selenium do
   include_context "with calendar full access"
 
   let(:type_task) { create(:type_task) }
-  let!(:status) { create(:default_status) }
+  let!(:status) { create(:status) }
   let!(:priority) { create(:default_priority) }
 
   before do

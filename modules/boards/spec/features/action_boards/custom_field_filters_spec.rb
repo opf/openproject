@@ -51,7 +51,7 @@ RSpec.describe "Custom field filter in boards",
   end
 
   let!(:priority) { create(:default_priority) }
-  let!(:open_status) { create(:default_status, name: "Open") }
+  let!(:open_status) { create(:status, name: "Open") }
   let!(:closed_status) { create(:status, category: "closed", name: "Closed") }
 
   let!(:work_package) do

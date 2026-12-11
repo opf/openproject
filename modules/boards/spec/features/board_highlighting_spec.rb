@@ -59,7 +59,7 @@ RSpec.describe "Work Package boards spec", :js do
   let!(:priority2) { create(:priority, color: color2) }
   let!(:type) { create(:type, color:) }
   let!(:type2) { create(:type, color: color2) }
-  let!(:open_status) { create(:default_status, name: "Open") }
+  let!(:open_status) { create(:status, name: "Open") }
 
   let(:board_index) { Pages::BoardIndex.new(project) }
 

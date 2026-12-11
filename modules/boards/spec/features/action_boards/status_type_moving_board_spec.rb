@@ -53,7 +53,7 @@ RSpec.describe "Status action board",
   let(:board_index) { Pages::BoardIndex.new(project) }
 
   let!(:priority) { create(:default_priority) }
-  let!(:open_status) { create(:default_status, name: "Open") }
+  let!(:open_status) { create(:status, name: "Open") }
   let!(:closed_status) { create(:status, category: "closed", name: "Closed") }
 
   let(:task_wp) do
