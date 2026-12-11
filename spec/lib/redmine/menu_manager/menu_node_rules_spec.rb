@@ -70,8 +70,13 @@ RSpec.describe Redmine::MenuManager::MenuNodeRules do
         expect(rules.first_level_menu_items_for(:test_menu, project).map(&:name)).to eq([:skipped])
       end
 
-      it "checks permissions for the given user" do
-        expect(rules.first_level_menu_items_for(:test_menu, project, nil).map(&:name)).to eq([:skipped])
+      context "when the current user may see every item" do
+        before { allow(current_user).to receive(:allowed_based_on_permission_context?).and_return(true) }
+
+        it "checks permissions for the given user instead" do
+          expect(rules.first_level_menu_items_for(:test_menu, project).map(&:name)).to eq(%i[skipped denied])
+          expect(rules.first_level_menu_items_for(:test_menu, project, nil).map(&:name)).to eq([:skipped])
+        end
       end
     end
   end
