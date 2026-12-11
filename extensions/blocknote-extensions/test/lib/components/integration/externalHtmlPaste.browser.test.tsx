@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { renderEditor } from '../../../helpers/renderEditor';
 import {
@@ -9,6 +9,7 @@ import {
   computeWorkPackageInlineExternalData,
   buildWorkPackageInlineExternalDOM,
 } from '../../../../lib/components/InlineWorkPackage/externalHtml';
+import { BLOCK_WP_TYPE, INLINE_WP_TYPE } from '../../../../lib/utils/nodeTypes';
 
 // Simulate a paste from an external source (e.g. Hocuspocus markdown export or
 // another editor) by dispatching a ClipboardEvent carrying the serialized HTML.
@@ -46,5 +47,42 @@ describe('Paste external HTML — inline work package', () => {
 
     await expect.element(page.getByText('#123')).toBeVisible();
     await expect.element(page.getByText('Fix login bug')).toBeVisible();
+  });
+});
+
+describe('Paste work packages copied in another browser', () => {
+  it('recreates the cards and chips instead of plain links', async () => {
+    let editor:any;
+    renderEditor({
+      onEditor: (e) => { editor = e; },
+      initialContent: [
+        { type: 'paragraph', content: ['See ', { type: INLINE_WP_TYPE, props: { wpid: '123' } }, ' now'] },
+        { type: BLOCK_WP_TYPE, props: { wpid: 456, size: 'xl' } },
+        { type: 'paragraph', content: ['Done'] },
+      ],
+    });
+    await expect.element(page.getByTestId('block-card')).toBeVisible();
+
+    const copied = new DataTransfer();
+    const onCopy = (event:ClipboardEvent) => {
+      for (const type of ['text/html', 'text/plain']) copied.setData(type, event.clipboardData!.getData(type));
+    };
+    window.addEventListener('copy', onCopy);
+    editor.focus();
+    editor.setSelection(editor.document[0], editor.document[2]);
+    await userEvent.keyboard('{Control>}c{/Control}');
+    window.removeEventListener('copy', onCopy);
+
+    editor.replaceBlocks(editor.document, [{ type: 'paragraph' }]);
+    await userEvent.click(page.getByRole('textbox'));
+    pasteHtml(copied.getData('text/html'), copied.getData('text/plain'));
+
+    await vi.waitFor(() => {
+      expect(editor.document).toMatchObject([
+        { type: 'paragraph', content: [{ type: 'text' }, { type: INLINE_WP_TYPE }, { type: 'text' }] },
+        { type: BLOCK_WP_TYPE, props: { wpid: 456, size: 'xl' } },
+        { type: 'paragraph', content: [{ type: 'text' }] },
+      ]);
+    });
   });
 });
