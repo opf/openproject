@@ -49,7 +49,7 @@ RSpec.describe Repositories::Gitlab::SetupWizard do
   end
 
   context "with a provider whose webhook user was left blank" do
-    let(:provider) { create(:repository_provider, gitlab_user_id: nil) }
+    let(:provider) { create(:repository_provider, webhook_user_id: nil) }
 
     it "continues with the webhook and generates its secret" do
       expect(wizard.prepare_next_step).to eq(:webhook)
@@ -58,7 +58,7 @@ RSpec.describe Repositories::Gitlab::SetupWizard do
   end
 
   context "with a completely configured provider" do
-    let(:provider) { create(:repository_provider, gitlab_user_id: nil, webhook_secret: "secret") }
+    let(:provider) { create(:repository_provider, webhook_user_id: nil, webhook_secret: "secret") }
 
     it "has no next step" do
       expect(wizard.prepare_next_step).to be_nil

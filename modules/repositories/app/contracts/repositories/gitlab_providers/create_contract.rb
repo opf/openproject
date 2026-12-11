@@ -29,7 +29,7 @@
 
 module Repositories
   module GitlabProviders
-    class CreateContract < BaseContract
+    class CreateContract < Providers::BaseContract
     end
   end
 end

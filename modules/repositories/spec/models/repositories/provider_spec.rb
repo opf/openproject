@@ -29,7 +29,7 @@
 
 require "spec_helper"
 
-RSpec.describe Repositories::GitlabProvider do
+RSpec.describe Repositories::Provider do
   describe ".for_web_url" do
     let!(:provider) { create(:repository_provider, url: "https://gitlab.example.com") }
     let!(:other_provider) { create(:repository_provider, url: "https://gitlab.example.com:8443/gitlab") }
@@ -52,6 +52,12 @@ RSpec.describe Repositories::GitlabProvider do
       expect(described_class.for_web_url(nil)).to be_nil
       expect(described_class.for_web_url("https://exa mple.com")).to be_nil
     end
+
+    it "only finds providers of the type it is called on" do
+      url = "https://gitlab.example.com/group/project/-/merge_requests/4"
+
+      expect(Repositories::GithubProvider.for_web_url(url)).to be_nil
+    end
   end
 
   describe "#webhook_user_configured?" do
@@ -62,17 +68,17 @@ RSpec.describe Repositories::GitlabProvider do
     end
 
     it "is true after explicitly choosing no webhook user" do
-      provider.update!(gitlab_user_id: "")
+      provider.update!(webhook_user_id: "")
 
       expect(provider.reload).to be_webhook_user_configured
-      expect(provider.gitlab_user_id).to be_nil
+      expect(provider.webhook_user_id).to be_nil
     end
 
     it "is true after choosing a webhook user" do
-      provider.update!(gitlab_user_id: "42")
+      provider.update!(webhook_user_id: "42")
 
       expect(provider.reload).to be_webhook_user_configured
-      expect(provider.gitlab_user_id).to eq(42)
+      expect(provider.webhook_user_id).to eq(42)
     end
   end
 end

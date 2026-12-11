@@ -31,8 +31,8 @@ module Repositories::Admin
   class WebhookUserForm < ApplicationForm
     form do |f|
       f.autocompleter(
-        name: :gitlab_user_id,
-        label: model.class.human_attribute_name(:gitlab_user_id),
+        name: :webhook_user_id,
+        label: model.class.human_attribute_name(:webhook_user_id),
         caption: I18n.t("repositories.admin.steps.webhook_user.caption"),
         input_width: :large,
         autocomplete_options: {

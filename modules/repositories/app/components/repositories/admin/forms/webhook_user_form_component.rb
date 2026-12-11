@@ -30,6 +30,6 @@
 module Repositories::Admin::Forms
   class WebhookUserFormComponent < StepFormComponent
     def self.step_name = :webhook_user
-    def self.attributes = %i[gitlab_user_id]
+    def self.attributes = %i[webhook_user_id]
   end
 end
