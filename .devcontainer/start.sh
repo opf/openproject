@@ -49,6 +49,15 @@ if [ -f "${DEVCONTAINER_DIR}/start.user.sh" ]; then
   source "${DEVCONTAINER_DIR}/start.user.sh"
 fi
 mkdir -p "${DEVCONTAINER_DIR}/logs"
+
+# tmp/ outlives the container, so a server killed with it leaves its pid file
+# behind, and Rails refuses to start while the file exists.
+SERVER_PID_FILE="${DEVCONTAINER_DIR}/../tmp/pids/server.pid"
+if [ -f "${SERVER_PID_FILE}" ] &&
+  ! grep -qaE "puma|rails" "/proc/$(cat "${SERVER_PID_FILE}")/cmdline" 2>/dev/null; then
+  rm -f "${SERVER_PID_FILE}"
+fi
+
 screen -L -Logfile "${DEVCONTAINER_DIR}/logs/backend.log" -dmS backend bundle exec rails server -u puma -b 0.0.0.0
 screen -L -Logfile "${DEVCONTAINER_DIR}/logs/frontend.log" -dmS frontend npm run serve
 screen -L -Logfile "${DEVCONTAINER_DIR}/logs/worker.log" -dmS worker bundle exec good_job start
