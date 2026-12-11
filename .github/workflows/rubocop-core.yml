@@ -22,7 +22,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.345.0
+        uses: ruby/setup-ruby@v1.347.0
       - name: Run RuboCop
         uses: reviewdog/action-rubocop@v2.23.0
         with:
