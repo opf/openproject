@@ -74,11 +74,30 @@ module WorkPackageTypes
                                label: label(:allow_project_variants),
                                caption: I18n.t("types.edit.details.allow_project_variants_caption"))
       end
+
+      default_status_select(details_form) if asks_default_status?
     end
 
     private
 
     def inherited? = model.is_a?(TypeVariant)
+
+    # Otherwise the type reuses an existing workflow, along with its default status.
+    def asks_default_status? = model.is_a?(Type) && model.new_record? && !::Workflow.exists?
+
+    def default_status_select(form)
+      form.select_list(name: :default_status_id,
+                       label: label(:default_status),
+                       caption: I18n.t("types.edit.details.default_status_caption"),
+                       required: true,
+                       include_blank: I18n.t(:actionview_instancetag_blank_option),
+                       input_width: :large,
+                       validation_message: validation_message_for(:default_status_id)) do |list|
+        Status.where(is_readonly: false).to_a.each do |status|
+          list.option(value: status.id, label: status.name, selected: status.id == model.default_status_id)
+        end
+      end
+    end
 
     def name_attribute = inherited? ? :variant_name : :name
 

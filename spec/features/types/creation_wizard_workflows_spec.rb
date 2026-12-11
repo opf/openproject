@@ -118,7 +118,8 @@ RSpec.describe "Type creation wizard workflows step", :js do
   it "keeps the first role's transitions when continuing from another role's empty tab" do
     visit_workflow_wizard(roles: [role2])
 
-    expect(page).to have_heading "No status transitions configured"
+    # The workflow's default status is the only one the empty role tab lists.
+    within("#workflow_form_always") { expect(page).to have_text(type.default_variant.workflow.default_status.name) }
 
     name_workflow_and_continue("Empty tab flow")
 

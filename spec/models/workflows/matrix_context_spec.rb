@@ -30,7 +30,7 @@
 require "spec_helper"
 
 RSpec.describe Workflows::MatrixContext do
-  shared_let(:variant) { create(:type).default_variant }
+  shared_let(:variant) { create(:type, default_status_id: nil).default_variant }
   shared_let(:workflow) { variant.workflow }
   shared_let(:role) { create(:project_role) }
   shared_let(:other_role) { create(:project_role) }

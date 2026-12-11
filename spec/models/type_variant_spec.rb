@@ -30,8 +30,8 @@
 require "spec_helper"
 
 RSpec.describe TypeVariant do
-  shared_let(:bug) { create(:type, name: "Bug") }
-  shared_let(:task) { create(:type, name: "Task") }
+  shared_let(:bug) { create(:type, name: "Bug", default_status_id: nil) }
+  shared_let(:task) { create(:type, name: "Task", default_status_id: nil) }
 
   let(:aspect) { described_class::DEFAULTS }
 

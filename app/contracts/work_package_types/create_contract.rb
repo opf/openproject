@@ -38,5 +38,20 @@ module WorkPackageTypes
     attribute :name
 
     validates :is_milestone, :is_in_roadmap, :allow_project_variants, inclusion: { in: [true, false] }
+    # Not a column: it only seeds the base workflow's default status, so only a new type needs one.
+    validates :default_status_id, presence: true, if: -> { model.new_record? }
+    validate :validate_default_status, if: -> { model.new_record? && model.default_status_id.present? }
+
+    private
+
+    def validate_default_status
+      status = Status.find_by(id: model.default_status_id)
+
+      if status.nil?
+        errors.add(:default_status_id, :does_not_exist)
+      elsif status.is_readonly?
+        errors.add(:default_status_id, :readonly)
+      end
+    end
   end
 end
