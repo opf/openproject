@@ -46,16 +46,19 @@ export default class extends Controller {
   static metaNames = ['csrf-token'];
   declare readonly csrfToken:string;
 
-  connect():void {
+  initialize():void {
     useMeta(this, { suffix: false });
     this.focusInput();
+  }
+
+  connect():void {
     this.addNotes();
     this.storeInitialValues();
   }
 
   storeInitialValues():void {
-    this.element.querySelectorAll('input[type="text"], input[type="number"]').forEach((input) => {
-      (input as HTMLInputElement).dataset.initialValue = (input as HTMLInputElement).value;
+    this.element.querySelectorAll<HTMLInputElement>('input[type="text"], input[type="number"]').forEach((input) => {
+      input.dataset.initialValue ??= input.value;
     });
   }
 

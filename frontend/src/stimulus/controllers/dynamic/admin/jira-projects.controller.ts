@@ -53,8 +53,11 @@ export default class extends Controller {
     private requestQueue:(() => Promise<void>)[] = [];
     private drainingQueue = false;
 
-    connect():void {
+    initialize():void {
         useMeta(this, {suffix: false});
+    }
+
+    connect():void {
         this.debouncedFilter = debounce(
             (filter:string) => this.submitFilter(filter),
             this.debounceValue,
