@@ -230,7 +230,7 @@ In these Release Notes, we will give an overview of important feature changes. A
 ## Contributions
 A very special thank you goes to our sponsors for this release.
 Also a big thanks to our Community members for reporting bugs and helping us identify and provide fixes.
-Special thanks for reporting and finding bugs go to James Neale, Darren Cadwallader, Christophe GESCHÉ, Max Mulatz, Florian Stoppacher, Markus K. Doe, Christoph Jansen, Florian Wohlschlager, Henryk Chen, Nova Bonic, Alfonso Mancilla, Christoph Beck, Joel Koch.
+Special thanks for reporting and finding bugs go to James Neale, Darren Cadwallader, Christophe GESCHÉ, Max Mulatz, Florian Stoppacher, Markus K. Doe, Christoph Jansen, Florian Wohlschlager, Henryk Chen, Alfonso Mancilla, Joel Koch.
 
 Last but not least, we are very grateful for our very engaged translation contributors on Crowdin, who translated quite a few OpenProject strings!
 Would you like to help out with translations yourself?
