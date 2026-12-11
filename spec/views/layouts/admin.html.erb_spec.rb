@@ -33,11 +33,11 @@ RSpec.describe "layouts/admin" do
   shared_let(:admin) { create(:admin) }
 
   include Redmine::MenuManager::MenuHelper
+
   helper Redmine::MenuManager::MenuHelper
 
   before do
     without_partial_double_verification do
-
       parent_menu_item = Object.new
       allow(parent_menu_item).to receive(:name).and_return :root
       allow(view).to receive_messages(current_menu_item: :authentication_settings, current_user: admin,
@@ -56,7 +56,9 @@ RSpec.describe "layouts/admin" do
     it "wraps the sidebar lists in one named navigation landmark" do
       sidebar = Capybara.string(rendered).find(:navigation, "Side Menu", id: "main-menu")
       expect(sidebar).to have_no_element(:nav, visible: :all)
-      expect(sidebar).to have_css(".op-sidebar-nav-list[role=group][aria-labelledby]", minimum: 1, visible: :all)
+      expect(sidebar).to have_element(:div, role: "group", class: "op-sidebar-nav-list", minimum: 1, visible: :all) { |list|
+        list["aria-labelledby"].present?
+      }
       expect(sidebar).to have_no_css("div[aria-label]", visible: :all)
     end
   end
