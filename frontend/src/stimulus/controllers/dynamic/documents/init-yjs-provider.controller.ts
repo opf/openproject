@@ -36,6 +36,7 @@ import {
   RefreshError,
   TokenRefreshService,
 } from 'core-stimulus/services/documents/token-refresh.service';
+import { UnsentChangesGuard } from 'core-stimulus/services/documents/unsent-changes-guard.service';
 import * as Y from 'yjs';
 
 type RefusalKind = Extract<ProviderAuthErrorKind, 'access_denied' | 'session_ended'>;
@@ -54,6 +55,9 @@ export default class extends Controller {
     documentName: String,
     tokenExpiresInSeconds: Number,
     refreshUrl: String,
+    readonly: Boolean,
+    unsentChangesKeptMessage: String,
+    unsentChangesLostMessage: String,
   };
 
   declare readonly hocuspocusUrlValue:string;
@@ -61,14 +65,19 @@ export default class extends Controller {
   declare readonly documentNameValue:string;
   declare readonly tokenExpiresInSecondsValue:number;
   declare readonly refreshUrlValue:string;
+  declare readonly readonlyValue:boolean;
+  declare readonly unsentChangesKeptMessageValue:string;
+  declare readonly unsentChangesLostMessageValue:string;
 
   declare services:Promise<PickedServices<'pathHelperService'>>;
 
   private tokenRefreshService:TokenRefreshService | null = null;
+  private unsentChangesGuard:UnsentChangesGuard | null = null;
   private ownedProvider:HocuspocusProvider | null = null;
   private cache:DocumentCache | null = null;
   private cacheProvider:HocuspocusProvider | null = null;
   private readonly syncedProviders = new WeakSet<HocuspocusProvider>();
+  private readonly providersWithUnsentEdits = new WeakSet<HocuspocusProvider>();
   private currentToken = '';
   private canUseCachedToken = true;
   private refusal:RefusalKind | null = null;
@@ -80,6 +89,7 @@ export default class extends Controller {
 
   connect():void {
     window.addEventListener('pagehide', this.onPageHide);
+    this.guardUnsentChanges();
 
     if (this.hasLiveSession()) {
       this.adoptLiveSession();
@@ -93,6 +103,8 @@ export default class extends Controller {
 
   disconnect():void {
     window.removeEventListener('pagehide', this.onPageHide);
+    this.unsentChangesGuard?.destroy();
+    this.unsentChangesGuard = null;
     this.run?.abort();
     this.run = null;
 
@@ -130,6 +142,36 @@ export default class extends Controller {
     if (!provider || provider !== this.ownedProvider) return false;
 
     return this.syncedProviders.has(provider) && !provider.hasUnsyncedChanges;
+  }
+
+  private guardUnsentChanges():void {
+    if (this.readonlyValue || this.unsentChangesGuard) return;
+
+    this.unsentChangesGuard = new UnsentChangesGuard(
+      () => this.hasUnsentEdits(),
+      () => (this.cache?.isSaving ? this.unsentChangesKeptMessageValue : this.unsentChangesLostMessageValue),
+    );
+  }
+
+  private hasUnsentEdits():boolean {
+    const provider = this.ownedProvider;
+    if (this.refusal || !provider) return false;
+
+    return this.providersWithUnsentEdits.has(provider)
+      && (provider.hasUnsyncedChanges || !this.syncedProviders.has(provider));
+  }
+
+  /**
+   * The provider sets its unsynced count to 1 at every sync handshake, also when nothing was
+   * edited, so the count alone does not tell whether the user has unsent edits.
+   */
+  private trackUnsentEdits(provider:HocuspocusProvider, doc:Y.Doc):void {
+    doc.on('update', (_update:Uint8Array, origin:unknown) => {
+      if (origin !== provider) this.providersWithUnsentEdits.add(provider);
+    });
+    provider.on('unsyncedChanges', ({ number }:{ number:number }) => {
+      if (number === 0) this.providersWithUnsentEdits.delete(provider);
+    });
   }
 
   private releaseSessionResources():void {
@@ -193,6 +235,8 @@ export default class extends Controller {
 
     const provider = this.createProvider(doc, signal);
     provider.on('synced', () => this.syncedProviders.add(provider));
+    this.trackUnsentEdits(provider, doc);
+    if (doc.store.clients.size > 0) this.providersWithUnsentEdits.add(provider);
     const refreshService = this.createTokenRefreshService(provider, signInPath);
 
     this.cache = cache;

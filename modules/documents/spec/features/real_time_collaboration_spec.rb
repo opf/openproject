@@ -215,6 +215,70 @@ RSpec.describe "Real-time collaboration with Hocuspocus for documents",
       end
     end
 
+    context "when the user leaves the document with unsent edits" do
+      let(:warning) { /Your offline changes to this document are stored in this browser\. They'll be saved next time/ }
+
+      before { login_as(user) }
+
+      def make_unsent_edit(open_document: -> { visit document_path(document) })
+        open_document.call
+        expect(page).to have_test_selector("blocknote-document-description")
+
+        editor.fill_in("Saved edit")
+        editor.wait_for_autosave { document.reload.description&.include?("Saved edit") }
+
+        refuse_new_websockets
+        with_capped_timers do
+          while_network_cut do
+            expect(page).to have_test_selector("document-info-line", text: "You are currently offline.", wait: 5)
+            editor.fill_in("Unsent edit")
+          end
+        end
+      end
+
+      it "asks before navigating within the application and keeps the edits when leaving" do
+        tracking_websockets do
+          make_unsent_edit
+
+          dismiss_confirm(warning) { click_link "Home" }
+          expect(page).to have_current_path(document_path(document))
+          expect(page).to have_test_selector("blocknote-document-description")
+
+          accept_confirm(warning) { click_link "Home" }
+          expect(page).to have_current_path(home_path)
+          expect(cached_document_databases).not_to be_empty
+        end
+      end
+
+      it "asks before going back and keeps the application working when staying" do
+        tracking_websockets do
+          make_unsent_edit(open_document: -> {
+            title = document.title
+            visit project_documents_path(project)
+            click_link title
+          })
+
+          dismiss_confirm(warning) { page.go_back }
+          expect(page).to have_current_path(document_path(document))
+          expect(page).to have_test_selector("blocknote-document-description")
+          expect(editor.content).to have_text("Unsent edit")
+
+          accept_confirm(warning) { click_link "Home" }
+          expect(page).to have_current_path(home_path)
+        end
+      end
+
+      it "asks before the page is unloaded" do
+        tracking_websockets do
+          make_unsent_edit
+
+          dismiss_confirm { page.execute_script("window.location.reload()") }
+          expect(page).to have_test_selector("blocknote-document-description")
+          expect(editor.content).to have_text("Unsent edit")
+        end
+      end
+    end
+
     context "when the session is ended" do
       before { login_with(user.login, "adminADMIN!") }
 
