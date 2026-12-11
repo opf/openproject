@@ -28,14 +28,14 @@
 import { waitFor } from '@testing-library/dom';
 import { vi, type Mock } from 'vitest';
 
-import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
+import { setupStimulusTest, type StimulusTestContext, stubPendingPluginContext, stubPluginContext } from 'core-stimulus/test-helpers';
+import { hasUnsavedChanges } from '../../../helpers/meetings-helpers';
 import type SubmitControllerType from './submit.controller';
 
 describe('Meetings submit controller', () => {
   let ctx:StimulusTestContext;
   let SubmitController:typeof SubmitControllerType;
   let request:Mock;
-  let originalOpenProject:typeof window.OpenProject;
 
   beforeAll(async () => {
     ({ default: SubmitController } = await import('./submit.controller'));
@@ -43,10 +43,7 @@ describe('Meetings submit controller', () => {
 
   beforeEach(async () => {
     request = vi.fn().mockResolvedValue({ html: '', headers: new Headers() });
-    originalOpenProject = window.OpenProject;
-    window.OpenProject = {
-      getPluginContext: () => Promise.resolve({ services: { turboRequests: { request } } }),
-    } as unknown as typeof window.OpenProject;
+    stubPluginContext({ services: { turboRequests: { request } } });
 
     ctx = await setupStimulusTest({
       controllers: { 'meetings--submit': SubmitController },
@@ -55,7 +52,6 @@ describe('Meetings submit controller', () => {
 
   afterEach(() => {
     ctx.dispose();
-    window.OpenProject = originalOpenProject;
     vi.restoreAllMocks();
   });
 
@@ -95,10 +91,7 @@ describe('Meetings submit controller', () => {
   });
 
   it('does not send when disconnected before the context resolves', async () => {
-    let resolveContext!:(context:unknown) => void;
-    window.OpenProject = {
-      getPluginContext: () => new Promise((resolve) => { resolveContext = resolve; }),
-    } as unknown as typeof window.OpenProject;
+    const resolveContext = stubPendingPluginContext();
 
     const controller = await renderActions();
     const root = ctx.container.querySelector('[data-controller="meetings--submit"]')!;
@@ -114,6 +107,32 @@ describe('Meetings submit controller', () => {
     await ctx.nextFrame();
 
     expect(request).not.toHaveBeenCalled();
+  });
+
+  describe('outcome form submission', () => {
+    async function renderOutcomeForm() {
+      await ctx.mount(`
+        <div data-controller="meetings--submit">
+          <form class="meeting-agenda-item-outcome-form" action="/outcomes/1" method="post"
+                data-action="submit->meetings--submit#interceptOutcomeFormSubmission">
+            <textarea name="meeting_outcome[notes]">Decided</textarea>
+          </form>
+        </div>
+      `);
+      return ctx.container.querySelector('form')!;
+    }
+
+    it('marks the form as an unsaved draft until a successful save replaces it', async () => {
+      const form = await renderOutcomeForm();
+
+      form.requestSubmit();
+
+      await waitFor(() => {
+        expect(request).toHaveBeenCalled();
+      });
+      expect(form.dataset.meetingsUnsavedDraft).toBe('true');
+      expect(hasUnsavedChanges(ctx.container)).toBe(true);
+    });
   });
 
   describe('turbo:before-visit', () => {

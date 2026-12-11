@@ -107,7 +107,7 @@ class AccountController < ApplicationController
 
     if mail.blank?
       @form_user.errors.add(:mail, :blank)
-      render status: :unprocessable_entity
+      render status: :unprocessable_content
       return
     end
 
@@ -441,7 +441,7 @@ class AccountController < ApplicationController
         # correct password
         if not user.active?
           account_inactive(user, flash_now: true)
-          render status: :unprocessable_entity
+          render status: :unprocessable_content
         elsif user.force_password_change
           return if redirect_if_password_change_not_allowed(user)
 
@@ -453,15 +453,15 @@ class AccountController < ApplicationController
                                  show_user_name: true)
         else
           flash_and_log_invalid_credentials
-          render status: :unprocessable_entity
+          render status: :unprocessable_content
         end
       elsif user and user.invited?
         invited_account_not_activated(user)
-        render status: :unprocessable_entity
+        render status: :unprocessable_content
       else
         # incorrect password
         flash_and_log_invalid_credentials(sso_hint: true)
-        render status: :unprocessable_entity
+        render status: :unprocessable_content
       end
     elsif user.new_record?
       onthefly_creation_failed(user, login: user.login, ldap_auth_source_id: user.ldap_auth_source_id)
@@ -513,20 +513,6 @@ class AccountController < ApplicationController
 
   def check_internal_login_enabled
     render_404 unless omniauth_direct_login? || Users::PasswordLogin.internal_login_available?
-  end
-
-  # Actively expire our local storage when logging out actively
-  # We cannot use all features of the header:
-  # - "cache": This freezes Chrome until the cache is cleared, possibly for minutes in my testing
-  # (https://crbug.com/40233601).
-  #
-  # - "cookies": The browser removes the cookies of the full main domain that we may have no control over.
-  #
-  # In a relative URL root, we would also clean related paths when clearing "storage", so we can't even do that there.
-  def clear_site_data
-    return if OpenProject::Configuration.rails_relative_url_root.present?
-
-    response.headers["Clear-Site-Data"] = '"storage"'
   end
 
   def auth_source_sso_failure_user(failure)

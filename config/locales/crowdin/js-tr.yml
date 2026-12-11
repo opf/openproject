@@ -117,7 +117,6 @@ tr:
       toggle_title: Referens Zamanı
     breadcrumb: Gezinti Menüsü
     button_add: Ekle
-    button_add_watcher: Takipçi ekle
     button_advanced_filter: Gelişmiş filtre
     button_back: Geri
     button_back_to_list_view: Liste görünümüne geri dön
@@ -177,6 +176,10 @@ tr:
       remove_from_list: Kartı listeden çıkar
     chart:
       axis_criteria: Eksen kriterleri
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Grafiği görüntülemek için veri yüklenemedi. Gerekli izinler eksik olabilir.
       modal_title: İş paketi grafik konfigürasyonu
@@ -304,6 +307,7 @@ tr:
         only_start: Yerel zamanınıza göre %{from} dan itibaren.
         two_values: "%{from} - %{to} yerel saatinizle."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Gelişmiş ayarlar
       load_error_message: Form yüklenirken bir hata oluştu
@@ -344,6 +348,7 @@ tr:
     general_text_no: hayır
     general_text_yes: evet
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Tüm projelerde
       close_search: Aramayı kapat
       current_project: Bu projede
@@ -351,8 +356,6 @@ tr:
       direct_hit_available: Tam kimliğe sahip iş paketi bulundu. Açmak için Enter tuşuna basın.
       items_available: "%{count} mevcut ürün"
       recently_viewed: Son görüntülenenler
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: İş paketlerini konu, proje, tür, durum veya kimliğe göre arama
       title:
         all_projects: tüm projeler
@@ -903,6 +906,23 @@ tr:
       unselected_title: İş paketi
     two_factor_authentication:
       label_two_factor_authentication: İki aşamalı kimlik doğrulama
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Project actions
+            other: Actions for %{count} selected projects
+        selection:
+          cleared: Selection cleared.
+          not_selectable: Selection unchanged. This project cannot be selected.
+          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          range_restarted:
+            one: Could not extend the range. %{count} project selected.
+            other: Could not extend the range. %{count} projects selected.
+          range_unavailable: Selection unchanged. Expand this list to select that range.
+          selected:
+            one: "%{count} project selected."
+            other: "%{count} projects selected."
     units:
       child_work_packages:
         one: "%{count} child work package"
@@ -929,11 +949,6 @@ tr:
       list: tablo
       timeline: Gantt
     watchers:
-      label_add: Takip eden ekle
-      label_discard: Seçimi gözardı et
-      label_error_loading: Takip edenleri yüklerken bir hata oluştu
-      label_loading: takipçiler yükleniyor...
-      label_search_watchers: Takipçi arama
       typeahead_placeholder: Olası takipçiler için arayın
     wiki_formatting:
       code: Satır içi Kod
@@ -956,6 +971,8 @@ tr:
         addition_label: Karşılaştırma süresi içinde görüntülenmek üzere eklendi
         column_incompatible: Bu sütun Temel moddaki değişiklikleri göstermez.
         modification_label: Karşılaştırma dönemi içinde değiştirildi
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Karşılaştırma süresi içinde görünümden kaldırıldı
       bulk_actions:
         delete: Toplu silme

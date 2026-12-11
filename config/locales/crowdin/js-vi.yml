@@ -117,7 +117,6 @@ vi:
       toggle_title: Đường cơ sở
     breadcrumb: vụn bánh mì
     button_add: Thêm
-    button_add_watcher: Thêm người theo dõi
     button_advanced_filter: Bộ lọc nâng cao
     button_back: Quay lại
     button_back_to_list_view: Quay lại danh sách
@@ -177,6 +176,10 @@ vi:
       remove_from_list: Xóa thẻ khỏi danh sách
     chart:
       axis_criteria: Tiêu chí trục
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Không thể tải dữ liệu để hiển thị biểu đồ. Các quyền cần thiết có thể bị thiếu.
       modal_title: Cấu hình biểu đồ gói công việc
@@ -304,6 +307,7 @@ vi:
         only_start: Từ %{from} theo giờ địa phương của bạn.
         two_values: "%{from} - %{to} theo giờ địa phương của bạn."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Cài đặt nâng cao
       load_error_message: Đã xảy ra lỗi khi tải biểu mẫu
@@ -344,6 +348,7 @@ vi:
     general_text_no: không
     general_text_yes: Có
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Cho tất cả các dự án
       close_search: Đóng tìm kiếm
       current_project: Trong dự án này
@@ -351,8 +356,6 @@ vi:
       direct_hit_available: Gói công việc có ID chính xác được tìm thấy. Nhấn Enter để mở nó.
       items_available: "%{count} mặt hàng có sẵn"
       recently_viewed: Đã xem gần đây
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Tìm kiếm các gói công việc theo chủ đề, dự án, loại, trạng thái hoặc ID
       title:
         all_projects: mọi dự án
@@ -900,6 +903,20 @@ vi:
       unselected_title: Work Package
     two_factor_authentication:
       label_two_factor_authentication: Xác thực hai yếu tố
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            other: Actions for %{count} selected projects
+        selection:
+          cleared: Selection cleared.
+          not_selectable: Selection unchanged. This project cannot be selected.
+          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          range_restarted:
+            other: Could not extend the range. %{count} projects selected.
+          range_unavailable: Selection unchanged. Expand this list to select that range.
+          selected:
+            other: "%{count} projects selected."
     units:
       child_work_packages:
         other: "%{count} work package children"
@@ -923,11 +940,6 @@ vi:
       list: bàn
       timeline: Gantt
     watchers:
-      label_add: Thêm người theo dõi
-      label_discard: Hủy lựa chọn
-      label_error_loading: Lỗi khi tải về danh sách người theo dõi
-      label_loading: đang tải người theo dõi...
-      label_search_watchers: Người theo dõi tìm kiếm
       typeahead_placeholder: Tìm kiếm người theo dõi có thể
     wiki_formatting:
       code: Mã nội tuyến
@@ -950,6 +962,8 @@ vi:
         addition_label: Thêm vào chế độ xem trong khoảng thời gian so sánh
         column_incompatible: Cột này không hiển thị các thay đổi trong chế độ Đường cơ sở.
         modification_label: Được sửa đổi trong khoảng thời gian so sánh
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Đã bị xóa khỏi chế độ xem trong khoảng thời gian so sánh
       bulk_actions:
         delete: Xoá hàng loạt

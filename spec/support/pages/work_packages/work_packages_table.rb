@@ -244,6 +244,11 @@ module Pages
       split_page
     end
 
+    # The id cell is mostly covered by the link to the full view, which a click on the cell center would follow.
+    def id_cell_click_offset(cell)
+      { x: 0, y: -(cell.evaluate_script("this.getBoundingClientRect().height") / 2) + 2 }
+    end
+
     # Clicks on the row of the specified work package.
     #
     # @param work_package [WorkPackage] The work package object.
@@ -272,7 +277,7 @@ module Pages
     # @param work_package [WorkPackage] The work package object.
     # @return [Pages::FullWorkPackage] The full work package page oobject.
     def open_full_screen_by_link(work_package)
-      row(work_package).click_link(work_package.id.to_s)
+      row(work_package).click_link(work_package.display_id.to_s)
 
       FullWorkPackage.new(work_package)
     end
@@ -340,14 +345,14 @@ module Pages
     #
     # @param keys [Array<Symbol, String, Array>] Keys as accepted by Cuprite.
     def press_keys(*keys)
-      page.driver.browser.keyboard.type(*keys)
+      page.driver.current_page.keyboard.type(*keys)
     end
 
     # Ferrum maps no symbol to the Menu key, so dispatch it from its own key table.
     def press_menu_key
       key = Ferrum::Keyboard::KEYS.fetch("ContextMenu").transform_keys(&:to_sym)
-      page.driver.browser.page.command("Input.dispatchKeyEvent", type: "rawKeyDown", **key)
-      page.driver.browser.page.command("Input.dispatchKeyEvent", type: "keyUp", **key)
+      page.driver.current_page.command("Input.dispatchKeyEvent", type: "rawKeyDown", **key)
+      page.driver.current_page.command("Input.dispatchKeyEvent", type: "keyUp", **key)
     end
 
     def expect_focus_on_control(work_package, name)

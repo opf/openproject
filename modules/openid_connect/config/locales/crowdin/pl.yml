@@ -6,6 +6,7 @@ pl:
         oidc_group_name: Identyfikator grupy OpenID
       openid_connect/provider:
         acr_values: Wartości ACR
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: Punkt końcowy autoryzacji
         claims: Roszczenia
         client_id: Identyfikator klienta
@@ -73,6 +74,9 @@ pl:
         title: Testuj wyrażenia regularne
     instructions:
       acr_values: 'Żądaj oświadczeń innych niż niezbędne w łatwiejszym formacie. Więcej informacji zawiera [nasza dokumentacja dotycząca acr_values](docs_url).
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: 'Możesz zażądać dodatkowych oświadczeń dla punktów końcowych userinfo i id token. Więcej informacji znajdziesz w [naszej dokumentacji OpenID connect](docs_url).

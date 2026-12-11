@@ -116,6 +116,7 @@ zh-TW:
       updated_at: 更新於 %{date_time}。
       updated_by: 最後由 %{name} 更新。
     merge_request_component:
+      job_list_title: Jobs of the pipeline
       pipeline_statuses:
         canceled: 已取消
         canceling: 正在取消
@@ -130,6 +131,7 @@ zh-TW:
         success: 成功
         waiting_for_callback: 等待回呼
         waiting_for_resource: 等待資源
+      show_pipeline_details: Show pipeline details
       states:
         closed: 已關閉
         locked: 已鎖定

@@ -48,22 +48,6 @@
   @media screen and (min-width: $breakpoint-sm)
     scroll-behavior: smooth
 
-/* Remove margin-left: 2rem from Primer components using lists */
-page-header,
-sub-header,
-.op-work-package-details-tab-component,
-.op-project-hover-card,
-.UnderlineNav,
-.tabnav,
-.Box-header,
-action-list
-  ol, ul
-    margin-left: 0
-
-ul.SegmentedControl,
-.Box > ul:not(.op-uc-list)
-  margin-left: 0
-
 .op-primer-adjustments__toggle-switch--hidden-loading-indicator
   .ToggleSwitch-statusIcon
     display: none
@@ -127,8 +111,6 @@ ul.SegmentedControl,
     border-radius: var(--borderRadius-medium)!important
     margin: 5px
   .CodeMirror
-    border-radius: 0px 0px var(--borderRadius-medium) var(--borderRadius-medium)
-  .ck-editor__preview
     border-radius: 0px 0px var(--borderRadius-medium) var(--borderRadius-medium)
   .op-ckeditor--wrapper
     margin-bottom: 0px

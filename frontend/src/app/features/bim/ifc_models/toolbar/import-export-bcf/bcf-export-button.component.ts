@@ -25,7 +25,7 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Injector, OnDestroy, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, Injector, OnDestroy, OnInit, inject } from '@angular/core';
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
 import { BcfPathHelperService } from 'core-app/features/bim/bcf/helper/bcf-path-helper.service';
@@ -51,10 +51,6 @@ import { JobStatusModalService } from 'core-app/features/job-status/job-status-m
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'bcf-export-button',
   standalone: false,
-  // TODO: This component has been partially migrated to be zoneless-compatible.
-  // After testing, this should be updated to ChangeDetectionStrategy.OnPush.
-  // eslint-disable-next-line @angular-eslint/prefer-on-push-component-change-detection
-  changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class BcfExportButtonComponent extends UntilDestroyedMixin implements OnInit, OnDestroy {
   readonly I18n = inject(I18nService);
@@ -105,11 +101,18 @@ export class BcfExportButtonComponent extends UntilDestroyedMixin implements OnI
   private requestExport(url:string):void {
     this
       .httpClient
-      .get(url, { observe: 'body', responseType: 'json' })
-      .subscribe(
-        (json:{ job_id:string }) => this.jobStatusModalService.show(json.job_id),
-        (error:HttpErrorResponse) => this.handleError(error),
-      );
+      .get<unknown>(url)
+      .subscribe({
+        next: (response) => {
+          if (typeof response === 'object' && response !== null
+            && 'job_id' in response && typeof response.job_id === 'string') {
+            this.jobStatusModalService.show(response.job_id);
+          } else {
+            this.toastService.addError(this.I18n.t('js.error.internal'));
+          }
+        },
+        error: (error:HttpErrorResponse) => this.handleError(error),
+      });
   }
 
   private handleError(error:HttpErrorResponse) {

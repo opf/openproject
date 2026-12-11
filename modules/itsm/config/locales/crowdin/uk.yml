@@ -57,6 +57,7 @@ uk:
               fetch_in_progress: Перевірка поштової скриньки вже триває.
               inactive: Роботу поштової скриньки призупинено.
               processing_failed: Не вдалося обробити електронні листи. Вони залишаться в поштовій скриньці, і система спробує обробити їх знову. Докладні відомості можна знайти в журналах фонових процесів OpenProject.
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: 'Поштовий сервер повернув помилку: %{server_message}'
               timeout: Поштовий сервер перестав відповідати.
               tls_failed: Не вдалося встановити захищене з’єднання з поштовим сервером. Перевірте його сертифікат.
@@ -126,6 +127,13 @@ uk:
         greeting: Вітаємо, %{name}!
         received: Ми отримали ваш запит «%{subject}» і зареєстрували його за номером %{id}.
         reply: Щоб додати інформацію до свого запиту, дайте відповідь на цей електронний лист.
+    inbound_emails:
+      not_attached: 'Not attached: %{files}'
+      not_attached_reasons:
+        failed: could not be saved
+        file_too_large: larger than %{size}
+        not_allowed: attachments not allowed on this work package
+        not_allowlisted: file type not allowed
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
@@ -159,6 +167,7 @@ uk:
         edit: Edit outgoing mail configuration
         title: Outgoing email
   label_email_without_subject: "(без теми)"
+  label_email_without_text: "(no text)"
   label_helpdesk: Служба підтримки
   label_helpdesk_role: Служба підтримки
   label_helpdesk_user: Служба підтримки

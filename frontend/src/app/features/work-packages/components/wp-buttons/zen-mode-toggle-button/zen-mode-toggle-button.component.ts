@@ -30,6 +30,7 @@ import { I18nService } from 'core-app/core/i18n/i18n.service';
 
 import { AbstractWorkPackageButtonComponent } from '../wp-buttons.module';
 import screenfull from 'screenfull';
+import { ScreenFullIconComponent } from '@openproject/octicons-angular';
 
 @Component({
   templateUrl: '../wp-button.template.html',
@@ -45,7 +46,7 @@ export class ZenModeButtonComponent extends AbstractWorkPackageButtonComponent {
 
   public buttonClass = 'toolbar-icon';
 
-  readonly icon = 'screen-full';
+  readonly icon = ScreenFullIconComponent;
 
   static inZenMode = false;
 

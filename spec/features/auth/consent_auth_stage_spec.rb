@@ -254,7 +254,7 @@ RSpec.describe "Authentication Stages" do
 
       expect_logged_in
 
-      autologin_cookie = page.driver.cookies["autologin"]
+      autologin_cookie = page.driver.browser.cookies["autologin"]
       expect(autologin_cookie).to be_present
       # Cookie is set to expire at the given day
       expect(autologin_cookie.expires.to_date).to eq(Time.zone.today + 1.day)

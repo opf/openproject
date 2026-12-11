@@ -6,6 +6,7 @@ hy:
         oidc_group_name: OpenID խմբի նույնացուցիչ
       openid_connect/provider:
         acr_values: ACR արժեքներ
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: Լիազորման վերջնակետ
         claims: Պնդումներ
         client_id: Հաճախորդի ID
@@ -69,6 +70,9 @@ hy:
         title: Փորձարկել կանոնավոր արտահայտությունները
     instructions:
       acr_values: 'Հայցել ոչ էական պնդումներ ավելի հեշտ ձևաչափով։ Լրացուցիչ տեղեկությունների համար դիտեք [acr_values-ի վերաբերյալ մեր փաստաթղթերը](docs_url)։
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: 'Դուք կարող եք հայցել լրացուցիչ պնդումներ userinfo և id token վերջնակետերի համար։ Լրացուցիչ տեղեկությունների համար խնդրում ենք դիտել [OpenID Connect-ի վերաբերյալ մեր փաստաթղթերը](docs_url)։

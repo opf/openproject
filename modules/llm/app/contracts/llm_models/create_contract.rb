@@ -28,6 +28,6 @@
 #++
 module LlmModels
   class CreateContract < BaseContract
-    attribute :llm_connection
+    attribute :inference_provider
   end
 end

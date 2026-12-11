@@ -1,13 +1,13 @@
 <span class="Button-content">
-  @if (leadingIcon(); as icon) {
+  @if (leadingVisual()) {
     <span class="Button-visual Button-leadingVisual">
-      <svg octicon aria-hidden="true" [size]="iconSize()" [icon]="icon"></svg>
+      <ng-content select="[leadingVisual]" />
     </span>
   }
   <span class="Button-label"><ng-content /></span>
 </span>
-@if (trailingAction(); as icon) {
+@if (trailingAction()) {
   <span class="Button-visual Button-trailingAction">
-    <svg octicon aria-hidden="true" [size]="iconSize()" [icon]="icon"></svg>
+    <ng-content select="[trailingAction]" />
   </span>
 }

@@ -106,8 +106,6 @@ class LiveCollaborationManagerClass {
     this.destroyYjsProvider();
     this.destroyYjsDoc();
     this.currentDocumentName = null;
-
-    this.listeners = [];
   }
 
   private destroyYjsProvider():void {

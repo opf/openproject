@@ -117,7 +117,6 @@ sv:
       toggle_title: Baslinje
     breadcrumb: Breadcrumb
     button_add: Lägg till
-    button_add_watcher: Lägg till bevakare
     button_advanced_filter: Avancerat filter
     button_back: Tillbaka
     button_back_to_list_view: Tillbaka till listvy
@@ -177,6 +176,10 @@ sv:
       remove_from_list: Ta bort kort från listan
     chart:
       axis_criteria: Axelkriterier
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Data för att visa grafen kunde inte laddas. De nödvändiga behörigheterna kan saknas.
       modal_title: Konfiguration av graf för arbetspaket
@@ -304,6 +307,7 @@ sv:
         only_start: Från %{from} i din lokala tid.
         two_values: "%{from}–%{to} i din lokala tid."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Avancerade inställningar
       load_error_message: Det uppstod ett fel vid inläsningen av formuläret
@@ -344,6 +348,7 @@ sv:
     general_text_no: nej
     general_text_yes: ja
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: I alla projekt
       close_search: Stäng sökning
       current_project: I detta projekt
@@ -351,8 +356,6 @@ sv:
       direct_hit_available: Arbetspaket med exakt ID hittades. Tryck på Retur för att öppna det.
       items_available: "%{count} poster tillgängliga"
       recently_viewed: Nyligen visade
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Sök arbetspaket efter rubrik, projekt, typ, status eller ID
       title:
         all_projects: alla projekt
@@ -903,6 +906,23 @@ sv:
       unselected_title: Arbetspaket
     two_factor_authentication:
       label_two_factor_authentication: Tvåfaktorsautentisering
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Project actions
+            other: Actions for %{count} selected projects
+        selection:
+          cleared: Selection cleared.
+          not_selectable: Selection unchanged. This project cannot be selected.
+          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          range_restarted:
+            one: Could not extend the range. %{count} project selected.
+            other: Could not extend the range. %{count} projects selected.
+          range_unavailable: Selection unchanged. Expand this list to select that range.
+          selected:
+            one: "%{count} project selected."
+            other: "%{count} projects selected."
     units:
       child_work_packages:
         one: "%{count} child work package"
@@ -929,11 +949,6 @@ sv:
       list: Tabell
       timeline: Gantt-diagram
     watchers:
-      label_add: Lägg till bevakare
-      label_discard: Förkasta val
-      label_error_loading: Ett fel inträffade när bevakarna laddades
-      label_loading: laddar bevakare...
-      label_search_watchers: Sök bevakare
       typeahead_placeholder: Sök efter möjliga bevakare
     wiki_formatting:
       code: Inline-källkod
@@ -956,6 +971,8 @@ sv:
         addition_label: Tillagd att visa inom jämförelseperioden
         column_incompatible: Den här kolumnen visar inte ändringar i baslinjeläge.
         modification_label: Ändrad inom jämförelseperioden
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Borttagen från vyn inom jämförelseperioden
       bulk_actions:
         delete: Massborttagning

@@ -49,12 +49,12 @@ import { PathHelperService } from 'core-app/core/path-helper/path-helper.service
 import { CurrentProjectService } from 'core-app/core/current-project/current-project.service';
 import { UrlParamsService } from 'core-app/core/navigation/url-params.service';
 import { BreadcrumbItem } from 'core-app/shared/components/breadcrumbs/op-breadcrumbs.component';
-import { EventHandler } from 'ng-dynamic-component';
+import { DynamicOutputs } from 'core-app/shared/components/dynamic-component/dynamic-outputs.directive';
 
 export interface DynamicComponentDefinition {
   component:ComponentType<unknown>;
   inputs?:Record<string, unknown>;
-  outputs?:Record<string, EventHandler>;
+  outputs?:DynamicOutputs;
 }
 
 export interface ToolbarButtonComponentDefinition extends DynamicComponentDefinition {
@@ -139,7 +139,6 @@ export class PartitionedQuerySpacePageComponent extends WorkPackagesViewBase imp
 
         const query = this.querySpace.query.value;
         if (query && this.shouldUpdateHtmlTitle()) {
-          // Update the title if we're in the list state alone
           this.titleService.setFirstPart(this.queryTitle(query));
         }
 
@@ -237,7 +236,6 @@ export class PartitionedQuerySpacePageComponent extends WorkPackagesViewBase imp
 
     this.titleEditingEnabled = this.authorisationService.can('query', 'updateImmediately');
 
-    // Update the title if we're in the list state alone
     if (this.shouldUpdateHtmlTitle()) {
       this.titleService.setFirstPart(this.selectedTitle);
     }
@@ -291,8 +289,11 @@ export class PartitionedQuerySpacePageComponent extends WorkPackagesViewBase imp
     return this.loadingIndicatorService.table.indicator;
   }
 
+  // While a work package is open in the split view, the work package sets the page title.
+  // When the split view is opened by URL, the list loads after the work package. Setting the
+  // list name here would then replace the work package title.
   protected shouldUpdateHtmlTitle():boolean {
-    return true;
+    return this.urlParams.currentDetailsRouteParams() === null;
   }
 
   protected staticQueryName(query:QueryResource):string {

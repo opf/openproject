@@ -29,5 +29,27 @@
 
 module SemanticIndexes
   class CreateService < ::BaseServices::Create
+    protected
+
+    def after_persist(service_result)
+      semantic_index = service_result.result
+      schedule_indexing(semantic_index) if semantic_index.automatic_updates?
+      activate_if_first_created(semantic_index)
+      super
+    end
+
+    private
+
+    def activate_if_first_created(semantic_index)
+      return if SemanticIndex.where.not(id: semantic_index.id).exists?
+
+      binding = SemanticIndex.semantic_search_binding
+      binding.semantic_index = semantic_index
+      binding.save
+    end
+
+    def schedule_indexing(semantic_index)
+      Llm::IndexWorkPackagesJob.perform_later(semantic_index.id)
+    end
   end
 end

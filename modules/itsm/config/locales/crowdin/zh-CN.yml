@@ -57,6 +57,7 @@ zh-CN:
               fetch_in_progress: 正在检查该邮箱。
               inactive: 该邮箱已暂停。
               processing_failed: 无法处理电子邮件。电子邮件将保留在邮箱中，系统会再次尝试进行处理。请检查 OpenProject 工作日志以了解详细信息。
+              reply_not_added: A reply could not be added to its work package, for example because the help desk user may not comment on it. The email stays in the mailbox and is tried again. Check the OpenProject worker logs for details.
               server_error: '邮件服务器返回错误：%{server_message} '
               timeout: 邮件服务器已停止响应。
               tls_failed: 无法与邮件服务器建立安全连接。请检查其证书。
@@ -108,6 +109,13 @@ zh-CN:
         greeting: 您好 %{name}，
         received: 我们已收到您的请求“%{subject}”，并将其记录为 %{id}。
         reply: 如需向您的请求添加信息，请回复此电子邮件。
+    inbound_emails:
+      not_attached: 'Not attached: %{files}'
+      not_attached_reasons:
+        failed: could not be saved
+        file_too_large: larger than %{size}
+        not_allowed: attachments not allowed on this work package
+        not_allowlisted: file type not allowed
     project_settings:
       forms:
         incoming_mail_configuration_form_component:
@@ -141,6 +149,7 @@ zh-CN:
         edit: Edit outgoing mail configuration
         title: Outgoing email
   label_email_without_subject: "（无主题）"
+  label_email_without_text: "(no text)"
   label_helpdesk: 服务台
   label_helpdesk_role: 服务台
   label_helpdesk_user: 服务台

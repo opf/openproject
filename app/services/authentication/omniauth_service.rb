@@ -178,9 +178,27 @@ module Authentication
     ##
     # Allow to map existing users with an Omniauth source if the login already exists
     def remap_existing_user
-      return unless Setting.oauth_allow_remapping_of_existing_users?
+      return unless auth_provider&.allow_remapping_of_existing_users?
 
-      User.not_builtin.find_by_login(user_attributes[:login])
+      candidate = User.not_builtin.find_by_login(user_attributes[:login])
+      return if candidate.nil?
+      return candidate if remappable?(candidate)
+
+      Rails.logger.warn do
+        "[OmniAuth strategy #{strategy.name}] Not remapping user##{candidate.id}: " \
+          "the user is locked or already linked to this identity provider."
+      end
+      nil
+    end
+
+    def remappable?(candidate)
+      !candidate.locked? && !candidate.user_auth_provider_links.exists?(auth_provider_id: auth_provider.id)
+    end
+
+    def auth_provider
+      return @auth_provider if defined?(@auth_provider)
+
+      @auth_provider = AuthProvider.find_by(slug: auth_hash[:provider])
     end
 
     ##

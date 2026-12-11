@@ -117,7 +117,6 @@ lt:
       toggle_title: Bazinė linija
     breadcrumb: Susijusi informacija
     button_add: Pridėti
-    button_add_watcher: Pridėti stebėtoją
     button_advanced_filter: Sudėtingesnis filtras
     button_back: Atgal
     button_back_to_list_view: Atgal į sąrašo vaizdą
@@ -177,6 +176,10 @@ lt:
       remove_from_list: Išimti kortelę iš sąrašo
     chart:
       axis_criteria: Ašies kriterijus
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Nepavyko įkelti duomenų rodymui. Galbūt trūksta reikiamų teisių.
       modal_title: Darbo paketo grafo konfigūracija
@@ -304,6 +307,7 @@ lt:
         only_start: Nuo %{from} pagal Jūsų vietinį laiką.
         two_values: "%{from} - %{to} pagal Jūsų vietinį laiką."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Išplėstiniai nustatymai
       load_error_message: Įkeliant formą įvyko klaida
@@ -344,6 +348,7 @@ lt:
     general_text_no: ne
     general_text_yes: taip
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Visuose projektuose
       close_search: Uždaryti paiešką
       current_project: Šiame projekte
@@ -351,8 +356,6 @@ lt:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Neseniai žiūrėtos
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: visi projektai
@@ -909,6 +912,29 @@ lt:
       unselected_title: Darbų paketas
     two_factor_authentication:
       label_two_factor_authentication: Dviejų veiksnių autentifikavimas
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Project actions
+            few: Actions for %{count} selected projects
+            many: Actions for %{count} selected projects
+            other: Actions for %{count} selected projects
+        selection:
+          cleared: Selection cleared.
+          not_selectable: Selection unchanged. This project cannot be selected.
+          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          range_restarted:
+            one: Could not extend the range. %{count} project selected.
+            few: Could not extend the range. %{count} projects selected.
+            many: Could not extend the range. %{count} projects selected.
+            other: Could not extend the range. %{count} projects selected.
+          range_unavailable: Selection unchanged. Expand this list to select that range.
+          selected:
+            one: "%{count} project selected."
+            few: "%{count} projects selected."
+            many: "%{count} projects selected."
+            other: "%{count} projects selected."
     units:
       child_work_packages:
         one: "%{count} child work package"
@@ -941,11 +967,6 @@ lt:
       list: Stalas
       timeline: Gantt
     watchers:
-      label_add: Pridėti stebėtojus
-      label_discard: Atsisakyti pasirinkimo
-      label_error_loading: Įkeliant stebėtojus įvyko klaida
-      label_loading: įkeliami stebėtojai...
-      label_search_watchers: Ieškoti stebėtojų
       typeahead_placeholder: Ieškoti galimų stebėtojų
     wiki_formatting:
       code: Įterptas kodas
@@ -968,6 +989,8 @@ lt:
         addition_label: Pridėta į vaizdą lyginimo laiko periode
         column_incompatible: Šis stulpelis nerodo pakeitimų Bazinės linijos režime.
         modification_label: Pakeista lyginimo laiko periode
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Išimta iš vaizdo lyginimo laiko periode
       bulk_actions:
         delete: Masinis trynimas

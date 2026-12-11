@@ -117,7 +117,6 @@ nl:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Toevoegen
-    button_add_watcher: Watcher toevoegen
     button_advanced_filter: Geavanceerde filter
     button_back: Terug
     button_back_to_list_view: Terug naar het overzicht
@@ -177,6 +176,10 @@ nl:
       remove_from_list: Verwijder kaart uit lijst
     chart:
       axis_criteria: As criteria
+      description:
+        caption: "%{label}: data"
+        date: Date
+        week: Week of
       errors:
         could_not_load: Kon gegevens om de grafiek weer te geven niet laden. Mogelijk ontbreken de benodigde machtigingen.
       modal_title: Werkpakket grafiek configuratie
@@ -304,6 +307,7 @@ nl:
         only_start: Van %{from} in uw lokale tijd.
         two_values: "%{from} - %{to} in uw lokale tijd."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Geavanceerde instellingen
       load_error_message: Er is een fout opgetreden bij het laden van het formulier
@@ -344,6 +348,7 @@ nl:
     general_text_no: Nee
     general_text_yes: Ja
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Voor alle projecten
       close_search: Sluit zoekopdracht
       current_project: In dit project
@@ -351,8 +356,6 @@ nl:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recent bekeken
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: alle projecten
@@ -903,6 +906,23 @@ nl:
       unselected_title: Werkpakket
     two_factor_authentication:
       label_two_factor_authentication: Twee-staps authenticatie
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Project actions
+            other: Actions for %{count} selected projects
+        selection:
+          cleared: Selection cleared.
+          not_selectable: Selection unchanged. This project cannot be selected.
+          range_blocked: Selection unchanged. That range contains a project that cannot be selected.
+          range_restarted:
+            one: Could not extend the range. %{count} project selected.
+            other: Could not extend the range. %{count} projects selected.
+          range_unavailable: Selection unchanged. Expand this list to select that range.
+          selected:
+            one: "%{count} project selected."
+            other: "%{count} projects selected."
     units:
       child_work_packages:
         one: "%{count} child work package"
@@ -929,11 +949,6 @@ nl:
       list: Tabel
       timeline: Gantt
     watchers:
-      label_add: Kijkers toevoegen
-      label_discard: Selectie verwijderen
-      label_error_loading: Er is een fout opgetreden tijdens het laden van de volgers
-      label_loading: volgers worden geladen...
-      label_search_watchers: Zoek volgers
       typeahead_placeholder: Zoek naar mogelijke toezichthouders
     wiki_formatting:
       code: Inline-code
@@ -956,6 +971,8 @@ nl:
         addition_label: Added to view within the comparison time period
         column_incompatible: This column does not show changes in Baseline mode.
         modification_label: Modified within the comparison time period
+        previous_date_tooltip: 'Previous date: %{date}'
+        previous_dates_tooltip: 'Previous dates: %{start_date} - %{finish_date}'
         removal_label: Removed from view within the comparison time period
       bulk_actions:
         delete: Selectie verwijderen

@@ -34,7 +34,7 @@ module LlmModels
     form do |f|
       # A refresh restores the identifier of a discovered model. Renaming one
       # entered by hand cascades; see LlmModels::UpdateService.
-      if new_record? || (model.manual? && !model.llm_connection.env_named_default?(model))
+      if new_record? || (model.manual? && !LlmConnection.current.env_named_default?(model))
         f.text_field(
           name: :external_id,
           label: LlmModel.human_attribute_name(:external_id),
@@ -83,6 +83,30 @@ module LlmModels
         select.option(value: "embedding", label: I18n.t("admin.llm_models.form.model_type_embedding"))
       end
 
+      f.group(
+        hidden: model.model_type != :embedding,
+        data: {
+          show_when_value_selected_target: "effect",
+          target_name: "llm_model_type",
+          value: "embedding",
+          test_selector: "llm-model--embedding-fields"
+        }
+      ) do |embedding|
+        embedding.text_field(
+          name: :embedding_vector_dimensions,
+          label: LlmModel.human_attribute_name(:embedding_vector_dimensions),
+          caption: dimensions_caption,
+          inputmode: "numeric",
+          autocomplete: "off",
+          input_width: :medium,
+          data: { test_selector: "llm-model--dimensions" }
+        )
+
+        Llm::Capabilities::EMBEDDING_PARAMETERS.each do |capability|
+          capability_select(embedding, capability, caption: I18n.t("admin.llm_models.form.#{capability}_caption"))
+        end
+      end
+
       # An embedding model answers no chat request, so the capabilities that only
       # a chat model can have are not offered for one.
       f.group(
@@ -94,19 +118,7 @@ module LlmModels
           test_selector: "llm-model--chat-capabilities"
         }
       ) do |chat|
-        Llm::Capabilities::CHAT.each do |capability|
-          chat.select_list(
-            name: :"capability_#{capability}",
-            label: Llm::Capabilities.label(capability),
-            include_blank: false,
-            input_width: :medium,
-            data: { test_selector: "llm-model--capability-#{capability}" }
-          ) do |select|
-            select.option(value: "", label: inherited_state_label(capability))
-            select.option(value: "supported", label: I18n.t("admin.llm_models.form.state_supported"))
-            select.option(value: "unsupported", label: I18n.t("admin.llm_models.form.state_unsupported"))
-          end
-        end
+        Llm::Capabilities::CHAT.each { |capability| capability_select(chat, capability) }
       end
 
       f.submit(
@@ -120,6 +132,21 @@ module LlmModels
     private
 
     def new_record? = model.new_record?
+
+    def capability_select(group, capability, caption: nil)
+      group.select_list(
+        name: :"capability_#{capability}",
+        label: Llm::Capabilities.label(capability),
+        caption:,
+        include_blank: false,
+        input_width: :medium,
+        data: { test_selector: "llm-model--capability-#{capability}" }
+      ) do |select|
+        select.option(value: "", label: inherited_state_label(capability))
+        select.option(value: "supported", label: I18n.t("admin.llm_models.form.state_supported"))
+        select.option(value: "unsupported", label: I18n.t("admin.llm_models.form.state_unsupported"))
+      end
+    end
 
     def model_type_caption
       link_translate("admin.llm_models.form.model_type_caption",
@@ -136,6 +163,16 @@ module LlmModels
                source: I18n.t("llm.context_window_sources.#{source}"))
       else
         I18n.t("admin.llm_models.form.context_window_caption")
+      end
+    end
+
+    def dimensions_caption
+      measured = model.verdict_for(:embeddings)&.dimensions
+
+      if measured
+        I18n.t("admin.llm_models.form.dimensions_known", value: measured)
+      else
+        I18n.t("admin.llm_models.form.dimensions_caption")
       end
     end
 

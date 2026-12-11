@@ -238,20 +238,20 @@ de:
         burndown_chart:
           blankslate:
             no_estimated_hours:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated time.
+              description: Das Burndown-Diagramm wird hier angezeigt, sobald der Sprint ein offenes Arbeitspaket mit geschätzten Zeitaufwänden enthält.
               heading: Nichts anzuzeigen
             no_story_points:
-              description: The burndown chart will appear here once the sprint contains open work packages with estimated story points.
+              description: Das Burndown-Diagramm wird hier angezeigt, sobald der Sprint ein offenes Arbeitspaket mit geschätzten Story-Points enthält.
               heading: Nichts anzuzeigen
             not_started:
               description: Das Burndown-Diagramm wird hier angezeigt, sobald der Sprint beginnt.
               heading: Nichts anzuzeigen
             not_started_without_estimated_hours:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated time.
-              heading: No work to display
+              description: Das Burndown-Diagramm wird hier angezeigt, sobald der Sprint gestartet ist und ein offenes Arbeitspaket mit geschätzten Zeitaufwänden enthält.
+              heading: Nichts anzuzeigen
             not_started_without_story_points:
-              description: The burndown chart will appear here after the sprint starts, once the sprint contains open work packages with estimated story points.
-              heading: No work to display
+              description: Das Burndown-Diagramm wird hier angezeigt, sobald der Sprint gestartet ist und ein offenes Arbeitspaket mit geschätzten Story-Points enthält.
+              heading: Nichts anzuzeigen
             too_long:
               description: Die Sprintdauer überschreitet die einjährige Begrenzung des Zeitraums im Burndown-Diagramm.
               heading: Nichts anzuzeigen
@@ -267,20 +267,20 @@ de:
         burnup_chart:
           blankslate:
             no_estimated_hours:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated time.
+              description: Das Burnup-Diagramm wird hier angezeigt, sobald der Sprint ein Arbeitspaket mit geschätzten Zeitaufwänden enthält.
               heading: Nichts anzuzeigen
             no_story_points:
-              description: The burnup chart will appear here once the sprint contains work packages with estimated story points.
+              description: Das Burnup-Diagramm wird hier angezeigt, sobald der Sprint ein Arbeitspaket mit geschätzten Story-Points enthält.
               heading: Nichts anzuzeigen
             not_started:
               description: Das Burnup-Diagramm wird hier angezeigt, sobald der Sprint beginnt.
               heading: Nichts anzuzeigen
             not_started_without_estimated_hours:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated time.
-              heading: No work to display
+              description: Das Burnup-Diagramm wird hier angezeigt, sobald der Sprint gestartet ist und ein Arbeitspaket mit geschätzten Zeitaufwänden enthält.
+              heading: Nichts anzuzeigen
             not_started_without_story_points:
-              description: The burnup chart will appear here after the sprint starts, once the sprint contains work packages with estimated story points.
-              heading: No work to display
+              description: Das Burnup-Diagramm wird hier angezeigt, sobald der Sprint gestartet ist und ein Arbeitspaket mit geschätzten Story-Points enthält.
+              heading: Nichts anzuzeigen
             too_long:
               description: Die Sprintdauer überschreitet die einjährige Begrenzung des Zeitraums im Burnup-Diagramm.
               heading: Nichts anzuzeigen
@@ -339,6 +339,9 @@ de:
               one: Balkendiagramm der zugesagten und abgeschlossenen Zeitschätzungen des letzten Sprints.
               other: Balkendiagramm der zugesagten und abgeschlossenen Zeitschätzungen der letzten %{count} Sprints.
           summary_average: 'Durchschnittsgeschwindigkeit: %{average}.'
+          summary_story_points:
+            one: "%{value} Story-Point"
+            other: "%{value} Story-Points"
           title: Velocity-Diagramm
           velocity: "%{sprint}:"
           y_axis_title:
@@ -385,7 +388,7 @@ de:
           added:
             blankslate:
               empty:
-                description: Work packages that were added after the sprint starts will appear here.
+                description: Arbeitspakete, die nach dem Start des Sprints hinzugefügt wurden, werden hier angezeigt.
               not_started:
                 description: Hinzugefügte Arbeitspakete werden hier nach Beginn des Sprints angezeigt.
             title: Scope-Erweiterungen nach Beginn des Sprints
@@ -401,7 +404,7 @@ de:
           removed:
             blankslate:
               empty:
-                description: Work packages that were removed after the sprint starts will appear here.
+                description: Arbeitspakete, die nach dem Start aus dem Sprint entfernt wurden, werden hier angezeigt.
               not_started:
                 description: Entfernte Arbeitspakete werden hier nach Beginn des Sprints angezeigt.
             title: Scope-Reduzierungen nach Beginn des Sprints
@@ -544,8 +547,8 @@ de:
             caption: Die Karten und Graphen zeigen Story-Points.
             label: Story-Points
           time:
-            caption: The cards and charts will display estimated time.
-            label: Estimated time
+            caption: Die Karten und Graphen zeigen geschätzte Zeitaufwände.
+            label: Geschätzter Aufwand
       backlog_sharing:
         options:
           no_sharing:

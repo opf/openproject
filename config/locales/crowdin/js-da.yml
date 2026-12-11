@@ -117,7 +117,6 @@ da:
       toggle_title: Baseline
     breadcrumb: Brødkrumme
     button_add: Tilføj
-    button_add_watcher: Tilføj følger
     button_advanced_filter: Avanceret filter
     button_back: Tilbage
     button_back_to_list_view: Tilbage til listevisning
@@ -177,6 +176,10 @@ da:
       remove_from_list: Fjern kort fra listen
     chart:
       axis_criteria: Aksekriterier
+      description:
+        caption: "%{label}: data"
+        date: Dato
+        week: Uge fra
       errors:
         could_not_load: Dataene til grafen kunne ikke indlæses. Der mangler måske de nødvendige tilladelser.
       modal_title: Konfiguration af arbejdspakkegraf
@@ -304,6 +307,7 @@ da:
         only_start: Fra %{from} i din lokale tid.
         two_values: "%{from} - %{to} i din lokale tid."
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: Avancerede indstillinger
       load_error_message: Der opstod en fejl under indlæsning af formularen
@@ -344,6 +348,7 @@ da:
     general_text_no: nej
     general_text_yes: ja
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: I alle projekter
       close_search: Luk søgning
       current_project: I dette projekt
@@ -351,8 +356,6 @@ da:
       direct_hit_available: Der blev fundet en arbejdspakke med præcis dette id. Tryk på Enter for at åbne den.
       items_available: "%{count} elementer tilgængelige"
       recently_viewed: Senest vist
-      search_by_meaning: Søg ud fra betydning
-      search_mode: Søgetilstand
       search_placeholder_expanded: Søg efter arbejdspakker på emne, projekt, type, status eller id
       title:
         all_projects: alle projekter
@@ -903,6 +906,23 @@ da:
       unselected_title: Arbejdspakke
     two_factor_authentication:
       label_two_factor_authentication: To-faktor-godkendelse
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            one: Handlinger for projektet
+            other: Handlinger for %{count} valgte projekter
+        selection:
+          cleared: Markeringen er ryddet.
+          not_selectable: Markeringen er uændret. Projektet kan ikke vælges.
+          range_blocked: Markeringen er uændret. Området indeholder et projekt, der ikke kan vælges.
+          range_restarted:
+            one: Området kunne ikke udvides. %{count} projekt valgt.
+            other: Området kunne ikke udvides. %{count} projekter valgt.
+          range_unavailable: Markeringen er uændret. Fold listen ud for at vælge området.
+          selected:
+            one: "%{count} projekt valgt."
+            other: "%{count} projekter valgt."
     units:
       child_work_packages:
         one: "%{count} underordnet arbejdspakke"
@@ -929,11 +949,6 @@ da:
       list: Tabel
       timeline: Gantt
     watchers:
-      label_add: Tilføj følgere
-      label_discard: Kassér valg
-      label_error_loading: Der opstod en fejl under indlæsning af følgerne
-      label_loading: indlæser følgere...
-      label_search_watchers: Søg efter følgere
       typeahead_placeholder: Søg efter mulige følgere
     wiki_formatting:
       code: Kode i linjen
@@ -956,6 +971,8 @@ da:
         addition_label: Tilføjet til visningen i sammenligningsperioden
         column_incompatible: Kolonnen viser ikke ændringer i Baseline-tilstand.
         modification_label: Ændret i sammenligningsperioden
+        previous_date_tooltip: 'Tidligere dato: %{date}'
+        previous_dates_tooltip: 'Tidligere datoer: %{start_date} - %{finish_date}'
         removal_label: Fjernet fra visningen i sammenligningsperioden
       bulk_actions:
         delete: Slet valgte

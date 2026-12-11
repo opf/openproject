@@ -47,8 +47,10 @@ module Llm
 
       def validate
         register_checks(:bindings_resolvable, :active_semantic_index_intact)
+        register_checks(:text_assistant_settings) if text_assistant
 
         bindings_resolvable
+        text_assistant_settings if text_assistant
         active_semantic_index_intact
       end
 
@@ -65,31 +67,54 @@ module Llm
           fail_check(:bindings_resolvable, :features_model_missing, context: { features: labels(missing) })
         end
 
-        if (unbound = by_status[:unbound]).present?
-          return warn_check(:bindings_resolvable, :features_unbound, context: { features: labels(unbound) })
-        end
-
         pass_check(:bindings_resolvable)
       end
 
       # If the model an index was built with has left the catalogue, queries can
       # no longer be embedded consistently with the stored vectors.
       def active_semantic_index_intact
-        semantic_index = subject.feature_bindings.find_by(feature_key: "semantic_search")&.semantic_index
+        semantic_index = SemanticIndex.active
+        llm_model = semantic_index&.llm_model
 
-        if semantic_index.nil? || subject.available_model_ids.include?(semantic_index.model_id)
+        if llm_model.nil? || llm_model.inference_provider_id != subject.id || llm_model.active?
           return pass_check(:active_semantic_index_intact)
         end
 
         fail_check(:active_semantic_index_intact, :semantic_index_model_missing,
-                   context: { title: semantic_index.title, model: semantic_index.model_id })
+                   context: { title: semantic_index.title, model: llm_model.external_id })
       end
 
-      def resolutions
-        # Embedding features take their model from the active Semantic Index.
-        @resolutions ||= OpenProject::Llm::Features.available.reject(&:embedding?).map do |feature|
-          Llm::Runtime.for(feature.key)
+      # Stays skipped while a stored value could only be judged by a request.
+      def text_assistant_settings
+        review = Llm::TextAssistantSettingsReview.new(connection: subject, model_id: text_assistant.model_id)
+
+        if review.muted_by_thinking.any?
+          warn_text_assistant(:text_assistant_temperature_unused, review.muted_by_thinking)
+        elsif review.unfit.any?
+          warn_text_assistant(:text_assistant_settings_unfit, review.unfit)
+        elsif !review.unverified?
+          pass_check(:text_assistant_settings)
         end
+      end
+
+      def warn_text_assistant(code, settings)
+        warn_check(:text_assistant_settings, code,
+                   context: { model: text_assistant.model_id, settings: settings.join(", ") })
+      end
+
+      def text_assistant
+        return unless OpenProject::FeatureDecisions.ai_text_actions_active? && EnterpriseToken.allows_to?(:text_assistant)
+
+        resolutions.find { it.feature.key == :description_assistant && it.ready? }
+      end
+
+      # Only what uses a model of this provider: a feature with no model chosen
+      # is no statement about any server. Embedding features take their model from
+      # the active Semantic Index.
+      def resolutions
+        @resolutions ||= OpenProject::Llm::Features.available.reject(&:embedding?)
+          .map { |feature| Llm::Runtime.for(feature.key) }
+          .select { |resolution| resolution.model&.inference_provider_id == subject.id }
       end
 
       def labels(resolutions) = resolutions.map { |resolution| resolution.feature.label }.join(", ")

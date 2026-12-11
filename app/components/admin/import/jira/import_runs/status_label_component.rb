@@ -46,14 +46,14 @@ module Admin::Import::Jira::ImportRuns
            Import::JiraImportStateMachine::PROJECTS_META_ERROR,
            Import::JiraImportStateMachine::FINALIZING_ERROR
         :danger
-      when Import::JiraImportStateMachine::FINALIZING_DONE,
-           Import::JiraImportStateMachine::REVERTED
+      when Import::JiraImportStateMachine::FINALIZING_DONE
         :success
       when Import::JiraImportStateMachine::INSTANCE_META_FETCHING,
            Import::JiraImportStateMachine::PROJECTS_META_FETCHING,
            Import::JiraImportStateMachine::IMPORTING,
            Import::JiraImportStateMachine::FINALIZING,
-           Import::JiraImportStateMachine::REVERTING
+           Import::JiraImportStateMachine::REVERTING,
+           Import::JiraImportStateMachine::REVERTED
         :accent
       when Import::JiraImportStateMachine::IMPORT_ABORTING
         :severe

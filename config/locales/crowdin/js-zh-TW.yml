@@ -117,7 +117,6 @@ zh-TW:
       toggle_title: 差異線
     breadcrumb: 導覽軌跡
     button_add: 增加
-    button_add_watcher: 新增監看者
     button_advanced_filter: 進階篩選
     button_back: 返回
     button_back_to_list_view: 返回清單
@@ -177,6 +176,10 @@ zh-TW:
       remove_from_list: 從清單中移除
     chart:
       axis_criteria: 軸條件
+      description:
+        caption: "%{label}：資料"
+        date: 日期
+        week: 當週起始日
       errors:
         could_not_load: 無法載入用於顯示圖表的資料。可能缺少必要的權限。
       modal_title: 任務圖表設定
@@ -304,6 +307,7 @@ zh-TW:
         only_start: 從您的當地時間 %{from} 開始。
         two_values: "%{from} - %{to}（以您的當地時間為基準）。"
       value_spacer: "-"
+      value_with_project: "%{value} (%{project})"
     forms:
       advanced_settings: 進階設定
       load_error_message: 載入表單時出錯
@@ -344,6 +348,7 @@ zh-TW:
     general_text_no: 否
     general_text_yes: 是
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: 在所有的專案
       close_search: 關閉搜尋
       current_project: 目前專案
@@ -351,8 +356,6 @@ zh-TW:
       direct_hit_available: 找到具有精確 ID 的任務。按 Enter 開啟它。
       items_available: 有 %{count} 個項目
       recently_viewed: 最近檢視
-      search_by_meaning: 依語意搜尋
-      search_mode: 搜尋模式
       search_placeholder_expanded: 依主題、專案、類型、狀態或 ID 搜尋任務
       title:
         all_projects: 所有專案
@@ -900,6 +903,20 @@ zh-TW:
       unselected_title: 任務
     two_factor_authentication:
       label_two_factor_authentication: 雙因素驗證
+    types:
+      projects:
+        action_menu:
+          menu_label:
+            other: 已選取 %{count} 個專案的動作
+        selection:
+          cleared: 已清除選取項目。
+          not_selectable: 選取範圍未變更。無法選取此專案。
+          range_blocked: 選取範圍未變更。該範圍內有無法選取的專案。
+          range_restarted:
+            other: 無法延伸選取範圍。已選取 %{count} 個專案。
+          range_unavailable: 選取範圍未變更。展開此清單以選取該範圍。
+          selected:
+            other: 已選取 %{count} 個專案。
     units:
       child_work_packages:
         other: "%{count} 個子任務"
@@ -923,11 +940,6 @@ zh-TW:
       list: 表格
       timeline: 甘特圖
     watchers:
-      label_add: 新增監看者
-      label_discard: 放棄選擇
-      label_error_loading: 載入監看者時發生錯誤
-      label_loading: 正在載入監看者...
-      label_search_watchers: 搜尋監看者
       typeahead_placeholder: 尋找可能的監看者
     wiki_formatting:
       code: 內嵌代碼
@@ -950,6 +962,8 @@ zh-TW:
         addition_label: 在比較時間段內新增到檢視
         column_incompatible: 此列在基線模式下不顯示更改。
         modification_label: 在比較時間段內修改
+        previous_date_tooltip: 先前的日期：%{date}
+        previous_dates_tooltip: 先前的日期：%{start_date} - %{finish_date}
         removal_label: 在比較時間段內從檢視刪除
       bulk_actions:
         delete: 整批刪除

@@ -139,6 +139,9 @@ zh-TW:
   caption_meeting_template_select: 選擇一個範本，即可自動複製其中的議程項目
   caption_template_project_select: 請選擇要在哪個專案中建立此會議範本
   description_attended: 出席人員
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: 傳送通知失敗。
   error_notification_with_errors: '傳送通知失敗。以下的收件者將不會被通知到: %{recipients}'
   events:
@@ -708,6 +711,7 @@ zh-TW:
   text_agenda_backlog_clear_description: '您確定要移除目前議程待辦事項清單中的所有項目嗎？此動作不可逆轉。
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: "%{count} 已取消的會議"
   text_agenda_item_dialog_skipping_cancelled_one: 已取消於 %{date} 的會議
   text_agenda_item_dialog_skipping_closed_many: "%{count} 已關閉的會議"
@@ -721,6 +725,7 @@ zh-TW:
   text_agenda_item_no_available_occurrence: 目前沒有即將舉行的活動。
   text_agenda_item_no_notes: 沒註記
   text_agenda_item_not_editable_anymore: 本次會議已不可編輯。
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: 議程項目 "%{title}"
   text_agenda_work_package_deleted: 已刪除任務的議程項目
   text_backlog_clear_error: 在清理待辦事項時出現一或多個錯誤。
@@ -758,6 +763,7 @@ zh-TW:
   text_meeting_template_blank_slate: 您可以為一次性會議建立一個新範本
   text_meeting_template_blank_slate_heading: 沒有可顯示的範本
   text_meeting_template_sharing_description: 此範本可與本實例中的子專案或其他專案共享。僅會複製議程項目及附件。
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: '此郵件包含以下會議的 ics 條目:'
   text_onetime_meeting_template_banner: 您目前正在編輯一個會議範本。您可以使用此範本來建立具有預先設定議程的一次性會議。所做的變更不會影響已建立的會議。
   text_onetime_meeting_template_empty_description: 在此新增議程項目、區段和附件。它們將包含在每個使用此範本建立的會議中。

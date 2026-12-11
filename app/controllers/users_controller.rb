@@ -126,7 +126,7 @@ class UsersController < ApplicationController
       redirect_to helpers.allowed_management_user_profile_path(@user)
     else
       @contract = Users::CreateContract.new(@user, current_user)
-      render action: :new, status: :unprocessable_entity
+      render action: :new, status: :unprocessable_content
     end
   end
 
@@ -203,7 +203,7 @@ class UsersController < ApplicationController
       respond_to do |format|
         format.html do
           @contract = Users::UpdateContract.new(@user, current_user)
-          render action: :edit, status: :unprocessable_entity
+          render action: :edit, status: :unprocessable_content
         end
       end
     end
@@ -296,11 +296,8 @@ class UsersController < ApplicationController
 
     result = Users::DeleteService.new(model: @user, user: User.current).call
 
-    if result.success?
-      flash[:notice] = I18n.t("account.deletion_pending")
-    else
-      flash[:error] = result.errors.full_messages.join(", ")
-    end
+    log_out_deleted_self if self_delete && result.success?
+    flash_deletion_result(result)
 
     respond_to do |format|
       format.html do
@@ -314,6 +311,19 @@ class UsersController < ApplicationController
   end
 
   private
+
+  def log_out_deleted_self
+    ::Users::LogoutService.new(controller: self).call!(@user)
+    clear_site_data
+  end
+
+  def flash_deletion_result(result)
+    if result.success?
+      flash[:notice] = I18n.t("account.deletion_pending")
+    else
+      flash[:error] = result.errors.full_messages.join(", ")
+    end
+  end
 
   def update_user_notification_setting(update_params)
     global_setting = @user.notification_settings.find_or_initialize_by(project: nil)

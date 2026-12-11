@@ -54,25 +54,32 @@ zh-CN:
         selected:
           other: 已选择 %{count} 个工作包。
     burndown_chart:
-      chart_day: 第 %{day} 天：%{values}
       chart_label: 燃尽图
-      chart_summary: 燃尽图数据：%{days}。
-      chart_value: "%{label}：%{value}"
     burnup_chart:
-      chart_day: 第 %{day} 天：%{values}
       chart_label: 燃起图
-      chart_summary: 燃起图数据：%{days}。
-      chart_value: "%{label}：%{value}"
     created_resolved_chart:
       chart_label: "“已创建与已解决工作包对比”图"
-      chart_summary: "“已创建与已解决工作包对比”图的数据：%{from} – %{to}。%{values}。"
-      chart_value: "%{label}：%{value}"
       work_packages: 工作包
     sprint_charts:
+      column_with_unit: "%{label} (%{unit})"
+      description_summary: "%{label} 数据：%{from} – %{to}。%{values}。"
+      description_value: "%{label}：%{value}"
       non_working_day: 非工作日
+      unit:
+        story_points: 故事点
+      value_with_unit:
+        story_points:
+          other: "%{value} 个故事点"
       y_axis_title:
         story_points: 故事点
         time: 估计时间
+    sprint_work_package_graph:
+      chart_label: 按状态统计的工作包图
+      count_column: 工作包
+      status_column: 状态
+    velocity_chart:
+      chart_label: 速率图
+      sprint_column: 冲刺
     work_packages:
       properties:
         storyPoints: 故事点

@@ -6,6 +6,7 @@ fa:
         oidc_group_name: شناسه گروه OpenID
       openid_connect/provider:
         acr_values: مقادیر ACR
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: نقطه پایانی مجوزدهی
         claims: Claimها
         client_id: شناسه کلاینت
@@ -69,6 +70,9 @@ fa:
         title: آزمایش عبارت‌های منظم
     instructions:
       acr_values: 'Claimهای غیرضروری را در قالبی ساده‌تر درخواست کنید. برای اطلاعات بیشتر [مستندات acr_values](docs_url) را ببینید.
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: 'می‌توانید برای نقاط پایانی userinfo و ID token، Claimهای بیشتری درخواست کنید. برای اطلاعات بیشتر [مستندات OpenID Connect](docs_url) را ببینید.
