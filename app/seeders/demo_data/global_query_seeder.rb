@@ -29,6 +29,8 @@
 
 module DemoData
   class GlobalQuerySeeder < Seeder
+    self.attribute_names_for_required_references = %w[type version assigned_to]
+
     def seed_data!
       print_status "    ↳ Creating global queries" do
         seed_global_queries
@@ -36,7 +38,13 @@ module DemoData
     end
 
     def applicable?
-      Query.global.none?
+      Query.global.none? && super
+    end
+
+    # On existing installations, the types are only looked up by their name. If they were
+    # renamed or deleted, the references are missing and the queries cannot be built.
+    def all_required_references
+      get_required_references(seed_data.lookup("global_queries"))
     end
 
     private
