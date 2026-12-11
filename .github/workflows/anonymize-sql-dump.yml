@@ -1,0 +1,105 @@
+name: Test database anonymization script
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 0" # Weekly on Sunday at 3 AM UTC
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'db/migrate/**'
+      - 'modules/*/db/migrate/**'
+      - 'script/anonymize-sql-dump'
+      - '.github/workflows/anonymize-sql-dump.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  anonymize:
+    name: Seeded database (${{ matrix.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: all projects
+            flags: --skip-bastion-check
+          - mode: public projects only
+            flags: --skip-bastion-check --public-projects-only
+    services:
+      postgres:
+        image: openproject/postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/openproject_source
+      RAILS_ENV: development
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1.345.0
+        with:
+          bundler-cache: true
+
+      - name: Configure database
+        run: |
+          cat > config/database.yml <<'EOF'
+          development:
+            url: <%= ENV["DATABASE_URL"] %>
+          EOF
+
+      - name: Migrate and seed the source database
+        env:
+          SILENCE_SQL_LOGS: 1
+        run: |
+          bundle exec rake db:create db:migrate
+          bundle exec rake db:seed
+
+      - name: Dump the source database
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: docker exec "$POSTGRES_CONTAINER" pg_dump --username postgres --no-owner openproject_source > source.sql
+
+      - name: Run script/anonymize-sql-dump
+        env:
+          FLAGS: ${{ matrix.flags }}
+        run: |
+          script/anonymize-sql-dump $FLAGS source.sql 2>&1 | tee anonymize.log
+          if grep -E '(ERROR|FATAL):' anonymize.log; then
+            echo "::error::script/anonymize-sql-dump reported SQL errors"
+            exit 1
+          fi
+          test -s tmp.dump.sql
+
+      - name: Import the anonymized dump
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec "$POSTGRES_CONTAINER" createdb --username postgres openproject_anonymized
+          docker exec -i "$POSTGRES_CONTAINER" psql --username postgres --dbname openproject_anonymized \
+            --quiet --set ON_ERROR_STOP=1 < tmp.dump.sql
+
+      - name: Boot OpenProject on the anonymized database
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/openproject_anonymized
+        run: |
+          bundle exec rake db:abort_if_pending_migrations
+          bundle exec rails runner 'abort "No admin user in the anonymized dump" unless User.admin.exists?(login: "admin")'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
