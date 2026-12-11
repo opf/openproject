@@ -78,7 +78,7 @@ module API
         when TrueClass, FalseClass
           represented
         when Array
-          represented.empty? ? nil : represented.map(&:to_s).sort.join(", ")
+          represented.empty? ? nil : represented.map { group_element_label(it) }.sort.join(", ")
         else
           represented&.to_s
         end
@@ -87,6 +87,10 @@ module API
       def convert_attribute(attribute)
         ::API::Utilities::PropertyNameConverter.from_ar_name(attribute)
       end
+
+      private
+
+      def group_element_label(element) = element.to_s
     end
   end
 end

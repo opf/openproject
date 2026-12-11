@@ -110,7 +110,7 @@ module Exports::PDF::Components::WpTable
     custom_field = query.group_by_column.custom_field
     if custom_field.list?
       transform_list_custom_field_keys(custom_field, groups)
-    elsif custom_field.field_format_hierarchy?
+    elsif custom_field.hierarchical_list?
       transform_hierarchy_custom_field_keys(custom_field, groups)
     else
       transform_single_custom_field_keys(custom_field, groups)

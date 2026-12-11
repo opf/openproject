@@ -104,4 +104,24 @@ RSpec.describe Query::Results, "grouping and sorting by custom fields with proje
       expect(group_counts).to eq([acme.to_s] => 1, [placeholder] => 2)
     end
   end
+
+  context "for a weighted item list custom field", with_ee: [:weighted_item_lists] do
+    let(:custom_field) { create(:weighted_item_list_wp_custom_field, :project_specific_allowlist, types: [type]) }
+    let(:low) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Low", weight: 1) }
+    let(:medium) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Medium", weight: 3) }
+    let(:high) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "High", weight: 5) }
+    let(:group_by) { custom_field.column_name }
+
+    before do
+      create(:project_specific_value_restriction, project:, hierarchy_item: low)
+      create(:work_package, project:, type:, custom_values: { custom_field.id => low.id.to_s })
+      create(:work_package, project:, type:, custom_values: { custom_field.id => medium.id.to_s })
+      create(:work_package, project:, type:, custom_values: { custom_field.id => high.id.to_s })
+      create(:work_package, project:, type:)
+    end
+
+    it "groups all items no longer available in the project together under the placeholder" do
+      expect(group_counts).to eq(["Low (1)"] => 1, [placeholder] => 2, [] => 1)
+    end
+  end
 end

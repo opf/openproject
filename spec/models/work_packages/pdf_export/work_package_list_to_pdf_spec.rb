@@ -485,6 +485,36 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
       end
     end
 
+    describe "grouped by a weighted item list custom field with sums", with_ee: %i[weighted_item_lists] do
+      let!(:weighted_item_list_custom_field) do
+        create(:weighted_item_list_wp_custom_field, name: "Risk", types: [type_task, type_bug])
+      end
+      let!(:low) { create(:hierarchy_item, parent: weighted_item_list_custom_field.hierarchy_root, label: "Low", weight: 1) }
+      let!(:high) { create(:hierarchy_item, parent: weighted_item_list_custom_field.hierarchy_root, label: "High", weight: 5) }
+
+      let(:query_attributes) { { group_by: weighted_item_list_custom_field.column_name, display_sums: true } }
+
+      before do
+        work_package_parent.update!(weighted_item_list_custom_field.attribute_name => low.id.to_s)
+        work_package_child.update!(weighted_item_list_custom_field.attribute_name => high.id.to_s)
+      end
+
+      it "contains correct data" do
+        strings = pdf_strings_without_footers(1)
+        expect(strings).to eq [
+          query.name,
+          "Low (1)",
+          *column_titles,
+          *work_package_columns(work_package_parent),
+          I18n.t("js.label_sum"), work_package_parent.story_points.to_s, "25%",
+          "High (5)",
+          *column_titles,
+          *work_package_columns(work_package_child),
+          I18n.t("js.label_sum"), work_package_child.story_points.to_s, "50%"
+        ].join(" ")
+      end
+    end
+
     describe "grouped by a multi value hierarchy custom field with sums", with_ee: %i[custom_field_hierarchies] do
       let!(:multi_hierarchy_custom_field) do
         create(:multi_hierarchy_wp_custom_field, name: "Locations", types: [type_task, type_bug])

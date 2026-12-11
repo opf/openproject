@@ -50,6 +50,32 @@ RSpec.describe API::V3::WorkPackages::WorkPackageAggregationGroup do
     ).at_path("_links/groupBy/href")
   end
 
+  context "with a weighted item list custom field group", with_ee: %i[weighted_item_lists] do
+    let(:custom_field) { create(:wp_custom_field, :weighted_item_list) }
+    let(:query) { build_stubbed(:query) }
+    let(:item) { build_stubbed(:hierarchy_item, label: "Critical", weight: 8) }
+    let(:group_key) { [CustomField::Hierarchy::HierarchyItemAdapter.new(item:)] }
+
+    before do
+      allow(query)
+        .to receive(:group_by_column)
+        .and_return(Queries::WorkPackages::Selects::CustomFieldSelect.new(custom_field))
+    end
+
+    it "represents the item label without the weight" do
+      expect(represented).to be_json_eql("Critical".to_json).at_path("value")
+    end
+
+    context "when the value is no longer available in the project" do
+      let(:group_key) { [CustomField::UnavailableValue.new] }
+
+      it "represents the placeholder" do
+        expect(represented)
+          .to be_json_eql(I18n.t(:label_custom_value_no_longer_available).to_json).at_path("value")
+      end
+    end
+  end
+
   context "with an unassigned group" do
     let(:group_key) { nil }
 
