@@ -114,7 +114,7 @@ class Journable::WithHistoricAttributes
       query = query.dup
       query.timestamps = [timestamp] if timestamp
 
-      query.results.work_packages.where(id: journables.map(&:id)).pluck(:id)
+      query.results.work_package_ids_matching_at_timestamps.where(id: journables.map(&:id)).pluck(:id)
     end
 
     def currently_visible_journables
