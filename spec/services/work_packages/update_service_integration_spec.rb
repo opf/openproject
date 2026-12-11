@@ -131,6 +131,46 @@ RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
     end
   end
 
+  describe "closing a work package with unread date alerts" do
+    shared_let(:closed_status) { create(:closed_status) }
+    shared_let(:other_open_status) { create(:status) }
+
+    let!(:start_alert) do
+      create(:notification, recipient: user, resource: work_package, reason: :date_alert_start_date,
+                            read_ian: false, actor: nil)
+    end
+    let!(:due_alert) do
+      create(:notification, recipient: user, resource: work_package, reason: :date_alert_due_date,
+                            read_ian: false, actor: nil)
+    end
+    let!(:mention) do
+      create(:notification, recipient: user, resource: work_package, reason: :mentioned, read_ian: false)
+    end
+
+    context "when changing to a closed status" do
+      let(:attributes) { { status: closed_status } }
+
+      it "marks the date alerts as read but leaves other notifications unread" do
+        expect(subject).to be_success
+
+        expect(start_alert.reload.read_ian).to be(true)
+        expect(due_alert.reload.read_ian).to be(true)
+        expect(mention.reload.read_ian).to be(false)
+      end
+    end
+
+    context "when changing to another open status" do
+      let(:attributes) { { status: other_open_status } }
+
+      it "keeps the date alerts unread" do
+        expect(subject).to be_success
+
+        expect(start_alert.reload.read_ian).to be(false)
+        expect(due_alert.reload.read_ian).to be(false)
+      end
+    end
+  end
+
   context "when updating the project" do
     shared_let(:target_project) do
       create(:project,
