@@ -35,8 +35,8 @@ RSpec.describe "Backlogs settings effect on backlog and sprints", :js do
   let!(:done_like_status) { create(:status, name: "Done-like status", category: "to_do") }
   let!(:in_progress_status) { create(:status, name: "In progress", category: "in_progress") }
 
-  let!(:included_type) { create(:type_feature, name: "Story") }
-  let!(:excluded_type) { create(:type_task, name: "Chore") }
+  let!(:included_type) { create(:type_feature, name: "Story", default_status: in_progress_status) }
+  let!(:excluded_type) { create(:type_task, name: "Chore", default_status: in_progress_status) }
 
   let!(:project) do
     create(:project,

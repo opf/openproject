@@ -31,7 +31,7 @@ require "spec_helper"
 
 RSpec.describe Projects::CreationWizard::CreateArtefactWorkPackageService do
   shared_let(:status_new) { create(:status, name: "New") }
-  shared_let(:type) { create(:type, name: "Project initiation") }
+  shared_let(:type) { create(:type, name: "Project initiation", default_status: status_new) }
   shared_let(:user_custom_field) { create(:user_project_custom_field, name: "Project Manager") }
   shared_let(:assignee_user) { create(:user, firstname: "assignee_user") }
   shared_let(:current_user) { create(:user, lastname: "current_user") }

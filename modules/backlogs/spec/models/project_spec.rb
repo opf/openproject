@@ -37,7 +37,7 @@ RSpec.describe Project do
 
   # The two are exact complements and have to stay so, hence every example asserting both.
   describe "#statuses_considered_closed and #statuses_considered_open" do
-    subject(:project) { create(:project) }
+    subject(:project) { create(:project, no_types: true) }
 
     shared_let(:open_status) { create(:status, name: "Open") }
     shared_let(:globally_closed_status) { create(:closed_status, name: "Rejected") }
@@ -87,7 +87,7 @@ RSpec.describe Project do
 
     # done_statuses is per project, so one project's configuration must not reach another's reports.
     context "when another project configures a done status" do
-      before { create(:project).done_statuses = [configurable_status] }
+      before { create(:project, no_types: true).done_statuses = [configurable_status] }
 
       it "is unaffected by it" do
         expect(closed).to contain_exactly(globally_closed_status)

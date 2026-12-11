@@ -38,8 +38,8 @@ RSpec.describe "Choosing the workflow a type uses", :js do
   shared_let(:status_a) { create(:status, name: "New") }
   shared_let(:status_b) { create(:status, name: "In progress") }
 
-  shared_let(:type) { create(:type, name: "Bug") }
-  shared_let(:other_type) { create(:type, name: "Feature") }
+  shared_let(:type) { create(:type, name: "Bug", default_status: status_a) }
+  shared_let(:other_type) { create(:type, name: "Feature", default_status: status_a) }
 
   let(:variant) { type.default_variant }
   let(:shared_workflow) { other_type.default_variant.workflow }
@@ -157,6 +157,7 @@ RSpec.describe "Choosing the workflow a type uses", :js do
 
       within_dialog I18n.t("workflows.form.save_title") do
         fill_in "Workflow name", with: "Bug specific flow"
+        select "New", from: "Default status"
         click_on I18n.t(:button_create)
       end
 
@@ -202,6 +203,7 @@ RSpec.describe "Choosing the workflow a type uses", :js do
       expect(page).to have_field("Workflow name", with: "Bug workflow (2)")
 
       fill_in "Workflow name", with: "Bug specific flow"
+      select "New", from: "Default status"
       click_on I18n.t(:button_create)
     end
 
@@ -235,7 +237,7 @@ RSpec.describe "Choosing the workflow a type uses", :js do
 
     # Named here rather than taken from the type: the examples above reassign the type's own
     # workflow, leaving the shared type carrying an id their rollback has already removed.
-    shared_let(:global_flow) { create(:named_workflow, name: "Company flow") }
+    shared_let(:global_flow) { create(:named_workflow, name: "Company flow", default_status: status_a) }
 
     shared_let(:owned_variant) do
       create(:project_owned_type_variant, type:, project:, variant_name: "Internal", workflow: global_flow)
@@ -244,7 +246,7 @@ RSpec.describe "Choosing the workflow a type uses", :js do
       create(:user, member_with_permissions: { project => %i[manage_project_variants] })
     end
 
-    shared_let(:bookshop_flow) { create(:named_workflow, name: "Bookshop flow") }
+    shared_let(:bookshop_flow) { create(:named_workflow, name: "Bookshop flow", default_status: status_a) }
 
     let(:tab_path) do
       edit_project_type_variant_workflow_path(project_id: project, type_id: type.id, variant_id: owned_variant.id)

@@ -138,7 +138,7 @@ RSpec.describe "Statuses admin page", :js do
     end
 
     describe "quick filters" do
-      shared_let(:task) { create(:type, name: "Task") }
+      shared_let(:task) { create(:type, name: "Task", default_status: status_new) }
       shared_let(:manager) { create(:project_role, name: "Manager") }
       shared_let(:member) { create(:project_role, name: "Member") }
       shared_let(:task_manager_transition) do

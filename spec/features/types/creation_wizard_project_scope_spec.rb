@@ -38,7 +38,7 @@ RSpec.describe "Configuring a project's own variant in the creation wizard", :js
   shared_let(:status_b) { create(:status, name: "In progress") }
   shared_let(:type) { create(:type, name: "Bug") }
   shared_let(:bookshop_form) { create(:form_configuration, name: "Bookshop form") }
-  shared_let(:bookshop_flow) { create(:named_workflow, name: "Bookshop flow") }
+  shared_let(:bookshop_flow) { create(:named_workflow, name: "Bookshop flow", default_status: status_a) }
   shared_let(:project_admin) do
     create(:user, member_with_permissions: { project => %i[manage_project_variants] })
   end
@@ -48,7 +48,7 @@ RSpec.describe "Configuring a project's own variant in the creation wizard", :js
   current_user { project_admin }
 
   before do
-    variant.update!(workflow: create(:named_workflow, name: "Internal flow"))
+    variant.update!(workflow: create(:named_workflow, name: "Internal flow", default_status: status_a))
     create(:status_transition, workflow: variant.workflow, role:, old_status: status_a, new_status: status_b)
     create(:status_transition, workflow: bookshop_flow, role:, old_status: status_a, new_status: status_b)
   end

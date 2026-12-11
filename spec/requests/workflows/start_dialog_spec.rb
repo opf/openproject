@@ -35,8 +35,8 @@ RSpec.describe "Choosing where a new workflow starts", :skip_csrf, type: :rails_
   shared_let(:status_a) { create(:status) }
   shared_let(:status_b) { create(:status) }
 
-  shared_let(:type) { create(:type, name: "Bug") }
-  shared_let(:source) { create(:named_workflow, name: "Standard flow") }
+  shared_let(:type) { create(:type, name: "Bug", default_status: status_a) }
+  shared_let(:source) { create(:named_workflow, name: "Standard flow", default_status: status_a) }
 
   before_all do
     create(:workflow, workflow: source, role:, old_status: status_a, new_status: status_b)

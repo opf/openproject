@@ -59,6 +59,14 @@ RSpec.describe Project::PDFExport::ProjectInitiation do
            creation_wizard: false)
   end
   let(:heading) { project_creation_wizard_name(project) }
+  # Without a configured one, the status of submitted requests is the first one of the project's type.
+  let(:heading_with_badge) { [heading, " ", status_badge] }
+  # The badge pads the name, and keeps it on one line, with non-breaking spaces.
+  let(:status_badge) do
+    nbsp = "\u00a0"
+    "#{nbsp * 4}#{submitted_status_name.tr(' ', nbsp)}#{nbsp * 4}"
+  end
+  let(:submitted_status_name) { Status.find(project.project_creation_wizard_status_when_submitted_id).name }
 
   subject do
     result = Timecop.freeze(export_time) do
@@ -85,13 +93,16 @@ RSpec.describe Project::PDFExport::ProjectInitiation do
 
     it "uses a fixed pattern for the filename" do
       title_datetime = exporter.send(:title_datetime)
-      expect(exporter.title).to eq("#{project.identifier}_#{exporter.sane_filename(custom_artefact_name)}_#{title_datetime}.pdf")
+      expect(exporter.title)
+        .to eq("#{project.identifier}_#{exporter.sane_filename(custom_artefact_name)}_" \
+               "#{exporter.sane_filename(submitted_status_name)}_#{title_datetime}.pdf")
     end
 
     it "exports a PDF containing project initiation using the custom defined name" do
+      heading_with_badge = [custom_artefact_name, " ", status_badge]
       expected_document = [
-        custom_artefact_name, project.name, Setting.app_title, export_time_formatted, # cover page
-        custom_artefact_name,
+        *heading_with_badge, project.name, Setting.app_title, export_time_formatted, # cover page
+        *heading_with_badge,
         project.name,
         "1/1", custom_artefact_name, project.name
       ].join(" ")
@@ -127,8 +138,8 @@ RSpec.describe Project::PDFExport::ProjectInitiation do
 
     let(:expected_document) do
       [
-        heading, project.name, Setting.app_title, export_time_formatted, # cover page
-        heading,
+        *heading_with_badge, project.name, Setting.app_title, export_time_formatted, # cover page
+        *heading_with_badge,
         project.name,
         "The description of the project",
 
@@ -160,8 +171,8 @@ RSpec.describe Project::PDFExport::ProjectInitiation do
 
       let(:expected_document) do
         [
-          heading, project.name, Setting.app_title, export_time_formatted, # cover page
-          heading,
+          *heading_with_badge, project.name, Setting.app_title, export_time_formatted, # cover page
+          *heading_with_badge,
           project.name,
           "The description of the project",
 

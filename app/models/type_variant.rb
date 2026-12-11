@@ -113,6 +113,7 @@ class TypeVariant < ApplicationRecord
 
   delegate :name, :color, :color_id, :is_milestone, :is_milestone?, :is_in_roadmap, :is_in_roadmap?,
            to: :type
+  delegate :default_status, to: :workflow
 
   # The base configuration every type has, as opposed to one of its named variants.
   def default? = is_default_variant?
@@ -170,13 +171,8 @@ class TypeVariant < ApplicationRecord
   end
 
   def status_after_change_from(status)
-    available_statuses = statuses
-    return status if available_statuses.include?(status)
-
-    default_status || available_statuses.first
+    statuses.include?(status) ? status : default_status
   end
-
-  def default_status = workflow.effective_default_status
 
   def uses_status?(status) = statuses.exists?(status.id)
 

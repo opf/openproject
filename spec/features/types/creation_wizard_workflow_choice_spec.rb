@@ -38,7 +38,7 @@ RSpec.describe "Choosing a workflow in the type creation wizard", :js do
   shared_let(:status_a) { create(:status, name: "New") }
   shared_let(:status_b) { create(:status, name: "In progress") }
 
-  shared_let(:other_type) { create(:type, name: "Feature") }
+  shared_let(:other_type) { create(:type, name: "Feature", default_status: status_a) }
   shared_let(:existing) { other_type.default_variant.workflow }
 
   before_all do
@@ -46,7 +46,7 @@ RSpec.describe "Choosing a workflow in the type creation wizard", :js do
     create(:workflow, workflow: existing, role:, old_status: status_a, new_status: status_b)
   end
 
-  let(:type) { create(:type, name: "Bug") }
+  let(:type) { create(:type, name: "Bug", default_status: status_a) }
   let(:variant) { type.default_variant }
   let(:start_title) { I18n.t("workflows.start.title") }
 

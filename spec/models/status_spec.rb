@@ -72,14 +72,6 @@ RSpec.describe Status do
       end
     end
 
-    context "for a new read-only status while a workflow stores no default", with_ee: %i[readonly_work_packages] do
-      subject(:status) { described_class.new(name: "Locked", is_readonly: true) }
-
-      before { create(:named_workflow).update_column(:default_status_id, nil) }
-
-      it { is_expected.to be_valid }
-    end
-
     it "is not true by default" do
       status = described_class.new name: "Status"
 
@@ -183,7 +175,7 @@ RSpec.describe Status do
     end
 
     it "cleans up the workflows" do
-      workflow = create(:workflow)
+      workflow = create(:workflow, workflow: create(:named_workflow, default_status: create(:status)))
 
       expect { workflow.old_status.destroy }
         .to change { Workflows::StatusTransition.exists?(id: workflow.id) }
@@ -267,7 +259,7 @@ RSpec.describe Status do
     end
 
     it "ignores workflows whose transitions merely reference the status" do
-      create(:status_transition, old_status: status)
+      create(:status_transition, old_status: status, workflow: create(:named_workflow, default_status: create(:status)))
 
       expect(described_class.default_workflow_counts([status])).to eq({})
     end

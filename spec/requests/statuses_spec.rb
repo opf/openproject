@@ -289,7 +289,7 @@ RSpec.describe "Statuses", :skip_csrf, type: :rails_request do
       end
 
       it "ignores filters when resolving and rendering a move" do
-        task = create(:type)
+        task = create(:type, default_status: a)
 
         put move_status_path(d, page: 2, per_page: 2),
             params: drop_params.merge(filters: [{ type: { operator: "=", values: [task.id.to_s] } }].to_json),
