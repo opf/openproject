@@ -58,5 +58,64 @@ RSpec.describe Queries::Projects::Filters::ParentFilter do
     let(:attribute) { :parent_id }
     let(:model) { Project }
     let(:valid_values) { [project1.id.to_s] }
+    let(:invalid_values) { ["0"] }
+  end
+
+  describe "#apply_to" do
+    shared_let(:parent) { create(:project) }
+    shared_let(:other_parent) { create(:project) }
+    shared_let(:invisible_parent) { create(:project) }
+    shared_let(:child) { create(:project, parent:) }
+    shared_let(:other_child) { create(:project, parent: other_parent) }
+    shared_let(:invisible_child) { create(:project, parent: invisible_parent) }
+    let(:instance) { described_class.create!(name: :parent_id, operator:, values:) }
+    let(:operator) { "=" }
+
+    subject { instance.apply_to(Project.all) }
+
+    before do
+      allow(Project).to receive(:visible).and_return(Project.where(id: [parent, other_parent, child, other_child]))
+    end
+
+    it_behaves_like "filter by project identifiers" do
+      let(:project) { parent }
+      let(:other_project) { other_parent }
+      let(:project_records) { [child] }
+      let(:other_project_records) { [other_child] }
+    end
+
+    context "with the identifier of a project the user cannot see" do
+      let(:values) { [invisible_parent.identifier] }
+
+      it "is invalid" do
+        expect(instance).not_to be_valid
+      end
+    end
+
+    context "with an identifier that does not exist" do
+      let(:values) { [parent.identifier, "UNKNOWN"] }
+
+      it "is invalid" do
+        expect(instance).not_to be_valid
+      end
+    end
+
+    context "with the id of a project the user cannot see" do
+      let(:values) { [invisible_parent.id.to_s] }
+
+      it "is invalid" do
+        expect(instance).not_to be_valid
+      end
+    end
+
+    context "with an identifier and the '!' operator" do
+      let(:operator) { "!" }
+      let(:values) { [parent.identifier] }
+
+      it "matches all projects but the children" do
+        expect(subject).to contain_exactly(parent, other_parent, invisible_parent,
+                                           other_child, invisible_child)
+      end
+    end
   end
 end

@@ -21,14 +21,14 @@ get:
         Currently supported filters are:
 
         + active: based on the active property of the program
-        + ancestor: filters programs by their ancestor. A program is not considered to be its own ancestor.
+        + ancestor: filters programs by their ancestor. A program is not considered to be its own ancestor. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
         + available_project_attributes: filters programs based on the activated project attributes.
         + created_at: based on the time the program was created
         + favorited: based on the favorited property of the program
         + id: based on programs' id. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
         + latest_activity_at: based on the time the last activity was registered on a program.
         + name_and_identifier: based on both the name and the identifier.
-        + parent_id: filters programs by their parent.
+        + parent_id: filters programs by their parent. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see makes the query invalid.
         + principal: based on members of the program.
         + project_phase_any: based on the project phases active in a program.
         + project_status_code: based on status code of the program

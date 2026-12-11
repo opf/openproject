@@ -46,10 +46,6 @@ module Queries::Filters::Shared::ProjectFilter::Common
       super.reject { identifier?(it) }
     end
 
-    def where
-      operator_strategy.sql_for_field(project_ids, self.class.model.table_name, key)
-    end
-
     def autocomplete_options
       {
         component: "opce-project-autocompleter",

@@ -24,14 +24,14 @@ get:
         Currently supported filters are:
 
         + active: based on the active property of the workspace
-        + ancestor: filters workspace by their ancestor. A workspace is not considered to be its own ancestor.
+        + ancestor: filters workspace by their ancestor. A workspace is not considered to be its own ancestor. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
         + available_project_attributes: filters workspace based on the activated project attributes.
         + created_at: based on the time the workspace was created
         + favorited: based on the favorited property of the workspace
         + id: based on workspace' id. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see matches nothing.
         + latest_activity_at: based on the time the last activity was registered on a workspace.
         + name_and_identifier: based on both the name and the identifier.
-        + parent_id: filters workspace by their parent.
+        + parent_id: filters workspace by their parent. Accepts project IDs and project identifiers, also mixed. Identifiers match regardless of case, and former identifiers match as well. A project that does not exist or that you cannot see makes the query invalid.
         + principal: based on members of the workspace.
         + project_phase_any: based on the project phases active in a workspace.
         + project_status_code: based on status code of the workspace
