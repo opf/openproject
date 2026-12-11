@@ -38,6 +38,7 @@ import { IHALCollection } from 'core-app/core/apiv3/types/hal-collection.type';
 import {
   LabelsAutocompleterTemplateComponent,
 } from 'core-app/shared/components/autocompleter/labels-autocompleter/labels-autocompleter-template.component';
+import { compareLabels } from 'core-app/shared/components/autocompleter/selection/label-selection';
 import { isRecord } from 'core-app/shared/helpers/type-guards';
 
 export const labelsAutocompleterSelector = 'op-labels-autocompleter';
@@ -104,16 +105,7 @@ export class LabelsAutocompleterComponent extends OpAutocompleterComponent<ILabe
   }
 
   protected defaultCompareWithFunction():(option:unknown, selected:unknown) => boolean {
-    return (option, selected) => {
-      const optionLabel = option as ILabelAutocompleteItem|null|undefined;
-      const selectedLabel = selected as ILabelAutocompleteItem|null|undefined;
-
-      if (!optionLabel || !selectedLabel) {
-        return !optionLabel && !selectedLabel;
-      }
-
-      return optionLabel.name.toLowerCase() === selectedLabel.name.toLowerCase();
-    };
+    return compareLabels;
   }
 
   protected defaultTrackByFunction():(item:unknown) => unknown {
