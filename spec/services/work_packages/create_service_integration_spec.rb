@@ -40,6 +40,7 @@ RSpec.describe WorkPackages::CreateService, "integration", type: :model do
 
   let(:type) do
     create(:type,
+           default_status:,
            custom_fields: [custom_field])
   end
   # Ordered after `type` so the assertion below shows the work package takes the project's

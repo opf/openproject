@@ -62,7 +62,8 @@ RSpec.describe "Work Package boards sorting spec",
     query_menu.expect_item "My Action Board"
 
     board_page = board_index.create_board title: "My Status Board",
-                                          action: "Kanban"
+                                          action: "Kanban",
+                                          expect_empty: true
     board_page.back_to_index
 
     board_index.expect_boards_listed "My Status Board",

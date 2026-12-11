@@ -99,9 +99,9 @@ RSpec.describe "Status action board",
       board_index.visit!
 
       # Create new board
-      board_page = board_index.create_board action: "Kanban"
+      board_page = board_index.create_board action: "Kanban", expect_empty: true
+      board_page.add_list option: "Open"
 
-      # expect lists of default status
       board_page.expect_list "Open"
 
       board_page.add_list option: "Closed", query: "closed"
@@ -111,7 +111,8 @@ RSpec.describe "Status action board",
     it "keeps a moved card in place and still shows changes made elsewhere (OP-20534)" do
       create(:work_package, project:, type:, subject: "Task 1", status: open_status)
       board_index.visit!
-      board_page = board_index.create_board action: "Kanban"
+      board_page = board_index.create_board action: "Kanban", expect_empty: true
+      board_page.add_list option: "Open"
       board_page.expect_list "Open"
       board_page.add_list option: "Closed"
       board_page.expect_list "Closed"
@@ -140,7 +141,8 @@ RSpec.describe "Status action board",
       board_index.visit!
 
       # Create new board
-      board_page = board_index.create_board action: "Kanban"
+      board_page = board_index.create_board action: "Kanban", expect_empty: true
+      board_page.add_list option: "Open"
 
       board_page.add_list option: "Whatever"
       board_page.expect_list "Whatever"
@@ -191,7 +193,7 @@ RSpec.describe "Status action board",
         board_index.visit!
 
         # Create new board
-        board_page = board_index.create_board action: "Kanban"
+        board_page = board_index.create_board action: "Kanban", expect_empty: true
 
         board_page.filters.open
         board_page.filters.add_filter("Project")
@@ -209,9 +211,10 @@ RSpec.describe "Status action board",
 
       # Create new board
       board_page = board_index.create_board title: "My Status Board",
-                                            action: "Kanban"
+                                            action: "Kanban",
+                                            expect_empty: true
+      board_page.add_list option: "Open"
 
-      # expect lists of default status
       board_page.expect_list "Open"
 
       board_page.add_list option: "Closed"
@@ -357,23 +360,14 @@ RSpec.describe "Status action board",
       end
     end
 
-    it "shows the default column only once (regression #40858)" do
+    it "starts new boards without columns" do
       board_index.visit!
-
-      # Create new board
-      board_page = board_index.create_board action: "Kanban"
-
-      # expect lists of default status
-      board_page.expect_list "Open"
-      expect(board_page.list_count).to eq(1)
+      board_index.create_board action: "Kanban", expect_empty: true
 
       board_index.visit!
-      # Create another status board
-      second_board_page = board_index.create_board action: "Kanban", via_toolbar: false
+      board_index.create_board action: "Kanban", via_toolbar: false, expect_empty: true
 
-      # Expect only one list with the default status
-      second_board_page.expect_list "Open"
-      expect(second_board_page.list_count).to eq(1)
+      expect(Boards::Grid.last.widgets).to be_empty
     end
   end
 end

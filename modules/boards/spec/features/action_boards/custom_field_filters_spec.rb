@@ -109,9 +109,9 @@ RSpec.describe "Custom field filter in boards",
     board_index.visit!
 
     # Create new board
-    board_page = board_index.create_board action: "Kanban"
+    board_page = board_index.create_board action: "Kanban", expect_empty: true
+    board_page.add_list option: "Open"
 
-    # expect lists of default status
     board_page.expect_list "Open"
 
     # Add a filter for CF value A and B

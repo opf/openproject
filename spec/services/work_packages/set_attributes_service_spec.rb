@@ -368,9 +368,9 @@ RSpec.describe WorkPackages::SetAttributesService,
       allow(Status).to receive(:default).and_return(default_status)
     end
 
-    context "with no value set before for a new work package" do
+    context "with no value set before for a new work package without a type" do
       let(:call_attributes) { {} }
-      let(:expected_attributes) { { status: default_status } }
+      let(:expected_attributes) { { status: nil } }
       let(:work_package) { new_work_package }
 
       before { work_package.status = nil }
@@ -379,11 +379,10 @@ RSpec.describe WorkPackages::SetAttributesService,
     end
 
     context "with an invalid value that is not part of the type.statuses for a new work package" do
-      let(:default_status) { create(:default_status) }
       let(:invalid_status) { create(:status) }
       let(:type) { create(:type) }
       let(:call_attributes) { { status: invalid_status, type: } }
-      let(:expected_attributes) { { status: default_status, type: } }
+      let(:expected_attributes) { { status: type.default_variant.default_status, type: } }
       let(:work_package) { new_work_package }
 
       it_behaves_like "service call"
@@ -1979,8 +1978,8 @@ RSpec.describe WorkPackages::SetAttributesService,
 
           before { allow(Status).to receive(:default).and_return(global_default) }
 
-          it "moves it to the default status rather than the first assignable one" do
-            expect { subject }.to change(work_package, :status).to(global_default)
+          it "moves it to the first assignable status, as no type gives it a default" do
+            expect { subject }.to change(work_package, :status).to(statuses.first)
           end
         end
 

@@ -134,7 +134,7 @@ RSpec.describe "Boards",
           expect(page).to have_text(I18n.t(:notice_successful_create))
           expect(page).to have_current_path("/projects/#{project.identifier}/boards/#{Boards::Grid.last.id}")
           expect(page).to have_text "Gotham Renewal Board"
-          expect(page).to have_css("[data-query-name='#{status.name}']")
+          expect(page).to have_no_css("[data-query-name]")
         end
       end
 

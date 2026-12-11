@@ -51,8 +51,8 @@ RSpec.describe Bim::Bcf::Issues::DefaultWorkPackageAttributes do
     context "without a type" do
       let(:given_type) { nil }
 
-      it "is the global default status" do
-        expect(default_status).to eq(global_default)
+      it "has none, even with a global default" do
+        expect(default_status).to be_nil
       end
     end
   end

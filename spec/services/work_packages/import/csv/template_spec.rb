@@ -32,9 +32,9 @@ require "spec_helper"
 RSpec.describe WorkPackages::Import::CSV::Template do
   subject(:template) { described_class.call(project:, user:) }
 
+  shared_let(:status) { create(:default_status, name: "New") }
   shared_let(:type) { create(:type_task, name: "Task") }
   shared_let(:project) { create(:project, types: [type]) }
-  shared_let(:status) { create(:default_status, name: "New") }
   shared_let(:priority) { create(:default_priority, name: "Normal") }
   shared_let(:category) { create(:category, project:, name: "Backend") }
   shared_let(:version) { create(:version, project:, name: "Sprint 12") }
@@ -97,6 +97,12 @@ RSpec.describe WorkPackages::Import::CSV::Template do
   it "names the default status and priority" do
     expect(rows[1][3..4]).to eq(["New", "Normal"])
     expect(rows[2][3..4]).to eq(["New", "Normal"])
+  end
+
+  it "names the first status, whichever is marked as the default" do
+    create(:status, name: "Backlog").move_to_top
+
+    expect(rows[1][3]).to eq("Backlog")
   end
 
   it "falls back to an existing status and priority where neither is marked as the default" do

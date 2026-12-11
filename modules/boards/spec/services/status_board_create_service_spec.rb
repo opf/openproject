@@ -28,11 +28,10 @@
 #++
 
 require "spec_helper"
-require_relative "base_create_service_shared_examples"
 
 RSpec.describe Boards::StatusBoardCreateService do
   shared_let(:project) { create(:project) }
-  shared_let(:status) { create(:default_status) }
+  shared_let(:global_default) { create(:default_status) }
   shared_let(:user) { build_stubbed(:admin) }
   shared_let(:instance) { described_class.new(user:) }
 
@@ -59,28 +58,9 @@ RSpec.describe Boards::StatusBoardCreateService do
       expect(board.options[:type]).to eq("action")
     end
 
-    describe "widgets and queries" do
-      let(:board) { subject.result }
-      let(:widgets) { board.widgets }
-      let(:queries) { Query.all }
-
-      it "creates one of each for the current default status", :aggregate_failures do
-        subject
-
-        expect(widgets.count).to eq 1
-        expect(queries.count).to eq 1
-      end
-
-      it "sets the filters on each" do
-        subject
-
-        query_filter = queries.flat_map(&:filters).map(&:to_hash).first
-        widget_filter = widgets.flat_map { it.options["filters"] }.first
-
-        expect(query_filter).to match_array(widget_filter)
-      end
-
-      it_behaves_like "sets the appropriate sort_criteria on each query"
+    it "starts without columns, even with a global default status" do
+      expect(subject.result.widgets).to be_empty
+      expect(Query.count).to eq 0
     end
   end
 end
