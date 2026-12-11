@@ -18,7 +18,7 @@
     "@ckeditor/ckeditor5-engine": "49.0.1",
     "@ckeditor/ckeditor5-link": "49.0.1",
     "@eslint/js": "^10.0.1",
-    "@eslint/json": "^2.1.1",
+    "@eslint/json": "^2.1.2",
     "@html-eslint/eslint-plugin": "^0.69.0",
     "@html-eslint/parser": "^0.69.0",
     "@stylistic/eslint-plugin": "^5.10.0",
