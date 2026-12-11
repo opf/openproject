@@ -232,6 +232,8 @@ The header only reaches the browser that sends the logout request. Data stays in
 - The user logs out in another application that shares a single sign-on session, such as openDesk, and OpenProject receives a back-channel logout.
 - The user closes the browser without logging out.
 
+Collaborative documents keep a copy of an open document in site storage, so that edits made while the connection is down are not lost. The browser removes the copy when the user leaves the document, loses access to it or logs out. It stays only while it holds edits not yet sent to the server, so that the user can log in again and send them.
+
 On shared or unmanaged devices, configure the browser to delete cached files and site data when it closes. On managed devices, use these browser policies:
 
 - Google Chrome: set [`ClearBrowsingDataOnExitList`](https://support.google.com/chrome/a/answer/10686330) to include `cached_images_and_files` and `cookies_and_other_site_data`. This policy requires that Chrome Sync is turned off with `SyncDisabled`.
