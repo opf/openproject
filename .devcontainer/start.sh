@@ -5,7 +5,7 @@ set -euo pipefail
 DEVCONTAINER_DIR="$( cd -- $( dirname -- "${BASH_SOURCE[0]}") && pwd)"
 
 OPENPROJECT_SSRF_PROTECTION_IP_ALLOWLIST=""
-for NAME in traefik keycloak hocuspocus squashtm s3 s3console; do
+for NAME in traefik keycloak hocuspocus squashtm s3 s3console xwiki; do
   set +e
   HOST=$(getent ahosts "${NAME}.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}" | cut -f 1 -d ' ' | uniq)
   if [ -n "${HOST}" ]; then
@@ -44,6 +44,8 @@ if [ -n "${CLAMAV_HOST}" ]; then
   export OPENPROJECT_ANTIVIRUS__SCAN__MODE=clamav_host
   export OPENPROJECT_ANTIVIRUS__SCAN__TARGET="clamav:3310"
 fi
+
+source "${DEVCONTAINER_DIR}/services/xwiki/openproject-env.sh"
 
 if [ -f "${DEVCONTAINER_DIR}/start.user.sh" ]; then
   source "${DEVCONTAINER_DIR}/start.user.sh"
