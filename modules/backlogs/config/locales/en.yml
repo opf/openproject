@@ -242,6 +242,7 @@ en:
       drop_zone_label: "Drop here to add this item"
       label_actions: "Sprint actions"
       label_complete_sprint: "Complete sprint"
+      label_in_conflict: "In conflict"
       label_resolve_conflict: "Resolve conflict"
       label_start_sprint: "Start sprint"
       start_sprint_disabled_reason_active_sprint: "Another sprint is already active."

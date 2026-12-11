@@ -58,7 +58,14 @@ See COPYRIGHT and LICENSE files for more details.
         <% end %>
 
         <%= render(Primer::Alpha::Stack.new(direction: :horizontal, align: :center)) do %>
-          <%= render(Backlogs::SprintStatusLabelComponent.new(sprint:)) %>
+          <%= render(Primer::Box.new(classes: "op-sprint-component--status-labels")) do %>
+            <% if leftover? %>
+              <%= render(Primer::Beta::Label.new(id: conflict_label_id, scheme: :attention, bg: :attention, size: :medium)) do %>
+                <%= t(".label_in_conflict") %>
+              <% end %>
+            <% end %>
+            <%= render(Backlogs::SprintStatusLabelComponent.new(sprint:)) %>
+          <% end %>
 
           <% if show_velocity? %>
             <%= render(Primer::Beta::Text.new(classes: "velocity", aria: { live: "polite" })) do %>

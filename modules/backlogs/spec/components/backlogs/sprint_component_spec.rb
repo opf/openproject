@@ -586,6 +586,11 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
         expect(rendered_component).to have_css(".Box-header action-menu")
       end
 
+      it "does not render a conflict label" do
+        expect(rendered_component).to have_css("h4", text: "Sprint 1")
+        expect(rendered_component).to have_no_text("In conflict")
+      end
+
       it "does not offer to resolve a conflict" do
         expect(rendered_component).to have_css("h4", text: "Sprint 1")
         expect(rendered_component).to have_no_text("Resolve conflict")
@@ -612,6 +617,16 @@ RSpec.describe Backlogs::SprintComponent, type: :component do
 
       it "renders the title muted" do
         expect(rendered_component).to have_css("h4.color-fg-muted", text: sprint.name)
+      end
+
+      it "renders an attention label in addition to the status label", :aggregate_failures do
+        expect(rendered_component).to have_css(".Box-header .Label", count: 2)
+        expect(rendered_component).to have_css(".Box-header .Label--attention.color-bg-attention", text: "In conflict")
+        expect(rendered_component).to have_css(".Box-header .Label", text: "In planning")
+      end
+
+      it "describes the sprint heading as in conflict" do
+        expect(rendered_component).to have_heading(sprint.name, level: 4, accessible_description: "In conflict")
       end
 
       it "does not render the sprint actions menu" do

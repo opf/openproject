@@ -141,8 +141,14 @@ module Backlogs
     def title_arguments
       arguments = {}
       arguments[:color] = :muted if leftover?
-      arguments[:aria] = { describedby: sprint_goal_id } if goal_text.present?
+
+      described_by = [(conflict_label_id if leftover?), (sprint_goal_id if goal_text.present?)].compact
+      arguments[:aria] = { describedby: described_by.join(" ") } if described_by.any?
       arguments
+    end
+
+    def conflict_label_id
+      dom_target(sprint, :conflict_label)
     end
 
     def story_points_total
