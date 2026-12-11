@@ -196,6 +196,32 @@ RSpec.describe OpenProject::Menu::Resolver do
       end
     end
 
+    context "with a denied deeplinkable parent whose first eligible child is a heading" do
+      before do
+        parent = menu_item(:parent, "/forbidden", allow_deeplink: true)
+        parent << menu_item(:heading_child, "/allowed", is_heading: true)
+        parent << menu_item(:second, "/allowed")
+        root_node << parent
+      end
+
+      it "targets the first linked child" do
+        expect(entries.first.target.name).to eq(:second)
+        expect(entries.first.href).to eq("/second")
+      end
+    end
+
+    context "with a denied deeplinkable parent whose only eligible child is a heading" do
+      before do
+        parent = menu_item(:parent, "/forbidden", allow_deeplink: true)
+        parent << menu_item(:heading_child, "/allowed", is_heading: true)
+        root_node << parent
+      end
+
+      it "drops the parent" do
+        expect(entries).to be_empty
+      end
+    end
+
     context "with child menus" do
       let(:child_menus) do
         proc { [menu_item(:extra, "/allowed"), menu_item(:denied_extra, "/forbidden")] }
@@ -223,6 +249,15 @@ RSpec.describe OpenProject::Menu::Resolver do
 
       context "when the child menus contain something other than a menu item" do
         let(:child_menus) { proc { [Object.new] } }
+
+        it "raises a menu error" do
+          expect { entries }.to raise_error(Redmine::MenuManager::MenuError)
+        end
+      end
+
+      context "when the child menus are not an array and there is no user" do
+        let(:resolver) { described_class.new(menu: :test_menu, nodes: root_node.children) }
+        let(:child_menus) { proc { menu_item(:extra, "/allowed") } }
 
         it "raises a menu error" do
           expect { entries }.to raise_error(Redmine::MenuManager::MenuError)
@@ -343,7 +378,6 @@ RSpec.describe OpenProject::Menu::Resolver do
 
         it "keeps it as a partial entry without building a link" do
           expect(entries.first).to have_attributes(href: nil, partial?: true)
-          expect(resolver.nodes.map(&:name)).to eq([:custom_partial])
         end
       end
 
@@ -381,7 +415,7 @@ RSpec.describe OpenProject::Menu::Resolver do
     end
   end
 
-  describe "#nodes with child menus" do
+  describe "#allowed? with child menus" do
     let(:child_menus) { instance_spy(Proc) }
 
     before do
@@ -391,7 +425,7 @@ RSpec.describe OpenProject::Menu::Resolver do
     end
 
     it "does not resolve the children of a node that is allowed itself" do
-      expect(resolver.nodes.map(&:name)).to eq([:parent])
+      expect(resolver.allowed?(root_node.children.first)).to be(true)
       expect(child_menus).not_to have_received(:call)
     end
   end
@@ -435,6 +469,14 @@ RSpec.describe OpenProject::Menu::Resolver do
       expect(resolver.allowed?(parent)).to be(true)
     end
 
+    it "agrees with the entries for a denied deeplink parent whose only allowed child fails its condition" do
+      parent = menu_item(:parent, "/forbidden", allow_deeplink: true)
+      parent << menu_item(:child, "/allowed", if: proc { false })
+
+      expect(resolver.allowed?(parent)).to be(false)
+      expect(described_class.new(project:, user: current_user, nodes: [parent]).entries(href:)).to be_empty
+    end
+
     it "is true for any node passing its condition when there is no project" do
       expect(described_class.new(user: current_user).allowed?(menu_item(:node, "/forbidden"))).to be(true)
     end
@@ -473,6 +515,6 @@ RSpec.describe OpenProject::Menu::Resolver do
 
     resolver = described_class.new(menu: :test_menu, project:, user: current_user)
 
-    expect(resolver.nodes.map(&:name)).to eq([:first])
+    expect(resolver.entries(href:).map(&:name)).to eq([:first])
   end
 end

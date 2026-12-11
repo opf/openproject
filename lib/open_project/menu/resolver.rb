@@ -29,7 +29,6 @@
 
 module OpenProject
   module Menu
-    # Resolves the registered items of a menu into {OpenProject::Menu::Entry} values for one user and project.
     class Resolver
       def initialize(menu: nil, project: nil, user: nil, nodes: nil)
         @menu = menu
@@ -43,16 +42,11 @@ module OpenProject
       end
 
       def nodes
-        entries_for(root_nodes, nil, shallow: true).map(&:node)
+        root_nodes.select { candidate?(it) && entry_for(it, nil, shallow: true) }
       end
 
       def allowed?(node)
-        return false unless condition_met?(node)
-        return true unless project
-
-        return true if action_allowed?(node)
-
-        node.allow_deeplink? ? node.children.any? { action_allowed?(it) } : false
+        condition_met?(node) && entry_for(node, nil, shallow: true).present?
       end
 
       def visible?(node)
@@ -83,10 +77,8 @@ module OpenProject
         @root_nodes ||= Redmine::MenuManager.items(menu, project).root.children
       end
 
-      def entries_for(nodes, href, shallow: false)
-        nodes
-          .select { candidate?(it) }
-          .filter_map { entry_for(it, href, shallow:) }
+      def entries_for(nodes, href)
+        nodes.filter_map { entry_for(it, href) if candidate?(it) }
       end
 
       def candidate?(node)
@@ -127,16 +119,20 @@ module OpenProject
       end
 
       def deeplink_target(children)
-        children.find { !it.partial? }&.target
+        children.find { linked?(it.node) }&.target
       end
 
       def child_menu_entries(node, href)
-        return [] if node.child_menus.nil? || user.nil?
+        return [] if node.child_menus.nil?
 
-        child_menu_items(node)
-          .select { candidate?(it) }
-          .select { user.allowed_in_project?(it.url(project), project) }
-          .map { build_entry(node: it, target: it, children: [], href:) }
+        items = child_menu_items(node)
+        return [] if user.nil?
+
+        items.filter_map do |item|
+          next unless candidate?(item) && user.allowed_in_project?(item.url(project), project)
+
+          build_entry(node: item, target: item, children: [], href:)
+        end
       end
 
       def child_menu_items(node)
