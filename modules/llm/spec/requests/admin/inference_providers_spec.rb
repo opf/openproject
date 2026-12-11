@@ -47,7 +47,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
     owner.health_reports.create!(results: [group])
   end
 
-  def dialog_html = CGI.unescapeHTML(response.body)
+  def unescaped_body = CGI.unescapeHTML(response.body)
 
   before do
     login_as admin
@@ -61,14 +61,12 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
 
     it "sends every endpoint back to the switch" do
       [
-        -> { get new_dialog_inference_providers_path, headers: turbo_headers },
+        -> { get new_inference_provider_path },
         -> { post inference_providers_path, params: { inference_provider: new_provider_params } },
-        -> { get edit_dialog_inference_provider_path(provider), headers: turbo_headers },
+        -> { get edit_inference_provider_path(provider) },
         -> { patch inference_provider_path(provider), params: { inference_provider: { title: "Changed" } } },
         -> { get deletion_dialog_inference_provider_path(provider), headers: turbo_headers },
         -> { delete inference_provider_path(provider) },
-        -> { get delete_api_key_dialog_inference_provider_path(provider), headers: turbo_headers },
-        -> { delete api_key_inference_provider_path(provider) },
         -> { get status_inference_providers_path, headers: turbo_headers }
       ].each do |request|
         request.call
@@ -85,7 +83,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
     let!(:provider) { create(:inference_provider, base_url:) }
 
     it "does not expose the endpoints" do
-      get new_dialog_inference_providers_path, headers: turbo_headers
+      get new_inference_provider_path
       expect(response).to have_http_status(:not_found)
 
       post inference_providers_path, params: { inference_provider: new_provider_params }
@@ -109,9 +107,6 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       expect(response).to have_http_status(:forbidden)
 
       delete inference_provider_path(provider)
-      expect(response).to have_http_status(:forbidden)
-
-      delete api_key_inference_provider_path(provider)
       expect(response).to have_http_status(:forbidden)
 
       get status_inference_providers_path, headers: turbo_headers
@@ -155,15 +150,6 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       get llm_connection_path
 
       expect(page.all("[data-test-selector^='llm-inference-provider--row-']").map(&:text).first).to include("A first")
-    end
-
-    it "offers removing a key only from a provider that has one" do
-      keyless = create(:inference_provider, api_key: nil)
-
-      get llm_connection_path
-
-      expect(page).to have_css("[data-test-selector='llm-inference-provider--delete-api-key-#{provider.id}']", visible: :all)
-      expect(page).to have_no_css("[data-test-selector='llm-inference-provider--delete-api-key-#{keyless.id}']", visible: :all)
     end
 
     it "is gone while the features are switched off" do
@@ -301,9 +287,9 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
     end
   end
 
-  describe "GET new_dialog" do
+  describe "GET /admin/inference_providers/new" do
     it "renders the form with everything a server needs" do
-      get new_dialog_inference_providers_path, headers: turbo_headers
+      get new_inference_provider_path
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("inference_provider[title]", "inference_provider[api_format]",
@@ -350,7 +336,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       it "refuses a title another provider has" do
         create(:inference_provider, title: "Elsewhere")
 
-        post inference_providers_path, params: { inference_provider: new_provider_params }, headers: turbo_headers
+        post inference_providers_path, params: { inference_provider: new_provider_params }
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(InferenceProvider.where(base_url: elsewhere)).to be_empty
@@ -361,17 +347,17 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       before { mock_llm_models_response(elsewhere, timeout: true) }
 
       it "stores nothing" do
-        post inference_providers_path, params: { inference_provider: new_provider_params }, headers: turbo_headers
+        post inference_providers_path, params: { inference_provider: new_provider_params }
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(InferenceProvider.count).to eq(0)
       end
 
       it "keeps the typed API key out of the response and says it must be retyped" do
-        post inference_providers_path, params: { inference_provider: new_provider_params }, headers: turbo_headers
+        post inference_providers_path, params: { inference_provider: new_provider_params }
 
         expect(response.body).not_to include("sk-typed")
-        expect(dialog_html).to include(I18n.t("admin.inference_providers.form.api_key_caption_discarded"))
+        expect(unescaped_body).to include(I18n.t("admin.inference_providers.form.api_key_caption_discarded"))
       end
     end
 
@@ -379,7 +365,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       before { mock_llm_models_response(elsewhere, response_code: 401) }
 
       it "stores nothing and says why" do
-        post inference_providers_path, params: { inference_provider: new_provider_params }, headers: turbo_headers
+        post inference_providers_path, params: { inference_provider: new_provider_params }
 
         expect(InferenceProvider.count).to eq(0)
         expect(response.body).to include("was rejected by the LLM server")
@@ -390,7 +376,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       before { mock_llm_models_response(elsewhere, response_code: 404) }
 
       it "refuses the save and says the key could not be verified either" do
-        post inference_providers_path, params: { inference_provider: new_provider_params }, headers: turbo_headers
+        post inference_providers_path, params: { inference_provider: new_provider_params }
 
         expect(InferenceProvider.count).to eq(0)
         expect(response.body).to include("has no model list at this address")
@@ -398,41 +384,33 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
     end
   end
 
-  describe "GET edit_dialog" do
+  describe "GET /admin/inference_providers/:id/edit" do
     let!(:provider) { create(:inference_provider, base_url:, api_key: "sk-stored-key") }
 
-    it "shows the stored key masked, without the key itself or a field to type one" do
-      get edit_dialog_inference_provider_path(provider), headers: turbo_headers
+    it "stands in for the stored key without showing it" do
+      get edit_inference_provider_path(provider)
 
       expect(response).to have_http_status(:ok)
       expect(response.body).not_to include("sk-stored-key")
-      html = Nokogiri::HTML(response.parsed_body)
-      expect(html.at_css("input[name='saved_api_key'][disabled]")["value"]).to eq("*********")
-      expect(html.at_css("input[name='inference_provider[api_key]']")).to be_nil
-    end
-
-    it "offers a trash icon button that opens the remove-key dialog" do
-      get edit_dialog_inference_provider_path(provider), headers: turbo_headers
-
-      button = Nokogiri::HTML(response.parsed_body).at_css("[data-test-selector='llm-inference-provider--remove-api-key']")
-      expect(button["href"]).to eq(delete_api_key_dialog_inference_provider_path(provider))
-      expect(button["data-controller"]).to eq("async-dialog")
+      field = response.parsed_body.at_css("input[name='inference_provider[api_key]'][type='password']")
+      expect(field["value"]).to eq(Settings::Definition::SECRET_PLACEHOLDER)
+      expect(response.body).to include("Clear the field to remove it")
     end
 
     it "asks for a key while none is stored" do
       provider.update!(api_key: nil)
 
-      get edit_dialog_inference_provider_path(provider), headers: turbo_headers
+      get edit_inference_provider_path(provider)
 
-      html = Nokogiri::HTML(response.parsed_body)
-      expect(html.at_css("input[name='inference_provider[api_key]'][type='password']")).to be_present
-      expect(html.at_css("input[name='saved_api_key']")).to be_nil
+      field = response.parsed_body.at_css("input[name='inference_provider[api_key]'][type='password']")
+      expect(field["value"]).to be_blank
+      expect(response.body).to include("Leave blank if the server requires no authentication")
     end
 
     it "offers changing the format but not the server" do
-      get edit_dialog_inference_provider_path(provider), headers: turbo_headers
+      get edit_inference_provider_path(provider)
 
-      html = Nokogiri::HTML(response.parsed_body)
+      html = response.parsed_body
       expect(html.at_css("input[name='inference_provider[base_url]']")["disabled"]).to be_present
       expect(html.at_css("select[name='inference_provider[api_format]']")["disabled"]).to be_nil
     end
@@ -440,7 +418,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
     it "leaves credentials in the URL out of the form" do
       provider.update_columns(base_url: "https://user:url-password@example.com/v1?api-key=query-secret")
 
-      get edit_dialog_inference_provider_path(provider), headers: turbo_headers
+      get edit_inference_provider_path(provider)
 
       expect(response.body).not_to include("url-password", "query-secret")
     end
@@ -450,12 +428,68 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
     let!(:provider) { create(:inference_provider, :with_models, title: "Old", base_url:, api_key: "sk-stored-key") }
     let!(:models_request) { mock_llm_models_response(base_url) }
 
-    it "renames the provider without contacting the server" do
-      patch inference_provider_path(provider), params: { inference_provider: { title: "New" } }
+    it "renames the provider once the server answers, and checks it again" do
+      expect { patch inference_provider_path(provider), params: { inference_provider: { title: "New" } } }
+        .to have_enqueued_job(Llm::CheckProviderHealthJob).with(provider.id)
 
       expect(response).to redirect_to(llm_connection_path)
       expect(provider.reload.title).to eq("New")
-      expect(models_request).not_to have_been_made
+      expect(models_request).to have_been_made
+    end
+
+    it "offers saving once the server fails, with the fields left as typed" do
+      mock_llm_models_response(base_url, timeout: true)
+
+      patch inference_provider_path(provider), params: { inference_provider: { api_format: "openrouter" } },
+                                               headers: turbo_headers
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+      stream = Nokogiri::HTML(response.parsed_body)
+      expect(stream.at_css("input[name='inference_provider[save_unverified]']")["value"]).to eq("1")
+      expect(stream.at_css("input[name='inference_provider[title]']")).to be_nil
+      expect(response.body).to include("Save anyway", "did not respond in time")
+      expect(provider.reload.api_format).to eq("openai")
+    end
+
+    it "offers saving on the page as well, when Turbo is not asking" do
+      mock_llm_models_response(base_url, timeout: true)
+
+      patch inference_provider_path(provider), params: { inference_provider: { api_format: "openrouter" } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body.at_css("input[name='inference_provider[save_unverified]']")["value"]).to eq("1")
+      expect(response.body).to include("Save anyway")
+    end
+
+    it "saves anyway when asked to, without probing, and checks the provider" do
+      probe = mock_llm_models_response(base_url, timeout: true)
+
+      expect do
+        patch inference_provider_path(provider),
+              params: { inference_provider: { api_format: "openrouter", save_unverified: "1" } }
+      end.to have_enqueued_job(Llm::CheckProviderHealthJob).with(provider.id)
+
+      expect(response).to redirect_to(llm_connection_path)
+      expect(provider.reload.api_format).to eq("openrouter")
+      expect(probe).not_to have_been_made
+    end
+
+    context "with a provider a feature uses" do
+      before do
+        mock_llm_models_response(base_url, timeout: true)
+        create(:llm_feature_binding, llm_model: provider.models.first)
+      end
+
+      it "refuses the save, also when asked to save anyway" do
+        patch inference_provider_path(provider),
+              params: { inference_provider: { api_format: "openrouter", save_unverified: "1" } }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.body).not_to include("Save anyway")
+        expect(response.body).to include("did not respond in time")
+        expect(provider.reload.api_format).to eq("openai")
+      end
     end
 
     it "defaults a blank title to the host" do
@@ -470,11 +504,29 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       expect(provider.reload.base_url).to eq(base_url)
     end
 
-    it "keeps the stored key when a blank one is posted" do
-      patch inference_provider_path(provider), params: { inference_provider: { title: "New", api_key: "" } }
+    it "keeps the stored key when the placeholder comes back" do
+      patch inference_provider_path(provider),
+            params: { inference_provider: { title: "New", api_key: Settings::Definition::SECRET_PLACEHOLDER } }
 
       expect(provider.reload.api_key).to eq("sk-stored-key")
-      expect(models_request).not_to have_been_made
+    end
+
+    context "with the key field emptied" do
+      it "removes the stored key once the server answers without one" do
+        patch inference_provider_path(provider), params: { inference_provider: { api_key: "" } }
+
+        expect(provider.reload.api_key).to be_nil
+        expect(models_request).to have_been_made
+      end
+
+      it "keeps the stored key when the server insists on one" do
+        mock_llm_models_response(base_url, response_code: 401)
+
+        patch inference_provider_path(provider), params: { inference_provider: { api_key: "" } }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(provider.reload.api_key).to eq("sk-stored-key")
+      end
     end
 
     context "with a new API key" do
@@ -490,8 +542,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       before { mock_llm_models_response(base_url, response_code: 401) }
 
       it "keeps the stored key and does not echo the typed one" do
-        patch inference_provider_path(provider), params: { inference_provider: { api_key: "sk-wrong" } },
-                                                 headers: turbo_headers
+        patch inference_provider_path(provider), params: { inference_provider: { api_key: "sk-wrong" } }
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(provider.reload.api_key).to eq("sk-stored-key")
@@ -510,49 +561,23 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       it "keeps the stored format when the server does not answer" do
         mock_llm_models_response(base_url, timeout: true)
 
-        patch inference_provider_path(provider), params: { inference_provider: { api_format: "openrouter" } },
-                                                 headers: turbo_headers
+        patch inference_provider_path(provider), params: { inference_provider: { api_format: "openrouter" } }
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(provider.reload.api_format).to eq("openai")
       end
 
-      it "shows a rejected stored key beside the masked field" do
+      it "shows a rejected stored key at the key field" do
         mock_llm_models_response(base_url, response_code: 401)
 
-        patch inference_provider_path(provider), params: { inference_provider: { api_format: "openrouter" } },
-                                                 headers: turbo_headers
+        patch inference_provider_path(provider), params: { inference_provider: { api_format: "openrouter" } }
 
         expect(response).to have_http_status(:unprocessable_content)
-        expect(Nokogiri::HTML(response.parsed_body).at_css("input[name='saved_api_key'][disabled]")).to be_present
+        field = response.parsed_body.at_css("input[name='inference_provider[api_key]']")
+        expect(field["value"]).to eq(Settings::Definition::SECRET_PLACEHOLDER)
         expect(response.body).to include("was rejected by the LLM server")
         expect(provider.reload.api_format).to eq("openai")
       end
-    end
-  end
-
-  describe "removing the API key" do
-    let!(:provider) { create(:inference_provider, base_url:) }
-
-    it "renders the confirmation" do
-      get delete_api_key_dialog_inference_provider_path(provider), headers: turbo_headers
-
-      expect(response).to have_http_status(:ok)
-      expect(response.body).to include(I18n.t("admin.inference_providers.delete_api_key.heading"))
-    end
-
-    it "removes the key but keeps the provider" do
-      delete api_key_inference_provider_path(provider)
-
-      expect(response).to redirect_to(llm_connection_path)
-      expect(flash[:notice]).to eq(I18n.t("admin.inference_providers.delete_api_key.success"))
-      expect(provider.reload).to have_attributes(api_key: nil, base_url:)
-    end
-
-    it "does not contact the server" do
-      delete api_key_inference_provider_path(provider)
-
-      expect(a_request(:any, %r{\Ahttps?://(?:[^/@]+@)?(?:[^/:]+\.)?example\.com(?::\d+)?(?:/|\z)})).not_to have_been_made
     end
   end
 
@@ -604,7 +629,7 @@ RSpec.describe "Admin inference providers", :llm_server_helpers, :skip_csrf, :we
       it "names what uses it instead of offering the deletion" do
         get deletion_dialog_inference_provider_path(provider), headers: turbo_headers
 
-        expect(dialog_html).to include("can't be deleted while its models are in use", named, "qwen3.6-27b")
+        expect(unescaped_body).to include("can't be deleted while its models are in use", named, "qwen3.6-27b")
         expect(response.body).not_to include(%(action="#{inference_provider_path(provider)}"))
       end
 

@@ -93,7 +93,7 @@ RSpec.describe "Setting up several inference providers",
 
     find_test_selector("llm-inference-provider--new-button").click
 
-    within_test_selector("llm-inference-provider-dialog") do
+    within_test_selector("llm-inference-provider--form") do
       fill_in "Display name", with: "Second"
       fill_in "Host URL", with: second_url
       find_test_selector("llm-inference-provider--submit").click

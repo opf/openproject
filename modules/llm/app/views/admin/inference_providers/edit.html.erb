@@ -26,40 +26,19 @@ See COPYRIGHT and LICENSE files for more details.
 
 ++#%>
 
+<% html_title t(:label_administration), t("menus.admin.llm_connection"), @inference_provider.title %>
+
 <%=
-  render(
-    Primer::Alpha::Dialog.new(
-      title:,
-      size: :medium_portrait,
-      id: DIALOG_ID,
-      test_selector: DIALOG_ID
+  render(Primer::OpenProject::PageHeader.new) do |header|
+    header.with_title { @inference_provider.title }
+    header.with_description { t(".description") }
+    header.with_breadcrumbs(
+      [{ href: admin_index_path, text: t(:label_administration) },
+       { href: ai_landing_path, text: t("menus.admin.ai") },
+       { href: llm_connection_path, text: t("menus.admin.llm_connection") },
+       @inference_provider.title]
     )
-  ) do |d|
-    d.with_header(variant: :large)
-
-    d.with_body do
-      render(LlmConnections::InferenceProviders::FormComponent.new(inference_provider))
-    end
-
-    d.with_footer do
-      component_collection do |buttons|
-        buttons.with_component(
-          Primer::Beta::Button.new(data: { close_dialog_id: DIALOG_ID })
-        ) do
-          t(:button_cancel)
-        end
-
-        buttons.with_component(
-          Primer::Beta::Button.new(
-            scheme: :primary,
-            form: LlmConnections::InferenceProviders::FormComponent::FORM_ID,
-            type: :submit,
-            test_selector: "llm-inference-provider--submit"
-          )
-        ) do
-          button_caption
-        end
-      end
-    end
   end
 %>
+
+<%= render(LlmConnections::InferenceProviders::FormComponent.new(@inference_provider)) %>

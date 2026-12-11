@@ -40,6 +40,7 @@ class InferenceProvider < ApplicationRecord
   scope :by_title, -> { order(:title, :id) }
 
   normalizes :base_url, with: ->(url) { url.strip.chomp("/") }
+  normalizes :api_key, with: ->(key) { key.presence }
 
   validates :base_url, presence: true
   validate :base_url_is_absolute_http, if: -> { base_url.present? }
@@ -55,13 +56,17 @@ class InferenceProvider < ApplicationRecord
   # A key assigned but not saved, as after a failed update, is not stored.
   def api_key_stored? = persisted? && api_key_in_database.present?
 
-  # Bypasses the contract: removing a credential must always be possible, even
-  # against a server that would reject the resulting unauthenticated probe.
-  def remove_api_key!
-    update_columns(api_key: nil, updated_at: Time.current)
-  end
-
   def in_use? = models_in_use.exists?
+
+  def may_save_unverified? = persisted? && !in_use?
+
+  # Like deep_health_check, these describe one save and not the provider: the
+  # form sets save_unverified, the server probe sets probe_failed.
+  attr_accessor :save_unverified, :probe_failed
+
+  def save_unverified? = ActiveModel::Type::Boolean.new.cast(save_unverified).present?
+
+  def probe_failed? = probe_failed == true
 
   def uses
     models_in_use.flat_map do |llm_model|
