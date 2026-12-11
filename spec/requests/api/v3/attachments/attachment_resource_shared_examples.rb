@@ -337,6 +337,20 @@ RSpec.shared_examples "an APIv3 attachment resource", content_type: :json, type:
       end
     end
 
+    context "when the file section is a forged file path instead of an upload" do
+      let(:request_parts) do
+        {
+          metadata: metadata.to_json,
+          file: { tempfile: Rails.root.join("Gemfile").to_s, type: "text/plain" },
+          wrongFileSection: file
+        }
+      end
+
+      it_behaves_like "constraint violation" do
+        let(:message) { "The content type of the file cannot be blank" }
+      end
+    end
+
     context "metadata section is no valid JSON" do
       let(:request_parts) { { metadata: '"fileName": "cat.png"', file: } }
 
