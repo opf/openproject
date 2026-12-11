@@ -2,16 +2,16 @@
 # metadata file that makes public software easily discoverable.
 # More info at https://github.com/italia/publiccode.yml
 
-publiccodeYmlVersion: '0.2'
+publiccodeYmlVersion: "0.2"
 name: OpenProject
 applicationSuite: openDesk
-url: 'https://github.com/opf/openproject'
-roadmap: 'https://www.openproject.org/roadmap'
-releaseDate: '2026-12-09'
-softwareVersion: '18.0.2'
+url: "https://github.com/opf/openproject"
+roadmap: "https://www.openproject.org/roadmap"
+releaseDate: "2026-12-09"
+softwareVersion: "18.0.2"
 developmentStatus: stable
 softwareType: standalone/web
-logo: 'publiccode_logo.svg'
+logo: "publiccode_logo.svg"
 platforms:
   - web
 usedBy:
@@ -44,13 +44,13 @@ categories:
 dependsOn:
   open:
     - name: PostgreSQL
-      versionMin: '13'
+      versionMin: "13"
 maintenance:
   type: internal
   contacts:
     - name: OpenProject GmbH
       email: sales@openproject.com
-      phone: '+4928877707'
+      phone: "+4928877707"
 legal:
   license: GPL-3.0-or-later
   mainCopyrightOwner: OpenProject GmbH
@@ -83,7 +83,7 @@ localisation:
     - lt
     - ms
     - nl
-    - 'no'
+    - "no"
     - pl
     - pt-BR
     - pt-PT
@@ -102,8 +102,8 @@ localisation:
 description:
   en:
     localisedName: OpenProject
-    documentation: 'https://www.openproject.org/docs'
-    apiDocumentation: 'https://www.openproject.org/docs/api'
+    documentation: "https://www.openproject.org/docs"
+    apiDocumentation: "https://www.openproject.org/docs/api"
     shortDescription: Web-based project- and project portfolio management software
     screenshots:
       - screenshots/opencode_openproject_1_homepage.png
@@ -149,8 +149,8 @@ description:
     genericName: OpenProject
   de:
     localisedName: OpenProject
-    documentation: 'https://www.openproject.org/de/docs/'
-    apiDocumentation: 'https://www.openproject.org/de/docs/api'
+    documentation: "https://www.openproject.org/de/docs/"
+    apiDocumentation: "https://www.openproject.org/de/docs/api"
     shortDescription: Web-basierte Projekt-Management und Projektportfolio-Management Software
     screenshots:
       - screenshots/opencode_openproject_1_homepage.png

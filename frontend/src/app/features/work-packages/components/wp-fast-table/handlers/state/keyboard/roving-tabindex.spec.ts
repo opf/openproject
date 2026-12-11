@@ -163,7 +163,7 @@ describe('roving tabindex', () => {
       const trigger = table.container.querySelector('th.wp-table--configuration-modal--trigger');
 
       expect(trigger !== null).toBe(name === 'queryGroup' || consumerConfiguration(name).columnMenuEnabled === true);
-      expect(trigger?.querySelector('button.wp-table--columns-selection') != null).toBe(consumerConfiguration(name).columnMenuEnabled === true);
+      expect(within(table.container).queryByRole('button', { name: 'Configure view' }) !== null).toBe(consumerConfiguration(name).columnMenuEnabled === true);
     });
 
     it('renders the inline-create body only when inline create is on', async () => {

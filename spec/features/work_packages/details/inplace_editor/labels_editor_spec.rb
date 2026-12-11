@@ -295,5 +295,10 @@ RSpec.describe "labels inplace editor", :js do
 
       expect_too_long_label_rejected
     end
+
+    it_behaves_like "an autocomplete field closing its dropdown before cancelling", :labels do
+      let(:displayed_text) { label.name }
+      let(:option_text) { other_label.name }
+    end
   end
 end
