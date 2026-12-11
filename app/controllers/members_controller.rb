@@ -29,13 +29,20 @@
 
 class MembersController < ApplicationController
   include MemberHelper
+  include OpTurbo::ComponentStream
 
   before_action :find_project_by_project_id
-  before_action :find_member, except: %i[index create autocomplete_for_member destroy_by_principal]
+  before_action :find_member, except: %i[index new create autocomplete_for_member destroy_by_principal]
   before_action :authorize
 
   def index
     set_index_data!
+  end
+
+  def new
+    set_roles_and_principles!
+
+    respond_with_dialog(Members::AddDialogComponent.new(project: @project, roles: @roles))
   end
 
   def create # rubocop:disable Metrics/AbcSize
@@ -50,20 +57,11 @@ class MembersController < ApplicationController
     end
 
     if overall_result.empty?
-      flash[:error] = I18n.t("activerecord.errors.models.member.principal_blank")
-      redirect_to project_members_path(project_id: @project, status: "all")
+      respond_with_member_form_errors(I18n.t("activerecord.errors.models.member.principal_blank"))
     elsif overall_result.all?(&:success?)
-      flash[:notice] = members_added_notice(overall_result.map(&:result))
-
-      redirect_to project_members_path(project_id: @project, status: "all")
+      respond_with_member_create_success(overall_result.map(&:result))
     else
-      display_error(overall_result.first, now: true)
-
-      set_index_data!
-
-      respond_to do |format|
-        format.html { render "index" }
-      end
+      respond_with_member_form_errors(overall_result.first.errors.full_messages.compact.join(", "))
     end
   end
 
@@ -197,6 +195,27 @@ class MembersController < ApplicationController
     @members = index_members
     @members_table_options = members_table_options @roles
     @members_filter_options = members_filter_options @roles
+  end
+
+  def respond_with_member_create_success(members)
+    close_dialog_via_turbo_stream(Members::AddDialogComponent::DIALOG_ID)
+    render_success_flash_message_via_turbo_stream(message: members_added_notice(members))
+
+    set_index_data!
+    replace_via_turbo_stream(component: Members::TableComponent.new(rows: @members, **@members_table_options))
+
+    respond_with_turbo_streams
+  end
+
+  def respond_with_member_form_errors(message)
+    set_roles_and_principles!
+
+    update_via_turbo_stream(
+      component: Members::AddFormComponent.new(project: @project, roles: @roles, error: message),
+      status: :unprocessable_content
+    )
+
+    respond_with_turbo_streams
   end
 
   def set_roles_and_principles!

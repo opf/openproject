@@ -1,0 +1,129 @@
+<%#-- copyright
+OpenProject is an open source project management software.
+Copyright (C) the OpenProject GmbH
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License version 3.
+
+OpenProject is a fork of ChiliProject, which is a fork of Redmine. The copyright follows:
+Copyright (C) 2006-2013 Jean-Philippe Lang
+Copyright (C) 2010-2013 the ChiliProject Team
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+See COPYRIGHT and LICENSE files for more details.
+
+++#%>
+
+<%=
+  component_wrapper(
+    data: {
+      controller: "user-limit",
+      "user-limit-open-seats-value": OpenProject::Enterprise.open_seats_count,
+      "user-limit-member-autocompleter-value": true
+    }
+  ) do
+%>
+  <% if error.present? %>
+    <%= render(Primer::Alpha::Banner.new(mb: 3, icon: :stop, scheme: :danger)) { error } %>
+  <% end %>
+
+  <%
+    preview_role_permissions = preview_role_permissions?
+    user_id_caption = user_id_title
+    available_roles = roles
+  %>
+  <%= primer_form_with(
+        id: FORM_ID,
+        scope: :member,
+        url: project_members_path(project),
+        method: :post,
+        data: { turbo_stream: true },
+        class: "form -vertical"
+      ) do |f| %>
+    <%= render_inline_form(f) do |form|
+          form.group(
+            classes: "row-gap-3",
+            data: { controller: ("roles--permissions-preview" if preview_role_permissions) }
+          ) do |group|
+            group.autocompleter(
+              name: :user_ids,
+              label: User.model_name.human,
+              caption: user_id_caption,
+              wrapper_data_attributes: { "user-limit-target": "inviteUserForm" },
+              autocomplete_options: {
+                component: "opce-members-autocompleter",
+                inputBindValue: "id",
+                url: "#{helpers.autocomplete_for_member_project_members_path}.json",
+                multiple: true,
+                appendTo: "##{Members::AddDialogComponent::DIALOG_ID}"
+              }
+            )
+
+            group.select_list(
+              name: "member[role_ids][]",
+              scope_name_to_model: false,
+              id: "member_role_ids",
+              input_width: :medium,
+              label: render(OpPrimer::AttributeLabelComponent.new(attribute: "members", model: Project, tag: nil)) do
+                render(Primer::Beta::Text.new) { helpers.t(:label_role_search) }
+              end,
+              caption: (
+                if preview_role_permissions
+                  render(
+                    Primer::Beta::Button.new(
+                      scheme: :link,
+                      type: :button,
+                      font_size: :small,
+                      data: { action: "roles--permissions-preview#open" },
+                      test_selector: "op-members--role-preview-link"
+                    )
+                  ) { helpers.t("roles.permissions_dialog.preview_action") }
+                end
+              ),
+              data: { "roles--permissions-preview-target": "select" }
+            ) do |select|
+              available_roles.each do |role|
+                select.option(
+                  label: role.name,
+                  value: role.id,
+                  data: { permissions_dialog_path: helpers.role_permissions_dialog_path(role) }
+                )
+              end
+            end
+          end
+        end %>
+  <% end %>
+
+  <% if OpenProject::Enterprise.user_limit.present? %>
+    <%=
+      render(
+        Primer::Alpha::Banner.new(
+          scheme: :warning,
+          icon: :alert,
+          mt: 2,
+          classes: "d-none",
+          data: { "user-limit-target": "limitWarning" }
+        )
+      ) do
+    %>
+      <%=
+        link_translate(
+          "warning_user_limit_reached#{'_admin_html' if helpers.current_user.admin?}",
+          links: { upgrade_url: OpenProject::Enterprise.upgrade_url }
+        )
+      %>
+    <% end %>
+  <% end %>
+<% end %>
