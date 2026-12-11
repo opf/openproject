@@ -34,8 +34,8 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
     Redmine::MenuManager::MenuItem.new(name, url, options)
   end
 
-  def entry(node, target: node, descendant_names: [])
-    OpenProject::Menu::Entry.new(node:, target:, href: "/#{target.name}", children: [], descendant_names:)
+  def entry(node, target: node, descendant_names: [], href: "/#{target.name}")
+    OpenProject::Menu::Entry.new(node:, target:, href:, children: [], descendant_names:)
   end
 
   let(:overview) { menu_item(:overview, caption: "Overview") }
@@ -83,6 +83,34 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
     end
   end
 
+  context "with two items linking to the current page" do
+    let(:entries) do
+      [entry(overview, href: "/projects"), entry(work_packages, href: "/projects")]
+    end
+
+    subject(:rendered_component) do
+      with_request_url("/projects") do
+        render_inline(described_class.new(entries:, project: nil, selected_item_id:, heading: "Main menu"))
+      end
+      page
+    end
+
+    context "when one is selected" do
+      let(:selected_item_id) { :wp }
+
+      it "marks only that one as the current page" do
+        expect(rendered_component).to have_link("Work packages", current: "page")
+        expect(rendered_component).to have_no_link("Overview", current: "page")
+      end
+    end
+
+    context "when neither is selected" do
+      it "marks neither as the current page" do
+        expect(rendered_component).to have_no_link(current: "page")
+      end
+    end
+  end
+
   context "when a descendant is selected" do
     let(:entries) { [entry(overview), entry(work_packages, descendant_names: %i[wp_child])] }
     let(:selected_item_id) { :wp_child }
@@ -102,9 +130,9 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
       expect(rendered_component).to have_no_button(accessible_name: "Open Overview sub-menu")
     end
 
-    it "opens the descend tooltip towards the sidebar" do
+    it "opens the descend tooltip beside the arrow" do
       expect(rendered_component).to have_element "tool-tip", text: "Open Work packages sub-menu",
-                                                             "data-direction": "se", visible: :all
+                                                             "data-direction": "e", visible: :all
     end
   end
 
@@ -133,7 +161,8 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
   end
 
   context "with an external link" do
-    let(:entries) { [entry(menu_item(:help, caption: "Help", icon_after: "link-external"))] }
+    let(:icon_after) { "link-external" }
+    let(:entries) { [entry(menu_item(:help, caption: "Help", icon_after:))] }
 
     it "opens it in a new tab" do
       expect(rendered_component).to have_link("Help") do |link|
@@ -141,13 +170,55 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
       end
       expect(rendered_component).to have_octicon(:"link-external")
     end
+
+    context "when the icon is registered as a Symbol" do
+      let(:icon_after) { :"link-external" }
+
+      it "still opens it in a new tab" do
+        expect(rendered_component).to have_link("Help") { |link| link["target"] == "_blank" }
+      end
+    end
   end
 
   context "with a missing enterprise feature" do
     let(:entries) { [entry(menu_item(:boards, caption: "Boards", enterprise_feature: :board_view))] }
 
-    it "renders the enterprise icon" do
-      expect(rendered_component).to have_octicon(:"op-enterprise-addons")
+    it "renders the enterprise icon right after the label text" do
+      expect(rendered_component).to have_link("Boards") { |link|
+        link.has_selector?(:image, "Enterprise edition")
+      }
+      expect(rendered_component).to have_css(".ActionListItem-label", text: "Boards") { |label|
+        label.has_selector?(:octicon, :"op-enterprise-addons")
+      }
+      expect(rendered_component).to have_no_css(".ActionListItem-visual--trailing")
+    end
+  end
+
+  context "with an English-only caption, a badge and a missing enterprise feature in another locale" do
+    let(:entries) do
+      [entry(menu_item(:untranslated_thing, caption: "Thing", badge: :label_new, enterprise_feature: :board_view))]
+    end
+
+    around { |example| I18n.with_locale(:de) { example.run } }
+
+    it "marks only the caption as English" do
+      expect(rendered_component).to have_element(lang: "en", text: "Thing", exact_text: true)
+      expect(rendered_component).to have_no_element(lang: "en", text: I18n.t(:label_new, locale: :de))
+      expect(rendered_component).to have_no_css("[lang='en'] svg")
+    end
+  end
+
+  context "with a badge" do
+    let(:entries) { [entry(menu_item(:bcf, caption: "BCF", badge: :label_new))] }
+
+    it "renders the badge right after the label text" do
+      expect(rendered_component).to have_css(".ActionListItem-label", text: "BCF") { |label|
+        label.has_css?(".Label", text: I18n.t(:label_new))
+      }
+      expect(rendered_component).to have_css(".ActionListItem-label") { |label|
+        label.text(normalize_ws: true) == "BCF #{I18n.t(:label_new)}"
+      }
+      expect(rendered_component).to have_no_css(".ActionListItem-visual--trailing")
     end
   end
 
@@ -158,22 +229,6 @@ RSpec.describe OpenProject::Common::MainMenu::NavListComponent, type: :component
       expect(rendered_component).to have_element(
         :div, visible: :all, class: %w[op-sidebar-nav-list extra], "data-menus--main-target": "root", hidden: true
       )
-    end
-  end
-
-  context "with a partial node" do
-    let(:entries) { [entry(overview), entry(menu_item(:sidebar, partial: "some/partial"))] }
-
-    it "skips it" do
-      expect(rendered_component).to have_css("li", count: 1)
-    end
-  end
-
-  context "with only partial nodes" do
-    let(:entries) { [entry(menu_item(:sidebar, partial: "some/partial"))] }
-
-    it "renders nothing" do
-      expect(rendered_component).to have_no_css(".op-sidebar-nav-list", visible: :all)
     end
   end
 

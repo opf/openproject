@@ -27,40 +27,35 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-require "rails_helper"
+module OpenProject
+  module Common
+    class MenuItemLabelComponent < ApplicationComponent
+      def initialize(caption:, lang: nil, enterprise: false, badge: nil, favorited: false)
+        super()
+        @caption = caption
+        @lang = lang
+        @enterprise = enterprise
+        @badge = badge
+        @favorited = favorited
+      end
 
-RSpec.describe OpenProject::Common::SubmenuComponent::LabelComponent, type: :component do
-  subject(:rendered) do
-    menu_item = OpenProject::Menu::SubmenuItem.new(title: "Shared", href: "/shared", selected: false, **flags)
-    render_inline(described_class.new(menu_item:))
-    page
-  end
+      def render?
+        !plain?
+      end
 
-  context "without flags" do
-    let(:flags) { {} }
+      def item_arguments
+        return {} unless plain?
 
-    it "renders only the title" do
-      expect(rendered).to have_text("Shared", exact: true)
-      expect(rendered).to have_no_octicon
-    end
-  end
+        { label: caption, label_arguments: { lang: }.compact }
+      end
 
-  context "with an Enterprise icon" do
-    let(:flags) { { show_enterprise_icon: true } }
+      private
 
-    it "renders the labeled Enterprise icon after the title" do
-      expect(rendered).to have_text("Shared")
-      expect(rendered).to have_octicon("op-enterprise-addons", aria: { label: "Enterprise edition" })
-      expect(rendered).to have_no_octicon("star-fill")
-    end
-  end
+      attr_reader :caption, :lang, :enterprise, :badge, :favorited
 
-  context "when favorited" do
-    let(:flags) { { favorited: true } }
-
-    it "renders the labeled star after the title" do
-      expect(rendered).to have_octicon("star-fill", aria: { label: "Favorite" })
-      expect(rendered).to have_no_octicon("op-enterprise-addons")
+      def plain?
+        !enterprise && !favorited && badge.blank?
+      end
     end
   end
 end

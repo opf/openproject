@@ -34,6 +34,7 @@
   border-width: 1px
 
 .main-menu
+  --main-menu-list-indent: calc(var(--control-medium-paddingInline-normal) + var(--borderWidth-thin) - var(--control-medium-paddingInline-condensed))
   width: var(--main-menu-width)
   min-width: var(--main-menu-width)
   overflow-x: hidden
@@ -61,12 +62,19 @@
   --button-invisible-iconColor-rest: var(--main-menu-font-color)
 
 .op-sidebar-nav-list
+  > nav-list > .ActionListWrap
+    padding-inline-start: var(--main-menu-list-indent)
+
   .ActionListContent
     color: var(--main-menu-font-color)
 
   .ActionListItem-label,
-  .ActionListItem-visual
+  .ActionListItem-visual,
+  .ActionListItem-label .Label
     color: inherit
+
+  .ActionListItem-label .Label
+    border-color: currentColor
 
   .ActionListItem--navActive
     --borderColor-accent-emphasis: var(--main-menu-bg-selected-background)
@@ -87,8 +95,7 @@
 
   // Primer draws the active marker outside the item; keep it inside the
   // scroll container so it isn't clipped.
-  > .op-sidebar-nav-list,
-  .op-submenu--body
+  > .op-sidebar-nav-list
     margin-inline: calc(-1 * var(--base-size-8))
     padding-inline: var(--base-size-8)
 
@@ -96,7 +103,13 @@
   position: sticky
   top: 0
   z-index: 1
+  display: flex
+  align-items: center
+  gap: var(--base-size-8)
   background: var(--main-menu-bg-color)
+
+  > .Button
+    margin-inline-start: calc(var(--main-menu-list-indent) + var(--control-medium-paddingInline-condensed) + (var(--base-size-16) - var(--control-small-size)) / 2)
 
   .main-menu--parent-node
     color: var(--main-menu-font-color)

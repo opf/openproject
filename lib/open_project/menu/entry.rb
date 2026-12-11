@@ -37,6 +37,12 @@ module OpenProject
       delegate :name, :partial, to: :node
 
       def partial? = partial.present?
+
+      def link_children = children.reject(&:partial?)
+
+      def partial_children = children.select(&:partial?)
+
+      def selected_by?(item_id) = name == item_id || descendant_names.include?(item_id)
     end
   end
 end
