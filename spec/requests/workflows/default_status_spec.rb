@@ -31,7 +31,7 @@ require "spec_helper"
 
 RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request do
   shared_let(:admin) { create(:admin) }
-  shared_let(:global_default) { create(:default_status, name: "New") }
+  shared_let(:global_default) { create(:status, name: "New") }
   shared_let(:in_progress) { create(:status, name: "In progress") }
 
   before { login_as admin }

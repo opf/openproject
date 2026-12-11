@@ -69,7 +69,7 @@ RSpec.describe "Edit", :js do
   end
 
   # Necessary so that work packages can be created via dialog
-  shared_let(:default_status) { create(:default_status) }
+  shared_let(:default_status) { create(:status) }
   shared_let(:default_priority) { create(:default_priority) }
 
   before do

@@ -40,7 +40,7 @@ RSpec.describe "Show the date of a Work Package", :js do
            status: open_status)
   end
 
-  let(:open_status) { create(:default_status) }
+  let(:open_status) { create(:status) }
   let(:closed_status) { create(:closed_status) }
 
   let(:wp_page) { Pages::FullWorkPackage.new(work_package, project) }

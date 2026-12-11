@@ -171,7 +171,7 @@ RSpec.describe "Invite user modal", :js do
     let(:wp_page) { Pages::FullWorkPackageCreate.new(project:) }
     let(:assignee_field) { wp_page.edit_field :assignee }
     let(:subject_field) { wp_page.edit_field :subject }
-    let!(:status) { create(:default_status) }
+    let!(:status) { create(:status) }
     let!(:priority) { create(:default_priority) }
     let(:permissions) { %i[view_work_packages add_work_packages edit_work_packages manage_members work_package_assigned] }
 

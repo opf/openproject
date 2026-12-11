@@ -37,7 +37,7 @@ RSpec.describe "Boards",
   shared_let(:other_project) { create(:project, enabled_module_names: %i[work_package_tracking board_view]) }
   shared_let(:admin) { create(:admin) }
 
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:versions) { create_list(:version, 3, project:) }
   shared_let(:excluded_versions) do
     [

@@ -57,7 +57,7 @@ RSpec.describe Workflow do
 
   describe "#default_status" do
     it "is required, even with a global default status" do
-      create(:default_status)
+      create(:status)
       workflow = described_class.new(name: "Release flow")
 
       expect(workflow).not_to be_valid

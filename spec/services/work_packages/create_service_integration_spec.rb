@@ -59,7 +59,7 @@ RSpec.describe WorkPackages::CreateService, "integration", type: :model do
   let(:instance) { described_class.new(user:) }
   let(:custom_field) { create(:work_package_custom_field) }
   let(:other_status) { create(:status) }
-  let(:default_status) { create(:default_status) }
+  let(:default_status) { create(:status) }
   let(:priority) { create(:priority) }
   let(:default_priority) { create(:default_priority) }
   let(:attributes) { {} }

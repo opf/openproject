@@ -54,7 +54,7 @@ RSpec.shared_context "with jira project import data" do
            payload: jira_project_payload)
   end
 
-  let!(:default_status) { create(:default_status) }
+  let!(:default_status) { create(:status) }
 
   def create_project_role
     Import::JiraCreateProjectRoleJob.perform_now(jira_import.id)

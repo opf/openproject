@@ -69,7 +69,7 @@ RSpec.describe "Automations", :js, with_ee: %i[custom_actions] do
            position: IssuePriority.maximum(:position) + 1)
   end
   let(:default_status) do
-    create(:default_status, name: "Default status")
+    create(:status, name: "Default status")
   end
   let(:closed_status) do
     create(:closed_status, name: "Closed")

@@ -51,7 +51,7 @@ RSpec.describe Statuses::DeleteContract do
   end
 
   context "for a status created as the default one" do
-    let(:status) { create(:default_status) }
+    let(:status) { create(:status) }
 
     it "is valid, since only workflows name a default status" do
       expect_contract_valid

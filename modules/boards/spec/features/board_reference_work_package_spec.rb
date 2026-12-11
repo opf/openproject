@@ -57,7 +57,7 @@ RSpec.describe "Board reference work package spec",
   let(:board_view) { create(:board_grid_with_query, project:) }
 
   let!(:priority) { create(:default_priority) }
-  let!(:status) { create(:default_status) }
+  let!(:status) { create(:status) }
   let!(:version) { create(:version, name: "Foo version", project:) }
 
   before do

@@ -281,7 +281,7 @@ RSpec.describe "Switching types in work package table", :js do
         types: [type, type_with_cf]
       )
     end
-    let!(:status) { create(:default_status) }
+    let!(:status) { create(:status) }
     let!(:workflow) do
       create(:workflow,
              type_id: type.id,

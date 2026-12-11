@@ -33,7 +33,7 @@ RSpec.describe Bim::Bcf::Issues::DefaultWorkPackageAttributes do
   describe ".default_status" do
     subject(:default_status) { described_class.default_status(project, type: given_type) }
 
-    shared_let(:global_default) { create(:default_status) }
+    shared_let(:global_default) { create(:status) }
     shared_let(:type) { create(:type) }
     shared_let(:project) { create(:project, types: [type]) }
 

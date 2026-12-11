@@ -36,7 +36,7 @@ RSpec.describe "Project description widget", :js do
 
   let!(:type) { create(:type) }
   let!(:portfolio) { create(:portfolio, description: "A new description") }
-  let!(:open_status) { create(:default_status) }
+  let!(:open_status) { create(:status) }
 
   let(:permissions) do
     %i[manage_dashboards

@@ -54,7 +54,7 @@ RSpec.describe API::V3::Statuses::StatusRepresenter do
 
       # Deprecated: no status is the default everywhere, each workflow names its own.
       describe "isDefault" do
-        let(:status) { build_stubbed(:default_status) }
+        let(:status) { build_stubbed(:status) }
 
         it { is_expected.to be_json_eql(false.to_json).at_path("isDefault") }
       end

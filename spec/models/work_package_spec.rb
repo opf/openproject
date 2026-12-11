@@ -260,7 +260,7 @@ RSpec.describe WorkPackage do
     subject(:default_status) { work_package.default_status }
 
     let(:work_package) { described_class.new }
-    let!(:global_default) { create(:default_status) }
+    let!(:global_default) { create(:status) }
 
     context "with a type variant" do
       let(:in_progress) { build_stubbed(:status, name: "In progress") }

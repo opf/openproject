@@ -73,7 +73,7 @@ RSpec.describe "Bulk update work packages through Rails view", :js do
            type:)
   end
 
-  shared_let(:status2) { create(:default_status) }
+  shared_let(:status2) { create(:status) }
   shared_let(:workflow) do
     create(:workflow,
            type_id: type.id,

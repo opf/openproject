@@ -33,7 +33,7 @@ RSpec.describe Backlogs::BucketComponent, type: :component do
   include Rails.application.routes.url_helpers
 
   shared_let(:type_feature) { create(:type_feature) }
-  shared_let(:default_status) { create(:default_status) }
+  shared_let(:default_status) { create(:status) }
   shared_let(:default_priority) { create(:default_priority) }
   shared_let(:user) { create(:admin) }
   current_user { user }

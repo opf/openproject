@@ -34,7 +34,7 @@ RSpec.describe WorkPackageChildrenController do
   shared_let(:task_type) { create(:type_task) }
   shared_let(:project) { create(:project, types: [task_type]) }
   shared_let(:work_package) { create(:work_package, subject: "work_package", project:, type: task_type) }
-  shared_let(:default_status) { create(:default_status) }
+  shared_let(:default_status) { create(:status) }
   shared_let(:default_priority) { create(:default_priority) }
 
   current_user { user }

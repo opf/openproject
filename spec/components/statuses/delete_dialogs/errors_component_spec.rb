@@ -44,7 +44,7 @@ RSpec.describe Statuses::DeleteDialogs::ErrorsComponent, type: :component do
 
   context "for a status that workflows and work packages, some archived, still use" do
     let(:status) do
-      create(:default_status, name: "New").tap do |default|
+      create(:status, name: "New").tap do |default|
         create(:named_workflow, default_status: default)
         create_list(:work_package, 2, status: default)
         create(:work_package, status: default, project: create(:project, active: false))

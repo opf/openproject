@@ -59,7 +59,7 @@ RSpec.describe TypeVariant do
   describe "#statuses" do
     subject(:statuses) { variant.statuses }
 
-    let!(:global_default) { create(:default_status) }
+    let!(:global_default) { create(:status) }
     let(:workflow_default) { create(:status) }
     let(:variant) { bug.default_variant }
 
@@ -105,7 +105,7 @@ RSpec.describe TypeVariant do
 
     let(:variant) { bug.default_variant }
 
-    before { create(:default_status) }
+    before { create(:status) }
 
     context "with a workflow" do
       let(:workflow_default) { create(:status) }

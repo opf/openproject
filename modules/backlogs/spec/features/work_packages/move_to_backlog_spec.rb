@@ -31,7 +31,7 @@ require "spec_helper"
 require_relative "../../support/pages/backlog"
 
 RSpec.describe "Move to backlog", :js do
-  shared_let(:default_status) { create(:default_status) }
+  shared_let(:default_status) { create(:status) }
   shared_let(:default_priority) { create(:default_priority) }
 
   let(:project) { create(:project) }

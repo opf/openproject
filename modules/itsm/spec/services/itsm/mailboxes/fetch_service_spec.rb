@@ -92,7 +92,7 @@ RSpec.describe ITSM::Mailboxes::FetchService, with_flag: { helpdesk: true }, wit
     let(:mailbox) { create(:itsm_incoming_mailbox, project: create(:project_with_types)) }
     let(:unseen_uids) { [1] }
     let(:raw) { Mail.new(message_id: "<request-1@customer.example>", from: "jane@customer.example", body: "Hello").to_s }
-    let!(:status) { create(:default_status) }
+    let!(:status) { create(:status) }
     let!(:priority) { create(:default_priority) }
 
     before do

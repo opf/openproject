@@ -32,7 +32,7 @@ require "spec_helper"
 RSpec.describe WorkPackages::Import::CSV::Template do
   subject(:template) { described_class.call(project:, user:) }
 
-  shared_let(:status) { create(:default_status, name: "New") }
+  shared_let(:status) { create(:status, name: "New") }
   shared_let(:type) { create(:type_task, name: "Task") }
   shared_let(:project) { create(:project, types: [type]) }
   shared_let(:priority) { create(:default_priority, name: "Normal") }

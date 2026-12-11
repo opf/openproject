@@ -34,7 +34,7 @@ RSpec.describe "POST api/v3/workspaces/:id/work_packages/form" do
   include Rack::Test::Methods
   include API::V3::Utilities::PathHelper
 
-  shared_let(:status) { create(:default_status) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:default_priority) }
   shared_let(:user) { create(:admin) }
   shared_let(:project) { create(:project_with_types) }

@@ -37,7 +37,7 @@ RSpec.describe AddDefaultStatusToWorkflows, type: :model do
     Workflow.reset_column_information
   end
 
-  shared_let(:global_default) { create(:default_status) }
+  shared_let(:global_default) { create(:status) }
   shared_let(:workflows) { create_list(:named_workflow, 2) }
 
   before do

@@ -31,7 +31,7 @@ require "spec_helper"
 
 RSpec.describe Boards::StatusBoardCreateService do
   shared_let(:project) { create(:project) }
-  shared_let(:global_default) { create(:default_status) }
+  shared_let(:global_default) { create(:status) }
   shared_let(:user) { build_stubbed(:admin) }
   shared_let(:instance) { described_class.new(user:) }
 

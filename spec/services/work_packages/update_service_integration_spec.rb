@@ -31,7 +31,7 @@ require "spec_helper"
 
 RSpec.describe WorkPackages::UpdateService, "integration", type: :model do
   # Created first, so the workflows of the types below start in it.
-  shared_let(:default_status) { create(:default_status, name: "default_status") }
+  shared_let(:default_status) { create(:status, name: "default_status") }
   shared_let(:non_default_status) { create(:status, name: "non_default_status") }
   shared_let(:type) { create(:type_task) }
   shared_let(:milestone_type) { create(:type_milestone) }
