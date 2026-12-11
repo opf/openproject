@@ -1,7 +1,7 @@
 <%= render(Primer::Box.new(**root_arguments)) do %>
   <%= render(
         OpenProject::Common::MainMenu::NavListComponent.new(
-          entries:,
+          entries: link_entries,
           project:,
           selected_item_id:,
           heading: t(:label_main_menu),

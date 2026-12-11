@@ -1,5 +1,5 @@
 <%= render(Primer::BaseComponent.new(**@system_arguments)) do %>
-  <%= render(Primer::Box.new(display: :flex, align_items: :center, pt: 2, pb: 3, classes: "main-menu--children-menu-header")) do %>
+  <%= render(Primer::Box.new(pt: 2, pb: 3, classes: "main-menu--children-menu-header")) do %>
     <%= render(
           Primer::Beta::IconButton.new(
             icon: :"arrow-left",
@@ -16,6 +16,7 @@
     <%= render(
           Primer::Beta::Link.new(
             href: entry.href,
+            lang: menu_item_locale(node),
             font_weight: :bold,
             data: header_link_data,
             classes: "main-menu--parent-node ellipsis"
@@ -25,7 +26,7 @@
 
   <%= render(
         OpenProject::Common::MainMenu::NavListComponent.new(
-          entries: link_children,
+          entries: entry.link_children,
           project:,
           selected_item_id:,
           heading: caption,
@@ -34,7 +35,7 @@
         )
       ) %>
 
-  <% partial_children.each do |child| %>
+  <% entry.partial_children.each do |child| %>
     <%= render(partial: child.partial, locals: { name: child.name, parent_name: node.name }) %> <%# herb:disable actionview-no-dynamic-partial-path %>
   <% end %>
 <% end %>

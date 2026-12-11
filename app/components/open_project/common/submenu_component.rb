@@ -30,17 +30,14 @@
 module OpenProject
   module Common
     class SubmenuComponent < ApplicationComponent
-      SELECTED_ID = :submenu_selected
+      include SidebarNavList::ItemBuilder
 
       def initialize(sidebar_menu_items: nil, searchable: false, create_btn_options: nil)
         super()
-        @sidebar_menu_items = sidebar_menu_items
+        @sidebar_menu_items = sidebar_menu_items || []
         @searchable = searchable
         @create_btn_options = create_btn_options
-        @nav_list = SidebarNavList.build(
-          heading: I18n.t(:label_submenu),
-          selected_item_id: SELECTED_ID
-        )
+        @nav_list = SidebarNavList.build(heading: I18n.t(:label_submenu))
       end
 
       def render?
@@ -68,18 +65,19 @@ module OpenProject
       end
 
       def add_menu_item(list, menu_item, counter_scheme:)
-        list.with_item(**item_arguments(menu_item)) do |item|
-          item.with_leading_visual_icon(icon: menu_item.icon) if menu_item.icon
+        add_sidebar_item(list, **item_arguments(menu_item)) do |item|
           add_counter(item, menu_item, scheme: counter_scheme)
-          render(LabelComponent.new(menu_item:))
         end
       end
 
       def item_arguments(menu_item)
         {
           href: menu_item.href,
-          # A non-matching id stops NavList falling back to current_page? for unselected items.
-          selected_by_ids: [menu_item.selected ? SELECTED_ID : :unselected],
+          selected: menu_item.selected,
+          icon: menu_item.icon,
+          label: MenuItemLabelComponent.new(caption: menu_item.title,
+                                            enterprise: menu_item.show_enterprise_icon,
+                                            favorited: menu_item.favorited),
           label_classes: "filter-target-visible-text",
           data: { filter__filter_list_target: "searchItem" },
           test_selector: "op-submenu--item-action"

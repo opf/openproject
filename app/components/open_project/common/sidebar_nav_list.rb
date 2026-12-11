@@ -32,8 +32,10 @@ module OpenProject
     module SidebarNavList
       extend Primer::ClassNameHelper
 
-      def self.build(heading:, selected_item_id:, **system_arguments)
-        system_arguments = system_arguments.except(:tag, :role)
+      SELECTED_ID = :selected
+
+      def self.build(heading:, **system_arguments)
+        system_arguments = system_arguments.except(:tag, :role, :selected_item_id)
         system_arguments[:tag] = :div
         system_arguments[:role] = :group
         system_arguments[:classes] = class_names(
@@ -42,8 +44,24 @@ module OpenProject
         )
 
         Primer::Beta::NavList
-          .new(selected_item_id:, **system_arguments)
+          .new(selected_item_id: SELECTED_ID, **system_arguments)
           .tap { it.with_heading(title: heading, classes: "sr-only") }
+      end
+
+      # Never empty: with no selected_by_ids, NavList falls back to current_page? on the item's href.
+      def self.selected_by_ids(selected)
+        [selected ? SELECTED_ID : :unselected]
+      end
+
+      module ItemBuilder
+        def add_sidebar_item(list, href:, selected:, label:, icon: nil, **arguments)
+          list.with_item(href:, selected_by_ids: SidebarNavList.selected_by_ids(selected), **label.item_arguments,
+                         **arguments) do |item|
+            item.with_leading_visual_icon(icon:) if icon.present?
+            yield item if block_given?
+            render(label)
+          end
+        end
       end
     end
   end

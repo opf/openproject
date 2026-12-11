@@ -25,6 +25,10 @@
   &--body
     flex-grow: 1
     overflow: auto
+    // Primer draws the active marker outside the item; keep it inside the
+    // scroll container so it isn't clipped.
+    margin-inline: calc(-1 * var(--base-size-8))
+    padding-inline: var(--base-size-8)
     @include styled-scroll-bar
 
     &:only-child

@@ -33,13 +33,15 @@ module OpenProject
       class NavListComponent < ApplicationComponent
         include AccessibilityHelper
         include OpPrimer::AttributesHelper
+        include SidebarNavList::ItemBuilder
 
         def initialize(entries:, project:, selected_item_id:, heading:, descend_names: [], **system_arguments)
           super()
-          @entries = entries.reject(&:partial?)
+          @entries = entries
           @project = project
           @descend_names = descend_names
-          @nav_list = SidebarNavList.build(heading:, selected_item_id:, **system_arguments)
+          @selected_item_id = selected_item_id
+          @nav_list = SidebarNavList.build(heading:, **system_arguments)
         end
 
         def render?
@@ -60,21 +62,29 @@ module OpenProject
 
         def add_item(entry)
           node = entry.node
-          @nav_list.with_item(**item_arguments(entry)) do |item|
-            add_leading_visual(item, node)
+          add_sidebar_item(@nav_list, **item_arguments(entry)) do |item|
             add_trailing_visual(item, node)
             add_descend_action(item, node) if @descend_names.include?(node.name)
           end
+        end
+
+        def label_component(node)
+          MenuItemLabelComponent.new(
+            caption: node.caption(project),
+            lang: menu_item_locale(node),
+            enterprise: node.enterprise_feature_missing?,
+            badge: node.badge(project:)
+          )
         end
 
         def item_arguments(entry)
           node = entry.node
 
           {
-            label: node.caption(project),
             href: entry.href,
-            selected_by_ids: [node.name, *entry.descendant_names],
-            label_arguments: { lang: menu_item_locale(node) },
+            selected: entry.selected_by?(@selected_item_id),
+            icon: node.icon(project),
+            label: label_component(node),
             content_arguments: content_arguments(node),
             data: { name: node.name },
             **registered_id(node)
@@ -100,30 +110,19 @@ module OpenProject
         end
 
         def external_link_arguments(node)
-          return {} unless node.icon_after == "link-external"
+          return {} unless node.icon_after.to_s == "link-external"
 
           { target: "_blank", data: { allow_external_link: true } }
         end
 
-        def add_leading_visual(item, node)
-          icon = node.icon(project)
-          item.with_leading_visual_icon(icon:) if icon.present?
-        end
-
         def add_trailing_visual(item, node)
-          if node.enterprise_feature_missing?
-            item.with_trailing_visual_icon(icon: :"op-enterprise-addons", classes: "upsell-colored")
-          elsif node.icon_after.present?
-            item.with_trailing_visual_icon(icon: node.icon_after)
-          elsif (badge = node.badge(project:)).present?
-            item.with_trailing_visual_label(scheme: :accent) { I18n.t(badge) }
-          end
+          item.with_trailing_visual_icon(icon: node.icon_after) if node.icon_after.present?
         end
 
         def add_descend_action(item, node)
           item.with_trailing_action(
             icon: :"arrow-right",
-            tooltip_direction: :se,
+            tooltip_direction: :e,
             aria: { label: I18n.t(:label_go_forward, module: node.html_options[:title] || node.caption(project)) },
             data: { action: "menus--main#descend", menus__main_name_param: node.name }
           )

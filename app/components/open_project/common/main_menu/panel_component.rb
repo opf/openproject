@@ -32,6 +32,7 @@ module OpenProject
     module MainMenu
       class PanelComponent < ApplicationComponent
         include Primer::ClassNameHelper
+        include AccessibilityHelper
 
         def initialize(entry:, project:, selected_item_id:, **system_arguments)
           super()
@@ -53,10 +54,6 @@ module OpenProject
         def node = entry.node
 
         def caption = node.caption(project)
-
-        def link_children = entry.children.reject(&:partial?)
-
-        def partial_children = entry.children.select(&:partial?)
 
         def header_link_data
           node.html_options[:data] || {}

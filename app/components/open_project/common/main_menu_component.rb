@@ -83,9 +83,7 @@ module OpenProject
       def open_panel
         return @open_panel if defined?(@open_panel)
 
-        @open_panel = parents.find do |entry|
-          entry.name == selected_item_id || entry.descendant_names.include?(selected_item_id)
-        end
+        @open_panel = parents.find { it.selected_by?(selected_item_id) }
       end
 
       def first_level?
