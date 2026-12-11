@@ -135,32 +135,8 @@ module LlmServerHelpers
       }
     end
   end
-
-  # example.com resolves publicly, but a spec that needs a literal or private
-  # host has to say so explicitly rather than opening the allowlist to 0.0.0.0/0.
-  def allow_llm_host(*hosts)
-    allow(OpenProject::SsrfProtection).to receive(:safe_ip?) do |host|
-      hosts.include?(host) ? IPAddr.new("93.184.216.34") : nil
-    end
-  end
-
-  RESOLVED_ADDRESSES = [IPAddr.new("93.184.216.34")].freeze
-
-  # Specs never hit real DNS: every hostname resolves to a public address
-  # unless a spec declares it unresolvable or gives its addresses.
-  def stub_llm_dns(unresolvable: [], addresses: {})
-    allow(OpenProject::SsrfProtection).to receive(:resolver).and_return(
-      lambda do |host|
-        next [] if unresolvable.include?(host)
-        next addresses[host].map { |address| IPAddr.new(address) } if addresses.key?(host)
-
-        RESOLVED_ADDRESSES
-      end
-    )
-  end
 end
 
 RSpec.configure do |config|
   config.include LlmServerHelpers, :llm_server_helpers
-  config.before(:each, :llm_server_helpers) { stub_llm_dns }
 end
