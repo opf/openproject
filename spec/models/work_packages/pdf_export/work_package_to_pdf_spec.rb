@@ -131,7 +131,7 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageToPdf do
       default_value: true
     )
   end
-  let(:status) { create(:status, name: "random", is_default: true) }
+  let(:status) { create(:status, name: "random") }
   let!(:parent_work_package) { create(:work_package, type:, subject: "Parent wp") }
   let(:description) do
     <<~DESCRIPTION

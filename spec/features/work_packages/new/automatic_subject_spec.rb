@@ -30,8 +30,8 @@
 require "spec_helper"
 
 RSpec.describe "new work package with automatic subject type", :js do
-  let!(:type) { create(:type, :with_subject_pattern) }
-  let!(:status) { create(:status, is_default: true) }
+  let!(:status) { create(:status) }
+  let!(:type) { create(:type, :with_subject_pattern, default_status_id: status.id) }
   let!(:priority) { create(:priority, is_default: true) }
   let!(:project) do
     create(:project, types: [type], no_types: true)

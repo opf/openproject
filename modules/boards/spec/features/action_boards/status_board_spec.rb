@@ -143,6 +143,7 @@ RSpec.describe "Status action board",
       # Create new board
       board_page = board_index.create_board action: "Kanban", expect_empty: true
       board_page.add_list option: "Open"
+      board_page.expect_list "Open"
 
       board_page.add_list option: "Whatever"
       board_page.expect_list "Whatever"

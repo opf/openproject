@@ -34,7 +34,7 @@ RSpec.describe WorkPackage::PDFExport::Artefact, "wiki pages" do
 
   shared_let(:provider) { create(:internal_wiki_provider) }
   shared_let(:type) { create(:type_bug) }
-  shared_let(:status) { create(:status, name: "In progress", is_default: true) }
+  shared_let(:status) { create(:status, name: "In progress") }
   shared_let(:project) { create(:project, name: "Artifact project", types: [type], public: true) }
   shared_let(:wiki) { create(:wiki, project:) }
   shared_let(:legal_page) { create(:wiki_page, wiki:, title: "Legal information", text: "The legal fineprint.") }

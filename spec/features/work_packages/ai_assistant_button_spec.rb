@@ -93,7 +93,7 @@ RSpec.describe "Editor Assistant button",
   end
 
   context "on a work package create form" do
-    shared_let(:status) { create(:status, is_default: true) }
+    shared_let(:status) { create(:status) }
     shared_let(:priority) { create(:priority, is_default: true) }
 
     let(:create_page) { Pages::FullWorkPackageCreate.new }

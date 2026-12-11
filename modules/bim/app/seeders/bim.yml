@@ -69,7 +69,6 @@ statuses:
   - reference: :default_status_new
     t_name: New
     color_name: blue-6
-    is_default: true
     default_done_ratio: 0
     category: to_do
     position: 1

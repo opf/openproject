@@ -81,7 +81,7 @@ RSpec.describe "Upload attachment to work package", :js, :selenium do
 
     context "when on a split page" do
       let!(:type) { create(:type_task) }
-      let!(:status) { create(:status, is_default: true) }
+      let!(:status) { create(:status) }
       let!(:priority) { create(:priority, is_default: true) }
       let!(:project) do
         create(:project, types: [type])
@@ -189,7 +189,7 @@ RSpec.describe "Upload attachment to work package", :js, :selenium do
       shared_examples "it supports image uploads via drag & drop" do
         let!(:new_page) { Pages::FullWorkPackageCreate.new }
         let!(:type) { create(:type_task) }
-        let!(:status) { create(:status, is_default: true) }
+        let!(:status) { create(:status) }
         let!(:priority) { create(:priority, is_default: true) }
         let!(:project) do
           create(:project, types: [type])

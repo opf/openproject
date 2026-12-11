@@ -1041,7 +1041,6 @@ statuses:
     t_name: New
     color_name: cyan-7
     default_done_ratio: 0
-    is_default: true
     category: to_do
     position: 1
   - reference: :default_status_in_specification

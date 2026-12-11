@@ -58,7 +58,7 @@ RSpec.describe WorkPackage::PDFExport::WorkPackageListToPdf do
   include Redmine::I18n
   include PDFExportSpecUtils
 
-  let!(:status_new) { create(:status, name: "New", is_default: true) }
+  let!(:status_new) { create(:status, name: "New") }
   # Sequenced position on purpose: the grouped export orders by it, and the named type
   # factories hard-code low positions that would sort them before the milestone type.
   let(:type_task) { create(:type, name: "Task", color: create(:color, hexcode: "#FFFF00")) }

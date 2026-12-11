@@ -38,7 +38,7 @@ RSpec.describe Backlogs::WorkPackages::UpdateService,
                type: :model,
                with_ee: %i[readonly_work_packages] do
   shared_let(:readonly_status) { create(:status, :readonly) }
-  shared_let(:default_status) { create(:status, is_default: true) }
+  shared_let(:default_status) { create(:status) }
   shared_let(:project) { create(:project) }
   shared_let(:sprint) { create(:sprint, project:) }
   shared_let(:other_sprint) { create(:sprint, project:) }

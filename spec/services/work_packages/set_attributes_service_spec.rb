@@ -364,10 +364,6 @@ RSpec.describe WorkPackages::SetAttributesService,
     let(:other_status) { build_stubbed(:status) }
     let(:new_statuses) { [other_status, default_status] }
 
-    before do
-      allow(Status).to receive(:default).and_return(default_status)
-    end
-
     context "with no value set before for a new work package without a type" do
       let(:call_attributes) { {} }
       let(:expected_attributes) { { status: nil } }

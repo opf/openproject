@@ -91,7 +91,8 @@ RSpec.describe RemoveProjectOwnedWorkflows, type: :model do
   it "keeps the names of all workflows unique, whatever the casing" do
     migrate(:up)
 
-    insert = "INSERT INTO workflows (name, created_at, updated_at) VALUES ('release FLOW', NOW(), NOW())"
+    insert = "INSERT INTO workflows (name, default_status_id, created_at, updated_at) " \
+             "VALUES ('release FLOW', #{create(:status).id}, NOW(), NOW())"
 
     expect { conn.transaction(requires_new: true) { conn.execute(insert) } }
       .to raise_error(ActiveRecord::RecordNotUnique)

@@ -105,11 +105,10 @@ RSpec.describe WorkPackages::Import::CSV::Template do
     expect(rows[1][3]).to eq("Backlog")
   end
 
-  it "falls back to an existing status and priority where neither is marked as the default" do
-    Status.update_all(is_default: false)
+  it "falls back to an existing priority where none is marked as the default" do
     IssuePriority.update_all(is_default: false)
 
-    expect(rows[1][3..4]).to eq(["New", "Normal"])
+    expect(rows[1][4]).to eq("Normal")
   end
 
   it "names a category and a version the project actually has" do

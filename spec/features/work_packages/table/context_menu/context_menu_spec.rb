@@ -34,7 +34,10 @@ RSpec.describe "Work package table context menu",
                :js do
   shared_let(:user) { create(:admin) }
   shared_let(:project) { create(:project, enabled_module_names: %i[work_package_tracking gantt costs]) }
-  shared_let(:work_package) { create(:work_package, project:) }
+  # Its type's workflow must allow the status, else the duplicate starts in the workflow's default one.
+  shared_let(:work_package) do
+    create(:work_package, project:, status: project.type_variant(project.enabled_types.first).default_status)
+  end
 
   shared_let(:wp_table) { Pages::WorkPackagesTable.new(project) }
   shared_let(:menu) { Components::WorkPackages::ContextMenu.new }

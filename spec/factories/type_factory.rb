@@ -62,9 +62,15 @@ FactoryBot.define do
     end
 
     factory :type_with_workflow, class: "Type" do
-      callback(:after_create) do |t|
+      transient do
+        workflow_start_status { association(:status, strategy: :create) }
+      end
+
+      default_status_id { workflow_start_status.id }
+
+      callback(:after_create) do |t, evaluator|
         variant = t.default_variant || t.variants.find_by!(is_default_variant: true)
-        create(:workflow_with_default_status, type_variant: variant)
+        create(:workflow_with_default_status, type_variant: variant, old_status: evaluator.workflow_start_status)
       end
     end
 

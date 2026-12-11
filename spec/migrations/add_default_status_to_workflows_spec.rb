@@ -29,6 +29,7 @@
 
 require "spec_helper"
 require Rails.root.join("db/migrate/20261201100000_add_default_status_to_workflows.rb")
+require Rails.root.join("db/migrate/20261211110000_remove_is_default_from_statuses.rb")
 
 RSpec.describe AddDefaultStatusToWorkflows, type: :model do
   subject(:migrate) do
@@ -40,11 +41,19 @@ RSpec.describe AddDefaultStatusToWorkflows, type: :model do
   shared_let(:workflows) { create_list(:named_workflow, 2) }
 
   before do
-    ActiveRecord::Migration.suppress_messages { described_class.new.down }
+    ActiveRecord::Migration.suppress_messages do
+      # It reads the global default flag, which a later migration drops.
+      RemoveIsDefaultFromStatuses.new.down
+      described_class.new.down
+    end
+    ActiveRecord::Base.connection.execute("UPDATE statuses SET is_default = (id = #{global_default.id})")
     Workflow.reset_column_information
   end
 
-  after { Workflow.reset_column_information }
+  after do
+    Workflow.reset_column_information
+    Status.reset_column_information
+  end
 
   it "makes the global default status every workflow's default" do
     # Bare call: the column does not exist before the migration, so there is no state to compare against.

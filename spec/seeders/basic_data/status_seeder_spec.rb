@@ -48,7 +48,6 @@ RSpec.describe BasicData::StatusSeeder do
           name: New
           color_name: cyan-7
           category: "to_do"
-          is_default: true
           position: 1
         - reference: :status_in_progress
           name: In progress
@@ -69,7 +68,6 @@ RSpec.describe BasicData::StatusSeeder do
       expect(Status.count).to eq(3)
       expect(Status.find_by(name: "New")).to have_attributes(
         category: "to_do",
-        is_default: true,
         position: 1
       )
       expect(Status.find_by(name: "In progress")).to have_attributes(
@@ -79,17 +77,8 @@ RSpec.describe BasicData::StatusSeeder do
       )
       expect(Status.find_by(name: "Closed")).to have_attributes(
         category: "closed",
-        is_default: false,
         default_done_ratio: 100,
         position: 3
-      )
-    end
-
-    it "sets category to to_do and is_default to false if not specified" do
-      # Create a status without category to test the default
-      Status.create!(name: "Test", color: Color.first)
-      expect(Status.find_by(name: "Test")).to have_attributes(
-        is_default: false
       )
     end
 

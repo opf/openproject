@@ -35,7 +35,7 @@ RSpec.describe Sprints::Velocity do
   let(:other_project) { create(:project) }
   let(:role) { create(:project_role, permissions: %i[view_work_packages view_sprints]) }
 
-  shared_let(:open_status) { create(:status, is_default: true) }
+  shared_let(:open_status) { create(:status) }
   shared_let(:done_status) { create(:status) }
   shared_let(:closed_status) { create(:status, category: "closed") }
 

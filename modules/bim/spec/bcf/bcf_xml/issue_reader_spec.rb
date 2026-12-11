@@ -132,8 +132,8 @@ RSpec.describe OpenProject::Bim::BcfXml::IssueReader do
       context "with no import options provided" do
         let(:bcf_issue) { subject.extract! }
 
-        it "sets a status" do
-          expect(bcf_issue.work_package.status).to eql(Status.default)
+        it "sets the status the type's workflow starts in" do
+          expect(bcf_issue.work_package.status).to eql(type.default_variant.default_status)
         end
 
         it "sets a type" do

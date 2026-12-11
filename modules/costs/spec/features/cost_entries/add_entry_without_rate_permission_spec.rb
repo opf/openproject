@@ -29,7 +29,7 @@ require_relative "../../spec_helper"
 
 RSpec.describe "Create cost entry without rate permissions", :js do
   shared_let(:type_task) { create(:type_task) }
-  shared_let(:status) { create(:status, is_default: true) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:priority, is_default: true) }
   shared_let(:project) do
     create(:project, types: [type_task])

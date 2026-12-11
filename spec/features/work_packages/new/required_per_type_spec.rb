@@ -32,7 +32,7 @@ require "support/edit_fields/edit_field"
 require "features/page_objects/notification"
 
 RSpec.describe "creating a work package with a per-type required custom field", :js do
-  shared_let(:status) { create(:status, is_default: true) }
+  shared_let(:status) { create(:status) }
   shared_let(:priority) { create(:priority, is_default: true) }
 
   shared_let(:custom_field) do

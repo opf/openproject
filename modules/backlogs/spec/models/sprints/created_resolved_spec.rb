@@ -35,7 +35,7 @@ RSpec.describe Sprints::CreatedResolved do
 
   shared_let(:project) { create(:project) }
   shared_let(:role) { create(:project_role, permissions: %i[view_work_packages view_sprints]) }
-  shared_let(:open_status) { create(:status, name: "Open", is_default: true) }
+  shared_let(:open_status) { create(:status, name: "Open") }
   shared_let(:closed_status) { create(:status, name: "Closed", category: "closed") }
   shared_let(:done_status) { create(:status, name: "Delivered") }
 

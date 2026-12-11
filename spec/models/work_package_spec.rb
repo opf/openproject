@@ -430,14 +430,12 @@ RSpec.describe WorkPackage do
     shared_let(:status_new) do
       create(:status,
              name: "New",
-             is_default: true,
              category: "to_do",
              default_done_ratio: 50)
     end
     shared_let(:status_assigned) do
       create(:status,
              name: "Assigned",
-             is_default: true,
              category: "to_do",
              default_done_ratio: 0)
     end

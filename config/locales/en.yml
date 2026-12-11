@@ -1025,14 +1025,12 @@ en:
               in_use_by_work_packages:
                 one: "%{count} work package still uses it."
                 other: "%{count} work packages still use it."
-              is_default: "It is the default status. Make another status the default first."
               restrict_dependent_destroy:
                 has_many: "Unable to delete a status that is the default of a workflow. Choose another default for those workflows first."
             default_done_ratio:
               inclusion: "must be between 0 and 100."
             is_readonly:
               readonly_workflow_default: "cannot be set while the status is the default of a workflow."
-          readonly_default_exlusive: "can not be activated for statuses that are marked default."
         time_entry:
           attributes:
             hours:
@@ -7506,8 +7504,6 @@ en:
       status_color_text: |
         Click to assign or change the color of this status.
         It is shown in the status button and can be used for highlighting work packages in the table.
-      status_default_text: |-
-        Preselected as the default status of new workflows, and used for work packages without a workflow. It cannot be read-only.
       status_excluded_from_totals_text: |-
         Check this option to exclude work packages with this status from totals of Work,
         Remaining work, and % Complete in a hierarchy.
@@ -7526,7 +7522,6 @@ en:
       view_workflows_button: "View workflows"
     index:
       could_not_be_moved: "Status could not be moved."
-      default_tooltip: "Preselected as the default status of new workflows. Work packages without a workflow start in this status."
       default_workflows_count:
         one: "Default status of %{count} workflow"
         other: "Default status of %{count} workflows"

@@ -51,9 +51,7 @@ FactoryBot.define do
       name { "Rejected" }
     end
 
-    factory :default_status do
-      is_default { true }
-    end
+    factory :default_status
 
     trait :readonly do
       is_readonly { true }

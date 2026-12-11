@@ -37,9 +37,11 @@ RSpec.describe "Work Package table hierarchy and sorting", :js, with_config: { e
   let(:wp_table) { Pages::IfcModels::ShowDefault.new(project) }
   let(:hierarchy) { Components::WorkPackages::Hierarchies.new }
 
+  # Its type's workflow must allow the status, else the duplicate starts in the workflow's default one.
   shared_let(:work_package) do
     create(:work_package,
            project:,
+           status: project.type_variant(project.enabled_types.first).default_status,
            subject: "Parent")
   end
 

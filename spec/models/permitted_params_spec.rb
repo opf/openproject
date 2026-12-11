@@ -935,12 +935,6 @@ RSpec.describe PermittedParams do
       it_behaves_like "allows params"
     end
 
-    describe "is_default" do
-      let(:hash) { { "is_default" => "true" } }
-
-      it_behaves_like "allows params"
-    end
-
     describe "move_to" do
       it_behaves_like "allows move params"
     end
