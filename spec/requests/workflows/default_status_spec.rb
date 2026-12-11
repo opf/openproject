@@ -95,6 +95,14 @@ RSpec.describe "A workflow's default status", :skip_csrf, type: :rails_request d
     end
   end
 
+  describe "GET /workflows/new" do
+    it "preselects no default status" do
+      get new_workflow_path, as: :turbo_stream
+
+      expect(streamed).to have_select("Default status", selected: [], with_options: ["Please select"])
+    end
+  end
+
   describe "GET /workflows/:id/edit_dialog" do
     subject(:dialog) do
       get edit_dialog_workflow_path(workflow), as: :turbo_stream

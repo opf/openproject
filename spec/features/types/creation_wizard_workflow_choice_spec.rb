@@ -156,6 +156,7 @@ RSpec.describe "Choosing a workflow in the type creation wizard", :js do
 
       within_dialog start_title do
         choose_workflow_start("scratch")
+        select "New", from: "Default status"
         click_on I18n.t(:button_continue)
       end
 
@@ -174,6 +175,7 @@ RSpec.describe "Choosing a workflow in the type creation wizard", :js do
 
       within_dialog start_title do
         choose_workflow_start("scratch")
+        select "New", from: "Default status"
         click_on I18n.t(:button_continue)
       end
 
@@ -192,6 +194,7 @@ RSpec.describe "Choosing a workflow in the type creation wizard", :js do
 
       within_dialog start_title do
         choose_workflow_start("scratch")
+        select "New", from: "Default status"
         click_on I18n.t(:button_continue)
       end
 
@@ -221,6 +224,7 @@ RSpec.describe "Choosing a workflow in the type creation wizard", :js do
 
       within_dialog start_title do
         choose_workflow_start("scratch")
+        select "New", from: "Default status"
         click_on I18n.t(:button_continue)
       end
 
@@ -239,6 +243,7 @@ RSpec.describe "Choosing a workflow in the type creation wizard", :js do
 
       within_dialog start_title do
         choose_workflow_start("scratch")
+        select "New", from: "Default status"
         click_on I18n.t(:button_continue)
       end
 
@@ -296,19 +301,36 @@ RSpec.describe "Choosing a workflow in the type creation wizard", :js do
       expect(transitions_of(started)).to contain_exactly([status_a.id, status_b.id])
     end
 
-    it "offers the source only while the copy option is selected" do
+    it "offers the source only while the copy option is selected, and the default status otherwise" do
       visit_step
       choose_option("new")
 
       within_dialog start_title do
         expect(page).to have_test_selector("workflow-copy-source")
+        expect(page).to have_no_field("Default status")
 
         choose_workflow_start("scratch")
         expect(page).to have_no_test_selector("workflow-copy-source")
+        expect(page).to have_select("Default status", selected: "Please select")
 
         choose_workflow_start("copy")
         expect(page).to have_test_selector("workflow-copy-source")
+        expect(page).to have_no_field("Default status")
       end
+    end
+
+    it "asks again for the default status of a blank workflow when none was chosen" do
+      visit_step
+      choose_option("new")
+
+      within_dialog start_title do
+        choose_workflow_start("scratch")
+        click_on I18n.t(:button_continue)
+
+        expect(page).to have_text("Select the status new work packages start in.")
+      end
+
+      expect(variant.reload.workflow).to eq(existing)
     end
 
     it "puts the selection back when the dialog is dismissed" do
