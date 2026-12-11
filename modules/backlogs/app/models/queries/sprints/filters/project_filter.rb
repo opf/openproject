@@ -28,23 +28,13 @@
 #++
 
 class Queries::Sprints::Filters::ProjectFilter < Queries::Sprints::Filters::SprintFilter
+  include Queries::Filters::Shared::ProjectFilter::Required
+
   def self.key
     :defining_workspace
   end
 
-  def allowed_values
-    @allowed_values ||= ::Project.visible.pluck(:id).map { |id| [id, id.to_s] }
-  end
-
-  def type
-    :list
-  end
-
-  def type_strategy
-    @type_strategy ||= ::Queries::Filters::Strategies::IntegerList.new(self)
-  end
-
   def where
-    operator_strategy.sql_for_field(values, self.class.model.table_name, :project_id)
+    operator_strategy.sql_for_field(project_ids, self.class.model.table_name, :project_id)
   end
 end
