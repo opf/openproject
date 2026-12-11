@@ -782,17 +782,52 @@ describe('KeyboardNavigationTransformer', () => {
     expect(selectedIds(table)).toEqual(['2', '3']);
   });
 
-  it('PageDown and PageUp move by the rows that fit the viewport', async () => {
+  it('PageDown and PageUp move by the rows that fit below the sticky header, keeping one row in view', async () => {
     const table = await mount({ workPackages: ['1', '2', '3', '4', '5', '6'].map((id) => ({ id })) });
     const rowHeight = vi.spyOn(HTMLTableRowElement.prototype, 'getBoundingClientRect').mockReturnValue({ height: 20 } as DOMRect);
-    Object.defineProperty(table.table.scrollContainer, 'clientHeight', { configurable: true, value: 60 });
+    Object.defineProperty(table.table.scrollContainer, 'clientHeight', { configurable: true, value: 80 });
     try {
       table.row('1').focus();
 
       expect(pressActive('PageDown')).toBe(false);
-      expect(table.row('4')).toHaveFocus();
+      expect(table.row('3')).toHaveFocus();
       expect(pressActive('PageUp')).toBe(false);
       expect(table.row('1')).toHaveFocus();
+    } finally {
+      rowHeight.mockRestore();
+    }
+  });
+
+  it('PageDown and PageUp move at least one row when no more than one fits below the sticky header', async () => {
+    const table = await mount({ workPackages: ['1', '2', '3'].map((id) => ({ id })) });
+    const rowHeight = vi.spyOn(HTMLTableRowElement.prototype, 'getBoundingClientRect').mockReturnValue({ height: 20 } as DOMRect);
+    Object.defineProperty(table.table.scrollContainer, 'clientHeight', { configurable: true, value: 30 });
+    try {
+      table.row('1').focus();
+
+      pressActive('PageDown');
+      expect(table.row('2')).toHaveFocus();
+      pressActive('PageUp');
+      expect(table.row('1')).toHaveFocus();
+    } finally {
+      rowHeight.mockRestore();
+    }
+  });
+
+  it('keeps a row focused by PageDown clear of the sticky header', async () => {
+    const table = await mount({ workPackages: ['1', '2', '3', '4', '5', '6'].map((id) => ({ id })) });
+    const header = table.headerRow();
+    const rowHeight = vi.spyOn(HTMLTableRowElement.prototype, 'getBoundingClientRect').mockImplementation(function (this:HTMLTableRowElement) {
+      return { height: this === header ? 30 : 20 } as DOMRect;
+    });
+    Object.defineProperty(table.table.scrollContainer, 'clientHeight', { configurable: true, value: 90 });
+    try {
+      table.row('1').focus();
+
+      pressActive('PageDown');
+
+      expect(table.row('3')).toHaveFocus();
+      expect(table.row('3').style.scrollMarginTop).toBe('30px');
     } finally {
       rowHeight.mockRestore();
     }
