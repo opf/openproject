@@ -771,7 +771,7 @@ Rails.application.routes.draw do
 
     resources :categories, except: %i[index show], shallow: true
 
-    resources :members, only: %i[index create update] do
+    resources :members, only: %i[index new create update] do
       collection do
         delete "by_principal/:principal_id", action: :destroy_by_principal
 

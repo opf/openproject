@@ -274,11 +274,11 @@ RSpec.describe MembersController do
       end
 
       it "adds the existing user as a member instead of creating a new invitation" do
-        expect { post :create, params: }
+        expect { post :create, params:, format: :turbo_stream }
           .to change(Member, :count).by(1)
           .and change(User, :count).by(0)
 
-        expect(response).to redirect_to "/projects/#{project.identifier}/members?status=all"
+        expect(response).to have_turbo_stream action: "closeDialog", target: Members::AddDialogComponent::DIALOG_ID
 
         # The hidden user should now be a member of the project
         hidden_user.reload
@@ -302,7 +302,7 @@ RSpec.describe MembersController do
       end
 
       it "does not add the hidden user as a member" do
-        expect { post :create, params: }
+        expect { post :create, params:, format: :turbo_stream }
           .to change(Member, :count).by(0)
 
         hidden_user.reload
@@ -323,12 +323,13 @@ RSpec.describe MembersController do
              params: {
                project_id: project.id,
                member: { role_ids: [role.id], user_id: user2.id }
-             }
+             },
+             format: :turbo_stream
       end
 
       it "adds a member" do
         expect { action }.to change(Member, :count).by(1)
-        expect(response).to redirect_to "/projects/#{project.identifier}/members?status=all"
+        expect(response).to have_turbo_stream action: "closeDialog", target: Members::AddDialogComponent::DIALOG_ID
         expect(user2).to be_member_of(project)
       end
     end
@@ -339,12 +340,13 @@ RSpec.describe MembersController do
              params: {
                project_id: project.id,
                member: { role_ids: [role.id], user_ids: [user2.id, user3.id, user4.id] }
-             }
+             },
+             format: :turbo_stream
       end
 
       it "adds all members" do
         expect { action }.to change(Member, :count).by(3)
-        expect(response).to redirect_to "/projects/#{project.identifier}/members?status=all"
+        expect(response).to have_turbo_stream action: "closeDialog", target: Members::AddDialogComponent::DIALOG_ID
         expect(user2).to be_member_of(project)
         expect(user3).to be_member_of(project)
         expect(user4).to be_member_of(project)
@@ -371,12 +373,12 @@ RSpec.describe MembersController do
         original_member_count
 
         perform_enqueued_jobs do
-          post :create, params:
+          post :create, params:, format: :turbo_stream
         end
       end
 
-      it "redirects to the members list" do
-        expect(response).to redirect_to "/projects/#{project.identifier}/members?status=all"
+      it "closes the dialog" do
+        expect(response).to have_turbo_stream action: "closeDialog", target: Members::AddDialogComponent::DIALOG_ID
       end
 
       it "adds members" do
@@ -407,11 +409,12 @@ RSpec.describe MembersController do
       end
 
       before do
-        post :create, params: invalid_params
+        post :create, params: invalid_params, format: :turbo_stream
       end
 
-      it "does not redirect to the members index" do
-        expect(response).not_to redirect_to "/projects/#{project.identifier}/members"
+      it "re-renders the form in the dialog" do
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response).to have_turbo_stream action: "update", target: Members::AddFormComponent.wrapper_key
       end
 
       it "shows an error message" do

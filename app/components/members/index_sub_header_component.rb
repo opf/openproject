@@ -47,7 +47,7 @@ module Members
     def add_button_data_attributes
       attributes = {
         "members-form-target": "addMemberButton",
-        action: "members-form#showAddMemberForm",
+        controller: "async-dialog",
         "test-selector": "member-add-button"
       }
 

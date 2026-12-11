@@ -29,49 +29,35 @@
 
 require "spec_helper"
 
-RSpec.describe "GET /projects/:project_id/members", :aggregate_failures, type: :rails_request do
+RSpec.describe "GET /projects/:project_id/members/new", type: :rails_request do
   shared_let(:project) { create(:project) }
   shared_let(:manager_role) { create(:project_role, name: "Manager", permissions: %i[view_members manage_members]) }
   shared_let(:reader_role) { create(:project_role, name: "Reader", permissions: %i[view_members]) }
-  shared_let(:user) { create(:user, member_with_roles: { project => [manager_role] }) }
 
-  subject(:document) do
-    get project_members_path(project)
+  let(:preview_link_selector) { "op-members--role-preview-link" }
 
-    expect(response).to have_http_status(:ok)
-    response.parsed_body
+  before do
+    login_as current
+    get new_project_member_path(project), as: :turbo_stream
   end
 
-  before { login_as user }
+  context "when the user may manage members" do
+    let(:current) { create(:user, member_with_roles: { project => [manager_role] }) }
 
-  it "offers every role of the dropdown to the permissions dialog" do
-    options = document.css("#member_role_ids option")
-
-    expect(options.pluck("data-permissions-dialog-path"))
-      .to contain_exactly(role_permissions_dialog_path(manager_role), role_permissions_dialog_path(reader_role))
-  end
-
-  it "captions the dropdown with a trigger opening the dialog for the selected role" do
-    trigger = document.at_css("[data-test-selector='op-members--role-preview-link']")
-
-    expect(trigger).to be_present
-    expect(trigger["data-action"]).to eq "roles--permissions-preview#open"
-  end
-
-  it "wires the dropdown and its field to the preview controller" do
-    select = document.at_css("#member_role_ids")
-
-    expect(select["data-roles--permissions-preview-target"]).to eq "select"
-    expect(select.ancestors(".FormControl-horizontalGroup").first["data-controller"]).to eq "roles--permissions-preview"
+    it "opens the add members dialog with the role permissions preview" do
+      expect(response).to have_http_status(:ok)
+      expect(response).to have_turbo_stream(action: "dialog", target: Members::AddDialogComponent.wrapper_key)
+      expect(response.body).to include(preview_link_selector)
+      expect(response.body).to include(role_permissions_dialog_path(manager_role), role_permissions_dialog_path(reader_role))
+    end
   end
 
   context "when the user may only view members" do
-    shared_let(:reader) { create(:user, member_with_roles: { project => [reader_role] }) }
+    let(:current) { create(:user, member_with_roles: { project => [reader_role] }) }
 
-    before { login_as reader }
-
-    it "omits the preview link" do
-      expect(document.at_css("[data-test-selector='op-members--role-preview-link']")).to be_nil
+    it "is forbidden and does not expose the role permissions preview" do
+      expect(response).to have_http_status(:forbidden)
+      expect(response.body).not_to include(preview_link_selector)
     end
   end
 end
