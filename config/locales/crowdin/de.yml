@@ -355,7 +355,7 @@ de:
         endpoint: Endpunkt
         session_id: Sitzung
       query:
-        child_work_packages: Kinder
+        child_work_packages: Unteraufgaben
         column_names: Spalten
         columns: Spalten
         display_representation: Anzeigemodus
@@ -491,7 +491,7 @@ de:
         force_light_theme_contrast_caption: Verwendet die kontrastreiche Version des Hell-Modus, wenn der automatische Farbmodus ausgewählt ist.
         header_alerts: Warnmeldungen
         header_look_and_feel: Erscheinungsbild und Bedienverhalten
-        header_search: Search
+        header_search: Suche
         impaired: Für die barrierefreie Nutzung optimierte Oberfläche
         increase_contrast: Kontrast erhöhen
         increase_contrast_caption: Aktiviere hohen Kontrast für den gewählten Farbmodus.
@@ -560,7 +560,7 @@ de:
         duration: Dauer
         end_deletion: Ende des Löschvorgangs
         end_insertion: Ende der Einfügung
-        external_links: External links
+        external_links: Externe Links
         identifier: Kennung
         ignore_non_working_days: Nicht-Arbeitstage ignorieren
         include_non_working_days:
@@ -993,7 +993,7 @@ de:
               ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
               ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
               ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
-              ai_text_assistant_unavailable: The text assistant is not available.
+              ai_text_assistant_unavailable: Der Text-Assistent ist nicht verfügbar.
               durations_are_not_positive_numbers: Die Dauer muss positiv sein
               hours_per_day_are_missing: Die Anzahl der Stunden pro Tag muss festgelegt werden.
               hours_per_day_is_out_of_bounds: Die Anzahl der Stunden pro Tag darf 24 nicht überschreiten.
@@ -1153,7 +1153,7 @@ de:
             target_versions:
               error_readonly: kann nicht festgelegt werden, da Sie in diesem Projekt keine Versionen zuweisen dürfen.
             type:
-              cannot_be_milestone_due_to_children: kann kein Meilenstein werden, da dieses Arbeitspaket Unterelemente besitzt.
+              cannot_be_milestone_due_to_children: kann kein Meilenstein werden, da dieses Arbeitspaket Unteraufgaben besitzt.
           categories_only_allow_single_value: Kategorien können nur einen einzigen Wert enthalten.
           category_and_categories_mutually_exclusive: "„Category“ und „Categories“ können nicht gleichzeitig auf unterschiedliche Werte gesetzt werden."
           is_not_a_valid_target_for_time_entries: 'Arbeitspaket #%{id} ist kein gültiges Ziel für die Zuordnung der Zeiterfassungseinträge.'
@@ -1631,7 +1631,7 @@ de:
         heading: Farbschema ändern?
         title: Farbschema ändern
     enterprise:
-      add_token: Enterprise edition Support Token hochladen
+      add_token: Enterprise-Edition Support Token hochladen
       book_now: Jetzt buchen
       buttons:
         contact: Kontaktieren Sie uns für eine Demo
@@ -1648,9 +1648,9 @@ de:
       enterprise_link: Klicken Sie hier für weitere Informationen.
       get_quote: Angebot anfordern
       order: Enterprise on-premises bestellen
-      paste: Enterprise edition Support Token hier einfügen
+      paste: Enterprise-Edition Support Token hier einfügen
       replace_token: Aktuellen Enterprise edition Support Token ersetzen
-      required_for_feature: Dieses Add-on ist nur mit einem aktiven Enterprise edition Support-Token verfügbar.
+      required_for_feature: Dieses Add-on ist nur mit einem aktiven Enterprise-Edition Support-Token verfügbar.
       start_trial: Kostenlose Testversion starten
       status:
         expired: Abgelaufen
@@ -1700,7 +1700,7 @@ de:
         projects: Projekte
         server_url: Server-URL
       configuration:
-        edit: Edit configuration
+        edit: Konfiguration bearbeiten
         new: Neue Konfiguration
         title: Jira-Konfiguration
       connection_check:
@@ -1738,7 +1738,7 @@ de:
           ssl_error: Die sichere Verbindung zu Jira ist fehlgeschlagen. Bitte überprüfen Sie, ob das Jira-Zertifikat gültig ist und von OpenProject als vertrauenswürdig eingestuft wird.
           ssrf_blocked: Der Jira-Host wird auf eine private IP-Adresse aufgelöst, die von OpenProject blockiert wird. Falls Jira in einem internen Netzwerk ausgeführt wird, fügen Sie dessen IP-Adresse der Umgebungsvariablen „OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST“ hinzu und starten Sie OpenProject neu.
           timeout: Jira hat nicht rechtzeitig geantwortet. Überprüfen Sie die URL und stellen Sie sicher, dass OpenProject den Jira-Server erreichen kann.
-          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
+          unauthorized: Jira hat die Anmeldedaten abgelehnt. Bitte überprüfen Sie, ob diese korrekt sind und nicht abgelaufen sind.
           unexpected_error: Jira hat auf eine Weise geantwortet, mit der OpenProject nicht gerechnet hatte. Bitte überprüfen Sie, ob die URL auf Jira verweist.
           unknown_version: OpenProject konnte die Jira-Version nicht ermitteln. Der Import funktioniert möglicherweise nicht wie erwartet. Fahren Sie auf eigene Gefahr fort.
           unreachable: Jira konnte nicht erreicht werden. Überprüfen Sie die URL und stellen Sie sicher, dass OpenProject den Jira-Server erreichen kann.
@@ -1748,7 +1748,7 @@ de:
         not_checked: Noch nicht überprüft.
         server:
           auth_method_supported: Authentifizierungsmethode
-          credentials_accepted: Credentials accepted
+          credentials_accepted: Zugangsdaten akzeptiert
           header: Jira-Server
           reachable: Server erreichbar
           responds_as_jira: Antwortet als Jira
@@ -1868,7 +1868,7 @@ de:
           JiraRevertImportJob:
             title: Import wird rückgängig gemacht
         project_identifier_taken: 'Sie versuchen ein Projekt mit einem bereits verwendeten Identifikator zu importieren: %{taken_identifier}. Bitte aktualisieren Sie die Projektkennung in Jira und klicken Sie dann auf Wiederholen.'
-        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
+        project_variants_not_allowed: Der Typ „%{type}“ lässt keine projektspezifischen Varianten zu. Aktivieren Sie diese in den Einstellungen des Typs und versuchen Sie den Import anschließend erneut.
         remove_error: Ein Jira-Import kann nicht entfernt werden während er läuft
         side_panel:
           open_history: Importverlauf öffnen
@@ -1895,7 +1895,7 @@ de:
           reverting: Rückgängig machen
         step_not_available: Diese Aktion ist für den aktuellen Status des Importvorgangs nicht verfügbar.
         title: Importlauf
-        type_variant_description: Imported from Jira project %{project_name}
+        type_variant_description: Importiert aus Jira-Projekt %{project_name}
         wizard:
           application_trace: Anwendungsablauf
           button_abort: Abbrechen
@@ -2115,7 +2115,7 @@ de:
           other: Dadurch wird das Label <strong>%{name}</strong> von den %{count} Arbeitspakete, welche es derzeit verwenden entfernt. Sind Sie sicher, dass Sie es löschen möchten?
       dialog_component:
         create_title: Bezeichnung erstellen
-        rename_label_title: Rename label
+        rename_label_title: Label umbenennen
       index:
         description: Alle Benutzer, die Arbeitspakete bearbeiten können, können Arbeitspakete entweder mit bestehenden Labels markieren oder neue erstellen. Dies umfasst alle Labels, die von Benutzern in allen Projekten erstellt wurden.
       row_component:
@@ -2491,7 +2491,7 @@ de:
       errors:
         connection_failed: Der KI-Dienst konnte nicht erreicht werden.
         context_too_long: Der Text ist zu lang für das KI-Modell. Bitte kürzen Sie ihn und versuchen Sie es erneut.
-        interrupted: Generating the text was interrupted before it finished.
+        interrupted: Die Erstellung des Textes wurde unterbrochen, bevor sie abgeschlossen war.
         not_available: Der Text-Assistent ist nicht verfügbar.
         rate_limited: Der KI-Dienst ist gerade ausgelastet. Bitte versuchen Sie es in Kürze erneut.
         timeout: Der KI-Dienst hat nicht rechtzeitig geantwortet.
@@ -2515,6 +2515,7 @@ de:
         title: KI-Ergebnis
         try_again: Noch einmal versuchen
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Inhalt
     is_active: derzeit angezeigt
     is_inactive: derzeit nicht angezeigt
@@ -3428,7 +3429,7 @@ de:
       board_view: Erweiterte agile Boards
       calculated_values: Berechnete Werte
       capture_external_links: Externe Links abfangen
-      custom_actions: Automations
+      custom_actions: Automatisierungen
       custom_field_hierarchies: Hierarchien
       customize_life_cycle: Projektlebenszyklus anpassen
       define_custom_style: Selbstdefiniertes Logo und Farbthema
@@ -3503,8 +3504,8 @@ de:
       capture_external_links:
         description: Verhindern Sie Social-Engineering-Angriffe, indem Sie externe Links erfassen und davor warnen, bevor Benutzer sie besuchen.
       custom_actions:
-        description: Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project.
-        title: Automations
+        description: Automatisierungen sind Verknüpfungen zu einer Reihe von vordefinierten Aktionen, die Sie für bestimmte Arbeitspakete je nach Status, Rolle, Typ oder Projekt mit nur einem Klick auf einen Button auslösen.
+        title: Automatisierungen
       custom_field_hierarchies:
         description: Benutzerdefinierte Felder vom Typ Hierarchie erlauben es, hierarchische Strukturen in Arbeitspaketen und Projekten zu organisieren, indem sie mehrstufige Auswahllisten nutzen.
       customize_life_cycle:
@@ -3615,7 +3616,7 @@ de:
   error_custom_option_not_found: Option ist nicht vorhanden.
   error_enterprise_activation_user_limit: Ihr Konto konnte nicht aktiviert werden (Nutzerlimit erreicht). Bitte kontaktieren Sie Ihren Administrator um Zugriff zu erhalten.
   error_enterprise_plan_needed: Sie benötigen den Enterprise-Plan %{plan}, um diese Aktion durchzuführen.
-  error_enterprise_token_invalid_domain: Die Enterprise edition ist nicht aktiv. Die aktuelle Domain (%{actual}) entspricht nicht dem erwarteten Hostnamen (%{expected}).
+  error_enterprise_token_invalid_domain: Die Enterprise-Edition ist nicht aktiv. Die aktuelle Domain (%{actual}) entspricht nicht dem erwarteten Hostnamen (%{expected}).
   error_external_authentication_failed_message: 'Die externe Authentifizierung ist fehlgeschlagen: %{message}'
   error_failed_to_delete_entry: Fehler beim Löschen dieses Eintrags.
   error_in_dependent: 'Fehler beim Versuch, abhängiges Objekt zu ändern: %{dependent_class} #%{related_id} - %{related_subject}: %{error}'
@@ -4135,7 +4136,7 @@ de:
       meeting_series_backlog_html: Backlog der Terminserie %{link}
       meeting_series_template_html: Vorlage der Terminserie %{link}
       meeting_template_html: Besprechungsvorlage %{link}
-      progress_mode_changed_to_status_based: Fortschrittberechnung wurde auf Status-basiert gesetzt
+      progress_mode_changed_to_status_based: Fortschrittberechnung wurde auf Status-bezogen gesetzt
       status_excluded_from_totals_set_to_false_message: jetzt in den Gesamtwerten der Hierarchie enthalten
       status_excluded_from_totals_set_to_true_message: jetzt von den Hierarchie-Gesamtwerten ausgeschlossen
       status_percent_complete_changed: "% abgeschlossen von %{old_value}% auf %{new_value} % geändert"
@@ -4421,7 +4422,7 @@ de:
   label_end_to_start: Ende - Anfang
   label_enterprise: Enterprise
   label_enterprise_active_users: "%{current}/%{limit} gebuchte aktive Nutzer"
-  label_enterprise_edition: Enterprise edition
+  label_enterprise_edition: Enterprise Edition
   label_enterprise_support: Enterprise Support
   label_enumeration_new: Neuer Aufzählungswert
   label_enumeration_value: Aufzählungswert
@@ -6603,7 +6604,7 @@ de:
       not_available: Genutzter Festplattenspeicher ist nicht für dieses Projektarchiv verfügbar.
       oauth_application_details_html: 'Der Client Geheimcode wird nach dem Schließen dieses Fensters nicht mehr zugänglich sein. Bitte kopieren Sie diese Werte in die Nextcloud OpenProject Integrationseinstellungen:'
       oauth_application_details_link_text: Zu den Einstellungen gehen
-      setup_documentation_details: 'Wenn Sie Hilfe bei der Konfiguration eines neuen Datei-Speichers benötigen, konsultieren Sie bitte die Dokumentation: '
+      setup_documentation_details: 'Wenn Sie Hilfe bei der Konfiguration eines neuen Dateispeichers benötigen, konsultieren Sie bitte die Dokumentation: '
       setup_documentation_details_link_text: Dateispeicher einrichten
       show_warning_details: Um diesen Dateispeicher nutzen zu können, müssen Sie das Modul und den spezifischen Speicher in den Projekteinstellungen jedes gewünschten Projekts aktivieren.
       update_timeout: |-
@@ -6986,9 +6987,6 @@ de:
 
         '
       registration: Registrierung
-      remapping_existing_users_hint: 'Wenn diese Option aktiviert ist, kann jeder konfigurierte Identitätsanbieter bestehende Benutzer anhand ihrer E-Mail-Adresse oder Login erzeugen, auch wenn sich der Benutzer noch nie über diesen Anbieter angemeldet hat. Dies kann bei der Migration der OpenProject-Instanz zu einem neuen SSO-Anbieter nützlich sein, wird aber nicht empfohlen, wenn Sie einen Anbieter verwenden, dem nicht alle Benutzer Ihrer Instanz vertrauen.
-
-        '
       sso: Single Sign-On (SSO)
     brute_force_prevention: Automatisches Sperren von Benutzern
     date_format:
@@ -7134,7 +7132,7 @@ de:
       label_open_move_to_section_dialog: Move to section…
       move_to_section_dialog_component:
         description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
-        title: Move to section
+        title: Zu Abschnitt verschieben
       show_component:
         label_add_attribute: Benutzerattribut hinzufügen
         label_edit_section: Titel bearbeiten
@@ -7557,7 +7555,7 @@ de:
       placeholder_description: Dieser Schritt wird in Kürze verfügbar sein.
       progress_label: Schritt %{number} von %{total}
       start:
-        more_information: For more information, watch the [tutorial](video) or read the [documentation](docs).
+        more_information: Weitere Informationen finden Sie im [Tutorial](video) oder in der [Dokumentation](docs).
         next_heading: Was kommt als Nächstes?
         submit: Beginn
         type:
@@ -8142,7 +8140,7 @@ de:
   warning_user_limit_reached_admin_html: 'Das Hinzufügen zusätzlicher Benutzer überschreitet das aktuelle Benutzerlimit. Bitte [aktualisieren Sie Ihr Abonnement](upgrade_url) um sicherzustellen, dass externe Benutzer auf diese Instanz zugreifen können.
 
     '
-  warning_user_limit_reached_instructions: 'Du hast dein Nutzerlimit erreicht (%{current}/%{max} active users). Bitte kontaktiere sales@openproject.com um deinen Enterprise edition Plan upzugraden und weitere Nutzer hinzuzufügen.
+  warning_user_limit_reached_instructions: 'Du hast dein Nutzerlimit erreicht (%{current}/%{max} active users). Bitte kontaktiere sales@openproject.com um deinen Enterprise Edition Plan upzugraden und weitere Nutzer hinzuzufügen.
 
     '
   wiki:
@@ -8219,7 +8217,7 @@ de:
       blocked_by_description: Dieses Arbeitspaket kann erst geschlossen werden, nachdem das verknüpfte Arbeitspaket geschlossen wurde
       blocked_description: Dieses Arbeitspaket kann erst geschlossen werden, nachdem das verknüpfte Arbeitspaket geschlossen wurde
       blocks_description: Das verknüpfte Arbeitspaket kann erst geschlossen werden, wenn dieses Arbeitspaket geschlossen ist
-      child: Kind
+      child: Unteraufgabe
       child_description: Macht das zugehörige Arbeitspaket zu einer Unteraufgabe des aktuellen (übergeordneten) Arbeitspakets
       duplicated_by_description: Das zugehörige Arbeitspaket ist eine Kopie dieses Arbeitspakets
       duplicated_description: Das zugehörige Arbeitspaket ist eine Kopie dieses Arbeitspakets
@@ -8277,7 +8275,7 @@ de:
       required_description: Markiert dieses Arbeitspaket als Voraussetzung für das verknüpfte Arbeitspaket
       requires_description: Markiert das verknüpfte Arbeitspaket als Voraussetzung für dieses Arbeitspaket
   work_package_watchers_tab:
-    button_add_watcher: Add watcher
+    button_add_watcher: Beobachter hinzufügen
     currently_watching: Currently watching
     empty_state:
       description: No one is currently watching this work package.
@@ -8343,7 +8341,7 @@ de:
           manual_with_children: Hat Unteraufgaben aber ihre Startdaten werden ignoriert.
         title:
           automatic_mobile: Automatisch geplant.
-          automatic_with_children: Die Termine sind durch untergeordnete Arbeitspakete bestimmt.
+          automatic_with_children: Unteraufgaben bestimmen Termine.
           automatic_with_predecessor: Der Anfangstermin wird von einem Vorgänger festgelegt.
           manual_mobile: Manuell geplant.
           manually_scheduled: Manuell geplant – Daten unabhängig von Beziehungen.

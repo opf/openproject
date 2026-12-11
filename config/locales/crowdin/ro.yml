@@ -2641,6 +2641,7 @@ ro:
         title: AI result
         try_again: Try again
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Content
     is_active: afișat acum
     is_inactive: neafișat acum
@@ -4573,7 +4574,7 @@ ro:
   label_duplicate: duplicat
   label_duplicated_by: dublat de
   label_duplicates: dublează
-  label_edit: Editare
+  label_edit: Editează
   label_edit_x: 'Editare: %{x}'
   label_empty_element: "(gol)"
   label_enable_multi_select: Comutare selecție multiplă
@@ -4640,7 +4641,7 @@ ro:
   label_greater_or_equal: ">="
   label_group: Grup
   label_group_attributes_plural: Group attributes
-  label_group_by: Grupare după
+  label_group_by: Grupează după
   label_group_named: Grup %{name}
   label_group_new: Grupare nouă
   label_group_plural: Grupuri
@@ -7178,9 +7179,6 @@ ro:
 
         '
       registration: Registration
-      remapping_existing_users_hint: 'If enabled, allows any configured identity provider to login existing users based on their username, even if the user never signed in through that provider before. This can be useful when migrating the OpenProject instance to a new SSO provider, but is not recommended when using a provider that is not trusted by all users of your instance.
-
-        '
       sso: Single Sign-On (SSO)
     brute_force_prevention: Blocare automată a utilizatorilor
     date_format:

@@ -2515,6 +2515,7 @@ da:
         title: AI-resultat
         try_again: Prøv igen
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Indhold
     is_active: vises i øjeblikket
     is_inactive: vises ikke i øjeblikket
@@ -4411,7 +4412,7 @@ da:
   label_duplicate: dublet
   label_duplicated_by: dubleret af
   label_duplicates: dublerer
-  label_edit: Redigér
+  label_edit: Rediger
   label_edit_x: 'Rediger: %{x}'
   label_empty_element: "(tom)"
   label_enable_multi_select: Slå flervalg til/fra
@@ -6978,9 +6979,6 @@ da:
 
         '
       registration: Registrering
-      remapping_existing_users_hint: 'Hvis indstillingen er slået til, kan enhver konfigureret identitetsudbyder logge eksisterende brugere ind ud fra deres brugernavn, også selvom brugeren aldrig har logget ind via den udbyder før. Det kan være nyttigt, når OpenProject-installationen flyttes til en ny SSO-udbyder, men det anbefales ikke, hvis udbyderen ikke er betroet af alle brugere af installationen.
-
-        '
       sso: Single sign-on (SSO)
     brute_force_prevention: Automatiseret brugerblokering
     date_format:

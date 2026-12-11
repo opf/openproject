@@ -213,7 +213,7 @@ zh-TW:
         label: 標籤
         query: 查詢
       grids/grid:
-        column_count: 欄數：
+        column_count: 欄數
         page: 頁面
         row_count: 列數
         widgets: 小工具
@@ -814,7 +814,7 @@ zh-TW:
         grids/grid:
           end_before_start: 結束值必須大於開始值。
           outside: 不在網格內。
-          overlaps: 重疊
+          overlaps: 重疊。
         group:
           attributes:
             parent_id:
@@ -2387,6 +2387,7 @@ zh-TW:
         title: AI 結果
         try_again: 再試一次
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: 內容
     is_active: 當前已顯示
     is_inactive: 尚未顯示
@@ -4289,7 +4290,7 @@ zh-TW:
   label_filter_add: 新增條件
   label_filter_any_name_attribute: 名稱屬性
   label_filter_by_column: 依 %{column} 篩選
-  label_filter_plural: 篩選器
+  label_filter_plural: 篩選條件
   label_filters_toggle: 顯示/隱藏篩選條件
   label_float: 浮點數
   label_folder: 資料夾
@@ -4311,10 +4312,10 @@ zh-TW:
   label_global_roles: 全域角色
   label_go_back: 回到上一層選單
   label_go_forward: 開啟 %{module} 子選單
-  label_greater_or_equal: ">="
+  label_greater_or_equal: 之前
   label_group: 群組
   label_group_attributes_plural: 群組屬性
-  label_group_by: 分組依據
+  label_group_by: 分類
   label_group_named: 群組名稱 %{name}
   label_group_new: 新增群組
   label_group_plural: 群組
@@ -4381,7 +4382,7 @@ zh-TW:
   label_ldap_auth_source_plural: LDAP 連線
   label_ldap_authentication: LDAP 認證
   label_learn_more: 了解更多
-  label_less_or_equal: "<="
+  label_less_or_equal: 之後
   label_less_than_ago: 幾天內
   label_life_cycle_step_plural: 專案生命週期
   label_link_url: 連結(URL)
@@ -4672,7 +4673,7 @@ zh-TW:
   label_storage_used_space: 已用磁碟空間
   label_string: 文字
   label_subitems: 子項目
-  label_subject_or_id: 主旨或 id
+  label_subject_or_id: 名稱或 id
   label_subproject: 子專案
   label_subproject_add: 新增子專案
   label_subproject_plural: 子專案
@@ -6784,9 +6785,6 @@ zh-TW:
 
         '
       registration: 註冊
-      remapping_existing_users_hint: '如果啟用，允許任何已設定的身分提供者根據使用者名稱登入現有使用者，即使使用者之前從未透過該提供者登入。這在將 OpenProject 實例遷移至新的 SSO 提供者時可能很有用，但在使用並非所有實例使用者都信任的提供者時，則不建議使用。
-
-        '
       sso: 單一帳號登入(SSO)
     brute_force_prevention: 自動禁止使用者
     date_format:

@@ -2513,6 +2513,7 @@ fa:
         title: نتیجه هوش مصنوعی
         try_again: تلاش دوباره
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: محتوا
     is_active: در حال حاضر نمایش داده می‌شود
     is_inactive: در حال حاضر نمایش داده نمی‌شود
@@ -2618,7 +2619,7 @@ fa:
     body: بدنه
     category: دسته‌بندی
     color: رنگ
-    comment: نظر
+    comment: دیدگاه
     comments: دیدگاه
     content: محتوا
     created_at: ایجادشده در
@@ -6981,9 +6982,6 @@ fa:
 
         '
       registration: ثبت‌نام
-      remapping_existing_users_hint: 'در صورت فعال‌بودن، به هر ارائه‌دهنده هویت پیکربندی‌شده اجازه می‌دهد براساس نام کاربری، کاربران موجود را وارد کند حتی اگر کاربر قبلاً از طریق آن ارائه‌دهنده وارد نشده باشد. این گزینه هنگام مهاجرت نمونه OpenProject به ارائه‌دهنده SSO جدید مفید است، اما هنگام استفاده از ارائه‌دهنده‌ای که همه کاربران نمونه به آن اعتماد ندارند توصیه نمی‌شود.
-
-        '
       sso: ورود یکپارچه (SSO)
     brute_force_prevention: مسدودسازی خودکار کاربر
     date_format:
