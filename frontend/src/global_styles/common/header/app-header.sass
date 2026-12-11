@@ -71,6 +71,15 @@
     .op-app-menu--item
       padding: 0 var(--controlStack-large-gap-spacious)
 
+    .op-ian-bell
+      position: static
+
+      &::after
+        content: ""
+        position: absolute
+        inset: 0
+        z-index: 1
+
   &--avatar
     border: 1px solid var(--header-item-font-color)
 
