@@ -2513,6 +2513,7 @@ hy:
         title: AI result
         try_again: Try again
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Content
     is_active: ներկայումս ցուցադրվում է
     is_inactive: ներկայումս չի ցուցադրվում
@@ -6979,9 +6980,6 @@ hy:
 
         '
       registration: Գրանցում
-      remapping_existing_users_hint: 'Երբ միացված է, ցանկացած կազմաձևված ինքնության մատակարարին թույլ է տալիս մուտք գործել տալ առկա օգտատերերին՝ ըստ իրենց օգտանվան, նույնիսկ եթե օգտատերը երբեք չի մուտք գործել այդ մատակարարի միջոցով։ Սա կարող է օգտակար լինել OpenProject համակարգը նոր SSO մատակարարին տեղափոխելիս, սակայն խորհուրդ չի տրվում այնպիսի մատակարար օգտագործելիս, որին չեն վստահում Ձեր համակարգի բոլոր օգտատերերը։
-
-        '
       sso: Single Sign-On (SSO)
     brute_force_prevention: Օգտատերերի ինքնաշխատ արգելափակում
     date_format:

@@ -2389,6 +2389,7 @@ vi:
         title: AI result
         try_again: Try again
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Content
     is_active: Đang hiển thị
     is_inactive: hiện tại không hiển thị
@@ -6800,9 +6801,6 @@ vi:
 
         '
       registration: đăng ký
-      remapping_existing_users_hint: 'Nếu được bật, sẽ cho phép mọi nhà cung cấp danh tính được định cấu hình đăng nhập người dùng hiện tại dựa trên tên người dùng của họ, ngay cả khi người dùng chưa từng đăng nhập thông qua nhà cung cấp đó trước đây. Điều này có thể hữu ích khi di chuyển phiên bản OpenProject sang nhà cung cấp SSO mới, nhưng không được khuyến nghị khi sử dụng nhà cung cấp không được tất cả người dùng phiên bản của bạn tin cậy.
-
-        '
       sso: Đăng nhập một lần (SSO)
     brute_force_prevention: Tự động chặn người dùng
     date_format:

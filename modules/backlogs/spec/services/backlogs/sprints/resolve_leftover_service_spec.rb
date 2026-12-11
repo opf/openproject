@@ -221,7 +221,7 @@ RSpec.describe Backlogs::Sprints::ResolveLeftoverService do
       allow(Backlogs::WorkPackages::BatchMoveLocks).to receive(:new).and_wrap_original do |new_locks, **arguments|
         new_locks.call(**arguments).tap do |locks|
           allow(locks).to receive(:acquire_before_placement).and_wrap_original do |acquire, **lock_arguments|
-            leftover_sprint.update_columns(status: "completed", completed_at: Time.current)
+            leftover_sprint.update_columns(completed_at: Time.current)
             acquire.call(**lock_arguments)
           end
         end

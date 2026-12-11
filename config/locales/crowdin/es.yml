@@ -2515,6 +2515,7 @@ es:
         title: Resultado de la IA
         try_again: Intentar otra vez
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Contenido
     is_active: mostrado actualmente
     is_inactive: no mostrado actualmente
@@ -6970,9 +6971,6 @@ es:
 
         '
       registration: Registro
-      remapping_existing_users_hint: 'Si está habilitado, permite a cualquier proveedor de identidad configurado iniciar sesión a los usuarios existentes basándose en su nombre de usuario, incluso si el usuario nunca ha iniciado sesión a través de ese proveedor anteriormente. Esto puede ser útil al migrar la instancia de OpenProject a un nuevo proveedor de SSO, pero no se recomienda cuando se usa un proveedor que no es confiable para todos los usuarios de su instancia.
-
-        '
       sso: Inicio de sesión único (SSO)
     brute_force_prevention: Bloqueo automático de usuarios
     date_format:

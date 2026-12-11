@@ -62,7 +62,7 @@ RSpec.describe "edit_project permission", type: :controller do
   end
 
   describe Projects::IdentifierController do
-    check_permission_required_for("projects/identifier#show", :edit_project)
+    check_permission_required_for("projects/identifier#identifier_update_dialog", :edit_project)
     check_permission_required_for("projects/identifier#update", :edit_project)
   end
 

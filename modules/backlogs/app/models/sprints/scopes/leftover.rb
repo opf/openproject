@@ -42,7 +42,7 @@ module Sprints::Scopes::Leftover
 
       where(id: from_work_packages.select(:sprint_id))
         .where.not(project_id: project.sprint_source.select(:id))
-        .where.not(status: :completed)
+        .not_completed
     end
   end
 end

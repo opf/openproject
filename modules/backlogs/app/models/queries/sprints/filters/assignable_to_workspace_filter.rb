@@ -53,6 +53,6 @@ class Queries::Sprints::Filters::AssignableToWorkspaceFilter < Queries::Sprints:
 
     query_scope
       .where(project_id: sprint_sources.select(:id))
-      .where.not(status: :completed)
+      .not_completed
   end
 end

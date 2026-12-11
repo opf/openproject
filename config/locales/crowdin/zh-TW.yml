@@ -2387,6 +2387,7 @@ zh-TW:
         title: AI 結果
         try_again: 再試一次
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: 內容
     is_active: 當前已顯示
     is_inactive: 尚未顯示
@@ -6784,9 +6785,6 @@ zh-TW:
 
         '
       registration: 註冊
-      remapping_existing_users_hint: '如果啟用，允許任何已設定的身分提供者根據使用者名稱登入現有使用者，即使使用者之前從未透過該提供者登入。這在將 OpenProject 實例遷移至新的 SSO 提供者時可能很有用，但在使用並非所有實例使用者都信任的提供者時，則不建議使用。
-
-        '
       sso: 單一帳號登入(SSO)
     brute_force_prevention: 自動禁止使用者
     date_format:

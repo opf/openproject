@@ -14,7 +14,7 @@ updates:
       default-days: 7
       semver-major-days: 30
       semver-minor-days: 14
-      semver-patch-days: 5
+      semver-patch-days: 5 # zizmor: ignore[dependabot-cooldown] Patch releases often contain bug fixes. We accept them after 5 days.
     groups:
       angular:
         patterns:
@@ -109,7 +109,7 @@ updates:
       default-days: 7
       semver-major-days: 30
       semver-minor-days: 14
-      semver-patch-days: 5
+      semver-patch-days: 5 # zizmor: ignore[dependabot-cooldown] Patch releases often contain bug fixes. We accept them after 5 days.
     groups:
       aws-gems:
         patterns:

@@ -2396,6 +2396,7 @@ zh-CN:
         title: AI 结果
         try_again: 重试
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: 目录
     is_active: 当前已显示
     is_inactive: 当前未显示
@@ -6785,9 +6786,6 @@ zh-CN:
 
         '
       registration: 注册
-      remapping_existing_users_hint: '如果启用，则允许任何已配置的身份提供商基于用户名登录现有用户，即使用户此前从未通过该提供商登录过。在将 OpenProject 实例迁移到新的 SSO 提供商时，此功能会有一定的帮助，但如果使用的提供商并未受到您的实例所有用户的信任，则不建议启用。
-
-        '
       sso: 单点登录（SSO）
     brute_force_prevention: 自动帐号锁定
     date_format:

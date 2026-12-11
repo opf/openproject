@@ -255,9 +255,8 @@ module Saml
     end
 
     def update_params
-      params
-        .require(:saml_provider)
-        .permit(:display_name, :limit_self_registration, *Saml::Provider.stored_attributes[:options])
+      params.expect(saml_provider: [:display_name, :limit_self_registration, :allow_remapping_of_existing_users,
+                                    *Saml::Provider.stored_attributes[:options]])
     end
 
     def find_provider

@@ -3,6 +3,7 @@ ru:
   activerecord:
     attributes:
       saml/provider:
+        allow_remapping_of_existing_users: Allow remapping of existing users
         allowed_clock_drift: Допустимый дрейф часов
         assertion_consumer_service_url: URL-адрес ACS (Служба Поддержки Потребителей)
         authn_requests_signed: Подпись запросов аутентификации SAML
@@ -49,6 +50,9 @@ ru:
         '
       title: Параметры конфигурации протокола SAML
     instructions:
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+
+        '
       allowed_clock_drift: 'Допуск в секундах, применяемый при проверке временных меток в ответе поставщика идентификации. Допускается указание долей секунды. Используйте этот параметр только в том случае, если известно, что часы OpenProject и поставщика идентификации не синхронизированы, и устанавливайте как можно меньшее значение (по умолчанию: 0).
 
         '
