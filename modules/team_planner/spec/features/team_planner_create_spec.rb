@@ -51,6 +51,10 @@ RSpec.describe "Team planner create new work package",
                                            start_of_week.iso8601,
                                            start_of_week.iso8601
 
+      within_main do
+        expect(page).to have_selector(:region, I18n.t("work_packages.split_view.new_work_package"), count: 1)
+      end
+
       subject = split_create.edit_field(:subject)
       subject.set_value "Newly planned task"
 
