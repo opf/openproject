@@ -118,6 +118,7 @@ it:
       updated_at: Aggiornamento del %{date_time}.
       updated_by: Ultimo aggiornamento a cura di %{name}.
     merge_request_component:
+      job_list_title: Jobs of the pipeline
       pipeline_statuses:
         canceled: Annullata
         canceling: Annullamento in corso
@@ -132,6 +133,7 @@ it:
         success: Completata con successo
         waiting_for_callback: In attesa di callback
         waiting_for_resource: In attesa di una risorsa
+      show_pipeline_details: Show pipeline details
       states:
         closed: Chiusa
         locked: Bloccata

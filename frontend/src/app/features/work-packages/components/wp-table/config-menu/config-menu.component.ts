@@ -27,6 +27,7 @@
 
 import { I18nService } from 'core-app/core/i18n/i18n.service';
 import { ChangeDetectionStrategy, Component, Injector, inject } from '@angular/core';
+import { GearIconComponent } from '@openproject/octicons-angular';
 import { OpModalService } from 'core-app/shared/components/modal/modal.service';
 import { OPContextMenuService } from 'core-app/shared/components/op-context-menu/op-context-menu.service';
 import { WpTableConfigurationModalComponent } from 'core-app/features/work-packages/components/wp-table/configuration-modal/wp-table-configuration.modal';
@@ -46,6 +47,7 @@ export class WorkPackagesTableConfigMenuComponent {
   readonly injector = inject(Injector);
   readonly opModalService = inject(OpModalService);
   readonly opContextMenu = inject(OPContextMenuService);
+  protected readonly gearIcon = GearIconComponent;
 
   public text = {
     configureTable: this.I18n.t('js.toolbar.settings.configure_view'),

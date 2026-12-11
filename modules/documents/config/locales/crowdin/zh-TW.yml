@@ -83,10 +83,10 @@ zh-TW:
     button_add_type: 類型
     collaboration_token:
       errors:
-        collaboration_disabled: Real-time collaboration is not enabled.
-        collaboration_token_not_allowed: Requests authenticated with a collaboration token cannot request collaboration tokens.
-        invalid_previous_token: The previous collaboration token is invalid, already revoked, or does not belong to this document and user.
-        not_collaborative: The document does not support real-time collaboration.
+        collaboration_disabled: 未啟用即時協作。
+        collaboration_token_not_allowed: 以協作權杖驗證的請求無法再要求協作權杖。
+        invalid_previous_token: 先前的協作權杖無效、已撤銷，或不屬於此文件與使用者。
+        not_collaborative: 此文件不支援即時協作。
     delete_dialog:
       confirmation_message_html: 這將永久刪除本文件和所有檔案附件。您確定要這麼做？
       heading: 刪除此文件？
@@ -141,6 +141,9 @@ zh-TW:
         description_server_unavailable: |-
           由於即時文字協作伺服器無法連線，因此無法開啟文件。
           如果問題仍然存在，請聯絡管理員。
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: 文件標籤
     subheader:
       filter:
@@ -162,6 +165,6 @@ zh-TW:
   permission_manage_documents: 管理文件
   permission_view_documents: 檢視文件
   plugin_openproject_documents:
-    description: 一個允許在 OpenProject 專案中建立文件的外掛。
+    description: 可在 OpenProject 專案中建立文件的外掛程式。
     name: OpenProject 文件
   project_module_documents: 文件

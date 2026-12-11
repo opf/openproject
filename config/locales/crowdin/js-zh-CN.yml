@@ -117,7 +117,6 @@ zh-CN:
       toggle_title: 基线
     breadcrumb: 面包屑导航
     button_add: 添加
-    button_add_watcher: 添加关注者
     button_advanced_filter: 高级筛选
     button_back: 返回
     button_back_to_list_view: 返回列表视图
@@ -349,6 +348,7 @@ zh-CN:
     general_text_no: 否
     general_text_yes: 是
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: 在所有项目中
       close_search: 关闭搜索
       current_project: 在当前项目中
@@ -356,8 +356,6 @@ zh-CN:
       direct_hit_available: 找到与 ID 完全匹配的工作包。按 Enter 可打开。
       items_available: "%{count} 个可用条目"
       recently_viewed: 最近浏览
-      search_by_meaning: 按含义搜索
-      search_mode: 搜索模式
       search_placeholder_expanded: 按主题、项目、类型、状态或 ID 搜索工作包
       title:
         all_projects: 所有项目
@@ -942,11 +940,6 @@ zh-CN:
       list: 表
       timeline: 甘特图
     watchers:
-      label_add: 添加关注者
-      label_discard: 放弃选择
-      label_error_loading: 加载关注者时出错
-      label_loading: 正在加载关注者...
-      label_search_watchers: 搜索关注者
       typeahead_placeholder: 查找可能的关注者
     wiki_formatting:
       code: 内联代码

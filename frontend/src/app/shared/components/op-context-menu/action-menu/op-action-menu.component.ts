@@ -51,7 +51,8 @@ import type AnchoredPositionElement from '@openproject/primer-view-components/ap
 import type { ActionMenuElement } from '@openproject/primer-view-components/app/components/primer/alpha/action_menu/action_menu_element';
 import { OpContextMenuCloseReason, OpContextMenuItem } from 'core-app/shared/components/op-context-menu/op-context-menu.types';
 import { IconModule } from 'core-app/shared/components/icon/icon.module';
-import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
+import { OcticonOutletDirective } from 'core-app/shared/components/primer/octicon-outlet.directive';
+import { CheckIconComponent, ChevronRightIconComponent } from '@openproject/octicons-angular';
 import { generateId } from 'core-app/shared/helpers/dom-helpers';
 import type { ActionMenuAlign } from 'core-common/contextual-action-menu';
 import { OpActionMenuTriggerDirective } from './op-action-menu-trigger.directive';
@@ -109,13 +110,19 @@ export function visibleMenuItems(items:OpContextMenuItem[]):KeyedMenuItem[] {
       inline-size: var(--base-size-16)
       justify-content: center
 
+    // Primer measures the overlay where it last placed it. Without this, the
+    // overlay shrinks to the space between that spot and the viewport edge, and Primer
+    // places it for that width (DREAM-1112).
+    anchored-position
+      width: max-content
+
     // Primer follows scrolling only while the show button is in view.
     .op-action-menu--stand-in
       position: fixed
       inset-block-start: 0
       inset-inline-start: 0
   `],
-  imports: [NgTemplateOutlet, IconModule, DynamicIconDirective],
+  imports: [NgTemplateOutlet, IconModule, OcticonOutletDirective, CheckIconComponent, ChevronRightIconComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

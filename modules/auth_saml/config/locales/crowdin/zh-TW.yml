@@ -3,7 +3,8 @@ zh-TW:
   activerecord:
     attributes:
       saml/provider:
-        allowed_clock_drift: Allowed clock drift
+        allow_remapping_of_existing_users: Allow remapping of existing users
+        allowed_clock_drift: 允許的時鐘偏差
         assertion_consumer_service_url: ACS(認證消費者服務) URL
         authn_requests_signed: 簽署 SAML AuthnRequests
         certificate: OpenProject 用於 SAML 請求的憑證
@@ -13,8 +14,8 @@ zh-TW:
         icon: 自訂圖示
         identifier: 識別碼
         idp_cert: 身分提供商的公開證書
-        idp_cert_fingerprint: Identity provider certificate fingerprint
-        idp_entity_id: Identity provider entity ID
+        idp_cert_fingerprint: 身分提供者憑證指紋
+        idp_entity_id: 身分提供者實體 ID
         idp_slo_service_url: 身分提供商登出端點
         idp_sso_service_url: 身分提供商登入端點
         limit_self_registration: 限制自行註冊
@@ -36,9 +37,9 @@ zh-TW:
           unmatched_private_key: 不屬於指定的憑證
     models:
       saml/provider:
-        other: SAML providers
+        other: SAML 提供者
   saml:
-    delete_heading: Delete this SAML provider?
+    delete_heading: 要刪除此 SAML 提供者嗎？
     delete_title: 刪除 SAML 提供者
     info:
       description: '使用這些參數設定您與 OpenProject 的身分提供者連線。
@@ -46,7 +47,10 @@ zh-TW:
         '
       title: SAML 通訊協定組態參數
     instructions:
-      allowed_clock_drift: 'Tolerance in seconds applied when validating the timestamps of the identity provider response. Fractions of a second are accepted. Use this only if the clocks of OpenProject and the identity provider are known to be out of sync, and keep the value as low as possible (Default: 0).
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
+
+        '
+      allowed_clock_drift: '驗證身分提供者回應的時間戳記時所套用的容許誤差（秒），可接受小數。僅在已知 OpenProject 與身分提供者的時鐘不同步時使用，並盡量將值設低（預設值：0）。
 
         '
       authn_requests_signed: '如果啟用，OpenProject 將簽署 SAML AuthnRequest。您必須使用以下欄位提供簽名憑證和私鑰。
@@ -68,10 +72,10 @@ zh-TW:
       idp_cert: '輸入身分提供者的 X509 PEM 格式公開憑證。您可以輸入多個憑證，並以換行分隔。
 
         '
-      idp_entity_id: 'Optional: Useful when the metadata URL points to a federation aggregate with a lot of entries. Enter the entity ID of your institution''s identity provider. Leave blank for single-entity metadata URLs.
+      idp_entity_id: '選填：當後設資料 URL 指向包含大量項目的聯盟彙整檔時很有用。請輸入您機構的身分提供者實體 ID。若後設資料 URL 僅含單一實體，請留空。
 
         '
-      idp_slo_service_url: '身份提供者登出端點的 URL。
+      idp_slo_service_url: '身分提供者登出端點的 URL。
 
         '
       idp_sso_service_url: '身分提供商登入端點的 URL。
@@ -83,16 +87,16 @@ zh-TW:
       mapping: '在 OpenProject 中設定 SAML 回應與使用者屬性之間的對應。您可以設定要尋找的多個屬性名稱。OpenProject 會從 SAML 回應中選擇第一個可用的屬性。
 
         '
-      mapping_firstname: '回應中用於指定名稱的 SAML 屬性。
+      mapping_firstname: '回應中用於名字的 SAML 屬性。
 
         '
-      mapping_lastname: '回應中用於指定名稱的 SAML 屬性。
+      mapping_lastname: '回應中用於姓氏的 SAML 屬性。
 
         '
       mapping_login: '用於登入的回應中的 SAML 屬性。
 
         '
-      mapping_mail: '用於登入的回應中的 SAML 屬性。
+      mapping_mail: '回應中用於電子郵件的 SAML 屬性。
 
         '
       mapping_uid: '用於內部使用者 ID 的 SAML 屬性。留空可使用 name_id 屬性。
@@ -107,7 +111,7 @@ zh-TW:
       metadata_url: '您的身分提供者會提供一個 metadata URL。
 
         '
-      metadata_xml: '您的身分提供者會提供一個 metadata URL。
+      metadata_xml: '您的身分提供者會提供可下載的 metadata XML。
 
         '
       name_identifier_format: '設定 SAML 斷言要使用的名稱標識符格式。
@@ -143,16 +147,16 @@ zh-TW:
     menu_title: SAML 提供商
     metadata_parser:
       error: 擷取身分提供者元資料失敗： %{error}
-      federation_metadata: 'The metadata URL points to a federation aggregate (many identity providers). Use your institution''s direct metadata URL, or enter your institution''s IdP entity ID in the metadata form and try again.
+      federation_metadata: '此後設資料 URL 指向聯盟彙整檔（包含多個身分提供者）。請改用您機構的專屬後設資料 URL，或在後設資料表單中輸入您機構的 IdP 實體 ID 後再試一次。
 
         '
       invalid_url: 提供的元資料 URL 無效。提供 HTTP(s) URL。
-      metadata_too_large: The metadata file exceeds the maximum allowed size.
+      metadata_too_large: 後設資料檔案超過允許的大小上限。
       success: 已成功使用身分提供者元資料更新配置設定。
     providers:
       apply_metadata:
-        expired: This metadata preview has expired or is invalid. Refresh the metadata again to review the latest configuration.
-        provider_changed: The provider configuration has changed since this preview. Refresh the metadata again to review the latest configuration.
+        expired: 此後設資料預覽已過期或無效。請重新整理後設資料，以檢視最新設定。
+        provider_changed: 自此預覽產生後，提供者設定已變更。請重新整理後設資料，以檢視最新設定。
       attribute_mapping: 屬性對應
       attribute_mapping_text: '下列欄位控制 SAML 身分提供者所提供的哪些屬性會被用來在 OpenProject 中提供使用者屬性
 
@@ -174,17 +178,17 @@ zh-TW:
         dialog: 這是 OpenProject SAML 元資料可用的 URL。可選擇使用它來設定您的身分提供者：
       metadata_changes:
         table_component:
-          current_value: Current value
-          mobile_title: Metadata changes
-          new_value: New value
+          current_value: 目前值
+          mobile_title: 後設資料變更
+          new_value: 新值
       no_results_table: 目前尚未定義 SAML 身分提供者。
       notice_created: 新的 SAML 身分提供者已成功建立。
       plural: SAML 身分提供商
       refresh_metadata:
-        apply: Apply changes
-        description: Review the configuration fetched from your identity provider. Changes are saved only when you apply them.
-        no_changes: The metadata matches the current configuration.
-        title: Review metadata changes
+        apply: 套用變更
+        description: 請檢視從身分提供者擷取的設定。變更只會在您套用後才儲存。
+        no_changes: 後設資料與目前設定相符。
+        title: 檢視後設資料變更
       request_attributes:
         format: 屬性格式
         legend: '這些屬性會新增至 SAML XML 元資料，以向識別供應商表示 OpenProject 需要哪些屬性。您可能仍需明確設定您的身分提供者以傳送這些屬性。請參閱您 IDP 的說明文件。
@@ -194,7 +198,7 @@ zh-TW:
         title: 要求的屬性
       requested_attributes: 要求的屬性
       section_headers:
-        attributes: 属性
+        attributes: 屬性
         configuration: 主要設定
       section_texts:
         configuration: 設定身分提供者、憑證和其他 SAML 選項的端點 URL。
@@ -210,8 +214,8 @@ zh-TW:
       seeded_from_env: 此提供者是從環境組態中種下的。無法編輯。
       side_panel:
         refresh_metadata_component:
-          button: Refresh metadata
-          description: You can check if the configuration fetched from your identity provider has changed.
+          button: 重新整理後設資料
+          description: 您可以檢查從身分提供者擷取的設定是否已變更。
       singular: SAML 身分提供商
       upsell:
         description: 將 OpenProject 連接到 SAML 身分提供者

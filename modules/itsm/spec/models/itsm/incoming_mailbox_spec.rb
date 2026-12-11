@@ -120,6 +120,12 @@ RSpec.describe ITSM::IncomingMailbox do
     end
   end
 
+  context "with an invalid email" do
+    let(:email) { "support@" }
+
+    it { is_expected.not_to be_valid }
+  end
+
   context "when another mailbox uses the same email in a different case" do
     let!(:existing) { create(:itsm_incoming_mailbox, email: "SUPPORT@example.com") }
 

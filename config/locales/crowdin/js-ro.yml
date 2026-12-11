@@ -117,7 +117,6 @@ ro:
       toggle_title: Referință
     breadcrumb: Breadcrumb
     button_add: Adaugă
-    button_add_watcher: Adaugă observator
     button_advanced_filter: Filtru avansat
     button_back: Înapoi
     button_back_to_list_view: Înapoi la listă
@@ -166,7 +165,7 @@ ro:
     button_start_timer: Pornește cronometrul
     button_stop_timer: Oprește cronometrul
     button_uncheck_all: Deselectează tot
-    button_update: Actualizare
+    button_update: Actualizează
     button_view_markdown: View Markdown
     caption_rate_history: Istoric cotă
     card:
@@ -349,6 +348,7 @@ ro:
     general_text_no: nu
     general_text_yes: da
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: In toate proiectele
       close_search: Închide căutarea
       current_project: În acest proiect
@@ -356,8 +356,6 @@ ro:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Vizualizate recent
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Caută pachetele de lucru după subiect, proiect, tip, stare sau ID
       title:
         all_projects: toate proiectele
@@ -960,11 +958,6 @@ ro:
       list: Tabel
       timeline: Gantt
     watchers:
-      label_add: Adaugă observatori
-      label_discard: Renunțare la selecție
-      label_error_loading: A apărut o eroare în timpul încărcării observatorilor
-      label_loading: se încarcă observatorii...
-      label_search_watchers: Caută observator
       typeahead_placeholder: Căutarea de posibili observatori
     wiki_formatting:
       code: Limbaj de programare

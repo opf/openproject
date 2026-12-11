@@ -117,7 +117,6 @@ hr:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Dodaj
-    button_add_watcher: Dodaj nadglednika
     button_advanced_filter: Advanced filter
     button_back: Povratak
     button_back_to_list_view: Back to list view
@@ -349,6 +348,7 @@ hr:
     general_text_no: ne
     general_text_yes: da
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: In all projects
       close_search: Close search
       current_project: In this project
@@ -356,8 +356,6 @@ hr:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: all projects
@@ -960,11 +958,6 @@ hr:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: Dodaj nadglednike
-      label_discard: Odbaci odabir
-      label_error_loading: Došlo je do pogreške tijekom učitavanja nadglednika
-      label_loading: učitavanje nadglednika...
-      label_search_watchers: Pretraži nadglednike
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: Kod u liniji

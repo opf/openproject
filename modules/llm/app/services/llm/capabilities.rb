@@ -30,12 +30,16 @@
 module Llm
   # The capabilities a model may have, and how to read the published ones.
   module Capabilities
-    ALL = %i[embeddings function_calling structured_output vision reasoning].freeze
-
     # Capabilities a chat model can be asked about. +embeddings+ is deliberately
     # absent: it is a different kind of model, not a feature of a chat one.
-    CHAT = (ALL - %i[embeddings]).freeze
+    CHAT = %i[function_calling structured_output vision reasoning].freeze
+
     EMBEDDING = %i[embeddings].freeze
+
+    # Whether an embedding model accepts the +dimensions+ request parameter.
+    EMBEDDING_PARAMETERS = %i[custom_dimensions].freeze
+
+    ALL = (EMBEDDING + EMBEDDING_PARAMETERS + CHAT).freeze
 
     module_function
 

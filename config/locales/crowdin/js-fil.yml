@@ -117,7 +117,6 @@ fil:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Magdagdag
-    button_add_watcher: Magdagdag ng manunuod
     button_advanced_filter: Advanced filter
     button_back: Bumalik
     button_back_to_list_view: Bumalik sa listahan ng view
@@ -349,6 +348,7 @@ fil:
     general_text_no: hindi
     general_text_yes: oo
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: In all projects
       close_search: Close search
       current_project: In this project
@@ -356,8 +356,6 @@ fil:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: all projects
@@ -951,11 +949,6 @@ fil:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: Magdagdag ng manunuod
-      label_discard: Itapon ang napili
-      label_error_loading: Isang mali ang naganap habang naglo-load ng mga manunuod
-      label_loading: naglo-load ang mga manunuod...
-      label_search_watchers: Hanapin ang mga manunuod
       typeahead_placeholder: Maghanap ng posibleng watchers
     wiki_formatting:
       code: Inline Code

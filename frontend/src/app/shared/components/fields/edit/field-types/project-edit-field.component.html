@@ -8,7 +8,7 @@
     [isInlineContext]="true"
     appendTo=".op-wide-autocomplete-wrapper"
     (change)="onModelChange($event)"
-    (cancel)="handler.handleUserCancel()"
+    (keydown)="handler.handleUserKeydown($event, true)"
    />
 } @else {
   <op-content-loader

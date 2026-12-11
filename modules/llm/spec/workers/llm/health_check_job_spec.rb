@@ -30,75 +30,55 @@
 require "spec_helper"
 require_module_spec_helper
 
-RSpec.describe Llm::HealthCheckJob, :llm_server_helpers, :webmock, with_flag: { llm_connection: true },
-                                                                   with_settings: { llm_features_enabled: true } do
+RSpec.describe Llm::HealthCheckJob, with_flag: { llm_connection: true }, with_settings: { llm_features_enabled: true } do
   let(:base_url) { "https://example.com/v1" }
 
   describe "#perform" do
     context "with the AI features switched on" do
-      let!(:connection) { create(:llm_connection, :with_models, base_url:) }
+      let!(:provider) { create(:inference_provider, :with_models, base_url:) }
 
-      before { mock_llm_models_response(base_url) }
-
-      it "stores a report" do
-        expect { described_class.perform_now }.to change(connection.health_reports, :count).by(1)
-      end
-
-      # The whole reason the inference group is gated: an unattended job must not
-      # run up a bill on a hosted provider four times a day.
-      # Group keys come back from jsonb as strings, so a stored report is
-      # queried by string where an in-memory one is queried by symbol.
-      it "does not spend a completion" do
-        described_class.perform_now
-
-        expect(WebMock).not_to have_requested(:post, "#{base_url}/chat/completions")
-        expect(connection.latest_health_report.results.map(&:key)).not_to include("inference")
-      end
-
-      it "still reports what the free checks found" do
-        described_class.perform_now
-
-        expect(connection.latest_health_report.group("server").result_for("reachable").state).to eq(:success)
+      it "queues a check of the provider without the billed completion, at its own priority" do
+        expect { described_class.perform_now }
+          .to have_enqueued_job(Llm::CheckProviderHealthJob)
+          .with(provider.id, deep: false)
+          .at_priority(described_class.priority_number(:low))
       end
     end
 
-    context "with an inactive connection stored alongside the active one" do
-      let!(:inactive) { create(:llm_connection, :with_models, base_url:, active: false) }
-      let!(:connection) { create(:llm_connection, :with_models, base_url:) }
+    context "with several providers" do
+      let!(:first) { create(:inference_provider, :with_models, base_url: "https://first.example/v1") }
+      let!(:second) { create(:inference_provider, :with_models, base_url:) }
 
-      before { mock_llm_models_response(base_url) }
-
-      it "reports on the active connection only" do
-        described_class.perform_now
-
-        expect(connection.health_reports.count).to eq(1)
-        expect(inactive.health_reports).to be_empty
+      it "queues one check per provider" do
+        expect { described_class.perform_now }
+          .to have_enqueued_job(Llm::CheckProviderHealthJob).with(first.id, deep: false)
+          .and have_enqueued_job(Llm::CheckProviderHealthJob).with(second.id, deep: false)
       end
     end
 
-    it "does nothing without a connection" do
-      expect { described_class.perform_now }.not_to change(HealthReport, :count)
+    it "does nothing without a provider" do
+      expect { described_class.perform_now }.not_to have_enqueued_job(Llm::CheckProviderHealthJob)
     end
 
     it "does nothing while the AI features are switched off",
        with_settings: { llm_features_enabled: false } do
-      create(:llm_connection, :with_models, base_url:)
+      create(:inference_provider, :with_models, base_url:)
 
-      expect { described_class.perform_now }.not_to change(HealthReport, :count)
+      expect { described_class.perform_now }.not_to have_enqueued_job(Llm::CheckProviderHealthJob)
     end
 
     context "with the feature flag off", with_flag: { llm_connection: false } do
       it "does nothing" do
-        create(:llm_connection, :with_models, base_url:)
+        create(:inference_provider, :with_models, base_url:)
 
-        expect { described_class.perform_now }.not_to change(HealthReport, :count)
+        expect { described_class.perform_now }.not_to have_enqueued_job(Llm::CheckProviderHealthJob)
       end
     end
   end
 
   describe ".toggle_cron_job" do
-    it "enables the cron once a connection is usable" do
-      create(:llm_connection, :with_models, base_url:)
+    it "enables the cron once a provider is stored" do
+      create(:inference_provider, :with_models, base_url:)
 
       described_class.toggle_cron_job
 

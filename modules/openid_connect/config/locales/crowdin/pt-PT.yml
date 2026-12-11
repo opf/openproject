@@ -6,6 +6,7 @@ pt-PT:
         oidc_group_name: Identificador de grupo OpenID
       openid_connect/provider:
         acr_values: Valores ACR
+        allow_remapping_of_existing_users: Allow remapping of existing users
         authorization_endpoint: Endpoint da autorização
         claims: Reclamações
         client_id: ID de cliente
@@ -69,6 +70,9 @@ pt-PT:
         title: Testar expressões regulares
     instructions:
       acr_values: 'Solicite reclamações não essenciais num formato mais fácil. Consulte [a nossa documentação sobre acr_values](docs_url) para mais informações.
+
+        '
+      allow_remapping_of_existing_users: 'If enabled, this provider logs in existing users whose login or email matches, including administrators. Only enable it if you plan to migrate existing users to this provider, as it allows take over of existing accounts, which can be a security risk.
 
         '
       claims: 'Pode solicitar reclamações adicionais para os endpoints userinfo e id token. Consulte [a nossa documentação sobre o OpenID connect](docs_url) para obter mais informações.

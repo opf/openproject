@@ -88,6 +88,8 @@ uk:
         injects_type_template: Вставити шаблон типу пакета робіт
         label: Назва
         prompt: Запит до ШІ
+        result_mode: Result
+        temperature: Temperature
         types: Типи пакетів робіт
         usage_scope: Сфера застосування
       ai/text_transform_run:
@@ -476,6 +478,7 @@ uk:
         avatar_type: Тип аватара
         button_update_alerts: Сповіщення про оновлення
         button_update_look_and_feel: Оновити оформлення
+        button_update_search: Update search
         button_update_user_information: Оновити профіль
         comments_sorting: Відображати дії з пакетів робіт, відсортовані за
         daily_reminders: Щоденні нагадування
@@ -488,6 +491,7 @@ uk:
         force_light_theme_contrast_caption: Використовуватиметься висококонтрастна версія світлого режиму, коли налаштовано автоматичний вибір колірного режиму.
         header_alerts: Сповіщення
         header_look_and_feel: Оформлення
+        header_search: Search
         impaired: Режим спеціальних можливостей
         increase_contrast: Збільшити контрастність
         increase_contrast_caption: Вмикає режим високої контрастності для вибраного колірного режиму.
@@ -495,6 +499,11 @@ uk:
         mode_guideline: Деякі режими перезаписують користувацькі кольори теми, щоб поліпшити доступність і читабельність. Виберіть світлий режим, якщо потрібна повна підтримка користувацької теми.
         require_double_click_for_inline_edit: Редагувати поля подвійним клацанням
         require_double_click_for_inline_edit_caption: Якщо цей параметр увімкнено, одне клацання більше не відкриває поле для редагування. Це полегшує виділення та копіювання тексту, наприклад в описі пакета робіт.
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: Колірний режим
         time_format: Формат часу
         time_zone: Часовий пояс
@@ -551,6 +560,7 @@ uk:
         duration: Тривалість
         end_deletion: Кінець видалення
         end_insertion: Кінець вставки
+        external_links: External links
         identifier: Ідентифікатор
         ignore_non_working_days: Ігнорувати неробочі дні
         include_non_working_days:
@@ -609,6 +619,7 @@ uk:
         blocked_domain: не допускається. Укажіть електронну адресу з іншого домену.
         cannot_delete_mapping: "– обов’язкове. Неможливо видалити."
         cant_link_a_work_package_with_a_descendant: Робочий пакет не може бути пов'язаний з одним з підзадач.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Це співвідношення створить кругову залежність.
         configured_via_env: Конфігурація цього об’єкта визначається за допомогою змінних середовища, і її не можна змінити під час виконання.
         confirmation: не збігається %{attribute}
@@ -693,6 +704,14 @@ uk:
         user_in_ldap_managed_department: Цей користувач належить до відділу, що синхронізується з LDAP, тому його не можна перемістити.
         wrong_length: неправильна довжина (повинна бути %{count} символів).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -971,6 +990,16 @@ uk:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: Тривалість має бути додатним числом.
               hours_per_day_are_missing: Потрібно визначити кількість годин на день.
               hours_per_day_is_out_of_bounds: Кількість годин на день не може перевищувати 24
@@ -1901,7 +1930,6 @@ uk:
       connection_check:
         authorization:
           administrator: Адміністратор Jira
-          credentials_accepted: Облікові дані прийнято
           header: Авторизація
         configuration:
           credentials_present: Облікові дані
@@ -1921,9 +1949,12 @@ uk:
           basic_auth_password_missing: Не введено пароль для базової автентифікації.
           basic_auth_required: Для підключення до Jira %{version} засіб міграції використовує базову автентифікацію. Виберіть цей метод і введіть ім’я користувача й пароль адміністратора Jira.
           basic_auth_username_missing: Не введено ім’я користувача для базової автентифікації.
-          credentials_rejected: Jira відхилила облікові дані. Перевірте, чи вони правильні та чи не закінчився строк їхньої дії.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: Сервер за цим URL не повернув відповідь у форматі JSON. Перевірте URL.
           invalid_url: Введіть дійсний URL, який починається з http:// або https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: Ці облікові дані належать користувачеві без прав адміністратора Jira. Використайте облікові дані адміністратора Jira.
           not_found: На сервері за цим URL немає API Jira. Перевірте URL.
           not_jira: Відповідь сервера за цим URL не схожа на відповідь Jira. Перевірте URL.
@@ -1931,6 +1962,7 @@ uk:
           ssl_error: Не вдалося встановити захищене з’єднання з Jira. Переконайтеся, що сертифікат Jira дійсний і що OpenProject йому довіряє.
           ssrf_blocked: Ім’я хоста Jira відповідає приватній IP-адресі, яку OpenProject блокує. Якщо Jira працює у внутрішній мережі, додайте її IP-адресу до змінної середовища OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST і перезапустіть OpenProject.
           timeout: Jira не відповіла вчасно. Перевірте URL і переконайтеся, що сервер Jira доступний з OpenProject.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: OpenProject отримав неочікувану відповідь від Jira. Переконайтеся, що URL веде до Jira.
           unknown_version: OpenProject не вдалося визначити версію Jira. Імпорт може працювати не так, як очікується. Продовжуйте на власний ризик.
           unreachable: Не вдалося з’єднатися з Jira. Перевірте URL і переконайтеся, що сервер Jira доступний з OpenProject.
@@ -1940,6 +1972,7 @@ uk:
         not_checked: Ще не перевірено.
         server:
           auth_method_supported: Метод автентифікації
+          credentials_accepted: Credentials accepted
           header: Сервер Jira
           reachable: Сервер доступний
           responds_as_jira: Сервер відповідає як Jira
@@ -2002,12 +2035,18 @@ uk:
             title: Створити мітки
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: Створити ієрархічні зв’язки для «%{jira_project_name}»
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: Створити проєкт «%{jira_project_name}»
           JiraCreateProjectRoleJob:
             title: Створити роль проєкту «JiraMember»
           JiraCreateProjectTimeEntriesJob:
             title: Створити записи обліку часу для «%{jira_project_name}»
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: Створити версії для «%{jira_project_name}»
           JiraCreateProjectWorkPackagesJob:
@@ -2016,10 +2055,12 @@ uk:
             title: Створити зв’язки для «%{jira_project_name}»
           JiraCreateSprintsJob:
             title: Створення спринтів
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: Створення користувачів
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Завантажити вкладення пакетів робіт для «%{jira_project_name}»
           JiraFetchCustomFieldJob:
@@ -2030,6 +2071,8 @@ uk:
             title: Отримати пріоритети
           JiraFetchProjectBoardsJob:
             title: Отримати дошки для проєкту «%{jira_project_name}»
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: Отримати завдання для проєкту «%{jira_project_name}»
           JiraFetchProjectVersionsJob:
@@ -2270,8 +2313,8 @@ uk:
               rest_line_text: Завантаження вкладень для решти проєктів (%{projects_number})
               title: Завантажити вкладення
             '2':
-              rest_line_text: Отримання завдань, дощок і версій для решти проєктів (%{projects_number})
-              title: Отримати завдання, дошки й версії проєктів
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: Отримати користувачів, спринти та користувацькі поля
@@ -2280,13 +2323,13 @@ uk:
               title: Створити користувачів, групи та записи про членство
             '5':
               rest_line_text: ''
-              title: Створити ролі та користувацькі поля
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: Створення решти проєктів (%{projects_number})
               title: Створення проєктів
             '7':
-              rest_line_text: Створення версій і спринтів для решти проєктів (%{projects_number})
-              title: Створити версії та спринти проєктів
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: Створення пакетів робіт для решти проєктів (%{projects_number})
               title: Створити пакети робіт
@@ -2591,13 +2634,21 @@ uk:
       form:
         injects_type_template_caption: Якщо встановити цей прапорець, шаблон опису для типу пакета робіт автоматично додаватиметься до запиту. Запит має містити інструкції щодо використання шаблону.
         label_caption: Ця назва відображатиметься в редакторі.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Вибрати типи
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: Додайте типи пакетів робіт, для яких має бути доступна ця дія. Усі доступні варіанти буде включено автоматично.
         usage_scope_caption: 'Можна вибрати, де відображатиметься ця дія: усюди (зокрема в коментарях, вікі та користувацьких полях), для всіх типів пакетів робіт або лише для окремих типів.'
       index:
+        assistant_details_title: Assistant details
         description: Текстовий помічник пропонує дії на основі великої мовної моделі (LLM), які допомагають писати, структурувати й перевіряти описи пакетів робіт. Тут можна створювати нові дії за допомогою власних запитів та інструкцій.
         label_add_action: Дія
         label_aria_add_action: Додати дію
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: Дії
       index_component:
         blank_slate:
@@ -2609,6 +2660,13 @@ uk:
         title: Дія
       new:
         title: Нова дія з текстом
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Меню дій
         label_toggle: Увімкнути або вимкнути «%{label}»
@@ -2617,6 +2675,15 @@ uk:
           few: "%{count} типи пакетів робіт"
           many: "%{count} типів пакетів робіт"
           other: "%{count} типу пакетів робіт"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: Усі типи пакетів робіт
         everywhere: Усюди
@@ -2688,12 +2755,14 @@ uk:
       pane:
         cancel: Скасувати
         close: Закрити
+        copied: Copied
         copy: Копіювати
         discard: Викинути
         editor_gone: Редактор уже закрито, тому текст не можна замінити. Його все ще можна скопіювати.
         failed_title: Не вдалося згенерувати текст
         generating: Генерування…
         mentions_converted: Нові згадки в тексті, запропонованому ШІ, перетворено на звичайний текст, щоб випадково не надіслати нікому сповіщення. Після натискання кнопки «Замінити» ці згадки можна знову додати в редакторі.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Замінити
         request_failed: Не вдалося виконати запит. Закрийте панель результату й повторіть спробу.
         selection_gone: Виділеного тексту більше немає, тому замінити його не можна. Ви все ще можете скопіювати результат.
@@ -2702,6 +2771,7 @@ uk:
         title: Результат ШІ
         try_again: Спробуйте знову
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Зміст
     is_active: наразі відображається
     is_inactive: наразі не відображається
@@ -3657,7 +3727,7 @@ uk:
       board_view: Покращені Дошки
       calculated_values: Розраховані значення
       capture_external_links: Відстеження зовнішніх посилань
-      custom_actions: Користувацькі дії
+      custom_actions: Automations
       custom_field_hierarchies: Ієрархії
       customize_life_cycle: Налаштування життєвого циклу
       define_custom_style: Користувацька тема й логотип
@@ -3928,9 +3998,11 @@ uk:
       heading: Демонстраційний файл PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: За замовчуванням вибрано всі атрибути, додані як стовпці в список пакетів робіт. Довгі текстові поля недоступні в таблиці атрибутів, але можуть відображатися під нею.
         input_caption_required: Неможливо експортувати подання без жодного стовпця. Додайте принаймні один стовпець.
         input_caption_table: За замовчуванням вибрано всі атрибути, додані як стовпці в список пакетів робіт. Довгі текстові поля недоступні в експортах даних таблиці.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Додати стовпці в таблицю атрибутів
       format:
         label: Формат файлу
@@ -3943,7 +4015,8 @@ uk:
             label: XLS
       pdf:
         column_width:
-          label: Ширина стовпців таблиці
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Середні
             narrow: Вузькі
@@ -3961,6 +4034,12 @@ uk:
             table:
               caption: Експортуйте список пакетів робіт у таблицю з потрібними стовпцями.
               label: Таблиця
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: Виберіть рівень масштабування для дат, що відображаються на діаграмі.
           label: Рівні масштабування
@@ -4402,6 +4481,7 @@ uk:
         totals_removed_from_childless_work_packages: Результати обчислення обсягу й прогресу виконання роботи автоматично вилучено з небатьківських пакетів робіт з <a href="%{href}" target="_blank">оновленням версії</a>. Це завдання з технічного обслуговування, і його можна ігнорувати.
       total_percent_complete_mode_changed_to_simple_average: Значення атрибута «Робота» дочірніх пакетів робіт ігноруються.
       total_percent_complete_mode_changed_to_work_weighted_average: Дочірні пакети робіт без атрибута «Робота» ігноруються.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: внесенням змін у пов’язаний пакет робіт
       work_package_children_changed_times: внесенням змін у дочірній елемент %{link}
       work_package_children_changed_values: через зміну значень у дочірньому пакеті робіт %{link}
@@ -4440,6 +4520,7 @@ uk:
       system_update: Оновлення системи OpenProject
       total_percent_complete_mode_changed_to_simple_average: Обчислення підсумків атрибута «% завершення» тепер ґрунтується на середньому арифметичному значень лише атрибута «% завершення».
       total_percent_complete_mode_changed_to_work_weighted_average: Під час обчислення підсумків атрибута «% завершення» тепер враховується значення атрибута «Робота».
+      type_changed: Status updated
       work_package_children_changed_values: Оновлено автоматично
       work_package_duplicate_closed: 'Дублікат пакета робіт оновлено:'
       work_package_parent_deleted: Батьківський об’єкт видалено
@@ -4633,6 +4714,7 @@ uk:
   label_deleted_custom_item: "(видалене значення)"
   label_deleted_custom_option: "(параметр видалення)"
   label_deleted_label: "(видалена мітка)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(видалена версія)"
   label_departments: Організація
   label_departments_description_html: 'Визначте структуру своєї компанії, створюючи відділи й підвідділи в ієрархічному порядку. Це дасть змогу відобразити лінії підпорядкованості й підтримувати чіткий упорядкований огляд вашої організації в OpenProject. Ви також можете імпортувати наявну організаційну структуру за допомогою [синхронізації відділів з LDAP](ldap_docs_article).
@@ -4758,7 +4840,7 @@ uk:
   label_index_by_title: Індекс за назвою
   label_information: Інформація
   label_information_plural: Інформація
-  label_installation_guides: Інструкції зі встановлення
+  label_installation_guides: Інструкції із встановлення
   label_integer: Ціле число
   label_integrations: Інтеграції
   label_interface: Інтерфейс
@@ -7000,6 +7082,8 @@ uk:
   setting_after_login_default_redirect_url_example_html: 'Налаштуйте шлях, який за замовчуванням використовуватиметься для переспрямування користувачів після входу, якщо зворотне посилання не надано. Якщо не налаштувати його, користувачі переспрямовуватимуться на головну сторінку. <br/>Приклад: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: Дозволені протоколи для посилань
   setting_allowed_link_protocols_text_html: Дозвольте відображення цих протоколів у вигляді посилань в описах пакетів робіт, довгих текстових полях і коментарях. Наприклад, %{tel_code} або %{element_code}. Вводьте по одному протоколу в рядок. <br/> Протоколи %{http_code}, %{https_code} і %{mailto_code} завжди дозволені.
   setting_antivirus_scan_action: Дія із зараженим файлом
@@ -7077,6 +7161,8 @@ uk:
     '
   setting_date_format: Дата
   setting_default_language: Мова за замовчуванням
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: Включені по замовчуванню модулі для нових проектів
   setting_default_projects_public: Нові проекти є загальнодоступними
   setting_default_projects_wiki: Вмикати функцію Wiki для нових проєктів за промовчанням
@@ -7289,9 +7375,6 @@ uk:
 
         '
       registration: Реєстрація
-      remapping_existing_users_hint: 'Якщо ввімкнено, будь-який налаштований постачальник ідентифікаційних даних зможе виконувати вхід в облікові записи наявних користувачів за допомогою їхніх електронних адрес, навіть якщо користувач ніколи раніше не входив через цього постачальника. Це може бути корисно під час перенесення екземпляра OpenProject у сервіс нового постачальника SSO, але не рекомендовано, якщо використовується постачальник, якому не довіряють усі користувачі вашого екземпляра.
-
-        '
       sso: Єдиний вхід (SSO)
     brute_force_prevention: Автоматизоване блокування користувачів
     date_format:
@@ -7434,7 +7517,10 @@ uk:
         label_built_in_attribute_actions: Дії з вбудованими атрибутами
       custom_field_row_component:
         label_user_custom_field_actions: Дії з атрибутами користувача
-      label_move_to_section: Перемістити до розділу «%{name}»
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Додати атрибут користувача
         label_edit_section: Редагувати назву
@@ -8598,6 +8684,13 @@ uk:
       relates_to_description: Створює видимий зв’язок між двома пакетами робіт без додаткових ефектів
       required_description: Позначає цей робочий пакет як обовʼязковий для звʼязаного з ним
       requires_description: Позначає звʼязаний пакет робіт як обовʼязковий для цього
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: Тепер %{work_package} призначено вам.

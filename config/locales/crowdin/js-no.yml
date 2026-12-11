@@ -117,7 +117,6 @@
       toggle_title: Grunnlinje
     breadcrumb: Brødsmule
     button_add: Legg til
-    button_add_watcher: Legg til overvåker
     button_advanced_filter: Avansert filter
     button_back: Tilbake
     button_back_to_list_view: Tilbake til listevisning
@@ -166,7 +165,7 @@
     button_start_timer: Start timer
     button_stop_timer: Stop timer
     button_uncheck_all: Avmerk alle
-    button_update: Oppdatèr
+    button_update: Oppdater
     button_view_markdown: View Markdown
     caption_rate_history: Satshistorikk
     card:
@@ -349,6 +348,7 @@
     general_text_no: nei
     general_text_yes: ja
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: I alle prosjekter
       close_search: Lukk søk
       current_project: I dette prosjektet
@@ -356,8 +356,6 @@
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Nylig sett
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: alle prosjekter
@@ -951,11 +949,6 @@
       list: Tabell
       timeline: Gantt
     watchers:
-      label_add: Legg til overvåker
-      label_discard: Forkast utvalg
-      label_error_loading: Det oppstod en feil under lasting av overvåkere
-      label_loading: laster overvåkere...
-      label_search_watchers: Søk overvåkere
       typeahead_placeholder: Søk etter mulige overvåkere
     wiki_formatting:
       code: Inline kode

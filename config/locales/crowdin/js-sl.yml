@@ -117,7 +117,6 @@ sl:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Dodaj
-    button_add_watcher: Dodaj spremljevalca
     button_advanced_filter: Napredni filter
     button_back: Nazaj
     button_back_to_list_view: Nazaj na pregled seznama
@@ -349,6 +348,7 @@ sl:
     general_text_no: ne
     general_text_yes: da
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: V vseh projektih
       close_search: Zapri iskanje
       current_project: V tem projektu
@@ -356,8 +356,6 @@ sl:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: Vsi projekti
@@ -971,11 +969,6 @@ sl:
       list: Tabela
       timeline: Gant
     watchers:
-      label_add: Dodaj opazovalce
-      label_discard: Zavrži izbor
-      label_error_loading: Zgodila se je napaka med nalaganjem opazovalcev
-      label_loading: branje udeležencev ...
-      label_search_watchers: Išči udeležence
       typeahead_placeholder: Išči potencialne udeležence
     wiki_formatting:
       code: 'Vgrajena koda

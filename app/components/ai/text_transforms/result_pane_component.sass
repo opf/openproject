@@ -10,7 +10,7 @@
 
   // The banner and the buttons below the result need room, so that the result does not shrink to nothing.
   &:has(.op-ai-result-pane--error:not([hidden]))
-    min-height: min(360px, calc(100vh - var(--header-height) - var(--base-size-8) - var(--base-size-24)))
+    min-height: min(360px, calc(100vh - var(--header-height) - 2 * var(--base-size-8)))
 
   &[popover]
     left: auto
@@ -47,6 +47,12 @@
 
       &.op-ai-result-pane--more-below
         border-bottom-color: CanvasText
+
+  &--copy-label
+    display: inline-grid
+
+    > *
+      grid-area: 1 / 1
 
   &--grip
     display: inline-flex

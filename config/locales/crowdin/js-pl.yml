@@ -117,7 +117,6 @@ pl:
       toggle_title: Linia odniesienia
     breadcrumb: Ścieżka
     button_add: Dodaj
-    button_add_watcher: Dodaj obserwatora
     button_advanced_filter: Zaawansowane filtrowanie
     button_back: Wstecz
     button_back_to_list_view: Wróć do widoku listy
@@ -349,6 +348,7 @@ pl:
     general_text_no: nie
     general_text_yes: tak
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: We wszystkich projektach
       close_search: Zakończ wyszukiwanie
       current_project: W tym projekcie
@@ -356,8 +356,6 @@ pl:
       direct_hit_available: Znaleziono pakiet roboczy o dokładnym identyfikatorze. Aby go otworzyć, naciśnij klawisz Enter.
       items_available: 'Dostępne elementy: %{count}'
       recently_viewed: Ostatnio wyświetlane
-      search_by_meaning: Wyszukaj według znaczenia
-      search_mode: Tryb wyszukiwania
       search_placeholder_expanded: Wyszukuj pakiety robocze według tematu, projektu, typu, statusu lub identyfikatora
       title:
         all_projects: Wszystkie projekty
@@ -969,11 +967,6 @@ pl:
       list: Tabela
       timeline: Wykres Gantta
     watchers:
-      label_add: Dodawanie obserwatorów
-      label_discard: Odznacz wszystkie
-      label_error_loading: Wystąpił błąd podczas ładowania obserwatorów.
-      label_loading: ładowanie obserwatorów...
-      label_search_watchers: Szukaj obserwatorów
       typeahead_placeholder: Szukaj możliwych obserwatorów
     wiki_formatting:
       code: Inline Code

@@ -166,6 +166,9 @@ uk:
   caption_meeting_template_select: Виберіть шаблон, щоб автоматично скопіювати з нього пункти порядку денного
   caption_template_project_select: Виберіть проєкт, у якому ви хочете створити цей шаблон наради
   description_attended: Участь
+  error_agenda_item_moved: This agenda item has been moved in the meantime.
+  error_agenda_item_not_found: This agenda item no longer exists. It might have been deleted in the meantime.
+  error_meeting_section_not_found: This section no longer exists. It might have been deleted in the meantime.
   error_notification: Не вдалося надіслати сповіщення.
   error_notification_with_errors: 'Не вдалося надіслати сповіщення. Неможливо отримати сповіщення про таких одержувачів: %{recipients}'
   events:
@@ -756,6 +759,7 @@ uk:
   text_agenda_backlog_clear_description: 'Справді вилучити всі поточні елементи із черги завдань порядку денного? Цю дію не можна відмінити.
 
     '
+  text_agenda_item_already_in_backlog: This agenda item is already in the backlog.
   text_agenda_item_dialog_skipping_cancelled_many: кілька скасованих нарад (%{count})
   text_agenda_item_dialog_skipping_cancelled_one: скасована нарада, запланована на %{date}
   text_agenda_item_dialog_skipping_closed_many: кілька закритих нарад (%{count})
@@ -769,6 +773,7 @@ uk:
   text_agenda_item_no_available_occurrence: Немає майбутніх подій.
   text_agenda_item_no_notes: Примітки не надано
   text_agenda_item_not_editable_anymore: Цей пункт порядку денного більше не можна редагувати.
+  text_agenda_item_not_in_backlog: This agenda item is not in the backlog anymore.
   text_agenda_item_title: Пункт порядку денного «%{title}»
   text_agenda_work_package_deleted: Пункт порядку денного для видаленого пакета робіт
   text_backlog_clear_error: Під час очищення черги завдань сталася принаймні одна помилка.
@@ -806,6 +811,7 @@ uk:
   text_meeting_template_blank_slate: Ви можете створити шаблон для одноразових нарад
   text_meeting_template_blank_slate_heading: Шаблонів не знайдено
   text_meeting_template_sharing_description: Цим шаблоном можна поділитися з підпроєктами або іншими проєктами цього екземпляра. Буде скопійовано лише пункти порядку денного й вкладення.
+  text_meeting_without_backlog: This meeting has no backlog.
   text_notificiation_invited: 'У цьому листі міститься запис ics для зустрічі нижче:'
   text_onetime_meeting_template_banner: Ви редагуєте шаблон наради. Цей шаблон можна використовувати для створення одноразових нарад із заздалегідь визначеним порядком денним. Зміни не вплинуть на вже створені наради.
   text_onetime_meeting_template_empty_description: Сюди можна додавати пункти порядку денного, розділи й вкладення. Їх буде включено в кожну зустріч, створену з використанням цього шаблону.

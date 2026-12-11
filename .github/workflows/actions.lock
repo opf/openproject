@@ -14,19 +14,19 @@ workflows:
         - 'actions/setup-node@v7.1.0'
     '.github/workflows/brakeman-scan-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.4'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'github/codeql-action@v4.39.5'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/bundle-audit-pr.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/bundle-audit.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/cla.yml':
         - 'contributor-assistant/github-action@v2.6.1'
     '.github/workflows/codeql-scan-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.4'
+        - 'github/codeql-action@v4.39.5'
     '.github/workflows/continuous-delivery.yml': []
     '.github/workflows/core-docker-release.yml': []
     '.github/workflows/create-merge-from-previous-release-branch-pr.yml':
@@ -36,10 +36,10 @@ workflows:
     '.github/workflows/crowdin.yml':
         - 'actions/checkout@v7.0.1'
         - 'crowdin/github-action@v3.6.0'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/danger.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/dependabot-security-review.yml':
         - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/dependency-review.yml':
@@ -47,7 +47,7 @@ workflows:
         - 'actions/dependency-review-action@v5.0.1'
     '.github/workflows/docs.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/downstream-ci.yml': []
     '.github/workflows/email-notification.yml':
         - 'dawidd6/action-send-mail@v24'
@@ -55,7 +55,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
         - 'opf/action-erblint@main'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/eslint-core.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
@@ -69,18 +69,18 @@ workflows:
         - 'marocchino/sticky-pull-request-comment@v3.0.5'
     '.github/workflows/i18n-tasks.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/label-contribution.yml': []
     '.github/workflows/migrate-without-optional-extensions.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/npm-audit.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
     '.github/workflows/openapi.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/packager.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
@@ -92,13 +92,13 @@ workflows:
     '.github/workflows/rubocop-core.yml':
         - 'actions/checkout@v7.0.1'
         - 'reviewdog/action-rubocop@v2.23.0'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/seed-all-locales.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/semgrep-scan-core.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.4'
+        - 'github/codeql-action@v4.39.5'
     '.github/workflows/service-worker-test.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
@@ -117,7 +117,7 @@ workflows:
     '.github/workflows/work-package-check.yml':
         - 'actions/checkout@v7.0.1'
         - 'marocchino/sticky-pull-request-comment@v3.0.5'
-        - 'ruby/setup-ruby@v1.343.0'
+        - 'ruby/setup-ruby@v1.345.0'
     '.github/workflows/yamllint-core.yml':
         - 'actions/checkout@v7.0.1'
         - 'reviewdog/action-yamllint@v1.26.0'
@@ -175,9 +175,9 @@ dependencies:
         commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
         owner_id: 9919
         repo_id: 259445878
-    'github/codeql-action@v4.39.4':
-        ref: 'v4.39.4'
-        commit: 'sha1-1bd86f2fdb4b86187fa4059f16f31a3202acc9ea'
+    'github/codeql-action@v4.39.5':
+        ref: 'v4.39.5'
+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
     'marocchino/sticky-pull-request-comment@v3.0.5':
@@ -222,9 +222,9 @@ dependencies:
         commit: 'sha1-020fba38ce9fed550c704d933aeeb7d6360f7d47'
         owner_id: 48765237
         repo_id: 233270440
-    'ruby/setup-ruby@v1.343.0':
-        ref: 'v1.343.0'
-        commit: 'sha1-be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18'
+    'ruby/setup-ruby@v1.345.0':
+        ref: 'v1.345.0'
+        commit: 'sha1-145243922b4465b78e04dd66294782c7de45901f'
         owner_id: 210414
         repo_id: 231208785
     'runs-on/action@v2.7.1':

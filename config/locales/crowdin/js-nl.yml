@@ -117,7 +117,6 @@ nl:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Toevoegen
-    button_add_watcher: Watcher toevoegen
     button_advanced_filter: Geavanceerde filter
     button_back: Terug
     button_back_to_list_view: Terug naar het overzicht
@@ -349,6 +348,7 @@ nl:
     general_text_no: Nee
     general_text_yes: Ja
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Voor alle projecten
       close_search: Sluit zoekopdracht
       current_project: In dit project
@@ -356,8 +356,6 @@ nl:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recent bekeken
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: alle projecten
@@ -951,11 +949,6 @@ nl:
       list: Tabel
       timeline: Gantt
     watchers:
-      label_add: Kijkers toevoegen
-      label_discard: Selectie verwijderen
-      label_error_loading: Er is een fout opgetreden tijdens het laden van de volgers
-      label_loading: volgers worden geladen...
-      label_search_watchers: Zoek volgers
       typeahead_placeholder: Zoek naar mogelijke toezichthouders
     wiki_formatting:
       code: Inline-code

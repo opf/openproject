@@ -15,9 +15,9 @@ zh-TW:
         url: Payload URL
     models:
       webhooks/log:
-        other: Webhook logs
+        other: Webhook 記錄
       webhooks/webhook:
-        other: Webhooks
+        other: Webhook
   plugin_openproject_webhooks:
     description: 為更良好整合第三方服務，提供外掛程式 API 支援 OpenProject Webhook
     name: OpenProject Webhooks
@@ -25,20 +25,20 @@ zh-TW:
     outgoing:
       deliveries:
         no_results_table: 過去幾天內，此 webhook 沒有任何傳送記錄。
-        time: 配送時間
-        title: 最近推送記錄
+        time: 傳送時間
+        title: 最近傳送記錄
       events:
         comment: 留言
         created: 已建立
         internal_comment: 內部留言
         updated: 已更新
-      explanation_html: 'Upon the occurrence of an event like the creation of a work package or an update on a project, OpenProject will send a POST request to the configured web endpoints. Oftentimes, the event is sent after the [configured aggregation period](aggregation_path) has passed.
+      explanation_html: '發生事件時（例如建立任務或更新專案），OpenProject 會向設定的網路端點傳送 POST 請求。事件通常會在[設定的合併期間](aggregation_path)過後才傳送。
 
         '
       form:
-        apiv3_doc_url: 如需詳細資訊，請造訪 API 文件
+        apiv3_doc_url: 如需詳細資訊，請參閱 API 說明文件
         description:
-          placeholder: Webhook的額外描述
+          placeholder: Webhook 的額外描述
         enabled:
           description: '勾選時，webhook 會在選取的事件中觸發。取消勾選可停用。
 
@@ -54,7 +54,7 @@ zh-TW:
           selected: 只限已選取的專案
           title: 已啟用的專案
         secret:
-          description: '如果設定，OpenProject 會使用此秘密值來簽署 webhook 有效負載。
+          description: '若有設定，OpenProject 會使用此密鑰值簽署 webhook payload。
 
             '
         selected_project_ids:
@@ -62,17 +62,17 @@ zh-TW:
       label_add_new: 新增 Webhook
       label_edit: 編輯 Webhook
       label_x_events:
-        one: "%{count} event"
+        one: "%{count} 個事件"
         other: "%{count} 個事件"
         zero: 沒有事件
-      no_results_table: 尚未定義任何webhooks 。
+      no_results_table: 尚未定義任何 webhook。
       status:
         disabled: Webhook 已停用
         disabled_text: 點擊編輯按鈕以啟用 Webhook。
         enabled: Webhook 已啟用
-        enabled_text: Webhook 會針對下列定義的事件發出有效負載。
+        enabled_text: Webhook 會針對下列定義的事件傳送 payload。
     plural: Webhooks
     resources:
       time_entry:
-        name: Time entry
+        name: 工時紀錄
     singular: Webhook

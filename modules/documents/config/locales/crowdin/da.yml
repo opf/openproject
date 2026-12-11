@@ -145,6 +145,9 @@ da:
         description_server_unavailable: |-
           Dokumentet kan ikke åbnes, fordi serveren til tekstsamarbejde i realtid ikke kan nås.
           Kontakt administratoren, hvis problemet fortsætter.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Dokumentfaner
     subheader:
       filter:

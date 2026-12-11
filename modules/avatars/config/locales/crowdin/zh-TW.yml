@@ -1,49 +1,49 @@
 ---
 zh-TW:
-  are_you_sure_delete_avatar: 您確定要刪除您的大頭貼？
-  avatar_deleted: 大頭貼刪除成功
+  are_you_sure_delete_avatar: 確定要刪除您的大頭貼嗎？
+  avatar_deleted: 已成功刪除大頭貼
   avatars:
-    background_color_hint: Leave blank for an automatic color.
-    delete_image: Delete image
-    edit_avatar: Edit avatar
-    image_hint: Choose a JPG, PNG, or GIF. Your image is saved when you select Save.
-    image_required: Choose an image, or select a different avatar option.
-    label_avatar_text: Avatar text
-    label_background_color: Background color
-    label_gravatar: 大頭貼
-    label_local_avatar: 自定大頭貼
-    label_option: Avatar option
-    manage_gravatar: Manage your image on Gravatar
-    message_avatar_updated: Avatar changed successfully.
-    preview: Preview
-    randomize_color: Randomize color
+    background_color_hint: 留空則自動選擇顏色。
+    delete_image: 刪除圖片
+    edit_avatar: 編輯大頭貼
+    image_hint: 請選擇 JPG、PNG 或 GIF 圖片。按一下「儲存」後才會儲存圖片。
+    image_required: 請選擇圖片，或選擇其他大頭貼選項。
+    label_avatar_text: 大頭貼文字
+    label_background_color: 背景顏色
+    label_gravatar: Gravatar
+    label_local_avatar: 自訂大頭貼
+    label_option: 大頭貼選項
+    manage_gravatar: 在 Gravatar 上管理您的圖片
+    message_avatar_updated: 已成功變更大頭貼。
+    preview: 預覽
+    randomize_color: 隨機顏色
     settings:
-      enable_gravatars: 啟用使用者的圖像
-      enable_local_avatars: 啟用使用者的客製化分身
+      enable_gravatars: 為使用者啟用 Gravatar
+      enable_local_avatars: 為使用者啟用自訂大頭貼
       gravatar_default: 預設大頭貼
-    text_avatar_text: Enter up to two characters. Leave blank to use your name's initials.
-    text_invalid_error: Use only visible characters.
-    text_length_error: Enter up to two characters.
+    text_avatar_text: 最多輸入兩個字元。留空則使用您姓名的縮寫。
+    text_invalid_error: 只能使用可見字元。
+    text_length_error: 最多輸入兩個字元。
     types:
       gravatar:
-        description: The image registered for your email address on Gravatar
+        description: 您的電子郵件地址在 Gravatar 上註冊的圖片
         label: Gravatar
       image:
-        description: A custom image you can upload to this instance
-        label: Image
+        description: 您可上傳至此實例的自訂圖片
+        label: 圖片
       initials:
-        description: Use your name's initials or override them with up to two characters.
-        label: Initials
-  empty_file_error: 請上傳一個有效的圖片 （jpg, png, gif)
+        description: 使用您姓名的縮寫，或以最多兩個字元自訂。
+        label: 縮寫
+  empty_file_error: 請上傳有效的圖片（jpg、png、gif）
   error_image_size: 圖片太大。
   error_image_upload: 儲存大頭貼時發生錯誤
   label_avatar: 大頭貼
   label_avatar_plural: 大頭貼
   label_choose_avatar: 選擇大頭貼
   label_current_avatar: 目前大頭貼
-  message_avatar_uploaded: 大頭照上傳成功。
+  message_avatar_uploaded: 已成功上傳大頭貼。
   plugin_openproject_avatars:
     description: 本外掛允許 OpenProject 使用者上傳圖片作為大頭貼或使用 Gravatar 註冊圖片
     name: 大頭貼
   unable_to_delete_avatar: 大頭貼刪除失敗
-  wrong_file_format: 允許的格式是jpg, png以及gif
+  wrong_file_format: 允許的格式為 jpg、png 和 gif

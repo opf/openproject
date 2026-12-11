@@ -57,7 +57,7 @@ module LlmModels
       previous, current = llm_model.saved_change_to_external_id
       return if previous.blank?
 
-      connection.capability_verdicts.where(model_id: previous).update_all(model_id: current)
+      llm_model.inference_provider.capability_verdicts.where(model_id: previous).update_all(model_id: current)
       connection.update_columns(env_provisioned_at: nil, env_fingerprint: nil) if llm_model.connection_defaults.any?
     end
   end

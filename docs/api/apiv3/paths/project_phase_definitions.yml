@@ -4,7 +4,7 @@ get:
   summary: List project phase definitions
   operationId: list_project_phase_definitions
   tags:
-    - Project Phase Definitions
+    - Project phase definitions
   description: |-
     Returns a collection of all project phase definitions.
     The result set is always limited to only contain project phase definitions the client is allowed to see.

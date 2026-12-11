@@ -4,7 +4,7 @@ get:
   summary: List repository commits of a work package
   operationId: list_work_package_repository_commits
   tags:
-    - Work Packages
+    - Work packages
     - Repositories
   description: |-
     Returns a paginated collection of the repository commits linked to the given work package.

@@ -117,7 +117,6 @@ da:
       toggle_title: Baseline
     breadcrumb: Brødkrumme
     button_add: Tilføj
-    button_add_watcher: Tilføj følger
     button_advanced_filter: Avanceret filter
     button_back: Tilbage
     button_back_to_list_view: Tilbage til listevisning
@@ -349,6 +348,7 @@ da:
     general_text_no: nej
     general_text_yes: ja
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: I alle projekter
       close_search: Luk søgning
       current_project: I dette projekt
@@ -356,8 +356,6 @@ da:
       direct_hit_available: Der blev fundet en arbejdspakke med præcis dette id. Tryk på Enter for at åbne den.
       items_available: "%{count} elementer tilgængelige"
       recently_viewed: Senest vist
-      search_by_meaning: Søg ud fra betydning
-      search_mode: Søgetilstand
       search_placeholder_expanded: Søg efter arbejdspakker på emne, projekt, type, status eller id
       title:
         all_projects: alle projekter
@@ -951,11 +949,6 @@ da:
       list: Tabel
       timeline: Gantt
     watchers:
-      label_add: Tilføj følgere
-      label_discard: Kassér valg
-      label_error_loading: Der opstod en fejl under indlæsning af følgerne
-      label_loading: indlæser følgere...
-      label_search_watchers: Søg efter følgere
       typeahead_placeholder: Søg efter mulige følgere
     wiki_formatting:
       code: Kode i linjen

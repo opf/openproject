@@ -37,7 +37,7 @@ module ITSM
 
     normalizes :sender_email, with: EmailAddress::NORMALIZE
 
-    validates :sender_email, presence: true
+    validates :sender_email, presence: true, email: { allow_blank: true }
 
     def self.first_of(project) = includes(:mail_server).order(:id).find_by(project:)
 

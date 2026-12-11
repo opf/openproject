@@ -47,6 +47,14 @@ RSpec.describe "Jira instance configuration", :js do
       expect(page).to have_text("The token must belong to a Jira administrator.")
     end
 
+    it "masks the credential inputs" do
+      expect(page).to have_field("Personal access token (PAT)", type: "password")
+
+      choose "Basic auth"
+
+      expect(page).to have_field("Password", type: "password")
+    end
+
     it "cancels back to the Jira import overview" do
       click_on "Cancel"
 
@@ -83,12 +91,13 @@ RSpec.describe "Jira instance configuration", :js do
       expect(page).to have_checked_field("Exclude resolution fields for this configuration")
     end
 
-    it "shows an error when name is blank" do
+    it "shows an error and clears the token input when name is blank" do
       fill_in "Jira Server/Data Center URL", with: "https://jira.example.com"
       fill_in "Personal access token (PAT)", with: "secret_token"
       click_on "Add configuration"
 
       expect(page).to have_text("Jira instance name can't be blank")
+      expect(page).to have_field("Personal access token (PAT)", with: "")
     end
 
     it "shows an error when URL is blank" do
@@ -125,7 +134,7 @@ RSpec.describe "Jira instance configuration", :js do
       end
 
       expect_flash(message: "Personal access token (PAT) was successfully deleted.")
-      expect(page).to have_field("Personal access token (PAT)", type: "text", disabled: false)
+      expect(page).to have_field("Personal access token (PAT)", type: "text", type: "password", disabled: false)
       expect(jira.reload.personal_access_token).to be_nil
     end
 
@@ -175,11 +184,11 @@ RSpec.describe "Jira instance configuration", :js do
       click_on "Save configuration"
 
       expect(page).to have_text(I18n.t(:notice_successful_update))
-      expect(server_info_request).not_to have_been_requested
+      expect(myself_request).not_to have_been_requested
     end
 
     context "when Jira rejects the credentials" do
-      before { stub_request(:get, "#{url}/rest/api/2/mypermissions").to_return(status: 401) }
+      before { stub_request(:get, "#{url}/rest/api/2/myself").to_return(status: 401) }
 
       it "checks the form values in the side panel without saving them" do
         visit new_admin_import_jira_path
@@ -191,7 +200,7 @@ RSpec.describe "Jira instance configuration", :js do
         click_on "Test Connection"
 
         expect(page).to have_text("Checked the values in the form. They are not saved yet.")
-        expect(page).to have_text("ERR_CREDENTIALS_REJECTED")
+        expect(page).to have_text("ERR_UNAUTHORIZED")
         expect(page).to have_button("Test Connection", disabled: false)
         expect(Import::Jira.count).to eq(0)
       end
@@ -203,7 +212,7 @@ RSpec.describe "Jira instance configuration", :js do
         visit edit_admin_import_jira_path(jira)
 
         expect(page).to have_text("Last check:")
-        expect(page).to have_text("ERR_CREDENTIALS_REJECTED")
+        expect(page).to have_text("ERR_UNAUTHORIZED")
       end
 
       it "checks the stored configuration from the edit form" do
@@ -213,7 +222,7 @@ RSpec.describe "Jira instance configuration", :js do
         click_on "Test Connection"
 
         expect(page).to have_text("Checked the values in the form. They are not saved yet.")
-        expect(page).to have_text("ERR_CREDENTIALS_REJECTED")
+        expect(page).to have_text("ERR_UNAUTHORIZED")
       end
 
       it "saves a new configuration and shows the failed check on its edit form" do
@@ -229,7 +238,7 @@ RSpec.describe "Jira instance configuration", :js do
         end
         expect(page).to have_current_path(edit_admin_import_jira_path(Import::Jira.sole))
         expect(page).to have_text("Last check:")
-        expect(page).to have_text("ERR_CREDENTIALS_REJECTED")
+        expect(page).to have_text("ERR_UNAUTHORIZED")
       end
 
       context "when saving a changed URL" do
@@ -246,7 +255,7 @@ RSpec.describe "Jira instance configuration", :js do
 
           expect(page).to have_no_modal "Connection check failed"
           expect(page).to have_current_path(edit_admin_import_jira_path(jira))
-          expect(page).to have_text("ERR_CREDENTIALS_REJECTED")
+          expect(page).to have_text("ERR_UNAUTHORIZED")
         end
 
         it "goes to the configuration page when continuing anyway" do

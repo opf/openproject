@@ -117,7 +117,6 @@ cs:
       toggle_title: Směrný plán
     breadcrumb: Navigační lišta
     button_add: Přidat
-    button_add_watcher: Přidat sledující
     button_advanced_filter: Pokročilý filtr
     button_back: Zpět
     button_back_to_list_view: Zpět na seznam
@@ -349,6 +348,7 @@ cs:
     general_text_no: ne
     general_text_yes: ano
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Ve všech projektech
       close_search: Zavřít hledání
       current_project: V tomto projektu
@@ -356,8 +356,6 @@ cs:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} položek je k dispozici"
       recently_viewed: Nedávno zobrazené
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: všechny projekty
@@ -973,11 +971,6 @@ cs:
       list: Tabulka
       timeline: Ganttův diagram
     watchers:
-      label_add: Přidat sledující
-      label_discard: Zrušit výběr
-      label_error_loading: Při načítání pozorovatelů došlo k chybě
-      label_loading: načítám sledující...
-      label_search_watchers: Hledat sledující
       typeahead_placeholder: Hledání možných přihlížejících
     wiki_formatting:
       code: Vložený kód

@@ -88,6 +88,8 @@ cs:
         injects_type_template: Insert work package type template
         label: Label
         prompt: Prompt
+        result_mode: Result
+        temperature: Temperature
         types: Work package types
         usage_scope: Scope
       ai/text_transform_run:
@@ -297,7 +299,7 @@ cs:
         enabled_modules: Povolené moduly
         identifier: Identifikátor
         latest_activity_at: Poslední aktivita
-        parent: Podprojekt
+        parent: Nadřazený projekt
         portfolio: Portfolio
         program: Program
         project_creation_wizard_assignee_custom_field: Assignee when submitted
@@ -478,6 +480,7 @@ cs:
         avatar_type: Avatar type
         button_update_alerts: Upravit upozornění
         button_update_look_and_feel: Aktualizovat vzhled a chování
+        button_update_search: Update search
         button_update_user_information: Aktualizovat profil
         comments_sorting: Řazení Aktivit pracovního balíčku
         daily_reminders: Denní připomenutí
@@ -490,6 +493,7 @@ cs:
         force_light_theme_contrast_caption: Během automatického barevného módu použít vysoce kontrastní verzi světlého režimu.
         header_alerts: Upozornění
         header_look_and_feel: Vzhled a chování
+        header_search: Search
         impaired: Režim usnadnění
         increase_contrast: Zvýšit kontrast
         increase_contrast_caption: Enables high-contrast mode for the chosen color mode.
@@ -497,6 +501,11 @@ cs:
         mode_guideline: Některé režimy přepíšou barvy vlastního motivu z důvodu lepší přístupnosti a čitelnosti. Chcete-li plně využít možnosti vlastního motivu, vyberte prosím režim „Světlý“.
         require_double_click_for_inline_edit: Require double click to edit fields
         require_double_click_for_inline_edit_caption: When enabled, a single click no longer opens a field for editing. This makes it easier to select and copy text, e.g. in a work package description.
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: Barevný režim
         time_format: Time format
         time_zone: Časové pásmo
@@ -553,6 +562,7 @@ cs:
         duration: Doba trvání
         end_deletion: Konec odstranění
         end_insertion: Konec vložení
+        external_links: External links
         identifier: Identifier
         ignore_non_working_days: Ignorovat nepracovní dny
         include_non_working_days:
@@ -611,6 +621,7 @@ cs:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: je povinné. Nelze odstranit.
         cant_link_a_work_package_with_a_descendant: Pracovní balíček nemůže být propojen s jedním z jeho podúkolů.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Tento vztah by vytvořil kruhovou závislost.
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: neshoduje se s %{attribute}.
@@ -693,6 +704,14 @@ cs:
         user_in_ldap_managed_department: This user belongs to a department managed by LDAP synchronization and cannot be moved.
         wrong_length: má chybnou délku (měla by být %{count} znaků).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -843,7 +862,7 @@ cs:
               format: "%{message}"
               taken: Nepracovní den již existuje pro %{value}.
         notifications:
-          at_least_one_channel: Alespoň jeden kanál pro odesílání oznámení musí být specifikován.
+          at_least_one_channel: Pro odesílání notifikací musí být specifikován alespoň jeden kanál
           attributes:
             mail_reminder_sent:
               set_on_creation: 'nelze nastavit na prevdivé při vytváření oznámení '
@@ -969,6 +988,16 @@ cs:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: Doba trvání musí být kladná čísla.
               hours_per_day_are_missing: Musí být stanoven počet hodin denně.
               hours_per_day_is_out_of_bounds: Počet hodin za den nesmí být více než 24.
@@ -1400,10 +1429,10 @@ cs:
         many: Non-working days
         other: Non-working days
       notification:
-        one: Oznámení
-        few: Oznámení
-        many: Oznámení
-        other: Oznámení
+        one: Notifikace
+        few: Notifikací
+        many: Notifikací
+        other: Notifikace
       notification_setting:
         one: Notification setting
         few: Notification settings
@@ -1899,7 +1928,6 @@ cs:
       connection_check:
         authorization:
           administrator: Jira administrator
-          credentials_accepted: Credentials accepted
           header: Authorization
         configuration:
           credentials_present: Credentials
@@ -1919,9 +1947,12 @@ cs:
           basic_auth_password_missing: No password is entered for basic auth.
           basic_auth_required: The Jira Migrator needs basic auth for Jira %{version}. Select basic auth and enter the username and password of a Jira administrator.
           basic_auth_username_missing: No username is entered for basic auth.
-          credentials_rejected: Jira rejected the credentials. Check that they are correct and have not expired.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: The server at this URL did not answer with JSON. Check the URL.
           invalid_url: Enter a valid URL that starts with http:// or https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: The Jira user behind these credentials is not a Jira administrator. Use the credentials of a Jira administrator.
           not_found: The server at this URL has no Jira API. Check the URL.
           not_jira: The server at this URL did not answer like Jira. Check the URL.
@@ -1929,6 +1960,7 @@ cs:
           ssl_error: The secure connection to Jira failed. Check that the Jira certificate is valid and trusted by OpenProject.
           ssrf_blocked: The Jira host resolves to a private IP address, which OpenProject blocks. If Jira runs on an internal network, add its IP address to the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable and restart OpenProject.
           timeout: Jira did not answer in time. Check the URL and that OpenProject can reach the Jira server.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira answered in a way OpenProject did not expect. Check that the URL points to Jira.
           unknown_version: OpenProject could not determine the Jira version. The import might not work as expected. Proceed at your own risk.
           unreachable: Jira could not be reached. Check the URL and that OpenProject can reach the Jira server.
@@ -1938,6 +1970,7 @@ cs:
         not_checked: Not checked yet.
         server:
           auth_method_supported: Authentication method
+          credentials_accepted: Credentials accepted
           header: Jira server
           reachable: Server reachable
           responds_as_jira: Responds as Jira
@@ -2000,12 +2033,18 @@ cs:
             title: Create labels
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: Create parent-child relations for '%{jira_project_name}'
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: Create project '%{jira_project_name}'
           JiraCreateProjectRoleJob:
             title: Create 'JiraMember' project role
           JiraCreateProjectTimeEntriesJob:
             title: Create time entries for '%{jira_project_name}'
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: Create versions for '%{jira_project_name}'
           JiraCreateProjectWorkPackagesJob:
@@ -2014,10 +2053,12 @@ cs:
             title: Create relations for '%{jira_project_name}'
           JiraCreateSprintsJob:
             title: Create sprints
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: Create users
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Download work package attachments for '%{jira_project_name}'
           JiraFetchCustomFieldJob:
@@ -2028,6 +2069,8 @@ cs:
             title: Fetch priorities
           JiraFetchProjectBoardsJob:
             title: Fetch boards for project '%{jira_project_name}'
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: Fetch issues for project '%{jira_project_name}'
           JiraFetchProjectVersionsJob:
@@ -2268,8 +2311,8 @@ cs:
               rest_line_text: Downloading attachments for %{projects_number} more projects
               title: Download attachments
             '2':
-              rest_line_text: Fetching issues, boards and versions for %{projects_number} more projects
-              title: Fetch project issues, boards and versions
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: Fetch users, sprints and custom fields
@@ -2278,13 +2321,13 @@ cs:
               title: Create users, groups and memberships
             '5':
               rest_line_text: ''
-              title: Create roles and custom fields
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: Creating %{projects_number} more projects
               title: Create projects
             '7':
-              rest_line_text: Creating versions and sprints for %{projects_number} more projects
-              title: Create project versions and sprints
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: Creating work packages for %{projects_number} more projects
               title: Create work packages
@@ -2589,13 +2632,21 @@ cs:
       form:
         injects_type_template_caption: If checked, the description template of the work package type is automatically added to the prompt. The prompt should contain instructions on what to do with the template.
         label_caption: This is the name that will be visible to users in the editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Select types
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: Add work package types for which this action should be available. All available variants will automatically be included.
         usage_scope_caption: 'You can limit where this action is visible: everywhere (including comments, wikis and custom fields), for all work package types or for certain work package types.'
       index:
+        assistant_details_title: Assistant details
         description: The text assistant gives users LLM-powered actions to help them write, organize and review their work package description text. Here, you can create new actions using your own prompts and instructions.
         label_add_action: Action
         label_aria_add_action: Add action
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: Actions
       index_component:
         blank_slate:
@@ -2607,6 +2658,13 @@ cs:
         title: Action
       new:
         title: New text action
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Action menu
         label_toggle: Toggle %{label}
@@ -2615,6 +2673,15 @@ cs:
           few: "%{count} work package types"
           many: "%{count} work package types"
           other: "%{count} work package types"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: All work package types
         everywhere: Everywhere
@@ -2686,12 +2753,14 @@ cs:
       pane:
         cancel: Cancel
         close: Close
+        copied: Copied
         copy: Copy
         discard: Discard
         editor_gone: The editor is no longer open, so the text cannot be replaced. You can still copy it.
         failed_title: Generation failed
         generating: Generating…
         mentions_converted: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally. After Replace, you can mention them again in the editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Replace
         request_failed: The request failed. Close the result and try again.
         selection_gone: The selected text is no longer there, so it cannot be replaced. You can still copy it.
@@ -2700,6 +2769,7 @@ cs:
         title: AI result
         try_again: Try again
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Content
     is_active: aktuálně zobrazené
     is_inactive: v současné době nejsou zobrazeny
@@ -3657,7 +3727,7 @@ cs:
       board_view: Advanced Boards
       calculated_values: Calculated values
       capture_external_links: Capture External Links
-      custom_actions: Custom Actions
+      custom_actions: Automations
       custom_field_hierarchies: Hierarchie
       customize_life_cycle: Přizpůsobit životní cyklus
       define_custom_style: Vlastní motiv a logo
@@ -3928,9 +3998,11 @@ cs:
       heading: Ukázkové PDF
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: By default all attributes added as columns in the work package list are selected. Long text fields are not available in the attribute table, but can be displayed below it.
         input_caption_required: Není možné exportovat zobrazení bez jakéhokoli sloupce. Přidejte prosím alespoň jeden sloupec.
         input_caption_table: By default all attributes added as columns in the work package list are selected. Long text fields are not available in table based exports.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Přidat sloupce do tabulky atributů
       format:
         label: Formát souboru
@@ -3943,7 +4015,8 @@ cs:
             label: XLS
       pdf:
         column_width:
-          label: Šířka sloupce tabulky
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Střední
             narrow: Úzký
@@ -3961,6 +4034,12 @@ cs:
             table:
               caption: Export seznamu pracovních balíčků do tabulky s požadovanými sloupci.
               label: Tabulka
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: Vyberte úroveň přiblížení pro data zobrazená v grafu.
           label: Úrovně přiblížení
@@ -4402,6 +4481,7 @@ cs:
         totals_removed_from_childless_work_packages: Work and progress totals automatically removed for non-parent work packages with <a href="%{href}" target="_blank">version update</a>. This is a maintenance task and can be safely ignored.
       total_percent_complete_mode_changed_to_simple_average: Pracovní hodnoty podřízených pracovních balíčků jsou ignorovány.
       total_percent_complete_mode_changed_to_work_weighted_average: Podřízené pracovní balíčky bez položky Práce jsou ignorovány.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: prostřednictvím změn souvisejícího pracovního balíčku
       work_package_children_changed_times: podle změn na potomka %{link}
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -4440,6 +4520,7 @@ cs:
       system_update: 'Aktualizace systémem OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: Výpočet % úplných celků nyní na základě jednoduchého průměru pouze % úplných hodnot.
       total_percent_complete_mode_changed_to_work_weighted_average: Výpočet % úplných celků nyní vážený Prací.
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 'Aktualizován duplikát pracovního balíčku:'
       work_package_parent_deleted: Parent removed
@@ -4633,6 +4714,7 @@ cs:
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(deleted option)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organizace
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).
@@ -4934,7 +5016,7 @@ cs:
   label_permissions_report: Přehled oprávnění
   label_personalize_page: Přizpůsobit tuto stránku
   label_placeholder_user_new: ''
-  label_placeholder_user_plural: placeholder uživatelé
+  label_placeholder_user_plural: Placeholder uživatelé
   label_planning: Plánování
   label_please_login: Přihlaste se prosím
   label_plugins: Pluginy
@@ -4965,7 +5047,7 @@ cs:
   label_project_attribute_plural: Atributy projektu
   label_project_attributes_plural: Atributy projektu
   label_project_attributes_settings: ''
-  label_project_copy_notifications: Během kopie projektu odeslat oznámení e-mailem
+  label_project_copy_notifications: Během kopírování projektu odeslat notifikace e-mailem
   label_project_count: Celkový počet projektů
   label_project_custom_field_plural: Atributy projektu
   label_project_default_type: Povolit prázdný typ
@@ -5147,7 +5229,7 @@ cs:
   label_version_edit: Upravit verzi
   label_version_new: Nová verze
   label_version_plural: Verze
-  label_version_sharing_descendants: S Podprojekty
+  label_version_sharing_descendants: S podprojekty
   label_version_sharing_hierarchy: S hierarchií projektu
   label_version_sharing_none: Není sdíleno
   label_version_sharing_system: Se všemi projekty
@@ -5371,8 +5453,8 @@ cs:
     digests:
       including_mention_plural: včetně %{number_mentioned} zmínění
       including_mention_singular: včetně zmínky
-      unread_notification_plural: "%{number_unread} nepřečtených oznámení"
-      unread_notification_singular: 1 nepřečtené oznámení
+      unread_notification_plural: "%{number_unread} nepřečtených notifikací"
+      unread_notification_singular: 1 nepřečtená notifikace
       you_have: Máte
     logo_alt_text: Logo
     mention:
@@ -5380,7 +5462,7 @@ cs:
       message_subject: "%{user_name} mentioned you in %{subject}"
       subject: "%{user_name} mentioned you in %{id} - %{subject}"
     notification:
-      center: Centrum oznámení
+      center: Centrum notifikací
       see_in_center: Zobrazit komentář v oznamovacím centru
       settings: Změnit nastavení e-mailu
     reminder_notifications:
@@ -5430,7 +5512,7 @@ cs:
             text: Pro více informací zkontrolujte úložiště souborů
     work_packages:
       created_at: 'Vytvořeno v %{timestamp} uživatelem %{user} '
-      login_to_see_all: Přihlaste se pro zobrazení všech oznámení.
+      login_to_see_all: Přihlaste se pro zobrazení všech notifikací.
       mentioned: Byli jste <b>zmíněni v komentáři</b>
       mentioned_by: "%{user} vás zmínil v komentáři OpenProject"
       more_to_see:
@@ -5444,7 +5526,7 @@ cs:
         date_alert_due_date: Upozornění na datum
         date_alert_start_date: Upozornění na datum
         mentioned: Zmíněné
-        prefix: 'Obdrženo z důvodu nastavení oznámení: %{reason}'
+        prefix: 'Obdrženo z důvodu nastavení notifikací: %{reason}'
         reminder: Připomínka
         responsible: Odpovědný
         shared: Sdílené
@@ -5606,7 +5688,7 @@ cs:
       aggregation: Agregace
       ai: Umělá Inteligence (AI)
       api_and_webhooks: API & Webhooky
-      mail_notification: E-mailová upozornění
+      mail_notification: E-mailové notifikace
       mails_and_notifications: E-maily a oznámení
       mcp_configurations: Protokol MCP (Model Context Protocol)
       push_notifications: Browser notifications
@@ -5937,7 +6019,7 @@ cs:
       responsible: Odpovědný
       shared: Sdíleno
       watched: Sledující
-    send_notifications: Odeslat oznámení pro tuto akci
+    send_notifications: Pro tuto akci odeslat notifikaci
     work_packages:
       subject:
         assigned: Byli jste přiřazeni k %{work_package}
@@ -6310,7 +6392,7 @@ cs:
   permission_move_work_packages: Přesun pracovních balíčků
   permission_project_identifier_visibility_caution: 'Caution: users with this permission can find out whether a project identifier is already taken, even by projects they cannot see. [Learn more](project_identifier_visibility_url)'
   permission_save_bcf_queries: Uložit dotazy BCF
-  permission_save_queries: Uložit pohled
+  permission_save_queries: Uložit zobrazení
   permission_search_project: Hledat projekt
   permission_select_project_custom_fields: Vyberte atributy projektu
   permission_select_project_modules: Vyberte moduly projektu
@@ -7005,6 +7087,8 @@ cs:
   setting_after_login_default_redirect_url_example_html: 'Set a default path to redirect users after login, if no back link was provided. Redirects to home page if not set. <br/> Example: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: Allowed link protocols
   setting_allowed_link_protocols_text_html: Allow these protocols to be rendered as links in work package descriptions, long text fields and comments. For example, %{tel_code} or %{element_code}. Enter one protocol per line. <br/> Protocols %{http_code}, %{https_code}, and %{mailto_code} are always allowed.
   setting_antivirus_scan_action: Akce s infikovaným souborem
@@ -7082,6 +7166,8 @@ cs:
     '
   setting_date_format: Datum
   setting_default_language: Výchozí jazyk
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: Výchozí zapnutné moduly pro nový projekt
   setting_default_projects_public: Nové projekty nastavovat jako veřejné
   setting_default_projects_wiki: Enable wiki functionality for new projects by default
@@ -7294,9 +7380,6 @@ cs:
 
         '
       registration: Registrace
-      remapping_existing_users_hint: 'If enabled, allows any configured identity provider to login existing users based on their username, even if the user never signed in through that provider before. This can be useful when migrating the OpenProject instance to a new SSO provider, but is not recommended when using a provider that is not trusted by all users of your instance.
-
-        '
       sso: Jednotné přihlášení (SSO)
     brute_force_prevention: Automatizované blokování uživatelů
     date_format:
@@ -7326,7 +7409,7 @@ cs:
     language_name_being_default: "%{language_name} (výchozí)"
     notifications:
       delay_minutes_explanation: Odesílání e-mailu může být pozdrženo, aby bylo uživatelům s nakonfigurovaným v oznámení aplikace před odesláním pošty potvrzeno oznámení. Uživatelé, kteří si přečtou oznámení v aplikaci, nedostanou e-mail pro již přečtené oznámení.
-      events_explanation: Určuje, pro kterou událost je odeslán e-mail. Pracovní balíčky jsou z tohoto seznamu vyloučeny, protože oznámení pro ně mohou být nastavena speciálně pro každého uživatele.
+      events_explanation: Určuje, pro kterou událost je odeslán e-mail. Pracovní balíčky jsou z tohoto seznamu vyloučeny, protože notifikace pro ně mohou být nastavena speciálně pro každého uživatele.
     other: Ostatní
     passwords: Hesla
     project_attributes:
@@ -7439,7 +7522,10 @@ cs:
         label_built_in_attribute_actions: Built-in attribute actions
       custom_field_row_component:
         label_user_custom_field_actions: User attribute actions
-      label_move_to_section: Move to %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Add a user attribute
         label_edit_section: Edit title
@@ -7652,7 +7738,7 @@ cs:
   text_diff_truncated: "... Toto rozlišení bylo zkráceno, protože přesahuje maximální velikost, kterou lze zobrazit."
   text_email_delivery_letter_opener: Letter opener is used to render emails as files in your Rails tmp folder. Emails will automatically open in your browser if supported.
   text_email_delivery_not_configured: |-
-    Doručení e-mailu není nakonfigurováno a oznámení jsou zakázána.
+    Doručení e-mailu není nakonfigurováno a notifikace jsou zakázány.
     Nakonfigurujte váš SMTP server pro jejich povolení.
   text_enumeration_category_reassign_to: 'Přiřadit je k této hodnotě:'
   text_enumeration_destroy_question: "%{count} objektů je přiřazeno k této hodnotě."
@@ -8608,6 +8694,13 @@ cs:
       relates_to_description: Vytvoří viditelný odkaz mezi oběma pracovními balíčky bez dodatečného efektu
       required_description: Označí tento pracovní balíček jako nevyhnutnost na související
       requires_description: Označí související pracovní balíček jako požadavek k tomuto
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: "%{work_package} is now assigned to you."

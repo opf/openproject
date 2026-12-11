@@ -117,7 +117,6 @@ ru:
       toggle_title: Базовый уровень
     breadcrumb: Навигационная цепочка
     button_add: Добавить
-    button_add_watcher: Добавить наблюдателя
     button_advanced_filter: Расширенный фильтр
     button_back: Назад
     button_back_to_list_view: Вернуться к просмотру списка
@@ -166,7 +165,7 @@ ru:
     button_start_timer: Запустить таймер
     button_stop_timer: Остановить таймер
     button_uncheck_all: Снять все отметки
-    button_update: Обновление
+    button_update: Обновить
     button_view_markdown: View Markdown
     caption_rate_history: История оценок
     card:
@@ -349,6 +348,7 @@ ru:
     general_text_no: нет
     general_text_yes: Да
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Во всех проектах
       close_search: Закрыть поиск
       current_project: В этом проекте
@@ -356,8 +356,6 @@ ru:
       direct_hit_available: Пакет работ с точным идентификатором найден. Нажмите Enter для его открытия.
       items_available: "%{count} доступных элементов"
       recently_viewed: Недавно просмотренные
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Поиск пакетов работ по темам, проекту, типу, статусу или идентификатору
       title:
         all_projects: все проекты
@@ -971,11 +969,6 @@ ru:
       list: Таблица
       timeline: Гант
     watchers:
-      label_add: Добавить наблюдателей
-      label_discard: Отменить выбор
-      label_error_loading: При загрузке наблюдателей произошла ошибка
-      label_loading: Загрузка наблюдателей...
-      label_search_watchers: Поиск наблюдателей
       typeahead_placeholder: Поиск возможных наблюдателей
     wiki_formatting:
       code: Встроенный код

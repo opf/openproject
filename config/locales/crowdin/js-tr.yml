@@ -117,7 +117,6 @@ tr:
       toggle_title: Referens Zamanı
     breadcrumb: Gezinti Menüsü
     button_add: Ekle
-    button_add_watcher: Takipçi ekle
     button_advanced_filter: Gelişmiş filtre
     button_back: Geri
     button_back_to_list_view: Liste görünümüne geri dön
@@ -349,6 +348,7 @@ tr:
     general_text_no: hayır
     general_text_yes: evet
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Tüm projelerde
       close_search: Aramayı kapat
       current_project: Bu projede
@@ -356,8 +356,6 @@ tr:
       direct_hit_available: Tam kimliğe sahip iş paketi bulundu. Açmak için Enter tuşuna basın.
       items_available: "%{count} mevcut ürün"
       recently_viewed: Son görüntülenenler
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: İş paketlerini konu, proje, tür, durum veya kimliğe göre arama
       title:
         all_projects: tüm projeler
@@ -951,11 +949,6 @@ tr:
       list: tablo
       timeline: Gantt
     watchers:
-      label_add: Takip eden ekle
-      label_discard: Seçimi gözardı et
-      label_error_loading: Takip edenleri yüklerken bir hata oluştu
-      label_loading: takipçiler yükleniyor...
-      label_search_watchers: Takipçi arama
       typeahead_placeholder: Olası takipçiler için arayın
     wiki_formatting:
       code: Satır içi Kod

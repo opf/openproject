@@ -148,6 +148,9 @@ ru:
         description_server_unavailable: |-
           Невозможно открыть документ, потому что сервер совместной работы с текстом в реальном времени недоступен.
           Пожалуйста, свяжитесь с администратором, если проблема сохраняется.
+      session_ended_notice:
+        action: Log in
+        description: Your session has ended. Log in again to continue editing. Changes that were not yet saved are kept in this browser.
       tabs: Вкладки документа
     subheader:
       filter:

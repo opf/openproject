@@ -34,7 +34,7 @@ module LlmModels
     # must not carry over to a model re-added under the same name.
     def persist(service_result)
       super.tap do |call|
-        connection.capability_verdicts.where(model_id: model.external_id).delete_all if call.success?
+        model.inference_provider.capability_verdicts.where(model_id: model.external_id).delete_all if call.success?
       end
     end
   end

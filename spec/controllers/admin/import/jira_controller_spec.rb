@@ -362,6 +362,22 @@ RSpec.describe Admin::Import::JiraController do
       end
     end
 
+    context "when saving a configuration whose credential was deleted" do
+      let(:jira) { create(:jira, personal_access_token: nil) }
+      let(:connection_check) { ServiceResult.failure(result: instance_double(HealthReport, id: 42, unhealthy?: true)) }
+
+      before { allow(Import::Jiras::UpdateService).to receive(:new).and_call_original }
+
+      it "checks the connection and opens the failed check" do
+        patch :update, params: { id: jira.id, import_jira: { name: "Renamed" } }
+
+        expect(Import::Jiras::CheckConnectionService).to have_received(:new).with(jira)
+        expect(response).to redirect_to(edit_admin_import_jira_path(jira))
+        expect(flash[:op_modal]).to eq(component: Admin::Import::Jira::ConnectionCheckDialogComponent.name,
+                                       parameters: { health_report_id: 42 })
+      end
+    end
+
     context "when saving only a new name" do
       before { allow(Import::Jiras::UpdateService).to receive(:new).and_call_original }
 
@@ -606,7 +622,7 @@ RSpec.describe Admin::Import::JiraController do
         test_connection(form_values.merge(url: "ftp://jira.example.com"))
 
         expect(response.body).to include("ERR_INVALID_URL")
-        expect(server_info_request).not_to have_been_requested
+        expect(myself_request).not_to have_been_requested
       end
     end
 

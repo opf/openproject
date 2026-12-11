@@ -119,7 +119,7 @@ get:
         **Required permission:** view work package in any project
       headers: {}
   tags:
-    - Query Filter Instance Schema
+    - Query filter instance schema
   description: Returns the list of QueryFilterInstanceSchemas defined for a global
     query. That is a query not assigned to a project.
   operationId: list_query_filter_instance_schemas

@@ -343,6 +343,58 @@ describe('AiTextTransformPaneController', () => {
         expect(replace.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 8);
       });
 
+      const bannerMinHeight = () => parseFloat(getComputedStyle(pane()).minHeight);
+
+      async function prepareErrorBanner():Promise<() => void> {
+        pane().insertAdjacentHTML('beforeend', `
+          <style>[role="dialog"]:has([data-testid="error"]:not([hidden])) { min-height: min(360px, calc(100vh - 16px)); }</style>
+          <div data-testid="error" data-ai-text-transform-pane-target="error" hidden>
+            <span data-ai-text-transform-pane-target="errorMessage"></span>
+          </div>
+          <form id="apply"></form>`);
+        await ctx.nextFrame();
+        return () => document.getElementById('apply')!
+          .dispatchEvent(new CustomEvent('turbo:submit-end', { bubbles: true, detail: { success: false } }));
+      }
+
+      it('moves the pane up when the error banner raises its minimum height', async () => {
+        dragBy(byTestId('header'), 0, window.innerHeight);
+        const replace = growResult();
+        const failReplace = await prepareErrorBanner();
+        failReplace();
+
+        expect(rect().top).toBe(window.innerHeight - bannerMinHeight() - 8);
+        expect(rect().bottom).toBe(window.innerHeight - 8);
+        expect(replace.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight - 8);
+      });
+
+      it('does not resize the pane below the minimum height of the error banner', async () => {
+        dragBy(byTestId('header'), 0, window.innerHeight);
+        growResult();
+        const failReplace = await prepareErrorBanner();
+        failReplace();
+        dragBy(byTestId('resize-bottom-right'), 0, -window.innerHeight);
+
+        expect(bannerMinHeight()).toBeGreaterThan(240);
+        expect(pane().style.height).toBe(`${bannerMinHeight()}px`);
+        expect(rect().height).toBe(bannerMinHeight());
+      });
+
+      it('stays moved up when the error banner shows while the pane is being resized', async () => {
+        dragBy(byTestId('header'), 0, window.innerHeight);
+        growResult();
+        const failReplace = await prepareErrorBanner();
+        const handle = byTestId('resize-bottom-left');
+        const start = handle.getBoundingClientRect();
+        fireEvent.pointerDown(handle, { clientX: start.left, clientY: start.top, button: 0 });
+        failReplace();
+        fireEvent.pointerMove(window, { clientX: start.left - 10, clientY: start.top });
+        fireEvent.pointerUp(window);
+
+        expect(rect().top).toBe(window.innerHeight - bannerMinHeight() - 8);
+        expect(rect().bottom).toBe(window.innerHeight - 8);
+      });
+
       it('moves the next pane up when too little room is left below the remembered place', async () => {
         dragHalfwayDown();
         pane().style.top = `${window.innerHeight - 100}px`;
@@ -456,10 +508,14 @@ describe('AiTextTransformPaneController', () => {
       await ctx.nextFrame();
     }
 
-    async function scrollTo(top:number):Promise<void> {
+    // Firefox aligns the scroll position with the pixels it paints, so in the
+    // scaled preview of a headed run it differs from the one asked for.
+    async function scrollTo(top:number):Promise<number> {
       scrollArea().scrollTop = top;
+      const reached = scrollArea().scrollTop;
       fireEvent.scroll(scrollArea());
       await ctx.nextFrame();
+      return reached;
     }
 
     it('follows new output while scrolled to the end', async () => {
@@ -475,10 +531,11 @@ describe('AiTextTransformPaneController', () => {
     it('stops following once the user scrolls up', async () => {
       await mountScrollArea();
       await showLines(20);
-      await scrollTo(50);
+      const position = await scrollTo(50);
       await showLines(30);
 
-      expect(scrollArea().scrollTop).toBe(50);
+      expect(position).toBeCloseTo(50, 0);
+      expect(scrollArea().scrollTop).toBe(position);
     });
 
     it('follows again once the user scrolls back to the end', async () => {
@@ -636,11 +693,13 @@ describe('AiTextTransformPaneController', () => {
       await mountScrollArea();
       await showLines(20);
       scrollArea().scrollTop = 50;
+      const position = scrollArea().scrollTop;
       byTestId('output').innerHTML = lines(30);
       await ctx.nextFrame();
       await showLines(40);
 
-      expect(scrollArea().scrollTop).toBe(50);
+      expect(position).toBeCloseTo(50, 0);
+      expect(scrollArea().scrollTop).toBe(position);
     });
 
     it('follows again when new output overtakes the scroll event of reaching the end', async () => {
@@ -666,13 +725,14 @@ describe('AiTextTransformPaneController', () => {
       mountErrorBanner();
       await mountScrollArea();
       await showLines(20);
-      await scrollTo(100);
+      const position = await scrollTo(100);
       document.getElementById('apply')!.dispatchEvent(new CustomEvent('turbo:submit-end', { bubbles: true, detail: { success: false } }));
       await ctx.nextFrame();
 
       expect(byTestId('error')).toBeVisible();
       expect(scrollArea()).not.toContainElement(byTestId('error'));
-      expect(scrollArea().scrollTop).toBe(100);
+      expect(position).toBeCloseTo(100, 0);
+      expect(scrollArea().scrollTop).toBe(position);
     });
 
     it('shows the error banner outside the scroll area when polling gives up after the user scrolled up', async () => {
@@ -680,11 +740,12 @@ describe('AiTextTransformPaneController', () => {
       mountErrorBanner();
       await mountScrollArea('', runState('generating'));
       await showLines(20);
-      await scrollTo(100);
+      const position = await scrollTo(100);
       await vi.waitFor(() => expect(byTestId('error')).toBeVisible(), { timeout: 2000 });
 
       expect(scrollArea()).not.toContainElement(byTestId('error'));
-      expect(scrollArea().scrollTop).toBe(100);
+      expect(position).toBeCloseTo(100, 0);
+      expect(scrollArea().scrollTop).toBe(position);
     });
 
     it('reveals a notice that arrives above followed output', async () => {
@@ -699,11 +760,12 @@ describe('AiTextTransformPaneController', () => {
     it('keeps the reading position when a notice arrives after the user scrolled up', async () => {
       await mountScrollArea();
       await showLines(20);
-      await scrollTo(100);
+      const position = await scrollTo(100);
       scrollArea().innerHTML = `${banner('data-testid="notice" data-ai-text-transform-pane-target="notice"')}<div>${lines(20)}</div>`;
       await ctx.nextFrame();
 
-      expect(scrollArea().scrollTop).toBe(100);
+      expect(position).toBeCloseTo(100, 0);
+      expect(scrollArea().scrollTop).toBe(position);
       expect(isInScrollView(byTestId('notice'))).toBe(false);
     });
 

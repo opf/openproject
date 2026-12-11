@@ -29,11 +29,11 @@ We offer the Enterprise add-ons of OpenProject for two different OpenProject var
 - For the self-hosted (on-premises) OpenProject Enterprise on-premises edition
 
 If you want to run OpenProject on your own server, the OpenProject Enterprise on-premises edition is the right option.
-Have you already installed the [OpenProject Community edition](https://www.openproject.org/download-and-installation/)? If yes, you can request a trial license for the OpenProject Enterprise on-premises edition by clicking on the button "Free trial license" [here](https://www.openproject.org/de/enterprise-edition/) and test the Enterprise on-premises edition for 14 days for free.
+Have you already installed the [OpenProject Community edition](https://www.openproject.org/download-and-installation/)? If yes, you can request a trial license for the OpenProject Enterprise on-premises edition by clicking on the button "Free trial license" [here](https://www.openproject.org/enterprise-edition/) and test the Enterprise on-premises edition for 14 days for free.
 
 ### Can I have some users with Enterprise add-ons and some without?
 
-As the Enterprise Enterprise add-ons affect the whole instance (e.g. with project custom fields) it's not possible to upgrade only some users.
+As the Enterprise add-ons affect the whole instance (e.g. with project custom fields) it's not possible to upgrade only some users.
 
 ### What are the system requirements?
 

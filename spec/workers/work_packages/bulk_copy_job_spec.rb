@@ -71,7 +71,7 @@ RSpec.describe WorkPackages::BulkCopyJob do
 
     it "fails with an error message that links to the source work package" do
       expect(result).to be_failure
-      expect(result.message).to include(%(href="/work_packages/#{work_package.id}"))
+      expect(result.message).to include(%(href="/work_packages/#{work_package.to_param}"))
     end
   end
 end

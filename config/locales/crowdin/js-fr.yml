@@ -117,7 +117,6 @@ fr:
       toggle_title: Référence
     breadcrumb: Fil d'Ariane
     button_add: Ajouter
-    button_add_watcher: Ajouter observateur
     button_advanced_filter: Filtre avancé
     button_back: Retour
     button_back_to_list_view: Retour à la liste
@@ -349,6 +348,7 @@ fr:
     general_text_no: non
     general_text_yes: oui
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Dans tous les projets
       close_search: Fermer la recherche
       current_project: Dans ce projet
@@ -356,8 +356,6 @@ fr:
       direct_hit_available: Lot de travaux avec ID exact trouvé. Appuyez sur Entrée pour l'ouvrir.
       items_available: "%{count} éléments disponibles"
       recently_viewed: Consultés récemment
-      search_by_meaning: Rechercher par signification
-      search_mode: Mode de recherche
       search_placeholder_expanded: Rechercher des lots de travaux par objet, projet, type, statut ou ID
       title:
         all_projects: tous les projets
@@ -951,11 +949,6 @@ fr:
       list: Tableau
       timeline: Gantt
     watchers:
-      label_add: Ajouter des observateurs
-      label_discard: Annuler la sélection
-      label_error_loading: Une erreur s'est produite lors du chargement des observateurs
-      label_loading: chargement des observateurs...
-      label_search_watchers: Rechercher des observateurs
       typeahead_placeholder: Rechercher les observateurs potentiels
     wiki_formatting:
       code: Code en ligne

@@ -117,7 +117,6 @@ az:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Əlavə et
-    button_add_watcher: Nəzarətçi əlavə et
     button_advanced_filter: Qabaqcıl filtr
     button_back: Geri
     button_back_to_list_view: Siyahı görünüşünə qayıt
@@ -349,6 +348,7 @@ az:
     general_text_no: 'no'
     general_text_yes: 'yes'
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: In all projects
       close_search: Close search
       current_project: In this project
@@ -356,8 +356,6 @@ az:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: all projects
@@ -951,11 +949,6 @@ az:
       list: Table
       timeline: Gantt
     watchers:
-      label_add: Add watchers
-      label_discard: Discard selection
-      label_error_loading: An error occurred while loading the watchers
-      label_loading: loading watchers...
-      label_search_watchers: Search watchers
       typeahead_placeholder: Search for possible watchers
     wiki_formatting:
       code: Inline Code

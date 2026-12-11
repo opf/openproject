@@ -117,7 +117,6 @@ sk:
       toggle_title: Baseline
     breadcrumb: Breadcrumb
     button_add: Pridať
-    button_add_watcher: Pridať pozorovateľa
     button_advanced_filter: Rozšírený filter
     button_back: Späť
     button_back_to_list_view: Späť na zobrazenie zoznamu
@@ -349,6 +348,7 @@ sk:
     general_text_no: nie
     general_text_yes: áno
     global_search:
+      all_keywords_must_be_included: All keywords must be included
       all_projects: Pre všetky projekty
       close_search: Zavrieť vyhľadávanie
       current_project: V tomto projekte
@@ -356,8 +356,6 @@ sk:
       direct_hit_available: Work package with exact ID found. Press Enter to open it.
       items_available: "%{count} items available"
       recently_viewed: Recently viewed
-      search_by_meaning: Search by meaning
-      search_mode: Search mode
       search_placeholder_expanded: Search work packages by subject, project, type, status or ID
       title:
         all_projects: všetky projekty
@@ -969,11 +967,6 @@ sk:
       list: Table
       timeline: Ganttov graf
     watchers:
-      label_add: Pridať pozorovateľov
-      label_discard: Zrušiť výber
-      label_error_loading: Vyskytla sa chyba pri načítavaní pozorovateľov
-      label_loading: načítanie pozorovateľov...
-      label_search_watchers: Hľadať pozorovateľov
       typeahead_placeholder: Vyhľadajte možných pozorovateľov
     wiki_formatting:
       code: Zdrojový kód

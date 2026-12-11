@@ -39,7 +39,7 @@ RSpec.describe "Linking SquashTM requirements to work packages",
   let(:user) { create(:user, member_with_permissions: { project => permissions }) }
   let(:client) { SquashTMIntegration::Client.new(base_url: "https://squashtm.example.com/squash", api_token: "token") }
   let(:link_path) { "/projects/#{project.id}/work_packages/#{work_package.id}/squashtm_requirement_link" }
-  let(:tab_path) { "/projects/#{project.identifier}/work_packages/#{work_package.id}/squashtm/tab" }
+  let(:tab_path) { "/projects/#{project.identifier}/work_packages/#{work_package.to_param}/squashtm/tab" }
   let(:turbo_stream) { { "Accept" => "text/vnd.turbo-stream.html" } }
 
   before do
@@ -90,7 +90,7 @@ RSpec.describe "Linking SquashTM requirements to work packages",
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("squashtm--unlink-requirement-dialog")
-      dialog = Capybara.string(Nokogiri::HTML5.fragment(response.body).at_css("template").inner_html)
+      dialog = turbo_stream_templates
       expect(dialog).to have_button("Unlink")
     end
   end

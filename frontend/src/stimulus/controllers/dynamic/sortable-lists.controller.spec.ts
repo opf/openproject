@@ -27,7 +27,7 @@
 
 // vi.doMock is not hoisted above imports, unlike vi.mock, so the subject
 // below is imported dynamically further down, after these calls run.
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/element/adapter', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter', () => ({
   draggable: vi.fn(() => vi.fn()),
   dropTargetForElements: vi.fn(() => vi.fn()),
   monitorForElements: vi.fn(() => vi.fn()),
@@ -40,22 +40,22 @@ vi.doMock('@atlaskit/pragmatic-drag-and-drop-auto-scroll/element', () => ({
 // This spec mounts the real item controller, which pulls in these three
 // modules. Stub them so its Pragmatic side effects stay inert; nothing
 // here reads them back.
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/combine', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/combine', () => ({
   combine: vi.fn((...cleanups:(() => void)[]) => vi.fn(() => {
     cleanups.forEach((cleanup) => cleanup());
   })),
 }));
 
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/prevent-unhandled', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/prevent-unhandled', () => ({
   preventUnhandled: { start: vi.fn(), stop: vi.fn() },
 }));
 
-vi.doMock('@atlaskit/pragmatic-drag-and-drop/element/set-custom-native-drag-preview', () => ({
+vi.doMock('@atlaskit/pragmatic-drag-and-drop/utils/set-custom-native-drag-preview', () => ({
   setCustomNativeDragPreview: vi.fn(),
 }));
 
-import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import type { monitorForElements as monitorForElementsFn } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
+import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge';
+import type { monitorForElements as monitorForElementsFn } from '@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter';
 import { usePlatform } from 'core-common/testing/platform';
 import { fireEvent, waitFor } from '@testing-library/dom';
 import { type Mock, type MockInstance } from 'vitest';
@@ -65,6 +65,7 @@ import { LiveRegionElement } from '@primer/live-region-element';
 import { setupStimulusTest, type StimulusTestContext } from 'core-stimulus/test-helpers';
 import type SortableListsControllerType from './sortable-lists.controller';
 import type { DragSession } from './sortable-lists/drag-session';
+import { RenderedMenuScope } from './sortable-lists/rendered-menu-scope';
 import { selectionTranslations } from './sortable-lists/testing/selection-translations';
 import type {
   sortableDragSourceData as sortableDragSourceDataFn,
@@ -99,7 +100,7 @@ describe('Sortable lists controller', () => {
   let announceSpy:MockInstance<typeof LiveRegionElement.prototype.announce>;
 
   beforeAll(async () => {
-    ({ monitorForElements } = await import('@atlaskit/pragmatic-drag-and-drop/element/adapter'));
+    ({ monitorForElements } = await import('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter'));
     ({ default: SortableListsController } = await import('./sortable-lists.controller'));
     ({ sortableDragSourceData, sortableListData } = await import('./sortable-lists/drag-and-drop'));
   });
@@ -1074,7 +1075,7 @@ describe('Sortable lists controller', () => {
       // ensures the hand-over callbacks have fired.
       await ctx.nextFrame();
 
-      const { dropTargetForElements, draggable } = vi.mocked(await import('@atlaskit/pragmatic-drag-and-drop/element/adapter'));
+      const { dropTargetForElements, draggable } = vi.mocked(await import('@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter'));
       const { autoScrollForElements } = vi.mocked(await import('@atlaskit/pragmatic-drag-and-drop-auto-scroll/element'));
       return {
         ...fixtureElements,
@@ -1262,6 +1263,33 @@ describe('Sortable lists controller', () => {
         listId: '1',
         previousItemId: '2',
       }]);
+      expect(itemIds(sourceList)).toEqual(['2', '1', '3']);
+    });
+
+    it('is not dispatched for a drop that leaves the item where it is', async () => {
+      const { root, sourceList } = renderFixture();
+      await ctx.nextFrame();
+      const listener = vi.fn();
+      root.addEventListener('sortable-lists:before-move', listener);
+      const lastSourceItem = sourceList.querySelector<HTMLElement>('[data-sortable-lists--item-id-value="3"]')!;
+
+      await dropCurrentItemOnList(lastSourceItem, sourceList);
+
+      expect(listener).not.toHaveBeenCalled();
+      expect(itemIds(sourceList)).toEqual(['1', '2', '3']);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('leaves the DOM unchanged while listeners decide', async () => {
+      const { root, sourceList, firstSourceItem } = renderFixture();
+      await ctx.nextFrame();
+      const orderSeenByListener:string[][] = [];
+      root.addEventListener('sortable-lists:before-move', () => orderSeenByListener.push(itemIds(sourceList)));
+
+      rootController(root).moveInDirection(firstSourceItem, 'down');
+
+      await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+      expect(orderSeenByListener).toEqual([['1', '2', '3']]);
       expect(itemIds(sourceList)).toEqual(['2', '1', '3']);
     });
 
@@ -1614,9 +1642,6 @@ describe('Sortable lists controller', () => {
       { name: 'changed members', rendered: '["2","4"]', live: [1, 2] },
       { name: 'singular menu and live batch', rendered: '["2"]', live: [1, 2] },
       { name: 'batch menu and live singleton', rendered: '["2","3"]', live: [1] },
-      { name: 'malformed scope', rendered: '{', live: [1, 2] },
-      { name: 'non-string scope', rendered: '[2,3]', live: [1, 2] },
-      { name: 'duplicate scope', rendered: '["2","2"]', live: [1, 2] },
       { name: 'missing scope', rendered: null, live: [1, 2] },
     ].forEach(({ name, rendered, live }) => {
       it(`refuses ${name} before before-move, collapse, reorder or request`, async () => {
@@ -1630,7 +1655,7 @@ describe('Sortable lists controller', () => {
         const beforeMove = vi.fn();
         root.addEventListener('sortable-lists:before-move', beforeMove);
 
-        controllerFor(root).moveInDirection(items[1], 'up', scopeOwner);
+        controllerFor(root).moveInDirection(items[1], 'up', RenderedMenuScope.of(scopeOwner));
         await flushPromises();
 
         expect(itemIds(sourceList)).toEqual(['1', '2', '3', '4']);
@@ -1657,7 +1682,7 @@ describe('Sortable lists controller', () => {
       const beforeMove = vi.fn();
       root.addEventListener('sortable-lists:before-move', beforeMove);
 
-      controllerFor(root).moveInDirection(items[1], 'up', scopeOwner);
+      controllerFor(root).moveInDirection(items[1], 'up', RenderedMenuScope.of(scopeOwner));
       await flushPromises();
 
       expect(itemIds(sourceList)).toEqual(['1', '2', '4']);
@@ -1676,7 +1701,7 @@ describe('Sortable lists controller', () => {
       scopeOwner.setAttribute('data-sortable-lists-scope-count', '2');
       scopeOwner.setAttribute('data-sortable-lists-scope-ids', '["2","3"]');
 
-      controllerFor(root).moveInDirection(items[1], 'up', scopeOwner);
+      controllerFor(root).moveInDirection(items[1], 'up', RenderedMenuScope.of(scopeOwner));
       await flushPromises();
       expect(fetchMock).toHaveBeenCalledOnce();
     });

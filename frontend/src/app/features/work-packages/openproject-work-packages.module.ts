@@ -152,9 +152,6 @@ import {
   WorkPackageWatchersTabComponent,
 } from 'core-app/features/work-packages/components/wp-single-view-tabs/watchers-tab/watchers-tab.component';
 import {
-  WorkPackageWatcherEntryComponent,
-} from 'core-app/features/work-packages/components/wp-single-view-tabs/watchers-tab/wp-watcher-entry.component';
-import {
   WorkPackageNewSplitViewComponent,
 } from 'core-app/features/work-packages/components/wp-new/wp-new-split-view.component';
 import {
@@ -409,8 +406,19 @@ import {
 } from 'core-app/features/work-packages/routing/wp-split-create/wp-split-create-entry.component';
 import { WorkPackageProjectAttributesTabComponent } from 'core-app/features/work-packages/components/wp-single-view-tabs/project-attributes-tab/op-project-attributes-tab.component';
 
-import { DynamicIconDirective } from 'core-app/shared/components/primer/dynamic-icon.directive';
-import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.component';
+import {
+  PrimerButtonComponent,
+  PrimerButtonLeadingVisualDirective,
+  PrimerButtonTrailingActionDirective,
+} from 'core-app/shared/components/primer/button.component';
+import {
+  LinkIconComponent,
+  LockIconComponent,
+  OpSortByIconComponent,
+  PlusIconComponent,
+  TriangleDownIconComponent,
+} from '@openproject/octicons-angular';
+import { OcticonOutletDirective } from 'core-app/shared/components/primer/octicon-outlet.directive';
 
 @NgModule({
   imports: [
@@ -452,8 +460,15 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
     OpSortableListsListDirective,
     OpSortableListsItemDirective,
     OpTooltipDirective,
-    DynamicIconDirective,
+    OcticonOutletDirective,
     PrimerButtonComponent,
+    PrimerButtonLeadingVisualDirective,
+    PrimerButtonTrailingActionDirective,
+    LinkIconComponent,
+    LockIconComponent,
+    OpSortByIconComponent,
+    PlusIconComponent,
+    TriangleDownIconComponent,
   ],
   providers: [
     // Notification service
@@ -579,7 +594,6 @@ import { PrimerButtonComponent } from 'core-app/shared/components/primer/button.
 
     // Watchers wp-tab-wrapper
     WorkPackageWatchersTabComponent,
-    WorkPackageWatcherEntryComponent,
 
     // Relations
     WorkPackageRelationsTabComponent,

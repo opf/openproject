@@ -216,6 +216,40 @@ RSpec.describe TypeVariant do
     end
   end
 
+  describe "#status_after_change_from" do
+    let(:variant) { bug.default_variant }
+    let(:in_workflow) { create(:status) }
+    let(:outside_workflow) { create(:status) }
+
+    before { create(:workflow, type: bug, old_status: in_workflow, new_status: in_workflow) }
+
+    context "with a default status" do
+      let!(:default_status) { create(:default_status) }
+
+      it "keeps a status the variant's workflow knows" do
+        expect(variant.status_after_change_from(in_workflow)).to eq(in_workflow)
+      end
+
+      it "falls back to the default status for one it does not know" do
+        expect(variant.status_after_change_from(outside_workflow)).to eq(default_status)
+      end
+    end
+
+    context "without a default status" do
+      it "falls back to a status of the variant's workflow" do
+        expect(variant.status_after_change_from(outside_workflow)).to eq(in_workflow)
+      end
+    end
+
+    context "without a default status and an empty workflow" do
+      let(:variant) { task.default_variant }
+
+      it "has no status to fall back to" do
+        expect(variant.status_after_change_from(outside_workflow)).to be_nil
+      end
+    end
+  end
+
   describe "#migration_targets" do
     let(:variant) { create(:type_variant, type: bug, variant_name: "Hardware") }
     let(:sibling) { create(:type_variant, type: bug, variant_name: "Firmware") }

@@ -88,6 +88,8 @@ es:
         injects_type_template: Insertar plantilla de tipo de paquete de trabajo
         label: Etiqueta
         prompt: Prompt
+        result_mode: Result
+        temperature: Temperature
         types: Tipos de paquete de trabajo
         usage_scope: Ámbito
       ai/text_transform_run:
@@ -476,6 +478,7 @@ es:
         avatar_type: Tipo de avatar
         button_update_alerts: Actualizar alertas
         button_update_look_and_feel: Actualizar apariencia
+        button_update_search: Update search
         button_update_user_information: Actualizar perfil
         comments_sorting: Mostrar la actividad del paquete de trabajo ordenada por
         daily_reminders: Recordatorios diarios
@@ -488,6 +491,7 @@ es:
         force_light_theme_contrast_caption: Utiliza la versión de alto contraste del modo claro cuando se selecciona el modo de color automático.
         header_alerts: Alertas
         header_look_and_feel: Apariencia
+        header_search: Search
         impaired: Modo de accesibilidad
         increase_contrast: Aumentar contraste
         increase_contrast_caption: Activa el modo de alto contraste para el modo de color elegido.
@@ -495,6 +499,11 @@ es:
         mode_guideline: Algunos modos sobrescribirán los colores de los temas personalizados por motivos de accesibilidad y legibilidad. Seleccione el modo Claro para obtener una compatibilidad total con los temas personalizados.
         require_double_click_for_inline_edit: Requerir doble clic para editar campos
         require_double_click_for_inline_edit_caption: Cuando está activado, un solo clic ya no abre un campo para editarlo. Esto facilita seleccionar y copiar texto, p. ej., en la descripción de un paquete de trabajo.
+        search_mode: Default search mode
+        search_mode_caption: Hybrid search adds work packages with a similar meaning to the keyword matches. You can still switch the mode for a single search in the advanced filters.
+        search_modes:
+          hybrid: Hybrid
+          keyword: Keyword
         theme: Modo de color
         time_format: Formato de hora
         time_zone: Zona horaria
@@ -551,6 +560,7 @@ es:
         duration: Duración
         end_deletion: Final de la eliminación
         end_insertion: Final de la inserción
+        external_links: External links
         identifier: Identificador
         ignore_non_working_days: Ignorar días festivos
         include_non_working_days:
@@ -609,6 +619,7 @@ es:
         blocked_domain: no está permitido. Utilice una dirección de correo electrónico de un dominio diferente.
         cannot_delete_mapping: es obligatorio. No se puede eliminar.
         cant_link_a_work_package_with_a_descendant: Un paquete de trabajo no puede ser vinculado a una de sus subtareas.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Esta relación podría crear una dependencia circular.
         configured_via_env: La configuración de este objeto se gestiona mediante variables de entorno y no se puede modificar en tiempo de ejecución.
         confirmation: no coincide con %{attribute}.
@@ -691,6 +702,14 @@ es:
         user_in_ldap_managed_department: TEste usuario pertenece a un departamento gestionado mediante sincronización LDAP y no se puede trasladar.
         wrong_length: la longitud es incorrecta (debe ser %{count} caracteres).
       models:
+        ai/text_action:
+          attributes:
+            temperature:
+              model_not_offered: could not be tested because the LLM server does not offer the selected model.
+              not_allowed: cannot be set because the model does not allow a custom temperature.
+              out_of_range: must be between %{min} and %{max}.
+              rejected: is not accepted by the model.
+              unchecked: could not be tested because %{reason}.
         ai/text_transform_run:
           attributes:
             base:
@@ -965,6 +984,16 @@ es:
         setting:
           attributes:
             base:
+              ai_text_assistant_model_not_offered: The LLM server does not offer this model. Refresh the model list under LLM settings.
+              ai_text_assistant_temperature_negative: The default temperature must not be negative.
+              ai_text_assistant_temperature_not_a_number: The default temperature must be a number.
+              ai_text_assistant_temperature_not_allowed: The model does not allow a custom temperature.
+              ai_text_assistant_temperature_out_of_range: The default temperature must be between %{min} and %{max}.
+              ai_text_assistant_temperature_rejected: The model does not accept this default temperature.
+              ai_text_assistant_temperature_unchecked: The default temperature could not be tested because %{reason}.
+              ai_text_assistant_thinking_rejected: The model does not accept this thinking value.
+              ai_text_assistant_thinking_unchecked: The thinking value could not be tested because %{reason}.
+              ai_text_assistant_unavailable: The text assistant is not available.
               durations_are_not_positive_numbers: Las duraciones deben ser números positivos.
               hours_per_day_are_missing: Debe definirse el número de horas diarias.
               hours_per_day_is_out_of_bounds: Las horas al día no pueden ser más de 24
@@ -1677,7 +1706,6 @@ es:
       connection_check:
         authorization:
           administrator: Administración de Jira
-          credentials_accepted: Credenciales aceptadas
           header: Autorización
         configuration:
           credentials_present: Credenciales
@@ -1697,9 +1725,12 @@ es:
           basic_auth_password_missing: No se ha introducido ninguna contraseña para la autenticación básica.
           basic_auth_required: El Migrador de Jira necesita autenticación básica para Jira %{version}. Seleccione la autenticación básica e introduzca el nombre de usuario y la contraseña de la administración de Jira.
           basic_auth_username_missing: No se ha introducido ningún nombre de usuario para la autenticación básica.
-          credentials_rejected: Jira ha rechazado las credenciales. Compruebe que sean correctas y que no hayan caducado.
+          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
+          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
           invalid_response: El servidor en esta URL no respondió con JSON. Compruebe la URL.
           invalid_url: Introduzca una URL válida que comience por http:// o https://.
+          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
+          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
           not_administrator: La cuenta de Jira detrás de estas credenciales no pertenece a la administración de Jira. Utilice las credenciales de la administración de Jira.
           not_found: El servidor en esta URL no tiene API de Jira. Compruebe la URL.
           not_jira: El servidor en esta URL no respondió como Jira. Compruebe la URL.
@@ -1707,6 +1738,7 @@ es:
           ssl_error: Error en la conexión segura con Jira. Compruebe que el certificado de Jira sea válido y de confianza para OpenProject.
           ssrf_blocked: El host de Jira se resuelve en una dirección IP privada, que OpenProject bloquea. Si Jira se ejecuta en una red interna, añada su dirección IP a la variable de entorno OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST y reinicie OpenProject.
           timeout: Jira no respondió a tiempo. Compruebe la URL y que OpenProject pueda conectarse con el servidor de Jira.
+          unauthorized: Jira rejected the credentials. Check that they are correct and have not expired.
           unexpected_error: Jira respondió de una forma imprevista para OpenProject. Compruebe que la URL apunte a Jira.
           unknown_version: OpenProject no pudo determinar la versión de Jira. Es posible que la importación no funcione como se esperaba. Continúe bajo su propio riesgo.
           unreachable: No se pudo conectar con Jira. Compruebe la URL y que OpenProject pueda conectarse con el servidor de Jira.
@@ -1716,6 +1748,7 @@ es:
         not_checked: Aún no se ha comprobado.
         server:
           auth_method_supported: Método de autenticación
+          credentials_accepted: Credentials accepted
           header: Servidor de Jira
           reachable: Servidor accesible
           responds_as_jira: Responde como Jira
@@ -1778,12 +1811,18 @@ es:
             title: Crear etiquetas
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: Crear relaciones principal-secundaria para «%{jira_project_name}»
+          JiraCreatePrioritiesJob:
+            title: Create priorities
+          JiraCreateProjectCategoriesJob:
+            title: Create categories for '%{jira_project_name}'
           JiraCreateProjectJob:
             title: Crear proyecto «%{jira_project_name}»
           JiraCreateProjectRoleJob:
             title: Crear rol de proyecto «JiraMember»
           JiraCreateProjectTimeEntriesJob:
             title: Crear registros de tiempo para «%{jira_project_name}»
+          JiraCreateProjectTypeVariantsJob:
+            title: Create type variants for '%{jira_project_name}'
           JiraCreateProjectVersionsJob:
             title: Crear versiones para «%{jira_project_name}»
           JiraCreateProjectWorkPackagesJob:
@@ -1792,10 +1831,12 @@ es:
             title: Crear relaciones para «%{jira_project_name}»
           JiraCreateSprintsJob:
             title: Crear sprints
+          JiraCreateStatusesJob:
+            title: Create statuses
+          JiraCreateTypesJob:
+            title: Create types
           JiraCreateUsersJob:
             title: Crear usuarios
-          JiraCreateWorkflowTransitionsJob:
-            title: Create 'JiraMember' workflow transitions
           JiraDownloadProjectWorkPackageAttachmentsJob:
             title: Descargar archivos adjuntos de paquetes de trabajo para «%{jira_project_name}»
           JiraFetchCustomFieldJob:
@@ -1806,6 +1847,8 @@ es:
             title: Obtener prioridades
           JiraFetchProjectBoardsJob:
             title: Obtener tableros para el proyecto «%{jira_project_name}»
+          JiraFetchProjectComponentsJob:
+            title: Fetch components for project '%{jira_project_name}'
           JiraFetchProjectIssuesJob:
             title: Obtener incidencias para el proyecto «%{jira_project_name}»
           JiraFetchProjectVersionsJob:
@@ -2028,8 +2071,8 @@ es:
               rest_line_text: Descargando archivos adjuntos para %{projects_number} proyectos más
               title: Descargar archivos adjuntos
             '2':
-              rest_line_text: Obteniendo incidencias, tableros y versiones para %{projects_number} proyectos más
-              title: Obtener incidencias, tableros y versiones de proyectos
+              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
+              title: Fetch project components, issues, boards and versions
             '3':
               rest_line_text: ''
               title: Obtener usuarios, sprints y campos personalizados
@@ -2038,13 +2081,13 @@ es:
               title: Crear usuarios, grupos y pertenencias
             '5':
               rest_line_text: ''
-              title: Crear roles y campos personalizados
+              title: Create roles, custom fields, types, statuses and priorities
             '6':
               rest_line_text: Creando %{projects_number} proyectos más
               title: Crear proyectos
             '7':
-              rest_line_text: Creando versiones y sprints para %{projects_number} proyectos más
-              title: Crear versiones y sprints de proyectos
+              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
+              title: Create categories, project versions, sprints and type variants
             '8':
               rest_line_text: Creando paquetes de trabajo para %{projects_number} proyectos más
               title: Crear paquetes de trabajo
@@ -2341,13 +2384,21 @@ es:
       form:
         injects_type_template_caption: Si se marca, la plantilla de descripción del tipo de paquete de trabajo se añade automáticamente al prompt. El prompt debe contener instrucciones sobre qué hacer con la plantilla.
         label_caption: Este es el nombre que será visible para las personas usuarias en el editor.
+        result_mode_caption: Choose what users can do with the generated text.
         select_types: Seleccionar tipos
+        temperature_caption: Overrides the default temperature for this action.
+        temperature_caption_free_text: Overrides the default temperature for this action. Saving tests it with a short request.
+        temperature_muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+        temperature_unsupported: The selected model does not allow a custom temperature.
         types_caption: Añada los tipos de paquete de trabajo para los que debería estar disponible esta acción. Se incluirán automáticamente todas las variantes disponibles.
         usage_scope_caption: 'Puede limitar dónde está visible esta acción: en todas partes (incluidos comentarios, wikis y campos personalizados), para todos los tipos de paquete de trabajo o para tipos de paquete de trabajo específicos.'
       index:
+        assistant_details_title: Assistant details
         description: El asistente de texto ofrece a las personas usuarias acciones basadas en LLM para ayudarlas a redactar, organizar y revisar el texto de descripción de sus paquetes de trabajo. Aquí puede crear nuevas acciones con sus propios prompts e instrucciones.
         label_add_action: Acción
         label_aria_add_action: Añadir acción
+        llm_disabled_button: Go to LLM settings
+        llm_disabled_warning: The [LLM settings](llm_settings_url) are disabled. Please enable the LLMs for this instance to make sure the text assistant works.
         section_title: Acciones
       index_component:
         blank_slate:
@@ -2359,12 +2410,28 @@ es:
         title: Acción
       new:
         title: Nueva acción de texto
+      result_modes:
+        copy:
+          caption: Users can copy the generated text, but it does not replace their text.
+          label: Copy only
+        replace:
+          caption: The generated text replaces the selected text, or the whole text if nothing is selected. Users can also copy it.
+          label: Replace text
       row_component:
         label_actions: Menú de acciones
         label_toggle: Alternar %{label}
         scope_specific_work_package_types:
           one: "%{count} tipo de paquete de trabajo"
           other: "%{count} tipos de paquete de trabajo"
+      unchecked_reasons:
+        connection_error: the LLM server could not be reached
+        default: the LLM server did not give a clear answer
+        http_404: the LLM server does not offer the selected model
+        http_408: the LLM server did not answer in time
+        http_429: the LLM server is limiting requests, try again later
+        not_configured: no model is available for the text assistant
+        timeout_error: the LLM server did not answer in time
+        unauthorized: the LLM server rejected the API key
       usage_scopes:
         all_work_package_types: Todos los tipos de paquete de trabajo
         everywhere: En todas partes
@@ -2432,12 +2499,14 @@ es:
       pane:
         cancel: Cancelar
         close: Cerrar
+        copied: Copied
         copy: Copiar
         discard: Descartar
         editor_gone: El editor ya no está abierto, por lo que el texto no se puede sustituir. Aún puede copiarlo.
         failed_title: Error en la generación
         generating: Generando…
         mentions_converted: Las menciones nuevas en la sugerencia de la IA se han convertido en texto sin formato para que nadie reciba notificaciones de forma involuntaria. Después de sustituir, puede volver a mencionarlas en el editor.
+        mentions_converted_copy_only: New mentions in the AI suggestion were turned into plain text so no one is notified unintentionally.
         replace: Sustituir
         request_failed: La solicitud ha fallado. Cierre el resultado e inténtelo de nuevo.
         selection_gone: El texto seleccionado ya no está presente, por lo que no se puede sustituir. Aún puede copiarlo.
@@ -2446,6 +2515,7 @@ es:
         title: Resultado de la IA
         try_again: Intentar otra vez
   announcements:
+    caption: This will also be visible to all users, including those who are not logged in.
     content: Contenido
     is_active: mostrado actualmente
     is_inactive: no mostrado actualmente
@@ -3355,7 +3425,7 @@ es:
       board_view: Tableros avanzados
       calculated_values: Valores calculados
       capture_external_links: Detección de enlaces externos
-      custom_actions: Acciones personalizadas
+      custom_actions: Automations
       custom_field_hierarchies: Jerarquías
       customize_life_cycle: Personalizar el ciclo de vida
       define_custom_style: Tema y logotipo personalizados
@@ -3616,9 +3686,11 @@ es:
       heading: PDF de demostración
     dialog:
       columns:
+        input_caption_gantt: Select up to %{count} columns to be shown in the chart. Long text fields are not available.
         input_caption_report: Por defecto se seleccionan todos los atributos añadidos como columnas en la lista de paquetes de trabajo. Los campos de texto largo no están disponibles en la tabla de atributos, pero pueden mostrarse debajo de ella.
         input_caption_required: No es posible exportar la vista sin ninguna columna. Añada al menos una columna.
         input_caption_table: Por defecto se seleccionan todos los atributos añadidos como columnas en la lista de paquetes de trabajo. Los campos de texto largo no están disponibles en las exportaciones basadas en tablas.
+        input_label_gantt: Add columns next to the chart
         input_label_report: Añadir columnas a la tabla de atributos
       format:
         label: Formato del archivo
@@ -3631,7 +3703,8 @@ es:
             label: XLS
       pdf:
         column_width:
-          label: Ancho de columna de la tabla
+          caption: Width of each day, week, month or quarter in the chart.
+          label: Date column width
           options:
             medium: Mediano
             narrow: Estrecho
@@ -3649,6 +3722,12 @@ es:
             table:
               caption: Exportar la lista de paquetes de trabajo en una tabla con las columnas deseadas.
               label: Tabla
+        gantt_include_without_dates:
+          caption: Work packages without start and finish date are listed with empty chart cells.
+          label: Include work packages without dates
+        gantt_repeat_id:
+          caption: Charts spanning several pages show the work package ID on every page.
+          label: Repeat work package ID on every page
         gantt_zoom_levels:
           caption: Seleccionar cuál es el nivel de zoom para las fechas que aparecen en el gráfico.
           label: Niveles de Zoom
@@ -4068,6 +4147,7 @@ es:
         totals_removed_from_childless_work_packages: Los totales de trabajo y progreso se eliminan automáticamente para los paquetes de trabajo no padres con la <a href="%{href}" target="_blank">actualización de la versión</a>. Se trata de una tarea de mantenimiento y puede ignorarse con seguridad.
       total_percent_complete_mode_changed_to_simple_average: Se ignoran los valores de trabajo de los paquetes de trabajo secundarios.
       total_percent_complete_mode_changed_to_work_weighted_average: Los paquetes de trabajo para niños sin Trabajo se ignoran.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: por cambios en un paquete de trabajo relacionado
       work_package_children_changed_times: por cambios en el secundario %{link}
       work_package_children_changed_values: al cambiar valores dentro del paquete de trabajo secundario %{link}
@@ -4106,6 +4186,7 @@ es:
       system_update: 'Actualización del sistema OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: El cálculo de los totales de % completado se basa ahora en una media simple de solo los valores de % completado.
       total_percent_complete_mode_changed_to_work_weighted_average: El cálculo de los totales de % completado ahora se pondera por Trabajo.
+      type_changed: Status updated
       work_package_children_changed_values: Actualizado automáticamente
       work_package_duplicate_closed: 'Paquete de trabajo duplicado actualizado:'
       work_package_parent_deleted: Elemento principal eliminado
@@ -4299,6 +4380,7 @@ es:
   label_deleted_custom_item: "(valor eliminado)"
   label_deleted_custom_option: "(opción eliminada)"
   label_deleted_label: "(etiqueta eliminada)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(versión eliminada)"
   label_departments: Organización
   label_departments_description_html: 'Define la estructura de tu empresa creando departamentos y subdepartamentos de forma jerárquica. Esto te permite reflejar las líneas jerárquicas y mantener una visión general clara y estructurada de tu organización dentro de OpenProject. También puedes importar una estructura organizativa ya existente mediante la [sincronización de departamentos por LDAP](ldap_docs_article).
@@ -6596,6 +6678,8 @@ es:
   setting_after_login_default_redirect_url_example_html: 'Establezca una ruta por defecto para redirigir a los usuarios tras el inicio de sesión, si no se ha proporcionado un enlace de vuelta. Redirige a la página de inicio si no se establece. <br/> Ejemplo: %{example_code}
 
     '
+  setting_ai_text_assistant_temperature: Default temperature
+  setting_ai_text_assistant_thinking: Thinking effort
   setting_allowed_link_protocols: Protocolos de enlace permitidos
   setting_allowed_link_protocols_text_html: Permita que estos protocolos se muestren como enlaces en las descripciones de los paquetes de trabajo, los campos de texto largos y los comentarios. Por ejemplo, %{tel_code} o %{element_code}. Introduzca un protocolo por línea. <br/> Los protocolos %{http_code}, %{https_code} y %{mailto_code} siempre están permitidos.
   setting_antivirus_scan_action: Acción del archivo infectado
@@ -6673,6 +6757,8 @@ es:
     '
   setting_date_format: Fecha
   setting_default_language: Idioma predeterminado
+  setting_default_projects_internal_comments: Enable internal comments for new projects by default
+  setting_default_projects_internal_comments_caption: Applies to new projects created without a template. Internal comments require the Enterprise add-on.
   setting_default_projects_modules: Modulos activados por defecto para nuevos proyectos
   setting_default_projects_public: Nuevos proyectos son públicos por defecto
   setting_default_projects_wiki: Habilitar la funcionalidad de la wiki para los nuevos proyectos por defecto
@@ -6885,9 +6971,6 @@ es:
 
         '
       registration: Registro
-      remapping_existing_users_hint: 'Si está habilitado, permite a cualquier proveedor de identidad configurado iniciar sesión a los usuarios existentes basándose en su nombre de usuario, incluso si el usuario nunca ha iniciado sesión a través de ese proveedor anteriormente. Esto puede ser útil al migrar la instancia de OpenProject a un nuevo proveedor de SSO, pero no se recomienda cuando se usa un proveedor que no es confiable para todos los usuarios de su instancia.
-
-        '
       sso: Inicio de sesión único (SSO)
     brute_force_prevention: Bloqueo automático de usuarios
     date_format:
@@ -7030,7 +7113,10 @@ es:
         label_built_in_attribute_actions: Acciones de atributos integrados
       custom_field_row_component:
         label_user_custom_field_actions: Acciones de atributos de usuario
-      label_move_to_section: Mover a %{name}
+      label_open_move_to_section_dialog: Move to section…
+      move_to_section_dialog_component:
+        description_html: Move <strong>%{name}</strong> from <strong>%{section}</strong> to another section.
+        title: Move to section
       show_component:
         label_add_attribute: Añadir un atributo de usuario
         label_edit_section: Editar título
@@ -8171,6 +8257,13 @@ es:
       relates_to_description: Crea un vínculo visible entre los dos paquetes de trabajo sin ningún efecto adicional
       required_description: Marca este paquete de trabajo como requisito del relacionado
       requires_description: Marca el paquete de trabajo relacionado como requisito de este
+  work_package_watchers_tab:
+    button_add_watcher: Add watcher
+    currently_watching: Currently watching
+    empty_state:
+      description: No one is currently watching this work package.
+      not_allowed: You are not allowed to see the list of watchers.
+      title: No watchers
   work_packages:
     assign_to_me:
       success: "%{work_package} ahora se te ha asignado."
@@ -8234,7 +8327,7 @@ es:
           automatic_with_children: Fechas determinadas por paquetes de trabajo secundarios.
           automatic_with_predecessor: La fecha de inicio la fija un predecesor.
           manual_mobile: Programado manualmente.
-          manually_scheduled: Programado manualmente. Fechas no afectadas por relaciones.
+          manually_scheduled: Programado manualmente. No afectadas por relaciones.
       blankslate:
         description: Para activar la programación automática, este paquete de trabajo debe tener al menos un predecesor. Entonces se programará automáticamente para que comience después del predecesor más cercano.
         title: Sin predecesores
