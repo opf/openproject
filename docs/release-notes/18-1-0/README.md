@@ -28,7 +28,7 @@ The setting to remap allows an identity provider to log in a user who already ha
 With OpenProject 18.1, you set this with the **Allow remapping of existing users** option in the settings of each OpenID Connect and SAML provider:
 
 - New providers start with the setting disabled
-- When you upgrade, every existing provider receives the value of the former global setting. If you never changed that setting, remapping will beturned on for all your existing providers
+- When you upgrade, every existing provider receives the value of the former global setting. If you never changed that setting, remapping will be turned on for all your existing providers
 - The global setting is no longer shown under _Administration → Authentication → Single Sign-On_. The `OPENPROJECT_OAUTH__ALLOW__REMAPPING__OF__EXISTING__USERS` variable is only read once during the upgrade
 - Locked users and users who are already linked to the same provider are no longer remapped
 
