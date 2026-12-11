@@ -32,12 +32,36 @@ module OpenProject::TextFormatting
     class TaskItemNameFilter < DomFilter
       def call
         doc.css("span[data-task]").each do |span|
+          move_blocks_after(span)
           next if span.children.any? { TaskItemTransformer.visible_text?(it) }
 
           span["data-task"] = "#{span['data-task']}-unnamed"
         end
 
         doc
+      end
+
+      private
+
+      def move_blocks_after(span)
+        node = span.css("*").find { !TaskItemTransformer.phrasing?(it) }
+        return unless node
+
+        node = split_parent_at(node) while node.parent != span
+        span.add_next_sibling(from(node))
+      end
+
+      def split_parent_at(node)
+        parent = node.parent
+        return parent unless node.previous_sibling
+
+        tail = parent.add_next_sibling(parent.document.create_element(parent.name, parent.to_h.except("id")))
+        tail.add_child(from(node))
+        tail
+      end
+
+      def from(node)
+        node.xpath("self::node() | following-sibling::node()")
       end
     end
   end
