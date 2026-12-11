@@ -50,17 +50,17 @@ The Premium support covers everything from the Basic and Professional support. I
 
 Onboarding training in the Premium support plan includes onboarding for a perfect start with OpenProject as well as consulting on special requirements and administrative configurations.
 
-| Service hours                                              | Support channels                            | Support services                                             |
-| ---------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------ |
-| Mon-Fri, 9:30 - 17:30 CET<br>Mon-Fri, 9:30 am - 5:30 pm ET | - Premium E-Mail support<br>- Phone support | - Documentation and user guides<br>- Tutorial videos<br>- Remote hands <br/>- Installation support <br/>- Upgrade assistance <br/> |
+| Service hours                                              | Support channels                            | Support services                                         |
+| ---------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------- |
+| Mon-Fri, 9:30 - 17:30 CET<br>Mon-Fri, 9:30 am - 5:30 pm ET | - Premium E-Mail support<br>- Phone support | - Documentation and user guides<br>- Tutorial videos<br> |
 
 ### Corporate support (on-premises only)
 
 The Corporate support covers everything from the Basic, Professional and Premium support. In addition to these options, this support also includes a dedicated support engineer, as well as support for the core application even with customizations to the software through custom plugins. Furthermore, you also receive on-site help with the Corporate support. Please note that Corporate support is only available on request. For a request, please contact us via our [support form](https://www.openproject.org/contact/).
 
-| Service hours                                             | Support channels                                | Support services                                             |
-| --------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------ |
-| Mon-Fri, 9:30 - 18:00 CET<br>Mon-Fri, 9:30 am - 6 pm ET | - Corporate E-Mail support<br>- Phone support | - Documentation and user guides<br>- Tutorial videos<br>- Training material and best practices <br>- Onboarding training<br>- Remote hands <br>- Installation support <br>- Upgrade assistance <br>- Dedicated onboarding manager (3h)<br>- Custom plugin support<br/>- Dedicated support engineer |
+| Service hours                                           | Support channels                              | Support services                                             |
+| ------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------ |
+| Mon-Fri, 9:30 - 18:00 CET<br>Mon-Fri, 9:30 am - 6 pm ET | - Corporate E-Mail support<br>- Phone support | - Documentation and user guides<br>- Tutorial videos<br>- Training material and best practices <br>- Onboarding training<br>- Remote hands <br>- Installation support <br>- Upgrade assistance <br>- Dedicated onboarding manager (3h)<br>- Custom plugin support<br/>- Dedicated support engineer<br/>- Remote hands <br/>- Installation support <br/>- Upgrade assistance <br/> |
 
 ## How to receive Enterprise support
 
