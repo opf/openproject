@@ -34,7 +34,7 @@ FactoryBot.define do
     # so an unrelated spec creating a type could shift this one ahead of :type_task and silently
     # become project.enabled_types.first / the work_package factory's type fallback.
     sequence(:name) { |n| "Type No. #{n}" }
-    default_status_id { (Status.find_by(is_readonly: false) || association(:status)).id }
+    default_status_id { (Status.where(is_readonly: false).first || association(:status, strategy: :create)).id }
     created_at { Time.zone.now }
     updated_at { Time.zone.now }
 

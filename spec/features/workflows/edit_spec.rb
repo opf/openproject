@@ -34,7 +34,8 @@ RSpec.describe "Workflow edit", :js do
   include Workflows::EditHelpers
 
   let(:role) { create(:project_role) }
-  let(:type) { create(:type, default_status_id: nil) }
+  let(:default_status) { create(:status, name: "Default") }
+  let(:type) { create(:type, default_status_id: default_status.id) }
   let(:admin)  { create(:admin) }
   let(:statuses) { (1..3).map { create(:status) } }
   let!(:workflow) do
@@ -172,7 +173,7 @@ RSpec.describe "Workflow edit", :js do
   it "keeps the default transitions when saving a tab without transitions" do
     visit_workflow_page(roles: [role], tab: "author")
 
-    expect(page).to have_heading "No status transitions configured"
+    within("#workflow_form_author") { expect(page).to have_text(default_status.name) }
 
     click_button "Save"
 
@@ -187,7 +188,7 @@ RSpec.describe "Workflow edit", :js do
     it "keeps the first role's transitions when saving the second role's empty tab" do
       visit_workflow_page(roles: [other_role])
 
-      expect(page).to have_heading "No status transitions configured"
+      within("#workflow_form_always") { expect(page).to have_text(default_status.name) }
 
       click_button "Save"
 
@@ -570,6 +571,8 @@ RSpec.describe "Workflow edit", :js do
       uncheck workflow_checkbox(2, 1)
       uncheck workflow_checkbox(1, 2)
       uncheck workflow_checkbox(2, 2)
+      uncheck "status_#{default_status.id}_#{statuses[2].id}"
+      uncheck "status_#{statuses[2].id}_#{default_status.id}"
 
       click_button "Save"
 
@@ -584,15 +587,17 @@ RSpec.describe "Workflow edit", :js do
       expect(page).to have_no_field workflow_checkbox(2, 2)
     end
 
-    it "shows a blankslate when no statuses are configured" do
+    it "keeps the default status once its last transition is removed" do
       uncheck workflow_checkbox(0, 1)
 
       click_button "Save"
 
       expect_flash(message: "Successful update.")
 
-      expect(page).to have_text("No status transitions configured")
-      expect(page).to have_text("Add statuses to start configuring workflows for this role")
+      visit_workflow_page(roles: [role])
+
+      expect(page).to have_no_field workflow_checkbox(0, 1)
+      within("#workflow_form_always") { expect(page).to have_text(default_status.name) }
     end
   end
 

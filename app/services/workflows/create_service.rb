@@ -36,7 +36,9 @@ module Workflows
     def default_contract_class = CreateContract
 
     def set_attributes_params(params)
-      { default_status_id: copy_source&.default_status_id }.compact.merge(super.except(:copy_from_id))
+      attributes = super.except(:copy_from_id)
+      attributes[:default_status_id] ||= copy_source&.default_status_id
+      attributes
     end
 
     def after_perform(service_call)

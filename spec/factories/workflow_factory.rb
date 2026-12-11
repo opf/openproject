@@ -44,6 +44,7 @@ end
 FactoryBot.define do
   factory :named_workflow, class: "Workflow" do
     sequence(:name) { |n| "Workflow No. #{n}" }
+    default_status { Status.where(is_readonly: false).first || association(:status) }
   end
 
   factory :workflow, parent: :status_transition, class: "Workflows::StatusTransition" do

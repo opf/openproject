@@ -226,10 +226,10 @@ RSpec.describe "Workflows index", :skip_csrf, type: :rails_request do
       expect(page).to have_no_text("Spare flow")
     end
 
-    it "keeps the workflows whose default a status is not, including those storing no default" do
+    it "keeps the workflows whose default a status is not" do
       default = create(:status)
       shared_workflow.update!(default_status: default)
-      create(:named_workflow, name: "Spare flow").update_column(:default_status_id, nil)
+      create(:named_workflow, name: "Spare flow", default_status: create(:status))
 
       get workflows_path(filters: %(default_status_id ! "#{default.id}"))
 
@@ -237,10 +237,10 @@ RSpec.describe "Workflows index", :skip_csrf, type: :rails_request do
       expect(page).to have_no_text("Standard flow")
     end
 
-    it "keeps the workflows a status is not part of, including those storing no default" do
+    it "keeps the workflows a status is not part of" do
       origin = create(:status)
       create(:status_transition, workflow: shared_workflow, old_status: origin)
-      create(:named_workflow, name: "Spare flow").update_column(:default_status_id, nil)
+      create(:named_workflow, name: "Spare flow", default_status: create(:status))
 
       get workflows_path(filters: %(status_id ! "#{origin.id}"))
 

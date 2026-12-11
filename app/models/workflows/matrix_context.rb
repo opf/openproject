@@ -133,11 +133,7 @@ module Workflows
                     end
     end
 
-    def default_status
-      return @default_status if defined?(@default_status)
-
-      @default_status = workflow.effective_default_status
-    end
+    delegate :default_status, to: :workflow
 
     # Statuses the dialog added but which have no transitions yet, so the matrix can
     # pre-check their pairs instead of rendering them indeterminate.
@@ -146,7 +142,7 @@ module Workflows
 
       # The default rides along with every selection, and on the author and assignee tabs it
       # has no transitions of its own: counting it as added would pre-check its whole row.
-      @added_status_ids ||= requested_status_ids - saved_status_ids - [default_status&.id]
+      @added_status_ids ||= requested_status_ids - saved_status_ids - [default_status.id]
     end
 
     # Statuses that saving the pending selection would drop from the variant, deleting their
@@ -192,7 +188,7 @@ module Workflows
     end
 
     def with_default_status(ids)
-      return ids if ids.empty? || default_status.nil?
+      return ids if ids.empty?
 
       ids | [default_status.id]
     end

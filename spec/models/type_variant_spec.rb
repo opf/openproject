@@ -30,8 +30,8 @@
 require "spec_helper"
 
 RSpec.describe TypeVariant do
-  shared_let(:bug) { create(:type, name: "Bug", default_status_id: nil) }
-  shared_let(:task) { create(:type, name: "Task", default_status_id: nil) }
+  shared_let(:bug) { create(:type, name: "Bug") }
+  shared_let(:task) { create(:type, name: "Task") }
 
   let(:aspect) { described_class::DEFAULTS }
 
@@ -293,30 +293,12 @@ RSpec.describe TypeVariant do
 
     before { create(:workflow, type: bug, old_status: in_workflow, new_status: in_workflow) }
 
-    context "with a default status" do
-      let!(:default_status) { create(:default_status) }
-
-      it "keeps a status the variant's workflow knows" do
-        expect(variant.status_after_change_from(in_workflow)).to eq(in_workflow)
-      end
-
-      it "falls back to the default status for one it does not know" do
-        expect(variant.status_after_change_from(outside_workflow)).to eq(default_status)
-      end
+    it "keeps a status the variant's workflow knows" do
+      expect(variant.status_after_change_from(in_workflow)).to eq(in_workflow)
     end
 
-    context "without a default status" do
-      it "falls back to a status of the variant's workflow" do
-        expect(variant.status_after_change_from(outside_workflow)).to eq(in_workflow)
-      end
-    end
-
-    context "without a default status and an empty workflow" do
-      let(:variant) { task.default_variant }
-
-      it "has no status to fall back to" do
-        expect(variant.status_after_change_from(outside_workflow)).to be_nil
-      end
+    it "falls back to the workflow's default status for one it does not know" do
+      expect(variant.status_after_change_from(outside_workflow)).to eq(variant.workflow.default_status)
     end
   end
 

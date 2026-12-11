@@ -128,15 +128,6 @@ RSpec.describe Projects::CreateArtefactWorkPackageContract, :check_errors_i18n d
     it_behaves_like "contract is invalid", project_creation_wizard_work_package_type_id: :inclusion
   end
 
-  context "with unset work package status" do
-    before do
-      project.update!(project_creation_wizard_status_when_submitted_id: nil)
-      project.project_creation_wizard_default_status_when_submitted.destroy!
-    end
-
-    it_behaves_like "contract is invalid", project_creation_wizard_status_when_submitted_id: :blank
-  end
-
   context "with unallowed work package status for the type" do
     let(:other_status) { create(:status, name: "Other status") }
 
@@ -161,7 +152,7 @@ RSpec.describe Projects::CreateArtefactWorkPackageContract, :check_errors_i18n d
     shared_let(:variant_only_status) { create(:status, name: "Variant only") }
 
     before do
-      variant.update!(workflow: create(:named_workflow))
+      variant.update!(workflow: create(:named_workflow, default_status: variant_only_status))
       create(:workflow, type: variant, role: role_for_assignee,
                         old_status: variant_only_status, new_status: variant_only_status)
 

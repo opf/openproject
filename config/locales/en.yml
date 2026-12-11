@@ -2495,11 +2495,9 @@ en:
         specific_work_package_types: "Specific work package types"
     workflows:
       blankslate:
-        description: "Add statuses to start configuring workflows for this role"
         linked_description: "This type reuses the workflows of its linked source type, which has no status transitions configured"
         readonly_description: "Select other roles to view configured transitions"
         readonly_title: "No status transitions configured for the selected roles"
-        title: "No status transitions configured"
       leave_confirmation:
         description: "You are about to leave this page but you have unsaved changes. Would you like to save them before continuing?"
         ignore: "Ignore changes"
@@ -6424,7 +6422,6 @@ en:
       creation_wizard:
         enabled_because_required_html: This project attribute cannot be disabled for this project initiation request since it is defined as required. This can be changed in the <a href=%{admin_settings_url} target="_blank">administration settings</a> by the administrator of the instance.
         errors:
-          no_status_when_submitted: "Failed to enable project initiation request because work package type %{type} requires at least one status associated with it. Please enable at least one status workflow for this work package type."
           no_work_package_type: "Failed to enable project initiation request because it requires at least one active work package type and this project has none. Please add at least one work package type to this project."
         export:
           description_attachment_export: "The generated artefact will be saved as a PDF attachment to the artefact work package."
