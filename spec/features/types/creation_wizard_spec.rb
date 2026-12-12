@@ -101,7 +101,7 @@ RSpec.describe "Type creation wizard", :js do
     expect_step_saved(:defaults)
 
     expect(page).to have_heading("Form")
-    expect(page).to have_css("[data-test-selector='form_configuration-choice-existing']:checked", visible: :all)
+    expect(page).to have_css("[data-test-selector='form_configuration-choice-new']:checked", visible: :all)
     click_on I18n.t(:button_continue)
     within_dialog I18n.t("form_configurations.form.save_title") do
       expect(page).to have_field("Form name", with: "Incident form")

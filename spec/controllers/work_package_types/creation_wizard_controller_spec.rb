@@ -55,7 +55,21 @@ RSpec.describe WorkPackageTypes::CreationWizardController do
         end.to change(Type, :count).by(1)
 
         type = Type.find_by!(name: "Critical")
-        expect(response).to redirect_to(type_creation_wizard_path(type, step: :defaults))
+        expect(response).to redirect_to(%r{/types/#{type.id}/creation_wizard\?.*\bstep=defaults\b})
+      end
+
+      it "carries the workflow created with the type as started when there is none to reuse" do
+        post :create, params: { type: { name: "Critical" } }
+
+        workflow_id = Type.find_by!(name: "Critical").default_variant.workflow_id
+        expect(response).to redirect_to(/started_workflow_id=#{workflow_id}/)
+      end
+
+      it "carries the form created with the type as started when there is none to reuse" do
+        post :create, params: { type: { name: "Critical" } }
+
+        form_id = Type.find_by!(name: "Critical").default_variant.form_configuration_id
+        expect(response).to redirect_to(/started_form_configuration_id=#{form_id}/)
       end
 
       it "persists the description entered in the wizard" do
@@ -125,11 +139,26 @@ RSpec.describe WorkPackageTypes::CreationWizardController do
       describe "PATCH update on the workflows step" do
         # The wizard step only advances as the matrix saves via its own turbo endpoint
         it "asks for the name of the workflow it started before advancing" do
-          patch :update, params: { type_id: type.id, step: :workflows }, format: :turbo_stream
+          patch :update,
+                params: { type_id: type.id, step: :workflows, started_workflow_id: type.default_variant.workflow_id },
+                format: :turbo_stream
 
           expect(response).to have_http_status(:ok)
           expect(response.body).to include(I18n.t("workflows.form.name.label"))
           expect(response).not_to be_redirect
+        end
+
+        it "saves the matrix of an existing workflow only this type uses and advances without asking" do
+          status_a, status_b = create_list(:status, 2)
+          create(:status_transition, type:, role:, old_status: status_a, new_status: status_b)
+
+          patch :update, params: { type_id: type.id, step: :workflows, tab: "always", role_ids: [role.id],
+                                   status: { status_b.id.to_s => { status_a.id.to_s => ["always"] } } },
+                         format: :turbo_stream
+
+          expect(response).to redirect_to(type_creation_wizard_path(type, step: :project_attributes))
+          expect(type.default_variant.workflow.status_transitions.pluck(:old_status_id, :new_status_id))
+            .to contain_exactly([status_b.id, status_a.id])
         end
 
         it "advances without asking when another type shares the workflow" do
