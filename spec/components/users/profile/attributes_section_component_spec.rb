@@ -69,8 +69,8 @@ RSpec.describe Users::Profile::AttributesSectionComponent, type: :component do
       create(:user_custom_field, :multi_list, name: "Skills", user_custom_field_section: section)
     end
     let(:user) do
-      create(:user, custom_values: custom_field.possible_values.first(3).map do |v|
-        build(:custom_value, custom_field:, value: v)
+      create(:user, custom_values: custom_field.top_level_items.first(3).map do |item|
+        build(:custom_value, custom_field:, value: item.id)
       end)
     end
 

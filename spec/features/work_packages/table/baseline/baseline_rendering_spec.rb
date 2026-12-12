@@ -219,7 +219,7 @@ RSpec.describe "baseline rendering",
       float_wp_custom_field.id => nil,
       date_wp_custom_field.id => Date.yesterday,
       list_wp_custom_field.id => nil,
-      multi_list_wp_custom_field.id => multi_list_wp_custom_field.possible_values, # not working
+      multi_list_wp_custom_field.id => multi_list_wp_custom_field.top_level_items.to_a, # not working
       user_wp_custom_field.id => [assignee.id.to_s],
       version_wp_custom_field.id => version_a
     }
@@ -232,8 +232,8 @@ RSpec.describe "baseline rendering",
       "custom_field_#{bool_wp_custom_field.id}": false,
       "custom_field_#{float_wp_custom_field.id}": 3.7,
       "custom_field_#{date_wp_custom_field.id}": Time.zone.today,
-      "custom_field_#{list_wp_custom_field.id}": [list_wp_custom_field.possible_values.second],
-      "custom_field_#{multi_list_wp_custom_field.id}": multi_list_wp_custom_field.possible_values.take(2),
+      "custom_field_#{list_wp_custom_field.id}": [list_wp_custom_field.top_level_items.second],
+      "custom_field_#{multi_list_wp_custom_field.id}": multi_list_wp_custom_field.top_level_items.first(2),
       "custom_field_#{user_wp_custom_field.id}": nil,
       "custom_field_#{version_wp_custom_field.id}": version_b
     }

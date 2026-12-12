@@ -47,8 +47,8 @@ RSpec.shared_context "with seeded user custom fields" do
                                user_custom_field_section: section_for_input_fields)
   end
   shared_let(:list_user_custom_field, refind: true) do
-    create(:user_custom_field, name: "List field", field_format: "list",
-                               possible_values: ["Option 1", "Option 2", "Option 3"],
-                               user_custom_field_section: section_for_select_fields)
+    create(:user_custom_field, :list, name: "List field",
+                                      possible_values: ["Option 1", "Option 2", "Option 3"],
+                                      user_custom_field_section: section_for_select_fields)
   end
 end

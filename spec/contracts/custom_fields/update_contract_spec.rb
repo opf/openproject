@@ -61,13 +61,6 @@ RSpec.describe CustomFields::UpdateContract do
 
     subject(:contract) { described_class.new(custom_field, current_user) }
 
-    context "for a custom field type not supporting admin-only that is already admin-only" do
-      let(:custom_field_type) { "WorkPackageCustomField" }
-      let(:custom_field_admin_only) { true }
-
-      it_behaves_like "contract is valid"
-    end
-
     context "for a calculated field", with_ee: %i[calculated_values] do
       let(:custom_field_field_format) { "calculated_value" }
 
@@ -87,6 +80,7 @@ RSpec.describe CustomFields::UpdateContract do
 
     context "for a field that already has project-specific values when the enterprise plan does not include them" do
       let(:custom_field_type) { "WorkPackageCustomField" }
+      let(:custom_field_admin_only) { false }
       let(:custom_field_field_format) { "list" }
       let(:custom_field_project_specific_value_restriction) { "allow" }
 

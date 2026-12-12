@@ -75,7 +75,7 @@ RSpec.describe "Project attributes activity", :js, with_settings: { journal_aggr
       identifier: attributes_for(:project)[:identifier],
       active: true,
       templated: true,
-      list_project_custom_field.attribute_name => list_project_custom_field.possible_values.first.id,
+      list_project_custom_field.attribute_name => list_project_custom_field.top_level_items.first.id,
       version_project_custom_field.attribute_name => [old_version[project].id, next_version[project].id],
       bool_project_custom_field.attribute_name => true,
       user_project_custom_field.attribute_name => current_user.id,

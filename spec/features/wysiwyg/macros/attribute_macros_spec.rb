@@ -173,7 +173,7 @@ RSpec.describe "Wysiwyg attribute macros", :js do
         wp = build(:work_package, subject: "Foo Bar", project:, type:)
 
         wp.custom_field_values = {
-          custom_field.id => %w[A B C D E F].map { |s| custom_field.custom_options.find { |co| co.value == s }.id }
+          custom_field.id => %w[A B C D E F].map { custom_field.value_of(it) }
         }
 
         wp.save!
@@ -191,7 +191,7 @@ RSpec.describe "Wysiwyg attribute macros", :js do
         expect_flash(message: "Successful creation.")
 
         within("#content") do
-          expect(page).to have_css(".custom-option", count: 6)
+          expect(page).to have_css(".hierarchy-items .path", count: 6)
         end
       end
     end

@@ -146,8 +146,8 @@ RSpec.describe Users::Profile::SectionAttributes do
     end
     let(:current_user) { user }
     let(:user) do
-      create(:user, custom_values: multi_cf.possible_values.first(2).map do |v|
-        build(:custom_value, custom_field: multi_cf, value: v)
+      create(:user, custom_values: multi_cf.top_level_items.first(2).map do |item|
+        build(:custom_value, custom_field: multi_cf, value: item.id)
       end)
     end
 
