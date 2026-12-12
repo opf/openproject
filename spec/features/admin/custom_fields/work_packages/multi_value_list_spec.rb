@@ -29,10 +29,11 @@
 
 require "spec_helper"
 
-RSpec.describe "Multi-value custom fields creation", :js, :selenium do
+RSpec.describe "Multi-value custom fields creation", :js do
   shared_let(:admin) { create(:admin) }
 
   let(:index_cf_page) { Pages::CustomFields::Index.new }
+  let(:hierarchy_page) { Pages::CustomFields::Hierarchy.new }
 
   current_user { admin }
 
@@ -41,78 +42,28 @@ RSpec.describe "Multi-value custom fields creation", :js, :selenium do
   end
 
   it "can create and reorder custom field list values" do
-    # Create CF
     index_cf_page.click_to_create_new_custom_field("List")
 
-    SeleniumHubWaiter.wait
     fill_in "custom_field_name", with: "My List CF"
+    check "multi_value"
 
     click_on "Save"
     index_cf_page.expect_flash(message: "Successful creation.")
 
-    click_link "Values"
-    wait_for_network_idle
+    cf = CustomField.find_by!(name: "My List CF")
+    expect(cf).to be_multi_value
 
-    expect(page).to have_field("custom_field_custom_options_attributes_0_value")
-    fill_in "custom_field_custom_options_attributes_0_value", with: "A"
+    hierarchy_page.add_custom_field_state(cf)
+    hierarchy_page.switch_tab "Values"
+    hierarchy_page.add_items("A", "B", "C")
 
-    # Add new row
-    page.find_test_selector("add-custom-option").click
-    SeleniumHubWaiter.wait
-    expect(page).to have_field("custom_field_custom_options_attributes_1_value")
-    fill_in "custom_field_custom_options_attributes_1_value", with: "B"
+    hierarchy_page.expect_items("A", "B", "C")
+    expect(cf.top_level_items.pluck(:label)).to eq %w(A B C)
 
-    # Add new row
-    page.find_test_selector("add-custom-option").click
-    SeleniumHubWaiter.wait
-    expect(page).to have_field("custom_field_custom_options_attributes_2_value")
-    fill_in "custom_field_custom_options_attributes_2_value", with: "C"
+    hierarchy_page.open_action_menu_for("A")
+    click_on "Move to bottom"
 
-    click_on "Save"
-
-    # Edit again
-    SeleniumHubWaiter.wait
-    expect(page).to have_css("input#custom_field_custom_options_attributes_0_value[value=A]")
-    expect(page).to have_css("input#custom_field_custom_options_attributes_1_value[value=B]")
-    expect(page).to have_css("input#custom_field_custom_options_attributes_2_value[value=C]")
-
-    # Expect correct values
-    cf = CustomField.last
-    expect(cf.name).to eq("My List CF")
-    expect(cf.possible_values.map(&:value)).to eq %w(A B C)
-
-    # Drag and drop
-
-    # We need to hack a target for where to drag the row to
-    page.execute_script <<-JS
-      const container = document.querySelector('[data-test-selector="dragula-container"]');
-      const element = document.createElement('tr')
-      element.classList.add('__drag_and_drop_end_of_list');
-      element.innerHTML = '<td colspan="4" style="height: 100px"></td>';
-      container.insertAdjacentElement('beforeend', element);
-    JS
-
-    rows = page.all("tr.custom-option-row")
-    expect(rows.length).to eq(3)
-    drag_n_drop_element from: rows[0].find(".dragula-handle"), to: page.find(".__drag_and_drop_end_of_list")
-
-    sleep 1
-
-    page.execute_script <<-JS
-      document.querySelector('.__drag_and_drop_end_of_list').remove();
-    JS
-
-    click_on "Save"
-
-    index_cf_page.expect_and_dismiss_all_flashes(message: "Successful update.")
-
-    # Edit again
-    expect(page).to have_field("custom_field_custom_options_attributes_0_value", with: "B")
-    expect(page).to have_field("custom_field_custom_options_attributes_1_value", with: "C")
-    expect(page).to have_field("custom_field_custom_options_attributes_2_value", with: "A")
-
-    cf.reload
-    expect(cf.name).to eq("My List CF")
-    expect(cf.possible_values.map(&:value)).to eq %w(B C A)
+    hierarchy_page.expect_items("B", "C", "A")
+    expect(cf.top_level_items.pluck(:label)).to eq %w(B C A)
   end
 end

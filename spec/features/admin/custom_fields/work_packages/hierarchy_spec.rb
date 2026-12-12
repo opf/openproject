@@ -30,7 +30,7 @@
 require "spec_helper"
 require_relative "../shared_custom_field_expectations"
 
-RSpec.describe "work package custom fields of type hierarchy", :js do
+RSpec.describe "work package custom fields of type list with nested values", :js do
   shared_let(:admin) { create(:admin) }
   let(:custom_field_index_page) { Pages::CustomFields::Index.new }
   let(:new_custom_field_page) { Pages::CustomFields::New.new }
@@ -38,11 +38,11 @@ RSpec.describe "work package custom fields of type hierarchy", :js do
 
   current_user { admin }
 
-  it "lets you create, update and delete a custom field of type hierarchy", with_ee: [:custom_field_hierarchies] do
+  it "lets you create, update and delete a custom field of type list" do
     # region CustomField creation
     custom_field_index_page.visit!
 
-    custom_field_index_page.click_to_create_new_custom_field("Hierarchy")
+    custom_field_index_page.click_to_create_new_custom_field("List")
 
     hierarchy_name = "Stormtrooper Organization"
     fill_in "Name", with: hierarchy_name
@@ -192,6 +192,18 @@ RSpec.describe "work package custom fields of type hierarchy", :js do
     expect(page).to have_test_selector("op-custom-fields--hierarchy-item", text: "Stormtroopers\n(ST)\n1 sub-value")
   end
 
+  it "does not offer nesting when the enterprise plan does not allow it" do
+    custom_field = create(:list_wp_custom_field, name: "Imperial Organization", possible_values: %w[Stormtroopers])
+
+    hierarchy_page.add_custom_field_state(custom_field)
+    visit admin_settings_work_package_custom_field_items_path(custom_field)
+
+    hierarchy_page.open_action_menu_for("Stormtroopers")
+    expect(page).to have_link("Add value below")
+    expect(page).to have_no_link("Add sub-value")
+    expect(page).to have_no_link("Change parent")
+  end
+
   context "when navigating the hierarchy", with_ee: [:custom_field_hierarchies] do
     let(:custom_field) { create(:wp_custom_field, :hierarchy, name: "Hogwarts") }
     let!(:root) { custom_field.hierarchy_root }
@@ -207,7 +219,7 @@ RSpec.describe "work package custom fields of type hierarchy", :js do
     before do
       custom_field.reload
       hierarchy_page.add_custom_field_state(custom_field)
-      visit custom_field_item_path(root.custom_field_id, gryffindor)
+      visit admin_settings_work_package_custom_field_item_path(custom_field, gryffindor)
     end
 
     it "can navigate and keep the tab selection (regression #63921)", with_ee: [:custom_field_hierarchies] do
@@ -243,9 +255,6 @@ RSpec.describe "work package custom fields of type hierarchy", :js do
     end
   end
 
-  it_behaves_like "hierarchy custom fields on index page", "Work packages"
-
-  context "with enterprise token", with_ee: [:custom_field_hierarchies] do
-    it_behaves_like "expected fields for the custom field's format", "Work packages", "Hierarchy"
-  end
+  it_behaves_like "list custom fields on index page", "Work packages"
+  it_behaves_like "expected fields for the custom field's format", "Work packages", "List"
 end

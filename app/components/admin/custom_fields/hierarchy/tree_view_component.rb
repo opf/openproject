@@ -32,6 +32,7 @@ module Admin
     module Hierarchy
       class TreeViewComponent < ApplicationComponent
         include CustomFieldHierarchyTreeViewHelper
+        include ::CustomFields::AdminRoutes
 
         def initialize(custom_field:, active_item:)
           super
@@ -41,11 +42,7 @@ module Admin
         end
 
         def href_for(item)
-          if @custom_field.is_a?(ProjectCustomField)
-            admin_settings_project_custom_field_item_path(@custom_field.id, item)
-          else
-            custom_field_item_path(@custom_field.id, item)
-          end
+          custom_field_item_path(@custom_field, item)
         end
       end
     end

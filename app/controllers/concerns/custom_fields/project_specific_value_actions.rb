@@ -62,7 +62,7 @@ module CustomFields
     end
 
     def create
-      errors = custom_field.list? ? create_option : create_item
+      errors = create_item
 
       if errors.empty?
         flash[:notice] = I18n.t(:notice_successful_create)
@@ -73,7 +73,7 @@ module CustomFields
     end
 
     def update
-      errors = custom_field.list? ? update_option : update_item
+      errors = update_item
 
       if errors.empty?
         flash[:notice] = I18n.t(:notice_successful_update)
@@ -223,26 +223,6 @@ module CustomFields
       respond_with_turbo_streams
     end
 
-    def create_option
-      call = ::CustomOptions::CreateService
-               .new(user: current_user)
-               .call(custom_field:, project: configured_project, value: params[:label])
-      option_errors(call)
-    end
-
-    def update_option
-      call = ::CustomOptions::UpdateService
-               .new(user: current_user, model: @value)
-               .call(value: params[:label])
-      option_errors(call)
-    end
-
-    def option_errors(call)
-      errors = call.errors.to_hash(true)
-      errors[:label] = errors.delete(:value) if errors.key?(:value)
-      errors
-    end
-
     def create_item
       call = ::CustomFields::Hierarchy::Items::CreateService
                .new(user: current_user)
@@ -275,11 +255,7 @@ module CustomFields
     end
 
     def destroy_value
-      if custom_field.list?
-        ::CustomOptions::DeleteService.new(user: current_user, model: @value).call
-      else
-        ::CustomFields::Hierarchy::Items::DeleteService.new(user: current_user, model: @value).call
-      end
+      ::CustomFields::Hierarchy::Items::DeleteService.new(user: current_user, model: @value).call
     end
 
     def redirect_to_index

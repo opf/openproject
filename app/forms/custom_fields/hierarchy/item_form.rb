@@ -30,6 +30,8 @@
 module CustomFields
   module Hierarchy
     class ItemForm < ApplicationForm
+      include ::CustomFields::AdminRoutes
+
       form do |item_form|
         item_form.hidden name: :sort_order
 
@@ -41,7 +43,7 @@ module CustomFields
           end
         end
 
-        item_form.group(layout: :horizontal) do |input_group|
+        item_form.group(layout: :horizontal, align_items: :baseline) do |input_group|
           input_group.text_field(
             name: :label,
             label: I18n.t("custom_fields.admin.items.placeholder.label"),
@@ -58,6 +60,10 @@ module CustomFields
             weight_input_field(input_group)
           else
             raise ArgumentError, "Unsupported secondary input format: #{secondary_input_format}"
+          end
+
+          if root.custom_field.list? && @target_item.project_id.nil?
+            input_group.check_box(name: :default_value, label: I18n.t(:label_default))
           end
         end
 
@@ -109,19 +115,11 @@ module CustomFields
         )
       end
 
-      def cancel_href # rubocop:disable Metrics/AbcSize
-        custom_field = root.custom_field
-        item_is_top_level = @target_item.parent.root?
-        if custom_field.is_a?(ProjectCustomField)
-          if item_is_top_level
-            url_helpers.admin_settings_project_custom_field_items_path(custom_field.id)
-          else
-            url_helpers.admin_settings_project_custom_field_item_path(custom_field.id, @target_item.parent)
-          end
-        elsif item_is_top_level
-          url_helpers.custom_field_items_path(custom_field.id)
+      def cancel_href
+        if @target_item.parent.root?
+          custom_field_items_path(root.custom_field)
         else
-          url_helpers.custom_field_item_path(custom_field.id, @target_item.parent)
+          custom_field_item_path(root.custom_field, @target_item.parent)
         end
       end
 

@@ -33,6 +33,7 @@ module Admin
       module Item
         class ActionsComponent < ApplicationComponent
           include OpPrimer::ComponentHelpers
+          include ::CustomFields::AdminRoutes
 
           def initialize(item)
             super
@@ -52,10 +53,10 @@ module Admin
                 add_above_action_item(menu)
                 add_below_action_item(menu)
               end
-              add_sub_item_action_item(menu) if item.project_id.nil?
+              add_sub_item_action_item(menu) if item.project_id.nil? && nesting_allowed?
             end
 
-            with_item_group(menu) { change_parent_item(menu) }
+            with_item_group(menu) { change_parent_item(menu) } if nesting_allowed?
 
             with_item_group(menu) do
               unless first_item?
@@ -83,18 +84,14 @@ module Admin
             item.sort_order == item.parent.children.length - 1
           end
 
-          def project_custom_field_context?
-            @root.custom_field.is_a?(ProjectCustomField)
+          def nesting_allowed?
+            EnterpriseToken.allows_to?(:custom_field_hierarchies)
           end
 
-          def custom_field_id = @root.custom_field_id
+          def custom_field = @root.custom_field
 
           def edit_action_item(menu)
-            href = if project_custom_field_context?
-                     edit_admin_settings_project_custom_field_item_path(custom_field_id, item)
-                   else
-                     edit_custom_field_item_path(custom_field_id, item)
-                   end
+            href = edit_custom_field_item_path(custom_field, item)
 
             menu.with_item(label: I18n.t(:button_edit), tag: :a, href:) do |item|
               item.with_leading_visual_icon(icon: :pencil)
@@ -104,11 +101,7 @@ module Admin
           def add_above_action_item(menu)
             parent = item.parent
             position = item.sort_order
-            href = if project_custom_field_context?
-                     new_child_admin_settings_project_custom_field_item_path(custom_field_id, parent, position:)
-                   else
-                     new_child_custom_field_item_path(custom_field_id, parent, position:)
-                   end
+            href = new_child_custom_field_item_path(custom_field, parent, position:)
 
             menu.with_item(
               label: I18n.t(:button_add_item_above),
@@ -121,11 +114,7 @@ module Admin
           def add_below_action_item(menu)
             parent = item.parent
             position = item.sort_order + 1
-            href = if project_custom_field_context?
-                     new_child_admin_settings_project_custom_field_item_path(custom_field_id, parent, position:)
-                   else
-                     new_child_custom_field_item_path(custom_field_id, parent, position:)
-                   end
+            href = new_child_custom_field_item_path(custom_field, parent, position:)
 
             menu.with_item(
               label: I18n.t(:button_add_item_below),
@@ -138,11 +127,7 @@ module Admin
           def add_sub_item_action_item(menu)
             children = item.children
             position = children.any? ? children.maximum(:sort_order) + 1 : 0
-            href = if project_custom_field_context?
-                     new_child_admin_settings_project_custom_field_item_path(custom_field_id, item, position:)
-                   else
-                     new_child_custom_field_item_path(custom_field_id, item, position:)
-                   end
+            href = new_child_custom_field_item_path(custom_field, item, position:)
 
             menu.with_item(
               label: I18n.t(:button_add_sub_value),
@@ -153,12 +138,7 @@ module Admin
           end
 
           def change_parent_item(menu)
-            href = if project_custom_field_context?
-                     change_parent_admin_settings_project_custom_field_item_path(project_custom_field_id: custom_field_id,
-                                                                                 id: item.id)
-                   else
-                     change_parent_custom_field_item_path(custom_field_id:, id: item.id)
-                   end
+            href = change_parent_custom_field_item_path(custom_field, item)
 
             menu.with_item(
               label: I18n.t(:label_change_parent),
@@ -170,11 +150,7 @@ module Admin
 
           def move_to_top_action_item(menu)
             form_inputs = [{ name: "new_sort_order", value: 0 }]
-            href = if project_custom_field_context?
-                     move_admin_settings_project_custom_field_item_path(custom_field_id, item)
-                   else
-                     move_custom_field_item_path(custom_field_id, item)
-                   end
+            href = move_custom_field_item_path(custom_field, item)
 
             menu.with_item(label: I18n.t(:label_sort_highest),
                            tag: :button,
@@ -187,11 +163,7 @@ module Admin
 
           def move_up_action_item(menu)
             form_inputs = [{ name: "new_sort_order", value: item.sort_order - 1 }]
-            href = if project_custom_field_context?
-                     move_admin_settings_project_custom_field_item_path(custom_field_id, item)
-                   else
-                     move_custom_field_item_path(custom_field_id, item)
-                   end
+            href = move_custom_field_item_path(custom_field, item)
 
             menu.with_item(label: I18n.t(:label_sort_higher),
                            tag: :button,
@@ -204,11 +176,7 @@ module Admin
 
           def move_down_action_item(menu)
             form_inputs = [{ name: "new_sort_order", value: item.sort_order + 2 }]
-            href = if project_custom_field_context?
-                     move_admin_settings_project_custom_field_item_path(custom_field_id, item)
-                   else
-                     move_custom_field_item_path(custom_field_id, item)
-                   end
+            href = move_custom_field_item_path(custom_field, item)
 
             menu.with_item(label: I18n.t(:label_sort_lower),
                            tag: :button,
@@ -221,11 +189,7 @@ module Admin
 
           def move_to_bottom_action_item(menu)
             form_inputs = [{ name: "new_sort_order", value: item.parent.children.length + 1 }]
-            href = if project_custom_field_context?
-                     move_admin_settings_project_custom_field_item_path(custom_field_id, item)
-                   else
-                     move_custom_field_item_path(custom_field_id, item)
-                   end
+            href = move_custom_field_item_path(custom_field, item)
 
             menu.with_item(label: I18n.t(:label_sort_lowest),
                            tag: :button,
@@ -237,12 +201,7 @@ module Admin
           end
 
           def deletion_action_item(menu)
-            href = if project_custom_field_context?
-                     delete_admin_settings_project_custom_field_item_path(project_custom_field_id: custom_field_id,
-                                                                          id: item.id)
-                   else
-                     delete_custom_field_item_path(custom_field_id:, id: item.id)
-                   end
+            href = delete_custom_field_item_path(custom_field, item)
 
             menu.with_item(label: I18n.t(:button_delete),
                            scheme: :danger,

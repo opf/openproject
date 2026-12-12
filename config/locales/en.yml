@@ -173,6 +173,7 @@ en:
         user_self_editable: "Editable"
         visible_on_user_card: "Show on user card"
       custom_field/hierarchy/item:
+        default_value: "Default value"
         label: "Label"
         parent: "Parent"
         short: "Short"
@@ -745,7 +746,6 @@ en:
           only_one_allowed: "(%{name}) only one value is allowed."
           smaller_than_or_equal_to: "(%{name}) must be smaller than or equal to %{count}."
         custom_field:
-          at_least_one_custom_option: "At least one option needs to be available."
           attributes:
             admin_only:
               cannot_be_true: "is not supported for this type of custom field."
@@ -773,6 +773,8 @@ en:
           attributes:
             base:
               root_item: "The root of a hierarchy cannot be deleted."
+            default_value:
+              project_value: "is only available for global values."
             label:
               not_unique: "must be unique within the same hierarchy level."
             parent:
@@ -787,10 +789,6 @@ en:
           attributes:
             project_ids:
               blank: "Please select a project."
-        custom_option:
-          attributes:
-            project_id:
-              additional_values_not_allowed: "cannot add values to this custom field."
         doorkeeper/application:
           attributes:
             redirect_uri:
@@ -1249,9 +1247,6 @@ en:
       custom_field_section:
         one: "Custom field section"
         other: "Custom field sections"
-      custom_option:
-        one: "Custom field option"
-        other: "Custom field options"
       custom_style:
         one: "Design"
         other: "Designs"
@@ -2680,7 +2675,6 @@ en:
     created_at: "Created on"
     creator: "Creator"
     custom_field: "Custom field"
-    custom_options: "Possible values"
     custom_values: "Custom fields"
     customized: "Customized"
     date: "Date"
@@ -3239,8 +3233,6 @@ en:
         allow: "No values will be available to any project unless you manually activate them in each project individually."
         block: "All values will be available in all projects unless you manually deactivate them in individual projects."
       value_with_project: "%{value} (%{project})"
-    reorder_alphabetical: "Reorder values alphabetically"
-    reorder_confirmation: "Warning: The current order of available values as well as all unsaved values will be lost. Are you sure you want to continue?"
     semantic_keys:
       job_title: "Job title"
       none: "None"
@@ -3592,7 +3584,7 @@ en:
         description: "Automations are one-click shortcuts to a set of pre-defined actions that you can make available on certain work packages based on status, role, type or project."
         title: "Automations"
       custom_field_hierarchies:
-        description: "Hierarchy custom fields allow organizing hierarchical structures in work packages and projects by making use of multi-level select lists."
+        description: "Nest the values of list custom fields to build hierarchies, so work packages, projects and other resources can be organized with multi-level select lists."
       customize_life_cycle:
         description: "Create and organize different project phases than the ones provided by PM2 project cycle planning."
       define_custom_style:
@@ -3703,7 +3695,6 @@ en:
   error_code: "Error %{code}"
   error_color_could_not_be_saved: "Color could not be saved"
   error_cookie_missing: "The OpenProject cookie is missing. Please ensure that cookies are enabled, as this application will not properly function without."
-  error_custom_option_not_found: "Option does not exist."
   error_enterprise_activation_user_limit: "Your account could not be activated (user limit reached). Please contact your administrator to gain access."
   error_enterprise_plan_needed: "You need the %{plan} enterprise plan to perform this action."
   error_enterprise_token_invalid_domain: "The Enterprise edition is not active. Your Enterprise token's domain (%{actual}) does not match the system's host name (%{expected})."
@@ -4606,7 +4597,6 @@ en:
   label_help: "Help"
   label_here: here
   label_hide: "Hide"
-  label_hierarchy: "Hierarchy"
   label_hierarchy_leaf: "Hierarchy leaf"
   label_history: "History"
   label_home: "Home"
@@ -5739,7 +5729,6 @@ en:
   notice_auth_stage_wrong_stage: "Expected to finish authentication stage '%{expected}', but '%{actual}' returned."
   notice_bad_request: "Bad Request."
   notice_can_t_change_password: "This account uses an external authentication source. Impossible to change the password."
-  notice_custom_options_deleted: "Option '%{option_value}' and its %{num_deleted} occurrences were deleted."
   notice_deletion_scheduled: "The deletion has been scheduled and is performed asynchronously."
   notice_email_error: "An error occurred while sending mail (%{value})"
   notice_email_sent: "An email was sent to %{value}"
@@ -7548,7 +7537,6 @@ en:
   text_custom_field_hint_activate_per_project_and_type: >
     Custom fields need to be activated per work
     package type and per project.
-  text_custom_field_possible_values_info: "One line for each value"
   text_custom_touch_icon_instructions: >
     This is the icon that appears in your mobile or tablet when you place a
     bookmark on your homescreen.
@@ -8537,6 +8525,14 @@ en:
       relates_to_description: "Creates a visible link between the two work packages with no additional effect"
       required_description: "Marks this work package as being a requirement to the related one"
       requires_description: "Marks the related work package as a requirement to this one"
+  work_package_watchers_tab:
+    button_add_watcher: "Add watcher"
+    currently_watching: "Currently watching"
+    empty_state:
+      description: "No one is currently watching this work package."
+      not_allowed: "You are not allowed to see the list of watchers."
+      title: "No watchers"
+
   work_package_watchers_tab:
     button_add_watcher: "Add watcher"
     currently_watching: "Currently watching"

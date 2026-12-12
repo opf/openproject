@@ -64,7 +64,7 @@ describe('Hierarchy item controller', () => {
     drop(document.querySelector('[data-hierarchy-item-id="1"]')!, '2');
 
     expect(fetchSpy).toHaveBeenCalledExactlyOnceWith(
-      new URL('https://example.com/items/2/move'),
+      'https://example.com/items/2/move',
       expect.objectContaining({ method: 'POST' }),
     );
   });

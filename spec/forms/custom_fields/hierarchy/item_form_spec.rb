@@ -32,7 +32,7 @@ require "rails_helper"
 RSpec.describe CustomFields::Hierarchy::ItemForm, type: :forms, with_ee: %i[custom_field_hierarchies] do
   include_context "with rendered form"
 
-  let(:custom_field) { create(:custom_field, :hierarchy) }
+  let(:custom_field) { create(:wp_custom_field, :hierarchy) }
   let(:target_item) { CustomField::Hierarchy::Item.new(parent: custom_field.hierarchy_root, label: "Cologne") }
   let(:model) { target_item }
   let(:params) { { target_item:, secondary_input_format: :short } }
@@ -40,6 +40,31 @@ RSpec.describe CustomFields::Hierarchy::ItemForm, type: :forms, with_ee: %i[cust
   context "without errors" do
     it "renders no error banner" do
       expect(page).not_to have_test_selector("op-hierarchy-item-form--errors")
+    end
+  end
+
+  context "for a global item of a list" do
+    it "offers to make the item the default value" do
+      expect(page).to have_field("Default", type: :checkbox)
+    end
+  end
+
+  context "for a project item" do
+    let(:target_item) do
+      CustomField::Hierarchy::Item.new(parent: custom_field.hierarchy_root, label: "Cologne", project: create(:project))
+    end
+
+    it "does not offer to make the item the default value" do
+      expect(page).to have_no_field("Default")
+    end
+  end
+
+  context "for an item of a weighted item list", with_ee: %i[weighted_item_lists] do
+    let(:custom_field) { create(:wp_custom_field, :weighted_item_list) }
+    let(:params) { { target_item:, secondary_input_format: :weight } }
+
+    it "does not offer to make the item the default value" do
+      expect(page).to have_no_field("Default")
     end
   end
 

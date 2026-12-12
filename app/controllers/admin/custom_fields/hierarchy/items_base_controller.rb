@@ -36,6 +36,8 @@ module Admin
 
         layout :admin_or_frame_layout
 
+        helper_method :custom_field_page_title, :section_label
+
         before_action :require_admin
         before_action :find_custom_field
         before_action :find_active_item, except: %i[edit update move change_parent destroy]
@@ -147,19 +149,33 @@ module Admin
         private
 
         def create_item_params
-          params.expect(custom_field_hierarchy_item: %i[label short weight sort_order])
+          params.expect(custom_field_hierarchy_item: %i[label short weight sort_order default_value])
         end
 
         def update_item_params
-          params.expect(custom_field_hierarchy_item: %i[label short weight])
+          params.expect(custom_field_hierarchy_item: %i[label short weight default_value])
         end
 
         def find_new_parent
           @custom_field.hierarchy_root.self_and_descendants.find_by(id: selected_tree_view_value(params[:new_parent_id]))
         end
 
-        def find_custom_field
+        def custom_field_class
           raise SubclassResponsibilityError
+        end
+
+        def custom_field_page_title
+          raise SubclassResponsibilityError
+        end
+
+        def section_label
+          raise SubclassResponsibilityError
+        end
+
+        def find_custom_field
+          @custom_field = custom_field_class
+            .hierarchy_root_and_children
+            .find(params.expect(:"#{custom_field_class.model_name.param_key}_id"))
         end
 
         def find_active_item

@@ -48,11 +48,11 @@ RSpec.describe Admin::CustomFields::Projects::ValuesComponent, type: :component 
 
   context "for a list custom field", with_ee: %i[project_specific_list_values] do
     let(:custom_field) { create(:list_wp_custom_field, :project_specific_allowlist, possible_values: %w[A B]) }
-    let(:option_a) { custom_field.custom_options.find_by!(value: "A") }
-    let(:option_b) { custom_field.custom_options.find_by!(value: "B") }
+    let(:option_a) { custom_field.top_level_items.find_by!(label: "A") }
+    let(:option_b) { custom_field.top_level_items.find_by!(label: "B") }
 
     before do
-      create(:project_specific_value_restriction, project:, custom_option: option_a)
+      create(:project_specific_value_restriction, project:, hierarchy_item: option_a)
     end
 
     it "names the list as the available values" do
@@ -94,23 +94,25 @@ RSpec.describe Admin::CustomFields::Projects::ValuesComponent, type: :component 
 
   context "for a list custom field with values added by projects", with_ee: %i[project_specific_list_values] do
     let(:custom_field) { create(:list_wp_custom_field, :project_specific_allowlist, possible_values: %w[A]) }
-    let!(:own_option) { create(:custom_option, custom_field:, value: "Own", project:) }
-    let!(:foreign_option) { create(:custom_option, custom_field:, value: "Foreign", project: create(:project)) }
+    let!(:own_option) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:) }
+    let!(:foreign_option) do
+      create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Foreign", project: create(:project))
+    end
 
     it "only lists the global values and the values of the project" do
-      expect(row.call(custom_field.custom_options.find_by!(value: "A"))).to be_present
+      expect(row.call(custom_field.top_level_items.find_by!(label: "A"))).to be_present
       expect(row.call(own_option)).to be_present
       expect(row.call(foreign_option)).to be_empty
     end
 
     it "marks the values of the project as project-specific" do
       expect(row.call(own_option).text).to include(I18n.t("custom_fields.project_specific_values.label"))
-      expect(row.call(custom_field.custom_options.find_by!(value: "A")).text)
+      expect(row.call(custom_field.top_level_items.find_by!(label: "A")).text)
         .not_to include(I18n.t("custom_fields.project_specific_values.label"))
     end
 
     it "only allows to enable or disable the global values" do
-      expect(row.call(custom_field.custom_options.find_by!(value: "A")).css("toggle-switch")).to be_present
+      expect(row.call(custom_field.top_level_items.find_by!(label: "A")).css("toggle-switch")).to be_present
       expect(row.call(own_option).css("toggle-switch")).to be_empty
     end
   end
@@ -163,7 +165,7 @@ RSpec.describe Admin::CustomFields::Projects::ValuesComponent, type: :component 
     let(:custom_field) do
       create(:list_wp_custom_field, possible_values: %w[A], allow_additional_project_values: true)
     end
-    let(:option) { custom_field.custom_options.first }
+    let(:option) { custom_field.top_level_items.first }
 
     it "lists the values without allowing to enable or disable them" do
       expect(row.call(option)).to be_present
@@ -180,13 +182,13 @@ RSpec.describe Admin::CustomFields::Projects::ValuesComponent, type: :component 
       create(:list_wp_custom_field, :project_specific_allowlist,
              possible_values: %w[A B], project_level_value_management:, allow_additional_project_values: true)
     end
-    let(:option) { custom_field.custom_options.find_by!(value: "A") }
-    let(:disabled_option) { custom_field.custom_options.find_by!(value: "B") }
-    let!(:own_option) { create(:custom_option, custom_field:, value: "Own", project:) }
+    let(:option) { custom_field.top_level_items.find_by!(label: "A") }
+    let(:disabled_option) { custom_field.top_level_items.find_by!(label: "B") }
+    let!(:own_option) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:) }
     let(:current_user) { create(:user, member_with_permissions: { project => permissions }) }
 
     before do
-      create(:project_specific_value_restriction, project:, custom_option: option)
+      create(:project_specific_value_restriction, project:, hierarchy_item: option)
     end
 
     it "allows to enable or disable the values" do
@@ -308,15 +310,16 @@ RSpec.describe Admin::CustomFields::Projects::ValuesComponent, type: :component 
       end
     end
 
-    context "for a list custom field allowing additional project values" do
+    context "for a custom field allowing additional project values when the enterprise plan does not allow nesting",
+            with_ee: %i[project_specific_list_values] do
       let(:custom_field) do
         create(:list_wp_custom_field, :project_specific_allowlist, possible_values: %w[A],
                                                                    allow_additional_project_values: true)
       end
-      let!(:own_option) { create(:custom_option, custom_field:, value: "Own", project:) }
+      let!(:own_option) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:) }
 
       it "offers no actions for global values" do
-        expect(row.call(custom_field.custom_options.find_by!(value: "A")).css("action-menu")).to be_empty
+        expect(row.call(custom_field.top_level_items.find_by!(label: "A")).css("action-menu")).to be_empty
       end
 
       it "offers all actions but adding sub-values for the values of the project" do
@@ -344,7 +347,7 @@ RSpec.describe Admin::CustomFields::Projects::ValuesComponent, type: :component 
 
   context "when the enterprise plan does not include project-specific values" do
     let(:custom_field) { create(:list_wp_custom_field, :project_specific_allowlist, possible_values: %w[A]) }
-    let(:option) { custom_field.custom_options.first }
+    let(:option) { custom_field.top_level_items.first }
 
     it "shows the values without allowing to change them" do
       expect(rendered).to have_text(I18n.t("ee.upsell.project_specific_list_values.description"))

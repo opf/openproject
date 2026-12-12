@@ -76,12 +76,6 @@ module Settings
             path: admin_settings_project_custom_field_items_path(@custom_field),
             label: t(:label_value_plural)
           }
-        elsif @custom_field.list?
-          {
-            name: "items",
-            path: list_items_admin_settings_project_custom_field_path(@custom_field),
-            label: t(:label_value_plural)
-          }
         end
       end
 

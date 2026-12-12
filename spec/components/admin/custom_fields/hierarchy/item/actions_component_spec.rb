@@ -45,6 +45,16 @@ RSpec.describe Admin::CustomFields::Hierarchy::Item::ActionsComponent, type: :co
       expect(page).to have_text(I18n.t(:button_add_item_above))
       expect(page).to have_text(I18n.t(:button_add_item_below))
       expect(page).to have_text(I18n.t(:button_add_sub_value))
+      expect(page).to have_text(I18n.t(:label_change_parent))
+    end
+
+    context "when the enterprise plan does not allow nesting", with_ee: false do
+      it "only offers to add items next to it", :aggregate_failures do
+        expect(page).to have_text(I18n.t(:button_add_item_above))
+        expect(page).to have_text(I18n.t(:button_add_item_below))
+        expect(page).to have_no_text(I18n.t(:button_add_sub_value))
+        expect(page).to have_no_text(I18n.t(:label_change_parent))
+      end
     end
   end
 

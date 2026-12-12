@@ -196,6 +196,16 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
           expect(labels_by_position).to eq(%w[Luke Mara Leia Han Ben])
         end
 
+        context "as the default value" do
+          let(:create_params) { { label: "Ben", sort_order: 3, default_value: "1" } }
+
+          it "makes the item the default value" do
+            create_request
+
+            expect(root.reload.children.last).to be_default_value
+          end
+        end
+
         context "with a requested position" do
           let(:create_params) { { label: "Ben", sort_order: 1 } }
 
@@ -315,6 +325,19 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
           expect(luke.reload).to have_attributes(label: "Luke Skywalker", short: "SKY", sort_order: 0)
           expect(response).to redirect_to("#{items_path}/#{root.id}")
           expect(response).to have_http_status(:see_other)
+        end
+
+        context "when making it the default value" do
+          let(:update_params) { { label: "Luke", default_value: "1" } }
+
+          before { leia.update_column(:default_value, true) }
+
+          it "replaces the previous default value" do
+            update_request
+
+            expect(luke.reload).to be_default_value
+            expect(leia.reload).not_to be_default_value
+          end
         end
 
         context "when only changing the case of its own label" do
@@ -999,5 +1022,38 @@ RSpec.describe "Hierarchy item management", :skip_csrf, type: :rails_request do
     let(:custom_field) { create(:user_custom_field, :hierarchy) }
 
     it_behaves_like "managing hierarchy items"
+  end
+
+  context "for a version custom field", with_ee: %i[custom_field_hierarchies] do
+    let(:items_path) { "/admin/settings/version_custom_fields/#{custom_field.id}/items" }
+    let(:custom_field) { create(:version_custom_field, :hierarchy) }
+
+    it_behaves_like "managing hierarchy items"
+  end
+
+  context "for a group custom field", with_ee: %i[custom_field_hierarchies] do
+    let(:items_path) { "/admin/settings/group_custom_fields/#{custom_field.id}/items" }
+    let(:custom_field) { create(:group_custom_field, :hierarchy) }
+
+    it_behaves_like "managing hierarchy items"
+  end
+
+  context "for a time entry custom field", with_ee: %i[custom_field_hierarchies] do
+    let(:items_path) { "/admin/settings/time_entry_custom_fields/#{custom_field.id}/items" }
+    let(:custom_field) { create(:time_entry_custom_field, :hierarchy) }
+
+    it_behaves_like "managing hierarchy items"
+  end
+
+  context "for a custom field of another type than the one in the path" do
+    let(:custom_field) { create(:user_custom_field, :hierarchy) }
+
+    before { login_as admin }
+
+    it "responds with not found" do
+      get "/admin/settings/work_package_custom_fields/#{custom_field.id}/items"
+
+      expect(response).to have_http_status(:not_found)
+    end
   end
 end

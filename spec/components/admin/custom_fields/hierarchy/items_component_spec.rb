@@ -46,6 +46,26 @@ RSpec.describe Admin::CustomFields::Hierarchy::ItemsComponent, type: :component,
     it "offers to add an item" do
       expect(page).to have_css(new_item_link)
     end
+
+    it "does not show the enterprise banner" do
+      expect(page).not_to have_test_selector("op-enterprise-banner")
+    end
+
+    context "when the enterprise plan does not allow nesting", with_ee: false do
+      it "does not offer to add a sub-value but shows the enterprise banner", :aggregate_failures do
+        expect(page).to have_no_css(new_item_link)
+        expect(page).to have_test_selector("op-enterprise-banner")
+      end
+    end
+  end
+
+  context "for the root when the enterprise plan does not allow nesting", with_ee: false do
+    let(:item) { root }
+
+    it "offers to add a top-level value without the enterprise banner", :aggregate_failures do
+      expect(page).to have_css(new_item_link)
+      expect(page).not_to have_test_selector("op-enterprise-banner")
+    end
   end
 
   context "for a project item" do

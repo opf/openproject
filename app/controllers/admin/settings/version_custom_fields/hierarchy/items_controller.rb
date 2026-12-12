@@ -27,21 +27,28 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module CustomOptions
-  class CreateContract < BaseContract
-    include RequiresEnterpriseGuard
+module Admin
+  module Settings
+    module VersionCustomFields
+      module Hierarchy
+        class ItemsController < Admin::CustomFields::Hierarchy::ItemsBaseController
+          menu_item :version_custom_fields
 
-    self.enterprise_action = :project_specific_list_values
-    self.enterprise_condition = -> { model.project_id.present? }
+          private
 
-    attribute :custom_field_id do
-      errors.add(:custom_field, :blank) if model.custom_field.nil?
-    end
-    attribute :value
-    attribute :position
-    attribute :default_value
-    attribute :project_id do
-      validate_additional_values_allowed
+          def custom_field_class
+            VersionCustomField
+          end
+
+          def custom_field_page_title
+            t(:label_version_custom_field_plural)
+          end
+
+          def section_label
+            t(:label_work_package_plural)
+          end
+        end
+      end
     end
   end
 end

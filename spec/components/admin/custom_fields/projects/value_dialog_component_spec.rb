@@ -60,14 +60,14 @@ RSpec.describe Admin::CustomFields::Projects::ValueDialogComponent, type: :compo
       expect(rendered).to have_button(I18n.t(:button_add))
     end
 
-    it "does not ask for a parent, short name or weight" do
+    it "does not ask for a parent or weight without the enterprise plan allowing nested values" do
       expect(rendered).to have_no_field(I18n.t("custom_fields.admin.projects.value_dialog.parent"))
-      expect(rendered).to have_no_field(I18n.t("custom_fields.admin.items.placeholder.short"))
       expect(rendered).to have_no_field(I18n.t("custom_fields.admin.items.placeholder.weight"))
+      expect(rendered).to have_field("parent_id", type: :hidden, with: custom_field.hierarchy_root.id)
     end
 
     context "when editing a value of the project" do
-      let(:value) { custom_field.custom_options.create!(value: "Own", project:) }
+      let(:value) { create(:hierarchy_item, parent: custom_field.hierarchy_root, label: "Own", project:) }
 
       it "updates the value" do
         expect(rendered).to have_text(I18n.t("custom_fields.admin.projects.value_dialog.edit_title"))
@@ -157,7 +157,7 @@ RSpec.describe Admin::CustomFields::Projects::ValueDialogComponent, type: :compo
     end
   end
 
-  context "for a weighted list custom field", with_ee: %i[weighted_item_lists] do
+  context "for a weighted list custom field", with_ee: %i[weighted_item_lists custom_field_hierarchies] do
     let(:custom_field) { create(:weighted_item_list_wp_custom_field, allow_additional_project_values: true) }
 
     it "asks for a weight before the parent" do

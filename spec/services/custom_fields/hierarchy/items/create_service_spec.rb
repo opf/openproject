@@ -46,6 +46,31 @@ RSpec.describe CustomFields::Hierarchy::Items::CreateService,
     expect(root.reload.children.to_a).to eq([luke, leia, result.result])
   end
 
+  context "as the default value" do
+    let(:attributes) { { default_value: true } }
+
+    before { luke.update_column(:default_value, true) }
+
+    it "replaces the previous default" do
+      expect(result).to be_success
+      expect(result.result).to be_default_value
+      expect(luke.reload).not_to be_default_value
+    end
+
+    it "touches the custom field" do
+      expect { result }.to(change { custom_field.reload.updated_at })
+    end
+
+    context "for a multi-value custom field" do
+      let(:custom_field) { create(:wp_custom_field, :hierarchy, multi_value: true) }
+
+      it "keeps the previous default" do
+        expect(result).to be_success
+        expect(luke.reload).to be_default_value
+      end
+    end
+  end
+
   context "with a sort order" do
     let(:attributes) { { sort_order: 1 } }
 

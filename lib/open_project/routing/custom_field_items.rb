@@ -27,15 +27,23 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-module CustomOptions
-  class DeleteService < ::BaseServices::Delete
-    private
-
-    def after_perform(service_call)
-      state.deleted_custom_values_count =
-        CustomValue.where(custom_field_id: model.custom_field_id, value: model.id).delete_all
-
-      service_call
+module OpenProject
+  module Routing
+    # Plugins draw their routes with a separate mapper, which does not know the concerns of the core routes.
+    class CustomFieldItems
+      def call(mapper, options = {})
+        mapper.resources :items, controller: options.fetch(:controller) do
+          mapper.member do
+            mapper.get :change_parent, action: :change_parent_dialog
+            mapper.post :change_parent, action: :change_parent
+            mapper.get :delete, action: :deletion_dialog
+            mapper.get :item_actions
+            mapper.post :move
+            mapper.get :new_child, action: :new
+            mapper.post :new_child, action: :create
+          end
+        end
+      end
     end
   end
 end

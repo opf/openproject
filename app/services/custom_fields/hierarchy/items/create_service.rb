@@ -50,6 +50,7 @@ module CustomFields
         def after_perform(service_result)
           item = service_result.result
           service_result.merge!(RebuildPositionCacheService.new(user:, model: item, contract_class: EmptyContract).call)
+          update_other_defaults(item) if item.default_value?
           return service_result if item.project.nil?
 
           service_result.merge!(
@@ -59,6 +60,16 @@ module CustomFields
 
         def instance_class
           CustomField::Hierarchy::Item
+        end
+
+        private
+
+        def update_other_defaults(item)
+          custom_field = item.root.custom_field
+          unless custom_field.multi_value?
+            custom_field.hierarchy_root.descendants.where.not(id: item.id).update_all(default_value: false)
+          end
+          custom_field.touch
         end
       end
     end

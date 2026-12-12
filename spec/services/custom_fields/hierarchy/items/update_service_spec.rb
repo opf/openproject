@@ -42,6 +42,48 @@ RSpec.describe CustomFields::Hierarchy::Items::UpdateService,
   let!(:chewbacca) { create(:hierarchy_item, parent: root, label: "AWOOO") }
   let(:preordered_labels) { root.reload.self_and_descendants_preordered.pluck(:label) }
 
+  describe "making the item the default value" do
+    let(:item) { lando }
+    let(:attributes) { { default_value: true } }
+
+    before { mara.update_column(:default_value, true) }
+
+    it "replaces the previous default, including nested ones" do
+      expect(result).to be_success
+      expect(lando.reload).to be_default_value
+      expect(mara.reload).not_to be_default_value
+    end
+
+    it "touches the custom field" do
+      expect { result }.to(change { custom_field.reload.updated_at })
+    end
+
+    context "for a multi-value custom field" do
+      let(:custom_field) { create(:wp_custom_field, :hierarchy, multi_value: true) }
+
+      it "keeps the previous default" do
+        expect(result).to be_success
+        expect(mara.reload).to be_default_value
+      end
+    end
+  end
+
+  describe "removing the default value" do
+    let(:item) { lando }
+    let(:attributes) { { default_value: false } }
+
+    before do
+      lando.update_column(:default_value, true)
+      mara.update_column(:default_value, true)
+    end
+
+    it "keeps other defaults" do
+      expect(result).to be_success
+      expect(lando.reload).not_to be_default_value
+      expect(mara.reload).to be_default_value
+    end
+  end
+
   describe "changing label and short" do
     let(:item) { luke }
     let(:attributes) { { label: "Luke Skywalker", short: "LSW" } }
