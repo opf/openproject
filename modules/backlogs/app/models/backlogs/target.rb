@@ -61,7 +61,7 @@ module Backlogs
 
       def to_container_params = { sprint_id: id }
 
-      def container_for(project) = Sprint.for_project(project).visible.find_by(id:)
+      def container_for(project) = Sprint.assignable(project:).find_by(id:)
     end
 
     BucketId = Data.define(:id) do

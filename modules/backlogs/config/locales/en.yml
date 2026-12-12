@@ -37,6 +37,7 @@ en:
         sprint_sharing: "Sprint sharing"
         statuses_considered_closed: "Statuses considered closed"
       sprint:
+        assignable_to_workspace: "Assignable to workspace"
         duration: "Duration"
         finish_date: "Finish date"
         goal: "Sprint goal"
@@ -217,6 +218,12 @@ en:
     rebuild: "Rebuild"
     rebuild_positions: "Rebuild positions"
     remaining_hours: "Remaining work"
+    resolve_leftover_sprint_dialog_component:
+      body: "The sprint does not match the configured sharing scenario, but it still contains work packages. What would you like to do with these?"
+      button_resolve: "Resolve"
+      invalid_target: "The selected destination is not available."
+      not_leftover: "This sprint is no longer in conflict with the sprint sharing settings."
+      title: "Resolve sprint sharing conflict"
 
     selected_work_packages_component:
       label:
@@ -235,6 +242,8 @@ en:
       drop_zone_label: "Drop here to add this item"
       label_actions: "Sprint actions"
       label_complete_sprint: "Complete sprint"
+      label_in_conflict: "In conflict"
+      label_resolve_conflict: "Resolve conflict"
       label_start_sprint: "Start sprint"
       start_sprint_disabled_reason_active_sprint: "Another sprint is already active."
       start_sprint_disabled_reason_finish_date_in_past: "The planned finish date is in the past. Correct the sprint dates first."
@@ -469,6 +478,7 @@ en:
         settings_link_text: "project settings"
         title: "No sprints present yet"
       button_new_sprint: "New sprint"
+      leftover_banner: "One or more sprints in this workspace are in conflict with the sprint sharing settings. You can resolve this by moving the contained work packages to the backlog or an eligible sprint."
     statuses_considered_closed_caption: >
       Choose the statuses that represent a closed or finished state in your workflow.
       These will be treated as the "Closed" state across reporting (e.g. burndown) and sprint planning.
@@ -522,6 +532,7 @@ en:
         no_available_destinations: "There are no available sprints for these work packages."
       update_service:
         invalid_target_type: "list_type must be one of: backlog_bucket with a list_id, sprint with a list_id, or inbox without a list_id."
+        leftover_target: "This sprint is in conflict with the sprint sharing settings and does not accept work packages."
         missing_target: "list_type or list_id must be present."
 
   ee:

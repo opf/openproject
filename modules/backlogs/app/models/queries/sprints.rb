@@ -29,6 +29,7 @@
 
 module Queries::Sprints
   ::Queries::Register.register(SprintQuery) do
+    filter Filters::AssignableToWorkspaceFilter
     filter Filters::NameFilter
     filter Filters::ProjectFilter
     filter Filters::StatusFilter

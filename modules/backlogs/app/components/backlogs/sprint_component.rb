@@ -36,10 +36,11 @@ module Backlogs
     include ContainerComponentHelper
     include Redmine::I18n
 
-    attr_reader :sprint, :project, :work_packages, :current_user, :active_sprints, :visible_sprint_ids
+    attr_reader :sprint, :project, :work_packages, :current_user, :active_sprints, :visible_sprint_ids,
+                :leftover_sprint_ids
 
     def initialize(sprint:, project:, work_packages: nil, current_user: User.current,
-                   active_sprints: nil, visible_sprint_ids: nil)
+                   active_sprints: nil, visible_sprint_ids: nil, leftover_sprint_ids: nil)
       super()
 
       @sprint = sprint
@@ -47,6 +48,7 @@ module Backlogs
       @current_user = current_user
       @active_sprints = active_sprints
       @visible_sprint_ids = visible_sprint_ids
+      @leftover_sprint_ids = leftover_sprint_ids
       @work_packages = work_packages || sprint.work_packages_for(project)
                                               .includes(:status, :type, :assigned_to, :priority, :parent)
     end
@@ -56,6 +58,14 @@ module Backlogs
     end
 
     private
+
+    def leftover?
+      resolved_leftover_sprint_ids.include?(sprint.id)
+    end
+
+    def list_border_arguments
+      leftover? ? { border_color: :attention_emphasis } : {}
+    end
 
     def displayed_dates
       @displayed_dates ||= ::Sprints::DisplayedDates.new(sprint)
@@ -96,6 +106,19 @@ module Backlogs
       end
     end
 
+    def show_resolve_conflict_action?
+      leftover? && current_user.allowed_in_project?(:manage_sprint_items, project)
+    end
+
+    def resolve_conflict_button_arguments
+      {
+        id: dom_target(sprint, :resolve_conflict_button),
+        tag: :a,
+        href: resolve_dialog_project_backlogs_sprint_path(project, sprint, backlog_filter_params),
+        data: { controller: "async-dialog" }
+      }
+    end
+
     def finish_sprint_button_arguments
       {
         id: dom_target(sprint, :finish_button),
@@ -116,9 +139,16 @@ module Backlogs
     end
 
     def title_arguments
-      return {} if goal_text.blank?
+      arguments = {}
+      arguments[:color] = :muted if leftover?
 
-      { aria: { describedby: sprint_goal_id } }
+      described_by = [(conflict_label_id if leftover?), (sprint_goal_id if goal_text.present?)].compact
+      arguments[:aria] = { describedby: described_by.join(" ") } if described_by.any?
+      arguments
+    end
+
+    def conflict_label_id
+      dom_target(sprint, :conflict_label)
     end
 
     def story_points_total
@@ -184,7 +214,8 @@ module Backlogs
 
     def project_has_another_active_visible_sprint?
       @project_has_another_active_visible_sprint ||=
-        (resolved_active_sprints.select { resolved_visible_sprint_ids.include?(it.id) }.map(&:id) - [sprint.id]).any?
+        (resolved_active_sprints.select { resolved_visible_sprint_ids.include?(it.id) }.map(&:id) -
+          resolved_leftover_sprint_ids - [sprint.id]).any?
     end
 
     def start_sprint_disabled_reason
@@ -218,6 +249,10 @@ module Backlogs
 
     def resolved_visible_sprint_ids
       @resolved_visible_sprint_ids ||= visible_sprint_ids || Sprint.for_project(project).pluck(:id)
+    end
+
+    def resolved_leftover_sprint_ids
+      @resolved_leftover_sprint_ids ||= leftover_sprint_ids || Sprint.leftover_for(project).pluck(:id)
     end
 
     def show_task_board_link?

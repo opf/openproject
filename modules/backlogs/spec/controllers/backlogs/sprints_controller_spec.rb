@@ -62,6 +62,19 @@ RSpec.describe Backlogs::SprintsController do
         expect(response).to be_successful
         expect(assigns(:sprint)).to be_nil
       end
+
+      it "hides leftover sprints but keeps completed ones" do
+        own_sprint = create(:sprint, project:)
+        foreign_project = create(:project)
+        leftover_sprint = create(:sprint, :active, project: foreign_project)
+        completed_foreign_sprint = create(:sprint, :completed, project: foreign_project)
+        create(:work_package, project:, sprint: leftover_sprint)
+        create(:work_package, project:, sprint: completed_foreign_sprint)
+
+        get :index, params: { project_id: project.id }
+
+        expect(assigns(:sprints)).to contain_exactly(own_sprint, completed_foreign_sprint)
+      end
     end
 
     describe "GET #new_dialog" do
@@ -918,6 +931,129 @@ RSpec.describe Backlogs::SprintsController do
           expect(response.body).to include(
             I18n.t("backlogs.sprint_form_component.shared_sprint_warning_banner")
           )
+        end
+      end
+    end
+
+    describe "leftover sprint authorization" do
+      let(:foreign_project) { create(:project) }
+      let(:user) do
+        create(:user, member_with_permissions: { project => all_permissions, foreign_project => all_permissions })
+      end
+
+      before { create(:work_package, project:, sprint: leftover_sprint) }
+
+      context "with an in planning leftover sprint" do
+        let(:leftover_sprint) { create(:sprint, :in_planning, project: foreign_project) }
+
+        it "forbids opening the edit dialog" do
+          get :edit_dialog, params: { project_id: project.id, sprint_id: leftover_sprint.id }, format: :turbo_stream
+
+          expect(response).to have_http_status :forbidden
+        end
+
+        it "forbids updating the sprint", :aggregate_failures do
+          put :update, format: :turbo_stream,
+                       params: { project_id: project.id, sprint_id: leftover_sprint.id, sprint: { name: "Changed" } }
+
+          expect(response).to have_http_status :forbidden
+          expect(leftover_sprint.reload.name).not_to eq("Changed")
+        end
+
+        it "forbids starting the sprint" do
+          post :start, params: { project_id: project.id, sprint_id: leftover_sprint.id }, format: :turbo_stream
+
+          expect(response).to have_http_status :forbidden
+        end
+      end
+
+      context "with an active leftover sprint" do
+        let(:leftover_sprint) { create(:sprint, :active, project: foreign_project) }
+
+        it "forbids finishing the sprint" do
+          post :finish, params: { project_id: project.id, sprint_id: leftover_sprint.id }, format: :turbo_stream
+
+          expect(response).to have_http_status :forbidden
+        end
+      end
+    end
+
+    describe "leftover sprint conflict resolution" do
+      let(:foreign_project) { create(:project) }
+      let(:user) do
+        create(:user, member_with_permissions: { project => all_permissions + %i[manage_sprint_items] })
+      end
+      let!(:leftover_sprint) { create(:sprint, :active, project: foreign_project, name: "Leftover sprint") }
+      let!(:other_leftover_sprint) { create(:sprint, project: foreign_project, name: "Other leftover sprint") }
+      let!(:active_sprint) { create(:sprint, :active, project:, name: "Own active sprint") }
+      let!(:planned_sprint) { create(:sprint, :in_planning, project:, name: "Own planned sprint") }
+      let!(:work_package) { create(:work_package, project:, sprint: leftover_sprint) }
+
+      before { create(:work_package, project:, sprint: other_leftover_sprint) }
+
+      describe "GET #resolve_dialog" do
+        it "opens the dialog offering the project's open sprints but no leftover sprints", :aggregate_failures do
+          get :resolve_dialog, params: { project_id: project.id, sprint_id: leftover_sprint.id }, format: :turbo_stream
+
+          expect(response).to be_successful
+          expect(response).to have_turbo_stream action: "dialog", target: "backlogs-resolve-leftover-sprint-dialog-component"
+          expect(response.body).to include("Resolve sprint sharing conflict", "Own active sprint", "Own planned sprint")
+          expect(response.body).not_to include("Other leftover sprint")
+        end
+
+        context "without the 'manage_sprint_items' permission" do
+          let(:user) { create(:user, member_with_permissions: { project => all_permissions }) }
+
+          it "responds with forbidden" do
+            get :resolve_dialog, params: { project_id: project.id, sprint_id: leftover_sprint.id }, format: :turbo_stream
+
+            expect(response).to have_http_status :forbidden
+          end
+        end
+
+        context "when the sprint is not a leftover" do
+          it "responds with not found" do
+            get :resolve_dialog, params: { project_id: project.id, sprint_id: planned_sprint.id }, format: :turbo_stream
+
+            expect(response).to have_http_status :not_found
+          end
+        end
+      end
+
+      describe "POST #resolve" do
+        it "moves the work packages and reloads the backlog", :aggregate_failures do
+          post :resolve,
+               params: { project_id: project.id, sprint_id: leftover_sprint.id,
+                         unfinished_action: "move_to_sprint", move_to_sprint_id: active_sprint.id },
+               format: :turbo_stream
+
+          expect(response).to be_successful
+          expect(response.body).to have_turbo_stream action: "redirect_to"
+          expect(work_package.reload.sprint).to eq(active_sprint)
+        end
+
+        it "fails for a target that is a leftover sprint itself", :aggregate_failures do
+          post :resolve,
+               params: { project_id: project.id, sprint_id: leftover_sprint.id,
+                         unfinished_action: "move_to_sprint", move_to_sprint_id: other_leftover_sprint.id },
+               format: :turbo_stream
+
+          expect(response).to have_http_status :unprocessable_content
+          expect(response.body).to include("The selected destination is not available.")
+          expect(work_package.reload.sprint).to eq(leftover_sprint)
+        end
+
+        context "without the 'manage_sprint_items' permission" do
+          let(:user) { create(:user, member_with_permissions: { project => all_permissions }) }
+
+          it "responds with forbidden" do
+            post :resolve,
+                 params: { project_id: project.id, sprint_id: leftover_sprint.id,
+                           unfinished_action: "move_to_top_of_backlog" },
+                 format: :turbo_stream
+
+            expect(response).to have_http_status :forbidden
+          end
         end
       end
     end

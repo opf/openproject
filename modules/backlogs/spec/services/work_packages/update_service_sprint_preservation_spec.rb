@@ -206,5 +206,20 @@ RSpec.describe WorkPackages::UpdateService, "sprint preservation on project chan
         expect(work_package.reload.sprint_id).to be_nil
       end
     end
+
+    context "when the sprint is a leftover in the target project" do
+      let(:target_sharing) { "no_sharing" }
+
+      before do
+        create(:work_package, project: target_project, sprint: sprint_in_source_project)
+      end
+
+      it "nullifies the sprint, as no work packages may be added to a leftover sprint" do
+        result = instance.call(project: target_project)
+
+        expect(result).to be_success
+        expect(work_package.reload.sprint_id).to be_nil
+      end
+    end
   end
 end

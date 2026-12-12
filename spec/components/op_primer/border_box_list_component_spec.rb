@@ -1151,6 +1151,31 @@ RSpec.describe OpPrimer::BorderBoxListComponent, type: :component do
     end
   end
 
+  describe "border color" do
+    it "marks the box as colored when a border color is given" do
+      rendered = render_inline(
+        described_class.new(container: "border-color-attention", border_color: :attention_emphasis)
+      ) do |list|
+        list.with_header(title: "Colored")
+        list.with_item { "row" }
+      end
+
+      expect(rendered).to have_css(".Box.op-border-box-list_colored.color-border-attention-emphasis")
+    end
+
+    it "does not mark the box as colored without a border color" do
+      rendered = render_inline(
+        described_class.new(container: "border-color-none")
+      ) do |list|
+        list.with_header(title: "Uncolored")
+        list.with_item { "row" }
+      end
+
+      expect(rendered).to have_css(".Box")
+      expect(rendered).to have_no_css(".op-border-box-list_colored")
+    end
+  end
+
   describe "header padding" do
     it "inherits the underlying BorderBox header padding by default" do
       rendered = render_inline(

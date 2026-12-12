@@ -78,12 +78,14 @@ module OpPrimer
 
     # @label Transparent scheme
     # @param padding [Symbol] select [default, condensed, spacious]
+    # @param border_color [Symbol] select [default, accent_emphasis, attention_emphasis, danger_emphasis]
     # @param header_padding [Symbol] select [inherit, condensed, default, spacious]
     # @param description text
     # @param interactive toggle
     # @param collapsible [Boolean] toggle
     def transparent(
       padding: :default,
+      border_color: :default,
       header_padding: :inherit,
       description: TRANSPARENT_DESCRIPTION,
       interactive: false,
@@ -91,6 +93,7 @@ module OpPrimer
     )
       render OpPrimer::BorderBoxListComponent.new(
         container: "border-box-list-transparent-preview",
+        border_color: border_color_preview_param(border_color),
         scheme: :transparent,
         padding:,
         header_padding:,
@@ -382,6 +385,10 @@ module OpPrimer
       when :zero
         0
       end
+    end
+
+    def border_color_preview_param(value)
+      value.to_sym unless value.to_s == "default"
     end
 
     def boolean_preview_param(value)

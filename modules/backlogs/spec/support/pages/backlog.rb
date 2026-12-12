@@ -1406,6 +1406,47 @@ module Pages
       end
     end
 
+    def click_resolve_conflict_button(sprint)
+      within_sprint(sprint) do
+        click_on("Resolve conflict")
+      end
+    end
+
+    def expect_resolve_conflict_dialog
+      wait_for_size_animation_completion(resolve_conflict_modal_selector)
+    end
+
+    def expect_sprints_to_choose_for_resolving_conflict(*sprints)
+      within resolve_conflict_modal_selector do
+        expect(page).to have_select("Select sprint", options: sprints.map(&:name))
+      end
+    end
+
+    def resolve_conflict_by_moving_to_sprint(sprint_name)
+      within resolve_conflict_modal_selector do
+        choose I18n.t("backlogs.finish_sprint_dialog_component.actions.move_to_sprint")
+        select sprint_name, from: "Select sprint"
+
+        click_button "Resolve"
+      end
+    end
+
+    def resolve_conflict_by_moving_to_top_of_backlog
+      within resolve_conflict_modal_selector do
+        choose I18n.t("backlogs.finish_sprint_dialog_component.actions.move_to_top_of_backlog")
+
+        click_button "Resolve"
+      end
+    end
+
+    def expect_leftover_banner
+      expect(page).to have_test_selector("op-sprints--leftover-banner")
+    end
+
+    def expect_no_leftover_banner
+      expect(page).to have_no_test_selector("op-sprints--leftover-banner")
+    end
+
     def expect_and_dismiss_error(message)
       expect(page).to have_text message
 
@@ -1900,6 +1941,10 @@ module Pages
 
     def sprint_complete_modal_selector
       "##{::Backlogs::FinishSprintDialogComponent::DIALOG_ID}"
+    end
+
+    def resolve_conflict_modal_selector
+      "##{::Backlogs::ResolveLeftoverSprintDialogComponent::DIALOG_ID}"
     end
 
     def backlog_bucket_destroy_modal_selector

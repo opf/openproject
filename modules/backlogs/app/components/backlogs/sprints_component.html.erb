@@ -85,6 +85,14 @@ See COPYRIGHT and LICENSE files for more details.
     end
   %>
 <% else %>
+  <% if leftover_sprint_ids.any? %>
+    <%=
+      render(
+        Primer::Alpha::Banner.new(scheme: :warning, icon: :alert, test_selector: "op-sprints--leftover-banner")
+      ) { t(".leftover_banner") }
+    %>
+  <% end %>
+
   <% sprints.each do |sprint| %>
     <%=
       render Backlogs::SprintComponent.new(
@@ -92,7 +100,8 @@ See COPYRIGHT and LICENSE files for more details.
         project:,
         work_packages: work_packages_by_sprint_id[sprint.id] || [],
         active_sprints: active_sprints,
-        visible_sprint_ids: visible_sprint_ids
+        visible_sprint_ids: visible_sprint_ids,
+        leftover_sprint_ids: leftover_sprint_ids
       )
     %>
   <% end %>
