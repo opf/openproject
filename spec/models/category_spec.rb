@@ -104,5 +104,59 @@ RSpec.describe Category do
 
       expect(work_package.reload.categories).to eq [other_category]
     end
+
+    context "with multiple categories on the work package" do
+      let(:created_category) { create(:category, project:, name: "Bbb") }
+      let(:remaining_category) { create(:category, project:, name: "Ccc") }
+
+      before do
+        work_package.category_ids_replacements = [created_category.id, remaining_category.id]
+        work_package.save!
+      end
+
+      it "moves the category id to the first remaining category" do
+        created_category.destroy
+
+        expect(work_package.reload.category_id).to eq remaining_category.id
+        expect(work_package.categories).to contain_exactly(remaining_category)
+      end
+
+      it "sets the category id to the first category after reassigning" do
+        target = create(:category, project:, name: "Zzz")
+
+        created_category.destroy(target)
+
+        expect(work_package.reload.category_id).to eq remaining_category.id
+        expect(work_package.categories).to contain_exactly(remaining_category, target)
+      end
+
+      it "updates the category id when a further category is reassigned to one that comes first" do
+        target = create(:category, project:, name: "Aaa")
+
+        remaining_category.destroy(target)
+
+        expect(work_package.reload.category_id).to eq target.id
+        expect(work_package.categories).to contain_exactly(created_category, target)
+      end
+
+      it "keeps the category id when a further category is deleted" do
+        remaining_category.destroy
+
+        expect(work_package.reload.category_id).to eq created_category.id
+        expect(work_package.categories).to contain_exactly(created_category)
+      end
+
+      it "sets each work package's own first category after reassigning" do
+        other_work_package = create(:work_package, project:)
+        other_work_package.category_ids_replacements = [remaining_category.id]
+        other_work_package.save!
+        target = create(:category, project:, name: "Zzz")
+
+        remaining_category.destroy(target)
+
+        expect(work_package.reload.category_id).to eq created_category.id
+        expect(other_work_package.reload.category_id).to eq target.id
+      end
+    end
   end
 end
