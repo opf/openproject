@@ -1725,12 +1725,12 @@ de:
           basic_auth_password_missing: Bei der Basisauthentifizierung wurde kein Passwort eingegeben.
           basic_auth_required: Der Jira Migrator benötigt eine Basic-Authentifizierung für Jira %{version}. Wählen Sie „Basic-Authentifizierung“ aus und geben Sie den Benutzernamen und das Passwort eines Jira-Administrators ein.
           basic_auth_username_missing: Für die Basic-Authentifizierung wurde kein Benutzername eingegeben.
-          captcha_challenge: Jira asks this user to solve a CAPTCHA after failed login attempts. Log in to Jira in a browser as this user, then try again.
-          forbidden: Jira does not allow this user or authentication method. If basic auth is disabled in Jira, use a personal access token instead.
+          captcha_challenge: Jira fordert diesen Benutzer nach fehlgeschlagenen Anmeldeversuchen auf, ein CAPTCHA zu lösen. Melden Sie sich in einem Browser als dieser Benutzer bei Jira an und versuchen Sie es dann erneut.
+          forbidden: Jira erlaubt diese Benutzer- oder Authentifizierungsmethode nicht. Wenn der Basis-Authentifizierungsmodus in Jira deaktiviert ist, verwenden Sie stattdessen einen persönlichen Zugriffstoken.
           invalid_response: Der Server unter dieser URL hat keine Antwort im JSON-Format zurückgegeben. Bitte überprüfen Sie die URL.
           invalid_url: Geben Sie eine gültige URL ein, die mit http:// oder https:// beginnt.
-          jira_cloud: Jira Cloud is not supported yet. The import might not work as expected. Proceed at your own risk.
-          no_application_access: The Jira user behind these credentials has no application access. Use the credentials of a Jira administrator who has application access.
+          jira_cloud: Jira Cloud wird derzeit noch nicht unterstützt. Der Import funktioniert möglicherweise nicht wie erwartet. Fahren Sie auf eigenes Risiko fort.
+          no_application_access: Der Jira-Benutzer, zu dem diese Anmeldedaten gehören, verfügt nicht über den nötigen Anwendungszugriff. Verwenden Sie die Zugangsdaten eines Jira-Administrators, der den nötigen Anwendungszugriff hat.
           not_administrator: Der Jira-Benutzer, zu dem diese Anmeldedaten gehören, ist kein Jira-Administrator. Verwenden Sie die Anmeldedaten eines Jira-Administrators.
           not_found: Der Server unter dieser URL verfügt über keine Jira-API. Bitte überprüfen Sie die URL.
           not_jira: Der Server unter dieser URL hat nicht wie als Jira geantwortet. Bitte überprüfen Sie die URL.
@@ -1812,9 +1812,9 @@ de:
           JiraCreateParentChildRelationsFromSubtasksJob:
             title: Eltern-Kindbeziehungen für '%{jira_project_name}' erstellen
           JiraCreatePrioritiesJob:
-            title: Create priorities
+            title: Prioritäten für '%{jira_project_name}' erstellen
           JiraCreateProjectCategoriesJob:
-            title: Create categories for '%{jira_project_name}'
+            title: Kategorien für '%{jira_project_name}' erstellen
           JiraCreateProjectJob:
             title: Projekt ‚%{jira_project_name}‘ erstellen
           JiraCreateProjectRoleJob:
@@ -1822,7 +1822,7 @@ de:
           JiraCreateProjectTimeEntriesJob:
             title: Zeiteinträge für '%{jira_project_name}' erstellen
           JiraCreateProjectTypeVariantsJob:
-            title: Create type variants for '%{jira_project_name}'
+            title: Varianten für '%{jira_project_name}' erstellen
           JiraCreateProjectVersionsJob:
             title: Versionen für ‚%{jira_project_name}‘ erstellen
           JiraCreateProjectWorkPackagesJob:
@@ -1832,9 +1832,9 @@ de:
           JiraCreateSprintsJob:
             title: Sprints erstellen
           JiraCreateStatusesJob:
-            title: Create statuses
+            title: Status erstellen
           JiraCreateTypesJob:
-            title: Create types
+            title: Typen erstellen
           JiraCreateUsersJob:
             title: Benutzer erstellen
           JiraDownloadProjectWorkPackageAttachmentsJob:
@@ -1848,7 +1848,7 @@ de:
           JiraFetchProjectBoardsJob:
             title: Boards für Projekt '%{jira_project_name} ' abrufen
           JiraFetchProjectComponentsJob:
-            title: Fetch components for project '%{jira_project_name}'
+            title: Komponenten für Projekt '%{jira_project_name} ' abrufen
           JiraFetchProjectIssuesJob:
             title: Tickets für Projekt '%{jira_project_name} ' abrufen
           JiraFetchProjectVersionsJob:
@@ -2071,8 +2071,8 @@ de:
               rest_line_text: Anhänge für %{projects_number} weitere Projekte herunterladen
               title: Anhänge herunterladen
             '2':
-              rest_line_text: Fetching components, issues, boards and versions for %{projects_number} more projects
-              title: Fetch project components, issues, boards and versions
+              rest_line_text: Issues, Boards und Versionen für %{projects_number} weitere Projekte abrufen
+              title: Komponenten, Vorgänge, Boards und Versionen abrufen
             '3':
               rest_line_text: ''
               title: Benutzer, Sprints und benutzerdefinierte Felder abrufen
@@ -2081,13 +2081,13 @@ de:
               title: Benutzer, Gruppen und Mitgliedschaften erstellen
             '5':
               rest_line_text: ''
-              title: Create roles, custom fields, types, statuses and priorities
+              title: Rollen, benutzerdefinierte Felder, Typen, Status und Prioritäten erstellen
             '6':
               rest_line_text: "%{projects_number} weitere Projekte erstellen"
               title: Projekte erstellen
             '7':
-              rest_line_text: Creating categories, versions, sprints and type variants for %{projects_number} more projects
-              title: Create categories, project versions, sprints and type variants
+              rest_line_text: Erstellen von Kategorien, Versionen, Sprints und Varianten für %{projects_number} weitere Projekte
+              title: Kategorien, Projektversionen, Sprints und Varianten erstellen
             '8':
               rest_line_text: Arbeitspaketen für %{projects_number} weitere Projekte erstellen
               title: Arbeitspakete erstellen
@@ -3709,8 +3709,8 @@ de:
             label: XLS
       pdf:
         column_width:
-          caption: Width of each day, week, month or quarter in the chart.
-          label: Date column width
+          caption: Breite von Tag, Woche, Monat oder Quartal im Chart.
+          label: Breite der Datumsspalte
           options:
             medium: Mittel
             narrow: Schmal
@@ -3729,11 +3729,11 @@ de:
               caption: Exportieren Sie die Liste der Arbeitspakete in eine Tabelle mit den gewünschten Spalten.
               label: Tabelle
         gantt_include_without_dates:
-          caption: Work packages without start and finish date are listed with empty chart cells.
-          label: Include work packages without dates
+          caption: Arbeitspakete ohne Start- und Enddatum werden mit leeren Zellen in der Tabelle aufgeführt.
+          label: Arbeitspakete ohne Datumsangaben einbeziehen
         gantt_repeat_id:
-          caption: Charts spanning several pages show the work package ID on every page.
-          label: Repeat work package ID on every page
+          caption: Diagramme über mehreren Seiten zeigen die Arbeitspaket-ID auf jeder Seite.
+          label: Arbeitspaket-ID auf jeder Seite wiederholen
         gantt_zoom_levels:
           caption: Wählen Sie die Zoomstufe für die im Diagramm angezeigten Daten.
           label: Zoomstufe

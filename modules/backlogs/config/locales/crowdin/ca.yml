@@ -40,6 +40,7 @@ ca:
         origin_source: Font d'origen
         origin_url: URL d'origen
         sharing: Compartició
+        started_at: Start time
         statuses:
           active: Actiu
           completed: Completat

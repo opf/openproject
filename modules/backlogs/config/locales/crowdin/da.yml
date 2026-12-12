@@ -40,6 +40,7 @@ da:
         origin_source: Kildesystem
         origin_url: URL i kilden
         sharing: Deling
+        started_at: Start time
         statuses:
           active: Aktiv
           completed: Afsluttet

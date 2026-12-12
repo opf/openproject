@@ -40,6 +40,7 @@ zh-CN:
         origin_source: 源来源
         origin_url: 源 URL
         sharing: 共享中
+        started_at: Start time
         statuses:
           active: 激活
           completed: 已完成

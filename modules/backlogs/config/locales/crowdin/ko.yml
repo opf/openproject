@@ -40,6 +40,7 @@ ko:
         origin_source: 원본 소스
         origin_url: 원본 URL
         sharing: 공유
+        started_at: Start time
         statuses:
           active: 활성
           completed: 완료됨

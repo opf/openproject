@@ -40,6 +40,7 @@ sv:
         origin_source: Origin source
         origin_url: Origin URL
         sharing: Delas
+        started_at: Start time
         statuses:
           active: Aktiv
           completed: Slutförd

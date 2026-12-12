@@ -40,6 +40,7 @@ ru:
         origin_source: Origin source
         origin_url: Origin URL
         sharing: Общий доступ
+        started_at: Start time
         statuses:
           active: Активен
           completed: Завершён

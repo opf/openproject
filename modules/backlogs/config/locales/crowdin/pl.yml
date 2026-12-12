@@ -40,6 +40,7 @@ pl:
         origin_source: Źródło pochodzenia
         origin_url: Źródłowy adres URL
         sharing: Udostępnianie
+        started_at: Start time
         statuses:
           active: Aktywne
           completed: Ukończone
