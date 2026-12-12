@@ -5,6 +5,7 @@ services:
       - keycloak
       - s3
       - hocuspocus
+      - xwiki
     image: traefik:latest
     depends_on:
       step:
@@ -60,6 +61,7 @@ services:
           - squashtm.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
           - s3.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
           - s3console.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
+          - xwiki.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}
     labels:
       - "traefik.http.routers.traefik.rule=Host(`traefik.${OPENPROJECT_DOCKER_DEV_TLD:-localhost}`)"
       - "traefik.http.routers.traefik.service=api@internal"

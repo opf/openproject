@@ -98,6 +98,31 @@ certificate temporarily.
 
 You can log in to SquashTM with admin:admin.
 
+### XWiki (`/.devcontainer/xwiki-traefik/devcontainer.json`)
+
+This setup brings up a Traefik reverse proxy alongside [XWiki](https://www.xwiki.org/) and connects both ways with
+OpenProject. In contrast to the minimal setup, OpenProject will now be visible at https://openproject.localhost with a
+custom CA certificate. Also be sure to visit https://xwiki.localhost in your browser to trust the custom CA certificate
+temporarily.
+
+You can log in to XWiki with `superadmin`:`openproject`.
+
+The devcontainer automatically configures most of the integration between OpenProject and XWiki. You still need to
+perform the following manual steps:
+
+1. **Wait for the XWiki setup to finish.** On the first start, the `xwiki-setup` container installs the XWiki standard
+   flavor and the extensions needed for the integration, which takes several minutes. Follow its progress with
+   `docker compose logs -f xwiki-setup`. It is done once it logs `OpenProject connection is set up`.
+2. **Activate an enterprise token in OpenProject.** The XWiki integration is an Enterprise add-on. Add a token under
+   _Administration > Enterprise edition_. Until then, the XWiki wiki provider is configured but not usable.
+3. **Check the XWiki license.** OpenProject Integration (Pro) is a commercial extension that normally comes with a trial
+   license. Log in to XWiki as `admin` and open _Administer Wiki > Licenses_. If the OpenProject Integration has no
+   valid license, request a trial license there.
+4. **Connect your accounts.** Each user links their OpenProject and XWiki accounts once per direction: the first time
+   you use XWiki from OpenProject (e.g. linking a wiki page to a work package), and the first time you use OpenProject
+   from XWiki (e.g. the OpenProject macro), you are asked to log in on the other side and confirm the OAuth consent
+   screen.
+
 ### ClamAV (`/.devcontainer/clamav/devcontainer.json`)
 
 This setup brings up a [ClamAV](https://www.clamav.net/) daemon for testing the virus scanning of attachments. When
@@ -126,6 +151,7 @@ This brings up all features:
 - RustFS as an S3 backend ( https://s3.localhost and https://s3console.localhost ; login with admin:openproject )
 - SquashTM ( https://squashtm.localhost/squash/ ; login with admin:admin )
 - ClamAV ( `clamav:3310` from within the OpenProject container )
+- XWiki ( https://xwiki.localhost ; login with admin:admin )
 
 > [!WARNING]
 > S3 is currently not pre-configured in OpenProject due to [OP-20889](https://community.openproject.org/projects/OP/work_packages/OP-20889/activity).
@@ -167,7 +193,7 @@ Now you need to wait a few minutes for the dev server to be available at http://
 If you need a more complete setup with TLS, add the `traefik` profile to your setup. OpenProject will be available at
 https://openproject.localhost with a custom certificate.
 
-To add ClamAV for virus scanning, add the `clamav` profile.
+To add ClamAV for virus scanning, add the `clamav` profile. To add XWiki, add the `xwiki` and `traefik` profiles.
 
 Should you need to completely reset your dev environment, use the following command:
 
@@ -180,6 +206,7 @@ docker compose \
        --profile hocuspocus \
        --profile squashtm \
        --profile clamav \
+       --profile xwiki \
        down --volumes --remove-orphans
 ```
 

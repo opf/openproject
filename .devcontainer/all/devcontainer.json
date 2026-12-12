@@ -4,7 +4,7 @@
     "../docker-compose.yaml"
   ],
   "containerEnv": {
-    "PROFILES": "squashtm keycloak traefik clamav"
+    "PROFILES": "squashtm keycloak traefik clamav xwiki"
   },
   "runServices": [
     "step", "ca-bundle",
@@ -14,6 +14,7 @@
     "hocuspocus",
     "rustfs", "rustfs-setup",
     "clamav",
+    "xwiki", "xwiki-db", "xwiki-setup",
     "postgresql", "openproject"
   ],
   "service": "openproject",

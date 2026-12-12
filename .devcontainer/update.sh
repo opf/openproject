@@ -22,6 +22,8 @@ test:
   pool: 20
 EOF
 
+source "${DEVCONTAINER_DIR}/services/xwiki/openproject-env.sh"
+
 export MAKE
 MAKE="make --jobs $(nproc)"
 
