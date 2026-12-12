@@ -29,20 +29,23 @@ import { renderStreamMessage } from '@hotwired/turbo';
 import type EditorController from './editor.controller';
 import BaseController from './base.controller';
 
-export default class InternalCommentController extends BaseController {
+export default class CommentAudienceController extends BaseController {
   static outlets = ['work-packages--activities-tab--editor'];
   declare readonly workPackagesActivitiesTabEditorOutlet:EditorController;
   private get editorOutlet() { return this.workPackagesActivitiesTabEditorOutlet; }
 
-  static targets = ['confirmationDialog', 'internalCheckbox', 'formContainer', 'learnMoreLink'];
-  declare readonly confirmationDialogTarget:HTMLDialogElement;
-  declare readonly internalCheckboxTarget:HTMLInputElement;
+  static targets = ['confirmationDialog', 'audienceMenu', 'menuIcon', 'audienceIcon', 'formContainer', 'learnMoreLink'];
+  declare readonly confirmationDialogTargets:HTMLDialogElement[];
+  declare readonly audienceMenuTarget:HTMLElement;
+  declare readonly menuIconTarget:SVGElement;
+  declare readonly audienceIconTargets:SVGElement[];
   declare readonly formContainerTarget:HTMLElement;
   declare readonly learnMoreLinkTarget:HTMLAnchorElement;
-  declare hasInternalCheckboxTarget:boolean;
+  declare hasAudienceMenuTarget:boolean;
+  declare hasMenuIconTarget:boolean;
+  declare hasLearnMoreLinkTarget:boolean;
 
-  static classes = ['highlight', 'hidden'];
-  declare readonly highlightClass:string;
+  static classes = ['hidden'];
   declare readonly hiddenClass:string;
 
   static values = {
@@ -53,32 +56,32 @@ export default class InternalCommentController extends BaseController {
 
   connect():void {
     super.connect();
-    this.restoreInternalState();
+    this.restoreAudience();
   }
 
   disconnect():void {
     super.disconnect();
-    this.rescueInternalState();
+    this.rescueAudience();
   }
 
   onSubmitEnd(_event:CustomEvent):void {
-    this.updateInternalState({ persist: false });
+    this.selectAudience(this.audienceItems[0]);
   }
 
-  updateInternalState({ persist = true } = {}):void {
-    if (!this.hasInternalCheckboxTarget) return;
+  updateAudience():void {
+    const audience = this.selectedAudience;
+    if (!audience) return;
 
-    const isChecked = this.internalCheckboxTarget.checked;
+    this.applyAudience(audience);
+    this.persistAudience(audience);
 
-    if (persist) {
-      this.setInternalStateWithPersistence(isChecked);
-    } else {
-      this.setInternalStateWithoutPersistence(isChecked);
-    }
-
-    if (isChecked) {
+    if (this.isInternal(audience)) {
       void this.sanitizeInternalMentions();
     }
+  }
+
+  selectInternalAudience():void {
+    this.selectAudience(this.audienceItems.find((audience) => this.isInternal(audience)));
   }
 
   async isInternalValueChanged(currentValue:boolean, previousValue:boolean):Promise<void> {
@@ -89,25 +92,55 @@ export default class InternalCommentController extends BaseController {
       if (editorData.length === 0) return;
 
       if (!currentValue && previousValue) {
-        const confirmed = await this.askForConfirmation();
+        const confirmed = await this.askForConfirmation(this.selectedAudience);
 
         if (confirmed) {
           this.editorOutlet.focusEditor();
         } else {
-          this.internalCheckboxTarget.checked = true;
-          this.setInternalStateWithPersistence(this.internalCheckboxTarget.checked);
+          this.selectInternalAudience();
           this.editorOutlet.focusEditor();
         }
       }
     }
   }
 
-  private setInternalStateWithPersistence(isChecked:boolean):void {
-    this.setInternalStateWithoutPersistence(isChecked);
-    this.persistInternalState(isChecked);
+  private get audienceItems():HTMLElement[] {
+    if (!this.hasAudienceMenuTarget) return [];
+
+    return Array.from(this.audienceMenuTarget.querySelectorAll<HTMLElement>('[role="menuitemradio"]'));
+  }
+
+  private get selectedAudience():HTMLElement|undefined {
+    return this.audienceItems.find((audience) => audience.getAttribute('aria-checked') === 'true');
+  }
+
+  private isInternal(audience:HTMLElement):boolean {
+    return audience.dataset.internal === 'true';
+  }
+
+  private highlight(audience:HTMLElement):void {
+    this.audienceItems.forEach((item) => {
+      if (item.dataset.highlightClass) this.formContainerTarget.classList.remove(item.dataset.highlightClass);
+    });
+
+    if (audience.dataset.highlightClass) this.formContainerTarget.classList.add(audience.dataset.highlightClass);
+  }
+
+  private selectAudience(audience:HTMLElement|undefined):void {
+    if (audience && audience !== this.selectedAudience) audience.click();
+  }
+
+  private showIconOf(audience:HTMLElement):void {
+    const icon = this.audienceIconTargets.find((candidate) => audience.contains(candidate));
+    if (!icon || !this.hasMenuIconTarget) return;
+
+    const copy = icon.cloneNode(true) as SVGElement;
+    copy.setAttribute(`data-${this.identifier}-target`, 'menuIcon');
+    this.menuIconTarget.replaceWith(copy);
   }
 
   private toggleLearnMoreLink(isChecked:boolean):void {
+    if (!this.hasLearnMoreLinkTarget) return;
     if (this.isMobile()) return; // hidden on mobile
 
     this.learnMoreLinkTarget.classList.toggle(this.hiddenClass, !isChecked);
@@ -144,50 +177,50 @@ export default class InternalCommentController extends BaseController {
     }
   }
 
-  private askForConfirmation():Promise<boolean> {
-    this.confirmationDialogTarget.returnValue = ''; // Reset the return value on every confirmation dialog
-    this.confirmationDialogTarget.showModal();
+  private askForConfirmation(audience:HTMLElement|undefined):Promise<boolean> {
+    const dialog = this.confirmationDialogTargets.find((candidate) => candidate.dataset.audience === audience?.dataset.audience);
+    if (!dialog) return Promise.resolve(true);
+
+    dialog.returnValue = ''; // Reset the return value on every confirmation dialog
+    dialog.showModal();
 
     return new Promise((resolve) => {
-      const confirmButton = this.confirmationDialogTarget.querySelector('[data-submit-dialog-id]');
+      const confirmButton = dialog.querySelector('[data-submit-dialog-id]');
       confirmButton?.addEventListener('click', () => {
-        this.confirmationDialogTarget.returnValue = 'confirm';
+        dialog.returnValue = 'confirm';
       }, { once: true });
 
-      this.confirmationDialogTarget.addEventListener('close', () => {
-        resolve(this.confirmationDialogTarget.returnValue === 'confirm');
+      dialog.addEventListener('close', () => {
+        resolve(dialog.returnValue === 'confirm');
       }, { once: true });
     });
   }
 
-  private persistInternalState(isChecked:boolean):void {
-    window.OpenProject.guardedLocalStorage(this.storageKey, JSON.stringify(isChecked));
+  private persistAudience(audience:HTMLElement):void {
+    window.OpenProject.guardedLocalStorage(this.storageKey, JSON.stringify(this.isInternal(audience)));
   }
 
-  private rescueInternalState():void {
-    if (!this.hasInternalCheckboxTarget) return;
+  private rescueAudience():void {
+    if (!this.selectedAudience) return;
 
-    this.persistInternalState(this.internalCheckboxTarget.checked);
+    this.persistAudience(this.selectedAudience);
   }
 
-  private restoreInternalState():void {
-    if (!this.hasInternalCheckboxTarget) return;
+  private restoreAudience():void {
+    if (!this.hasAudienceMenuTarget) return;
 
     const storedState = window.OpenProject.guardedLocalStorage(this.storageKey);
     if (typeof storedState !== 'string') return;
 
+    if (this.parseStoredAudience(storedState)) this.selectInternalAudience();
+
     // The state only carries over a single navigation or reload, and a corrupt
-    // value must not be parsed again on every reconnect.
-    this.forgetInternalState();
-
-    const isChecked = this.parseInternalState(storedState);
-    if (isChecked === undefined) return;
-
-    this.internalCheckboxTarget.checked = isChecked;
-    this.setInternalStateWithoutPersistence(isChecked);
+    // value must not be parsed again on every reconnect. Selecting an audience
+    // stores it again, so this has to come after.
+    this.forgetAudience();
   }
 
-  private forgetInternalState():void {
+  private forgetAudience():void {
     try {
       localStorage.removeItem(this.storageKey);
     } catch {
@@ -195,7 +228,7 @@ export default class InternalCommentController extends BaseController {
     }
   }
 
-  private parseInternalState(storedState:string):boolean|undefined {
+  private parseStoredAudience(storedState:string):boolean|undefined {
     try {
       const parsed:unknown = JSON.parse(storedState);
       return typeof parsed === 'boolean' ? parsed : undefined;
@@ -204,10 +237,11 @@ export default class InternalCommentController extends BaseController {
     }
   }
 
-  private setInternalStateWithoutPersistence(isChecked:boolean):void {
-    this.formContainerTarget.classList.toggle(this.highlightClass, isChecked);
-    this.toggleLearnMoreLink(isChecked);
-    this.isInternalValue = isChecked;
+  private applyAudience(audience:HTMLElement):void {
+    this.highlight(audience);
+    this.showIconOf(audience);
+    this.toggleLearnMoreLink(this.isInternal(audience));
+    this.isInternalValue = this.isInternal(audience);
   }
 
   private get ckEditorInstance() {
@@ -215,7 +249,7 @@ export default class InternalCommentController extends BaseController {
   }
 
   private get storageKey():string {
-    return `work-package-${this.workPackageId}-internal-comment-state`;
+    return `work-package-${this.workPackageId}-comment-audience`;
   }
 
   private get workPackageId():string {

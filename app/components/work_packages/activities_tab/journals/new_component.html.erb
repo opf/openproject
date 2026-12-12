@@ -66,20 +66,48 @@
               )
             end
 
-            form_container.with_row(flex_layout: true, justify_content: adding_internal_comment_allowed? ? :space_between : :flex_end) do |form_container_row|
-              if adding_internal_comment_allowed?
-                form_container_row.with_column(flex_layout: true, align_items: :center) do |internal_comment_container|
-                  internal_comment_container.with_column(mr: 2, test_selector: "op-work-package-journal-internal-comment-checkbox") do
-                    render(WorkPackages::ActivitiesTab::Journals::InternalNoteForm.new(f))
+            form_container.with_row(flex_layout: true, justify_content: selecting_comment_audience? ? :space_between : :flex_end) do |form_container_row|
+              if selecting_comment_audience?
+                form_container_row.with_column(flex_layout: true, align_items: :center) do |comment_audience_container|
+                  comment_audience_container.with_column(mr: 2) do
+                    render(
+                      Primer::Alpha::ActionMenu.new(
+                        select_variant: :single,
+                        dynamic_label: true,
+                        anchor_side: :outside_top,
+                        overlay_arguments: { classes: "work-packages-activities-tab-journals-new-component--audience-menu" },
+                        form_arguments: { builder: f, name: :audience },
+                        data: comment_audience_menu_data
+                      )
+                    ) do |menu|
+                      menu.with_show_button(test_selector: "op-work-package-journal-comment-audience-button") do |button|
+                        button.with_leading_visual_icon(icon: comment_audiences.first.icon, data: comment_audience_icon_data("menuIcon"))
+                        button.with_trailing_action_icon(icon: :"triangle-down")
+                        comment_audiences.first.label
+                      end
+
+                      comment_audiences.each_with_index do |audience, index|
+                        menu.with_item(
+                          label: audience.label,
+                          active: index.zero?,
+                          data: { value: audience.key },
+                          content_arguments: { data: comment_audience_item_data(audience) }
+                        ) do |item|
+                          item.with_leading_visual_icon(icon: audience.icon, data: comment_audience_icon_data("audienceIcon"))
+                          item.with_description { audience.description }
+                        end
+                      end
+                    end
                   end
 
-                  internal_comment_container.with_column(
-                    display: :none,
-                    data: { "#{internal_comment_stimulus_controller}-target": "learnMoreLink" },
-                    pb: 1
-                  ) do
-                    helpers.static_link_to(:enterprise_features, :internal_comments,
-                                           label: I18n.t(:label_learn_more))
+                  if adding_internal_comment_allowed?
+                    comment_audience_container.with_column(
+                      display: :none,
+                      data: { "#{comment_audience_stimulus_controller}-target": "learnMoreLink" },
+                      pb: 1
+                    ) do
+                      helpers.static_link_to(:enterprise_features, :internal_comments, label: I18n.t(:label_learn_more))
+                    end
                   end
                 end
               end
@@ -114,19 +142,21 @@
 %>
 
 <% if adding_internal_comment_allowed? %>
-  <%=
-    render(
-      Primer::OpenProject::DangerDialog.new(
-        title: I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.title"),
-        confirm_button_text: I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.confirm_button_text"),
-        data: confirm_dialog_data_attributes,
-        test_selector: "op-work-package-internal-comment-confirmation-dialog"
-      )
-    ) do |dialog|
-      dialog.with_confirmation_message do |message|
-        message.with_heading(tag: :h2) { I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.title") }
-        message.with_description_content(I18n.t("activities.work_packages.activity_tab.internal_comment_confirmation.description"))
+  <% confirmed_audiences.each do |audience| %>
+    <%=
+      render(
+        Primer::OpenProject::DangerDialog.new(
+          title: audience.confirmation.title,
+          confirm_button_text: audience.confirmation.button_text,
+          data: confirm_dialog_data_attributes(audience),
+          test_selector: confirm_dialog_test_selector(audience)
+        )
+      ) do |dialog|
+        dialog.with_confirmation_message do |message|
+          message.with_heading(tag: :h2) { audience.confirmation.title }
+          message.with_description { audience.confirmation.description }
+        end
       end
-    end
-  %>
+    %>
+  <% end %>
 <% end %>

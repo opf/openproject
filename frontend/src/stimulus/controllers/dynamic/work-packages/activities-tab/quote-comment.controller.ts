@@ -28,7 +28,7 @@
 import { Controller } from '@hotwired/stimulus';
 
 import type EditorController from './editor.controller';
-import type InternalCommentController from './internal-comment.controller';
+import type CommentAudienceController from './comment-audience.controller';
 
 interface QuoteParams {
   userId:string;
@@ -39,10 +39,10 @@ interface QuoteParams {
 }
 
 export default class QuoteCommentController extends Controller {
-  static outlets = ['work-packages--activities-tab--editor', 'work-packages--activities-tab--internal-comment'];
+  static outlets = ['work-packages--activities-tab--editor', 'work-packages--activities-tab--comment-audience'];
 
   declare readonly workPackagesActivitiesTabEditorOutlet:EditorController;
-  declare readonly workPackagesActivitiesTabInternalCommentOutlet:InternalCommentController;
+  declare readonly workPackagesActivitiesTabCommentAudienceOutlet:CommentAudienceController;
 
   quote({ params: { userId, userName, textWrote, content, isInternal } }:{ params:QuoteParams }) {
     const quotedText = this.quotedText(content, userId, userName, textWrote);
@@ -78,9 +78,8 @@ export default class QuoteCommentController extends Controller {
   }
 
   private setCommentRestriction(isInternal:boolean) {
-    if (isInternal && !this.workPackagesActivitiesTabInternalCommentOutlet.internalCheckboxTarget.checked) {
-      this.workPackagesActivitiesTabInternalCommentOutlet.internalCheckboxTarget.checked = isInternal;
-      this.workPackagesActivitiesTabInternalCommentOutlet.updateInternalState();
+    if (isInternal) {
+      this.workPackagesActivitiesTabCommentAudienceOutlet.selectInternalAudience();
     }
   }
 

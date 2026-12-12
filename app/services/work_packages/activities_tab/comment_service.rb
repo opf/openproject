@@ -44,6 +44,7 @@ module WorkPackages
         AddWorkPackageNoteService
           .new(user:, work_package:)
           .call(note_body(internal:), send_notifications:, internal:)
+          .on_success { deliver(it.result) }
       end
 
       def update(journal)
@@ -65,7 +66,21 @@ module WorkPackages
       end
 
       def internal
-        to_boolean(journal_params[:internal], false)
+        audience == CommentChannels::INTERNAL_AUDIENCE
+      end
+
+      def deliver(journal)
+        channel&.deliver(journal)
+      rescue StandardError => e
+        OpenProject.logger.error("Delivering comment #{journal.id} through #{audience} failed", exception: e)
+      end
+
+      def channel
+        WorkPackages::CommentChannels.find(audience)
+      end
+
+      def audience
+        journal_params[:audience].presence || CommentChannels::REGULAR_AUDIENCE
       end
 
       def send_notifications
@@ -73,7 +88,7 @@ module WorkPackages
       end
 
       def journal_params
-        params.expect(journal: %i[notes internal])
+        params.expect(journal: %i[notes audience])
       end
 
       def to_boolean(value, default)

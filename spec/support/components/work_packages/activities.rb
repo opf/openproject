@@ -101,15 +101,9 @@ module Components
         end
       end
 
-      def expect_internal_comment_checked
-        page.within_test_selector("op-work-package-journal-form-element") do
-          expect(page).to have_checked_field("Internal comment")
-        end
-      end
-
-      def expect_internal_comment_unchecked
-        page.within_test_selector("op-work-package-journal-form-element") do
-          expect(page).to have_no_checked_field("Internal comment")
+      def expect_comment_audience(label)
+        page.within_test_selector("op-work-package-journal-comment-audience") do
+          expect(page).to have_button(label)
         end
       end
 
@@ -294,7 +288,7 @@ module Components
         page.within_test_selector("op-work-package-journal-form-element") do
           get_editor_form_field_element.set_value(text)
 
-          check_internal_comment_checkbox if internal
+          select_comment_audience(:internal) if internal
 
           if save
             wait_for_turbo_stream do
@@ -367,14 +361,9 @@ module Components
         end
       end
 
-      def check_internal_comment_checkbox
-        expect(page).to have_test_selector("op-work-package-journal-internal-comment-checkbox")
-        page.check("Internal comment")
-      end
-
-      def uncheck_internal_comment_checkbox
-        expect(page).to have_test_selector("op-work-package-journal-internal-comment-checkbox")
-        page.uncheck("Internal comment")
+      def select_comment_audience(key)
+        page.find_test_selector("op-work-package-journal-comment-audience-button").click
+        page.find_test_selector("op-work-package-journal-comment-audience-#{key}").click
       end
 
       def dismiss_comment_editor_with_esc
