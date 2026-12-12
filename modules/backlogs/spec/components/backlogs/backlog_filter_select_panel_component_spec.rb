@@ -51,6 +51,11 @@ RSpec.describe Backlogs::BacklogFilterSelectPanelComponent, type: :component do
       expect(page).to have_button("All sprints")
     end
 
+    it "renders a placeholder for the search input" do
+      render_component(field_name: :sprint_ids)
+      expect(page.find("select-panel")).to have_field(placeholder: "Search")
+    end
+
     it "renders all sprints as items" do
       render_component(field_name: :sprint_ids)
       expect(page).to have_text("Alpha Sprint")
@@ -77,6 +82,11 @@ RSpec.describe Backlogs::BacklogFilterSelectPanelComponent, type: :component do
     it "shows 'Backlog buckets' as the button label" do
       render_component(field_name: :bucket_ids)
       expect(page).to have_button("All backlog buckets")
+    end
+
+    it "renders a placeholder for the search input" do
+      render_component(field_name: :bucket_ids)
+      expect(page.find("select-panel")).to have_field(placeholder: "Search")
     end
 
     it "renders all buckets as items" do
