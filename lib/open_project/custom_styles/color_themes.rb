@@ -31,11 +31,11 @@ module OpenProject::CustomStyles
   module ColorThemes
     module_function
 
-    OpenProject::CustomStyles::ColorThemes::DEFAULT_THEME_NAME = "OpenProject (default)"
+    OpenProject::CustomStyles::ColorThemes::DEFAULT_THEME_NAME = "NorthTeam (default)"
 
-    PRIMER_PRIMARY_BUTTON_COLOR = "#1F883D"
-    ACCENT_COLOR = "#0F41B5"
-    DEFAULT_HEADER_BG_COLOR = "#0F41B5"
+    PRIMER_PRIMARY_BUTTON_COLOR = "#059669"
+    ACCENT_COLOR = "#10B981"
+    DEFAULT_HEADER_BG_COLOR = "#0B1F3A"
 
     THEMES = [
       {
@@ -45,32 +45,32 @@ module OpenProject::CustomStyles
           "accent-color" => ACCENT_COLOR,
           "header-bg-color" => DEFAULT_HEADER_BG_COLOR,
           "main-menu-bg-color" => "#FFFFFF",
-          "main-menu-bg-selected-background" => "#0F41B5"
+          "main-menu-bg-selected-background" => "#E7F7F1"
         },
-        logo: "logo_openproject_white_big.png",
-        logo_dark: "logo_openproject_white_big.png",
-        logo_light_high_contrast: "logo_openproject.png"
+        logo: "northteam-logo-white.svg",
+        logo_dark: "northteam-logo-white.svg",
+        logo_light_high_contrast: "northteam-logo.svg"
       },
       {
-        theme: "OpenProject Gray",
+        theme: "NorthTeam Slate",
         colors: {
           "primary-button-color" => PRIMER_PRIMARY_BUTTON_COLOR,
           "accent-color" => ACCENT_COLOR,
-          "header-bg-color" => "#FAFAFA",
-          "main-menu-bg-color" => "#ECECEC",
-          "main-menu-bg-selected-background" => "#A9A9A9"
+          "header-bg-color" => "#F8FAFC",
+          "main-menu-bg-color" => "#F1F5F9",
+          "main-menu-bg-selected-background" => "#D1FAE5"
         },
-        logo: "logo_openproject.png",
-        logo_dark: "logo_openproject_white_big.png"
+        logo: "northteam-logo.svg",
+        logo_dark: "northteam-logo-white.svg"
       },
       {
-        theme: "OpenProject Navy Blue",
+        theme: "NorthTeam Midnight",
         colors: {
           "primary-button-color" => PRIMER_PRIMARY_BUTTON_COLOR,
           "accent-color" => ACCENT_COLOR,
-          "header-bg-color" => "#05002C",
-          "main-menu-bg-color" => "#0E2045",
-          "main-menu-bg-selected-background" => "#3270DB"
+          "header-bg-color" => "#0B1F3A",
+          "main-menu-bg-color" => "#122A49",
+          "main-menu-bg-selected-background" => "#0F5132"
         }
       }
     ].freeze
