@@ -33,7 +33,7 @@ module OpenProject::CustomStyles
     # Returns the name of the color scheme.
     # To be overridden by a plugin
     def name
-      "OpenProject Theme"
+      "NorthTeam Theme"
     end
 
     def identifier
