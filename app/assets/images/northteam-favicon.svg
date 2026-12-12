@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NorthTeam">
+  <rect width="64" height="64" rx="15" fill="#0B1F3A"/>
+  <path d="M13 48V16h7l24 20V16h7v32h-7L20 28v20z" fill="#FFFFFF"/>
+  <path d="M39 10h14v14" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
