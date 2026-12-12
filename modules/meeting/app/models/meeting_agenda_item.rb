@@ -150,11 +150,14 @@ class MeetingAgendaItem < ApplicationRecord
     check_and_destroy(old_section)
   end
 
+  # Only destroy the auto created default section, discernible via the blank title.
+  # Emptiness is checked again under the lock, as a concurrent move may be adding an item.
+  # See https://community.openproject.org/wp/OP-21005
   def check_and_destroy(section)
-    # Only destroy the auto created default section, discernible via the blank title
-    if section.agenda_items.empty? && section.title.blank?
-      section.destroy
-    end
+    return unless section.title.blank? && section.agenda_items.empty?
+
+    locked = MeetingSection.lock_in_id_order.find_by(id: section.id)
+    locked.destroy! if locked&.agenda_items&.empty?
   end
 
   def update_meeting_to_match_section

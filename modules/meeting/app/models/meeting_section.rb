@@ -46,6 +46,9 @@ class MeetingSection < ApplicationRecord
   default_scope { order(:position) }
 
   scope :backlog, -> { where(backlog: true) }
+  # All section locks go through here, so concurrent moves lock sections in the same order.
+  # See https://community.openproject.org/wp/OP-21005
+  scope :lock_in_id_order, -> { reorder(:id).lock }
 
   def title
     return super unless backlog?

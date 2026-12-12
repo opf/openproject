@@ -217,10 +217,9 @@ class MeetingAgendaItemsController < ApplicationController
   end
 
   def move_to_current_meeting
-    return respond_with_refused_move(I18n.t(:text_agenda_item_not_in_backlog)) unless @meeting_agenda_item.in_backlog?
-
-    section = @meeting.sections.last
-    call = section ? append_agenda_item(section) : update_agenda_item(meeting: @meeting, meeting_section: nil)
+    call = ::MeetingAgendaItems::MoveToCurrentMeetingService
+      .new(user: current_user, meeting_agenda_item: @meeting_agenda_item, meeting: @meeting)
+      .call
 
     respond_to_agenda_move(call)
   end

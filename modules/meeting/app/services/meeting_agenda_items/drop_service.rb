@@ -111,8 +111,7 @@ module MeetingAgendaItems
       locked_ids = MeetingSection
         .where(id: ids)
         .or(MeetingSection.where(meeting_id: @old_section.meeting_id, backlog: false))
-        .reorder(:id)
-        .lock
+        .lock_in_id_order
         .ids
       ids.all? { |id| locked_ids.include?(id) }
     end
