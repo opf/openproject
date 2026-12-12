@@ -37,19 +37,14 @@ See COPYRIGHT and LICENSE files for more details.
         roles_available: @roles.any?
       ) %>
 
-  <%= error_messages_for "member" %>
-
-  <div>
-    <% if @roles.any? %>
-      <%= render partial: "members/member_form",
-                 locals: { project: @project, roles: @roles } %>
-    <% else %>
+  <% unless @roles.any? %>
+    <div>
       <p>
         <%= I18n.t("text_no_roles_defined") %>
       </p>
       <%= link_to I18n.t("button_back"), :back, class: "button" %>
-    <% end %>
-  </div>
+    </div>
+  <% end %>
 <% end %>
 
 <div>

@@ -71,40 +71,36 @@ describe('members form controller', () => {
     expect(ctx.screen.getByRole('combobox', { name: 'Status' })).toHaveFocus();
   });
 
-  it('hides the add member form on a page without the add member button', async () => {
-    await ctx.mount(`
-      <div data-controller="members-form">
-        <button type="button" data-members-form-target="filterMemberButton" data-action="members-form#toggleMemberFilter">
-          Filter
-        </button>
-        <fieldset data-members-form-target="filterContainer">
-          <select aria-label="Status" data-members-form-target="statusSelect"></select>
-        </fieldset>
-        <form data-testid="add-member-form" data-members-form-target="addMemberForm" style="display: block"></form>
-      </div>
-    `);
-
-    fireEvent.click(ctx.screen.getByRole('button', { name: 'Filter' }));
-
-    expect(ctx.screen.getByTestId('add-member-form')).not.toBeVisible();
-  });
-
-  it('ignores the add member button on a page without the add member form', async () => {
+  it('clicks the add member button on connect when triggered initially', async () => {
     await ctx.mount(`
       <div data-controller="members-form">
         <button type="button" data-members-form-target="filterMemberButton">Filter</button>
         <fieldset data-members-form-target="filterContainer"></fieldset>
         <button type="button"
                 data-members-form-target="addMemberButton"
-                data-action="members-form#showAddMemberForm"
-                data-trigger-initially="true">
+                data-trigger-initially="true"
+                onclick="this.dataset.clicked = 'true'">
           Member
         </button>
       </div>
     `);
 
-    fireEvent.click(ctx.screen.getByRole('button', { name: 'Member' }));
+    expect(ctx.screen.getByRole('button', { name: 'Member' })).toHaveAttribute('data-clicked', 'true');
+  });
 
-    expect(ctx.screen.getByRole('button', { name: 'Member' })).toBeEnabled();
+  it('does not click the add member button on connect without the trigger-initially flag', async () => {
+    await ctx.mount(`
+      <div data-controller="members-form">
+        <button type="button" data-members-form-target="filterMemberButton">Filter</button>
+        <fieldset data-members-form-target="filterContainer"></fieldset>
+        <button type="button"
+                data-members-form-target="addMemberButton"
+                onclick="this.dataset.clicked = 'true'">
+          Member
+        </button>
+      </div>
+    `);
+
+    expect(ctx.screen.getByRole('button', { name: 'Member' })).not.toHaveAttribute('data-clicked');
   });
 });
