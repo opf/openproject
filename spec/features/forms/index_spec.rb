@@ -72,12 +72,12 @@ RSpec.describe "Forms index", :js do
   it "is reachable from the administration menu" do
     visit admin_settings_work_packages_general_path
 
-    within("#menu-sidebar") { click_link_or_button I18n.t(:label_form_configuration_plural) }
+    within("#menu-sidebar") { click_link "Forms" }
 
     expect(page).to have_current_path(form_configurations_path)
-    expect(page).to have_css(".PageHeader-title", text: I18n.t(:label_form_configuration_plural))
+    expect(page).to have_css(".PageHeader-title", text: "Forms")
     within("#menu-sidebar") do
-      expect(page).to have_css(".selected", text: I18n.t(:label_form_configuration_plural))
+      expect(page).to have_link("Forms", current: "page")
     end
   end
 

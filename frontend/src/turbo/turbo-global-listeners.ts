@@ -35,7 +35,6 @@ import {
   activateFlashError,
   activateFlashNotice,
   focusFirstErroneousField,
-  initMainMenuExpandStatus,
 } from 'core-app/core/setup/globals/global-listeners/setup-server-response';
 import { canonicalizeWorkPackageIdInUrl } from 'core-app/core/setup/globals/canonicalize-work-package-id-in-url';
 import { hideElement } from 'core-app/shared/helpers/dom-helpers';
@@ -77,7 +76,6 @@ export function addTurboGlobalListeners(target:Document = document, signal?:Abor
     fixFragmentAnchors();
 
     // Legacy server response setup
-    initMainMenuExpandStatus();
     focusFirstErroneousField();
     activateFlashNotice();
     activateFlashError();

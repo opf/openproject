@@ -35,18 +35,15 @@ RSpec.describe "Menu item traversal" do
   describe "EnterpriseToken management" do
     before do
       login_as(admin)
-      visit admin_index_path
     end
 
     it "correctly maps the menu items for controllers in their namespace (Regression #30859)" do
-      expect(page).to have_css(".admin-overview-menu-item.selected", text: "Overview")
-
-      find(".plugin-webhooks-menu-item").click
+      visit admin_outgoing_webhooks_path
 
       # using `controller_name` in `menu_controller.rb` has broken this example,
       # due to the plugin controller also being named 'admin' thus falling back to 'admin#index' => overview selected
-      expect(page).to have_css(".plugin-webhooks-menu-item.selected", text: "Webhooks", wait: 5)
-      expect(page).to have_no_css(".admin-overview-menu-item.selected")
+      expect(page).to have_link("Webhooks", current: "page")
+      expect(page).to have_no_link("Overview", current: "page", visible: :all)
     end
   end
 
@@ -54,27 +51,23 @@ RSpec.describe "Menu item traversal" do
     let(:user) { create(:user) }
     let(:anon) { User.anonymous }
 
-    let(:check_link) do
-      ->(link) {
-        visit link
+    def expect_unauthorized(link)
+      visit link
 
-        if current_url.include? "/login?back_url="
-          expect(page).to have_text("Sign in"), "#{link} should redirect to sign in"
-        else
-          expect(page).to have_text(I18n.t(:notice_not_authorized)), "#{link} should result in 403 response"
-        end
-      }
+      if current_url.include? "/login?back_url="
+        expect(page).to have_text("Sign in"), "#{link} should redirect to sign in"
+      else
+        expect(page).to have_text(I18n.t(:notice_not_authorized)), "#{link} should result in 403 response"
+      end
     end
 
-    let(:check_authorized_link) do
-      ->(link) {
-        visit link
+    def expect_authorized(link)
+      visit link
 
-        expect(current_url).to include link
-        expect(page).to have_http_status(:ok)
-        expect(page).to have_no_text(I18n.t(:notice_not_authorized))
-        expect(page).to have_css "#menu-sidebar .selected"
-      }
+      expect(current_url).to include link
+      expect(page).to have_http_status(:ok)
+      expect(page).to have_no_text(I18n.t(:notice_not_authorized))
+      within("#menu-sidebar") { expect(page).to have_link(current: "page") }
     end
 
     before do
@@ -86,19 +79,19 @@ RSpec.describe "Menu item traversal" do
       visit admin_index_path
 
       # Get all admin links from there
-      links = all("#menu-sidebar .menu_root a[href]:not([data-test-selector='main-menu--arrow-left-to-project'])", visible: :all)
+      links = within(:navigation, "Side Menu") { all(:link, visible: :all) }
         .map { |node| node["href"] }
         .reject { |link| link.end_with? "/#" }
         .compact
         .uniq
 
-      links.each(&check_authorized_link)
+      links.each { expect_authorized(it) }
 
       login_as anon
-      links.each(&check_link)
+      links.each { expect_unauthorized(it) }
 
       login_as user
-      links.each(&check_link)
+      links.each { expect_unauthorized(it) }
     end
   end
 end

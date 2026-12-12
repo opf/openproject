@@ -161,9 +161,9 @@ RSpec.describe "Work package navigation", :js do
   it "access the work package views directly from a non-angular view" do
     visit project_path(project)
 
-    page.find_test_selector("main-menu-toggler--work_packages").click
+    find(:button, accessible_name: "Open Work packages sub-menu").click
     expect(page).to have_test_selector("op-submenu--body")
-    find(".op-submenu--item-action", text: query.name).click
+    within(:role, "group", accessible_name: "Submenu") { click_link query.name }
 
     expect(page).to have_no_css(".title-container", text: "Overview")
     expect(page).to have_field("editable-toolbar-title", with: query.name)

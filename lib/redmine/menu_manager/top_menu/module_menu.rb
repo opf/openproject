@@ -29,13 +29,13 @@
 
 module Redmine::MenuManager::TopMenu::ModuleMenu
   def render_module_top_menu_node(item_groups = module_top_menu_item_groups)
-    unless item_groups.empty?
+    unless item_groups.empty? && module_top_menu_partial_entries.empty?
       render Primer::Alpha::Dialog.new(classes: "op-app-menu--item",
                                        title: I18n.t("label_global_modules"),
                                        visually_hide_title: true,
                                        size: :small,
                                        position: :left) do |dialog|
-        dialog.with_show_button(icon: "op-grid-menu",
+        dialog.with_show_button(icon: :"op-grid-menu",
                                 scheme: :invisible,
                                 classes: "op-app-header--primer-button",
                                 test_selector: "op-app-header--modules-menu-button",
@@ -45,29 +45,29 @@ module Redmine::MenuManager::TopMenu::ModuleMenu
           render_waffle_menu_logo_icon
         end
 
-        dialog.with_body do
-          concat call_hook(:module_menu_dialog_content_before)
-
-          item_groups.each do |item_group|
-            concat render_dialog_item_group(item_group)
-          end
-
-          concat call_hook(:module_menu_dialog_content_after)
-        end
+        dialog.with_body { render_module_menu_body(item_groups) }
       end
     end
   end
 
   private
 
+  def render_module_menu_body(item_groups)
+    concat call_hook(:module_menu_dialog_content_before)
+
+    concat(render(Primer::BaseComponent.new(tag: :div, id: "op-app-header--modules-menu-list")) do
+      module_top_menu_partial_entries.each { concat render(partial: it.partial) }
+      item_groups.each { concat render_dialog_item_group(it) }
+    end)
+
+    concat call_hook(:module_menu_dialog_content_after)
+  end
+
   def render_dialog_item_group(item_group)
-    render Primer::Alpha::ActionList.new(
-      classes: "op-app-menu--items",
-      id: "op-app-header--modules-menu-list"
-    ) do |list|
+    render Primer::Alpha::ActionList.new(classes: "op-app-menu--items") do |list|
       list.with_heading(title: item_group[:title], align_items: :flex_start) if item_group[:title]
 
-      my_items, remaining_items = item_group[:items].partition { |item| item.context == :my }
+      my_items, remaining_items = item_group[:items].partition { |entry| entry.node.context == :my }
 
       render_action_list_items(list, my_items)
 
@@ -77,21 +77,15 @@ module Redmine::MenuManager::TopMenu::ModuleMenu
     end
   end
 
-  def render_action_list_items(list, items)
-    items.each do |item|
-      label =
-        if item.enterprise_feature_missing?
-          h(item.caption) + upsell_icon
-        else
-          item.caption
-        end
-
+  def render_action_list_items(list, entries)
+    entries.each do |entry|
+      item = entry.node
       content_arguments = {}
       content_arguments[:data] = item.html_options[:data] if item.html_options[:data].present?
 
       list.with_item(
-        href: url_for(item.url),
-        label:,
+        href: entry.href,
+        label: module_item_label(item),
         test_selector: "op-menu--item-action",
         content_arguments:
       ) do |menu_item|
@@ -100,29 +94,39 @@ module Redmine::MenuManager::TopMenu::ModuleMenu
     end
   end
 
+  def module_item_label(item)
+    item.enterprise_feature_missing? ? h(item.caption) + upsell_icon : item.caption
+  end
+
   def upsell_icon
-    render(Primer::Beta::Octicon.new(icon: "op-enterprise-addons", classes: "upsell-colored", ml: 2))
+    render(Primer::Beta::Octicon.new(icon: :"op-enterprise-addons", classes: "upsell-colored", ml: 2))
   end
 
   def module_top_menu_item_groups
-    items = more_top_menu_items
-    item_groups = []
+    entries = module_top_menu_link_entries
+    return [] if entries.empty?
 
     # add untitled group, if no heading is present
-    unless items.first.heading?
-      item_groups = [default_module_menu_group]
-    end
+    item_groups = entries.first.node.heading? ? [] : [default_module_menu_group]
 
     # create item groups
-    items.reduce(item_groups) do |groups, item|
-      if item.heading?
-        groups << { title: item.caption, items: [] }
+    entries.reduce(item_groups) do |groups, entry|
+      if entry.node.heading?
+        groups << { title: entry.node.caption, items: [] }
       else
-        groups.last[:items] << item
+        groups.last[:items] << entry
       end
 
       groups
     end
+  end
+
+  def module_top_menu_partial_entries
+    more_top_menu_items.select(&:partial?)
+  end
+
+  def module_top_menu_link_entries
+    more_top_menu_items.reject(&:partial?)
   end
 
   def default_module_menu_group

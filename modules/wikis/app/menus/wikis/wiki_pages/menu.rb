@@ -36,7 +36,7 @@ module Wikis
 
       def menu_items
         [
-          OpenProject::Menu::MenuGroup.new(header: nil, children: top_level_menu_items)
+          OpenProject::Menu::SubmenuGroup.new(header: nil, children: top_level_menu_items)
         ]
       end
 

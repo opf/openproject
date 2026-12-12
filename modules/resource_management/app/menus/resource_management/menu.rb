@@ -55,7 +55,7 @@ module ResourceManagement
     end
 
     def staffing_item
-      OpenProject::Menu::MenuItem.new(
+      OpenProject::Menu::SubmenuItem.new(
         title: I18n.t("resource_management.staffing.menu_item"),
         href: staffing_path(project),
         # The menu is loaded lazily through its own controller, so the page we
@@ -89,7 +89,7 @@ module ResourceManagement
     end
 
     def planner_item(planner)
-      OpenProject::Menu::MenuItem.new(
+      OpenProject::Menu::SubmenuItem.new(
         title: planner.name,
         href: planner_path(planner),
         icon: nil,

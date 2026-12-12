@@ -73,13 +73,17 @@ RSpec.describe "wiki pages", :js, with_settings: { journal_aggregation_time_minu
     visit project_settings_wiki_path(project)
 
     expect(page).to have_test_selector("project-settings-enable-wiki")
-    expect(page).to have_no_css(".menu-sidebar .main-item-wrapper", text: "Wiki")
+    within(:navigation, "Side Menu") do
+      expect(page).to have_no_link("Wiki", href: project_wiki_path(project, "wiki"), visible: :all)
+    end
 
     page.find_test_selector("project-settings-enable-wiki").click
 
     visit project_path(project)
 
-    expect(page).to have_css(".wiki-menu--main-item", text: "Wiki", visible: :all)
+    within(:navigation, "Side Menu") do
+      expect(page).to have_link("Wiki", href: project_wiki_path(project, "wiki"), visible: :all)
+    end
 
     # creating by accessing the page
     visit project_wiki_path(project, "new page")

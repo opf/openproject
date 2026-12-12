@@ -25,29 +25,16 @@
 // See COPYRIGHT and LICENSE files for more details.
 //++
 
-$arrow-left-width: 36px
-
-@mixin main-menu-hover($main-item: true)
+@mixin main-menu-hover
   background: var(--control-transparent-bgColor-hover)
   color: var(--main-menu-font-color)
   border-style: solid
   border-color: var(--main-menu-hover-border-color)
   border-radius: var(--borderRadius-medium)
-  @if $main-item
-    border-width: 1px 1px 1px 5px
-    padding-left: 8px
-  @else
-    border-width: 1px
-
-@mixin main-menu-selected
-  background: var(--control-transparent-bgColor-selected)
-  color: var(--main-menu-selected-font-color)
-  border: 1px solid var(--main-menu-bg-selected-border)
-  border-radius: var(--borderRadius-medium)
-  border-left: 5px solid var(--main-menu-bg-selected-background) !important
-  padding-left: 8px
+  border-width: 1px
 
 .main-menu
+  --main-menu-list-indent: calc(var(--control-medium-paddingInline-normal) + var(--borderWidth-thin) - var(--control-medium-paddingInline-condensed))
   width: var(--main-menu-width)
   min-width: var(--main-menu-width)
   overflow-x: hidden
@@ -66,135 +53,66 @@ $arrow-left-width: 36px
     @include styled-scroll-bar
     padding: 0 var(--main-menu-x-spacing) var(--main-menu-x-spacing) var(--main-menu-x-spacing)
 
-  ul:not(.TreeViewRootUlStyles)
-    margin: 0
-    padding: 0
-
-    // -------------------- ALL menu items ---------------------------
-    li:not(.TreeViewItem)
-      float: none
-      list-style-type: none
-      margin: 0
-      padding: 0
-      white-space: nowrap
-      position: relative
-      min-height: 23px
-
-      &.ng-leave
-        @include animation(0.5s fade-out)
-
-      [class*="-menu-item"]
-        display: flex
-        align-items: center
-
-    // -------------------- MAIN menu items ---------------------------
-    li a:not(.Button)
-
-      &.toggler
-        // explicitly reset to zero to avoid selector precedence problems
-        padding-left: 0
-
-  a:not(.Button):not(.TreeViewItemContent)
-    text-decoration: none
-    line-height: var(--main-menu-item-height)
-    position: relative
-    height: var(--main-menu-item-height)
-    color: var(--main-menu-font-color)
-    font-family: var(--body-font-family)
-    font-weight: normal
-    font-size: var(--main-menu-font-size)
-    font-style: normal
-    padding: 0 var(--main-menu-x-spacing)
-
-    &:hover
-      text-decoration: none
-
-  a.TreeViewItemContent
-    &, &:visited, &:hover, &:focus, &:active
-      text-decoration: none
-
-  .toggler
-    width: $arrow-left-width
-    height: var(--main-menu-item-height)
-    overflow: hidden
-    display: flex
-    justify-content: center
-    align-items: center
-
   .op-project-select--trigger-button
-    &:hover, &:focus, &:active
-      @include main-menu-hover(false)
-
-.main-item-wrapper,
-.main-menu .main-menu-item
-  display: flex
-
-  .toggler:hover
-    @include main-menu-hover(false)
-
-  a:not(.Button):not(.TreeViewItemContent)
-    border: 1px solid transparent
-
-    &.selected, &.selected + a
-      @include main-menu-selected
-
     &:hover, &:focus, &:active
       @include main-menu-hover
 
-      & ~ .toggler
-        @include main-menu-hover(false)
-        border-top-left-radius: 0
-        border-bottom-left-radius: 0
+.op-sidebar-nav-list,
+.main-menu--children-menu-header
+  --button-invisible-iconColor-rest: var(--main-menu-font-color)
 
-      &:has(+.toggler)
-        border-top-right-radius: 0
-        border-bottom-right-radius: 0
+.op-sidebar-nav-list
+  > nav-list > .ActionListWrap
+    padding-inline-start: var(--main-menu-list-indent)
 
-  a:not(.Button):not(.toggler)
-    @extend .small-12
+  .ActionListContent
+    color: var(--main-menu-font-color)
 
-  a:not(.Button):not(:only-child):first-of-type
-    flex: 0 0 calc(100% - $arrow-left-width)
-    max-width: calc(100% - $arrow-left-width)
+  .ActionListItem-label,
+  .ActionListItem-visual,
+  .ActionListItem-label .Label
+    color: inherit
 
-// -------------------- CHILD menu items ---------------------------
-.main-menu--children
-  display: none
-  width: 100%
+  .ActionListItem-label .Label
+    border-color: currentColor
 
-  &.unattached
-    border-top: 1px solid #ddd
+  .ActionListItem--navActive
+    --borderColor-accent-emphasis: var(--main-menu-bg-selected-background)
 
-  li
-    &:hover
-      // simultaneously hover all menu item anchor tags
-      > a
-        color: var(--control-transparent-bgColor-hover)
+    > .ActionListContent
+      color: var(--main-menu-selected-font-color)
 
-    > a
-      &.selected, &.selected
-        @include main-menu-selected
+.op-main-menu-panel:not([hidden])
+  display: flex
+  flex-direction: column
+  flex: 1 1 auto
+  min-height: 0
 
-      &:hover, &:focus, &:active
-        @include main-menu-hover
+  > turbo-frame
+    display: block
+    flex: 1 1 auto
+    min-height: 0
+
+  // Primer draws the active marker outside the item; keep it inside the
+  // scroll container so it isn't clipped.
+  > .op-sidebar-nav-list
+    margin-inline: calc(-1 * var(--base-size-8))
+    padding-inline: var(--base-size-8)
 
 .main-menu--children-menu-header
   position: sticky
   top: 0
   z-index: 1
+  display: flex
+  align-items: center
+  gap: var(--base-size-8)
   background: var(--main-menu-bg-color)
-  padding: 0
-  height: var(--main-menu-item-height)
 
-  .main-menu--arrow-left-to-project:not(.Button)
-    display: inline-block
-    width: $arrow-left-width
-    float: left
-    border-radius: var(--borderRadius-medium)
-    border: 1px solid transparent
+  > .Button
+    margin-inline-start: calc(var(--main-menu-list-indent) + var(--control-medium-paddingInline-condensed) + (var(--base-size-16) - var(--control-small-size)) / 2)
 
-    &:hover, &:focus, &:active
-      @include main-menu-hover(false)
+  .main-menu--parent-node
+    color: var(--main-menu-font-color)
 
 .main-menu--top-container
   position: sticky
@@ -206,92 +124,12 @@ $arrow-left-width: 36px
     background: var(--borderColor-neutral-muted)
     margin: 0.875rem 0
 
-a.main-menu--parent-node:not(.Button)
-  border: 1px solid transparent
-  display: inline-block
-  padding: 0 var(--main-menu-x-spacing)
-  font-size: var(--main-menu-font-size)
-  font-weight: var(--base-text-weight-bold)
-  width: calc(100% - #{$arrow-left-width})
-  height: var(--main-menu-item-height)
-  line-height: var(--main-menu-item-height)
-  border-radius: 3px
-  color: var(--main-menu-font-color)
-
-  &:hover, &:focus, &:active
-    @include main-menu-hover(false)
-
-// logic for showing either parent or child menu
-.main-menu
-  ul.menu_root
-    flex-grow: 1
-
-    > li:not(.partial),
-    .main-menu-item:not(.partial)
-      margin-bottom: 2px
-
-    &.closed
-      overflow: hidden
-      li
-        display: none
-
-      > li.open
-        display: list-item
-        height: 100%
-
-        .main-item-wrapper
-          display: none
-
-        // Avoid that the original menu item is shortly shown before it is overwritten by
-        // the parent menu entry with the toggler
-        [class*="-menu-item"] .icon2,
-        [class*="-menu-item"] .icon2 ~ .menu-item--title
-          visibility: hidden
-
-        .main-menu--children
-          display: block
-          height: calc(100% - #{var(--main-menu-item-height)})
-          padding: 10px 0
-          overflow: auto
-
-          li
-            display: list-item
-            &.partial
-              height: 100%
-
-              .op-sidemenu-filterable-tree
-                height: 100%
-                overflow: hidden
-
-    &.open
-      > li
-        display: list-item
-
-        .main-menu--children-menu-header
-          display: none
-
 .hidden-navigation
   .main-menu
     width: var(--main-menu-folded-width)
     min-width: var(--main-menu-folded-width)
 
-    ul
-      &.menu_root
-        > li
-          .main-item-wrapper
-            a:not(.Button):not(:only-child)
-              @extend .small-12
-
-          .ellipsis
-            text-overflow: clip
-            -o-text-overflow: clip
-            -ms-text-overflow: clip
-
-          .toggler
-            display: none
-
-  #sidebar,
-  .main-menu--children
+  #menu-sidebar
     display: none
 
 #sidebar:has(> *)
@@ -335,26 +173,6 @@ a.main-menu--parent-node:not(.Button)
   text-transform: uppercase
   padding-left: var(--hierarchy-span-width)
   font-size: 0.7rem
-
-#main-menu ul ul.main-menu--children ul.pages-hierarchy
-  .tree-menu--hierarchy-indicator
-    color: var(--main-menu-font-color)
-
-  .tree-menu--item
-    &.-selected
-      border-left: 5px solid var(--main-menu-bg-selected-background)
-
-      .tree-menu--title
-        color: var(--main-menu-selected-font-color)
-
-    &:hover
-      .tree-menu--title
-        color: var(--main-menu-font-color)
-        text-decoration: none
-
-    .tree-menu--title
-      &:hover
-        background: transparent !important
 
 // Resizer & toggle styles
 .main-menu--resizer
@@ -402,23 +220,6 @@ a.main-menu--parent-node:not(.Button)
 
     .main-menu--navigation-toggler.open
       color: var(--main-menu-border-color)
-
-// Badges for menu items such as "EXPERIMENTAL" or "BETA"
-$badge_offset: 4px
-
-.main-item--badge
-  font-size: 10px
-  position: relative
-  top: -$badge_offset
-  text-transform: uppercase
-  margin-left: 5px
-  font-weight: var(--base-text-weight-bold)
-  font-style: italic
-
-.main-menu-toggler
-  background: transparent
-  color: var(--main-menu-font-color)
-  border: none
 
 #main-menu-toggle
   .icon-close

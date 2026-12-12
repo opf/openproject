@@ -47,14 +47,15 @@ class WorkPackages::Details::TabComponent < ApplicationComponent
   def menu = :work_package_split_view
 
   def menu_items
-    @menu_items ||=
+    @menu_items ||= begin
+      resolver = OpenProject::Menu::Resolver.new(menu:, project:, user: User.current)
+
       Redmine::MenuManager
         .items(menu, nil)
         .root
         .children
-        .select do |node|
-          allowed_node?(node, User.current, project) && visible_node?(menu, node)
-        end
+        .select { resolver.allowed?(it) && resolver.visible?(it) }
+    end
   end
 
   def full_screen_tab

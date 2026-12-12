@@ -437,7 +437,9 @@ module Pages
     end
 
     def expect_no_menu_item(name)
-      expect(page).to have_no_css(".op-submenu--item-title", text: name)
+      within(:navigation, I18n.t(:label_main_menu)) do
+        expect(page).to have_no_link(name)
+      end
     end
 
     def y_distance(from:, destination:)

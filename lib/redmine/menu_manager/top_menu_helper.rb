@@ -136,12 +136,12 @@ module Redmine::MenuManager::TopMenuHelper
   def split_top_menu_into_main_or_more_menus
     @split_top_menu_into_main_or_more_menus ||= begin
       items = Hash.new { |h, k| h[k] = [] }
-      first_level_menu_items_for(:top_menu) do |item|
-        if item.name == :help
-          items[:help] = item
+      menu_entries(:top_menu).each do |entry|
+        if entry.name == :help
+          items[:help] = entry
         else
-          context = item.context || :modules
-          items[context] << item
+          context = entry.node.context || :modules
+          items[context] << entry
         end
       end
       items

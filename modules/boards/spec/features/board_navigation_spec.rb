@@ -126,9 +126,9 @@ RSpec.describe "Work Package boards spec",
     it "navigates correctly the path from overview page to the boards page" do
       visit project_path(project)
 
-      page.find_test_selector("main-menu-toggler--boards", wait: 10).click
+      find(:button, accessible_name: "Open Boards sub-menu", wait: 10).click
 
-      subitem = page.find_test_selector("op-submenu--item-action", text: "My board", wait: 10)
+      subitem = find(:role, "group", accessible_name: "Submenu", wait: 10).find_link("My board")
       # Ends with boards due to lazy route
       expect(subitem[:href]).to end_with project_work_package_board_path(project, board_view.id)
 

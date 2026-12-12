@@ -93,7 +93,7 @@ RSpec.describe "Project settings for work package custom fields", type: :rails_r
     it "lists the work package settings in the project settings menu" do
       get project_settings_work_packages_custom_fields_path(project)
 
-      expect(page).to have_link(I18n.t(:label_work_package_plural), href: project_settings_work_packages_url(project))
+      expect(page).to have_link(I18n.t(:label_work_package_plural), href: project_settings_work_packages_path(project))
     end
   end
 

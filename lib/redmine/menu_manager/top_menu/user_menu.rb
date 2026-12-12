@@ -28,18 +28,18 @@
 #++
 
 module Redmine::MenuManager::TopMenu::UserMenu
-  def render_user_top_menu_node(items = first_level_menu_items_for(:account_menu))
+  def render_user_top_menu_node(entries = menu_entries(:account_menu))
     if omniauth_direct_login? && !User.current.logged?
       render_direct_login
     else
-      render_user_drop_down items
+      render_user_drop_down entries
     end
   end
 
   private
 
   def render_direct_login
-    render(Primer::Beta::IconButton.new(icon: "person",
+    render(Primer::Beta::IconButton.new(icon: :person,
                                         tag: :a,
                                         scheme: :invisible,
                                         href: signin_path,
@@ -47,7 +47,7 @@ module Redmine::MenuManager::TopMenu::UserMenu
                                         aria: { label: I18n.t(:label_login) }))
   end
 
-  def render_user_drop_down(items)
+  def render_user_drop_down(entries)
     avatar = avatar(
       User.current,
       class: "op-top-menu-user-avatar",
@@ -67,7 +67,7 @@ module Redmine::MenuManager::TopMenu::UserMenu
 
       dialog.with_body do
         if User.current.logged?
-          lateral_user_menu_body(items)
+          lateral_user_menu_body(entries)
         else
           render_login_partial
         end
@@ -116,13 +116,13 @@ module Redmine::MenuManager::TopMenu::UserMenu
     end
   end
 
-  def lateral_user_menu_body(items)
-    partial_items, link_items = items.partition { |item| item.partial.present? }
+  def lateral_user_menu_body(entries)
+    partial_entries, link_entries = entries.partition(&:partial?)
 
     render(Primer::OpenProject::FlexLayout.new) do |flex|
-      partial_items.each do |item|
+      partial_entries.each do |entry|
         flex.with_row(mb: 2) do
-          render partial: item.partial
+          render partial: entry.partial
         end
       end
       flex.with_row do
@@ -133,7 +133,7 @@ module Redmine::MenuManager::TopMenu::UserMenu
           list.with_divider
 
           add_whats_new_user_menu_item list
-          add_lateral_user_menu_items list, link_items
+          add_lateral_user_menu_items list, link_entries
         end
       end
     end
@@ -161,12 +161,13 @@ module Redmine::MenuManager::TopMenu::UserMenu
     end
   end
 
-  def add_lateral_user_menu_items(list, link_items)
-    link_items.each do |item|
+  def add_lateral_user_menu_items(list, link_entries)
+    link_entries.each do |entry|
+      item = entry.node
       list.with_divider if item.show_divider_before?
 
       list.with_item(
-        href: allowed_node_url(item, nil),
+        href: entry.href,
         label: item.caption,
         scheme: item.scheme || :default,
         test_selector: "op-menu--item-action",

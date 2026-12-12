@@ -49,7 +49,8 @@ RSpec.describe OpenProject::Common::MainMenuToggleComponent, type: :component do
                                       text: "Collapse project menu",
                                       for: "menu-toggle--collapse-button",
                                       popover: "manual",
-                                      "data-type": "label"
+                                      "data-type": "label",
+                                      "data-direction": "se"
     end
   end
 

@@ -37,19 +37,24 @@ module Components
       expect(page).to have_css('[data-test-selector="op-submenu"]')
     end
 
+    def within_submenu(&)
+      within(:role, "group", accessible_name: I18n.t(:label_submenu), visible: :all, &)
+    end
+
     def expect_item(name, selected: false, favorited: nil, visible: true)
-      selected_specifier = selected ? ".selected" : ":not(.selected)"
-      selector = "#main-menu .op-submenu--item-action#{selected_specifier}"
+      current = selected ? "page" : nil
 
-      if favorited.nil?
-        expect(page).to have_css(selector, text: name, visible:)
-      else
-        item = page.find(selector, text: name, visible:)
-
-        if favorited
-          expect(item).to have_css(".op-primer--star-icon")
+      within_submenu do
+        if favorited.nil?
+          expect(page).to have_link(name, current:, visible:)
         else
-          expect(item).to have_no_css(".op-primer--star-icon")
+          item = page.find_link(name, current:, visible:)
+
+          if favorited
+            expect(item).to have_css(".op-primer--star-icon")
+          else
+            expect(item).to have_no_css(".op-primer--star-icon")
+          end
         end
       end
     end
@@ -83,9 +88,9 @@ module Components
     end
 
     def expect_no_selected_item
-      within "#main-menu" do
-        expect(page).to have_css(".op-submenu--item-action")
-        expect(page).to have_no_css(".op-submenu--item-action.selected")
+      within_submenu do
+        expect(page).to have_link
+        expect(page).to have_no_link(current: "page")
       end
     end
 

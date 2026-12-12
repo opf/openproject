@@ -41,10 +41,10 @@ RSpec.describe "My page navigation" do
   it "navigates from global menu to my page" do
     visit home_path
 
-    find("#main-menu #{test_selector('op-menu--item-action')}", text: "My page").click
+    within("#main-menu") { click_link "My page" }
 
     expect(page).to have_current_path "/my/page"
     expect(page).to have_heading text: "My page"
-    expect(page).to have_css("#main-menu #{test_selector('op-menu--item-action')}.selected")
+    within("#main-menu") { expect(page).to have_link("My page", current: "page") }
   end
 end

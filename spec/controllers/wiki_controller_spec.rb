@@ -1047,21 +1047,25 @@ RSpec.describe WikiController do
     current_user { admin }
 
     describe "- main menu links" do
-      before do
-        @main_menu_item_for_page_with_content = create(:wiki_menu_item,
-                                                       navigatable_id: project.wiki.id,
-                                                       title: "Item for Page with Content",
-                                                       name: page_with_content.slug)
+      let!(:main_menu_item_for_page_with_content) do
+        create(:wiki_menu_item,
+               navigatable_id: project.wiki.id,
+               title: "Item for Page with Content",
+               name: page_with_content.slug)
+      end
 
-        @main_menu_item_for_new_wiki_page = create(:wiki_menu_item,
-                                                   navigatable_id: project.wiki.id,
-                                                   title: "Item for new WikiPage",
-                                                   name: "new-wiki-page")
+      let!(:main_menu_item_for_new_wiki_page) do
+        create(:wiki_menu_item,
+               navigatable_id: project.wiki.id,
+               title: "Item for new WikiPage",
+               name: "new-wiki-page")
+      end
 
-        @other_menu_item = create(:wiki_menu_item,
-                                  navigatable_id: project.wiki.id,
-                                  title: "Item for other page",
-                                  name: unrelated_page.slug)
+      let!(:other_wiki_menu_item) do
+        create(:wiki_menu_item,
+               navigatable_id: project.wiki.id,
+               title: "Item for other page",
+               name: unrelated_page.slug)
       end
 
       shared_examples_for "all wiki menu items" do
@@ -1070,34 +1074,34 @@ RSpec.describe WikiController do
 
           expect(response).to be_successful
 
-          assert_select "#main-menu a.#{@wiki_menu_item.menu_identifier}-menu-item"
-          assert_select "#main-menu a.#{@wiki_menu_item.menu_identifier}-menu-item.selected", false
+          assert_select "#main-menu a.#{wiki_menu_item.menu_identifier}-menu-item"
+          assert_select "#main-menu a.#{wiki_menu_item.menu_identifier}-menu-item[aria-current=page]", false
         end
 
         it "is inactive, when another wiki menu item's page is shown" do
-          get "show", params: { id: @other_wiki_menu_item.name, project_id: project.id }
+          get "show", params: { id: other_wiki_menu_item.name, project_id: project.id }
 
           expect(response).to be_successful
-          expect(response.body).to have_css(".main-menu--children a.selected", count: 0)
+          expect(response.body).to have_css("#main-menu section a[aria-current=page]", count: 0, visible: :all)
 
-          assert_select "#main-menu a.#{@wiki_menu_item.menu_identifier}-menu-item"
-          assert_select "#main-menu a.#{@wiki_menu_item.menu_identifier}-menu-item.selected", false
+          assert_select "#main-menu a.#{wiki_menu_item.menu_identifier}-menu-item"
+          assert_select "#main-menu a.#{wiki_menu_item.menu_identifier}-menu-item[aria-current=page]", false
         end
       end
 
       shared_examples_for "all wiki menu items pointing to an existing page" do
         it "is active, when the given wiki menu item is shown" do
-          get "show", params: { id: @wiki_menu_item.name, project_id: project.id } # rubocop:disable RSpec/InstanceVariable
+          get "show", params: { id: wiki_menu_item.name, project_id: project.id }
 
           expect(response).to be_successful
 
-          assert_select "#main-menu a.#{@wiki_menu_item.menu_identifier}-menu-item.selected"
+          assert_select "#main-menu a.#{wiki_menu_item.menu_identifier}-menu-item[aria-current=page]"
         end
       end
 
       shared_examples_for "all wiki menu items pointing to a page that does not exist yet" do
         it "renders the new page form without a main menu, when the given wiki menu item is shown" do
-          get "show", params: { id: @wiki_menu_item.name, project_id: project.id } # rubocop:disable RSpec/InstanceVariable
+          get "show", params: { id: wiki_menu_item.name, project_id: project.id }
 
           expect(response).to be_successful
           expect(response).to render_template(:new)
@@ -1108,7 +1112,7 @@ RSpec.describe WikiController do
       shared_examples_for "all existing wiki menu items" do
         # TODO: Add tests for new and toc options within menu item
         it "is active on parents item, when new page is shown" do
-          get "new_child", params: { id: @wiki_menu_item.name, project_id: project.identifier }
+          get "new_child", params: { id: wiki_menu_item.name, project_id: project.identifier }
 
           expect(response).to be_successful
           expect(response).to render_template(:new)
@@ -1116,11 +1120,11 @@ RSpec.describe WikiController do
         end
 
         it "is active, when a toc page is shown" do
-          get "index", params: { id: @wiki_menu_item.name, project_id: project.id }
+          get "index", params: { id: wiki_menu_item.name, project_id: project.id }
 
           expect(response).to be_successful
           assert_select '[data-test-selector="wiki-toc-page-header-title"]', text: "Table of Contents"
-          assert_select "#main-menu a.#{@wiki_menu_item.menu_identifier}-menu-item.selected"
+          assert_select "#main-menu a.#{wiki_menu_item.menu_identifier}-menu-item[aria-current=page]"
         end
       end
 
@@ -1129,17 +1133,15 @@ RSpec.describe WikiController do
           get "show", params: { id: child_page.slug, project_id: project.id }
 
           expect(response).to be_successful
-          expect(response.body).to have_css("#main-menu a.selected", count: 1)
+          expect(Capybara.string(response.body).find(:navigation, "Side Menu"))
+            .to have_link(current: "page", count: 1, visible: :all)
 
-          assert_select "#main-menu a.#{@wiki_menu_item.menu_identifier}-menu-item.selected"
+          assert_select "#main-menu a.#{wiki_menu_item.menu_identifier}-menu-item[aria-current=page]"
         end
       end
 
       describe "- wiki menu item pointing to a saved wiki page" do
-        before do
-          @wiki_menu_item = @main_menu_item_for_page_with_content
-          @other_wiki_menu_item = @other_menu_item
-        end
+        let(:wiki_menu_item) { main_menu_item_for_page_with_content }
 
         it_behaves_like "all wiki menu items"
         it_behaves_like "all wiki menu items pointing to an existing page"
@@ -1148,22 +1150,18 @@ RSpec.describe WikiController do
       end
 
       describe "- wiki menu item pointing to a new wiki page" do
-        before do
-          @wiki_menu_item = @main_menu_item_for_new_wiki_page
-          @other_wiki_menu_item = @other_menu_item
-        end
+        let(:wiki_menu_item) { main_menu_item_for_new_wiki_page }
 
         it_behaves_like "all wiki menu items"
         it_behaves_like "all wiki menu items pointing to a page that does not exist yet"
       end
 
       describe "- wiki_menu_item containing special chars only" do
-        before do
-          @wiki_menu_item = create(:wiki_menu_item,
-                                   navigatable_id: project.wiki.id,
-                                   title: "?",
-                                   name: "help")
-          @other_wiki_menu_item = @other_menu_item
+        let!(:wiki_menu_item) do
+          create(:wiki_menu_item,
+                 navigatable_id: project.wiki.id,
+                 title: "?",
+                 name: "help")
         end
 
         it_behaves_like "all wiki menu items"

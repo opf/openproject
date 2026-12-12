@@ -1,0 +1,26 @@
+<%= render(Primer::Box.new(**root_arguments)) do %>
+  <%= render(
+        OpenProject::Common::MainMenu::NavListComponent.new(
+          entries: link_entries,
+          project:,
+          selected_item_id:,
+          heading: t(:label_main_menu),
+          descend_names: parents.map(&:name)
+        )
+      ) %>
+
+  <% partial_entries.each do |entry| %>
+    <%= render(partial: entry.partial, locals: { name: entry.name, parent_name: entry.node.parent&.name }) %> <%# herb:disable actionview-no-dynamic-partial-path %>
+  <% end %>
+<% end %>
+
+<% parents.each do |entry| %>
+  <%= render(
+        OpenProject::Common::MainMenu::PanelComponent.new(
+          entry:,
+          project:,
+          selected_item_id:,
+          **panel_arguments(entry)
+        )
+      ) %>
+<% end %>

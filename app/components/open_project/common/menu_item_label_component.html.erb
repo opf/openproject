@@ -1,0 +1,14 @@
+<%- if lang -%>
+<%= render(Primer::BaseComponent.new(tag: :span, lang:)) { caption } -%>
+<%- else -%>
+<%= caption -%>
+<%- end -%>
+<%- if enterprise -%>
+ <%= render(Primer::Beta::Octicon.new(icon: :"op-enterprise-addons", ml: 1, aria: { label: t(:label_enterprise_edition) }, classes: "upsell-colored")) -%>
+<%- end -%>
+<%- if favorited -%>
+ <%= render(Primer::Beta::Octicon.new(icon: :"star-fill", ml: 1, aria: { label: t(:label_favorite) }, classes: "op-primer--star-icon")) -%>
+<%- end -%>
+<%- if badge.present? -%>
+ <%= render(Primer::Beta::Label.new(scheme: :accent, ml: 1)) { t(badge) } -%>
+<%- end -%>

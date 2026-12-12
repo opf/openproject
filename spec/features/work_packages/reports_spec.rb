@@ -52,7 +52,7 @@ RSpec.describe "work package reports", :js do
   it "allows navigating to the reports page and drilling down" do
     wp_table_page.visit!
 
-    within ".main-menu--children" do
+    within "#main-menu" do
       click_on "Summary"
     end
 
@@ -126,7 +126,7 @@ RSpec.describe "work package reports", :js do
     it "counts a work package with several target versions under each of them" do
       wp_table_page.visit!
 
-      within ".main-menu--children" do
+      within "#main-menu" do
         click_on "Summary"
       end
 

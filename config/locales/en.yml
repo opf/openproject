@@ -4960,6 +4960,7 @@ en:
   label_string: "Text"
   label_subitems: "Subitems"
   label_subject_or_id: "Subject or ID"
+  label_submenu: "Submenu"
   label_subproject: "Subproject"
   label_subproject_add: "Add subproject"
   label_subproject_plural: "Subprojects"
